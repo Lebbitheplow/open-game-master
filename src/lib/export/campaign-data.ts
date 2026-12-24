@@ -1,0 +1,361 @@
+import { exploredByParty, getBattleMapForEncounter, listHiddenRefIds, type BattleMap } from "@/lib/db/battle-maps";
+import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
+import { listChapters } from "@/lib/db/chapters";
+import { codexMarks, markKey } from "@/lib/db/codex";
+import { publicEncounter } from "@/lib/db/encounter-view";
+import { listEndedFights, listEnemies, type Encounter } from "@/lib/db/encounters";
+import { listLocations, type CampaignLocation } from "@/lib/db/locations";
+import { listAllMessages, type CampaignMessage } from "@/lib/db/messages";
+import { listCastNpcs, listNpcs } from "@/lib/db/npcs";
+import { overworldView } from "@/lib/db/overworld";
+import { getParty } from "@/lib/db/party";
+import { listQuests } from "@/lib/db/quests";
+import { listRealms } from "@/lib/db/realms";
+import { listAwaySheets, listSheets } from "@/lib/db/sheets";
+import { listShops, shopStandsAt } from "@/lib/db/shops";
+import { travellingPicture, type PictureBudget } from "@/lib/db/species-picture-travel";
+import { defaultSkinFor } from "@/lib/battlemap/skins";
+import { shownTerrain } from "@/lib/battlemap/unseen";
+import { readCodexBook } from "@/lib/codex/codex";
+import { readTableLine } from "@/lib/dm/party-split-logic";
+import { questsVisibleTo } from "@/lib/dm/quest-logic";
+import type { ExportReader } from "@/lib/export/export-collect";
+import {
+  CAMPAIGN_DATA_FORMAT,
+  CAMPAIGN_DATA_VERSION,
+  lastSaid,
+  seenTerrain,
+  splitsFrom,
+  type BoardData,
+  type CampaignData,
+  type FightData,
+  type HeroData,
+  type ItemData,
+  type PersonData,
+  type PlaceData,
+  type PlaceRefData,
+  type RealmData,
+} from "@/lib/export/campaign-data-logic";
+import { textKey } from "@/lib/language/text-logic";
+import { regionRoutes } from "@/lib/overworld/places";
+import { placesShownToPlayers } from "@/lib/overworld/place-visibility";
+import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
+import { raceWords } from "@/lib/sheet-words";
+import { isWorn, matchArmor } from "@/lib/srd/armor";
+import { matchWeapon, weaponBase } from "@/lib/srd/weapons";
+import { isUploadedImagePath } from "@/lib/uploads";
+
+// The campaign data file, read from the database and cut to what one reader
+// may see through the rules the table's own screens use: places as the
+// Region map shows them (placesShownToPlayers), people as the Codex lists
+// them (readCodexBook), the party's quests (questsVisibleTo), a fight as its
+// tracker showed it (publicEncounter), and its board without the squares the
+// party never saw. A sheet leaves out what is its player's own: notes, hopes,
+// backstory, and who plays it.
+
+function itemOf(item: EquipmentItem, all: readonly EquipmentItem[]): ItemData {
+  const row = { name: item.name, qty: item.qty, worn: isWorn(item, all) };
+  if (item.identified === false) {
+    return { ...row, unidentified: true };
+  }
+  const weapon = matchWeapon(item);
+  const armor = weapon ? null : matchArmor(item);
+  return { ...row, ...(weapon ? { weapon: weaponBase(weapon) } : {}), ...(armor ? { armor: armor.name } : {}) };
+}
+
+// What the portraits may take of the file, as text. A face's 1024-pixel copy
+// is about 130 KB of it, so this is room for a few hundred; the party's come
+// first.
+const PORTRAIT_CHARS = 48 * 1024 * 1024;
+
+// A stored portrait as the file carries it. Only a picture this server saved
+// is ever read (src/lib/uploads.ts), whatever a row says.
+function portraitOf(url: string | undefined, budget: PictureBudget): string | null {
+  return (isUploadedImagePath(url) && travellingPicture(url, budget)) || null;
+}
+
+function heroOf(sheet: CharacterSheet, budget: PictureBudget): HeroData {
+  const magic = sheet.spellcasting;
+  return {
+    id: sheet.id,
+    name: sheet.name,
+    kind: sheet.isCompanion ? (sheet.companionKind === "guest" ? "guest" : "companion") : "player",
+    dead: Boolean(sheet.deathSaves?.dead),
+    race: sheet.race,
+    raceName: raceWords(sheet),
+    class: sheet.class,
+    subclass: sheet.subclass,
+    classes: sheet.classes.map((entry) => ({ class: entry.id, subclass: entry.subclass, level: entry.level })),
+    level: sheet.level,
+    background: sheet.backgroundLabel ?? sheet.background,
+    alignment: sheet.alignment,
+    gender: sheet.gender,
+    portrait: portraitOf(sheet.portrait?.url, budget),
+    abilities: sheet.abilities,
+    maxHp: sheet.maxHp,
+    ac: sheet.ac,
+    speed: sheet.speed,
+    feats: sheet.feats,
+    features: sheet.features.map((feature) => feature.name),
+    equipment: sheet.equipment.map((item) => itemOf(item, sheet.equipment)),
+    gold: sheet.gold,
+    copper: sheet.copper,
+    spells: magic ? { ability: magic.ability, cantrips: magic.cantrips, known: magic.known, prepared: magic.prepared, spellbook: magic.spellbook ?? [] } : null,
+  };
+}
+
+// Everyone who was ever of the party, by the id a record of theirs may hold:
+// those here, those whose player left the table, and a companion since
+// parted from, whose sheet is gone and whose Cast row remembers it. A
+// creature a spell made is none of them.
+function partyEver(campaignId: string, sheets: readonly CharacterSheet[]): Map<string, { id: string; name: string }> {
+  const ever = new Map<string, { id: string; name: string }>();
+  for (const npc of listNpcs(campaignId)) {
+    if (npc.companionSheetId) {
+      ever.set(npc.companionSheetId, { id: npc.companionSheetId, name: npc.name });
+    }
+  }
+  for (const sheet of [...listAwaySheets(campaignId), ...sheets]) {
+    if (sheet.summon) {
+      continue;
+    }
+    for (const id of [...(sheet.formerSheetIds ?? []), sheet.id]) {
+      ever.set(id, { id: sheet.id, name: sheet.name });
+    }
+  }
+  return ever;
+}
+
+function placesOf(campaign: Campaign, shown: readonly CampaignLocation[], people: ReadonlySet<string>, gm: boolean): PlaceData[] {
+  const byName = new Map(shown.map((place) => [textKey(place.name), place.id]));
+  const shops = listShops(campaign.id);
+  return shown.map((place) => {
+    const known = gm || place.visited || place.isCurrent;
+    return {
+      id: place.id,
+      name: place.name,
+      realm: place.realmId,
+      partOf: (place.parentName && byName.get(textKey(place.parentName))) || null,
+      visited: place.visited,
+      current: place.isCurrent,
+      // Of a place nobody has been to the players know the name; what waits
+      // there is the GM's until they stand in it.
+      description: known ? place.layoutDescription : "",
+      scene: known ? (place.ambience?.bed ?? "") : "",
+      connections: place.connections.flatMap((name) => byName.get(textKey(name)) ?? []),
+      shops: known
+        ? shops
+            .filter((shop) => shopStandsAt(shop, place))
+            .map((shop) => ({ name: shop.name, kind: shop.kind, size: shop.size, keeper: people.has(shop.keeperNpcId) ? shop.keeperNpcId : null }))
+        : [],
+      ...(gm && place.hidden && !place.visited ? { hidden: true as const } : {}),
+    };
+  });
+}
+
+function realmsOf(campaignId: string, shown: ReadonlySet<string>, gm: boolean): RealmData[] {
+  return listRealms(campaignId)
+    .filter((realm) => gm || realm.discovered)
+    .map((realm) => {
+      const { map, locations } = overworldView(campaignId, gm, realm.id);
+      const placed = locations.filter((place) => shown.has(place.id));
+      return {
+        id: realm.id,
+        name: realm.name,
+        width: map.width,
+        height: map.height,
+        terrain: map.terrain,
+        anchors: Object.fromEntries(placed.flatMap((place) => (place.anchor ? [[place.id, { x: place.anchor.x, y: place.anchor.y }]] : []))),
+        routes: regionRoutes(placed).map((route) => ({ from: route.a, to: route.b })),
+        paths: map.paths.map((path) => ({ kind: path.kind, label: path.label, points: path.points })),
+        labels: map.labels.map((label) => ({ x: label.x, y: label.y, text: label.text })),
+      };
+    });
+}
+
+function peopleOf(campaign: Campaign, reader: ExportReader, messages: readonly CampaignMessage[], shown: ReadonlySet<string>, gm: boolean, budget: PictureBudget): PersonData[] {
+  const book = readCodexBook(campaign, { userId: reader.userId, steersStory: gm, storyteller: gm && reader.storytellerSecrets });
+  const rows = new Map(listCastNpcs(campaign.id).map((npc) => [npc.id, npc]));
+  const said = new Map<string, string[]>();
+  for (const message of messages) {
+    for (const { line, speaker } of message.speech ?? []) {
+      // The record keeps the lines of every take of a passage; only the take
+      // that stands was read at the table.
+      if (speaker.kind === "npc" && message.content.includes(line)) {
+        said.set(speaker.id, [...(said.get(speaker.id) ?? []), line]);
+      }
+    }
+  }
+  return book.entries.flatMap((entry) => {
+    const npc = entry.kind === "person" ? rows.get(entry.id) : undefined;
+    if (!npc) {
+      return [];
+    }
+    const last = entry.seen?.last.placeId ?? null;
+    const seenAt = entry.places.map((place) => place.id).filter((id) => shown.has(id));
+    return [
+      {
+        id: npc.id,
+        name: npc.name,
+        gender: npc.gender,
+        race: npc.race,
+        portrait: portraitOf(npc.portraitUrl, budget),
+        seenAt: last && seenAt.includes(last) ? [...seenAt.filter((id) => id !== last), last] : seenAt,
+        said: lastSaid(said.get(npc.id) ?? []),
+        ...(gm ? { role: npc.role, attitude: npc.attitude, trait: npc.trait, whereabouts: npc.location, ...(entry.unknown ? { unknown: true as const } : {}) } : {}),
+      },
+    ];
+  });
+}
+
+function boardOf(campaign: Campaign, map: BattleMap | null, gm: boolean): BoardData | null {
+  if (!map) {
+    return null;
+  }
+  const seen = gm ? null : exploredByParty(map.id, map.width * map.height);
+  if (seen && !seen.size) {
+    return null;
+  }
+  const drawn = seen
+    ? seenTerrain(shownTerrain({ engine: map.terrain, drawn: map.drawnTerrain, width: map.width, height: map.height, found: new Set(map.found) }), seen)
+    : map.drawnTerrain;
+  return {
+    width: map.width,
+    height: map.height,
+    terrain: drawn,
+    theme: map.theme,
+    ambient: map.ambient,
+    outdoors: map.outdoors,
+    skin: map.skin.id || defaultSkinFor(campaign.gameSettings.genre, map.theme),
+    lights: map.lights
+      .filter((light) => !seen || seen.has(light.y * map.width + light.x))
+      .map((light) => ({ x: light.x, y: light.y, bright: light.brightRadius, dim: light.dimRadius })),
+  };
+}
+
+function fightOf(
+  campaign: Campaign,
+  fight: Encounter,
+  gm: boolean,
+  ever: ReadonlyMap<string, { id: string; name: string }>,
+  people: ReadonlyMap<string, string>,
+  place: PlaceRefData | null,
+): FightData {
+  const map = getBattleMapForEncounter(fight.id);
+  const enemies = listEnemies(fight.id);
+  const persons = new Map(enemies.map((enemy) => [enemy.id, enemy.npcId ?? ""]));
+  const view = publicEncounter(fight, enemies, { enemyNumbers: gm, hiddenRefIds: map ? listHiddenRefIds(map.id) : [] });
+  // The initiative order holds everyone who fought; a fight that ended before
+  // there was one has its after-the-fight card.
+  const ordered = fight.order.flatMap((entry) => (entry.kind === "pc" ? [entry.characterId] : []));
+  const fought = ordered.length ? ordered : (fight.summaryCard?.fighters ?? []).map((fighter) => fighter.characterId);
+  const heroes = new Map(fought.flatMap((id) => (ever.has(id) ? [[ever.get(id)!.id, ever.get(id)!]] : [])));
+  return {
+    id: fight.id,
+    at: fight.createdAt,
+    place,
+    outcome: fight.outcome,
+    rounds: fight.round,
+    heroes: [...heroes.values()],
+    foes: view.enemies.map((enemy) => {
+      const person = persons.get(enemy.id) ?? "";
+      // A cast person under another name is a secret the players' copy keeps.
+      const named = people.has(person) && (gm || people.get(person) === enemy.name);
+      return {
+        name: enemy.name,
+        status: enemy.status,
+        type: enemy.type,
+        cr: enemy.cr,
+        ...(enemy.slug ? { creature: enemy.slug } : {}),
+        ...(named ? { person } : {}),
+        ...(gm ? { maxHp: enemy.maxHp, ac: enemy.ac, ...(enemy.hidden ? { hidden: true as const } : {}) } : {}),
+      };
+    }),
+    board: boardOf(campaign, map, gm),
+  };
+}
+
+export function collectCampaignData(campaignId: string, reader: ExportReader): CampaignData | null {
+  const campaign = getCampaignById(campaignId);
+  if (!campaign) {
+    return null;
+  }
+  const gm = reader.gmCopy && reader.steersStory;
+  const sheets = listSheets(campaignId);
+  const messages = listAllMessages(campaignId);
+  const marks = codexMarks(campaignId);
+  const every = listLocations(campaignId).sort((a, b) => Number(a.createdAt > b.createdAt) - Number(a.createdAt < b.createdAt));
+  // A place the GM took out of the players' Codex is out of their copy too.
+  const places = gm ? every : placesShownToPlayers(every).filter((place) => !marks.get(markKey("place", place.id))?.hidden);
+  const shown = new Set(places.map((place) => place.id));
+  const byName = new Map(places.flatMap((place) => [...place.aliases, place.name].map((name) => [textKey(name), place] as const)));
+  const placeNamed = (name: string): PlaceRefData => {
+    const place = byName.get(textKey(name));
+    return { id: place?.id ?? null, name: place?.name ?? name };
+  };
+  const placeById = (id: string | null | undefined): PlaceRefData | null => {
+    const place = places.find((candidate) => candidate.id === id);
+    return place ? { id: place.id, name: place.name } : null;
+  };
+  const portraits: PictureBudget = { remaining: PORTRAIT_CHARS, skipped: 0 };
+  const heroes = sheets.filter((sheet) => !sheet.summon).map((sheet) => heroOf(sheet, portraits));
+  const people = peopleOf(campaign, reader, messages, shown, gm, portraits);
+  const names = new Map(people.map((person) => [person.id, person.name]));
+  const ever = partyEver(campaignId, sheets);
+  const moves = messages.filter((message) => message.locationId);
+  const fights = listEndedFights(campaignId).map((fight) =>
+    fightOf(
+      campaign,
+      fight,
+      gm,
+      ever,
+      names,
+      // A fight from before its place was kept: the last place a passage had
+      // moved the party to by the time it was over.
+      placeById(fight.locationId ?? moves.filter((message) => message.createdAt <= fight.updatedAt).at(-1)?.locationId),
+    ),
+  );
+  const roster = [...new Map([...ever.values()].map((hero) => [hero.id, hero])).values()];
+  const lines = messages.flatMap((message) => {
+    const line = message.authorType === "system" && message.glyph === "system-party" ? readTableLine(message.content, roster) : null;
+    return line ? [{ at: message.createdAt, line }] : [];
+  });
+  const party = getParty(campaignId);
+  const settings = campaign.gameSettings;
+  return {
+    format: CAMPAIGN_DATA_FORMAT,
+    version: CAMPAIGN_DATA_VERSION,
+    exportedAt: new Date().toISOString(),
+    copy: gm ? "gm" : "player",
+    campaign: {
+      title: campaign.title,
+      description: campaign.description ?? "",
+      genre: settings.genre,
+      theme: campaign.theme ?? "",
+      difficulty: campaign.difficulty,
+      language: settings.tableLanguage,
+      startingLevel: campaign.startingLevel,
+      status: campaign.status,
+    },
+    party: heroes,
+    shared: { copper: party.copper, items: party.inventory.map((item) => ({ name: item.name, qty: item.qty })) },
+    realms: realmsOf(campaignId, shown, gm),
+    places: placesOf(campaign, places, new Set(names.keys()), gm),
+    people,
+    quests: questsVisibleTo(listQuests(campaignId), gm).map((quest) => ({
+      id: quest.id,
+      title: quest.title,
+      status: quest.status,
+      objectives: quest.objectives.map((objective) => ({ text: objective.text, done: objective.done })),
+      ...(quest.visibility === "dm" || quest.status === "hidden" ? { secret: true as const } : {}),
+    })),
+    fights,
+    splits: splitsFrom(lines, fights, placeNamed),
+    chapters: listChapters(campaignId).map((chapter) => ({ number: chapter.index, title: chapter.title, summary: chapter.summary, closed: chapter.status === "closed" })),
+    portraitsLeftOut: portraits.skipped,
+  };
+}
+
+export function renderCampaignData(data: CampaignData): string {
+  return `${JSON.stringify(data, null, 2)}\n`;
+}

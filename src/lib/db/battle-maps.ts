@@ -889,6 +889,12 @@ export function getExplored(mapId: string, characterId: string, tileCount: numbe
   return decodeExplored(row?.tiles_hex ?? "", tileCount);
 }
 
+// Every square anybody of the party has seen of this board.
+export function exploredByParty(mapId: string, tileCount: number): Set<number> {
+  const rows = getDatabase().prepare(`SELECT tiles_hex AS tiles FROM battle_explored WHERE map_id = ?`).all(mapId) as Array<{ tiles: string }>;
+  return new Set(rows.flatMap((row) => [...decodeExplored(row.tiles, tileCount)]));
+}
+
 // Merge newly seen tiles into the character's memory; returns the union.
 export function mergeExplored(
   mapId: string,

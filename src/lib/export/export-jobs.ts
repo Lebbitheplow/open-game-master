@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { notifyUsers } from "@/lib/db/notifications";
 import { collectExport, type ExportRequest } from "@/lib/export/export-collect";
-import { CONTENT_TYPES, type ExportFormat } from "@/lib/export/export-model";
+import { collectCampaignData, renderCampaignData } from "@/lib/export/campaign-data";
+import { CONTENT_TYPES, type DocumentFormat, type ExportFormat } from "@/lib/export/export-model";
 import { renderStoryDocx } from "@/lib/export/docx";
 import { renderStoryHtml } from "@/lib/export/html";
 import { renderStoryMarkdown } from "@/lib/export/markdown";
@@ -9,7 +10,7 @@ import { renderStoryOdt } from "@/lib/export/odt";
 import { renderStoryPdf, storyPdfText } from "@/lib/export/pdf";
 import { fallbackFontsFor, loadBookFonts } from "@/lib/export/pdf-fonts";
 import { downloadSize, missingWritingWarnings, SCRIPT_NAMES } from "@/lib/export/pdf-fonts-logic";
-import { exportFilename, type StoryDocument } from "@/lib/export/story-document";
+import { campaignDataFilename, exportFilename, type StoryDocument } from "@/lib/export/story-document";
 import { translate } from "@/lib/messages-logic";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { getCampaignById } from "@/lib/db/campaigns";
@@ -103,8 +104,8 @@ export function cancelExportJob(job: ExportJob): void {
   }
 }
 
-async function render(doc: StoryDocument, job: ExportJob, t: (key: string, vars?: Record<string, string | number>) => string): Promise<Uint8Array | null> {
-  switch (job.format) {
+async function render(doc: StoryDocument, format: DocumentFormat, job: ExportJob, t: (key: string, vars?: Record<string, string | number>) => string): Promise<Uint8Array | null> {
+  switch (format) {
     case "html":
       return new TextEncoder().encode(renderStoryHtml(doc));
     case "md":
@@ -138,6 +139,33 @@ async function render(doc: StoryDocument, job: ExportJob, t: (key: string, vars?
   }
 }
 
+// The file a job is to write, or null once it was cancelled.
+async function fileFor(request: ExportRequest, format: ExportFormat, job: ExportJob, t: (key: string, vars?: Record<string, string | number>) => string): Promise<{ bytes: Uint8Array; filename: string } | null> {
+  if (format === "json") {
+    job.step = t("Gathering the campaign");
+    await new Promise((resolve) => setImmediate(resolve));
+    const data = collectCampaignData(request.campaignId, request.reader);
+    if (!data) throw new Error(t("Campaign not found."));
+    if (data.portraitsLeftOut) job.warnings.push(t("Portraits too big for the file and left out: {count}", { count: data.portraitsLeftOut }));
+    return { bytes: new TextEncoder().encode(renderCampaignData(data)), filename: campaignDataFilename(data) };
+  }
+  const doc = await collectExport(request, {
+    onSection: (index, total, title) => {
+      job.step = t("Gathering {section}", { section: title });
+      job.done = index;
+      job.total = total;
+    },
+    cancelled: () => job.state !== "running",
+  });
+  if (job.state !== "running") return null;
+  if (!doc) throw new Error(t("Campaign not found."));
+  job.step = format === "pdf" ? t("Setting the pages") : t("Writing the file");
+  job.done = 0;
+  job.total = 1;
+  const bytes = await render(doc, format, job, t);
+  return bytes ? { bytes, filename: exportFilename(doc, format) } : null;
+}
+
 export function startExportJob(request: ExportRequest, format: ExportFormat): ExportJob {
   const now = Date.now();
   prune(now);
@@ -169,23 +197,10 @@ export function startExportJob(request: ExportRequest, format: ExportFormat): Ex
   jobs().set(job.id, job);
   void (async () => {
     try {
-      const doc = await collectExport(request, {
-        onSection: (index, total, title) => {
-          job.step = t("Gathering {section}", { section: title });
-          job.done = index;
-          job.total = total;
-        },
-        cancelled: () => job.state !== "running",
-      });
-      if (job.state !== "running") return;
-      if (!doc) throw new Error(t("Campaign not found."));
-      job.step = format === "pdf" ? t("Setting the pages") : t("Writing the file");
-      job.done = 0;
-      job.total = 1;
-      const bytes = await render(doc, job, t);
-      if (job.state !== "running" || !bytes) return;
-      job.bytes = bytes;
-      job.filename = exportFilename(doc, format);
+      const file = await fileFor(request, format, job, t);
+      if (job.state !== "running" || !file) return;
+      job.bytes = file.bytes;
+      job.filename = file.filename;
       job.state = "done";
       job.finishedAt = Date.now();
       job.step = t("Ready");

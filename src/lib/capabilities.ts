@@ -785,6 +785,10 @@ export const SERVER_FEATURES = {
   // `notes` on its apply. An older host drops both, so the page sends it one
   // text of at most 20,000 characters, as it always did.
   forgeReading: true,
+  // The campaign as data in the story export ("json" on /export and
+  // /export/jobs, src/lib/export/campaign-data.ts). An older host refuses the
+  // format, so the dialog leaves it out there.
+  campaignData: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

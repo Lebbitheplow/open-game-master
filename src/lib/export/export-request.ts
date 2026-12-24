@@ -13,7 +13,8 @@ export const exportBodySchema = z.object({
   sections: z.array(z.enum(EXPORT_SECTION_IDS)).max(EXPORT_SECTION_IDS.length).optional(),
   session: z.number().int().min(1).max(100_000).nullable().optional(),
   copy: z.enum(["player", "gm"]).default("player"),
-});
+  // One session of the campaign data would be fights with no places to them.
+}).refine((body) => body.format !== "json" || !body.session);
 
 export function exportReaderFor(context: MemberContext, wantsGmCopy: boolean): ExportReader {
   const caps = capsFor(context);

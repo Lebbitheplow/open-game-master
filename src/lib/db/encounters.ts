@@ -138,6 +138,9 @@ export type Encounter = {
   // (src/lib/dm/foe-return.ts, issue #667). Null while it runs, and on a
   // fight that ended before it was kept.
   endedInstant: number | null;
+  // The place the party stood at when it began (locations.id); null at a
+  // table with no place on record, and on a fight from before it was kept.
+  locationId: string | null;
   // When the turn under way began, in ms (saveEncounter keeps it): what a
   // turn timer counts from. Absent on a fight no save has touched since the
   // column came.
@@ -240,6 +243,7 @@ type EncounterRow = {
   legendary_json: string | null;
   summary_json: string | null;
   ended_instant?: number | null;
+  location_id?: string | null;
   turn_since?: number | null;
   created_at: string;
   updated_at: string;
@@ -345,6 +349,7 @@ function mapEncounter(row: EncounterRow): Encounter {
     summary: row.summary,
     summaryCard: parseJson<EncounterSummary | null>(row.summary_json ?? "null", null),
     endedInstant: typeof row.ended_instant === "number" ? row.ended_instant : null,
+    locationId: row.location_id || null,
     ...(typeof row.turn_since === "number" ? { turnSince: row.turn_since } : {}),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -426,10 +431,10 @@ export function createEncounter(
   const now = nowIso();
   getDatabase()
     .prepare(
-      `INSERT INTO encounters (id, campaign_id, status, kind, summary, created_at, updated_at)
-       VALUES (?, ?, 'active', ?, ?, ?, ?)`,
+      `INSERT INTO encounters (id, campaign_id, status, kind, summary, location_id, created_at, updated_at)
+       VALUES (?, ?, 'active', ?, ?, (SELECT id FROM locations WHERE campaign_id = ? AND is_current = 1 LIMIT 1), ?, ?)`,
     )
-    .run(id, campaignId, kind, summary.slice(0, 300), now, now);
+    .run(id, campaignId, kind, summary.slice(0, 300), campaignId, now, now);
   // A fight a GM turn began goes with the turn's revert (issue 685).
   keepNew("encounters", id, campaignId);
   // A sheet saved before every sheet said what it holds says so now, as the
@@ -485,6 +490,15 @@ export function getLatestEndedEncounter(campaignId: string): Encounter | null {
     )
     .get(campaignId) as EncounterRow | undefined;
   return row ? mapEncounter(row) : null;
+}
+
+// Every fight the party has finished, oldest first: what an export tells the
+// campaign's battles from. Scenes are boards nobody fought on.
+export function listEndedFights(campaignId: string): Encounter[] {
+  const rows = getDatabase()
+    .prepare(`SELECT * FROM encounters WHERE campaign_id = ? AND status = 'ended' AND kind = 'fight' ORDER BY created_at, rowid`)
+    .all(campaignId) as EncounterRow[];
+  return rows.map(mapEncounter);
 }
 
 export function getActiveScene(campaignId: string): Encounter | null {

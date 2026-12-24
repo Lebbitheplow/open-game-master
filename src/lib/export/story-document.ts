@@ -219,6 +219,10 @@ export function exportFilename(doc: Pick<StoryDocument, "title" | "scopeLabel" |
   return `${parts.filter((part) => part !== "").join("-")}.${ext}`;
 }
 
+export function campaignDataFilename(data: { campaign: { title: string }; copy: "player" | "gm" }): string {
+  return `${[slugOf(data.campaign.title), "campaign", data.copy === "gm" ? "gm" : ""].filter((part) => part !== "").join("-")}.json`;
+}
+
 // Escapes text for insertion into HTML or XML text/attribute nodes. ODF and
 // OOXML are both XML, so the same five-entity escape serves all three formats.
 export function escapeXml(value: string): string {

@@ -1,0 +1,325 @@
+// The campaign data export (src/lib/export/campaign-data.ts): the party, the
+// places, who fought in each fight and where, and the times the party split
+// up, as data another program can read. A player's copy holds only what the
+// players' own screens show, and nobody's copy names a player or holds what a
+// sheet keeps private.
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { openWorld } from "./lib/enforce-world.mjs";
+import { suite } from "./lib/enforce-harness.mjs";
+
+const { test, finish } = suite("test-campaign-data");
+
+const { splitsFrom, lastSaid, seenTerrain } = await import("../src/lib/export/campaign-data-logic.ts");
+const { collectCampaignData } = await import("../src/lib/export/campaign-data.ts");
+const { getDatabase } = await import("../src/lib/db/core.ts");
+const encounters = await import("../src/lib/db/encounters.ts");
+const locations = await import("../src/lib/db/locations.ts");
+const npcs = await import("../src/lib/db/npcs.ts");
+const quests = await import("../src/lib/db/quests.ts");
+const shops = await import("../src/lib/db/shops.ts");
+const maps = await import("../src/lib/db/battle-maps.ts");
+const { getExportJob, exportJobFile } = await import("../src/lib/export/export-jobs.ts");
+
+// ---- pure rules ----
+
+const place = (name) => ({ id: name.toLowerCase(), name });
+
+await test("a split is told by who stood where, after which fight, and where they met again", () => {
+  const fights = [{ id: "f1", at: "2026-01-01T10:00" }, { id: "f2", at: "2026-01-01T12:00" }];
+  const splits = splitsFrom(
+    [
+      { at: "2026-01-01T09:00", line: { kind: "scene", here: ["a"], to: "Mill" } },
+      { at: "2026-01-01T11:00", line: { kind: "split", went: ["a", "b"], to: "Mill", stayed: ["c", "d"], from: "Docks" } },
+      { at: "2026-01-01T11:10", line: { kind: "scene", here: ["c", "d"], to: "Docks" } },
+      { at: "2026-01-01T12:30", line: { kind: "split", went: ["d"], to: "Tower", stayed: ["c"], from: "Docks" } },
+      { at: "2026-01-01T12:40", line: { kind: "joined", arrived: ["c"], to: "Tower" } },
+      { at: "2026-01-01T13:00", line: { kind: "together", to: "Tower" } },
+    ],
+    fights,
+    place,
+  );
+  assert.deepEqual(splits, [
+    { afterFight: "f1", groups: [{ heroes: ["c", "d"], place: place("Docks") }, { heroes: ["a", "b"], place: place("Mill") }], metAt: null },
+    { afterFight: "f2", groups: [{ heroes: ["a", "b"], place: place("Mill") }, { heroes: ["c"], place: place("Docks") }, { heroes: ["d"], place: place("Tower") }], metAt: null },
+    { afterFight: "f2", groups: [{ heroes: ["a", "b"], place: place("Mill") }, { heroes: ["d", "c"], place: place("Tower") }], metAt: place("Tower") },
+  ]);
+});
+
+await test("what somebody said is kept once, latest last, and an unseen square is blank", () => {
+  assert.deepEqual(lastSaid(["One.", "Two.", " One. ", "", "Three."], 2), ["One.", "Three."]);
+  assert.equal(seenTerrain(".#~.", new Set([0, 2])), ". ~ ");
+});
+
+// ---- a table that split up, fought apart and met again ----
+
+const world = await openWorld({ gameSettings: { ttsEnabled: false, genre: "horror" } });
+const id = world.campaignId;
+const gm = world.owner;
+const alice = world.addUser("alice");
+const mira = world.addHero({ user: alice, name: "Mira", level: 6, backstory: "BACKSTORY-WORDS", notes: "NOTES-WORDS", hopes: "HOPES-WORDS", equipment: [{ name: "Longsword", qty: 1, equipped: true }, { name: "Chain mail", qty: 1, equipped: true }, { name: "A humming rod", qty: 1, identified: false, srdName: "Wand of Secrets" }] });
+const bram = world.addHero({ name: "Bram", level: 6 });
+const tovin = world.addHero({ name: "Tovin", level: 6 });
+const wren = world.addHero({ name: "Wren", level: 6 });
+const heroes = [mira, bram, tovin, wren];
+
+const move = async (name, ids) => {
+  const out = await world.invoke("move_party", { name, visionClear: false, ...(ids ? { characterIds: ids } : {}) });
+  assert.ok(out.ok, out.error);
+};
+const fight = async (foes) => {
+  // Not beginFight, which asks everyone for initiative: those elsewhere are
+  // no part of it.
+  const started = await world.invoke("start_encounter", { enemies: foes });
+  assert.ok(started.ok, started.error);
+  const { id: fightId } = world.encounter();
+  const enemies = world.enemies();
+  const ended = await world.invoke("end_encounter", { outcome: "victory" });
+  assert.ok(ended.ok, ended.error);
+  return { id: fightId, enemies };
+};
+
+await move("The Docks");
+const first = await fight([{ monster: "goblin", count: 2 }]);
+await move("The Old Mill", [mira.id, bram.id]);
+// A fight of half the party, and a foe the players know only by a name.
+const second = await fight([{ monster: "werewolf", name: "The Good Doctor" }]);
+await move("The Docks");
+
+const docks = locations.getLocationByName(id, "The Docks");
+const mill = locations.getLocationByName(id, "The Old Mill");
+locations.insertKnownLocation({ campaignId: id, name: "The Lighthouse", layoutDescription: "PREP-WORDS under the lamp." });
+const lair = locations.insertKnownLocation({ campaignId: id, name: "The Drowned Lair", layoutDescription: "Under the harbour." });
+locations.setLocationHidden(id, lair.id, true);
+const tamsin = npcs.upsertNpc({ campaignId: id, name: "Old Tamsin", trait: "secret smuggler" });
+npcs.markNpcMet(tamsin.id);
+npcs.upsertNpc({ campaignId: id, name: "Quell", trait: "runs the harbour" });
+shops.insertShop(id, { locationId: docks.id, name: "Tamsin's Tackle", kind: "general", keeperNpcId: tamsin.id });
+quests.insertQuest({ campaignId: id, title: "Light the lamps", visibility: "party", objectives: [{ id: "o1", text: "Find oil", done: true }] });
+quests.insertQuest({ campaignId: id, title: "Unmask Quell", visibility: "dm" });
+
+const reader = (user, over = {}) => ({ userId: user.id, steersStory: false, gmCopy: false, storytellerSecrets: false, fullMap: false, ...over });
+const asGm = reader(gm, { steersStory: true, gmCopy: true, storytellerSecrets: true, fullMap: true });
+const players = () => collectCampaignData(id, reader(alice));
+const gms = () => collectCampaignData(id, asGm);
+
+await test("each fight says where it was and who of the party was in it", () => {
+  const { fights } = players();
+  assert.deepEqual(fights.map((entry) => entry.id), [first.id, second.id]);
+  assert.deepEqual(fights.map((entry) => entry.place), [{ id: docks.id, name: "The Docks" }, { id: mill.id, name: "The Old Mill" }]);
+  assert.deepEqual(fights[0].heroes.map((hero) => hero.id).sort(), heroes.map((hero) => hero.id).sort());
+  assert.deepEqual(fights[1].heroes.map((hero) => hero.name).sort(), ["Bram", "Mira"]);
+  assert.equal(fights[0].foes.length, 2);
+  assert.equal(fights[0].foes[0].creature, "goblin");
+});
+
+await test("a fight from before its place was kept is placed by the story's last move", () => {
+  const db = getDatabase();
+  const kept = db.prepare(`SELECT location_id AS at FROM encounters WHERE id = ?`).get(second.id).at;
+  db.prepare(`UPDATE encounters SET location_id = NULL WHERE id = ?`).run(second.id);
+  assert.equal(encounters.getEncounter(second.id).locationId, null);
+  const note = world.say("dm", "The mill leans over its dry race.");
+  db.prepare(`UPDATE campaign_messages SET location_id = ?, created_at = ? WHERE id = ?`).run(mill.id, encounters.getEncounter(second.id).createdAt, note.id);
+  assert.equal(players().fights[1].place.id, mill.id);
+  db.prepare(`UPDATE encounters SET location_id = ? WHERE id = ?`).run(kept, second.id);
+});
+
+await test("the split is told with its groups, the fight before it and where they met", () => {
+  const { splits } = players();
+  assert.equal(splits.length, 1);
+  assert.equal(splits[0].afterFight, first.id);
+  assert.deepEqual(splits[0].groups.map((group) => [group.place.id, [...group.heroes].sort()]), [
+    [docks.id, [tovin.id, wren.id].sort()],
+    [mill.id, [mira.id, bram.id].sort()],
+  ]);
+  assert.deepEqual(splits[0].metAt, { id: docks.id, name: "The Docks" });
+});
+
+await test("a hero carries what they fight with, and nothing that is their player's own", () => {
+  for (const data of [players(), gms()]) {
+    const hero = data.party.find((entry) => entry.id === mira.id);
+    assert.equal(hero.kind, "player");
+    assert.equal(hero.level, mira.level);
+    assert.deepEqual(hero.abilities, mira.abilities);
+    assert.deepEqual(hero.equipment.map((item) => [item.name, item.weapon ?? item.armor ?? "", item.worn]), [["Longsword", "Longsword", true], ["Chain mail", "Chain Mail", true], ["A humming rod", "", false]]);
+    assert.equal(hero.equipment[2].unidentified, true);
+    const text = JSON.stringify(data);
+    for (const secret of ["BACKSTORY-WORDS", "NOTES-WORDS", "HOPES-WORDS", "Wand of Secrets", alice.id, alice.username, gm.id, gm.username]) {
+      assert.ok(!text.includes(secret), `${data.copy} copy holds ${secret}`);
+    }
+  }
+});
+
+await test("a player's copy keeps the GM's secrets out, and the GM's copy holds them", () => {
+  const mine = players();
+  const text = JSON.stringify(mine);
+  assert.equal(mine.copy, "player");
+  for (const secret of ["The Drowned Lair", "PREP-WORDS", "Unmask Quell", "Quell", "secret smuggler", "werewolf"]) {
+    assert.ok(!text.includes(secret), `the players' copy holds ${secret}`);
+  }
+  assert.deepEqual(mine.people.map((person) => person.name), ["Old Tamsin"]);
+  assert.equal(mine.fights[1].foes[0].name, "The Good Doctor");
+  assert.ok(mine.places.some((entry) => entry.name === "The Lighthouse" && !entry.visited), "a place they have heard of is named");
+  assert.equal(mine.places.find((entry) => entry.id === docks.id).shops.find((shop) => shop.name === "Tamsin's Tackle").keeper, tamsin.id);
+
+  const whole = gms();
+  assert.equal(whole.copy, "gm");
+  assert.ok(whole.places.some((entry) => entry.id === lair.id && entry.hidden));
+  assert.ok(whole.quests.some((quest) => quest.title === "Unmask Quell" && quest.secret));
+  assert.ok(whole.people.some((person) => person.name === "Quell" && person.unknown && person.trait === "runs the harbour"));
+  assert.equal(whole.fights[1].foes[0].creature, "werewolf");
+  assert.equal(whole.fights[1].foes[0].maxHp, second.enemies[0].maxHp);
+});
+
+await test("the region map comes with where each shown place stands", () => {
+  const [home] = players().realms;
+  assert.equal(home.terrain.length, home.width * home.height);
+  assert.ok(home.anchors[docks.id] && home.anchors[mill.id]);
+  assert.ok(!home.anchors[lair.id]);
+  assert.ok(gms().realms[0].anchors[lair.id]);
+});
+
+await test("a board blanks what the party never saw, and is whole for the GM", () => {
+  const map = maps.getBattleMapForEncounter(first.id);
+  assert.ok(map, "the fight had a board");
+  const tiles = map.width * map.height;
+  getDatabase().prepare(`DELETE FROM battle_explored WHERE map_id = ?`).run(map.id);
+  assert.equal(players().fights[0].board, null, "a board nobody looked at is none");
+  maps.mergeExplored(map.id, mira.id, new Set([0, 1]), tiles);
+  maps.mergeExplored(map.id, bram.id, new Set([2]), tiles);
+  const { board } = players().fights[0];
+  assert.equal(board.terrain.length, tiles);
+  assert.equal(board.terrain.slice(3).trim(), "");
+  assert.equal(board.terrain.slice(0, 3), map.terrain.slice(0, 3));
+  assert.equal(gms().fights[0].board.terrain, map.drawnTerrain);
+});
+
+await test("an unseen ambusher is in the GM's copy alone", () => {
+  const map = maps.getBattleMapForEncounter(second.id);
+  const token = maps.getTokenByRef(map.id, second.enemies[0].id);
+  maps.setTokenHidden(token.id, true);
+  assert.deepEqual(players().fights[1].foes, []);
+  assert.equal(gms().fights[1].foes[0].hidden, true);
+  maps.setTokenHidden(token.id, false);
+});
+
+// ---- the routes, as the dialog calls them ----
+
+const call = async (name, user, request, params = {}) => {
+  world.signIn(user);
+  const mod = await world.route(name);
+  return mod[request.method](request, { params: Promise.resolve({ campaignId: id, ...params }) });
+};
+const post = (body) => new Request("http://x/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+const finished = async (jobId) => {
+  for (let tries = 0; tries < 100 && getExportJob(jobId, alice.id, id).state === "running"; tries += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
+  return getExportJob(jobId, alice.id, id);
+};
+
+// ---- portraits ----
+
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
+const inline = (bytes, type = "png") => `data:image/${type};base64,${Buffer.from(bytes).toString("base64")}`;
+// The world runs in a folder of its own, so these are its uploads.
+const uploads = path.join(process.cwd(), "public", "uploads");
+fs.mkdirSync(uploads, { recursive: true });
+const stored = (bytes = PNG) => {
+  const file = `${randomUUID()}.png`;
+  fs.writeFileSync(path.join(uploads, file), bytes);
+  return `/uploads/${file}`;
+};
+const wears = (sheet, url) => getDatabase().prepare(`UPDATE character_sheets SET portrait_json = ? WHERE id = ?`).run(url && JSON.stringify({ name: "PICTURE-NAME", url }), sheet.id);
+const faceOf = (data, sheet) => data.party.find((entry) => entry.id === sheet.id).portrait;
+
+await test("a portrait travels in the file itself, the smaller copy where there is one", () => {
+  wears(mira, stored());
+  const big = stored();
+  const copy = Buffer.from("a smaller copy");
+  fs.writeFileSync(path.join(uploads, path.basename(big).replace(".png", ".w1024.webp")), copy);
+  wears(bram, big);
+  npcs.setNpcPortrait(tamsin.id, stored());
+  for (const data of [players(), gms()]) {
+    assert.equal(faceOf(data, mira), inline(PNG));
+    assert.equal(faceOf(data, bram), inline(copy, "webp"));
+    assert.equal(faceOf(data, wren), null, "a hero with none has none");
+    assert.equal(data.people.find((person) => person.id === tamsin.id).portrait, inline(PNG));
+    assert.equal(data.portraitsLeftOut, 0);
+    const text = JSON.stringify(data);
+    assert.ok(!text.includes("/uploads/") && !text.includes("PICTURE-NAME"), "no path or file name of this server");
+  }
+});
+
+await test("a stranger's face is in the GM's copy alone", () => {
+  const secret = Buffer.concat([PNG, Buffer.from("QUELL-FACE")]);
+  npcs.setNpcPortrait(npcs.getNpcByName(id, "Quell").id, stored(secret));
+  assert.ok(!JSON.stringify(players()).includes(inline(secret)));
+  assert.equal(gms().people.find((person) => person.name === "Quell").portrait, inline(secret));
+});
+
+await test("a portrait row can only name a picture this server saved", () => {
+  fs.writeFileSync(path.join(process.cwd(), "public", "private.png"), "PRIVATE");
+  for (const url of ["/uploads/../private.png", "/uploads/notes.txt", `/uploads/${randomUUID()}.png`]) {
+    wears(tovin, url);
+    assert.equal(faceOf(players(), tovin), null, url);
+  }
+  assert.equal(players().portraitsLeftOut, 0, "a picture that is gone is not one left out");
+  wears(tovin, null);
+});
+
+await test("a portrait too big for the file is left out and counted, and the dialog says so", async () => {
+  wears(wren, stored(Buffer.alloc(8 * 1024 * 1024 + 1)));
+  const data = players();
+  assert.equal(faceOf(data, wren), null);
+  assert.equal(faceOf(data, mira), inline(PNG), "the others still travel");
+  assert.equal(data.portraitsLeftOut, 1);
+  const started = await call("campaigns/[campaignId]/export/jobs", alice, post({ format: "json" }));
+  const { job } = await started.json();
+  assert.match((await finished(job.id)).warnings.join(), /left out: 1/);
+  wears(wren, null);
+});
+
+await test("past the file's room the party's portraits come first", () => {
+  // Seven megabytes is over nine as text: the fifth is the last that fits.
+  const large = Buffer.alloc(7 * 1024 * 1024);
+  for (const hero of heroes) wears(hero, stored(large));
+  const crowd = ["Ansel", "Berit", "Corin"].map((name) => {
+    const one = npcs.upsertNpc({ campaignId: id, name });
+    npcs.markNpcMet(one.id);
+    npcs.setNpcPortrait(one.id, stored(large));
+    return one.id;
+  });
+  const data = players();
+  assert.ok(heroes.every((hero) => faceOf(data, hero)), "every hero kept theirs");
+  assert.equal(data.people.filter((person) => crowd.includes(person.id) && person.portrait).length, 1);
+  assert.equal(data.portraitsLeftOut, 2);
+  for (const hero of heroes) wears(hero, null);
+  for (const one of crowd) npcs.setNpcPortrait(one, "");
+});
+
+// ---- the door ----
+
+await test("the dialog's job and the plain link both write the file, whole and never of one session", async () => {
+  const started = await call("campaigns/[campaignId]/export/jobs", alice, post({ format: "json" }));
+  assert.equal(started.status, 202);
+  const { job } = await started.json();
+  const file = exportJobFile(await finished(job.id));
+  assert.equal(file.filename, "enforcement-campaign.json");
+  assert.match(file.contentType, /^application\/json/);
+  const data = JSON.parse(new TextDecoder().decode(file.bytes));
+  assert.deepEqual([data.format, data.version, data.copy], ["open-game-master-campaign", 1, "player"]);
+
+  const link = await call("campaigns/[campaignId]/export", alice, new Request("http://x/?format=json&copy=gm"));
+  assert.equal((await link.json()).copy, "player", "a player asking for the GM's copy gets their own");
+  const one = await call("campaigns/[campaignId]/export/jobs", alice, post({ format: "json", session: 1 }));
+  assert.equal(one.status, 400);
+  const refused = await call("campaigns/[campaignId]/export/jobs", alice, post({ format: "json", copy: "gm" }));
+  assert.equal(refused.status, 403);
+  const stranger = await call("campaigns/[campaignId]/export", world.addUser("stranger"), new Request("http://x/?format=json"));
+  assert.ok(stranger.status >= 400);
+});
+
+finish();
