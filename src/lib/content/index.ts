@@ -534,13 +534,17 @@ export function spellSchoolFor(name: string, authors?: string | string[]): strin
   return bundledSpellSchool(name);
 }
 
+// What the pack files among its armor that nobody carries: the spell and the
+// class features that set an AC, and wearing nothing at all.
+const CARRIED_SQL = "category NOT IN ('spell', 'class feature', 'no armor')";
+
 export function searchItems(
   options: SearchOptions & { kind?: ItemEntry["kind"] } = {},
 ): ItemEntry[] {
   const db = getContentDb();
   const rows: ItemEntry[] = [];
   if (db) {
-    const slugs = foundSlugs(db, "items", options.kind ? { clauses: ["kind = ?"], params: [options.kind] } : { clauses: [], params: [] }, options);
+    const slugs = foundSlugs(db, "items", options.kind ? { clauses: [CARRIED_SQL, "kind = ?"], params: [options.kind] } : { clauses: [CARRIED_SQL], params: [] }, options);
     const found = packPage<{
       slug: string;
       name: string;

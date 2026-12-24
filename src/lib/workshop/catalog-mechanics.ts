@@ -1,6 +1,6 @@
 import { getEntryDetail, spellMechanicsFor, spellRowsOnList } from "@/lib/content";
 import { optionIdFor, packRaceOptions } from "@/lib/content/race-options";
-import { armorNamed } from "@/lib/srd/armor";
+import { armorNamed, rowArmor } from "@/lib/srd/armor";
 import { magicItemBonus } from "@/lib/srd/item-row";
 import { itemRow } from "@/lib/srd/item-tags";
 import { checkRidersNamed } from "@/lib/srd/item-check-riders";
@@ -9,7 +9,7 @@ import { gearDefNamed } from "@/lib/srd/magic-gear";
 import { magicItemNamed } from "@/lib/srd/magic-items";
 import { rowSlot } from "@/lib/srd/wear-slots";
 import { isWornPlace } from "@/lib/srd/worn-places";
-import { weaponNamed } from "@/lib/srd/weapons";
+import { rowWeapon, weaponNamed } from "@/lib/srd/weapons";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import { subclassFeatureDescription, subclassLevelFor, subclassTableFor } from "@/lib/srd/features";
 import { subclassLevelsFromProse, type SubclassFeatureRow } from "@/lib/srd/subclass-tables";
@@ -54,7 +54,9 @@ export function itemMechanicsOf(row: Row): Record<string, unknown> | null {
   }
   const name = row.name;
   const worn = magicItemNamed(name);
-  const named = weaponNamed(name);
+  // The weapon or suit the engine reads it as, so a copy of another
+  // document's row (a Kite shield, a Wormsilk Whip) keeps its block too.
+  const named = rowWeapon({ name });
   const def = gearDefNamed(name);
   const checks = checkRidersNamed(name);
   const spells = itemSpellsOf(name);
@@ -63,7 +65,7 @@ export function itemMechanicsOf(row: Row): Record<string, unknown> | null {
   // The mundane block a magic weapon or suit is built on (its entry's base,
   // or the one its composite name names), or the item itself.
   const weapon = def?.base?.kind === "weapon" ? weaponNamed(def.base.name) : def?.base ? null : named;
-  const armor = def?.base?.kind === "armor" ? armorNamed(def.base.name) : def?.base || weapon ? null : armorNamed(name);
+  const armor = def?.base?.kind === "armor" ? armorNamed(def.base.name) : def?.base || weapon ? null : rowArmor({ name });
   out.itemKind = magic ? "magic_item" : weapon ? "weapon" : armor ? "armor" : "gear";
   if (weapon) {
     // The row it is, so the copy renamed "Moonsilver Dagger" is still
@@ -72,7 +74,9 @@ export function itemMechanicsOf(row: Row): Record<string, unknown> | null {
   }
   if (armor) {
     out.armor = armor;
-    out.weight = armor.weightLb;
+    if (armor.weightLb) {
+      out.weight = armor.weightLb;
+    }
   }
   if (magic) {
     out.requiresAttunement = Boolean(worn?.requiresAttunement ?? def?.requiresAttunement ?? checks?.requiresAttunement);

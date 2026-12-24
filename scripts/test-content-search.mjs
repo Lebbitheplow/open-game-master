@@ -34,6 +34,11 @@ const pack = path.join(packDir, "open5e.sqlite");
   for (const name of ["Potion of Healing", "Potion of Greater Healing", "Chain Mail", "Longsword", "Earrings of the Agent", "Ring of Protection", "Alliance Rings"]) {
     item.run(name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name, "wotc-srd", "gear");
   }
+  // What the pack files as armor that is none.
+  const filed = db.prepare(`INSERT INTO items (slug, name, document_slug, kind, rarity, cost, category, weight, data_json) VALUES (?, ?, 'wotc-srd', 'armor', '', '', ?, 0, '{}')`);
+  filed.run("mage-armor", "Mage Armor", "spell");
+  filed.run("unarmored", "Unarmored", "no armor");
+  filed.run("unarmored-defense-monk", "Unarmored Defense (Monk)", "class feature");
   // A Helm, a dozen magic helms that start with the word, and a plain one
   // that only holds it: what the builder's gear search has to reach past.
   item.run("helm", "Helm", "wotc-srd", "armor");
@@ -228,6 +233,15 @@ await test("a picker that leaves rows out asks for more than twelve, so the rows
   const gearSearch = fs.readFileSync(path.join(import.meta.dirname, "..", "src/app/characters/builder/EquipmentSection.tsx"), "utf8");
   assert.match(gearSearch, /const GEAR_SEARCH = \{ limit: "30" \};/);
   assert.match(gearSearch, /extraParams=\{GEAR_SEARCH\}\s+placeholder=\{t\("Search items/, "the gear search asks for thirty");
+});
+
+await test("the armor shelf holds armor: not the spell, the class feature or the bare skin the pack files beside it", async () => {
+  const shelf = names(await picker("items", "", { kind: "armor", limit: "30" }));
+  assert.ok(shelf.includes("Helm"), "a suit is on the shelf");
+  for (const name of ["Mage Armor", "Unarmored", "Unarmored Defense (Monk)"]) {
+    assert.ok(!shelf.includes(name), `${name} is nothing anyone carries`);
+    assert.deepEqual(names(await picker("items", name)), [], `nor does the search offer ${name}`);
+  }
 });
 
 await test("the bundled book and the checklist answer the same way with no pack", () => {
