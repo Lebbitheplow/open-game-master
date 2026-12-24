@@ -78,7 +78,7 @@ await test("a turn is clean only when it finished, nothing was refused, the guar
   assert.equal(quality.isClean({ ...base, refusedInvalid: 1 }, []), false);
   assert.equal(quality.isClean({ ...base, refusedRules: 1 }, []), false);
   assert.equal(quality.isClean({ ...base, refusedLimit: 1 }, []), false, "a cap hit");
-  for (const guard of ["rewritten", "kept_short", "kept_unresolved", "call_failed", "unread", "off"]) {
+  for (const guard of ["rewritten", "kept_short", "kept_unresolved", "kept_late", "call_failed", "unread", "off"]) {
     assert.equal(quality.isClean({ ...base, guard }, []), false, `guard ${guard}`);
   }
   assert.equal(quality.isClean(base, [fix()]), false, "corrected");
@@ -269,6 +269,18 @@ await test("the guard returns what it did: rewritten, kept short, unresolved, or
   assert.equal((await guarded(failure(500), [[hit]])).outcome, "call_failed");
   const still = { ...hit, quote: "Kara's blade whistles past the goblin" };
   assert.equal((await guarded(reply({ text: long }), [[hit], [{ ...still, kind: "hit" }]])).outcome, "kept_unresolved");
+  // A turn already past the time a rewrite may start takes no rewrite call:
+  // the contradicting sentence is cut and the reply goes out (the rewrite is a
+  // whole new generation on a local model).
+  const late = createDmTurn(fightWorld.campaignId, conversation, "ai");
+  late.createdAt = new Date(Date.now() - 45_000).toISOString();
+  late.narrationParts = [`${narration} The goblin snarls and tests the black water with its rusted blade, and somewhere above the cellar a door slams twice, so that dust drifts down through the lantern light onto the stair.`];
+  model.script([reply({ text: long })]);
+  model.claims([[hit], []]);
+  const lateResult = (await enforceEngineBoundary(fightWorld.campaign(), late, fightWorld.sheets(), new Map())).guard;
+  assert.equal(lateResult.outcome, "kept_late");
+  assert.equal(model.served(), 0, "a late turn asked the model for a rewrite");
+  assert.ok(!late.narrationParts.join(" ").includes(quote), "the contradicting sentence stayed");
   await kit.endFight();
   model.pointAt(world);
 });

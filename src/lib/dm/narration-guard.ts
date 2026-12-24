@@ -212,6 +212,15 @@ type BondClaim = Extract<NarrationClaim, { kind: "bond" }>;
 // attacker was out of reach, and kept it when asked to fix it). Cut only when
 // enough of the story is left to read; otherwise the original stands, as
 // before.
+// How long into a turn a rewrite may still start. The table's reply should
+// take at most about a minute; a rewrite begun after this runs past it.
+export const REWRITE_BUDGET_MS = 30_000;
+
+export function rewriteFits(startedAt: string, now = Date.now()): boolean {
+  const started = Date.parse(startedAt);
+  return !Number.isFinite(started) || now - started <= REWRITE_BUDGET_MS;
+}
+
 function cutContradictions(turn: DmTurn, contradictions: readonly Contradiction[], summary: string): void {
   const quotes = contradictions.map((entry) => entry.clause).filter(Boolean);
   if (!quotes.length) {
@@ -305,6 +314,16 @@ export async function enforceEngineBoundary(
   }
 
   const summary = [...contradictions.map((entry) => entry.detail), ...crossed.map((line) => `line crossed: ${line}`)].join("; ");
+
+  // A turn that has already run past its time takes no further model call for
+  // a rewrite: the contradicting sentences are cut instead (the same cut a
+  // failed or unusable rewrite ends in), and the table gets its reply now. A
+  // rewrite is a whole new generation, 20 to 60 seconds on a local model.
+  if (!rewriteFits(turn.createdAt)) {
+    console.warn(`[engine-boundary] turn ${turn.id}: past the time a rewrite may start; cut the contradicting sentences instead (${summary})`);
+    cutContradictions(turn, contradictions, summary);
+    return kept("kept_late");
+  }
 
   // The narration is echoed back explicitly: a turn that ended on a pure
   // narration call never pushed that assistant message into the conversation,
