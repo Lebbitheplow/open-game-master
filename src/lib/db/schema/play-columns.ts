@@ -212,6 +212,11 @@ export function addPlayColumns(db: SqliteDatabase) {
     // own, written alone, so a handler holding the fight or the creature as
     // it read them before the blow cannot write the old answer back.
     ["broken", `INTEGER NOT NULL DEFAULT 0`],
+    // 1 once a rally has reached it in this fight (issue 1501, step 3,
+    // src/lib/dm/rally.ts): "a creature can be rallied once in a fight",
+    // whether the rally turned it back or not. Beside `broken` and written
+    // alone for the same reason.
+    ["rallied", `INTEGER NOT NULL DEFAULT 0`],
   ]);
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_encounter_enemies_npc ON encounter_enemies(campaign_id, npc_id);

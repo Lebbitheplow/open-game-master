@@ -507,6 +507,68 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `with every enemy broken the call is ${routed.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// Rally (issue 1501, step 3): the same busiest table. What every call pays is
+// one more value in take_action's action list and the one word that names it
+// beside enemyId; there is no tool and no field of its own. What a fight pays
+// when it happens is said once each: the sentence the morale report ends on,
+// naming the leader who can rally, and the rally's own result, here at its
+// longest, with every other enemy of the table rolling.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { moraleReport } = await import("../src/lib/dm/morale-logic.ts");
+  const { rallyReport } = await import("../src/lib/dm/rally-logic.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  const fielded = listEnemies(tableWorld.encounter().id);
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const takeAction = first?.tools.find((tool) => tool.function.name === "take_action");
+  const actions = takeAction?.function.parameters.properties.action.enum ?? [];
+  const beside = takeAction?.function.parameters.properties.enemyId.description ?? "";
+  // The same call with the word taken out of the two places that carry it.
+  const without = first
+    ? first.tools.map((tool) => {
+        if (tool.function.name !== "take_action") return tool;
+        const copy = JSON.parse(JSON.stringify(tool));
+        copy.function.parameters.properties.action.enum = actions.filter((action) => action !== "rally");
+        copy.function.parameters.properties.enemyId.description = beside.replace("Escape, Wake or Rally", "Escape or Wake");
+        return copy;
+      })
+    : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const needWithout = first ? requestTokens(first.messages, without) : null;
+  const added = need === null || needWithout === null ? null : need - needWithout;
+  const [leader, ...others] = fielded.map((enemy) => enemy.displayName);
+  const rolled = others.map((name, index) => ({ name, total: 10 + index, back: index % 2 === 0 }));
+  const result = estimateTokens(rallyReport(leader, 5, rolled));
+  const broke = others.map((name, index) => ({ name, total: index, broke: true }));
+  const sentence = estimateTokens(moraleReport({ cause: "half", dc: 10 }, broke, false, leader)) - estimateTokens(moraleReport({ cause: "half", dc: 10 }, broke, false));
+  const spare = need === null ? null : window - REPLY_FLOOR - need - result - sentence;
+  budgetLines.push(
+    `48K trimmed, four heroes in a fight, with rally in take_action: call ${need} tokens (${needWithout} without the word, ${added} added); when it happens the morale report says ${sentence} more and a rally of ${others.length} says ${result}, ${spare} spare of ${window - REPLY_FLOOR} after both`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:enemy-rally", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(takeAction, "the fight's first call offers take_action");
+    assert.equal(actions.filter((action) => action === "rally").length, 1, "rally is one value in take_action's action list");
+    assert.ok(beside.includes("Escape, Wake or Rally"), `enemyId names the rally among an enemy's actions: ${beside}`);
+    assert.ok(!names(first.tools).some((name) => /rally/i.test(name)), "rally is no tool of its own");
+    assert.ok(!Object.keys(takeAction.function.parameters.properties).some((name) => /rally/i.test(name)), "rally is no field of its own");
+    assert.ok(added > 0 && added <= 8, `rally added ${added} tokens to every call of a fight`);
+    assert.ok(sentence > 0 && sentence <= 24, `the morale report's rally sentence is ${sentence} tokens`);
+    assert.ok(spare >= 1_500, `with the rally's words the call is ${need + result + sentence} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 model.close();
 process.env.OPENAI_COMPAT_CONTEXT = "16384";
 

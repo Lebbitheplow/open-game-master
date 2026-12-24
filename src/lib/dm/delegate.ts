@@ -40,6 +40,7 @@ import { modelLines } from "@/lib/dm/speech-lines";
 import { extractStoryText, stripReasoningArtifacts } from "@/lib/story-prompt";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { canEnemyAct } from "@/lib/dm/can-act";
+import { rallyTurn } from "@/lib/dm/rally-turn";
 import { incapacitatedBy } from "@/lib/dm/condition-logic";
 import { spellTurnHold } from "@/lib/srd/condition-effect-queries";
 import { attackLine, attackStopOf, standStillLine, stillFromStop } from "@/lib/dm/turn-lines-logic";
@@ -237,6 +238,13 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
         const broke = brokenTurn(campaign, turn, fresh, table, new Map(table.map((sheet) => [sheet.id, sheet])));
         if (broke) {
           notes.push(broke);
+          continue;
+        }
+        // A leader whose side has broken calls it back (rally-turn.ts): the
+        // engine's to play, with no word asked of the monster's model.
+        const rallied = rallyTurn(campaign, turn, fresh);
+        if (rallied) {
+          notes.push(rallied);
           continue;
         }
         if (holdsCalm(fresh.conditions)) {

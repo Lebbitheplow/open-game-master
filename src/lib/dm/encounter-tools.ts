@@ -121,6 +121,7 @@ import {
   unknownEnemyRef,
 } from "@/lib/dm/enemy-damage";
 import { enemyFalls } from "@/lib/dm/enemy-fall";
+import { rallyTurn } from "@/lib/dm/rally-turn";
 import { enemyCallOutOfTurn } from "@/lib/dm/enemy-turn-order";
 import { forgetEnemyTurns } from "@/lib/dm/enemy-turn-logic";
 import { approachTurn, fleeTurn } from "@/lib/dm/enemy-flight";
@@ -2486,6 +2487,12 @@ function playSkippedEnemyNow(
   const broke = brokenTurn(campaign, turn, enemy, sheets, sheetsById);
   if (broke) {
     return [broke];
+  }
+  // A leader whose nerve held calls its broken side back (issue 1501,
+  // rally-turn.ts): its action, in place of the attack played below.
+  const rallied = rallyTurn(campaign, turn, enemy);
+  if (rallied) {
+    return [rallied];
   }
   const lines: string[] = [];
   // Command's Approach walks it to its caster; within 5 feet its turn ends.

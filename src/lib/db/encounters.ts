@@ -209,6 +209,10 @@ export type EncounterEnemy = {
   // the row of this fight only: a foe that comes back to a later one arrives
   // on a new row with its nerve whole.
   broken?: true;
+  // A rally has reached it in this fight (issue 1501, step 3,
+  // src/lib/dm/rally.ts): it rolled to turn back once, and no later rally
+  // asks it again, whichever way that roll went.
+  rallied?: true;
   createdAt: string;
   updatedAt: string;
 };
@@ -267,6 +271,7 @@ type EnemyRow = {
   rides_enemy_id?: string | null;
   led_by_enemy_id?: string | null;
   broken?: number | null;
+  rallied?: number | null;
   created_at: string;
   updated_at: string;
 };
@@ -391,6 +396,7 @@ function mapEnemy(row: EnemyRow): EncounterEnemy {
     ...(row.rides_enemy_id ? { ridesEnemyId: row.rides_enemy_id, ...pairSizeOf(row.rides_enemy_id) } : {}),
     ...(row.led_by_enemy_id === SLOT_OWED ? { slotOwed: true as const } : row.led_by_enemy_id ? { ledBy: row.led_by_enemy_id } : {}),
     ...(row.broken ? { broken: true as const } : {}),
+    ...(row.rallied ? { rallied: true as const } : {}),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -929,6 +935,16 @@ export function setEnemyBroken(enemyId: string, broken: boolean) {
   getDatabase()
     .prepare(`UPDATE encounter_enemies SET broken = ?, updated_at = ? WHERE id = ?`)
     .run(broken ? 1 : 0, nowIso(), enemyId);
+}
+
+// A rally has reached this creature (src/lib/dm/rally.ts): the mark that
+// keeps it to one rally in a fight. Written alone, as `broken` is, and never
+// taken back while the fight lasts.
+export function markEnemyRallied(enemyId: string) {
+  keepRow("encounter_enemies", enemyId);
+  getDatabase()
+    .prepare(`UPDATE encounter_enemies SET rallied = 1, updated_at = ? WHERE id = ?`)
+    .run(nowIso(), enemyId);
 }
 
 // Whether the table has seen what a disguised creature really is
