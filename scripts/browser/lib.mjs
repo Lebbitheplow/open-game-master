@@ -67,6 +67,10 @@ export async function startServer({ tree, dbPath, key, port, log }) {
     DEFAULT_TEXT_PROVIDER: "custom",
     OPENAI_COMPAT_BASE_URL: "http://127.0.0.1:9/v1",
     OPENAI_API_KEY: "",
+    // Nor Ollama, which is asked at its own address whatever the provider is:
+    // on a machine running one, reading a pasted stat block loaded its default
+    // model, tens of gigabytes, and had it answer.
+    OLLAMA_BASE_URL: "http://127.0.0.1:9",
     // No speech-to-text either, whatever this machine runs on :8870: a
     // scenario that dictates stands in the device's own recognizer, the same
     // here as on CI.

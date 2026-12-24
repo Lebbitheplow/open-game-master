@@ -15,6 +15,7 @@ import { enqueueDmJob } from "@/lib/dm/queue";
 import { narrationShown, takeNarrationSeq } from "@/lib/dm/narration-slot";
 import { setDmStatus } from "@/lib/dm/status";
 import { withoutRollMarkers } from "@/lib/dm/tool-text";
+import { isLanguageNote } from "@/lib/dm/table-language-logic";
 import { MAX_MODEL_CALLS, reenterDmTurn, startDmTurn } from "@/lib/dm/turn";
 import { answerLandedCards } from "@/lib/dm/turn-roll-answers";
 import { probeStoryWindow } from "@/lib/dm/context-retrieval";
@@ -170,8 +171,9 @@ export function requestTurnRetry(request: RetryRequest): RetryResult {
   // the event was recorded) but the conversation has no assistant echo of
   // them, so the model cannot see them. Say so plainly rather than let it
   // rediscover the same bookkeeping. Deduped: a second retry must not stack a
-  // second copy of the note.
-  const lastMessage = claimed.conversation[claimed.conversation.length - 1];
+  // second copy of the note, which the failed call's table-language note
+  // follows at a table that does not play in English.
+  const lastMessage = claimed.conversation.findLast((message) => !isLanguageNote(message));
   if (lastMessage?.content !== RETRY_NOTE) {
     claimed.conversation.push({ role: "user", content: RETRY_NOTE });
   }
