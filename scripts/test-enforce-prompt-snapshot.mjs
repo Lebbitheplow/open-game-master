@@ -211,8 +211,12 @@ await test("A fight's first message is read once and saved; the fight's end, and
   world.clearDice();
   await quiet();
   assert.equal(world.encounter(), null, "the fight did not end");
-  assert.equal(head(model.requests[1]), calm);
-  assert.deepEqual(actions(), ["restore:0:1"], "the first message of no fight was not restored before the call after the fight");
+  // The turn keeps the fight's tool list to its end (turn.ts
+  // keepsToolsThroughFightEnd), so the call after the blow still has the
+  // fight's first message and nothing is restored mid-turn; the swap happens
+  // once, ahead of the next turn.
+  assert.equal(head(model.requests[1]), fighting);
+  assert.deepEqual(actions(), ["restore:0:2"], "the first message of no fight was not restored ahead of the next turn, after the turn's two calls");
   assert.equal(model.slotLog[0].file, calmFile);
 
   // The next fight starts from the fight's snapshot.
