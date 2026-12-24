@@ -44,6 +44,8 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
   // the full builder one level up instead.
   const levelUp = search.get("levelUp") === "1";
   const wholeBuild = search.get("whole") === "1";
+  // Which of a character's classes the level goes to, as the sheet left it.
+  const levelClass = search.get("class") ?? undefined;
   const [character, setCharacter] = useState<LibraryCharacter | null>(null);
   const [sourceName, setSourceName] = useState("");
   const [loadedTicket, setLoadedTicket] = useState("");
@@ -84,9 +86,7 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
   // Who plays them is settled once a table holds a copy: that copy came in
   // through the door its role opened (the server holds the same line).
   const roleEditable = tables.length === 0;
-  // The sheet levels a single class; a multiclass split levels at a table,
-  // where the class taking the level is chosen.
-  const slimSheet = Boolean(nextLevel) && !wholeBuild && (character?.sheet.classes ?? []).length <= 1;
+  const slimSheet = Boolean(nextLevel) && !wholeBuild;
 
   async function save(result: BuilderResult) {
     setBusy(true);
@@ -173,7 +173,7 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
         </div>
         {nextLevel && slimSheet ? (
           <p className="reveal mt-3 rounded-lg border border-amber-500/25 bg-amber-500/5 px-3 py-2 text-xs text-amber-100">
-            {t("Only what level {level} brings is asked here; the rest of {name}'s build stays as it is.", { level: nextLevel, name: character.name })}
+            {t("Only what level {level} brings is asked here; the rest of {name}'s build stays as it is.", { level: nextLevel, name: character.name })}{" "}
             {t("Edit the whole build opens every step at level {level}.", { level: nextLevel })}
           </p>
         ) : nextLevel ? (
@@ -213,7 +213,9 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
           onSubmit={(result) => void save(result)}
           busy={busy}
           error={error}
-          wholeBuildHref={`/characters/${characterId}/edit?levelUp=1&whole=1`}
+          wholeBuildHref={(chosen) =>
+            `/characters/${characterId}/edit?levelUp=1&whole=1${chosen ? `&class=${encodeURIComponent(chosen)}` : ""}`
+          }
           cancelHref={`/characters/${characterId}`}
         />
       ) : (
@@ -225,6 +227,7 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
         initial={character.sheet}
         initialLevel={character.level}
         startLevel={nextLevel ?? undefined}
+        levelClass={nextLevel ? levelClass : undefined}
         submitLabel={t("Save changes", { context: "characters.edit.submit" })}
         onSubmit={(result) => void save(result)}
         busy={busy}

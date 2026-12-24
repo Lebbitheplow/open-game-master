@@ -137,7 +137,14 @@ export function pregenOf(raw: { name: string; level: number; sheet: unknown }, p
     ? [...list(spellcasting.cantrips, () => ""), ...list(spellcasting.prepared, () => ""), ...list(spellcasting.known, () => "")]
     : [];
   const level = Math.max(1, Math.min(20, Math.round(Number(raw.level) || Number(sheet.level) || 1)));
-  const summary = [`Level ${level}`, titleCase(str(sheet.race)), titleCase(str(sheet.class)), str(sheet.subclass) ? `(${titleCase(str(sheet.subclass))})` : ""]
+  // A multiclass hero's card names each class, its levels and its subclass.
+  const classes = Array.isArray(sheet.classes) ? (sheet.classes as Array<{ id: string; level: number; subclass?: string }>) : [];
+  const pathOf = (subclass: unknown) => (str(subclass) ? ` (${titleCase(str(subclass))})` : "");
+  const calling =
+    classes.length > 1
+      ? classes.map((entry) => `${titleCase(str(entry.id))} ${entry.level}${pathOf(entry.subclass)}`).join(" / ")
+      : `${titleCase(str(sheet.class))}${pathOf(sheet.subclass)}`;
+  const summary = [`Level ${level}`, titleCase(str(sheet.race)), calling]
     .filter(Boolean)
     .join(" ");
   return {

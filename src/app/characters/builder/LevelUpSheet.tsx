@@ -12,6 +12,7 @@ import { firstSentence } from "@/lib/help/rules-text";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
 import { featChoice } from "@/lib/schemas/sheet";
 import { subclassBlurb, subclassLevelFor } from "@/lib/srd/features";
+import { classListFor } from "@/lib/srd/multiclass";
 import { racialFeatCount } from "@/lib/srd/race-id";
 import { withSpeciesVariant } from "@/lib/content/species-variants";
 import { ui } from "@/lib/ui";
@@ -25,13 +26,15 @@ import { builderFeatJudge, FeatJudgeContext, unmetFeatMessage } from "./featPrer
 import { hitPointsLine } from "./derivedReasons";
 import { builderProgressionInput, LevelProgressionTable } from "./LevelProgressionTable";
 import { levelProgressionRows } from "./levelProgression";
-import { levelUpSections, racialCantripsDue, SHEET_TARGETS, splitOwed } from "./levelUpSections";
+import { LevelUpClassPicker } from "./LevelUpClassPicker";
+import { heldProgression, levelledClassOf, levelUpSections, racialCantripsDue, SHEET_TARGETS, splitOwed, subclassesDue } from "./levelUpSections";
 import OptionPicker, { type PickerGroup } from "./OptionPicker";
 import { owedPicks } from "./owed";
 import { QuickBuildReadback } from "./QuickBuildReadback";
 import { RacialCantripPicker } from "./RacialCantripPicker";
 import { ClassChoices } from "./steps/ClassChoices";
-import { SpellsSection } from "./steps/SpellsGearStep";
+import { ExtraSubclassField } from "./steps/MulticlassSection";
+import { CasterSpells } from "./steps/SpellsGearStep";
 import { Field, StepPanel, inputClass } from "./steps/shared";
 import {
   abilitiesBlocks,
@@ -47,7 +50,7 @@ import {
   type BuilderResult,
   type StepBlock,
 } from "./submit";
-import { builderActions, useBuilderDerived } from "./useBuilderDerived";
+import { builderActions, extraClassRows, useBuilderDerived } from "./useBuilderDerived";
 import { useArchetypeOptions, useBuilderOptions } from "./useBuilderOptions";
 import { findRace, useBuilderState } from "./useBuilderState";
 import { useFeatDescs, useFeatTexts } from "./useFeatDescs";
@@ -72,15 +75,59 @@ function offeredRows<T extends { id: string }>(rows: T[], groups: PickerGroup[])
 // fill (useBuilderState, useBuilderDerived, useQuickFill), opened one level
 // up, so the sheet it saves is the one the whole build would save, through
 // the same rules check an edit goes through (PATCH /api/characters/[id]).
-// Single-class only: a multiclass split levels at a table, where the class
-// taking the level is chosen, and the library offers it no Level up.
-export default function LevelUpSheet(props: Parameters<typeof LevelUpSheetForm>[0]) {
+// A character with levels in more than one class is asked first which of them
+// takes the level, as the table's dialog asks (issue 1589).
+export default function LevelUpSheet(props: LevelUpSheetProps) {
   const bare = useBareInitial({ initial: props.initial, level: props.initialLevel, onSubmit: props.onSubmit });
   return (
     <ContentScopeProvider campaignId={null}>
       <ExtraFeatsStay sheet={props.initial} />
-      <LevelUpSheetForm {...props} initial={bare.initial ?? props.initial} onSubmit={bare.onSubmit} />
+      <LevelUpByClass {...props} initial={bare.initial ?? props.initial} onSubmit={bare.onSubmit} />
     </ContentScopeProvider>
+  );
+}
+
+type LevelUpSheetProps = {
+  // The stored character and the level its library row holds.
+  initial: CreateSheetInput;
+  initialLevel: number;
+  onSubmit: (result: BuilderResult) => void;
+  busy: boolean;
+  error: string;
+  // The full builder at the new level, for anyone who wants every step, with
+  // the class taking the level when the character has several.
+  wholeBuildHref: (levelClass?: string) => string;
+  cancelHref: string;
+};
+
+// The class taking the level, asked of a character that has several, over
+// the sheet for it. Another class starts the sheet again from the stored
+// character: what one class's level asks is not what another's does. The
+// option rows are read once, out here, so it starts again at once.
+function LevelUpByClass(props: LevelUpSheetProps) {
+  const { initial, initialLevel, busy, wholeBuildHref } = props;
+  const options = useBuilderOptions(initial.race);
+  const held = initial.classes ?? [];
+  const [levelClass, setLevelClass] = useState(held[0]?.id ?? initial.class);
+  return (
+    <div className="space-y-4">
+      {held.length > 1 ? (
+        <LevelUpClassPicker
+          classes={held}
+          nextLevel={Math.min(20, initialLevel + 1)}
+          chosen={levelClass}
+          onChoose={setLevelClass}
+          disabled={busy}
+        />
+      ) : null}
+      <LevelUpSheetForm
+        key={levelClass}
+        {...props}
+        options={options}
+        levelClass={levelClass}
+        wholeBuildHref={wholeBuildHref(held.length > 1 ? levelClass : undefined)}
+      />
+    </div>
   );
 }
 
@@ -92,23 +139,20 @@ function LevelUpSheetForm({
   error,
   wholeBuildHref,
   cancelHref,
-}: {
-  // The stored character and the level its library row holds.
-  initial: CreateSheetInput;
-  initialLevel: number;
-  onSubmit: (result: BuilderResult) => void;
-  busy: boolean;
-  error: string;
-  // The full builder at the new level, for anyone who wants every step.
+  options,
+  levelClass,
+}: Omit<LevelUpSheetProps, "wholeBuildHref"> & {
   wholeBuildHref: string;
-  cancelHref: string;
+  options: ReturnType<typeof useBuilderOptions>;
+  // The class taking the level, one the character holds.
+  levelClass: string;
 }) {
   useEffectsRoot();
-const t = useT();
-const tp = useTp();
+  const t = useT();
+  const tp = useTp();
   const locale = useLocale();
-    const nextLevel = Math.min(20, initialLevel + 1);
-  const { races: rawRaces, classes: rawClasses, backgrounds: rawBackgrounds, loaded } = useBuilderOptions(initial.race);
+  const nextLevel = Math.min(20, initialLevel + 1);
+  const { races: rawRaces, classes: rawClasses, backgrounds: rawBackgrounds, loaded } = options;
   // The library builds with no world pack: names as the rows hold them.
   const races = useMemo(() => applyIdReskins(rawRaces, []), [rawRaces]);
   const classes = useMemo(() => applyClassReskins(rawClasses, null), [rawClasses]);
@@ -117,7 +161,7 @@ const tp = useTp();
     ...(initial.feats ?? []),
     ...(initial.asiChoices ?? []).flatMap((choice) => (choice.mode === "feat" ? [choice.feat] : [])),
   ]);
-  const state = useBuilderState({ initial, initialFeatDescs, initialLevel, startLevel: nextLevel, races, classes, backgrounds, rowsLoaded: loaded });
+  const state = useBuilderState({ initial, initialFeatDescs, initialLevel, startLevel: nextLevel, levelClass, races, classes, backgrounds, rowsLoaded: loaded });
   // With the species option the character holds, as the whole build reads it.
   const pickedRace = findRace(races, state.raceId);
   const race = useMemo(() => pickedRace && withSpeciesVariant(pickedRace, state.racialVariant), [pickedRace, state.racialVariant]);
@@ -129,7 +173,9 @@ const tp = useTp();
     ...state.feats,
     ...state.asiChoices.flatMap((choice) => (choice?.mode === "feat" ? [choice.feat] : [])),
   ]);
-  const derived = useBuilderDerived({ state, race, klass, background, rules: table.rules, featDescs: featTexts.descs });
+  // The classes taken after the first, each at its own levels.
+  const extras = useMemo(() => extraClassRows(state.extraClasses, classes), [state.extraClasses, classes]);
+  const derived = useBuilderDerived({ state, race, klass, background, extras, rules: table.rules, featDescs: featTexts.descs });
   const featJudge = builderFeatJudge({ state, derived, race, klass, background }, featTexts.prerequisites, initial.feats);
   const actions = builderActions(state, klass, race, background);
   const pickers = usePickerGroups({
@@ -141,7 +187,8 @@ const tp = useTp();
     pack: null,
     klass,
     subclass: state.subclass,
-    effectiveLevel: derived.effectiveLevel,
+    // The first class's own levels open its subclass pick (backlog F9).
+    effectiveLevel: derived.primaryLevel,
     archetypes: subclassOptions.archetypes,
   });
   const { pool: spellPool } = useWiderSpellPool(derived.spellSearchClass, derived.maxSpellLevel, derived.casts, derived.spellWider);
@@ -193,40 +240,67 @@ const tp = useTp();
   }
   const owed = owedPicks(t, blocks);
   const owedTargets = new Set(owed.map((pick) => pick.target));
+
+  // Which class took the level, and the subclasses it owes: the first
+  // class's in the builder's own field, an added class's in its entry.
+  const stored = classListFor({ class: initial.class, subclass: initial.subclass, level: initialLevel, classes: initial.classes });
+  const split = stored.length > 1;
+  const levelled = levelledClassOf(stored, derived.classList);
+  const dueAt = subclassesDue(stored, derived.classList);
+  const extrasDue = derived.extras.filter((_, index) => dueAt.includes(index + 1));
   // The gate names a pick on this sheet first: the ones it sends to the
   // whole build are listed below it, with the way there.
-  const sheetTargets = new Set<BlockerTarget>(SHEET_TARGETS);
+  const targets: BlockerTarget[] = [
+    ...SHEET_TARGETS,
+    ...(extrasDue.some((entry) => !entry.subclass.trim()) ? (["multiclass"] as const) : []),
+  ];
+  const sheetTargets = new Set<BlockerTarget>(targets);
   const firstOwed = blocks.find((entry) => sheetTargets.has(entry.target)) ?? blocks[0] ?? null;
 
   // What this level brings, read off the tables by level, so a section
-  // stays while its pick is made (the owed list empties as it is).
-  const rows = klass
-    ? levelProgressionRows(builderProgressionInput(state, derived, klass, { current: initialLevel, next: nextLevel }), t, locale)
-    : [];
-  const newRow = rows[nextLevel - 1];
-  const heldRow = rows[initialLevel - 1];
+  // stays while its pick is made (the owed list empties as it is). A split's
+  // levels read in class order, so the new one is its class's row, and what
+  // the character casts is compared whole, before the level and after it.
+  const newAt = levelled?.at ?? nextLevel;
+  const progression = klass
+    ? builderProgressionInput(state, derived, klass, split ? { next: newAt } : { current: initialLevel, next: nextLevel })
+    : null;
+  const rows = progression ? levelProgressionRows(progression, t, locale) : [];
+  const newRow = rows[newAt - 1];
+  const lastRow = rows[nextLevel - 1];
+  const heldRow =
+    split && progression
+      ? levelProgressionRows(heldProgression(progression, stored, newAt), t, locale)[initialLevel - 1]
+      : rows[initialLevel - 1];
   const pickLevel = klass ? subclassLevelFor(klass.id) : null;
-  const sections = klass
+  const sections = levelled
     ? levelUpSections({
-        classId: klass.id,
-        subclass: state.subclass,
-        storedSubclass: initial.subclass ?? "",
-        heldLevel: initialLevel,
-        nextLevel,
+        classId: levelled.classId,
+        subclass: derived.classList[levelled.index].subclass,
+        storedSubclass: stored[levelled.index]?.subclass ?? "",
+        heldLevel: levelled.from,
+        nextLevel: levelled.to,
+        slotAt: levelled.at,
         asiSlotLevels: derived.asiSlotLevels,
-        casts: derived.casts,
+        casts: derived.casterDesks.some((desk) => desk.casts),
         heldRow,
-        nextRow: newRow,
+        nextRow: lastRow,
         owed: owedTargets,
       })
     : { subclass: false, asi: false, classPicks: false, spells: false };
-  const showSubclass = sections.subclass;
+  // The first class's subclass, when it is due or the stored one no longer
+  // stands. Training a subclass leaves open and the stored sheet never
+  // answered is asked with it, or by itself.
+  const showSubclass = dueAt.includes(0) || (owedTargets.has("subclass") && !state.subclass.trim());
+  const openTraining = derived.subclassTraining.filter((grant) => !grant.optional && !featChoice(initial.featChoices, grant.name));
+  const showTraining = !showSubclass && openTraining.length > 0;
   const showAsi = sections.asi;
   const showClassPicks = sections.classPicks;
   const showSpells = sections.spells;
   const showRacialCantrips = racialCantripsDue(initial.racialChoices, race?.cantripChoice?.count ?? 0, owedTargets);
-  const { here: sheetOwed, elsewhere } = splitOwed(owed);
-  const nothingToChoose = !showSubclass && !showAsi && !showClassPicks && !showSpells && !showRacialCantrips;
+  const { here: sheetOwed, elsewhere } = splitOwed(owed, targets);
+  const nothingToChoose =
+    !showSubclass && !showTraining && !extrasDue.length && !showAsi && !showClassPicks && !showSpells && !showRacialCantrips;
 
   // To the block that takes a pick, lit for a moment, focus on its first
   // control (as the builder's "Show me" does).
@@ -248,7 +322,7 @@ const tp = useTp();
 
   function chooseForMe() {
     setProblem("");
-    fill.start({ only: [...SHEET_TARGETS] });
+    fill.start({ only: targets });
   }
 
   function save() {
@@ -273,6 +347,19 @@ const tp = useTp();
     onSubmit(buildBuilderResult(input));
   }
 
+  const trainingFields = (grants: typeof derived.subclassTraining) =>
+    grants.map((grant) => (
+      <FeatChoicesFields
+        key={grant.name}
+        feat={grant.name}
+        spec={grant.spec}
+        picks={featChoice(state.featChoices, grant.name)}
+        known={knownTraining(derived)}
+        onChange={(picks) => state.setFeatPicks(grant.name, picks)}
+        source="subclass"
+      />
+    ));
+
   const preview = derived.preview;
   const hpLine =
     preview && klass
@@ -284,6 +371,7 @@ const tp = useTp();
           method: preview.hpMethod,
           kept: preview.hpKept,
           atTable: false,
+          ...(derived.multiclass ? { dice: [klass.hitDie, ...derived.extras.map((entry) => entry.klass.hitDie)] } : {}),
         })
       : null;
   const hpGain = preview && !preview.hpKept && preview.hpMethod !== "rolled" ? preview.maxHp - initial.maxHp : null;
@@ -335,9 +423,9 @@ const tp = useTp();
               <div className="min-w-0 flex-1 text-stone-200">
                 <span className="font-medium">{t("New features: ")}</span>
                 {newRow?.features.length ? newRow.features.join(", ") : t("none at this level.")}
-                {newRow && newRow.proficiency > (heldRow?.proficiency ?? newRow.proficiency) ? (
+                {lastRow && lastRow.proficiency > (heldRow?.proficiency ?? lastRow.proficiency) ? (
                   <span className="mt-0.5 block text-xs text-stone-400">
-                    {t("Proficiency bonus rises to +{bonus}.", { bonus: newRow.proficiency })}
+                    {t("Proficiency bonus rises to +{bonus}.", { bonus: lastRow.proficiency })}
                   </span>
                 ) : null}
               </div>
@@ -390,18 +478,27 @@ const tp = useTp();
                   </span>
                 )}
               </span>
-              {derived.subclassTraining.map((grant) => (
-                <FeatChoicesFields
-                  key={grant.name}
-                  feat={grant.name}
-                  spec={grant.spec}
-                  picks={featChoice(state.featChoices, grant.name)}
-                  known={knownTraining(derived)}
-                  onChange={(picks) => state.setFeatPicks(grant.name, picks)}
-                  source="subclass"
-                />
-              ))}
+              {trainingFields(derived.subclassTraining)}
             </Field>
+          </StepPanel>
+        ) : null}
+
+        {extrasDue.length ? (
+          <StepPanel title={t("Subclass")} anchor="multiclass">
+            {extrasDue.map((entry) => (
+              <ExtraSubclassField
+                key={entry.classId}
+                state={state}
+                entry={entry}
+                index={state.extraClasses.findIndex((held) => held.classId === entry.classId)}
+              />
+            ))}
+          </StepPanel>
+        ) : null}
+
+        {showTraining ? (
+          <StepPanel title={t("Subclass training")} anchor="subclass">
+            {trainingFields(openTraining)}
           </StepPanel>
         ) : null}
 
@@ -433,7 +530,7 @@ const tp = useTp();
 
         {showClassPicks ? <ClassChoices state={state} derived={derived} actions={actions} klass={klass} /> : null}
 
-        {showSpells && klass ? <SpellsSection state={state} derived={derived} klass={klass} pack={null} /> : null}
+        {showSpells && klass ? <CasterSpells state={state} derived={derived} klass={klass} pack={null} opensOn={levelled?.classId} /> : null}
 
         {showRacialCantrips && race ? (
           <StepPanel title={t("{race} choices", { race: contentName("species", race.name, locale) })}>

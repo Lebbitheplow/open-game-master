@@ -56,7 +56,7 @@ export default function AsiFeatEditor({
   baseScores: AbilityScores | null;
   choices: Array<AsiChoice | null>;
   // Slots an edited character took at the table: already in the scores, so
-  // shown as settled rather than asked for again (asiSlotsTakenInPlay).
+  // shown as settled rather than asked for again (openedImprovements).
   takenInPlay?: boolean[];
   onChange: (choices: Array<AsiChoice | null>) => void;
   // What a feat grants beyond its point and the picks it leaves open

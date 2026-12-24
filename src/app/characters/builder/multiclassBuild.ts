@@ -16,7 +16,7 @@
 //
 // Pure, so scripts/test-builder-multiclass.mjs drives it without React.
 import type { ClassMechanics } from "@/lib/content/mechanics";
-import type { AbilityScores, ClassEntry } from "@/lib/schemas/sheet";
+import type { AbilityScores, AsiChoice, ClassEntry } from "@/lib/schemas/sheet";
 import { asiLevelsFor } from "@/lib/srd/asi";
 import { subclassCastingProfileFor, subclassLevelFor, subclassSpellsFor } from "@/lib/srd/features";
 import { spellbookAllowance, spellStyleFor, type SpellStyle } from "@/lib/srd/spell-prep";
@@ -129,6 +129,52 @@ export function storedExtraClasses(
   const extras = stored.slice(1).map((entry) => ({ classId: entry.id, subclass: entry.subclass ?? "", level: entry.level, skills: [] }));
   const storedTotal = stored.reduce((sum, entry) => sum + entry.level, 0);
   return fitExtraClasses(shedExtraLevels(extras, storedTotal - total), { primaryId: stored[0].id, total });
+}
+
+// The same with the levels gained since (a level-up opens the character one
+// level up) put in the class they were taken in: `levelClass`, by id, one the
+// character holds. Unnamed, the first class takes them, whose level is
+// whatever the others leave.
+export function openedExtraClasses(
+  initial: { classes?: ReadonlyArray<ClassEntry> } | undefined,
+  total: number,
+  levelClass?: string | null,
+): ExtraClass[] {
+  const extras = storedExtraClasses(initial, total);
+  const gained = Math.floor(total) - sumLevels(initial?.classes ?? []);
+  const wanted = textKey(levelClass ?? "");
+  if (gained <= 0 || !wanted) {
+    return extras;
+  }
+  return extras.map((entry) => (textKey(entry.classId) === wanted ? { ...entry, level: entry.level + gained } : entry));
+}
+
+// A stored character's improvements as the builder opens them, a pick and a
+// mark for each slot of the class list it opens on. The recorded picks are
+// the earliest slots the stored classes had earned (the builder's own); the
+// ones after them were taken in play, where the table's level-up folds an
+// improvement straight into the scores and records no choice, so asking for
+// them again would count them twice. A slot the new level brings is neither.
+// On a split it can fall before ones already filled (a fighter's 4th level
+// beside four rogue levels), and those keep the slot they were taken for.
+export function openedImprovements(
+  stored: ReadonlyArray<{ id: string; level: number }>,
+  opened: ReadonlyArray<{ id: string; level: number }>,
+  recorded: ReadonlyArray<AsiChoice>,
+): { choices: Array<AsiChoice | null>; takenInPlay: boolean[] } {
+  const slotsOf = (list: ReadonlyArray<{ id: string; level: number }>) =>
+    list.flatMap((entry) => asiLevelsFor(entry.id).filter((threshold) => threshold <= entry.level).map((threshold) => `${textKey(entry.id)}:${threshold}`));
+  const held = slotsOf(stored);
+  const places = slotsOf(opened).map((slot) => held.indexOf(slot));
+  // Each held slot the opened list no longer reaches (a table below the
+  // character's level) keeps its pick after the rest, for the level raised
+  // again.
+  const order = [...places, ...held.map((_, index) => index).filter((index) => !places.includes(index))];
+  const choices: Array<AsiChoice | null> = order.map((index) => (index >= 0 ? (recorded[index] ?? null) : null));
+  return {
+    choices: [...choices, ...recorded.slice(held.length)],
+    takenInPlay: order.map((index) => index >= recorded.length),
+  };
 }
 
 // Whether a class casts, as the server counts casting classes

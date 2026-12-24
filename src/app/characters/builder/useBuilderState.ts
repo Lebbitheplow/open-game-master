@@ -49,7 +49,9 @@ import {
   rekeySpellLists,
   shedExtraLevels,
   splitStoredSkills,
-  storedExtraClasses,
+  openedExtraClasses,
+  openedImprovements,
+  primaryLevelOf,
   trimSpellCounts,
   type CasterEntry,
   type ExtraClass,
@@ -147,6 +149,7 @@ export function useBuilderState({
   initialLevel,
   fixedLevel,
   startLevel,
+  levelClass,
   races,
   classes,
   backgrounds,
@@ -165,6 +168,9 @@ export function useBuilderState({
   // opens at it when the door that opened the builder knows its level
   // (door.ts), and can still change it.
   startLevel?: number;
+  // On a character with more than one class, the one of them those levels
+  // go to; the first class when none is named.
+  levelClass?: string;
   races: RaceOption[];
   classes: ClassOption[];
   backgrounds: BackgroundOption[];
@@ -185,12 +191,13 @@ export function useBuilderState({
   const [raceId, setRaceId] = useState(initial?.race ?? "");
   const [classId, setClassId] = useState(initial?.class ?? "");
   const [subclass, setSubclass] = useState(initial?.subclass ?? "");
-  // A stored split comes back as it was: a split made in the library is
+  // A stored split comes back as it was, the level it takes now in the class
+  // named: a split made in the library is
   // edited like any other pick (the plan's decision 4). At a table below
   // its level the last class's levels go first, as joining sheds them. The
   // skill each added class let the player pick is sorted out of the stored
   // skills once the class rows are at hand (below).
-  const [extraClasses, setExtraClasses] = useState<ExtraClass[]>(() => storedExtraClasses(initial, level));
+  const [extraClasses, setExtraClasses] = useState<ExtraClass[]>(() => openedExtraClasses(initial, level, levelClass));
   const [backgroundId, setBackgroundId] = useState(initial?.background ?? "");
   const [method, setMethod] = useState<AbilityMethod>(initial ? "roll" : "standard");
   const [scores, setScores] = useState<AbilityState>({
@@ -271,9 +278,20 @@ export function useBuilderState({
   }
   // One slot per ASI threshold the effective level has earned; kept full
   // length so lowering and re-raising the level restores earlier picks.
-  const [asiChoices, setAsiChoices] = useState<Array<AsiChoice | null>>(
-    initial?.asiChoices ?? [],
+  // Improvements a stored character took at the table, which its scores
+  // already carry, are marked instead of asked for (openedImprovements). A
+  // sheet never levelled in play recorded a pick for every slot it earned.
+  const [openedAsi] = useState(() =>
+    initial
+      ? openedImprovements(
+          classListFor({ class: initial.class, subclass: initial.subclass, level: storedLevel, classes: initial.classes }),
+          [{ id: initial.class, level: primaryLevelOf(level, extraClasses) }, ...extraClasses.map((entry) => ({ id: entry.classId, level: entry.level }))],
+          initial.asiChoices ?? [],
+        )
+      : { choices: [], takenInPlay: [] },
   );
+  const asiTaken = openedAsi.takenInPlay;
+  const [asiChoices, setAsiChoices] = useState<Array<AsiChoice | null>>(openedAsi.choices);
   // Bonus languages of the player's choice (human, half-elf, high elf, and
   // content-pack races whose language text offers a pick).
   const [bonusLanguages, setBonusLanguages] = useState<string[]>([]);
@@ -931,12 +949,6 @@ export function useBuilderState({
   // loadout and background kit are added to a new character only; for a
   // stored one they would bring back what was sold or lost in play. A class
   // or background changed in the edit hands over its kit as creation does.
-  // Improvements the stored character took at the table, which its scores
-  // already carry (asiSlotsTakenInPlay). A sheet never levelled in play
-  // recorded a pick for every slot it earned, so none are marked.
-  const asiRecorded = initial?.asiChoices?.length ?? 0;
-  const asiReachedLevel = initial ? (initialLevel ?? initial.hitDice?.total ?? 0) : 0;
-
   const keepsStoredGear =
     Boolean(initial) && classId === initial?.class && backgroundId === initial?.background;
 
@@ -1110,8 +1122,7 @@ export function useBuilderState({
     // a seated player's rebuild to the same, sheet-legality.ts classListOf).
     storedClassCount: (initial?.classes ?? []).length > 1 ? (initial?.classes ?? []).length : 0,
     storedClassIds: (initial?.classes ?? []).length > 1 ? (initial?.classes ?? []).map((entry) => entry.id) : [],
-    asiRecorded,
-    asiReachedLevel,
+    asiTaken,
     primalChampionHeld: initialHoldsPrimalChampion(initial, initialLevel),
     // A stored character made as a 2024 species (src/lib/content/edition.ts).
     revisedSpecies: initial
