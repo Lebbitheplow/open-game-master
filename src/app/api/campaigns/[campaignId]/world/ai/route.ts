@@ -2,7 +2,7 @@ import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { applyForge } from "@/lib/db/world-forge-io";
 import { askTheWorld, draftEntry, forgeFromInterview, forgeFromNotes, interviewQuestion, paintEntry } from "@/lib/dm/world-ai";
-import { INTERVIEW_CHARS, INTERVIEW_TOPIC_MAX, INTERVIEW_TURN_MAX, INTERVIEW_TURNS, interviewLength } from "@/lib/worldforge/interview";
+import { INTERVIEW_CHARS, INTERVIEW_STYLE_MAX, INTERVIEW_STYLES, INTERVIEW_TOPIC_MAX, INTERVIEW_TURN_MAX, INTERVIEW_TURNS, interviewLength } from "@/lib/worldforge/interview";
 import { FORGE_APPLY } from "@/lib/worldforge/forge-reading";
 import { codexPictureWords } from "@/lib/codex/codex";
 import { publishEphemeral } from "@/lib/events";
@@ -37,7 +37,8 @@ const reading = z
   })
   .optional();
 const bodySchema = z.discriminatedUnion("tool", [
-  z.object({ tool: z.literal("interview"), ...talk }),
+  // How to ask goes with the question alone; the forge is never told it.
+  z.object({ tool: z.literal("interview"), ...talk, style: z.enum(INTERVIEW_STYLES).default("plain"), custom: z.string().trim().max(INTERVIEW_STYLE_MAX).default("") }),
   z.object({ tool: z.literal("forge_interview"), ...talk, hint: z.string().trim().max(300).default(""), reading }),
   z.object({ tool: z.literal("forge"), text: z.string().trim().min(1).max(20_000), hint: z.string().trim().max(300).default(""), reading }),
   z.object({ tool: z.literal("ask"), question: z.string().trim().min(1).max(1_000) }),
@@ -67,7 +68,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   }
   switch (body.tool) {
     case "interview":
-      return answer(await interviewQuestion(context.campaign, body.topic, body.turns));
+      return answer(await interviewQuestion(context.campaign, body.topic, body.turns, { style: body.style, custom: body.custom }));
     case "forge_interview":
       return answer(await forgeFromInterview(context.campaign, body.topic, body.turns, body.hint, body.reading));
     case "forge":
