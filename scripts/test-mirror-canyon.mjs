@@ -293,6 +293,17 @@ await test("A step onto an unseen platform holds the character and finds it for 
   assert.equal(after.terrain[tileIndex(12, 6, 2)], TERRAIN.platform);
 });
 
+await test("A walk is lit on the ground its character has explored and one step past it, never the rooms beyond.", async () => {
+  const { stepsInto } = await import("../src/lib/battlemap/unseen.ts");
+  // Eight squares by three; the character has explored the two left columns.
+  const explored = new Set([0, 1, 8, 9, 16, 17]);
+  const every = Array.from({ length: 24 }, (_, index) => [index, index]);
+  assert.deepEqual(stepsInto(explored, 8, 3, every).map(([index]) => index), [0, 1, 2, 8, 9, 10, 16, 17, 18]);
+  assert.deepEqual(stepsInto(new Set(), 8, 3, every), []);
+  // The right edge of a row is not beside the left edge of the next.
+  assert.deepEqual(stepsInto(new Set([7]), 8, 3, every).map(([index]) => index), [6, 7, 14, 15]);
+});
+
 await test("The board lights no unseen square: the step onto an unfound platform is offered as a step off the edge, and nothing beyond it.", async () => {
   const { world, sheets: [hero], enemies: [foe] } = await table([FIGHTER]);
   await layMap(world, [

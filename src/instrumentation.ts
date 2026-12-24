@@ -157,6 +157,13 @@ export async function register() {
       void import("@/lib/dm/lore-attachments")
         .then(({ rereadRulesAttachments }) => rereadRulesAttachments())
         .catch((error) => console.error("[lore] rules PDF re-read failed", error));
+
+      // A library that came from an older release's sound pack gets the
+      // sounds added since (src/lib/ambience/top-up.ts). Left running: a
+      // server with no way out to the internet starts all the same.
+      void Promise.all([import("@/lib/ambience/top-up"), import("../package.json")])
+        .then(([{ topUpAmbience }, { default: { version } }]) => topUpAmbience(version))
+        .catch((error) => console.error("[ambience] the new sounds could not be fetched; the next start tries again", error));
     }
   }
 }

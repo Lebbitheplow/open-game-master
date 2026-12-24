@@ -8,7 +8,7 @@ import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { getActiveEncounter, getEnemy, listEnemies, saveEncounter } from "@/lib/db/encounters";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
-import { sideOf } from "@/lib/dm/combatant";
+import { nerveBroken, sideOf } from "@/lib/dm/combatant";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { enemiesStrikeWalker } from "@/lib/dm/opportunity-sides";
 import { echoTokens } from "@/lib/dm/mt-fb-echo";
@@ -204,6 +204,12 @@ export function resolveOpportunityAttacks(
     // A controlled mount makes no attack, an opportunity attack included
     // (issue 1055, ruling 2: enemy-riders.ts). Its rider still strikes.
     if (enemy.ledBy) {
+      continue;
+    }
+    // Its nerve broke: it runs or yields, and swings at nobody who walks
+    // away. The SRD's own creature that can only run, a turned one, has no
+    // reactions either.
+    if (nerveBroken(encounter, enemy)) {
       continue;
     }
     // The reacting side must be able to react (Shocking Grasp and Slow take

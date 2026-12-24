@@ -29,7 +29,7 @@ import { actionParts, foeTarget } from "@/lib/roll-parts";
 import { enemyAcWithEffects } from "@/lib/dm/ac-effects";
 import { attackerUnseen, tryParry } from "@/lib/dm/enemy-reactions";
 import { canEnemyAct } from "@/lib/dm/can-act";
-import { sideOf } from "@/lib/dm/combatant";
+import { nerveBroken, sideOf } from "@/lib/dm/combatant";
 import { attackContext, mergeAdvantage, sightBlockedBy } from "@/lib/dm/condition-logic";
 import { attackSenses, attackSight, enemySenses, fearAsRolled, sensesReaching } from "@/lib/dm/attack-light";
 import { landCreatureBlow } from "@/lib/dm/enemy-blow";
@@ -80,6 +80,11 @@ export function enemiesStrikeWalker(campaignId: string, walkerId: string, steps:
       break;
     }
     if (reactor.id === walkerId || sideOf(encounter, "enemy", reactor.id, reactor) === walkerSide) {
+      continue;
+    }
+    // A creature whose nerve broke swings at nobody who walks away
+    // (opportunity.ts).
+    if (nerveBroken(encounter, reactor)) {
       continue;
     }
     if (!canEnemyAct({ enemy: reactor, encounter, kind: "reaction" }).ok || conditionBlocksReactions(reactor.conditions)) {

@@ -7,6 +7,7 @@ import { dominatedRefusal } from "@/lib/dm/companion-command";
 import { workPart } from "@/lib/dm/moving-parts-worked";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
 import { requestT } from "@/lib/request-locale";
+import { engineLine } from "@/lib/i18n/engine-lines";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -22,7 +23,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
     return context;
   }
   const t = requestT(request);
-  const paused = refuseDuringBreak(campaignId);
+  const paused = refuseDuringBreak(campaignId, undefined, request);
   if (paused) {
     return paused;
   }
@@ -37,11 +38,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   }
   const refused = lentRefusal(sheet, context.user.id) ?? dominatedRefusal(campaignId, sheet);
   if (refused) {
-    return Response.json({ error: refused }, { status: 409 });
+    return Response.json({ error: engineLine(refused, t) }, { status: 409 });
   }
   const worked = workPart(context.campaign, sheet, parsed.data.partId);
   if ("error" in worked) {
-    return Response.json({ error: worked.error }, { status: 409 });
+    return Response.json({ error: engineLine(worked.error, t) }, { status: 409 });
   }
   return Response.json({ ok: true, note: worked.note, view: buildPlayerMapView(campaignId, context.user.id, { enemyNumbers: capsFor(context).enemyNumbers }) });
 }

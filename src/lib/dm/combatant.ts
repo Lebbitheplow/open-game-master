@@ -64,6 +64,13 @@ export function sideOf(encounter: SidedEncounter, kind: CombatantKind, id: strin
   return storedSide(encounter.sides, kind, id);
 }
 
+// Whether a creature runs for its broken nerve (morale.ts). One a spell has since turned
+// to the party's side does as its new master bids: it was refused every
+// attack ordered of it, and ran from its own allies' enemies.
+export function nerveBroken(encounter: SidedEncounter | null, enemy: EncounterEnemy): boolean {
+  return enemy.broken === true && encounter !== null && sideOf(encounter, "enemy", enemy.id, enemy) === "foe";
+}
+
 export function sheetSide(encounter: SidedEncounter | null, sheetId: string): CombatSide {
   return encounter ? sideOf(encounter, "sheet", sheetId) : "party";
 }

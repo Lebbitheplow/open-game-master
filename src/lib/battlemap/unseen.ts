@@ -179,6 +179,22 @@ export function seeThroughUnseenWalls(sight: string, drawn: string, width: numbe
   return tiles.join("");
 }
 
+// The squares a walk may be lit on: those the walker has explored, and the
+// first one past them. The rules let anyone walk into the dark, so the next
+// step is always offered, and each one taken shows more. Lit any farther,
+// the squares drew the rooms nobody had seen: on a scene, which rations no
+// movement, the whole floor of the place.
+export function stepsInto<T extends readonly [number, ...unknown[]]>(explored: ReadonlySet<number>, width: number, height: number, squares: T[]): T[] {
+  return squares.filter(([index]) => {
+    if (explored.has(index)) {
+      return true;
+    }
+    const x = index % width;
+    const y = Math.floor(index / width);
+    return NEIGHBOURS.some(([dx, dy]) => inBounds(width, height, x + dx, y + dy) && explored.has(tileIndex(width, x + dx, y + dy)));
+  });
+}
+
 // Someone looking: where they stand, the squares they see, and how far their
 // darkvision reaches.
 export type Looker = { x: number; y: number; visible: ReadonlySet<number>; darkvision: number; truesight?: number; seesInvisible?: boolean };

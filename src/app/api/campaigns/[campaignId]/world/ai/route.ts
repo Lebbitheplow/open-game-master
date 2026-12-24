@@ -8,6 +8,7 @@ import { publishEphemeral } from "@/lib/events";
 import { requestT } from "@/lib/request-locale";
 import { parseRef } from "@/lib/worldforge/model";
 import { recordsChanged } from "@/lib/workshop/record-events";
+import { engineLine } from "@/lib/i18n/engine-lines";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,18 +40,20 @@ const bodySchema = z.discriminatedUnion("tool", [
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
+  const t = requestT(request);
   const context = await requireStoryAuthority(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "That request is not one WorldForge knows." }, { status: 400 });
+    return Response.json({ error: t("That request is not one WorldForge knows.") }, { status: 400 });
   }
   const body = parsed.data;
-  const answer = (result: object) => ("error" in result ? Response.json(result, { status: 502 }) : Response.json(result));
+  const answer = (result: object) =>
+    "error" in result ? Response.json({ ...result, error: engineLine(String(result.error), t) }, { status: 502 }) : Response.json(result);
   if ((body.tool === "interview" || body.tool === "forge_interview") && interviewLength(body.topic, body.turns) > INTERVIEW_CHARS) {
-    return Response.json({ error: requestT(request)("This interview is too long to read whole. Forge what was said, then start another.") }, { status: 400 });
+    return Response.json({ error: t("This interview is too long to read whole. Forge what was said, then start another.") }, { status: 400 });
   }
   switch (body.tool) {
     case "interview":
@@ -68,14 +71,14 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
       if (body.from === "codex") {
         const target = parseRef(body.ref);
         if (target?.shelf !== "npc" && target?.shelf !== "location") {
-          return Response.json({ error: "Only a person or a place in the Codex is painted from it." }, { status: 400 });
+          return Response.json({ error: t("Only a person or a place in the Codex is painted from it.") }, { status: 400 });
         }
         partyWords = codexPictureWords(context.campaign, target.shelf === "npc" ? "person" : "place", target.id);
       }
       const painted = await paintEntry(context.campaign, body.ref, context.user, partyWords === undefined ? {} : { partyWords });
       if ("error" in painted) {
-        const { status, ...rest } = painted;
-        return Response.json(rest, { status });
+        const { status, error, ...rest } = painted;
+        return Response.json({ ...rest, error: engineLine(error, t) }, { status });
       }
       return Response.json(painted);
     }

@@ -1410,6 +1410,8 @@ const gmTools = {};
     }
     const encounter = encounterRows.getActiveEncounter(table.id);
     gmTools[viewport] = { id: table.id, hero: hero.id, goblins: encounterRows.listEnemies(encounter.id).map((enemy) => enemy.id) };
+    // The first goblin's nerve has failed, for the GM to see and to steady.
+    encounterRows.setEnemyBroken(gmTools[viewport].goblins[0], true);
   }
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Brain, Hand, Shield, Skull, X } from "lucide-react";
+import { Brain, Hand, HeartCrack, Shield, Skull, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useLocale, useT } from "@/lib/locale";
 import { contentName } from "@/lib/content/names";
@@ -34,17 +34,20 @@ export function TrackerStats({
   row,
   busy,
   onClear,
+  onSteady,
 }: {
   row: TrackerRow;
   busy: boolean;
   // Clears a condition through the console's clear_condition.
   onClear?: (condition: string) => void;
+  // Gives a broken creature its nerve back.
+  onSteady?: () => void;
 }) {
   const t = useT();
   const locale = useLocale();
   const hp = row.hp;
   const changed = useChanged(hp ? `${hp.current}/${hp.max}/${hp.temp}` : "");
-  if (!hp && row.ac === null && !row.conditions.length && !row.readied && !row.dying && !row.concentration) {
+  if (!hp && row.ac === null && !row.conditions.length && !row.readied && !row.dying && !row.concentration && !row.broken) {
     return null;
   }
   const tone = hp ? hpTone(hp) : "full";
@@ -106,6 +109,27 @@ export function TrackerStats({
               </span>
             </>
           )}
+        </div>
+      ) : null}
+      {row.broken ? (
+        <div className="fx-pop flex max-w-full flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px]" data-broken="">
+          <span className="inline-flex items-center gap-1 rounded-full border border-red-900/70 bg-red-950/40 px-1.5 py-0.5 text-red-200">
+            <HeartCrack className="size-3 shrink-0" aria-hidden="true" />
+            {t("Nerve broken")}
+          </span>
+          <span className="text-stone-400">{t("Its nerve failed: it runs or yields.")}</span>
+          {onSteady ? (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={onSteady}
+              aria-label={t("Steady {name}: it fights on", { name: row.entry.name })}
+              title={t("Steady {name}: it fights on", { name: row.entry.name })}
+              className="inline-flex min-h-10 items-center rounded-md border border-stone-700 px-2.5 text-stone-300 hover:border-stone-500 hover:text-stone-100 disabled:opacity-40 motion-press sm:min-h-7"
+            >
+              {t("Steady it")}
+            </button>
+          ) : null}
         </div>
       ) : null}
       {row.conditions.length || row.concentration || row.readied ? (
