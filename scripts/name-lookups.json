@@ -285,7 +285,7 @@
     "lib/db/custom-themes.ts#partial": [["key",1,"the content_origins key themes:<id>, tested by its prefix"]],
     "lib/theme-mode.ts#whole-single": [["key",2,"the look on its way in against the one asked for, by theme id, brightness and version"]],
     "lib/dm/id-copy-logic.ts#partial": [["key",2,"a ref against a record's own id with one of its dash-separated blocks left out, every other block whole and in order: a copy of that id, taken only when it can be one record (combatant.ts, enemy-damage.ts); never a name"]],
-    "lib/dm/tool-cost.ts#keyed": [["key",2,"the kept counts, the probes in flight and the tools-free baseline, each by a server's id and a hash of the tool list (cache keys)"]],
+    "lib/dm/tool-cost.ts#keyed": [["key",3,"the kept counts, the probes in flight, the tools-free baseline and the short miss kept for a server that cannot count a whole request, each by a server's id and a hash of the tool list or a fixed word (cache keys)"]],
     "lib/dm/tool-cost-logic.ts#partial": [["key",1,"whether a server's render of a request holds each tool's own name (a tool name, engine vocabulary), which proves the template wrote the tools out: no record a person named"]],
     "lib/dm/item-read-logic.ts#helper": [["search",1,"the narration's sentence that holds a reader's quote (find over its sentences), a passage found in prose"]],
     "lib/dm/left-out-logic.ts#first": [["search",1,"the first of the characters who acted that the narration mentions (some), a search of prose for a mention by the name's first or last word as whole words"]],

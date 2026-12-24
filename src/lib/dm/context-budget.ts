@@ -55,7 +55,15 @@ export function responseReserveTokens(contextWindowTokens: number): number {
 // prompt left a local model ~1K to answer in and it stopped mid-thought),
 // less the part of the reply reserve above the base that usableTokens
 // already takes off. Pass the result wherever contextLimitTokens is taken.
-export function promptWindowTokens(contextWindowTokens: number, toolTokens: number): number {
+// `calibration` is the ratio the whole-request fit multiplies its estimate by
+// (src/lib/dm/token-calibration.ts). The blocks are packed by the raw
+// estimate, so without it a prompt packed to its limit came to that much more
+// in the fit, which can only drop transcript, and a prompt whose blocks were
+// already packed was refused for size that the packer could have left out
+// (play test K5#30: 67,646 estimated against a 65,536 window). The window is
+// divided by the ratio, so what is packed, scaled, still fits it. Under 1 is
+// never believed, as in the fit.
+export function promptWindowTokens(contextWindowTokens: number, toolTokens: number, calibration = 1): number {
   const window = Number.isFinite(contextWindowTokens) && contextWindowTokens > 0 ? contextWindowTokens : DEFAULT_CONTEXT_TOKENS;
   const tools = Number.isFinite(toolTokens) && toolTokens > 0 ? toolTokens : 0;
   const reserveAboveBase = responseReserveTokens(window) - RESPONSE_RESERVE_TOKENS;
@@ -64,7 +72,8 @@ export function promptWindowTokens(contextWindowTokens: number, toolTokens: numb
   // (src/lib/dm/request-fit.ts) refuse it with the real numbers. A floor
   // used to grant a nominal allowance the window did not have, so the trace
   // showed a limit larger than the window itself (the context audit's F01).
-  return Math.max(0, window - tools - reserveAboveBase);
+  const ratio = Number.isFinite(calibration) && calibration > 1 ? calibration : 1;
+  return Math.max(0, Math.floor(window / ratio) - tools - reserveAboveBase);
 }
 
 // What a block is for. Drives both the packing order and how the inspector

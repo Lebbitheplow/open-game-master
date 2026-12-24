@@ -193,6 +193,42 @@ check("the learned ratio rises with reports, is capped, ignores cached reports, 
   resetCalibration();
 });
 
+check("the ratio learns both ways: it follows the latest big report down, and small calls teach it nothing", () => {
+  resetCalibration();
+  // The turn of 2026-12-23: a ratio pushed to the cap stuck while the real
+  // prompt was about what was estimated, and a 50K prompt was refused as 65K.
+  for (let i = 0; i < 20; i += 1) noteReportedInput("route", 18_000, 40_000);
+  assert.equal(calibrationFor("route"), MAX_CALIBRATION);
+  noteReportedInput("route", 18_000, 18_800);
+  assert.ok(Math.abs(calibrationFor("route") - 18_800 / 18_000) < 1e-9, `it dropped to the latest real usage (${calibrationFor("route")})`);
+  // Small utility calls whose fixed template overhead doubles them say nothing of a big prompt.
+  resetCalibration();
+  for (let i = 0; i < 30; i += 1) noteReportedInput("route", 300, 700);
+  assert.equal(calibrationFor("route"), 1, "small requests are not sampled");
+  // A refusal's step is corrected by the next big answered call.
+  noteRefusedInput("route", 18_000, null);
+  assert.ok(calibrationFor("route") > 1);
+  noteReportedInput("route", 18_000, 17_000);
+  assert.equal(calibrationFor("route"), 1);
+  // A ratio nobody has confirmed for a long while is forgotten.
+  noteRefusedInput("route", 18_000, 27_000);
+  const realNow = Date.now;
+  Date.now = () => realNow() + 31 * 60_000;
+  try {
+    assert.equal(calibrationFor("route"), 1, "a stale ratio is forgotten");
+  } finally {
+    Date.now = realNow;
+  }
+  resetCalibration();
+});
+
+check("an exact calibration may be under 1; a learned one never is", () => {
+  const messages = [{ role: "system", content: words(2_000) }, { role: "user", content: "x" }];
+  const options = { windowTokens: 2_300, minOutputTokens: 256, maxOutputTokens: 512 };
+  assert.equal(fitRequest(messages, { ...options, calibration: 0.8 }).ok, false, "a learned ratio under 1 is raised to 1");
+  assert.equal(fitRequest(messages, { ...options, calibration: 0.8, calibrationIsExact: true }).ok, true, "the server's own count is taken as it is");
+});
+
 check("a refusal for size teaches the ratio at once from the server's count, or a step at a time without one", () => {
   resetCalibration();
   assert.equal(noteRefusedInput("r", 10_000, 12_500), 1.25, "the server's own count of the request is the ratio");

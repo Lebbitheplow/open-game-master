@@ -39,7 +39,8 @@ import { adoptTurnAudit } from "@/lib/db/sheet-audit";
 import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { extractStoryText } from "@/lib/story-prompt";
-import { requestDmMessage } from "@/lib/dm/model";
+import { requestDmMessage, storyRouteKey } from "@/lib/dm/model";
+import { calibrationFor } from "@/lib/dm/token-calibration";
 import { requestTokens, sharedPrefixTokens } from "@/lib/dm/request-fit";
 import { OOC_ANSWER_INSTRUCTION, OOC_UNANSWERED_PREFIX, oocAnswer, oocQuestionPending } from "@/lib/dm/ooc-question";
 import { setDmStatus } from "@/lib/dm/status";
@@ -377,7 +378,7 @@ export async function openTurn(
       // every budget silently fell back to the default rather than the
       // campaign's configured model. Less the tool definitions and the reply
       // reserve (promptWindowTokens), which the packer cannot see.
-      contextLimitTokens: promptWindowTokens(storyContextTokens(campaign.settings), toolTokens),
+      contextLimitTokens: promptWindowTokens(storyContextTokens(campaign.settings), toolTokens, calibrationFor(storyRouteKey(campaign.settings))),
       toolTokens,
       windowTokens: storyContextTokens(campaign.settings),
       variantRulesBlock: retrieval.variantRulesBlock,

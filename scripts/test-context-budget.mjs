@@ -407,6 +407,23 @@ check("the packing window takes the tool definitions and the grown reserve off t
   assert.equal(promptWindowTokens(Number.NaN, Number.NaN), promptWindowTokens(DEFAULT_CONTEXT_TOKENS, 0), "bad inputs fall back");
 });
 
+check("the packing window is cut by the ratio the request fit scales its estimate by", () => {
+  // K5#30: a prompt packed against the raw estimate was refused by the fit,
+  // which charges the same estimate times the learned ratio, with nothing
+  // left to trim but blocks the planner had already packed. What the planner
+  // packs, scaled, must fit what the fit allows.
+  const window = 65_536;
+  const tools = 27_746;
+  assert.equal(promptWindowTokens(window, tools, 1), promptWindowTokens(window, tools), "a ratio of 1 changes nothing");
+  const ratio = 1.15;
+  const packed = usableTokens(promptWindowTokens(window, tools, ratio));
+  const request = Math.ceil((packed + tools) * ratio) + 64 + 4_096;
+  assert.ok(request <= window, `a prompt packed to the limit, scaled, fits the window (${request} <= ${window})`);
+  assert.ok(promptWindowTokens(window, tools, ratio) < promptWindowTokens(window, tools), "and room was taken for it");
+  assert.equal(promptWindowTokens(window, tools, 0.5), promptWindowTokens(window, tools), "a ratio under 1 is never believed");
+  assert.equal(promptWindowTokens(window, tools, Number.NaN), promptWindowTokens(window, tools));
+});
+
 check("the transcript a summary covers is left out, but the newest few at the seam", () => {
   const entries = Array.from({ length: 20 }, (_, at) => ({ seq: at * 2 + 1 }));
   assert.equal(SUMMARY_SEAM_FLOOR, 6);
