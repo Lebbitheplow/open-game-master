@@ -514,6 +514,10 @@ Players and GMs who do not run the server have per-item exports instead:
 - A campaign's story exports as HTML, ODT or DOCX from the Story tab. That is
   a reading copy; play state (messages, sheets, floor, clock) has no file
   export and moves only with the database.
+- The same dialog's Campaign data (`.json`) writes the party, places, people,
+  quests, fights and the times the party split up as data another program can
+  read. No server imports it back. Its fields are listed in
+  `src/lib/export/campaign-data-logic.ts`.
 
 ## Upgrading
 

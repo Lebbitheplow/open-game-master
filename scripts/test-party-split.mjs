@@ -21,6 +21,7 @@ const {
   placeAway,
   restCredit,
   sceneLines,
+  readTableLine,
   sceneRefusal,
   settleAway,
   splitStateBlock,
@@ -253,6 +254,33 @@ test("the table reads the split, the cut and the reunion as lines of their own",
   // A room-to-room move of those in the scene says nothing.
   assert.equal(tableLine(move({ away: [docks], from: "The Old Mill", to: "The Mill Cellar" }), "The Mill Cellar", "The Old Mill", ["k", "m"], roster), "");
   assert.equal(tableLine(move({}), "The Old Mill", "The Docks", members, roster), "");
+});
+
+// The exports read the record of a split back from these lines, long after the
+// events behind them are pruned, so the reader has to know every line the
+// writer can write.
+test("every line the table reads about a split reads back as who is where", () => {
+  const names = [
+    { id: "k", name: "Kael" },
+    { id: "m", name: "Mira" },
+    { id: "v", name: "Mira Vale" },
+    { id: "s", name: "Salt and Pepper" },
+  ];
+  const all = names.map((sheet) => sheet.id);
+  const at = "The Docks, and Beyond: East";
+  const go = (input, here) => {
+    const out = moveGroups({ away: [], members: all, from: at, to: "The Old Mill", named: null, heard: 1, now: 5, ...input });
+    return readTableLine(tableLine(out, input.to ?? "The Old Mill", input.from ?? at, here, names), names);
+  };
+  assert.deepEqual(go({ named: ["v", "s"] }, ["v", "s"]), { kind: "split", went: ["v", "s"], to: "The Old Mill", stayed: ["k", "m"], from: at });
+  assert.deepEqual(go({ named: ["m"], to: at, from: "" }, ["m"]), { kind: "split", went: ["m"], to: at, stayed: ["k", "v", "s"], from: "" }, "a place nobody named");
+  const mill = { place: at, ids: ["m", "v"], heard: 1, left: 1 };
+  assert.deepEqual(go({ away: [mill], from: "The Old Mill", to: at, named: ["m", "v"] }, ["m", "v"]), { kind: "scene", here: ["m", "v"], to: at });
+  assert.deepEqual(go({ away: [mill], from: "The Old Mill", to: at }, all), { kind: "together", to: at });
+  const three = [{ ...mill, ids: ["v"] }, { place: "The Lighthouse", ids: ["s"], heard: 1, left: 1 }];
+  assert.deepEqual(go({ away: three, from: "The Old Mill", to: at }, ["k", "m", "v"]), { kind: "joined", arrived: ["v"], to: at });
+  assert.equal(readTableLine("Kael leads the march.", names), null);
+  assert.equal(readTableLine("The party splits up: Kael goes to The Mill, and Nobody Known stays at The Docks.", names), null, "half a split is none");
 });
 
 test("the storyteller is told who went, who is elsewhere and that the scene cuts by itself", () => {

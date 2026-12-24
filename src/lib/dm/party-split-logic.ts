@@ -377,6 +377,51 @@ export function tableLine(outcome: MoveOutcome, to: string, from: string, here: 
   return "";
 }
 
+// One of those lines read back: who the party was made up of on each side of
+// it, and where. The transcript keeps every line for good, while the events
+// behind a move are pruned (src/lib/ops/retention.ts), so it is the one
+// lasting record of when the party was apart.
+export type SplitLine =
+  | { kind: "split"; went: string[]; to: string; stayed: string[]; from: string }
+  | { kind: "scene"; here: string[]; to: string }
+  | { kind: "joined"; arrived: string[]; to: string }
+  | { kind: "together"; to: string };
+
+// What a line tableLine wrote says, or null for any other line. A line that
+// names somebody the roster does not know reads as null: half a split would
+// put the party in the wrong places. The longest name is tried first, so
+// "Mira" does not take the front of "Mira Vale", and a name that holds " and "
+// is still one name.
+export function readTableLine(line: string, roster: readonly Named[]): SplitLine | null {
+  const byName = new Map(roster.map((sheet) => [sheet.name, sheet.id]));
+  const name = [...byName.keys()]
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length)
+    .map((entry) => entry.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|");
+  const list = `((?:${name})(?:, (?:${name}))*(?: and (?:${name}))?)`;
+  const idsIn = (names: string) => (names.match(new RegExp(name, "g")) ?? []).flatMap((entry) => byName.get(entry) ?? []);
+  const read = (pattern: string) => new RegExp(`^${pattern}\\.$`).exec(line);
+
+  const together = read("The party is together again at (.+)");
+  if (together) {
+    return { kind: "together", to: together[1] };
+  }
+  if (!name) {
+    return null;
+  }
+  const split = read(`The party splits up: ${list} go(?:es)? to (.+), and ${list} stays?(?: behind| at (.+))`);
+  if (split) {
+    return { kind: "split", went: idsIn(split[1]), to: split[2], stayed: idsIn(split[3]), from: split[4] ?? "" };
+  }
+  const scene = read(`Meanwhile, at (.+): ${list}`);
+  if (scene) {
+    return { kind: "scene", here: idsIn(scene[2]), to: scene[1] };
+  }
+  const joined = read(`${list} joins? the others at (.+)`);
+  return joined ? { kind: "joined", arrived: idsIn(joined[1]), to: joined[2] } : null;
+}
+
 const elsewhere = (away: readonly PartyGroup[], roster: readonly Named[]) =>
   away.map((group) => `${nameList(namesOf(group.ids, roster))}${group.place ? ` at ${group.place}` : ""}`).join("; ");
 

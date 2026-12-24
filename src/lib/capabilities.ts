@@ -770,6 +770,10 @@ export const SERVER_FEATURES = {
   // and `forge_interview` tools of /world/ai. An older host answers them
   // with a 400, so the forge shows only its notes box there.
   forgeInterview: true,
+  // The campaign as data in the story export ("json" on /export and
+  // /export/jobs, src/lib/export/campaign-data.ts). An older host refuses the
+  // format, so the dialog leaves it out there.
+  campaignData: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

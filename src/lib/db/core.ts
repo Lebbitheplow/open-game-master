@@ -2617,6 +2617,10 @@ function ensureSchema(db: SqliteDatabase) {
     // back to a later fight has had the time since to come to and to rest
     // (issue #667, src/lib/dm/foe-return.ts). NULL while it runs.
     ["ended_instant", `INTEGER`],
+    // Where the party stood as the board was laid (locations.id), so a fight
+    // can still be told by its place once the party has moved on. NULL on a
+    // row from before it was kept, and at a table with no place on record.
+    ["location_id", `TEXT`],
     // Legendary pools per enemy and the lair flag (docs/vtt-parity-
     // implementation-plan.md 4.1), and the after-the-fight card (4.2).
     ["legendary_json", `TEXT NOT NULL DEFAULT '{}'`],

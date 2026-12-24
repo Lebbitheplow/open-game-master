@@ -11,8 +11,11 @@
 export const EXPORT_SECTION_IDS = ["recaps", "story", "chronicle", "quests", "people", "facts", "lore", "notes", "transcript"] as const;
 export type ExportSectionId = (typeof EXPORT_SECTION_IDS)[number];
 
-export const EXPORT_FORMATS = ["html", "md", "pdf", "docx", "odt"] as const;
+// "json" is the campaign as data (src/lib/export/campaign-data-logic.ts),
+// always whole; the others are the story as a document made of sections.
+export const EXPORT_FORMATS = ["html", "md", "pdf", "docx", "odt", "json"] as const;
 export type ExportFormat = (typeof EXPORT_FORMATS)[number];
+export type DocumentFormat = Exclude<ExportFormat, "json">;
 
 export const CONTENT_TYPES: Record<ExportFormat, string> = {
   html: "text/html; charset=utf-8",
@@ -20,6 +23,7 @@ export const CONTENT_TYPES: Record<ExportFormat, string> = {
   pdf: "application/pdf",
   docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   odt: "application/vnd.oasis.opendocument.text",
+  json: "application/json; charset=utf-8",
 };
 
 // A spoken or written line under a heading: the story's own lines, a
