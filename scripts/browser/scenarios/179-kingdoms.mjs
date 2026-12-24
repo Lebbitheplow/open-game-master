@@ -169,10 +169,10 @@ const scenario = {
     }, { label: "Dorn and its land gone" });
 
     // An Azgaar map brings its states by name.
-    const files = page.locator(`${root}[data-tour="region-files"] input[type="file"][accept*="json"]`).first();
+    const files = page.locator(`${root}input[type="file"][accept*="geojson"]`).first();
     await files.setInputFiles({ name: "marn.json", mimeType: "application/json", buffer: Buffer.from(azgaarExport()) });
     await eventually(async () => (await stored()).kingdoms.list.map((kingdom) => kingdom.name).join() === "Kingdom of Marn,Tessaly", { label: "the export's two kingdoms" });
-    await eventually(async () => /2 kingdoms came with it\./.test((await visible(page.locator(`${root}[data-tour="region-files"]`)).textContent()) ?? ""), { label: "the import says so" });
+    await eventually(async () => /2 kingdoms came with it\./.test((await visible(page.locator(`${root}p[role="status"]`, { hasText: "Read 100 cells" })).textContent().catch(() => "")) ?? ""), { label: "the import says so" });
     await canvas.scrollIntoViewIfNeeded();
     await untilStill(page).catch(() => undefined);
     await t.shot("azgaar");
