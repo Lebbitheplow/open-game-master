@@ -27,7 +27,7 @@ import { searchRefusal, searchReport, stealthHeld, type Searched } from "@/lib/d
 import { enemyExhaustion } from "@/lib/dm/monster-abilities";
 import { wordedDmRoll } from "@/lib/dm/roll-card";
 import type { ToolError } from "@/lib/dm/tool-errors";
-import { checkSaid, foeCheckParts, namedCheck } from "@/lib/roll-parts";
+import { checkSaid, foeCheckParts } from "@/lib/roll-parts";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { computeSheetDerived } from "@/lib/srd";
 
@@ -46,10 +46,9 @@ export function unfoundHeroes(campaign: Campaign, encounter: Encounter, enemy: E
 // has (enemy-numbers.ts watchfulPassivePerception). A character fighting the
 // party looks as the character it is.
 function perceptionCheck(campaign: Campaign, turn: DmTurn, enemy: EncounterEnemy): number {
-  const said = checkSaid("search");
   const asSheet = isSheetFoe(enemy) ? getSheetById(enemy.id) : null;
   if (asSheet) {
-    const check = rollCharacterCheck(campaign, asSheet, { skill: "perception" }, namedCheck(said), turn);
+    const check = rollCharacterCheck(campaign, asSheet, { skill: "perception" }, checkSaid("search", { named: true }), turn);
     return check.autoFailed ? 0 : check.total;
   }
   const advantage = mergeAdvantage([
@@ -58,7 +57,7 @@ function perceptionCheck(campaign: Campaign, turn: DmTurn, enemy: EncounterEnemy
     ...(keenSensesOf(enemy.stats).length ? ["advantage" as const] : []),
   ]);
   const modifier = enemy.stats.skills?.perception ?? passivePerceptionFor(enemy.stats) - 10;
-  return wordedDmRoll(campaign.id, turn, "skill_check", foeCheckParts(enemy, { skill: "perception" }, said), d20Expression(modifier, advantage), {
+  return wordedDmRoll(campaign.id, turn, "skill_check", foeCheckParts(enemy, { skill: "perception" }, checkSaid("search")), d20Expression(modifier, advantage), {
     roller: "enemy",
     kind: "check",
     who: enemy.displayName,
