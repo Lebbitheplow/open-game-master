@@ -16,7 +16,9 @@
 //   - a snapshot the server lost, or one that turned out not to be reused,
 //     is written again;
 //   - a server that forgets a first message its slot still held has it saved
-//     after a turn's first call and put back after every turn.
+//     after a turn's first call and put back after every turn;
+//   - a companion's answer to a question and an out-of-character answer are
+//     read on the table's own slot, from the first messages of its turns.
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
@@ -27,6 +29,7 @@ import { call, fakeModel, held, reply, settleQueue } from "./lib/enforce-narrato
 // would be sent ahead.
 process.env.DM_TURN_WARMUP = "1";
 
+const { THIS_MOMENT_HEADING } = await import("../src/lib/prompt-boundary.ts");
 const { test, finish } = suite("test-enforce-prompt-snapshot");
 const { fileToWrite, helperSlotFor, slotActionsOffered, slotIsEmpty, snapshotFileName, turnSlotFor, withEntry, withoutFile, SNAPSHOT_FILES } =
   await import("../src/lib/dm/prompt-snapshot-logic.ts");
@@ -109,15 +112,15 @@ const head = (request) => request.messages[0].content;
 const sentAhead = (request) => request.messages.length === 2 && /The table is reading/.test(String(request.messages[1].content));
 // Past the turn's end, the check the table's events schedule after it, any
 // warm-up, and a save posted as the turn ended.
-const quiet = async () => {
-  await settleQueue(world.campaignId);
+const quiet = async (narrator = model, table = world) => {
+  await settleQueue(table.campaignId);
   let seen = -1;
   const until = Date.now() + 8_000;
   while (Date.now() < until) {
-    if (!globalThis.__odmTurnHeadChecks?.size && !globalThis.__odmTurnWarmups?.size && seen === model.slotLog.length) {
+    if (!globalThis.__odmTurnHeadChecks?.size && !globalThis.__odmTurnWarmups?.size && seen === narrator.slotLog.length) {
       break;
     }
-    seen = model.slotLog.length;
+    seen = narrator.slotLog.length;
     await new Promise((resolve) => setTimeout(resolve, 120));
   }
 };
@@ -324,6 +327,60 @@ await test("A server that forgets a first message it held has it saved after the
   await model.turn(world, "I look into the yard.", alden.id, alden.userId);
   await quiet();
   assert.deepEqual(actions(), ["restore:0:0", "restore:0:1"]);
+});
+
+// A question to a companion is answered with no tool loop, and went out on
+// whatever slot was believed to hold its prompt: with the app just started
+// none was named, and after a restart, a fight or a change of the rules the
+// whole prompt was read on the helpers' slot and again on the table's.
+await test("A question to a companion and one out of character are read on the table's own slot, from the same first messages as a turn.", async () => {
+  const talk = await fakeModel({ slots: 2 });
+  const talkWorld = await openWorld({ gameSettings: { ttsEnabled: false } });
+  talk.pointAt(talkWorld);
+  const arin = hero(talkWorld, "Arin Tay");
+  const joined = await talkWorld.invoke("add_companion", { name: "Maren", class: "fighter", race: "human", level: 1, kind: "party", gender: "Female", personality: "Careful." });
+  assert.ok(joined.ok, joined.error);
+  talkWorld.say("dm", "A book and a shield lie on the table.");
+  const play = async (line, text) => {
+    talk.slotLog.length = 0;
+    talk.script([reply({ text })]);
+    await talk.turn(talkWorld, line, arin.id, arin.userId);
+    await quiet(talk, talkWorld);
+    const asked = talk.requests.filter((request) => !sentAhead(request));
+    assert.ok(asked.length >= 1 && asked.every((request) => request.id_slot === 0), `"${line}" was sent to slot ${asked.map((request) => request.id_slot)}`);
+    return asked[0];
+  };
+  const answer = JSON.stringify({ answer: "I could not say." });
+  // The app's first call to this narrator.
+  const first = await play('"Maren, is the book magical?"', answer);
+  assert.match(first.messages.at(-1).content, /^Answer this as "Maren"/, "the question took another path: the fixture proves nothing");
+  assert.equal(first.tool_choice, "none");
+  const turn = await play("I sit down.", "The bench creaks.");
+  const second = await play('"Maren, is the shield old?"', answer);
+  const aside = await play("(ooc) @GM how does cover work here?", "Half cover adds two to AC.");
+  assert.match(aside.messages.at(-1).content, /out of character/, "the aside took another path: the fixture proves nothing");
+  const next = await play("I stand up again.", "The bench creaks once more.");
+  for (const [what, request] of [["the first answer", first], ["the second answer", second], ["the aside", aside], ["the turn after", next]]) {
+    assert.deepEqual(request.tools, turn.tools, `${what} was read behind other tools`);
+    assert.deepEqual(request.messages.slice(0, 2), turn.messages.slice(0, 2), `${what} does not open on the rules and the standing state`);
+    assert.ok(request.messages[2].content.startsWith(THIS_MOMENT_HEADING), `${what} has the moment elsewhere`);
+  }
+
+  // The server restarted: the answer has the first message put back.
+  talk.slots.restart();
+  await play('"Maren, is the door open?"', answer);
+  assert.deepEqual(talk.slotLog.map((entry) => `${entry.action}:${entry.slot}:${entry.after}`), ["restore:0:0"], "a restarted server was left to read the prompt again");
+
+  // Advice has a prompt of its own, a few hundred words with nothing of the
+  // turn's in it, and takes nothing the table's slot keeps.
+  talk.script([reply({ text: JSON.stringify(["I would leave the book."]) })]);
+  await talk.turn(talkWorld, '"Maren, should we take the book?"', arin.id, arin.userId);
+  await quiet(talk, talkWorld);
+  const [advice] = talk.requests;
+  assert.equal(advice.messages.length, 1);
+  assert.ok(advice.messages[0].content.length < 4_000);
+  assert.equal(advice.id_slot, 1, "advice was read over the turn's prompt");
+  talk.close();
 });
 
 process.env.DM_TURN_WARMUP = "0";

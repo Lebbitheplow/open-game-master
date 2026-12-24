@@ -19,6 +19,14 @@ export const THIS_TURN_HEADING = "=== THIS TURN ===";
 // framing, so the part still reads as authoritative there.
 export const THIS_MOMENT_HEADING = "=== GAME STATE, THIS MOMENT (authoritative; never contradict) ===";
 
+// In a fight, for a narrator whose server keeps the prompt it read, the state
+// that every round changes is told after the transcript, right before the
+// lines the turn answers (prompt.ts fightStateLast). This opens it; it ends
+// on FIGHT_STATE_CUE, which hands the turn to those lines.
+export const THIS_ROUND_HEADING = "=== GAME STATE, THIS ROUND (authoritative; never contradict) ===";
+export const FIGHT_STATE_CUE =
+  "What the table did since your last narration follows. Resolve it with your tools, then write the narration.";
+
 // Opens a fight's own rules (src/lib/dm/prompt.ts fightRulesText). A chat
 // model reads them as a message of their own after the rules, and a turn whose
 // fight began mid-turn reads them after FIGHT_BEGUN_NOTE; the guard against a
@@ -42,4 +50,15 @@ export const MOMENT_INSTRUCTION =
 export function splitAtMoment(text: string): { standing: string; moment: string } {
   const at = text.indexOf(THIS_MOMENT_HEADING);
   return at < 0 ? { standing: text, moment: "" } : { standing: text.slice(0, at).trimEnd(), moment: text.slice(at) };
+}
+
+// A fight's turn-to-turn part cut the same way: what outlasts a round (""
+// when it is only the heading), and the round.
+export function splitAtRound(moment: string): { standing: string; round: string } {
+  const at = moment.indexOf(THIS_ROUND_HEADING);
+  if (at < 0) {
+    return { standing: moment, round: "" };
+  }
+  const standing = moment.slice(0, at).trimEnd();
+  return { standing: standing === THIS_MOMENT_HEADING ? "" : standing, round: moment.slice(at) };
 }

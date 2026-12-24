@@ -16,6 +16,7 @@
 import { argsOf, modelCallsIn, resultOf, textOf, type StoredMessage } from "@/lib/dm/card-score-logic";
 import { DIRECT_CALL_ID_PREFIX, INTENT_CORRECTION_MARK } from "@/lib/dm/intent-logic";
 import { AGENT_MARK, UNBUILT_TURN_MARK } from "@/lib/dm/agent-mark";
+import { THIS_ROUND_HEADING } from "@/lib/prompt-boundary";
 
 // A person's call at a test table, kept on their turn in the conversation's
 // own shape (src/lib/dm/invoke.ts), so it reads like any other call here.
@@ -123,7 +124,7 @@ export type TraceTurnInput = {
   conversation: readonly StoredMessage[];
   narrationParts: readonly string[];
   rollIds: readonly string[];
-  contextTrace: { shape?: { historyStart: number; historyEnd: number; promptMessages: number } } | null;
+  contextTrace: { shape?: { historyStart: number; historyEnd: number; answersEnd?: number; promptMessages: number } } | null;
   createdAt: string;
   updatedAt: string;
   revertedAt?: string | null;
@@ -178,10 +179,13 @@ function ownStart(turn: TraceTurnInput): number {
 // The table's lines since the GM last spoke, as the prompt carried them.
 function answeredLines(turn: TraceTurnInput): string[] {
   const shape = turn.contextTrace?.shape;
-  if (!shape || shape.historyEnd <= shape.historyStart) {
+  // In a fight the round's state stands between the transcript and these
+  // lines (prompt.ts fightStateLast): it is no line of the table's.
+  const end = shape?.answersEnd ?? shape?.historyEnd ?? 0;
+  if (!shape || end <= shape.historyStart) {
     return [];
   }
-  const history = turn.conversation.slice(shape.historyStart, shape.historyEnd);
+  const history = turn.conversation.slice(shape.historyStart, end).filter((message) => !textOf(message.content).startsWith(THIS_ROUND_HEADING));
   let from = 0;
   history.forEach((message, index) => {
     if (message.role === "assistant") {

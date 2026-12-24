@@ -146,6 +146,10 @@ again. llama-server's default checkpoint settings are enough; nothing needs sett
 | Qwen3.6-35B at Q2, AMD BC-250 | about 145 s | 14 to 33 s |
 | Qwen3.5 9B at Q4, AMD BC-250 | about 55 s | 13 to 26 s |
 
+In a fight a local narrator is told what every round changes (the order, hit
+points, places, slots and conditions) after the transcript, right before the
+players' newest lines, so a blow does not have the transcript read again.
+
 A fight has its own rules, which ride in a message of their own after the
 rules, so the rules at the prompt's start stay the same in and out of a fight.
 On a window of about 70K tokens or more the tool list does too: it holds the
