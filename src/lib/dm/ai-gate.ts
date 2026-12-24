@@ -26,7 +26,7 @@ import { hiddenNow } from "@/lib/dm/board-hidden";
 import { getRoll, type StoredRoll } from "@/lib/db/rolls";
 import { awayRefusal, canCrossAway } from "@/lib/dm/fight-away-logic";
 import { sceneCallRefusal } from "@/lib/dm/party-split";
-import { lentGearHeld, spendUnasked } from "@/lib/dm/player-word";
+import { LOOK_GATED, lentGearHeld, lookedOnly, lootLookedOnly, moveUnstated, spendUnasked } from "@/lib/dm/player-word";
 import { isValidExpression } from "@/lib/dice";
 import { spellFactsFor, spellMechanicsFor } from "@/lib/content";
 import { contentName } from "@/lib/content/names";
@@ -67,6 +67,11 @@ export type GateContext = {
   campaign: Campaign;
   turn: DmTurn;
   sheetsById: Map<string, CharacterSheet>;
+  // The server's own call, carried out for something the narration or a
+  // player's words already settled (turn.ts runItemCall, a slotless cast):
+  // the players'-words gates below hold the model's calls, never the
+  // engine's, and no read of those words is made for it.
+  engine?: boolean;
 };
 
 // The call to run (its arguments, perhaps with the server's own roll in
@@ -114,7 +119,7 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
   }
   // Dice sent to a damage or healing tool are rolled by the server whoever
   // sends them (the console's forms take dice too).
-  if (ctx.turn.actor !== "ai") {
+  if (ctx.turn.actor !== "ai" || ctx.engine) {
     return NUMBER_TOOLS.has(name) && typeof args.dice === "string" ? number(ctx, args, name === "heal" ? "healing" : "damage", targetOf(name, args)) : { args: rawArguments };
   }
   // A stand-in plays a lent hero with what it carries; giving its gear away
@@ -122,6 +127,14 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
   const lent = lentGearHeld(ctx.campaign, name, args, ctx.sheetsById);
   if (lent) {
     return { result: lent };
+  }
+  // Words that only look or ask change nothing (player-word.ts lookedOnly).
+  if (LOOK_GATED.has(name)) {
+    const ref = String((typeof args.characterId === "string" ? args.characterId : args.token) ?? "");
+    const looked = ref ? lookedOnly(ctx.campaign.id, ctx.turn, resolveSheetRef(ref, [...ctx.sheetsById.values()], ctx.sheetsById) ?? null) : null;
+    if (looked) {
+      return { result: looked };
+    }
   }
   switch (name) {
     case "apply_damage":
@@ -190,6 +203,13 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     case "party_award": {
       const twice = fightXpTwice(ctx, name, args);
       return twice ? { result: twice } : { args: rawArguments };
+    }
+    // Loot answers a find, never a look or a count of one's own purse; a party
+    // moves when a player says it goes (player-word.ts).
+    case "roll_treasure":
+    case "move_party": {
+      const held = name === "roll_treasure" ? lootLookedOnly(ctx.campaign.id, ctx.turn) : moveUnstated(ctx.campaign.id, ctx.turn);
+      return held ? { result: held } : { args: rawArguments };
     }
     // Coin a purse does not hold is not paid (coinShort below).
     case "modify_gold": {

@@ -29,7 +29,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { Campaign } from "@/lib/db/campaigns";
 import { listEnemies } from "@/lib/db/encounters";
-import { askedDeedRefusal, askedSpendRefusal, askedSwayRefusal, deedCheck, heldOff, heldOffRefusal, heldRefusal, onlyAsked, onlyAskedAbout, onlySpoke, readPlayerWord, spokenDeedRefusal, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
+import { movedUnstatedRefusal, statesNoGoing, lookedOnlyRefusal, lookedLootRefusal, onlyLooks, askedDeedRefusal, askedSpendRefusal, askedSwayRefusal, deedCheck, heldOff, heldOffRefusal, heldRefusal, onlyAsked, onlyAskedAbout, onlySpoke, readPlayerWord, spokenDeedRefusal, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
 import { keptWordReading, readWords } from "@/lib/dm/player-word-read";
 import { LEAD_NOTE_PREFIX } from "@/lib/campaign-types";
 import { englishEndsTurn } from "@/lib/dm/claims-logic";
@@ -200,6 +200,34 @@ export function spendUnasked(campaignId: string, actor: Pick<DmTurn, "actor"> | 
   return onlyAskedAbout(lines.map((line) => ({ content: line.content, card: line.intent?.card ?? null })), english) ? { error: askedSpendRefusal(full.name), retry: true } : null;
 }
 
+// A state change for a character whose player only looked or asked is
+// refused (Jan's hole case: "Ich schaue mir das Loch an" must only describe).
+// A refusal at call time, the tool list never changes, so the prompt cache
+// holds. Out of a fight only; in one characterCallUnasked holds the turn.
+export function lookedOnly(campaignId: string, actor: Pick<DmTurn, "actor"> | null, sheet: Pick<CharacterSheet, "id" | "name"> | null): ToolError | null {
+  if (actor?.actor !== "ai") {
+    return null;
+  }
+  const campaign = getCampaignById(campaignId);
+  const full = sheet ? getSheetById(sheet.id) : null;
+  const encounter = getActiveEncounter(campaignId);
+  if (!campaign || !sheet || !full || aiPlaysSheet(campaign, full) || leadDirected(campaignId) || (encounter && encounter.kind !== "scene")) {
+    return null;
+  }
+  const lines = wordsSinceDm(campaignId);
+  if (!lines.some((line) => line.characterId === sheet.id)) {
+    return null;
+  }
+  const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
+  const said = lines.map((line) => ({ content: line.content, card: line.intent?.card ?? null }));
+  const text = lines.map((line) => line.content).join("\n\n");
+  const reading = english || said.some((line) => line.card) ? null : keptWordReading(campaign, text);
+  if (!onlyLooks(said, english, reading?.looks === true)) {
+    return null;
+  }
+  return { error: lookedOnlyRefusal(full.name), retry: true };
+}
+
 // The refusal of a deed's check (a climb, a leap, a sneak: player-word-logic.ts
 // deedCheck) that no one at the table chose, or null: every line any player
 // wrote since the DM last spoke only asks or listens, and a character the
@@ -258,6 +286,52 @@ export function moveHeldOff(campaignId: string, actor: Pick<DmTurn, "actor"> | n
   return { error: heldOffRefusal(names), retry: true };
 }
 
+// The refusal of the AI's move_party while no player line since the GM spoke
+// says the party goes or arrives (play test r32: "Ich durchsuche das Lager"
+// had the party moved). English by a conservative reading of the lines
+// (statesNoGoing); another language only when the utility model's kept
+// reading says moves=false (prepareWordFor reads it first), an unknown
+// reading lets the move through. No line at all, a Hand card, the lead's
+// direction, a fight and a person at the console are not held.
+export function moveUnstated(campaignId: string, actor: Pick<DmTurn, "actor"> | null): ToolError | null {
+  if (actor?.actor !== "ai") {
+    return null;
+  }
+  const campaign = getCampaignById(campaignId);
+  const encounter = getActiveEncounter(campaignId);
+  if (!campaign || leadDirected(campaignId) || (encounter && encounter.kind !== "scene")) {
+    return null;
+  }
+  const lines = wordsSinceDm(campaignId);
+  if (!lines.length || lines.some((line) => line.intent?.card)) {
+    return null;
+  }
+  const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
+  const said = lines.map((line) => ({ content: line.content, card: null }));
+  const held = english ? statesNoGoing(said) : keptWordReading(campaign, lines.map((line) => line.content).join("\n\n"))?.moves === false;
+  return held ? { error: movedUnstatedRefusal(), retry: true } : null;
+}
+
+// Coin or loot the server pays by itself (roll_treasure) answers something
+// found, never a look or a count of what one holds (play test r32: "Ich
+// zähle mein Gold." paid 90 gold each). Refused while every line since the GM
+// spoke only looks; the same reading as closeUnasked, own words.
+export function lootLookedOnly(campaignId: string, actor: Pick<DmTurn, "actor"> | null): ToolError | null {
+  if (actor?.actor !== "ai") {
+    return null;
+  }
+  const campaign = getCampaignById(campaignId);
+  const encounter = getActiveEncounter(campaignId);
+  if (!campaign || leadDirected(campaignId) || (encounter && encounter.kind !== "scene")) {
+    return null;
+  }
+  const lines = wordsSinceDm(campaignId);
+  const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
+  const said = lines.map((line) => ({ content: line.content, card: line.intent?.card ?? null }));
+  const reading = english || !said.length || said.some((line) => line.card) ? null : keptWordReading(campaign, lines.map((line) => line.content).join("\n\n"));
+  return said.length && onlyLooks(said, english, reading?.looks === true) ? { error: lookedLootRefusal(), retry: true } : null;
+}
+
 // The lead's direction since the DM last spoke: the party's choice, made.
 function leadDirected(campaignId: string): boolean {
   return sinceDm(campaignId).some((message) => message.authorType === "system" && message.content.startsWith(LEAD_NOTE_PREFIX));
@@ -290,6 +364,10 @@ function spokenOnly(campaign: Campaign, skill?: string): string | null {
 // only spoke has their words read in every language, English too, so
 // deedUnasked knows whether anyone chose the deed (PR 1264). One short read,
 // kept, and only on such a call.
+// The calls a look-only line may not make (lookedOnly). Not grant_item: the
+// world may hand a hero a thing whatever the player wrote.
+export const LOOK_GATED = new Set(["remove_item", "handle_item", "modify_gold", "move_token"]);
+
 export async function prepareWordFor(campaign: Campaign, actor: Pick<DmTurn, "actor"> | null, rawArguments: string, name?: string): Promise<void> {
   if (actor?.actor !== "ai") {
     return;
@@ -310,6 +388,14 @@ export async function prepareWordFor(campaign: Campaign, actor: Pick<DmTurn, "ac
   }
   if ((campaign.gameSettings.tableLanguage ?? "english") === "english") {
     return;
+  }
+  // A state change after words that may only look: read them once (kept by
+  // text, so one read a turn), for lookedOnly.
+  if (name && (LOOK_GATED.has(name) || name === "roll_treasure" || name === "move_party") && !getActiveEncounter(campaign.id)?.orderReady) {
+    const lines = wordsSinceDm(campaign.id);
+    if (lines.length && !lines.some((line) => line.intent?.card)) {
+      await readWords(campaign, lines.map((line) => line.content).join("\n\n"));
+    }
   }
   const encounter = getActiveEncounter(campaign.id);
   const current = encounter?.orderReady && encounter.kind !== "scene" ? encounter.order[encounter.turnIndex] : null;
