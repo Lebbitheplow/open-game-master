@@ -2230,6 +2230,7 @@
     "lib/dm/monster-traits.ts#toLowerCase": [["key",1,"damage type"],["english-source",1,"reference: SRD trait names at the start of a block's line"]],
     "lib/dm/monster-traits.ts#[a-z]": [["english-source",1,"the trait names a block prints that the engine runs (stat-block text)"]],
     "lib/dm/mount-tools.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/mutation-math.ts#str-list": [["key",1,"the row fields that make a carried thing its own (infusion, storedSpells, ...): schema field names, never text a person writes"]],
     "lib/dm/mutation-math.ts#toUpperCase": [["display",1,"ability abbreviation shown"]],
     "lib/dm/mutations.ts#str-case": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/mutations.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",1,"tool names: heal and use_item ask a companion's conduct first (issue 503 Phase 4)"],["key",1,"tool names: a heal list is one casting, resolved inside its call (healList, issue 902)"],["key",1,"tool names: an offer is held to what grant_item or a purchase would refuse of the item it names (offerArgsRefusal, issue 1317)"],["key",1,"the tool's own name (heal), for the refusal that says where a spell on someone with no sheet goes"]],
@@ -2272,6 +2273,7 @@
     "lib/dm/pact-players.ts#str-list": [["key",1,"secret action kinds, the engine vocabulary"]],
     "lib/dm/party-conduct.ts#str-case": [["key",1,"tool names: the calls a lasting companion's conduct is asked of (issue 503 Phase 4)"]],
     "lib/dm/party-story.ts#[a-z]": [["key",1,"code-fence language tag"]],
+    "lib/dm/party-logic.ts#str-list": [["key",2,"the row fields that say how a holder wears a thing, and those read in the pack's own way: schema field names, never text a person writes"]],
     "lib/dm/party-tools.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/pc-attack-parked.ts#str-list": [["key",1,"the answer's field names the table's note reads, in order"]],
     "lib/dm/pc-attack-approach.ts#str-eq": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
@@ -4366,7 +4368,7 @@
         "display-only calendar year/day boundary in translateCalendarClause"
       ]
     ],
-    "app/campaigns/[campaignId]/MessageParts.tsx#re-word": [["display",86,"display-only translation of DB-stored English system note and player action templates"],["display",9,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
+    "app/campaigns/[campaignId]/MessageParts.tsx#re-word": [["display",89,"display-only translation of DB-stored English system note and player action templates"],["display",9,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
     "app/campaigns/[campaignId]/MessageParts.tsx#re-affix": [
       [
         "display",

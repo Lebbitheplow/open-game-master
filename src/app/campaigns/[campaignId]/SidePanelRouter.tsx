@@ -559,6 +559,7 @@ export function SidePanelRouter({
                 goneRefreshKey={relationshipsVersion}
                 party={campaign?.party}
                 arrangesFormation={isLead || adjudicates}
+                runsTable={adjudicates}
                 partyStory={
                   campaign?.gameSettings
                     ? {

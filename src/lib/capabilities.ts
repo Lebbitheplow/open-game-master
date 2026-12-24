@@ -603,6 +603,10 @@ export const SERVER_FEATURES = {
   // POST /api/campaigns/[id]/battle-map/part. An older host refuses the brush
   // and the deeds and drops the list unread, so none of it is drawn there.
   movingParts: true,
+  // The party stash in the Party panel (issue #1593): POST
+  // /api/campaigns/[id]/party/stash. An older host answers it with a 404, and
+  // its shared pack loses a wand's charges, so the row is not drawn there.
+  partyStash: true,
   // The creators' tools: Adjust on an item or a spell (its data's `adjust`
   // and `adjustBase`, which an older host's save drops unread, so the picks
   // could not be taken off again), an entry's earlier versions

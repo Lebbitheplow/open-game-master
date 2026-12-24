@@ -144,6 +144,16 @@ const word = (value: unknown): string | null => (typeof value === "string" && va
 const amount = (value: unknown): number | null => (typeof value === "number" && Number.isFinite(value) ? value : null);
 const words = (value: unknown): string[] => (Array.isArray(value) ? value.map(word).filter((entry): entry is string => entry !== null) : []);
 const times = (qty: number | null) => (qty !== null && qty > 1 ? ` x${qty}` : "");
+// The things and coin of one side of a party stash move, or "" for neither.
+function stashWords(lines: unknown, copper: unknown, t: Say): string {
+  const locale: Locale = (t as { locale?: Locale }).locale ?? "en";
+  const things = (Array.isArray(lines) ? lines : []).flatMap((line: Delta) => {
+    const name = word(line?.name);
+    return name ? [`${contentName("items", name, locale)}${times(amount(line.qty))}`] : [];
+  });
+  const coin = amount(copper) ?? 0;
+  return [...things, ...(coin > 0 ? [formatPrice(coin, " ", locale)] : [])].join(", ");
+}
 const gold = (t: Say, copper: number) => t("{amount} gold", { amount: Math.round(copper) / 100 });
 
 function deathState(t: Say, name: string, delta: Delta): string {
@@ -285,6 +295,12 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
     case "trade": {
       const partner = word(delta.with);
       return partner ? t("{name} trades with {partner}", { name, partner }) : t("{name} trades", { name });
+    }
+    // Things and coin put in the party stash or taken from it (party-stash.ts).
+    case "party_stash": {
+      const put = stashWords(delta.put, delta.putCp, t);
+      const took = stashWords(delta.took, delta.takeCp, t);
+      return put && took ? t("{name} puts {put} in the party stash and takes {took}", { name, put, took }) : put ? t("{name} puts {things} in the party stash", { name, things: put }) : t("{name} takes {things} from the party stash", { name, things: took });
     }
     case "purchase": {
       const selling = delta.action === "sell";
