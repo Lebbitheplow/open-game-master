@@ -1,17 +1,19 @@
 // Pure helpers for spotting DM tool calls that leaked into narration as
-// literal text. Six leak shapes exist: bracket style
+// literal text. Seven leak shapes exist: bracket style
 // ("[request_roll characterId=... kind=custom]"), the model's NATIVE
 // XML dialect ("<tool_call><function=enemy_attack><parameter=enemyId>..."),
 // which reaches us whenever llama-server's extraction misses it, an agent
 // program's call written out in the Anthropic style (invokeToolCallRegex
-// below), bare JSON arguments (findBareJsonObjects below), and arguments one
-// to a line or a tool written as a function (written-calls.ts, issue 1025).
+// below), bare JSON arguments (findBareJsonObjects below), arguments one to a
+// line or a tool written as a function (written-calls.ts, issue 1025), and a
+// call in the model's own control tokens (token-calls.ts, issue 1581).
 // A card's line, or another line of the server's, copied back from the
 // conversation (withoutServerLines below) is no call, and goes the same way.
 // Kept dependency-free so client components can import it; the tool names
 // are tool-names.ts's.
 
 import { DM_TOOL_NAME_PATTERN, ID_KEYS } from "./tool-names.ts";
+import { findTokenCalls, TOKEN_CALL_REMAINS_SOURCE } from "./token-calls.ts";
 import { cutSpans, withoutWrittenCalls } from "./written-calls.ts";
 
 export { DM_TOOL_NAME_PATTERN } from "./tool-names.ts";
@@ -309,12 +311,17 @@ function balancedObjectEnd(text: string, start: number): number {
   return -1;
 }
 
+// A call in control tokens, and any of its tokens left on their own, cut.
+export function withoutTokenCalls(text: string): string {
+  return cutSpans(text, findTokenCalls(text)).replace(new RegExp(TOKEN_CALL_REMAINS_SOURCE, "g"), "");
+}
+
 export function stripToolText(text: string): string {
   // The written calls go before the ids: "characterIds=[...]" on a line of
   // its own is an argument line, and cutting its id first leaves the "]".
   const cleaned = withoutIdArguments(
     withoutWrittenCalls(
-      withoutServerLines(text).replace(toolTextRegex(), "").replace(xmlToolCallRegex(), "").replace(fakeRollMarkerRegex(), ""),
+      withoutServerLines(withoutTokenCalls(text)).replace(toolTextRegex(), "").replace(xmlToolCallRegex(), "").replace(fakeRollMarkerRegex(), ""),
     ),
   ).replace(/[ \t]{2,}/g, " ");
   const objects = findBareJsonObjects(cleaned);

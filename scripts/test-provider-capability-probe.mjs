@@ -59,6 +59,11 @@ const server = http.createServer(async (req, res) => {
 
   const last = body.messages.at(-1);
   if (last?.role === "tool") {
+    // A model that does as it is told: words the ask forbids are not written.
+    if (body.messages.some((message) => /not answer in prose/i.test(String(message.content)))) {
+      res.end(JSON.stringify({ choices: [{ message: { role: "assistant", content: "" } }] }));
+      return;
+    }
     res.end(JSON.stringify({ choices: [{ message: { role: "assistant", content: "Инструмент подтверждён." } }] }));
     return;
   }
