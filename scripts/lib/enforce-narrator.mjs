@@ -140,7 +140,8 @@ export async function settleQueue(campaignId, ms = 30_000) {
 // the chat requests, in model.slotLog. model.slots says what the test wants
 // of it next: restart() empties the slots as a restarted server's are,
 // loseFiles() forgets the files, restoreAfter(ms) keeps a restore waiting on
-// its slot, and cached is what each reply reports reused.
+// its slot, and cached is what each reply reports reused. With noSlotSave it
+// was started without --slot-save-path: it has the slots and not the actions.
 //
 // fakeModel({ counts: { share: 0.7 } }) is a llama-server that renders a
 // request by its template and counts it (src/lib/dm/tool-cost.ts): it answers
@@ -159,7 +160,7 @@ export async function settleQueue(campaignId, ms = 30_000) {
 // Either kind answers 500, in llama-server's words, to a request whose
 // history holds a call with arguments that are no JSON (strict-chat-shape.mjs
 // unreadableCallArguments).
-export async function fakeModel({ slots = 0, counts = null, strict = true } = {}) {
+export async function fakeModel({ slots = 0, counts = null, strict = true, noSlotSave = false } = {}) {
   const shapeFaults = [];
   const counted = [];
   let script = [];
@@ -244,6 +245,9 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
       return json(200, Array.from({ length: slots }, (_, id) => ({ id, id_task: slotState.restarted ? -1 : 7, n_prompt_tokens: slotState.restarted ? 0 : 30_000 })));
     }
     const action = /^\/slots\/(\d+)$/.exec(url.pathname);
+    if (req.method === "POST" && action && noSlotSave) {
+      return json(501, { error: { code: 501, message: "This server does not support slots action. Start it with `--slot-save-path`", type: "not_supported_error" } });
+    }
     if (req.method === "POST" && action) {
       const kind = url.searchParams.get("action");
       const file = String(body?.filename ?? "");
