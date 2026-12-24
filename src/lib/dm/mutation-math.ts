@@ -168,10 +168,22 @@ export function handedOverRow<Row extends EquipmentRow>(row: Row, qty: number, m
   return carriedAsRounds({ ...(rest as Row), ...whole, ...bond }, qty);
 }
 
+// What makes one row its own thing beside another of the same name: an
+// infusion laid in it, the spells a ring holds, whose pact or attunement it
+// is, how far it has grown. Joined by name alone, an infused longsword handed
+// to someone carrying a plain one became two plain longswords (issue #1593).
+const OWN_MARKS = ["infusion", "storedSpells", "conjured", "pact", "attuned", "attunedBy", "transmuted", "enhancements", "growth", "beadsSpent", "powerCharges"] as const;
+
+function sameMarks(a: EquipmentRow, b: EquipmentRow): boolean {
+  const mark = (row: EquipmentRow, field: string) => JSON.stringify((row as Record<string, unknown>)[field] || null);
+  return OWN_MARKS.every((field) => mark(a, field) === mark(b, field));
+}
+
 // Whether two rows are the same thing, the rule grantItemMath merges by:
-// one name, known or unknown alike, one spell and one entry.
+// one name, known or unknown alike, one spell, one entry and the same marks.
 export function sameItemRow(a: EquipmentRow, b: EquipmentRow): boolean {
   return (
+    sameMarks(a, b) &&
     textKey(a.name) === textKey(b.name) &&
     isIdentified(a) === isIdentified(b) &&
     (a.slug ?? "") === (b.slug ?? "") &&

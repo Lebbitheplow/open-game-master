@@ -271,6 +271,13 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
       : t("Act {n} begins.", { n: m[1] });
     return `${head}${m[3]}`;
   }
+  // Things moved in or out of the party stash (src/lib/dm/party-stash-logic.ts stashNote).
+  m = /^(.+?) puts (.+) in the party stash and takes (.+)\.$/.exec(raw);
+  if (m) return t("{name} puts {put} in the party stash and takes {took}.", { name: m[1], put: m[2], took: m[3] });
+  m = /^(.+?) puts (.+) in the party stash\.$/.exec(raw);
+  if (m) return t("{name} puts {things} in the party stash.", { name: m[1], things: m[2] });
+  m = /^(.+?) takes (.+) from the party stash\.$/.exec(raw);
+  if (m) return t("{name} takes {things} from the party stash.", { name: m[1], things: m[2] });
   m = /^([^.\n]+?) mounts up: (.+)\.$/.exec(raw);
   if (m) {
     return t("{name} mounts up: {mount}.", { name: m[1], mount: translateMountDesc(t, m[2]) });

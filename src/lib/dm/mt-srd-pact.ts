@@ -27,6 +27,7 @@
 
 import { listDroppedItems, takeFromDroppedItem } from "@/lib/db/dropped-items";
 import { listSheets, patchSheet } from "@/lib/db/sheets";
+import { rewriteStash } from "@/lib/dm/party-stash";
 import { publishPersisted } from "@/lib/events";
 import { textKey } from "@/lib/language/text-logic";
 import type { EquipmentItem } from "@/lib/schemas/sheet";
@@ -113,8 +114,8 @@ export function settlePact(ownerId: string, existing: Watched, next: Watched): b
   return apart(existing) && !apart(next) && !held && !ownWrites;
 }
 
-// The warlock's conjured weapon, gone from the ground and from every other
-// sheet. What vanished, for the caller's line.
+// The warlock's conjured weapon, gone from the ground, the party's shared
+// pack and every other sheet. What vanished, for the caller's line.
 export function vanishStrays(campaignId: string, ownerId: string): string[] {
   const mark = conjuredMark(ownerId);
   const gone: string[] = [];
@@ -124,6 +125,7 @@ export function vanishStrays(campaignId: string, ownerId: string): string[] {
       gone.push(dropped.item.name);
     }
   }
+  gone.push(...rewriteStash(campaignId, (row) => (row.pact === mark ? null : row)).map((row) => row.name));
   for (const sheet of listSheets(campaignId)) {
     if (sheet.id === ownerId || !sheet.equipment.some((item) => item.pact === mark)) {
       continue;

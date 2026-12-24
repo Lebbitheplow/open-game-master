@@ -2,10 +2,9 @@ import { normalizeReputation } from "@/lib/dm/faction-logic";
 import { normalizeFavour, normalizePatrons, normalizeRankEffects, type FavourBook, type RankEffect } from "@/lib/dm/faction-ranks-logic";
 import { describeFormation, normalizeFormationChange, type FormationChange } from "@/lib/dm/formation-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
-import { textKey } from "@/lib/language/text-logic";
-import { lineNamed } from "@/lib/srd/item-row";
 import { listedItemTags } from "@/lib/schemas/item-tags";
-import type { ItemFacts } from "@/lib/dm/mutation-math";
+import { equipmentItemSchema, type EquipmentItem } from "@/lib/schemas/sheet";
+import { addRowMath } from "@/lib/dm/mutation-math";
 import { PARTY_BACKSTORY_MAX } from "@/lib/dm/party-story";
 import { normalizeAway, normalizeCame, normalizeCut, normalizeParting, type PartyCame, type PartyCut, type PartyGroup, type PartyParting } from "@/lib/dm/party-split-logic";
 
@@ -21,21 +20,19 @@ import { normalizeAway, normalizeCame, normalizeCut, normalizeParting, type Part
 // own currency and inventory, not a sixth character. It has no hit points, no
 // abilities and no sheet, and nothing here can be attacked or healed.
 //
-// Pure by design: no imports at all, so scripts/test-party.mjs can load it and
-// the client can render the pack without a request.
+// Pure by design: no I/O, so scripts/test-party.mjs can load it. The client
+// takes the types alone.
 
-export type PartyItem = {
-  name: string;
-  qty: number;
-  // Pounds per unit, for the encumbrance rule. The shared pack still has to
-  // be carried by someone, so its weight is reported rather than ignored.
-  weight?: number;
-  // False while nobody knows what it is, exactly as on a character sheet
-  // (src/lib/dm/mutation-math.ts). Absent reads as true.
-  identified?: boolean;
-  // What it is, kept as the sheet keeps it, so a potion stowed and taken
-  // back still heals (src/lib/srd/item-tags.ts).
-} & ItemFacts;
+// What a carried row says about how its holder wears it, and what is read
+// again from the workshop entry on every sheet read. None of it is the item's.
+const WORN_FIELDS = ["equipped", "heldGuess", "layered", "attuned", "attuning", "gear", "enhanced"] as const;
+
+// A line of the shared pack is the carried row without how it was worn: a
+// wand keeps its charges, an infused shield its infusion, a workshop sword the
+// entry its mechanics are read from (issue #1593). It used to keep eight
+// fields, and the rest were gone when the thing was taken back out. Its weight
+// is per unit: the pack still has to be carried by someone.
+export type PartyItem = Omit<EquipmentItem, (typeof WORN_FIELDS)[number]>;
 
 export type PartyState = {
   // Standing with each faction by id, minus five to five
@@ -100,6 +97,7 @@ export const PARTY_ITEM_NAME_MAX = 80;
 export const PARTY_ACTIVITY_MAX = 120;
 export const PARTY_LOCATION_MAX = 120;
 export const MAX_PARTY_ITEMS = 120;
+export const PARTY_ITEM_QTY_MAX = 9999;
 
 export function emptyParty(): PartyState {
   return {
@@ -178,16 +176,30 @@ export function normalizeParty(raw: unknown): PartyState {
   };
 }
 
+// The fields read below in the pack's own way, and those a row never keeps here.
+const READ_APART: ReadonlySet<string> = new Set(["name", "qty", "weight", "identified", "srdName", "tags", "worth", "spell", ...WORN_FIELDS]);
+const KEPT_FIELDS = Object.entries(equipmentItemSchema.shape).filter(([field]) => !READ_APART.has(field));
+
+// Each field is checked by the sheet's own rule for it, and one that does not
+// read is left out alone: a bad charge count costs the count, not the wand.
 function normalizeItem(raw: Record<string, unknown>): PartyItem | null {
   const name = String(raw?.name ?? "").trim().slice(0, PARTY_ITEM_NAME_MAX);
   if (!name) {
     return null;
   }
-  const qty = Math.min(9999, Math.max(1, Math.round(Number(raw?.qty) || 1)));
+  const qty = Math.min(PARTY_ITEM_QTY_MAX, Math.max(1, Math.round(Number(raw?.qty) || 1)));
   const weight = Number(raw?.weight);
   const worth = Number(raw?.worth);
   const tags = Array.isArray(raw?.tags) ? listedItemTags(raw.tags) : [];
+  const kept: Record<string, unknown> = {};
+  for (const [field, rule] of KEPT_FIELDS) {
+    const read = raw[field] === undefined ? null : rule.safeParse(raw[field]);
+    if (read?.success && read.data !== undefined) {
+      kept[field] = read.data;
+    }
+  }
   return {
+    ...(kept as Partial<PartyItem>),
     name,
     qty,
     ...(Number.isFinite(weight) && weight > 0 ? { weight } : {}),
@@ -201,77 +213,30 @@ function normalizeItem(raw: Record<string, unknown>): PartyItem | null {
 
 // ---- the shared pack ----
 
-// Adding merges by name, the same rule a character sheet uses, and for the
-// same reason: two rows of "rope (50 ft.)" is a bookkeeping bug, not two
-// kinds of rope. An unidentified item never merges with a known one, nor two
-// scrolls of different spells or two potions of different rows.
-export function addPartyItem(
-  inventory: PartyItem[],
-  item: { name: string; qty?: number; weight?: number; identified?: boolean } & ItemFacts,
-): { inventory: PartyItem[] } | ToolError {
-  const name = item.name.trim().slice(0, PARTY_ITEM_NAME_MAX);
-  if (!name) {
-    return { error: "Name what goes in the pack.", retry: true };
+// A row a character hands over, laid in the pack as it is and merged into the
+// same thing there, by the rule a sheet merges by (mutation-math.ts
+// addRowMath): two lines of "Rope (50 ft.)" is a bookkeeping bug, not two
+// kinds of rope.
+export function addStashRow(inventory: PartyItem[], row: EquipmentItem): PartyItem[] {
+  const kept: Partial<EquipmentItem> = { ...row };
+  for (const field of WORN_FIELDS) {
+    delete kept[field];
   }
-  const qty = Math.max(1, Math.round(item.qty ?? 1));
-  const known = item.identified !== false;
-  const index = inventory.findIndex(
-    (row) =>
-      textKey(row.name) === textKey(name) && (row.identified !== false) === known && row.spell === item.spell && row.srdName === item.srdName,
-  );
-  if (index < 0) {
-    if (inventory.length >= MAX_PARTY_ITEMS) {
-      return { error: `The pack holds ${MAX_PARTY_ITEMS} kinds of thing; something is handed out first. Ask the party what.`, retry: true };
-    }
-    return {
-      inventory: [
-        ...inventory,
-        {
-          name,
-          qty,
-          ...(item.weight && item.weight > 0 ? { weight: item.weight } : {}),
-          ...(known ? {} : { identified: false as const }),
-          ...(item.srdName ? { srdName: item.srdName } : {}),
-          ...(item.tags?.length ? { tags: item.tags } : {}),
-          ...(item.worth ? { worth: item.worth } : {}),
-          ...(item.spell ? { spell: item.spell } : {}),
-        },
-      ],
-    };
-  }
-  const next = [...inventory];
-  next[index] = { ...next[index], qty: next[index].qty + qty };
-  return { inventory: next };
+  return addRowMath(inventory, kept as PartyItem);
 }
 
-// `known`: the table's rules know an item by that name (isTableGearName), so
-// one the pack lacks is the game saying no rather than a name to fix.
-export function removePartyItem(
-  inventory: PartyItem[],
-  name: string,
-  known: boolean,
-  qty = 1,
-): { inventory: PartyItem[]; removed: number; item: PartyItem } | ToolError {
-  const index = lineNamed(inventory, name);
-  if (index < 0) {
-    return known
-      ? { error: `The pack does not hold "${name}".`, refused: "rules" }
-      : {
-          error: `The pack holds nothing called "${name}", and no item by that name is known. ${
-            inventory.length ? `It holds: ${inventory.map((row) => row.name).join(", ")}.` : "It is empty."
-          } Send the one meant, by the name in the pack.`,
-          retry: true,
-        };
-  }
-  const item = inventory[index];
-  const removed = Math.min(item.qty, Math.max(1, Math.round(qty)));
-  const next = [...inventory];
-  if (item.qty - removed <= 0) {
-    next.splice(index, 1);
-  } else {
-    next[index] = { ...item, qty: item.qty - removed };
-  }
-  return { inventory: next, removed, item };
+// Why a name finds nothing in the pack. `known`: the table's rules know an
+// item by that name (isTableGearName), so one the pack lacks is the game
+// saying no rather than a name to fix.
+export function notInPack(inventory: PartyItem[], name: string, known: boolean): ToolError {
+  return known
+    ? { error: `The pack does not hold "${name}".`, refused: "rules" }
+    : {
+        error: `The pack holds nothing called "${name}", and no item by that name is known. ${
+          inventory.length ? `It holds: ${inventory.map((row) => row.name).join(", ")}.` : "It is empty."
+        } Send the one meant, by the name in the pack.`,
+        retry: true,
+      };
 }
 
 // What the shared pack weighs. Reported rather than enforced: the encumbrance

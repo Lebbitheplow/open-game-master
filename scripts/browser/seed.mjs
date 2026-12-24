@@ -4817,6 +4817,48 @@ const codexTables = {};
   }
 }
 
+// The party stash (issue 1593): the lead's hero carries a stack, a wand and
+// coin, the shared pack and the common purse already hold something, and the
+// other player's hero is down, so their window is only to be looked at. One
+// per viewport, because the scenario moves things.
+const stashTables = {};
+{
+  const { updateParty } = await import("../../src/lib/db/party.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `The Shared Wagon (${viewport})`,
+      description: "A party that keeps its rope in one place.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the stash table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const wren = sheets.createSheet(table.id, world.owner.id, 3, heroInput({
+      name: "Wren Ashby",
+      class: "ranger",
+      level: 3,
+      gold: 12,
+      equipment: [
+        { name: "Torch", qty: 10, weight: 1, tags: [] },
+        { name: "Wand of Magic Missiles", qty: 1, weight: 1, tags: [], charges: 3 },
+        { name: "Rope, hempen (50 feet)", qty: 2, weight: 10, tags: [] },
+        { name: "Tent, two-person", qty: 1, weight: 20, tags: [] },
+      ],
+    }));
+    const tamsin = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Tamsin Holt", class: "fighter", level: 3, gold: 3, equipment: [{ name: "Longsword", qty: 1, weight: 3, tags: ["weapon"] }] }));
+    sheets.patchSheet(tamsin.id, { currentHp: 0 });
+    updateParty(table.id, (party) => ({ ...party, copper: 4200, inventory: [{ name: "Potion of Healing", qty: 3, weight: 0.5, tags: [] }, { name: "Crowbar", qty: 1, weight: 5, tags: [] }] }));
+    messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content: "The wagon creaks to a halt at the edge of the pines." });
+    stashTables[viewport] = { id: table.id, title: `The Shared Wagon (${viewport})`, wren: wren.id };
+  }
+}
+
 // A campaign a person runs that plays at a kitchen table or on Discord and
 // keeps its sessions here (the session-upload scenario): the owner holds the
 // GM seat, one player has a hero, and nothing has been played in the page,
@@ -6727,6 +6769,7 @@ const ids = {
   fromPlay,
   transcriptTables,
   codexTables,
+  stashTables,
   elsewhere,
   sharedIn,
   recapReady,

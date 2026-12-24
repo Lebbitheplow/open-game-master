@@ -17,6 +17,7 @@ import type { PublicEncounter } from "@/lib/db/encounter-view";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { spellGlyphIcon } from "@/lib/battlemap/spell-glyph-table";
 import { SectionHead } from "@/components/ui/SectionHead";
+import { PartyStash } from "@/app/campaigns/[campaignId]/PartyStash";
 import { PartyGone } from "@/app/campaigns/[campaignId]/PartyGone";
 import type { DepartingSheet } from "@/app/campaigns/[campaignId]/departing";
 import { KitButton } from "./PanelKit";
@@ -292,6 +293,7 @@ export function PartyPanel({
   onLevelUp,
   party,
   arrangesFormation = false,
+  runsTable = false,
   partyStory,
   romanceNotes = false,
 }: {
@@ -311,6 +313,9 @@ export function PartyPanel({
   // arranges it (the party lead, or the DM seat where a person runs it).
   party?: PartyState;
   arrangesFormation?: boolean;
+  // This seat runs the game (the GM seat), so it moves things in and out of
+  // the party stash for any character.
+  runsTable?: boolean;
   // Why this party is together (PartyStory.tsx), at a table that plays: who
   // may write it. Left out (a workshop), no card.
   partyStory?: { canWrite: boolean };
@@ -983,6 +988,11 @@ export function PartyPanel({
           </div>
         );
       })}
+
+      {/* What the party carries together (issue #1593), at a table that plays. */}
+      {partyStory && campaignId && party && hostOffers(capabilities, "partyStash") ? (
+        <PartyStash campaignId={campaignId} party={party} sheets={sheets} meUserId={meUserId} activeSheetId={mySheet?.id ?? ""} runsTable={runsTable} inCombat={inCombat} />
+      ) : null}
 
       {/* Who left the party (issue 503): a departing card dims and files
           under Gone. */}

@@ -25,7 +25,7 @@ const { matchArmor } = await import("../src/lib/srd/armor.ts");
 const { matchMagicItem } = await import("../src/lib/srd/magic-items.ts");
 const { carriedItemsMatching, findCarriedItem, itemUseProblem, srdNameFor } = await import("../src/lib/dm/item-logic.ts");
 const { removeItemMath } = await import("../src/lib/dm/mutation-math.ts");
-const { removePartyItem } = await import("../src/lib/dm/party-logic.ts");
+const { computeStashMove, NO_STASH_MOVE } = await import("../src/lib/dm/party-stash-logic.ts");
 const { listPriceCp, keepsFullValue, worthProblem } = await import("../src/lib/dm/trade-value.ts");
 const { wearSlotOf } = await import("../src/lib/srd/wear-slots.ts");
 const { itemTags } = await import("../src/lib/srd/item-tags.ts");
@@ -200,8 +200,8 @@ const FINDERS = {
   matching: (pack, asked) => carriedItemsMatching(pack, asked).map((row) => row.name).join(" | "),
   remove: (pack, asked) => removeItemMath(pack, asked, 1)?.item.name,
   stash: (pack, asked) => {
-    const taken = removePartyItem(pack, asked, true, 1);
-    return "error" in taken ? null : taken.item.name;
+    const moved = computeStashMove({ id: "h", name: "H", equipment: [], gold: 0, copper: 0 }, { inventory: pack, copper: 0 }, { ...NO_STASH_MOVE, take: [{ name: asked, qty: 1 }] });
+    return "tool" in moved ? null : moved.took[0].name;
   },
 };
 

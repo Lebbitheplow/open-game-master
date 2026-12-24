@@ -372,7 +372,7 @@ function ledger(campaign: Campaign, sheet: CharacterSheet, kind: string, delta: 
 // the hit points, so a turncoat lying at the party's mercy is named as one.
 // It used to stop only the dead and the turned, and only at a haggle: a
 // dead character could still buy and sell (table audit 2026-10-26, T06).
-function awayFromCounter(campaign: Campaign, sheet: CharacterSheet): string | null {
+export function awayFromCounter(campaign: Campaign, sheet: CharacterSheet): string | null {
   const able = canAct({ sheet, encounter: null, kind: "free" });
   if (!able.ok && able.reason === "dead") {
     return `${sheet.name} is dead`;
