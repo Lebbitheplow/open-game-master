@@ -15744,7 +15744,27 @@
     "{name} puts {put} in the party stash and takes {took}.": "Reserva del grupo: {name} guarda {put} y saca {took}.",
     "{name} puts {things} in the party stash": "{name} guarda en la reserva del grupo: {things}",
     "{name} takes {things} from the party stash": "{name} saca de la reserva del grupo: {things}",
-    "{name} puts {put} in the party stash and takes {took}": "Reserva del grupo: {name} guarda {put} y saca {took}"
+    "{name} puts {put} in the party stash and takes {took}": "Reserva del grupo: {name} guarda {put} y saca {took}",
+    "Campaign data is always the whole campaign.": "Los datos de la campaña son siempre los de toda la campaña.",
+    "Holds the party, places, people, portraits, quests, fights and the times the party split up. Never players' names, notes or backstories.": "Incluye el grupo, los lugares, las personas, los retratos, las misiones, los combates y las veces que el grupo se separó. Nunca los nombres, las notas ni las historias personales de los jugadores.",
+    "Campaign data (.json)": "Datos de la campaña (.json)",
+    "Party, places and fights, for other programs": "Grupo, lugares y combates, para otros programas",
+    "Gathering the campaign": "Reuniendo la campaña",
+    "Portraits too big for the file and left out: {count}": "Retratos demasiado grandes para el archivo, omitidos: {count}",
+    "Read the rest": "Leer el resto",
+    "A long text: the forge reads it in {count} parts, up to {most} at a time. What it has not read stays here for the next press.": "Un texto largo: la forja lo lee en {count} partes, hasta {most} cada vez. Lo que no haya leído se queda aquí para la próxima vez.",
+    "A long text: the forge reads it in {count} parts, one after another, and the list grows as it goes.": "Un texto largo: la forja lo lee en {count} partes, una tras otra, y la lista crece a medida que avanza.",
+    "Stopping after part {part} of {count}.": "Se detendrá tras la parte {part} de {count}.",
+    "Reading part {part} of {count}. It goes on while you look at the rest of the world.": "Leyendo la parte {part} de {count}. Sigue mientras miras el resto del mundo.",
+    "Stop here": "Parar aquí",
+    "The forge found nothing in it to make an entry of.": "La forja no encontró nada con lo que hacer una entrada.",
+    "Read {part} of {count} parts, and the list is long enough to go through. Add what you want to keep, then forge the rest: it stays in the box.": "Leídas {part} de {count} partes, y la lista ya es bastante larga para revisarla. Añade lo que quieras conservar y luego forja el resto: se queda en el cuadro.",
+    "Read {part} of {count} parts. Read the rest now, or add what you want to keep first: the rest stays in the box.": "Leídas {part} de {count} partes. Lee el resto ahora o añade antes lo que quieras conservar: el resto se queda en el cuadro.",
+    "More about what the world has": "Más sobre lo que el mundo ya tiene",
+    "Each goes after what its entry already says. Nothing written there is replaced.": "Cada nota va detrás de lo que su entrada ya dice. No se sustituye nada de lo escrito.",
+    "Keep the note on {name}": "Conservar la nota sobre {name}",
+    "Goes to its hidden truth": "Va a su verdad oculta",
+    "The note on {name}": "La nota sobre {name}"
   },
   "contexts": {
     "Surface": {

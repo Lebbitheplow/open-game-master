@@ -15744,7 +15744,27 @@
     "{name} puts {put} in the party stash and takes {took}.": "Grup deposu: {name} şunları koyuyor: {put}; şunları alıyor: {took}.",
     "{name} puts {things} in the party stash": "{name} grup deposuna koyuyor: {things}",
     "{name} takes {things} from the party stash": "{name} grup deposundan alıyor: {things}",
-    "{name} puts {put} in the party stash and takes {took}": "Grup deposu: {name} şunları koyuyor: {put}; şunları alıyor: {took}"
+    "{name} puts {put} in the party stash and takes {took}": "Grup deposu: {name} şunları koyuyor: {put}; şunları alıyor: {took}",
+    "Campaign data is always the whole campaign.": "Macera verileri her zaman maceranın tamamını içerir.",
+    "Holds the party, places, people, portraits, quests, fights and the times the party split up. Never players' names, notes or backstories.": "Grubu, yerleri, kişileri, portreleri, görevleri, dövüşleri ve grubun ayrıldığı zamanları içerir. Oyuncuların adları, notları ve geçmiş hikâyeleri asla yer almaz.",
+    "Campaign data (.json)": "Macera verileri (.json)",
+    "Party, places and fights, for other programs": "Grup, yerler ve dövüşler; başka programlar için",
+    "Gathering the campaign": "Macera toplanıyor",
+    "Portraits too big for the file and left out: {count}": "Dosya için fazla büyük olduğundan dışarıda bırakılan portreler: {count}",
+    "Read the rest": "Kalanını oku",
+    "A long text: the forge reads it in {count} parts, up to {most} at a time. What it has not read stays here for the next press.": "Uzun bir metin: ocak bunu {count} parçada okur, bir seferde en çok {most} parça. Okumadıkları bir sonraki sefer için burada kalır.",
+    "A long text: the forge reads it in {count} parts, one after another, and the list grows as it goes.": "Uzun bir metin: ocak bunu {count} parçada, sırayla okur ve liste ilerledikçe uzar.",
+    "Stopping after part {part} of {count}.": "{part}/{count} numaralı parçadan sonra duruluyor.",
+    "Reading part {part} of {count}. It goes on while you look at the rest of the world.": "{part}/{count} numaralı parça okunuyor. Siz dünyanın geri kalanına bakarken devam eder.",
+    "Stop here": "Burada dur",
+    "The forge found nothing in it to make an entry of.": "Ocak, metinde kayda dönüşecek bir şey bulamadı.",
+    "Read {part} of {count} parts, and the list is long enough to go through. Add what you want to keep, then forge the rest: it stays in the box.": "{count} parçanın {part} tanesi okundu ve liste gözden geçirmek için yeterince uzun. Saklamak istediklerinizi ekleyin, sonra kalanını işleyin: metin kutuda kalır.",
+    "Read {part} of {count} parts. Read the rest now, or add what you want to keep first: the rest stays in the box.": "{count} parçanın {part} tanesi okundu. Kalanını şimdi okuyun ya da önce saklamak istediklerinizi ekleyin: kalan metin kutuda durur.",
+    "More about what the world has": "Dünyada zaten olanlar hakkında daha fazlası",
+    "Each goes after what its entry already says. Nothing written there is replaced.": "Her not, kaydında zaten yazanların ardına eklenir. Orada yazılı hiçbir şey değiştirilmez.",
+    "Keep the note on {name}": "{name} notunu sakla",
+    "Goes to its hidden truth": "Gizli gerçeğine eklenir",
+    "The note on {name}": "{name} notu"
   },
   "contexts": {
     "Surface": {

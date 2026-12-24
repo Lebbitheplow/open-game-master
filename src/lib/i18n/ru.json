@@ -23698,7 +23698,27 @@
     "{name} puts {put} in the party stash and takes {took}.": "Общий запас отряда: {name} кладёт {put} и берёт {took}.",
     "{name} puts {things} in the party stash": "{name} кладёт в общий запас отряда: {things}",
     "{name} takes {things} from the party stash": "{name} берёт из общего запаса отряда: {things}",
-    "{name} puts {put} in the party stash and takes {took}": "Общий запас отряда: {name} кладёт {put} и берёт {took}"
+    "{name} puts {put} in the party stash and takes {took}": "Общий запас отряда: {name} кладёт {put} и берёт {took}",
+    "Campaign data is always the whole campaign.": "Данные кампании всегда охватывают всю кампанию целиком.",
+    "Holds the party, places, people, portraits, quests, fights and the times the party split up. Never players' names, notes or backstories.": "Содержит отряд, места, персонажей, портреты, задания, бои и моменты, когда отряд разделялся. Имён игроков, заметок и предысторий там нет.",
+    "Campaign data (.json)": "Данные кампании (.json)",
+    "Party, places and fights, for other programs": "Отряд, места и бои для других программ",
+    "Gathering the campaign": "Собираем кампанию",
+    "Portraits too big for the file and left out: {count}": "Портреты, не поместившиеся в файл: {count}",
+    "Read the rest": "Прочитать остальное",
+    "A long text: the forge reads it in {count} parts, up to {most} at a time. What it has not read stays here for the next press.": "Длинный текст: кузница читает его по частям (всего {count}), не больше {most} за раз. Непрочитанное останется здесь до следующего нажатия.",
+    "A long text: the forge reads it in {count} parts, one after another, and the list grows as it goes.": "Длинный текст: кузница читает его по частям (всего {count}), одну за другой, и список по ходу дела растёт.",
+    "Stopping after part {part} of {count}.": "Остановимся после части {part} из {count}.",
+    "Reading part {part} of {count}. It goes on while you look at the rest of the world.": "Читается часть {part} из {count}. Чтение продолжится, пока вы смотрите остальной мир.",
+    "Stop here": "Остановиться здесь",
+    "The forge found nothing in it to make an entry of.": "Кузница не нашла в тексте ничего, из чего можно сделать запись.",
+    "Read {part} of {count} parts, and the list is long enough to go through. Add what you want to keep, then forge the rest: it stays in the box.": "Прочитано частей: {part} из {count}. Список уже достаточно длинный, чтобы его просмотреть. Добавьте то, что хотите оставить, а затем обработайте остальное: оно останется в поле.",
+    "Read {part} of {count} parts. Read the rest now, or add what you want to keep first: the rest stays in the box.": "Прочитано частей: {part} из {count}. Прочитайте остальное сейчас или сначала добавьте то, что хотите оставить: остальное сохранится в поле.",
+    "More about what the world has": "Дополнения к тому, что уже есть в мире",
+    "Each goes after what its entry already says. Nothing written there is replaced.": "Каждая заметка добавляется после того, что уже есть в записи. Ничего из написанного не заменяется.",
+    "Keep the note on {name}": "Сохранить заметку: {name}",
+    "Goes to its hidden truth": "Попадёт в скрытую истину",
+    "The note on {name}": "Заметка: {name}"
   },
   "contexts": {
     "Home": {

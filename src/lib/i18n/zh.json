@@ -15744,7 +15744,27 @@
     "{name} puts {put} in the party stash and takes {took}.": "{name} 将 {put} 放入队伍储物，并取出 {took}。",
     "{name} puts {things} in the party stash": "{name} 将 {things} 放入队伍储物",
     "{name} takes {things} from the party stash": "{name} 从队伍储物中取出 {things}",
-    "{name} puts {put} in the party stash and takes {took}": "{name} 将 {put} 放入队伍储物，并取出 {took}"
+    "{name} puts {put} in the party stash and takes {took}": "{name} 将 {put} 放入队伍储物，并取出 {took}",
+    "Campaign data is always the whole campaign.": "战役数据始终包含整个战役。",
+    "Holds the party, places, people, portraits, quests, fights and the times the party split up. Never players' names, notes or backstories.": "包含队伍、地点、人物、肖像、任务、战斗以及队伍分头行动的时段。绝不包含玩家的姓名、笔记或背景故事。",
+    "Campaign data (.json)": "战役数据 (.json)",
+    "Party, places and fights, for other programs": "队伍、地点和战斗，供其他程序使用",
+    "Gathering the campaign": "正在汇集战役",
+    "Portraits too big for the file and left out: {count}": "因过大而未放入文件的肖像：{count}",
+    "Read the rest": "读取剩余部分",
+    "A long text: the forge reads it in {count} parts, up to {most} at a time. What it has not read stays here for the next press.": "文本较长：锻造会分 {count} 部分读取，每次最多 {most} 部分。尚未读取的内容会留在这里，供下次继续。",
+    "A long text: the forge reads it in {count} parts, one after another, and the list grows as it goes.": "文本较长：锻造会分 {count} 部分依次读取，列表会随之增长。",
+    "Stopping after part {part} of {count}.": "将在第 {part} 部分（共 {count} 部分）之后停止。",
+    "Reading part {part} of {count}. It goes on while you look at the rest of the world.": "正在读取第 {part} 部分，共 {count} 部分。你查看世界其他内容时，读取会继续。",
+    "Stop here": "到此为止",
+    "The forge found nothing in it to make an entry of.": "锻造没有从中找到可以做成条目的内容。",
+    "Read {part} of {count} parts, and the list is long enough to go through. Add what you want to keep, then forge the rest: it stays in the box.": "已读取 {count} 部分中的 {part} 部分，列表已经够长，可以先过一遍。添加你想保留的内容，再锻造剩余部分：它会留在框中。",
+    "Read {part} of {count} parts. Read the rest now, or add what you want to keep first: the rest stays in the box.": "已读取 {count} 部分中的 {part} 部分。现在读取剩余部分，或先添加你想保留的内容：剩余部分会留在框中。",
+    "More about what the world has": "关于世界已有内容的补充",
+    "Each goes after what its entry already says. Nothing written there is replaced.": "每条补充都接在条目已有内容之后，不会替换已写的任何文字。",
+    "Keep the note on {name}": "保留关于{name}的补充",
+    "Goes to its hidden truth": "归入其隐藏的真相",
+    "The note on {name}": "关于{name}的补充"
   },
   "contexts": {
     "Surface": {
