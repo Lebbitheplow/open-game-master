@@ -146,7 +146,7 @@ export const actionTools: ToolDef[] = [
           scene: { type: "string", description: "Improvise (required): the thing used, in the narration's words." },
           enemyId: {
             type: "string",
-            description: "The enemy taking Dash, Disengage, Dodge, Escape, Wake, Search or Rally: exact enemyId from GAME STATE. Omit characterId; with Manacles it binds targetCharacterId.",
+            description: "An enemy's Dash, Disengage, Dodge, Escape, Wake, Search or Rally: its exact enemyId from GAME STATE. Omit characterId; with Manacles it binds targetCharacterId.",
           },
           toward: { type: "string", description: "Dash or Disengage: who to move beside (id or name); the server walks them there." },
           spell: {
