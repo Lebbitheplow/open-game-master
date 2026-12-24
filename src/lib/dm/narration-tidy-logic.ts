@@ -4,6 +4,7 @@
 //
 // Dependency-free so scripts/test-narration-tidy.mjs can import it directly.
 
+import { enoughLeft } from "./claims-logic.ts";
 import { namesPattern, textKey } from "../language/text-logic.ts";
 import { withoutOocLabels } from "./ooc-question.ts";
 import { emphasisSpans, QUOTE, quotedText, setPiece, speechMarkLeft, UNSPOKEN_MARKS, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
@@ -603,6 +604,62 @@ export function withoutEarlierPassages(parts: readonly string[], earlier: readon
     .filter(Boolean);
   // Only a question or a short line left is no telling of the turn either.
   return kept.some((part) => longSentences(part).length > 0) ? kept : [...parts];
+}
+
+// How many words a paragraph needs to count as told twice: a shorter line is a
+// refrain, a cry or a one-line answer, which a story repeats on purpose.
+const MIN_REPEAT_WORDS = 6;
+
+// The paragraph's text as a repeat check compares it: words only, case, spacing
+// and punctuation squashed. Empty for a paragraph too short to count, or one
+// that is wholly a quotation or an emphasised block (a letter, a verse, a
+// spoken refrain: setPiece).
+function paragraphKey(paragraph: string): string {
+  if (setPiece(paragraph)) {
+    return "";
+  }
+  const key = textKey(paragraph);
+  return (key.match(WORD) ?? []).length >= MIN_REPEAT_WORDS ? key : "";
+}
+
+// What the table reads of a turn with every paragraph taken out that an
+// earlier paragraph of this same message, or any paragraph of the GM's
+// newest messages `earlier` (the scene's window, not only the few passages
+// withoutEarlierPassages reads), already told word for word. Qwen3.6-35B
+// printed again a paragraph of three replies back and, in another message,
+// short paragraphs each of which the sentence-wise check let stand (play run,
+// K4#14 and K4#21). A cut never takes the answer: when the paragraphs that
+// stay are too little of it (enoughLeft), the parts stand as they were.
+export function withoutRepeatedParagraphs(parts: readonly string[], earlier: readonly string[]): string[] {
+  const told = new Set<string>();
+  for (const message of earlier) {
+    for (const paragraph of message.split(/\n{2,}/)) {
+      const key = paragraphKey(paragraph);
+      if (key) {
+        told.add(key);
+      }
+    }
+  }
+  const kept = parts
+    .map((part) =>
+      part
+        .split(/\n{2,}/)
+        .filter((paragraph) => {
+          const key = paragraphKey(paragraph);
+          if (!key) {
+            return true;
+          }
+          const again = told.has(key);
+          told.add(key);
+          return !again;
+        })
+        .join("\n\n")
+        .trim(),
+    )
+    .filter(Boolean);
+  const before = parts.join("\n\n").trim();
+  const after = kept.join("\n\n");
+  return after === before || !enoughLeft(before, after) ? [...parts] : kept;
 }
 
 // Sent once when a reply with no call wrote the story arc's bookkeeping

@@ -18,11 +18,13 @@ import {
   withoutCompanionLabel,
   withoutEarlierPassages,
   withoutOrphanClosers,
+  withoutRepeatedParagraphs,
   withoutRepeatedSentences,
   withoutToolTalk,
   withoutTableSelfTalk,
   withoutPlayerEchoes,
 } from "../src/lib/dm/narration-tidy-logic.ts";
+import { cutKeepingEnough, enoughLeft } from "../src/lib/dm/claims-logic.ts";
 
 let passed = 0;
 const check = (name, fn) => {
@@ -658,6 +660,45 @@ check("a passage with a game in it keeps its gamblers, and a tale promised to th
   const spanish = "En la mesa de juego ruedan los dados. El jugador ha ganado tres rondas seguidas.";
   assert.equal(withoutTableSelfTalk(spanish, "spanish"), spanish);
   assert.equal(withoutTableSelfTalk("El jugador quiere correr. El goblin ríe.", "spanish"), "El goblin ríe.");
+});
+
+// Play run K4#14 and K4#21: a paragraph said again in one message, or one the
+// GM told many messages back.
+check("a paragraph repeated word for word is cut, whatever the window, and nothing short or spoken is", () => {
+  const nebel = "Der Nebel liegt schwer über dem Moor, und irgendwo in der Ferne heult ein Tier.";
+  const kurz = "Ein Rabe krächzt zweimal laut.";
+  const earlier = [`${nebel}\n\nDie Tür knarrt.`, ...Array.from({ length: 30 }, (_, i) => `Nachricht ${i} der Geschichte mit eigenen Worten.`)];
+  // Far back in the window, with other spacing and punctuation.
+  assert.deepEqual(withoutRepeatedParagraphs([`Neues geschieht am Tor, und die Wachen treten vor.\n\n${nebel.replace(",", " ,").toUpperCase()}`], earlier), ["Neues geschieht am Tor, und die Wachen treten vor."]);
+  // Twice in one message, across its parts, and short paragraphs of six words or more.
+  const rune = "Die Rune leuchtet blass auf dem Stein.";
+  assert.deepEqual(withoutRepeatedParagraphs([`${rune}\n\nDer Wind dreht.\n\n${rune}`, `${rune}\n\nEin neuer Gedanke kommt dir in den Sinn, Held.`], []), [`${rune}\n\nDer Wind dreht.`, "Ein neuer Gedanke kommt dir in den Sinn, Held."]);
+  // A one-liner under six words, a spoken refrain and a quoted line stay.
+  const refrain = "„Wir halten die Linie, bis der Morgen graut.“";
+  const text = `${kurz}\n\n${refrain}\n\nDer Hauptmann nickt.`;
+  assert.deepEqual(withoutRepeatedParagraphs([`${text}\n\nAndere Worte folgen hier, lang genug.`], [text]), [`${text}\n\nAndere Worte folgen hier, lang genug.`]);
+  // A reply that is only old paragraphs is not emptied.
+  assert.deepEqual(withoutRepeatedParagraphs([nebel], [nebel]), [nebel]);
+});
+
+check("a cut that would take the answer leaves it, or only the hand-off's last sentence", () => {
+  const answer = "Der Händler nennt dir den Weg zur Mühle, nicht weit hinter dem Fluss. Er warnt dich vor den Wölfen im Wald. Dann ist Bram an der Reihe.";
+  const all = answer.match(/[^.]+\./g).map((x) => x.trim()).join(" ");
+  // The claim quotes all three sentences: only the last one goes.
+  const last = cutKeepingEnough([answer], [all]);
+  assert.equal(last.how, "last");
+  assert.deepEqual(last.parts, ["Der Händler nennt dir den Weg zur Mühle, nicht weit hinter dem Fluss. Er warnt dich vor den Wölfen im Wald."]);
+  // A claim on one sentence cuts it as before.
+  assert.deepEqual(cutKeepingEnough([answer], ["Dann ist Bram an der Reihe."]).parts, ["Der Händler nennt dir den Weg zur Mühle, nicht weit hinter dem Fluss. Er warnt dich vor den Wölfen im Wald."]);
+  // Several sentences, all of them the claim, the last also too much: whole.
+  const two = "Der Händler nickt. Dann ist Bram an der Reihe.";
+  assert.equal(cutKeepingEnough([two], [two]).how, "last");
+  const lang = "Ja. Der Händler erklärt dir lange und breit den ganzen Weg, Schritt für Schritt.";
+  assert.deepEqual(cutKeepingEnough([lang], [lang]), { parts: [lang], how: "whole" });
+  // A reply that is the hand-off alone is cut, as it always was.
+  assert.deepEqual(cutKeepingEnough(["Bram ist dran."], ["Bram ist dran."]).parts, []);
+  assert.equal(cutKeepingEnough([answer], ["Gibt es nicht."]), null);
+  assert.ok(enoughLeft("x".repeat(300), "y".repeat(100)) && !enoughLeft("x".repeat(300), "y".repeat(99)));
 });
 
 console.log(`narration tidy: ${passed} checks passed`);

@@ -36,6 +36,7 @@ import { setDmStatus } from "@/lib/dm/status";
 import { movedParty } from "@/lib/dm/engine-boundary";
 import {
   withoutEarlierPassages,
+  withoutRepeatedParagraphs,
   withoutPlayerEchoes,
   tableNarrationParts,
 } from "@/lib/dm/narration-tidy-logic";
@@ -58,7 +59,7 @@ import { settleTableWait } from "@/lib/dm/table-wait";
 import { wakeDm } from "@/lib/dm/wake";
 import { dmTurnTools, dmTurnTuning } from "@/lib/dm/turn-tools";
 import { handleLocationCall } from "@/lib/dm/turn-location";
-import { forgetToolsSent, playerLinesSinceDm, recentGmNarrations, turnCalls, type TurnContext } from "@/lib/dm/turn-context";
+import { forgetToolsSent, playerLinesSinceDm, recentGmMessages, recentGmNarrations, turnCalls, type TurnContext } from "@/lib/dm/turn-context";
 
 // Whether a reply is owed to a group the scene is not with, once this one is
 // written: the turn that follows cuts to them.
@@ -151,7 +152,7 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   // A paragraph pasted from one of the GM's newest passages is not told
   // again (issues 1104 and 1109).
   // Nor is a player's own line of this beat, copied out as a paragraph.
-  const narrationParts = withoutEarlierPassages(
+  const narrationParts = withoutRepeatedParagraphs(withoutEarlierPassages(
     withoutPlayerEchoes(
       tableNarrationParts(
         turn.narrationParts,
@@ -162,7 +163,7 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
       playerLinesSinceDm(campaignId).map((line) => line.content),
     ),
     recentGmNarrations(campaignId),
-  );
+  ), recentGmMessages(campaignId));
   let content = narrationParts.join("\n\n").trim();
   if (!content) {
     // A refused player action says why instead of the bare fallback line.

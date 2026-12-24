@@ -882,6 +882,47 @@ export function withoutSentences(text: string, quotes: readonly string[]): strin
     .trim();
 }
 
+// How much of a narration must stand after a cut that removes sentences the
+// reader called wrong: a third of it, or 120 characters, whichever is less.
+// One rule for every such cut (narration-guard.ts), so the table is never left
+// an empty or one-line answer where the model wrote several sentences
+// (play run K3#24: a hand-off claim quoted all three sentences of an answer
+// and the table read "no answer").
+export function enoughLeft(before: string, after: string): boolean {
+  return after.trim().length >= Math.min(120, Math.floor(before.trim().length / 3));
+}
+
+const sentenceCount = (text: string) => (text.match(/[^.!?\n]+[.!?]*/g) ?? []).filter((piece) => words(piece).length > 0).length;
+
+// The parts with the sentences the quotes name cut out, as far as enough of
+// the story is left (enoughLeft). A quote that runs over several sentences
+// names a hand-off only in its last one, so when cutting all of them takes
+// the answer, only each such quote's last sentence goes. When even that
+// leaves too little, the narration stays whole, unless it was a single
+// sentence to begin with: then it is the hand-off and nothing else. Null
+// when nothing is cut.
+export function cutKeepingEnough(parts: readonly string[], quotes: readonly string[]): { parts: string[]; how: "all" | "last" | "whole" } | null {
+  const wanted = quotes.filter((quote) => squash(quote));
+  if (!wanted.length) {
+    return null;
+  }
+  const before = parts.join("\n\n").trim();
+  const cutWith = (cuts: readonly string[]) => parts.map((part) => withoutSentences(part, cuts).trim()).filter(Boolean);
+  const all = cutWith(wanted);
+  if (all.join("\n\n") === before) {
+    return null;
+  }
+  if (enoughLeft(before, all.join("\n\n"))) {
+    return { parts: all, how: "all" };
+  }
+  const last = wanted.map((quote) => (quote.match(/[^.!?\n]+[.!?]*/g) ?? []).filter((piece) => squash(piece)).at(-1) ?? quote);
+  const trailing = cutWith(last);
+  if (trailing.join("\n\n") !== before && enoughLeft(before, trailing.join("\n\n"))) {
+    return { parts: trailing, how: "last" };
+  }
+  return sentenceCount(before) <= 1 ? { parts: all, how: "all" } : { parts: [...parts], how: "whole" };
+}
+
 // A reply's prose with the narrator's asides cut out, by the reader's aside
 // claims; empty when no word of the story is left (a stray quote mark or
 // bold marker is not one), which is how a reply that was only the model's
