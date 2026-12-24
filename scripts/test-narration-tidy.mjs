@@ -16,6 +16,7 @@ import {
   withoutLineLabels,
   withoutCombatBookkeeping,
   withoutCompanionLabel,
+  withoutForeignScript,
   withoutEarlierPassages,
   withoutOrphanClosers,
   withoutRepeatedSentences,
@@ -622,6 +623,25 @@ check("the Party list's companion label copied into the story goes, and the sent
   const story = "Ember [softly] says nothing. The companion is under your control (as ever).";
   assert.equal(withoutCompanionLabel(story), story, "a story's own brackets stay");
   assert.deepEqual(tableNarrationParts(["Rhazul Kaldrex [AI companion under your control] nickt."], [], "german"), ["Rhazul Kaldrex nickt."]);
+});
+
+// Play test 2026-12-20 (r27): Qwen3.6-35B slipped Chinese into German prose.
+check("a run of a foreign script goes, in any sentence and any table language; names, Russian tables and other text stay", () => {
+  assert.equal(withoutForeignScript("Das ist zu weit für einen 近战angriff.", "german"), "Das ist zu weit für einen angriff.");
+  assert.equal(withoutForeignScript("Er führt einen 近战 Angriff aus.", "german"), "Er führt einen Angriff aus.");
+  assert.equal(withoutForeignScript("Ein Nahkampf-近战 ist nötig.", "german"), "Ein Nahkampf ist nötig.");
+  assert.equal(withoutForeignScript("Der 近战-Angriff trifft.", "german"), "Der Angriff trifft.");
+  assert.equal(withoutForeignScript("Der Angriff (近战) trifft.", "german"), "Der Angriff trifft.");
+  assert.equal(withoutForeignScript("The goblin makes a 近战攻击 at you.", "english"), "The goblin makes a at you.");
+  assert.equal(withoutForeignScript("Le gobelin lance une атака rapide.", "french"), "Le gobelin lance une rapide.");
+  assert.equal(withoutForeignScript("El trasgo hace un 공격 contra ti.", "spanish"), "El trasgo hace un contra ti.");
+  assert.equal(withoutForeignScript("Der Nebel lichtet sich. 你好，世界！ Grima nickt.", "german"), "Der Nebel lichtet sich. Grima nickt.");
+  assert.equal(withoutForeignScript("Der Nebel lichtet sich.", "german"), "Der Nebel lichtet sich.");
+  assert.equal(withoutForeignScript("Дождь идёт. Он взял 近战 меч.", "russian"), "Дождь идёт. Он взял меч.");
+  assert.equal(withoutForeignScript("Дождь идёт, Grima.", "russian"), "Дождь идёт, Grima.");
+  assert.equal(withoutForeignScript("Li Wei (李伟) nickt.", "german", ["李伟"]), "Li Wei (李伟) nickt.");
+  assert.equal(withoutForeignScript("李伟 nickt dem 近战 Kämpfer zu.", "german", ["李伟"]), "李伟 nickt dem Kämpfer zu.");
+  assert.deepEqual(tableNarrationParts(["Das ist zu weit für einen 近战angriff. Grima wartet."], [], "german"), ["Das ist zu weit für einen angriff. Grima wartet."]);
 });
 
 // Play test 2026-12-20 (J#10): Qwen3.6-35B planned its reply in German, with

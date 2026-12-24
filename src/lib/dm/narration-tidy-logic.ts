@@ -171,6 +171,82 @@ export function withoutTableSelfTalk(text: string, language: TableLanguage): str
   return tidyBlankLines(out);
 }
 
+// A word of another script in the story: Qwen3.6-35B wrote "zu weit für einen
+// 近战angriff" into German narration (play test 2026-12-20, r27). The model
+// slips a word of its own training language into the sentence, so the check
+// is by script, not by phrase: any run of Han, Kana, Hangul, Arabic, Hebrew,
+// Thai or Devanagari letters is foreign at every table language the app
+// offers, and Cyrillic is foreign everywhere but at a Russian table (the one
+// table language written in it). A run goes alone, with the hyphen or the
+// space it leaves behind, when the sentence stays readable; a sentence that
+// is mostly foreign goes whole. A name the sheets spell in such a script is
+// kept as written.
+const FOREIGN_SCRIPTS = ["Han", "Hiragana", "Katakana", "Hangul", "Arabic", "Hebrew", "Thai", "Devanagari"];
+const foreignScriptCache = new Map<boolean, { letter: RegExp; run: RegExp }>();
+
+function foreignScript(language: TableLanguage) {
+  const cyrillic = language !== "russian";
+  let found = foreignScriptCache.get(cyrillic);
+  if (!found) {
+    const scripts = cyrillic ? [...FOREIGN_SCRIPTS, "Cyrillic"] : FOREIGN_SCRIPTS;
+    const letter = `[${scripts.map((script) => `\\p{Script=${script}}`).join("")}]`;
+    const punctuation = "[\\u3000-\\u303F\\uFF01-\\uFF0F\\uFF1A-\\uFF20\\u00B7]";
+    found = {
+      letter: new RegExp(letter, "u"),
+      run: new RegExp(`[-\u2013]?${letter}(?:(?:${letter}|${punctuation}|[ \\t])*${letter})?${punctuation}*[-\u2013]?`, "gu"),
+    };
+    foreignScriptCache.set(cyrillic, found);
+  }
+  return found;
+}
+
+const NAME_OPEN = "\uE000";
+const NAME_CLOSE = "\uE001";
+
+export function withoutForeignScript(text: string, language: TableLanguage, names: readonly string[] = []): string {
+  const { letter, run } = foreignScript(language);
+  // Names the sheets write in a foreign script are set aside while the rest
+  // is read, and put back as they were.
+  const kept = [...new Set(names.map((name) => name.trim()).filter((name) => name && letter.test(name)))].sort((a, b) => b.length - a.length);
+  let masked = text;
+  kept.forEach((name, index) => {
+    masked = masked.split(name).join(`${NAME_OPEN}${index}${NAME_CLOSE}`);
+  });
+  if (!letter.test(masked)) {
+    return text;
+  }
+  const letters = (piece: string) => (piece.match(/\p{L}/gu) ?? []).length;
+  let out = "";
+  for (const piece of masked.match(SENTENCE) ?? [masked]) {
+    if (!letter.test(piece)) {
+      out += piece;
+      continue;
+    }
+    const foreign = letters((piece.match(run) ?? []).join(""));
+    const own = letters(piece) - foreign;
+    if (own <= foreign) {
+      out += /\s*$/.exec(piece)?.[0] ?? "";
+      continue;
+    }
+    let cleaned = piece.replace(run, (found, at: number, whole: string) => {
+      // "A-近战-B" keeps one hyphen between the words it joined.
+      const before = whole[at - 1] ?? "";
+      const after = whole[at + found.length] ?? "";
+      const joined = /[-\u2013]/.test(found[0] ?? "") && /[-\u2013]/.test(found[found.length - 1] ?? "") && /[\p{L}\p{N}]/u.test(before) && /[\p{L}\p{N}]/u.test(after);
+      return joined ? "-" : "";
+    });
+    cleaned = cleaned
+      .replace(/[(\[][ \t]*[)\]]|(?:„[ \t]*[“”]|«[ \t]*»|“[ \t]*”|"[ \t]*")/gu, "")
+      .replace(/[ \t]{2,}/g, " ")
+      .replace(/[ \t]+([,.;:!?])/g, "$1");
+    out += cleaned;
+  }
+  for (let index = kept.length - 1; index >= 0; index -= 1) {
+    out = out.split(`${NAME_OPEN}${index}${NAME_CLOSE}`).join(kept[index] ?? "");
+  }
+  return tidyBlankLines(out);
+}
+
 // A line of nothing but the closers of an aside or a quote nobody opened:
 // ")*", "]*", ")_", ")*_" (issue 744). The table read a stray ")*" above the
 // paragraph. A model can clip its own aside this way, and withoutSentences
@@ -265,7 +341,7 @@ export function createOrphanCloserFilter() {
 // on (withoutLineLabels).
 export function tableNarrationParts(parts: readonly string[], names: readonly string[], language: TableLanguage, party: readonly string[] = []): string[] {
   return withoutRepeatedSentences(
-    parts.map((part) => withoutOrphanClosers(withoutTableSelfTalk(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutCompanionLabel(withoutOocLabels(withoutWithdrawnPassage(part))), party)), names, language)), language))),
+    parts.map((part) => withoutOrphanClosers(withoutForeignScript(withoutTableSelfTalk(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutCompanionLabel(withoutOocLabels(withoutWithdrawnPassage(part))), party)), names, language)), language), language, names))),
   );
 }
 
