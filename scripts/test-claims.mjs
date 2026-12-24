@@ -514,6 +514,28 @@ await test("A figure the narration gives as experience points is no damage or he
   assert.equal(checkClaims([{ kind: "amount", value: 8, of: "damage", quote: "The goblin takes 8 damage" }], context("The goblin takes 8 damage.", ALL)).length, 1);
 });
 
+// Play tests r18 D#7, r19 F#5, r22 J#4: a coin count was read as a damage or
+// healing figure and the party left while the narrator was sent back.
+await test("A figure the narration gives as coins is no damage or healing, in any language.", () => {
+  const lines = [
+    ["Es sind zehn Goldstücke.", 10],
+    ["Sera zählt 12 Münzen.", 12],
+    ["There are 15 gp in the purse.", 15],
+    ["She counts 8 silver coins.", 8],
+    ["Il y a 20 pièces d'or.", 20],
+    ["Hay 30 monedas de oro.", 30],
+  ];
+  for (const [text, figure] of lines) {
+    const quote = text.replace(/\.$/, "");
+    for (const of of ["healing", "damage"]) {
+      assert.deepEqual(checkClaims([{ kind: "amount", value: figure, of, quote }], context(text, ALL)), [], text);
+    }
+  }
+  // A blow beside coin, and words that only begin like a coin code, still read.
+  assert.equal(checkClaims([{ kind: "amount", value: 6, of: "damage", quote: "The spider bites for 6" }], context("The spider bites for 6.", ALL)).length, 1);
+  assert.equal(checkClaims([{ kind: "amount", value: 9, of: "damage", quote: "The gold-hilted blade hits for 9 damage" }], context("The gold-hilted blade hits for 9 damage.", ALL)).length, 1);
+});
+
 await test("A roll ask whose empty fields the reader wrote as null is kept as if they were left out.", () => {
   const text = "Mira, roll Perception. Mira, make a Wisdom saving throw, DC 13.";
   const ctx = context(text, ALL);

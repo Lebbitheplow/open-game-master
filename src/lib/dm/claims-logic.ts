@@ -645,9 +645,24 @@ function soleHeroAddressed(actor: string, party: ReadonlyMap<string, string>): s
 // after the figure; a figure of harm in the same quote is still read.
 const EXPERIENCE_WORDS = "(?:ep|xp|exp|px)(?!\\p{L})";
 const EXPERIENCE_STEMS = "(?:erfahrung|experien|expérien)";
+// Coin counted is a purse's, never a wound: "Es sind zehn Goldstücke" was
+// read as ten damage or healing, and the party left while the narrator was
+// sent back (play tests r18 D#7, r19 F#5, r22 J#4). The figure may be a word
+// ("zehn") the reader turned into a number, so the coin word is looked for
+// right after any one or two words that follow or precede the figure.
+const HARM_STEMS =
+  "(?<![\\p{L}])(?:schaden|treffer|trifft|getroffen|verletz|verwund|heil|damage|hit|hits|wound|heal|dégât|degat|blessure|soin|touch|daño|dano|herid|cura|hp|tp|pv)";
+const COIN_WORDS =
+  "(?:(?:gp|sp|cp|pp|gm|oro|plata|cobre)(?!\\p{L})|gold|münz|muenz|silber|kupfer|platin|elektrum|coins?(?!\\p{L})|pièces?(?!\\p{L})|monedas?(?!\\p{L}))";
 export function experienceFigure(quote: string, value: number): boolean {
   const after = new RegExp(`(?<!\\d)${value}\\s*(?:\\p{L}+['’]?\\s*){0,2}?(?:${EXPERIENCE_STEMS}|${EXPERIENCE_WORDS})`, "iu");
-  return after.test(quote);
+  if (after.test(quote)) {
+    return true;
+  }
+  // The figure may stand as a word ("zehn Goldstücke") the reader turned into
+  // a number: a coin word in the quote, and no word of harm or healing, makes
+  // it a purse's count.
+  return new RegExp(`(?<![\\p{L}])${COIN_WORDS}`, "iu").test(quote) && !new RegExp(HARM_STEMS, "iu").test(quote);
 }
 
 // The claims that may act: shaped as their kind, asked for, quoting the
