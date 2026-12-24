@@ -22,7 +22,7 @@ const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
 const { listSheets } = await import("../src/lib/db/sheets.ts");
 const { listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { dispatchAdjudication } = await import("../src/lib/dm/invoke-dispatch.ts");
-const { autoActSkippedEnemies } = await import("../src/lib/dm/encounter-tools.ts");
+const { advanceAfterTurn, autoActSkippedEnemies } = await import("../src/lib/dm/encounter-tools.ts");
 const { everyFoeBroken } = await import("../src/lib/dm/morale.ts");
 const { ALL_BROKEN_LINE, MORALE_DC, MORALE_DC_LEADER_FELL } = await import("../src/lib/dm/morale-logic.ts");
 
@@ -78,7 +78,9 @@ function ai(turn, name, args) {
 }
 // The turn the storyteller skipped, played by the server.
 function backstop(enemy) {
-  const turn = aiTurn(enemy);
+  // The handoff is off the encounter by the time the server plays (it is the
+  // close of the turn that took it), and the pointer is on a character.
+  const turn = createDmTurn(world.campaignId, [], "ai");
   const sheets = listSheets(world.campaignId);
   autoActSkippedEnemies(world.campaign(), turn, world.encounter(), [enemy.id], sheets, new Map(sheets.map((sheet) => [sheet.id, sheet])));
   return listRecentMessages(world.campaignId, 50).filter((message) => message.content.startsWith("Skipped enemy turns")).at(-1)?.content ?? "";
@@ -371,6 +373,36 @@ await test("a turn nobody plays for a broken creature is spent running, and at t
   assert.equal(fresh(leaver).status, "fled");
   assert.ok(world.encounter(), "the other one still holds the fight open");
   assert.ok(other);
+});
+
+await test("the close of the AI's turn runs the broken it skipped, with the turn already come round to a hero ahead of them", async () => {
+  const [first, second] = await stage(2);
+  for (const enemy of [first, second]) {
+    encounters.setEnemyBroken(enemy.id, true);
+  }
+  kit.giveTurn(hero.id);
+  const turn = createDmTurn(world.campaignId, [], "ai");
+  const encounter = world.encounter();
+  assert.ok(encounter.order.findIndex((entry) => entry.enemyId === first.id) > encounter.turnIndex, "their place is still ahead of the pointer");
+  kit.saveEncounter({ ...encounter, legendary: { ...encounter.legendary, handoff: { turnId: turn.id, enemyIds: [first.id, second.id] } } });
+  const before = [first, second].map((enemy) => kit.token(enemy.id).x);
+  advanceAfterTurn(world.campaign(), turn);
+  const said = listRecentMessages(world.campaignId, 50).filter((message) => message.content.startsWith("Skipped enemy turns")).at(-1)?.content ?? "";
+  for (const enemy of [first, second]) {
+    assert.match(said, new RegExp(`${enemy.displayName} is broken: it takes the Dash action and runs to`), said);
+  }
+  assert.doesNotMatch(said, /end_turn|has not come yet/, said);
+  [first, second].forEach((enemy, index) => assert.ok(kit.token(enemy.id).x > before[index], `${enemy.displayName} stood still`));
+});
+
+await test("a broken creature the GM keeps off the board runs without its name or its square being said", async () => {
+  const [lurker] = await stage(2);
+  encounters.setEnemyBroken(lurker.id, true);
+  const { setTokenHidden } = await import("../src/lib/db/battle-maps.ts");
+  setTokenHidden(kit.token(lurker.id).id, true);
+  const said = backstop(lurker);
+  assert.match(said, /Someone unseen is broken: it takes the Dash action and runs\./, said);
+  assert.ok(!said.includes(lurker.displayName), said);
 });
 
 await test("a broken creature with nowhere to run yields where it stands", async () => {

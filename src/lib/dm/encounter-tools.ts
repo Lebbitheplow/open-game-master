@@ -123,7 +123,7 @@ import {
 import { enemyFalls } from "@/lib/dm/enemy-fall";
 import { rallyTurn } from "@/lib/dm/rally-turn";
 import { searchTurn } from "@/lib/dm/enemy-search-turn";
-import { enemyCallOutOfTurn } from "@/lib/dm/enemy-turn-order";
+import { enemyCallOutOfTurn, onItsOwnTurn } from "@/lib/dm/enemy-turn-order";
 import { forgetEnemyTurns } from "@/lib/dm/enemy-turn-logic";
 import { approachTurn, fleeTurn } from "@/lib/dm/enemy-flight";
 import { brokenTurn } from "@/lib/dm/morale-turn";
@@ -2416,7 +2416,7 @@ function playSkippedEnemy(
   sheetsById: Map<string, CharacterSheet>,
 ): string[] | null {
   const played = runHeld(campaign, turn, { name: BACKSTOP_CALL, rawArguments: JSON.stringify({ enemyId }), toolCallId: null }, () =>
-    playSkippedEnemyNow(campaign, turn, encounter, enemyId, hidden, sheets, sheetsById),
+    onItsOwnTurn(enemyId, () => playSkippedEnemyNow(campaign, turn, encounter, enemyId, hidden, sheets, sheetsById)),
   );
   return isHeldPark(played) ? null : (played as string[]);
 }
@@ -2431,7 +2431,9 @@ registerNamedHeldRunner(BACKSTOP_CALL, (campaign, turn, call) => {
     return { ok: true, lines: [] };
   }
   const sheets = listSheets(campaign.id);
-  const lines = playSkippedEnemyNow(campaign, turn, encounter, enemyId, hiddenNow(encounter.id), sheets, new Map(sheets.map((sheet) => [sheet.id, sheet])));
+  const lines = onItsOwnTurn(enemyId, () =>
+    playSkippedEnemyNow(campaign, turn, encounter, enemyId, hiddenNow(encounter.id), sheets, new Map(sheets.map((sheet) => [sheet.id, sheet]))),
+  );
   postSkippedNote(campaign, turn, lines, true);
   return { ok: true, lines };
 });

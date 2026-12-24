@@ -90,7 +90,9 @@ function ai(turn, name, args) {
 }
 // The turn the storyteller skipped, played by the server.
 function backstop(enemy) {
-  const turn = aiTurn(enemy);
+  // The handoff is off the encounter by the time the server plays (it is the
+  // close of the turn that took it), and the pointer is on a character.
+  const turn = createDmTurn(world.campaignId, [], "ai");
   const sheets = listSheets(world.campaignId);
   autoActSkippedEnemies(world.campaign(), turn, world.encounter(), [enemy.id], sheets, new Map(sheets.map((sheet) => [sheet.id, sheet])));
   return listRecentMessages(world.campaignId, 50).filter((message) => message.content.startsWith("Skipped enemy turns")).at(-1)?.content ?? "";

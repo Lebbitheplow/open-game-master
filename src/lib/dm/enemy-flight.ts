@@ -25,6 +25,8 @@ import { approachHold, farthestFrom, fleeHold, nearerAnySquares, TURNED } from "
 import { approachSourceAt } from "@/lib/dm/enemy-aggressive";
 import { canEnemyAct, markEnemyActed } from "@/lib/dm/can-act";
 import { handleMoveToken } from "@/lib/dm/map-tools";
+import { hiddenNow } from "@/lib/dm/board-hidden";
+import { tableName } from "@/lib/dm/turn-lines-logic";
 import { otherSide } from "@/lib/dm/combat-sides-logic";
 import { sideOf, standingOn } from "@/lib/dm/combatant";
 import { isConditionNamed } from "@/lib/srd/feature-names";
@@ -106,6 +108,10 @@ export function runAway(
 ): string {
   const encounter = getActiveEncounter(campaign.id);
   const map = encounter ? getBattleMapForEncounter(encounter.id) : null;
+  // One the GM keeps off the board is "Someone unseen" to the table, and the
+  // square it ran to is not said either.
+  const unseen = Boolean(encounter && hiddenNow(encounter.id).has(enemy.id));
+  const name = tableName(enemy.displayName, unseen);
   const token = map ? getTokenByRef(map.id, enemy.id) : null;
   const source = map && token ? runFrom(campaign.id, enemy, map.id, token) : null;
   const speed = encounter && token ? enemyMoveBudget(encounter, enemy, token).speedTiles : 0;
@@ -114,29 +120,29 @@ export function runAway(
   if (map && token && source && speed > 0 && !escapeSquare(enemy, source, speed)) {
     if (enemy.conditions.some((entry) => isConditionNamed(entry, TURNED))) {
       const dodged = handleEnemyTakeAction(campaign, turn, { enemyId: enemy.id, action: "dodge" });
-      return dodged.error ? `${enemy.displayName} is cornered and cannot run: ${outcome(dodged)}` : `${enemy.displayName} is ${why}, cornered with nowhere to run: it takes the Dodge action.`;
+      return dodged.error ? `${name} is cornered and cannot run: ${outcome(dodged)}` : `${name} is ${why}, cornered with nowhere to run: it takes the Dodge action.`;
     }
-    return `${enemy.displayName} is ${why} but has nowhere to run.`;
+    return `${name} is ${why} but has nowhere to run.`;
   }
   if (speed <= 0 && encounter && token && enemy.conditions.some((entry) => isConditionNamed(entry, "grappled", "restrained"))) {
     const freed = handleEnemyTakeAction(campaign, turn, { enemyId: enemy.id, action: "escape" });
-    return freed.error ? `${enemy.displayName} is ${why} and held fast: ${outcome(freed)}` : `${enemy.displayName} is ${why} and held fast: it tries to escape (${freed.success ? "and breaks free" : "and fails"}).`;
+    return freed.error ? `${name} is ${why} and held fast: ${outcome(freed)}` : `${name} is ${why} and held fast: it tries to escape (${freed.success ? "and breaks free" : "and fails"}).`;
   }
   const dashed = handleEnemyTakeAction(campaign, turn, { enemyId: enemy.id, action: "dash" });
   if (!map || !token || !source) {
-    return dashed.error ? `${enemy.displayName} is ${why} but cannot run: ${outcome(dashed)}` : `${enemy.displayName} is ${why}: it takes the Dash action and runs.`;
+    return dashed.error ? `${name} is ${why} but cannot run: ${outcome(dashed)}` : `${name} is ${why}: it takes the Dash action and runs.`;
   }
   const live = getEnemy(enemy.id) ?? enemy;
   const to = escapeSquare(live, source, 0);
   if (!to) {
-    return dashed.error ? `${enemy.displayName} is ${why} but cannot run: ${outcome(dashed)}` : `${enemy.displayName} is ${why}: it Dashes, but no square takes it farther away.`;
+    return dashed.error ? `${name} is ${why} but cannot run: ${outcome(dashed)}` : `${name} is ${why}: it Dashes, but no square takes it farther away.`;
   }
   const walked = handleMoveToken(campaign, JSON.stringify({ token: enemy.id, x: to.x, y: to.y }), sheets, sheetsById, turn);
   if (walked.error) {
-    return `${enemy.displayName} is ${why} but cannot run: ${outcome(walked)}`;
+    return `${name} is ${why} but cannot run: ${outcome(walked)}`;
   }
   const struck = Array.isArray(walked.opportunityAttacks) ? ` ${(walked.opportunityAttacks as string[]).join(" ")}` : "";
-  return `${enemy.displayName} is ${why}: it ${dashed.error ? "runs" : "takes the Dash action and runs"} to ${String(walked.at)}.${struck}`;
+  return `${name} is ${why}: it ${dashed.error ? "runs" : "takes the Dash action and runs"}${unseen ? "" : ` to ${String(walked.at)}`}.${struck}`;
 }
 
 // A creature whose condition makes it run takes its turn running: the line
@@ -172,14 +178,15 @@ export function approachTurn(
   if (!encounter || !map || !token || !caster) {
     return null;
   }
-  let line = `${enemy.displayName} obeys Command and comes toward its caster`;
+  const unseen = hiddenNow(encounter.id).has(enemy.id);
+  let line = `${tableName(enemy.displayName, unseen)} obeys Command and comes toward its caster`;
   if (chebyshev(token.x, token.y, caster.x, caster.y) > 1) {
     const tokens = listTokens(map.id);
     const footprints = footprintLookup(new Map(listEnemies(encounter.id).map((entry) => [entry.id, entry])));
     const path = findPath(map.terrain, map.width, map.height, occupiedTiles(map, tokens, token, footprints), token, caster, footprints(token), token.movement === "fly", enemyMoveTraits(map.width, tokens, token, encounter.id));
     const to = path && path.length > 1 ? path[path.length - 2] : null;
     const walked: Record<string, unknown> = to ? handleMoveToken(campaign, JSON.stringify({ token: enemy.id, x: to.x, y: to.y }), sheets, sheetsById, turn) : { error: "no way through to its caster" };
-    line = typeof walked.error === "string" ? `${line} but cannot move: ${outcome(walked)}` : `${line}, walking to ${String(walked.at)}`;
+    line = typeof walked.error === "string" ? `${line} but cannot move: ${outcome(walked)}` : unseen ? line : `${line}, walking to ${String(walked.at)}`;
   }
   const now = getTokenByRef(map.id, enemy.id);
   const live = getActiveEncounter(campaign.id);
