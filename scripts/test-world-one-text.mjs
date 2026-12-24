@@ -16,7 +16,8 @@ const { worldView, createWorldEntity, updateWorldEntity, getWorldDoc, saveWorldD
 const { updateLoreEntry, getLoreEntry } = await import("../src/lib/db/lore.ts");
 const { setLocationLayout } = await import("../src/lib/db/locations.ts");
 const { createWorkshop } = await import("../src/lib/db/workshops.ts");
-const { backfillWorldTexts, getDatabase } = await import("../src/lib/db/core.ts");
+const { getDatabase } = await import("../src/lib/db/core.ts");
+const { backfillWorldTexts } = await import("../src/lib/db/schema/backfills.ts");
 const { accountOf, olderText, leadOf, settleLoreTexts, ROW_TEXT } = await import("../src/lib/worldforge/account.ts");
 const { LORE_BODY_MAX } = await import("../src/lib/dm/world-lore-logic.ts");
 

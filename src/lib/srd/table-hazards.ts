@@ -3,7 +3,7 @@
 // engines that run hazards by name: apply_hazard's traps, the afflict tool's
 // poisons and diseases, and a weapon coated in a poison. The server reads
 // the table's authors' hazards (src/lib/db/table-hazards.ts, registered by
-// src/lib/db/core.ts); the SRD's own come first, so a workshop "Wyvern
+// src/lib/db/sheet-resync.ts); the SRD's own come first, so a workshop "Wyvern
 // Poison" never shadows the book's.
 
 import { findDisease, findPoison, type DiseaseSpec, type Poison } from "@/lib/srd/afflictions";

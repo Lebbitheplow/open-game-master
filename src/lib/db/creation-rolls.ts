@@ -13,7 +13,7 @@ import { tableRerollBelow } from "@/lib/srd/ability-rerolls";
 // One open roll of each kind per player (and, for wealth, per table and
 // class). A roll is spent when a character is made with it.
 //
-// The table is created with the rest of the schema (src/lib/db/core.ts), so
+// The table is created with the rest of the schema (src/lib/db/schema), so
 // deleting a campaign or an account can clear its rows without first asking
 // whether anyone ever rolled.
 

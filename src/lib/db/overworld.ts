@@ -41,7 +41,7 @@ const enT = (key: string, vars?: Record<string, string | number>) => translate("
 // 1352; a campaign of one realm has exactly one), with known locations
 // anchored at tile coordinates and lead-placed pins. The home realm's map is
 // the overworld_maps row every campaign has had; any other realm's lives in
-// its realms row (src/lib/db/core.ts), and every read and write below goes
+// its realms row (src/lib/db/schema), and every read and write below goes
 // through mapTable to the right one.
 // Anchors reconcile lazily at read time: any place of its own without one
 // gets placed near its first connected anchor, so the map grows as the party

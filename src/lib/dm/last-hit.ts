@@ -25,7 +25,7 @@
 // answers a reaction only while it is fresh: in a fight, until an attack on
 // anyone in a later GM turn or the first thing the next turn's creature does
 // (freshLastHit); out of one, the last ten minutes. The table is made with
-// the schema (src/lib/db/core.ts), so deleting a campaign can clear its rows.
+// the schema (src/lib/db/schema), so deleting a campaign can clear its rows.
 
 import { AsyncLocalStorage } from "node:async_hooks";
 import { randomUUID } from "node:crypto";
