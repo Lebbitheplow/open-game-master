@@ -119,3 +119,10 @@ export function turnEndInWords(text: string, language: string): boolean | null {
   }
   return named || !(words.turn.test(text) || ENGLISH_TURN.test(text)) ? false : null;
 }
+
+// The send-back for a fight turn its player declared and ended in words that
+// the reply told with no call (turn.ts): the move, the attack and the end
+// are the engine's, and only a call makes them.
+export function declaredTurnPrompt(name: string): string {
+  return `[System] ${name}'s player declared what ${name} does and said the turn ends, but your reply called no tool, so nothing happened on the board: no move, no attack, and the turn is still ${name}'s. Resolve what the player declared with the tools now, in order (move_token to walk toward the target as far as their speed allows, then pc_attack if the target is in reach), then end_turn for ${name} as the player said. Do not tell a walk or a blow the tools did not make; narrate from their results.`;
+}

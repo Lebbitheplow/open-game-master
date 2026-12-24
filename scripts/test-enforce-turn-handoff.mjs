@@ -668,6 +668,46 @@ await test("The walk that spends the last foot of a turn whose action and bonus 
   assert.equal(current(), kara.id, "the last foot of movement left the turn open");
 });
 
+// Play test 2026-12-20 (J#11-14): the player declared a walk and a blow and
+// ended the turn in words, and Qwen3.6-35B only told the walk falling short,
+// with no call, four turns in a row; nothing ruled, so the turn stayed open.
+await test("A fight turn the player declared and ended in words, told with no call, is sent back once to the tools", async () => {
+  const goblin = await stage();
+  updateGameSettings(world.campaignId, { tableLanguage: "german" });
+  try {
+    model.words([{ acts: true, holds: false, ends: true }]);
+    world.dice(15, 4);
+    const before = corrections().length;
+    await playerTurn("Ich laufe zum Goblin, greife ihn mit dem Langschwert an und beende dann meinen Zug.", [
+      reply({ text: "Avery eilt vorwärts, kommt aber nur bis auf 25 Fuß an den Goblin heran." }),
+      reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Longsword" })] }),
+      reply({ text: "Averys Klinge trifft den Goblin an der Schulter." }),
+    ]);
+    const sent = [...new Set(corrections().slice(before).map((message) => String(message.content)))];
+    assert.equal(sent.filter((text) => text.startsWith("[System] Avery's player declared")).length, 1, sent.join("\n"));
+    assert.equal(world.encounter().turnBudget?.attacksMade ?? 0, 0, "the turn moved on after the blow");
+    assert.equal(current(), kara.id, "the declared end ended the turn once the blow was ruled");
+  } finally {
+    model.words([]);
+    updateGameSettings(world.campaignId, { tableLanguage: "english" });
+  }
+});
+
+await test("A declared action told with no call is not sent back for the tools when the player did not end the turn", async () => {
+  await stage();
+  updateGameSettings(world.campaignId, { tableLanguage: "german" });
+  try {
+    model.words([{ acts: true, holds: false, ends: false }]);
+    const before = corrections().length;
+    await playerTurn("Ich schaue mich nach einer Lücke in der Deckung des Goblins um.", [reply({ text: "Avery mustert den Goblin, der sein Schild hoch hält." })]);
+    assert.ok(!corrections().slice(before).some((message) => String(message.content).includes("declared what")));
+    assert.equal(current(), avery.id);
+  } finally {
+    model.words([]);
+    updateGameSettings(world.campaignId, { tableLanguage: "english" });
+  }
+});
+
 await kit.endFight();
 model.close();
 world.close();

@@ -108,6 +108,8 @@ import { backstopTurn } from "@/lib/dm/backstop-calls";
 import { resumeBackstop } from "@/lib/dm/backstop-resume";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
 import { personRunsTable } from "@/lib/dm/enemies-due";
+import { playerEndsTurnInWords, prepareWordFor } from "@/lib/dm/player-word";
+import { declaredTurnPrompt } from "@/lib/dm/turn-end-words-logic";
 import {
   narratorKeepsPromptStart,
   noteTurnHead,
@@ -944,6 +946,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // One shot at a reply that wrote a roll as text and called nothing
   // (writtenRollCorrection).
   let rollTextNudged = false;
+  // One shot at a fight turn the player declared and ended in words that
+  // the reply told with no call (declaredTurnPrompt).
+  let declaredNudged = false;
   // One shot at a reply that wrote the story arc's bookkeeping instead of
   // making the calls it stands for (arcBookkeepingPrompt, issue 941).
   let arcNudged = false;
@@ -1834,6 +1839,25 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         turn.narrationParts.pop();
         turn.conversation.push({ role: "assistant", content: visibleText || "", ...carried });
         turn.conversation.push({ role: "user", content: REPEATED_NARRATION_PROMPT });
+        saveDmTurn(turn);
+        continue;
+      }
+      // The player declared their character's move and said the turn ends
+      // ("Ich laufe zum nächsten Goblin, greife an und beende meinen Zug"),
+      // and the reply only told it ("Sera eilt vorwärts ... kommt nur bis auf
+      // 25 Fuß heran"): no call moved them or ruled on anything, so nothing
+      // may end the turn (ruledFor) and the player's next line went to the
+      // same character. Qwen3.6-35B did so four turns in a row (play test
+      // 2026-12-20, J#11-14). Held back and sent once, while a call is left,
+      // to resolve what they declared with the tools.
+      const declaredBy =
+        !finalCall && toolsLeft && !declaredNudged && !toolCalls.length && keptProse() ? turnOverFor(campaignId, turn) : null;
+      const declarer = declaredBy ? sheets.find((sheet) => sheet.id === declaredBy) : undefined;
+      if (declarer && !ruledFor(turn.conversation, declarer) && playerEndsTurnInWords(campaign, declarer)) {
+        declaredNudged = true;
+        holdBack();
+        turn.conversation.push({ role: "assistant", content: visibleText || "", ...carried });
+        turn.conversation.push({ role: "user", content: declaredTurnPrompt(declarer.name) });
         saveDmTurn(turn);
         continue;
       }
