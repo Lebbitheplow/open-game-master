@@ -178,6 +178,37 @@ local server such as Speaches or openedai-speech. In **Admin > Speech**:
 Press **Test narration** before you save. Campaigns pick from the voices the server
 lists, or type a custom one.
 
+### Whispers, shouts and other deliveries
+
+A line is said the way the story says it is. "Behind you," she whispers, is
+whispered, and a shout is shouted. There is nothing to switch on and nothing to
+type into the story: the server works it out from the words around the line and
+keeps it beside the line, so no stage direction ever shows in the transcript, the
+chronicle or an export.
+
+What you hear depends on the voice engine:
+
+- **Kokoro, built in or its own server**, cannot act. The host makes its whispers
+  and shouts from its ordinary voice: a whisper has the voice taken out of it, a
+  shout is raised in pitch as well as loudness. They are an effect, not a
+  performance, and other moods are read in the ordinary voice. This uses the
+  260 KB MP3 encoder that comes with built-in Kokoro, fetched once on first use. A
+  host that cannot fetch it reads the line in the ordinary voice.
+- **An OpenAI-compatible server** is told how to say the line in the request's
+  `instructions` field: whispered, soft, shouted, laughing, in tears, angry or
+  afraid. How well it does so is up to the engine. A server that refuses the field
+  is asked again without it.
+- **Realtime** is told the same in its reading instructions.
+
+Whispers and shouts are found in every table language, in a human GM's narration
+as much as the AI's. The other moods need the AI that reads the narration.
+
+### When the voice starts
+
+The table hears a passage as it is made, starting from the first sound the speech
+server sends. A server that answers in pieces, as Kokoro-FastAPI does, starts
+sooner than one that sends a clip only when it is finished. This is always on.
+
 ### Migrating OpenAI narration to Realtime
 
 OpenAI [retires its Speech API models on January 6, 2027](https://developers.openai.com/api/docs/guides/text-to-speech).

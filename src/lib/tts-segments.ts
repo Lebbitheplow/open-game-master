@@ -1,6 +1,8 @@
-import { segmentsOf, UNSPOKEN_MARKS, type Speaker, type SpokenLine } from "@/lib/dm/speech";
+import { deliveryInTag, type Delivery } from "@/lib/dm/delivery-logic";
+import { quotedLines, UNSPOKEN_MARKS, type Speaker, type SpokenLine } from "@/lib/dm/speech";
 import { stripToolText } from "@/lib/dm/tool-text";
 import { textKey, words } from "@/lib/language/text-logic";
+import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 
 // Which voice reads which part of a message (docs/vtt-parity-
 // implementation-plan.md section 8.2, issue 97). Prose is the narrator's; a
@@ -12,7 +14,7 @@ import { textKey, words } from "@/lib/language/text-logic";
 // `aliases` are other names the prose may use for them.
 export type CastVoice = { name: string; voiceId: string; speed: number; aliases?: string[] };
 
-export type SpeechPlan = Array<{ text: string; voice: string; speed: number; speaker: string | null }>;
+export type SpeechPlan = Array<{ text: string; voice: string; speed: number; speaker: string | null; how?: Delivery }>;
 
 export const SPEED_MIN = 0.7;
 export const SPEED_MAX = 1.4;
@@ -33,7 +35,7 @@ export function baseCreatureName(name: string): string {
 
 // A message's text as the voices read it: no tool text, roll markers, code
 // or markdown marks. The quoted lines it holds still find their speakers
-// (speech.ts segmentsOf matches them as they are heard).
+// (speech.ts quotedLines matches them as they are heard).
 export function speechText(text: string): string {
   return stripToolText(text)
     .replace(/\[roll:[^\]]+\]/g, " ")
@@ -56,6 +58,8 @@ export function planSpeech(
     speaker?: Speaker | null;
     // Who speaks each quoted line, as stored with the message.
     lines: readonly SpokenLine[];
+    // The table's language, for a tag that says how its line is said.
+    language?: TableLanguage;
   },
 ): SpeechPlan {
   const byName = new Map<string, CastVoice>();
@@ -80,31 +84,41 @@ export function planSpeech(
     return flat(text) ? [{ text: flat(text), ...chosen, speaker: options.speaker.name }] : [];
   }
   // The lines' speakers are the ones the transcript draws
-  // (src/lib/dm/speech.ts); only someone with a voice of their own is worth a
-  // cut in the audio.
+  // (src/lib/dm/speech.ts).
   const plan: SpeechPlan = [];
   // The narrator's current run as written, quote marks and all.
   let run = "";
-  let cursor = 0;
-  for (const segment of segmentsOf(text, options.lines)) {
-    const at = text.indexOf(segment.text, cursor);
-    const written = segment.kind === "speech" && at > 0 ? text.slice(at - 1, at + segment.text.length + 1) : segment.text;
-    cursor = at === -1 ? cursor : at + segment.text.length;
-    const chosen = segment.kind === "speech" ? voiceFor(segment.speaker.name) : narrator;
-    if (segment.kind === "speech" && chosen !== narrator) {
-      plan.push({ text: flat(segment.text), ...chosen, speaker: segment.speaker.name });
-      run = "";
-    } else {
-      // Adjacent prose runs merge so the narrator is not cut into crumbs.
-      const previous = plan[plan.length - 1];
-      run = previous && previous.speaker === null ? run + written : written;
-      if (previous && previous.speaker === null) {
-        previous.text = flat(run);
-      } else if (flat(run)) {
-        plan.push({ text: flat(run), ...narrator, speaker: null });
-      }
+  const tell = (written: string) => {
+    // Adjacent prose runs merge so the narrator is not cut into crumbs.
+    const previous = plan[plan.length - 1];
+    const open = previous?.speaker === null && !previous.how;
+    run = open ? run + written : written;
+    if (open) {
+      previous.text = flat(run);
+    } else if (flat(run)) {
+      plan.push({ text: flat(run), ...narrator, speaker: null });
     }
+  };
+  const say = (line: string, voice: typeof narrator, speaker: string | null, how: Delivery | undefined) => {
+    plan.push({ text: flat(line), ...voice, speaker, ...(how ? { how } : {}) });
+    run = "";
+  };
+  let cursor = 0;
+  for (const { start, end, words: line, spoken } of quotedLines(text, options.lines)) {
+    const chosen = spoken ? voiceFor(spoken.speaker.name) : narrator;
+    // A tag that says it outright is surer than the reader's ear, and a line
+    // nobody known speaks has only its tag ("a hooded figure whispers").
+    const how = deliveryInTag(text, start, end, options.language) ?? spoken?.how;
+    // Only a voice of their own, or a line said in no ordinary way, is worth
+    // a cut in the audio.
+    if (chosen === narrator && !how) {
+      continue;
+    }
+    tell(text.slice(cursor, start));
+    say(line, chosen, chosen === narrator ? null : (spoken?.speaker.name ?? null), how);
+    cursor = end;
   }
+  tell(text.slice(cursor));
   return plan;
 }
 
@@ -155,7 +169,7 @@ export function chunkSentences(text: string, cap: number | ((made: readonly stri
   return chunks;
 }
 
-export type SpeechRequest = { text: string; voice: string; speed: number };
+export type SpeechRequest = { text: string; voice: string; speed: number; how?: Delivery };
 
 // The plan as the requests actually sent, in the order they are heard.
 export function speechRequests(plan: SpeechPlan): SpeechRequest[] {
@@ -166,7 +180,7 @@ export function speechRequests(plan: SpeechPlan): SpeechRequest[] {
     const cap = (made: readonly string[]) => nextChunkCap(requests[0]?.text.length ?? made[0]?.length ?? 0, sent + length(made));
     for (const text of chunkSentences(part.text, cap)) {
       if (words(text).length) {
-        requests.push({ text, voice: part.voice, speed: part.speed });
+        requests.push({ text, voice: part.voice, speed: part.speed, ...(part.how ? { how: part.how } : {}) });
       }
     }
   }

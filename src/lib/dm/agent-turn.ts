@@ -21,7 +21,7 @@ import type { ClaimKind } from "@/lib/dm/claims-logic";
 import { castUntold, guardKinds } from "@/lib/dm/narration-guard";
 import { castAsked } from "@/lib/dm/cast-asked";
 import { AGENT_MARK } from "@/lib/dm/agent-mark";
-import { hasQuotedLine, type SpokenLine } from "@/lib/dm/speech";
+import { hasQuotedLine, spokenClaim, type SpokenLine } from "@/lib/dm/speech";
 import { modelTextLines } from "@/lib/dm/speech-lines";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { exchangeWords } from "@/lib/dm/story-moves";
@@ -126,7 +126,7 @@ export async function readAgentNarration(
   const lines = modelTextLines(
     campaign,
     narration,
-    claims.flatMap((claim) => (claim.kind === "speaker" ? [{ line: claim.line, speaker: claim.speaker }] : [])),
+    claims.flatMap((claim) => (claim.kind === "speaker" ? [spokenClaim(claim)] : [])),
   );
   // A cast the reader filed for a passage with no word of casting is no cast
   // (narration-guard.ts castUntold), as for the storyteller: the refusal's

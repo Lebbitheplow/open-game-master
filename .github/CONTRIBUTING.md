@@ -145,6 +145,27 @@ artwork, the addon framework, settings and controls, releases.
    says the host has it. An older server then hides the control instead of
    breaking it.
 
+### A speech server or voice engine
+
+Narration already streams as it is made, gives each character a voice, and
+whispers and shouts the lines that call for it. A server that answers
+OpenAI's `/v1/audio/speech` works today with no new code: pick
+**OpenAI-compatible server** in **Admin > Speech**
+([docs/media-setup.md](../docs/media-setup.md#any-openai-compatible-speech-server)).
+So a new engine is not a new backend here:
+
+- An engine with an API of its own belongs behind a small bridge that answers
+  `/v1/audio/speech`, kept outside this repository. Every backend in it has to
+  keep working through each change to narration, on every platform.
+- If a compatible server does not work, open an issue with what it was sent and
+  what it answered. The fix goes in the one shared path,
+  [tts-backend.ts](../src/lib/tts-backend.ts), so every such server gets it.
+- How a line is said is a delivery stored beside the line
+  ([delivery-logic.ts](../src/lib/dm/delivery-logic.ts)). An engine's tags
+  (`[whisper]`) never go in the story's text: they would show in the
+  transcript, the chronicle and the exports, and a tag inside a line's
+  quotation marks hides who is speaking.
+
 ### A translation
 
 [docs/translation.md](../docs/translation.md) covers correcting a line,
