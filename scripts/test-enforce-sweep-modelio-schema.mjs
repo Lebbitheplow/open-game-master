@@ -569,6 +569,50 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `with the rally's words the call is ${need + result + sentence} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// Wits (issue 1501, step 4): the same busiest table, with a hero already hurt
+// so the enemies have one to finish. The reading is the engine's alone: the
+// badge on the board, the turn the server plays, the monster's own small call
+// in assisted mode. So the storyteller's call carries none of its words, no
+// tool and no field for it, and costs what it cost before.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { WITS_WORDS } = await import("../src/lib/dm/intent.ts");
+  const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  tableWorld.patch(heroes[1].id, { currentHp: 3 });
+  const fielded = listEnemies(tableWorld.encounter().id);
+  // The reading is live on this table: the GM's board shows the enemies' likely marks.
+  const badges = buildPlayerMapView(tableWorld.campaignId, tableWorld.owner.id)?.intents?.length ?? 0;
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) + JSON.stringify(first.tools) : "";
+  const inJson = (text) => JSON.stringify(text).slice(1, -1);
+  const said = [...Object.values(WITS_WORDS), "How it fights", "Likely target"].filter((words) => sent.includes(inJson(words)));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /wits|likely/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a fight with one of them hurt and ${badges} of the ${fielded.length} enemies showing a likely mark on the board: call ${need} tokens, 0 of them for wits, ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:enemy-wits", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(badges > 0, "the board shows the enemies' likely marks, so wits were read on this table");
+    assert.deepEqual(said, [], "the storyteller's call says nothing of wits");
+    assert.deepEqual(fields, [], "wits are no tool and no field of one");
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 model.close();
 process.env.OPENAI_COMPAT_CONTEXT = "16384";
 

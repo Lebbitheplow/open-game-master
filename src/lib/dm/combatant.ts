@@ -71,6 +71,16 @@ export function nerveBroken(encounter: SidedEncounter | null, enemy: EncounterEn
   return enemy.broken === true && encounter !== null && sideOf(encounter, "enemy", enemy.id, enemy) === "foe";
 }
 
+// The enemy rows that make the side against the party, fallen ones included:
+// the group whose nerve is tested together (morale.ts moraleSide), whose
+// leader rallies it (rally.ts) and lifts its wits (wits.ts). Not the ones
+// fighting for the party (a creature it dominates, an NPC at its side), and
+// not a mount its rider steers, which has no turn and no will of its own in
+// the fight. Here, so the board's view can ask without importing morale.
+export function foeRows<Row extends EncounterEnemy>(encounter: SidedEncounter, rows: readonly Row[]): Row[] {
+  return rows.filter((enemy) => !enemy.ledBy && sideOf(encounter, "enemy", enemy.id, enemy) === "foe");
+}
+
 export function sheetSide(encounter: SidedEncounter | null, sheetId: string): CombatSide {
   return encounter ? sideOf(encounter, "sheet", sheetId) : "party";
 }

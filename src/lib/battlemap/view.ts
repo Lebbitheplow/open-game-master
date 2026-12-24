@@ -4,7 +4,7 @@ import { visibleWalk } from "@/lib/battlemap/confirmed-walk";
 import { speedCannotBeReduced } from "@/lib/srd/genre-b-post-apocalyptic";
 import { readiedReleaseFor } from "@/lib/dm/readied-release";
 import { ambushRound } from "@/lib/dm/turn-extra-attacks-logic";
-import { nerveBroken, tokenSides } from "@/lib/dm/combatant";
+import { nerveBroken, sideOf, tokenSides } from "@/lib/dm/combatant";
 import { getCampaignById, getFloor } from "@/lib/db/campaigns";
 import { actingSheetFor } from "@/lib/character-seat";
 import { getClock } from "@/lib/db/clock";
@@ -14,7 +14,7 @@ import { effectiveAmbient } from "@/lib/battlemap/daylight";
 import { weatherObscurementTiles } from "@/lib/srd/weather";
 import { listEffects } from "@/lib/db/active-effects";
 import { applyField, resolveField } from "@/lib/dm/effects-logic";
-import { getActiveBoard, getActiveEncounter, getEnemy, listEnemies, type Encounter, type EncounterEnemy, orderEntryId } from "@/lib/db/encounters";
+import { getActiveBoard, getActiveEncounter, getEnemy, listEnemies, type Encounter, orderEntryId } from "@/lib/db/encounters";
 import { listDroppedItems } from "@/lib/db/dropped-items";
 import { characterFootprint, spaceOf, tilesApart, tokenFootprint } from "@/lib/dm/board-reach";
 import { ownZoneFeet } from "@/lib/dm/zone-reach";
@@ -58,11 +58,11 @@ import { crawlingTraits, flyingSpeedOf, tileIndex, withBrink, type BattleToken, 
 import { itemSpeeds } from "@/lib/srd/magic-items";
 import { drawingsFor, labelsFor } from "@/lib/battlemap/scene";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { projectIntents } from "@/lib/dm/intent";
+import { projectIntents, type IntentProjectionInput } from "@/lib/dm/intent";
 import { findingFor } from "@/lib/dm/enemy-found";
+import { unseenAim, walkTiles, witsIn } from "@/lib/dm/wits";
 import { isHiding } from "@/lib/dm/enemy-found-logic";
-import { enemyMoveBudget } from "@/lib/dm/enemy-speed";
-import { enemyActedThisRound } from "@/lib/dm/can-act";
+import { isDefeated } from "@/lib/dm/knockout";
 import { namesLookup } from "@/lib/battlemap/condition-notes";
 import { characterHealthWord, characterStageRows, enemyStageRows } from "@/lib/battlemap/view-stage";
 import { ownSquareFacts, targetEdges, targetSight } from "@/lib/battlemap/view-tactics";
@@ -258,15 +258,6 @@ function unfoundByFoes(campaignId: string, encounter: Encounter, sheet: Characte
   }
   const campaign = getCampaignById(campaignId);
   return campaign ? findingFor(campaign, encounter, "foe", sheet).state === "unfound" : false;
-}
-
-// The squares an enemy's next walk allows, for the board's guess at what it
-// does (src/lib/dm/intent.ts), from the count its walks use: what is left of
-// its turn while its action is still to come, its speed once the action is
-// spent and its next walk is next round's.
-function intentMoveTiles(encounter: Encounter, enemy: EncounterEnemy, token: BattleToken): number {
-  const budget = enemyMoveBudget(encounter, enemy, token);
-  return enemyActedThisRound(encounter, enemy.id) ? budget.speedTiles : budget.tilesLeft;
 }
 
 // The board on the table, fight or scene. Only the map layer asks this
@@ -676,6 +667,14 @@ export function buildPlayerMapView(
   const intentOn =
     encounter.kind === "fight" &&
     getCampaignById(campaignId)?.gameSettings.enemyIntent !== false;
+  // Each creature's mark is read as the server's own play of its turn reads
+  // it (src/lib/dm/wits-turn.ts): the same side, the same wits, the same
+  // walk and the same hit points, so the badge and the blow agree.
+  const fightRows = intentOn ? [...enemiesById.values()] : [];
+  // A character's and an enemy's side by this fight, anything else with the
+  // party, as tokenSides reads them.
+  const sideOfToken = (token: BattleToken): "party" | "foe" =>
+    token.kind === "enemy" ? sideOf(encounter, "enemy", token.refId) : token.kind === "pc" ? sideOf(encounter, "sheet", token.refId) : "party";
   const intents = intentOn
     ? projectIntents({
         round: encounter.round,
@@ -683,22 +682,41 @@ export function buildPlayerMapView(
         enemies: tokens.flatMap((token) => {
           const enemy = token.kind === "enemy" ? enemiesById.get(token.refId) : undefined;
           return enemy && enemy.status === "alive"
-            ? [{ id: enemy.id, stats: enemy.stats, conditions: enemy.conditions, token, moveTiles: intentMoveTiles(encounter, enemy, token), broken: nerveBroken(encounter, enemy) }]
+            ? [{
+                id: enemy.id,
+                stats: enemy.stats,
+                conditions: enemy.conditions,
+                token,
+                moveTiles: walkTiles(encounter, enemy, token),
+                broken: nerveBroken(encounter, enemy),
+                wits: witsIn(encounter, enemy, fightRows),
+                side: sideOfToken(token),
+                waits: Boolean(enemy.npcId) && sideOfToken(token) === "party",
+              }]
             : [];
         }),
-        pcTokens: tokens
-          .filter((token) => token.kind === "pc")
-          .map((token) => ({
-            id: token.id,
-            refId: token.refId,
-            x: token.x,
-            y: token.y,
-            // A hero the enemies have not found is nobody's likely mark
-            // (issue 1501, src/lib/dm/enemy-found.ts): the engine would not
-            // aim there, and the badge must not say it will.
-            hidden: token.hidden || unfoundByFoes(campaignId, encounter, sheetsById.get(token.refId)),
-            down: (sheetsById.get(token.refId)?.currentHp ?? 1) <= 0,
-          })),
+        marks: tokens.flatMap((token): IntentProjectionInput["marks"] => {
+          const at = { id: token.id, refId: token.refId, x: token.x, y: token.y, side: sideOfToken(token) };
+          if (token.kind === "pc") {
+            const pc = sheetsById.get(token.refId);
+            return [{
+              ...at,
+              // A hero the enemies have not found is nobody's likely mark
+              // (issue 1501, src/lib/dm/enemy-found.ts): the engine would not
+              // aim there, and the badge must not say it will.
+              hidden: token.hidden || (at.side === "party" && unfoundByFoes(campaignId, encounter, pc)),
+              down: (pc?.currentHp ?? 1) <= 0,
+              unseen: pc ? unseenAim("sheet", pc.conditions) : false,
+              ...(pc ? { hp: pc.currentHp, maxHp: pc.maxHp } : {}),
+            }];
+          }
+          // A creature fighting on a side is a mark for the other one: the
+          // ogre the party dominates, for the goblins it now fights.
+          const row = token.kind === "enemy" ? enemiesById.get(token.refId) : undefined;
+          return row && !isDefeated(row)
+            ? [{ ...at, hidden: token.hidden, unseen: unseenAim("enemy", row.conditions), hp: row.currentHp, maxHp: row.maxHp }]
+            : [];
+        }),
         shownTokenIds: shownIds,
         enemyNumbers: gmSees || options.enemyNumbers === true,
       })
