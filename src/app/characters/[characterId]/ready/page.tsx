@@ -11,7 +11,7 @@ import { useLocale, useT } from "@/lib/locale";
 import { useLowEffects } from "@/lib/effects-mode";
 import { freshPlaySheet, revealLine, threeThingsToTry } from "@/lib/characters/hero-tips";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
-import { classLevelWords, isSplit } from "@/lib/characters/class-words";
+import { classAndSubclassWords, isSplit } from "@/lib/characters/class-words";
 import { workshopClassName } from "@/lib/classes/workshop-registry";
 import { contentName, subclassName } from "@/lib/content/names";
 import { CharacterPortrait, ui } from "@/lib/ui";
@@ -172,11 +172,16 @@ export default function HeroReadyPage({ params }: { params: Promise<{ characterI
   // server's name for it, a workshop class's included.
   const split = { ...character, classes: character.sheet.classes };
   const classWords = isSplit(split)
-    ? classLevelWords(split, (id) => workshopClassName(id) ?? contentName("classes", spaced(id), locale))
+    ? classAndSubclassWords(
+        split,
+        (id) => workshopClassName(id) ?? contentName("classes", spaced(id), locale),
+        (classId, subclass) => subclassName(classId, subclass, locale),
+      )
     : (character.className ?? contentName("classes", spaced(character.class), locale));
   // The subclass reads in the reader's language where the maps carry it,
-  // the stored string (spaced, as ever) beside every miss.
-  const subclassWords = character.subclass ? subclassName(character.class, character.subclass, locale) : "";
+  // the stored string (spaced, as ever) beside every miss. A split's words
+  // above carry each class's own.
+  const subclassWords = character.subclass && !isSplit(split) ? subclassName(character.class, character.subclass, locale) : "";
   const calling = `${classWords}${
     subclassWords ? ` (${subclassWords === character.subclass ? spaced(character.subclass) : subclassWords})` : ""
   }`;

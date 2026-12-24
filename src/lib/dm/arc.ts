@@ -9,7 +9,7 @@ import { getLatestDmMessage, listMessagesInSeqRange } from "@/lib/db/messages";
 import { listSheets } from "@/lib/db/sheets";
 import { personaLine } from "@/lib/backgrounds/persona-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { backgroundWords, classWords, raceWords } from "@/lib/sheet-words";
+import { backgroundWords, buildWords, callingWords, raceWords } from "@/lib/sheet-words";
 import { presetFor, packWorldHints } from "@/lib/worlds/preset";
 // The realm the party is in may carry its own world pack and look (issue 1352).
 import { settingHere } from "@/lib/realms/realm-here";
@@ -111,7 +111,7 @@ function worldContext(campaignId: string): string {
   const party = listSheets(campaignId)
     .map(
       (sheet) =>
-        `- ${sheet.name}: level ${sheet.level} ${raceWords(sheet)} ${classWords(sheet.class)}${sheet.subclass ? ` (${sheet.subclass})` : ""}, background ${backgroundWords(sheet) || "unknown"}, ${sheet.spellcasting ? "casts spells" : "casts nothing at all"}${sheet.backstory ? `\n  backstory: ${sheet.backstory}` : ""}${sheet.hopes ? `\n  their player hopes the story holds: ${sheet.hopes}` : ""}`,
+        `- ${sheet.name}: level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}, background ${backgroundWords(sheet) || "unknown"}, ${sheet.spellcasting ? "casts spells" : "casts nothing at all"}${sheet.backstory ? `\n  backstory: ${sheet.backstory}` : ""}${sheet.hopes ? `\n  their player hopes the story holds: ${sheet.hopes}` : ""}`,
     )
     .join("\n");
   return [
@@ -196,7 +196,7 @@ export function partyCompositionContext(campaignId: string): string {
       );
       continue;
     }
-    const build = `${sheet.subclass ? `${sheet.subclass} ` : ""}${classWords(sheet.class)}`;
+    const build = buildWords(sheet);
     for (const pet of sheet.pets ?? []) {
       lines.push(
         `- ${sheet.name} is a ${build} with a ${pet.kind.replace("_", " ")} ("${pet.name}", ${pet.form}): ${PET_PLANNING[pet.kind] ?? PET_PLANNING.other}.`,
@@ -226,7 +226,7 @@ export function partyCompositionContext(campaignId: string): string {
 function partyCapabilityContext(campaignId: string): string {
   const lines = listSheets(campaignId).map(
     (sheet) =>
-      `- ${sheet.name}: level ${sheet.level} ${sheet.subclass ? `${sheet.subclass} ` : ""}${classWords(sheet.class)}${sheet.isCompanion ? " (AI companion)" : ""}, ${sheet.spellcasting ? "casts spells" : "casts nothing at all"}.`,
+      `- ${sheet.name}: level ${sheet.level} ${buildWords(sheet)}${sheet.isCompanion ? " (AI companion)" : ""}, ${sheet.spellcasting ? "casts spells" : "casts nothing at all"}.`,
   );
   if (!lines.length) {
     return "";

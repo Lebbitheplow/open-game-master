@@ -323,8 +323,9 @@ function ExtraClassCard({
 
 // The subclass of a class taken after the first: the bundled tables first,
 // then the workshop's and the content pack's, as the first class's picker
-// offers them (usePickerGroups.ts).
-function ExtraSubclassField({ state, entry, index }: { state: BuilderState; entry: ExtraClassRow; index: number }) {
+// offers them (usePickerGroups.ts). The level-up sheet asks it too, when the
+// level it takes reaches the pick.
+export function ExtraSubclassField({ state, entry, index }: { state: BuilderState; entry: ExtraClassRow; index: number }) {
   const t = useT();
   const { archetypes } = useArchetypeOptions(entry.klass.id);
   const groups = useMemo<PickerGroup[]>(() => {
