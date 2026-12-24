@@ -31,11 +31,13 @@ export function addSheetCondition(
   condition: string,
   lasts: { rounds: number } | { untilTurnOf: string } | { untilTurnEndOf: string },
   source?: string,
+  // The Stealth total a Hide was made with (src/lib/dm/enemy-search.ts).
+  stealth?: number,
 ) {
   if (sheet.conditions.some((entry) => entry.toLowerCase() === condition)) {
     return;
   }
-  const meta = { ...lasts, ...(source?.trim() ? { source: source.trim().slice(0, 80) } : {}) };
+  const meta = { ...lasts, ...(source?.trim() ? { source: source.trim().slice(0, 80) } : {}), ...(stealth !== undefined ? { stealth } : {}) };
   const updated = patchSheet(sheet.id, {
     conditions: [...sheet.conditions, condition],
     conditionMeta: { ...sheet.conditionMeta, [condition]: meta },

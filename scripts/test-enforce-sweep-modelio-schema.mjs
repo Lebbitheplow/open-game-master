@@ -539,7 +539,7 @@ for (const table of TABLES) {
         if (tool.function.name !== "take_action") return tool;
         const copy = JSON.parse(JSON.stringify(tool));
         copy.function.parameters.properties.action.enum = actions.filter((action) => action !== "rally");
-        copy.function.parameters.properties.enemyId.description = beside.replace("Escape, Wake or Rally", "Escape or Wake");
+        copy.function.parameters.properties.enemyId.description = beside.replace("Escape, Wake, Search or Rally", "Escape, Wake or Search");
         return copy;
       })
     : [];
@@ -561,7 +561,7 @@ for (const table of TABLES) {
     assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
     assert.ok(takeAction, "the fight's first call offers take_action");
     assert.equal(actions.filter((action) => action === "rally").length, 1, "rally is one value in take_action's action list");
-    assert.ok(beside.includes("Escape, Wake or Rally"), `enemyId names the rally among an enemy's actions: ${beside}`);
+    assert.ok(beside.includes("Escape, Wake, Search or Rally"), `enemyId names the rally among an enemy's actions: ${beside}`);
     assert.ok(!names(first.tools).some((name) => /rally/i.test(name)), "rally is no tool of its own");
     assert.ok(!Object.keys(takeAction.function.parameters.properties).some((name) => /rally/i.test(name)), "rally is no field of its own");
     assert.ok(added > 0 && added <= 8, `rally added ${added} tokens to every call of a fight`);

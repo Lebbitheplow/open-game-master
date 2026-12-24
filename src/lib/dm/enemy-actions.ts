@@ -45,6 +45,7 @@ import { toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors
 import { listSheets } from "@/lib/db/sheets";
 import { shakeAwake } from "@/lib/dm/shake-awake";
 import { rallyBy } from "@/lib/dm/rally";
+import { searchBy } from "@/lib/dm/enemy-search";
 
 // Slow: an action or a bonus action on its turn, not both (SRD 5.1). The
 // refusal, or null.
@@ -363,6 +364,27 @@ function rally(campaign: Campaign, turn: DmTurn, enemy: EncounterEnemy, encounte
   return { ok: true, action: "Rally", cost: COSTS[route], applied: done.report };
 }
 
+// It looks for the heroes its side has not found (enemy-search.ts): its
+// action, paid once there is somebody hidden to look for.
+function search(campaign: Campaign, turn: DmTurn, enemy: EncounterEnemy, encounter: Encounter, bonus: boolean): ToolResult {
+  const route = routeFor(encounter, enemy, bonus, null, false, "Search");
+  if (typeof route !== "string") {
+    return route;
+  }
+  const done = searchBy(campaign, turn, encounter, enemy, () => {
+    const live = getActiveEncounter(campaign.id) ?? encounter;
+    spendEnemyAction(live, enemy.id);
+    noteSpent(live, enemy.id, route, "search");
+    saveEncounter(live);
+  });
+  if ("error" in done) {
+    return done;
+  }
+  publishEncounter(campaign.id);
+  publishEphemeral(campaign.id, "battle_map_updated", {});
+  return { ok: true, action: "Search", cost: COSTS[route], applied: done.report };
+}
+
 export function handleEnemyTakeAction(
   campaign: Campaign,
   turn: DmTurn,
@@ -403,7 +425,7 @@ export function handleEnemyTakeAction(
       return toolError(allowed);
     }
     return {
-      error: `An enemy's take_action is dash, disengage, dodge, escape, wake, a leader's rally, or use_object with Manacles on a character; ${args.action.replace(/_/g, " ")} is a character's here. Its attacks are enemy_attack, its spells and abilities cast_at_player or aoe_damage. Nothing was spent.`,
+      error: `An enemy's take_action is dash, disengage, dodge, escape, wake, search, a leader's rally, or use_object with Manacles on a character; ${args.action.replace(/_/g, " ")} is a character's here. Its attacks are enemy_attack, its spells and abilities cast_at_player or aoe_damage. Nothing was spent.`,
       retry: true,
     };
   }
@@ -428,5 +450,7 @@ export function handleEnemyTakeAction(
       return wake(campaign, enemy, encounter, bonus, args);
     case "rally":
       return rally(campaign, turn, enemy, encounter, bonus);
+    case "search":
+      return search(campaign, turn, enemy, encounter, bonus);
   }
 }

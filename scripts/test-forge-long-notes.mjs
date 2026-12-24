@@ -226,6 +226,15 @@ await test("A ticked note goes after the entry's own words, a secret one after i
   assert.equal(forgeReport({ created: 2, links: 1, notes: 1, stubs: 0, skipped: [], made: [], failed: [], linksLeft: [], stubsLeft: [] }).lines[0].text, "Added 2 entries, 1 link and 1 note.");
 });
 
+await test("A row whose name was emptied is still told to the next part, by the name the text gave it.", async () => {
+  const list = addToList(NO_LIST, { entities: [{ key: "new:0", name: "Captain Orla", typeId: "character", summary: "", aliases: ["Orla"], hiddenTruth: "", existing: "" }], links: [], notes: [] });
+  const emptied = { ...list, rows: list.rows.map((row) => ({ ...row, name: "  " })) };
+  assert.deepEqual(foundSoFar(emptied), [{ key: "new:0", name: "Captain Orla", aliases: ["Orla"] }]);
+  replies = [{ entities: [], links: [] }];
+  const { status, json } = await post({ tool: "forge", text: "Orla is back.", reading: { found: foundSoFar(emptied), from: 1 } });
+  assert.equal(status, 200, JSON.stringify(json));
+});
+
 server.close();
 world.close();
 finish();

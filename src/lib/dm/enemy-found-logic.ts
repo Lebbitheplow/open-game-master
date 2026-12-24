@@ -63,7 +63,7 @@ export const FOUND_LISTED = 6;
 // plays on to its next target (src/lib/dm/turn-lines-logic.ts).
 // `found`: who on the other side the creature's side has found, to aim at
 // instead. `board`: the fight has a board, so a creature can move for a
-// clear view; with none, only the hero's own attack ends the hiding.
+// clear view; with none, a search or the hero's own attack ends the hiding.
 export function unfoundRefusal(input: {
   attacker: string;
   target: string;
@@ -71,16 +71,50 @@ export function unfoundRefusal(input: {
   board: boolean;
 }): ToolError & { stop: "target" } {
   const { attacker, target } = input;
-  const until = input.board ? `until one of them has a clear view of ${target} or ${target} attacks` : `until ${target} attacks`;
+  const until = input.board ? `until one of them has a clear view of ${target} or finds ${target} by searching, or ${target} attacks` : `until one of them finds ${target} by searching or ${target} attacks`;
   const listed = input.found.slice(0, FOUND_LISTED).map((entry) => `${entry.name} (${entry.id})`);
   const instead = listed.length
-    ? `${attacker} aims at one they have found (${listed.join(", ")})${input.board ? " or moves for a clear view" : ""}.`
-    : input.board
-    ? `They have found no one else: ${attacker} moves for a clear view or does something else.`
-    : `They have found no one else: ${attacker} does something else.`;
+    ? `${attacker} aims at one they have found (${listed.join(", ")})${input.board ? ", moves for a clear view" : ""} or looks for ${target} (take_action search).`
+    : `They have found no one else: ${attacker} ${input.board ? "moves for a clear view or " : ""}looks for ${target} (take_action search).`;
   return {
     error: `${attacker}'s side has not found ${target}: ${target} is hidden, ${until}. ${instead} Nothing was spent.`,
     retry: true,
     stop: "target",
   };
+}
+
+// ---- an enemy's Search (enemy-search.ts) ----
+
+// The Stealth the hero hid with, kept on the condition the Hide action laid.
+export function stealthHeld(meta: Readonly<Record<string, { stealth?: number }>> | undefined): number | null {
+  const held = Object.entries(meta ?? {}).find(([name]) => isConditionNamed(name, "hidden"))?.[1].stealth;
+  return typeof held === "number" ? held : null;
+}
+
+export type Searched = { name: string; stealth: number; found: boolean };
+
+const names = (list: readonly string[]) => (list.length <= 1 ? list.join("") : `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`);
+
+// What the call's result says, for the GM alone.
+export function searchReport(searcher: string, total: number, searched: readonly Searched[]): string {
+  const said = (entry: Searched) => `${entry.name} (Stealth ${entry.stealth})`;
+  const found = searched.filter((entry) => entry.found);
+  const kept = searched.filter((entry) => !entry.found);
+  const parts = [`${searcher} searches, Perception ${total}.`];
+  if (found.length) {
+    parts.push(`It finds ${names(found.map(said))}, no longer hidden: its side may aim there now.`);
+  }
+  if (kept.length) {
+    parts.push(`${names(kept.map(said))} ${kept.length === 1 ? "stays" : "stay"} hidden.`);
+  }
+  return parts.join(" ");
+}
+
+// The same for the table, on a turn the server plays: no numbers.
+export function searchLine(searcher: string, found: readonly string[]): string {
+  return found.length ? `${searcher} searches and finds ${names(found)}.` : `${searcher} searches and finds no one.`;
+}
+
+export function searchRefusal(searcher: string): ToolError {
+  return { error: `Nobody is hidden from ${searcher}'s side: there is no one to search for. Nothing was spent.`, refused: "rules" };
 }

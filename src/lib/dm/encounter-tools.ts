@@ -122,6 +122,7 @@ import {
 } from "@/lib/dm/enemy-damage";
 import { enemyFalls } from "@/lib/dm/enemy-fall";
 import { rallyTurn } from "@/lib/dm/rally-turn";
+import { searchTurn } from "@/lib/dm/enemy-search-turn";
 import { enemyCallOutOfTurn } from "@/lib/dm/enemy-turn-order";
 import { forgetEnemyTurns } from "@/lib/dm/enemy-turn-logic";
 import { approachTurn, fleeTurn } from "@/lib/dm/enemy-flight";
@@ -2535,6 +2536,11 @@ function playSkippedEnemyNow(
         const fresh = settled.found ? getSheetById(foe.id) : null;
         return fresh ? [{ ...foe, sheet: fresh }] : [];
       });
+  // All of them hidden from it: it looks for them (enemy-search-turn.ts).
+  const searched = aimable.length ? null : searchTurn(campaign, turn, enemy, name);
+  if (searched) {
+    return [...lines, searched];
+  }
   const ranked = forced
     ? [forced]
     : rankEnemyTargets(

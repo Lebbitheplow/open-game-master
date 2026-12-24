@@ -57,7 +57,13 @@ export type FoundRow = { key: string; name: string; aliases: string[] };
 export const foundSoFar = (list: ForgeList): FoundRow[] =>
   list.rows
     .filter((row) => !row.existing)
-    .map((row) => ({ key: row.key, name: row.name, aliases: [...(row.said === row.name ? [] : [row.said]), ...row.aliases] }));
+    .map((row) => {
+      // A name the author has emptied and not yet retyped is told by the one
+      // the text gave: the route takes no blank name, so it refused every
+      // part after it.
+      const name = row.name.trim() || row.said;
+      return { key: row.key, name, aliases: [...(row.said === name ? [] : [row.said]), ...row.aliases] };
+    });
 
 export const newThings = (list: ForgeList) => list.rows.filter((row) => !row.existing).length + list.notes.length;
 

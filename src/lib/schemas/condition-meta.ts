@@ -91,6 +91,9 @@ const conditionInstanceSchema = z.object({
     // A monster's grapple prints its escape DC, which the escape is rolled
     // against instead of a contest (src/lib/dm/grapple.ts).
     escapeDc: z.number().int().min(1).max(40).optional(),
+    // The Stealth total a hidden character hid with, which an enemy's Search
+    // is rolled against (src/lib/dm/enemy-search.ts).
+    stealth: z.number().int().min(-20).max(100).optional(),
     // Manacles the party's foes put on: the key is theirs (src/lib/dm/manacles.ts).
     keyWithFoes: z.boolean().optional(),
     // What holds a restrained creature and breaks it (a giant spider's

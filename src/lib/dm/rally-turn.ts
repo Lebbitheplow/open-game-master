@@ -17,7 +17,9 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy, type EncounterEnemy } from "@/lib/db/encounters";
 import { handleEnemyTakeAction } from "@/lib/dm/enemy-actions";
 import { rallyOpen } from "@/lib/dm/rally";
+import { hiddenNow } from "@/lib/dm/board-hidden";
 import { rallyLine } from "@/lib/dm/rally-logic";
+import { tableName } from "@/lib/dm/turn-lines-logic";
 
 // The line for the table, or null when it has nobody to rally: it is not
 // its side's leader, no broken creature would hear it, or each of them has
@@ -39,10 +41,13 @@ export function rallyTurn(campaign: Campaign, turn: DmTurn, stale: EncounterEnem
   if (typeof done.error === "string") {
     return null;
   }
-  // Who turned back is read off the rows the call wrote.
+  // Who turned back is read off the rows the call wrote. The table is told of
+  // nobody the GM keeps off its board: a caller there is "someone unseen",
+  // and one that heard it there is left out.
+  const unseen = hiddenNow(encounter.id);
   const rolled = plan.rollers.flatMap((id) => {
     const row = getEnemy(id);
-    return row ? [{ name: row.displayName, total: null, back: row.broken !== true }] : [];
+    return row && !unseen.has(id) ? [{ name: row.displayName, total: null, back: row.broken !== true }] : [];
   });
-  return rallyLine(enemy.displayName, rolled);
+  return rallyLine(tableName(enemy.displayName, unseen.has(enemy.id)), rolled);
 }

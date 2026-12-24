@@ -46,17 +46,30 @@ test("the refusal is a retry that names the side, who to aim at instead, and how
   assert.equal(out.stop, "target", "a turn the server plays goes on to its next target");
   assert.equal(
     out.error,
-    "Goblin 2's side has not found Vex: Vex is hidden, until one of them has a clear view of Vex or Vex attacks. Goblin 2 aims at one they have found (Kara (c1), Orin (c2)) or moves for a clear view. Nothing was spent.",
+    "Goblin 2's side has not found Vex: Vex is hidden, until one of them has a clear view of Vex or finds Vex by searching, or Vex attacks. Goblin 2 aims at one they have found (Kara (c1), Orin (c2)), moves for a clear view or looks for Vex (take_action search). Nothing was spent.",
   );
 });
 
 test("with nobody else found, and with no board, the refusal says only what can be done", () => {
   const alone = found.unfoundRefusal({ attacker: "Goblin 2", target: "Vex", found: [], board: true });
-  assert.match(alone.error, /They have found no one else: Goblin 2 moves for a clear view or does something else\. Nothing was spent\.$/);
+  assert.match(alone.error, /They have found no one else: Goblin 2 moves for a clear view or looks for Vex \(take_action search\)\. Nothing was spent\.$/);
   // Theatre of the mind: there is no square to move to for a view.
   const unmapped = found.unfoundRefusal({ attacker: "Goblin 2", target: "Vex", found: [{ id: "c1", name: "Kara" }], board: false });
-  assert.equal(unmapped.error, "Goblin 2's side has not found Vex: Vex is hidden, until Vex attacks. Goblin 2 aims at one they have found (Kara (c1)). Nothing was spent.");
-  assert.match(found.unfoundRefusal({ attacker: "Goblin 2", target: "Vex", found: [], board: false }).error, /They have found no one else: Goblin 2 does something else\. Nothing was spent\.$/);
+  assert.equal(unmapped.error, "Goblin 2's side has not found Vex: Vex is hidden, until one of them finds Vex by searching or Vex attacks. Goblin 2 aims at one they have found (Kara (c1)) or looks for Vex (take_action search). Nothing was spent.");
+  assert.match(found.unfoundRefusal({ attacker: "Goblin 2", target: "Vex", found: [], board: false }).error, /They have found no one else: Goblin 2 looks for Vex \(take_action search\)\. Nothing was spent\.$/);
+});
+
+test("an enemy's Search: the Stealth kept on the hiding, and what the GM and the table read", () => {
+  assert.equal(found.stealthHeld({ hidden: { stealth: 17 } }), 17);
+  assert.equal(found.stealthHeld({ Hidden: { rounds: 3 } }), null, "laid by hand, with no roll");
+  assert.equal(found.stealthHeld(undefined), null);
+  assert.equal(
+    found.searchReport("Goblin 2", 14, [{ name: "Vex", stealth: 12, found: true }, { name: "Orin", stealth: 14, found: false }]),
+    "Goblin 2 searches, Perception 14. It finds Vex (Stealth 12), no longer hidden: its side may aim there now. Orin (Stealth 14) stays hidden.",
+  );
+  assert.equal(found.searchLine("Goblin 2", ["Vex", "Orin"]), "Goblin 2 searches and finds Vex and Orin.");
+  assert.equal(found.searchLine("Someone unseen", []), "Someone unseen searches and finds no one.");
+  assert.equal(found.searchRefusal("Goblin 2").refused, "rules");
 });
 
 test("a long party does not make the retry a paragraph", () => {

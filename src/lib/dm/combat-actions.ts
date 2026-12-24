@@ -107,7 +107,7 @@ export function hide(
   );
   const hidden = !stealth.autoFailed && stealth.total >= sharpest;
   if (hidden) {
-    addSheetCondition(campaign, getSheetById(sheet.id) ?? sheet, HIDDEN, { rounds: 10 });
+    addSheetCondition(campaign, getSheetById(sheet.id) ?? sheet, HIDDEN, { rounds: 10 }, undefined, stealth.total);
   }
   return {
     ok: true,

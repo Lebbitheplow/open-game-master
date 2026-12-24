@@ -51,6 +51,15 @@ export function findingFor(campaign: Campaign, encounter: Fight, side: CombatSid
   });
 }
 
+// The hiding is over: the condition goes, and the table sees the sheet.
+export function endHiding(campaign: Campaign, sheet: CharacterSheet) {
+  const cleared = removeConditions(sheet.conditions, sheet.conditionMeta, sheet.conditions.filter((entry) => isConditionNamed(entry, "hidden")));
+  const shown = patchSheet(sheet.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
+  if (shown) {
+    publishPersisted(campaign.id, "sheet_updated", { sheet: shown });
+  }
+}
+
 // The same, settled for a creature about to aim: a hero its side now sees
 // clearly stops being hidden here, with the sentence that says so. Without
 // this the hidden condition outlived the hiding: a rogue who hid behind a
@@ -62,11 +71,7 @@ export function settleFinding(campaign: Campaign, encounter: Fight, enemy: Encou
   if (finding.state !== "sighted") {
     return { found: finding.state === "found" };
   }
-  const cleared = removeConditions(fresh.conditions, fresh.conditionMeta, fresh.conditions.filter((entry) => isConditionNamed(entry, "hidden")));
-  const shown = patchSheet(fresh.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
-  if (shown) {
-    publishPersisted(campaign.id, "sheet_updated", { sheet: shown });
-  }
+  endHiding(campaign, fresh);
   return { found: true, note: sightedNote(fresh.name, finding.by) };
 }
 

@@ -260,7 +260,7 @@ await test("a spell that picks its creature is held, and an area catches whoever
   assert.equal(bite.error, notFound(dragon, [kara]), JSON.stringify(bite));
 });
 
-await test("a turn the server plays for an enemy goes for one its side has found, and stands still when it has found nobody", async () => {
+await test("a turn the server plays for an enemy goes for one its side has found, and looks for them when it has found nobody", async () => {
   const [goblin] = await stage();
   // Vex is the nearer; Kara is across the field, in the open.
   kit.place(kara.id, POST[0] + 5, POST[1]);
@@ -275,9 +275,11 @@ await test("a turn the server plays for an enemy goes for one its side has found
   const [alone] = await stage();
   kit.place(kara.id, ...NOOK[kara.id]);
   hide(kara);
+  dice(1);
   const stood = backstop(alone);
-  assert.ok(stood.includes(`${alone.displayName} finds no one it can attack this turn.`), stood);
-  assert.equal(d20s(), 0, "it attacked nobody");
+  clearDice();
+  assert.ok(stood.includes(`${alone.displayName} searches and finds no one.`), stood);
+  assert.equal(d20s(), 1, "one look round, and no attack");
   assert.equal(hidden(vex) && hidden(kara), true);
 
   // One of them walks out beside it: found by its clear view, and attacked.
@@ -303,9 +305,11 @@ await test("the console's run-the-monsters pass picks among the heroes the side 
   kit.place(kara.id, ...NOOK[kara.id]);
   hide(kara);
   due(goblin);
+  dice(1);
   const none = await playMonsterTurns(world.campaign());
-  assert.deepEqual(none.notes, [`${goblin.displayName} finds no one it can attack this turn.`], JSON.stringify(none));
-  assert.equal(d20s(), 0);
+  clearDice();
+  assert.deepEqual(none.notes, [`${goblin.displayName} searches and finds no one.`], JSON.stringify(none));
+  assert.equal(d20s(), 1);
 
   // Vex is the nearest, and not found: it goes for Kara, in the open.
   const [next] = await stage();
@@ -332,6 +336,78 @@ await test("the board's likely intent passes over a hero the enemies have not fo
   kit.place(vex.id, POST[0] - 1, POST[1]);
   assert.equal(guess()?.targetTokenId, kit.token(vex.id).id);
   assert.equal(hidden(vex), true);
+});
+
+// ---- the enemies' answer: Search (src/lib/dm/enemy-search.ts) ----
+
+const hidWith = (hero, stealth) => world.patch(hero.id, { conditions: ["hidden"], conditionMeta: { hidden: { rounds: 10, stealth } } });
+const search = (enemy, turn = aiTurn(enemy)) => ai(turn, "take_action", { enemyId: enemy.id, action: "search" });
+
+await test("an enemy's Search is one Perception check against each hider's own Stealth: beaten finds them, a tie keeps them hidden, and it costs the action", async () => {
+  const [goblin] = await stage();
+  const skill = goblin.stats.skills?.perception ?? (goblin.stats.senses?.passivePerception ?? 10) - 10;
+  hidWith(vex, 12 + skill);
+  kit.place(kara.id, ...NOOK[kara.id]);
+  hidWith(kara, 11 + skill);
+  dice(12);
+  const turn = aiTurn(goblin);
+  const out = await search(goblin, turn);
+  clearDice();
+  assert.equal(out.ok, true, JSON.stringify(out));
+  assert.equal(d20s(), 1, "one check for the whole look round");
+  assert.equal(hidden(vex), true, "a tie keeps the hider hidden");
+  assert.equal(hidden(kara), false);
+  assert.match(out.applied, new RegExp(`Perception ${12 + skill}\\. It finds Kara \\(Stealth ${11 + skill}\\).*Vex \\(Stealth ${12 + skill}\\) stays hidden`), out.applied);
+  // Its action is gone: no attack on the one it found.
+  const after = await ai(turn, "enemy_attack", { enemyId: goblin.id, targetCharacterId: kara.id });
+  assert.match(String(after.error), /search/i, JSON.stringify(after));
+});
+
+await test("Hide keeps the Stealth it was rolled with, and a hiding laid by hand is searched against the passive score", async () => {
+  const [goblin] = await stage();
+  world.patch(vex.id, { conditions: [], conditionMeta: {} });
+  kit.giveTurn(vex.id);
+  dice(15);
+  const hid = await world.invoke("take_action", { characterId: vex.id, action: "hide" });
+  clearDice();
+  assert.equal(hid.result?.hidden, true, JSON.stringify(hid));
+  assert.equal(world.sheet(vex.id).conditionMeta.hidden.stealth, hid.result.stealth);
+
+  const [other] = await stage();
+  dice(20);
+  const out = await search(other);
+  clearDice();
+  assert.match(out.applied, /Vex \(Stealth 1\d\)/, JSON.stringify(out));
+  assert.ok(goblin);
+});
+
+await test("nobody hidden, nobody to search for: refused by the rules, and nothing is spent", async () => {
+  const [goblin] = await stage();
+  world.patch(vex.id, { conditions: [], conditionMeta: {} });
+  const turn = aiTurn(goblin);
+  const out = await search(goblin, turn);
+  assert.equal(out.refused, "rules", JSON.stringify(out));
+  assert.match(out.error, /Nothing was spent\.$/);
+  dice(10, 3);
+  const swung = await ai(turn, "enemy_attack", { enemyId: goblin.id, targetCharacterId: vex.id });
+  clearDice();
+  assert.ok(!swung.error, JSON.stringify(swung));
+});
+
+await test("a lone hidden hero does not hold the enemies still: the skipped turn searches, and the next one attacks who it found", async () => {
+  const [goblin, second] = await stage(2);
+  kit.place(kara.id, ...NOOK[kara.id]);
+  hidWith(vex, 5);
+  hidWith(kara, 40);
+  dice(15);
+  const looked = backstop(goblin);
+  clearDice();
+  assert.ok(looked.includes(`${goblin.displayName} searches and finds Vex.`), looked);
+  assert.equal(hidden(vex), false);
+  dice(10, 3);
+  const hit = backstop(second);
+  clearDice();
+  assert.match(hit, new RegExp(`${second.displayName}.*Vex`), hit);
 });
 
 await test("a grifter who vanished in plain sight is not found by standing in view", async () => {

@@ -41,6 +41,7 @@ import { extractStoryText, stripReasoningArtifacts } from "@/lib/story-prompt";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { canEnemyAct } from "@/lib/dm/can-act";
 import { rallyTurn } from "@/lib/dm/rally-turn";
+import { searchTurn } from "@/lib/dm/enemy-search-turn";
 import { incapacitatedBy } from "@/lib/dm/condition-logic";
 import { spellTurnHold } from "@/lib/srd/condition-effect-queries";
 import { attackLine, attackStopOf, standStillLine, stillFromStop } from "@/lib/dm/turn-lines-logic";
@@ -271,7 +272,7 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
           return settled.found ? [getSheetById(sheet.id) ?? sheet] : [];
         });
         if (!inSight.length) {
-          notes.push(standStillLine(enemy.displayName, { why: "no_target" }));
+          notes.push(searchTurn(campaign, turn, fresh, enemy.displayName) ?? standStillLine(enemy.displayName, { why: "no_target" }));
           continue;
         }
         const decision = await decideMonsterTurn(
