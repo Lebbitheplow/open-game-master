@@ -13,6 +13,7 @@ import { listQuests } from "@/lib/db/quests";
 import { listRealms } from "@/lib/db/realms";
 import { listAwaySheets, listSheets } from "@/lib/db/sheets";
 import { listShops, shopStandsAt } from "@/lib/db/shops";
+import { travellingPicture, type PictureBudget } from "@/lib/db/species-picture-travel";
 import { defaultSkinFor } from "@/lib/battlemap/skins";
 import { shownTerrain } from "@/lib/battlemap/unseen";
 import { readCodexBook } from "@/lib/codex/codex";
@@ -42,6 +43,7 @@ import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
 import { raceWords } from "@/lib/sheet-words";
 import { isWorn, matchArmor } from "@/lib/srd/armor";
 import { matchWeapon, weaponBase } from "@/lib/srd/weapons";
+import { isUploadedImagePath } from "@/lib/uploads";
 
 // The campaign data file, read from the database and cut to what one reader
 // may see through the rules the table's own screens use: places as the
@@ -61,7 +63,18 @@ function itemOf(item: EquipmentItem, all: readonly EquipmentItem[]): ItemData {
   return { ...row, ...(weapon ? { weapon: weaponBase(weapon) } : {}), ...(armor ? { armor: armor.name } : {}) };
 }
 
-function heroOf(sheet: CharacterSheet): HeroData {
+// What the portraits may take of the file, as text. A face's 1024-pixel copy
+// is about 130 KB of it, so this is room for a few hundred; the party's come
+// first.
+const PORTRAIT_CHARS = 48 * 1024 * 1024;
+
+// A stored portrait as the file carries it. Only a picture this server saved
+// is ever read (src/lib/uploads.ts), whatever a row says.
+function portraitOf(url: string | undefined, budget: PictureBudget): string | null {
+  return (isUploadedImagePath(url) && travellingPicture(url, budget)) || null;
+}
+
+function heroOf(sheet: CharacterSheet, budget: PictureBudget): HeroData {
   const magic = sheet.spellcasting;
   return {
     id: sheet.id,
@@ -77,6 +90,7 @@ function heroOf(sheet: CharacterSheet): HeroData {
     background: sheet.backgroundLabel ?? sheet.background,
     alignment: sheet.alignment,
     gender: sheet.gender,
+    portrait: portraitOf(sheet.portrait?.url, budget),
     abilities: sheet.abilities,
     maxHp: sheet.maxHp,
     ac: sheet.ac,
@@ -159,7 +173,7 @@ function realmsOf(campaignId: string, shown: ReadonlySet<string>, gm: boolean): 
     });
 }
 
-function peopleOf(campaign: Campaign, reader: ExportReader, messages: readonly CampaignMessage[], shown: ReadonlySet<string>, gm: boolean): PersonData[] {
+function peopleOf(campaign: Campaign, reader: ExportReader, messages: readonly CampaignMessage[], shown: ReadonlySet<string>, gm: boolean, budget: PictureBudget): PersonData[] {
   const book = readCodexBook(campaign, { userId: reader.userId, steersStory: gm, storyteller: gm && reader.storytellerSecrets });
   const rows = new Map(listCastNpcs(campaign.id).map((npc) => [npc.id, npc]));
   const said = new Map<string, string[]>();
@@ -185,6 +199,7 @@ function peopleOf(campaign: Campaign, reader: ExportReader, messages: readonly C
         name: npc.name,
         gender: npc.gender,
         race: npc.race,
+        portrait: portraitOf(npc.portraitUrl, budget),
         seenAt: last && seenAt.includes(last) ? [...seenAt.filter((id) => id !== last), last] : seenAt,
         said: lastSaid(said.get(npc.id) ?? []),
         ...(gm ? { role: npc.role, attitude: npc.attitude, trait: npc.trait, whereabouts: npc.location, ...(entry.unknown ? { unknown: true as const } : {}) } : {}),
@@ -282,7 +297,9 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
     const place = places.find((candidate) => candidate.id === id);
     return place ? { id: place.id, name: place.name } : null;
   };
-  const people = peopleOf(campaign, reader, messages, shown, gm);
+  const portraits: PictureBudget = { remaining: PORTRAIT_CHARS, skipped: 0 };
+  const heroes = sheets.filter((sheet) => !sheet.summon).map((sheet) => heroOf(sheet, portraits));
+  const people = peopleOf(campaign, reader, messages, shown, gm, portraits);
   const names = new Map(people.map((person) => [person.id, person.name]));
   const ever = partyEver(campaignId, sheets);
   const moves = messages.filter((message) => message.locationId);
@@ -320,7 +337,7 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
       startingLevel: campaign.startingLevel,
       status: campaign.status,
     },
-    party: sheets.filter((sheet) => !sheet.summon).map(heroOf),
+    party: heroes,
     shared: { copper: party.copper, items: party.inventory.map((item) => ({ name: item.name, qty: item.qty })) },
     realms: realmsOf(campaignId, shown, gm),
     places: placesOf(campaign, places, new Set(names.keys()), gm),
@@ -335,6 +352,7 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
     fights,
     splits: splitsFrom(lines, fights, placeNamed),
     chapters: listChapters(campaignId).map((chapter) => ({ number: chapter.index, title: chapter.title, summary: chapter.summary, closed: chapter.status === "closed" })),
+    portraitsLeftOut: portraits.skipped,
   };
 }
 

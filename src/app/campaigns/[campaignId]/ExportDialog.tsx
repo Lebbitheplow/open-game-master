@@ -272,7 +272,7 @@ export function ExportDialog({
 
         {asData ? (
           <p className="text-xs text-stone-400">
-            {t("Holds the party, places, people, quests, fights and the times the party split up. Never players' names, notes or backstories.")}
+            {t("Holds the party, places, people, portraits, quests, fights and the times the party split up. Never players' names, notes or backstories.")}
           </p>
         ) : (
           <fieldset>

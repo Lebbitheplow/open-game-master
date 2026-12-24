@@ -146,6 +146,7 @@ async function fileFor(request: ExportRequest, format: ExportFormat, job: Export
     await new Promise((resolve) => setImmediate(resolve));
     const data = collectCampaignData(request.campaignId, request.reader);
     if (!data) throw new Error(t("Campaign not found."));
+    if (data.portraitsLeftOut) job.warnings.push(t("Portraits too big for the file and left out: {count}", { count: data.portraitsLeftOut }));
     return { bytes: new TextEncoder().encode(renderCampaignData(data)), filename: campaignDataFilename(data) };
   }
   const doc = await collectExport(request, {

@@ -45,6 +45,9 @@ export type HeroData = {
   background: string;
   alignment: string;
   gender: string;
+  // Their picture as a data URL (PNG, JPEG or WebP); null with none of their
+  // own.
+  portrait: string | null;
   abilities: AbilityScores;
   maxHp: number;
   ac: number;
@@ -97,6 +100,8 @@ export type PersonData = {
   name: string;
   gender: string;
   race: string;
+  // As a hero's.
+  portrait: string | null;
   // The places the story named them at, by id, the latest last.
   seenAt: string[];
   // The last few things they said, as the table read them.
@@ -186,6 +191,8 @@ export type CampaignData = {
   fights: FightData[];
   splits: SplitData[];
   chapters: ChapterData[];
+  // How many portraits there are that this file had no room for.
+  portraitsLeftOut: number;
 };
 
 type Group = { ids: string[]; place: string };

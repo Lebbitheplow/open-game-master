@@ -4,6 +4,9 @@
 // players' own screens show, and nobody's copy names a player or holds what a
 // sheet keeps private.
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 
@@ -202,7 +205,7 @@ await test("an unseen ambusher is in the GM's copy alone", () => {
   maps.setTokenHidden(token.id, false);
 });
 
-// ---- the door ----
+// ---- the routes, as the dialog calls them ----
 
 const call = async (name, user, request, params = {}) => {
   world.signIn(user);
@@ -210,15 +213,100 @@ const call = async (name, user, request, params = {}) => {
   return mod[request.method](request, { params: Promise.resolve({ campaignId: id, ...params }) });
 };
 const post = (body) => new Request("http://x/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+const finished = async (jobId) => {
+  for (let tries = 0; tries < 100 && getExportJob(jobId, alice.id, id).state === "running"; tries += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
+  return getExportJob(jobId, alice.id, id);
+};
+
+// ---- portraits ----
+
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
+const inline = (bytes, type = "png") => `data:image/${type};base64,${Buffer.from(bytes).toString("base64")}`;
+// The world runs in a folder of its own, so these are its uploads.
+const uploads = path.join(process.cwd(), "public", "uploads");
+fs.mkdirSync(uploads, { recursive: true });
+const stored = (bytes = PNG) => {
+  const file = `${randomUUID()}.png`;
+  fs.writeFileSync(path.join(uploads, file), bytes);
+  return `/uploads/${file}`;
+};
+const wears = (sheet, url) => getDatabase().prepare(`UPDATE character_sheets SET portrait_json = ? WHERE id = ?`).run(url && JSON.stringify({ name: "PICTURE-NAME", url }), sheet.id);
+const faceOf = (data, sheet) => data.party.find((entry) => entry.id === sheet.id).portrait;
+
+await test("a portrait travels in the file itself, the smaller copy where there is one", () => {
+  wears(mira, stored());
+  const big = stored();
+  const copy = Buffer.from("a smaller copy");
+  fs.writeFileSync(path.join(uploads, path.basename(big).replace(".png", ".w1024.webp")), copy);
+  wears(bram, big);
+  npcs.setNpcPortrait(tamsin.id, stored());
+  for (const data of [players(), gms()]) {
+    assert.equal(faceOf(data, mira), inline(PNG));
+    assert.equal(faceOf(data, bram), inline(copy, "webp"));
+    assert.equal(faceOf(data, wren), null, "a hero with none has none");
+    assert.equal(data.people.find((person) => person.id === tamsin.id).portrait, inline(PNG));
+    assert.equal(data.portraitsLeftOut, 0);
+    const text = JSON.stringify(data);
+    assert.ok(!text.includes("/uploads/") && !text.includes("PICTURE-NAME"), "no path or file name of this server");
+  }
+});
+
+await test("a stranger's face is in the GM's copy alone", () => {
+  const secret = Buffer.concat([PNG, Buffer.from("QUELL-FACE")]);
+  npcs.setNpcPortrait(npcs.getNpcByName(id, "Quell").id, stored(secret));
+  assert.ok(!JSON.stringify(players()).includes(inline(secret)));
+  assert.equal(gms().people.find((person) => person.name === "Quell").portrait, inline(secret));
+});
+
+await test("a portrait row can only name a picture this server saved", () => {
+  fs.writeFileSync(path.join(process.cwd(), "public", "private.png"), "PRIVATE");
+  for (const url of ["/uploads/../private.png", "/uploads/notes.txt", `/uploads/${randomUUID()}.png`]) {
+    wears(tovin, url);
+    assert.equal(faceOf(players(), tovin), null, url);
+  }
+  assert.equal(players().portraitsLeftOut, 0, "a picture that is gone is not one left out");
+  wears(tovin, null);
+});
+
+await test("a portrait too big for the file is left out and counted, and the dialog says so", async () => {
+  wears(wren, stored(Buffer.alloc(8 * 1024 * 1024 + 1)));
+  const data = players();
+  assert.equal(faceOf(data, wren), null);
+  assert.equal(faceOf(data, mira), inline(PNG), "the others still travel");
+  assert.equal(data.portraitsLeftOut, 1);
+  const started = await call("campaigns/[campaignId]/export/jobs", alice, post({ format: "json" }));
+  const { job } = await started.json();
+  assert.match((await finished(job.id)).warnings.join(), /left out: 1/);
+  wears(wren, null);
+});
+
+await test("past the file's room the party's portraits come first", () => {
+  // Seven megabytes is over nine as text: the fifth is the last that fits.
+  const large = Buffer.alloc(7 * 1024 * 1024);
+  for (const hero of heroes) wears(hero, stored(large));
+  const crowd = ["Ansel", "Berit", "Corin"].map((name) => {
+    const one = npcs.upsertNpc({ campaignId: id, name });
+    npcs.markNpcMet(one.id);
+    npcs.setNpcPortrait(one.id, stored(large));
+    return one.id;
+  });
+  const data = players();
+  assert.ok(heroes.every((hero) => faceOf(data, hero)), "every hero kept theirs");
+  assert.equal(data.people.filter((person) => crowd.includes(person.id) && person.portrait).length, 1);
+  assert.equal(data.portraitsLeftOut, 2);
+  for (const hero of heroes) wears(hero, null);
+  for (const one of crowd) npcs.setNpcPortrait(one, "");
+});
+
+// ---- the door ----
 
 await test("the dialog's job and the plain link both write the file, whole and never of one session", async () => {
   const started = await call("campaigns/[campaignId]/export/jobs", alice, post({ format: "json" }));
   assert.equal(started.status, 202);
   const { job } = await started.json();
-  for (let tries = 0; tries < 100 && getExportJob(job.id, alice.id, id).state === "running"; tries += 1) {
-    await new Promise((resolve) => setTimeout(resolve, 20));
-  }
-  const file = exportJobFile(getExportJob(job.id, alice.id, id));
+  const file = exportJobFile(await finished(job.id));
   assert.equal(file.filename, "enforcement-campaign.json");
   assert.match(file.contentType, /^application\/json/);
   const data = JSON.parse(new TextDecoder().decode(file.bytes));
