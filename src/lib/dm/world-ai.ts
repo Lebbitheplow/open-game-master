@@ -12,8 +12,11 @@ import { copyIntoUploads } from "@/lib/portrait";
 import { imagesAvailable } from "@/lib/capabilities";
 import { pictureFailureReason } from "@/lib/dm/images";
 import { worldView } from "@/lib/db/world-forge";
-import { draftKnown, draftMessages, forgeMessages, paintPrompt, readForgeReply, replyJson, type ForgePreview } from "@/lib/worldforge/forge";
-import { hasAnswer, interviewKnown, interviewMessages, interviewNotes, readQuestion, type InterviewTurn } from "@/lib/worldforge/interview";
+import { draftKnown, draftMessages, forgeMessages, paintPrompt, readForgeNotes, readForgeReply, replyJson, type ForgePreview } from "@/lib/worldforge/forge";
+import { entriesNamed, hasAnswer, interviewKnown, interviewMessages, interviewNotes, readQuestion, type InterviewTurn } from "@/lib/worldforge/interview";
+import { findQuote } from "@/lib/worldforge/session-proposals-logic";
+import type { FoundRow } from "@/lib/worldforge/forge-reading";
+import { canonAdmits } from "@/lib/worldforge/canon";
 import { askMessages, askPassages, citedPassages, type AskOmitted, type AskPassage } from "@/lib/worldforge/ask";
 import { mentionSegments } from "@/lib/worldforge/text";
 import { parseRef, typeFor } from "@/lib/worldforge/model";
@@ -57,14 +60,52 @@ export async function ask(campaign: Campaign, [system, ...rest]: Array<{ role: "
   return text || { error: "The model returned nothing usable." };
 }
 
-export async function forgeFromNotes(campaign: Campaign, text: string, hint: string, interview = false): Promise<{ preview: ForgePreview } | Failure> {
+// `reading`: the page is reading a text a part at a time
+// (src/lib/worldforge/forge-reading.ts) and this is one of them, `found` what
+// the parts before it listed and `from` the next row's number. A part with
+// nothing in it is then an answer like any other. An app older than that
+// sends none, and gets the list it has always got.
+export type Reading = { found: FoundRow[]; from: number };
+
+export async function forgeFromNotes(campaign: Campaign, text: string, hint: string, { reading, answers }: { reading?: Reading; answers?: string[] } = {}): Promise<{ preview: ForgePreview } | Failure> {
   const { doc, entities } = worldView(campaign.id);
-  const named = entities.map((entity) => ({ ref: entity.ref, name: entity.name, aliases: entity.aliases }));
-  const reply = await ask(campaign, forgeMessages(text, doc.types, entities.map((entity) => entity.name), hint, interview));
-  if (typeof reply !== "string") return reply;
-  const preview = readForgeReply(replyJson(reply), doc, named);
-  return preview.entities.length || preview.links.length ? { preview } : { error: "The model found nothing it could turn into entries." };
+  const world = entities.map((entity) => ({ ref: entity.ref, name: entity.name, aliases: entity.aliases }));
+  const interview = Boolean(answers);
+  if (!reading) {
+    const reply = await ask(campaign, forgeMessages(text, doc.types, world.map((entity) => entity.name), hint, { interview }));
+    if (typeof reply !== "string") return reply;
+    const preview = readForgeReply(replyJson(reply), doc, world);
+    return preview.entities.length || preview.links.length ? { preview } : { error: NOTHING_FOUND };
+  }
+  // The entries this part names come first in what the model is told, so in
+  // a world of thousands they are never the ones the list leaves out.
+  const here = entriesNamed(doc, entities.filter((entity) => canonAdmits(entity.entry.canon, "play")), text);
+  const named = new Set(here.every);
+  const names = [...world.filter((entity) => named.has(entity.ref)), ...world.filter((entity) => !named.has(entity.ref))].map((entity) => entity.name);
+  const messages = forgeMessages(text, doc.types, names, hint, { interview, notes: true, about: here.lines, found: reading.found.map((row) => row.name) });
+  // An answer that is no list at all is asked for once more: skipping the
+  // part would lose what it says without a word.
+  let body: ReturnType<typeof replyJson> = null;
+  for (let tries = 0; tries < 2 && !body; tries += 1) {
+    const reply = await ask(campaign, messages);
+    if (typeof reply !== "string") return reply;
+    body = replyJson(reply);
+  }
+  if (!body) return { error: "The model returned nothing usable." };
+  const everyone = [...world, ...reading.found.map((row) => ({ ref: row.key, name: row.name, aliases: row.aliases }))];
+  const lines = (answers ?? [text]).flatMap((said) => said.split("\n")).map((line, at) => ({ seq: at, who: "", text: line }));
+  const quoteFor = (quote: string, of: string[]) => findQuote(lines, quote, of)?.text ?? "";
+  const preview = readForgeReply(body, doc, everyone, reading.from);
+  return {
+    preview: {
+      entities: preview.entities.map((entity) => ({ ...entity, quote: quoteFor("", [entity.name, ...entity.aliases]) })),
+      links: preview.links,
+      notes: readForgeNotes(body, everyone, quoteFor),
+    },
+  };
 }
+
+const NOTHING_FOUND = "The model found nothing it could turn into entries.";
 
 // The forge's interview (src/lib/worldforge/interview.ts): the next question
 // for a game master who has an idea and no notes. It reads the world and the
@@ -79,9 +120,10 @@ export async function interviewQuestion(campaign: Campaign, topic: string, turns
 }
 
 // The talk read as the forge reads notes, into the same preview.
-export async function forgeFromInterview(campaign: Campaign, topic: string, turns: InterviewTurn[], hint: string): Promise<{ preview: ForgePreview } | Failure> {
+export async function forgeFromInterview(campaign: Campaign, topic: string, turns: InterviewTurn[], hint: string, reading?: Reading): Promise<{ preview: ForgePreview } | Failure> {
   if (!hasAnswer(turns)) return { error: "Answer a question first, so there is something to forge." };
-  return forgeFromNotes(campaign, interviewNotes(topic, turns), hint, true);
+  // A line quoted from the talk is one the game master said, never a question.
+  return forgeFromNotes(campaign, interviewNotes(topic, turns), hint, { reading, answers: turns.filter((turn) => turn.role === "answers").map((turn) => turn.text) });
 }
 
 // Ask (src/lib/worldforge/ask.ts, audit WF-15): the passages that match the

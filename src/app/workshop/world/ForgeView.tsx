@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Sparkles } from "lucide-react";
+import { Check, Quote, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
@@ -9,7 +9,9 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { Select } from "@/components/ui/Select";
 import { KitButton, PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
-import { forgeReport, type ForgeApplied, type ForgeEntity, type ForgeLink, type ForgePreview } from "@/lib/worldforge/forge";
+import { forgeReport, type ForgeApplied } from "@/lib/worldforge/forge";
+import { FORGE_PARTS, type ForgeNoteRow, type ForgeRow } from "@/lib/worldforge/forge-reading";
+import type { ForgeApi } from "./useForge";
 import type { WorldApi, WorldState } from "./useWorld";
 import { TypeChip, typeOf } from "./world-ui";
 import { useT } from "@/lib/locale";
@@ -29,11 +31,12 @@ import { useT } from "@/lib/locale";
 // interview (ForgeInterview.tsx) for one who has an idea and nothing
 // written: the model asks, they answer, and the forge reads the talk into
 // the same list to tick. A host older than the interview has only the notes.
+//
+// A long text is read a part at a time and the list grows as it goes
+// (useForge.ts). What it says about an entry the world has is offered as a
+// note, put after the entry's own words when ticked.
 
-type Row = ForgeEntity & { keep: boolean };
-type LinkRow = ForgeLink & { keep: boolean };
-
-export function ForgeView({ api, world, onOpen }: { api: WorldApi; world: WorldState; onOpen: (ref: string) => void }) {
+export function ForgeView({ api, forge: reader, world, onOpen }: { api: WorldApi; forge: ForgeApi; world: WorldState; onOpen: (ref: string) => void }) {
   const t = useT();
   const { doc, entities } = world;
   const interviews = hostOffers(useCapabilities(), "forgeInterview");
@@ -46,52 +49,44 @@ export function ForgeView({ api, world, onOpen }: { api: WorldApi; world: WorldS
     setTalkState(next);
     keepTalk(api.campaignId, next);
   };
-  const [text, setText] = useState("");
-  // Which way in the list on screen was forged from, so keeping its rows
-  // clears that one and not whichever is showing by then.
-  const [forgedFrom, setForgedFrom] = useState<"notes" | "interview">("notes");
-  const [hint, setHint] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [rows, setRows] = useState<Row[] | null>(null);
-  const [links, setLinks] = useState<LinkRow[]>([]);
+  const longer = hostOffers(useCapabilities(), "forgeReading");
+  const { text, hint, list, reading, parts, left } = reader;
+  const rows = list?.rows ?? null;
+  const links = list?.links ?? [];
+  const notes = list?.notes ?? [];
+  const [keeping, setKeeping] = useState(false);
+  const busy = keeping || reading !== null;
   const [stubTheRest, setStubTheRest] = useState(true);
   const [report, setReport] = useState<ReturnType<typeof forgeReport> | null>(null);
   const nameOf = (key: string) => rows?.find((row) => row.key === key)?.name ?? entities.find((entity) => entity.ref === key)?.name ?? key;
 
   async function forge() {
-    setBusy(true);
     setReport(null);
-    const payload = interview ? await api.ai("forge_interview", { topic: talk.topic, turns: talk.turns }) : await api.ai("forge", { text, hint });
-    setBusy(false);
-    const preview = payload?.preview as ForgePreview | undefined;
-    if (!preview) return;
-    setForgedFrom(interview ? "interview" : "notes");
-    setRows(preview.entities.map((entity) => ({ ...entity, keep: !entity.existing })));
-    setLinks(preview.links.map((link) => ({ ...link, keep: true })));
+    await reader.forge(interview ? talk : undefined);
   }
 
   async function keep() {
     if (!rows) return;
     const chosen = rows.filter((row) => row.keep && !row.existing);
-    setBusy(true);
+    setKeeping(true);
     // Every ticked link goes, with the names on screen: one whose end was
     // not kept is reported as left out, not dropped without a word.
     const result = await api.ai("apply", {
       entities: chosen,
       links: links.filter((link) => link.keep).map((link) => ({ ...link, fromName: nameOf(link.from), toName: nameOf(link.to) })),
       stubs: stubTheRest ? rows.filter((row) => !row.keep && !row.existing).map((row) => row.name) : [],
+      notes: notes.filter((note) => note.keep && note.text.trim()),
     });
-    setBusy(false);
+    setKeeping(false);
     if (!result) return;
     setReport(forgeReport(result as unknown as ForgeApplied));
-    setRows(null);
-    setLinks([]);
-    // What was forged is done with: the notes, or the talk they came from.
-    if (forgedFrom === "interview") setTalk(NO_TALK);
-    else setText("");
+    // What was forged is done with: the notes read so far, or the talk.
+    if (reader.forgedFrom === "interview") setTalk(NO_TALK);
+    reader.done();
   }
 
-  const set = (key: string, patch: Partial<Row>) => setRows((current) => current?.map((row) => (row.key === key ? { ...row, ...patch } : row)) ?? null);
+  const set = (at: number, patch: Partial<ForgeRow>) => reader.setList((current) => current && { ...current, rows: current.rows.map((row, index) => (index === at ? { ...row, ...patch } : row)) });
+  const setNote = (at: number, patch: Partial<ForgeNoteRow>) => reader.setList((current) => current && { ...current, notes: current.notes.map((note, index) => (index === at ? { ...note, ...patch } : note)) });
 
   return (
     <div className="flex flex-col gap-3" data-testid="forge">
@@ -118,16 +113,41 @@ export function ForgeView({ api, world, onOpen }: { api: WorldApi; world: WorldS
         <ForgeInterview api={api} talk={talk} onTalk={setTalk} busy={busy} onForge={forge} />
       ) : (
         <>
-          <textarea className={cn(ui.input, "min-h-36")} placeholder={t("The warden Ivo keeps the sea wall at Gullhaven. Nobody knows he sold the sluice codes to the Grey Lantern smugglers...")} aria-label={t("Notes to forge")} maxLength={20_000} value={text} onChange={(event) => setText(event.target.value)} />
+          <textarea className={cn(ui.input, "min-h-36")} placeholder={t("The warden Ivo keeps the sea wall at Gullhaven. Nobody knows he sold the sluice codes to the Grey Lantern smugglers...")} aria-label={t("Notes to forge")} maxLength={longer ? undefined : 20_000} readOnly={reading !== null} value={text} onChange={(event) => reader.setText(event.target.value)} />
           <div className="flex flex-wrap items-center gap-2">
-            <input className={cn(ui.input, "max-w-md flex-1 text-xs")} placeholder={t("Steer it (optional): only the people, say")} aria-label={t("Steer the forge")} maxLength={300} value={hint} onChange={(event) => setHint(event.target.value)} />
-            <KitButton tone="primary" busy={busy && !rows} disabled={busy || !text.trim()} onClick={forge} data-tour="world-forge">
-              {busy && !rows ? null : <Sparkles className="size-3.5" />} {t("Forge")}
+            <input className={cn(ui.input, "max-w-md flex-1 text-xs")} placeholder={t("Steer it (optional): only the people, say")} aria-label={t("Steer the forge")} maxLength={300} value={hint} onChange={(event) => reader.setHint(event.target.value)} />
+            <KitButton tone="primary" busy={reading !== null} disabled={busy || !text.trim() || (left > 0 && reader.full)} onClick={forge} data-tour="world-forge">
+              {reading ? null : <Sparkles className="size-3.5" />} {left > 0 && !reading ? t("Read the rest") : t("Forge")}
             </KitButton>
           </div>
+          {parts.length > 1 && !reading && !left && !rows ? (
+            <p className="text-xs text-stone-400" data-testid="forge-length">
+              {parts.length > FORGE_PARTS
+                ? t("A long text: the forge reads it in {count} parts, up to {most} at a time. What it has not read stays here for the next press.", { count: parts.length, most: FORGE_PARTS })
+                : t("A long text: the forge reads it in {count} parts, one after another, and the list grows as it goes.", { count: parts.length })}
+            </p>
+          ) : null}
         </>
       )}
+      {reading && reading.parts > 1 ? (
+        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-stone-700/70 px-3 py-2" data-testid="forge-reading">
+          <p className="min-w-0 flex-1 text-xs text-stone-300" role="status">
+            {reader.stopping
+              ? t("Stopping after part {part} of {count}.", { part: reading.part, count: reading.parts })
+              : t("Reading part {part} of {count}. It goes on while you look at the rest of the world.", { part: reading.part, count: reading.parts })}
+          </p>
+          <KitButton tone="small" disabled={reader.stopping} onClick={reader.stop}>{t("Stop here")}</KitButton>
+        </div>
+      ) : null}
       {api.error ? <PanelError>{api.error}</PanelError> : null}
+      {reader.nothing ? <p className="text-sm text-stone-400" role="status">{t("The forge found nothing in it to make an entry of.")}</p> : null}
+      {left > 0 && !reading && !interview ? (
+        <p className="text-xs text-amber-200" role="status" data-testid="forge-left">
+          {reader.full
+            ? t("Read {part} of {count} parts, and the list is long enough to go through. Add what you want to keep, then forge the rest: it stays in the box.", { part: parts.length - left, count: parts.length })
+            : t("Read {part} of {count} parts. Read the rest now, or add what you want to keep first: the rest stays in the box.", { part: parts.length - left, count: parts.length })}
+        </p>
+      ) : null}
       {report ? (
         <div className={cn("motion-pop flex flex-col gap-0.5 rounded-lg border px-3 py-2 text-xs text-stone-200", report.partial ? "border-amber-600/50 bg-amber-900/15" : "border-emerald-700/40 bg-emerald-900/15")} role="status" data-testid="forge-report">
           {report.lines.map((line, at) => (
@@ -138,26 +158,29 @@ export function ForgeView({ api, world, onOpen }: { api: WorldApi; world: WorldS
 
       {rows ? (
         <section className="flex flex-col gap-2 animate-fade-up" aria-label="What the forge found">
+          {/* The list is changed by one hand at a time: the author's once the reading is done. */}
+          <fieldset disabled={reading !== null} className="flex min-w-0 flex-col gap-2">
           <h3 className="eyebrow text-[10px] text-amber-400/80">Found {rows.length}: tick what to keep</h3>
           <ul className="flex flex-col gap-1.5">
             {rows.map((row, index) => (
               <li key={row.key} className={cn("panel wf-rise flex flex-col gap-1.5 rounded-lg p-2.5", !row.keep && "opacity-60")} style={{ "--i": index } as React.CSSProperties}>
                 <div className="flex flex-wrap items-center gap-2">
-                  <input type="checkbox" className="accent-amber-400" aria-label={`Keep ${row.name}`} checked={row.keep} disabled={Boolean(row.existing)} onChange={(event) => set(row.key, { keep: event.target.checked })} />
-                  <input className={cn(ui.input, "w-48 py-1 text-sm")} aria-label="Name" maxLength={80} value={row.name} disabled={Boolean(row.existing)} onChange={(event) => set(row.key, { name: event.target.value })} />
+                  <input type="checkbox" className="accent-amber-400" aria-label={`Keep ${row.name}`} checked={row.keep} disabled={Boolean(row.existing)} onChange={(event) => set(index, { keep: event.target.checked })} />
+                  <input className={cn(ui.input, "w-48 py-1 text-sm")} aria-label="Name" maxLength={80} value={row.name} disabled={Boolean(row.existing)} onChange={(event) => set(index, { name: event.target.value })} />
                   {row.existing ? (
                     <button type="button" onClick={() => onOpen(row.existing)} className="pk-chip text-[11px] text-stone-400">already in the world</button>
                   ) : (
                     <div className="w-44">
-                      <Select label="Type" size="sm" value={row.typeId} onChange={(typeId) => set(row.key, { typeId })} options={doc.types.map((type) => ({ value: type.id, label: type.name }))} />
+                      <Select label="Type" size="sm" value={row.typeId} onChange={(typeId) => set(index, { typeId })} options={doc.types.map((type) => ({ value: type.id, label: type.name }))} />
                     </div>
                   )}
                   {row.existing ? <TypeChip type={typeOf(doc, entities.find((entity) => entity.ref === row.existing)!)} /> : null}
                 </div>
                 {!row.existing ? (
-                  <textarea className={cn(ui.input, "min-h-12 text-xs")} aria-label={`${row.name}, summary`} maxLength={2_000} value={row.summary} onChange={(event) => set(row.key, { summary: event.target.value })} />
+                  <textarea className={cn(ui.input, "min-h-12 text-xs")} aria-label={`${row.name}, summary`} maxLength={2_000} value={row.summary} onChange={(event) => set(index, { summary: event.target.value })} />
                 ) : null}
                 {row.hiddenTruth && !row.existing ? <p className="text-xs text-red-300">Hidden truth: {row.hiddenTruth}</p> : null}
+                {row.quote && !row.existing ? <Said line={row.quote} /> : null}
               </li>
             ))}
           </ul>
@@ -167,25 +190,55 @@ export function ForgeView({ api, world, onOpen }: { api: WorldApi; world: WorldS
               <ul className="flex flex-col gap-1">
                 {links.map((link, index) => (
                   <li key={`${link.from}-${link.to}-${link.label}`} className="wf-rise flex items-center gap-2 text-sm text-stone-300" style={{ "--i": index } as React.CSSProperties}>
-                    <input type="checkbox" className="accent-amber-400" aria-label={`Keep ${nameOf(link.from)} ${link.label} ${nameOf(link.to)}`} checked={link.keep} onChange={(event) => setLinks((current) => current.map((entry, at) => (at === index ? { ...entry, keep: event.target.checked } : entry)))} />
+                    <input type="checkbox" className="accent-amber-400" aria-label={`Keep ${nameOf(link.from)} ${link.label} ${nameOf(link.to)}`} checked={link.keep} onChange={(event) => reader.setList((current) => current && { ...current, links: current.links.map((entry, at) => (at === index ? { ...entry, keep: event.target.checked } : entry)) })} />
                     {nameOf(link.from)} <span className="text-stone-500">{link.label}</span> {nameOf(link.to)}
                   </li>
                 ))}
               </ul>
             </>
           ) : null}
+          {notes.length ? (
+            <section className="flex flex-col gap-1.5" aria-label={t("More about what the world has")}>
+              <h3 className="eyebrow mt-1 text-[10px] text-amber-400/80">{t("More about what the world has")}</h3>
+              <p className="text-xs text-stone-400">{t("Each goes after what its entry already says. Nothing written there is replaced.")}</p>
+              <ul className="flex flex-col gap-1.5">
+                {notes.map((note, index) => (
+                  <li key={index} className={cn("panel wf-rise flex flex-col gap-1.5 rounded-lg p-2.5", !note.keep && "opacity-60")} style={{ "--i": index } as React.CSSProperties} data-testid="forge-note">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <input type="checkbox" className="accent-amber-400" aria-label={t("Keep the note on {name}", { name: note.name })} checked={note.keep} onChange={(event) => setNote(index, { keep: event.target.checked })} />
+                      <button type="button" onClick={() => onOpen(note.ref)} className="pk-chip pk-tap text-xs text-stone-200">{note.name}</button>
+                      {note.secret ? <span className="text-xs text-red-300">{t("Goes to its hidden truth")}</span> : null}
+                    </div>
+                    <textarea className={cn(ui.input, "min-h-12 text-xs")} aria-label={t("The note on {name}", { name: note.name })} maxLength={600} value={note.text} onChange={(event) => setNote(index, { text: event.target.value })} />
+                    <Said line={note.quote} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
           <label className="flex items-center gap-2 text-xs text-stone-400">
             <input type="checkbox" className="accent-amber-400" checked={stubTheRest} onChange={(event) => setStubTheRest(event.target.checked)} />
             Keep the unticked names in To write
           </label>
           <div className="flex justify-end gap-2">
-            <KitButton tone="small" onClick={() => { setRows(null); setLinks([]); }}>Throw it away</KitButton>
-            <KitButton tone="primary" busy={busy} disabled={busy || !(rows.some((row) => row.keep && !row.existing) || links.some((link) => link.keep))} onClick={keep}>
-              {busy ? null : <Check className="size-3.5" />} Add the ticked
+            <KitButton tone="small" onClick={reader.drop}>Throw it away</KitButton>
+            <KitButton tone="primary" busy={keeping} disabled={busy || !(rows.some((row) => row.keep && !row.existing) || links.some((link) => link.keep) || notes.some((note) => note.keep && note.text.trim()))} onClick={keep}>
+              {keeping ? null : <Check className="size-3.5" />} Add the ticked
             </KitButton>
           </div>
+          </fieldset>
         </section>
       ) : null}
     </div>
+  );
+}
+
+// The line of the author's own text a row came from.
+function Said({ line }: { line: string }) {
+  return (
+    <blockquote className="flex items-start gap-1.5 border-l-2 border-stone-700 pl-2 text-xs italic text-stone-400" data-testid="forge-quote">
+      <Quote className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
+      <span className="min-w-0 break-words">{line}</span>
+    </blockquote>
   );
 }

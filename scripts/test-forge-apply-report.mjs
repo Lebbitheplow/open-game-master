@@ -99,7 +99,7 @@ await test("An apply that adds nothing says so, rather than claiming success.", 
 await test("The forge's page sends every ticked link with its names, and keeps a links-only preview.", () => {
   const view = fs.readFileSync(new URL("../src/app/workshop/world/ForgeView.tsx", import.meta.url), "utf8");
   assert.match(view, /links\.filter\(\(link\) => link\.keep\)\.map\(\(link\) => \(\{ \.\.\.link, fromName: nameOf\(link\.from\), toName: nameOf\(link\.to\) \}\)\)/, "the page still drops links to rows it did not keep");
-  assert.match(view, /disabled=\{busy \|\| !\(rows\.some\(\(row\) => row\.keep && !row\.existing\) \|\| links\.some\(\(link\) => link\.keep\)\)\}/, "a links-only preview cannot be kept");
+  assert.match(view, /disabled=\{busy \|\| !\(rows\.some\(\(row\) => row\.keep && !row\.existing\) \|\| links\.some\(\(link\) => link\.keep\) \|\| notes\.some\(\(note\) => note\.keep && note\.text\.trim\(\)\)\)\}/, "a links-only preview cannot be kept");
   assert.ok(view.includes("forgeReport("), "the page does not show the full report");
 });
 
