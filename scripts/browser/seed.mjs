@@ -702,6 +702,30 @@ for (const viewport of ["desktop", "phone"]) {
   loreDiceTables[viewport] = table.id;
 }
 
+// A table per viewport for a language with a dictionary (issue #1609,
+// 182-language-dictionary): the player's hero speaks the first of the two
+// languages the scenario makes, and not the second.
+const dictionaryTables = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(world.owner.id, {
+    title: `Reed Harbor Table (${viewport})`,
+    description: "A harbor where two tongues are written.",
+    theme: "high-fantasy",
+    maxPlayers: 6,
+    startingLevel: 3,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false, dmMode: "human" },
+  });
+  const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+  if (seated.error) {
+    throw new Error(`the player could not join ${table.title}: ${seated.error}`);
+  }
+  campaigns.setCampaignStatus(table.id, "active");
+  const hero = heroInput({ name: "Ilse Marrow", class: "ranger", level: 3 });
+  sheets.createSheet(table.id, player.id, 3, { ...hero, proficiencies: { ...hero.proficiencies, languages: ["Common", `Reedspeech ${viewport}`] } });
+  dictionaryTables[viewport] = table.id;
+}
+
 // A table per viewport for the DM's Stop (issue 383): its turn runs against
 // a model the scenario starts and never lets answer.
 const stopTables = {};
@@ -6906,6 +6930,7 @@ const ids = {
   knownTables,
   romanceTables,
   loreDiceTables,
+  dictionaryTables,
   nameTables,
   planTables,
   pacts: pactTables,

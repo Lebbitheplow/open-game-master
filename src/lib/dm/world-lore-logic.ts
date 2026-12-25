@@ -7,7 +7,7 @@ import { bestPassage } from "./passage.ts";
 import { canonMeaning } from "../worldforge/canon.ts";
 import type { Canon } from "../worldforge/model.ts";
 import { textKey } from "../language/text-logic.ts";
-import { languageFence, loreParts, withFences } from "./lore-fences-logic.ts";
+import { languageFence, loreParts, originalFence, readings, withFences } from "./lore-fences-logic.ts";
 import type { LorePriority } from "./lore-keys-logic.ts";
 
 export const WORLD_LORE_CATEGORIES = [
@@ -213,12 +213,46 @@ export type LoreReader = {
   // What stands for a passage they do not. One they read keeps its fence,
   // for the page to say what it is written in, and loses its own secrets.
   sealed?: (language: string) => string;
+  // The passage as the page itself looks, in the language, or "" when the
+  // table has no dictionary to write it with. Read or not, every reader sees
+  // that much.
+  original?: (language: string, words: string) => string;
 };
+
+// How a passage looks on the page: its author's own wording for it, else what
+// the language's dictionary makes of the words. Its secrets are in neither.
+function writingOf(language: string, passage: { words: string; original: string }, original: LoreReader["original"]): string {
+  if (passage.original) return stripSecretBlocks(passage.original);
+  const words = original ? stripSecretBlocks(passage.words) : "";
+  return words && original ? original(language, words) : "";
+}
+
+// The body as whoever steers the story reads it: every word and secret they
+// wrote, and beside each passage in a language how it looks to the players.
+export function withWriting(body: string, original: NonNullable<LoreReader["original"]>): string {
+  return withFences(body, {
+    secret: (text) => `:::secret\n${withWriting(text, original)}\n:::`,
+    original: originalFence,
+    language: (language, text) => {
+      const written = readings(text).original ? "" : writingOf(language, readings(text), original);
+      return languageFence(language, written ? `${text}\n${originalFence(written)}` : text);
+    },
+  });
+}
 
 export function stripSecretBlocks(body: string, reader: LoreReader = {}): string {
   return withFences(body, {
     secret: () => "",
-    language: (language, text) => (reader.reads?.(language) ? languageFence(language, stripSecretBlocks(text, reader)) : (reader.sealed?.(language) ?? "")),
+    original: (text) => stripSecretBlocks(text, reader),
+    language: (language, text) => {
+      const reads = reader.reads?.(language) ?? false;
+      if (!reads && !reader.sealed) return "";
+      const passage = readings(text);
+      const words = stripSecretBlocks(passage.words, reader);
+      const written = writingOf(language, passage, reader.original);
+      if (reads) return languageFence(language, [words, ...(written ? [originalFence(written)] : [])].filter(Boolean).join("\n"));
+      return written ? languageFence(language, originalFence(written)) : (reader.sealed?.(language) ?? "");
+    },
   })
     .replace(/\n{3,}/g, "\n\n")
     .trim();
@@ -236,6 +270,8 @@ export function markFences(body: string): string {
   const flat = (text: string) => markFences(text).trim().replace(/\n\s*\n/g, "\n");
   return withFences(body, {
     secret: (text) => `(SECRET, the party does not know: ${flat(text)})`,
+    // How it looks on the page tells the GM nothing the words do not.
+    original: () => "",
     language: (language, text) => `(Written in ${language || "an unknown language"}, only for those who read it: ${flat(text)})`,
   });
 }

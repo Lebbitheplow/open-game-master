@@ -15784,7 +15784,24 @@
     "Written in an unknown language": "Escrito en un idioma desconocido",
     "Only someone who reads it knows what it says.": "Solo quien lo lee sabe lo que dice.",
     "Write in a language": "Escribir en un idioma",
-    "Select the words first. Only players whose hero reads the language see them.": "Selecciona primero las palabras. Solo las ven los jugadores cuyo héroe lee el idioma."
+    "Select the words first. Only players whose hero reads the language see them.": "Selecciona primero las palabras. Solo las ven los jugadores cuyo héroe lee el idioma.",
+    "Dictionary": "Diccionario",
+    "Open the dictionary": "Abrir el diccionario",
+    "Look it up in the dictionary": "Buscar en el diccionario",
+    "Pronunciation and grammar": "Pronunciación y gramática",
+    "Search the dictionary": "Buscar en el diccionario",
+    "A word, or what it means": "Una palabra o su significado",
+    "No word like that is in it.": "No contiene ninguna palabra así.",
+    "The first {shown} of {count}. Search for the rest.": "Los primeros {shown} de {count}. Busca para ver el resto.",
+    "No hero of yours reads this language now.": "Ninguno de tus héroes lee ahora este idioma.",
+    "As it is written": "Tal como está escrito",
+    "No meaning yet: {lines}": "Aún sin significado: {lines}",
+    "Optional. One word to a line: the word, what it means, how it is said. Pages written in the language are put into it from this list, and players whose hero knows the language can look words up. An AI GM never reads it.": "Opcional. Una palabra por línea: la palabra, qué significa y cómo se dice. Las páginas escritas en el idioma se componen con esta lista, y los jugadores cuyo héroe lo conoce pueden buscar palabras. Un DJ con IA nunca la lee.",
+    "The first syllable is always the strong one. The verb comes last.": "La primera sílaba es siempre la fuerte. El verbo va al final.",
+    "Optional. Shown above the dictionary.": "Opcional. Se muestra encima del diccionario.",
+    "The dictionary runs to {count} characters, and a language keeps {maximum} at most. Shorten it.": "El diccionario tiene {count} caracteres y un idioma guarda {maximum} como máximo. Acórtalo.",
+    "The notes on speaking it run to {count} characters, and a language keeps {maximum} at most. Shorten them.": "Las notas sobre cómo hablarlo tienen {count} caracteres y un idioma guarda {maximum} como máximo. Acórtalas.",
+    "sela = water, river (SEH-lah)\noru = friend (OH-roo)": "sela = agua, río (SEH-lah)\noru = amigo (OH-roo)"
   },
   "contexts": {
     "Surface": {
@@ -19775,6 +19792,10 @@
     "{count} kingdom came with it.\u0000{count} kingdoms came with it.": [
       "Con él llegó {count} estado.",
       "Con él llegaron {count} estados."
+    ],
+    "{count} word\u0000{count} words": [
+      "{count} palabra",
+      "{count} palabras"
     ]
   }
 }

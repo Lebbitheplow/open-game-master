@@ -21,6 +21,12 @@ export type LoreEntryView = {
   aliases?: string[];
   priority?: LorePriority;
   updatedAt?: string;
+  // The story's seat only: the body as a player who reads none of its
+  // passages in a language is sent it, where the page has one a dictionary
+  // can write (src/lib/language/table-dictionaries.ts).
+  playerBody?: string;
+  // And as this seat reads it: every word, and how each passage looks.
+  writtenBody?: string;
   // At a table, the totals already kept for the [[dice]] in the body, by
   // which die it is (src/lib/db/inline-rolls.ts); absent in a workshop,
   // where a tap only tries the roll.

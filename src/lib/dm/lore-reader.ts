@@ -1,11 +1,14 @@
 import { listSheets, listSheetsForUser } from "@/lib/db/sheets";
 import { fencedLanguages } from "@/lib/dm/lore-fences-logic";
 import { sealedFence, type LoreReader } from "@/lib/dm/world-lore-logic";
+import { writtenIn } from "@/lib/language/table-dictionaries";
 import { readsLanguage } from "@/lib/language/understands-logic";
 
 // How a player's copy of the lore reads its passages in a language (issue
 // #1609): the words where a hero of theirs reads it, else only what it is
-// written in. The heroes are read once, and only when a body has a passage.
+// written in, with the page's own writing where the language has a dictionary
+// (src/lib/language/table-dictionaries.ts). The heroes are read once, and only
+// when a body has a passage.
 export function loreReaderFor(campaignId: string, userId: string): LoreReader {
   let heroes: ReturnType<typeof listSheetsForUser> | null = null;
   return {
@@ -14,6 +17,7 @@ export function loreReaderFor(campaignId: string, userId: string): LoreReader {
       return heroes.some((hero) => readsLanguage(hero, language));
     },
     sealed: sealedFence,
+    original: writtenIn(campaignId),
   };
 }
 

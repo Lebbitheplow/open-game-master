@@ -15784,7 +15784,24 @@
     "Written in an unknown language": "In einer unbekannten Sprache geschrieben",
     "Only someone who reads it knows what it says.": "Nur wer die Sprache liest, weiß, was da steht.",
     "Write in a language": "In einer Sprache schreiben",
-    "Select the words first. Only players whose hero reads the language see them.": "Markiere zuerst die Wörter. Nur Spieler, deren Held die Sprache liest, sehen sie."
+    "Select the words first. Only players whose hero reads the language see them.": "Markiere zuerst die Wörter. Nur Spieler, deren Held die Sprache liest, sehen sie.",
+    "Dictionary": "Wörterbuch",
+    "Open the dictionary": "Wörterbuch öffnen",
+    "Look it up in the dictionary": "Im Wörterbuch nachschlagen",
+    "Pronunciation and grammar": "Aussprache und Grammatik",
+    "Search the dictionary": "Wörterbuch durchsuchen",
+    "A word, or what it means": "Ein Wort oder seine Bedeutung",
+    "No word like that is in it.": "So ein Wort steht nicht darin.",
+    "The first {shown} of {count}. Search for the rest.": "Die ersten {shown} von {count}. Den Rest findest du über die Suche.",
+    "No hero of yours reads this language now.": "Keiner deiner Helden liest diese Sprache gerade.",
+    "As it is written": "So wie es dasteht",
+    "No meaning yet: {lines}": "Noch ohne Bedeutung: {lines}",
+    "Optional. One word to a line: the word, what it means, how it is said. Pages written in the language are put into it from this list, and players whose hero knows the language can look words up. An AI GM never reads it.": "Optional. Ein Wort pro Zeile: das Wort, was es bedeutet, wie man es ausspricht. Seiten in dieser Sprache werden mit dieser Liste geschrieben, und wer einen Helden spielt, der die Sprache kennt, kann Wörter nachschlagen. Eine KI-Spielleitung liest sie nie.",
+    "The first syllable is always the strong one. The verb comes last.": "Die erste Silbe ist immer betont. Das Verb steht am Ende.",
+    "Optional. Shown above the dictionary.": "Optional. Steht über dem Wörterbuch.",
+    "The dictionary runs to {count} characters, and a language keeps {maximum} at most. Shorten it.": "Das Wörterbuch umfasst {count} Zeichen, eine Sprache behält höchstens {maximum}. Kürze es.",
+    "The notes on speaking it run to {count} characters, and a language keeps {maximum} at most. Shorten them.": "Die Notizen zur Aussprache umfassen {count} Zeichen, eine Sprache behält höchstens {maximum}. Kürze sie.",
+    "sela = water, river (SEH-lah)\noru = friend (OH-roo)": "sela = Wasser, Fluss (SEH-lah)\noru = Freund (OH-roo)"
   },
   "contexts": {
     "Transcript": {
@@ -19778,6 +19795,10 @@
     "{count} kingdom came with it.\u0000{count} kingdoms came with it.": [
       "{count} Königreich kam mit.",
       "{count} Königreiche kamen mit."
+    ],
+    "{count} word\u0000{count} words": [
+      "{count} Wort",
+      "{count} Wörter"
     ]
   }
 }

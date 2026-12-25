@@ -20,7 +20,7 @@
 // The preview names how many entries it left out so the GM can see that
 // something was held back without the preview showing what.
 
-import { loreReadableBy, sealedFence, stripSecretBlocks, type WorldLoreEntry } from "../dm/world-lore-logic.ts";
+import { loreReadableBy, sealedFence, stripSecretBlocks, type LoreReader, type WorldLoreEntry } from "../dm/world-lore-logic.ts";
 import { placeHiddenFromPlayers } from "../overworld/place-visibility.ts";
 import type { PartyAtlas } from "./party-atlas.ts";
 import type { Secret } from "./model.ts";
@@ -32,7 +32,8 @@ export type PlayerLoreEntry = Omit<WorldLoreEntry, "priority" | "canon" | "unpub
 // its secret passages taken out and its passages in a language sealed, and how many entries were written for
 // named players only. A GM field (the priority, the canon state) is dropped:
 // it is the author's working, not the world.
-export function playerLore(entries: WorldLoreEntry[]): { entries: PlayerLoreEntry[]; forSome: number; heldBack: number } {
+// `original`: how those passages look on the page (LoreReader).
+export function playerLore(entries: WorldLoreEntry[], original?: LoreReader["original"]): { entries: PlayerLoreEntry[]; forSome: number; heldBack: number } {
   const shown: PlayerLoreEntry[] = [];
   let forSome = 0;
   for (const entry of entries) {
@@ -42,7 +43,7 @@ export function playerLore(entries: WorldLoreEntry[]): { entries: PlayerLoreEntr
       void _canon;
       void _unpublished;
       void _audience;
-      shown.push({ ...rest, audience: null, body: stripSecretBlocks(entry.body, { sealed: sealedFence }) });
+      shown.push({ ...rest, audience: null, body: stripSecretBlocks(entry.body, { sealed: sealedFence, original }) });
     } else if (entry.visibility === "party" && !entry.unpublished && entry.audience?.length) {
       forSome += 1;
     }
@@ -76,6 +77,7 @@ export type PlayerWorld = {
 
 export function playerWorld(input: {
   lore: WorldLoreEntry[];
+  original?: LoreReader["original"];
   places: Array<{ id: string; name: string; visited: boolean; isCurrent: boolean; hidden?: boolean; state?: PlayerPlaceState | null }>;
   factions: Array<{ id: string; name: string; blurb: string; attitude: string; hidden?: boolean }>;
   npcs: Array<{ id: string; name: string; metAt: string; heardAt: string; archived?: boolean }>;
@@ -83,7 +85,7 @@ export function playerWorld(input: {
   atlas: PartyAtlas;
   maps: number;
 }): PlayerWorld {
-  const lore = playerLore(input.lore);
+  const lore = playerLore(input.lore, input.original);
   const readable = new Map(lore.entries.map((entry) => [`lore:${entry.id}`, entry.title]));
   const places = input.places.filter((place) => !placeHiddenFromPlayers(place));
   const people = input.npcs.filter((npc) => !npc.archived && (npc.metAt || npc.heardAt));

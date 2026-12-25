@@ -70,7 +70,7 @@ export function blankDraft(kind: EditorKind): HomebrewDraft {
       // A rune for a melee weapon, a day's work: every field stays editable.
       return { kind, name: "", data: { desc: "", noun: "rune", appliesTo: ["melee"], effects: [] } };
     case "language":
-      return { kind, name: "", data: { desc: "", speakers: "", sound: "" } };
+      return { kind, name: "", data: { desc: "", speakers: "", sound: "", dictionary: "", guide: "" } };
     case "archetype":
       return { kind, name: "", data: { desc: "", classSlug: "fighter", levels: {} } };
     case "hazard":

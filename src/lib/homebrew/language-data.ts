@@ -1,5 +1,6 @@
 import { text, type Raw } from "@/lib/homebrew/coerce";
 import { LANGUAGE_NAME_MAX } from "@/lib/schemas/sheet";
+import { DICTIONARY_LIMITS } from "@/lib/language/dictionary-logic";
 import { compareNames, namesPattern, textKey } from "@/lib/language/text-logic";
 import { LANGUAGES } from "@/lib/workshop/pickers";
 
@@ -8,7 +9,9 @@ import { LANGUAGES } from "@/lib/workshop/pickers";
 // blocks hold a language by its name, as they hold the SRD's, so the name is
 // all a pick needs; the rest is for the people at the table and, in a few
 // words and only when the language comes up, for the GM
-// (src/lib/dm/table-languages-logic.ts). Pure.
+// (src/lib/dm/table-languages-logic.ts). Its dictionary and the notes on
+// speaking it are for the people alone: readLanguage, which every prompt and
+// picker goes through, leaves them out. Pure.
 
 export const LANGUAGE_LIMITS = {
   speakers: 80,
@@ -48,7 +51,16 @@ export function normalizeLanguageData(raw: unknown, name: string): { data: Raw &
   const source = (raw ?? {}) as Raw;
   const speakers = text(source.speakers, LANGUAGE_LIMITS.speakers);
   const sound = text(source.sound, LANGUAGE_LIMITS.sound);
-  return { data: { desc: text(source.desc, 20_000), ...(speakers ? { speakers } : {}), ...(sound ? { sound } : {}) } };
+  const { dictionary, guide } = readDictionary(source);
+  return {
+    data: {
+      desc: text(source.desc, 20_000),
+      ...(speakers ? { speakers } : {}),
+      ...(sound ? { sound } : {}),
+      ...(dictionary ? { dictionary } : {}),
+      ...(guide ? { guide } : {}),
+    },
+  };
 }
 
 export function readLanguage(data: Raw): LanguageDef {
@@ -57,6 +69,10 @@ export function readLanguage(data: Raw): LanguageDef {
     sound: text(data.sound, LANGUAGE_LIMITS.sound),
     desc: text(data.desc, 20_000),
   };
+}
+
+export function readDictionary(data: Raw): { dictionary: string; guide: string } {
+  return { dictionary: text(data.dictionary, DICTIONARY_LIMITS.dictionary), guide: text(data.guide, DICTIONARY_LIMITS.guide) };
 }
 
 // The languages a picker offers: the published list, then the table's own in

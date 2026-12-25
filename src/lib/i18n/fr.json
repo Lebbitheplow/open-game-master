@@ -15784,7 +15784,24 @@
     "Written in an unknown language": "Écrit dans une langue inconnue",
     "Only someone who reads it knows what it says.": "Seul quelqu’un qui la lit sait ce que dit le texte.",
     "Write in a language": "Écrire dans une langue",
-    "Select the words first. Only players whose hero reads the language see them.": "Sélectionne d’abord les mots. Seuls les joueurs dont le héros lit la langue les voient."
+    "Select the words first. Only players whose hero reads the language see them.": "Sélectionne d’abord les mots. Seuls les joueurs dont le héros lit la langue les voient.",
+    "Dictionary": "Dictionnaire",
+    "Open the dictionary": "Ouvrir le dictionnaire",
+    "Look it up in the dictionary": "Chercher dans le dictionnaire",
+    "Pronunciation and grammar": "Prononciation et grammaire",
+    "Search the dictionary": "Rechercher dans le dictionnaire",
+    "A word, or what it means": "Un mot ou sa signification",
+    "No word like that is in it.": "Il ne contient aucun mot de ce genre.",
+    "The first {shown} of {count}. Search for the rest.": "Les {shown} premiers sur {count}. Fais une recherche pour voir les autres.",
+    "No hero of yours reads this language now.": "Aucun de tes héros ne lit cette langue en ce moment.",
+    "As it is written": "Tel que c’est écrit",
+    "No meaning yet: {lines}": "Pas encore de signification : {lines}",
+    "Optional. One word to a line: the word, what it means, how it is said. Pages written in the language are put into it from this list, and players whose hero knows the language can look words up. An AI GM never reads it.": "Facultatif. Un mot par ligne : le mot, ce qu’il signifie, comment il se dit. Les pages écrites dans cette langue sont composées avec cette liste, et les joueurs dont le héros connaît la langue peuvent y chercher des mots. Un MJ IA ne la lit jamais.",
+    "The first syllable is always the strong one. The verb comes last.": "La première syllabe est toujours accentuée. Le verbe vient en dernier.",
+    "Optional. Shown above the dictionary.": "Facultatif. Affiché au-dessus du dictionnaire.",
+    "The dictionary runs to {count} characters, and a language keeps {maximum} at most. Shorten it.": "Le dictionnaire compte {count} caractères, et une langue en garde {maximum} au plus. Raccourcis-le.",
+    "The notes on speaking it run to {count} characters, and a language keeps {maximum} at most. Shorten them.": "Les notes de prononciation comptent {count} caractères, et une langue en garde {maximum} au plus. Raccourcis-les.",
+    "sela = water, river (SEH-lah)\noru = friend (OH-roo)": "sela = eau, rivière (SEH-lah)\noru = ami (OH-roo)"
   },
   "contexts": {
     "Surface": {
@@ -19776,6 +19793,10 @@
     "{count} kingdom came with it.\u0000{count} kingdoms came with it.": [
       "{count} État est venu avec.",
       "{count} États sont venus avec."
+    ],
+    "{count} word\u0000{count} words": [
+      "{count} mot",
+      "{count} mots"
     ]
   }
 }

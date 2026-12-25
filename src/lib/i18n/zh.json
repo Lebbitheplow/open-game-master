@@ -15784,7 +15784,24 @@
     "Written in an unknown language": "以未知的语言写成",
     "Only someone who reads it knows what it says.": "只有读得懂的人才知道写了什么。",
     "Write in a language": "用一种语言书写",
-    "Select the words first. Only players whose hero reads the language see them.": "先选中文字。只有角色能读懂该语言的玩家才看得到。"
+    "Select the words first. Only players whose hero reads the language see them.": "先选中文字。只有角色能读懂该语言的玩家才看得到。",
+    "Dictionary": "词典",
+    "Open the dictionary": "打开词典",
+    "Look it up in the dictionary": "在词典中查找",
+    "Pronunciation and grammar": "发音和语法",
+    "Search the dictionary": "搜索词典",
+    "A word, or what it means": "单词或其含义",
+    "No word like that is in it.": "里面没有这样的词。",
+    "The first {shown} of {count}. Search for the rest.": "显示前 {shown} 个，共 {count} 个。其余请搜索。",
+    "No hero of yours reads this language now.": "你的英雄现在都看不懂这种语言。",
+    "As it is written": "原文",
+    "No meaning yet: {lines}": "尚无含义：{lines}",
+    "Optional. One word to a line: the word, what it means, how it is said. Pages written in the language are put into it from this list, and players whose hero knows the language can look words up. An AI GM never reads it.": "可选。每行一个词：单词、含义、读法。用这种语言写的页面会按此列表写成，英雄懂得该语言的玩家可以查词。AI 主持人从不读取它。",
+    "The first syllable is always the strong one. The verb comes last.": "重音总在第一个音节。动词放在最后。",
+    "Optional. Shown above the dictionary.": "可选。显示在词典上方。",
+    "The dictionary runs to {count} characters, and a language keeps {maximum} at most. Shorten it.": "词典共 {count} 个字符，一种语言最多保留 {maximum} 个。请缩短。",
+    "The notes on speaking it run to {count} characters, and a language keeps {maximum} at most. Shorten them.": "发音说明共 {count} 个字符，一种语言最多保留 {maximum} 个。请缩短。",
+    "sela = water, river (SEH-lah)\noru = friend (OH-roo)": "sela = 水、河流 (SEH-lah)\noru = 朋友 (OH-roo)"
   },
   "contexts": {
     "Surface": {
@@ -19775,6 +19792,10 @@
     "{count} kingdom came with it.\u0000{count} kingdoms came with it.": [
       "随之而来的有 {count} 个王国。",
       "随之而来的有 {count} 个王国。"
+    ],
+    "{count} word\u0000{count} words": [
+      "{count} 个词",
+      "{count} 个词"
     ]
   }
 }
