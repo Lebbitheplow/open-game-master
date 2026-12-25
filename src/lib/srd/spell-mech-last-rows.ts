@@ -41,6 +41,10 @@ export const SRD_LAST_ROWS: Record<string, SpellMech> = {
   "water breathing": { resolution: "buff", buff: { condition: "water breathing", target: "allies", rounds: 24 * HOUR } },
   jump: { resolution: "buff", buff: { condition: "jumping", target: "ally", rounds: MINUTE } },
   "see invisibility": { resolution: "buff", buff: { condition: "see invisibility", target: "self", rounds: HOUR } },
+  // Read by src/lib/language/understands-logic.ts: what a hero under them
+  // reads and follows (issue #1609).
+  "comprehend languages": { resolution: "buff", buff: { condition: "comprehend languages", target: "self", rounds: HOUR } },
+  tongues: { resolution: "buff", buff: { condition: "tongues", target: "ally", rounds: HOUR } },
   "true seeing": { resolution: "buff", buff: { condition: "true seeing", target: "ally", rounds: HOUR } },
   blink: { resolution: "buff", buff: { condition: "blink", target: "self", rounds: MINUTE } },
   etherealness: {

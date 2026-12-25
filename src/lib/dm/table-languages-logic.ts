@@ -1,5 +1,5 @@
 import { languagesNamedIn } from "@/lib/homebrew/language-data";
-import { textKey } from "@/lib/language/text-logic";
+import { followsLanguage, type Listener } from "@/lib/language/understands-logic";
 
 // What the GM is told of a language made in the workshop (issue #1609), and
 // when: only on a turn it bears on, because the newest lines name it or a
@@ -40,12 +40,15 @@ export function languagesInPlay(input: {
     .map(({ name, speakers, sound, spokenBy }) => ({ name, speakers, sound, spokenBy }));
 }
 
-export function languagesBlock(inPlay: ReturnType<typeof languagesInPlay>, heroes: Array<{ name: string; languages: string[] }>): string {
+// Said only where it can matter: somebody here speaks it, and part of the
+// party follows. The rest of the table hears what they would.
+const PRIVATE_WORDS = " Narrate only how it sounds; if the words matter, send_whisper them to whoever understands.";
+
+export function languagesBlock(inPlay: ReturnType<typeof languagesInPlay>, heroes: Array<Listener & { name: string }>): string {
   const lines = inPlay.map((language) => {
-    const key = textKey(language.name);
-    const knows = heroes.filter((hero) => hero.languages.some((known) => textKey(known) === key)).map((hero) => hero.name);
+    const knows = heroes.filter((hero) => followsLanguage(hero, language.name)).map((hero) => hero.name);
     const understood = !knows.length ? "no hero understands it" : knows.length === heroes.length ? "every hero understands it" : `only ${listed(knows)} understand${knows.length === 1 ? "s" : ""} it`;
-    return `- ${language.name}${language.speakers ? ` (${language.speakers})` : ""}${language.sound ? `, sounds like: ${language.sound}` : ""}${language.spokenBy.length ? `. Spoken here by ${listed(language.spokenBy)}` : ""}. Of the party, ${understood}.`;
+    return `- ${language.name}${language.speakers ? ` (${language.speakers})` : ""}${language.sound ? `, sounds like: ${language.sound}` : ""}${language.spokenBy.length ? `. Spoken here by ${listed(language.spokenBy)}` : ""}. Of the party, ${understood}.${language.spokenBy.length && knows.length && knows.length < heroes.length ? PRIVATE_WORDS : ""}`;
   });
   return lines.length ? `Languages in play:\n${lines.join("\n")}` : "";
 }

@@ -295,7 +295,7 @@ function carry(userId: string, before: HomebrewEntry, to: string): { carried: Re
         carried.characters += 1;
       }
     }
-    if (before.kind === "monster" || before.kind === "item") {
+    if (before.kind === "monster" || before.kind === "item" || before.kind === "language") {
       carried.prep += renamePrepRefs(table.id, { [before.kind]: new Map([[textKey(from), to]]) });
     }
     if (before.kind === "hazard") {

@@ -109,14 +109,6 @@ export function pickSections(raw: readonly string[] | null | undefined): ExportS
   return picked.length ? picked : [...EXPORT_SECTION_IDS];
 }
 
-// A lore body's secret passages, for the GM's copy: kept, and marked so a
-// reader of the printout knows which lines never reached the table.
-const SECRET_FENCE = /^[ \t]*:::secret[ \t]*\n([\s\S]*?)^[ \t]*:::[ \t]*$/gm;
-
-export function markSecretFences(body: string, secretLabel: string): string {
-  return body.replace(/\r\n/g, "\n").replace(SECRET_FENCE, (_match, inner: string) => `[${secretLabel}] ${inner.trim()}\n`);
-}
-
 // "8:42 PM" in the reader's own language, or the ISO text if the date is not
 // one.
 export function clockTime(iso: string, locale: string): string {

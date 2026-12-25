@@ -114,6 +114,7 @@ import { AudioWaitingBanner } from "@/app/campaigns/[campaignId]/AudioWaitingBan
 import { EmbeddingLanguageBanner } from "@/app/campaigns/[campaignId]/EmbeddingLanguageBanner";
 import { revealSettingsRow } from "@/app/campaigns/[campaignId]/reveal-settings-row";
 import { seesEmbeddingWarning } from "@/lib/embedding-language-logic";
+import { readingKey } from "@/lib/language/understands-logic";
 import { useEmbeddingWarning } from "@/lib/use-embedding-warning";
 import { turnCharacterId, turnFromEncounter, turnHudBudget } from "@/lib/battlemap/hand-table";
 
@@ -1870,6 +1871,7 @@ export function SessionView({
         userId={me?.id ?? ""}
         steersStory={steersStory}
         canTakeDown={caps.adjudicates}
+        reading={readingKey(state.sheets, me?.id ?? "")}
         onDismiss={dismissHandout}
       />
       <Suspense fallback={null}>

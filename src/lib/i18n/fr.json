@@ -15779,7 +15779,12 @@
     "language": "langue",
     "spoken by {speakers}": "parlée par : {speakers}",
     "wherever a character or a creature takes a language": "partout où un personnage ou une créature reçoit une langue",
-    "{name} is a published language, and it is offered everywhere already. Give yours a name of its own.": "{name} est une langue publiée, déjà proposée partout. Donne à la tienne un nom qui lui soit propre."
+    "{name} is a published language, and it is offered everywhere already. Give yours a name of its own.": "{name} est une langue publiée, déjà proposée partout. Donne à la tienne un nom qui lui soit propre.",
+    "Written in {language}": "Langue du texte : {language}",
+    "Written in an unknown language": "Écrit dans une langue inconnue",
+    "Only someone who reads it knows what it says.": "Seul quelqu’un qui la lit sait ce que dit le texte.",
+    "Write in a language": "Écrire dans une langue",
+    "Select the words first. Only players whose hero reads the language see them.": "Sélectionne d’abord les mots. Seuls les joueurs dont le héros lit la langue les voient."
   },
   "contexts": {
     "Surface": {

@@ -1,4 +1,5 @@
 import type { WorldLoreEntry } from "@/lib/dm/world-lore-logic";
+import { markFences } from "@/lib/dm/world-lore-logic";
 import { hasInlineDice } from "@/lib/dm/inline-dice-logic";
 import { loreAsRolled } from "@/lib/db/inline-rolls";
 import { campaignLanguage } from "@/lib/db/campaigns";
@@ -156,7 +157,7 @@ export async function handleSearchLore(
         id: `lore:${entry.id}`,
         source: "world lore",
         ref: `${entry.category}: ${entry.title}`,
-        text: passage(entry.body),
+        text: passage(markFences(entry.body)),
         haystack: `${entry.title} ${entry.tags.join(" ")} ${entry.body}`,
         embedding,
         ...(entry.canon ? { canon: canonMeaning(entry.canon) } : {}),
@@ -295,7 +296,7 @@ export async function handleSearchLore(
     .map(({ source, ref, text, canon, lore }) => ({
       source,
       ref,
-      text: lore ? passage(loreAsRolled(campaignId, lore).body) : text,
+      text: lore ? passage(markFences(loreAsRolled(campaignId, lore).body)) : text,
       ...(canon ? { canon } : {}),
     }));
   if (!results.length) {

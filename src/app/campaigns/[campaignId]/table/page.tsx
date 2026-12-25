@@ -13,6 +13,7 @@ import { useCampaignStream } from "@/app/campaigns/[campaignId]/useCampaignStrea
 import { HandoutStage } from "@/components/HandoutStage";
 import { SceneTitle } from "@/components/SceneTitle";
 import { ScareFlash } from "@/components/ScareFlash";
+import { readingKey } from "@/lib/language/understands-logic";
 import { useCoversBackdrop } from "@/lib/backdrop-cover";
 import { tableEncounter, tableFx, tableTokens } from "@/lib/battlemap/tv-projection";
 import { TvInitiative } from "@/app/campaigns/[campaignId]/TvInitiative";
@@ -121,7 +122,7 @@ export default function TablePage({ params }: { params: Promise<{ campaignId: st
       </Link>
       <SceneTitle card={state.titleCard} onShown={markTitleCardShown} />
       <ScareFlash scare={state.scare} onDone={markScareDone} onSting={playSting} blocked={state.safetyPause !== null} />
-      <HandoutStage campaignId={campaignId} handout={state.handout} userId={state.me.id} steersStory={false} canTakeDown={false} onDismiss={async () => {}} />
+      <HandoutStage campaignId={campaignId} handout={state.handout} userId={state.me.id} steersStory={false} canTakeDown={false} reading={readingKey(state.sheets, state.me.id)} onDismiss={async () => {}} />
     </main>
   );
 }

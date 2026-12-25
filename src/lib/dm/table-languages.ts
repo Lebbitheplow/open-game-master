@@ -6,6 +6,7 @@ import { languagesBlock, languagesInPlay } from "@/lib/dm/table-languages-logic"
 import { monsterStatsLanguages } from "@/lib/homebrew/data-refs";
 import { readLanguage } from "@/lib/homebrew/language-data";
 import { textKey } from "@/lib/language/text-logic";
+import type { Listener } from "@/lib/language/understands-logic";
 
 // The table's own languages that bear on this turn, for the GM
 // (table-languages-logic.ts says when). A table that keeps none is done
@@ -13,7 +14,7 @@ import { textKey } from "@/lib/language/text-logic";
 export function languagesBlockFor(
   campaign: Campaign,
   input: {
-    heroes: Array<{ name: string; proficiencies: { languages: string[] } }>;
+    heroes: Array<Listener & { name: string }>;
     text: string;
     npcs: Array<{ name: string; location?: string | null; statBlock?: string | null }>;
     place: string;
@@ -44,6 +45,6 @@ export function languagesBlockFor(
         .map((npc) => ({ name: npc.name, line: monsterStatsLanguages(resolveMonster(npc.statBlock ?? "", campaign.gameSettings, { userIds: authors })?.stats) }));
   return languagesBlock(
     languagesInPlay({ languages, text: input.text, here: [...foes, ...cast] }),
-    input.heroes.map((hero) => ({ name: hero.name, languages: hero.proficiencies.languages })),
+    input.heroes,
   );
 }

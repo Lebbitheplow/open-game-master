@@ -5,7 +5,8 @@
 
 import type { CardSpec, CardStat } from "@/lib/share/card-logic";
 import { recapParagraphs } from "@/lib/recap";
-import { stripSecretBlocks } from "@/lib/dm/world-lore-logic";
+import { labelFences } from "@/lib/dm/lore-fences-logic";
+import { sealedFence, stripSecretBlocks } from "@/lib/dm/world-lore-logic";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -229,7 +230,8 @@ export function handoutCard(input: { t: T; title: string; body: string; imageUrl
     heading: input.title,
     picture: picture("picture", input.imageUrl),
     pictureFit: "contain",
-    body: stripSecretBlocks(input.body).replace(/[#*_>`]/g, "").trim(),
+    // Seen by whoever it is sent to, so a passage in a language is sealed.
+    body: labelFences(stripSecretBlocks(input.body, { sealed: sealedFence }), input.t).replace(/[#*_>`]/g, "").trim(),
     footnote: input.campaignName,
   };
 }

@@ -500,6 +500,11 @@ export const SERVER_FEATURES = {
   // and GET /api/content/languages. An older host refuses the kind and has no
   // such list, so the shelf and the pickers offer them only here.
   customLanguages: true,
+  // A lore passage written in a language (":::language Elvish", issue
+  // #1609): the players whose hero does not read it are never sent it. An
+  // older host sends the words to everybody, so the editor offers the fence
+  // only here.
+  sealedWriting: true,
   // The light on the viewer's own square in the board view
   // (`PlayerMapView.self.bright`, src/lib/battlemap/view-tactics.ts): the Hand
   // shuts a card that works only in dim light or darkness (Shadow Step, Cloak

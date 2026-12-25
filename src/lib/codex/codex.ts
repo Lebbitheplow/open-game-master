@@ -10,6 +10,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { friendshipTier, type FriendshipTier, type RomanceStage } from "@/lib/dm/relationship-logic";
 import { bondTruthFor } from "@/lib/dm/scheme-logic";
 import { isSecretFact } from "@/lib/dm/fact-logic";
+import { loreReaderFor } from "@/lib/dm/lore-reader";
 import { loreLinkNames, loreVisibleTo, stripSecretBlocks, type LoreStyle } from "@/lib/dm/world-lore-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { mapPlaceholder, npcFaceSeed, npcPlaceholder } from "@/lib/placeholders";
@@ -332,6 +333,7 @@ type Shared = {
 function sharedOf(world: World): Shared {
   const { viewer, campaign } = world;
   const marks = marksOf(world);
+  const reader = loreReaderFor(campaign.id, viewer.userId);
   return {
     listedPeople: world.npcs.filter((npc) => personListed({ known: personKnown(npc) }, marks.get(markKey("person", npc.id)), viewer)),
     listedPlaces: world.places.filter((place) => placeListed({ reached: world.reached.has(place.id) }, marks.get(markKey("place", place.id)), viewer)),
@@ -341,7 +343,7 @@ function sharedOf(world: World): Shared {
     // matched, so a name inside a secret never ties an entry to this one.
     lore: loreVisibleTo(listLoreEntries(campaign.id), viewer.steersStory, viewer.userId).map((lore) => ({
       ...lore,
-      body: viewer.steersStory ? lore.body : stripSecretBlocks(lore.body),
+      body: viewer.steersStory ? lore.body : stripSecretBlocks(lore.body, reader),
     })),
   };
 }

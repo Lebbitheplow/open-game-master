@@ -1,5 +1,5 @@
 import type { EnemyStats } from "../bestiary/statblock.ts";
-import { stripSecretBlocks } from "../dm/world-lore-logic.ts";
+import { sealedFence, stripSecretBlocks } from "../dm/world-lore-logic.ts";
 import { AI_LINE, clearanceOf, fileStem } from "../entry-export/export-entry-logic.ts";
 import { hitDiceFor } from "../entry-export/creature-logic.ts";
 import { featWords, itemLines, itemWords, spellWords } from "../entry-export/entry-text-logic.ts";
@@ -72,10 +72,11 @@ export function entryCard(kind: "spell" | "item" | "feat", name: string, data: R
 export type HandoutVerdict = { card: PrintCard } | { refused: string };
 
 // A lore entry as the players' handout: its title, shelf and picture, and its
-// body without the passages fenced as secret.
+// body without the passages fenced as secret. One in a language is sealed:
+// a page handed to everybody cannot tell who reads it.
 export function loreHandout(entry: { title: string; category: string; body: string; visibility: string; imagePath?: string; style?: string }, image = ""): HandoutVerdict {
   if (entry.visibility === "dm") return { refused: "This entry is for the GM's eyes only. Set it to be read by the party to make a handout of it." };
-  const body = stripSecretBlocks(entry.body);
+  const body = stripSecretBlocks(entry.body, { sealed: sealedFence });
   return {
     card: {
       kind: "handout",
@@ -107,9 +108,9 @@ export function worldHandout(input: {
   image?: string;
 }): HandoutVerdict {
   if (input.visibility === "dm") return { refused: "This entry is for the GM's eyes only. Set it to be read by the party to make a handout of it." };
-  const article = stripSecretBlocks(input.article);
+  const article = stripSecretBlocks(input.article, { sealed: sealedFence });
   const tagline = input.tagline.trim() && !article.startsWith(input.tagline.replace(/\.\.\.$/, "").trim()) ? input.tagline.trim() : "";
-  const body = [tagline ? `*${tagline}*` : "", article, stripSecretBlocks(input.arrival)].filter((part) => part.trim()).join("\n\n");
+  const body = [tagline ? `*${tagline}*` : "", article, stripSecretBlocks(input.arrival, { sealed: sealedFence })].filter((part) => part.trim()).join("\n\n");
   return {
     card: {
       kind: "handout",

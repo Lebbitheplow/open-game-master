@@ -5,6 +5,7 @@ import { listNotesVisibleTo } from "@/lib/db/notes";
 import { listQuests } from "@/lib/db/quests";
 import { listSheets } from "@/lib/db/sheets";
 import { campaignSessionSpans, listAllTranscriptLines } from "@/lib/db/voice-transcript";
+import { loreReaderFor } from "@/lib/dm/lore-reader";
 import { questsVisibleTo } from "@/lib/dm/quest-logic";
 import { loreVisibleTo } from "@/lib/dm/world-lore-logic";
 import { withinWindow, type ExportLabels, type ExportSection, type ExportSectionId } from "@/lib/export/export-model";
@@ -158,7 +159,7 @@ export function collectSection(request: ExportRequest, id: ExportSectionId, camp
         .filter((entry) => gm || !entry.unpublished)
         .filter((entry) => !window || withinWindow(entry.createdAt, window))
         .map((entry) => ({ ...entry, restricted: entry.audience !== null }));
-      return section(loreItems(t, entries, gm));
+      return section(loreItems(t, entries, gm, loreReaderFor(campaignId, reader.userId)));
     }
     case "notes": {
       const names = new Map(listSheets(campaignId).map((sheet) => [sheet.id, sheet.name]));

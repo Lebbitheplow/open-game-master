@@ -72,16 +72,16 @@ test("the prompt marks a secret so the model knows the party does not know it", 
 console.log(`test-lore-links: ${passed} passed`);
 
 // ---- docs/vtt-parity-implementation-plan.md sections 5.1 and 5.4 ----
-const { hasSecretBlocks, loreBacklinks, loreReadableBy, markSecretBlocks, normalizeLoreAudience, stripSecretBlocks } =
+const { hasFences, loreBacklinks, loreReadableBy, markFences, normalizeLoreAudience, stripSecretBlocks } =
   await import("../src/lib/dm/world-lore-logic.ts");
 
 test("a secret block is dropped for the table and marked for the prompt", () => {
   const body = "The mill burned.\n\n:::secret\nThe miller lit it.\n:::\n\nNobody was hurt.";
-  assert.ok(hasSecretBlocks(body));
+  assert.ok(hasFences(body));
   assert.equal(stripSecretBlocks(body), "The mill burned.\n\nNobody was hurt.");
-  assert.ok(markSecretBlocks(body).includes("(SECRET, the party does not know: The miller lit it.)"));
+  assert.ok(markFences(body).includes("(SECRET, the party does not know: The miller lit it.)"));
   assert.equal(stripSecretBlocks("no secrets\r\nhere"), "no secrets\nhere");
-  assert.ok(!hasSecretBlocks("no secrets"));
+  assert.ok(!hasFences("no secrets"));
   const block = renderLoreForPrompt([entry({ id: "s", body })], []);
   assert.ok(block.includes("SECRET, the party does not know"));
 });

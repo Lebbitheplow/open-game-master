@@ -20,7 +20,7 @@
 // The preview names how many entries it left out so the GM can see that
 // something was held back without the preview showing what.
 
-import { loreReadableBy, stripSecretBlocks, type WorldLoreEntry } from "../dm/world-lore-logic.ts";
+import { loreReadableBy, sealedFence, stripSecretBlocks, type WorldLoreEntry } from "../dm/world-lore-logic.ts";
 import { placeHiddenFromPlayers } from "../overworld/place-visibility.ts";
 import type { PartyAtlas } from "./party-atlas.ts";
 import type { Secret } from "./model.ts";
@@ -29,7 +29,7 @@ import type { PlaceStateKind } from "../world/place-state-logic.ts";
 export type PlayerLoreEntry = Omit<WorldLoreEntry, "priority" | "canon" | "unpublished" | "audience"> & { audience: null };
 
 // The lore a player who was written nothing by name reads, each body with
-// its secret passages taken out, and how many entries were written for
+// its secret passages taken out and its passages in a language sealed, and how many entries were written for
 // named players only. A GM field (the priority, the canon state) is dropped:
 // it is the author's working, not the world.
 export function playerLore(entries: WorldLoreEntry[]): { entries: PlayerLoreEntry[]; forSome: number; heldBack: number } {
@@ -42,7 +42,7 @@ export function playerLore(entries: WorldLoreEntry[]): { entries: PlayerLoreEntr
       void _canon;
       void _unpublished;
       void _audience;
-      shown.push({ ...rest, audience: null, body: stripSecretBlocks(entry.body) });
+      shown.push({ ...rest, audience: null, body: stripSecretBlocks(entry.body, { sealed: sealedFence }) });
     } else if (entry.visibility === "party" && !entry.unpublished && entry.audience?.length) {
       forSome += 1;
     }
