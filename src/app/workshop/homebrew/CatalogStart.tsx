@@ -33,6 +33,8 @@ export const CONTENT_KIND: Record<EditorKind, string> = {
   option_pool: "",
   // An enhancement is the table's own: no book has one to start from.
   enhancement: "",
+  // Nor a language: the books' own are offered as they are.
+  language: "",
 };
 
 export function CatalogStart({

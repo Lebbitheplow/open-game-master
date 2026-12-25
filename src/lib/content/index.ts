@@ -636,6 +636,12 @@ export function searchHomebrewHazards(options: SearchOptions = {}): ContentEntry
   return homebrewEntries(options, "hazard", options.q);
 }
 
+// A table's own languages, by name (src/lib/homebrew/language-data.ts): every
+// one of them, since a picker lists them beside the published ones.
+export function listHomebrewLanguages(options: SearchOptions = {}): ContentEntry[] {
+  return homebrewEntries(options, "language", options.q);
+}
+
 export function listConditions(options: SearchOptions = {}): ContentEntry[] {
   return searchSimpleTable("conditions", { ...options, limit: options.limit ?? MAX_LIMIT });
 }

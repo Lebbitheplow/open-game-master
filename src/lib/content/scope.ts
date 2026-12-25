@@ -62,6 +62,7 @@ const KIND_OF: Record<string, HomebrewKind> = {
   archetypes: "archetype",
   monsters: "monster",
   hazards: "hazard",
+  languages: "language",
 };
 
 // The asker's own entries of a kind that this table does not admit, by name,

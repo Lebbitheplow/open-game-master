@@ -15764,7 +15764,22 @@
     "Each goes after what its entry already says. Nothing written there is replaced.": "Chaque note s’ajoute après ce que dit déjà sa fiche. Rien de ce qui y est écrit n’est remplacé.",
     "Keep the note on {name}": "Garder la note sur {name}",
     "Goes to its hidden truth": "Va dans sa vérité cachée",
-    "The note on {name}": "La note sur {name}"
+    "The note on {name}": "La note sur {name}",
+    "A language's name cannot hold a comma, a semicolon or a colon: a stat block lists its languages with them.": "Le nom d’une langue ne peut contenir ni virgule, ni point-virgule, ni deux-points : un bloc de statistiques sépare ses langues avec eux.",
+    "A language's name keeps {maximum} letters at most, and this one has {length}.": "Le nom d’une langue compte {maximum} lettres au plus, et celui-ci en a {length}.",
+    "How it sounds": "Comment elle sonne",
+    "Languages of your own world: offered wherever a language is picked, and told to the GM in a line when one comes up at the table.": "Les langues de ton propre monde : proposées partout où l’on choisit une langue, et signalées au MJ en une ligne quand l’une d’elles apparaît à la table.",
+    "New language": "Nouvelle langue",
+    "Optional. A few words the GM can voice it with. The GM reads this only when the language comes up.": "Facultatif. Quelques mots pour que le MJ puisse la faire entendre. Le MJ ne lit ceci que lorsque la langue apparaît.",
+    "River traders, ferry folk": "Marchands du fleuve, passeurs",
+    "Shown beside the name where a language is picked.": "Affiché à côté du nom là où l’on choisit une langue.",
+    "Soft and rolling: \"sela\" (water), \"oru\" (friend)": "Douce et roulante : « sela » (eau), « oru » (ami)",
+    "The language": "La langue",
+    "Who speaks it": "Qui la parle",
+    "language": "langue",
+    "spoken by {speakers}": "parlée par : {speakers}",
+    "wherever a character or a creature takes a language": "partout où un personnage ou une créature reçoit une langue",
+    "{name} is a published language, and it is offered everywhere already. Give yours a name of its own.": "{name} est une langue publiée, déjà proposée partout. Donne à la tienne un nom qui lui soit propre."
   },
   "contexts": {
     "Surface": {

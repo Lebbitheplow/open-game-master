@@ -488,6 +488,9 @@ export type DmGameState = {
   // Written by buildGameStateBlock when the arc renders: what it showed and
   // held back, copied onto contextTrace by buildDmMessages.
   arcTrace?: ArcTrace;
+  // The workshop languages that bear on this turn, usually none
+  // (src/lib/dm/table-languages.ts).
+  languagesBlock?: string;
   // What the world lore block kept and held back, and why (issue #305):
   // built with the block by buildTurnRetrieval, copied onto contextTrace.
   loreTrace?: LoreTrace;
@@ -1510,6 +1513,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   }
   if (state.loreBlock) {
     moment.push(state.loreBlock);
+  }
+  if (state.languagesBlock) {
+    moment.push(state.languagesBlock);
   }
   const compact = Boolean(state.ruleContext);
   if (state.publicNotes?.length) {

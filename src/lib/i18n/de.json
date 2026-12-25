@@ -15764,7 +15764,22 @@
     "Each goes after what its entry already says. Nothing written there is replaced.": "Jede Notiz kommt hinter das, was in ihrem Eintrag schon steht. Nichts davon wird ersetzt.",
     "Keep the note on {name}": "Notiz zu {name} behalten",
     "Goes to its hidden truth": "Kommt zur verborgenen Wahrheit",
-    "The note on {name}": "Die Notiz zu {name}"
+    "The note on {name}": "Die Notiz zu {name}",
+    "A language's name cannot hold a comma, a semicolon or a colon: a stat block lists its languages with them.": "Der Name einer Sprache darf kein Komma, kein Semikolon und keinen Doppelpunkt enthalten: Ein Wertekasten trennt damit seine Sprachen.",
+    "A language's name keeps {maximum} letters at most, and this one has {length}.": "Der Name einer Sprache fasst höchstens {maximum} Buchstaben, dieser hat {length}.",
+    "How it sounds": "Wie sie klingt",
+    "Languages of your own world: offered wherever a language is picked, and told to the GM in a line when one comes up at the table.": "Sprachen deiner eigenen Welt: überall angeboten, wo eine Sprache gewählt wird, und dem Spielleiter in einer Zeile genannt, wenn eine am Tisch vorkommt.",
+    "New language": "Neue Sprache",
+    "Optional. A few words the GM can voice it with. The GM reads this only when the language comes up.": "Optional. Ein paar Wörter, mit denen der Spielleiter ihr eine Stimme geben kann. Er liest das nur, wenn die Sprache vorkommt.",
+    "River traders, ferry folk": "Flusshändler, Fährleute",
+    "Shown beside the name where a language is picked.": "Steht neben dem Namen, wo eine Sprache gewählt wird.",
+    "Soft and rolling: \"sela\" (water), \"oru\" (friend)": "Weich und rollend: „sela“ (Wasser), „oru“ (Freund)",
+    "The language": "Die Sprache",
+    "Who speaks it": "Wer sie spricht",
+    "language": "Sprache",
+    "spoken by {speakers}": "gesprochen von: {speakers}",
+    "wherever a character or a creature takes a language": "überall, wo ein Charakter oder eine Kreatur eine Sprache erhält",
+    "{name} is a published language, and it is offered everywhere already. Give yours a name of its own.": "{name} ist eine veröffentlichte Sprache und wird bereits überall angeboten. Gib deiner einen eigenen Namen."
   },
   "contexts": {
     "Transcript": {

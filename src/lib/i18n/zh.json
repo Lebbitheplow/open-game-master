@@ -15764,7 +15764,22 @@
     "Each goes after what its entry already says. Nothing written there is replaced.": "每条补充都接在条目已有内容之后，不会替换已写的任何文字。",
     "Keep the note on {name}": "保留关于{name}的补充",
     "Goes to its hidden truth": "归入其隐藏的真相",
-    "The note on {name}": "关于{name}的补充"
+    "The note on {name}": "关于{name}的补充",
+    "A language's name cannot hold a comma, a semicolon or a colon: a stat block lists its languages with them.": "语言名称不能包含逗号、分号或冒号：数据块用它们来分隔语言。",
+    "A language's name keeps {maximum} letters at most, and this one has {length}.": "语言名称最多 {maximum} 个字，这个有 {length} 个。",
+    "How it sounds": "听起来如何",
+    "Languages of your own world: offered wherever a language is picked, and told to the GM in a line when one comes up at the table.": "你自己世界的语言：凡是选择语言的地方都会提供，当它在游戏中出现时，会用一行文字告知 GM。",
+    "New language": "新语言",
+    "Optional. A few words the GM can voice it with. The GM reads this only when the language comes up.": "可选。几个词，供 GM 为它配上声音。GM 只在这种语言出现时才会读到。",
+    "River traders, ferry folk": "河上商人、摆渡人",
+    "Shown beside the name where a language is picked.": "在选择语言的地方显示在名称旁边。",
+    "Soft and rolling: \"sela\" (water), \"oru\" (friend)": "柔和而流畅：“sela”（水）、“oru”（朋友）",
+    "The language": "语言",
+    "Who speaks it": "谁在使用",
+    "language": "语言",
+    "spoken by {speakers}": "使用者：{speakers}",
+    "wherever a character or a creature takes a language": "凡是角色或生物获得语言的地方",
+    "{name} is a published language, and it is offered everywhere already. Give yours a name of its own.": "{name} 是已发布的语言，各处都已提供。请给你的语言取一个自己的名称。"
   },
   "contexts": {
     "Surface": {
