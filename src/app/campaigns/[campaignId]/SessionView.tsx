@@ -1540,6 +1540,7 @@ export function SessionView({
       <SessionHeader
         title={campaign.title}
         scene={sceneWithWords(campaign.scene, campaign.party, sheets)}
+        clock={campaign.clock}
         user={me}
         dice3d={dice3d}
         onToggleDice3d={toggleDice3d}

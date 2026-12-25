@@ -58,6 +58,8 @@
     "Twelve months": "十二个月",
     "Just count the days": "只数日子",
     "Day {day}, year {year}{suffix} ({time})": "第 {day} 天，{year} 年{suffix}（{time}）",
+    "Day {day}, {time}": "第 {day} 天，{time}",
+    "{month} {day}, {time}": "{month}{day} 日，{time}",
     "{month} {day}, year {year}{suffix} ({time})": "{month}{day} 日，{year} 年{suffix}（{time}）",
     "{weekday}, {date}": "{weekday}，{date}",
     "the day of {name}": "{name}之日",

@@ -12172,6 +12172,8 @@
     "Twelve months": "Douze mois",
     "Just count the days": "Compter simplement les jours",
     "Day {day}, year {year}{suffix} ({time})": "Jour {day}, an {year}{suffix} ({time})",
+    "Day {day}, {time}": "Jour {day}, {time}",
+    "{month} {day}, {time}": "{day} {month}, {time}",
     "{month} {day}, year {year}{suffix} ({time})": "{day} {month}, an {year}{suffix} ({time})",
     "{weekday}, {date}": "{weekday}, {date}",
     "the day of {name}": "le jour de {name}",

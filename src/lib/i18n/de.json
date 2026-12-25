@@ -55,6 +55,8 @@
     "Twelve months": "Zwölf Monate",
     "Just count the days": "Nur die Tage zählen",
     "Day {day}, year {year}{suffix} ({time})": "Tag {day}, Jahr {year}{suffix} ({time} Uhr)",
+    "Day {day}, {time}": "Tag {day}, {time} Uhr",
+    "{month} {day}, {time}": "{day}. {month}, {time} Uhr",
     "{month} {day}, year {year}{suffix} ({time})": "{day}. {month}, Jahr {year}{suffix} ({time} Uhr)",
     "{weekday}, {date}": "{weekday}, {date}",
     "the day of {name}": "am Tag von {name}",

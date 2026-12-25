@@ -12502,6 +12502,8 @@
     "Twelve months": "On iki ay",
     "Just count the days": "Yalnızca günleri say",
     "Day {day}, year {year}{suffix} ({time})": "{day}. gün, {year}. yıl{suffix} ({time})",
+    "Day {day}, {time}": "{day}. gün, {time}",
+    "{month} {day}, {time}": "{day} {month}, {time}",
     "{month} {day}, year {year}{suffix} ({time})": "{day} {month}, {year}. yıl{suffix} ({time})",
     "{weekday}, {date}": "{weekday}, {date}",
     "the day of {name}": "{name} günü",
