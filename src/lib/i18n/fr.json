@@ -12531,6 +12531,9 @@
     "Full on this device: the board's weather and auras, and the page's own movement.": "Complet sur cet appareil : la météo et les auras du plateau, et les mouvements de la page.",
     "Everything moves: the board's weather and auras, and the page's own movement.": "Tout bouge : la météo et les auras du plateau, et les mouvements de la page.",
     "Titles and the story use the plain letters of the rest of the app.": "Les titres et le récit utilisent les lettres simples du reste de l’application.",
+    "Dialogue in the story": "Dialogues dans le récit",
+    "The GM's story reads as plain prose, with its quotation marks and no faces beside it.": "Le récit du MJ se lit en prose simple, avec ses guillemets et sans visages à côté.",
+    "What somebody says in the GM's story gets their face and name beside it.": "Ce qu’un personnage dit dans le récit du MJ s’affiche avec son visage et son nom à côté.",
     "Engraved capitals for titles and a book face for the story. Plain uses simpler letters everywhere.": "Capitales gravées pour les titres et police de livre pour le récit. Simple utilise des lettres plus sobres partout.",
     "Undead": "Mort-vivant",
     "Immune to poison, sees in the dark, and can get back up at 1 hit point.": "Immunisé au poison, voit dans le noir et peut se relever avec 1 point de vie.",
@@ -17653,6 +17656,12 @@
     },
     "Book": {
       "display.lettering.book": "Livre"
+    },
+    "Speaker cards": {
+      "display.dialogue.cards": "Cartes de dialogue"
+    },
+    "As written": {
+      "display.dialogue.prose": "Tel quel"
     },
     "Plain": {
       "display.lettering.plain": "Simple"

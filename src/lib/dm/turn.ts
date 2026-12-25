@@ -100,6 +100,7 @@ import {
 } from "@/lib/dm/narration-tidy-logic";
 import { liveStateFor, readAsides, readReply, readTurnEndInWords, registeringNames, ruledFor, turnOverFor } from "@/lib/dm/claims";
 import type { SpokenLine } from "@/lib/dm/speech";
+import { draftSpeech } from "@/lib/dm/draft-speech";
 import { pcLineCuts, unsaidPlayerLines, writtenInEnglish } from "@/lib/dm/pc-speech-logic";
 import type { ToolError, ToolResult } from "@/lib/dm/tool-errors";
 import { undoneLine } from "@/lib/dm/refused-calls-logic";
@@ -805,6 +806,41 @@ function resetDraftIfWithheld(campaignId: string, turn: DmTurn, shown: string, k
   publishEphemeral(campaignId, "dm_draft_reset", { text: turn.narrationParts.join("\n\n").trim() });
 }
 
+// Puts a model call's words in the table's draft bubble as they stream, each
+// with the lines whose speaker they settled (draft-speech.ts). A second
+// narrating call opens a new paragraph, as the finished passage has it: run
+// straight on, "...the door shuts.The orc turns", it broke apart only when the
+// passage landed (issue 1612). The turn's dice go with its first words, since
+// their cards stand over the call that tells them (turn-finalize.ts): coming
+// with the finished passage, they pushed it down under whoever was reading it.
+// Whitespace before the first word is nobody's to read. `push` returns what
+// the table was sent; `end` says the call has no more words.
+function draftStreamer(campaign: Campaign, turn: DmTurn): { push: (text: string) => string; end: () => void } {
+  const speech = draftSpeech(campaign);
+  let opened = false;
+  const send = (text: string, extra: { lines: SpokenLine[]; rolls?: string[] }) =>
+    publishEphemeral(campaign.id, "dm_delta", { text, ...(extra.lines.length ? { lines: extra.lines } : {}), ...(extra.rolls?.length ? { rolls: extra.rolls } : {}) });
+  return {
+    push(text) {
+      if (!opened && !text.trim()) {
+        return "";
+      }
+      const words = !opened && turn.narrationParts.length ? `\n\n${text.trimStart()}` : text;
+      const rolls = opened ? undefined : [...turn.rollIds];
+      opened = true;
+      narrationShown(campaign.id, turn.id);
+      send(words, { lines: speech.push(words), rolls });
+      return words;
+    },
+    end() {
+      const lines = speech.end();
+      if (lines.length) {
+        send("", { lines });
+      }
+    },
+  };
+}
+
 async function runAdvance(context: TurnContext, turn: DmTurn) {
   const { campaign, sheets, sheetsById } = context;
   const campaignId = campaign.id;
@@ -1030,10 +1066,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // stream. Withheld trailing text is flushed after the call completes.
     const filter = createStreamingArtifactFilter();
     const closers = createOrphanCloserFilter();
+    const stream = draftStreamer(campaign, turn);
     const batcher = createDeltaBatcher((text) => {
-      shown += text;
-      narrationShown(campaignId, turn.id);
-      publishEphemeral(campaignId, "dm_delta", { text });
+      shown += stream.push(text);
     });
     // The narrator may be reading this turn's first message ahead
     // (src/lib/dm/turn-warmup.ts): the same one is waited for, another is
@@ -1154,6 +1189,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
 
     batcher.push(closers.push(filter.flush()) + closers.flush());
     batcher.flush();
+    stream.end();
     noteTurnCall(turn, callTask, tools, reply);
     setJobStage("resolving");
     if (process.env.DM_DEBUG) {
@@ -2722,10 +2758,9 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
   const closers = createOrphanCloserFilter();
   let shown = "";
   const shownFrom = turn.narrationParts.length;
+  const stream = draftStreamer(campaign, turn);
   const batcher = createDeltaBatcher((text) => {
-    shown += text;
-    narrationShown(campaignId, turn.id);
-    publishEphemeral(campaignId, "dm_delta", { text });
+    shown += stream.push(text);
   });
   const ask = (tools: unknown[]) =>
     requestDmMessage(campaign.settings, [...turn.conversation, { role: "user", content: withLanguage(`${TOOLS_CLOSED_PROMPT}${repeated ? TOOLS_CLOSED_REPEAT_NOTE : ""}`, campaign.gameSettings.tableLanguage) }], {
@@ -2760,6 +2795,7 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
   const { message, error } = rescue;
   batcher.push(closers.push(filter.flush()) + closers.flush());
   batcher.flush();
+  stream.end();
   noteTurnCall(turn, "tools_closed_rescue", tools, rescue);
   turn.callIndex += 1;
   if (process.env.DM_DEBUG) {

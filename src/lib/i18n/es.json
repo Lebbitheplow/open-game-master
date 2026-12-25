@@ -12531,6 +12531,9 @@
     "Full on this device: the board's weather and auras, and the page's own movement.": "Completo en este dispositivo: el clima y las auras del tablero, y el movimiento propio de la página.",
     "Everything moves: the board's weather and auras, and the page's own movement.": "Todo se mueve: el clima y las auras del tablero, y el movimiento propio de la página.",
     "Titles and the story use the plain letters of the rest of the app.": "Los títulos y la historia usan las letras sencillas del resto de la aplicación.",
+    "Dialogue in the story": "Diálogos en la historia",
+    "The GM's story reads as plain prose, with its quotation marks and no faces beside it.": "La historia del GM se lee como prosa simple, con sus comillas y sin rostros al lado.",
+    "What somebody says in the GM's story gets their face and name beside it.": "Lo que alguien dice en la historia del GM lleva su rostro y su nombre al lado.",
     "Engraved capitals for titles and a book face for the story. Plain uses simpler letters everywhere.": "Mayúsculas grabadas para los títulos y una letra de libro para la historia. Sencilla usa letras más simples en todas partes.",
     "Undead": "Muerto viviente",
     "Immune to poison, sees in the dark, and can get back up at 1 hit point.": "Inmune al veneno, ve en la oscuridad y puede volver a levantarse con 1 punto de golpe.",
@@ -17652,6 +17655,12 @@
     },
     "Book": {
       "display.lettering.book": "Libro"
+    },
+    "Speaker cards": {
+      "display.dialogue.cards": "Tarjetas de diálogo"
+    },
+    "As written": {
+      "display.dialogue.prose": "Tal como está escrito"
     },
     "Plain": {
       "display.lettering.plain": "Sencilla"

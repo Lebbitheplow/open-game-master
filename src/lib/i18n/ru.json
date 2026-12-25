@@ -13812,6 +13812,9 @@
     "Full on this device: the board's weather and auras, and the page's own movement.": "Полная анимация на этом устройстве: погода и ауры на поле и собственное движение страницы.",
     "Everything moves: the board's weather and auras, and the page's own movement.": "Всё движется: погода и ауры на поле и собственное движение страницы.",
     "Titles and the story use the plain letters of the rest of the app.": "Заголовки и история набраны простыми буквами, как остальное приложение.",
+    "Dialogue in the story": "Диалоги в истории",
+    "The GM's story reads as plain prose, with its quotation marks and no faces beside it.": "История мастера читается сплошным текстом, с кавычками и без лиц рядом.",
+    "What somebody says in the GM's story gets their face and name beside it.": "Рядом со словами персонажа в истории мастера показаны его лицо и имя.",
     "Engraved capitals for titles and a book face for the story. Plain uses simpler letters everywhere.": "Гравированные заглавные для заголовков и книжный шрифт для истории. «Простой» использует более простые буквы везде.",
     "Undead": "Нежить",
     "Immune to poison, sees in the dark, and can get back up at 1 hit point.": "Невосприимчива к яду, видит в темноте и может подняться снова с 1 хитом.",
@@ -26448,6 +26451,12 @@
     },
     "Book": {
       "display.lettering.book": "Книжный"
+    },
+    "Speaker cards": {
+      "display.dialogue.cards": "Карточки говорящих"
+    },
+    "As written": {
+      "display.dialogue.prose": "Как написано"
     },
     "Plain": {
       "display.lettering.plain": "Простой"

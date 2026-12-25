@@ -2479,6 +2479,7 @@
     "lib/dm/delivery-logic.ts#RegExp i": [["english-extra",2,"the verbs of a tag that whispers or shouts (an extra beside the claims reader, which hears any delivery in any language): every table language has its own list, and a miss reads the line in the voice's ordinary manner"]],
     "lib/dm/delivery-logic.ts#str-alt": [["english-extra",12,"the verbs of a tag that whispers or shouts (an extra beside the claims reader, which hears any delivery in any language): every table language has its own list, and a miss reads the line in the voice's ordinary manner"]],
     "lib/dm/delivery-logic.ts#str-list": [["key",1,"the deliveries a voice is asked for (engine vocabulary)"]],
+    "lib/dialogue-style.ts#str-eq": [["key",1,"the stored dialogue style, a fixed display token, never human-written text"]],
     "lib/dm/speech.ts#str-eq": [["key",6,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/spell-attack-riders.ts#re-word": [["english-source",10,"reference: SRD spell names matched whole"]],
     "lib/dm/spell-attack-riders.ts#str-eq": [["english-source",1,"reference: SRD spell names matched whole"]],

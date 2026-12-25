@@ -11,7 +11,8 @@ import { variantUrl } from "@/lib/image-variant-url";
 
 // One attributed line in the transcript (docs/vtt-parity-implementation-
 // plan.md 8.1): the face at the left, the name in eyebrow caps, the words
-// in a speech tone, entering with the fade-up the rest of the log uses.
+// in a speech tone. It takes no entrance of its own: its passage has one, and
+// words already on screen that become a card would fade out and in again.
 
 export function SpeechLine({
   speaker,
@@ -36,7 +37,7 @@ export function SpeechLine({
   // that stands in for an unpainted one keeps its small circle.
   const [faceStyle, textColumn] = useFaceSize<HTMLDivElement>();
   return (
-    <div className={cn("animate-fade-up flex items-start gap-2.5", className)} style={face ? faceStyle : undefined}>
+    <div className={cn("flex items-start gap-2.5", className)} style={face ? faceStyle : undefined}>
       {face ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={variantUrl(face, 256)} alt="" onError={onFaceError} className="speech-face mt-0.5 shrink-0 rounded-full border border-amber-700/60 object-cover shadow-glow-gold" />
@@ -47,7 +48,7 @@ export function SpeechLine({
       )}
       <div ref={face ? textColumn : undefined} className="min-w-0 flex-1">
         <p className="eyebrow text-[10px] text-amber-300/80">{speaker.name}</p>
-        <p className="whitespace-pre-wrap text-pretty font-serif text-base italic leading-relaxed text-amber-50">{children}</p>
+        <p data-words="" className="whitespace-pre-wrap text-pretty font-serif text-base italic leading-relaxed text-amber-50">{children}</p>
       </div>
     </div>
   );

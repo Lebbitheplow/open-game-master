@@ -2745,6 +2745,12 @@
     "lib/dm/side-allies.ts#whole": [["key",1,"a combatant's id against the target's ref (ids compared as stored)"]],
     "lib/dm/slow-cast.ts#whole-single": [["identity",1,"concentration, spells, downtime subjects, relationships, trade lines and zones by textKey (zoneKey is textKey plus ODM's English spell aliases) or normalizeName; turn and order keys"]],
     "lib/dm/social-tools.ts#whole": [["identity",1,"an NPC by whole name"],["identity",1,"a lasting companion's sheet by whole name"]],
+    "app/campaigns/[campaignId]/useReadingPlace.ts#fallback": [["key",1,"the row of the log drawn across the pane's middle, by where it stands on screen, or the last one; decides no record (issue 1612)"]],
+    "lib/reading-place-logic.ts#partial": [["search",3,"the words a reader was at, found again in the same passage drawn anew; a miss leaves the log where it is (issue 1612)"]],
+    "lib/dm/draft-speech-logic.ts#first": [["parse",2,"a regex match's text"]],
+    "lib/dm/draft-speech-logic.ts#partial": [["pattern",4,"quotation marks, sentence ends and line breaks in a passage still streaming; reads no record's name (issue 1612)"]],
+    "lib/dm/speech-cards.ts#first": [["parse",1,"the first sentence of a text"]],
+    "lib/dm/speech-cards.ts#partial": [["pattern",11,"quotation marks, punctuation and line breaks around a line, to keep its sentence in one card; reads no record's name (issue 1612)"]],
     "lib/dm/speech-lines.ts#keyed": [["key",1,"a reader's speaker against the people a line's paragraph names, by the same keys the paragraph was read with"]],
     "lib/dm/speech-lines.ts#whole": [["identity",1,"a speaker's sheet by whole name"],["identity",1,"a speaker the story plan casts, by whole name (issue 1027)"],["identity",1,"a confirmed newcomer's other lines, by whole name (issue 1027)"]],
     "lib/dm/speech-prose.ts#first": [["parse",2,"a regex match's text"],["parse",2,"the first sentence of a text"]],
@@ -2773,7 +2779,7 @@
     "lib/dm/speech.ts#partial": [
       [
         "pattern",
-        20,
+        18,
         "a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"
       ],
       [

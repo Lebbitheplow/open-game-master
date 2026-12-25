@@ -12,7 +12,8 @@ import { coalesceRefresh } from "@/app/campaigns/[campaignId]/coalesce";
 import { createStreamNotice, createStreamWatchdog } from "@/app/campaigns/[campaignId]/streamWatchdog";
 import {
   appendDmDraft,
-  clearDmDraft,
+  announcePassageRedraw,
+  landDmDraft,
   replaceDmDraft,
   setDmDraftSeq,
   resetLiveStores,
@@ -2033,7 +2034,7 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
           // The two values that tick fastest go to the live store, read by
           // the draft bubble and the voice dock alone (liveStore.ts).
           if (eventType === "dm_delta") {
-            appendDmDraft(String(payload.text ?? ""));
+            appendDmDraft(String(payload.text ?? ""), payload.lines, payload.rolls);
           } else if (eventType === "dm_draft_reset") {
             replaceDmDraft(String(payload.text ?? ""));
           } else if (eventType === "dm_draft_seq") {
@@ -2041,7 +2042,9 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
           } else if (eventType === "voice_speaking") {
             setVoiceSpeaking({ userId: String(payload.userId ?? ""), at: Date.now() });
           } else if (eventType === "message_added" && endsDmTurn(payload.message as CampaignMessage)) {
-            clearDmDraft();
+            landDmDraft((payload.message as CampaignMessage).id);
+          } else if (eventType === "message_updated" || eventType === "message_translated") {
+            announcePassageRedraw();
           }
           dispatch({ type: "event", eventType, seq, payload });
           // A control outside this state that follows the GM's turns (the

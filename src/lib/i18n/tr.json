@@ -12812,6 +12812,9 @@
     "Full on this device: the board's weather and auras, and the page's own movement.": "Bu cihazda tam: tahtanın havası ve auraları, sayfanın kendi hareketi.",
     "Everything moves: the board's weather and auras, and the page's own movement.": "Her şey hareket eder: tahtanın havası ve auraları, sayfanın kendi hareketi.",
     "Titles and the story use the plain letters of the rest of the app.": "Başlıklar ve hikâye, uygulamanın geri kalanındaki sade harfleri kullanır.",
+    "Dialogue in the story": "Hikâyedeki diyaloglar",
+    "The GM's story reads as plain prose, with its quotation marks and no faces beside it.": "Oyun Yöneticisinin hikâyesi düz metin olarak okunur; tırnak işaretleri yerinde kalır, yanında yüz gösterilmez.",
+    "What somebody says in the GM's story gets their face and name beside it.": "Oyun Yöneticisinin hikâyesinde birinin söyledikleri, yanında yüzü ve adıyla gösterilir.",
     "Engraved capitals for titles and a book face for the story. Plain uses simpler letters everywhere.": "Başlıklar için oyma büyük harfler, hikâye için kitap yazı tipi. Sade her yerde daha basit harfler kullanır.",
     "Undead": "Yaşayan ölü",
     "Immune to poison, sees in the dark, and can get back up at 1 hit point.": "Zehre bağışıktır, karanlıkta görür ve 1 can puanıyla yeniden kalkabilir.",
@@ -18384,6 +18387,12 @@
     },
     "Book": {
       "display.lettering.book": "Kitap"
+    },
+    "Speaker cards": {
+      "display.dialogue.cards": "Konuşmacı kartları"
+    },
+    "As written": {
+      "display.dialogue.prose": "Yazıldığı gibi"
     },
     "Plain": {
       "display.lettering.plain": "Sade"
