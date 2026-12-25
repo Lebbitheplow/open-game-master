@@ -21,6 +21,9 @@ const npcs = await import("../src/lib/db/npcs.ts");
 const quests = await import("../src/lib/db/quests.ts");
 const shops = await import("../src/lib/db/shops.ts");
 const maps = await import("../src/lib/db/battle-maps.ts");
+const { updateGameSettings } = await import("../src/lib/db/campaigns.ts");
+const { deleteCustomTheme, insertCustomTheme } = await import("../src/lib/db/custom-themes.ts");
+const { customThemeChoice } = await import("../src/lib/custom-themes/client.ts");
 const { getExportJob, exportJobFile } = await import("../src/lib/export/export-jobs.ts");
 
 // ---- pure rules ----
@@ -171,6 +174,20 @@ await test("a player's copy keeps the GM's secrets out, and the GM's copy holds 
   assert.ok(whole.people.some((person) => person.name === "Quell" && person.unknown && person.trait === "runs the harbour"));
   assert.equal(whole.fights[1].foes[0].creature, "werewolf");
   assert.equal(whole.fights[1].foes[0].maxHp, second.enemies[0].maxHp);
+});
+
+await test("the file names the built-in theme the table wears, whatever its setting says", () => {
+  const worn = () => [players(), gms()].map((data) => data.campaign.appearance);
+  assert.deepEqual(worn(), ["manor", "manor"], "a table that follows its genre");
+  updateGameSettings(id, { appearanceTheme: "noir" });
+  assert.deepEqual(worn(), ["noir", "noir"]);
+  const own = insertCustomTheme(id, "THEME-NAME", { base: "tide", colors: null, art: {}, artDay: {} });
+  updateGameSettings(id, { appearanceTheme: customThemeChoice(own.id) });
+  assert.deepEqual(worn(), ["tide", "tide"], "a player-made theme, by the one it is made from");
+  assert.ok(!JSON.stringify(gms()).includes(own.id), "no id of this server's");
+  deleteCustomTheme(own.id);
+  assert.deepEqual(worn(), ["manor", "manor"], "a theme that is gone, as the table shows it");
+  updateGameSettings(id, { appearanceTheme: "genre" });
 });
 
 await test("the region map comes with where each shown place stands", () => {

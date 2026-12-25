@@ -1,7 +1,9 @@
+import { campaignAppearance } from "@/lib/appearance-themes";
 import { exploredByParty, getBattleMapForEncounter, listHiddenRefIds, type BattleMap } from "@/lib/db/battle-maps";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { listChapters } from "@/lib/db/chapters";
 import { codexMarks, markKey } from "@/lib/db/codex";
+import { campaignThemeLook } from "@/lib/db/custom-themes";
 import { publicEncounter } from "@/lib/db/encounter-view";
 import { listEndedFights, listEnemies, type Encounter } from "@/lib/db/encounters";
 import { listLocations, type CampaignLocation } from "@/lib/db/locations";
@@ -332,6 +334,9 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
       description: campaign.description ?? "",
       genre: settings.genre,
       theme: campaign.theme ?? "",
+      // Never "genre" or a custom theme's id: neither means anything to a
+      // program outside this server.
+      appearance: campaignAppearance({ genre: settings.genre, appearanceTheme: campaignThemeLook(campaign)?.base ?? settings.appearanceTheme }),
       difficulty: campaign.difficulty,
       language: settings.tableLanguage,
       startingLevel: campaign.startingLevel,

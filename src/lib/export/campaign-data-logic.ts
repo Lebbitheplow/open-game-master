@@ -6,6 +6,7 @@
 //
 // A field is only ever added within a version; one that changes meaning or
 // goes away takes the next number.
+import type { AppearanceTheme } from "@/lib/appearance-themes";
 import type { SplitLine } from "@/lib/dm/party-split-logic";
 import type { AbilityScores } from "@/lib/schemas/sheet";
 
@@ -181,7 +182,22 @@ export type CampaignData = {
   exportedAt: string;
   // "gm" holds what the players have not learned.
   copy: "player" | "gm";
-  campaign: { title: string; description: string; genre: string; theme: string; difficulty: string; language: string; startingLevel: number; status: string };
+  campaign: {
+    title: string;
+    description: string;
+    genre: string;
+    // The story's theme in the table's words; how the table looks is
+    // `appearance`.
+    theme: string;
+    // The built-in theme its screens wear (src/lib/appearance-themes.ts),
+    // named even where the setting follows the genre. For a player-made theme,
+    // the built-in one it is made from.
+    appearance: AppearanceTheme;
+    difficulty: string;
+    language: string;
+    startingLevel: number;
+    status: string;
+  };
   party: HeroData[];
   shared: { copper: number; items: Array<{ name: string; qty: number }> };
   realms: RealmData[];
