@@ -97,6 +97,7 @@ import {
   REPEATED_NARRATION_PROMPT,
   repeatsEarlierNarration,
   withoutOrphanClosers,
+  withoutToolTalk,
 } from "@/lib/dm/narration-tidy-logic";
 import { liveStateFor, readAsides, readReply, readTurnEndInWords, registeringNames, ruledFor, turnOverFor } from "@/lib/dm/claims";
 import type { SpokenLine } from "@/lib/dm/speech";
@@ -1371,14 +1372,19 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // reads, and the echoed message keeps the reply whole for the model's
     // own context. The final call's prose was not read above, so its asides
     // are read on their own: it goes to the table as it is.
-    const narration = withoutOrphanClosers(
+    const story = withoutOrphanClosers(
       withoutAsides(prose, read ? claims : finalCall && prose ? await readAsides(campaign, sheets, turn, prose) : [], campaign.gameSettings.tableLanguage),
     );
+    // Words that only name a tool ("send_whisper" beside that call,
+    // Qwen4-35B, issue 1609) are cut from what the table reads when the turn
+    // closes. Kept here as the turn's story, they stood in for the narration
+    // nobody was then asked for, and the turn ended on the empty-turn line.
+    const narration = withoutToolTalk(story).trim() ? story : "";
     // Nothing of the story left: the reply was only the model's plan. Beside
     // tool calls nothing of it is kept, and the turn owes the narration of
     // what those calls did (needsFollowUp below); with none, it is sent back
     // once (planNudged). On the final call it is simply not kept.
-    const planOnly = Boolean(prose) && !narration;
+    const planOnly = Boolean(prose) && !story;
     const planBesideCalls = planOnly && toolCalls.length > 0 && !finalCall;
     // On the last call the tools never run (toolChoice "none"; a leaked call
     // is dropped), so its prose is the only narration there will be, unless
