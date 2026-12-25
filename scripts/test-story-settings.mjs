@@ -18,9 +18,9 @@ register("./lib/register-alias.mjs", import.meta.url);
 const { maskStorySettings, normalizeSettings, scrubStorySettings, withoutAdminOnlyFields } = await import(
   "../src/lib/db/settings.ts"
 );
-const { saveGlobalConfig } = await import("../src/lib/db/app-settings.ts");
+const { getGlobalConfig, saveGlobalConfig } = await import("../src/lib/db/app-settings.ts");
 const { closeDatabaseForRestore } = await import("../src/lib/db/core.ts");
-const { storyContextTokens, utilityContextTokens, localContextTokens } = await import("../src/lib/model-client.ts");
+const { backendKeyFor, storyContextTokens, utilityContextTokens, localContextTokens } = await import("../src/lib/model-client.ts");
 const { DEFAULT_STORY_SETTINGS } = await import("../src/lib/defaults.ts");
 const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign, getCampaignById, publicCampaign, updateStorySettings } = await import(
@@ -289,6 +289,30 @@ test("only an admin's campaign runs on its own backend address", () => {
   assert.equal(run.customApiKey, "sk-own");
   assert.equal(maskStorySettings(played, player).serverManaged, true);
   assert.equal(maskStorySettings(run, admin).serverManaged, false);
+});
+
+// Issue 1605: the admin moved the server to another provider and model and
+// cleared the campaign's fields, as the panel says to ("Blank fields fall
+// back to the server's settings"). The blank address stayed blank, so every
+// turn, Ask and Suggest stopped at "No backend URL set" and the table read
+// "The model is unavailable" while the home page said the GM was awake.
+test("an admin's campaign with a blank address runs on the server's", () => {
+  const admin = createUser("blank-admin", "x", { isAdmin: true });
+  const input = { title: "T", description: "", theme: "", maxPlayers: 4, startingLevel: 1, difficulty: "normal" };
+  const mine = createCampaign(admin.id, input);
+  updateStorySettings(mine.id, { textProvider: "custom", customBaseUrl: "", customModel: "", customApiKey: "" });
+  const before = getGlobalConfig().text;
+  try {
+    saveGlobalConfig({ text: { provider: "custom", customBaseUrl: "http://10.0.0.7:8080/v1", customModel: "new-model", customApiKey: "sk-admin" } });
+    const settings = getCampaignById(mine.id).settings;
+    assert.equal(settings.customBaseUrl, "http://10.0.0.7:8080/v1", "a blank address did not fall back to the server's");
+    assert.equal(backendKeyFor(settings.customBaseUrl), "sk-admin", "the server's key does not reach the server's own address");
+    // An address the admin typed for this campaign is still its own.
+    updateStorySettings(mine.id, { customBaseUrl: "http://10.0.0.5:8080/v1" });
+    assert.equal(getCampaignById(mine.id).settings.customBaseUrl, "http://10.0.0.5:8080/v1");
+  } finally {
+    saveGlobalConfig({ text: before });
+  }
 });
 
 // Boot used to retarget any campaign on Ollama's OpenAI-compatible port

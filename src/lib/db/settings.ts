@@ -72,7 +72,11 @@ export function normalizeSettings(
     proseSize: choice("proseSize", isProseSize),
     textProvider: choice("textProvider", isTextProvider),
     localTextModel: isLocalTextModelId(localTextModel) ? localTextModel : server.localTextModel,
-    customBaseUrl: text("customBaseUrl", 500),
+    // A blank address is the server's, as the panel says and as a blank
+    // model already is at request time (model-client namedCustomModel).
+    // Kept blank, a campaign cleared to follow the admin's new provider sent
+    // every turn, Ask and Suggest to no address at all.
+    customBaseUrl: text("customBaseUrl", 500) || server.customBaseUrl,
     customModel: text("customModel", 200),
     customApiKey: text("customApiKey", 400),
     // The optional utility model. An empty utilityModel means "off"; since the
