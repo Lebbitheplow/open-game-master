@@ -37,7 +37,10 @@ on for tool calls. If the server runs with `--api-key`, set
 `OPENAI_COMPAT_API_KEY` in `.env.server`. Then point the app at the server
 (admin panel or `OPENAI_COMPAT_BASE_URL`). Only an admin chooses backend
 addresses: a player's campaign always runs on the server's, and only an
-admin's own campaign can set another in its Story AI panel.
+admin's own campaign can set another in its Story AI panel. When the admin
+changes the server's address or model, the campaigns that were on the old one
+move with it; a campaign with an address of its own keeps it, and one that
+picked another model on the same server keeps the model.
 
 llama.cpp is the server we recommend, and the one the guided setup's hints
 and the desktop app set up. Ollama, LM Studio, vLLM and other servers are
@@ -707,8 +710,8 @@ calling will narrate past its dice no matter which backend serves it.
 A key can stay out of the panels: leave the field blank and set
 `OPENROUTER_API_KEY` (with `OPENROUTER_MODEL` to name a model) for OpenRouter,
 or `OPENAI_COMPAT_API_KEY` for the admin's own server. `OPENAI_COMPAT_BASE_URL`
-and `OPENAI_COMPAT_MODEL` name the server and model a new campaign starts on
-when the admin panel names none.
+and `OPENAI_COMPAT_MODEL` name the server and model campaigns run on when the
+admin panel names none.
 
 ## Long-story memory
 

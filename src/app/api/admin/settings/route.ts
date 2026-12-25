@@ -2,8 +2,11 @@ import { z } from "zod";
 import { isErrorResponse, requireAdmin } from "@/lib/admin-api";
 import { speedStatus } from "@/lib/speed-status";
 import { toolCallHealth } from "@/lib/tool-call-health";
-import { listCampaignLanguages } from "@/lib/db/campaigns";
+import { getCampaignById, listCampaignLanguages } from "@/lib/db/campaigns";
 import { getGlobalConfig, saveGlobalConfig } from "@/lib/db/app-settings";
+import { scrubStorySettings } from "@/lib/db/settings";
+import { publishPersisted } from "@/lib/events";
+import { followServerBackends } from "@/lib/server-backend-follow";
 import { isDeviceWorld, serverEnv } from "@/lib/server-env";
 import { isComfyPreset } from "@/lib/image-models/catalog";
 import { resolveSignupMode, type GlobalConfig } from "@/lib/schemas/global-config";
@@ -265,6 +268,8 @@ export async function PATCH(request: Request) {
       { status: 400 },
     );
   }
+  // What the campaigns were on, written down before it changes.
+  followServerBackends();
   const before = getGlobalConfig().harness;
   const harnessPatch = parsed.data.harness;
   // A different program, or the same one somewhere else, has not painted a
@@ -292,6 +297,15 @@ export async function PATCH(request: Request) {
   // it now and re-embeds the stored story in the background.
   if (parsed.data.serverLanguage !== undefined) {
     applyServerLanguage(saved.serverLanguage);
+  }
+  // The campaigns on the server's old text or picture server come along to
+  // the new one (src/lib/server-backend-follow.ts), and an open table's
+  // Story AI panel shows it.
+  for (const campaignId of followServerBackends()) {
+    const campaign = getCampaignById(campaignId);
+    if (campaign) {
+      publishPersisted(campaignId, "campaign_updated", { settings: scrubStorySettings(campaign.settings) });
+    }
   }
   // A save that changes where pictures come from moves the campaigns stuck
   // on a backend that cannot paint onto the new default, when it can

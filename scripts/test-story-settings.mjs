@@ -23,7 +23,7 @@ const { closeDatabaseForRestore } = await import("../src/lib/db/core.ts");
 const { backendKeyFor, storyContextTokens, utilityContextTokens, localContextTokens } = await import("../src/lib/model-client.ts");
 const { DEFAULT_STORY_SETTINGS } = await import("../src/lib/defaults.ts");
 const { createUser } = await import("../src/lib/db/users.ts");
-const { createCampaign, getCampaignById, publicCampaign, updateStorySettings } = await import(
+const { createCampaign, getCampaignById, publicCampaign, storedStorySettings, updateStorySettings } = await import(
   "../src/lib/db/campaigns.ts"
 );
 
@@ -300,9 +300,15 @@ test("an admin's campaign with a blank address runs on the server's", () => {
   const admin = createUser("blank-admin", "x", { isAdmin: true });
   const input = { title: "T", description: "", theme: "", maxPlayers: 4, startingLevel: 1, difficulty: "normal" };
   const mine = createCampaign(admin.id, input);
-  updateStorySettings(mine.id, { textProvider: "custom", customBaseUrl: "", customModel: "", customApiKey: "" });
   const before = getGlobalConfig().text;
   try {
+    // Cleared while the server has a provider: the blank has to be saved as a
+    // blank, or the campaign is pinned to the address the server has today.
+    saveGlobalConfig({ text: { provider: "custom", customBaseUrl: "http://10.0.0.6:8080/v1", customModel: "old-model", customApiKey: "sk-old" } });
+    updateStorySettings(mine.id, { textProvider: "custom", customBaseUrl: "", customModel: "", customApiKey: "" });
+    assert.equal(getCampaignById(mine.id).settings.customBaseUrl, "http://10.0.0.6:8080/v1");
+    updateStorySettings(mine.id, { proseSize: "large" });
+    assert.equal(storedStorySettings(mine.id).customBaseUrl, "", "saving another setting pinned the address");
     saveGlobalConfig({ text: { provider: "custom", customBaseUrl: "http://10.0.0.7:8080/v1", customModel: "new-model", customApiKey: "sk-admin" } });
     const settings = getCampaignById(mine.id).settings;
     assert.equal(settings.customBaseUrl, "http://10.0.0.7:8080/v1", "a blank address did not fall back to the server's");

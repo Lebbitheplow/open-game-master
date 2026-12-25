@@ -12,11 +12,16 @@ import type { AspectPreset, ImageMode, StorySettings } from "@/lib/types";
 // `ownerIsAdmin: false` marks a campaign a player owns, whose backend
 // addresses follow the server's (serverBackend below). Left out, nothing is
 // overlaid: the server's own defaults and the admin's campaigns.
+// `forStorage: true` keeps a blank address or checkpoint blank. Blank means
+// "the server's, whatever it is when read", so what is saved to the row must
+// not carry the value it reads as today: the next save of any other setting
+// would pin the campaign to it.
 export function normalizeSettings(
   settings?: Partial<StorySettings>,
-  options: { ownerIsAdmin?: boolean } = {},
+  options: { ownerIsAdmin?: boolean; forStorage?: boolean } = {},
 ): StorySettings {
   const server = configuredDefaultStorySettings();
+  const orServers = (own: string, servers: string) => own || (options.forStorage ? "" : servers);
   const stored = (settings ?? {}) as Record<string, unknown>;
   // Each field as stored, else the server's.
   const kept = { ...server, ...stored } as Record<string, unknown>;
@@ -61,7 +66,7 @@ export function normalizeSettings(
     // A campaign made before the admin picked a checkpoint froze a blank one,
     // and nothing in the campaign can pick one. It paints with the server's
     // pick, read now, so the admin's choice in Admin > Images reaches it.
-    comfyCheckpoint: text("comfyCheckpoint", 300) || server.comfyCheckpoint,
+    comfyCheckpoint: orServers(text("comfyCheckpoint", 300), server.comfyCheckpoint),
     imageMode: choice("imageMode", isImageMode),
     imageGenerationEnabled: choice("imageGenerationEnabled", isSwitch),
     autoImages: choice("autoImages", isSwitch),
@@ -76,7 +81,7 @@ export function normalizeSettings(
     // model already is at request time (model-client namedCustomModel).
     // Kept blank, a campaign cleared to follow the admin's new provider sent
     // every turn, Ask and Suggest to no address at all.
-    customBaseUrl: text("customBaseUrl", 500) || server.customBaseUrl,
+    customBaseUrl: orServers(text("customBaseUrl", 500), server.customBaseUrl),
     customModel: text("customModel", 200),
     customApiKey: text("customApiKey", 400),
     // The optional utility model. An empty utilityModel means "off"; since the

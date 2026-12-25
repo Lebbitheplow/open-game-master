@@ -253,7 +253,10 @@ function routeIsPaid(route: Pick<Route, "provider" | "baseUrl" | "apiKey">): boo
 // model's window of its server): a page load reads the table around it.
 export function helperCost(campaignId: string, settings: StorySettings): HelperCost {
   const own = Boolean((settings.utilityModel ?? "").trim());
-  if (!own && !utilityOnAgentProgram(settings) && !storyConfigured(settings)) {
+  // A blank model is the server's (knownCustomModel), so a table that names
+  // none has a storyteller all the same.
+  const story = { ...settings, customModel: knownCustomModel(settings.customBaseUrl, settings.customModel) };
+  if (!own && !utilityOnAgentProgram(settings) && !storyConfigured(story)) {
     return "none";
   }
   const paid = utilityOnAgentProgram(settings)
