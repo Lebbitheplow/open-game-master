@@ -129,7 +129,7 @@ export function loadLine(item: CarriedItem, index = 0): LoadLine {
     return weighed(item.weight, "item");
   }
   const armor = matchArmor(item);
-  if (armor) {
+  if (armor?.weightLb) {
     return weighed(armor.weightLb, "armor");
   }
   // Barding weighs twice its suit (src/lib/srd/barding.ts).

@@ -19,7 +19,7 @@ export type SrdArmor = {
   // Pounds. Open5e ships every armor row with a blank weight, so the SRD
   // table is the only source we have for it; the encumbrance rule
   // (src/lib/srd/encumbrance.ts) falls back here when the content pack has
-  // nothing to say.
+  // nothing to say. 0 when no source says (PACK_ARMOR).
   weightLb: number;
   // Set on the setting armor only: the genres whose classes it is offered
   // to. An SRD class is never suggested a kevlar vest (issue #112).
@@ -58,4 +58,17 @@ export const SRD_ARMOR: SrdArmor[] = [
   { name: "Brass Carapace", category: "medium", baseAc: 14, dexCap: 2, weightLb: 25, genres: ["steampunk"] },
   { name: "Scrap Plate", category: "heavy", baseAc: 16, dexCap: 0, strengthRequirement: 13, stealthDisadvantage: true, weightLb: 50, genres: ["post_apocalyptic"] },
   { name: "Ballistic Shield", category: "shield", baseAc: 2, weightLb: 8, genres: ["cyberpunk", "post_apocalyptic"] },
+];
+
+// The content pack's armor from other documents (Tome of Heroes) that is
+// built on no suit above. The pack's rows cannot be read as they stand: they
+// give its shields a base of 11 plus Dexterity ("11 + Dex modifier +1") and
+// its heavy suit the whole Dexterity modifier, neither of which a shield or
+// heavy armor has. Apart from SRD_ARMOR, which the workshop, the shops and
+// the builder's suggestions offer as the book's own.
+export const PACK_ARMOR: SrdArmor[] = [
+  { name: "Brigandine", category: "light", baseAc: 13, stealthDisadvantage: true, weightLb: 0 },
+  { name: "Silk-Backed Coin Mail", category: "medium", baseAc: 14, dexCap: 2, stealthDisadvantage: true, weightLb: 0 },
+  { name: "Stonesteel", category: "heavy", baseAc: 19, dexCap: 0, strengthRequirement: 16, stealthDisadvantage: true, weightLb: 0 },
+  { name: "Manica", category: "shield", baseAc: 1, weightLb: 0 },
 ];

@@ -116,6 +116,17 @@ for (const [name, pounds] of [["Longsword", 3], ["Backpack", 5], ["Rations (1 da
   });
 }
 
+await test("a copy of another document's armor or weapon keeps what it is worn or swung as", async () => {
+  for (const [name, category, baseAc] of [["Kite shield", "shield", 2], ["Manica", "shield", 1], ["Stonesteel", "heavy", 19]]) {
+    const { data } = draftFromCatalog("item", await published("items", [name]));
+    assert.equal(data.itemKind, "armor", `${name} was copied as ${data.itemKind}`);
+    assert.deepEqual([data.armor.category, data.armor.baseAc], [category, baseAc]);
+  }
+  const whip = draftFromCatalog("item", await published("items", ["Wormsilk Whip"]));
+  assert.equal(whip.data.itemKind, "weapon");
+  assert.match(whip.data.weapon.damage, /slashing/);
+});
+
 // ---- monsters ----
 
 const RAW_SECTIONS = { special_abilities: "traits", actions: "actions", reactions: "reactions", legendary_actions: "legendary" };

@@ -3,7 +3,7 @@ import type { Locale } from "../i18n/translate.ts";
 import { describeContentEntry } from "@/lib/help";
 import { DAMAGE_TYPE_BLURBS, WEAPON_PROPERTY_BLURBS } from "@/lib/help/terms";
 import { translate } from "@/lib/messages-logic";
-import { armorNamed, type SrdArmor } from "@/lib/srd/armor";
+import { armorNamed, rowArmor, type SrdArmor } from "@/lib/srd/armor";
 import { formatPrice, packCostCopper, priceText } from "@/lib/srd/currency";
 import { magicItemBonus, withoutBonus } from "@/lib/srd/item-row";
 import { weaponNamed, type SrdWeapon } from "@/lib/srd/weapons";
@@ -198,6 +198,8 @@ function armorFromSrd(armor: SrdArmor, bonus: number, t: T): NonNullable<ItemShe
   };
 }
 
+// A pack row the armor engine has no suit for: a class feature or a spell
+// filed as armor (Mage Armor), or a pack that brought its own.
 function armorFromPack(row: Row, bonus: number, t: T): NonNullable<ItemSheet["armor"]> {
   const shield = str(row, "category").toLowerCase() === "shield";
   const baseAc = num(row.base_ac) ?? 0;
@@ -206,8 +208,10 @@ function armorFromPack(row: Row, bonus: number, t: T): NonNullable<ItemSheet["ar
     .replace(/Dex modifier/g, t("Dex"))
     .replace(/Con modifier/g, t("Con"))
     .replace(/Wis modifier/g, t("Wis"));
-  // A shield's row reads "0 +2": it adds to AC rather than setting it.
-  const ac = shield && baseAc === 0 ? `+${flat + bonus}` : bonus ? `${acString} (+${bonus})` : acString;
+  // A shield adds to AC and sets none, whatever base its row names: the
+  // SRD's reads "0 +2", another document's "11 + Dex modifier +2" (issue
+  // 1598). A row with no flat bonus wrote it as the base.
+  const ac = shield ? `+${(flat || (baseAc < 10 ? baseAc : 0)) + bonus}` : bonus ? `${acString} (+${bonus})` : acString;
   const usesDex = row.plus_dex_mod === true;
   const cap = num(row.plus_max) ?? 0;
   const strength = num(row.strength_requirement);
@@ -263,13 +267,13 @@ export function buildItemSheet(
     weapon = weaponFromSrd(brewWeapon, bonus, t);
     type = `${capitalize(brewWeapon.category)} ${brewWeapon.kind} weapon`;
   } else if (packArmor) {
-    armor = armorFromPack(packArmor, bonus, t);
+    // As the engine wears it, so the card and the sheet's AC never disagree.
+    srdArmor = rowArmor({ name: str(packArmor, "name") || name, slug: str(packArmor, "slug") || undefined });
+    armor = srdArmor ? armorFromSrd(srdArmor, bonus, t) : armorFromPack(packArmor, bonus, t);
     type = asType(str(packArmor, "category")) || "Armor";
     if (type !== "Shield" && !/armor$/i.test(type)) {
       type = `${type} armor`;
     }
-    // The pack's armour rows carry no weight; the bundled table does.
-    srdArmor = armorNamed(str(packArmor, "name") || name);
   } else if (packWeapon) {
     weapon = weaponFromPack(packWeapon, bonus, t);
     type = asType(str(packWeapon, "category")) || "Weapon";
@@ -303,7 +307,7 @@ export function buildItemSheet(
   }
 
   const weight =
-    found.map((row) => weightOf(row, t)).find(Boolean) ?? (srdArmor ? formatPounds(srdArmor.weightLb, t) : null);
+    found.map((row) => weightOf(row, t)).find(Boolean) ?? (srdArmor?.weightLb ? formatPounds(srdArmor.weightLb, t) : null);
   const cost = found.map((row) => costOf(row, t, locale)).find(Boolean) ?? null;
   const description = found.map((row) => describeContentEntry(row)).find(Boolean) ?? null;
   const rawRarity = magic ? capitalize(str(magic, "rarity").toLowerCase()) : null;
