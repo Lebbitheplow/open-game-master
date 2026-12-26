@@ -117,6 +117,12 @@ function forgetObject(campaignId: string, name: string) {
   setClock(campaignId, { ...current, objects });
 }
 
+// SRD 5.1, Objects: "Objects are immune to poison and psychic damage"; and
+// a net is cut by slashing damage alone (SRD 5.1, Net). Written once, for a
+// blow struck and for the odds of one.
+const OBJECTS_SHRUG_OFF = /^(poison|psychic)$/;
+const cutsNet = (damageType: string) => damageType === "slashing";
+
 // What a character's blows can do to an object, asked before any is struck
 // (`odds` below): whether their weapon can harm it at all, why not when it
 // cannot, and what one blow comes to on average, the misses counted in.
@@ -219,11 +225,11 @@ export function damageObject(
       const dice = bonus ? `${built.profile.damageExpression}+${bonus}` : built.profile.damageExpression;
       const most = Math.max(0, rollExpression(critDamageExpression(dice), (sides) => sides).total);
       const usual = Math.max(0, (rollExpression(dice, () => 1).total + rollExpression(dice, (sides) => sides).total) / 2);
-      const kind = (type || built.profile.damageType || "").toLowerCase();
+      const kind = type || built.profile.damageType || "";
       const through = (amount: number) => (web ? damageAdjust(amount, kind, "", web.hold.immune ?? "", web.hold.vulnerable ?? "", { magical: false, spell: false }).amount : amount);
-      const why = /^(poison|psychic)$/.test(kind)
+      const why = OBJECTS_SHRUG_OFF.test(kind)
         ? `objects are immune to ${kind} damage`
-        : net && kind !== "slashing"
+        : net && !cutsNet(kind)
           ? "only slashing damage cuts a net"
           : through(most) <= 0
             ? `it is immune to ${kind || "that"} damage`
@@ -297,14 +303,14 @@ export function damageObject(
   }
   // Said as a field too: blow after blow of it stops at the first
   // (world-tools.ts handleDamageObject).
-  const immune = dealt !== null && /^(poison|psychic)$/.test(type);
+  const immune = dealt !== null && OBJECTS_SHRUG_OFF.test(type);
   if (immune) {
     notes.push(`objects are immune to ${type} damage`);
     dealt = 0;
   }
   dealt = section && dealt ? sectionHit(section, dealt, type, notes) : dealt;
   // "Dealing 5 slashing damage to the net": no other kind cuts it.
-  if (net && dealt && type !== "slashing") {
+  if (net && dealt && !cutsNet(type)) {
     notes.push(`only slashing damage cuts a net, and this was ${type || "untyped"}`);
     dealt = 0;
   }

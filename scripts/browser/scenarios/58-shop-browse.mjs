@@ -167,5 +167,20 @@ export default {
     }
     await bought.last().scrollIntoViewIfNeeded();
     await t.shot("counter-line");
+    // The same line by day: legible on the day theme's paper.
+    const setTheme = (mode) => page.evaluate((choice) => {
+      window.localStorage.setItem("odm.theme", choice);
+      document.documentElement.dataset.theme = choice;
+      document.documentElement.style.colorScheme = choice;
+    }, mode);
+    await setTheme("light");
+    await t.open(`/campaigns/${ids.marketTableId}`);
+    const byDay = bought.locator("visible=true");
+    await eventually(() => byDay.count(), { timeoutMs: 30_000, label: "the purchase's line by day" });
+    await byDay.last().scrollIntoViewIfNeeded();
+    const ink = await byDay.last().evaluate((el) => getComputedStyle(el).color);
+    check(ink !== "rgba(0, 0, 0, 0)", `the line has ink by day (${ink})`);
+    await t.shot("counter-line-day");
+    await setTheme("dark");
   },
 };
