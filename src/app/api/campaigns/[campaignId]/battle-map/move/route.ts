@@ -278,7 +278,7 @@ export async function POST(
     if (scene || readied || !campaign || !turnAllSpent(campaignId, sheet.id)) {
       return false;
     }
-    const ended = endOwnTurn(campaignId, user.id);
+    const ended = endOwnTurn(campaignId, user.id, "spent");
     if (!ended) {
       return false;
     }

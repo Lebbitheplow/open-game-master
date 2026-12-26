@@ -292,13 +292,22 @@ function namedDone(names: readonly string[]): RegExp | null {
     : null;
 }
 
+// "Turn" as a movement, not the combat turn: "Grusha finishes the turn of the
+// axe through the last of them" ended her turn with 30 feet still to walk
+// (arc run 2026-12-26, F48), where the two rounds before, worded otherwise,
+// had waited for her. A turn "of" something, or one made toward something,
+// is the swing or the pivot.
+const TURN_AS_MOTION = /^\s+(?:of|towards?)\b/i;
+
 export function englishEndsTurn(text: string, names: readonly string[] = []): boolean {
   const named = namedDone(names);
   return [...text.matchAll(ENGLISH_ENDS_TURN), ...(named ? text.matchAll(named) : [])].some((match) => {
     const before = text.slice(0, match.index);
     const clause = before.slice(Math.max(...[".", "!", "?", ";", ",", "\n"].map((mark) => before.lastIndexOf(mark))) + 1);
-    const asks = /^[^.!;\n]*\?/.test(text.slice(match.index + match[0].length));
-    return !asks && !ENGLISH_NOT_YET.test(clause);
+    const after = text.slice(match.index + match[0].length);
+    const asks = /^[^.!;\n]*\?/.test(after);
+    const motion = /turn$/i.test(match[0]) && TURN_AS_MOTION.test(after);
+    return !asks && !motion && !ENGLISH_NOT_YET.test(clause);
   });
 }
 

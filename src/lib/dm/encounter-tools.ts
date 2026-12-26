@@ -57,6 +57,7 @@ import { getLatestDmMessage, insertCampaignMessage, listRecentMessages } from "@
 import { getDmStatus } from "@/lib/dm/status";
 import { turnRequested } from "@/lib/dm/turn-requested";
 import { endTurnAnsweringLine, ownLineWaiting } from "@/lib/dm/own-line-waits-logic";
+import { turnEndLine, type TurnEndReason } from "@/lib/dm/turn-end-reason-logic";
 import { closeStandInTurn, getDmTurn, listOpenPendingRolls, listPendingForTurn, openStandInTurn, saveDmTurn, setPendingAttack, type DmTurn } from "@/lib/db/dm-turns";
 import { currentTurnId, runInTurnScope } from "@/lib/dm/job-control";
 import { endTurnToolLine, endTurnWaitsLine, attackRollWithPlayer } from "@/lib/dm/open-roll-logic";
@@ -1404,6 +1405,9 @@ function handleEndTurn(
         refused: "rules",
       };
     }
+    if (!turnStuck(campaign)) {
+      noteTurnEndReason(turn.id, sheet.id, endsInWords ? "word" : "spent");
+    }
   }
   markTurnResolved(turn, sheet.id);
   finishPassBeforeMove(campaign);
@@ -1584,8 +1588,11 @@ function partsToSendAgain(result: ToolResult): number[] {
 // action and movement are all spent (src/lib/dm/turn.ts): the pointer moves
 // after the narration, as for a turn end_turn resolved, and the backstop
 // plays the enemies it passes (advanceAfterTurn).
-export function resolveTurnFromPlayerWords(turn: DmTurn, sheetId: string) {
+export function resolveTurnFromPlayerWords(turn: DmTurn, sheetId: string, why?: TurnEndReason) {
   markTurnResolved(turn, sheetId);
+  if (why) {
+    noteTurnEndReason(turn.id, sheetId, why);
+  }
 }
 
 // ---- dispatch ----
@@ -2795,7 +2802,12 @@ function advanceAfterNarration(campaign: Campaign, turn?: DmTurn) {
     // with what waited for the enemies it handed over (issue 713).
     const live = getActiveEncounter(campaign.id);
     if (live && !finishPass(campaign, undefined, handoff.dying ?? [])) {
-      announceTurn(campaign, live, lairOpen(live) ? LAIR_NOTE : "", dyingNote(stillDying(campaign.id, handoff.dying ?? [])));
+      const ended = turn.resolvedCharacterIds.flatMap((id) => {
+        const why = takeTurnEndReason(turn.id, id);
+        const name = why ? live.order.find((entry) => entry.kind === "pc" && entry.characterId === id)?.name : undefined;
+        return why && name ? [turnEndLine(name, why)] : [];
+      })[0];
+      announceTurn(campaign, live, lairOpen(live) ? LAIR_NOTE : "", `${ended ? ` ${ended}` : ""}${dyingNote(stillDying(campaign.id, handoff.dying ?? []))}`);
     }
     // The turn they led to is one its owner cannot take: it is ended below,
     // now. A wake alone could find nothing posted since this turn's
@@ -2851,7 +2863,8 @@ function advanceAfterNarration(campaign: Campaign, turn?: DmTurn) {
   if (!refreshFight(campaign, encounter)) {
     return;
   }
-  const moved = advancePointer(campaign, encounter);
+  const why = resolved && !stuck ? takeTurnEndReason(turn?.id, current.characterId) : null;
+  const moved = advancePointer(campaign, encounter, why ? { announce: turnEndsAnnounce(current, why) } : undefined);
   if (!moved || moved.ended) {
     return;
   }
@@ -3034,6 +3047,37 @@ function passTurnLine(opening: string, from: OrderEntry | undefined, next: Order
 // (endOwnTurn) and the console's end_turn (handleEndTurn) post this one line.
 function endsTurnAnnounce(from: OrderEntry): PassAnnounce {
   return (next, dying) => passTurnLine(`${from.name} ends their turn.`, from, next, dying);
+}
+
+// A hero's turn that ended with no End turn pressed says which of the two
+// other ways it ended (turn-end-reason-logic.ts): before, the table read only
+// "It is now Ilvane's turn" and could not tell why Grusha's was over with
+// movement left (arc run 2026-12-26, F48).
+function turnEndsAnnounce(from: OrderEntry, why: TurnEndReason): PassAnnounce {
+  return (next, dying) => passTurnLine(turnEndLine(from.name, why), from, next, dying);
+}
+
+// Why the turn a DM turn resolved ended, kept until its pass is said. In
+// memory only: a restart between the narration and the pass costs the reason
+// and nothing else.
+const turnEndReasons = new Map<string, { sheetId: string; why: TurnEndReason }>();
+const REASONS_KEPT = 50;
+
+function noteTurnEndReason(turnId: string, sheetId: string, why: TurnEndReason) {
+  turnEndReasons.delete(turnId);
+  turnEndReasons.set(turnId, { sheetId, why });
+  if (turnEndReasons.size > REASONS_KEPT) {
+    turnEndReasons.delete([...turnEndReasons.keys()][0]);
+  }
+}
+
+function takeTurnEndReason(turnId: string | undefined, sheetId: string): TurnEndReason | null {
+  const kept = turnId ? turnEndReasons.get(turnId) : undefined;
+  if (!turnId || !kept || kept.sheetId !== sheetId) {
+    return null;
+  }
+  turnEndReasons.delete(turnId);
+  return kept.why;
 }
 
 // The names of the characters among these who roll a death save as the turn
@@ -3323,8 +3367,10 @@ function nearestTo(sheetId: string, encounterId: string, enemies: EncounterEnemy
 // runs as a turn of its own (fight-events.ts asEventTurn), so an event it
 // brings on goes back with the round it began.
 // "held": the move waits on a watcher's stop (src/lib/dm/turn-hold.ts).
-export function endOwnTurn(campaignId: string, userId: string): boolean | "held" {
-  return asEventTurn(campaignId, () => endOwnTurnNow(campaignId, userId));
+// `why`: the turn ended with no End Turn pressed (the walk that spent the
+// last of it, battle-map/move), and its line says so.
+export function endOwnTurn(campaignId: string, userId: string, why?: TurnEndReason): boolean | "held" {
+  return asEventTurn(campaignId, () => endOwnTurnNow(campaignId, userId, why));
 }
 
 // The held move, once its stop has closed (turn-hold.ts runHeldMove).
@@ -3335,7 +3381,7 @@ export function endHeldOwnTurn(campaignId: string, characterId: string): boolean
   });
 }
 
-function endOwnTurnNow(campaignId: string, userId: string): boolean | "held" {
+function endOwnTurnNow(campaignId: string, userId: string, why?: TurnEndReason): boolean | "held" {
   const campaign = getCampaignById(campaignId);
   const encounter = getActiveEncounter(campaignId);
   if (!campaign || !encounter || !encounter.orderReady) {
@@ -3371,7 +3417,7 @@ function endOwnTurnNow(campaignId: string, userId: string): boolean | "held" {
   if (holdMoveForWatch(campaign, encounter, current.characterId)) {
     return "held";
   }
-  return passOwnTurn(campaign, current.characterId);
+  return passOwnTurn(campaign, current.characterId, why);
 }
 
 // Whether the hero's own move since the GM last narrated is still waiting on
@@ -3387,7 +3433,7 @@ export function ownMoveWithGm(campaignId: string, characterId: string): boolean 
 }
 
 // The move off a character's turn as their End Turn makes it.
-function passOwnTurn(campaign: Campaign, characterId: string): boolean {
+function passOwnTurn(campaign: Campaign, characterId: string, why?: TurnEndReason): boolean {
   const encounter = getActiveEncounter(campaign.id);
   const current = encounter?.orderReady ? encounter.order[encounter.turnIndex] : undefined;
   if (!encounter || current?.kind !== "pc" || current.characterId !== characterId) {
@@ -3403,7 +3449,7 @@ function passOwnTurn(campaign: Campaign, characterId: string): boolean {
   // again (idledOut). The pass below saves it.
   delete encounter.legendary.idle;
   const holder = turnHolder(campaign.id);
-  const moved = advancePointer(campaign, encounter, { announce: endsTurnAnnounce(current) });
+  const moved = advancePointer(campaign, encounter, { announce: why ? turnEndsAnnounce(current, why) : endsTurnAnnounce(current) });
   if (!moved) {
     return false;
   }

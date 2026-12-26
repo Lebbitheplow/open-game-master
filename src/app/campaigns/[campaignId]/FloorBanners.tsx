@@ -13,6 +13,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { TurnHoldNote, useTurnHeld } from "@/app/campaigns/[campaignId]/TurnHoldNote";
 import { spotlightAnsweredBy, spotlightHasAnswers } from "@/lib/dm/spotlight-logic";
 import { TurnAnsweringNote, useAnyTurnAnswering } from "@/app/campaigns/[campaignId]/TurnAnswering";
+import { TURN_END_RULE } from "@/lib/dm/turn-end-reason-logic";
 
 // Spotlight, held-responses, and initiative banners above the composer;
 // the lead gets the release/skip buttons, the current player gets End turn.
@@ -90,7 +91,7 @@ export function FloorBanners({
                     disabled={endingTurn || Boolean(held) || answering}
                     aria-busy={held || answering ? true : undefined}
                     className={bannerButtonClass(true)}
-                    title={t("Done with your action, movement, and bonus action? End your combat turn.")}
+                    title={t(TURN_END_RULE)}
                   >
                     {held ? t("Ending turn…") : t("End turn")}
                   </button>

@@ -2750,7 +2750,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       const spent = turnAllSpent(campaignId, waiting);
       if (spent || bareEnd || playerEndsTurnInWords(campaign, walker) || (await readTurnEndInWords(campaign, sheets, turn, waiting))) {
         console.warn(`[dm-turn] turn ${turn.id}: ${spent ? "the turn's action, bonus action and movement are spent" : "the player ended the turn in words"} and nothing ended it; it ends after the narration.`);
-        resolveTurnFromPlayerWords(turn, waiting);
+        resolveTurnFromPlayerWords(turn, waiting, spent ? "spent" : "word");
       }
     }
     // Hit dice a player named in words inside the short rest just taken,

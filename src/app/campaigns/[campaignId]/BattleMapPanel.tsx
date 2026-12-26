@@ -74,6 +74,7 @@ import { effectiveMaxHp } from "@/lib/dm/condition-logic";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import { TurnHoldNote, turnHeldLine, useTurnHeld } from "@/app/campaigns/[campaignId]/TurnHoldNote";
 import { TurnAnsweringNote, turnAnsweringLine, useTurnAnswering } from "@/app/campaigns/[campaignId]/TurnAnswering";
+import { TURN_END_RULE } from "@/lib/dm/turn-end-reason-logic";
 import type { CameraEvent, SceneState } from "@/lib/scene/state";
 import { SkyLayer } from "@/components/SkyLayer";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -1854,6 +1855,7 @@ export function BattleMapPanel({
             onClick={() => void endTurn()}
             disabled={endingTurn || Boolean(turnHeld) || turnAnswering}
             aria-busy={turnHeld || turnAnswering ? true : undefined}
+            title={t(TURN_END_RULE)}
             className={END_TURN_BUTTON}
           >
             <span className="block font-display text-xs font-semibold uppercase tracking-[0.12em]">{turnHeld ? t("Ending turn…") : t("End turn")}</span>
