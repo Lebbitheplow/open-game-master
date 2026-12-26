@@ -61,6 +61,7 @@ import { unrevealedLine } from "@/lib/dm/mutation-math";
 import { enemyHoldsItem } from "@/lib/dm/gear-ground";
 import { listAuditSince } from "@/lib/db/sheet-audit";
 import { textKey } from "@/lib/language/text-logic";
+import { stems } from "@/lib/language/language";
 import { conditionUsed, effectUsed, foeTarget, healingOnParts, keptTarget, namedUsed, rollAbility, rollSkill, saveSaid, sheetTarget, thrownSaid, unnamedTarget, unseenTarget, type RollTarget } from "@/lib/roll-parts";
 
 export type GateContext = {
@@ -213,7 +214,7 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     }
     // Coin a purse does not hold is not paid (coinShort below).
     case "modify_gold": {
-      const short = coinShort(ctx, args);
+      const short = coinShort(ctx, args) ?? samePurseTwice(ctx, args);
       return short ? { result: short } : { args: rawArguments };
     }
     // A question about a thing or a feature uses neither up
@@ -350,6 +351,48 @@ function coinShort(ctx: GateContext, args: Record<string, unknown>): ToolError |
   return {
     error: `${sheet.name} has ${formatPrice(held)} and cannot pay ${formatPrice(-move.copper)}. Nothing changed. Tell it as coming up short: the price is not met. Only if the coin is taken from them, not paid (a theft, a seizure), send the ${formatPrice(held)} they have.`,
     refused: "rules",
+  };
+}
+
+// The same find paid a second time (arc run 2026-12-26, F117). A hero found
+// 28 gp "from a hidden compartment behind the drowned shelves"; a turn later
+// their player counted the purse aloud, and the GM paid "the hidden
+// compartment behind the drowned shelves: six platinum pieces" on top. The
+// look-only gate (player-word.ts lookedOnly) holds a gain only while every
+// player only looks, and three others had acted. So a gain whose reason
+// names what an earlier gain of the same hero named, in another turn of the
+// last half hour, is asked about once: another sum from another source goes
+// through with additional (the tool's own field), and the same find is
+// already in the purse. Reasons are compared by their stems in the table's
+// language; a reason of one or two words names nothing to compare.
+const SAME_FIND_WINDOW_MS = 30 * 60 * 1000;
+const SAME_FIND_STEMS = 3;
+const SAME_FIND_SHARE = 0.6;
+
+function samePurseTwice(ctx: GateContext, args: Record<string, unknown>): ToolError | null {
+  const move = coinMove(args.delta, args.coins);
+  const sheet = resolveSheetRef(String(args.characterId ?? ""), [...ctx.sheetsById.values()], ctx.sheetsById);
+  const why = typeof args.reason === "string" ? args.reason : "";
+  if (!sheet || "problem" in move || move.copper <= 0 || args.additional === true || !why.trim()) {
+    return null;
+  }
+  const language = ctx.campaign.gameSettings.tableLanguage;
+  const mine = new Set(stems(why, language));
+  const since = new Date(Date.now() - SAME_FIND_WINDOW_MS).toISOString();
+  const before = listAuditSince(ctx.campaign.id, since).filter(
+    (entry) => entry.kind === "modify_gold" && !entry.revertedAt && entry.characterId === sheet.id && entry.turnId !== ctx.turn.id && Number(entry.delta.copper ?? 0) > 0,
+  );
+  const same = before.findLast((entry) => {
+    const theirs = new Set(stems(entry.reason, language));
+    const shared = [...mine].filter((stem) => theirs.has(stem)).length;
+    return shared >= SAME_FIND_STEMS && shared >= Math.min(mine.size, theirs.size) * SAME_FIND_SHARE;
+  });
+  if (!same) {
+    return null;
+  }
+  return {
+    error: `${sheet.name} was already paid for this a moment ago: ${formatPrice(Number(same.delta.copper ?? 0))} ("${same.reason.slice(0, 120)}"). The purse holds it, and counting or telling it again pays nothing: nothing changed. Only if this is another sum from a different source, send it again with additional true.`,
+    retry: true,
   };
 }
 

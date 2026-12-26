@@ -1291,6 +1291,10 @@ function dmMutation(
       return {
         result: {
           ok: true,
+          // The amount that moved, in the words to tell it by: given only the
+          // purse's new total, a narrator told "thirty-eight gold pieces" for
+          // 28 (arc run 2026-12-26, F113).
+          moved: `${change.applied < 0 ? "-" : "+"}${formatPrice(Math.abs(change.applied))}`,
           gold: change.purse.gold,
           purse: formatPurse(change.purse),
           // A loss the purse could not cover is floored, and said in words:

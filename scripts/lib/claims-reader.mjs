@@ -16,12 +16,13 @@ export function isItemRead(body) {
   return isReaderRequest(body) && String(body.messages?.[1]?.content ?? "").startsWith("Ask: item\n");
 }
 
-// The second look at one gain or one payment the item read found
+// The second look at one gain, one payment or one carried thing given or
+// lost that the item read found
 // (src/lib/dm/item-claims.ts standingClaims): it rides the same system
 // prompt, and its message opens with its own job.
 export function isItemLook(body) {
   const asked = String(body.messages?.[1]?.content ?? "");
-  return isReaderRequest(body) && (asked.startsWith("Ask: taken\n") || asked.startsWith("Ask: paid\n"));
+  return isReaderRequest(body) && (asked.startsWith("Ask: taken\n") || asked.startsWith("Ask: paid\n") || asked.startsWith("Ask: parted\n"));
 }
 
 // One non-streamed reply to a second look: the hand-off stands unless the
@@ -30,7 +31,7 @@ export function answerItemLook(res, stands = true) {
   // Anything but true or false is sent as written: an answer that is neither.
   const answer = stands === true ? "yes" : stands === false ? "no" : String(stands);
   res.writeHead(200, { "Content-Type": "application/json" });
-  res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify({ has: answer, paid: answer }) } }] }));
+  res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify({ has: answer, paid: answer, parted: answer }) } }] }));
 }
 
 // One non-streamed reply carrying `claims` (none by default).

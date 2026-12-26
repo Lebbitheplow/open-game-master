@@ -973,7 +973,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       return known;
     }
     saidThisTurn ??= exchangeWords(campaignId, sheets, turn.createdAt);
-    const read = itemsReadable(campaign, sheets, saidThisTurn) ? readItemMoves(campaign, { label: `turn ${turn.id}`, text, sheets, words: saidThisTurn }) : Promise.resolve([]);
+    const read = itemsReadable(campaign, sheets, saidThisTurn, text) ? readItemMoves(campaign, { label: `turn ${turn.id}`, text, sheets, words: saidThisTurn }) : Promise.resolve([]);
     partItems.set(text, read);
     return read;
   };
@@ -2207,6 +2207,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
                 sheets,
                 claims: await itemsIn(narration),
                 pending: toolCalls.map((toolCall) => ({ name: toolCall.name, args: argsObject(toolCall.rawArguments), result: null })),
+                told: narration,
               }).owed,
             )
           : [];
