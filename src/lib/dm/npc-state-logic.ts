@@ -145,12 +145,18 @@ const CONDITION_WORDS: Record<NpcCondition, string> = { up: "", wounded: "wounde
 // The roster line's words for what is not the default ("prisoner of Mara,
 // in chains, wounded"), '' for a free, unbound, standing NPC so their line
 // reads exactly as before the sheet.
-export function npcStateWords(state: NpcState): string {
+//
+// `apart`: who of a split party they are with, when that is not the group the
+// scene is with. In a scene at another place the line still read "with the
+// party", and a storyteller put a guide who stood with the other three at
+// the lone hero's side too, then told the three she had gone (arc run
+// 2026-12-26).
+export function npcStateWords(state: NpcState, apart = ""): string {
   return [
     state.custody === "captive" ? `prisoner of ${state.heldBy}` : "",
     RESTRAINT_WORDS[state.restraint],
     CONDITION_WORDS[state.condition],
-    state.withParty ? "with the party" : "",
+    state.withParty ? (apart ? `with ${apart}, NOT IN THIS SCENE` : "with the party") : "",
     state.disarmed ? "disarmed" : "",
     state.carries.length ? `carries ${state.carries.join("; ")}` : "",
   ]

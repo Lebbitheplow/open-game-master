@@ -475,5 +475,29 @@ await test("who travels with the party stays with whoever is left where they wer
   assert.equal(place(), "The Lighthouse");
 });
 
+// Arc run 2026-12-26: a guide stood with the three in the bell chamber on the
+// record, and in the lone hero's scene her line still read "with the party".
+// The storyteller put her at the hero's side, then told the three that she
+// "went through the door" with the hero.
+await test("in a scene the others are not in, who travels with them is told as with them and not here", async () => {
+  const { world, kael, bram } = await table({ split: false });
+  upsertNpc({ campaignId: world.campaignId, name: "Old Hobb", location: "The Docks" });
+  await world.invoke("npc_state", { name: "Old Hobb", withParty: true });
+  model.script([reply({ text: "The docks are quiet." })]);
+  await model.turn(world, "I look along the quay.", kael.id, kael.userId);
+  assert.match(prompt(model.requests[0]), /- Old Hobb: [^\n]*with the party, at The Docks/, "together, the line reads as it always did");
+  // Kael and Mira go to the mill; Hobb stays with Bram and Tovin.
+  await world.invoke("move_party", { name: "The Old Mill", visionClear: false, characterIds: [kael.id, world.sheets().find((sheet) => sheet.name === "Mira").id] });
+  model.script([reply({ text: "Dust hangs in the mill." })]);
+  await model.turn(world, "I search the mill for tracks.", kael.id, kael.userId);
+  const mill = prompt(model.requests[0]);
+  assert.match(mill, /- Old Hobb: [^\n]*with Bram and Tovin, NOT IN THIS SCENE, at The Docks/);
+  assert.doesNotMatch(mill, /Old Hobb: [^\n]*with the party/);
+  // In the scene he is in, he is with the party as before.
+  model.script([reply({ text: "Hobb spits over the quay." })]);
+  await model.turn(world, "I ask Hobb about the tide.", bram.id, bram.userId);
+  assert.match(prompt(model.requests[0]), /- Old Hobb: [^\n]*with the party, at The Docks/);
+});
+
 model.close();
 finish();
