@@ -124,8 +124,8 @@ function unfoundByFoes(campaignId: string, encounter: Encounter, sheet: Characte
 // Whether an attack of this creature's reaches a mark from a square it can
 // stand on this turn, as enemy-approach.ts reachesThisTurn finds it when the
 // server plays the turn (which the view cannot import). The walk is worked
-// out once, and only when the ranking asks: a creature of ordinary sense
-// with someone hurt near enough.
+// out once, and only when the ranking asks (a creature of ordinary sense with
+// someone hurt near enough) and the mark is out of reach from where it stands.
 function landsThisTurn(
   input: { encounter: Encounter; map: BattleMap; tokens: BattleToken[]; footprintOf: (token: BattleToken) => Footprint; occupiedBy: (mover: BattleToken) => Set<number> },
   enemy: EncounterEnemy,
@@ -136,11 +136,11 @@ function landsThisTurn(
   const mine = footprintOf(token);
   const profiles = enemy.stats.attacks.filter((attack) => !attack.bonusAction).map((attack) => enemyAttackProfile(attack, enemy.stats.traits ?? []));
   let squares: XY[] | null = null;
-  const standing = () => {
-    const walked = moveTiles > 0
-      ? [...reachableTiles(map.terrain, map.width, map.height, input.occupiedBy(token), token, moveTiles, mine, false, enemyMoveTraits(map.width, tokens, token, input.encounter.id)).keys()]
-      : [];
-    return [{ x: token.x, y: token.y }, ...walked.map((index) => ({ x: index % map.width, y: Math.floor(index / map.width) }))];
+  const walked = () => {
+    const reached = moveTiles > 0
+      ? reachableTiles(map.terrain, map.width, map.height, input.occupiedBy(token), token, moveTiles, mine, false, enemyMoveTraits(map.width, tokens, token, input.encounter.id))
+      : new Map<number, unknown>();
+    return [...reached.keys()].map((index) => ({ x: index % map.width, y: Math.floor(index / map.width) }));
   };
   return (tokenId) => {
     const mark = tokens.find((entry) => entry.id === tokenId);
@@ -148,8 +148,7 @@ function landsThisTurn(
       return false;
     }
     const theirs = footprintOf(mark);
-    squares ??= standing();
-    return squares.some((at) => {
+    const hitsFrom = (at: XY) => {
       const distance = footprintDistance(at, mine, mark, theirs);
       if (!profiles.some((profile) => (profile.melee && distance <= profile.reachTiles) || (profile.ranged && distance <= profile.longRangeTiles))) {
         return false;
@@ -157,6 +156,7 @@ function landsThisTurn(
       const to = nearestFootprintTile(mark, theirs, at);
       const from = nearestFootprintTile(at, mine, to);
       return distance <= 1 || hasLineOfSight(map.terrain, map.width, from.x, from.y, to.x, to.y);
-    });
+    };
+    return hitsFrom(token) || (squares ??= walked()).some(hitsFrom);
   };
 }
