@@ -131,6 +131,13 @@ await test("A long page is written quickly.", () => {
   assert.ok(took < 1500, `${Math.round(took)} ms`);
 });
 
+await test("A line that is mostly blanks is read quickly.", () => {
+  const start = performance.now();
+  assert.deepEqual(parseDictionary(`sela${" ".repeat(39_000)}river`).unread, ["sela river"]);
+  assert.deepEqual(parseDictionary(`sela${" ".repeat(9_000)}= water`).words, [{ word: "sela", meaning: "water", said: "" }]);
+  assert.ok(performance.now() - start < 1000, `${Math.round(performance.now() - start)} ms`);
+});
+
 // ---- at the table ----
 
 const world = await openWorld();
