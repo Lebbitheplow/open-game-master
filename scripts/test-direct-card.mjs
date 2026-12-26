@@ -894,5 +894,26 @@ await test("A spell card at a foe beyond the spell's range is refused as it is p
   world.clearDice();
 });
 
+// Arc run 2026-12-26, turn e9557f: four first cards, a fight opened on one
+// hero's turn, and two calls for the others refused, 273 seconds in all.
+await test("The call that opens a fight is told whose queued card counts now and whose wait.", async () => {
+  const { cardsAtFightStart } = await import("../src/lib/dm/direct-card-logic.ts");
+  const cards = [
+    { characterId: "pip", name: "Pip Tansy" },
+    { characterId: "grusha", name: "Grusha Ashtusk" },
+    { characterId: "ilvane", name: "Ilvane Merrow" },
+    { characterId: "tobin", name: "Tobin Brackenhelm" },
+    { characterId: "pip", name: "Pip Tansy" },
+  ];
+  assert.equal(
+    cardsAtFightStart(cards, { kind: "pc", characterId: "ilvane", name: "Ilvane Merrow" }),
+    "It is Ilvane Merrow's turn: only Ilvane Merrow's card counts now. The cards of Pip Tansy, Grusha Ashtusk, Tobin Brackenhelm wait for their own turns: call nothing for them now, it would be refused.",
+  );
+  assert.match(cardsAtFightStart(cards, { kind: "enemy", name: "The Undertow" }), /^It is The Undertow's turn, so no card played before the fight counts yet\. The cards of Pip Tansy, Grusha Ashtusk, Ilvane Merrow, Tobin Brackenhelm wait/);
+  assert.equal(cardsAtFightStart([{ characterId: "ilvane", name: "Ilvane Merrow" }], { kind: "pc", characterId: "ilvane", name: "Ilvane Merrow" }), null, "the one card played is the one whose turn it is");
+  assert.equal(cardsAtFightStart(cards, null), null, "initiative is still out");
+  assert.equal(cardsAtFightStart([], { kind: "pc", characterId: "ilvane", name: "Ilvane Merrow" }), null);
+});
+
 model.close();
 await finish();

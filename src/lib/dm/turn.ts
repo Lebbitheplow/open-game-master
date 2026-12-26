@@ -214,6 +214,7 @@ import { castFillsArea, castListed, castSlotlessFor, ritualReadingHint, runItemC
 import { compactToolsThatFit, dmTurnToolCatalogue, dmTurnTools, dmTurnTuning, handleMoreTools, keepsToolsThroughFightEnd, keepsToolsThroughFightStart, modelCallArguments, offersTool } from "@/lib/dm/turn-tools";
 import { finalize, warmNextTurnFor } from "@/lib/dm/turn-finalize";
 import { handleLocationCall } from "@/lib/dm/turn-location";
+import { cardsAtFightStart } from "@/lib/dm/direct-card-logic";
 import { handleRecordEvent, parseSpotlightSheets, playerInputResult } from "@/lib/dm/turn-player-tools";
 
 // World, party, scene, mount and gear calls: each one sends the turn to the
@@ -2691,10 +2692,14 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           : unseen
             ? { ...outcome, table: UNSEEN_REPLY_NOTE }
             : outcome;
+      // A fight this call opened, with cards already on the table: whose
+      // counts now (direct-card-logic.ts cardsAtFightStart).
+      const fightOpened = offeredAs(toolCall.name) === "start_encounter" && !("error" in outcome) ? getActiveEncounter(campaignId) : null;
+      const queued = fightOpened?.orderReady ? cardsAtFightStart(cards, fightOpened.order[fightOpened.turnIndex] ?? null) : null;
       turn.conversation.push({
         role: "tool",
         ...(toolCall.id ? { tool_call_id: toolCall.id } : {}),
-        content: JSON.stringify(happened.length ? { ...told, fightEvents: firedEventsNote(happened) } : told),
+        content: JSON.stringify({ ...told, ...(queued ? { cards: queued } : {}), ...(happened.length ? { fightEvents: firedEventsNote(happened) } : {}) }),
       });
     }
 
