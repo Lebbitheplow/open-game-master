@@ -272,7 +272,7 @@ const KIND_LINES: Record<Exclude<ClaimKind, "bond">, string> = {
 // ("I'm done for", "that's all I've got" say something else): beside a
 // turned-down attack ("No more attacks, I'm done.") they were asked again
 // instead of ending it (issue 761).
-const ENGLISH_ENDS_TURN =
+export const ENGLISH_ENDS_TURN =
   /\b(?:end(?:s|ing)?|finish(?:es|ing)?) (?:(?:my|the|his|her|their) )?turn\b|\bthat['’]?s (?:it for )?my turn\b|\bmy turn is (?:over|done)\b|\b(?:i['’]?m|i am) (?:all )?(?:done|finished)(?: for (?:now|this turn|the turn))?(?=\s*(?:[.!;\n]|$))|\bthat(?:['’]?s| is) all(?: for (?:me|now|this turn))?(?=\s*(?:[.!;\n]|$))/gi;
 
 // Words before the phrase, in its own clause, that say the turn is not ending

@@ -32,8 +32,8 @@ import { listEnemies } from "@/lib/db/encounters";
 import { askedDeedRefusal, askedSpendRefusal, askedSwayRefusal, deedCheck, heldOff, heldOffRefusal, heldRefusal, onlyAsked, onlyAskedAbout, onlySpoke, readPlayerWord, spokenDeedRefusal, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
 import { keptWordReading, readWords } from "@/lib/dm/player-word-read";
 import { LEAD_NOTE_PREFIX } from "@/lib/campaign-types";
-import { englishEndsTurn } from "@/lib/dm/claims-logic";
-import { turnEndInWords } from "@/lib/dm/turn-end-words-logic";
+import { ENGLISH_ENDS_TURN, englishEndsTurn } from "@/lib/dm/claims-logic";
+import { onlyEndsTurn, turnEndInWords } from "@/lib/dm/turn-end-words-logic";
 import { words as wordsOf } from "@/lib/language/text-logic";
 
 // The character's own words since the DM last spoke, table talk and
@@ -387,6 +387,18 @@ export function playerEndsTurnInWords(campaign: Campaign, sheet: Pick<CharacterS
     .map((line) => line.content)
     .join("\n\n");
   return Boolean(text.trim() && keptWordReading(campaign, text)?.ends);
+}
+
+// Whether those words end the turn and declare nothing else: no deed waits
+// for the GM's tools, so the server ends the turn itself. Before, "I end my
+// turn." answered by a reply with no call left the turn where it was.
+export function playerOnlyEndsTurn(campaign: Campaign, sheet: Pick<CharacterSheet, "id" | "name">): boolean {
+  const lines = ownWordsSinceDm(campaign.id, sheet.id);
+  return (
+    !lines.some((line) => line.intent?.card) &&
+    onlyEndsTurn(lines.map((line) => line.content).join("\n"), campaign.gameSettings.tableLanguage ?? "english", ENGLISH_ENDS_TURN) &&
+    playerEndsTurnInWords(campaign, sheet)
+  );
 }
 
 // The character whose own turn waits on their player: a player's character

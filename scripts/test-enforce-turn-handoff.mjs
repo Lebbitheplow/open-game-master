@@ -27,6 +27,8 @@ const model = await fakeModel();
 model.pointAt(world);
 const ai = await aiEngine(world);
 const { updateGameSettings } = await import("../src/lib/db/campaigns.ts");
+const { onlyEndsTurn } = await import("../src/lib/dm/turn-end-words-logic.ts");
+const { ENGLISH_ENDS_TURN } = await import("../src/lib/dm/claims-logic.ts");
 
 const hero = (name) =>
   world.addHero({
@@ -687,6 +689,53 @@ await test("A fight turn the player declared and ended in words, told with no ca
     assert.equal(sent.filter((text) => text.startsWith("[System] Avery's player declared")).length, 1, sent.join("\n"));
     assert.equal(world.encounter().turnBudget?.attacksMade ?? 0, 0, "the turn moved on after the blow");
     assert.equal(current(), kara.id, "the declared end ended the turn once the blow was ruled");
+  } finally {
+    model.words([]);
+    updateGameSettings(world.campaignId, { tableLanguage: "english" });
+  }
+});
+
+// "I end my turn." holds no deed for the tools: a reply that calls nothing
+// left the turn on the same character, and the next words went to them again.
+await test("A player who only ends the turn has it ended by the server, with no send-back", async () => {
+  for (const [language, line] of [["english", "Ok, I end my turn."], ["german", "Dann beende ich meinen Zug."]]) {
+    await stage();
+    updateGameSettings(world.campaignId, { tableLanguage: language });
+    try {
+      const before = corrections().length;
+      await playerTurn(line, [reply({ text: retold("Avery lowers the blade and waits.") })]);
+      assert.ok(!corrections().slice(before).some((message) => String(message.content).includes("declared what")), `${language}: sent back`);
+      assert.equal(current(), kara.id, `${language}: the turn stayed on Avery`);
+    } finally {
+      updateGameSettings(world.campaignId, { tableLanguage: "english" });
+    }
+  }
+});
+
+await test("Words that end the turn beside a deed, a question or a plan are no bare end", () => {
+  const bare = (text, language = "english") => onlyEndsTurn(text, language, ENGLISH_ENDS_TURN);
+  for (const line of ["I end my turn.", "Ok then, that's my turn.", "I'm done."]) assert.ok(bare(line), line);
+  assert.ok(bare("Et je termine mon tour.", "french"));
+  assert.ok(bare("Pues termino mi turno.", "spanish"));
+  for (const line of ["I hold my ground and end my turn.", "I attack, then I end my turn.", "Should I end my turn?", "I attack."]) assert.ok(!bare(line), line);
+});
+
+// A table in a language with no list of phrasings: the words are read once,
+// so the declared turn is sent back there too.
+await test("A declared and ended turn is sent back at a table whose language has no list of phrasings", async () => {
+  const goblin = await stage();
+  updateGameSettings(world.campaignId, { tableLanguage: "italian" });
+  try {
+    model.words([{ acts: true, holds: false, ends: true }]);
+    world.dice(15, 4);
+    const before = corrections().length;
+    await playerTurn("Corro dal goblin, lo attacco con la spada lunga e poi chiudo.", [
+      reply({ text: "Avery scatta in avanti ma si ferma a pochi passi dal goblin." }),
+      reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Longsword" })] }),
+      reply({ text: "La lama di Avery colpisce il goblin alla spalla." }),
+    ]);
+    assert.ok(corrections().slice(before).some((message) => String(message.content).startsWith("[System] Avery's player declared")), "not sent back");
+    assert.equal(current(), kara.id);
   } finally {
     model.words([]);
     updateGameSettings(world.campaignId, { tableLanguage: "english" });

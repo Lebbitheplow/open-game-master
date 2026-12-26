@@ -108,7 +108,7 @@ import { backstopTurn } from "@/lib/dm/backstop-calls";
 import { resumeBackstop } from "@/lib/dm/backstop-resume";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
 import { personRunsTable } from "@/lib/dm/enemies-due";
-import { playerEndsTurnInWords, prepareWordFor } from "@/lib/dm/player-word";
+import { playerEndsTurnInWords, playerOnlyEndsTurn, prepareWordFor } from "@/lib/dm/player-word";
 import { declaredTurnPrompt } from "@/lib/dm/turn-end-words-logic";
 import {
   narratorKeepsPromptStart,
@@ -1853,7 +1853,13 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       const declaredBy =
         !finalCall && toolsLeft && !declaredNudged && !toolCalls.length && keptProse() ? turnOverFor(campaignId, turn) : null;
       const declarer = declaredBy ? sheets.find((sheet) => sheet.id === declaredBy) : undefined;
-      if (declarer && !ruledFor(turn.conversation, declarer) && playerEndsTurnInWords(campaign, declarer)) {
+      // Words that only end the turn hold nothing to resolve: the server ends
+      // it once this reply stands (playerOnlyEndsTurn, below). A table in a
+      // language with no list of phrasings has the words read once.
+      if (declarer && !ruledFor(turn.conversation, declarer) && !playerOnlyEndsTurn(campaign, declarer)) {
+        await prepareWordFor(campaign, turn, JSON.stringify({ characterId: declarer.id }), "end_turn");
+      }
+      if (declarer && !ruledFor(turn.conversation, declarer) && !playerOnlyEndsTurn(campaign, declarer) && playerEndsTurnInWords(campaign, declarer)) {
         declaredNudged = true;
         holdBack();
         turn.conversation.push({ role: "assistant", content: visibleText || "", ...carried });
@@ -2661,13 +2667,15 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     }
     // The player's own words ended it ("...then I end my turn"), or their
     // action, bonus action and movement are all spent (turn-spent.ts), and
-    // the DM ruled on what they did, but nothing ended it: it ends now. An
+    // the DM ruled on what they did, but nothing ended it: it ends now. Words
+    // that only end the turn leave nothing to rule on (playerOnlyEndsTurn). An
     // announcement written by the narrator cannot take the player's turn.
     const waiting = turnOverFor(campaignId, turn);
     const walker = waiting ? sheets.find((sheet) => sheet.id === waiting) : undefined;
-    if (waiting && walker && ruledFor(turn.conversation, walker)) {
+    const bareEnd = Boolean(walker && playerOnlyEndsTurn(campaign, walker));
+    if (waiting && walker && (bareEnd || ruledFor(turn.conversation, walker))) {
       const spent = turnAllSpent(campaignId, waiting);
-      if (spent || (await readTurnEndInWords(campaign, sheets, turn, waiting))) {
+      if (spent || bareEnd || playerEndsTurnInWords(campaign, walker) || (await readTurnEndInWords(campaign, sheets, turn, waiting))) {
         console.warn(`[dm-turn] turn ${turn.id}: ${spent ? "the turn's action, bonus action and movement are spent" : "the player ended the turn in words"} and nothing ended it; it ends after the narration.`);
         resolveTurnFromPlayerWords(turn, waiting);
       }
