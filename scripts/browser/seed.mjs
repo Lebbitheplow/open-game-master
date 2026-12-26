@@ -6773,7 +6773,61 @@ const intentTables = {};
   }
 }
 
+// The story at its end (src/lib/dm/story-ending.ts): a saga played out and
+// at rest, with the lead asked whether it stops here or goes on. One table a
+// viewport, since the lead's answer settles the question for good.
+const storyEndTables = {};
+{
+  const arcLogic = await import("../../src/lib/dm/arc-logic.ts");
+  const events = await import("../../src/lib/events.ts");
+  const SAGA = "The Drowned Bell of Harrowmere";
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `The Bell Beneath (${viewport})`,
+      description: "A drowned bell rang under the lake, and the party bound what rang it.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Ilvane", class: "wizard", level: 3 }));
+    campaigns.setStoryArc(
+      table.id,
+      arcLogic.restSaga(
+        arcLogic.normalizeStoryArc({
+          premise: "A drowned bell rings beneath the lake, and each night it rings somebody walks into the water.",
+          antagonist: "The thing bound under the bell.",
+          beats: [
+            { text: "The party finds the way down to the drowned chapel.", status: "done", act: 1 },
+            { text: "The party binds what rang the bell at the altar.", status: "done", act: 1 },
+          ],
+          saga: {
+            title: SAGA,
+            plannedActs: 1,
+            sagaIndex: 1,
+            sketches: [{ act: 1, title: "The Tidefather Rises", milestone: "The party settles the fate of what rang the bell.", boss: null, allies: [], hooks: [], status: "done" }],
+            finaleBoss: null,
+            priorSagas: [],
+          },
+        }),
+        0,
+      ),
+    );
+    for (const [author, content] of [
+      ["dm", "The last sigil lights, a single unbroken thread of pale gold, and the bell is silent."],
+      ["dm", "Corl's boat waits at the broken doors. Across the water, Harrowmere's lamps are being lit."],
+    ]) {
+      messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: author, userId: null, characterId: null, content });
+    }
+    events.publishPersisted(table.id, "story_ending", { sagaIndex: 1, state: "asked", storyEnding: { saga: SAGA, sagaIndex: 1 } });
+    storyEndTables[viewport] = { id: table.id, saga: SAGA };
+  }
+}
+
 const ids = {
+  storyEndTables,
   intentTables,
   canyonTables,
   partsTables,
