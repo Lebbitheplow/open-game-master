@@ -285,6 +285,123 @@ await test("a move by someone elsewhere, alone, cuts the scene to them before th
   void kael;
 });
 
+// Arc run 2026-12-26, turn 6b083b: the lone hero walked back to the others,
+// and their door check, search and watch got no word and no roll.
+await test("a hero who walks back to the others does not take the turn from them: what they waited to have answered is handed over", async () => {
+  const { world, kael, mira, bram, away, here } = await table();
+  // The scene is at the mill with Kael and Mira; Bram waits at the docks.
+  world.say("player", "I check the chandler's door for tricks.", bram);
+  model.script([reply({ calls: [call("move_party", { name: "The Docks" })] }), reply({ text: "Kael and Mira come down the quay as Bram runs a thumb along the door-frame." })]);
+  await model.turn(world, "Mira and I walk back down to the docks.", kael.id, kael.userId);
+  assert.deepEqual(away(), []);
+  assert.equal(here(), "The Docks");
+  const told = model.results(model.requests[1]).at(-1).result.note;
+  assert.match(told, /The party is back together at The Docks: everyone is in this scene again\. Waiting on an answer here: \[Bram\] I check the chandler's door for tricks\./);
+  await settleQueue(world.campaignId);
+  assert.equal(model.requests.length, 2, "one turn, and no second one for a line already handed over");
+  void mira;
+});
+
+// Arc run 2026-12-26, seq 1852 to 1865: the others moved into the bell
+// chamber, the hero the record had elsewhere wrote that she stepped into it
+// with them, and she was kept elsewhere for another turn of her own.
+await test("whoever is elsewhere and writes that they go where the scene goes arrives with it, in one reply", async () => {
+  const { world, kael, bram, tovin, away, lines, here } = await table();
+  world.say("player", `Bram steps through the gate into the weir house itself with the others at his back. "Orsk!"`, bram);
+  world.say("player", "Tovin follows him into the Weir House.", tovin);
+  model.script([reply({ calls: [call("move_party", { name: "The Weir House", layoutDescription: "A low house over the sluice." })] }), reply({ text: "All four stand in the weir house." })]);
+  await model.turn(world, "Mira and I go in after Bram, all together, into the Weir House.", kael.id, kael.userId);
+  assert.equal(here(), "The Weir House");
+  assert.deepEqual(away(), []);
+  assert.equal(lines("system").at(-1).content, "The party is together again at The Weir House.");
+  assert.match(model.results(model.requests[1]).at(-1).result.note, /Waiting on an answer here: \[Bram\] Bram steps through the gate/);
+  await settleQueue(world.campaignId);
+  assert.equal(model.requests.length, 2, "no Meanwhile turn");
+  assert.equal(lines("system").some((message) => /^Meanwhile/.test(message.content)), false);
+});
+
+// Seq 1872: "Grusha is standing in the Bell Chamber right beside Tobin,
+// Ilvane, Pip and Vesh" was answered in a scene of her own.
+await test("whoever is elsewhere and writes that they stand where the scene is joins it before the turn, with no model asked", async () => {
+  const { world, bram, tovin, away, lines, here } = await table();
+  model.script([reply({ text: "Bram stands with them under the mill's one shaft of light." })]);
+  model.rejoin([]);
+  await model.turn(world, "Bram is standing in the Old Mill right beside Kael and Mira. He walks to the race with them.", bram.id, bram.userId);
+  assert.equal(here(), "The Old Mill", "the scene stayed where it was");
+  assert.deepEqual(away(), [["The Docks", [tovin.id]]], "and only the one who said so came");
+  assert.ok(lines("system").some((message) => message.content === "Bram joins the others at The Old Mill."));
+  assert.equal(model.rejoinRequests.length, 1, "the reader is still asked about the rest");
+  const asked = prompt(model.requests[0]);
+  assert.match(asked, /In this scene, at The Old Mill: Kael, Mira and Bram\. Elsewhere: Tovin at The Docks\./);
+  assert.match(asked, /Bram is standing in the Old Mill right beside Kael and Mira/, "and his line is this reply's to answer");
+  // Both of those elsewhere saying so ends the split with nobody asked.
+  const both = await table();
+  both.world.say("player", "Tovin walks up to the Old Mill.", both.tovin);
+  model.script([reply({ text: "The four of them stand in the mill." })]);
+  model.rejoin([]);
+  await model.turn(both.world, "Bram walks up to the old mill too.", both.bram.id, both.bram.userId);
+  assert.deepEqual(both.away(), []);
+  assert.equal(both.lines("system").at(-1).content, "The party is together again at The Old Mill.");
+  assert.equal(model.rejoinRequests.length, 0);
+});
+
+// Seq 1928: "walks through ... and joins Tobin, Ilvane and Pip there" is a
+// coming together in words that name no place the record has.
+await test("the reader's answer puts together those the words put together, and only those", async () => {
+  const { world, bram, tovin, away, here, lines } = await table();
+  model.script([reply({ text: "Bram comes up the race and falls in beside them." })]);
+  model.rejoin([{ who: [{ name: "Bram", with: "Kael", quote: "Bram walks up the race and joins the others" }] }]);
+  await model.turn(world, "Bram walks up the race and joins the others. They are all in one place again.", bram.id, bram.userId);
+  assert.equal(model.rejoinRequests.length, 1);
+  assert.match(model.rejoinRequests[0].messages[1].content, /^Group 1, at The Old Mill: Kael, Mira\nGroup 2, at The Docks: Bram, Tovin\nThe players' words:\n\[Bram\] Bram walks up the race/);
+  assert.equal(here(), "The Old Mill");
+  assert.deepEqual(away(), [["The Docks", [tovin.id]]]);
+  assert.ok(lines("system").some((message) => message.content === "Bram joins the others at The Old Mill."));
+  // A reply that names words nobody wrote changes nothing: the scene cuts to
+  // him as it always did.
+  const apart = await table();
+  model.script([reply({ text: "Bram shoulders the shed door open." })]);
+  model.rejoin([{ who: [{ name: "Bram", with: "Kael", quote: "Bram goes to the mill" }] }]);
+  await model.turn(apart.world, "I force the shed door.", apart.bram.id, apart.bram.userId);
+  assert.equal(apart.here(), "The Docks");
+  assert.deepEqual(apart.away().map(([place]) => place), ["The Old Mill"]);
+  // And when everyone the scene is with goes to the others, the scene goes.
+  const gone = await table();
+  model.script([reply({ text: "Kael and Mira come down the quay to the others." })]);
+  model.rejoin([{ who: [{ name: "Kael", with: "Bram", quote: "Mira and Kael walk back and join Bram and Tovin" }] }]);
+  await model.turn(gone.world, "Mira and Kael walk back and join Bram and Tovin.", gone.kael.id, gone.kael.userId);
+  assert.equal(gone.here(), "The Docks");
+  assert.deepEqual(gone.away(), []);
+  assert.equal(gone.lines("system").at(-1).content, "The party is together again at The Docks.");
+});
+
+// F129: the GM agreed to put a mistaken split right and called
+// update_location. One call does it now, from either scene, with no ids.
+await test("move_party with characterIds [\"everyone\"] puts the whole party together where it names, for the storyteller and at the console", async () => {
+  const { world, kael, away, here, lines } = await table();
+  const asked = [];
+  model.script([reply({ calls: [call("move_party", { name: "The Old Mill", characterIds: ["everyone"] })] }), reply({ text: "They are all in the mill, and were all along." })]);
+  await model.turn(world, "I look over the millstones.", kael.id, kael.userId);
+  asked.push(prompt(model.requests[0]));
+  assert.match(asked[0], /One call ends the split, also when it was a mistake: move_party with name "The Old Mill" and characterIds \["everyone"\]\./);
+  assert.equal(model.results(model.requests[1]).at(-1).result.ok, true, "a look moves nobody, and this call walks nobody");
+  assert.deepEqual(away(), []);
+  assert.equal(here(), "The Old Mill");
+  assert.equal(lines("system").at(-1).content, "The party is together again at The Old Mill.");
+  // At the console, from the scene of the other group.
+  const other = await table();
+  const out = await other.world.invoke("move_party", { name: "The Docks", characterIds: ["everyone"], visionClear: false });
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual(other.away(), []);
+  assert.equal(other.here(), "The Docks");
+  // A party that is together is moved whole by it, and nothing is said.
+  const whole = await table({ split: false });
+  const moved = await whole.world.invoke("move_party", { name: "The Old Mill", characterIds: ["everyone"], visionClear: false });
+  assert.equal(moved.ok, true, moved.error);
+  assert.deepEqual(whole.away(), []);
+  assert.equal(whole.lines("system").some((message) => /splits up|together again/.test(message.content)), false);
+});
+
 await test("a call reaches only who is in the scene, whoever sends it", async () => {
   const { world, kael, bram, tovin } = await table();
   const ai = await aiEngine(world);

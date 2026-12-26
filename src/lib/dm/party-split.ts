@@ -12,9 +12,11 @@ import { departureNote, departureOpenings } from "@/lib/dm/departure";
 import { currentTurnId } from "@/lib/dm/job-control";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { fightingParty } from "@/lib/dm/party-budget";
+import { comingTo } from "@/lib/dm/party-rejoin-logic";
 import {
   awayIdsOf,
   cutDue,
+  EVERYONE,
   inScene,
   moveGroups,
   moveNote,
@@ -246,7 +248,10 @@ export function planPartyMove(campaign: Campaign, refs: unknown, to: string, fro
   const party = members(campaign);
   const away = getParty(campaign.id).away;
   const wanted = Array.isArray(refs) ? refs.filter((ref): ref is string => typeof ref === "string").map((ref) => ref.trim()) : [];
-  const said = party.filter((sheet) => wanted.some((ref) => ref === sheet.id || textKey(ref) === textKey(sheet.name))).map((sheet) => sheet.id);
+  // "everyone" is the whole party in play, wherever each of them is: the one
+  // call that puts a split party together (party-split-logic.ts EVERYONE).
+  const all = wanted.some((ref) => textKey(ref) === EVERYONE);
+  const said = party.filter((sheet) => all || wanted.some((ref) => ref === sheet.id || textKey(ref) === textKey(sheet.name))).map((sheet) => sheet.id);
   // The AI's move of "everyone", in a turn whose players parted the party
   // (readParting): a move of those who go.
   const parting = byPerson || said.length || samePlaceName(to, from) ? null : partingNow(campaign);
@@ -264,6 +269,9 @@ export function planPartyMove(campaign: Campaign, refs: unknown, to: string, fro
     ...heardSeqs(campaign.id, byPerson),
     now: getClock(campaign.id).instant,
     back: cameFrom(campaign.id),
+    // Whoever is elsewhere and has written that they go to this very place
+    // arrives with the scene (party-rejoin-logic.ts).
+    coming: away.length ? comingTo(away, listRecentMessages(campaign.id, 60), to) : [],
   });
   return outcome.wasSplit || outcome.split ? { outcome, to, from: outcome.stayedAt, byPerson } : null;
 }

@@ -36,6 +36,10 @@ import { answerItemLook, answerReader, isItemLook, isItemRead, isReaderRequest }
 // parts (party-split-logic.ts PARTING_PROMPT_START), spelled here so this
 // helper loads before src/.
 const PARTING_PROMPT_START = "You read what the players at a tabletop RPG table just said, and tell whether the party parts ways";
+// The read that asks a split party's words whether anyone has come back
+// together (party-rejoin-logic.ts REJOIN_PROMPT_START), spelled here as the
+// parting read's is.
+const REJOIN_PROMPT_START = "You read what the players at a tabletop RPG table just said, and tell whether characters who are apart come together";
 // The read of a turn for a pop scare (src/lib/dm/scare-judge.ts
 // SCARE_PROMPT_START), spelled here as the parting read's is.
 const SCARE_PROMPT_START = "You read one passage a horror tabletop game's narrator just told the players";
@@ -199,6 +203,8 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
   let translator = null;
   const translationRequests = [];
   let partingGate = null;
+  let rejoinScript = [];
+  const rejoinRequests = [];
   const fallback = reply({ text: "The moment settles, and the table waits on the next move." });
 
   function sse(res, entry) {
@@ -473,6 +479,15 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
         });
         return;
       }
+      // And the read of a split party's words for a coming together
+      // (src/lib/dm/party-rejoin.ts rejoinIfSaid): nobody has, unless the
+      // test says who with model.rejoin([...]).
+      if (String(body.messages?.[0]?.content ?? "").startsWith(REJOIN_PROMPT_START)) {
+        rejoinRequests.push(body);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(rejoinScript.shift() ?? { who: [] }) } }] }));
+        return;
+      }
       requests.push(body);
       slotState.restarted = false;
       // llama-server reads each call of the history back as JSON before it
@@ -590,6 +605,13 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
     parting: (entries) => {
       partingScript = [...entries];
       partingRequests.length = 0;
+    },
+    // What the read of a split party's words answers, one per read:
+    // { who: [{ name, with, quote }] }.
+    rejoinRequests,
+    rejoin: (entries) => {
+      rejoinScript = [...entries];
+      rejoinRequests.length = 0;
     },
     // The next parting read is held until release(): `reached` settles once
     // the turn is waiting on it, so a test can post while the turn opens.

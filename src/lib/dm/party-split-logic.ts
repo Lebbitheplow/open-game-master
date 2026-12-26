@@ -161,6 +161,10 @@ export type MoveInput = {
   // says that only those came, and the rest are still back there. A small
   // model moves the party first and says who went when asked.
   back?: string;
+  // Those elsewhere whose own words, still waiting on an answer, name the
+  // place this move goes to (comingTo): they have gone there too, and arrive
+  // with the scene.
+  coming?: readonly string[];
 };
 
 export type MoveOutcome = {
@@ -200,6 +204,7 @@ export function moveGroups(input: MoveInput): MoveOutcome {
   const named = (input.named ?? []).filter((id) => input.members.includes(id));
   const going = named.length ? [...new Set(named)] : present;
   const goes = new Set(going);
+  const comes = new Set(input.coming ?? []);
   const stays = samePlace(input.to, input.from);
   // Naming some of those here, with the place they stand at, right after
   // they came: only those came.
@@ -217,7 +222,7 @@ export function moveGroups(input: MoveInput): MoveOutcome {
   const after: PartyGroup[] = [];
   for (const group of before) {
     const waiting = samePlace(group.place, input.to);
-    const out = waiting ? group.ids : group.ids.filter((id) => goes.has(id));
+    const out = waiting ? group.ids : group.ids.filter((id) => goes.has(id) || comes.has(id));
     if (out.length) {
       out.forEach((id) => (arrived[id] = group.heard));
       lefts.push(group.left);
@@ -430,8 +435,13 @@ const elsewhere = (away: readonly PartyGroup[], roster: readonly Named[]) =>
 export function moveNote(outcome: MoveOutcome, to: string, here: readonly string[], roster: readonly Named[], waiting: readonly string[] = []): string {
   const stayed = namesOf(outcome.stayed, roster);
   const arrived = namesOf(Object.keys(outcome.arrived), roster);
+  // The lines of those the scene has just taken in are handed over here and
+  // nowhere else (party-split.ts settlePartyMove). A move that ended the split
+  // left them out, so the reply told the arrival and nothing more: a door
+  // check, a search and a watch got no word and no roll (arc run 2026-12-26).
+  const owed = waiting.length ? `Waiting on an answer here: ${waiting.join(" ")}` : "";
   if (!outcome.split) {
-    return outcome.wasSplit ? `The party is back together at ${to}: everyone is in this scene again.` : "";
+    return outcome.wasSplit ? [`The party is back together at ${to}: everyone is in this scene again.`, owed].filter(Boolean).join(" ") : "";
   }
   const head = arrived.length
     ? outcome.followed
@@ -443,10 +453,32 @@ export function moveNote(outcome: MoveOutcome, to: string, here: readonly string
   return [
     head,
     `Elsewhere now: ${elsewhere(outcome.away, roster)}. Narrate only this scene; the scene cuts to the others by itself when they act, and going where they are joins them.`,
-    waiting.length ? `Waiting on an answer here: ${waiting.join(" ")}` : "",
+    // Not on the move that has just parted them on purpose.
+    stayed.length ? "" : gatherCall(to),
+    owed,
   ]
     .filter(Boolean)
     .join(" ");
+}
+
+// The word that names the whole party in play in move_party's characterIds
+// (party-split.ts planPartyMove): one short call ends a split from any scene,
+// and a small model has no four ids to copy.
+export const EVERYONE = "everyone";
+
+// Whether a ref in a call's list of characters is that word, for the door
+// every call's arguments pass (turn-tools.ts modelCallArguments), which
+// refuses a ref that names nobody.
+export function namesEveryone(tool: string, key: string, ref: string): boolean {
+  return tool === "move_party" && key === "characterIds" && textKey(ref) === EVERYONE;
+}
+
+// The one call that ends a split, said wherever a split is told. A GM that
+// agreed out of character to put a mistaken split right called
+// update_location instead, and the split stood for two more rounds: "going
+// where the others are joins them" named no call (arc run 2026-12-26).
+function gatherCall(place: string): string {
+  return `One call ends the split, also when it was a mistake: move_party with name "${place}" and characterIds ["${EVERYONE}"].`;
 }
 
 function span(minutes: number): string {
@@ -469,6 +501,7 @@ export function splitStateBlock(input: { here: readonly string[]; place: string;
     `The party is split up. In this scene${input.place ? `, at ${input.place}` : ""}: ${present}. Elsewhere: ${elsewhere(input.away, input.roster)}.`,
     "Only those in this scene see, hear, speak or act in it, and a call reaches only them. Never narrate what the others do: the scene cuts to them by itself when they act.",
     "move_party moves those in this scene (characterIds when only some of them go); going where the others are joins them.",
+    input.place ? gatherCall(input.place) : "",
     input.behind && input.behind >= 60
       ? `The scene was away from ${present} for ${span(input.behind)}: say briefly how they spent it. A rest they took in that time passes no more of it.`
       : "",
@@ -546,7 +579,7 @@ export function sceneRefusal(name: string, args: Record<string, unknown>, away: 
     `${nameList(gone.map((sheet) => sheet.name))} ${gone.length === 1 ? "is" : "are"} not in this scene${place ? `: the party is split up, and they are at ${place}` : ": the party is split up"}.`,
     "A call reaches only who is in the scene.",
     place
-      ? `If the story has turned to them, cut the scene first with move_party (name "${place}", characterIds ${ids})${here ? `; if they have come here, move_party with name "${here}" and the same characterIds` : ""}.`
+      ? `If the story has turned to them, cut the scene first with move_party (name "${place}", characterIds ${ids})${here ? `; if they have come here, move_party with name "${here}" and the same characterIds; if the whole party is here together, move_party with name "${here}" and characterIds ["${EVERYONE}"]` : ""}.`
       : `If the story has turned to them or they have come here, call move_party first with the place and characterIds ${ids}.`,
     "Nothing was rolled or spent.",
   ].join(" ");
@@ -676,10 +709,19 @@ const NO_PLACE_WORDS = new Set(
 const GROUP_GOES =
   /\b(?:let['’]?s|let us)\s+(?:all\s+)?(?:go|get|head|move|leave|follow|be off|press on|make for|return|keep going|keep moving)\b|\b(?:take|takes|lead|leads|bring|brings|show|shows|guide|guides|get|gets|row|rows|ferry|ferries|carry|carries|walk|walks)\s+us\b|\bwe(?:\s+all)?\s+(?:go|head|leave|follow|move|press on|make for|set off|set out|return|walk|ride|row|climb|cross|enter)\b|\b(?:take|takes|taking|took)\s+the\s+lead\b|\b(?:lead|leads|leading)\s+(?:the\s+)?(?:way|party|others|group|rest|them)\b|\b(?:all|everyone|everybody)\s+(?:together|go|goes|follow|follows)\b|\bnobody\s+stays\b|\bwait(?:s|ing)?\s+(?:up|for\s+(?:me|us|him|her|them|the\s+(?:others|rest)))\b/i;
 
+// A text with the words its characters say aloud set aside, line by line.
+export function spokenAside(text: string): string {
+  return text
+    .split("\n")
+    .map((line) => line.replace(SPOKEN_SPAN, " "))
+    .join("\n");
+}
+
 // The part of a quote the players wrote as an act: what is left of it once
-// the words said aloud are set aside, and found in the players' own acts.
-// "" for a quote that is only spoken words, wherever its marks were cut.
-function narratedPart(quote: string, acts: string): string {
+// the words said aloud are set aside, and found in the players' own acts
+// (`acts`, a textKey of spokenAside). "" for a quote that is only spoken
+// words, wherever its marks were cut.
+export function narratedPart(quote: string, acts: string): string {
   return quote
     .split("\n")
     .flatMap((line) => line.replace(SPOKEN_SPAN, "\n").split("\n"))
@@ -728,7 +770,7 @@ export function parseParting(reply: string, party: readonly Named[], words: stri
   const said = textKey(words);
   const saidWords = new Set(wordsOf(words).map(textKey));
   // The players' words with what their characters say aloud set aside.
-  const acts = textKey(words.split("\n").map((line) => line.replace(SPOKEN_SPAN, " ")).join("\n"));
+  const acts = textKey(spokenAside(words));
   const entries: Placed[] = [];
   for (const entry of record.who) {
     const { name, way, to, near, quote } = (entry ?? {}) as { name?: unknown; way?: unknown; to?: unknown; near?: unknown; quote?: unknown };

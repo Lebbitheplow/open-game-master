@@ -35,6 +35,7 @@ import type { ModelTuning } from "@/lib/dm/model-tuning-logic";
 import { oneCasting, PART_LISTS } from "@/lib/dm/action-parts-logic";
 import { doorArgs, type DoorField } from "@/lib/dm/arg-coerce";
 import { sideAllyInList } from "@/lib/dm/cast-buff-allies";
+import { namesEveryone } from "@/lib/dm/party-split-logic";
 import { listSheets } from "@/lib/db/sheets";
 import { ownTurnOf } from "@/lib/dm/held-turn";
 import { generateImageTool } from "@/lib/image-tool";
@@ -678,7 +679,7 @@ export function modelCallArguments(
   return doorArgs(rawArguments, {
     ...toolFields(campaign, name),
     sheets,
-    alsoNames: (key, ref, args) => sideAllyInList(campaign.id, name, key, ref, args),
+    alsoNames: (key, ref, args) => sideAllyInList(campaign.id, name, key, ref, args) || namesEveryone(name, key, ref),
     whoseTurn: actor ? `It is ${actor.name}'s turn.` : "",
     unlisted: name === "cast_buff" ? NPC_CAST : "",
   });
