@@ -1345,7 +1345,7 @@ function handleEndTurn(
     // heroes, and the ally's turn was lost (arc run 2026-12-26, F156).
     const row = resolveEnemyRef(encounter.id, args.characterId);
     if (row && row.status === "alive") {
-      return endAllyTurn(campaign, turn, encounter, row);
+      return endAllyTurn(turn, encounter, row);
     }
     return unknownSheetRef("characterId", args.characterId, sheets);
   }
@@ -1505,7 +1505,7 @@ function handleEndTurn(
 // party's side holds back, by the GM's choice; her action for the round is
 // used, so the server's own play of the turn finds nothing left to do and
 // says nothing. A foe is refused, with what to do instead.
-function endAllyTurn(campaign: Campaign, turn: DmTurn, encounter: Encounter, row: EncounterEnemy): ToolResult {
+function endAllyTurn(turn: DmTurn, encounter: Encounter, row: EncounterEnemy): ToolResult {
   if (!allyRowIds(encounter, [row]).has(row.id)) {
     return { error: foeEndTurnRefusal(row.displayName), retry: true };
   }
