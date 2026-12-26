@@ -130,6 +130,14 @@ await test("A line cut from a passage leaves the others their own words, though 
   assert.equal(edit(text.replace("Dovik nods.", "Dovik frowns.")), 'Issa turns. [Attic: "One of us."] Dovik frowns. [Attic: "Two of them."] The rope creaks. [Attic: "Three days."]');
 });
 
+await test("What a record quotes of a passage holds no line's words.", () => {
+  const { spoken } = sealed('She gives him the coin. [Reedspeech: "I owe you my life, ferryman."]');
+  for (const quote of ['[Reedspeech: "I owe you my life, ferryman."]', "I owe you my life, ferryman.", "owe you my life", 'She gives him the coin. [Reedspeech: "I owe you my']) {
+    assert.doesNotMatch(openQuote(quote, spoken), /owe you/, quote);
+  }
+  assert.equal(openQuote("She gives him the coin.", spoken), "She gives him the coin.");
+});
+
 await test("Long text full of brackets is read at once.", () => {
   const started = performance.now();
   for (const text of ["[".repeat(20_000), "[Reedspeech: ".repeat(2_000), `[Reedspeech: "a${"\n ".repeat(6_000)}b`, `[Reedspeech: "a${" ".repeat(20_000)}b`, "*(Reedspeech)*   ".repeat(3_000)]) {
@@ -394,8 +402,35 @@ await test("A whisper is words only to the hero who follows them.", async () => 
   assert.doesNotMatch(read(oke), /must not leave/);
 });
 
+await test("A deed the story shows is remembered without the words of a line.", async () => {
+  const { withOpenQuotes } = await import("../src/lib/language/spoken-words.ts");
+  const told = 'Tamsin cuts the rope. [Reedspeech: "You gave me back my daughter."] Marla weeps.';
+  const [deed] = withOpenQuotes(world.campaignId, told, [{ kind: "deed", quote: "You gave me back my daughter." }]);
+  assert.match(deed.quote, /^\*\(Reedspeech\)\* "/);
+  assert.doesNotMatch(deed.quote, /back my daughter/);
+});
+
+await test("A bond's memory, which every seat reads, never quotes a line: a whole turn.", async () => {
+  const TURN = 'Tamsin points Marla out to the watch. [Reedspeech: "You sold me and my daughter."] Marla is led off the quay.';
+  const { listRelationships } = await import("../src/lib/db/relationships.ts");
+  const { updateGameSettings } = await import("../src/lib/db/campaigns.ts");
+  const { insertFaction } = await import("../src/lib/db/factions.ts");
+  updateGameSettings(world.campaignId, { narrationGuard: true });
+  // Deeds are only read at a table with a faction, about people it tracks.
+  insertFaction(world.campaignId, { name: "The Harbour Watch" });
+  assert.equal((await world.invoke("set_npc", { name: "Marla", location: "The quay" })).ok, true);
+  model.claims([{ for: "sold me and my daughter", claims: [{ kind: "deed", actor: tamsin.id, deed: "betrayal", quote: "You sold me and my daughter." }] }]);
+  model.script([reply({ text: TURN })]);
+  await model.turn(world, "I betray Marla and hand her to the watch.", tamsin.id, tamsin.userId);
+  await settleQueue(world.campaignId);
+  model.claims([]);
+  const bond = listRelationships(world.campaignId).find((entry) => entry.subjectName === "Marla" && entry.characterId === tamsin.id);
+  assert.match(bond?.memories.at(-1)?.text ?? "", /^\*\(Reedspeech\)\* "/);
+  assert.deepEqual(cellsWith(/sold me and/).filter((cell) => !cell.startsWith("dm_turns.")), ["campaign_messages.spoken_json"]);
+});
+
 await test("At the end of it all, nothing the table can read holds the words.", () => {
-  assert.deepEqual(cellsWith(/takes the ferry|crosses before|late again|quietly past/).filter((cell) => !cell.startsWith("dm_turns.")), ["campaign_messages.spoken_json"]);
+  assert.deepEqual(cellsWith(/takes the ferry|crosses before|late again|quietly past|sold me and/).filter((cell) => !cell.startsWith("dm_turns.")), ["campaign_messages.spoken_json"]);
   assert.ok(getCampaignById(world.campaignId));
 });
 

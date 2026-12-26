@@ -222,6 +222,19 @@ export function sealSpoken(
   return { text: out + text.slice(cursor), spoken: lines.map((line) => line.entry) };
 }
 
+// A sentence quoted from the narration as it was told, for a record the whole
+// table reads. One that quotes a line, or a part of it, says how it sounds.
+export function openQuote(quote: string, spoken: readonly SpokenWords[]): string {
+  const text = spoken.reduce((left, { mark, shown }) => left.split(mark).join(shown), quote);
+  const said = textKey(text).split(" ").filter(Boolean);
+  const line = spoken.find(({ mark }) => {
+    const words = ` ${textKey(wordsOf(mark))} `;
+    // Three words together are the line's; a shorter quote is all of it.
+    return said.length < 3 ? said.length > 0 && words.includes(` ${said.join(" ")} `) : said.some((_, at) => at + 3 <= said.length && words.includes(` ${said.slice(at, at + 3).join(" ")} `));
+  });
+  return line ? line.shown : text;
+}
+
 // Who speaks each line, by the words the sealed passages hold. A line whose
 // words went is kept under the ones that stand for it, the nth quotation of
 // one the nth of the other; two people's lines that now read the same are

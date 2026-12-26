@@ -1,7 +1,7 @@
 import { tableAuthors } from "@/lib/db/homebrew";
 import { listSheets } from "@/lib/db/sheets";
 import { languagesNamedIn } from "@/lib/homebrew/language-data";
-import { hear, heardLine, mayHoldSpoken, sealSpoken, shownLine, spokenStream, wordsOf, type SpokenWords } from "@/lib/language/spoken-logic";
+import { hear, heardLine, mayHoldSpoken, openQuote, sealSpoken, shownLine, spokenStream, wordsOf, type SpokenWords } from "@/lib/language/spoken-logic";
 import { languagesOnShelves, writtenIn } from "@/lib/language/table-dictionaries";
 import { followsLanguage } from "@/lib/language/understands-logic";
 
@@ -56,6 +56,13 @@ export function sealTakes(campaignId: string, takes: readonly string[], before: 
 export function noteFor(campaignId: string, note: string): (sheetId: string) => string {
   const { texts, spoken } = sealTakes(campaignId, [note]);
   return (sheetId) => hear(texts[0], spoken.filter((entry) => !sheetId || entry.by.includes(sheetId)).map(heardLine));
+}
+
+// What the reader quoted from a narration, for the records it is copied into
+// (a bond's memory, which every seat reads): no line's words with it.
+export function withOpenQuotes<T extends { quote: string }>(campaignId: string, told: string, claims: readonly T[]): T[] {
+  const { spoken } = claims.length ? sealTakes(campaignId, [told]) : { spoken: [] };
+  return spoken.length ? claims.map((claim) => ({ ...claim, quote: openQuote(claim.quote, spoken) })) : [...claims];
 }
 
 // The narration's stream, its lines sealed as they are written.
