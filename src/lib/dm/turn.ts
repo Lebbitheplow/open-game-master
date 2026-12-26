@@ -12,7 +12,7 @@ import { turnClockMinutes } from "@/lib/db/clock-moves";
 import { armsWatchRow } from "@/lib/dm/after-roll-table";
 import { noteToolCallHealth } from "@/lib/tool-call-health";
 import { spellMechanicsFor } from "@/lib/content";
-import { getCampaignById, listMembers, setFloor, type Campaign } from "@/lib/db/campaigns";
+import { getCampaignById, getFloor, listMembers, setFloor, type Campaign, type Floor } from "@/lib/db/campaigns";
 import { spotlightOn } from "@/lib/dm/spotlight-logic";
 import {
   failStaleRunningTurns,
@@ -896,6 +896,20 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   const markBefore = storyMarkFor(campaignId);
   let failed = "";
   let spotlightSet = false;
+  // The question this turn has put to the players (request_player_input):
+  // the floor as it stood before it, and the telling it was asked beside.
+  // The last question of a turn is the one the table reads, and a question
+  // asked beside a telling a correction takes back goes with it: "It is
+  // dawn, the party is rested" stood over a midnight scene, naming all four,
+  // while the real question was Pip's (arc run 2026-12-26, turn 5a4722).
+  let asked = null as { before: Floor; floor: Floor; beside: string } | null;
+  // A question taken back with its telling, asked again if that telling
+  // turns out to be the turn's story after all.
+  let unasked = null as { floor: Floor; beside: string } | null;
+  const putFloor = (floor: Floor) => {
+    setFloor(campaignId, floor);
+    publishPersisted(campaignId, "floor_changed", { floor });
+  };
 
   const imageEnabled =
     campaign.settings.imageGenerationEnabled && campaign.settings.autoImages;
@@ -1048,6 +1062,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     const narration = turn.narrationParts.pop();
     if (narration) {
       withheld = { narration, read: partReads.get(narration) ?? null };
+      if (asked && asked.beside === narration) {
+        unasked = { floor: asked.floor, beside: narration };
+        putFloor(asked.before);
+        asked = null;
+        spotlightSet = false;
+      }
     }
   };
   // What the current call streamed to the draft, and how many narration
@@ -1788,12 +1808,16 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // Spotlight: hand the floor to the named characters. Not during a
     // fight: the initiative order owns the floor there, and a spotlight
     // would block the player whose turn it is (issue 17).
-    if (inputCalls.length && !spotlightSet && !fightOwnsFloor(campaignId)) {
-      const named = parseSpotlightSheets(inputCalls[0].rawArguments, sheets, sheetsById);
+    // The newest question wins, in a reply and in a turn: a second one was
+    // answered "Floor updated" and changed nothing.
+    if (inputCalls.length && !fightOwnsFloor(campaignId)) {
+      const named = inputCalls.map((inputCall) => parseSpotlightSheets(inputCall.rawArguments, sheets, sheetsById)).findLast((entry) => entry !== null);
       if (named) {
         const floor = spotlightOn(named.sheets, named.prompt, campaign.gameSettings.multiCharacter === "all_active");
-        setFloor(campaignId, floor);
-        publishPersisted(campaignId, "floor_changed", { floor });
+        const before: Floor = asked?.before ?? getFloor(campaignId);
+        putFloor(floor);
+        asked = { before, floor, beside: turn.narrationParts[turn.narrationParts.length - 1] === narration ? narration : "" };
+        unasked = null;
         spotlightSet = true;
       }
     }
@@ -2690,6 +2714,13 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     turn.narrationParts.push(kept.narration);
     if (kept.read) {
       partReads.set(kept.narration, kept.read);
+    }
+    // And the question it asked is asked after all, unless the turn has
+    // asked another since.
+    const again = unasked as { floor: Floor; beside: string } | null;
+    if (again && again.beside === kept.narration && !spotlightSet && !fightOwnsFloor(campaignId)) {
+      putFloor(again.floor);
+      spotlightSet = true;
     }
     saveDmTurn(turn);
   }
