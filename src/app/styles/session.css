@@ -825,3 +825,37 @@ html[data-effects="low"] .dice-tray-result-fresh[data-crit="nat1"] { animation: 
   padding-top: var(--session-hold-clear-story, 0px);
   transition: padding-top var(--dur-move, 260ms) var(--ease-settle, ease-out);
 }
+
+/* Ask the GM open on a phone: the question box and Ask stay on the screen.
+   The panel never gave way, so on a short phone they lay under the tab bar,
+   and under the keyboard on every phone; a table without a fight could not
+   even scroll to them. The dock and its panel step aside (display: contents),
+   so their parts share the column with the story and the Hand: the Hand gives
+   way first, then the list of answers, and the question never does. The story
+   keeps about three lines. */
+@media (max-width: 639px) {
+  .cine-chat [data-ask-dock][data-open], .cine-chat [data-ask-dock][data-open] > div { display: contents; }
+  .cine-chat [data-ask-dock][data-open] > button { flex: none; border-top: 1px solid var(--color-stone-900); }
+  .cine-chat [data-ask-dock][data-open] [data-ask-list] { flex: 0 1 auto; min-height: 0; max-height: 11.75rem; overscroll-behavior: contain; }
+  .cine-chat [data-ask-dock][data-open] form { flex: none; }
+  .cine-chat:has([data-ask-dock][data-open]) { overflow-x: hidden; overflow-y: auto; }
+  .cine-chat:has([data-ask-dock][data-open]) > .session-transcript { min-height: 4.5rem; }
+  .cine-chat:has([data-ask-dock][data-open]) .session-desk { flex-shrink: 1000; }
+}
+/* Too short for both boxes: the strips over the row (an offer), the round, the
+   Hand and the message box stand down until Ask is closed. They stay mounted,
+   so a draft is kept. */
+@media (max-width: 639px) and (max-height: 799px) {
+  .cine-chat:has([data-ask-dock][data-open]) .session-desk,
+  .cine-chat .session-compose-support:has(> [data-ask-dock][data-open]) > :not([data-ask-dock]) { display: none; }
+}
+/* The smallest phones, and a keyboard over the question: the tab bar, then
+   the header, stand down too, as they do for the message box (hand.css). By the height alone, not the focus: a tap on a chip
+   must not move the page under the finger. */
+@media (max-width: 639px) and (max-height: 620px) {
+  .theme-table.cine-stage:has(.cine-chat [data-ask-dock][data-open]) .cine-bottombar { display: none; }
+  .cine-chat:has([data-ask-dock][data-open]) > .session-transcript { min-height: 0; }
+}
+@media (max-width: 639px) and (max-height: 500px) {
+  .theme-table.cine-stage:has(.cine-chat [data-ask-dock][data-open]) .cine-header { display: none; }
+}
