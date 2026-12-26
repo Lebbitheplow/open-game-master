@@ -24,7 +24,7 @@ import { observersDisadvantaged } from "@/lib/dm/genre-cc-a-checks";
 import { charmedBy } from "@/lib/dm/enemy-profile";
 import { getSheetById } from "@/lib/db/sheets";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
-import { enemyExhaustion } from "@/lib/dm/monster-abilities";
+import { wornOnChecks } from "@/lib/dm/monster-abilities";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
 import { stealthyAlone } from "@/lib/dm/mt-srd-ranger";
@@ -201,7 +201,7 @@ export function rollContest(
   const derivation = rollDerivation(opponent.conditions, "skill_check", ability);
   // Exhaustion's first level costs every ability check disadvantage, a
   // creature's as a character's (src/lib/dm/monster-abilities.ts).
-  const worn = enemyExhaustion(opponent.conditions) >= 1;
+  const worn = wornOnChecks(opponent.conditions, ability);
   // A check effect set on an enemy of the fight (set_effect) rides its side.
   const effect = opponent.enemyId ? effectOutcome(campaign.id, { kind: "enemy", id: opponent.enemyId }, "check") : null;
   const advantage = mergeAdvantage([

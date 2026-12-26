@@ -40,6 +40,7 @@ import { holdsFeature as holds } from "@/lib/srd/trait-rules";
 import { toolError, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { isNamed, nameChoice } from "@/lib/srd/feature-names";
+import { conditionBlocksDash } from "@/lib/srd/condition-effect-queries";
 export { bonusRouteFor, noBonusRoute, type BonusRoute, type MoveAction } from "@/lib/dm/bonus-routes";
 
 // The resources patch that spends `points` ki, or an error when the
@@ -147,6 +148,10 @@ export function spendKiTechnique(
   }
   let flags: { dashed?: boolean; dashes?: number; disengaged?: boolean; flurryStrikes?: number } = {};
   const dash = technique === "step of the wind" && (isNamed(variant ?? "", "step of the wind dash") || textKey(nameChoice(variant ?? "") ?? "") === "dash");
+  const worn = dash ? conditionBlocksDash(sheet.conditions) : null;
+  if (worn) {
+    return { error: `${sheet.name} is at ${worn} and cannot Dash. No ki was spent; Step of the Wind may Disengage instead.`, refused: "rules" };
+  }
   if (technique === "flurry") {
     // Intoxicated Frenzy (Drunken Master 17) raises it to five.
     flags = { flurryStrikes: authoredFlurryStrikes(sheet) ?? 2 };

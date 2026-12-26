@@ -129,6 +129,7 @@ import { toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors
 import { textKey } from "@/lib/language/text-logic";
 import { holdsFeature, isConditionNamed } from "@/lib/srd/feature-names";
 import { revisedOnlySpell, revisedOnlySpellProblem } from "@/lib/content/edition";
+import { conditionCantripsOnly } from "@/lib/srd/condition-effect-queries";
 
 // Which tool the cast came through. It decides two things only: whether a
 // casting whose shares are resolved one call at a time (Eldritch Blast's
@@ -401,6 +402,12 @@ export function castSpell(
   // that keys a spell by name reads (src/lib/content/index.ts
   // spellEngineName). The copy's own name is what is spent and held.
   const engine = facts?.runsAs ?? name;
+  // Strife 6 leaves the caster their cantrips. A casting already begun is
+  // finished: it was cast before the level came.
+  const strained = !completing && (facts?.level ?? input.level ?? 0) > 0 ? conditionCantripsOnly(sheet.conditions) : null;
+  if (strained) {
+    return { error: `${sheet.name} is at ${strained} and can cast no spell but a cantrip until it eases. Nothing was spent.`, refused: "rules" };
+  }
   const encounter = getActiveEncounter(campaign.id);
   const inFight = inRunningFight(encounter);
   // SRD 5.1, Longer Casting Times: in a fight a spell of a minute or more,

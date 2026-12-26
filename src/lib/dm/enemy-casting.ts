@@ -37,6 +37,8 @@ import {
 } from "@/lib/dm/monster-abilities";
 import { toolError, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
+import { conditionCantripsOnly } from "@/lib/srd/condition-effect-queries";
+import type { Strain } from "@/lib/dm/save-strain";
 
 // An enemy's special action or spell aimed at the party (cast_at_player and
 // aoe_damage with casterEnemyId): it is the creature's action for the round
@@ -74,6 +76,8 @@ export type EnemyUse = {
   also?: string[];
   endsOnDamage?: boolean;
   failBy?: { margin: number; condition: string };
+  // Fatigue, strife or rattled, laid when the table plays the Level Up add-on.
+  strain?: Strain[];
   // The second save the same use forces, by the ability it is read as
   // (src/lib/dm/ability-entries.ts): the result names it for the DM.
   followUp?: string;
@@ -204,6 +208,10 @@ export function prepareEnemyUse(campaign: Campaign, input: Input): EnemyUse | To
     const resolved = spellMechanicsFor({ spell: spellName, userIds: authors });
     const facts = spellFactsFor(spellName, authors);
     const level = listed?.level ?? resolved?.spellLevel ?? facts?.level ?? 0;
+    const strained = level > 0 ? conditionCantripsOnly(enemy.conditions) : null;
+    if (strained) {
+      return { error: `${enemy.displayName} is at ${strained} and can cast nothing but cantrips. It can cast one, use an ability, or attack.`, retry: true };
+    }
     use.name = resolved?.name ?? facts?.name ?? spellName;
     use.magical = true;
     if (resolved?.concentration) {
@@ -326,6 +334,7 @@ export function prepareEnemyUse(campaign: Campaign, input: Input): EnemyUse | To
         ...(ability.also?.length ? { also: ability.also } : {}),
         ...(ability.endsOnDamage ? { endsOnDamage: true } : {}),
         ...(ability.failBy ? { failBy: ability.failBy } : {}),
+        ...(ability.strain ? { strain: ability.strain } : {}),
         ...(second ? { followUp: second.name } : {}),
         ...(ability.immuneAfter ? { immuneAfter: ability.immuneAfter } : {}),
         magical: Boolean(ability.magical),

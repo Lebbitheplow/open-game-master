@@ -1,0 +1,204 @@
+// The Level Up add-on at a table (issue #1586), through the doors play uses:
+// laid and eased on heroes and creatures, what the levels stop, rests, the
+// way back from the dead and a doom's end; refused where the add-on is off;
+// and the switch, which deletes nothing. Every check reads a stored row or a
+// handler's refusal. Dice forced.
+import assert from "node:assert/strict";
+import { openWorld } from "./lib/enforce-world.mjs";
+import { combatKit } from "./lib/enforce-combat.mjs";
+import { suite } from "./lib/enforce-harness.mjs";
+
+const { test, finish } = suite("test-level-up-addon");
+const { RATTLED, DOOMED } = await import("../src/lib/srd/level-up-logic.ts");
+const encounters = await import("../src/lib/db/encounters.ts");
+const { getDatabase } = await import("../src/lib/db/core.ts");
+const { settleDoom } = await import("../src/lib/dm/level-up-tracks.ts");
+const { returnToLife } = await import("../src/lib/dm/heal-spell.ts");
+const { renderVariantRules } = await import("../src/lib/dm/rules-logic.ts");
+
+const world = await openWorld({ gameSettings: { levelUp: true }, campaign: { maxPlayers: 8, startingLevel: 11 } });
+const plain = await openWorld();
+const mage = {
+  name: "Mira", class: "wizard", level: 11, maxHp: 60,
+  abilities: { str: 10, dex: 14, con: 14, int: 18, wis: 12, cha: 10 },
+  spellcasting: { ability: "int", spells: ["Fireball", "Hold Person"], cantrips: ["Fire Bolt"], slots: { 1: { max: 4, used: 0 }, 3: { max: 3, used: 0 } } },
+};
+const mira = world.addHero(mage);
+const kara = world.addHero({ name: "Kara", class: "fighter", level: 5, maxHp: 50, abilities: { str: 16, dex: 12, con: 14, int: 10, wis: 10, cha: 10 } });
+
+const kit = await combatKit(world);
+const lay = (who, condition, extra = {}) => world.invoke("set_condition", { ...who, condition, reason: "a hard road", ...extra });
+const ease = (who, condition) => world.invoke("clear_condition", { ...who, condition, reason: "rested" });
+const of = (id) => world.sheet(id).conditions;
+const clean = (id) => world.patch(id, { conditions: [], conditionMeta: {}, exhaustion: 0 });
+const storedOn = (id) => JSON.parse(getDatabase().prepare("SELECT conditions_json FROM character_sheets WHERE id = ?").get(id).conditions_json);
+
+await test("each call adds one level, beside exhaustion and never into it", async () => {
+  clean(kara.id);
+  for (const level of [1, 2, 3]) {
+    const out = await lay({ characterId: kara.id }, "fatigue");
+    assert.equal(out.ok, true, out.error);
+    assert.deepEqual(of(kara.id), [`fatigue ${level}`]);
+  }
+  const tired = await lay({ characterId: kara.id }, "exhaustion");
+  assert.equal(tired.ok, true, tired.error);
+  assert.equal(world.sheet(kara.id).exhaustion, 1);
+  assert.deepEqual(of(kara.id), ["fatigue 3"], "exhaustion touched the fatigue");
+  const better = await ease({ characterId: kara.id }, "fatigue");
+  assert.equal(better.ok, true, better.error);
+  assert.deepEqual(of(kara.id), ["fatigue 2"]);
+});
+
+await test("strife 5 brings a madness, fatigue 7 a doom with its hours", async () => {
+  clean(kara.id);
+  world.patch(kara.id, { conditions: ["strife 4"] });
+  const mad = await lay({ characterId: kara.id }, "strife");
+  assert.equal(mad.ok, true, mad.error);
+  assert.ok(mad.result.madness, JSON.stringify(mad.result));
+  clean(kara.id);
+  world.patch(kara.id, { conditions: ["fatigue 6"] });
+  const last = await lay({ characterId: kara.id }, "fatigue");
+  assert.equal(last.ok, true, last.error);
+  assert.deepEqual(of(kara.id), ["fatigue 7", DOOMED]);
+  const { rounds } = world.sheet(kara.id).conditionMeta[DOOMED];
+  assert.ok(rounds >= 2 * 600 && rounds <= 24 * 600, `${rounds} rounds is not 2d12 hours`);
+});
+
+await test("a doom that runs out kills", () => {
+  settleDoom(world.campaign(), null, kara.id);
+  assert.equal(world.sheet(kara.id).deathSaves?.dead, true);
+  world.patch(kara.id, { currentHp: 50, deathSaves: null });
+  clean(kara.id);
+});
+
+await test("a long rest eases each track by one", async () => {
+  world.patch(kara.id, { conditions: ["fatigue 3", "strife 1"], exhaustion: 2 });
+  const rest = await world.invoke("take_rest", { kind: "long" });
+  assert.equal(rest.ok, true, rest.error);
+  assert.deepEqual(of(kara.id), ["fatigue 2"]);
+  assert.equal(world.sheet(kara.id).exhaustion, 1);
+});
+
+await test("the weary hold the march to what they can keep", async () => {
+  clean(kara.id);
+  world.patch(kara.id, { conditions: ["fatigue 4"] });
+  const brisk = await world.invoke("travel", { hours: 2, pace: "normal" });
+  assert.equal(brisk.ok, false, JSON.stringify(brisk.result));
+  assert.match(brisk.error, /fatigue 4/);
+  const slow = await world.invoke("travel", { hours: 2, pace: "slow" });
+  assert.equal(slow.ok, true, slow.error);
+  clean(kara.id);
+});
+
+await test("in a fight: no Dash, no leveled spell, one act a turn, and a creature's own levels", async () => {
+  await world.beginFight([{ monster: "goblin", count: 1 }], { heroFaces: { [mira.id]: 20 } });
+  const [goblin] = world.enemies();
+  world.patch(mira.id, { conditions: ["fatigue 1"] });
+  const dash = await world.invoke("take_action", { characterId: mira.id, action: "dash" });
+  assert.equal(dash.ok, false, JSON.stringify(dash.result));
+  assert.match(dash.error, /fatigue 1/);
+  world.patch(mira.id, { conditions: ["strife 6"] });
+  const big = await world.invoke("cast_at_enemy", { characterId: mira.id, targetEnemyId: goblin.id, spell: "Hold Person", level: 3 });
+  assert.equal(big.ok, false, JSON.stringify(big.result));
+  assert.match(big.error, /strife 6/);
+  assert.equal(world.sheet(mira.id).spellcasting.slots["3"].used, 0, "the refused spell cost its slot");
+  clean(mira.id);
+
+  const set = await lay({ enemyId: goblin.id }, "fatigue 3");
+  assert.equal(set.ok, true, set.error);
+  assert.deepEqual(encounters.getEnemy(goblin.id).conditions, ["fatigue 3"]);
+  const rattled = await lay({ enemyId: goblin.id }, "rattled");
+  assert.equal(rattled.ok, true, rattled.error);
+  assert.ok(encounters.getEnemy(goblin.id).conditions.includes(RATTLED));
+});
+
+await test("a block's failed save lays a level of strife here", async () => {
+  const [goblin] = world.enemies();
+  const dread = { name: "Dread Gaze", save: "wis", dc: 30, halfOnSave: false, strain: [{ name: "strife", levels: 1 }] };
+  kit.setEnemy(goblin.id, { stats: { specials: [dread] }, conditions: [], conditionMeta: {} });
+  clean(kara.id);
+  const gaze = await world.invoke("cast_at_player", { casterEnemyId: goblin.id, enemyAbility: "Dread Gaze", characterId: kara.id });
+  assert.equal(gaze.ok, true, gaze.error);
+  assert.deepEqual(of(kara.id), ["strife 1"], JSON.stringify(gaze.result));
+});
+
+await test("the same dread as an area lays it on everyone it catches", async () => {
+  clean(kara.id);
+  kit.freshRound();
+  const [goblin] = world.enemies();
+  const wave = await world.invoke("aoe_damage", { casterEnemyId: goblin.id, enemyAbility: "Dread Gaze", characterIds: [kara.id, mira.id] });
+  assert.equal(wave.ok, true, wave.error);
+  assert.deepEqual([of(kara.id), of(mira.id)], [["strife 1"], ["strife 1"]], JSON.stringify(wave.result));
+  clean(kara.id);
+  clean(mira.id);
+});
+
+await test("the way back from the dead eases each track by one and ends the doom", () => {
+  world.patch(kara.id, { currentHp: 0, conditions: ["fatigue 7", DOOMED, "strife 2"], conditionMeta: { [DOOMED]: { rounds: 600 } }, deathSaves: { successes: 0, failures: 3, stable: false, dead: true } });
+  returnToLife(world.campaign(), null, world.sheet(kara.id), { hp: 1, ordeal: false, name: "Revivify", reason: "Revivify" });
+  assert.deepEqual(of(kara.id), ["fatigue 6", "strife 1"]);
+  world.patch(kara.id, { currentHp: 50 });
+  clean(kara.id);
+});
+
+await test("strife 6 leaves a creature its cantrips", async () => {
+  const [goblin] = world.enemies();
+  kit.setEnemy(goblin.id, {
+    stats: { spellcasting: { ability: "cha", dc: 15, attack: 7, casterLevel: 5, slots: { 3: 2 }, spells: [{ name: "Fireball", level: 3 }] } },
+    conditions: ["strife 6", "fatigue 3"],
+  });
+  const cast = await world.invoke("cast_at_player", { casterEnemyId: goblin.id, spell: "Fireball", characterId: kara.id });
+  assert.equal(cast.ok, false, JSON.stringify(cast.result));
+  assert.match(cast.error, /strife 6/);
+});
+
+await test("off: refused with the reason, and a story word stays a story word", async () => {
+  const hero = plain.addHero({ name: "Osk" });
+  const no = await plain.invoke("set_condition", { characterId: hero.id, condition: "fatigue 2", reason: "x" });
+  assert.equal(no.ok, false, JSON.stringify(no.result));
+  const story = await plain.invoke("set_condition", { characterId: hero.id, condition: "rattled", reason: "x" });
+  assert.equal(story.ok, true, story.error);
+  assert.deepEqual(plain.sheet(hero.id).conditions, ["rattled"]);
+});
+
+await test("the switch: levels vanish and stop applying, outlive a write, and come back as they were", async () => {
+  clean(kara.id);
+  world.patch(kara.id, { conditions: ["fatigue 3", RATTLED], conditionMeta: { [RATTLED]: { rounds: 7 } } });
+  const [goblin] = world.enemies();
+  const foeBefore = encounters.getEnemy(goblin.id).conditions;
+  world.signIn(world.owner);
+  const settings = await world.route("campaigns/[campaignId]/settings");
+  const flip = async (levelUp) => {
+    const answer = await settings.PATCH(
+      new Request("http://localhost/x", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ levelUp }) }),
+      { params: Promise.resolve({ campaignId: world.campaignId }) },
+    );
+    assert.equal(answer.status, 200, JSON.stringify(await answer.clone().json()));
+    assert.equal(world.campaign().gameSettings.levelUp, levelUp);
+  };
+  const rules = await world.route("campaigns/[campaignId]/rules");
+  const told = await (await rules.GET(new Request("http://localhost/x"), { params: Promise.resolve({ campaignId: world.campaignId }) })).json();
+  assert.equal(told.levelUpOffered, true);
+  assert.deepEqual(told.levelUpHeld, [`Kara: fatigue 3, ${RATTLED}`]);
+
+  await flip(false);
+  assert.deepEqual(of(kara.id), []);
+  assert.deepEqual(world.sheet(kara.id).conditionMeta, {});
+  assert.deepEqual(encounters.getEnemy(goblin.id).conditions, []);
+  assert.equal(renderVariantRules(world.campaign().gameSettings.variantRules, world.campaign().gameSettings.levelUp), "");
+  // Play goes on and writes the row.
+  const prone = await lay({ characterId: kara.id }, "prone");
+  assert.equal(prone.ok, true, prone.error);
+  await ease({ characterId: kara.id }, "prone");
+  await lay({ enemyId: goblin.id }, "prone");
+  assert.deepEqual(of(kara.id), []);
+  assert.deepEqual(storedOn(kara.id), ["fatigue 3", RATTLED], "the levels left the row");
+
+  await flip(true);
+  assert.deepEqual(of(kara.id), ["fatigue 3", RATTLED]);
+  assert.deepEqual(world.sheet(kara.id).conditionMeta, { [RATTLED]: { rounds: 7 } });
+  assert.deepEqual([...encounters.getEnemy(goblin.id).conditions].sort(), [...foeBefore, "prone"].sort());
+});
+
+finish();
+world.close();

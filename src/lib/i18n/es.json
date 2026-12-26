@@ -15806,7 +15806,23 @@
     "Optional. Shown above the dictionary.": "Opcional. Se muestra encima del diccionario.",
     "The dictionary runs to {count} characters, and a language keeps {maximum} at most. Shorten it.": "El diccionario tiene {count} caracteres y un idioma guarda {maximum} como máximo. Acórtalo.",
     "The notes on speaking it run to {count} characters, and a language keeps {maximum} at most. Shorten them.": "Las notas sobre cómo hablarlo tienen {count} caracteres y un idioma guarda {maximum} como máximo. Acórtalas.",
-    "sela = water, river (SEH-lah)\noru = friend (OH-roo)": "sela = agua, río (SEH-lah)\noru = amigo (OH-roo)"
+    "sela = water, river (SEH-lah)\noru = friend (OH-roo)": "sela = agua, río (SEH-lah)\noru = amigo (OH-roo)",
+    "Level Up add-on": "Complemento Level Up",
+    "Adds Level Up's fatigue and strife, two tracks of seven levels beside exhaustion, with rattled and doomed, and the creatures and items that use them.": "Añade la fatiga y la aflicción de Level Up, dos escalas de siete niveles junto al cansancio, además de alterado y condenado, y las criaturas y objetos que los usan.",
+    "Also in the campaigns I make next": "También en mis próximas campañas",
+    "Switch the Level Up add-on off?": "¿Desactivar el complemento Level Up?",
+    "Switch it off": "Desactivar",
+    "These stop applying now: {list}.": "Esto deja de aplicarse ahora: {list}.",
+    "Fatigue, strife, rattled and doomed stop applying and no longer show on any sheet. Level Up's own creatures and items are not offered any more. Nothing is deleted: switch it on again and every level is back as it was.": "La fatiga, la aflicción, alterado y condenado dejan de aplicarse y ya no aparecen en ninguna hoja. Las criaturas y objetos propios de Level Up dejan de ofrecerse. No se borra nada: actívalo de nuevo y cada nivel vuelve a estar como estaba.",
+    "Your defaults could not be saved.": "No se pudieron guardar tus valores predeterminados.",
+    "{name} is worn down by strife: an action or a bonus action this turn, not both, and the {other} is already spent. {what} does not happen.": "La aflicción pesa sobre {name}: una acción o una acción adicional este turno, no ambas, y la {other} ya está gastada. {what} no ocurre.",
+    "Strife this deep leaves {name} only cantrips.": "Una aflicción tan profunda solo le deja trucos a {name}.",
+    "You are too fatigued to Dash.": "Tienes demasiada fatiga para Correr.",
+    "{name} is too fatigued to Dash.": "{name} tiene demasiada fatiga para Correr.",
+    "fatigue {level}": "fatiga {level}",
+    "strife {level}": "aflicción {level}",
+    "rattled (no reactions)": "alterado (sin reacciones)",
+    "doomed (to die)": "condenado (a morir)"
   },
   "contexts": {
     "Surface": {

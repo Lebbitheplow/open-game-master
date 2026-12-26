@@ -4,7 +4,8 @@
 // ends, as the rules have it.
 //   Lesser Restoration: one of blinded, deafened, paralyzed, poisoned.
 //   Greater Restoration: one level of exhaustion, or charmed, petrified,
-//     one curse, or one reduction to the hit point maximum.
+//     one curse, or one reduction to the hit point maximum. At a table with
+//     the Level Up add-on one level of fatigue or strife is one more choice.
 //   Remove Curse: every curse (Bestow Curse's "cursed (...)" among them).
 // This module imports mutations (for the slot spend) through its caller's
 // cast function and must never be imported by it.
@@ -25,6 +26,9 @@ import type { ToolResult } from "@/lib/dm/tool-errors";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { ABILITY_DRAIN } from "@/lib/srd/ability-drain-logic";
 import { breakCursedAttunements } from "@/lib/srd/cursed-items";
+import { LEVEL_TRACKS, trackOf, withTrackLevel, type LevelTrack } from "@/lib/srd/level-up-logic";
+
+const isTrack = (entry: string): entry is LevelTrack => (LEVEL_TRACKS as readonly string[]).includes(entry);
 
 type Cast = (args: Record<string, unknown>) => ToolResult;
 
@@ -55,8 +59,14 @@ export function curePlan(
       ? (sheet.exhaustion ?? 0) > 0
         ? ["exhaustion"]
         : []
+      : isTrack(entry)
+      ? sheet.conditions.filter((name) => trackOf(name)?.track === entry)
       : sheet.conditions.filter((name) => (entry === "cursed" ? isCurse(name) : entry === DRAINED ? MAX_HP_DRAIN.test(name.trim()) : entry === SCORE_DRAINED ? ABILITY_DRAIN.test(name.trim()) : name.toLowerCase() === entry));
-  const offered = cures.conditions.filter((entry) => !word || entry === word || (entry === "cursed" && isCurse(word)));
+  // Whatever lifts a level of exhaustion lifts one of fatigue or strife, held
+  // only where the add-on is played (src/lib/srd/level-up-logic.ts), and after
+  // everything the spell's own text lists.
+  const lifts = cures.conditions.includes("exhaustion") ? [...cures.conditions, ...LEVEL_TRACKS] : cures.conditions;
+  const offered = lifts.filter((entry) => !word || entry === word || (entry === "cursed" && isCurse(word)));
   const held = offered.map(heldFor).filter((found) => found.length);
   const chosen = cures.all ? held.flat() : (held[0] ?? []).slice(0, 1);
   return {
@@ -118,11 +128,13 @@ export function castCure(
   const word = (input.variant ?? "").trim();
   const curse = cures.conditions.includes("cursed") && (cures.all || (!plan.conditions.length && !plan.exhaustion && (!word || isCurse(word))));
   const unbound = curse ? breakCursedAttunements(fresh.equipment) : { equipment: fresh.equipment, broken: [] as string[] };
-  const ended = [...plan.conditions, ...(plan.exhaustion ? ["one level of exhaustion"] : []), ...unbound.broken.map((name) => `the attunement to ${name} (its curse stays with the item)`)];
+  const tracks = plan.conditions.flatMap((name) => trackOf(name) ?? []);
+  const outright = plan.conditions.filter((name) => !trackOf(name));
+  const ended = [...outright, ...tracks.map(({ track }) => `one level of ${track}`), ...(plan.exhaustion ? ["one level of exhaustion"] : []), ...unbound.broken.map((name) => `the attunement to ${name} (its curse stays with the item)`)];
   if (ended.length) {
-    const cleared = removeConditions(fresh.conditions, fresh.conditionMeta, plan.conditions);
+    const cleared = removeConditions(fresh.conditions, fresh.conditionMeta, outright);
     const patch: FullPatchSheetInput = {
-      conditions: cleared.conditions,
+      conditions: tracks.reduce((held, { track, level }) => withTrackLevel(held, track, level - 1), cleared.conditions),
       conditionMeta: cleared.meta,
       ...(plan.exhaustion ? exhaustionPatch(fresh, (fresh.exhaustion ?? 0) - 1) : {}),
       ...(unbound.broken.length ? { equipment: unbound.equipment } : {}),

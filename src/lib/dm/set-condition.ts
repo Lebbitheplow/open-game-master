@@ -56,6 +56,11 @@ import { conditionByTableWord } from "@/lib/dm/condition-words-logic";
 import { afflictionStress } from "@/lib/dm/afflictions";
 // The marks that end when their holder is incapacitated (Hexblade's Curse).
 import { endIncapacitationHeld } from "@/lib/dm/ar-wbf-warlock-marks";
+import { addOnRefusal, doomMeta, raiseTrack, tracksPlayed } from "@/lib/dm/level-up-tracks";
+import { DOOMED, levelUpName, namedTrack, RATTLED } from "@/lib/srd/level-up-logic";
+
+// The two conditions Level Up shares with a 5.1 spell (Slow, Confusion).
+const LEVEL_UP_SHARED = ["slowed", "confused"];
 
 // A sheet holds this many conditions at once (the stored list's own cap).
 export const MAX_CONDITIONS = 15;
@@ -413,7 +418,23 @@ export function handleSetCondition(
     }
     return raiseExhaustion(campaign, turnId, sheet, reason);
   }
-  const normalized = canonicalCondition(raw);
+  const levelUp = tracksPlayed(campaign);
+  const stray = addOnRefusal(campaign, raw);
+  if (stray) {
+    return stray;
+  }
+  // Fatigue and strife rise a level a call, as exhaustion does. What cannot
+  // tire (a skeleton, "Condition Immunities exhaustion") gains no fatigue.
+  const track = levelUp ? namedTrack(raw)?.track : undefined;
+  if (track) {
+    const immune = conditionImmunity(campaign, sheet, track, false, args.sourceEnemyId)
+      ?? (track === "fatigue" ? conditionImmunity(campaign, sheet, "exhaustion", false, args.sourceEnemyId) : null);
+    if (immune) {
+      return { error: `${sheet.name} cannot gain ${track}: ${immune}. No level was added.`, refused: "rules" };
+    }
+    return raiseTrack(campaign, turnId, sheet, track, reason);
+  }
+  const normalized = (levelUp ? levelUpName(raw) : null) ?? canonicalCondition(raw);
   if (!normalized) {
     return { error: "set_condition needs a condition name.", retry: true };
   }
@@ -426,11 +447,15 @@ export function handleSetCondition(
   }
   // A spell's effect comes from casting the spell; the AI DM cannot hand it
   // out for free (the human DM console keeps its correction power).
-  const unpaid = options?.spellEffect ? null : spellEffectRefusal(normalized, turnId);
+  // Slowed and confused are conditions of their own in Level Up, which its
+  // creatures lay without a spell.
+  const unpaid = options?.spellEffect || (levelUp && LEVEL_UP_SHARED.includes(normalized)) ? null : spellEffectRefusal(normalized, turnId);
   if (unpaid) {
     return unpaid;
   }
-  const immune = conditionImmunity(campaign, sheet, normalized, !options?.nonmagical && Boolean(options?.spellEffect || args.magical), args.sourceEnemyId);
+  // "A creature immune to being stunned is immune to being rattled" (Level Up).
+  const kin = normalized === RATTLED ? "stunned" : normalized;
+  const immune = conditionImmunity(campaign, sheet, kin, !options?.nonmagical && Boolean(options?.spellEffect || args.magical), args.sourceEnemyId);
   if (immune) {
     return {
       error: `${sheet.name} cannot be ${normalized}: ${immune}. The condition was not applied; narrate them shrugging it off.`,
@@ -440,7 +465,9 @@ export function handleSetCondition(
   const rounds = conditionRoundsFrom(args);
   const saveEnds =
     args.saveAbility && args.saveDc ? { ability: args.saveAbility, dc: args.saveDc } : undefined;
-  const incoming = incomingConditionMeta(campaign.id, normalized, args, { spellEffect: options?.spellEffect, currentHp: sheet.currentHp });
+  const laidWith = incomingConditionMeta(campaign.id, normalized, args, { spellEffect: options?.spellEffect, currentHp: sheet.currentHp });
+  // A doom with no hour named comes within a day (level-up-tracks.ts).
+  const incoming = normalized === DOOMED && !rounds ? { ...laidWith, ...doomMeta() } : laidWith;
   const meta = sheet.conditionMeta as ConditionMetaMap;
   const already = sheet.conditions.includes(normalized);
 

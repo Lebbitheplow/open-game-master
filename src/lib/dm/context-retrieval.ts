@@ -184,7 +184,7 @@ export async function buildTurnRetrieval(
   // actually accept (the turn has asked already; this is the cached answer).
   await probeStoryWindow(campaign.settings);
   const contextLimitTokens = promptWindowTokens(storyContextTokens(campaign.settings), toolTokens, planningCalibration(storyRouteKey(campaign.settings)), turnToolsCounted(campaign));
-  const variantRulesBlock = renderVariantRules(campaign.gameSettings.variantRules);
+  const variantRulesBlock = renderVariantRules(campaign.gameSettings.variantRules, campaign.gameSettings.levelUp);
   let houseRulesBlock = "";
   let loreBlock = "";
   let loreTrace: LoreTrace | undefined;

@@ -65,6 +65,8 @@ import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { markTurnEnded, saveHoldAtTurnEnd, type UnseenHold } from "@/lib/dm/unseen-save";
+import { settleDoom } from "@/lib/dm/level-up-tracks";
+import { DOOMED } from "@/lib/srd/level-up-logic";
 
 // Condition upkeep: timed conditions count down and expire, save-ends
 // conditions get their re-save rolled server-side (enemy saves from stat
@@ -731,7 +733,7 @@ function tickSheetConditions(
       lines.push(shrunk);
     }
     for (const name of tick.expired) {
-      if (finishing && name.toLowerCase() === CASTING) {
+      if ((finishing && name.toLowerCase() === CASTING) || name === DOOMED) {
         continue;
       }
       lines.push(`${sheet.name} is no longer ${name} (the effect ran its course).`);
@@ -861,6 +863,12 @@ function tickSheetConditions(
     // (endLethargicConcentration), once this tick is written.
     if (hastedAs && by - hasteLeft < 1) {
       lines.push(...endLethargicConcentration(campaign, [sheet.id]));
+    }
+    // A doom's hours running out is the death it promised, once this tick is
+    // written (level-up-tracks.ts).
+    const met = tick.expired.includes(DOOMED) ? settleDoom(campaign, null, sheet.id) : null;
+    if (met) {
+      lines.push(met);
     }
     const finished = finishing ? finishCasting(campaign, sheet.id, finishing, Boolean(options?.encounter)) : null;
     if (finished) {

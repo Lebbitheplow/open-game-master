@@ -7,6 +7,7 @@ import type { ConditionMetaMap, EquipmentItem } from "@/lib/schemas/sheet";
 import type { TurnBudget } from "@/lib/dm/action-budget";
 import { normalizeIntents, type EncounterIntents } from "@/lib/db/encounter-intents";
 import { restoreOwnForm } from "@/lib/db/enemy-form";
+import { shownFromRow, withDormant } from "@/lib/db/level-up-switch";
 import { normalizeSides, type SideExceptions } from "@/lib/dm/combat-sides-logic";
 import { getSheetById, patchSheet, settleHeldGear } from "@/lib/db/sheets";
 import { endUnsensed } from "@/lib/dm/ar-ws-senses-logic";
@@ -357,8 +358,7 @@ function mapEncounter(row: EncounterRow): Encounter {
 }
 
 function mapEnemy(row: EnemyRow): EncounterEnemy {
-  const conditions = parseJson<string[]>(row.conditions_json, []);
-  const conditionMeta = parseJson<ConditionMetaMap>(row.condition_meta_json, {});
+  const { conditions, meta: conditionMeta } = shownFromRow(row.campaign_id, row.conditions_json, row.condition_meta_json);
   return {
     id: row.id,
     encounterId: row.encounter_id,
@@ -894,13 +894,16 @@ export function patchEnemyConditions(
   const fallen = proneAsItFalls(before?.conditions ?? [], conditions) ?? conditions;
   // The cap drops the oldest free mark, never the condition just laid
   // (condition-cap-logic.ts).
-  const kept = keptConditions(fallen, conditionMeta ?? before?.conditionMeta);
+  const { conditions: kept, meta: keptMeta } = withDormant("encounter_enemies", enemyId, {
+    conditions: keptConditions(fallen, conditionMeta ?? before?.conditionMeta),
+    meta: conditionMeta ?? {},
+  });
   if (conditionMeta !== undefined) {
     getDatabase()
       .prepare(
         `UPDATE encounter_enemies SET conditions_json = ?, condition_meta_json = ?, updated_at = ? WHERE id = ?`,
       )
-      .run(JSON.stringify(kept), JSON.stringify(conditionMeta), nowIso(), enemyId);
+      .run(JSON.stringify(kept), JSON.stringify(keptMeta), nowIso(), enemyId);
   } else {
     getDatabase()
       .prepare(`UPDATE encounter_enemies SET conditions_json = ?, updated_at = ? WHERE id = ?`)

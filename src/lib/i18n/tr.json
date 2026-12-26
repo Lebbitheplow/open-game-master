@@ -15806,7 +15806,23 @@
     "Optional. Shown above the dictionary.": "İsteğe bağlı. Sözlüğün üstünde gösterilir.",
     "The dictionary runs to {count} characters, and a language keeps {maximum} at most. Shorten it.": "Sözlük {count} karakter, bir dil en çok {maximum} karakter tutar. Kısalt.",
     "The notes on speaking it run to {count} characters, and a language keeps {maximum} at most. Shorten them.": "Konuşma notları {count} karakter, bir dil en çok {maximum} karakter tutar. Kısalt.",
-    "sela = water, river (SEH-lah)\noru = friend (OH-roo)": "sela = su, ırmak (SEH-lah)\noru = dost (OH-roo)"
+    "sela = water, river (SEH-lah)\noru = friend (OH-roo)": "sela = su, ırmak (SEH-lah)\noru = dost (OH-roo)",
+    "Level Up add-on": "Level Up eklentisi",
+    "Adds Level Up's fatigue and strife, two tracks of seven levels beside exhaustion, with rattled and doomed, and the creatures and items that use them.": "Level Up'ın yorgunluk ve buhranını, tükenmenin yanında yedi seviyelik iki ölçek olarak ekler; sarsılmış ve lanetli yazgılı durumlarını ve bunları kullanan yaratıklar ile eşyaları da getirir.",
+    "Also in the campaigns I make next": "Bundan sonraki kampanyalarımda da",
+    "Switch the Level Up add-on off?": "Level Up eklentisi kapatılsın mı?",
+    "Switch it off": "Kapat",
+    "These stop applying now: {list}.": "Şu andan itibaren geçerli olmayacaklar: {list}.",
+    "Fatigue, strife, rattled and doomed stop applying and no longer show on any sheet. Level Up's own creatures and items are not offered any more. Nothing is deleted: switch it on again and every level is back as it was.": "Yorgunluk, buhran, sarsılmış ve lanetli yazgılı artık geçerli olmaz ve hiçbir kâğıtta görünmez. Level Up'ın kendi yaratıkları ve eşyaları artık sunulmaz. Hiçbir şey silinmez: yeniden açın, her seviye olduğu gibi geri gelir.",
+    "Your defaults could not be saved.": "Varsayılanlarınız kaydedilemedi.",
+    "{name} is worn down by strife: an action or a bonus action this turn, not both, and the {other} is already spent. {what} does not happen.": "{name} buhranla yıpranmış durumda: bu sıra bir eylem veya bir bonus eylem, ikisi birden değil; ve {other} zaten harcandı. {what} gerçekleşmez.",
+    "Strife this deep leaves {name} only cantrips.": "Bu kadar derin buhran {name} için yalnızca numaraları bırakır.",
+    "You are too fatigued to Dash.": "Depar atamayacak kadar yorgunsunuz.",
+    "{name} is too fatigued to Dash.": "{name} Depar atamayacak kadar yorgun.",
+    "fatigue {level}": "yorgunluk {level}",
+    "strife {level}": "buhran {level}",
+    "rattled (no reactions)": "sarsılmış (tepki yok)",
+    "doomed (to die)": "lanetli yazgılı (ölecek)"
   },
   "contexts": {
     "Surface": {

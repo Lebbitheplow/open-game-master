@@ -55,7 +55,7 @@ export function populateSettlement(campaign: Campaign, location: CampaignLocatio
       locationId: location.id,
       locationName: location.name,
       keeperNpcId: keeper?.id ?? "",
-      stock: stockFromPool(stockPool(shop.kind), shop.size),
+      stock: stockFromPool(stockPool(shop.kind, campaign.gameSettings.levelUp), shop.size),
       markup: SIZE_MARKUP[shop.size],
       restockedAt: instant,
     });

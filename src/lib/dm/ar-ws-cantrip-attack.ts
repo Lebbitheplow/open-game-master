@@ -25,7 +25,7 @@
 // both ask it), and by the Hand's afterCommit for the tests that walk a turn.
 //
 // Pure: no database.
-import { actionsSpent, CASTING_HELD, spendAttack, spendCastAttack, type SpendResult, type TurnBudget } from "@/lib/dm/action-budget";
+import { actionsSpent, CASTING_HELD, oneActOnly, spendAttack, spendCastAttack, type SpendResult, type TurnBudget } from "@/lib/dm/action-budget";
 import { activeAuthored } from "@/lib/srd/authored-effects";
 
 // The turn's mark that an Attack action has had its cantrip, by the count of
@@ -43,7 +43,7 @@ export function spendCantripAttack(budget: TurnBudget, spell: string, who: strin
   const swing = spendAttack(budget, who, { hasteOk: false });
   if (!swing.ok) {
     // Slow's own refusal, and a casting that holds the action, say more.
-    if (budget.slowed || budget.oncePerTurn.includes(CASTING_HELD)) {
+    if (oneActOnly(budget) || budget.oncePerTurn.includes(CASTING_HELD)) {
       return swing;
     }
     return {
@@ -77,7 +77,7 @@ export function spendActionCast(budget: TurnBudget, spell: string, who: string, 
   const spent = spendCastAttack(budget, spell, who);
   // The plain refusal says Extra Attack gives no casting at all, which is not
   // true of a holder: theirs gives a cantrip, and this spell is not one.
-  if (!spent.ok && as.holder && budget.actionUsed && !budget.slowed && !budget.oncePerTurn.includes(CASTING_HELD)) {
+  if (!spent.ok && as.holder && budget.actionUsed && !oneActOnly(budget) && !budget.oncePerTurn.includes(CASTING_HELD)) {
     return {
       ok: false,
       error: `${who} has already used their action this turn; casting ${spell} needs one. Extra Attack lets one attack of the Attack action be a cantrip with a casting time of one action, not a spell of 1st level or higher. Nothing was spent.`,

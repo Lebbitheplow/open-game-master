@@ -696,6 +696,7 @@ export function SessionView({
             sheets,
             variantRules: {
               supplies: campaign?.gameSettings?.variantRules?.supplies ?? false,
+              levelUp: campaign?.gameSettings?.levelUp ?? false,
               popScares: campaign?.settings ? scaresOn(campaign.settings, campaign.gameSettings?.safety?.boundaries) : false,
             },
             tableTimer: state.tableTimer,

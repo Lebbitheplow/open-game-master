@@ -902,7 +902,8 @@ export function PartyPanel({
                       title={detail || undefined}
                     >
                       <GameIcon icon={{ kind: "condition", key: conditionIconKey(condition) }} size="size-4" className="border-red-800/60" />
-                      {conditionWord(condition, t, locale)}
+                      {/* The name keeps its width and the detail gives way: "fatigue 2" broke over two lines. */}
+                      <span className="max-w-full shrink-0">{conditionWord(condition, t, locale)}</span>
                       {detail ? <span className="truncate text-red-300/70">({detail})</span> : null}
                     </span>
                   );

@@ -68,7 +68,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
   }
   let updated = updateShop(shopId, patch);
   if (updated && restock) {
-    updated = restockShop(updated, getClock(campaignId).instant);
+    updated = restockShop(updated, getClock(campaignId).instant, context.campaign.gameSettings.levelUp);
   }
   if (updated) recordSaved(campaignId, "shop", shopId, context.user.id);
   publishEphemeral(campaignId, "shops_updated", { at: Date.now() });

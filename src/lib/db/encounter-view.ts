@@ -257,6 +257,8 @@ export type PublicTurn = {
   // offered a slowed fighter the bonus action and the swings the engine
   // refused.
   slowed?: boolean;
+  // Strife's half of it (src/lib/srd/level-up-conditions.ts): the first rule alone.
+  either?: boolean;
   dashed?: boolean;
   // How many Dashes the turn has taken, when more than one.
   dashes?: number;
@@ -332,6 +334,7 @@ function turnView(encounter: Encounter): { turn?: PublicTurn } {
       ...(budget.oncePerTurn.length ? { marks: budget.oncePerTurn } : {}),
       ...(budget.flurryStrikes ? { flurryStrikes: budget.flurryStrikes } : {}),
       ...(budget.slowed ? { slowed: true } : {}),
+      ...(budget.either ? { either: true } : {}),
       ...(budget.dashed ? { dashed: true } : {}),
       ...((budget.dashes ?? 0) > 1 ? { dashes: budget.dashes } : {}),
       ...(budget.disengaged ? { disengaged: true } : {}),

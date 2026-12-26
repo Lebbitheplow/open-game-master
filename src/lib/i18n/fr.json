@@ -15806,7 +15806,23 @@
     "Optional. Shown above the dictionary.": "Facultatif. Affiché au-dessus du dictionnaire.",
     "The dictionary runs to {count} characters, and a language keeps {maximum} at most. Shorten it.": "Le dictionnaire compte {count} caractères, et une langue en garde {maximum} au plus. Raccourcis-le.",
     "The notes on speaking it run to {count} characters, and a language keeps {maximum} at most. Shorten them.": "Les notes de prononciation comptent {count} caractères, et une langue en garde {maximum} au plus. Raccourcis-les.",
-    "sela = water, river (SEH-lah)\noru = friend (OH-roo)": "sela = eau, rivière (SEH-lah)\noru = ami (OH-roo)"
+    "sela = water, river (SEH-lah)\noru = friend (OH-roo)": "sela = eau, rivière (SEH-lah)\noru = ami (OH-roo)",
+    "Level Up add-on": "Extension Level Up",
+    "Adds Level Up's fatigue and strife, two tracks of seven levels beside exhaustion, with rattled and doomed, and the creatures and items that use them.": "Ajoute la fatigue et le tourment de Level Up, deux échelles de sept niveaux à côté de l’épuisement, avec déstabilisé et condamné, ainsi que les créatures et objets qui s’en servent.",
+    "Also in the campaigns I make next": "Aussi dans mes prochaines campagnes",
+    "Switch the Level Up add-on off?": "Désactiver l’extension Level Up ?",
+    "Switch it off": "Désactiver",
+    "These stop applying now: {list}.": "Ceci cesse de s’appliquer maintenant : {list}.",
+    "Fatigue, strife, rattled and doomed stop applying and no longer show on any sheet. Level Up's own creatures and items are not offered any more. Nothing is deleted: switch it on again and every level is back as it was.": "La fatigue, le tourment, déstabilisé et condamné cessent de s’appliquer et n’apparaissent plus sur aucune fiche. Les créatures et objets propres à Level Up ne sont plus proposés. Rien n’est supprimé : réactive l’extension et chaque niveau revient tel qu’il était.",
+    "Your defaults could not be saved.": "Tes réglages n’ont pas pu être enregistrés.",
+    "{name} is worn down by strife: an action or a bonus action this turn, not both, and the {other} is already spent. {what} does not happen.": "Le tourment pèse sur {name} : une action ou une action bonus ce tour-ci, pas les deux, et l’{other} est déjà dépensée. {what} ne peut pas avoir lieu.",
+    "Strife this deep leaves {name} only cantrips.": "Un tourment aussi profond ne laisse à {name} que ses sorts mineurs.",
+    "You are too fatigued to Dash.": "Ta fatigue t’empêche de Foncer.",
+    "{name} is too fatigued to Dash.": "La fatigue empêche {name} de Foncer.",
+    "fatigue {level}": "fatigue {level}",
+    "strife {level}": "tourment {level}",
+    "rattled (no reactions)": "déstabilisé (aucune réaction)",
+    "doomed (to die)": "condamné (à mourir)"
   },
   "contexts": {
     "Surface": {

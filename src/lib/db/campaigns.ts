@@ -328,7 +328,9 @@ export function createCampaign(
   const db = getDatabase();
   const id = crypto.randomUUID();
   const now = nowIso();
-  const gameSettings = normalizeGameSettings(input.gameSettings ?? {});
+  const chosen = normalizeGameSettings(input.gameSettings ?? {});
+  // A world pack built on Level Up brings its rules with it.
+  const gameSettings = chosen.worldPack && packFor(chosen)?.levelUp ? { ...chosen, levelUp: true } : chosen;
   // Creating a human-DM campaign seats the creator as the DM. Nothing else
   // would make sense: they chose to run it, and an empty seat would leave the
   // table with neither a narrator nor a way to appoint one.

@@ -188,13 +188,13 @@ function publishSheet(campaign: Campaign, sheetId: string) {
 // prices no magic item, so each is priced by its rarity under the 2014 rules
 // (src/lib/srd/magic-item-value.ts) and carries that rarity for the shelf to
 // choose by: commons only (SHELF_RARITIES).
-export function stockPool(kind: string): Array<{ name: string; cost: string; staple?: boolean; rarity?: string }> {
+export function stockPool(kind: string, levelUp = false): Array<{ name: string; cost: string; staple?: boolean; rarity?: string }> {
   const spec = KIND_POOL[normalizeShopKind(kind)];
   const pool: Array<{ name: string; cost: string; staple?: boolean; rarity?: string }> = [];
   const seen = new Set<string>();
   const stapled = new Set<string>();
   for (const itemKind of spec.kinds) {
-    for (const item of packItemsOfKind(itemKind)) {
+    for (const item of packItemsOfKind(itemKind, levelUp)) {
       const magic = item.kind === "magic_item" ? magicItemValue(item) : undefined;
       const cost = magic === undefined ? item.cost : magic === null ? "" : `${magic.cp} cp`;
       if (!cost || (spec.match && !spec.match.test(item.name)) || spec.skip?.includes(item.category) || seen.has(textKey(item.name))) {
@@ -243,10 +243,10 @@ function bundledPool(spec: (typeof KIND_POOL)[keyof typeof KIND_POOL]): Array<{ 
 // "M" (no torch, rope or rations, ever): every page is read until the rows
 // run out.
 const PAGE = 200;
-function packItemsOfKind(kind: "weapon" | "armor" | "gear" | "magic_item"): ReturnType<typeof searchItems> {
+function packItemsOfKind(kind: "weapon" | "armor" | "gear" | "magic_item", levelUp: boolean): ReturnType<typeof searchItems> {
   const found: ReturnType<typeof searchItems> = [];
   for (let offset = 0; offset < PAGE * 20; offset += PAGE) {
-    const page = searchItems({ kind, limit: PAGE, offset });
+    const page = searchItems({ kind, limit: PAGE, offset, levelUp });
     found.push(...page);
     if (page.length < PAGE) {
       break;
@@ -259,8 +259,8 @@ function packItemsOfKind(kind: "weapon" | "armor" | "gear" | "magic_item"): Retu
 // the pack stocks rerolls from the pack, and keeps its shelf when the pack
 // has nothing to give (no pack installed, or no item of its kind). Either
 // way it is a new visit, so everybody may haggle again.
-export function restockShop(shop: Shop, instant: number, random: () => number = Math.random): Shop {
-  const pooled = shop.preparedStock ? [] : stockFromPool(stockPool(shop.kind), shop.size, random);
+export function restockShop(shop: Shop, instant: number, levelUp: boolean, random: () => number = Math.random): Shop {
+  const pooled = shop.preparedStock ? [] : stockFromPool(stockPool(shop.kind, levelUp), shop.size, random);
   const stock = shop.preparedStock ? refillStock(shop.stock, shop.preparedStock) : pooled.length ? pooled : shop.stock;
   return updateShop(shop.id, { stock, restockedAt: instant, haggles: [] }) ?? shop;
 }
@@ -303,7 +303,7 @@ export function handleOpenShop(campaign: Campaign, rawArguments: string, random:
       keeperNpcId: existing.keeperNpcId || keeper?.id || "",
       ...(location && !existing.locationId ? { locationId: location.id, locationName: location.name } : {}),
     })!;
-    const shop = due ? restockShop(placed, instant, random) : placed;
+    const shop = due ? restockShop(placed, instant, campaign.gameSettings.levelUp, random) : placed;
     publishShops(campaign.id);
     announceShop(campaign.id, shop);
     return { ok: true, shop: shop.name, reopened: true, restocked: due, lines: shop.stock.length, shelf: shelfLines(shop), ...unknownKeeper };
@@ -327,7 +327,7 @@ export function handleOpenShop(campaign: Campaign, rawArguments: string, random:
     locationId: location?.id ?? "",
     locationName: location?.name ?? "",
     keeperNpcId: keeper?.id ?? "",
-    stock: stockFromPool(stockPool(kind), size, random),
+    stock: stockFromPool(stockPool(kind, campaign.gameSettings.levelUp), size, random),
     markup: SIZE_MARKUP[size],
     restockedAt: instant,
   });
@@ -694,7 +694,7 @@ export function shopsBlock(campaign: Campaign): string {
     // walks in, at the same prices it opened with.
     const due = restockDue(shop, instant, MINUTES_PER_DAY);
     restocked ||= due;
-    const fresh = due ? restockShop(shop, instant) : shop;
+    const fresh = due ? restockShop(shop, instant, campaign.gameSettings.levelUp) : shop;
     // The party's standing with the keeper's faction, as the storyteller
     // reads the shelf: its goods and its prices (a god's favour is each
     // worshipper's, so a temple's counter is read at the market's own price).

@@ -15806,7 +15806,23 @@
     "Optional. Shown above the dictionary.": "Optional. Steht über dem Wörterbuch.",
     "The dictionary runs to {count} characters, and a language keeps {maximum} at most. Shorten it.": "Das Wörterbuch umfasst {count} Zeichen, eine Sprache behält höchstens {maximum}. Kürze es.",
     "The notes on speaking it run to {count} characters, and a language keeps {maximum} at most. Shorten them.": "Die Notizen zur Aussprache umfassen {count} Zeichen, eine Sprache behält höchstens {maximum}. Kürze sie.",
-    "sela = water, river (SEH-lah)\noru = friend (OH-roo)": "sela = Wasser, Fluss (SEH-lah)\noru = Freund (OH-roo)"
+    "sela = water, river (SEH-lah)\noru = friend (OH-roo)": "sela = Wasser, Fluss (SEH-lah)\noru = Freund (OH-roo)",
+    "Level Up add-on": "Level-Up-Erweiterung",
+    "Adds Level Up's fatigue and strife, two tracks of seven levels beside exhaustion, with rattled and doomed, and the creatures and items that use them.": "Fügt Ermüdung und Zerrüttung aus Level Up hinzu, zwei Leisten mit sieben Stufen neben der Erschöpfung, dazu „aus der Fassung“ und „dem Untergang geweiht“ sowie die Kreaturen und Gegenstände, die sie nutzen.",
+    "Also in the campaigns I make next": "Auch in meinen nächsten Kampagnen",
+    "Switch the Level Up add-on off?": "Die Level-Up-Erweiterung ausschalten?",
+    "Switch it off": "Ausschalten",
+    "These stop applying now: {list}.": "Das gilt ab jetzt nicht mehr: {list}.",
+    "Fatigue, strife, rattled and doomed stop applying and no longer show on any sheet. Level Up's own creatures and items are not offered any more. Nothing is deleted: switch it on again and every level is back as it was.": "Ermüdung, Zerrüttung, „aus der Fassung“ und „dem Untergang geweiht“ gelten nicht mehr und stehen auf keinem Bogen mehr. Die eigenen Kreaturen und Gegenstände von Level Up werden nicht mehr angeboten. Nichts wird gelöscht: Schalte sie wieder ein, und jede Stufe ist wieder wie zuvor.",
+    "Your defaults could not be saved.": "Deine Standardwerte konnten nicht gespeichert werden.",
+    "{name} is worn down by strife: an action or a bonus action this turn, not both, and the {other} is already spent. {what} does not happen.": "{name} ist von Zerrüttung gezeichnet: in diesem Zug eine Aktion oder eine Bonusaktion, nicht beides, und die {other} ist schon verbraucht. {what} geschieht nicht.",
+    "Strife this deep leaves {name} only cantrips.": "So tiefe Zerrüttung lässt {name} nur Zaubertricks.",
+    "You are too fatigued to Dash.": "Du bist zu ermüdet für einen Spurt.",
+    "{name} is too fatigued to Dash.": "{name} ist zu ermüdet für einen Spurt.",
+    "fatigue {level}": "Ermüdung {level}",
+    "strife {level}": "Zerrüttung {level}",
+    "rattled (no reactions)": "aus der Fassung (keine Reaktionen)",
+    "doomed (to die)": "dem Untergang geweiht (wird sterben)"
   },
   "contexts": {
     "Transcript": {

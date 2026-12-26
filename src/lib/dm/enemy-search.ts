@@ -24,7 +24,7 @@ import { mergeAdvantage, rollDerivation } from "@/lib/dm/condition-logic";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
 import { endHiding, findingFor } from "@/lib/dm/enemy-found";
 import { searchRefusal, searchReport, stealthHeld, type Searched } from "@/lib/dm/enemy-found-logic";
-import { enemyExhaustion } from "@/lib/dm/monster-abilities";
+import { wornOnChecks } from "@/lib/dm/monster-abilities";
 import { wordedDmRoll } from "@/lib/dm/roll-card";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { checkSaid, foeCheckParts } from "@/lib/roll-parts";
@@ -53,7 +53,7 @@ function perceptionCheck(campaign: Campaign, turn: DmTurn, enemy: EncounterEnemy
   }
   const advantage = mergeAdvantage([
     ...rollDerivation(enemy.conditions, "skill_check", "wis").sources,
-    ...(enemyExhaustion(enemy.conditions) >= 1 ? ["disadvantage" as const] : []),
+    ...(wornOnChecks(enemy.conditions, "wis") ? ["disadvantage" as const] : []),
     ...(keenSensesOf(enemy.stats).length ? ["advantage" as const] : []),
   ]);
   const modifier = enemy.stats.skills?.perception ?? passivePerceptionFor(enemy.stats) - 10;

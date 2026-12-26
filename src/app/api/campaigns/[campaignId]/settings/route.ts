@@ -12,6 +12,8 @@ import { requestDmTurn, wakeForWaitingPlayers } from "@/lib/dm/loop";
 import { settleTableWait } from "@/lib/dm/table-wait";
 import { ttsBackend } from "@/lib/tts-backend";
 import { narratorVoiceFor } from "@/lib/tts-voices";
+import { listSheets } from "@/lib/db/sheets";
+import { activePublicEncounter } from "@/lib/db/encounter-view";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -100,6 +102,18 @@ export async function PATCH(
     gameSettings,
     ...(sent.has("appearanceTheme") ? { customTheme: campaignThemeLook({ id: campaignId, gameSettings }) } : {}),
   });
+  // The Level Up add-on switched over: what it adds to a creature shows on
+  // every sheet and in the fight, or leaves them, for everyone at once
+  // (src/lib/db/level-up-switch.ts).
+  if (gameSettings.levelUp !== context.campaign.gameSettings.levelUp) {
+    for (const sheet of listSheets(campaignId)) {
+      publishPersisted(campaignId, "sheet_updated", { sheet });
+    }
+    const encounter = activePublicEncounter(campaignId);
+    if (encounter) {
+      publishPersisted(campaignId, "encounter_updated", { encounter });
+    }
+  }
   // Said yes to translating the story on a paid model: those at the table who
   // read another language are owed the scene they are in, not only what is
   // told next (src/lib/dm/story-translation.ts).

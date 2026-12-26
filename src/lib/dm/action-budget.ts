@@ -77,6 +77,8 @@ export type TurnBudget = {
   hasteGranted?: number;
   // Slow: an action OR a bonus action this turn, and one attack.
   slowed?: boolean;
+  // Strife: an action OR a bonus action this turn, and nothing else of Slow's.
+  either?: boolean;
   // The attacks this turn has rolled, with what they did: a narration that
   // recalls an earlier swing of the same turn ("you already struck it")
   // tells what happened, not a blow nobody rolled (engine-boundary.ts).
@@ -111,6 +113,7 @@ export function freshBudget(input: {
   attacksAllowed?: number;
   extraActions?: number;
   slowed?: boolean;
+  either?: boolean;
   actionHeld?: boolean;
 }): TurnBudget {
   return {
@@ -126,6 +129,7 @@ export function freshBudget(input: {
     disengaged: false,
     ...(input.extraActions ? { extraActions: input.extraActions, hasteGranted: input.extraActions } : {}),
     ...(input.slowed ? { slowed: true } : {}),
+    ...(input.either ? { either: true } : {}),
     ...(input.actionHeld ? { castThisAction: true } : {}),
   };
 }
@@ -163,21 +167,27 @@ export function dashCount(budget: Pick<TurnBudget, "dashed" | "dashes">): number
   return budget.dashes ?? (budget.dashed ? 1 : 0);
 }
 
+// Whether the turn holds an action or a bonus action and not both: Slow's
+// rule, and strife's third level (src/lib/srd/level-up-conditions.ts).
+export function oneActOnly(budget: Pick<TurnBudget, "slowed" | "either">): boolean {
+  return Boolean(budget.slowed || budget.either);
+}
+
 // Slow's refusal of the other half of the turn, or null (SRD 5.1: an action
-// or a bonus action, not both; one attack at most).
+// or a bonus action, not both; one attack at most), and strife's.
 function slowedProblem(budget: TurnBudget, kind: ActionKind | "attack", what: string, who: string): ({ ok: false } & ToolError) | null {
-  if (!budget.slowed) {
+  if (!oneActOnly(budget)) {
     return null;
   }
   const other = kind === "bonus" ? budget.actionUsed || budget.attacksMade > 0 : kind !== "reaction" && budget.bonusUsed;
   if (other) {
     return {
       ok: false,
-      error: `${who} is slowed: an action or a bonus action this turn, not both, and the ${kind === "bonus" ? "action" : "bonus action"} is already spent. ${what} does not happen.`,
+      error: `${who} is ${budget.slowed ? "slowed" : "worn down by strife"}: an action or a bonus action this turn, not both, and the ${kind === "bonus" ? "action" : "bonus action"} is already spent. ${what} does not happen.`,
       refused: "rules",
     };
   }
-  if (kind === "attack" && budget.attacksMade >= 1) {
+  if (budget.slowed && kind === "attack" && budget.attacksMade >= 1) {
     return { ok: false, error: `${who} is slowed and makes no more than one attack a turn. ${what} does not happen.`, refused: "rules" };
   }
   return null;
@@ -472,7 +482,7 @@ export function actionsAllSpent(budget: TurnBudget): boolean {
   if (paidSwingsLeft(budget) > 0 || (budget.grantedActions ?? 0) > 0 || (budget.extraActions ?? 0) > 0) {
     return false;
   }
-  if (budget.slowed) {
+  if (oneActOnly(budget)) {
     return budget.actionUsed || budget.bonusUsed || budget.attacksMade > 0;
   }
   return budget.actionUsed && budget.bonusUsed;
@@ -496,10 +506,10 @@ export function describeBudget(budget: TurnBudget): string {
   const acted = budget.actionUsed || budget.attacksMade > 0;
   if (budget.attacksMade > 0 && attacksLeft(budget) > 0) {
     parts.push(`${attacksLeft(budget)} attack${attacksLeft(budget) === 1 ? "" : "s"} left`);
-  } else if (!budget.actionUsed && !(budget.slowed && budget.bonusUsed)) {
+  } else if (!budget.actionUsed && !(oneActOnly(budget) && budget.bonusUsed)) {
     parts.push("action");
   }
-  if (!budget.bonusUsed && !(budget.slowed && acted)) {
+  if (!budget.bonusUsed && !(oneActOnly(budget) && acted)) {
     parts.push("bonus action");
   }
   if (!budget.reactionUsed && !budget.slowed) {

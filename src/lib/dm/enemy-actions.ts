@@ -41,21 +41,23 @@ import { hostilesInSight } from "@/lib/dm/enemy-aggressive";
 import { heldTurnRefusal } from "@/lib/dm/flee-logic";
 import { hasTrait } from "@/lib/dm/monster-abilities";
 import { conditionTurnShape } from "@/lib/srd/condition-effects";
+import { conditionBlocksDash } from "@/lib/srd/condition-effect-queries";
 import { toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { listSheets } from "@/lib/db/sheets";
 import { shakeAwake } from "@/lib/dm/shake-awake";
 import { rallyBy } from "@/lib/dm/rally";
 import { searchBy } from "@/lib/dm/enemy-search";
 
-// Slow: an action or a bonus action on its turn, not both (SRD 5.1). The
-// refusal, or null.
+// Slow: an action or a bonus action on its turn, not both (SRD 5.1), and
+// strife's third level with it. The refusal, or null.
 export function slowedOut(encounter: Encounter, enemy: EncounterEnemy, kind: "action" | "bonus"): ToolError | null {
-  if (!conditionTurnShape(enemy.conditions).slowed) {
+  const shape = conditionTurnShape(enemy.conditions);
+  if (!shape.slowed && !shape.either) {
     return null;
   }
   const other = kind === "bonus" ? enemyActedThisRound(encounter, enemy.id) : enemyBonusThisRound(encounter, enemy.id);
   return other
-    ? { error: `${enemy.displayName} is slowed: it takes an action or a bonus action this turn, not both, and it has taken its ${kind === "bonus" ? "action" : "bonus action"}.`, refused: "rules" }
+    ? { error: `${enemy.displayName} is ${shape.slowed ? "slowed" : "worn down by strife"}: it takes an action or a bonus action this turn, not both, and it has taken its ${kind === "bonus" ? "action" : "bonus action"}.`, refused: "rules" }
     : null;
 }
 
@@ -438,8 +440,13 @@ export function handleEnemyTakeAction(
     return { error: commanded, refused: "rules" };
   }
   switch (args.action) {
-    case "dash":
+    case "dash": {
+      const worn = conditionBlocksDash(enemy.conditions);
+      if (worn) {
+        return { error: `${enemy.displayName} is at ${worn} and cannot Dash. Nothing was spent.`, refused: "rules" };
+      }
       return dash(campaign, enemy, encounter, bonus);
+    }
     case "disengage":
       return disengage(campaign, enemy, bonus);
     case "dodge":

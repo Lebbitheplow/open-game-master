@@ -249,6 +249,12 @@ export const gameSettingsSchema = z.object({
       level: z.number().int().min(1).max(20).default(3),
     })
     .default({ size: 4, level: 3 }),
+  // The Level Up add-on (issue #1586): fatigue and strife as tracks beside
+  // exhaustion, rattled and doomed, and the creatures and items that lay them.
+  // Beside the variant rules and not one of them, so that a ruleset laid over
+  // a campaign never switches it off unasked: off, what the party had gained
+  // waits unseen on their sheets (src/lib/srd/level-up-logic.ts).
+  levelUp: z.boolean().default(false),
   variantRules: z
     .object({
       flanking: z.boolean().default(false),

@@ -76,6 +76,7 @@ import { hostilesNotIn, outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes
 import { neverFoughtLine, partyPrevailed } from "@/lib/dm/cast-foes-logic";
 import { idWithBlockDropped } from "@/lib/dm/id-copy-logic";
 import { moraleAfterBlow } from "@/lib/dm/morale";
+import { conditionConcentrationDisadvantage } from "@/lib/srd/condition-effect-queries";
 
 // The single server-side path for damage landing on an enemy. Used by the
 // damage_enemy tool AND by damage rolls carrying targetEnemyId, which the
@@ -734,7 +735,7 @@ export function applyEnemyDamage(
       // A save like any other (forced-save.ts): exhaustion, Bane, its roll row.
       const slain = options?.concentrationDisadvantage === true;
       const outcome = rollEnemySave(campaign.id, enemy, "con", dc, {
-        ...(slain ? { disadvantage: true } : {}),
+        ...(slain || conditionConcentrationDisadvantage(enemy.conditions) ? { disadvantage: true } : {}),
         record: { turn, save: saveSaid(slain ? "concentration_slain" : "concentration", spell), purpose: "concentration" },
       });
       const held = outcome.success;
