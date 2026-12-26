@@ -311,7 +311,7 @@ await run("Revelation: every ally within 60 ft regains 5d8, sheds fear and charm
 const caster = (hero) =>
   world.patch(hero.id, { equipment: [...world.sheet(hero.id).equipment, { name: "Component Pouch", qty: 1 }], spellcasting: { ability: "int", slots: { 1: { max: 4, used: 0 }, 2: { max: 3, used: 0 }, 3: { max: 3, used: 0 } }, prepared: ["Mage Armor", "Mirror Image", "Haste"], known: [], cantrips: [] } });
 const used = (hero) => Object.fromEntries(Object.entries(world.sheet(hero.id).spellcasting.slots).map(([level, slot]) => [level, slot.used]));
-const cast = async (hero, spell) => rig.must(await world.invoke("cast_buff", { characterId: hero.id, spell }), `cast_buff ${spell}`);
+const cast = async (hero, spell, more = {}) => rig.must(await world.invoke("cast_buff", { characterId: hero.id, spell, ...more }), `cast_buff ${spell}`);
 
 await run("Overpressure Valve: one 1st-level spell with no slot, the mark spent by it; a 2nd-level spell still takes its slot", async () => {
   const hero = rig.holder(feature("machinist", "Overpressure Valve", 5));
@@ -321,7 +321,8 @@ await run("Overpressure Valve: one 1st-level spell with no slot, the mark spent 
   assert.deepEqual(used(hero), { 1: 0, 2: 1, 3: 0 }, "a 2nd-level spell was paid by the 1st-level mark");
   await cast(hero, "Mage Armor");
   assert.deepEqual(used(hero), { 1: 0, 2: 1, 3: 0 }, "the 1st-level spell took a slot");
-  await cast(hero, "Mage Armor");
+  // The same spell while it still runs is cast again on the console's say (renew).
+  await cast(hero, "Mage Armor", { renew: true });
   assert.deepEqual(used(hero), { 1: 1, 2: 1, 3: 0 }, "the mark paid twice");
 });
 

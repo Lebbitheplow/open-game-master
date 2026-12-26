@@ -193,6 +193,7 @@ export const castBuffTool: ToolDef = {
           description:
             "A spell's choice, or the creature made ('wolf'). Enlarge or Reduce, Protection from Energy's damage type, Enhance Ability's effect, Fire Shield's warm or chill, a form; Animate Dead 'skeleton', 'reassert control zombie' or 'command' (bonus action), Find Steed 'fey warhorse', Find Familiar 'fiend owl' (celestial when no kind is named), Animate Objects 'tiny'.",
         },
+        renew: { type: "boolean", description: "Cast it again though it still runs on the target." },
         count: {
           type: "integer",
           minimum: 1,

@@ -327,7 +327,8 @@ await test("Recasting leaves one weapon on the board, and the weapon leaves it w
   kit.place(enemy.id, 5, 12);
   await world.invoke("cast_buff", { characterId: cleric.id, spell: "Spiritual Weapon", atX: 5, atY: 11 });
   nextRound();
-  const again = await world.invoke("cast_buff", { characterId: cleric.id, spell: "Spiritual Weapon", atX: 6, atY: 11 });
+  // Cast again while the first still floats: the console says so (renew).
+  const again = await world.invoke("cast_buff", { characterId: cleric.id, spell: "Spiritual Weapon", atX: 6, atY: 11, renew: true });
   assert.equal(again.ok, true, again.error);
   assert.equal(weaponZone().length, 1);
   world.patch(cleric.id, { conditions: [], conditionMeta: {} });

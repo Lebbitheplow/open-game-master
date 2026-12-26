@@ -8,6 +8,10 @@
 // Split out of cast-tools.ts, which re-exports it. Imports mutations (for
 // the slot spend) and must never be imported by it.
 
+import { spellNamesAt } from "@/lib/dm/cast-asked";
+import { linesThisTurn } from "@/lib/dm/player-word";
+import { castDeclared } from "@/lib/dm/slotless-cast-logic";
+import { castAgainProblem } from "@/lib/dm/cast-again-logic";
 import { heldActionNamed } from "@/lib/srd/workshop-actions";
 import { recordCast } from "@/lib/dm/last-save";
 import { shareSpell } from "@/lib/dm/pet-command";
@@ -94,6 +98,9 @@ const castBuffSchema = z.object({
   // What a Find Steed or Find Familiar creature is instead of its own kind
   // (SRD 5.1: celestial, fey or fiend, the caster's choice).
   kind: z.enum(["celestial", "fey", "fiend"]).optional(),
+  // Cast it though it still runs on the target from this caster
+  // (cast-again-logic.ts).
+  renew: z.boolean().optional(),
   reason: z.string().optional(),
   // Where a buff that leaves something on the board appears (Spiritual
   // Weapon's weapon, issue 659): the Hand's board pick carried these, and
@@ -463,6 +470,30 @@ export function handleCastBuff(
       if (ward) {
         warded.set(target.id, ward);
       }
+    }
+  }
+
+  // Still running on everyone named, from this caster: said, not paid for
+  // twice (cast-again-logic.ts). Asked only of a casting that spends a slot:
+  // a cantrip, a ritual and an at-will casting cost nothing to repeat, a
+  // mark moves, a new form is a new spell, and temporary hit points are
+  // cast again once they are gone.
+  // Nor of a casting the caster's own player asked for this turn, in words
+  // or by a card: playing it again is their choice to make.
+  const askedFor = () => castDeclared(spellNamesAt(campaign, resolvedMech.name), linesThisTurn(campaign.id, sheet.id), campaign.gameSettings.tableLanguage);
+  if (!args.renew && resolvedMech.spellLevel >= 1 && !asRitual && !granted && !marking && !polymorphForm && !buff.tempHp && !VARIANT_TEMP_HP[condition.toLowerCase()] && !askedFor()) {
+    const again = castAgainProblem({
+      caster: sheet,
+      spell: resolvedMech.name,
+      condition,
+      slotLevel: plannedSlot,
+      targets: [
+        ...targetSheets.map((target) => ({ name: target.name, conditions: target.conditions, conditionMeta: target.conditionMeta as ConditionMetaMap })),
+        ...targetRows.map((row) => ({ name: row.displayName, conditions: row.conditions, conditionMeta: row.conditionMeta as ConditionMetaMap })),
+      ],
+    });
+    if (again) {
+      return { error: again, refused: "rules" };
     }
   }
 
