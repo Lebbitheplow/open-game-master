@@ -442,8 +442,31 @@ await test("A rewrite that tells a line in plain prose is not taken.", async () 
   assert.equal(lostBrackets(world.campaignId, told, 'Issa nickt. [Reedspeech: "Das Tor wird bewacht."] Sie geht.', true), false);
 });
 
+await test("A language renamed or taken off the shelf keeps its lines sealed, under the old name and the new.", async () => {
+  const { updateHomebrewCarried } = await import("../src/lib/db/homebrew-rename.ts");
+  const { getHomebrew, deleteHomebrew } = await import("../src/lib/db/homebrew.ts");
+  const { getSheetById } = await import("../src/lib/db/sheets.ts");
+  const made = createHomebrew(world.owner.id, { kind: "language", name: "Lockspeech", data: { desc: "", speakers: "", sound: "" } });
+  patchSheet(tamsin.id, { proficiencies: languages("Reedspeech", "Lockspeech") });
+  const old = narrate('[Lockspeech: "The tide turns at nine."] He bows.');
+  updateHomebrewCarried(world.owner.id, made.id, { name: "Sluicespeech" });
+  assert.ok(getSheetById(tamsin.id).proficiencies.languages.includes("Sluicespeech"));
+  assert.equal(toldMessages([getCampaignMessage(old.id)])[0].content, '[Sluicespeech: "The tide turns at nine."] He bows.');
+  for (const name of ["Lockspeech", "Sluicespeech"]) {
+    const line = narrate(`[${name}: "The tide turns at ten."] He bows.`);
+    assert.equal(line.content, '*(Sluicespeech)* "..." He bows.', name);
+    assert.deepEqual(spokenWordsOf([line]).get(line.id)[0].by, [tamsin.id], name);
+  }
+  deleteHomebrew(world.owner.id, made.id);
+  assert.equal(getHomebrew(world.owner.id, made.id), null);
+  for (const name of ["Lockspeech", "Sluicespeech"]) {
+    assert.doesNotMatch(narrate(`[${name}: "The tide turns at eleven."] He bows.`).content, /tide turns/, name);
+  }
+  patchSheet(tamsin.id, { proficiencies: languages("Reedspeech") });
+});
+
 await test("At the end of it all, nothing the table can read holds the words.", () => {
-  assert.deepEqual(cellsWith(/takes the ferry|crosses before|late again|quietly past|sold me and/).filter((cell) => !cell.startsWith("dm_turns.")), ["campaign_messages.spoken_json"]);
+  assert.deepEqual(cellsWith(/takes the ferry|crosses before|late again|quietly past|sold me and|tide turns/).filter((cell) => !cell.startsWith("dm_turns.")), ["campaign_messages.spoken_json"]);
   assert.ok(getCampaignById(world.campaignId));
 });
 

@@ -12,6 +12,7 @@ import { renamerOf, renameSheetRefs, type SheetRefKind, type SheetRenamer } from
 import { renameHomebrewDataRefs, renameMonsterStatsLanguages, renameMonsterStatsSpells } from "@/lib/homebrew/data-refs";
 import { isPublishedLanguage } from "@/lib/homebrew/language-data";
 import { renamePrepRefs } from "@/lib/db/prep-refs";
+import { renameSpokenLanguage } from "@/lib/language/spoken-words";
 import { textKey } from "@/lib/language/text-logic";
 import { zoneKey } from "@/lib/battlemap/zones-spells";
 import { SET_TRAP } from "@/lib/battlemap/zones-gear";
@@ -297,6 +298,9 @@ function carry(userId: string, before: HomebrewEntry, to: string): { carried: Re
     }
     if (before.kind === "monster" || before.kind === "item" || before.kind === "language") {
       carried.prep += renamePrepRefs(table.id, { [before.kind]: new Map([[textKey(from), to]]) });
+    }
+    if (before.kind === "language") {
+      renameSpokenLanguage(table.id, from, to);
     }
     if (before.kind === "hazard") {
       carried.prep += carrySetTraps(table.id, from, to) + carryEnemyTrapHolds(table.id, from, to);
