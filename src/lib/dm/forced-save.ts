@@ -43,7 +43,8 @@ import type { SaveAbility } from "@/lib/bestiary/statblock";
 import { allyCreatureSaveAura, allySaveAura } from "@/lib/dm/aura";
 import { allyInitiativeAura } from "@/lib/dm/divine-auras";
 import { genreBSaveAuras } from "@/lib/dm/genre-b-auras";
-import { mergeAdvantage, removeConditions, rollDerivation } from "@/lib/dm/condition-logic";
+import { instancesOf, mergeAdvantage, removeConditions, rollDerivation, type ConditionMetaMap } from "@/lib/dm/condition-logic";
+import { endSpentConcentration } from "@/lib/dm/concentration-upkeep";
 import { effectOutcome, rollEffectExtras } from "@/lib/dm/effect-tools";
 import { resolveRollExpression, type RollArgs } from "@/lib/dm/rolls";
 import { listedAgainst, type SaveAgainst } from "@/lib/dm/roll-about";
@@ -194,6 +195,20 @@ export function spendRollCarriers(campaignId: string, sheetId: string, spent: st
     delta: { resource: carriers.map(carrierWords).join(" and "), spent: 1 },
     actor: actor ?? (currentTurnId() ? "dm" : "player"),
   });
+  // A spell whose die the roll spent has ended (SRD 5.1, Guidance: "The
+  // spell then ends"; Resistance the same), and its caster's concentration
+  // with it. The die left the target and the caster went on concentrating
+  // until the clock next moved: two scenes on, a cleric was still
+  // "concentrating on Guidance" and his Bless was held up for it (arc run
+  // 2026-12-26, #15).
+  const before = sheet.conditionMeta as ConditionMetaMap | undefined;
+  const spellBorne = sheet.conditions.some(
+    (held) => carriers.some((carrier) => isConditionNamed(held, carrier)) && instancesOf(before?.[held]).some((instance) => Boolean(instance.spell)),
+  );
+  const table = spellBorne ? getCampaignById(campaignId) : null;
+  if (table) {
+    endSpentConcentration(table, []);
+  }
   // Baseline Readings is the party's one advantage: spent by one, it is gone
   // from them all (genre-a-horror-holds.ts).
   if (carriers.some((carrier) => isConditionNamed(carrier, BASELINE_READINGS))) {

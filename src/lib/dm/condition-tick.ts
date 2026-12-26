@@ -63,6 +63,7 @@ import { listedAgainst, saveAgainst } from "@/lib/dm/roll-about";
 import { spellSchoolFor } from "@/lib/content";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
+import { conditionEndLine } from "@/lib/dm/condition-end-logic";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { markTurnEnded, saveHoldAtTurnEnd, type UnseenHold } from "@/lib/dm/unseen-save";
 import { settleDoom } from "@/lib/dm/level-up-tracks";
@@ -254,6 +255,35 @@ export function endTurnBoundAtFightEnd(campaign: Campaign): void {
   }
   // The pets' too, which wait on their owners' turns (pet-conditions.ts).
   tickPetConditions(campaign, 0, [], { endTurnBound: true, saves: () => false });
+}
+
+// The fight is over and no foe is left to strike: a rage ends as it does
+// when a barbarian's turn passes with no attack made and no damage taken (SRD
+// 5.1, Rage), which the next six seconds are. Left on the sheet it ran until
+// the clock next moved: a barbarian raged through a search, a rite and a
+// talk, and broke an object with the rage's bonus (arc run 2026-12-26, #15).
+// Persistent Rage (barbarian 15) keeps its minute, which the clock ends.
+export function endRagesAtFightEnd(campaign: Campaign): void {
+  const lines: string[] = [];
+  for (const stale of listSheets(campaign.id)) {
+    const sheet = getSheetById(stale.id) ?? stale;
+    const ragingAs = sheet.conditions.find((entry) => entry.toLowerCase() === RAGING);
+    if (!ragingAs || holdsFeature(sheet, "Persistent Rage")) {
+      continue;
+    }
+    const cleared = removeConditions(sheet.conditions, sheet.conditionMeta, [ragingAs]);
+    patchSheetAudited(campaign.id, sheet.id, { conditions: cleared.conditions, conditionMeta: cleared.meta }, {
+      kind: "clear_condition",
+      reason: "the fight ended with no foe left to strike",
+      delta: { condition: ragingAs },
+    });
+    lines.push(`${sheet.name}'s rage ends: the fight is over.`);
+  }
+  if (lines.length) {
+    // What lasted until the rage ended ends with it (rage-bound.ts).
+    lines.push(...endRageBound(campaign.id).lines);
+    noteAtTable(campaign.id, lines);
+  }
 }
 
 // The rounds a creature stays senseless from now: none awake, its
@@ -580,7 +610,7 @@ function tickEnemyConditions(campaign: Campaign, encounter: Encounter, by: numbe
     let conditions = tick.conditions;
     let meta = tick.meta;
     for (const name of tick.expired) {
-      lines.push(`${enemy.displayName} is no longer ${name} (the effect ran its course).`);
+      lines.push(conditionEndLine(enemy.displayName, name, (enemy.conditionMeta as ConditionMetaMap | undefined)?.[name]));
     }
     // Haste running out costs an enemy its next turn as it costs a character
     // (tickSheetConditions below). This clock only runs at the round wrap.
@@ -736,7 +766,7 @@ function tickSheetConditions(
       if ((finishing && name.toLowerCase() === CASTING) || name === DOOMED) {
         continue;
       }
-      lines.push(`${sheet.name} is no longer ${name} (the effect ran its course).`);
+      lines.push(conditionEndLine(sheet.name, name, (sheet.conditionMeta as ConditionMetaMap | undefined)?.[name]));
     }
     // One effect, one save: conditions one source laid together with the
     // same save to end them (Crawler Mucus's poison and its paralysis) end
