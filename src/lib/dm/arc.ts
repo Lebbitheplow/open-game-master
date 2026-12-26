@@ -38,7 +38,7 @@ import {
   renderSagaPlan,
   sagaPlanProblems,
   holdSpoilerThreads,
-  withoutScriptedSteps,
+  lastSketchAct,
   sagaWithOpeningAct,
   applyArcEnrichment,
   applyArcExtension,
@@ -68,6 +68,7 @@ import {
   type CourseCheck,
   type LengthProfile,
   type StoryArc,
+  type Waypoint,
 } from "@/lib/dm/arc-logic";
 import { activeBeat, beatGated, openWaypoints } from "@/lib/dm/waypoint-logic";
 import { publishTitleCard } from "@/lib/dm/scene-state";
@@ -87,6 +88,8 @@ import { partyStoryOf, partyStoryPlannerBlock } from "@/lib/dm/party-story";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { pacingLine, tableTermsLines, TABLE_LIMITS_RULE } from "@/lib/dm/table-terms-logic";
 import { PLAN_SCHEMAS, type PlanSchema } from "@/lib/dm/arc-schemas";
+import { actPlanProblems, repairPlannedBeats, soundSteps, stepProblems, type PlanFacts } from "@/lib/dm/arc-plan-check";
+import { listNpcs } from "@/lib/db/npcs";
 
 // Story-arc generation and upkeep. The arc is the DM's secret spine: a saga
 // sized by the lead's campaign-length setting is generated once at campaign
@@ -139,6 +142,31 @@ function worldContext(campaignId: string): string {
 function tableTermsContext(campaignId: string): string {
   const campaign = getCampaignById(campaignId);
   return campaign ? tableTermsLines(campaign) : "";
+}
+
+// What the server knows that a planner's beats are checked against
+// (arc-plan-check.ts): whose heroes these are, who is dead or gone, and what
+// the party already carries.
+function planFacts(campaignId: string): PlanFacts {
+  const campaign = getCampaignById(campaignId);
+  const sheets = listSheets(campaignId);
+  const people = listNpcs(campaignId);
+  let slain: string[] = [];
+  try {
+    slain = slainFoeNames(campaignId, "");
+  } catch {
+    slain = [];
+  }
+  return {
+    heroes: sheets.filter((sheet) => !sheet.isCompanion).map((sheet) => sheet.name),
+    gone: [
+      ...people.filter((npc) => npc.state.condition === "dead").flatMap((npc) => [npc.name, ...npc.aliases]),
+      ...(campaign?.storyArc?.cast ?? []).filter((npc) => npc.status === "gone").map((npc) => npc.name),
+      ...slain,
+    ],
+    held: sheets.flatMap((sheet) => sheet.equipment.map((item) => item.name)),
+    language: campaign?.gameSettings.tableLanguage ?? "english",
+  };
 }
 
 function recentChapterLines(campaignId: string): string {
@@ -273,7 +301,7 @@ const BEAT_RULE = `Each beat is a turning point that takes a stretch of play to 
 // or its own check of play, and complete_beat is refused until all are
 // done, so a beat can no longer land in the reply that reaches its place.
 const BEAT_PLAN_SHAPE = `{"text": string, "waypoints": [{"kind": "place"|"npc"|"item"|"objective"|"fight"|"narrative", "text": string}]}`;
-const WAYPOINT_RULE = `Each beat carries 2 to 4 waypoints: concrete steps the party must take before the beat can land, each one short line with a kind. place is a named location reached, npc a named person spoken with, item a named thing obtained, objective a quest objective completed, fight a named foe defeated, narrative anything else. Name places, people, items and foes exactly as the arc and cast name them, and make the steps different places or people from the beat before, so a beat takes a stretch of play to reach. Write a fight step only where the beat cannot land without that fight. List a fight after the beat's places and people, and save the act's boss for its last beat, never its first. When someone in a beat knows what the party needs, hearing it from them is a narrative step.`;
+const WAYPOINT_RULE = `Each beat carries 2 to 4 waypoints: concrete steps the party must take before the beat can land, each one short line with a kind. place is a named location reached, npc a named person spoken with, item a named thing obtained, objective a quest objective completed, fight a named foe defeated, narrative anything else. Name places, people, items and foes exactly as the arc and cast name them, and make the steps different places or people from the beat before, so a beat takes a stretch of play to reach. Write a fight step only where the beat cannot land without that fight. List a fight after the beat's places and people, and save the act's boss for its last beat, never its first. When someone in a beat knows what the party needs, hearing it from them is a narrative step. No beat and no step is written as what one hero does, says or feels: say what the party reaches, finds or faces, and a person step names someone of the world, never a hero.`;
 
 // The full saga JSON shape, shared by initial generation and sequel
 // chaining (the chain adds one extra field in front).
@@ -414,6 +442,7 @@ async function sagaFromPlan(
     }
   }
   const kept = plan;
+  const facts = planFacts(campaignId);
   const act = await askPlanner(campaignId, {
     system: OPENING_ACT_SYSTEM,
     user: [context, `The saga's plan:\n${renderSagaPlan(kept)}`, opening].filter(Boolean).join("\n\n"),
@@ -421,13 +450,15 @@ async function sagaFromPlan(
     what: "act",
     schema: PLAN_SCHEMAS.openingAct,
     parse: parseOpeningActJson,
-    problems: (written) => openingActProblems(kept, written.beats),
+    problems: (written) => [...openingActProblems(kept, written.beats), ...actPlanProblems(written.beats, facts, { minBeats: 3 })],
   });
   if (!act) {
     return null;
   }
+  // What the second ask did not put right is put right here: a step nothing
+  // can tick is no step of the plan.
   const arc = sagaWithOpeningAct(kept, act.plan, profile);
-  return arc ? { arc, raw } : null;
+  return arc ? { arc: repairPlannedBeats(arc, facts), raw } : null;
 }
 
 // Runs on the campaign's DM queue at activation (after runStorySetup, so a
@@ -488,10 +519,10 @@ export async function generateStoryArc(
       return;
     }
     // Threads that name what the plan is keeping stay off the party's log
-    // until the story says it (arc-logic.ts holdSpoilerThreads).
-    // And a step that scripts one hero's own act is no step of the plan.
-    const heroes = listSheets(campaignId).filter((sheet) => !sheet.isCompanion).map((sheet) => sheet.name);
-    const arc = withoutScriptedSteps(holdSpoilerThreads(plotted.arc, [campaign.title, campaign.description, campaign.theme].join("\n")), heroes);
+    // until the story says it (arc-logic.ts holdSpoilerThreads). A reply in
+    // the older whole-arc shape never went through the opening act's checks,
+    // so its steps are read here.
+    const arc = repairPlannedBeats(holdSpoilerThreads(plotted.arc, [campaign.title, campaign.description, campaign.theme].join("\n")), planFacts(campaignId));
     // A regenerated arc numbers its threads from the start again.
     const retired = retireArcQuests(campaignId);
     if (!storeArc(campaignId, arc) && retired) {
@@ -630,6 +661,7 @@ beat is the 1-based number of a beat listed as [NOW] or [ahead] in the current a
 // play, the way v1 arcs got their cast and event layers. Returns the arc
 // unchanged on any failure; the next chapter close tries again.
 async function fillWaypoints(campaignId: string, arc: StoryArc): Promise<StoryArc> {
+  const facts = planFacts(campaignId);
   const filled = await askPlanner(campaignId, {
     system: WAYPOINT_FILL_SYSTEM,
     user: [`Current arc:\n${renderArcForPrompt(arc)}`, tableTermsContext(campaignId), partyCapabilityContext(campaignId)]
@@ -642,8 +674,16 @@ async function fillWaypoints(campaignId: string, arc: StoryArc): Promise<StoryAr
       const fills = parseWaypointFillJson(raw);
       return fills.length ? fills : null;
     },
+    problems: (fills) => stepProblems(fills, facts),
   });
-  return filled ? applyWaypointFill(arc, filled.plan) : arc;
+  if (!filled) {
+    return arc;
+  }
+  // A beat the lead reworded gets its steps here, and one of them was a talk
+  // with a hero and a foe already dead: steps that cannot be met are left
+  // out, and a beat left with none is asked about again at the next close.
+  const sound = filled.plan.map((fill) => ({ ...fill, waypoints: soundSteps(fill.waypoints, facts) })).filter((fill) => fill.waypoints.length);
+  return applyWaypointFill(arc, sound);
 }
 
 const JUDGE_SYSTEM = `You are checking whether one specific story beat of a D&D campaign has actually happened yet. Answer in one word.
@@ -887,6 +927,12 @@ async function arcModelCall(
   return typeof message?.content === "string" ? message.content : "";
 }
 
+// An act as its parser hands it over (texts beside their steps), as the
+// checks read it.
+function plannedBeats(written: { beats: string[]; beatWaypoints?: Waypoint[][] }) {
+  return written.beats.map((text, index) => ({ text, waypoints: written.beatWaypoints?.[index] ?? [] }));
+}
+
 // What a planner is told when its reply could not be read at all.
 const UNREADABLE_NOTE =
   "Your last reply could not be read: it was not one well-formed JSON object of the shape asked for. Write it again, whole. Every beat is an object with its own text and its own waypoints list, and every bracket that opens is closed.";
@@ -973,6 +1019,7 @@ async function enrichStoryArc(campaignId: string, arc: StoryArc): Promise<StoryA
 // the arc with no [NOW] beat to steer by.
 async function extendStoryArc(campaignId: string, arc: StoryArc): Promise<StoryArc> {
   const chapters = recentChapterLines(campaignId);
+  const facts = planFacts(campaignId);
   const extension = await askPlanner(campaignId, {
     system: EXTEND_SYSTEM,
     user: [
@@ -987,8 +1034,13 @@ async function extendStoryArc(campaignId: string, arc: StoryArc): Promise<StoryA
     what: "act",
     schema: PLAN_SCHEMAS.extension,
     parse: parseArcExtensionJson,
+    problems: (written) => actPlanProblems(plannedBeats(written), facts, { minBeats: 3 }),
   });
-  return extension ? applyArcExtension(arc, extension.plan) : arc;
+  if (!extension) {
+    return arc;
+  }
+  const next = applyArcExtension(arc, extension.plan);
+  return next === arc ? arc : repairPlannedBeats(next, facts, next.acts);
 }
 
 // One-time v2 -> v3 upgrade for a campaign already in progress: wraps the
@@ -1044,6 +1096,10 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
     .filter(Boolean)
     .join("\n");
   const chapters = recentChapterLines(campaignId);
+  const facts = planFacts(campaignId);
+  // The saga's last act has to reach its villain (arc-logic.ts
+  // applyActDetail writes the fight when the planner will not).
+  const finalBoss = lastSketchAct(arc, sketch) ? (arc.saga?.finaleBoss?.name ?? sketch.boss?.name ?? "") : "";
   const detail = await askPlanner(campaignId, {
     system: ACT_DETAIL_SYSTEM,
     user: [
@@ -1060,8 +1116,13 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
     what: "act",
     schema: PLAN_SCHEMAS.actDetail,
     parse: parseActDetailJson,
+    problems: (written) => actPlanProblems(plannedBeats(written), facts, { minBeats: 3, finalBoss }),
   });
-  return detail ? applyActDetail(arc, detail.plan) : arc;
+  if (!detail) {
+    return arc;
+  }
+  const next = applyActDetail(arc, detail.plan);
+  return next === arc ? arc : repairPlannedBeats(next, facts, next.acts);
 }
 
 // The party played the whole saga to its end: plot the sequel. The old saga

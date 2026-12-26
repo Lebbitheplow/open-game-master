@@ -477,10 +477,17 @@ function fightsLast(waypoints: Waypoint[]): Waypoint[] {
 
 // An act's boss is its climax, not its opening scene (a table met act 1's
 // boss three messages into the campaign, over a question to the village
-// elder). A fight step naming the boss on an earlier beat of the act moves
-// to the act's last beat, or goes when that beat already fights it or is
-// full. Runs on beats a planner just wrote, never on a lead's or a board's.
-export function bossFoughtLast(beats: ArcBeat[], act: number, boss: string): void {
+// elder), so a fight step naming the boss never stays on the act's opening
+// beat. Where it goes is the beat that confronts the boss: one whose own
+// sentence names it. It used to go to the act's last beat whatever that beat
+// was, and an act that ended on its aftermath ("Saving Marin reveals...")
+// had the fight moved off "the party confronts the Undertide" onto the beat
+// after it (full campaign run, 2026-12-26). With no beat naming the boss the
+// last beat is still the place. One step is kept, however many were written.
+// `ensure`: the saga's last act must face its final boss, so the step is
+// written when no beat of the act carries it.
+// Runs on beats a planner just wrote, never on a lead's or a board's.
+export function seatBossFight(beats: ArcBeat[], act: number, boss: string, options: { ensure?: boolean } = {}): void {
   if (!textKey(boss)) {
     return;
   }
@@ -488,24 +495,31 @@ export function bossFoughtLast(beats: ArcBeat[], act: number, boss: string): voi
     waypoint.kind === "fight" &&
     (containsPhrase(waypoint.text, boss) || containsPhrase(boss, waypoint.text));
   const actBeats = beats.filter((beat) => beat.act === act && beat.status !== "done" && beat.status !== "skipped");
-  const last = actBeats.at(-1);
-  if (!last || actBeats.length < 2) {
+  if (!actBeats.length) {
     return;
   }
-  for (const beat of actBeats.slice(0, -1)) {
-    const moving = (beat.waypoints ?? []).filter(isBoss);
-    if (!moving.length) {
-      continue;
-    }
-    const kept = beat.waypoints!.filter((waypoint) => !isBoss(waypoint));
-    if (kept.length) {
+  const fights = (beat: ArcBeat) => (beat.waypoints ?? []).some(isBoss);
+  const names = (beat: ArcBeat) => containsPhrase(beat.text, boss);
+  // Never the opening beat of an act that has another.
+  const later = actBeats.length > 1 ? actBeats.slice(1) : actBeats;
+  const seat =
+    later.findLast((beat) => fights(beat) && names(beat)) ??
+    later.findLast((beat) => names(beat)) ??
+    actBeats[actBeats.length - 1];
+  const written = actBeats.flatMap((beat) => (beat.waypoints ?? []).filter(isBoss));
+  if (!written.length && !options.ensure) {
+    return;
+  }
+  const step: Waypoint = (seat.waypoints ?? []).find(isBoss) ?? (written[0] ? { ...written[0], done: false } : { kind: "fight", text: str(boss, WAYPOINT_CAP), done: false });
+  for (const beat of actBeats) {
+    const kept = (beat.waypoints ?? []).filter((waypoint) => !isBoss(waypoint));
+    if (beat === seat) {
+      // A full beat gives up its last step for the fight the act turns on.
+      beat.waypoints = [...kept.slice(0, MAX_WAYPOINTS_PER_BEAT - 1), step];
+    } else if (kept.length) {
       beat.waypoints = kept;
     } else {
       delete beat.waypoints;
-    }
-    const lastSteps = last.waypoints ?? [];
-    if (!lastSteps.some(isBoss) && lastSteps.length < MAX_WAYPOINTS_PER_BEAT) {
-      last.waypoints = [...lastSteps, { ...moving[0], done: false }];
     }
   }
 }
@@ -724,6 +738,27 @@ function normalizeSketch(raw: unknown): ActSketch | null {
   };
 }
 
+// The last act's boss and the saga's final boss are one: the planner is
+// asked to write them in both places, and a plan that named the villain as
+// the final boss and gave the last act no boss ("boss": null beside
+// "finaleBoss": Vaelthorn, full campaign run of 2026-12-26) had a finale
+// whose act knew nobody to face. Whichever of the two is written is read in
+// both. Two different names are left for the planner to be asked about
+// (sagaPlanProblems).
+function agreeOnFinalBoss<Boss extends { name: string; detail: string }>(
+  sketches: Array<{ boss: Boss | null }>,
+  finaleBoss: Boss | null,
+): Boss | null {
+  const last = sketches[sketches.length - 1];
+  if (!last) {
+    return finaleBoss;
+  }
+  if (finaleBoss && !last.boss) {
+    last.boss = { ...finaleBoss };
+  }
+  return finaleBoss ?? (last.boss ? { ...last.boss } : null);
+}
+
 // A corrupt saga degrades to null (v2-style behavior; the upgrade pass will
 // rebuild it) rather than taking the whole arc down with it.
 function normalizeSaga(raw: unknown): Saga | null {
@@ -760,11 +795,15 @@ function normalizeSaga(raw: unknown): Saga | null {
   const highestAct = sketches[sketches.length - 1].act;
   const concluded = str(record.concluded, FIELD_CAP);
   const turnedAt = posInt(record.turnedAt);
+  // Only while the last act is still to be written: an act already in play
+  // or played is a record, and a re-plot may have ended the saga elsewhere.
+  const lastWaits = sketches[sketches.length - 1].status === "sketch";
+  const finaleBoss = lastWaits ? agreeOnFinalBoss(sketches, normalizeBoss(record.finaleBoss)) : normalizeBoss(record.finaleBoss);
   return {
     title,
     plannedActs: Math.min(Math.max(posInt(record.plannedActs) ?? highestAct, highestAct), MAX_ACTS),
     sketches,
-    finaleBoss: normalizeBoss(record.finaleBoss),
+    finaleBoss,
     sagaIndex: posInt(record.sagaIndex) ?? 1,
     priorSagas,
     ...(concluded ? { concluded } : {}),
@@ -1277,7 +1316,7 @@ export function parseSagaJson(raw: string, profile: LengthProfile): StoryArc | n
     }
     const boss = arc.saga.sketches.find((sketch) => sketch.act === 1)?.boss?.name;
     if (boss) {
-      bossFoughtLast(arc.beats, 1, boss);
+      seatBossFight(arc.beats, 1, boss);
     }
   }
   for (const subArc of arc.subArcs) {
@@ -1659,7 +1698,7 @@ export function parseSagaPlanJson(raw: string, profile: LengthProfile): SagaPlan
     antagonist: str(record.antagonist, 400),
     finale: str(record.finale, 400),
     sketches,
-    finaleBoss: normalizeBoss(record.finaleBoss),
+    finaleBoss: agreeOnFinalBoss(sketches, normalizeBoss(record.finaleBoss)),
   };
 }
 
@@ -2248,6 +2287,12 @@ export function nextSketchAct(arc: StoryArc): ActSketch | null {
   );
 }
 
+// Whether a sketch is the saga's last act still to be written: none waits
+// behind it.
+export function lastSketchAct(arc: StoryArc, sketch: ActSketch): boolean {
+  return Boolean(arc.saga) && !arc.saga!.sketches.some((entry) => entry.status === "sketch" && entry.act > sketch.act);
+}
+
 // The saga is finished: every written beat is settled and no act sketch
 // remains to detail. The chapter-close orchestration then plans a sequel
 // saga rather than another act.
@@ -2273,9 +2318,16 @@ export function applyActDetail(arc: StoryArc, detail: ActDetail): StoryArc {
     const waypoints = detail.beatWaypoints?.[index] ?? [];
     next.beats.push({ text, status: "pending", act, ...(waypoints.length ? { waypoints } : {}) });
   });
+  // The saga's last act ends on its final boss, whatever set piece the
+  // planner made of the act: act 3 of a full campaign was written around a
+  // thrall, and no beat of it faced the villain (2026-12-26).
+  const finalBoss = lastSketchAct(arc, sketch) ? (arc.saga?.finaleBoss?.name ?? sketch.boss?.name ?? "") : "";
   const boss = detail.bossEvent?.name || sketch.boss?.name;
-  if (boss) {
-    bossFoughtLast(next.beats, act, boss);
+  if (boss && !(finalBoss && sameName(boss, finalBoss))) {
+    seatBossFight(next.beats, act, boss);
+  }
+  if (finalBoss) {
+    seatBossFight(next.beats, act, finalBoss, { ensure: true });
   }
   next.acts = act;
   if (next.saga) {
@@ -2295,7 +2347,9 @@ export function applyActDetail(arc: StoryArc, detail: ActDetail): StoryArc {
       if (detail.title) {
         target.title = detail.title;
       }
-      if (detail.bossEvent) {
+      // The last act's boss stays the saga's final boss: a set piece on the
+      // way to it does not take its place.
+      if (detail.bossEvent && !(finalBoss && !sameName(detail.bossEvent.name, finalBoss))) {
         target.boss = { name: detail.bossEvent.name, detail: detail.bossEvent.detail };
       }
     }
@@ -2693,38 +2747,6 @@ export function holdSpoilerThreads(arc: StoryArc, publicText: string): StoryArc 
     return { ...subArc, status: "pending" as const, heldFor };
   });
   return changed ? { ...arc, subArcs } : arc;
-}
-
-// A step that scripts what one hero does: "Kara salutes the elder's request"
-// stood among the first beat's waypoints at a live table (2026-12-12), kind
-// narrative, and a beat cannot land until every step is ticked. Nothing
-// ticks a step like that unless that player happens to play it, so the
-// opening beat waits on a salute nobody knows is owed. What a hero does is
-// their player's: the step is dropped where the plan is read, and the beat
-// lands on its other steps. Only a step that opens on the hero's bare name,
-// so "Kara's old captain" (a person to meet) stays.
-export function withoutScriptedSteps(arc: StoryArc, heroes: readonly string[]): StoryArc {
-  const names = heroes.map((name) => name.trim()).filter((name) => name.length >= 2);
-  if (!names.length) {
-    return arc;
-  }
-  const scripted = (waypoint: Waypoint) =>
-    waypoint.kind === "narrative" &&
-    names.some((name) => {
-      const text = waypoint.text.trim();
-      return textKey(text.slice(0, name.length)) === textKey(name) && /^\s+\p{L}/u.test(text.slice(name.length));
-    });
-  let changed = false;
-  const beats = arc.beats.map((beat) => {
-    const kept = (beat.waypoints ?? []).filter((waypoint) => !scripted(waypoint));
-    if (kept.length === (beat.waypoints ?? []).length) {
-      return beat;
-    }
-    changed = true;
-    const { waypoints: _waypoints, ...rest } = beat;
-    return kept.length ? { ...rest, waypoints: kept } : rest;
-  });
-  return changed ? { ...arc, beats } : arc;
 }
 
 // Whether a thread is held off the quest log.

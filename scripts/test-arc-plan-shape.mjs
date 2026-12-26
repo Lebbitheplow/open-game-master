@@ -23,6 +23,7 @@ register("./lib/register-alias.mjs", import.meta.url);
 
 const { parseJsonLeniently } = await import("../src/lib/dm/lenient-json.ts");
 const {
+  applyActDetail,
   completeBeat,
   parseActDetailJson,
   parseArcExtensionJson,
@@ -34,6 +35,7 @@ const {
   lengthProfile,
 } = await import("../src/lib/dm/arc-logic.ts");
 const { PLAN_SCHEMAS } = await import("../src/lib/dm/arc-schemas.ts");
+const { actPlanProblems, heroCalls, repairPlannedBeats, soundSteps, stepFault, stepProblems } = await import("../src/lib/dm/arc-plan-check.ts");
 const { unsupportedParamFromError } = await import("../src/lib/dm/sampling-logic.ts");
 
 let passed = 0;
@@ -105,44 +107,6 @@ const BROKEN_ACT_3 =
   ok("a beats entry with a waypoint's kind and no steps of its own makes the plan unreadable, in every parser that reads beats");
 }
 
-// ---- the reply schemas ------------------------------------------------------------------
-// The subset of JSON Schema the planners' shapes use, checked the way a
-// backend's structured outputs would.
-function fits(schema, value, where = "reply") {
-  if (schema.anyOf) {
-    const tries = schema.anyOf.map((option) => fits(option, value, where));
-    return tries.some((problem) => !problem) ? "" : tries[0];
-  }
-  if (schema.type === "null") return value === null ? "" : `${where}: not null`;
-  if (schema.type === "string") {
-    if (typeof value !== "string") return `${where}: not a string`;
-    return schema.enum && !schema.enum.includes(value) ? `${where}: "${value}" is not one of ${schema.enum.join(", ")}` : "";
-  }
-  if (schema.type === "integer") return Number.isInteger(value) ? "" : `${where}: not a whole number`;
-  if (schema.type === "array") {
-    if (!Array.isArray(value)) return `${where}: not a list`;
-    return value.map((entry, index) => fits(schema.items, entry, `${where}[${index}]`)).find(Boolean) ?? "";
-  }
-  if (schema.type === "object") {
-    if (typeof value !== "object" || value === null || Array.isArray(value)) return `${where}: not an object`;
-    const missing = schema.required.find((key) => !(key in value));
-    if (missing) return `${where}: no ${missing}`;
-    const extra = Object.keys(value).find((key) => !(key in schema.properties));
-    if (extra) return `${where}: ${extra} is not a field`;
-    return Object.entries(schema.properties).map(([key, inner]) => fits(inner, value[key], `${where}.${key}`)).find(Boolean) ?? "";
-  }
-  return `${where}: a schema this check does not read`;
-}
-function strict(schema, where) {
-  if (schema.anyOf) return schema.anyOf.forEach((option) => strict(option, where));
-  if (schema.type === "array") return strict(schema.items, `${where}[]`);
-  if (schema.type !== "object") return undefined;
-  assert.equal(schema.additionalProperties, false, `${where}: allows no other fields`);
-  assert.deepEqual(schema.required, Object.keys(schema.properties), `${where}: every field is required, which strict structured outputs ask`);
-  for (const [key, inner] of Object.entries(schema.properties)) strict(inner, `${where}.${key}`);
-  return undefined;
-}
-
 const boss = (name) => ({ name, detail: "x" });
 const actPlan = [
   { title: "Water Walkers", place: "Harrowmere and the black lake", milestone: "The party finds the undercroft", boss: boss("The Tide-Spawn"), allies: [], hooks: [] },
@@ -183,6 +147,266 @@ const act3 = {
   newCast: [],
 };
 
+// The saga with its first `acts` acts played out and the next still a sketch.
+function playedThroughPure(acts) {
+  let arc = sagaWithOpeningAct(parseSagaPlanJson(text(plan), lengthProfile("short")), parseOpeningActJson(text(opening)), lengthProfile("short"));
+  const finish = () => {
+    while (arc.beats.some((beat) => beat.status === "active")) {
+      arc = completeBeat(arc, arc.beats.findIndex((beat) => beat.status === "active") + 1).arc;
+    }
+  };
+  finish();
+  for (let act = 2; act <= acts; act += 1) {
+    arc = applyActDetail(arc, parseActDetailJson(text({ ...act3, title: actPlan[act - 1].title, bossEvent: null, beats: act3.beats.map((entry) => ({ ...entry, text: `${entry.text} (act ${act})` })) })));
+    finish();
+  }
+  return arc;
+}
+
+// ---- steps nothing can tick: the run's own, and the ones beside them that are sound -----
+const HEROES = ["Grusha Ashtusk", "Tobin Brackenhelm", "Ilvane Merrow", "Pip Tansy"];
+const facts = (more = {}) => ({ heroes: HEROES, gone: [], held: [], language: "english", ...more });
+{
+  assert.deepEqual(heroCalls(["Ilvane Merrow", "Pip"]), ["Ilvane Merrow", "Ilvane", "Pip"], "a hero is called by the sheet's name and by its first word");
+  const fault = (kind, words, more) => stepFault(step(kind, words), facts(more));
+
+  // Scripted: the step opens on a hero as the one who acts. Every one of
+  // these stood in a plan of the run.
+  for (const [kind, words] of [
+    ["npc", "Ilvane examines the residue with her sage knowledge"],
+    ["narrative", "Ilvane identifies the binding-sigil pattern and names it a ward, not a haunting"],
+    ["narrative", "Pip recognizes the smuggling marks from his criminal past"],
+    ["narrative", "Ilvane finds Maerin's last letter hidden inside her own spellbook"],
+    ["npc", "Tobin reads chapel inscriptions aloud with Vesh confirming translations"],
+    ["narrative", "Grusha discovers her brother Orsk is already gone"],
+    ["place", "Pip locates the tide-relic anchor hidden in the thrall's chest cavity and destroys it"],
+    ["objective", "Pip destroys the tide-relic anchor and the thrall collapses"],
+    ["narrative", "Ilvane or Tobin reads the ward-gap sigil and names what broke it"],
+    ["narrative", "Tobin senses the ward thinning through his divine connection to Osseth's oath"],
+    ["narrative", "Ilvane Merrow recognises Maerin's handwriting in Vesh's reconstruction notes"],
+  ]) {
+    assert.equal(fault(kind, words), "scripted", words);
+  }
+  // A person to speak with who is a hero.
+  assert.equal(fault("npc", "Talk to Pip and the thrall wearing Orsk's face about the chest cavity"), "hero");
+  assert.equal(fault("narrative", "Talk to Pip and the thrall wearing Orsk's face about the chest cavity"), null, "only a person step asks who the person is");
+
+  // Sound steps of the same plans: people of the world, and heroes named
+  // only as whose something is, or after the step has said who it is about.
+  for (const [kind, words] of [
+    ["npc", "Ferryman Corl, the old ferryman who rows out at dawn"],
+    ["npc", "Alderman Besskara, the town's greedy elder who demands results"],
+    ["npc", "Ferryman Corl confirms the entrance matches his drowned-street maps"],
+    ["npc", "A shivering fisherman who witnessed the last bell ring"],
+    ["npc", "Marin, shaken but alive in the half-dream"],
+    ["npc", "Vesh, Maerin's apprentice, rescued from the sealed chamber"],
+    ["npc", "Alderman Besskara, who knows Orsk is among the missing"],
+    ["npc", "Hire Ferryman Corl to row the party back over the chapel"],
+    ["npc", "Vesh presents her case for speaking the final line as liberation"],
+    ["npc", "Vesh, who can tell Ilvane what Maerin wanted"],
+    ["npc", "Grusha's brother Orsk, if anything of him is left"],
+    ["npc", "The smuggler who kept Pip's pay"],
+    ["narrative", "The party decides how to respond to Vesh"],
+    ["narrative", "Vesh reveals she has been mapping the chapel's passages and preparing a ritual"],
+    ["narrative", "The bell's source confirmed beneath the lake floor, not the bell itself"],
+    ["objective", "Gather testimony from the families of the vanished"],
+    ["place", "Open lake directly above the old quarter's sunken footprint"],
+    ["place", "Pipers' Row, behind the market"],
+    ["fight", "The Tide-Spawn (three animated drowned corpses)"],
+    ["item", "Maerin's journal recovered from the scriptorium's remains"],
+  ]) {
+    assert.equal(fault(kind, words), null, words);
+  }
+  ok("a step that scripts a hero, or names one as the person to meet, is told from the sound steps of the same plans");
+}
+
+// ---- the dead, and what the party already carries ---------------------------------------
+{
+  const gone = ["The thrall in Orsk's face", "The Wardenless", "Drowned Sailor 1", "Drowned Sailor 2", "Ilvane's mentor Maerin (deceased)"];
+  const held = ["Maerin's final letter", "tide-relic", "Rope, Hempen (50 feet)", "Torch", "Spellbook"];
+  const fault = (kind, words) => stepFault(step(kind, words), facts({ gone, held, heroes: [] }));
+  assert.equal(fault("npc", "Talk to the thrall wearing Orsk's face about the chest cavity"), "gone", "the run's step: the thrall was dead when it was written");
+  assert.equal(fault("fight", "The Wardenless Reawakened"), "gone", "nobody dead comes back as a later act's boss");
+  assert.equal(fault("fight", "The Wardenless, a skeletal automaton guarding the scriptorium"), "gone");
+  assert.equal(fault("fight", "Drowned sailors rising from the bay"), null, "one of a numbered group fell: more of the kind may come");
+  assert.equal(fault("fight", "The Tidefather"), null);
+  assert.equal(fault("npc", "Ferryman Corl"), null);
+  assert.equal(fault("place", "The gallery where the Wardenless fell"), null, "a place may be named for the dead");
+  assert.equal(fault("item", "Maerin's final letter confirming she tried to free the Tidefather, not bind it"), "held", "the run's step: the letter was in her pack");
+  assert.equal(fault("item", "A rope long enough to reach the bell"), null, "a thing of one plain word in a pack does not answer for every thing of its kind");
+  assert.equal(fault("item", "The torch of Saint Osseth"), null);
+  assert.equal(fault("item", "Maerin's journal recovered from the scriptorium's remains"), null);
+  ok("a step that needs the dead, or asks for what is already in a pack, is found; a new foe of an old kind and a plain rope are not");
+}
+
+// ---- an act as its planner wrote it: what it is told -------------------------------------
+{
+  // Act 2 of the run (cap 0391), cut to its steps.
+  const act2 = [
+    { text: "Corl rows the party to the centre of the lake where the bell rings, and they reach the drowned quarter's outer gates on foot.", waypoints: [step("objective", "Corl rows the party to the point above the chapel"), step("place", "The drowned quarter's stone gate arch rises through the water surface")] },
+    { text: "In the half-flooded streets the party finds a dry side-chamber and Vesh, a young scholar who knows the chapel layout.", waypoints: [step("place", "A dry side-chamber off the flooded street junction"), step("npc", "Vesh, Maerin's apprentice, rescued from the sealed chamber")] },
+    { text: "The party searches the flooded scriptorium for Maerin's journal, navigating past the Wardenless that patrols the hall.", waypoints: [step("place", "The flooded scriptorium beneath the old quarter"), step("item", "Maerin's journal recovered from the scriptorium's remains"), step("narrative", "Ilvane finds Maerin's last letter hidden inside her own spellbook"), step("fight", "The Wardenless, a skeletal automaton guarding the scriptorium")] },
+    { text: "Tobin reads the chapel inscriptions with Vesh's guidance, learning the binding rite and the ward's true purpose.", waypoints: [step("place", "The antechamber to the chapel proper"), step("npc", "Tobin reads chapel inscriptions aloud with Vesh confirming translations")] },
+  ];
+  const problems = actPlanProblems(act2, facts(), { minBeats: 3 });
+  assert.equal(problems.length, 3, problems.join(" | "));
+  assert.match(problems[0], /^Beat 3's step "Ilvane finds Maerin's last letter hidden inside her own spellbook" scripts what a player's hero does\./);
+  assert.match(problems[1], /^Beat 4 \("Tobin reads the chapel inscriptions with Vesh's guidance.*"\) is written as what one hero does\./);
+  assert.match(problems[2], /^Beat 4's step "Tobin reads chapel inscriptions aloud with Vesh confirming translations" scripts what a player's hero does\./);
+  assert.deepEqual(actPlanProblems(act3.beats, facts(), { minBeats: 3, finalBoss: "The Tidefather" }), [], "an act with nothing wrong is asked for once");
+
+  // The last act of the saga has to reach its villain.
+  const noEnding = [act3.beats[0], act3.beats[1], { text: "The dead sigil shows the ward has a gap", waypoints: [step("place", "The throat-stair")] }];
+  assert.deepEqual(actPlanProblems(noEnding, facts(), { finalBoss: "The Tidefather" }), ["This is the saga's last act and none of its beats faces The Tidefather. Its last beat is the confrontation with The Tidefather, with a fight step naming The Tidefather."]);
+  assert.deepEqual(actPlanProblems(noEnding, facts(), {}), [], "an act that is not the last owes nobody a villain");
+  assert.deepEqual(actPlanProblems([...noEnding.slice(0, 2), { text: "The Tidefather rises through the gap", waypoints: [step("narrative", "The rite is spoken")] }], facts(), { finalBoss: "The Tidefather" }), [], "a beat that names the villain faces it, fight or no fight");
+
+  assert.deepEqual(actPlanProblems([{ text: "The road north" }, { text: "The ford", waypoints: [] }], facts(), { minBeats: 3 }), ["The act has 2 beats. Write 3 to 5.", "Beat 1 has no waypoints.", "Beat 2 has no waypoints."]);
+
+  // Steps written onto standing beats (cap 1225, the lead's reworded beats).
+  const fills = [{ beat: 10, waypoints: [step("npc", "Talk to Pip and the thrall wearing Orsk's face about the chest cavity"), step("item", "Retrieve the tide-relic anchor from the thrall's chest cavity"), step("objective", "Pip destroys the tide-relic anchor and the thrall collapses"), step("narrative", "The bell stutters: the thrall's signal is broken")] }];
+  assert.equal(stepProblems(fills, facts()).length, 2);
+  assert.deepEqual(soundSteps(fills[0].waypoints, facts()).map((waypoint) => waypoint.text), ["Retrieve the tide-relic anchor from the thrall's chest cavity", "The bell stutters: the thrall's signal is broken"]);
+  ok("an act's problems are named to its planner beat by beat, and the saga's last act is asked for its villain");
+}
+
+// ---- what the server puts right itself --------------------------------------------------
+{
+  const arc = sagaWithOpeningAct(parseSagaPlanJson(text(plan), lengthProfile("short")), parseOpeningActJson(text({
+    ...opening,
+    beats: [
+      { text: "The party arrives on the evening ferry", waypoints: [step("place", "Harrowmere ferry house"), step("npc", "Ferryman Corl")] },
+      { text: "Ilvane identifies binding-sigil residue on the lake", waypoints: [step("place", "Open lake above the old quarter"), step("npc", "Ilvane examines the residue with her sage knowledge"), step("narrative", "Ilvane identifies the binding-sigil pattern and names it a ward")] },
+      { text: "Three drowned corpses drag swimmers under", waypoints: [step("narrative", "Grusha hears the tide that took her clan"), step("fight", "The Tide-Spawn")] },
+    ],
+  })), lengthProfile("short"));
+  const read = repairPlannedBeats(arc, facts());
+  assert.deepEqual(read.beats.map((beat) => (beat.waypoints ?? []).map((waypoint) => waypoint.text)), [["Harrowmere ferry house", "Ferryman Corl"], ["Open lake above the old quarter"], ["The Tide-Spawn"]]);
+  assert.equal(repairPlannedBeats(read, facts()), read, "nothing to put right: the plan as it was");
+  // A beat played, and a step ticked, are a record.
+  const played = { ...arc, beats: arc.beats.map((beat, index) => (index === 1 ? { ...beat, status: "done" } : index === 2 ? { ...beat, waypoints: beat.waypoints.map((waypoint) => ({ ...waypoint, done: true })) } : beat)) };
+  assert.equal(repairPlannedBeats(played, facts()), played);
+  // Only the act just written is read when one is named.
+  assert.equal(repairPlannedBeats(arc, facts(), 2), arc);
+  ok("a step nothing can tick is dropped from the beats a planner just wrote, and from nothing else");
+}
+
+// ---- the boss fight stays with the beat that confronts it (cap 0007) ---------------------
+{
+  const undertide = { name: "The Undertide", detail: "A mass of animate black water" };
+  const sagaOf = (beats, bossOfAct1 = undertide) =>
+    parseSagaJson(text({ title: "The Drowned Bell", premise: "p", actPlan: [{ milestone: "m1", boss: bossOfAct1 }, { milestone: "m2", boss: null }], act1Beats: beats }), lengthProfile("short"));
+  // Act 1 of the first campaign: the third beat confronts the boss, the
+  // fourth is what comes of it. The fight used to be moved onto the fourth.
+  const saga = sagaOf([
+    { text: "The party arrives in Harrowmere on the evening ferry", waypoints: [step("place", "Harrowmere ferry dock")] },
+    { text: "Relics with council smuggling marks wash ashore", waypoints: [step("place", "Harrowmere lakeshore shallows")] },
+    { text: "Following the tide's pull, the party confronts the Undertide, a mass of animate black water", waypoints: [step("place", "The lake's deep shallows"), step("fight", "The Undertide"), step("objective", "Rescue Marin from the water's grip")] },
+    { text: "Saving Marin reveals the council knew the bell had rung", waypoints: [step("npc", "Marin, shaken but alive"), step("objective", "Decide whether to return with proof")] },
+  ]);
+  assert.deepEqual(saga.beats[2].waypoints.map((waypoint) => waypoint.kind), ["place", "objective", "fight"], "the fight is on the beat that confronts the boss");
+  assert.deepEqual(saga.beats[3].waypoints.map((waypoint) => waypoint.kind), ["npc", "objective"], "and the aftermath has none");
+  // A fight written on the aftermath comes back to the confrontation.
+  const late = sagaOf([
+    { text: "The party arrives", waypoints: [step("place", "The dock")] },
+    { text: "The party confronts the Undertide in the shallows", waypoints: [step("place", "The deep shallows")] },
+    { text: "Saving Marin reveals what the council knew", waypoints: [step("npc", "Marin"), step("fight", "The Undertide")] },
+  ]);
+  assert.deepEqual(late.beats.map((beat) => (beat.waypoints ?? []).filter((waypoint) => waypoint.kind === "fight").length), [0, 1, 0]);
+  // Still never the act's opening beat, even when that beat names the boss.
+  const early = sagaOf([
+    { text: "The Undertide takes a swimmer as the ferry lands", waypoints: [step("fight", "The Undertide"), step("place", "The dock")] },
+    { text: "The shallows are searched", waypoints: [step("place", "The shallows")] },
+    { text: "The pull is followed to its source", waypoints: [step("place", "The deep shallows")] },
+  ]);
+  assert.deepEqual(early.beats.map((beat) => (beat.waypoints ?? []).filter((waypoint) => waypoint.kind === "fight").length), [0, 0, 1]);
+  // A beat with four steps gives up its last for the fight, never grows a fifth.
+  const full = sagaOf([
+    { text: "The party arrives", waypoints: [step("fight", "The Undertide")] },
+    { text: "The party confronts the Undertide", waypoints: [step("place", "a"), step("npc", "b"), step("item", "c"), step("objective", "d")] },
+  ]);
+  assert.deepEqual(full.beats[1].waypoints.map((waypoint) => waypoint.text), ["a", "b", "c", "The Undertide"]);
+  ok("the boss is fought on the beat that confronts it: not on the act's opening, and not on its aftermath");
+}
+
+// ---- the last act and the final boss are one ----------------------------------------------
+{
+  // The first campaign's plan (cap 0006): the villain as final boss, the last act with none.
+  const vaelthorn = { name: "Vaelthorn of the Drowned Choir", detail: "An ancient being of deep water" };
+  const nobody = parseSagaPlanJson(text({ ...plan, actPlan: actPlan.map((act, index) => (index === 2 ? { ...act, boss: null } : act)), finaleBoss: vaelthorn }), lengthProfile("short"));
+  assert.deepEqual(nobody.sketches[2].boss, vaelthorn, "the last act faces the final boss the plan named");
+  const unnamed = parseSagaPlanJson(text({ ...plan, finaleBoss: null }), lengthProfile("short"));
+  assert.deepEqual(unnamed.finaleBoss, { name: "The Tidefather", detail: "x" }, "and a last act's boss is the final boss when none was repeated");
+  const neither = parseSagaPlanJson(text({ ...plan, actPlan: actPlan.map((act, index) => (index === 2 ? { ...act, boss: null } : act)), finaleBoss: null }), lengthProfile("short"));
+  assert.equal(neither.finaleBoss, null, "a saga that ends on no fight is left to");
+  assert.equal(neither.sketches[2].boss, null);
+  const stored = sagaWithOpeningAct(nobody, parseOpeningActJson(text(opening)), lengthProfile("short"));
+  assert.equal(stored.saga.sketches[2].boss.name, "Vaelthorn of the Drowned Choir", "and the arc assembled from it agrees");
+
+  // Act 3 written around a thrall, with no beat at the villain (the run's
+  // act, had its JSON been whole): the last beat is given the fight.
+  const before = (() => {
+    let arc = sagaWithOpeningAct(parseSagaPlanJson(text(plan), lengthProfile("short")), parseOpeningActJson(text(opening)), lengthProfile("short"));
+    for (const act of [2, 3]) {
+      while (arc.beats.some((beat) => beat.status === "active")) arc = completeBeat(arc, arc.beats.findIndex((beat) => beat.status === "active") + 1).arc;
+      if (act === 2) arc = applyActDetail(arc, parseActDetailJson(text({ ...act3, bossEvent: null, beats: act3.beats.map((entry) => ({ text: `${entry.text} again`, waypoints: [step("place", "Somewhere")] })) })));
+    }
+    return arc;
+  })();
+  const thrallAct = {
+    ...act3,
+    beats: [act3.beats[0], act3.beats[1], { text: "The dead sigil shows the ward has a gap", waypoints: [step("place", "The throat-stair"), step("narrative", "The ward has a gap")] }],
+    bossEvent: { kind: "setpiece", name: "The Thrall of Orsk", detail: "It walks the shore", trigger: "at dusk", actHint: 3 },
+  };
+  const after = applyActDetail(before, parseActDetailJson(text(thrallAct)));
+  const last = after.beats.at(-1);
+  assert.deepEqual(last.waypoints.map((waypoint) => `${waypoint.kind}:${waypoint.text}`), ["place:The throat-stair", "narrative:The ward has a gap", "fight:The Tidefather"]);
+  assert.equal(after.saga.sketches[2].boss.name, "The Tidefather", "a set piece on the way does not take the final boss's place in the plan");
+  assert.ok(after.events.some((event) => event.name === "The Thrall of Orsk"), "the set piece is still a planned moment");
+  // An act that is not the saga's last is given nothing it did not write.
+  const middle = applyActDetail(playedThroughPure(1), parseActDetailJson(text({ ...thrallAct, bossEvent: null })));
+  assert.equal(middle.beats.at(-1).waypoints.some((waypoint) => waypoint.kind === "fight"), false);
+  ok("the saga's last act is given its final boss when its planner wrote none, and the plan keeps one name for both");
+}
+
+// ---- the reply schemas ------------------------------------------------------------------
+// The subset of JSON Schema the planners' shapes use, checked the way a
+// backend's structured outputs would.
+function fits(schema, value, where = "reply") {
+  if (schema.anyOf) {
+    const tries = schema.anyOf.map((option) => fits(option, value, where));
+    return tries.some((problem) => !problem) ? "" : tries[0];
+  }
+  if (schema.type === "null") return value === null ? "" : `${where}: not null`;
+  if (schema.type === "string") {
+    if (typeof value !== "string") return `${where}: not a string`;
+    return schema.enum && !schema.enum.includes(value) ? `${where}: "${value}" is not one of ${schema.enum.join(", ")}` : "";
+  }
+  if (schema.type === "integer") return Number.isInteger(value) ? "" : `${where}: not a whole number`;
+  if (schema.type === "array") {
+    if (!Array.isArray(value)) return `${where}: not a list`;
+    return value.map((entry, index) => fits(schema.items, entry, `${where}[${index}]`)).find(Boolean) ?? "";
+  }
+  if (schema.type === "object") {
+    if (typeof value !== "object" || value === null || Array.isArray(value)) return `${where}: not an object`;
+    const missing = schema.required.find((key) => !(key in value));
+    if (missing) return `${where}: no ${missing}`;
+    const extra = Object.keys(value).find((key) => !(key in schema.properties));
+    if (extra) return `${where}: ${extra} is not a field`;
+    return Object.entries(schema.properties).map(([key, inner]) => fits(inner, value[key], `${where}.${key}`)).find(Boolean) ?? "";
+  }
+  return `${where}: a schema this check does not read`;
+}
+function strict(schema, where) {
+  if (schema.anyOf) return schema.anyOf.forEach((option) => strict(option, where));
+  if (schema.type === "array") return strict(schema.items, `${where}[]`);
+  if (schema.type !== "object") return undefined;
+  assert.equal(schema.additionalProperties, false, `${where}: allows no other fields`);
+  assert.deepEqual(schema.required, Object.keys(schema.properties), `${where}: every field is required, which strict structured outputs ask`);
+  for (const [key, inner] of Object.entries(schema.properties)) strict(inner, `${where}.${key}`);
+  return undefined;
+}
+
 {
   for (const [key, { name, schema }] of Object.entries(PLAN_SCHEMAS)) {
     assert.match(name, /^[a-z_]+$/, `${key}: a name every backend takes`);
@@ -215,7 +439,7 @@ const act3 = {
 
 // ---- with a database and a scripted model -------------------------------------------------
 const requests = [];
-const script = { details: [], refuseSchema: false, silentWithSchema: false };
+const script = { details: [], fills: [], refuseSchema: false, silentWithSchema: false };
 const server = http.createServer((req, res) => {
   const chunks = [];
   req.on("data", (chunk) => chunks.push(chunk));
@@ -228,6 +452,7 @@ const server = http.createServer((req, res) => {
     const system = String(body.messages?.[0]?.content ?? "");
     const user = String(body.messages?.[1]?.content ?? "");
     const kinds = [
+      ["adding waypoints to the beats", "fill"],
       ["has finished the current act", "detail"],
       ["closing an act", "recap"],
       ["You plot the secret story saga", "plan"],
@@ -245,6 +470,7 @@ const server = http.createServer((req, res) => {
     }
     const replies = {
       detail: () => script.details.shift() ?? act3,
+      fill: () => script.fills.shift() ?? { beats: [] },
       recap: () => ({ title: "The Flooded Quarter", recap: "You learned the rite." }),
       plan: () => plan,
       opening: () => opening,
@@ -263,7 +489,22 @@ const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { ensureOpenChapter } = await import("../src/lib/db/chapters.ts");
 const { generateStoryArc, planExhaustedArc } = await import("../src/lib/dm/arc.ts");
 
+const { createEncounter, endEncounter, insertEnemy, patchEnemyHp } = await import("../src/lib/db/encounters.ts");
+const { refreshStoryArc } = await import("../src/lib/dm/arc.ts");
+
 const lead = createUser(`lead${randomBytes(3).toString("hex")}`, "x", { isAdmin: true });
+// The rest of the run's party, each with a player of their own.
+function seatParty(campaignId) {
+  for (const [name, klass] of [["Tobin Brackenhelm", "cleric"], ["Ilvane Merrow", "wizard"], ["Pip Tansy", "rogue"]]) {
+    const player = createUser(`p${randomBytes(4).toString("hex")}`, "x");
+    createSheet(campaignId, player.id, 1, createSheetSchema.parse({
+      name, race: "human", class: klass, abilities: { str: 10, dex: 12, con: 12, int: 12, wis: 12, cha: 10 }, maxHp: 8, ac: 12,
+      hitDice: { die: "d8", total: 1, spent: 0 },
+      proficiencies: { saves: ["wis", "cha"], skills: ["insight"], languages: ["common"], tools: [], armor: [], weapons: [] },
+      equipment: name === "Ilvane Merrow" ? [{ name: "Maerin's final letter", quantity: 1 }] : [],
+    }));
+  }
+}
 // Each table has a storyteller of its own (a model name of its own), so a
 // schema one of them refused is still sent to the next.
 let tables = 0;
@@ -284,22 +525,7 @@ function table(title, arc) {
   return { id: campaign.id, arc: () => getCampaignById(campaign.id).storyArc };
 }
 const sent = (kind) => requests.filter((request) => request.kind === kind);
-// The saga with its first `acts` acts played out and the next still a sketch.
-function playedThrough(acts) {
-  let arc = sagaWithOpeningAct(parseSagaPlanJson(text(plan), lengthProfile("short")), parseOpeningActJson(text(opening)), lengthProfile("short"));
-  const finish = () => {
-    while (arc.beats.some((beat) => beat.status === "active")) {
-      arc = completeBeat(arc, arc.beats.findIndex((beat) => beat.status === "active") + 1).arc;
-    }
-  };
-  finish();
-  for (let act = 2; act <= acts; act += 1) {
-    arc = applyActDetail(arc, parseActDetailJson(text({ ...act3, title: actPlan[act - 1].title, bossEvent: null, beats: act3.beats.map((entry) => ({ ...entry, text: `${entry.text} (act ${act})` })) })));
-    finish();
-  }
-  return arc;
-}
-const { applyActDetail } = await import("../src/lib/dm/arc-logic.ts");
+const playedThrough = playedThroughPure;
 
 try {
   // ---- the run's act 3: asked for again, and the act that comes back has its ending ----
@@ -382,6 +608,83 @@ try {
     assert.doesNotMatch(sent("detail")[1].user, /could not be read/, "the model wrote nothing wrong: it is asked as it was, without the schema");
     script.silentWithSchema = false;
     ok("a storyteller without structured outputs still plans, and pays for the refusal once");
+  }
+
+  // ---- act 2 of the run: its planner is told what is wrong, and the rest is put right ----
+  {
+    // The reply of cap 0391, cut to its steps: a step and a beat that script
+    // a hero, and a person step whose person is one.
+    const scripted = {
+      ...act3,
+      title: "The Flooded Quarter",
+      bossEvent: null,
+      beats: [
+        { text: "The drowned quarter's outer gates are reached on foot", waypoints: [step("place", "The drowned quarter's stone gate arch")] },
+        { text: "The party searches the flooded scriptorium for Maerin's journal", waypoints: [step("place", "The flooded scriptorium"), step("narrative", "Ilvane finds Maerin's last letter hidden inside her own spellbook"), step("item", "Maerin's final letter")] },
+        { text: "Tobin reads the chapel inscriptions with Vesh's guidance", waypoints: [step("place", "The antechamber to the chapel proper"), step("npc", "Tobin reads chapel inscriptions aloud with Vesh confirming translations")] },
+      ],
+    };
+    const game = table("Scripted act two", playedThrough(1));
+    seatParty(game.id);
+    requests.length = 0;
+    // A model that cannot do better: the same act twice.
+    script.details = [scripted, scripted];
+    assert.equal(await planExhaustedArc(game.id), true);
+    assert.equal(sent("detail").length, 2, "asked once more, and no more than once");
+    const told = sent("detail")[1].user;
+    assert.match(told, /Your last act had these problems\. Write it again, whole, without them:/);
+    assert.match(told, /- Beat 2's step "Ilvane finds Maerin's last letter hidden inside her own spellbook" scripts what a player's hero does\./);
+    assert.match(told, /- Beat 2's step "Maerin's final letter" asks for a thing the party already carries\./, "the letter is in her pack");
+    assert.match(told, /- Beat 3 \("Tobin reads the chapel inscriptions with Vesh's guidance"\) is written as what one hero does\./);
+    assert.match(told, /- Beat 3's step "Tobin reads chapel inscriptions aloud with Vesh confirming translations" scripts what a player's hero does\./);
+    const beats = game.arc().beats.filter((beat) => beat.act === 2);
+    assert.deepEqual(beats.map((beat) => (beat.waypoints ?? []).map((waypoint) => waypoint.text)), [["The drowned quarter's stone gate arch"], ["The flooded scriptorium"], ["The antechamber to the chapel proper"]], "what the second ask did not put right, the server did: every step left can be ticked");
+
+    // A model that can: the better act is the one kept, as written.
+    const better = table("Rewritten act two", playedThrough(1));
+    seatParty(better.id);
+    requests.length = 0;
+    script.details = [scripted, { ...act3, title: "The Flooded Quarter", bossEvent: null }];
+    await planExhaustedArc(better.id);
+    assert.equal(sent("detail").length, 2);
+    assert.deepEqual(better.arc().beats.filter((beat) => beat.act === 2).map((beat) => beat.text), act3.beats.map((beat) => beat.text));
+    ok("act 2 of the run: steps that script a hero are named to the planner, and dropped when it writes them again");
+  }
+
+  // ---- steps written for a beat the lead reworded (cap 1225) -------------------------------
+  {
+    let arc = playedThrough(2);
+    arc = applyActDetail(arc, parseActDetailJson(text(act3)));
+    // The lead reworded the act's beats: they stand without steps.
+    arc = { ...arc, beats: arc.beats.map((beat) => (beat.act === 3 ? { text: beat.text, status: beat.status, act: 3 } : beat)) };
+    const game = table("Reworded beats", arc);
+    seatParty(game.id);
+    const fight = createEncounter(game.id, "The thrall on the shore", "fight");
+    const stats = { ac: 13, maxHp: 27, dexMod: 2, speed: "30 ft.", attacks: [{ name: "Dagger", toHit: 4, damage: "1d4+2", type: "piercing" }], traits: [], resist: "", immune: "", vulnerable: "", conditionImmune: "", cr: 2, xp: 450 };
+    const thrall = insertEnemy({ encounterId: fight.id, campaignId: game.id, slug: "custom", displayName: "The thrall in Orsk's face", initiative: 12, stats });
+    patchEnemyHp(thrall.id, 0, "dead");
+    endEncounter(fight.id, "victory");
+    const first = game.arc().beats.findIndex((beat) => beat.act === 3) + 1;
+    const reply = {
+      beats: [
+        { beat: first, waypoints: [step("npc", "Talk to Pip and the thrall wearing Orsk's face about the chest cavity"), step("item", "Retrieve the tide-relic anchor from the thrall's chest cavity"), step("objective", "Pip destroys the tide-relic anchor and the thrall collapses"), step("narrative", "The bell stutters: the thrall's signal is broken")] },
+        { beat: first + 1, waypoints: [step("npc", "Hire Ferryman Corl to row the party back over the chapel"), step("place", "Descend to the shattered chapel beneath the lake floor")] },
+        { beat: first + 2, waypoints: [step("npc", "The thrall wearing Orsk's face, one last time")] },
+      ],
+    };
+    requests.length = 0;
+    script.fills = [reply, reply];
+    await refreshStoryArc(game.id, { index: 1, title: "The Leash and the Anchor", summary: "The thrall fell on the shore.", highlights: [] });
+    assert.equal(sent("fill").length, 2, "the steps were asked for once more");
+    assert.match(sent("fill")[1].user, /- Beat \d+'s step "Talk to Pip and the thrall wearing Orsk's face about the chest cavity" names a player's hero as the person to speak with\./);
+    assert.match(sent("fill")[1].user, /- Beat \d+'s step "The thrall wearing Orsk's face, one last time" needs someone who is dead or gone\./);
+    const written = game.arc().beats.filter((beat) => beat.act === 3).map((beat) => (beat.waypoints ?? []).map((waypoint) => waypoint.text));
+    assert.deepEqual(written, [
+      ["Retrieve the tide-relic anchor from the thrall's chest cavity", "The bell stutters: the thrall's signal is broken"],
+      ["Hire Ferryman Corl to row the party back over the chapel", "Descend to the shattered chapel beneath the lake floor"],
+      [],
+    ], "a talk with a hero, a hero's own act and a talk with the dead are no steps; a beat left with none is asked about at the next close");
+    ok("steps written for a reworded beat are held to the same checks as an act's");
   }
 
   console.log(`test-arc-plan-shape: ${passed} checks passed`);

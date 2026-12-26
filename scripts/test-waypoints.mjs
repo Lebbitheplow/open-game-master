@@ -12,7 +12,6 @@ import {
   parseSagaJson,
   parseWaypointFillJson,
   renderArcForPrompt,
-  withoutScriptedSteps,
 } from "../src/lib/dm/arc-logic.ts";
 import {
   activeBeat,
@@ -28,6 +27,7 @@ import {
   tickWaypoints,
 } from "../src/lib/dm/waypoint-logic.ts";
 import { applyBeatEdit } from "../src/lib/dm/arc-edit-logic.ts";
+import { repairPlannedBeats } from "../src/lib/dm/arc-plan-check.ts";
 
 let passed = 0;
 function test(name, fn) {
@@ -382,6 +382,8 @@ test("a step that scripts what one hero does is dropped from the plan, and the b
       { text: "The guard captain talks.", status: "pending", act: 1, waypoints: [{ kind: "npc", text: "Kara's old captain is found" }, { kind: "narrative", text: "Karatha the ferrywoman tells what she saw" }] },
     ],
   });
+  const facts = (heroes) => ({ heroes, gone: [], held: [], language: "english" });
+  const withoutScriptedSteps = (arc, heroes) => repairPlannedBeats(arc, facts(heroes));
   const read = withoutScriptedSteps(planned, ["Kara", "Vex", "Sera"]);
   assert.deepEqual(read.beats[0].waypoints.map((waypoint) => waypoint.text), ["Elder Marlowe gives the quest", "Collect the miller's guard logs"]);
   assert.equal(read.beats[1].waypoints, undefined, "a beat left with no steps is gated by none");
