@@ -650,6 +650,32 @@ export function experienceFigure(quote: string, value: number): boolean {
   return after.test(quote);
 }
 
+// Coin counted is a purse's, never a wound: "Es sind zehn Goldstücke" was
+// read as ten damage or healing, and the party left while the narrator was
+// sent back (play tests r18 D#7, r19 F#5, r22 J#4). A figure in digits is
+// coin when a word for coin follows it within a word ("12 Münzen", "20 pièces
+// d'or", "15 shiny coins"). One the prose spells out ("zehn") cannot be found
+// in the quote, so there the quote must name coin and hold no word of harm or
+// healing. A metal by itself counts only right after the figure, or closing
+// the phrase: a golden blade may well strike for ten.
+const COIN_NOUNS = [
+  "(?:gold|silver|copper|platinum|electrum)\\s+(?:pieces?|coins?)(?!\\p{L})|coins?(?!\\p{L})",
+  "(?:gold|silber|kupfer|platin|elektrum)?(?:stücke?n?(?!\\p{L})|münz)",
+  "pièces?(?!\\p{L})|monedas?(?!\\p{L})|monet[ae](?!\\p{L})|moedas?(?!\\p{L})|peças?(?!\\p{L})",
+  "(?:goud|zilver|koper)stuk|munt(?:en|stuk|je)|(?:guld|gull|sølv|silver|kobber|koppar)?(?:mønt|mynt|stykke)",
+  "kolik|raha|érmé|érme|koin|keping|bonn|монет|червон|sikke",
+].join("|");
+const COIN_METALS = "gold|silver|copper|silber|kupfer|or|oro|plata|cobre|argento|ouro|goud|guld|gull|kulta|kultaa|arany|emas|óir|золот\\p{L}*|altın|gp|sp|cp|pp|gm|sm|km|po|mo|gs";
+const HARM_STEMS =
+  "schaden|treffer|trifft|treffen|getroffen|verletz|verwund|heil|damage|hit|strike|struck|bite|wound|heal|dégât|degat|bless|soin|soign|touch|daño|dano|herid|hiere|golpe|cura|dann[oi]|ferit|colpi|ferid|schade|gewond|raakt|genez|skade|skada|såre|sårar|ramme|træff|träff|läk|vahin|osuu|osum|paran|sebz|sérül|gyógy|talál|kerusakan|luka|sembuh|damáiste|gortaí|урон|ран[аеиуы]|ранит|леч|исцел|удар|hasar|yara|iyileş|vur|hp|tp|pv|pf|lp";
+export function coinFigure(quote: string, value: number): boolean {
+  const word = (body: string) => `(?<!\\p{L})(?:${body})`;
+  if (new RegExp(`(?<!\\d)${value}(?!\\d)`, "u").test(quote)) {
+    return new RegExp(`(?<!\\d)${value}\\s*(?:\\p{L}+['’]?\\s+)?${word(`${COIN_NOUNS}|(?:${COIN_METALS})(?![\\p{L}-])`)}`, "iu").test(quote);
+  }
+  return new RegExp(`${word(COIN_NOUNS)}|${word(COIN_METALS)}(?=\\s*(?:[.,;:!?]|$))`, "iu").test(quote) && !new RegExp(word(HARM_STEMS), "iu").test(quote);
+}
+
 // The claims that may act: shaped as their kind, asked for, quoting the
 // narration word for word, and naming only refs, spells, skills and
 // abilities the engine knows. Anything else is dropped, so an invented
@@ -705,7 +731,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         }
         break;
       case "amount":
-        if (!experienceFigure(claim.quote, claim.value)) {
+        if (!experienceFigure(claim.quote, claim.value) && !coinFigure(claim.quote, claim.value)) {
           kept.push(claim);
         }
         break;
