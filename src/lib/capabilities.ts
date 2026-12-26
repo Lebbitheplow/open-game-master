@@ -779,6 +779,10 @@ export const SERVER_FEATURES = {
   // and `forge_interview` tools of /world/ai. An older host answers them
   // with a 400, so the forge shows only its notes box there.
   forgeInterview: true,
+  // How the interviewer asks (INTERVIEW_STYLES): `style` and `custom` on the
+  // `interview` tool. An older host drops both and asks plainly, so the
+  // picker is left out there.
+  interviewStyles: true,
   // Kingdoms on the region map (src/lib/overworld/kingdoms.ts, issue 1590):
   // `kingdom`, `dropKingdom`, `kingdomStrokes` and `kingdomGrid` on the
   // overworld route. An older host drops them unread, so the tool is not

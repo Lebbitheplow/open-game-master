@@ -13,7 +13,7 @@ import { imagesAvailable } from "@/lib/capabilities";
 import { pictureFailureReason } from "@/lib/dm/images";
 import { worldView } from "@/lib/db/world-forge";
 import { draftKnown, draftMessages, forgeMessages, paintPrompt, readForgeNotes, readForgeReply, replyJson, type ForgePreview } from "@/lib/worldforge/forge";
-import { entriesNamed, hasAnswer, interviewKnown, interviewMessages, interviewNotes, readQuestion, type InterviewTurn } from "@/lib/worldforge/interview";
+import { entriesNamed, hasAnswer, interviewKnown, interviewMessages, interviewNotes, readQuestion, type InterviewStyle, type InterviewTurn } from "@/lib/worldforge/interview";
 import { findQuote } from "@/lib/worldforge/session-proposals-logic";
 import type { FoundRow } from "@/lib/worldforge/forge-reading";
 import { canonAdmits } from "@/lib/worldforge/canon";
@@ -110,10 +110,10 @@ const NOTHING_FOUND = "The model found nothing it could turn into entries.";
 // The forge's interview (src/lib/worldforge/interview.ts): the next question
 // for a game master who has an idea and no notes. It reads the world and the
 // talk so far and writes nothing; the talk itself is kept by the screen.
-export async function interviewQuestion(campaign: Campaign, topic: string, turns: InterviewTurn[]): Promise<{ question: string } | Failure> {
+export async function interviewQuestion(campaign: Campaign, topic: string, turns: InterviewTurn[], manner: { style?: InterviewStyle; custom?: string } = {}): Promise<{ question: string } | Failure> {
   const { doc, entities } = worldView(campaign.id);
   const said = [topic, ...turns.map((turn) => turn.text)].join("\n");
-  const reply = await ask(campaign, interviewMessages({ worldName: campaign.title, known: interviewKnown(doc, entities, said), topic, turns }));
+  const reply = await ask(campaign, interviewMessages({ worldName: campaign.title, known: interviewKnown(doc, entities, said), topic, turns, ...manner }));
   if (typeof reply !== "string") return reply;
   const question = readQuestion(reply);
   return question ? { question } : { error: "The model returned nothing usable." };
