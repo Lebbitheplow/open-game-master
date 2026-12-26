@@ -581,8 +581,9 @@ export function handleEnemyAttack(
   };
   // A spell a character left on the creature (Bane's d4 off, Bless's d4 on)
   // counts on every swing, as it would on a character's attack.
-  const castWith = castAbility(planned[0], standing.stats);
-  let riders = conditionRollRiders(standing.conditions, "attack", castWith);
+  // Read for each swing by its own attack: one routine can mix a blow, which
+  // fatigue weighs on, with a spell attack, which strife does.
+  let weighing = standing.conditions;
   const notes: string[] = [...(aim && "sighted" in aim ? [aim.sighted] : []), ...(riderTakes ? [riderTakes] : [])];
   if (stood) {
     notes.push(`${enemy.displayName} stands up (half its speed)`);
@@ -590,7 +591,6 @@ export function handleEnemyAttack(
   if (cover) {
     notes.push(`${target.name} has ${cover === 2 ? "half" : "three-quarters"} cover: +${cover} AC`);
   }
-  notes.push(...riders.notes);
 
   // The action is spent by taking it, hit or miss. Read fresh: the walk up
   // to the target may have spent a character's reaction on this same row.
@@ -777,6 +777,8 @@ export function handleEnemyAttack(
       return;
     }
     lastSwing = { attack, ranged };
+    const riders = conditionRollRiders(weighing, "attack", castAbility(attack, standing.stats));
+    notes.push(...riders.notes.filter((note) => !notes.includes(note)));
     // Every source of advantage on this swing (src/lib/dm/enemy-swing-odds.ts).
     const odds = enemySwingOdds({
       campaign,
@@ -825,7 +827,7 @@ export function handleEnemyAttack(
       purpose: { roller: "enemy", kind: "attack", who: enemy.displayName },
     });
     // A one-shot rider (Vicious Mockery) is spent by the roll it rode (spell-retort.ts).
-    riders = spendEnemyRiders(standing, riders, castWith);
+    weighing = spendEnemyRiders(standing, riders) ?? weighing;
     const hitRoll = recordRoll({
       campaignId: campaign.id,
       characterId: target.id,

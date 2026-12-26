@@ -215,7 +215,7 @@ export function strikeMount(input: {
     // The creature's own state, as its swing at the rider reads it (Bane's
     // d4 off, Bless's on, Vicious Mockery's one disadvantage, exhaustion,
     // sunlight) and the effects on it: the swing at the mount read none.
-    const own = enemyOpportunityRiders(campaign.id, getEnemy(enemy.id) ?? enemy);
+    const own = enemyOpportunityRiders(campaign.id, getEnemy(enemy.id) ?? enemy, attack);
     const effect = effectOutcome(campaign.id, { kind: "enemy", id: enemy.id }, "attack");
     const advantage = mergeAdvantage([
       ...context.sources,

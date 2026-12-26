@@ -132,7 +132,7 @@ export function enemiesStrikeWalker(campaignId: string, walkerId: string, steps:
       requested: "none",
       targetSeesAttacker: sight?.targetSees !== false,
     });
-    const own = enemyOpportunityRiders(campaignId, reactor);
+    const own = enemyOpportunityRiders(campaignId, reactor, attack);
     const pack = hasTrait(reactor.stats, "packTactics") && allyBeside(encounter.id, { kind: "enemy", id: reactor.id }, walker.id, leftFrom);
     const flanking = campaign.gameSettings.variantRules.flanking && enemyFlanks(encounter.id, reactor.id, walker.id, leftFrom);
     const effect = effectOutcome(campaignId, { kind: "enemy", id: reactor.id }, "attack");

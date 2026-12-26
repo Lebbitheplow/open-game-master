@@ -210,6 +210,55 @@ await test("a creature's spell attack is the mind's, its blow the body's", async
   assert.equal(worse(["fatigue 4"], {}), true);
 });
 
+// The first swing's ability was read for the whole routine, so a claw after a
+// fire ray was swung at disadvantage by strife 4 and free of fatigue 4.
+await test("a routine that mixes a blow and a spell attack weighs each by its own", async () => {
+  const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
+  const { enemyStrikesEnemy } = await import("../src/lib/dm/enemy-strike.ts");
+  const routine = {
+    attacks: [
+      { name: "Fire Ray", toHit: 6, damage: "1d6", type: "fire", mode: "melee", reach: 5, spellAttack: true },
+      { name: "Claw", toHit: 6, damage: "1d6", type: "slashing", mode: "melee", reach: 5 },
+    ],
+    attacksPerTurn: 2,
+    routines: [[{ attack: "Fire Ray", count: 1 }, { attack: "Claw", count: 1 }]],
+    traits: ["Multiattack: The goblin makes one attack with its fire ray and one with its claw."],
+  };
+  const den = await openWorld({ gameSettings: { levelUp: true } });
+  const hero = den.addHero({ name: "Odo", class: "fighter", level: 5, maxHp: 200 });
+  const dog = await den.invoke("summon_pet", { characterId: hero.id, kind: "other", form: "Mastiff", name: "Brute" });
+  assert.equal(dog.ok, true, dog.error);
+  const arena = await combatKit(den);
+  await arena.fight(2);
+  const [goblin, other] = den.enemies();
+  arena.place(hero.id, 2, 2);
+  arena.place(goblin.id, 3, 2);
+  arena.place(other.id, 4, 2);
+  const seen = new Set();
+  const weighed = () => {
+    const fresh = arena.lastRolls(40).filter((roll) => roll.kind === "attack" && !seen.has(roll.id));
+    fresh.forEach((roll) => seen.add(roll.id));
+    assert.equal(fresh.length, 2, "the routine did not make both its attacks");
+    return fresh.filter((roll) => roll.expression.startsWith("2d20")).map((roll) => /Fire Ray|Claw/.exec(roll.detail)?.[0]);
+  };
+  for (const [condition, swing] of [["strife 4", "Fire Ray"], ["fatigue 4", "Claw"]]) {
+    arena.setEnemy(goblin.id, { stats: { ...goblin.stats, ...routine }, conditions: [condition], conditionMeta: {} });
+    arena.freshRound();
+    const out = await den.invoke("enemy_attack", { enemyId: goblin.id, targetCharacterId: hero.id });
+    assert.equal(out.ok, true, out.error);
+    assert.deepEqual(weighed(), [swing], `${condition} at a hero`);
+    arena.freshRound();
+    const sheets = [den.sheet(hero.id)];
+    enemyStrikesEnemy(den.campaign(), createDmTurn(den.campaignId, [], "ai"), arena.enemy(goblin.id), arena.enemy(other.id), { sheets, sheetsById: new Map([[hero.id, sheets[0]]]) });
+    assert.deepEqual(weighed(), [swing], `${condition} at a creature`);
+    arena.freshRound();
+    den.patch(hero.id, { pets: den.sheet(hero.id).pets.map((pet) => ({ ...pet, hp: 90, maxHp: 90 })) });
+    const bitten = await den.invoke("enemy_attack", { enemyId: goblin.id, targetCharacterId: hero.id, targetPet: "Brute" });
+    assert.equal(bitten.ok, true, bitten.error);
+    assert.deepEqual(weighed(), [swing], `${condition} at a pet`);
+  }
+});
+
 await test("strife holds a turn to one act only while it stands", async () => {
   const { budgetFor, currentCombatantId } = await import("../src/lib/dm/turn-budget.ts");
   const { conditionTurnShape } = await import("../src/lib/srd/condition-effects.ts");
