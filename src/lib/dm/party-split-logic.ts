@@ -1,5 +1,5 @@
 import { LIST_REF, SINGLE_REF } from "@/lib/dm/arg-coerce";
-import { containsPhrase, textKey } from "@/lib/language/text-logic";
+import { containsPhrase, textKey, words as wordsOf } from "@/lib/language/text-logic";
 
 // The party split up, kept as a state (issue 951). A table split up and the
 // GM folded both groups into one passage: nothing said who stood where once
@@ -637,9 +637,60 @@ export function partingReading(input: { party: readonly string[]; place: string;
 // which ends too much else to read).
 const ASKED = /[?？]["'”’»)\]\s]*$/u;
 
+// What a line holds between double quotation marks, of any script's kind: the
+// words a character says aloud. A mark left open runs to the end of its line.
+const SPOKEN_SPAN = /["“”«»„‹›「」『』][^"“”«»„‹›「」『』\n]*["“”«»„‹›「」『』]?/gu;
+
+// ---- what a reading is held to (arc run 2026-12-26) ----
+//
+// A full campaign on a 35B local reader parted the party four times, and all
+// four were wrong: "Grusha plants herself in front of the door" (to "through
+// the door", words nobody wrote), "Boat's here. Let's go home" (a line said
+// to everyone), "Vesh. The chapel door. Take us." beside one who "takes the
+// lead", and one who holds a door and "hisses for Grusha to wait for them".
+// The first cost five rounds and nine extra turns before the party stood
+// together again on the record. So a reading parts nobody unless a hero
+// plainly goes somewhere the others do not: an act and not a line spoken, to
+// a place the players named. Whatever is unsure keeps the party together.
+//
+// The three lists below are English, read only at an English table and only
+// to hold a parting back: every other table is read by the reader alone, as
+// before, and by the checks that need no words (spoken only, a destination
+// nobody wrote, no destination). A miss in any of them parts nobody.
+
+// The plain English ways a character sets off.
+const GOES =
+  /\b(?:go|goes|going|went|walk|walks|head|heads|heading|leave|leaves|leaving|slip|slips|sneak|sneaks|creep|creeps|steal|steals|scout|scouts|run|runs|ride|rides|row|rows|sail|sails|swim|swims|climb|climbs|cross|crosses|enter|enters|follow|follows|return|returns|hurry|hurries|dash|dashes|rush|rushes|march|marches|wander|wanders|depart|departs|travel|travels|come|comes|descend|descends|ascend|ascends|trail|trails|tail|tails|shadow|shadows|make for|makes for|set off|sets off|set out|sets out|duck out|ducks out)\b/i;
+
+// A destination that is no place: a direction, or a way through to the next
+// spot of the same scene. "Through the door", "outside", "a few steps ahead"
+// and "home" name nowhere a scene could be cut to.
+const NO_PLACE_WORDS = new Set(
+  "a an the to into onto toward towards through past beyond up down out of in on at by back off away over across along after behind around further farther forward onward ahead outside inside home here there somewhere elsewhere nearby few step steps pace paces way others them him her it door doors doorway gate gates gateway arch archway threshold stair stairs staircase stairway ladder window hatch trapdoor opening gap exit entrance"
+    .split(" "),
+);
+
+// Words that say the group goes, or that the speaker means to come along:
+// "Let's go home", "Take us", "we follow", "takes the lead", "wait for us".
+// Said by anyone the reading places, they make the move everyone's.
+const GROUP_GOES =
+  /\b(?:let['’]?s|let us)\s+(?:all\s+)?(?:go|get|head|move|leave|follow|be off|press on|make for|return|keep going|keep moving)\b|\b(?:take|takes|lead|leads|bring|brings|show|shows|guide|guides|get|gets|row|rows|ferry|ferries|carry|carries|walk|walks)\s+us\b|\bwe(?:\s+all)?\s+(?:go|head|leave|follow|move|press on|make for|set off|set out|return|walk|ride|row|climb|cross|enter)\b|\b(?:take|takes|taking|took)\s+the\s+lead\b|\b(?:lead|leads|leading)\s+(?:the\s+)?(?:way|party|others|group|rest|them)\b|\b(?:all|everyone|everybody)\s+(?:together|go|goes|follow|follows)\b|\bnobody\s+stays\b|\bwait(?:s|ing)?\s+(?:up|for\s+(?:me|us|him|her|them|the\s+(?:others|rest)))\b/i;
+
+// The part of a quote the players wrote as an act: what is left of it once
+// the words said aloud are set aside, and found in the players' own acts.
+// "" for a quote that is only spoken words, wherever its marks were cut.
+function narratedPart(quote: string, acts: string): string {
+  return quote
+    .split("\n")
+    .flatMap((line) => line.replace(SPOKEN_SPAN, "\n").split("\n"))
+    .map((piece) => piece.trim())
+    .filter((piece) => textKey(piece).length >= 3 && acts.includes(textKey(piece)))
+    .join(" ");
+}
+
 // One character the reply places: which way they go (0 stays), where to, and
 // whether the players' own words say so.
-type Placed = { id: string; name: string; way: number; to: string; quote: string; held: boolean };
+type Placed = { id: string; name: string; way: number; to: string; quote: string; held: boolean; acted: string };
 
 // Who does not go with the ones the story follows, and where those go. The
 // story follows the larger group that leaves and, of two alike, the first to
@@ -651,10 +702,12 @@ type Placed = { id: string; name: string; way: number; to: string; quote: string
 // copies "I wait here with Sera" for Kara and writes Sera's own quote as "I
 // wait here with Kara", words nobody wrote, so one whose quote is not there
 // is still placed when the quote of another going the same way is there and
-// names them. Null when the reply cannot be read, says nobody has set off,
-// places nobody away from the rest, or leaves nobody to go; one gone no
-// further than within call of the others has not left.
-export function parseParting(reply: string, party: readonly Named[], words: string, place: string): { ids: string[]; to: string } | null {
+// names them. And one who leaves is held to an act, to a place, and to that
+// place being the players' own word for it (the checks above). Null when the
+// reply cannot be read, says nobody has set off, places nobody away from the
+// rest, or leaves nobody to go; one gone no further than within call of the
+// others has not left.
+export function parseParting(reply: string, party: readonly Named[], words: string, place: string, table: { english?: boolean } = {}): { ids: string[]; to: string } | null {
   const start = reply.indexOf("{");
   const end = reply.lastIndexOf("}");
   if (start < 0 || end <= start) {
@@ -673,6 +726,9 @@ export function parseParting(reply: string, party: readonly Named[], words: stri
     return null;
   }
   const said = textKey(words);
+  const saidWords = new Set(wordsOf(words).map(textKey));
+  // The players' words with what their characters say aloud set aside.
+  const acts = textKey(words.split("\n").map((line) => line.replace(SPOKEN_SPAN, " ")).join("\n"));
   const entries: Placed[] = [];
   for (const entry of record.who) {
     const { name, way, to, near, quote } = (entry ?? {}) as { name?: unknown; way?: unknown; to?: unknown; near?: unknown; quote?: unknown };
@@ -686,27 +742,46 @@ export function parseParting(reply: string, party: readonly Named[], words: stri
       name: sheet.name,
       // Gone no further than the next room: still with those who stay.
       way: step >= 1 && near === true ? 0 : step,
-      to: typeof to === "string" ? to : "",
+      to: typeof to === "string" ? to.replace(/[.!?\s]+$/, "").trim().slice(0, 60) : "",
       quote,
       held: textKey(quote).length >= 3 && said.includes(textKey(quote)),
+      acted: narratedPart(quote, acts),
     });
   }
   const held = entries.filter((entry) => entry.held);
   const placed = [...held, ...entries.filter((entry) => !entry.held && held.some((other) => other.way === entry.way && other.id !== entry.id && containsPhrase(other.quote, entry.name)))];
-  const size = (way: number) => new Set(placed.filter((entry) => entry.way === way).map((entry) => entry.id)).size;
-  const [followed] = [...new Set(placed.filter((entry) => entry.way >= 1).map((entry) => entry.way))].sort((a, b) => size(b) - size(a) || a - b);
+  // A line that makes the move everyone's parts nobody, whoever said it.
+  if (table.english && placed.some((entry) => GROUP_GOES.test(entry.quote))) {
+    return null;
+  }
+  // Where a leaver goes, or "" when the reading names no place the players
+  // did: words of the reader's own, the place they stand in, or no place.
+  const destination = (entry: Placed): string => {
+    const named = wordsOf(entry.to).map(textKey);
+    if (!named.length || samePlace(entry.to, place) || named.some((word) => !saidWords.has(word))) {
+      return "";
+    }
+    return table.english && named.every((word) => NO_PLACE_WORDS.has(word)) ? "" : entry.to;
+  };
+  // The ways somebody plainly leaves by: one of those the reading sends that
+  // way acted (their quote is no line only spoken), names a place, and at an
+  // English table set off in so many words. Whoever the reading sends by any
+  // other way is placed nowhere, and so goes with the others.
+  const leaves = (entry: Placed) => entry.way >= 1 && Boolean(entry.acted) && Boolean(destination(entry)) && (!table.english || GOES.test(entry.acted));
+  const ways = new Set(placed.filter(leaves).map((entry) => entry.way));
+  const standing = placed.filter((entry) => entry.way === 0 || ways.has(entry.way));
+  const size = (way: number) => new Set(standing.filter((entry) => entry.way === way).map((entry) => entry.id)).size;
+  const [followed] = [...ways].sort((a, b) => size(b) - size(a) || a - b);
   if (followed === undefined) {
     return null;
   }
-  const goes = new Set(placed.filter((entry) => entry.way === followed).map((entry) => entry.id));
-  const ids = [...new Set(placed.filter((entry) => !goes.has(entry.id)).map((entry) => entry.id))];
+  const goes = new Set(standing.filter((entry) => entry.way === followed).map((entry) => entry.id));
+  const ids = [...new Set(standing.filter((entry) => !goes.has(entry.id)).map((entry) => entry.id))];
   if (!ids.length || ids.length >= party.length) {
     return null;
   }
-  // The place as the players named it, said as a place is: no sentence, and
-  // never the place they are leaving.
-  const named = placed.filter((entry) => entry.way === followed).map((entry) => entry.to.replace(/[.!?\s]+$/, "").trim().slice(0, 60));
-  const there = named.find((name) => name && !samePlace(name, place)) ?? "";
+  // The place as the players named it, said as a place is.
+  const there = standing.filter((entry) => entry.way === followed).map(destination).find(Boolean) ?? "";
   return { ids, to: there ? `${there.charAt(0).toUpperCase()}${there.slice(1)}` : "" };
 }
 

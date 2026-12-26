@@ -4,7 +4,7 @@ import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { getClock } from "@/lib/db/clock";
 import { getDmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter } from "@/lib/db/encounters";
-import { getCurrentLocation } from "@/lib/db/locations";
+import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import { insertCampaignMessage, listRecentMessages, type CampaignMessage } from "@/lib/db/messages";
 import { getParty, updateParty } from "@/lib/db/party";
 import { listSheets } from "@/lib/db/sheets";
@@ -33,7 +33,7 @@ import {
 } from "@/lib/dm/party-split-logic";
 import type { PartyState } from "@/lib/dm/party-logic";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
-import { textKey } from "@/lib/language/text-logic";
+import { containsPhrase, textKey } from "@/lib/language/text-logic";
 import { saidAloud } from "@/lib/dm/ooc-question";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
@@ -141,6 +141,26 @@ export function noteWalk(campaignId: string, from: string) {
 
 type PartingReader = (messages: { role: "system" | "user"; content: string }[]) => Promise<string | null>;
 
+// The place on record that the players' word for where they go names, by the
+// name the record has it under, or "". The server only ever moves the scene
+// by itself to a place the story already has: a table's reader once answered
+// "through the door" for a hero who stood in front of one, and the move the
+// server made for it put a place of that name on the map, in every later
+// prompt and in the export (arc run 2026-12-26). A place of the players' own
+// naming that is new is the storyteller's to name, in its own move_party.
+// The longest name wins, so "the old mill yard" is not "The Old Mill".
+function placeOnRecord(campaignId: string, to: string, here: string): string {
+  if (!to) {
+    return "";
+  }
+  const names = listLocations(campaignId)
+    .filter((location) => !samePlaceName(location.name, here) && !isUnnamedPlace(location.name))
+    .flatMap((location) => [location.name, ...location.aliases].map((name) => ({ name, place: location.name })))
+    .filter((entry) => textKey(entry.name) && containsPhrase(to, entry.name))
+    .sort((a, b) => textKey(b.name).length - textKey(a.name).length);
+  return names[0]?.place ?? "";
+}
+
 // The players' words read once as the turn opens: do they part the party
 // (party-split-logic.ts partingReading)? What is found is kept on the party
 // record for this turn. Asked only where it can matter and is cheap: the
@@ -180,11 +200,12 @@ export async function readParting(
   const place = getCurrentLocation(campaign.id)?.name ?? "";
   const words = lines.map((line) => `[${sheets.find((sheet) => sheet.id === line.characterId)?.name ?? "Unknown"}] ${line.content.slice(0, 600)}`);
   const reply = await read(partingReading({ party: present.map((sheet) => sheet.name), place, words }));
-  const found = reply === null ? null : parseParting(reply, present, lines.map((line) => line.content).join("\n"), place);
+  const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
+  const found = reply === null ? null : parseParting(reply, present, lines.map((line) => line.content).join("\n"), place, { english });
   if (!found) {
     return clear();
   }
-  updateParty(campaign.id, (current) => ({ ...current, parting: { ...found, at: lines.at(-1)?.seq ?? 0 } }));
+  updateParty(campaign.id, (current) => ({ ...current, parting: { ids: found.ids, to: placeOnRecord(campaign.id, found.to, place), at: lines.at(-1)?.seq ?? 0 } }));
 }
 
 // What the read found for the turn that is running, while it still holds:
@@ -209,9 +230,11 @@ export function clearParting(campaignId: string) {
 }
 
 // The turn ended with the parting its players asked for still unrecorded,
-// and their words named where the others went: the move the server makes for
-// it, or null. With no place named there is nowhere to put the scene, so the
-// party stays as the record has it.
+// and their words named a place on record as where the others went
+// (placeOnRecord): the move the server makes for it, or null. With no such
+// place there is nowhere to put the scene, so the party stays as the record
+// has it, and a narration that told an arrival is sent back to move_party
+// (turn.ts, the arrival check).
 export function partingOwed(campaign: Campaign): { name: string; characterIds: string[] } | null {
   const now = partingNow(campaign);
   return now?.to && !getActiveEncounter(campaign.id) ? { name: now.to, characterIds: now.goes.map((sheet) => sheet.id) } : null;

@@ -362,7 +362,7 @@ const bram = stays("Bram", "Bram stays on the quay");
 
 test("who does not go is held to the party and to words the players wrote, and the place to one they are not at", () => {
   assert.deepEqual(parseParting(reading([kael, bram]), party, said, "The Quay"), { ids: ["b"], to: "The chandler's warehouse" });
-  assert.deepEqual(parseParting(`Here: ${reading([goes("kael", "slip off alone"), stays("bram", "I leave him there")])}`, party, said, "The Quay"), { ids: ["b"], to: "" });
+  assert.deepEqual(parseParting(`Here: ${reading([goes("kael", "slip off alone", "The Chandler's Warehouse"), stays("bram", "I leave him there")])}`, party, said, "The Quay"), { ids: ["b"], to: "The Chandler's Warehouse" });
   assert.equal(parseParting(reading([], false), party, said, "The Quay"), null);
   assert.equal(parseParting(reading([kael, stays("Bram", "Bram waits outside")]), party, said, "The Quay"), null, "words nobody wrote");
   assert.equal(parseParting(reading([kael, stays("The innkeeper", "Bram stays on the quay")]), party, said, "The Quay"), null, "nobody of the party");
@@ -370,7 +370,8 @@ test("who does not go is held to the party and to words the players wrote, and t
   assert.equal(parseParting(reading(party.map((sheet) => stays(sheet.name, "Bram stays on the quay"))), party, said, "The Quay"), null, "somebody has to go");
   assert.equal(parseParting(reading([bram]), party, said, "The Quay"), null, "and the words have to say who");
   assert.equal(parseParting(reading(party.map((sheet) => goes(sheet.name, "slip off alone"))), party, said, "The Quay"), null, "somebody has to be left out of it");
-  assert.deepEqual(parseParting(reading([{ ...kael, to: "the quay" }, bram]), party, said, "The Quay"), { ids: ["b"], to: "" }, "the place they are leaving is no destination");
+  assert.equal(parseParting(reading([{ ...kael, to: "the quay" }, bram]), party, said, "The Quay"), null, "the place they are leaving is no destination, and one who goes nowhere has not left");
+  assert.equal(parseParting(reading([goes("Kael", "slip off alone"), bram]), party, said, "The Quay"), null, "nor has one the reading sends to no place at all");
   assert.deepEqual(parseParting(reading([{ ...kael, way: "1" }, { ...bram, way: "0" }]), party, said, "The Quay"), { ids: ["b"], to: "The chandler's warehouse" }, "a way written as text is still the way");
   assert.equal(parseParting(reading([{ ...kael, way: "first" }, bram]), party, said, "The Quay"), null, "and one that is no number places nobody");
 });
@@ -420,6 +421,120 @@ test("a parting only asked about, planned or suggested parts nobody", () => {
   assert.deepEqual(parseParting(JSON.stringify({ who: [kael, bram] }), party, said, "The Quay"), { ids: ["b"], to: "The chandler's warehouse" }, "only a plain false holds them: a reply without the field still named who goes");
   const asked = "Should I slip off alone to the warehouse? Bram stays on the quay.";
   assert.equal(parseParting(reading([goes("Kael", "Should I slip off alone to the warehouse?", "the warehouse"), bram]), party, asked, "The Quay"), null, "words that end as a question place nobody");
+});
+
+// The four partings the reader made in a full campaign (arc run 2026-12-26,
+// a 35B local reader), all wrong, as it wrote them. Each is the reader's own
+// reply and the players' own lines.
+const heroes = [
+  { id: "g", name: "Grusha Ashtusk" },
+  { id: "t", name: "Tobin Brackenhelm" },
+  { id: "i", name: "Ilvane Merrow" },
+  { id: "p", name: "Pip Tansy" },
+];
+const placed = (name, way, to, near, quote) => ({ name, way, to, near, quote });
+
+test("one who plants herself in front of a door has not gone through it: a destination nobody wrote is none", () => {
+  const lines = [
+    `Grusha plants herself in front of the door, axe raised, between it and everyone else. "Orsk. I'm coming."`,
+    "Tobin casts Guidance on Ilvane and keeps his palm on the worn sigil so she can follow the order of the calls under his hand.",
+    "Ilvane reads Osseth's words from the margins aloud, in the order carved on the door, using the name Osseth used in the third call, and speaks the ward open.",
+    "Pip nocks an arrow and stands off to one side, out of the line of whatever comes out.",
+  ];
+  const reply = reading([
+    placed("Grusha Ashtusk", 1, "through the door", false, lines[0]),
+    placed("Tobin Brackenhelm", 0, "", true, lines[1]),
+    placed("Ilvane Merrow", 0, "", true, lines[2]),
+    placed("Pip Tansy", 0, "", true, lines[3]),
+  ]);
+  // In any language: nobody wrote "through".
+  assert.equal(parseParting(reply, heroes, lines.join("\n"), "Chapel Antechamber"), null);
+  assert.equal(parseParting(reply, heroes, lines.join("\n"), "Chapel Antechamber", { english: true }), null);
+  // And had she written it, a door is a way through and no place, and
+  // planting oneself is no setting off.
+  const through = `Grusha plants herself in front of the door and looks through the door. "Orsk. I'm coming."`;
+  assert.equal(parseParting(reading([placed("Grusha Ashtusk", 1, "through the door", false, through), placed("Pip Tansy", 0, "", true, lines[3])]), heroes, [through, lines[3]].join("\n"), "Chapel Antechamber", { english: true }), null);
+});
+
+test("a line said to everyone is no leaving: 'Let's go home' sends nobody home alone", () => {
+  const lines = [
+    `Grusha lowers her axe for the first time that day, wades over to the altar, and lays Orsk's shirt on Osseth's mark beside the tag. "Keep this one too," she tells the stone. Then she sits down where she is.`,
+    `Tobin goes to Grusha first and casts Cure Wounds on her, then prays over the altar. "Osseth. Your watch is kept. Rest, brother."`,
+    `Ilvane closes Maerin's journal and gives it to Vesh. "She was my teacher and she was wrong, and I loved her. Both are true. What will you do now, Vesh?"`,
+    `Pip counts heads twice, out loud, gets five both times, and whistles across the water for Corl. "Boat's here. Let's go home and tell them it's done."`,
+  ];
+  const reply = reading([
+    placed("Grusha Ashtusk", 0, "", true, "Then she sits down where she is."),
+    placed("Tobin Brackenhelm", 0, "", true, "Tobin goes to Grusha first and casts Cure Wounds on her, then prays over the altar."),
+    placed("Ilvane Merrow", 0, "", true, "Ilvane closes Maerin's journal and gives it to Vesh."),
+    placed("Pip Tansy", 1, "home", false, "Boat's here. Let's go home and tell them it's done."),
+  ]);
+  // In any language: the quote is only words Pip says aloud.
+  assert.equal(parseParting(reply, heroes, lines.join("\n"), "The Dry Nave"), null);
+  assert.equal(parseParting(reply, heroes, lines.join("\n"), "The Dry Nave", { english: true }), null);
+  // The same words as an act of his own would still be the group's ("let's"),
+  // and "home" no place a scene is cut to.
+  const acted = "Pip gets into the boat. Let's go home, he says, and rows home.";
+  assert.equal(parseParting(reading([placed("Pip Tansy", 1, "home", false, acted), placed("Grusha Ashtusk", 0, "", true, "Then she sits down where she is.")]), heroes, [lines[0], acted].join("\n"), "The Dry Nave", { english: true }), null);
+});
+
+test("'Take us' and one who takes the lead move the whole party", () => {
+  const lines = [
+    "Ilvane opens the swollen second journal and reads the margin notes with Vesh, looking for the words of Osseth's rite. (Arcana, Vesh helping)",
+    `"Six platinum. Somebody down here was saving up to leave." I count it properly this time and keep an eye on the stairs.`,
+    `"And did they? Leave?" I say a word for whoever hid it, and then: "Vesh. The chapel door. Take us."`,
+    "Grusha takes the lead with Vesh at her shoulder, out of the scriptorium and on toward the antechamber of the chapel.",
+  ];
+  const reply = reading([
+    placed("Grusha Ashtusk", 1, "toward the antechamber of the chapel", false, lines[3]),
+    placed("Tobin Brackenhelm", 0, "", true, lines[2]),
+    placed("Ilvane Merrow", 0, "", true, "Ilvane opens the swollen second journal and reads the margin notes with Vesh, looking for the words of Osseth's rite."),
+    placed("Pip Tansy", 0, "", true, lines[1]),
+  ]);
+  assert.equal(parseParting(reply, heroes, lines.join("\n"), "Flooded Scriptorium", { english: true }), null);
+  // Without the two lines that make it everyone's move, the same shape is a
+  // parting: she plainly goes somewhere the others do not.
+  const alone = "Grusha goes on alone, out of the scriptorium and on toward the antechamber of the chapel.";
+  assert.deepEqual(
+    parseParting(reading([placed("Grusha Ashtusk", 1, "toward the antechamber of the chapel", false, alone), placed("Pip Tansy", 0, "", true, lines[1])]), heroes, [alone, lines[1]].join("\n"), "Flooded Scriptorium", { english: true }),
+    { ids: ["p"], to: "Toward the antechamber of the chapel" },
+  );
+});
+
+test("one who holds a door and calls for the others to wait for them is coming along", () => {
+  const lines = [
+    "Grusha goes first, rope round her waist, down into the black water and through the cut before the thing comes back.",
+    `"It looked round. It knows somebody's here. Go, go, go." I push Vesh in after her and follow, watching the hall over my shoulder.`,
+    `"The journal first. It has left the scriptorium side. Vesh, which shelf was hers?" I go with Vesh along the wall to the scriptorium door while the walker's back is turned.`,
+    "Tobin plants himself at the scriptorium door with his shield up, to hold it if the walker turns, and hisses for Grusha to wait for them.",
+  ];
+  const reply = reading([
+    placed("Grusha Ashtusk", 1, "down into the black water through the cut", false, lines[0]),
+    placed("Pip Tansy", 1, "into the black water after Grusha", false, "I push Vesh in after her and follow, watching the hall over my shoulder."),
+    placed("Ilvane Merrow", 0, "", true, "I go with Vesh along the wall to the scriptorium door while the walker's back is turned."),
+    placed("Tobin Brackenhelm", 0, "", true, lines[3]),
+  ]);
+  assert.equal(parseParting(reply, heroes, lines.join("\n"), "Scriptorium Stairs", { english: true }), null);
+});
+
+test("the real partings still part: an act, a place the players named, and nobody speaking for the group", () => {
+  const english = { english: true };
+  assert.deepEqual(parseParting(reading([kael, bram]), party, said, "The Quay", english), { ids: ["b"], to: "The chandler's warehouse" });
+  const scouting = "I scout ahead to the mill. Bram, wait here with Tovin.";
+  assert.deepEqual(parseParting(reading([goes("Kael", "I scout ahead to the mill", "the mill"), stays("Bram", "Bram, wait here with Tovin"), stays("Tovin", "Bram, wait here with Tovin")]), party, scouting, "The Quay", english), { ids: ["b", "t"], to: "The mill" });
+  const errands = "I head to the temple to ask about the curse. Then I will go down to the docks and find the smuggler. Tovin comes with me.";
+  assert.deepEqual(parseParting(reading([goes("Kael", "I head to the temple", "the temple"), goes("Bram", "go down to the docks", "the docks", { way: 2 }), goes("Tovin", "Tovin comes with me", "the docks", { way: 2 })]), party, errands, "The Inn", english), { ids: ["k"], to: "The docks" });
+  // One who only stands somewhere new, with no word of going, has not left.
+  const stance = "Kael stands in the doorway of the mill. Bram stays on the quay.";
+  assert.equal(parseParting(reading([goes("Kael", "Kael stands in the doorway of the mill", "the mill"), bram]), party, stance, "The Quay", english), null);
+  // "A few steps ahead" and "outside" are no place.
+  const steps = "Kael goes a few steps ahead. Bram stays on the quay.";
+  assert.equal(parseParting(reading([goes("Kael", "Kael goes a few steps ahead", "a few steps ahead"), bram]), party, steps, "The Quay", english), null);
+  const outside = "Kael goes outside. Bram stays on the quay.";
+  assert.equal(parseParting(reading([goes("Kael", "Kael goes outside", "outside"), bram]), party, outside, "The Quay", english), null);
+  // Of two ways, one that fails the checks is dropped and the other stands.
+  const mixed = `Kael walks to the temple. Bram says "Let me see the docks" and stays on the quay.`;
+  assert.deepEqual(parseParting(reading([goes("Kael", "Kael walks to the temple", "the temple"), goes("Bram", "Let me see the docks", "the docks", { way: 2 }), stays("Tovin", "stays on the quay")]), party, mixed, "The Quay", english), { ids: ["t"], to: "The temple" });
 });
 
 test("the storyteller is told who is not going, and the call that says so", () => {
