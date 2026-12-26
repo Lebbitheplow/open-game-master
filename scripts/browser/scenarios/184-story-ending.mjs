@@ -8,6 +8,39 @@
 // campaign ended.
 import { check, eventually, openPanelTab } from "../lib.mjs";
 
+// How bright a computed colour is, 0 (black) to 1 (white).
+const brightness = (color) => {
+  const [red = 0, green = 0, blue = 0] = (color.match(/[\d.]+/g) ?? []).map(Number);
+  return (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255;
+};
+// Whether an ink of this brightness is the theme's own: dark by day, light
+// by night.
+const wears = (theme, color) => (theme === "light" ? brightness(color) < 0.45 : brightness(color) > 0.55);
+
+// Runs `body` in the night theme and then the day one, and leaves the page
+// in the night theme the other scenarios expect. The choice is written where
+// the app keeps it and announced the way another tab's change is, so the
+// app lays the whole look itself (the app shell does not listen, so the
+// theme's mark is set by hand as well); the kit's buttons then fade to the
+// new ink, and a picture taken before they arrive shows the old ink on the
+// new surface.
+async function inBothThemes(page, key, body) {
+  const wear = async (choice) => {
+    await page.evaluate((theme) => {
+      window.localStorage.setItem("odm.theme", theme);
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+      window.dispatchEvent(new StorageEvent("storage", { key: "odm.theme" }));
+    }, choice);
+    await eventually(async () => wears(choice, await key.evaluate((element) => getComputedStyle(element).color)), { label: `the ${choice} theme laid` });
+  };
+  for (const [choice, name] of [["dark", "night"], ["light", "day"]]) {
+    await wear(choice);
+    await body(name);
+  }
+  await wear("dark");
+}
+
 export default {
   name: "story-ending",
   viewports: ["desktop", "phone"],
@@ -41,7 +74,17 @@ export default {
     // Reachable and usable by keyboard, with a focus ring.
     await choices.later.focus();
     check(await choices.later.evaluate((element) => element === document.activeElement), "the choices take keyboard focus");
-    await t.shot("asked");
+    // Legible by night and by day.
+    await inBothThemes(page, choices.later, async (theme) => {
+      const ink = await banner.evaluate((element) => {
+        const body = element.querySelector("[role=status]");
+        const choice = element.querySelector("[data-story-ending=later]");
+        return { text: getComputedStyle(body).color, back: getComputedStyle(element).backgroundColor, choice: getComputedStyle(choice).color };
+      });
+      check(ink.text !== ink.back, `the question reads against its banner in the ${theme} theme (${ink.text} on ${ink.back})`);
+      check(wears(theme === "day" ? "light" : "dark", ink.choice), `the choices read in the ${theme} theme (${ink.choice})`);
+      await t.shot(`asked-${theme}`);
+    });
 
     // Not now: the question is put away and the story rests.
     await page.keyboard.press("Enter");
@@ -62,7 +105,7 @@ export default {
     check(/Nothing new is planned while the story rests/.test(await rests.innerText()), "the card says the story rests");
     check((await rests.getByRole("button", { name: "Keep playing" }).count()) === 1, "the card still offers Keep playing");
     await rests.scrollIntoViewIfNeeded();
-    await t.shot("rests");
+    await inBothThemes(page, rests.getByRole("button", { name: "End the story here" }), (theme) => t.shot(`rests-${theme}`));
 
     // End the story here: a confirm first, then the campaign is ended the
     // way the app already knows it.

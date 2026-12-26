@@ -1121,7 +1121,7 @@ export function publicActs(arc: StoryArc): PublicAct[] {
   return out;
 }
 
-// True for an arc that predates the v2 layers, so refreshStoryArc knows to
+// True for an arc that predates the v2 layers, so arcUpkeepSteps knows to
 // run the one-time enrichment pass. Version alone is not enough: a stored v1
 // row normalizes to version 2 on read.
 export function needsEnrichment(arc: StoryArc): boolean {
@@ -1129,7 +1129,7 @@ export function needsEnrichment(arc: StoryArc): boolean {
 }
 
 // True for an arc that predates the saga tier (v2 or earlier), so
-// refreshStoryArc knows to run the one-time upgrade pass that wraps the
+// arcUpkeepSteps knows to run the one-time upgrade pass that wraps the
 // existing acts into a saga and sketches the acts still ahead.
 export function needsSagaUpgrade(arc: StoryArc): boolean {
   return !arc.saga;

@@ -1456,17 +1456,6 @@ export function arcUpkeepSteps(
   ];
 }
 
-// The whole of it in one go, for a caller that waits (a suite, a script).
-export async function refreshStoryArc(
-  campaignId: string,
-  closedChapter: ClosedChapter,
-  options: { endAnnounced?: boolean; since?: string } = {},
-) {
-  for (const step of arcUpkeepSteps(campaignId, closedChapter, options)) {
-    await step();
-  }
-}
-
 // An exhausted arc gets its next stretch of plot: the next sketched act when
 // one is waiting, or a whole-act extension for a saga-less arc whose upgrade
 // has not landed. A saga played out gets none: it rests (arc-logic.ts
@@ -1531,7 +1520,7 @@ export async function continueStory(campaignId: string): Promise<boolean> {
 
 // Mid-chapter retry of the planning that failed at the last chapter close
 // (chapter-close.ts). A chapter that opens on an exhausted arc plans in
-// place rather than closing again to reach refreshStoryArc, so a flaky arc
+// place rather than closing again to reach the arc's upkeep, so a flaky arc
 // model no longer produces a run of stub chapters. Returns true when the
 // arc has a [NOW] beat again.
 export async function planExhaustedArc(campaignId: string): Promise<boolean> {

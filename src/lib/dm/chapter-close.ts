@@ -225,7 +225,7 @@ export async function maybeCloseChapter(
   // chapter's turning point: it fills the beat quota, so the chapter closes
   // once it is long enough and the refresh re-plans from what happened.
   // Only where the engine keeps the plan: a person in the seat is never
-  // re-planned for (arc.ts refreshStoryArc), so their chapter is not cut.
+  // re-planned for (arc.ts arcUpkeepSteps), so their chapter is not cut.
   if (
     !pacing.bossFell &&
     campaign.storyArc &&
