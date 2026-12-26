@@ -87,7 +87,6 @@ import {
   buildOrder,
   nameArrivals,
   passWaits,
-  rankEnemyTargets,
   resolveEncounterOutcome,
   spliceIntoOrder,
   withoutReflexTurns,
@@ -101,7 +100,6 @@ import {
   markEnemyActed,
   oweEnemiesAnAction,
 } from "@/lib/dm/can-act";
-import { acWithEffects, enemyAcWithEffects } from "@/lib/dm/ac-effects";
 import { characterInitiativeExpression } from "@/lib/dm/contest-roll";
 import { followCombatAmbience } from "@/lib/dm/ambience-tools";
 import {
@@ -127,6 +125,7 @@ import { enemyCallOutOfTurn, onItsOwnTurn } from "@/lib/dm/enemy-turn-order";
 import { forgetEnemyTurns } from "@/lib/dm/enemy-turn-logic";
 import { approachTurn, fleeTurn } from "@/lib/dm/enemy-flight";
 import { brokenTurn } from "@/lib/dm/morale-turn";
+import { rankFoes } from "@/lib/dm/wits-turn";
 import { settleFinding } from "@/lib/dm/enemy-found";
 import { sightedLine } from "@/lib/dm/enemy-found-logic";
 import { playStandInSpecial } from "@/lib/dm/enemy-special";
@@ -754,10 +753,6 @@ function nextTurn(
   const anyone = advanceOrder(order, fromIndex, (entry) => entry.kind === "pc" || acts(entry));
   return anyone && { ...anyone, acts: false };
 }
-
-// Armor Class with every active effect folded in lives in
-// src/lib/dm/ac-effects.ts; re-exported for the callers that learned it here.
-export { acWithEffects };
 
 // Whose move the floor says it is lives in src/lib/dm/initiative-floor.ts
 // (issue 503 hands a companion's turn to the DM from the conscience, which
@@ -2517,8 +2512,6 @@ function playSkippedEnemyNow(
   if (!foes.length && !lash) {
     return [...lines, standStillLine(name, { why: "no_foe" })];
   }
-  const map = getBattleMapForEncounter(encounter.id);
-  const attackerToken = map ? getTokenByRef(map.id, enemy.id) : null;
   const ordered = dominationOrderOf(enemy.conditions, enemy.conditionMeta as Record<string, Record<string, unknown>>);
   const forced = lash ?? (ordered && foes.some((foe) => foe.id === ordered) ? ordered : null);
   // A hero its side has not found is not the server's to pick either (issue
@@ -2543,21 +2536,10 @@ function playSkippedEnemyNow(
   if (searched) {
     return [...lines, searched];
   }
-  const ranked = forced
-    ? [forced]
-    : rankEnemyTargets(
-        attackerToken ? { x: attackerToken.x, y: attackerToken.y } : null,
-        aimable.map((foe) => {
-          const token = map ? getTokenByRef(map.id, foe.id) : null;
-          const conditions = (foe.kind === "sheet" ? foe.sheet.conditions : foe.enemy.conditions).map((entry) => entry.toLowerCase());
-          return {
-            characterId: foe.id,
-            ac: foe.kind === "sheet" ? acWithEffects(campaign.id, foe.sheet) : enemyAcWithEffects(campaign.id, foe.enemy),
-            position: token ? { x: token.x, y: token.y } : null,
-            unseen: conditions.includes("hidden") || conditions.includes("invisible"),
-          };
-        }),
-      );
+  // Whom its wits send it for, best first (issue 1501, wits-turn.ts): the
+  // ranking the board's badge showed the table before this turn came.
+  // The fight read again: Command's walk above spent some of its movement.
+  const ranked = forced ? [forced] : rankFoes(campaign, getActiveEncounter(campaign.id) ?? live, enemy, aimable).map((aim) => aim.id);
   // Its breath, or another limited action of its block, when one is ready
   // and worth the turn (src/lib/dm/enemy-special.ts): before this the turn
   // the server played only ever swung an attack, so a dragon the storyteller

@@ -4,6 +4,7 @@ import {
   getActiveEncounter,
   getEnemy,
   listEnemies,
+  type Encounter,
   type EncounterEnemy,
 } from "@/lib/db/encounters";
 import { approachTurn, runAway } from "@/lib/dm/enemy-flight";
@@ -42,6 +43,9 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { canEnemyAct } from "@/lib/dm/can-act";
 import { rallyTurn } from "@/lib/dm/rally-turn";
 import { searchTurn } from "@/lib/dm/enemy-search-turn";
+import { WITS_WORDS } from "@/lib/dm/intent";
+import { witsIn } from "@/lib/dm/wits";
+import { rankFoes } from "@/lib/dm/wits-turn";
 import { incapacitatedBy } from "@/lib/dm/condition-logic";
 import { spellTurnHold } from "@/lib/srd/condition-effect-queries";
 import { attackLine, attackStopOf, standStillLine, stillFromStop } from "@/lib/dm/turn-lines-logic";
@@ -108,14 +112,25 @@ function describeParty(
     .join("\n");
 }
 
+// How this monster fights and whom the engine expects it to go for (issue
+// 1501, step 4: its wits, src/lib/dm/intent.ts), in one line of this small
+// call's own prompt. The storyteller's prompt carries none of it. Advice and
+// no more: whatever target the model names is played, and the line only says
+// what the engine itself would do with the turn.
+function describeWits(encounter: Encounter, enemy: EncounterEnemy, likely: CharacterSheet): string {
+  const wits = witsIn(encounter, enemy);
+  return `${wits ? `${WITS_WORDS[wits]} ` : ""}Likely target: ${likely.name} (id ${likely.id}).`;
+}
+
 // One decision for one monster. Returns null when the model is unreachable or
 // answers with nonsense, and the caller falls back to the engine's own
-// nearest-target basic attack, so a delegated monster's turn can never
-// silently vanish because a model was having a bad day.
+// basic attack on the target its wits pick, so a delegated monster's turn
+// can never silently vanish because a model was having a bad day.
 async function decideMonsterTurn(
   campaign: Campaign,
   enemy: EncounterEnemy,
   party: string,
+  wits: string,
 ): Promise<MonsterDecision | null> {
   const { message, error } = await trackUtilityCall(campaign.id, "monster", () =>
     requestUtilityMessage(
@@ -124,7 +139,7 @@ async function decideMonsterTurn(
         { role: "system", content: MONSTER_SYSTEM },
         {
           role: "user",
-          content: `The monster:\n${describeEnemy(enemy)}\n\nThe party it can see:\n${party}`,
+          content: `The monster:\n${describeEnemy(enemy)}\n\nHow it fights: ${wits}\n\nThe party it can see:\n${party}`,
         },
       ],
       { meta: { task: "monster_turn" }, timeoutMs: arcTextTimeoutMs() },
@@ -275,10 +290,20 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
           notes.push(searchTurn(campaign, turn, fresh, enemy.displayName) ?? standStillLine(enemy.displayName, { why: "no_target" }));
           continue;
         }
+        // Whom its wits send it for among them (wits-turn.ts): said to the
+        // monster's model, and played if that model gives no usable answer.
+        const fight = getActiveEncounter(campaign.id) ?? encounter;
+        const [first] = rankFoes(campaign, fight, fresh, inSight.map((sheet) => ({ kind: "sheet" as const, id: sheet.id, name: sheet.name, side: "party" as const, sheet })));
+        const likely = inSight.find((sheet) => sheet.id === first?.id);
+        if (!likely) {
+          notes.push(standStillLine(enemy.displayName, { why: "no_target" }));
+          continue;
+        }
         const decision = await decideMonsterTurn(
           campaign,
           enemy,
           describeParty(inSight, distances),
+          describeWits(fight, fresh, likely),
         );
         // Falling back is a run from the party that keeps it in the fight:
         // a Dash and the walk away (enemy-flight.ts).
@@ -287,13 +312,13 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
           notes.push(runAway(campaign, turn, fresh, everyone, new Map(everyone.map((sheet) => [sheet.id, sheet])), "falling back"));
           continue;
         }
-        // No usable decision: the nearest living target and a plain attack,
+        // No usable decision: a plain attack on the target its wits pick,
         // which is exactly what the engine's own skipped-enemy fallback does.
         const call = decision
           ? monsterAdjudication(enemy.id, decision)
           : {
               name: "enemy_attack",
-              args: { enemyId: enemy.id, targetCharacterId: nearest(inSight, distances) },
+              args: { enemyId: enemy.id, targetCharacterId: likely.id },
             };
         if (!call) {
           notes.push(`${enemy.displayName} holds.`);
@@ -362,22 +387,6 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
     publishWithSeq(campaign.id, seq, "message_added", { message });
   }
   return { notes };
-}
-
-function nearest(
-  sheets: CharacterSheet[],
-  distances: Map<string, number | null>,
-): string {
-  let best = sheets[0]?.id ?? "";
-  let bestFeet = Number.POSITIVE_INFINITY;
-  for (const sheet of sheets) {
-    const feet = distances.get(sheet.id);
-    if (feet !== null && feet !== undefined && feet < bestFeet) {
-      best = sheet.id;
-      bestFeet = feet;
-    }
-  }
-  return best;
 }
 
 function summarizeMonsterCall(

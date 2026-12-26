@@ -2261,7 +2261,6 @@
     "lib/dm/foe-return.ts#fallback": [["key",1,"a row's own slug when the bestiary has no block for it"]],
     "lib/dm/foe-return.ts#first": [["key",1,"the one survivor a name matches; two who answer to it make it nobody's"]],
     "lib/dm/foe-carry-logic.ts#keyed": [["key",2,"a creature's conditionMeta by the condition key it was written under (issue #667)"]],
-    "lib/dm/encounter-logic.ts#first": [["key",1,"the best-scored target (no text names it)"]],
     "lib/dm/encounter-logic.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/encounter-logic.ts#number": [["key",3,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/dm/encounter-logic.ts#partial": [["pattern",7,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["key",5,"duplicate counts by display name"]],
