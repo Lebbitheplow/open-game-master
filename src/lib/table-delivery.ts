@@ -66,7 +66,8 @@ import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds } from "@/lib
 import { getActiveEncounter, listEnemies } from "@/lib/db/encounters";
 import { listSheets } from "@/lib/db/sheets";
 import { hideNames, namesToHide } from "@/lib/hidden-names-logic";
-import { hear, heardLine, type HeardWords, type SpokenWords } from "@/lib/language/spoken-logic";
+import { hear, heardLine, heardSpeakers, type HeardWords, type SpokenWords } from "@/lib/language/spoken-logic";
+import type { SpokenLine } from "@/lib/dm/speech";
 import { seatSentences } from "@/lib/roll-words";
 import { projectAreaFx, type ResolvedAreaFx } from "@/lib/battlemap/area-fx-view";
 import { getLocation, listLocations } from "@/lib/db/locations";
@@ -243,6 +244,7 @@ export function tablePayload(type: string, payload: unknown, campaignId?: string
   if (draftWords(type, payload)) {
     const rest = { ...(payload as Payload) };
     delete rest.spoken;
+    delete rest.said;
     return rest;
   }
   const fx = dmNumberedFx(type, payload);
@@ -350,11 +352,14 @@ const spokenMessage = (payload: unknown): CampaignMessage | null => {
   return message?.spokenIn ? message : null;
 };
 
-// The narration as it is written: { text, spoken }, the lines of the text
-// that are said in a language. The table is sent the text alone.
-const draftWords = (type: string, payload: unknown): SpokenWords[] | null => {
-  const spoken = type === "dm_delta" || type === "dm_draft_reset" ? asPayload(payload)?.spoken : null;
-  return Array.isArray(spoken) ? (spoken as SpokenWords[]) : null;
+// The narration as it is written: { text, spoken, lines, said }: the lines of
+// the text that are said in a language, and those of the whole call when the
+// event names who speaks (a speaker can be settled after the words went out).
+// The table is sent the text and the speakers alone.
+const draftWords = (type: string, payload: unknown): { spoken: SpokenWords[]; said: SpokenWords[] } | null => {
+  const draft = type === "dm_delta" || type === "dm_draft_reset" ? asPayload(payload) : null;
+  const listed = (value: unknown) => (Array.isArray(value) ? (value as SpokenWords[]) : []);
+  return draft && (draft.spoken || draft.said) ? { spoken: listed(draft.spoken), said: listed(draft.said) } : null;
 };
 
 // Whether a table event is more to one seat than to another, though the log
@@ -375,7 +380,12 @@ function heardBySeat(type: string, stored: unknown, viewer: Viewer | null, origi
   if (message) {
     return { ...(stored as Payload), message: withHeard(campaign.id, seat, [message])[0] };
   }
-  return { ...(stored as Payload), text: hear(String((stored as Payload).text ?? ""), followed(draft ?? [], seat)) };
+  const { text, lines } = stored as { text?: unknown; lines?: SpokenLine[] };
+  return {
+    ...(stored as Payload),
+    text: hear(String(text ?? ""), followed(draft?.spoken ?? [], seat)),
+    ...(lines ? { lines: heardSpeakers(lines, followed(draft?.said ?? [], seat)) } : {}),
+  };
 }
 
 // The payload as the whole table may hold it, for a campaign: tablePayload,

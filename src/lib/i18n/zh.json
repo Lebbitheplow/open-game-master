@@ -12539,6 +12539,9 @@
     "Full on this device: the board's weather and auras, and the page's own movement.": "此设备使用完整动效：棋盘的天气和光环，以及页面自身的动画。",
     "Everything moves: the board's weather and auras, and the page's own movement.": "一切都会动：棋盘的天气和光环，以及页面自身的动画。",
     "Titles and the story use the plain letters of the rest of the app.": "标题和故事使用应用其他部分的简洁字体。",
+    "Dialogue in the story": "故事中的对话",
+    "The GM's story reads as plain prose, with its quotation marks and no faces beside it.": "GM 的故事以普通文字显示，保留引号，旁边不显示头像。",
+    "What somebody says in the GM's story gets their face and name beside it.": "GM 的故事中，角色说的话旁边会显示其头像和名字。",
     "Engraved capitals for titles and a book face for the story. Plain uses simpler letters everywhere.": "标题使用雕刻大写字母，故事使用书籍字体。简洁则在所有地方使用更简单的字体。",
     "Undead": "亡灵",
     "Immune to poison, sees in the dark, and can get back up at 1 hit point.": "免疫毒素，能在黑暗中视物，并可能以1点生命值重新站起。",
@@ -18423,6 +18426,12 @@
     },
     "Book": {
       "display.lettering.book": "书籍"
+    },
+    "Speaker cards": {
+      "display.dialogue.cards": "说话者卡片"
+    },
+    "As written": {
+      "display.dialogue.prose": "按原文"
     },
     "Plain": {
       "display.lettering.plain": "简洁"

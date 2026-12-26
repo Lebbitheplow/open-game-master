@@ -102,6 +102,7 @@ import {
 } from "@/lib/dm/narration-tidy-logic";
 import { liveStateFor, readAsides, readReply, readTurnEndInWords, registeringNames, ruledFor, turnOverFor } from "@/lib/dm/claims";
 import type { SpokenLine } from "@/lib/dm/speech";
+import { draftSpeech } from "@/lib/dm/draft-speech";
 import { pcLineCuts, unsaidPlayerLines, writtenInEnglish } from "@/lib/dm/pc-speech-logic";
 import type { ToolError, ToolResult } from "@/lib/dm/tool-errors";
 import { undoneLine } from "@/lib/dm/refused-calls-logic";
@@ -129,7 +130,7 @@ import { handleCompleteBeat } from "@/lib/dm/arc";
 import { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } from "@/lib/dm/waypoint-tick";
 import { enforceEngineBoundary } from "@/lib/dm/narration-guard";
 import { noteUnstartedFight, settleFightTold } from "@/lib/dm/fight-told";
-import type { SpokenWords } from "@/lib/language/spoken-logic";
+import { UNWRITTEN, type SpokenWords } from "@/lib/language/spoken-logic";
 import { sealedStream, sealTakes } from "@/lib/language/spoken-words";
 import { mostlyEnglishNarration, textKey } from "@/lib/language/text-logic";
 import { partingOwed, readParting, sceneCutDue, sceneHistory } from "@/lib/dm/party-split";
@@ -796,17 +797,6 @@ async function runDialogueQuestion(context: TurnContext, turn: DmTurn, question:
   finalize(context, turn, "", spoken);
 }
 
-// The next of a passage as it streams, what is said in a language of the
-// world sealed (src/lib/language/spoken-logic.ts): a seat that follows it is
-// sent the words in its place (src/lib/table-delivery.ts).
-function publishDraft(campaignId: string, pieces: ReadonlyArray<string | SpokenWords>) {
-  const text = pieces.map((piece) => (typeof piece === "string" ? piece : piece.shown)).join("");
-  const spoken = pieces.filter((piece) => typeof piece !== "string");
-  if (text) {
-    publishEphemeral(campaignId, "dm_delta", { text, ...(spoken.length ? { spoken } : {}) });
-  }
-}
-
 const squashed = (text: string) => text.replace(/\s+/g, " ").trim();
 
 // Each call's text reaches the table's draft bubble as it streams
@@ -825,6 +815,57 @@ function resetDraftIfWithheld(campaignId: string, turn: DmTurn, shown: string, k
   }
   const { texts, spoken } = sealTakes(campaignId, [turn.narrationParts.join("\n\n").trim()]);
   publishEphemeral(campaignId, "dm_draft_reset", { text: texts[0], ...(spoken.length ? { spoken } : {}) });
+}
+
+// Puts a model call's words in the table's draft bubble as they stream, each
+// with the lines whose speaker they settled (draft-speech.ts). A second
+// narrating call opens a new paragraph, as the finished passage has it: run
+// straight on, "...the door shuts.The orc turns", it broke apart only when the
+// passage landed (issue 1612). The turn's dice go with its first words, since
+// their cards stand over the call that tells them (turn-finalize.ts): coming
+// with the finished passage, they pushed it down under whoever was reading it.
+// Whitespace before the first word is nobody's to read. `push` returns what
+// the table was sent; `end` says the call has no more words.
+function draftStreamer(campaign: Campaign, turn: DmTurn): { push: (text: string) => string; end: () => void } {
+  const speech = draftSpeech(campaign);
+  const sealing = sealedStream(campaign.id);
+  // What this call has said so far in a language of the world.
+  const said: SpokenWords[] = [];
+  let opened = false;
+  // What is said in such a language goes out sealed (spoken-logic.ts), and
+  // who speaks is read from the sealed words alone, so a line never carries
+  // words its seat may not have. A seat that follows the language is sent the
+  // words in both places (src/lib/table-delivery.ts heardBySeat).
+  const send = (pieces: ReadonlyArray<string | SpokenWords>, rolls: string[] = [], over = false) => {
+    const text = pieces.map((piece) => (typeof piece === "string" ? piece : piece.shown)).join("");
+    const spoken = pieces.filter((piece) => typeof piece !== "string");
+    said.push(...spoken);
+    const settled = [...(text ? speech.push(text) : []), ...(over ? speech.end() : [])];
+    const lines = said.length ? settled.filter((entry) => entry.line !== UNWRITTEN) : settled;
+    if (text || lines.length || rolls.length) {
+      publishEphemeral(campaign.id, "dm_delta", {
+        text,
+        ...(lines.length ? { lines } : {}),
+        ...(rolls.length ? { rolls } : {}),
+        ...(spoken.length ? { spoken } : {}),
+        ...(lines.length && said.length ? { said: [...said] } : {}),
+      });
+    }
+  };
+  return {
+    push(text) {
+      if (!opened && !text.trim()) {
+        return "";
+      }
+      const words = !opened && turn.narrationParts.length ? `\n\n${text.trimStart()}` : text;
+      const rolls = opened ? [] : [...turn.rollIds];
+      opened = true;
+      narrationShown(campaign.id, turn.id);
+      send(sealing.push(words), rolls);
+      return words;
+    },
+    end: () => send(sealing.flush(), [], true),
+  };
 }
 
 async function runAdvance(context: TurnContext, turn: DmTurn) {
@@ -1059,11 +1100,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // stream. Withheld trailing text is flushed after the call completes.
     const filter = createStreamingArtifactFilter();
     const closers = createOrphanCloserFilter();
-    const sealing = sealedStream(campaignId);
+    const stream = draftStreamer(campaign, turn);
     const batcher = createDeltaBatcher((text) => {
-      shown += text;
-      narrationShown(campaignId, turn.id);
-      publishDraft(campaignId, sealing.push(text));
+      shown += stream.push(text);
     });
     // A fight begun after the turn's prompt was built has its rules said once,
     // at the end of the conversation (issue 1401): the rules and the tools at
@@ -1176,7 +1215,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
 
     batcher.push(closers.push(filter.flush()) + closers.flush());
     batcher.flush();
-    publishDraft(campaignId, sealing.flush());
+    stream.end();
     noteTurnCall(turn, callTask, tools, reply);
     // An empty last reply was asked again with a note after the conversation:
     // the narrator read it, so what the turn still sends goes on from it.
@@ -2782,11 +2821,9 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
   const closers = createOrphanCloserFilter();
   let shown = "";
   const shownFrom = turn.narrationParts.length;
-  const sealing = sealedStream(campaignId);
+  const stream = draftStreamer(campaign, turn);
   const batcher = createDeltaBatcher((text) => {
-    shown += text;
-    narrationShown(campaignId, turn.id);
-    publishDraft(campaignId, sealing.push(text));
+    shown += stream.push(text);
   });
   // What this call and a first one before it (`asked`) added to the turn's
   // conversation. It joins it once a narration came of it, so the guard's
@@ -2826,7 +2863,7 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
   const { message, error } = rescue;
   batcher.push(closers.push(filter.flush()) + closers.flush());
   batcher.flush();
-  publishDraft(campaignId, sealing.flush());
+  stream.end();
   noteTurnCall(turn, "tools_closed_rescue", tools, rescue);
   turn.callIndex += 1;
   if (rescue.toolsClosedRetried) {

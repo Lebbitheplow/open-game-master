@@ -61,7 +61,8 @@ export type Speaker = {
   proposed?: boolean;
 };
 
-export type SpeechSegment = { kind: "prose"; text: string } | { kind: "speech"; text: string; speaker: Speaker };
+// `written` is a line as the passage has it, its quotation marks included.
+export type SpeechSegment = { kind: "prose"; text: string } | { kind: "speech"; text: string; speaker: Speaker; written?: string };
 
 // One attributed line of a message, by its words: the key a variant or an
 // edit keeps for every line it leaves unchanged. `how` is how it is said
@@ -347,6 +348,23 @@ export function unlistedSpeakerLines(
   });
 }
 
+// The lines whose own tag names who says them ("...," says Quarion): the one
+// reading of the words that is no guess, where a person merely near a line is.
+export function taggedLines(text: string, speakers: Speaker[], options: { common?: ReadonlySet<string>; englishPronouns: boolean }): SpokenLine[] {
+  const reading: Reading = {
+    matchers: speakerMatchers(speakers),
+    common: new Set([...(options.common ?? []), ...commonWords([text])]),
+    englishPronouns: options.englishPronouns,
+  };
+  return [...text.matchAll(QUOTE)].flatMap((match): SpokenLine[] => {
+    const line = quotedText(match);
+    const [after] = text.slice(match.index + match[0].length).split(/\n/, 1);
+    const nextQuote = after.search(QUOTE_OPEN);
+    const tag = tagOf(line, nextQuote === -1 ? after : after.slice(0, nextQuote), reading);
+    return tag?.kind === "name" ? [{ line, speaker: storedSpeaker(tag.speaker) }] : [];
+  });
+}
+
 // Whether a person the table does not list yet spoke a line, by a name the
 // claims reader read off the prose: the narrator made them up on the spot and
 // never registered them, so their lines had no face and no voice (issue
@@ -425,7 +443,7 @@ export function segmentsOf(text: string, lines: readonly SpokenLine[]): SpeechSe
     if (start > last) {
       out.push({ kind: "prose", text: text.slice(last, start) });
     }
-    out.push({ kind: "speech", text: words, speaker: spoken.speaker });
+    out.push({ kind: "speech", text: words, speaker: spoken.speaker, written: text.slice(start, end) });
     last = end;
   }
   if (last < text.length) {
@@ -443,74 +461,6 @@ export function quotedLines(text: string, lines: readonly SpokenLine[]): Array<{
     const words = quotedText(match);
     return { start: match.index, end: match.index + match[0].length, words, spoken: byWords.get(words) ?? bySound.get(spokenKey(words)) };
   });
-}
-
-// One card of the transcript: a speaker's line, or the prose between lines.
-// A line's parts are its words and the short tags that split it.
-export type SpeechCardPart = { kind: "words" | "tag"; text: string };
-export type SpeechCard = { kind: "prose"; text: string } | { kind: "speech"; speaker: Speaker; parts: SpeechCardPart[] };
-
-function sameSpeaker(one: Speaker, other: Speaker): boolean {
-  return one.kind === other.kind && one.id === other.id;
-}
-
-// A tag that only splits one line ("Marla," she says. "Which one."): short,
-// on one line, and holding no quote of its own, which would be someone
-// else's words.
-function splitsOneLine(between: string): boolean {
-  return !between.includes("\n") && !QUOTE_OPEN.test(between) && wordCount(between) <= SPEECH_WINDOW_WORDS;
-}
-
-function attachTrailingComma(parts: SpeechCardPart[]): void {
-  const last = parts.at(-1);
-  if (last?.kind === "words" && !/[,.!?…:;\u2014\u2013-]$/.test(last.text)) {
-    last.text = `${last.text},`;
-  }
-}
-
-// The cards the transcript draws for a message's segments. Two lines of one
-// speaker around a short tag are one card with the tag kept inside it:
-// drawn apart, the reader met the same face twice with the tag stranded
-// between (issue #917). Only the transcript folds them; the narration
-// voices read the segments as they are.
-export function cardsOf(segments: readonly SpeechSegment[]): SpeechCard[] {
-  const out: SpeechCard[] = [];
-  for (const segment of segments) {
-    if (segment.kind === "prose") {
-      out.push({ kind: "prose", text: segment.text });
-      continue;
-    }
-    const last = out.at(-1);
-    const before = out.at(-2);
-    if (last?.kind === "speech" && sameSpeaker(last.speaker, segment.speaker)) {
-      last.parts.push({ kind: "words", text: segment.text });
-      continue;
-    }
-    if (last?.kind === "prose" && before?.kind === "speech" && sameSpeaker(before.speaker, segment.speaker) && splitsOneLine(last.text)) {
-      out.pop();
-      const trimmed = last.text.trim();
-      if (trimmed.startsWith(",")) attachTrailingComma(before.parts);
-      before.parts.push({ kind: "tag", text: trimmed.replace(/^,\s*/, "") }, { kind: "words", text: segment.text });
-      continue;
-    }
-    out.push({ kind: "speech", speaker: segment.speaker, parts: [{ kind: "words", text: segment.text }] });
-  }
-  // French guillemets place commas outside the closing quote (« ... », murmure
-  // Isolda); move the leading comma onto the end of the preceding speech card
-  // so neither the speech bubble ends unpunctuated nor the prose starts with ', '.
-  const cleaned: SpeechCard[] = [];
-  for (let i = 0; i < out.length; i += 1) {
-    const card = out[i];
-    const prev = cleaned.at(-1);
-    if (card.kind === "prose" && prev?.kind === "speech") {
-      if (/^\s*,/.test(card.text)) attachTrailingComma(prev.parts);
-      const stripped = card.text.replace(/^\s*,\s*/, "");
-      if (stripped) cleaned.push({ kind: "prose", text: stripped });
-    } else {
-      cleaned.push(card);
-    }
-  }
-  return cleaned;
 }
 
 // The lines a message keeps after a rewrite: every earlier line, so an

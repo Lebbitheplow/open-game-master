@@ -10,13 +10,18 @@ const {
   appendDmDraft,
   clearDmDraft,
   createValueStore,
+  dmDraftLinesStore,
+  dmDraftRollsStore,
   dmDraftSeqStore,
   dmDraftStore,
+  landDmDraft,
+  onPassageRedraw,
   replaceDmDraft,
   resetLiveStores,
   setDmDraftSeq,
   setVoiceSpeaking,
   voiceSpeakingStore,
+  wasStreamed,
 } = await import("../src/app/campaigns/[campaignId]/liveStore.ts");
 const { coalesceRefresh } = await import("../src/app/campaigns/[campaignId]/coalesce.ts");
 
@@ -44,6 +49,38 @@ await test("a value store notifies on change and stays quiet on the same value",
   store.set(3);
   assert.equal(calls, 1, "an unsubscribed listener hears nothing");
   assert.equal(store.get(), 3);
+});
+
+// Issue 1612: who speaks comes with the words, and the passage that takes the
+// draft's place is told apart from one that was never on screen.
+await test("the draft gathers its speakers, and only a passage that was streamed lands in its place", () => {
+  resetLiveStores();
+  const marla = { kind: "npc", id: "m", name: "Marla" };
+  const redraws = [];
+  const stop = onPassageRedraw((landing) => redraws.push([landing, dmDraftStore.get()]));
+  appendDmDraft('\n\n"Go," says Marla. ');
+  assert.equal(dmDraftStore.get(), '"Go," says Marla. ', "a draft joined mid-turn opens on its words");
+  assert.equal(dmDraftLinesStore.get().length, 0, "an older server sends no speakers");
+  appendDmDraft("", [{ line: "Go,", speaker: marla }, "junk"]);
+  appendDmDraft('"Now."', [{ line: "Now.", speaker: marla }, { line: "Go,", speaker: { ...marla, name: "Pike" } }]);
+  assert.deepEqual(dmDraftLinesStore.get().map((entry) => `${entry.speaker.name}: ${entry.line}`), ["Marla: Go,", "Marla: Now."], "a line keeps the speaker it was first shown with");
+  assert.equal(dmDraftRollsStore.get(), null);
+  replaceDmDraft("Kept.");
+  appendDmDraft("\n\nMore.", undefined, ["r1", 7]);
+  assert.deepEqual(dmDraftRollsStore.get(), { at: 5, ids: ["r1"] }, "the dice stand before the call that tells them");
+  replaceDmDraft("Kept.");
+  assert.equal(dmDraftRollsStore.get(), null, "words taken back take their dice along");
+  replaceDmDraft('"Go," says Marla. "Now."');
+  landDmDraft("m1");
+  assert.deepEqual(redraws, [["m1", '"Go," says Marla. "Now."']], "told while the draft still stands");
+  assert.equal(dmDraftStore.get(), "");
+  assert.equal(dmDraftLinesStore.get().length, 0);
+  assert.equal(wasStreamed("m1"), true);
+  landDmDraft("m2");
+  assert.equal(wasStreamed("m2"), false, "a passage nobody saw streaming arrives as any line does");
+  assert.equal(redraws.length, 1);
+  stop();
+  resetLiveStores();
 });
 
 await test("the draft grows per delta, clears on the passage, and resets with the table", () => {

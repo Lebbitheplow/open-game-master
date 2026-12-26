@@ -14,7 +14,7 @@ import { listSheets } from "@/lib/db/sheets";
 import { guardOutcomes } from "@/lib/dm/engine-boundary";
 import { liveStateFor, readClaims, speakerRoster } from "@/lib/dm/claims";
 import { commonWords, textKey } from "@/lib/language/text-logic";
-import { attributeSpeech, confirmedNewcomer, hasQuotedLine, linesOf, mergeLines, spokenClaim, storedSpeaker, unlistedSpeakerLines, type Speaker, type SpokenLine } from "@/lib/dm/speech";
+import { attributeSpeech, confirmedNewcomer, hasQuotedLine, linesOf, mergeLines, spokenClaim, storedSpeaker, taggedLines, unlistedSpeakerLines, type Speaker, type SpokenLine } from "@/lib/dm/speech";
 import { keyOf } from "@/lib/dm/speech-prose";
 
 // How many of the latest messages commonWords reads: a fixed window, so its
@@ -40,6 +40,7 @@ export function structuralReading(campaign: Table) {
     .map((message) => message.content);
   return {
     speakers: [...speakerRoster(campaign.id, sheets, creatures, [], campaign.storyArc ?? null).values()],
+    companions: new Set(sheets.filter((sheet) => sheet.isCompanion).map((sheet) => sheet.id)),
     options: { common: commonWords(recent), englishPronouns: campaign.gameSettings.tableLanguage === "english" },
   };
 }
@@ -77,6 +78,20 @@ export function readLines(campaign: Table, text: string, reading?: StructuralRea
   }
   const { speakers, options } = reading ?? structuralReading(campaign);
   return linesOf(attributeSpeech(text, speakers, options));
+}
+
+// The lines of model-written text its words alone settle: a party character is
+// given none on the structure, which nearly always meant whoever they were
+// talking to (modelTextLines below), except an AI companion, who does speak,
+// where the line's own tag names them. What the draft shows as it streams
+// (draft-speech.ts) and what stands in for a line the reader left out are the
+// same reading, so the passage keeps the cards it was read with (issue 1612).
+export function modelWordLines(campaign: Table, text: string, reading: StructuralReading = structuralReading(campaign)): SpokenLine[] {
+  if (!hasQuotedLine(text)) {
+    return [];
+  }
+  const companions = taggedLines(text, reading.speakers, reading.options).filter((entry) => reading.companions.has(entry.speaker.id));
+  return mergeLines(companions, readLines(campaign, text, reading).filter((entry) => entry.speaker.kind !== "pc"));
 }
 
 // Person-written text: the human DM's narration, a beat, an edit, an
@@ -177,7 +192,7 @@ export function modelTextLines(campaign: Table, text: string, read: readonly Spo
     campaign,
     mergeLines(
       mergeLines(resolved, theirs.map((entry) => ({ line: entry.line, speaker: { ...entry.speaker, proposed: true } }))),
-      fromWords.filter((entry) => entry.speaker.kind !== "pc"),
+      modelWordLines(campaign, text, reading ?? undefined),
     ),
   );
   // How the reader heard each line said, whoever the checks above gave it to.

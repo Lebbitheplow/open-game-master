@@ -110,10 +110,14 @@ export function wordsOf(mark: string): string {
 
 const labelled = (language: string, words: string) => `*(${language})* ${words}`;
 
+// What stands in the quotation marks of a line no dictionary can write. Any
+// number of lines read so, whoever says them.
+export const UNWRITTEN = "...";
+
 // What everyone reads of a line: `written` is the line in the language
 // itself, "" for one with no dictionary to write it with.
 export function shownLine(language: string, mark: string, written: string): string {
-  return labelled(language, written || quotesIn(wordsOf(mark)).map(() => `"..."`).join(" ") || `"..."`);
+  return labelled(language, written || quotesIn(wordsOf(mark)).map(() => `"${UNWRITTEN}"`).join(" ") || `"${UNWRITTEN}"`);
 }
 
 export const heardLine = ({ language, mark, shown }: SpokenWords): HeardWords => ({ shown, words: labelled(language, wordsOf(mark)) });
@@ -215,6 +219,18 @@ export function sealedSpeakers<T extends { line: string; speaker: { name: string
   }
   const seen = new Set<string>();
   return out.filter(({ line }) => speakers.get(line)?.size === 1 && !seen.has(line) && Boolean(seen.add(line)));
+}
+
+// Who speaks each line, for a seat that reads `heard` in the passage: a line
+// is known there by its words too, not only by what stands for them.
+export function heardSpeakers<T extends { line: string }>(lines: readonly T[], heard: readonly HeardWords[]): T[] {
+  return lines.flatMap((entry) => [
+    entry,
+    ...heard.flatMap(({ shown, words }) => {
+      const to = quotesIn(words);
+      return quotesIn(shown).flatMap((line, at) => (line === entry.line && to[at] ? [{ ...entry, line: to[at] }] : []));
+    }),
+  ]);
 }
 
 // The lines of a passage as it is written, a few letters at a time: text goes
