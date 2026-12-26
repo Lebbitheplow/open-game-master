@@ -781,15 +781,20 @@ export function updateStorySettings(
     return null;
   }
   const merged = normalizeSettings({ ...stored, ...patch }, { forStorage: true });
-  // Blanking a campaign's own address puts it on the server's, where the key
-  // typed for the old one must not be sent.
-  if (
-    stored.customBaseUrl &&
-    !merged.customBaseUrl &&
-    !patch.customApiKey &&
-    !sameAddress(stored.customBaseUrl, configuredDefaultStorySettings().customBaseUrl)
-  ) {
-    merged.customApiKey = "";
+  // Blanking a campaign's own address puts it on the server's. The key typed
+  // for the old one must not be sent there, and the model picked on it, with
+  // a helper that ran beside it, names nothing there (issue 1605). The panel
+  // saves one field at a time, so what this same save says itself stands.
+  const server = configuredDefaultStorySettings();
+  if (stored.customBaseUrl && !merged.customBaseUrl && !sameAddress(stored.customBaseUrl, server.customBaseUrl)) {
+    merged.customApiKey = patch.customApiKey ? merged.customApiKey : "";
+    merged.customModel = patch.customModel ? merged.customModel : "";
+    if (merged.utilityProvider === "custom" && merged.utilityModel && !merged.utilityBaseUrl && !patch.utilityModel) {
+      merged.utilityProvider = server.utilityProvider;
+      merged.utilityModel = server.utilityModel;
+      merged.utilityBaseUrl = server.utilityBaseUrl;
+      merged.utilityApiKey = "";
+    }
   }
   getDatabase()
     .prepare(`UPDATE campaigns SET settings_json = ?, updated_at = ? WHERE id = ?`)

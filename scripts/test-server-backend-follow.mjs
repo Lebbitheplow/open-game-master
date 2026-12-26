@@ -278,6 +278,31 @@ try {
     assert.equal((await calls(before)).key, "Bearer sk-table");
   });
 
+  // The panel saves one field at a time, and this is what it tells an admin to
+  // do with a campaign left on an old address.
+  await test("clearing the Base URL alone puts a campaign on the server's, model and helper with it", async () => {
+    await reset({ ...NEW, utilityModel: "new-helper" });
+    const left = table(admin);
+    updateStorySettings(left, { customBaseUrl: "https://old.test/v1", customModel: "old-model", customApiKey: "sk-mine", utilityModel: "old-helper" });
+    updateStorySettings(left, { customBaseUrl: "" });
+    assert.deepEqual(await calls(left), ON_NEW);
+    assert.equal(story(left).utilityModel, "new-helper", "the helper was on that address too");
+    // Said in the same save, or picked on the server's own address, it stands.
+    const said = table(admin);
+    updateStorySettings(said, { customBaseUrl: "https://old.test/v1" });
+    updateStorySettings(said, { customBaseUrl: "", customModel: "new-model-pro" });
+    assert.equal((await calls(said)).model, "new-model-pro");
+    const picked = table(admin);
+    updateStorySettings(picked, { customModel: "new-model-pro" });
+    updateStorySettings(picked, { customBaseUrl: "" });
+    assert.equal((await calls(picked)).model, "new-model-pro");
+    // A helper on an address of its own has nothing to do with it.
+    const beside = table(admin);
+    updateStorySettings(beside, { customBaseUrl: "https://old.test/v1", utilityModel: "mine", utilityBaseUrl: "http://10.0.0.6/v1" });
+    updateStorySettings(beside, { customBaseUrl: "" });
+    assert.equal(story(beside).utilityModel, "mine");
+  });
+
   await test("the first start after an upgrade leaves campaigns that work as they are", async () => {
     await reset({ ...OLD, utilityModel: "old-helper" });
     const ids = [table(admin), table(player), table(player), table(admin), table(admin), table(player)];
