@@ -43,7 +43,11 @@ export function followServerBackends(): string[] {
   const current = serverBackendNow();
   const db = getDatabase();
   return db.transaction(() => {
-    const was: ServerBackend = { ...current, ...getAppSetting<Partial<ServerBackend>>(LAST_BACKEND_KEY, {}) };
+    // The first time nothing is written down. An admin's campaign with a blank
+    // address was then on no server at all (0.50.0 refused every call), so the
+    // key and the model still in its row belong to one it has left, and must
+    // not go to the server's: no address stands for that.
+    const was: ServerBackend = { ...current, customBaseUrl: "", ...getAppSetting<Partial<ServerBackend>>(LAST_BACKEND_KEY, {}) };
     // "No AI storyteller" is no text server to move to: only the picture
     // server counts then, and the last text server stays written down for
     // when there is one again.
@@ -70,8 +74,17 @@ export function followServerBackends(): string[] {
       }
     }
     // An address the server no longer names is still where its old campaigns
-    // are, so it stays written down with its model.
-    const seen = now.customBaseUrl ? now : { ...now, customBaseUrl: was.customBaseUrl, customModel: was.customModel };
+    // are, so it stays written down with its model; and while the agent
+    // program tells the story or helps, so does the text server before it,
+    // whose campaigns were left on it.
+    const seen: ServerBackend = {
+      ...now,
+      ...(now.customBaseUrl ? {} : { customBaseUrl: was.customBaseUrl, customModel: was.customModel }),
+      ...(now.textProvider === "harness" ? { textProvider: was.textProvider } : {}),
+      ...(now.utilityProvider === "harness"
+        ? { utilityProvider: was.utilityProvider, utilityModel: was.utilityModel, utilityBaseUrl: was.utilityBaseUrl }
+        : {}),
+    };
     if (JSON.stringify(seen) !== JSON.stringify(getAppSetting<unknown>(LAST_BACKEND_KEY, null))) {
       setAppSetting(LAST_BACKEND_KEY, seen);
     }

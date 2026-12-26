@@ -21,6 +21,7 @@ import {
   type OpenAiToolRoute,
 } from "@/lib/dm/sampling-logic";
 import {
+  customChatEndpoint,
   customResponsesEndpoint,
   readResponsesReply,
   responsesPayload,
@@ -1107,17 +1108,6 @@ function stripImageParts(messages: ChatMessage[]): ChatMessage[] {
   return messages.map((message) => (typeof message.content === "string" ? message : { ...message, content: textOf(message.content) }));
 }
 const PICTURES_REFUSED = /image input|mmproj|image_url|vision/i;
-
-// Where a backend's chat completions are, from the address someone typed:
-// the endpoint itself, a versioned base (".../v1") or a bare host
-// ("http://127.0.0.1:8080"), with or without slashes after it.
-export function customChatEndpoint(baseUrl: string): string {
-  const base = baseUrl.trim().replace(/\/+$/, "");
-  if (base.endsWith("/chat/completions")) {
-    return base;
-  }
-  return `${base}${/\/v\d+$/.test(base) ? "" : "/v1"}/chat/completions`;
-}
 
 // The request both backends are sent: a JSON body, posted.
 function jsonPost(payload: unknown, signal: AbortSignal, headers: Record<string, string> = {}): RequestInit {

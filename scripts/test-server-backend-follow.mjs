@@ -215,6 +215,124 @@ try {
     assert.equal(story(own).utilityModel, "mine");
   });
 
+  // The setup most servers start from: Ollama, and no address named.
+  await test("from Ollama alone to a provider, the admin's own campaigns arrive there too", async () => {
+    await reset({ provider: "local", localTextModel: "a:1b", customBaseUrl: "", customModel: "", customApiKey: "" });
+    const ids = [table(admin), table(player)];
+    await saveAdmin({ text: NEW });
+    for (const id of ids) {
+      assert.equal(story(id).textProvider, "custom");
+      assert.deepEqual(await calls(id), ON_NEW);
+    }
+  });
+
+  await test("a campaign on an address of its own is not moved to Ollama, nor its helper changed", async () => {
+    await reset({ ...OLD, utilityModel: "old-helper" });
+    const own = table(admin);
+    updateStorySettings(own, { customBaseUrl: "http://10.0.0.5:8080/v1", customModel: "mine", customApiKey: "sk-mine" });
+    const before = storedStorySettings(own);
+    await saveAdmin({ text: { provider: "local", localTextModel: "a:1b", utilityModel: "new-helper" } });
+    const after = storedStorySettings(own);
+    for (const field of ["textProvider", "customBaseUrl", "customModel", "customApiKey", "utilityProvider", "utilityModel"]) {
+      assert.equal(after[field], before[field], field);
+    }
+  });
+
+  await test("Ollama, then the agent program, then a provider: the campaigns left on Ollama still move", async () => {
+    await reset({ provider: "local", localTextModel: "a:1b", customBaseUrl: "", customModel: "", customApiKey: "" });
+    const id = table(player);
+    await saveAdmin({ text: { provider: "harness" } });
+    assert.equal(story(id).textProvider, "local");
+    await saveAdmin({ text: NEW });
+    assert.equal(story(id).textProvider, "custom");
+    assert.deepEqual(await calls(id), ON_NEW);
+  });
+
+  await test("correcting how the address is spelled moves nobody and drops no model or key", async () => {
+    await reset({ ...OLD, customBaseUrl: "https://old.test" });
+    const picked = table(player);
+    updateStorySettings(picked, { customModel: "picked" });
+    const keyed = table(admin);
+    updateStorySettings(keyed, { customApiKey: "sk-table" });
+    await saveAdmin({ text: { customBaseUrl: "https://old.test/v1/" } });
+    assert.equal((await calls(picked)).model, "picked");
+    assert.equal((await calls(keyed)).key, "Bearer sk-table");
+  });
+
+  await test("a key left from an address that was cleared never goes to the server's, cleared now or before the upgrade", async () => {
+    await reset();
+    const now = table(admin);
+    updateStorySettings(now, { customBaseUrl: "http://10.0.0.5:8080/v1", customModel: "", customApiKey: "sk-mine" });
+    updateStorySettings(now, { customBaseUrl: "" });
+    assert.equal((await calls(now)).key, "Bearer sk-old");
+    // 0.50.0 saved the blank beside the old key and model, and refused every call.
+    const before = table(admin);
+    const row = { ...storedStorySettings(before), customBaseUrl: "", customModel: "gone", customApiKey: "sk-mine" };
+    getDatabase().prepare("UPDATE campaigns SET settings_json = ? WHERE id = ?").run(JSON.stringify(row), before);
+    getDatabase().prepare("DELETE FROM app_settings WHERE key = 'campaigns_follow_backend'").run();
+    followServerBackends();
+    assert.deepEqual(await calls(before), { url: "https://old.test/v1/chat/completions", model: "old-model", key: "Bearer sk-old" });
+    // A key typed for the server's own address after that is meant for it.
+    updateStorySettings(before, { customApiKey: "sk-table" });
+    followServerBackends();
+    assert.equal((await calls(before)).key, "Bearer sk-table");
+  });
+
+  // The panel saves one field at a time, and this is what it tells an admin to
+  // do with a campaign left on an old address.
+  await test("clearing the Base URL alone puts a campaign on the server's, model and helper with it", async () => {
+    await reset({ ...NEW, utilityModel: "new-helper" });
+    const left = table(admin);
+    updateStorySettings(left, { customBaseUrl: "https://old.test/v1", customModel: "old-model", customApiKey: "sk-mine", utilityModel: "old-helper" });
+    updateStorySettings(left, { customBaseUrl: "" });
+    assert.deepEqual(await calls(left), ON_NEW);
+    assert.equal(story(left).utilityModel, "new-helper", "the helper was on that address too");
+    // Said in the same save, or picked on the server's own address, it stands.
+    const said = table(admin);
+    updateStorySettings(said, { customBaseUrl: "https://old.test/v1" });
+    updateStorySettings(said, { customBaseUrl: "", customModel: "new-model-pro" });
+    assert.equal((await calls(said)).model, "new-model-pro");
+    const picked = table(admin);
+    updateStorySettings(picked, { customModel: "new-model-pro" });
+    updateStorySettings(picked, { customBaseUrl: "" });
+    assert.equal((await calls(picked)).model, "new-model-pro");
+    // A helper on an address of its own has nothing to do with it.
+    const beside = table(admin);
+    updateStorySettings(beside, { customBaseUrl: "https://old.test/v1", utilityModel: "mine", utilityBaseUrl: "http://10.0.0.6/v1" });
+    updateStorySettings(beside, { customBaseUrl: "" });
+    assert.equal(story(beside).utilityModel, "mine");
+  });
+
+  await test("the first start after an upgrade leaves campaigns that work as they are", async () => {
+    await reset({ ...OLD, utilityModel: "old-helper" });
+    const ids = [table(admin), table(player), table(player), table(admin), table(admin), table(player)];
+    updateStorySettings(ids[2], { customModel: "picked", utilityModel: "own-helper" });
+    updateStorySettings(ids[3], { customBaseUrl: "http://10.0.0.5:8080/v1", customModel: "mine", customApiKey: "sk-mine", utilityBaseUrl: "http://10.0.0.6/v1", utilityApiKey: "sk-h" });
+    updateStorySettings(ids[4], { customApiKey: "sk-table" });
+    updateStorySettings(ids[5], { textProvider: "local", localTextModel: "own:2b" });
+    getDatabase().prepare("DELETE FROM app_settings WHERE key = 'campaigns_follow_backend'").run();
+    const before = ids.map((id) => storedStorySettings(id));
+    assert.deepEqual(followServerBackends(), []);
+    assert.deepEqual(ids.map((id) => storedStorySettings(id)), before);
+  });
+
+  await test("a helper picked on the server's helper address goes with it, and its key does not", async () => {
+    await reset({ ...OLD, utilityModel: "old-helper", utilityBaseUrl: "https://helper.test/v1" });
+    const ids = [table(admin), table(player)];
+    updateStorySettings(ids[0], { utilityModel: "picked", utilityApiKey: "sk-h" });
+    updateStorySettings(ids[1], { utilityModel: "picked" });
+    const ownStory = table(player);
+    await saveAdmin({ text: NEW });
+    assert.equal(story(ids[1]).utilityModel, "picked", "the helper's server did not move");
+    await saveAdmin({ text: { customModel: "new-model-2" } });
+    assert.equal(story(ids[1]).utilityModel, "picked", "nor did it on the save after");
+    await saveAdmin({ text: { utilityModel: "new-helper", utilityBaseUrl: "" } });
+    for (const id of [...ids, ownStory]) {
+      const { utilityModel, utilityBaseUrl, utilityApiKey } = story(id);
+      assert.deepEqual([utilityModel, utilityBaseUrl, utilityApiKey], ["new-helper", "", ""]);
+    }
+  });
+
   await test("the picture server and its checkpoint follow the same way", async () => {
     await reset({ provider: "none", customBaseUrl: "", customModel: "" });
     saveGlobalConfig({ images: { comfyUrl: "http://10.0.0.8:8188", comfyCheckpoint: "a.safetensors" } });
