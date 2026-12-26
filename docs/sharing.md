@@ -99,9 +99,10 @@ These hold without a setting; a new kind of share keeps them too.
    they were sent (blanked outside what they explored), a handout is shared
    only when the whole party can read it, a passage written in a language
    (`:::language Elvish`) says only that, or shows the made-up writing its
-   dictionary gives it, never the words, and `:::secret` blocks, whispers,
-   secret rolls, GM notes and private sheet fields (notes, hopes) never
-   reach a spec.
+   dictionary gives it, never the words, a line somebody says in one is
+   shared as it sounds and not as a hero who follows it reads it, and
+   `:::secret` blocks, whispers, secret rolls, GM notes and private sheet
+   fields (notes, hopes) never reach a spec.
 2. **Characters by their names, never players by theirs.** Any character
    at the table may appear on anyone's card; a username, an email or a
    server address never does.

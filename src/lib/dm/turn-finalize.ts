@@ -277,7 +277,7 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   setDmStatus(campaignId, "idle");
   // A quest held back for a name the story has now said goes on the log
   // (src/lib/dm/held-threads.ts).
-  releaseHeldThreads(campaignId, content);
+  releaseHeldThreads(campaignId, message.content);
   // Whoever spoke to the party in it has met them (issue 580).
   if (meetSpeakers(context.campaign, message.speech ?? [])) {
     publishEphemeral(campaignId, "relationships_updated", {});
@@ -331,7 +331,7 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   }
 
   if (judging) {
-    void judgeTurnScare(context.campaign, message.id, content, pictureRequest ?? null, fightBegan(turnCalls(turn.conversation, [])));
+    void judgeTurnScare(context.campaign, message.id, message.content, pictureRequest ?? null, fightBegan(turnCalls(turn.conversation, [])));
   } else if (message.imageRequest && imageProducerReady(context.campaign.settings)) {
     void fulfillAutoImage(campaignId, message.id, message.imageRequest, context.campaign.settings);
   }
@@ -339,7 +339,7 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
     void enqueueNarrationAudio(
       campaignId,
       message.id,
-      content,
+      message.content,
       message.speech,
       context.campaign.gameSettings,
     );

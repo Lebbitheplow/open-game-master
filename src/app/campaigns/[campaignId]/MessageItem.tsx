@@ -378,7 +378,8 @@ export const MessageItem = memo(function MessageItem({
           label: speakerName,
           spec: passageCard({
             t,
-            text: selectedTextIn(bodyRef.current) || shown.text,
+            // A card holds what the whole table may read.
+            text: (shown.open === shown.text && selectedTextIn(bodyRef.current)) || shown.open,
             speaker: speakerName,
             portraitUrl,
             pictureUrl,

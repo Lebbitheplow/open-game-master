@@ -10,6 +10,8 @@ import { noteFactionsHeard } from "@/lib/dm/factions-heard";
 import { isHaltedTurnNotice } from "@/lib/campaign-types";
 import { isLocale, type Locale } from "@/lib/i18n/translate";
 import type { MessageTranslation } from "@/lib/story-language-logic";
+import { asTold, sealedSpeakers, type HeardWords, type SpokenWords } from "@/lib/language/spoken-logic";
+import { sealTakes, type SealedTakes } from "@/lib/language/spoken-words";
 
 export type CampaignMessage = {
   id: string;
@@ -71,6 +73,14 @@ export type CampaignMessage = {
   // alone for a screen that does not know this field. Only rolls every seat
   // is sent; absent everywhere else.
   rollIds?: string[];
+  // The languages of the world somebody speaks in this passage (issue
+  // #1609). content holds each line only as it sounds; its words are read
+  // through spokenWordsOf and are never on the message, so no reader of the
+  // transcript can hand them on by accident.
+  spokenIn?: string[];
+  // Those words, for a seat whose hero follows them. Set where a message is
+  // sent to one seat (src/lib/table-delivery.ts), never stored on it.
+  heard?: HeardWords[];
   createdAt: string;
 };
 
@@ -100,13 +110,22 @@ type MessageRow = {
   shop_id?: string | null;
   roll_ids_json?: string | null;
   ritual_outcomes_json?: string | null;
+  spoken_json?: string | null;
   created_at: string;
 };
+
+const spokenOf = (json: string | null | undefined): SpokenWords[] => parseJson<SpokenWords[] | null>(json ?? "null", null) ?? [];
+
+const inTake = (spoken: readonly SpokenWords[], take: number | null | undefined) => spoken.filter((entry) => (entry.take ?? 0) === (take ?? 0));
 
 function rollIdsOf(json: string | null | undefined): { rollIds?: string[] } {
   const ids = parseJson<unknown>(json ?? "null", null);
   const rollIds = Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string") : [];
   return rollIds.length ? { rollIds } : {};
+}
+
+function spokenIn(spoken: readonly SpokenWords[]): { spokenIn?: string[] } {
+  return spoken.length ? { spokenIn: [...new Set(spoken.map((entry) => entry.language))] } : {};
 }
 
 function mapMessage(row: MessageRow): CampaignMessage {
@@ -136,6 +155,7 @@ function mapMessage(row: MessageRow): CampaignMessage {
     shopId: row.shop_id ?? undefined,
     ...rollIdsOf(row.roll_ids_json),
     ...(outcomes.length ? { ritualOutcomes: outcomes } : {}),
+    ...(row.spoken_json ? spokenIn(inTake(spokenOf(row.spoken_json), row.variant_index)) : {}),
     createdAt: row.created_at,
   };
 }
@@ -161,14 +181,18 @@ export function insertCampaignMessage(
   ),
 ): CampaignMessage {
   const id = crypto.randomUUID();
+  // What is said in a language of the world goes in sealed: from here on the
+  // passage everyone reads is the only one there is (spoken-logic.ts).
+  const sealed = input.authorType === "dm" ? sealTakes(input.campaignId, [input.content]) : { texts: [input.content], spoken: [] };
+  const speech = input.speech ? sealedSpeakers(input.speech, sealed.texts, sealed.spoken) : [];
   getDatabase()
     .prepare(
       `
         INSERT INTO campaign_messages (
           id, campaign_id, seq, author_type, user_id, character_id, content,
-          image_request_json, location_id, dm_turn_id, speaker_json, intent_json, glyph, speech_json, shop_id, roll_ids_json, ritual_outcomes_json, original_content, original_locale, created_at
+          image_request_json, location_id, dm_turn_id, speaker_json, intent_json, glyph, speech_json, shop_id, roll_ids_json, ritual_outcomes_json, spoken_json, original_content, original_locale, created_at
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `,
     )
     .run(
@@ -178,17 +202,18 @@ export function insertCampaignMessage(
       input.authorType,
       input.userId ?? null,
       input.characterId ?? null,
-      input.content,
+      sealed.texts[0],
       input.imageRequest ? JSON.stringify(input.imageRequest) : null,
       input.locationId ?? null,
       input.dmTurnId ?? null,
       input.speaker && input.speaker.kind !== "narrator" ? JSON.stringify(input.speaker) : null,
       input.intent ? JSON.stringify(input.intent) : null,
       input.glyph ?? null,
-      input.speech?.length ? JSON.stringify(input.speech) : null,
+      speech.length ? JSON.stringify(speech) : null,
       (input.authorType === "system" && input.shopId) || null,
       input.authorType === "system" && input.rollIds?.length ? JSON.stringify(input.rollIds) : null,
       input.authorType === "dm" && input.ritualOutcomes?.length ? JSON.stringify(input.ritualOutcomes) : null,
+      sealed.spoken.length ? JSON.stringify(sealed.spoken) : null,
       (input.authorType === "player" && input.original?.content) || null,
       (input.authorType === "player" && input.original?.locale) || null,
       nowIso(),
@@ -220,6 +245,38 @@ export function getCampaignMessage(messageId: string): CampaignMessage | null {
     .prepare(`SELECT * FROM campaign_messages WHERE id = ?`)
     .get(messageId) as MessageRow | undefined;
   return row ? mapMessage(row) : null;
+}
+
+// The words said in a language of the world in these messages, by message: of
+// the take each shows, in the order they stand there. For the few who may
+// have them: the seats whose heroes followed them
+// (src/lib/table-delivery.ts), and the GM (toldMessages below).
+export function spokenWordsOf(messages: ReadonlyArray<Pick<CampaignMessage, "id" | "spokenIn" | "variantIndex">>): Map<string, SpokenWords[]> {
+  const read = getDatabase().prepare(`SELECT spoken_json FROM campaign_messages WHERE id = ?`);
+  return new Map(
+    messages.flatMap((message) => {
+      const row = message.spokenIn ? (read.get(message.id) as { spoken_json: string | null } | undefined) : undefined;
+      return row ? [[message.id, inTake(spokenOf(row.spoken_json), message.variantIndex)] as const] : [];
+    }),
+  );
+}
+
+// Messages as the GM told them, words and all: for the GM's own reading of
+// the story and nobody else's.
+export function toldMessages<T extends CampaignMessage>(messages: readonly T[]): T[] {
+  const spoken = spokenWordsOf(messages);
+  return messages.map((message) => (message.spokenIn ? { ...message, content: asTold(message.content, spoken.get(message.id) ?? []) } : message));
+}
+
+// What a change to a message's takes starts from: the takes as they stand and
+// the lines they hold.
+function sealedTakesOf(messageId: string): (SealedTakes & { campaignId: string }) | null {
+  const row = getDatabase()
+    .prepare(`SELECT campaign_id, content, variants_json, spoken_json FROM campaign_messages WHERE id = ?`)
+    .get(messageId) as { campaign_id: string; content: string; variants_json: string | null; spoken_json: string | null } | undefined;
+  return row
+    ? { campaignId: row.campaign_id, texts: parseJson<string[] | null>(row.variants_json ?? "null", null) ?? [row.content], spoken: spokenOf(row.spoken_json) }
+    : null;
 }
 
 // Messages inside a seq span (chapter transcripts), ascending.
@@ -431,14 +488,20 @@ export function releaseCardResolution(messageId: string): void {
 // an approved consistency rewrite), with who speaks its lines. The caller
 // publishes message_updated.
 export function updateMessageContent(messageId: string, content: string, speech: readonly SpokenLine[]): CampaignMessage | null {
+  const before = sealedTakesOf(messageId);
+  if (!before) {
+    return null;
+  }
+  const sealed = sealTakes(before.campaignId, [content], before);
+  const lines = sealedSpeakers(speech, sealed.texts, sealed.spoken);
   const result = getDatabase()
     .prepare(
       // Clearing the reroll takes keeps content === variants[variant_index]:
       // an accepted rewrite supersedes every take, and browsing back to one
       // afterwards would silently undo the fix.
-      `UPDATE campaign_messages SET content = ?, speech_json = ?, variants_json = NULL, variant_index = NULL, edited_take = NULL WHERE id = ?`,
+      `UPDATE campaign_messages SET content = ?, speech_json = ?, spoken_json = ?, variants_json = NULL, variant_index = NULL, edited_take = NULL WHERE id = ?`,
     )
-    .run(content, speech.length ? JSON.stringify(speech) : null, messageId);
+    .run(sealed.texts[0], lines.length ? JSON.stringify(lines) : null, sealed.spoken.length ? JSON.stringify(sealed.spoken) : null, messageId);
   const message = result.changes > 0 ? getCampaignMessage(messageId) : null;
   namesHeardIn(message);
   return message;
@@ -486,19 +549,22 @@ export function setMessageVariants(
   // Which take a person wrote (an edit, issue #460); left out, it is kept.
   editedTake?: number,
 ): CampaignMessage | null {
-  const selected = variants[index];
-  if (selected === undefined) {
+  const before = variants[index] === undefined ? null : sealedTakesOf(messageId);
+  if (!before) {
     return null;
   }
+  const sealed = sealTakes(before.campaignId, variants, before);
+  const lines = sealedSpeakers(speech, sealed.texts, sealed.spoken);
+  const stored = [JSON.stringify(sealed.texts), index, sealed.texts[index], lines.length ? JSON.stringify(lines) : null, sealed.spoken.length ? JSON.stringify(sealed.spoken) : null];
   const db = getDatabase();
   const result =
     editedTake === undefined
       ? db
-          .prepare(`UPDATE campaign_messages SET variants_json = ?, variant_index = ?, content = ?, speech_json = ? WHERE id = ?`)
-          .run(JSON.stringify(variants), index, selected, speech.length ? JSON.stringify(speech) : null, messageId)
+          .prepare(`UPDATE campaign_messages SET variants_json = ?, variant_index = ?, content = ?, speech_json = ?, spoken_json = ? WHERE id = ?`)
+          .run(...stored, messageId)
       : db
-          .prepare(`UPDATE campaign_messages SET variants_json = ?, variant_index = ?, content = ?, speech_json = ?, edited_take = ? WHERE id = ?`)
-          .run(JSON.stringify(variants), index, selected, speech.length ? JSON.stringify(speech) : null, editedTake, messageId);
+          .prepare(`UPDATE campaign_messages SET variants_json = ?, variant_index = ?, content = ?, speech_json = ?, spoken_json = ?, edited_take = ? WHERE id = ?`)
+          .run(...stored, editedTake, messageId);
   const message = result.changes > 0 ? getCampaignMessage(messageId) : null;
   namesHeardIn(message);
   return message;

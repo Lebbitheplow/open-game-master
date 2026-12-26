@@ -686,8 +686,8 @@ for (const table of TABLES) {
     assert.equal(spoken.carries, true, "the languages spoken here are in the first call of the turn");
     assert.equal(spoken.stable, false, "the block stands with the rules a local model keeps cached");
     assert.deepEqual(spoken.offered, plain.offered, "the languages cost the call a tool");
-    assert.match(spoken.block, /only Hero 1 understands it\. .*send_whisper/);
-    assert.ok(spoken.offered.includes("send_whisper"), "the block names a tool the call does not offer");
+    assert.match(spoken.block, /only Hero 1 understands it\. Write every line spoken in it as \[/);
+    assert.doesNotMatch(spoken.block, /_/, "the lines are written where they are said: the block names no tool");
     assert.ok(added <= said + 16, `the languages added ${added} tokens to the call; their words are ${said}`);
     assert.ok(spare >= 1_500, `with two languages in play the call is ${spoken.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });

@@ -32,7 +32,7 @@ import { autoGroups, TOOL_GROUPS, type ToolGroupId } from "@/lib/dm/tool-profile
 import { ruleContextFor } from "@/lib/dm/rule-context";
 import type { RuleContext } from "@/lib/dm/prompt-rules";
 import { peakImportanceByChapter } from "@/lib/db/scene-chunks";
-import { insertCampaignMessage, listMessagesPage, listRecentMessages, type CampaignMessage } from "@/lib/db/messages";
+import { insertCampaignMessage, listMessagesPage, listRecentMessages, toldMessages, type CampaignMessage } from "@/lib/db/messages";
 import { narrationShown, takeNarrationSeq } from "@/lib/dm/narration-slot";
 import { getSheetById } from "@/lib/db/sheets";
 import { adoptTurnAudit } from "@/lib/db/sheet-audit";
@@ -557,7 +557,9 @@ export async function openTurn(
     place: currentLocation?.name ?? "",
     forTable: oocOnly,
   });
-  const conversation = buildDmMessages(promptState, history);
+  // The GM reads its own passages as it told them, the words of a line in
+  // another language among them.
+  const conversation = buildDmMessages(promptState, toldMessages(history));
   if (oocOnly) {
     await answerOutOfCharacter(
       campaign,

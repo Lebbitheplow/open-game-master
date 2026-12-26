@@ -129,6 +129,8 @@ import { handleCompleteBeat } from "@/lib/dm/arc";
 import { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } from "@/lib/dm/waypoint-tick";
 import { enforceEngineBoundary } from "@/lib/dm/narration-guard";
 import { noteUnstartedFight, settleFightTold } from "@/lib/dm/fight-told";
+import type { SpokenWords } from "@/lib/language/spoken-logic";
+import { sealedStream, sealTakes } from "@/lib/language/spoken-words";
 import { mostlyEnglishNarration, textKey } from "@/lib/language/text-logic";
 import { partingOwed, readParting, sceneCutDue, sceneHistory } from "@/lib/dm/party-split";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
@@ -794,6 +796,17 @@ async function runDialogueQuestion(context: TurnContext, turn: DmTurn, question:
   finalize(context, turn, "", spoken);
 }
 
+// The next of a passage as it streams, what is said in a language of the
+// world sealed (src/lib/language/spoken-logic.ts): a seat that follows it is
+// sent the words in its place (src/lib/table-delivery.ts).
+function publishDraft(campaignId: string, pieces: ReadonlyArray<string | SpokenWords>) {
+  const text = pieces.map((piece) => (typeof piece === "string" ? piece : piece.shown)).join("");
+  const spoken = pieces.filter((piece) => typeof piece !== "string");
+  if (text) {
+    publishEphemeral(campaignId, "dm_delta", { text, ...(spoken.length ? { spoken } : {}) });
+  }
+}
+
 const squashed = (text: string) => text.replace(/\s+/g, " ").trim();
 
 // Each call's text reaches the table's draft bubble as it streams
@@ -810,7 +823,8 @@ function resetDraftIfWithheld(campaignId: string, turn: DmTurn, shown: string, k
   if (!shown.trim() || squashed(turn.narrationParts.slice(keptFrom).join(" ")) === squashed(shown)) {
     return;
   }
-  publishEphemeral(campaignId, "dm_draft_reset", { text: turn.narrationParts.join("\n\n").trim() });
+  const { texts, spoken } = sealTakes(campaignId, [turn.narrationParts.join("\n\n").trim()]);
+  publishEphemeral(campaignId, "dm_draft_reset", { text: texts[0], ...(spoken.length ? { spoken } : {}) });
 }
 
 async function runAdvance(context: TurnContext, turn: DmTurn) {
@@ -1045,10 +1059,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // stream. Withheld trailing text is flushed after the call completes.
     const filter = createStreamingArtifactFilter();
     const closers = createOrphanCloserFilter();
+    const sealing = sealedStream(campaignId);
     const batcher = createDeltaBatcher((text) => {
       shown += text;
       narrationShown(campaignId, turn.id);
-      publishEphemeral(campaignId, "dm_delta", { text });
+      publishDraft(campaignId, sealing.push(text));
     });
     // A fight begun after the turn's prompt was built has its rules said once,
     // at the end of the conversation (issue 1401): the rules and the tools at
@@ -1161,6 +1176,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
 
     batcher.push(closers.push(filter.flush()) + closers.flush());
     batcher.flush();
+    publishDraft(campaignId, sealing.flush());
     noteTurnCall(turn, callTask, tools, reply);
     // An empty last reply was asked again with a note after the conversation:
     // the narrator read it, so what the turn still sends goes on from it.
@@ -2766,10 +2782,11 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
   const closers = createOrphanCloserFilter();
   let shown = "";
   const shownFrom = turn.narrationParts.length;
+  const sealing = sealedStream(campaignId);
   const batcher = createDeltaBatcher((text) => {
     shown += text;
     narrationShown(campaignId, turn.id);
-    publishEphemeral(campaignId, "dm_delta", { text });
+    publishDraft(campaignId, sealing.push(text));
   });
   // What this call and a first one before it (`asked`) added to the turn's
   // conversation. It joins it once a narration came of it, so the guard's
@@ -2809,6 +2826,7 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
   const { message, error } = rescue;
   batcher.push(closers.push(filter.flush()) + closers.flush());
   batcher.flush();
+  publishDraft(campaignId, sealing.flush());
   noteTurnCall(turn, "tools_closed_rescue", tools, rescue);
   turn.callIndex += 1;
   if (rescue.toolsClosedRetried) {

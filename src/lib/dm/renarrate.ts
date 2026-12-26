@@ -6,6 +6,7 @@ import { listSheets } from "@/lib/db/sheets";
 import {
   getCampaignMessage,
   setMessageVariants,
+  toldMessages,
   type CampaignMessage,
 } from "@/lib/db/messages";
 import { withoutAsides, withoutUntoldTime } from "@/lib/dm/claims-logic";
@@ -125,7 +126,7 @@ export async function runRenarrate(input: {
     input.guidance,
     // Reroll from the take currently on screen, so successive rerolls keep
     // moving away from what the table just read.
-    extractFinalTake(parts, turn.rollIds, message.content),
+    extractFinalTake(parts, turn.rollIds, toldMessages([message])[0].content),
   );
   let narration = "";
   let failure = "";

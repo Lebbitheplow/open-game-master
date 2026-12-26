@@ -40,15 +40,25 @@ export function languagesInPlay(input: {
     .map(({ name, speakers, sound, spokenBy }) => ({ name, speakers, sound, spokenBy }));
 }
 
-// Said only where it can matter: somebody here speaks it, and part of the
-// party follows. The rest of the table hears what they would.
-const PRIVATE_WORDS = " Narrate only how it sounds; if the words matter, send_whisper them to whoever understands.";
+// Said only where it can matter: somebody here speaks it, and not all of the
+// party follows. The server keeps the words from the rest
+// (src/lib/language/spoken-logic.ts), so the narrator has no rule about who
+// may know them to hold in mind, and no tool to call.
+// The second of two is told in fewer words.
+const spokenHere = (language: string, first: boolean) =>
+  first
+    ? ` Write every line spoken in it as [${language}: what it says in plain words], brackets and all, and never tell its meaning outside them; only those who understand it are shown the words.`
+    : ` Its lines the same way, as [${language}: ...].`;
 
 export function languagesBlock(inPlay: ReturnType<typeof languagesInPlay>, heroes: Array<Listener & { name: string }>): string {
+  let first = true;
   const lines = inPlay.map((language) => {
     const knows = heroes.filter((hero) => followsLanguage(hero, language.name)).map((hero) => hero.name);
     const understood = !knows.length ? "no hero understands it" : knows.length === heroes.length ? "every hero understands it" : `only ${listed(knows)} understand${knows.length === 1 ? "s" : ""} it`;
-    return `- ${language.name}${language.speakers ? ` (${language.speakers})` : ""}${language.sound ? `, sounds like: ${language.sound}` : ""}${language.spokenBy.length ? `. Spoken here by ${listed(language.spokenBy)}` : ""}. Of the party, ${understood}.${language.spokenBy.length && knows.length && knows.length < heroes.length ? PRIVATE_WORDS : ""}`;
+    const sealed = language.spokenBy.length > 0 && knows.length < heroes.length;
+    const note = sealed ? spokenHere(language.name, first) : "";
+    first = first && !sealed;
+    return `- ${language.name}${language.speakers ? ` (${language.speakers})` : ""}${language.sound ? `, sounds like: ${language.sound}` : ""}${language.spokenBy.length ? `. Spoken here by ${listed(language.spokenBy)}` : ""}. Of the party, ${understood}.${note}`;
   });
   return lines.length ? `Languages in play:\n${lines.join("\n")}` : "";
 }

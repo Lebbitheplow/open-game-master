@@ -5,6 +5,7 @@ import {
   getCampaignMessage,
   getLatestDmMessage,
   setMessageVariants,
+  toldMessages,
   type CampaignMessage,
 } from "@/lib/db/messages";
 import { withoutAsides, withoutUntoldTime } from "@/lib/dm/claims-logic";
@@ -94,7 +95,7 @@ export async function runContinueScene(input: {
     return { error: "This narration has no stored conversation to replay.", status: 400 };
   }
 
-  const currentTake = extractFinalTake(turn.narrationParts, turn.rollIds, message.content);
+  const currentTake = extractFinalTake(turn.narrationParts, turn.rollIds, toldMessages([message])[0].content);
   const prompt = buildContinueMessages(turn.conversation, currentTake);
 
   let continuation = "";
@@ -156,7 +157,7 @@ export async function runContinueScene(input: {
   if (index < 0) {
     return { error: "Could not find the take to continue.", status: 500 };
   }
-  const freshTake = extractFinalTake(turn.narrationParts, turn.rollIds, variants[index]);
+  const freshTake = extractFinalTake(turn.narrationParts, turn.rollIds, toldMessages([{ ...current, content: variants[index] }])[0].content);
   const merged = mergeContinuation(freshTake, continuation);
   if (!merged.appended) {
     return { error: merged.reason ?? "Nothing to add.", status: 409 };
