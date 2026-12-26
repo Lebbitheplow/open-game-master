@@ -93,6 +93,7 @@ const REGISTRY = {
   "narration-slot.ts:__odmNarrationSlots": { kind: PLUMBING, what: "narration in flight; the place a parked turn's narration holds is kept on its row and its slot opened again at boot (test-real-dice-restart)" },
   "cast-asked.ts:readings": { kind: PLUMBING, what: "a cache of a model's reading of whether a player asked for a cast; read again when empty" },
   "turned-down-logic.ts:patterns": { kind: PLUMBING, what: "a cache of each language's refusal patterns, built again from the word lists when empty" },
+  "player-word.ts:lossesHeld": { kind: PLUMBING, what: "the losses refused once in a turn for a player who only looked; after a restart the GM is asked once more" },
   "player-word-read.ts:readings": { kind: PLUMBING, what: "a cache of a model's reading of a player's words; read again when empty" },
   "narration-tidy-logic.ts:foreignScriptCache": { kind: PLUMBING, what: "two compiled patterns by table script (Cyrillic or not); rebuilt when empty" },
   "prompt-snapshot.ts:__odmSnapshotNarrators": { kind: PLUMBING, what: "prompt snapshots: what each narrator's slots hold, restored from the saved files when forgotten" },
