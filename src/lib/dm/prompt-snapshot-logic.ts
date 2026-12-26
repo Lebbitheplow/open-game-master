@@ -76,6 +76,14 @@ export function tableTurnSlot(tables: Map<string, TableTurn>, table: string, tot
   return own.slot;
 }
 
+// The server's own number for a slot chosen above, where no snapshot can put a
+// prompt back: counted from the last. llama-server's slots share one cache by
+// default, and when it is full the server empties the idle slot with the
+// lowest number, so that must be a helper's 3K and not a table's 50K.
+export function unsavedSlot(totalSlots: number, slot: number): number {
+  return Math.floor(totalSlots) - 1 - slot;
+}
+
 // Whether a snapshot can stand in for what a server forgot: one written while
 // it could still go back to the first message, with this fight's rules when
 // one is on (a snapshot of a fight serves out of one as well).

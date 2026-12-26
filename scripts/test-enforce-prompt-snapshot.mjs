@@ -360,7 +360,7 @@ await test("Two tables on two slots and no --slot-save-path: neither is pinned t
     return { turn: twin.requests.map((request) => request.id_slot), helpers: twin.readerRequests.slice(read).map((request) => request.id_slot) };
   };
   const first = await slotsOf("Orla");
-  assert.ok(first.turn.length && first.turn.every((slot) => slot === 0), `the only table's turn went to ${first.turn}`);
+  assert.ok(first.turn.length && first.turn.every((slot) => slot === 1), `the only table's turn went to ${first.turn}`);
   const second = await slotsOf("Pell");
   assert.ok(second.turn.length && second.turn.every((slot) => slot === undefined), `the second table's turn was pinned to ${second.turn}`);
   assert.ok(second.helpers.length && second.helpers.every((slot) => slot === undefined), `a helper was pinned to ${second.helpers}`);
@@ -368,7 +368,7 @@ await test("Two tables on two slots and no --slot-save-path: neither is pinned t
 });
 
 for (const slots of [2, 3]) {
-  await test(`${slots} slots and no --slot-save-path: turns keep slot 0, helper calls the others, and nothing is saved or put back.`, async () => {
+  await test(`${slots} slots and no --slot-save-path: turns keep the last slot, which the server empties last, helper calls the others, and nothing is saved or put back.`, async () => {
     const twin = await fakeModel({ slots, noSlotSave: true });
     const twinWorld = await openWorld({ gameSettings: { ttsEnabled: false } });
     twin.pointAt(twinWorld);
@@ -379,10 +379,10 @@ for (const slots of [2, 3]) {
       twin.script([reply({ text: `The road runs on under a grey sky. ${words}` })]);
       await twin.turn(twinWorld, words, brom.id, brom.userId);
       await settleQueue(twinWorld.campaignId);
-      assert.ok(twin.requests.length >= 1 && twin.requests.every((request) => request.id_slot === 0), "a turn's call left slot 0");
+      assert.ok(twin.requests.length >= 1 && twin.requests.every((request) => request.id_slot === slots - 1), "a turn's call left its slot");
       assert.ok(twin.readerRequests.length >= 1, "the claims reader read nothing");
       const helperSlots = twin.readerRequests.map((request) => request.id_slot);
-      assert.ok(helperSlots.every((slot) => slot >= 1 && slot < slots), `a helper call went to slots ${helperSlots}`);
+      assert.ok(helperSlots.every((slot) => slot >= 0 && slot < slots - 1), `a helper call went to slots ${helperSlots}`);
     }
     assert.deepEqual(twin.slotLog, [], "a save or a restore was tried on a server that has none");
     twin.close();

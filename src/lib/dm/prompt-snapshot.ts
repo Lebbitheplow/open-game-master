@@ -46,6 +46,7 @@ import {
   tableTurnSlot,
   type TableTurn,
   turnSlotFor,
+  unsavedSlot,
   withEntry,
   withoutFile,
   type HelperHold,
@@ -353,8 +354,9 @@ export async function readyPromptHead(address: NarratorAddress, campaignId: stri
       narrator.holds.clear();
       return undefined;
     }
-    narrator.holds.set(own, key);
-    return own;
+    const slot = unsavedSlot(narrator.totalSlots, own);
+    narrator.holds.set(slot, key);
+    return slot;
   }
   const slot = tableSlot(narrator, campaignId);
   await narrator.refreshing.get(slot);
@@ -532,5 +534,5 @@ export function slotForOtherCall(address: NarratorAddress, first: unknown, tools
   if (long) {
     narrator.helpers.set(helper, { key: long.key, at: Date.now() });
   }
-  return helper;
+  return narrator.actions ? helper : unsavedSlot(narrator.totalSlots, helper);
 }
