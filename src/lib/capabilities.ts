@@ -433,6 +433,10 @@ export const SERVER_FEATURES = {
   // move waits on a watcher. An older host never holds a move, so nothing is
   // drawn there.
   turnHold: true,
+  // A short line said out of turn in a fight (src/lib/dm/fight-aside-logic.ts):
+  // the actions route takes a Say from a hero whose turn it is not. An older
+  // host answers 409, so the composer keeps Say shut off the turn there.
+  fightAside: true,
   // The owed picks on a character sheet (issue #833): POST
   // /api/campaigns/[id]/sheet/owed makes a pick the character's levels
   // earned and no level-up offered (a dragon ancestor, a favored enemy, a

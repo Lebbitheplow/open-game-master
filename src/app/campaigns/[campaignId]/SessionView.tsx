@@ -810,10 +810,15 @@ export function SessionView({
   const silenced = muted || ended;
   const silencedPlaceholder = ended ? t("This campaign has ended. The story stays here to read.") : t("The party lead has muted you at this table.");
   const enemyTurns = state.encounter?.enemyTurns === true;
+  // A short line out of turn (fight-aside-logic.ts): from a host that takes
+  // it, for a player whose own hero stands in the fight.
+  const asideOffered =
+    hostOffers(capabilities, "fightAside") &&
+    Boolean(mySheet && mySheet.currentHp > 0 && state.encounter?.orderReady && state.encounter.order.some((entry) => entry.id === mySheet.id));
   const gate = useMemo(
     () =>
-      composerGate(t, { floor, sheets, meUserId: meId, kind, myName, leadPrivate, openingNarrationPlaying, enemyTurns, playsTurn: gmPlaysTurn, actingId: actingSheet?.id }),
-    [t, floor, sheets, meId, kind, myName, leadPrivate, openingNarrationPlaying, enemyTurns, gmPlaysTurn, actingSheet?.id],
+      composerGate(t, { floor, sheets, meUserId: meId, kind, myName, leadPrivate, openingNarrationPlaying, enemyTurns, playsTurn: gmPlaysTurn, actingId: actingSheet?.id, aside: asideOffered }),
+    [t, floor, sheets, meId, kind, myName, leadPrivate, openingNarrationPlaying, enemyTurns, gmPlaysTurn, actingSheet?.id, asideOffered],
   );
   // A mid-game joiner without a character is gated to creation first. The DM
   // runs no character, so the gate must never catch them.
