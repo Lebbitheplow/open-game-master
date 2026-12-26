@@ -105,6 +105,20 @@ await test("A line is known by the colon a Chinese table's narrator writes, and 
   assert.equal(wordsOf(out.spoken[0].mark), '"Wait for dusk."');
 });
 
+await test("A cut takes a line whole or leaves it whole, whatever sentence of it is named.", () => {
+  // Its first sentence cut alone took the label and the bracket with it, and
+  // the rest of the line stood on the page in plain words.
+  for (const mark of ['[Reedspeech: "Wait here. Go at dusk."]', "[Reedspeech: Wait here. Go at dusk.]", '[In Reedspeech, low: "Wait here." Then, "Go at dusk."]', '[Reedspeech\uFF1A"Wait here. Go at dusk."]']) {
+    const told = `Issa leans in over the rail. ${mark} She looks away down the river.`;
+    for (const quote of ["Wait here.", "Go at dusk."]) {
+      assert.doesNotMatch(sealed(withoutSentences(told, [quote])).text, /Wait here|at dusk/, `${mark} cut at ${quote}`);
+    }
+    const tidied = withoutRepeatedSentences(["Go at dusk. Wait here.", told]).join(" ").replace("Go at dusk. Wait here.", "");
+    assert.doesNotMatch(sealed(tidied).text, /Wait here|at dusk/, mark);
+  }
+  assert.equal(withoutSentences("Issa leans in over the rail. [sighs] She looks away.", ["Issa leans in"]), "[sighs] She looks away.");
+});
+
 await test("Long text full of brackets is read at once.", () => {
   const started = performance.now();
   for (const text of ["[".repeat(20_000), "[Reedspeech: ".repeat(2_000), `[Reedspeech: "a${"\n ".repeat(6_000)}b`, `[Reedspeech: "a${" ".repeat(20_000)}b`, "*(Reedspeech)*   ".repeat(3_000)]) {
