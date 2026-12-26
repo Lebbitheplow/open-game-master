@@ -17,7 +17,7 @@ import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { DEED_KINDS, type DeedKind } from "./companion-values-logic.ts";
 import { BOND_MOVES, bondClaim, bondKindLine, type BondClaim } from "./story-moves-logic.ts";
 import { ARC_MARKER } from "./tool-text.ts";
-import { speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
+import { enoughLeft, speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 
 export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "fight_end", "flees", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond", "settled", "arrived", "rested", "elapsed"] as const;
 
@@ -880,16 +880,6 @@ export function withoutSentences(text: string, quotes: readonly string[]): strin
     .replace(/[ \t]{2,}/g, " ")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
-}
-
-// How much of a narration must stand after a cut that removes sentences the
-// reader called wrong: a third of it, or 120 characters, whichever is less.
-// One rule for every such cut (narration-guard.ts), so the table is never left
-// an empty or one-line answer where the model wrote several sentences
-// (play run K3#24: a hand-off claim quoted all three sentences of an answer
-// and the table read "no answer").
-export function enoughLeft(before: string, after: string): boolean {
-  return after.trim().length >= Math.min(120, Math.floor(before.trim().length / 3));
 }
 
 const sentenceCount = (text: string) => (text.match(/[^.!?\n]+[.!?]*/g) ?? []).filter((piece) => words(piece).length > 0).length;

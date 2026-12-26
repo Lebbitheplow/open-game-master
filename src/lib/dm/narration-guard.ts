@@ -17,7 +17,8 @@ import {
   type Contradiction,
   type ResolvedOutcomes,
 } from "@/lib/dm/engine-boundary";
-import { claimKindsFor, cutKeepingEnough, englishOwnTurn, enoughLeft, withoutSentences, type ClaimKind, type NarrationClaim, type PartRead, type RitualReadingHint } from "@/lib/dm/claims-logic";
+import { claimKindsFor, cutKeepingEnough, englishOwnTurn, withoutSentences, type ClaimKind, type NarrationClaim, type PartRead, type RitualReadingHint } from "@/lib/dm/claims-logic";
+import { enoughLeft } from "@/lib/dm/quote-logic";
 import { hasQuotedLine, spokenClaim, type SpokenLine } from "@/lib/dm/speech";
 import { castInWords } from "@/lib/dm/cast-words-logic";
 import { contentName } from "@/lib/content/names";

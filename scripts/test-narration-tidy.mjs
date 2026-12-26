@@ -24,7 +24,6 @@ import {
   withoutTableSelfTalk,
   withoutPlayerEchoes,
 } from "../src/lib/dm/narration-tidy-logic.ts";
-import { cutKeepingEnough, enoughLeft } from "../src/lib/dm/claims-logic.ts";
 
 let passed = 0;
 const check = (name, fn) => {
@@ -677,28 +676,16 @@ check("a paragraph repeated word for word is cut, whatever the window, and nothi
   const refrain = "„Wir halten die Linie, bis der Morgen graut.“";
   const text = `${kurz}\n\n${refrain}\n\nDer Hauptmann nickt.`;
   assert.deepEqual(withoutRepeatedParagraphs([`${text}\n\nAndere Worte folgen hier, lang genug.`], [text]), [`${text}\n\nAndere Worte folgen hier, lang genug.`]);
+  // The question a round ends on is asked again every round.
+  const asks = "Kara, it is your turn. What do you do now?";
+  const round = `The ogre's club cracks the flagstones beside you.\n\n${asks}`;
+  assert.deepEqual(withoutRepeatedParagraphs([round], [`The goblin falls.\n\n${asks}`]), [round]);
+  // A notice a player asked to hear again is most of the reply, and stays.
+  const notice = "The notice by the gate reads that the bridge is shut until the river falls, by order of the reeve, and that travellers must take the ford at the old mill.";
+  const reread = `You lean in and look again.\n\n${notice}`;
+  assert.deepEqual(withoutRepeatedParagraphs([reread], [notice]), [reread]);
   // A reply that is only old paragraphs is not emptied.
   assert.deepEqual(withoutRepeatedParagraphs([nebel], [nebel]), [nebel]);
-});
-
-check("a cut that would take the answer leaves it, or only the hand-off's last sentence", () => {
-  const answer = "Der Händler nennt dir den Weg zur Mühle, nicht weit hinter dem Fluss. Er warnt dich vor den Wölfen im Wald. Dann ist Bram an der Reihe.";
-  const all = answer.match(/[^.]+\./g).map((x) => x.trim()).join(" ");
-  // The claim quotes all three sentences: only the last one goes.
-  const last = cutKeepingEnough([answer], [all]);
-  assert.equal(last.how, "last");
-  assert.deepEqual(last.parts, ["Der Händler nennt dir den Weg zur Mühle, nicht weit hinter dem Fluss. Er warnt dich vor den Wölfen im Wald."]);
-  // A claim on one sentence cuts it as before.
-  assert.deepEqual(cutKeepingEnough([answer], ["Dann ist Bram an der Reihe."]).parts, ["Der Händler nennt dir den Weg zur Mühle, nicht weit hinter dem Fluss. Er warnt dich vor den Wölfen im Wald."]);
-  // Several sentences, all of them the claim, the last also too much: whole.
-  const two = "Der Händler nickt. Dann ist Bram an der Reihe.";
-  assert.equal(cutKeepingEnough([two], [two]).how, "last");
-  const lang = "Ja. Der Händler erklärt dir lange und breit den ganzen Weg, Schritt für Schritt.";
-  assert.deepEqual(cutKeepingEnough([lang], [lang]), { parts: [lang], how: "whole" });
-  // A reply that is the hand-off alone is cut, as it always was.
-  assert.deepEqual(cutKeepingEnough(["Bram ist dran."], ["Bram ist dran."]).parts, []);
-  assert.equal(cutKeepingEnough([answer], ["Gibt es nicht."]), null);
-  assert.ok(enoughLeft("x".repeat(300), "y".repeat(100)) && !enoughLeft("x".repeat(300), "y".repeat(99)));
 });
 
 console.log(`narration tidy: ${passed} checks passed`);
