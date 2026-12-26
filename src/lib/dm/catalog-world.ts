@@ -358,7 +358,7 @@ export const WORLD_ADJUDICATIONS: CatalogEntry[] = [
       { name: "ac", label: "Its armor class", kind: "number", min: 1, max: 30, help: "Overrides the material's." },
       { name: "hp", label: "Its hit points", kind: "number", min: 1, max: 1000, help: "Overrides the size's." },
       { name: "threshold", label: "Damage threshold", kind: "number", min: 1, max: 100, help: "A castle wall's or a ship's: a blow below it does nothing." },
-      { name: "blows", label: "Blows", kind: "number", min: 1, max: 20, help: "Struck again and again until it breaks or the blows run out; a named object only, outside a fight.", host: { feature: "actionParts" } },
+      { name: "blows", label: "Blows", kind: "number", min: 1, max: 20, help: "Outside a fight a character keeps at a named object until it breaks, and the time passes. 1 for a single blow, or the most to strike.", host: { feature: "actionParts" } },
       REASON,
     ],
   },
