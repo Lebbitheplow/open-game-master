@@ -107,6 +107,7 @@ const { allocateSeq, getCampaignById } = await import("../src/lib/db/campaigns.t
 const { getCampaignMessage, insertCampaignMessage, setMessageVariants, spokenWordsOf, toldMessages, updateMessageContent } = await import("../src/lib/db/messages.ts");
 const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
 const { patchSheet } = await import("../src/lib/db/sheets.ts");
+const npcs = await import("../src/lib/db/npcs.ts");
 const { forEachEventSince, publishPersisted, subscribe } = await import("../src/lib/events.ts");
 const { recentGmNarrations } = await import("../src/lib/dm/turn-context.ts");
 const { runRenarrate, selectRenarrateVariant } = await import("../src/lib/dm/renarrate.ts");
@@ -264,6 +265,27 @@ await test("A turn: the draft, the passage and the next prompt.", async () => {
   await model.turn(world, "I wait.", oke.id, oke.userId);
   await settleQueue(world.campaignId);
   assert.ok(JSON.stringify(model.requests.at(-1).messages).includes("Nobody crosses before moonrise"), "the GM does not know what it said");
+});
+
+await test("The draft's speakers never carry the words, and the seat that follows them has its card as the line streams.", async () => {
+  npcs.upsertNpc({ campaignId: world.campaignId, name: "Marla", gender: "Female" });
+  const TURN = 'Marla leans in. [Reedspeech: "Nobody crosses before moonrise."] She lets go of the rope.\n\n[Attic: "Go home."] says Marla. The bell rings twice over the water.';
+  model.claims([]);
+  model.script([reply({ text: TURN })]);
+  let message;
+  const heard = await listening(async () => {
+    message = await model.turn(world, "I ask Marla about the crossing.", tamsin.id, tamsin.userId);
+    await settleQueue(world.campaignId);
+  });
+  const lines = (seat) => chunks(heard[seat], "dm_delta").flatMap((delta) => delta.lines ?? []).map((entry) => `${entry.speaker.name}: ${entry.line}`);
+  assert.doesNotMatch(heard.oke.join(""), /crosses before|Go home/, "a speaker's line carried the words");
+  assert.ok(!/"(?:spoken|said)":\[/.test(heard.oke.join("") + heard.tamsin.join("")), "the draft's own lists went out");
+  assert.ok(lines("tamsin").includes("Marla: Nobody crosses before moonrise."), lines("tamsin").join(" | "));
+  const sounded = lines("oke").find((entry) => entry.startsWith("Marla: "));
+  assert.ok(sounded && message.content.includes(`"${sounded.slice("Marla: ".length)}"`), lines("oke").join(" | "));
+  // Any number of lines read "...": one speaker's face would go on them all.
+  assert.ok(!lines("oke").some((entry) => entry.endsWith(": ...")), lines("oke").join(" | "));
+  assert.ok(message.speech.some((entry) => `Marla: ${entry.line}` === sounded), "the passage lands with another speaker");
 });
 
 await test("A reroll and a scene continued: sealed takes, the words kept, and the model replayed its own.", async () => {

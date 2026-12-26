@@ -280,3 +280,12 @@ const SPOKEN_LABEL = /\*\([^()\n*]{1,60}\)\*\s*(?=[“"«„»])/gu;
 export function withoutSpokenLabels(text: string): string {
   return text.replace(SPOKEN_LABEL, "");
 }
+
+// A passage as a reader of who speaks takes it: the line stands where it is
+// said, with neither the GM's brackets nor the language's name before it, so
+// the words around it say whose it is as they do for any other line.
+const SPOKEN_BRACKET = new RegExp(`\\[[^\\[\\]\\n:]{1,${LABEL_MAX}}:\\s*(?=[“"«„»])([^\\[\\]]*)\\]`, "gu");
+
+export function withoutSpokenMarks(text: string): string {
+  return withoutSpokenLabels(text).replace(SPOKEN_BRACKET, "$1");
+}
