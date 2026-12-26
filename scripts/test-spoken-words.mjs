@@ -1,0 +1,324 @@
+// A line said in a language of the world (issue #1609), from the GM's words to
+// each seat's screen:
+//
+//   - the GM writes it in brackets where it is said; the stored passage holds
+//     only how it sounds, and nothing the server keeps or sends to the whole
+//     table holds its words;
+//   - the player whose hero followed it is sent the words: live, in the draft
+//     as it is written, on a replay, on a reload and in a page of history;
+//   - who followed is settled when it is said;
+//   - an edit, a reroll and a scene continued keep what they did not change;
+//   - the GM reads its own passages as it told them;
+//   - a translation, a voice and the lines' speakers go by what is shown.
+import assert from "node:assert/strict";
+import { openWorld } from "./lib/enforce-world.mjs";
+import { call as callRoute } from "./lib/enforce-campaign.mjs";
+import { suite } from "./lib/enforce-harness.mjs";
+import { fakeModel, reply, settleQueue } from "./lib/enforce-narrator.mjs";
+
+const { test, finish } = suite("test-spoken-words");
+const { asTold, hear, mayHoldSpoken, sealSpoken, sealedSpeakers, shownLine, spokenStream, withoutSpokenLabels, wordsOf } = await import("../src/lib/language/spoken-logic.ts");
+
+// ---- the rules, on their own ----
+
+const NAMES = ["Reedspeech", "Attic"];
+const languageOf = (label) => NAMES.find((name) => label.toLowerCase().includes(name.toLowerCase())) ?? null;
+const seal = (language, mark) => ({ language, mark, shown: shownLine(language, mark, ""), by: ["tamsin"] });
+const sealed = (text, earlier) => sealSpoken(text, languageOf, seal, earlier);
+
+await test("A line is taken out wherever it stands, and everything else is left as it was.", () => {
+  const { text, spoken } = sealed('Issa leans in. [Reedspeech: "Wait for dusk."] She looks away. [roll:0f] [sighs] [Note: later]');
+  assert.equal(text, 'Issa leans in. *(Reedspeech)* "..." She looks away. [roll:0f] [sighs] [Note: later]');
+  assert.deepEqual(spoken.map((entry) => entry.mark), ['[Reedspeech: "Wait for dusk."]']);
+  assert.equal(mayHoldSpoken("[roll:0f] and [sighs]"), false);
+  // As the narrator has written it: no quotes, a word beside the name, two
+  // people in one bracket, a bracket inside.
+  for (const [mark, words] of [
+    ["[Reedspeech: Wait for dusk.]", '"Wait for dusk."'],
+    ["[In reedspeech, low: “Wait for dusk.”]", "“Wait for dusk.”"],
+    ['[Reedspeech: Dovik, "Wait." Issa, "For dusk."]', 'Dovik, "Wait." Issa, "For dusk."'],
+    ['[Reedspeech: "[softly] Wait for dusk."]', '"[softly] Wait for dusk."'],
+  ]) {
+    const out = sealed(`He nods. ${mark} Then he goes.`);
+    assert.equal(wordsOf(mark), words);
+    assert.doesNotMatch(out.text, /dusk|softly|Dovik/, mark);
+    assert.match(out.text, /^He nods\. \*\(Reedspeech\)\* ("\.\.\." ?)+ Then he goes\.$/, mark);
+  }
+});
+
+await test("A bracket never closed hides the rest of its paragraph, and not the one after it.", () => {
+  assert.equal(sealed('He nods. [Reedspeech: "Wait for dusk." He turns.\n\nThe rope creaks.').text, 'He nods. *(Reedspeech)* "..."\n\nThe rope creaks.');
+  assert.equal(sealed('[Reedspeech: "Wait. [Attic: "For dusk."] He turns.').text, '*(Reedspeech)* "..."*(Attic)* "..." He turns.');
+  assert.doesNotMatch(sealed('[Reedspeech: "Wait.\n\nFor dusk."] He turns.').text, /dusk/);
+});
+
+await test("Whoever follows a line reads it in its place, and the GM reads it as it was told.", () => {
+  const told = 'A. [Reedspeech: "One."] B. [Attic: "Two."] C. [Reedspeech: "Three."]';
+  const { text, spoken } = sealed(told);
+  assert.equal(asTold(text, spoken), told);
+  const heard = spoken.filter((entry) => entry.language === "Reedspeech").map((entry) => ({ shown: entry.shown, words: `*(Reedspeech)* ${wordsOf(entry.mark)}` }));
+  assert.equal(hear(text, heard), 'A. *(Reedspeech)* "One." B. *(Attic)* "..." C. *(Reedspeech)* "Three."');
+  assert.equal(hear(text, undefined), text);
+  // A person's edit comes back sealed; what they left alone is still held.
+  const edited = sealed(text.replace("B.", "Better.").replace('*(Attic)* "..."', ""), spoken);
+  assert.equal(asTold(edited.text, edited.spoken), 'A. [Reedspeech: "One."] Better.  C. [Reedspeech: "Three."]');
+});
+
+await test("A stream sends no part of a line before it is whole, however it is cut.", () => {
+  const told = 'Issa [Reedspeech: "Wait [softly] for dusk."] looks [away] and [Attic: "Go." End';
+  const whole = sealed(told).text;
+  for (let size = 1; size <= 9; size += 1) {
+    const stream = spokenStream(languageOf, seal);
+    let out = "";
+    const take = (pieces) => {
+      for (const piece of pieces) out += typeof piece === "string" ? piece : piece.shown;
+      assert.ok(whole.startsWith(out), `${size}: ${out}`);
+    };
+    for (let at = 0; at < told.length; at += size) take(stream.push(told.slice(at, at + size)));
+    take(stream.flush());
+    assert.equal(out, whole, `cut every ${size}`);
+  }
+  // Text with no line in it is never held.
+  assert.deepEqual(spokenStream(languageOf, seal).push("The rope [creaks] on. "), ["The rope [creaks] on. "]);
+});
+
+await test("A line's speaker moves to what is shown of it, and no line is stored with its words.", () => {
+  const speaker = (name) => ({ kind: "npc", id: name, name });
+  const out = sealed('"Mind the rope." [Reedspeech: "Wait for dusk."]');
+  const lines = [
+    { line: "Mind the rope.", speaker: speaker("Issa") },
+    { line: "Wait for dusk.", speaker: speaker("Issa") },
+    { line: "for dusk", speaker: speaker("Issa") },
+  ];
+  assert.deepEqual(sealedSpeakers(lines, [out.text], out.spoken).map((entry) => entry.line), ["Mind the rope.", "..."]);
+  // Two people whose lines now read the same: neither gets a face.
+  const two = sealed('[Reedspeech: "Wait."] [Reedspeech: "Go now."]');
+  assert.deepEqual(sealedSpeakers([{ line: "Wait.", speaker: speaker("Issa") }, { line: "Go now.", speaker: speaker("Dovik") }], [two.text], two.spoken), []);
+  assert.equal(withoutSpokenLabels('Issa: *(Reedspeech)* "Sela." *(quietly)* done'), 'Issa: "Sela." *(quietly)* done');
+});
+
+// ---- at a table ----
+
+const world = await openWorld({ campaign: { maxPlayers: 8 }, gameSettings: { ttsEnabled: false } });
+const model = await fakeModel();
+model.pointAt(world);
+const { getDatabase } = await import("../src/lib/db/core.ts");
+const { allocateSeq, getCampaignById } = await import("../src/lib/db/campaigns.ts");
+const { getCampaignMessage, insertCampaignMessage, setMessageVariants, spokenWordsOf, toldMessages, updateMessageContent } = await import("../src/lib/db/messages.ts");
+const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
+const { patchSheet } = await import("../src/lib/db/sheets.ts");
+const { forEachEventSince, publishPersisted, subscribe } = await import("../src/lib/events.ts");
+const { recentGmNarrations } = await import("../src/lib/dm/turn-context.ts");
+const { runRenarrate, selectRenarrateVariant } = await import("../src/lib/dm/renarrate.ts");
+const { runContinueScene } = await import("../src/lib/dm/continue-scene.ts");
+const { maskText, readTranslation } = await import("../src/lib/story-translation-logic.ts");
+const { planSpeech, speechText } = await import("../src/lib/tts-segments.ts");
+const { historyForAgent } = await import("../src/lib/agents/agent-results.ts");
+const pageRoute = await world.route("campaigns/[campaignId]/messages");
+const snapshotRoute = await world.route("campaigns/[campaignId]");
+const narrateRoute = await world.route("campaigns/[campaignId]/dm/narrate");
+
+const languages = (...known) => ({ saves: [], skills: [], expertise: [], languages: ["Common", ...known], tools: [], armor: [], weapons: [] });
+const tamsin = world.addHero({ name: "Tamsin", proficiencies: languages("Reedspeech") });
+const oke = world.addHero({ name: "Oke", proficiencies: languages() });
+createHomebrew(world.owner.id, { kind: "language", name: "Reedspeech", data: { desc: "", speakers: "River traders", sound: "soft", dictionary: "sela = river\noru = friend\nveth = wait", guide: "" } });
+createHomebrew(world.owner.id, { kind: "language", name: "Attic", data: { desc: "", speakers: "", sound: "" } });
+
+const SECRET = "The river takes the ferry at dusk, friend.";
+const WORDS = new RegExp("takes the ferry|at dusk");
+const TOLD = `Issa leans on the rail. [Reedspeech: "${SECRET}"] Then she looks away.`;
+
+const narrate = (content, speech = []) => insertCampaignMessage({ campaignId: world.campaignId, seq: allocateSeq(world.campaignId), authorType: "dm", content, speech });
+const snapshot = async (user) => {
+  world.signIn(user);
+  return (await callRoute(snapshotRoute, "GET", undefined, { campaignId: world.campaignId })).json;
+};
+const page = async (user) => {
+  world.signIn(user);
+  return (await callRoute(pageRoute, "GET", undefined, { campaignId: world.campaignId })).json;
+};
+const user = (hero) => ({ id: hero.userId });
+const chunks = (heard, type) => heard.filter((chunk) => chunk.includes(`event: ${type}\n`)).map((chunk) => JSON.parse(chunk.split("data: ")[1]));
+async function listening(run) {
+  const seats = { tamsin: [], oke: [], owner: [] };
+  const stops = [
+    subscribe(world.campaignId, (chunk) => seats.tamsin.push(chunk), tamsin.userId),
+    subscribe(world.campaignId, (chunk) => seats.oke.push(chunk), oke.userId),
+    subscribe(world.campaignId, (chunk) => seats.owner.push(chunk), world.owner.id),
+  ];
+  try {
+    await run();
+  } finally {
+    stops.forEach((stop) => stop());
+  }
+  return seats;
+}
+// Every cell of the database but the two that hold what the GM wrote for the
+// GM alone: the words' own column and the turn's stored conversation.
+function cellsWith(pattern) {
+  const db = getDatabase();
+  const out = [];
+  for (const { name } of db.prepare(`SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'`).all()) {
+    let rows = [];
+    try {
+      rows = db.prepare(`SELECT * FROM "${name}"`).all();
+    } catch {
+      continue;
+    }
+    for (const row of rows) {
+      for (const [column, value] of Object.entries(row)) {
+        if (typeof value === "string" && pattern.test(value)) out.push(`${name}.${column}`);
+      }
+    }
+  }
+  return [...new Set(out)].sort();
+}
+
+await test("What is stored and logged holds how a line sounds, and only its own column holds the words.", () => {
+  const message = narrate(TOLD, [{ line: SECRET, speaker: { kind: "npc", id: "", name: "Issa" } }]);
+  assert.match(message.content, /^Issa leans on the rail\. \*\(Reedspeech\)\* "\S+ sela .+, oru\." Then she looks away\.$/, message.content);
+  assert.deepEqual(message.spokenIn, ["Reedspeech"]);
+  assert.equal(message.speech.length, 1);
+  assert.ok(message.content.includes(`"${message.speech[0].line}"`), "Issa's line lost her");
+  publishPersisted(world.campaignId, "message_added", { message });
+  assert.deepEqual(cellsWith(WORDS), ["campaign_messages.spoken_json"]);
+  assert.deepEqual(spokenWordsOf([message]).get(message.id).map((entry) => entry.by), [[tamsin.id]]);
+});
+
+await test("Live, on a replay, on a reload and in the history, the words go to the player whose hero followed them.", async () => {
+  let message;
+  const heard = await listening(() => {
+    message = narrate(TOLD);
+    publishPersisted(world.campaignId, "message_added", { message });
+  });
+  const live = (seat) => chunks(heard[seat], "message_added")[0].message;
+  assert.match(hear(live("tamsin").content, live("tamsin").heard), /\*\(Reedspeech\)\* "The river takes the ferry at dusk, friend\."/);
+  assert.equal(live("oke").heard, undefined);
+  assert.equal(live("oke").content, live("tamsin").content);
+  assert.doesNotMatch(heard.oke.join(""), WORDS);
+
+  const replay = (userId) => {
+    const out = [];
+    forEachEventSince(world.campaignId, 0, (event) => out.push(event), 500, userId);
+    return JSON.stringify(out);
+  };
+  assert.match(replay(tamsin.userId), WORDS);
+  assert.doesNotMatch(replay(oke.userId), WORDS);
+  assert.doesNotMatch(replay(undefined), WORDS);
+
+  for (const read of [snapshot, page]) {
+    assert.match(JSON.stringify(await read(user(tamsin))), WORDS);
+    assert.doesNotMatch(JSON.stringify(await read(user(oke))), WORDS);
+  }
+  // A player's agent reads what its hero followed, in its place.
+  assert.match(historyForAgent(JSON.stringify(await page(user(tamsin)))), /takes the ferry at dusk/);
+  assert.doesNotMatch(historyForAgent(JSON.stringify(await page(user(oke)))), WORDS);
+});
+
+await test("Who followed is settled when it is said: a language learned later opens nothing, and one forgotten closes nothing.", async () => {
+  const message = narrate(TOLD);
+  patchSheet(oke.id, { proficiencies: languages("Reedspeech") });
+  patchSheet(tamsin.id, { proficiencies: languages() });
+  assert.doesNotMatch(JSON.stringify(await page(user(oke))), WORDS);
+  assert.match(JSON.stringify((await page(user(tamsin))).messages.find((entry) => entry.id === message.id)), WORDS);
+  patchSheet(oke.id, { proficiencies: languages(), conditions: ["Tongues"] });
+  const under = narrate(TOLD);
+  assert.deepEqual(spokenWordsOf([under]).get(under.id)[0].by, [oke.id], "Tongues follows any speech");
+  patchSheet(oke.id, { conditions: [] });
+  patchSheet(tamsin.id, { proficiencies: languages("Reedspeech") });
+});
+
+await test("An edit and a take keep the words they left alone, and a take with none is told as it is.", () => {
+  const message = narrate(TOLD);
+  const edited = setMessageVariants(message.id, [message.content, message.content.replace("looks away", "smiles")], 1, message.speech, 1);
+  assert.match(toldMessages([edited])[0].content, /\[Reedspeech: "The river takes the ferry at dusk, friend\."\] Then she smiles/);
+  const plain = setMessageVariants(message.id, [...edited.variants, "Issa says nothing."], 2, []);
+  assert.equal(plain.spokenIn, undefined);
+  assert.equal(spokenWordsOf([plain]).size, 0);
+  const back = setMessageVariants(message.id, plain.variants, 0, []);
+  assert.equal(toldMessages([back])[0].content, TOLD);
+  const rewritten = updateMessageContent(message.id, 'Issa turns. [Attic: "Go home."]', []);
+  assert.equal(rewritten.content, 'Issa turns. *(Attic)* "..."');
+  assert.doesNotMatch(JSON.stringify(getDatabase().prepare(`SELECT * FROM campaign_messages WHERE id = ?`).get(message.id)), WORDS, "words of a take that is gone are kept");
+});
+
+await test("A turn: the draft, the passage and the next prompt.", async () => {
+  const TURN = 'Issa ties off the line. [Reedspeech: "Nobody crosses before moonrise."] A gull lifts from the post.';
+  model.claims([]);
+  model.script([reply({ text: TURN })]);
+  let message;
+  const heard = await listening(async () => {
+    message = await model.turn(world, "I greet Issa in Reedspeech.", tamsin.id, tamsin.userId);
+    await settleQueue(world.campaignId);
+  });
+  assert.doesNotMatch(message.content, /crosses before/);
+  assert.doesNotMatch(heard.oke.join(""), /crosses before/, "the stream sent the words to a seat that does not follow them");
+  assert.doesNotMatch(heard.oke.join(""), /\[Reedspeech/, "the stream sent a bracket");
+  const draft = (seat) => chunks(heard[seat], "dm_delta").map((delta) => delta.text).join("");
+  assert.match(draft("tamsin"), /\*\(Reedspeech\)\* "Nobody crosses before moonrise\."/);
+  assert.equal(draft("oke"), message.content);
+  assert.ok(!heard.oke.join("").includes("spoken\":["), "the draft's own list went out");
+  assert.ok(recentGmNarrations(world.campaignId).includes(TURN), "a repeat is not known as one");
+
+  model.script([reply({ text: "The rope creaks." })]);
+  await model.turn(world, "I wait.", oke.id, oke.userId);
+  await settleQueue(world.campaignId);
+  assert.ok(JSON.stringify(model.requests.at(-1).messages).includes("Nobody crosses before moonrise"), "the GM does not know what it said");
+});
+
+await test("A reroll and a scene continued: sealed takes, the words kept, and the model replayed its own.", async () => {
+  const TURN = 'A bell sounds upriver. [Reedspeech: "That is my brother, late again."] Issa does not turn round.';
+  model.script([reply({ text: TURN })]);
+  const first = await model.turn(world, "I ask Issa again.", tamsin.id, tamsin.userId);
+  await settleQueue(world.campaignId);
+  model.script([reply({ text: 'Issa hums. [Reedspeech: "Go quietly past him."]' })]);
+  const reroll = await runRenarrate({ campaignId: world.campaignId, messageId: first.id, guidance: "" });
+  assert.ok(reroll.message, JSON.stringify(reroll));
+  assert.ok(JSON.stringify(model.requests.at(-1).messages).includes("late again"));
+  assert.doesNotMatch(JSON.stringify(reroll.message), /quietly past|late again/);
+  assert.match(toldMessages([reroll.message])[0].content, /Go quietly past/);
+  model.script([reply({ text: "The lamps go out along the quay." })]);
+  const grown = await runContinueScene({ campaignId: world.campaignId, messageId: first.id });
+  assert.ok(grown.message, JSON.stringify(grown));
+  assert.match(toldMessages([grown.message])[0].content, /Go quietly past.*lamps go out/s);
+  assert.doesNotMatch(JSON.stringify(grown.message), /quietly past/);
+  const picked = selectRenarrateVariant({ campaignId: world.campaignId, messageId: first.id, index: 0 });
+  assert.equal(toldMessages([picked.message])[0].content, TURN);
+});
+
+await test("A person who runs the table writes it the same way.", async () => {
+  const { setHumanDm, updateGameSettings } = await import("../src/lib/db/campaigns.ts");
+  updateGameSettings(world.campaignId, { dmMode: "human" });
+  setHumanDm(world.campaignId, world.owner.id);
+  try {
+    world.signIn(world.owner);
+    const out = await callRoute(narrateRoute, "POST", { content: TOLD }, { campaignId: world.campaignId });
+    assert.equal(out.status, 201, JSON.stringify(out.json));
+    const message = getCampaignMessage(out.json.messageId);
+    assert.doesNotMatch(message.content, WORDS);
+    const own = (await snapshot(world.owner)).messages.find((entry) => entry.id === message.id);
+    assert.match(hear(own.content, own.heard), WORDS, "the GM does not read their own words");
+    assert.doesNotMatch(JSON.stringify((await snapshot(user(oke))).messages.find((entry) => entry.id === message.id)), WORDS);
+  } finally {
+    setHumanDm(world.campaignId, null);
+    updateGameSettings(world.campaignId, { dmMode: "ai" });
+  }
+});
+
+await test("A translation leaves a line where it was, and a voice says it without the language's name.", () => {
+  const message = narrate(TOLD);
+  const [{ shown, mark }] = spokenWordsOf([message]).get(message.id);
+  const masked = maskText(message.content, [shown]);
+  assert.equal(masked.text, "Issa leans on the rail. [[1]] Then she looks away.");
+  const french = readTranslation("Issa s'appuie au bastingage. [[1]] Puis elle détourne les yeux.", masked, "fr");
+  assert.equal(hear(french, [{ shown, words: `*(Reedspeech)* ${wordsOf(mark)}` }]), `Issa s'appuie au bastingage. *(Reedspeech)* "${SECRET}" Puis elle détourne les yeux.`);
+  const plan = planSpeech(speechText(message.content), { narratorVoice: "n", cast: [], lines: [] });
+  assert.doesNotMatch(plan.map((part) => part.text).join(" "), /Reedspeech|\*/);
+});
+
+await test("At the end of it all, nothing the table can read holds the words.", () => {
+  assert.deepEqual(cellsWith(/takes the ferry|crosses before|late again|quietly past/).filter((cell) => !cell.startsWith("dm_turns.")), ["campaign_messages.spoken_json"]);
+  assert.ok(getCampaignById(world.campaignId));
+});
+
+await finish();

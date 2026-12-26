@@ -4,7 +4,7 @@ import type { DirectQuestion } from "@/lib/dm/direct-npc-question";
 import { saidAloud } from "@/lib/dm/ooc-question";
 import { getCampaignById, listMembers, type Campaign } from "@/lib/db/campaigns";
 import { getDmTurn, type DmTurn } from "@/lib/db/dm-turns";
-import { listRecentMessages, type CampaignMessage } from "@/lib/db/messages";
+import { listRecentMessages, toldMessages, type CampaignMessage } from "@/lib/db/messages";
 import { getRoll, listRecentRolls, type StoredRoll } from "@/lib/db/rolls";
 import { listSheets } from "@/lib/db/sheets";
 import { heldRollUserIds } from "@/lib/dice/held-rolls";
@@ -171,8 +171,9 @@ export function proseOnlyTools(turnId: string): unknown[] {
 // The GM's newest passages, oldest first, that a reply is held against
 // (narration-tidy-logic.ts repeatsEarlierNarration).
 export function recentGmNarrations(campaignId: string): string[] {
-  return listRecentMessages(campaignId, REPEAT_LOOKBACK * 4)
+  const passages = listRecentMessages(campaignId, REPEAT_LOOKBACK * 4)
     .filter((message) => message.authorType === "dm")
-    .slice(-REPEAT_LOOKBACK)
-    .map((message) => message.content);
+    .slice(-REPEAT_LOOKBACK);
+  // As they were told: a new reply is held against the GM's own words.
+  return toldMessages(passages).map((message) => message.content);
 }

@@ -2728,6 +2728,8 @@
     "lib/image-models/files.ts#re-word": [["key",12,"model file name patterns"]],
     "lib/image-models/workflow.ts#str-key": [["key",1,"speed tiers (fixed choice)"]],
     "lib/jobs.ts#str-eq": [["key",1,"campaign status"]],
+    "lib/language/spoken-logic.ts#re-word": [["key",1,"the [roll:...] marker a narration carries for its dice, which is no line said in a language: markup the server writes, never words a person types"]],
+    "lib/language/spoken-logic.ts#str-eq": [["key",2,"what the reader of a bracket answers: \"text\" for one that is no line, \"more\" while the rest of it is still being written (engine vocabulary)"]],
     "lib/language/dictionary-logic.ts#.normalize(": [["display",2,"a made language's words cut into their sounds, a letter composed and its accent set aside to tell a vowel from a consonant; the sounds spell new words for the page, and nothing is compared by them"]],
     "lib/language/dictionary-logic.ts#toLowerCase": [["display",1,"the sounds a made word is spelled with, in small letters; words are found by textKey"]],
     "lib/language/dictionary-logic.ts#toUpperCase": [["display",1,"a written word takes the capital of the word it stands for"]],

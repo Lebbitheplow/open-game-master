@@ -1,11 +1,11 @@
 import { capsFor, isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { listMembers } from "@/lib/db/campaigns";
 import { listMessagesBefore } from "@/lib/db/messages";
-import { listSheets } from "@/lib/db/sheets";
+import { listSheets, listSheetsForUser } from "@/lib/db/sheets";
 import { withTranslations } from "@/lib/dm/story-translation";
 import { storyReaderOf } from "@/lib/request-locale";
 import { storyLocaleFor } from "@/lib/story-language-logic";
-import { hiddenFromSeat } from "@/lib/table-delivery";
+import { hiddenFromSeat, withHeard } from "@/lib/table-delivery";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -43,7 +43,9 @@ export async function GET(
   }
   const page = listMessagesBefore(campaignId, before, limit);
   const { hasOlder } = page;
-  const messages = withTranslations(page.messages, storyLocaleFor(storyReaderOf(request), context.campaign.gameSettings.tableLanguage));
+  const caps = capsFor(context);
+  const seat = { sheetIds: listSheetsForUser(campaignId, context.user.id).map((sheet) => sheet.id), every: caps.secretStory, fullMap: caps.fullMap };
+  const messages = withTranslations(withHeard(campaignId, seat, page.messages), storyLocaleFor(storyReaderOf(request), context.campaign.gameSettings.tableLanguage));
   // Who each line is from, so a page reads on its own without the snapshot.
   const names: Record<string, string> = {};
   for (const member of listMembers(campaignId)) {
@@ -57,7 +59,7 @@ export async function GET(
     // the transcript, as it was in each line when the stream sent it
     // (src/lib/table-delivery.ts hiddenFromSeat). The names below are the
     // seats' own and are left as they are.
-    messages: hiddenFromSeat(campaignId, capsFor(context).fullMap, messages),
+    messages: hiddenFromSeat(campaignId, caps.fullMap, messages),
     olderBefore: hasOlder && messages.length ? messages[0].seq : null,
     names,
   });

@@ -38,7 +38,7 @@ import { listLiveClockTurns } from "@/lib/db/clock-moves";
 import { listTurnChangeViews } from "@/lib/db/turn-rows";
 import { insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
 import { listRollsVisibleTo } from "@/lib/db/rolls";
-import { hiddenFromSeat } from "@/lib/table-delivery";
+import { hiddenFromSeat, withHeard } from "@/lib/table-delivery";
 import { getSheetForUser, listSheets } from "@/lib/db/sheets";
 import { speciesAtTable } from "@/lib/characters/species-rules";
 import { subclassExtrasAtTable } from "@/lib/db/subclass-extras";
@@ -143,7 +143,10 @@ export async function GET(
   if (storyLocale && translation.active) {
     translateRecent(campaignId, [storyLocale], user.id);
   }
-  const messages = withTranslations(listRecentMessages(campaignId, 100), storyLocale);
+  const messages = withTranslations(
+    withHeard(campaignId, { sheetIds: ownedCharacterIds, every: caps.secretStory, fullMap: caps.fullMap }, listRecentMessages(campaignId, 100)),
+    storyLocale,
+  );
   // The table's record: the lists the stream sends an event at a time, in
   // which a creature the GM keeps off the board is "someone unseen"
   // (src/lib/table-delivery.ts NAMING_TYPES). They take the same replacement

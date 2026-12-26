@@ -1,6 +1,7 @@
 import { deliveryInTag, type Delivery } from "@/lib/dm/delivery-logic";
 import { quotedLines, UNSPOKEN_MARKS, type Speaker, type SpokenLine } from "@/lib/dm/speech";
 import { stripToolText } from "@/lib/dm/tool-text";
+import { withoutSpokenLabels } from "@/lib/language/spoken-logic";
 import { textKey, words } from "@/lib/language/text-logic";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 
@@ -34,10 +35,10 @@ export function baseCreatureName(name: string): string {
 }
 
 // A message's text as the voices read it: no tool text, roll markers, code
-// or markdown marks. The quoted lines it holds still find their speakers
+// or markdown marks, nor the name of the language a line is said in. The quoted lines it holds still find their speakers
 // (speech.ts quotedLines matches them as they are heard).
 export function speechText(text: string): string {
-  return stripToolText(text)
+  return withoutSpokenLabels(stripToolText(text))
     .replace(/\[roll:[^\]]+\]/g, " ")
     .replace(/```[\s\S]*?```/g, " ")
     .replace(UNSPOKEN_MARKS, "")

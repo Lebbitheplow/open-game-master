@@ -1,7 +1,7 @@
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { allocateSeq } from "@/lib/db/campaigns";
 import { audienceOf } from "@/lib/event-audience";
-import { isSeatOnly, payloadForViewer, tablePayloadFor, viewerFor, type Viewer } from "@/lib/table-delivery";
+import { differsBySeat, isSeatOnly, payloadForViewer, tablePayloadFor, viewerFor, type Viewer } from "@/lib/table-delivery";
 
 type Subscriber = (chunk: string) => void;
 
@@ -197,14 +197,15 @@ export function publishWithSeq(campaignId: string, seq: number, type: string, pa
 // declared (src/lib/event-audience.ts) reaches nobody and is logged: the
 // stream denies by default, so a new event is never a spoiler by accident.
 // A table event that stored as it was published takes the fast path, one
-// text for every seat; anything else is sent seat by seat.
+// text for every seat; anything else is sent seat by seat, a message with a
+// line only some of the heroes follow among them.
 function deliver(campaignId: string, seq: number | undefined, type: string, stored: unknown, original: unknown) {
   const audience = audienceOf(type);
   if (!audience) {
     console.error(`[events] "${type}" is not in the audience table (src/lib/event-audience.ts); sent to nobody`);
     return;
   }
-  if (audience.kind === "table" && stored === original) {
+  if (audience.kind === "table" && stored === original && !differsBySeat(stored)) {
     fanOut(campaignId, sseChunk(type, stored, seq));
   } else {
     fanOutBySeat(campaignId, seq, type, stored, original);

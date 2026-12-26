@@ -190,7 +190,7 @@ await test("The GM is told of a language only when the newest lines name it or s
   const block = (text, here = []) => languagesBlock(languagesInPlay({ languages, text, here }), HEROES);
   assert.equal(block("We walk on toward the marsh and speak softly."), "");
   assert.equal(block("I greet her in marshspeech."), "Languages in play:\n- Marshspeech (River traders), sounds like: soft. Of the party, only Tamsin understands it.");
-  assert.equal(block("", [{ name: "Ferrywarden", line: "Common, Marshspeech" }, { name: "Wolf", line: "" }]), "Languages in play:\n- Marshspeech (River traders), sounds like: soft. Spoken here by Ferrywarden. Of the party, only Tamsin understands it. Narrate only how it sounds; if the words matter, send_whisper them to whoever understands.");
+  assert.equal(block("", [{ name: "Ferrywarden", line: "Common, Marshspeech" }, { name: "Wolf", line: "" }]), "Languages in play:\n- Marshspeech (River traders), sounds like: soft. Spoken here by Ferrywarden. Of the party, only Tamsin understands it. Write every line spoken in it as [Marshspeech: what it says in plain words], brackets and all, and never tell its meaning outside them; only those who understand it are shown the words.");
   assert.match(block("The door is carved in Attic."), /- Attic\. Of the party, no hero understands it\./);
   // Two at most, the ones just named first.
   const many = block("Attic, Old Attic", [{ name: "Ferrywarden", line: "Marshspeech" }]);
@@ -199,13 +199,13 @@ await test("The GM is told of a language only when the newest lines name it or s
   assert.deepEqual(languagesNamedIn("Atticus waves", ["Attic"]), []);
 });
 
-await test("At its longest the GM's note stays under 1,150 characters.", () => {
+await test("At its longest the GM's note stays under 1,250 characters.", () => {
   const long = (letter) => ({ name: letter.repeat(40), speakers: "s".repeat(80), sound: "x".repeat(120) });
   const languages = [long("a"), long("b"), long("c")];
   const here = Array.from({ length: 9 }, (_, index) => ({ name: `Ferrywarden ${index}`, line: `${"a".repeat(40)}, ${"b".repeat(40)}` }));
   const heroes = Array.from({ length: 8 }, (_, index) => ({ name: `Hero Number ${index}`, proficiencies: { languages: index ? [languages[0].name, languages[1].name] : [] } }));
   const block = languagesBlock(languagesInPlay({ languages, text: "", here }), heroes);
-  assert.ok(block.length < 1_150, `${block.length} characters`);
+  assert.ok(block.length < 1_250, `${block.length} characters`);
 });
 
 await test("At the table the note reads the fight, the Cast at hand and the party; an answer to everyone names no speaker.", async () => {

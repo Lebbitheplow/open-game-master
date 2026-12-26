@@ -617,7 +617,8 @@ function upsertBy<T>(list: T[], item: T, key: (entry: T) => string): T[] {
 
 // A message sent again for something other than its words (a picture landed,
 // a card was given back) keeps the translation this seat holds; one whose
-// words changed waits for its own.
+// words changed waits for its own. What it hears of a line in another
+// language is on every message it is sent (src/lib/table-delivery.ts).
 function withHeldTranslation(updated: CampaignMessage, held: CampaignMessage): CampaignMessage {
   const translation: MessageTranslation | undefined = updated.translation ?? (updated.content === held.content ? held.translation : undefined);
   return translation ? { ...updated, translation } : updated;
