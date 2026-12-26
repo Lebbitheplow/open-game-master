@@ -42,7 +42,7 @@ import { lifetimeAtSlot } from "@/lib/dm/spell-effects";
 import { withTempHpClaim, type ConditionMeta, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { healDeathHook } from "@/lib/dm/death";
 import { neutralizeOnePoison, neutralizesPoison } from "@/lib/dm/poison-neutralize";
-import { castToNoEffect, spellReachProblem, spellWardOn } from "@/lib/dm/cast-reach";
+import { castToNoEffect, spellReachProblemAll, spellWardOn } from "@/lib/dm/cast-reach";
 import { castShares } from "@/lib/srd/spell-mechanics";
 import { castRedirect } from "@/lib/dm/cast-redirect";
 import { passageRuleFor } from "@/lib/realms/passage-logic";
@@ -470,12 +470,14 @@ export function handleCastBuff(
   // targeted all the same, and the spell does nothing to them.
   const warded = new Map<string, string>();
   if (encounterNow) {
-    for (const target of [...targetSheets, ...targetRows.map((row) => ({ id: row.id, name: row.displayName }))]) {
+    const named = [...targetSheets, ...targetRows.map((row) => ({ id: row.id, name: row.displayName }))];
+    // Every creature named, in one answer (cast-reach.ts spellReachProblemAll).
+    const reach = spellReachProblemAll({ encounterId: encounterNow.id, casterId: sheet.id, casterName: sheet.name, facts, targets: named });
+    if (reach) {
+      return reach;
+    }
+    for (const target of named) {
       const near = { encounterId: encounterNow.id, casterId: sheet.id, targetId: target.id, targetName: target.name, facts };
-      const reach = spellReachProblem({ ...near, casterName: sheet.name });
-      if (reach) {
-        return reach;
-      }
       const ward = spellWardOn(near);
       if (ward) {
         warded.set(target.id, ward);
