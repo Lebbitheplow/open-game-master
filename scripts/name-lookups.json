@@ -15,6 +15,7 @@
     "lib/srd/level-up-logic.ts#partial": [["identity", 4, "a track and its level, or an add-on condition, anchored over the whole name"]],
     "lib/srd/level-up-logic.ts#number": [["parse", 2, "the level a stored track names"]],
     "lib/srd/level-up-logic.ts#whole-single": [["identity", 4, "an add-on condition's whole name through textKey"]],
+    "lib/srd/hit-dice-left.ts#number": [["parse", 2, "a hit die's size (d8), to take the biggest first"]],
     "lib/content/levelup.ts#keyed": [["key", 1, "a pack row's needs by its slug"]],
     "lib/content/levelup.ts#sql": [["key", 1, "a pack document's slug, to see whether a Level Up book is installed"]],
     "lib/dm/level-up-tracks.ts#partial": [["parse", 2, "a stat block's line of condition immunities searched for a condition word"]],
