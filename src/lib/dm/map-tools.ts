@@ -677,7 +677,11 @@ export function handleMoveToken(
       return held;
     }
     if (fresh && (aiPlaysSheet(campaign, fresh) || declared) && ownTurn) {
-      return walkCharacter(campaign, encounter, map, fresh, resolved.token, { x: args.x, y: args.y }, { drag: args.drag, careful: args.careful });
+      // The AI's move for a player's hero asks before it draws an
+      // opportunity attack (provoking-move-logic.ts); a companion it plays
+      // is its own to risk.
+      const askFirst = turn.actor === "ai" && !aiPlaysSheet(campaign, fresh) ? turn.id : undefined;
+      return walkCharacter(campaign, encounter, map, fresh, resolved.token, { x: args.x, y: args.y }, { drag: args.drag, careful: args.careful, ...(askFirst ? { askFirst } : {}) });
     }
     // The move a character readied releases off their turn, by whoever runs
     // the table (readied-release.ts: their reaction, up to their speed).
