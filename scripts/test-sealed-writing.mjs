@@ -127,6 +127,19 @@ await test("No other road to a player carries the words.", () => {
   assert.ok(!versionSummary("lore", { body: ":::language Elvish\nMoon.\n:::" }).includes(":::"));
 });
 
+await test("A link inside a passage is counted among the mentions only for who reads it.", async () => {
+  const { backlinksFor } = await import("../src/lib/dm/lore-backlinks.ts");
+  const heir = insertLoreEntry({ campaignId: world.campaignId, category: "other", title: "The Heir", body: "A name.", tags: [], visibility: "party" });
+  const add = (title, body) => insertLoreEntry({ campaignId: world.campaignId, category: "other", title, body, tags: [], visibility: "party" });
+  add("A sealed letter", languageFence("Elvish", "Bring me [[The Heir]]."));
+  add("A miller's tale", "A mill.\n:::secret\nIt hides [[The Heir]].\n:::");
+  add("A song", "Of [[The Heir]].");
+  const seen = (userId, steersStory = false) => backlinksFor(world.campaignId, heir.id, { userId, steersStory }).map((mention) => mention.name).sort();
+  assert.deepEqual(seen(mage.userId), ["A song"]);
+  assert.deepEqual(seen(reader.userId), ["A sealed letter", "A song"]);
+  assert.deepEqual(seen(lead.userId, true), ["A miller's tale", "A sealed letter", "A song"]);
+});
+
 await test("A page put on the table reaches each seat as it reads it, and the GM is told who does.", () => {
   const events = [];
   const stop = subscribe(world.campaignId, (chunk) => events.push(String(chunk)));
