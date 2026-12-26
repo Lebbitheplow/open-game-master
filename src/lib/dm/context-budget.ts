@@ -495,6 +495,11 @@ export function clipLine(text: string, maxChars: number): string {
 // allowance (HISTORY_CUT_STEP_TOKENS at most), and up to a step is kept over
 // the allowance where `roomTokens`, what the window leaves, has place for it.
 export const HISTORY_CUT_STEP_TOKENS = 4_096;
+// What the lines kept over the allowance leave free for the turn's own calls
+// and results. A window filled to its last token by the first call had the
+// second one's fit drop the oldest lines, and the transcript was read again
+// whole within the same turn.
+const STEADY_TURN_TOKENS = 1_536;
 
 function steadyStart(entries: readonly HistoryEntry[], allowanceTokens: number, roomTokens: number): { start: number; tokens: number } | null {
   if (allowanceTokens < 1_024) {
@@ -505,7 +510,7 @@ function steadyStart(entries: readonly HistoryEntry[], allowanceTokens: number, 
   const step = Math.min(HISTORY_CUT_STEP_TOKENS, 2 ** Math.floor(Math.log2(allowanceTokens / 2)));
   // In whole blocks, since the room moves a little with the state's length
   // from turn to turn and the cut must not move with it.
-  const most = Math.max(allowanceTokens, Math.floor(Math.min(roomTokens, allowanceTokens + step) / 512) * 512);
+  const most = Math.max(allowanceTokens, Math.floor(Math.min(roomTokens - STEADY_TURN_TOKENS, allowanceTokens + step) / 512) * 512);
   const cut = Math.ceil(Math.max(0, total - most) / step) * step;
   let start = 0;
   let gone = 0;

@@ -26,7 +26,7 @@ import { turnRulesMessage } from "@/lib/dm/prompt";
 import { SNAPSHOT_ACTION_TIMEOUT_MS, keepPromptHead, keepsPromptSnapshots, notePromptReuse, promptHeadKey, readyPromptHead, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
 import { relationshipRosterForPrompt } from "@/lib/dm/relationship-tools";
 import { endpointKind } from "@/lib/dm/sampling-logic";
-import { THIS_FIGHT_HEADING, THIS_TURN_HEADING } from "@/lib/prompt-boundary";
+import { THIS_FIGHT_HEADING } from "@/lib/prompt-boundary";
 import { hasHumanDm } from "@/lib/dm/viewer";
 import { knownCustomModel, resolveCustomModel } from "@/lib/model-client";
 import { serverEnv } from "@/lib/server-env";
@@ -111,7 +111,7 @@ export async function readyTurnHead(settings: StorySettings, campaignId: string,
 // What a call built on the turn's whole prompt is sent with: the slot it is
 // pinned to, and, for a turn's first call, what it carries at its start
 // (noteTurnReuse).
-export type TurnHead = { slot?: number; opening?: { key: string; fight?: string; standing?: string } };
+export type TurnHead = { slot?: number; opening?: { key: string; fight?: string } };
 
 // Before such a call: a turn's reply, a companion's answer to a question, an
 // out-of-character answer. The narrator may be reading its first message
@@ -141,9 +141,9 @@ export async function takeTurnHead(
   if (pinned) {
     head.slot = await readyTurnHead(settings, campaignId, key, opens);
     if (opens) {
-      // The fight's rules and the standing state, right after the rules.
-      const said = (heading: string) => conversation.slice(1, 3).map((message) => message.content).find((text): text is string => typeof text === "string" && text.startsWith(heading));
-      head.opening = { key, fight: said(THIS_FIGHT_HEADING), standing: said(THIS_TURN_HEADING) };
+      // The fight's rules, right after the rules.
+      const second = conversation[1]?.content;
+      head.opening = { key, ...(typeof second === "string" && second.startsWith(THIS_FIGHT_HEADING) ? { fight: second } : {}) };
     }
   }
   noteTurnHead(campaignId, key);
