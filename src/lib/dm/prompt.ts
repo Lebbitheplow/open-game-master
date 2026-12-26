@@ -1955,6 +1955,10 @@ export const requestRollTool = {
           description:
             "An exact DC, only when a specific number is called for.",
         },
+        harder: {
+          type: "string",
+          description: "Only when the same task is harder than at its last try: what changed. Without it a repeated try keeps its DC.",
+        },
         expression: {
           type: "string",
           description:

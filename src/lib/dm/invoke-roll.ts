@@ -31,6 +31,8 @@ import { LUCK_SPEND } from "@/lib/dm/roll-riders";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { claimedAdvantage } from "@/lib/dm/pc-attack-options";
 import { giveHelp, rulingOnHelp } from "@/lib/dm/help-claim";
+import { checkTask, ruleDc, settleCheck, tellRaisedDc } from "@/lib/dm/check-memory";
+import { ladderReading, outcomeMeans } from "@/lib/dm/check-outcome-logic";
 import { heldHelp } from "@/lib/dm/help-logic";
 import { heldInspiration } from "@/lib/dm/roll-riders";
 import { mergeAdvantage } from "@/lib/dm/condition-logic";
@@ -197,7 +199,10 @@ export function handleRequestRoll(
   } else if (help && !help.granted) {
     claimNote = help.note;
   }
-  const claimFields = () => (claimNote ? { advantageNote: claimNote } : {});
+  // What the answer says of a claim or a DC the server set aside, whichever
+  // way the roll goes on (thrown here, or dealt to its player).
+  const kept: { dcNote: string | null } = { dcNote: null };
+  const claimFields = () => ({ ...(claimNote ? { advantageNote: claimNote } : {}), ...(kept.dcNote ? { dcNote: kept.dcNote } : {}) });
   // The dead roll nothing: not a check, not a save, not initiative. A pet's
   // check is the pet's roll, its owner only named in characterId.
   if (sheet && !args.petName) {
@@ -271,6 +276,21 @@ export function handleRequestRoll(
     return toolError(gated);
   }
   args = gated.args;
+  // A repeated try at the same task keeps the DC it had, unless the call
+  // says what made it harder (check-memory.ts): a rite was DC 20 three times
+  // and DC 25 on the fourth, once the party had brought what was asked for
+  // (arc run 2026-12-26, F194). A contest's DC is the creature's own roll,
+  // and a person at the console rules freely.
+  const checked =
+    sheet && !args.petName && (args.kind === "skill_check" || args.kind === "ability_check")
+      ? { skill: args.kind === "skill_check" ? (findSkill(textKey(args.skill ?? "").replace(/[\s-]+/g, "_"))?.id ?? null) : null, ability: args.ability ?? null, tool: args.tool ?? null }
+      : null;
+  const task = checked && !gated.opponent ? checkTask(campaign, sheets.map((entry) => entry.name), checked, args.reason) : null;
+  const dcRuling = task && aiAsked && typeof args.dc === "number" ? ruleDc(campaign, task, args.dc, args.harder) : null;
+  if (dcRuling) {
+    args = { ...args, dc: dcRuling.dc };
+    kept.dcNote = dcRuling.note;
+  }
   // In combat a character's attack belongs to the attack engine, which
   // adjudicates against the enemy's AC and applies the damage itself.
   if (args.kind === "attack" && sheet && getActiveEncounter(campaignId)) {
@@ -451,6 +471,9 @@ export function handleRequestRoll(
   // The help is given now that the roll is sure to be made: an allied
   // creature of the fight spends its action on it, and the table reads who
   // helped.
+  if (dcRuling) {
+    tellRaisedDc(campaign, dcRuling);
+  }
   if (helper && sheet) {
     giveHelp(campaign, helper, sheet, skillRow?.name ?? `${args.ability ? `${ABILITY_NAMES[args.ability] ?? args.ability} ` : ""}check`);
     resolved.conditionNotes = [`with ${helper.name}'s help: advantage (Working Together)`, ...(resolved.conditionNotes ?? [])];
@@ -464,6 +487,18 @@ export function handleRequestRoll(
     spendRollCarriers(campaignId, sheet.id, resolved.spendInspiration);
   }
 
+  // The try put on record (check-memory.ts), with what a miss means once its
+  // result is known: null while the dice are still with their player.
+  const recordTry = (success: boolean | null, total: number | null): string | null => {
+    if (!sheet || !checked || typeof args.dc !== "number") {
+      return null;
+    }
+    if (!task) {
+      // A contest: no task to remember, and a miss means what any miss does.
+      return success === false ? outcomeMeans({ check: checked, success: false, missesBefore: 0, guardsBeat: false }) : null;
+    }
+    return settleCheck(campaign, turn.id, sheet.id, checked, task, { reason: args.reason ?? "", dc: args.dc, success, total, ...(dcRuling?.raised ? { raisedFrom: dcRuling.raised.from } : {}) });
+  };
   const contestLine = contest ? `${contest.contest.name} rolled ${contest.contest.skill} ${contest.contest.total}; ${contest.contest.answering ? "a tie goes to the character" : "the character must beat it"}.` : null;
   // Portent replaces the d20 before it is thrown, so a wizard holding a number
   // decides here: the roll waits unthrown, and the model waits with it. So
@@ -514,6 +549,7 @@ export function handleRequestRoll(
       setPendingCombatNote(pending.id, told);
     }
     publishPersisted(campaignId, "roll_pending", { pendingRoll: publicPendingRoll(pending) });
+    recordTry(null, null);
     return {
       ok: true,
       parked: true,
@@ -580,6 +616,7 @@ export function handleRequestRoll(
       }
       publishPersisted(campaignId, "roll_pending", { pendingRoll: publicPendingRoll(pending) });
       armAfterRollKeep(pending.id, pending.thrown?.deadline);
+      recordTry(null, null);
       return {
         ok: true,
         parked: true,
@@ -638,11 +675,16 @@ export function handleRequestRoll(
     if (args.kind === "saving_throw" && sheet && args.dc !== undefined) {
       recordRequestedSave(campaignId, sheet.id, args.ability, roll.total >= args.dc);
     }
+    const means = args.dc !== undefined ? recordTry(roll.total >= args.dc, roll.total) : null;
     return {
       ok: true,
       total: roll.total,
       dice: outcome.terms,
       ...(args.dc !== undefined ? { dc: args.dc, success: roll.total >= args.dc } : {}),
+      ...(means ? { means } : {}),
+      // A check sent with no difficulty cannot fail: the total is read
+      // against the ladder, so the telling is held to what it beats.
+      ...(aiAsked && checked && args.dc === undefined ? { ladder: ladderReading(roll.total, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard")) } : {}),
       ...(contestLine ? { contest: contestLine } : {}),
       ...(outcome.crit ? { crit: outcome.crit } : {}),
       ...(resolved.conditionNotes ? { conditionEffects: resolved.conditionNotes } : {}),

@@ -2160,6 +2160,8 @@
     "lib/dm/heal-spell.ts#str-eq": [["key",4,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/heal-spell.ts#toLowerCase": [["key",1,"condition label (engine vocabulary)"]],
     "lib/dm/help-logic.ts#toLowerCase": [["key",1,"condition label (engine vocabulary)"]],
+    "lib/dm/check-outcome-logic.ts#str-key": [["key",2,"skill and ability ids, tool names and the engine's own notes to the GM (engine vocabulary)"]],
+    "lib/dm/check-memory-logic.ts#toLowerCase": [["key",1,"the engine's own check keys (\"skill:arcana\") and the notes it writes to the GM (engine vocabulary); a tool's name is folded for a key that is only compared with other keys made the same way"]],
     "lib/dm/help-claim-logic.ts#RegExp i": [["english-extra",2,"the English words that say an ally helps beside their name (\"Tobin helping\", \"with Vesh's help\", \"(Help)\"), read in the call's reason and the players' lines as an extra beside the reading that serves every language: the GM's own claim (advantageSource \"help\" with the ally named), which needs none of these words; a miss costs a table in another language only what it already pays, the claim made on the call (arc run 2026-12-26, #6)"]],
     "lib/dm/hide-traits.ts#str-eq": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/hide-traits.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],

@@ -6,6 +6,7 @@ import type { AttackRecord } from "@/lib/dm/attack-record";
 import { getRoll, type StoredRoll } from "@/lib/db/rolls";
 import { callAwaitsAnswer, callsGoUnnamed, tableRollNews } from "@/lib/dm/retry-turn-logic";
 import { fillInitiativeCard, holdsInitiativeCard } from "@/lib/dm/initiative-cards-logic";
+import { meansOfLanded } from "@/lib/dm/check-memory";
 
 // What the model reads with each roll's result, from the turn and from a
 // retry alike (src/lib/dm/retry-turn.ts). The text it wrote beside the roll
@@ -31,10 +32,14 @@ function awaitingPart(content: unknown): { content: { attacks: Record<string, un
 
 // What the model is told of a roll that was parked for it.
 export function pendingRollAnswer(pending: PendingRoll, roll: StoredRoll) {
+  // What a missed check means, as a roll the server threw says it
+  // (check-memory.ts).
+  const means = meansOfLanded(pending, roll.total);
   return {
     total: roll.total,
     dice: roll.breakdown.terms,
     ...(pending.dc !== null ? { dc: pending.dc, success: roll.total >= pending.dc } : {}),
+    ...(means ? { means } : {}),
     ...(roll.breakdown.crit ? { crit: roll.breakdown.crit } : {}),
     rolledBy: pending.status === "submitted" ? "the player, with physical dice" : "the server",
     note: ROLL_RESULT_NOTE,
