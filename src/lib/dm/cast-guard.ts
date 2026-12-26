@@ -25,6 +25,10 @@
 // module reads the live state and writes the spend. It must not import
 // mutations.ts (which imports it).
 
+import { tableNoteSeq } from "@/lib/dm/narration-slot";
+import { insertCampaignMessage } from "@/lib/db/messages";
+import { publishWithSeq } from "@/lib/events";
+import { ownBudget } from "@/lib/dm/gear-store";
 import { READING_THOUGHTS, isSuggestion, readsThoughts } from "@/lib/dm/read-thoughts";
 import { clearCastMarks, factsAsCast, settleTwin } from "@/lib/dm/mt-srd-metamagic";
 import { boonAtCast } from "@/lib/dm/ar-ws-lunar-boons";
@@ -94,8 +98,7 @@ import {
   MANTLE_OF_MAJESTY,
   type BonusCast,
   type OpenCast,
-  type SlotPlan,
-} from "@/lib/dm/cast-rules";
+  type SlotPlan, weaponToStow } from "@/lib/dm/cast-rules";
 import type { TurnBudget } from "@/lib/dm/action-budget";
 import { paidByManualTick } from "@/lib/dm/manual-ticks";
 import { reactionRefusal } from "@/lib/dm/reaction-gate";
@@ -615,7 +618,18 @@ export function castSpell(
   // invocation that says so, an Archdruid's druid spells without the voice,
   // the gestures or a free material (cast-rules.ts componentsAsCast).
   // The Hand's spell cards ask castComponents too (hand-spells.ts).
-  const made = castComponents(sheet, facts, grant, extras);
+  // Full hands never stop a spell outside a fight; in one, on the caster's
+  // own turn with the free object interaction unspent, a weapon is put away
+  // first (cast-rules.ts weaponToStow), at the spend below. A reaction has
+  // no object interaction, so its hands are as they are.
+  const asHeld = castComponents(sheet, facts, grant, extras, { handsFree: !inFight });
+  const handsOnly = inFight && asHeld.problem !== null && castComponents(sheet, facts, grant, extras, { handsFree: true }).problem === null;
+  const ownTurn = encounter?.order[encounter.turnIndex];
+  const stow =
+    handsOnly && !reactionTime && !input.storing && encounter && ownTurn?.kind === "pc" && ownTurn.characterId === sheet.id && !ownBudget(encounter, sheet)?.interaction
+      ? weaponToStow(sheet)
+      : null;
+  const made = stow ? castComponents(sheet, facts, grant, extras, { handsFree: true }) : asHeld;
   // Sorcery points in place of the slot (Eyes of the Dark's Darkness, Psionic
   // Sorcery's spells: ar-ws-points-cast.ts says when they pay). A psionic
   // spell they pay for is cast with no component, so none is asked of it.
@@ -827,6 +841,24 @@ export function castSpell(
     patch.spellcasting = spellcastingAfter(sheet, slot);
   }
   Object.assign(patch, materialPatch(sheet, material, result));
+  if (stow) {
+    // Stow and cast: the weapon leaves the hand on the sheet, and the turn's
+    // one free object interaction is spent on it.
+    const rows = patch.equipment ?? sheet.equipment;
+    const at = rows.findLastIndex((item) => item.equipped === true && item.name === stow.name);
+    if (at >= 0) {
+      patch.equipment = rows.map((item, index) => (index === at ? { ...item, equipped: false } : item));
+      result.stowed = `${sheet.name} puts ${stow.name} away to free a hand for the spell: their free object interaction this turn. It is no longer in hand; drawing it again is next turn's interaction.`;
+      // Said to the table too: the sheet changes under the player's eyes, and
+      // some of the tools that cast copy only their own fields of this result.
+      const seq = tableNoteSeq(campaign.id);
+      const line = insertCampaignMessage({ campaignId: campaign.id, seq, authorType: "system", glyph: "system-party", content: `${sheet.name} puts ${stow.name} away to cast ${name}.` });
+      publishWithSeq(campaign.id, seq, "message_added", { message: line });
+      if (turn.kind === "budget") {
+        turn.budget = { ...turn.budget, interaction: { what: stow.name, weapons: 1 } };
+      }
+    }
+  }
   if (readFree) {
     const cleared = removeConditions(patch.conditions ?? sheet.conditions, (patch.conditionMeta ?? sheet.conditionMeta) as ConditionMetaMap, [READING_THOUGHTS]);
     patch.conditions = cleared.conditions;

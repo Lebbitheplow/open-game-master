@@ -472,6 +472,8 @@ export function handleCastAtEnemy(
     ...(cast.slot ? { slot: cast.slot } : {}),
     ...(cast.repeat ? { repeat: cast.repeat } : {}),
     ...(cast.droppedConcentration ? { droppedConcentration: cast.droppedConcentration } : {}),
+    // A weapon put away to free a hand for the casting (cast-guard.ts).
+    ...(cast.stowed ? { stowed: cast.stowed } : {}),
     ...(cast.shares ? { shares: cast.shares } : {}),
     ...(cast.continuing ? { continuing: cast.continuing } : {}),
     // What a Metamagic option paid did to this cast (mt-srd-metamagic.ts).

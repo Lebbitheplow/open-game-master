@@ -726,6 +726,8 @@ export function handleCastBuff(
     ...(cast.cost ? { cost: cast.cost } : {}),
     ...(cast.slot ? { slot: cast.slot } : {}),
     ...(cast.droppedConcentration ? { droppedConcentration: cast.droppedConcentration } : {}),
+    // A weapon put away to free a hand for the casting (cast-guard.ts).
+    ...(cast.stowed ? { stowed: cast.stowed } : {}),
     ...(cast.metamagic ? { metamagic: cast.metamagic } : {}),
     // The receipt of a ritual the table reads under the passage (ritual-outcome.ts).
     ...(cast.ritualOutcome ? { ritualOutcome: cast.ritualOutcome } : {}),
