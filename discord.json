@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "label": "chat",
+  "message": "Discord",
+  "color": "e0703a",
+  "labelColor": "151229",
+  "style": "flat-square",
+  "namedLogo": "discord",
+  "logoColor": "e0703a"
+}
