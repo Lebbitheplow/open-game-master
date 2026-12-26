@@ -2030,7 +2030,7 @@ export const requestRollTool = {
         againstMonster: {
           type: "string",
           description:
-            "Out of a fight: the opposing creature's stat block by name (a guard, a goblin). Rolled as for againstEnemyId.",
+            "Out of a fight: who opposes, a tracked person's exact name or a bestiary creature (a guard, a goblin). Rolled as for againstEnemyId.",
         },
         contestSkill: {
           type: "string",
