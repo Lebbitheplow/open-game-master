@@ -243,6 +243,10 @@ await test("the switch: levels vanish and stop applying, outlive a write, and co
   assert.equal(told.levelUpOffered, true);
   assert.deepEqual(told.levelUpHeld, [`Kara: fatigue 3, ${RATTLED}`]);
 
+  clean(mira.id);
+  await lay({ characterId: mira.id }, "fatigue");
+  await lay({ characterId: mira.id }, "strife");
+
   await flip(false);
   assert.deepEqual(of(kara.id), []);
   assert.deepEqual(world.sheet(kara.id).conditionMeta, {});
@@ -255,6 +259,31 @@ await test("the switch: levels vanish and stop applying, outlive a write, and co
   await lay({ enemyId: goblin.id }, "prone");
   assert.deepEqual(of(kara.id), []);
   assert.deepEqual(storedOn(kara.id), ["fatigue 3", RATTLED], "the levels left the row");
+  // The way back is still there, content pack or none, and a table that never
+  // had the add-on is offered it only by the pack's books.
+  const offered = async (at) => {
+    at.signIn(at.owner);
+    const route = await at.route("campaigns/[campaignId]/rules");
+    return (await (await route.GET(new Request("http://localhost/x"), { params: Promise.resolve({ campaignId: at.campaignId }) })).json()).levelUpOffered;
+  };
+  const { levelUpInstalled } = await import("../src/lib/content/levelup.ts");
+  assert.equal(await offered(plain), levelUpInstalled());
+  assert.equal(await offered(world), true, "the levels wait behind a switch nobody can see");
+  world.signIn(world.owner);
+  // A level taken back while the add-on is off is gone, not waiting; one the
+  // undone change never touched still waits.
+  const { listRecentAudit } = await import("../src/lib/db/sheet-audit.ts");
+  const { revertAuditEntry } = await import("../src/lib/sheet-undo.ts");
+  const laid = listRecentAudit(world.campaignId).find((entry) => entry.characterId === mira.id && entry.delta.condition === "strife 1" && !entry.revertedAt);
+  assert.equal(revertAuditEntry(world.campaign(), laid).ok, true);
+  assert.deepEqual(storedOn(mira.id), ["fatigue 1"], "the undone strife still waits on the row");
+  // The creature leaves this fight and comes to the next one while it is off.
+  const { arrivalsFor } = await import("../src/lib/dm/foe-return.ts");
+  encounters.getEnemy(goblin.id);
+  getDatabase().prepare("UPDATE encounter_enemies SET status = 'fled' WHERE id = ?").run(goblin.id);
+  const { carries } = arrivalsFor(world.campaign(), [{ name: "Goblin", returning: goblin.id }], null);
+  assert.deepEqual(carries[0].arrives.conditions.filter((name) => name !== "prone").sort(), [...foeBefore].sort(), "the creature's levels stayed on the old row");
+  getDatabase().prepare("UPDATE encounter_enemies SET status = 'alive' WHERE id = ?").run(goblin.id);
 
   await flip(true);
   assert.deepEqual(of(kara.id), ["fatigue 3", RATTLED]);

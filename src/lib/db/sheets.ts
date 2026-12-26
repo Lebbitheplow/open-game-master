@@ -953,7 +953,8 @@ export function patchSheet(
   // points it returns were never lost, so nothing ends on their regain.
   // `guessing`: the engine's own guess at what is in hand, which keeps its
   // marks (src/lib/dm/held-default.ts keepHeldGuess).
-  options: { restoring?: boolean; guessing?: boolean } = {},
+  // undone: the conditions the change being taken back had written.
+  options: { restoring?: boolean; guessing?: boolean; undone?: readonly string[] } = {},
 ): CharacterSheet | null {
   const existing = getSheetById(sheetId);
   if (!existing) {
@@ -1285,7 +1286,7 @@ export function patchSheet(
     });
   }
 
-  const kept = withDormant("character_sheets", sheetId, { conditions: next.conditions, meta: next.conditionMeta as ConditionMetaMap });
+  const kept = withDormant("character_sheets", sheetId, { conditions: next.conditions, meta: next.conditionMeta as ConditionMetaMap }, options.undone);
   getDatabase()
     .prepare(
       `
