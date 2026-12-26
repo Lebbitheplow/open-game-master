@@ -110,6 +110,7 @@ import { pcLineCuts, unsaidPlayerLines, writtenInEnglish } from "@/lib/dm/pc-spe
 import type { ToolError, ToolResult } from "@/lib/dm/tool-errors";
 import { undoneLine } from "@/lib/dm/refused-calls-logic";
 import { noteRefusedCalls } from "@/lib/dm/refused-calls";
+import { notePassedOver } from "@/lib/dm/left-out";
 import { calledBy, numbersIn, withKeptDrafts, type SetAsideDraft } from "@/lib/dm/draft-keep-logic";
 import { clearWatchAnswered, markWatchAnswered } from "@/lib/dm/held-call";
 import { backstopTurn } from "@/lib/dm/backstop-calls";
@@ -1166,6 +1167,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       const named = ["npc", "name"].flatMap((key) => (["npc_reaction", "social_check"].includes(sent.name) && typeof args[key] === "string" ? [String(args[key])] : []));
       return calledAs(known.filter((id) => sent.rawArguments.includes(id)), named);
     });
+  };
+  // The heroes a call of the turn was made for, by name: their post was
+  // acted on, whatever the telling says of it (left-out-logic.ts).
+  const actedFor = (made: ReadonlyArray<{ args: Record<string, unknown> }>): string[] => {
+    const sent = made.map((entry) => JSON.stringify(entry.args));
+    return sheets.filter((sheet) => sent.some((args) => args.includes(sheet.id))).map((sheet) => sheet.name);
   };
   const holdBack = (why: Aside = {}) => {
     const narration = turn.narrationParts.pop();
@@ -2340,7 +2347,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       const passedOver =
         // The reply it asks for needs no tool, so the turn's last call will do.
         !finalCall && turn.callIndex < MAX_MODEL_CALLS && !leftOutNudged && !inEncounter && !getActiveEncounter(campaignId) && keptProse()
-          ? leftOut(turn.narrationParts.join("\n"), turnLines(context, turn), stopWordsFor(campaign.gameSettings.tableLanguage))
+          ? leftOut(turn.narrationParts.join("\n"), turnLines(context, turn), stopWordsFor(campaign.gameSettings.tableLanguage), actedFor(turnCalls(turn.conversation, toolCalls)))
           : [];
       if (passedOver.length) {
         leftOutNudged = true;
@@ -3000,6 +3007,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // A fight it started that no call was left to start: a note for the GM's
     // next turn (play-test 2026-12-19, src/lib/dm/fight-told.ts).
     noteUnstartedFight(campaign, turn, guarded.fight ?? []);
+    // A post the narration that stands still passes over, which this turn
+    // can no longer be asked for: the GM is told next turn whose it was
+    // (src/lib/dm/left-out.ts). Out of a fight, where everyone acts at once.
+    notePassedOver(campaign, getActiveEncounter(campaignId) ? [] : leftOut(told, turnLines(context, turn), stopWordsFor(tableLanguage), actedFor(callsMade)));
     // And what the engine refused this turn and nothing made good, for the
     // next turn and for a question about it (src/lib/dm/refused-calls.ts).
     const fightNow = getActiveEncounter(campaignId);
