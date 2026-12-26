@@ -73,6 +73,7 @@ import { boardHudGates } from "@/lib/battlemap/hand-hud";
 import { effectiveMaxHp } from "@/lib/dm/condition-logic";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import { TurnHoldNote, turnHeldLine, useTurnHeld } from "@/app/campaigns/[campaignId]/TurnHoldNote";
+import { TurnAnsweringNote, turnAnsweringLine, useTurnAnswering } from "@/app/campaigns/[campaignId]/TurnAnswering";
 import type { CameraEvent, SceneState } from "@/lib/scene/state";
 import { SkyLayer } from "@/components/SkyLayer";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -438,6 +439,8 @@ export function BattleMapPanel({
   const [endingTurn, setEndingTurn] = useState(false);
   // The End Turn is in and the move waits on a watcher's stop (turn-hold.ts).
   const turnHeld = useTurnHeld(encounter);
+  // The acting hero's own move is still with the GM (TurnAnswering.tsx).
+  const turnAnswering = useTurnAnswering(encounter?.acting?.id);
   const turnKey = view.turn ? `${view.turn.tokenId}:${view.turn.round}` : "";
   const [seenTurn, setSeenTurn] = useState(turnKey);
   const [bannerKey, setBannerKey] = useState<string | null>(null);
@@ -1386,7 +1389,7 @@ export function BattleMapPanel({
     hint: [hudHint ?? (handAim?.active ? t("Choose the card's target on the board or in your hand, then play the card.") : cameraLocked ? t("The DM is steering the view") : boardHintText(t, { canDirect, tool, teleporting: Boolean(teleporting), held: Boolean(held), liveOrigin: Boolean(liveOrigin), pointing, drawing, targeting: Boolean(targeting), canMove, moveAimed: Boolean(livePending), scene, budgetLeft: view.budgetLeft, hasToken: Boolean(view.myTokenId) })), moveModeHint(t, moveMode, view.moves), areaAim.hint].filter(Boolean).join("\n"),
     notices: [...moveNotes.notes.map(note => note.text), ...(fieldRoll ? [fieldRoll.label] : []), ...(handStatus?.notice ? [handStatus.notice] : []), ...(areaAim.caught.length ? [t("Area catches: {names}", { names: areaAim.caught.join(", ") })] : []), ...(liveMeasure?.caught.length ? [t("Measured: {names}", { names: liveMeasure.caught.map(entry => entry.name).join(", ") })] : [])], error, pending: busy || endingTurn || Boolean(handStatus?.sending),
     controls: prompt && tokensById.has(prompt.tokenId) ? [{ id: "prompt-submit", label: t("Apply"), disabled: null }, { id: "prompt-cancel", label: t("Cancel input"), disabled: null }] : [
-      ...(myTurn && !scene && !targeting ? [{ id: "end-turn" as const, label: t("End turn"), disabled: endingTurn ? t("Ending turn…") : turnHeld ? turnHeldLine(turnHeld, true, t) : null }] : []),
+      ...(myTurn && !scene && !targeting ? [{ id: "end-turn" as const, label: t("End turn"), disabled: endingTurn ? t("Ending turn…") : turnHeld ? turnHeldLine(turnHeld, true, t) : turnAnswering ? turnAnsweringLine(t) : null }] : []),
       ...(undoFeet !== null && !targeting ? [{ id: "undo-move" as const, label: t("Undo {feet} ft", { feet: undoFeet }), disabled: null }] : []),
       ...(!cameraLocked ? [{ id: "fit" as const, label: t("Fit board"), disabled: null }] : []),
       ...(canDirect ? [{ id: "camera-pull" as const, label: t("Bring everyone here"), disabled: null }, { id: "camera-lock" as const, label: t("Lock view"), disabled: null }, { id: "camera-free" as const, label: t("Free view"), disabled: null }] : []),
@@ -1849,13 +1852,14 @@ export function BattleMapPanel({
           <button
             type="button"
             onClick={() => void endTurn()}
-            disabled={endingTurn || Boolean(turnHeld)}
-            aria-busy={turnHeld ? true : undefined}
+            disabled={endingTurn || Boolean(turnHeld) || turnAnswering}
+            aria-busy={turnHeld || turnAnswering ? true : undefined}
             className={END_TURN_BUTTON}
           >
             <span className="block font-display text-xs font-semibold uppercase tracking-[0.12em]">{turnHeld ? t("Ending turn…") : t("End turn")}</span>
           </button>
           {turnHeld ? <TurnHoldNote held={turnHeld} mine className="max-w-56 rounded bg-black/60 px-2 py-1" /> : null}
+          {turnAnswering && !turnHeld ? <TurnAnsweringNote className="max-w-56 rounded bg-black/60 px-2 py-1" /> : null}
         </div>
       ) : null}
       {/* Camera controls: corner buttons for everyone, the DM's pull and

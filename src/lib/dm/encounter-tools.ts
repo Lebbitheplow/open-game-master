@@ -54,6 +54,9 @@ import { getRoll } from "@/lib/db/rolls";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { initiativeParts } from "@/lib/roll-parts";
 import { getLatestDmMessage, insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
+import { getDmStatus } from "@/lib/dm/status";
+import { turnRequested } from "@/lib/dm/turn-requested";
+import { endTurnAnsweringLine, ownLineWaiting } from "@/lib/dm/own-line-waits-logic";
 import { closeStandInTurn, getDmTurn, listOpenPendingRolls, listPendingForTurn, openStandInTurn, saveDmTurn, setPendingAttack, type DmTurn } from "@/lib/db/dm-turns";
 import { currentTurnId, runInTurnScope } from "@/lib/dm/job-control";
 import { endTurnToolLine, endTurnWaitsLine, attackRollWithPlayer } from "@/lib/dm/open-roll-logic";
@@ -3358,12 +3361,29 @@ function endOwnTurnNow(campaignId: string, userId: string): boolean | "held" {
   if (attackRollWithPlayer(listOpenPendingRolls(campaignId), current.characterId, fightNow(encounter))) {
     return false;
   }
+  // Their own move is still with the GM (own-line-waits-logic.ts): ended
+  // now, the reply that answers it would find the turn gone.
+  if (ownMoveWithGm(campaignId, current.characterId)) {
+    return false;
+  }
   // A watcher who could answer a save this move rolls: the move waits on
   // their choice (src/lib/dm/turn-hold.ts).
   if (holdMoveForWatch(campaign, encounter, current.characterId)) {
     return "held";
   }
   return passOwnTurn(campaign, current.characterId);
+}
+
+// Whether the hero's own move since the GM last narrated is still waiting on
+// a GM reply that is owed or running. With no reply on its way (a person
+// runs the table, or the reply failed and the table reads its retry line)
+// nothing is being answered, and End turn is taken as before: a hold with
+// nothing to end it would lock the player in.
+export function ownMoveWithGm(campaignId: string, characterId: string): boolean {
+  if (getDmStatus(campaignId) === "idle" && !turnRequested(campaignId)) {
+    return false;
+  }
+  return ownLineWaiting(listRecentMessages(campaignId, 50), characterId) !== null;
 }
 
 // The move off a character's turn as their End Turn makes it.
@@ -3431,6 +3451,9 @@ export function endTurnRefusal(campaignId: string, userId: string): string {
     const ahead = enemiesAheadOf(encounter, current.characterId);
     if (withPlayer && !enemiesOwedTurn(encounter).length && !ahead.length) {
       return endTurnWaitsLine(withPlayer);
+    }
+    if (!enemiesOwedTurn(encounter).length && !ahead.length && ownMoveWithGm(campaignId, current.characterId)) {
+      return endTurnAnsweringLine(current.name);
     }
     const waiting = owedNamesForTable(encounter, ahead);
     if (waiting.length) {

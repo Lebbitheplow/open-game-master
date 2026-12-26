@@ -74,6 +74,7 @@ import type { InputKind } from "@/lib/campaign-types";
 import type { Floor } from "@/lib/db/campaigns";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import { turnHeldLine, useTurnHeld } from "@/app/campaigns/[campaignId]/TurnHoldNote";
+import { turnAnsweringLine, useTurnAnswering } from "@/app/campaigns/[campaignId]/TurnAnswering";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { prefersReducedMotion } from "@/lib/effects-mode";
 import { turnWords } from "@/lib/battlemap/turn-words";
@@ -408,6 +409,9 @@ function HandInner({
   // would fire ordinary arrows, so the card does not offer it there.
   const magicAmmo = hostOffers(capabilities, "magicAmmo");
   const turnHeld = useTurnHeld(encounter);
+  // Their own move is still with the GM: only the End turn card waits
+  // (TurnAnswering.tsx); the rest of the hand plays on.
+  const turnAnswering = useTurnAnswering(sheet?.id);
   const squareLight = hostOffers(capabilities, "handSquareLight");
   const cards = useMemo(() => {
     if (!sheet || !turn) return [];
@@ -422,8 +426,12 @@ function HandInner({
     // (turn-hold.ts): the turn takes nothing more but a reaction, and every
     // other card says why, End turn's own included.
     const ending = turnHeld?.characterId === sheet.id ? turnHeldLine(turnHeld, true, t) : null;
-    return ending ? dealt.map((card) => (card.cost === "reaction" ? card : { ...card, disabled: ending })) : dealt;
-  }, [sheet, turn, reactions, othersReactions, reactionsOnly, spells, trackAmmo, gear, blasts, summons, items, magicAmmo, waiting, board, meUserId, turnHeld, squareLight, t, locale]);
+    if (ending) {
+      return dealt.map((card) => (card.cost === "reaction" ? card : { ...card, disabled: ending }));
+    }
+    const answering = turnAnswering ? turnAnsweringLine(t) : null;
+    return answering ? dealt.map((card) => (card.intent.card === "basic" && card.intent.action === "end-turn" ? { ...card, disabled: answering } : card)) : dealt;
+  }, [sheet, turn, reactions, othersReactions, reactionsOnly, spells, trackAmmo, gear, blasts, summons, items, magicAmmo, waiting, board, meUserId, turnHeld, turnAnswering, squareLight, t, locale]);
 
   // Cards that spend one thing (spell slots, ki, superiority dice, gear, the
   // basic actions) gather under one card each (issue 528, hand-groups.ts).
@@ -753,6 +761,7 @@ function HandInner({
   const commit = useCallback(async () => {
     if (!picked || !sheet || sending || commitBusy.current) return;
     if (picked.intent.card === "basic" && picked.intent.action === "end-turn" && turnHeld?.characterId === sheet.id) { say(turnHeldLine(turnHeld, true, t)); return; }
+    if (picked.intent.card === "basic" && picked.intent.action === "end-turn" && turnAnswering) { say(turnAnsweringLine(t)); return; }
     if (inputBlocked && picked.cost !== "reaction" && picked.intent.card !== "reaction") { say(blockedReason); return; }
     if (!handReady(picked, aim, choices)) { say(picked.asks === "trigger" && !choices.trigger?.trim() ? t("Name the trigger first.") : picked.summon && !choices.choice ? t("Choose the creature first.") : t("Pick a target or an area first.")); return; }
     if (picked.compose) {
@@ -862,7 +871,7 @@ function HandInner({
       commitBusy.current = false;
       setSending(false);
     }
-  }, [picked, raised, sheet, sending, sentence, campaignId, aim, attachedRiders, choices, signature, setPending, onReactionSent, boardName, setInput, clearAim, say, toComposer, inputBlocked, blockedReason, boardNative, turnHeld, t, suggestAsking, clearSuggest, noticeKey]);
+  }, [picked, raised, sheet, sending, sentence, campaignId, aim, attachedRiders, choices, signature, setPending, onReactionSent, boardName, setInput, clearAim, say, toComposer, inputBlocked, blockedReason, boardNative, turnHeld, turnAnswering, t, suggestAsking, clearSuggest, noticeKey]);
 
   const nativePanel = useMemo<BoardPanel | null>(() => {
     if (!boardNative) return null;

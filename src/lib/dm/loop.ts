@@ -17,15 +17,14 @@ import { registerDmWaker } from "@/lib/dm/wake";
 import { publishPersisted } from "@/lib/events";
 import { runsAiTurns } from "@/lib/workshop/kind";
 import { SESSION_REASON } from "@/lib/dm/session-hold-logic";
+import { requestedTurns } from "@/lib/dm/turn-requested";
 
 declare global {
-  var __odmTurnRequested: Set<string> | undefined;
   var __odmTurnOwedAfterDice: Set<string> | undefined;
 }
 
-function requested() {
-  return (globalThis.__odmTurnRequested ??= new Set<string>());
-}
+// Kept in turn-requested.ts, where End turn can ask it without the loop.
+const requested = requestedTurns;
 
 // The tables owed a turn once the turn parked on a player's dice is told.
 function owedAfterDice() {

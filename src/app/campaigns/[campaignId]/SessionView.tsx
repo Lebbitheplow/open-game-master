@@ -102,6 +102,7 @@ import { ScareFlash } from "@/components/ScareFlash";
 import type { SoundSteering } from "@/app/campaigns/[campaignId]/SoundPanel";
 import type { CampaignState } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import { GmDeskProvider, type GmDesk } from "@/app/campaigns/[campaignId]/GmDesk";
+import { TurnAnsweringProvider, answeringCharacter } from "@/app/campaigns/[campaignId]/TurnAnswering";
 import { scaresOn } from "@/lib/dm/scare-logic";
 import { InitiativeRibbon, PartyRail, QuestGlance, RollToast, SceneBackdrop, TabletopChronicle } from "@/app/campaigns/[campaignId]/CinematicParts";
 import { sceneWithWords } from "@/app/campaigns/[campaignId]/ElsewhereBadge";
@@ -310,6 +311,9 @@ export function SessionView({
   const turnChime = useTurnChime();
   const { campaign, me, sheets, messages, pendingRolls, auditLog, levelUps, locations, dmStatus, caps } =
     state;
+  // The hero whose own move the GM is still answering: their End turn waits
+  // (TurnAnswering.tsx).
+  const turnAnswering = useMemo(() => answeringCharacter(messages, dmStatus, state.encounter), [messages, dmStatus, state.encounter]);
   // The unsent line survives the builder opened over the table, which draws
   // in the table's place and unmounts it (composer-draft.ts).
   const [input, setInput] = useState(() => heldDraft(campaign?.id ?? "", me?.id ?? ""));
@@ -1523,6 +1527,7 @@ export function SessionView({
     <ChronicleJumpProvider value={chronicleJump}>
     <EquipmentArtProvider genre={campaign.genre}>
     <GmDeskProvider value={gmDesk}>
+    <TurnAnsweringProvider value={turnAnswering}>
     <main className="theme-table cine-stage flex h-dvh flex-col" data-session-view={sessionLayout ? shownStageView : undefined} data-side-board={boardInPanel ? "" : undefined}
       data-prep={prepOpen ? "" : undefined}
       data-addon-theme={sessionTheme ? "" : undefined}
@@ -1993,6 +1998,7 @@ export function SessionView({
         )
       ) : null}
     </main>
+    </TurnAnsweringProvider>
     </GmDeskProvider>
     </EquipmentArtProvider>
     </ChronicleJumpProvider>
