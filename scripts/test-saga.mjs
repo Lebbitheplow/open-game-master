@@ -456,7 +456,9 @@ test("an exhausted act renders the breather line; a finished saga the aftermath 
     }
   });
   const finished = renderArcForPrompt(exhausted);
-  assert.ok(finished.includes("a sequel saga will be planned at the chapter break"));
+  assert.ok(finished.includes("The saga has reached its end. Play the homecoming"));
+  assert.ok(finished.includes("nothing new is planned unless the party lead asks for it"), "a finished saga rests: no sequel is promised");
+  assert.ok(!finished.includes("sequel saga will be planned"));
 });
 
 test("finished acts collapse to their sketch milestone in the render", () => {

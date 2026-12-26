@@ -112,6 +112,7 @@ import {
 } from "@/app/campaigns/[campaignId]/NarrationFailureBanner";
 import { AudioWaitingBanner } from "@/app/campaigns/[campaignId]/AudioWaitingBanner";
 import { EmbeddingLanguageBanner } from "@/app/campaigns/[campaignId]/EmbeddingLanguageBanner";
+import { StoryEndingBanner } from "@/app/campaigns/[campaignId]/StoryEndingBanner";
 import { revealSettingsRow } from "@/app/campaigns/[campaignId]/reveal-settings-row";
 import { seesEmbeddingWarning } from "@/lib/embedding-language-logic";
 import { readingKey } from "@/lib/language/understands-logic";
@@ -1158,14 +1159,19 @@ export function SessionView({
       ) : null,
     [embeddingWarning, steersStory, selectPanelView],
   );
+  // The story has reached its end: the lead is asked whether it stops here
+  // or goes on (StoryEndingBanner.tsx). Theirs alone, on a host that asks,
+  // and never over a campaign that has already ended.
+  const storyEnding = isLead && campaign?.status === "active" && hostOffers(capabilities, "storyEnding") ? state.storyEnding : null;
   const tableNotice = useMemo(
     () => (
       <>
         {embeddingBanner}
         {narrationNotice}
+        {campaign ? <StoryEndingBanner campaignId={campaign.id} title={campaign.title} ending={storyEnding} /> : null}
       </>
     ),
-    [embeddingBanner, narrationNotice],
+    [embeddingBanner, narrationNotice, campaign, storyEnding],
   );
   // A shop's Browse wares in the chat: the Market on that shop, in the side
   // panel at a desk and in place of the table on a phone.

@@ -11,7 +11,9 @@
 //    fight, a question and a rest, and closed when the moment ends; steps
 //    ticked on beats ahead by the calls that do them and by a judge that
 //    reads the whole act; a claim checked against the record; a beat that
-//    closes by itself; a refresh that reads the act so far.
+//    closes by itself; a refresh that reads the act so far; a finished saga
+//    that rests, the homecoming, and the lead asked once whether the story
+//    ends here or goes on.
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
@@ -32,7 +34,8 @@ process.env.DM_CHAPTER_FIGHT_OVERRUN = "20";
 register("./lib/register-alias.mjs", import.meta.url);
 
 const { closeHold, holdStands } = await import("../src/lib/dm/chapter-logic.ts");
-const { applyArcDelta, normalizeStoryArc, renderArcForPrompt } = await import("../src/lib/dm/arc-logic.ts");
+const { actTransition, applyArcDelta, completeBeat, normalizeStoryArc, renderArcForPrompt, restSaga, sagaComplete, storyRests } = await import("../src/lib/dm/arc-logic.ts");
+const { HOMECOMING_LINES, endingDue, endingOpen, endingRecordOf } = await import("../src/lib/dm/story-ending-logic.ts");
 const { closeTickedBeats, openActBeats, passagesForSteps, passagesOf, tickWaypoints, tickedOut } = await import("../src/lib/dm/waypoint-logic.ts");
 
 let passed = 0;
@@ -195,6 +198,68 @@ const ticks = (arc, number) => (arc.beats[number - 1].waypoints ?? []).map((wayp
   ok("each open step is handed the passages of the act that share its own words");
 }
 
+// The saga's last act with its last beat in play: the Tidefather at the altar.
+function finale(ticked = false) {
+  const arc = harrowmere({ 3: { status: "done" }, 4: { status: "done" }, 5: { status: "done" }, 6: { status: "done" } });
+  return normalizeStoryArc({
+    ...arc,
+    beats: [
+      ...arc.beats,
+      { text: "In the shattered chapel the Tidefather rises through the gap in the ward, and the party settles its fate.", act: 3, status: "active", waypoints: [step("fight", "The Tidefather", ticked), step("narrative", "The Tidefather is bound again or ended", ticked)] },
+    ],
+    saga: { ...arc.saga, sketches: arc.saga.sketches.map((sketch) => ({ ...sketch, status: sketch.act === 3 ? "detailed" : "done" })) },
+  });
+}
+
+// ---- pure: a finished saga rests, and its lead is asked once --------------------------
+{
+  const playing = finale();
+  assert.equal(sagaComplete(playing), false);
+  assert.equal(restSaga(playing, 40), playing, "a saga still in play does not rest");
+  const done = completeBeat(playing, 7).arc;
+  assert.equal(sagaComplete(done), true);
+  assert.equal(storyRests(done), false, "finished, and not yet marked at rest");
+  const rested = restSaga(done, 40);
+  assert.deepEqual(rested.saga.rest, { since: 40 });
+  assert.equal(storyRests(rested), true);
+  assert.equal(restSaga(rested, 99), rested, "the rest keeps the line it began on");
+  assert.deepEqual(normalizeStoryArc(JSON.parse(text(rested))).saga.rest, { since: 40 }, "and survives the round trip to storage");
+
+  // The table hears the saga close with its last act, though no sequel follows.
+  const told = actTransition(playing, rested);
+  assert.equal(told.ended.act, 3);
+  assert.equal(told.ended.sagaEnded, true);
+  assert.equal(told.ended.sagaTitle, "The Drowned Bell of Harrowmere");
+  assert.equal(told.began, null, "and no new act begins over the ending");
+
+  // What the GM is told: the homecoming, and no new hook. Told a sequel
+  // "will be planned at the chapter break", the run's narrator closed a last
+  // quiet scene on "footsteps in the shallows".
+  const render = renderArcForPrompt(rested);
+  assert.match(render, /The saga has reached its end\. Play the homecoming and let the party savor the outcome/);
+  assert.match(render, /The story rests here: nothing new is planned unless the party lead asks for it\. Open no new hook: no new threat, no stranger with a job, no ominous last line\./);
+  assert.doesNotMatch(render, /sequel|will be planned/);
+  ok("a saga played to its end rests: the table hears it close, nothing follows, and the GM is told to play the homecoming with no new hook");
+}
+
+{
+  const base = { rests: true, sagaIndex: 1, record: null, linesSinceEnd: HOMECOMING_LINES, held: false };
+  assert.equal(endingDue(base), true);
+  assert.equal(endingDue({ ...base, linesSinceEnd: HOMECOMING_LINES - 1 }), false, "the homecoming has its lines first");
+  assert.equal(endingDue({ ...base, held: true }), false, "never in the middle of a fight or a roll");
+  assert.equal(endingDue({ ...base, rests: false }), false);
+  assert.equal(endingDue({ ...base, record: { sagaIndex: 1, state: "asked" } }), false, "asked once");
+  assert.equal(endingDue({ ...base, record: { sagaIndex: 1, state: "later" } }), false, "an answer of not now is an answer: the story rests");
+  assert.equal(endingDue({ ...base, sagaIndex: 2, record: { sagaIndex: 1, state: "continue" } }), true, "the next saga's own ending asks again");
+  assert.equal(endingOpen(true, 1, { sagaIndex: 1, state: "asked" }), true);
+  assert.equal(endingOpen(true, 1, { sagaIndex: 1, state: "later" }), false);
+  assert.equal(endingOpen(false, 1, { sagaIndex: 1, state: "asked" }), false);
+  assert.deepEqual(endingRecordOf({ sagaIndex: 2, state: "continue", storyEnding: null }), { sagaIndex: 2, state: "continue" });
+  assert.equal(endingRecordOf({ sagaIndex: 0, state: "asked" }), null);
+  assert.equal(endingRecordOf({ sagaIndex: 1, state: "maybe" }), null);
+  ok("the lead is asked once a saga, after the homecoming and outside any moment the table is in");
+}
+
 // ---- a scripted model -----------------------------------------------------------------
 // Answers by what the request's system prompt asks for, so a test never has
 // to count calls. `script` holds what each kind answers next.
@@ -260,7 +325,9 @@ function fresh(answers = {}) {
 }
 
 const { createUser } = await import("../src/lib/db/users.ts");
-const { createCampaign, getCampaignById, setCampaignStatus, setFloor, setStoryArc, updateStorySettings, allocateSeq } = await import("../src/lib/db/campaigns.ts");
+const { createCampaign, getCampaignById, setCampaignStatus, setDmMode, setFloor, setStoryArc, updateStorySettings, allocateSeq } = await import("../src/lib/db/campaigns.ts");
+const { dmQueueDepth } = await import("../src/lib/dm/queue.ts");
+const { answerEnding, storyAtRest, storyEndingOn } = await import("../src/lib/dm/story-ending.ts");
 const { createSheet } = await import("../src/lib/db/sheets.ts");
 const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { insertCampaignMessage, listMessagesPage } = await import("../src/lib/db/messages.ts");
@@ -270,6 +337,40 @@ const { openShortRestWindow } = await import("../src/lib/db/clock.ts");
 const { maybeCloseChapter } = await import("../src/lib/dm/chapter-close.ts");
 const { claimBeat } = await import("../src/lib/dm/arc.ts");
 const { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } = await import("../src/lib/dm/waypoint-tick.ts");
+
+// The sequel a planner writes when the lead says the story goes on.
+const boss = (name) => ({ name, detail: "x" });
+const SEQUEL = {
+  previousResolution: "The party bound the Tidefather at Osseth's altar.",
+  title: "The Unspoken Line",
+  premise: "With the bell silent, Harrowmere's divers go down for what the drowned quarter still holds.",
+  stakes: "What they bring up was sunk for a reason.",
+  antagonist: "Salvage-master Dain, who will sell anything the lake gives back.",
+  actPlan: [
+    { title: "The Quiet Shore", place: "Harrowmere's waterfront", milestone: "The first salvage comes up wrong", boss: boss("The Hook Crew"), allies: [], hooks: [] },
+    { title: "The Dried Cove", place: "The dried cove", milestone: "The buyers are found", boss: boss("Factor Yle"), allies: [], hooks: [] },
+    { title: "The Deep Stair", place: "The deep stair", milestone: "The divers are brought back", boss: boss("The Stair Warden"), allies: [], hooks: [] },
+    { title: "The Salvage Court", place: "The salvage court", milestone: "The trade is ended", boss: boss("Salvage-master Dain"), allies: [], hooks: [] },
+  ],
+  finale: "End the salvage trade or take it over.",
+  finaleBoss: boss("Salvage-master Dain"),
+  cast: [{ name: "Vesh", role: "keeper of the ward", agenda: "keep the line unbroken" }],
+  subArcs: [],
+};
+const SEQUEL_OPENING = {
+  beats: [
+    { text: "A diver surfaces with a bell-clapper that hums", waypoints: [step("place", "Harrowmere's waterfront")] },
+    { text: "The Hook Crew come for it by night", waypoints: [step("fight", "The Hook Crew")] },
+    { text: "The clapper's buyer is named", waypoints: [step("npc", "Factor Yle")] },
+  ],
+  events: [],
+};
+async function queueIdle(campaignId) {
+  for (let waited = 0; dmQueueDepth(campaignId) > 0; waited += 20) {
+    assert.ok(waited < 20_000, "the queue ran dry");
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
+}
 
 const lead = createUser(`lead${randomBytes(3).toString("hex")}`, "x", { isAdmin: true });
 function say(campaignId, author, content, sheetId = null) {
@@ -496,6 +597,83 @@ try {
     assert.match(refresh.system, /An annotation says what the table DID, never what it has not done yet/);
     assert.match(refresh.system, /a beat ahead of \[NOW\] counts when the party already did what it is about/);
     ok("a beat ticked out closes by itself, and the refresh is given the act's earlier chapters");
+  }
+
+  // ---- #7: the saga ends, the story rests, and the lead is asked once ------------------
+  {
+    // The run's finale: the line after "comes to a close, and with it the
+    // saga" was "Act I begins: the saga of ...", in the same close.
+    const game = table("The end", finale(true));
+    play(game, 20);
+    fresh({ sequel: () => SEQUEL, opening: () => SEQUEL_OPENING, recap: () => ({ title: "The Tidefather Rises", recap: "You bound the thing under the bell." }) });
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    const rested = game.arc();
+    assert.equal(sagaComplete(rested), true);
+    assert.equal(rested.saga.sagaIndex, 1, "no sequel replaced the saga");
+    assert.equal(typeof rested.saga.rest.since, "number");
+    assert.equal(sent("sequel").length + sent("opening").length + sent("course").length, 0, "nothing is planned, and no plan ahead is checked");
+    const told = notes(game.id).join("\n");
+    assert.match(told, /Act III, "The Tidefather Rises", comes to a close, and with it the saga of "The Drowned Bell of Harrowmere"\. You bound the thing under the bell\./);
+    assert.doesNotMatch(told, /begins/, "no new act is announced while the heroes still stand in the nave");
+    assert.equal(storyEndingOn(getCampaignById(game.id)), null, "and the lead is not asked in the breath that ends the finale");
+
+    // The homecoming has its lines first.
+    play(game, 4);
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    assert.equal(storyEndingOn(getCampaignById(game.id)), null);
+    // And the question never goes up in the middle of a fight.
+    play(game, 2);
+    const brawl = fight(game, "A dockside brawl");
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    assert.equal(storyEndingOn(getCampaignById(game.id)), null);
+    endEncounter(brawl.id, "victory");
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    assert.deepEqual(storyEndingOn(getCampaignById(game.id)), { saga: "The Drowned Bell of Harrowmere", sagaIndex: 1 }, "then the lead is asked");
+
+    // Not now: the question is put away, the story rests, the choice stays.
+    assert.deepEqual(answerEnding(game.id, "later"), { ok: true });
+    assert.equal(storyEndingOn(getCampaignById(game.id)), null);
+    play(game, 12);
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    assert.equal(storyEndingOn(getCampaignById(game.id)), null, "asked once: it does not come back by itself");
+    assert.deepEqual(storyAtRest(getCampaignById(game.id)), { saga: "The Drowned Bell of Harrowmere", sagaIndex: 1 }, "the Story panel still offers the choice");
+    assert.equal(sent("sequel").length, 0, "with no answer the story rests");
+
+    // Keep playing: the next saga is plotted then, and announced.
+    assert.deepEqual(answerEnding(game.id, "continue"), { ok: true });
+    await queueIdle(game.id);
+    const next = game.arc();
+    assert.equal(next.saga.sagaIndex, 2);
+    assert.equal(next.saga.title, "The Unspoken Line");
+    assert.equal(next.saga.rest, undefined);
+    assert.match(next.saga.priorSagas[0].resolution, /bound the Tidefather/);
+    assert.match(notes(game.id).join("\n"), /Act I, "The Quiet Shore", begins: the saga of "The Unspoken Line"\./);
+    assert.equal(storyAtRest(getCampaignById(game.id)), null);
+    assert.deepEqual(answerEnding(game.id, "end"), { error: "The story has not reached its end." }, "an answer with no question standing is refused");
+    assert.equal(getCampaignById(game.id).status, "active");
+    ok("the saga ends and rests; the lead is asked once after the homecoming; not now leaves it at rest; keep playing plots the next saga");
+  }
+
+  {
+    // End the story here: the campaign is finished the way the app knows it.
+    const game = table("Ended here", restSaga(completeBeat(finale(), 7).arc, 0));
+    play(game, 8);
+    fresh();
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    assert.ok(storyEndingOn(getCampaignById(game.id)));
+    assert.deepEqual(answerEnding(game.id, "end"), { ok: true });
+    assert.equal(getCampaignById(game.id).status, "ended");
+    assert.equal(storyEndingOn(getCampaignById(game.id)), null);
+    assert.equal(requests.length, 0, "ending plans nothing");
+
+    // A person in the GM's seat ends their own story, from the settings.
+    const human = table("A person's table", restSaga(completeBeat(finale(), 7).arc, 0));
+    setDmMode(human.id, "human", lead.id);
+    play(human, 8);
+    await maybeCloseChapter(human.id, { beatCompleted: false });
+    assert.equal(storyEndingOn(getCampaignById(human.id)), null);
+    assert.equal(storyAtRest(getCampaignById(human.id)), null);
+    ok("ending the story marks the campaign ended, and a human GM's table is never asked");
   }
 
   console.log(`\n${passed} checks passed.`);

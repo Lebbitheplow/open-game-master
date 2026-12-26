@@ -67,6 +67,7 @@ import type { TableBreak } from "@/lib/dm/table-break-logic";
 import { timerFrom, type TableTimer } from "@/lib/dm/table-timer-logic";
 import { curtainFrom, type TableCurtain } from "@/lib/dm/table-curtain-logic";
 import { sessionHoldFrom, type SessionHold } from "@/lib/dm/session-hold-logic";
+import type { StoryEnding } from "@/lib/dm/story-ending-logic";
 import { registerWorkshopClasses } from "@/lib/classes/workshop-registry";
 import { registerPackClasses, type PackClassTable } from "@/lib/classes/pack-class-registry";
 import { revealIsNews, STAGE_HEARD_MAX } from "@/lib/dice/roll-stage-logic";
@@ -415,6 +416,9 @@ export type CampaignState = {
   // Between sessions: which one ended, when and by whom
   // (src/lib/dm/session-hold.ts); null while the table plays.
   sessionHold: SessionHold | null;
+  // The story has reached its end and its lead is asked whether it stops
+  // here or goes on (src/lib/dm/story-ending.ts); null otherwise.
+  storyEnding: StoryEnding | null;
   narrationAudio: Record<string, string>;
   // `live` marks a passage offered while it is still being rendered
   // (tts_stream): heard now, by whoever is at the table now.
@@ -557,6 +561,7 @@ const initialState: CampaignState = {
   tableTimer: null,
   curtain: null,
   sessionHold: null,
+  storyEnding: null,
   narrationAudio: {},
   latestTts: null,
   recentRolls: [],
@@ -986,6 +991,12 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
         case "session_started":
           next.sessionHold = null;
           return next;
+        case "story_ending": {
+          // Asked, or settled by the lead's answer (which carries none).
+          const asked = payload.storyEnding as StoryEnding | null | undefined;
+          next.storyEnding = asked && typeof asked.saga === "string" ? { saga: asked.saga, sagaIndex: Number(asked.sagaIndex) || 1 } : null;
+          return next;
+        }
         case "location_map_ready":
           next.locations = state.locations.map((location) =>
             location.id === payload.locationId
@@ -1475,6 +1486,7 @@ const PERSISTED_EVENTS = [
   "table_curtain",
   "session_ended",
   "session_started",
+  "story_ending",
   // Each of these has a case above and was published for the table, but was
   // never listened for, so it only showed after a reload: the party record
   // (purse, pack, travel formation), a painted NPC portrait, the Director's
@@ -1778,6 +1790,7 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
           tableTimer: timerFrom({ timer: data.tableTimer ?? null }),
           curtain: data.curtain ? curtainFrom({ ...data.curtain, down: true }) : null,
           sessionHold: data.sessionHold ?? null,
+          storyEnding: data.storyEnding ?? null,
           titleCard: data.titleCard ?? null,
           titleCardQueue: [],
           lastSeq,

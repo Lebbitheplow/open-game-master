@@ -1,7 +1,7 @@
 import { GUESS_IS_NOT_EVENT } from "@/lib/dm/fact-logic";
 import { withLanguage } from "@/lib/dm/table-language-logic";
 import { campaignSeats, getCampaignById, latestSeq, setStoryArc } from "@/lib/db/campaigns";
-import { listChapters } from "@/lib/db/chapters";
+import { getOpenChapter, listChapters, setChapterAct } from "@/lib/db/chapters";
 import { slainFoeNames } from "@/lib/db/encounters";
 import { retireArcQuests } from "@/lib/db/quests";
 import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
@@ -56,6 +56,8 @@ import {
   parseSagaUpgradeJson,
   renderArcForPrompt,
   sagaComplete,
+  restSaga,
+  storyRests,
   actTransition,
   parseActRecapJson,
   recordActRecap,
@@ -75,7 +77,7 @@ import { beatGated, openWaypoints, tickWaypoints } from "@/lib/dm/waypoint-logic
 import { judgeWaypoints } from "@/lib/dm/waypoint-tick";
 import { publishTitleCard } from "@/lib/dm/scene-state";
 import { insertCampaignMessage } from "@/lib/db/messages";
-import { publishEphemeral, publishWithSeq } from "@/lib/events";
+import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
 import { requestUtilityMessage } from "@/lib/dm/model";
 import { trackUtilityCall } from "@/lib/dm/call-tracker";
 import { isStageEnabled } from "@/lib/dm/stages";
@@ -602,7 +604,7 @@ export function handleCompleteBeat(
         ? {
             note: nextSketchAct(advanced.arc)
               ? "That act is complete; the next act will be planned at the chapter break. Play a breather or transition scene until then."
-              : "That was the saga's last beat; what comes next will be plotted at the chapter break. Play the aftermath.",
+              : "That was the saga's last beat. Play the homecoming and open no new hook: nothing new is planned unless the party lead asks for it.",
           }
         : { nextBeat: advanced.arc.beats[nextActive - 1].text }),
     },
@@ -1236,7 +1238,9 @@ async function changeCourse(
   chapter: ClosedChapter,
   fallenLine: string,
 ): Promise<StoryArc> {
-  if (arc.saga?.concluded || !courseMayChange(arc, chapter.index)) {
+  // A saga played to its end has no plan ahead to check: the check used to
+  // be asked at every close of a story that was already over.
+  if (arc.saga?.concluded || sagaComplete(arc) || !courseMayChange(arc, chapter.index)) {
     return arc;
   }
   const verdict = await checkCourse(campaignId, arc, chapter, fallenLine);
@@ -1410,16 +1414,18 @@ export async function refreshStoryArc(
   }
 }
 
-// An exhausted arc gets its next stretch of plot: the sequel saga when the
-// whole saga is played out, the next sketched act when one is waiting, or
-// a whole-act extension for a saga-less arc whose upgrade has not landed.
-// Returns the arc unchanged when it still has open beats or planning fails.
+// An exhausted arc gets its next stretch of plot: the next sketched act when
+// one is waiting, or a whole-act extension for a saga-less arc whose upgrade
+// has not landed. A saga played out gets none: it rests (arc-logic.ts
+// restSaga) until the party lead says the story goes on, and its sequel is
+// plotted then (continueStory below). Returns the arc unchanged when it
+// still has open beats or planning fails.
 async function planNextAct(campaignId: string, arc: StoryArc): Promise<StoryArc> {
   if (!arcExhausted(arc)) {
     return arc;
   }
   if (sagaComplete(arc)) {
-    return chainSaga(campaignId, arc);
+    return restSaga(arc, latestSeq(campaignId));
   }
   if (nextSketchAct(arc)) {
     return detailNextAct(campaignId, arc);
@@ -1428,6 +1434,46 @@ async function planNextAct(campaignId: string, arc: StoryArc): Promise<StoryArc>
     return extendStoryArc(campaignId, arc);
   }
   return arc;
+}
+
+// The party lead said the story goes on (src/lib/dm/story-ending.ts): the
+// sequel saga is plotted from the finished one and announced. Runs on the
+// campaign's DM queue. True when a new saga stands; false when the story was
+// not at rest or the plan could not be written, in which case it rests on
+// and the lead can ask again.
+export async function continueStory(campaignId: string): Promise<boolean> {
+  try {
+    const campaign = getCampaignById(campaignId);
+    if (!campaign?.storyArc || !storyRests(campaign.storyArc)) {
+      return false;
+    }
+    setDmStatus(campaignId, "plotting_arc");
+    let next = await chainSaga(campaignId, campaign.storyArc);
+    if (next === campaign.storyArc || arcExhausted(next)) {
+      console.warn(`[arc] campaign ${campaignId}: the next saga was not planned; the story rests on`);
+      return false;
+    }
+    next = await announceActs(campaignId, campaign.storyArc, next, true);
+    storeArc(campaignId, next, campaign.storyArc);
+    // The lead's arc card reads the new saga as it lands.
+    publishEphemeral(campaignId, "arc_updated", {});
+    // The chapter in play belongs to the new saga's first act from here on.
+    const open = getOpenChapter(campaignId);
+    const stamped = open ? setChapterAct(open.id, currentAct(next), sagaIndexOf(next)) : null;
+    if (stamped) {
+      publishPersisted(campaignId, "chapter_updated", { chapter: stamped });
+    }
+    const withWorld = await ensureWorldArcs(campaignId, next);
+    if (withWorld !== next) {
+      storeArc(campaignId, withWorld, next);
+    }
+    return true;
+  } catch (error) {
+    console.error(`[arc] campaign ${campaignId}: the next saga could not be planned`, error);
+    return false;
+  } finally {
+    setDmStatus(campaignId, "idle");
+  }
 }
 
 // Mid-chapter retry of the planning that failed at the last chapter close

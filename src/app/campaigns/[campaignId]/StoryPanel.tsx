@@ -17,7 +17,8 @@ import { ui } from "@/lib/ui";
 import type { Chapter } from "@/lib/db/chapters";
 import { romanNumeral, type PublicAct, type StoryArc } from "@/lib/dm/arc-logic";
 import { MAX_BEAT_TEXT, type BeatEdit } from "@/lib/dm/arc-edit-logic";
-import { offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
+import { hostOffers, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
+import { answerStoryEnding } from "@/app/campaigns/[campaignId]/StoryEndingBanner";
 import { ExportMenu } from "./ExportMenu";
 import { NpcReviewPanel } from "./NpcReviewPanel";
 import { DictateField } from "@/components/DictateField";
@@ -336,7 +337,13 @@ function ArcCard({ campaignId }: { campaignId: string }) {
   const [beatError, setBeatError] = useState("");
   // Plotting an arc is the story model's work; with none configured the
   // button and the promise that one gets written both go.
-  const canPlot = offersStoryModel(useCapabilities());
+  const capabilities = useCapabilities();
+  const canPlot = offersStoryModel(capabilities);
+  // The story at rest (src/lib/dm/story-ending.ts): the choice the lead's
+  // banner offered stays here after "Not now".
+  const asksEnding = hostOffers(capabilities, "storyEnding");
+  const [endingBusy, setEndingBusy] = useState(false);
+  const [endingError, setEndingError] = useState("");
 
   useEffect(() => {
     if (!expanded) {
@@ -432,6 +439,26 @@ function ArcCard({ campaignId }: { campaignId: string }) {
     }
   }
 
+  async function answerEnding(answer: "continue" | "end") {
+    if (endingBusy || !arc?.saga) {
+      return;
+    }
+    setEndingBusy(true);
+    setEndingError("");
+    const problem = await answerStoryEnding(campaignId, answer, arc.saga.title, t);
+    setEndingError(problem);
+    if (problem || answer === "end") {
+      setEndingBusy(false);
+      return;
+    }
+    // The new saga is written on the GM's queue; the card reads it again
+    // when it lands (arc_updated), and after a short hold either way.
+    setTimeout(() => {
+      setEndingBusy(false);
+      setReloadArc((current) => current + 1);
+    }, 6_000);
+  }
+
   const openThreads = arc?.subArcs.filter(
     (subArc) => subArc.status === "active" || subArc.status === "pending",
   );
@@ -479,6 +506,24 @@ function ArcCard({ campaignId }: { campaignId: string }) {
                     {t("· act {act} of {total}", { act: currentAct, total: arc.saga.plannedActs })}
                   </span>
                 </p>
+              ) : null}
+              {asksEnding && arc.saga?.rest && aheadSketches.length === 0 && arc.beats.every((beat) => beat.status === "done" || beat.status === "skipped") ? (
+                <div className="reveal rounded-lg border border-amber-500/35 bg-amber-500/[0.07] p-2.5" data-story-rests="">
+                  <p className="eyebrow text-[10px] text-amber-300/90">{t("The story has reached its end")}</p>
+                  <p className="mt-1 text-xs leading-5 text-stone-300">
+                    {t("Nothing new is planned while the story rests. Keep playing and a new story is written for this party, or end the campaign here.")}
+                  </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                    <button type="button" disabled={endingBusy} onClick={() => void answerEnding("continue")} className={ui.btnSmall} data-story-rests-answer="continue">
+                      {endingBusy ? <Loader2 className="size-3.5 animate-spin" /> : null}
+                      {t("Keep playing")}
+                    </button>
+                    <button type="button" disabled={endingBusy} onClick={() => void answerEnding("end")} className={ui.btnSmall} data-story-rests-answer="end">
+                      {t("End the story here")}
+                    </button>
+                  </div>
+                  {endingError ? <p className="live-in mt-1 text-xs text-red-300">{endingError}</p> : null}
+                </div>
               ) : null}
               <p className="text-xs leading-5 text-stone-300">{arc.premise}</p>
               {arc.stakes ? (

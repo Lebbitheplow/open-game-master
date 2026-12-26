@@ -1279,6 +1279,7 @@
     "lib/dm/romance-held-logic.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/romance-stage-logic.ts#str-eq": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/session-hold-logic.ts#str-eq": [["key",1,"an RSVP's stored answer"]],
+    "lib/dm/story-ending-logic.ts#str-list": [["key",1,"the lead's answer to a story at its end, against the three fixed answers the route's schema takes (continue, end, later): the engine's own vocabulary, read back from the table's stored event"]],
     "lib/dm/sheet-view.ts#str-key": [["key",1,"a sheet's private field names (the notes and the opt-ins) the audit delta blanks (engine vocabulary)"]],
     "lib/dm/swallow-logic.ts#toLowerCase": [["english-source",4,"SRD 5.1 and content-pack stat-block text: a swallowing creature's line read for its rule (scripts/test-swallow.mjs reads every SRD swallower); a line it cannot read leaves the swallow blinded and restrained, as before"],["key",1,"condition label (engine vocabulary)"]],
     "lib/dm/swallow-logic.ts#str-eq": [["key",1,"condition label (engine vocabulary)"]],

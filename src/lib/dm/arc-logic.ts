@@ -196,6 +196,11 @@ export type Saga = {
   // The chapter at whose close the plan last changed course (a re-plot or
   // an early conclusion); courseMayChange spaces the next one from it.
   turnedAt?: number;
+  // The saga is played out and the story rests: nothing new is planned
+  // until the party lead says the story goes on (restSaga). `since` is the
+  // last line of play when the saga was found finished, which is where the
+  // homecoming begins and what the lead's question is timed from.
+  rest?: { since: number };
 };
 
 // Whether the plan AHEAD still fits the story: it holds; the table already
@@ -734,6 +739,7 @@ function normalizeSaga(raw: unknown): Saga | null {
   const highestAct = sketches[sketches.length - 1].act;
   const concluded = str(record.concluded, FIELD_CAP);
   const turnedAt = posInt(record.turnedAt);
+  const restSince = Number((record.rest as Record<string, unknown> | null | undefined)?.since);
   return {
     title,
     plannedActs: Math.min(Math.max(posInt(record.plannedActs) ?? highestAct, highestAct), MAX_ACTS),
@@ -743,6 +749,7 @@ function normalizeSaga(raw: unknown): Saga | null {
     priorSagas,
     ...(concluded ? { concluded } : {}),
     ...(turnedAt !== null ? { turnedAt } : {}),
+    ...(Number.isInteger(restSince) && restSince >= 0 ? { rest: { since: restSince } } : {}),
   };
 }
 
@@ -972,13 +979,16 @@ export function actTransition(before: StoryArc, after: StoryArc): ActTransition 
       };
     }
   } else if (actFinished(after, act) && !actRecapFor(after, act, afterSaga)) {
+    // The saga's last act: the table hears the saga close with it, though
+    // no sequel follows (a finished saga rests).
+    const sagaEnded = sagaComplete(after);
     ended = {
       act,
       sagaIndex: afterSaga,
       title: actTitle(after, act),
-      sagaEnded: false,
+      sagaEnded,
       sagaTitle: after.saga?.title ?? "",
-      resolution: "",
+      resolution: sagaEnded ? (after.saga?.concluded ?? "") : "",
     };
   }
   let began: ActTransition["began"] = null;
@@ -1879,6 +1889,7 @@ function cloneSaga(saga: Saga | null): Saga | null {
     })),
     finaleBoss: saga.finaleBoss ? { ...saga.finaleBoss } : null,
     priorSagas: saga.priorSagas.map((entry) => ({ ...entry })),
+    ...(saga.rest ? { rest: { ...saga.rest } } : {}),
   };
 }
 
@@ -2210,10 +2221,39 @@ export function nextSketchAct(arc: StoryArc): ActSketch | null {
 }
 
 // The saga is finished: every written beat is settled and no act sketch
-// remains to detail. The chapter-close orchestration then plans a sequel
-// saga rather than another act.
+// remains to detail. The story then rests (restSaga) until the party lead
+// says whether it ends here or goes on.
 export function sagaComplete(arc: StoryArc): boolean {
   return Boolean(arc.saga) && arcExhausted(arc) && nextSketchAct(arc) === null;
+}
+
+// ---- the story can end ----
+//
+// A table bound its saga's villain at the altar, and the line after "comes
+// to a close, and with it the saga" was "Act I begins: the saga of ...":
+// the sequel was plotted and announced inside the close that ended the
+// finale, while the heroes still stood in the nave, with nobody asked and no
+// homecoming (arc run of 2026-12-26). A finished saga now rests. Nothing is
+// planned or announced; the GM is told to play the homecoming and to open no
+// new hook (renderArcPrompt); and the party lead is asked once whether the
+// story ends here or goes on (src/lib/dm/story-ending.ts). With no answer it
+// stays at rest.
+
+// Marks a finished saga as resting from `since` on. The arc is returned as
+// it was when the saga is not finished or already rests.
+export function restSaga(arc: StoryArc, since: number): StoryArc {
+  if (!arc.saga || !sagaComplete(arc) || arc.saga.rest) {
+    return arc;
+  }
+  const next = cloneArc(arc);
+  next.saga!.rest = { since: Math.max(0, Math.floor(since)) };
+  next.updatedAt = new Date().toISOString();
+  return next;
+}
+
+// Whether the story is at rest: its saga played out and marked so.
+export function storyRests(arc: StoryArc | null | undefined): boolean {
+  return Boolean(arc?.saga?.rest) && sagaComplete(arc as StoryArc);
 }
 
 // Turns the next act sketch into real beats when the party reaches it: the
@@ -2868,6 +2908,13 @@ const EVENT_LABELS: Record<ArcEventKind, string> = {
   setpiece: "set piece",
 };
 
+// What the GM is told while a finished saga rests. Told that "a sequel saga
+// will be planned at the chapter break", a narrator asked for a last quiet
+// scene ended it on "footsteps in the shallows": a hook for the story it
+// had been promised.
+const STORY_AT_REST =
+  "The story rests here: nothing new is planned unless the party lead asks for it. Open no new hook: no new threat, no stranger with a job, no ominous last line. If the players start something of their own, follow it at their pace.";
+
 export const ARC_TURNING_HEADING = "GM story arc, where it stands now (secret; steer toward the [NOW] beat, never reveal or quote any of it):";
 
 // Bounded GAME STATE render. The header carries the steering instruction:
@@ -3044,13 +3091,9 @@ export function renderArcPrompt(
         "The current act is complete; the next act will be planned at the chapter break. Play a breather or transition scene that follows from what just happened, and do not open a new major storyline yourself.",
       );
     } else if (endedEarly) {
-      turning.push(
-        "This saga is over, sooner than planned; a sequel saga will be planned at the chapter break. Play the aftermath of what the party actually did and let them savor it. The [skipped] beats never happened: never steer toward them, and do not open a new major storyline yourself.",
-      );
+      turning.push(`This saga is over, sooner than planned. Play the aftermath of what the party actually did and let them savor it. The [skipped] beats never happened: never steer toward them. ${STORY_AT_REST}`);
     } else if (saga) {
-      turning.push(
-        "The saga has concluded; a sequel saga will be planned at the chapter break. Play the aftermath and let the party savor the outcome; do not open a new major storyline yourself.",
-      );
+      turning.push(`The saga has reached its end. Play the homecoming and let the party savor the outcome: the way back, the people they saved, what it cost. ${STORY_AT_REST}`);
     }
   }
 

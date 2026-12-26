@@ -44,6 +44,7 @@ import { getActiveEncounter } from "@/lib/db/encounters";
 import { listOpenPendingRolls } from "@/lib/db/dm-turns";
 import { getClock } from "@/lib/db/clock";
 import { sceneCutDue } from "@/lib/dm/party-split";
+import { askEndingWhenDue } from "@/lib/dm/story-ending";
 import { recordExtractedFacts, retireFacts } from "@/lib/db/facts";
 import { listNpcs } from "@/lib/db/npcs";
 import { detectWitnesses } from "@/lib/dm/witness-logic";
@@ -54,7 +55,7 @@ import { advanceNpcAgency } from "@/lib/dm/npc-agency";
 import { advanceRelationships } from "@/lib/dm/relationship-tick";
 import { captureBoundarySnapshot } from "@/lib/db/snapshots";
 import { indexChapter } from "@/lib/dm/memory-index";
-import { actRecapFor, actTitle, arcExhausted, currentAct, sagaIndexOf } from "@/lib/dm/arc-logic";
+import { actRecapFor, actTitle, arcExhausted, currentAct, sagaComplete, sagaIndexOf } from "@/lib/dm/arc-logic";
 import {
   fallenPlannedBosses,
   judgeBeatCompleted,
@@ -388,8 +389,12 @@ export async function maybeCloseChapter(
   // the middle of. What the chapter earned above stays counted, so it closes
   // at the end of the turn that ends the moment. The lead's own Close chapter
   // is their call and is not held.
+  const hold = closeHold(tableMoment(campaign));
+  // A story at its end asks its lead whether it stops here or goes on, once
+  // the homecoming has had a few lines and never in the middle of a moment
+  // (src/lib/dm/story-ending.ts).
+  askEndingWhenDue(campaignId, hold !== null);
   if (!signals.manual) {
-    const hold = closeHold(tableMoment(campaign));
     if (holdStands(hold, messageCount, { max: CHAPTER_MAX, fightOverrun: FIGHT_OVERRUN })) {
       if (process.env.DM_DEBUG) {
         console.log(`[dm-debug] chapter ${chapter.index}: messages=${messageCount} beatsDone=${pacing.beats}/${CHAPTER_BEATS} held open (${hold})`);
@@ -409,7 +414,7 @@ export async function maybeCloseChapter(
       return;
     }
   } else if (!shouldCloseChapter(messageCount, pacing.beats, exhausted, limits)) {
-    if (exhausted && pacing.beats === 0) {
+    if (exhausted && pacing.beats === 0 && !(campaign.storyArc && sagaComplete(campaign.storyArc))) {
       // The chapter opened on an exhausted arc: the next act was not
       // planned at the last close (model timeout, bad JSON). Plan it here,
       // on the queue, instead of closing a stub chapter per attempt; the
