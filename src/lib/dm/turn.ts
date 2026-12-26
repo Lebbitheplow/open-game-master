@@ -107,6 +107,7 @@ import { pcLineCuts, unsaidPlayerLines, writtenInEnglish } from "@/lib/dm/pc-spe
 import type { ToolError, ToolResult } from "@/lib/dm/tool-errors";
 import { undoneLine } from "@/lib/dm/refused-calls-logic";
 import { noteRefusedCalls } from "@/lib/dm/refused-calls";
+import { calledBy, numbersIn, withKeptDrafts, type SetAsideDraft } from "@/lib/dm/draft-keep-logic";
 import { clearWatchAnswered, markWatchAnswered } from "@/lib/dm/held-call";
 import { backstopTurn } from "@/lib/dm/backstop-calls";
 import { resumeBackstop } from "@/lib/dm/backstop-resume";
@@ -889,6 +890,19 @@ function draftStreamer(campaign: Campaign, turn: DmTurn): { push: (text: string)
   };
 }
 
+// Why a draft is taken back (draft-keep-logic.ts SetAsideDraft): the guard's
+// quotes, whether what follows a quote rests on it, whom the dice or the
+// correction decide for, and the tools that make the quotes true. `premised`:
+// all of it rests on a result nobody had (a night's rest, a journey), so
+// none of it is kept.
+// `beside`: it stood beside dice or a call the engine turned down. `deed`:
+// one hero's deed told with nothing behind it, so only what plainly belongs
+// to another hero is kept.
+type Aside = { quotes?: readonly string[]; rests?: boolean; ruledFor?: readonly string[]; mends?: readonly string[]; premised?: boolean; beside?: boolean; deed?: boolean };
+// Any call after the draft makes it true, so long as none was refused.
+const ANY_CALL = "*";
+const ITEM_TOOLS = ["grant_item", "remove_item", "handle_item", "use_item", "purchase", "modify_gold"] as const;
+
 async function runAdvance(context: TurnContext, turn: DmTurn) {
   const { campaign, sheets, sheetsById } = context;
   const campaignId = campaign.id;
@@ -1058,10 +1072,61 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // gave no narration" (issue 1100). What it claims is still held to the
   // turn's results by the guard below.
   let withheld = null as { narration: string; read: PartRead | null } | null;
-  const holdBack = () => {
+  // Every draft the turn takes back is set aside with what it was taken back
+  // for, and what the final narration does not tell again goes back in front
+  // of it when the turn ends (draft-keep-logic.ts): the reply after a
+  // correction goes on from the hidden draft, and the answers, results and
+  // events of that draft were lost to the table (arc run 2026-12-26, #8).
+  // Kept on the turn's row, so a turn that waits on dice still has them.
+  const setAside: SetAsideDraft[] = turn.contextTrace?.drafts ?? [];
+  // Whether a call of this turn had resolved before the reply being read.
+  let resolvedBefore = false;
+  const setDraftAside = (text: string, why: Aside) => {
+    if (why.premised) {
+      return;
+    }
+    const ruledFor = why.ruledFor ?? [];
+    setAside.push({
+      text,
+      at: turn.narrationParts.length,
+      quotes: (why.quotes ?? []).filter(Boolean),
+      rests: why.rests ?? false,
+      mended: false,
+      ruledFor,
+      ...(why.deed ? { others: sheets.filter((sheet) => !sheet.isCompanion).map((sheet) => calledBy(sheet.name, true)).filter((word) => word && !ruledFor.includes(word)) } : {}),
+      ...(why.beside ? { beside: resolvedBefore ? ("later" as const) : ("first" as const) } : {}),
+      mends: why.mends ?? [],
+      from: turn.conversation.length,
+    });
+    if (turn.contextTrace) {
+      turn.contextTrace.drafts = setAside;
+    }
+  };
+  // The word a telling calls each one a call or a correction names.
+  const calledAs = (ids: readonly string[], extra: readonly string[] = []): string[] => {
+    const fight = getActiveEncounter(campaignId);
+    const foes = fight ? listEnemies(fight.id) : [];
+    return [
+      ...sheets.filter((sheet) => ids.some((id) => id === sheet.id)).map((sheet) => calledBy(sheet.name, true)),
+      ...foes.filter((enemy) => ids.some((id) => id === enemy.id)).map((enemy) => calledBy(enemy.displayName, false)),
+      ...extra.map((name) => calledBy(name, sheets.some((sheet) => sheet.name === name))),
+    ].filter(Boolean);
+  };
+  // Whom a reply's calls roll or rule for: everyone their arguments name.
+  const ruledBy = (calls: ReadonlyArray<{ name: string; rawArguments: string }>): string[] => {
+    const fight = getActiveEncounter(campaignId);
+    const known = [...sheets.map((sheet) => sheet.id), ...(fight ? listEnemies(fight.id).map((enemy) => enemy.id) : [])];
+    return calls.flatMap((sent) => {
+      const args = argsObject(sent.rawArguments);
+      const named = ["npc", "name"].flatMap((key) => (["npc_reaction", "social_check"].includes(sent.name) && typeof args[key] === "string" ? [String(args[key])] : []));
+      return calledAs(known.filter((id) => sent.rawArguments.includes(id)), named);
+    });
+  };
+  const holdBack = (why: Aside = {}) => {
     const narration = turn.narrationParts.pop();
     if (narration) {
       withheld = { narration, read: partReads.get(narration) ?? null };
+      setDraftAside(narration, why);
       if (asked && asked.beside === narration) {
         unasked = { floor: asked.floor, beside: narration };
         putFloor(asked.before);
@@ -1306,6 +1371,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       continue;
     }
     turn.callIndex += 1;
+    resolvedBefore = turnCalls(turn.conversation, []).some((made) => made.result !== null);
 
     // Salvage tool calls the model wrote as literal text so they still run
     // (and never reach players as raw text), then merge them with the
@@ -1506,6 +1572,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       if (read) {
         partReads.set(narration, read);
       }
+    } else if (narration && calledOutcomeTool && !finalCall) {
+      // Set aside, not thrown away: beside the next check it is often the
+      // telling of the roll before it ("The lock gives", beside npc_reaction:
+      // turn 00940b). What it says of those these calls roll for is not kept.
+      setDraftAside(narration, { beside: true, ruledFor: ruledBy(toolCalls.filter(resolvesOutcome)) });
     }
     const rollCalls = runnable.filter((toolCall) => toolCall.name === "request_roll");
     const inputCalls = runnable.filter(
@@ -1964,7 +2035,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       if (!finalCall && !rollTextNudged && !toolCalls.length && turn.callIndex < MAX_MODEL_CALLS - 1 && withoutRollMarkers(replyText) !== replyText) {
         rollTextNudged = true;
         if (narration && turn.narrationParts[turn.narrationParts.length - 1] === narration) {
-          holdBack();
+          // It told what a roll nobody made decided.
+          holdBack({ premised: true });
         }
         turn.conversation.push({ role: "assistant", content: visibleText || "", ...carried });
         // A marker beside the telling of a roll the turn already made labels
@@ -2023,7 +2095,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       }
       if (declarer && !ruledFor(turn.conversation, declarer) && !playerOnlyEndsTurn(campaign, declarer) && playerEndsTurnInWords(campaign, declarer)) {
         declaredNudged = true;
-        holdBack();
+        holdBack({ ruledFor: calledAs([declarer.id]), deed: true });
         turn.conversation.push({ role: "assistant", content: visibleText || "", ...carried });
         turn.conversation.push({ role: "user", content: declaredTurnPrompt(declarer.name) });
         saveDmTurn(turn);
@@ -2037,7 +2109,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // narrate the moment.
       if (!finalCall && toolsLeft && !arcNudged && !toolCalls.length && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration && ARC_MARKER.test(prose)) {
         arcNudged = true;
-        holdBack();
+        // The story it told stands once the calls behind it are made.
+        holdBack({ rests: true, mends: [ANY_CALL] });
         turn.conversation.push({ role: "assistant", content: visibleText || "", ...carried });
         turn.conversation.push({ role: "user", content: arcBookkeepingPrompt(prose) });
         saveDmTurn(turn);
@@ -2056,7 +2129,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         fightAnnounced(claims)
       ) {
         encounterNudged = true;
-        holdBack();
+        holdBack({ quotes: claims.flatMap((claim) => (claim.kind === "fight_start" ? [claim.quote] : [])), rests: true });
         turn.conversation.push({
           role: "assistant",
           ...carried,
@@ -2077,7 +2150,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // one it ended needs no call.
       if (!finalCall && toolsLeft && !endNudged && inEncounter && keptProse() && fightEnded(claims) && getActiveEncounter(campaignId)) {
         endNudged = true;
-        holdBack();
+        holdBack({ quotes: claims.flatMap((claim) => (claim.kind === "fight_end" ? [claim.quote] : [])), rests: true });
         turn.conversation.push({
           role: "assistant",
           ...carried,
@@ -2099,7 +2172,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           : [];
       if (fleeing.length) {
         fleeNudged = true;
-        holdBack();
+        holdBack({ quotes: fleeing.map((foe) => foe.quote), rests: true });
         turn.conversation.push({
           role: "assistant",
           ...carried,
@@ -2120,7 +2193,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           : null;
       if (unrolled) {
         damageNudged = true;
-        holdBack();
+        holdBack({ quotes: [unrolled], rests: true });
         turn.conversation.push({
           role: "assistant",
           ...carried,
@@ -2141,7 +2214,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           : null;
       if (blow) {
         attackNudged = true;
-        holdBack();
+        holdBack({ quotes: [blow.quote], rests: true });
         turn.conversation.push({
           role: "assistant",
           ...carried,
@@ -2164,7 +2237,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       const attempt = deedUnrolled();
       if (attempt) {
         attemptNudged = true;
-        holdBack();
+        holdBack({ quotes: [attempt.quote], ruledFor: calledAs([], [attempt.name]), deed: true });
         turn.conversation.push({
           role: "assistant",
           ...carried,
@@ -2183,7 +2256,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       const arrival = arrivalUnmoved();
       if (arrival && here) {
         arrivalNudged = true;
-        holdBack();
+        holdBack({ quotes: [arrival.quote], rests: true, mends: ["move_party"] });
         turn.conversation.push({
           role: "assistant",
           ...carried,
@@ -2202,7 +2275,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       const untold = timeUntold();
       if (untold) {
         clockNudged = true;
-        holdBack();
+        holdBack({ quotes: [untold.quote], rests: true });
         turn.conversation.push({
           role: "assistant",
           ...carried,
@@ -2249,7 +2322,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       const owed = unpaid && (await castAsked(campaign, unpaid, linesOf(context, turn, unpaid.casterId), castListed(context, unpaid.casterId).names)) ? unpaid : null;
       if (owed) {
         castNudged = true;
-        holdBack();
+        holdBack({ quotes: [owed.quote], ruledFor: calledAs([owed.casterId]), deed: true });
         turn.conversation.push({
           role: "assistant",
           ...carried,
@@ -2272,7 +2345,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       const checksOwed = checksUnrolled(toolCalls.map((toolCall) => toolCall.name));
       if (checksOwed.length) {
         askedCheckNudged = true;
-        holdBack();
+        holdBack({ ruledFor: calledAs(checksOwed.map((check) => check.characterId)), deed: true });
         turn.conversation.push({
           role: "assistant",
           ...carried,
@@ -2309,7 +2382,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         itemNudged = true;
         // Held back as every correction's reply is: the model is asked to
         // tell it again, so when nothing follows it is still the turn's story.
-        holdBack();
+        // Once the things it moved are on the sheets, all of it was true.
+        holdBack({ quotes: itemsOwed.map((claim) => claim.quote), mends: ITEM_TOOLS });
         turn.conversation.push({
           role: "assistant",
           ...carried,
@@ -2330,7 +2404,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       if (card) {
         intentNudged = true;
         if (narration && turn.narrationParts[turn.narrationParts.length - 1] === narration) {
-          holdBack();
+          holdBack({ ruledFor: calledAs(card.characterId ? [card.characterId] : [], [card.name]), deed: true });
         }
         turn.conversation.push({
           role: "assistant",
@@ -2361,7 +2435,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       if (stateOwed && (stateOwed.clashes.length || stateOwed.unrecorded.length)) {
         stateNudged = true;
         if (stateOwed.clashes.length && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration) {
-          holdBack();
+          holdBack({ quotes: stateOwed.clashes.map((clash) => clash.quote), rests: true });
         }
         turn.conversation.push({
           role: "assistant",
@@ -2424,11 +2498,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // This reply's prose, kept above, is held back after all, and the draft
     // is sent what stands without it. Whether it did so says a result must
     // tell the model the table saw none of it.
-    const withdraw = (): boolean => {
+    const withdraw = (why: Aside = {}): boolean => {
       if (!narration || turn.narrationParts[turn.narrationParts.length - 1] !== narration) {
         return false;
       }
-      holdBack();
+      holdBack(why);
       resetDraftIfWithheld(campaignId, turn, streamed.text, streamed.from);
       return true;
     };
@@ -2601,7 +2675,16 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // prose back, as it never did when it ended the turn (issue 68's
       // passage beside recall_story stays on screen through the turn's tail).
       // (A move kept for its place in the order is bookkeeping still.)
-      const unseen = ((above === null && !movesInOrder.has(toolCall) && "error" in outcome) || TOLD_FROM_RESULT.has(offeredAs(toolCall.name))) && withdraw();
+      // Of a telling beside a rest, a journey or hours passing nothing is
+      // kept: all of it rests on the result. Beside a purchase or dice, what
+      // it says of whom the call was for is not.
+      const unseen =
+        ((above === null && !movesInOrder.has(toolCall) && "error" in outcome) || TOLD_FROM_RESULT.has(offeredAs(toolCall.name))) &&
+        withdraw(
+          TOLD_FROM_RESULT.has(offeredAs(toolCall.name)) && offeredAs(toolCall.name) !== "purchase"
+            ? { premised: true }
+            : { beside: true, ruledFor: resolvesOutcome(toolCall) || offeredAs(toolCall.name) === "purchase" ? ruledBy([toolCall]) : [] },
+        );
       const told =
         narration && (UNSEEN_CHECKS.has(toolCall.name) || rollingBeatCall(toolCall)) && !("error" in outcome)
           ? { ...outcome, table: UNSEEN_CHECK_NOTE }
@@ -2668,15 +2751,15 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       } else {
         askedCheckNudged = true;
       }
-      withdraw();
+      withdraw(deedOwed ? { quotes: [deedOwed.quote], ruledFor: calledAs([], [deedOwed.name]), deed: true } : { ruledFor: calledAs(asksOwed.map((check) => check.characterId)), deed: true });
       turn.conversation.push({ role: "user", content: deedOwed ? uncheckedAttemptPrompt(deedOwed) : askedCheckPrompt(asksOwed) });
     } else if (arrivalOwed && here) {
       arrivalNudged = true;
-      withdraw();
+      withdraw({ quotes: [arrivalOwed.quote], rests: true, mends: ["move_party"] });
       turn.conversation.push({ role: "user", content: unmovedArrivalPrompt(arrivalOwed, here, placeAcrossRealms(campaignId, arrivalOwed.place)) });
     } else if (timeOwed) {
       clockNudged = true;
-      withdraw();
+      withdraw({ quotes: [timeOwed.quote], rests: true });
       turn.conversation.push({ role: "user", content: untoldTimePrompt(timeOwed) });
     }
 
@@ -2723,6 +2806,23 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       spotlightSet = true;
     }
     saveDmTurn(turn);
+  }
+  // What the drafts this turn took back still hold that the narration which
+  // stands does not tell, put back where each stood (draft-keep-logic.ts).
+  // Before the outcome check below, which reads all of it.
+  if (!failed && turn.narrationParts.length && setAside.length) {
+    for (const draft of setAside) {
+      const after = turnCalls(turn.conversation.slice(draft.from ?? 0), []).filter((made) => made.result !== null);
+      const ran = (made: (typeof after)[number]) => typeof made.result?.error !== "string";
+      draft.mended = draft.mends?.includes(ANY_CALL) ? after.length > 0 && after.every(ran) : after.some((made) => draft.mends?.includes(made.name) && ran(made));
+    }
+    const results = turn.conversation.flatMap((message) => (message.role === "tool" && typeof message.content === "string" ? [message.content] : []));
+    const whole = withKeptDrafts(turn.narrationParts, setAside, numbersIn(results));
+    if (whole) {
+      console.warn(`[dm-turn] turn ${turn.id}: put back ${whole.length - turn.narrationParts.length} passage(s) of the ${setAside.length} draft(s) the turn took back, which the narration that stands did not tell again`);
+      turn.narrationParts = whole;
+      saveDmTurn(turn);
+    }
   }
   // A card no call carried out, the correction included, did not happen: it
   // goes back to its player, and the guard keeps the story from telling it
