@@ -203,7 +203,7 @@ import { COMPANION_TOOL_NAMES } from "@/lib/dm/companion-tools";
 import { getActiveEncounter, listEnemies } from "@/lib/db/encounters";
 import { turnAllSpent } from "@/lib/dm/turn-spent";
 import { answerLandedCards } from "@/lib/dm/turn-roll-answers";
-import { answerModelCall, CARDS_OUT, PARKED, resolveModelCall, WATCH_HELD } from "@/lib/dm/turn-resolve";
+import { answerModelCall, CARDS_OUT, forgetRefusals, PARKED, resolveModelCall, WATCH_HELD } from "@/lib/dm/turn-resolve";
 import { argsObject, calledToolNames, companionQuestionTurn, ENCOUNTER_NAMES, linesOf, loadContext, MUTATION_NAMES, playerLinesSinceDm, proseOnlyTools, recentGmNarrations, recentRollsShown, rememberToolsSent, turnCalls, type TurnContext, turnLines, turnRolls } from "@/lib/dm/turn-context";
 import { bindTurn, type CarriedTurn, haltOpeningTurn, type OpeningTurn, openTurn } from "@/lib/dm/turn-open";
 import { buildMapText } from "@/lib/dm/turn-encounter-state";
@@ -264,6 +264,26 @@ export const TURN_RUN_NAMES: ReadonlySet<string> = new Set<string>([
   ...RELATIONSHIP_TOOL_NAMES,
   ...WORLD_RUN_NAMES,
   "generate_image",
+  MORE_TOOLS,
+]);
+
+// The calls the loop answers itself, before the ones the engine carries out
+// in the order sent (ranAbove in runAdvance holds the same names): look-ups,
+// asks and the story's bookkeeping.
+const RAN_BY_LOOP: ReadonlySet<string> = new Set([
+  "request_player_input",
+  "generate_image",
+  "move_party",
+  "update_location",
+  "record_event",
+  "complete_beat",
+  "recall_story",
+  "search_lore",
+  "read_card",
+  "write_campaign_note",
+  "send_whisper",
+  "set_npc",
+  "npc_state",
   MORE_TOOLS,
 ]);
 
@@ -1543,10 +1563,25 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       campaign.gameSettings.mapsEnabled &&
       imageProducerReady(campaign.settings) &&
       (await imagesAvailable(campaign.settings));
-    for (const locationCall of locationCalls) {
-      if (heldAfterRoll.has(locationCall)) {
-        continue;
-      }
+    // A move sent after a call the engine carries out runs in its place in
+    // the order sent, not ahead of it (arc run 2026-12-26). "Ilvane buys her
+    // ink" came before the move that took two others across the row, and the
+    // move, run first, left her out of the scene: the purchase was refused
+    // for "not in this scene" (turn f9810f), as were a Cure Wounds before a
+    // boat left (e2dc1c) and a find before the party went on (dbac6c). In
+    // all twenty replies of that run that held a move and another call,
+    // whatever came before the move belonged to the scene it left. A move
+    // sent first, or with only bookkeeping before it, runs here as it did.
+    const movesInOrder = new Set(
+      finalCall
+        ? []
+        : locationCalls.filter((locationCall) =>
+            toolCalls
+              .slice(0, toolCalls.indexOf(locationCall))
+              .some((sent) => !RAN_BY_LOOP.has(sent.name) && !heldAfterRoll.has(sent) && offersTool(catalogue, sent.name)),
+          ),
+    );
+    const runLocationCall = (locationCall: (typeof toolCalls)[number]): ToolResult => {
       // Through the argument door every other call passes (play-test
       // 2026-12-19): a who-goes id cut short in its middle reached
       // planPartyMove, which reads a ref naming nobody as no ref, and the
@@ -1577,9 +1612,19 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       locationResults.set(locationCall.id ?? locationCall.name, result);
       if (!("error" in result)) {
         accepted.add(locationCall);
+        // Where the party is has changed: what was refused for the old scene
+        // is asked afresh (turn-resolve.ts forgetRefusals).
+        forgetRefusals(turn);
       } else {
         refused.add(locationCall);
       }
+      return result;
+    };
+    for (const locationCall of locationCalls) {
+      if (heldAfterRoll.has(locationCall) || movesInOrder.has(locationCall)) {
+        continue;
+      }
+      runLocationCall(locationCall);
     }
     const moreToolsResults = new Map<string, ToolResult>();
     for (const moreCall of toolCalls.filter((toolCall) => toolCall.name === MORE_TOOLS)) {
@@ -1646,6 +1691,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       setNpcResults.set(npcCall.id ?? "set_npc", result);
       if (!("error" in result)) {
         accepted.add(npcCall);
+        // A social_check refused for a name the roster lacked runs when it
+        // is sent again after this.
+        forgetRefusals(turn);
       } else {
         refused.add(npcCall);
       }
@@ -1659,6 +1707,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       npcStateResults.set(stateCall.id ?? "npc_state", result);
       if (!("error" in result)) {
         accepted.add(stateCall);
+        forgetRefusals(turn);
       } else {
         refused.add(stateCall);
       }
@@ -1675,6 +1724,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         continue;
       }
       const outcome = handleCompleteBeat(campaignId, beatCall.rawArguments, beatCompleted);
+      if (outcome.completed) {
+        forgetRefusals(turn);
+      }
       beatCompleted = beatCompleted || outcome.completed;
       beatGated = beatGated || (outcome.completed && outcome.gated);
       beatClaimed = beatClaimed || (!outcome.completed && outcome.gated);
@@ -1751,7 +1803,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           return { ok: true, note: "The picture is queued with this turn." };
         case "move_party":
         case "update_location":
-          return locationResults.get(toolCall.id ?? toolCall.name) ?? { ok: true };
+          // One kept for its place in the order (movesInOrder) is answered
+          // there, by the loop below.
+          return locationResults.get(toolCall.id ?? toolCall.name) ?? (movesInOrder.has(toolCall as (typeof toolCalls)[number]) ? null : { ok: true });
         case "record_event":
           return eventResults.get(toolCall.id ?? "record_event") ?? { ok: true };
         case "complete_beat":
@@ -1796,6 +1850,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // Location-only calls with narration already in hand are pure
     // bookkeeping (applied above); the turn can end without another call.
     const needsFollowUp =
+      // A move kept for its place in the order runs with the engine's calls.
+      movesInOrder.size > 0 ||
       rollCalls.length > 0 ||
       checkCalls.length > 0 ||
       hazardCalls.length > 0 ||
@@ -2405,9 +2461,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         handOffsHeld.get(at) ??
         above ??
         (waitsOnDice && waitsForRoll(offeredAs(toolCall.name)) ? heldForRoll(offeredAs(toolCall.name), waitsOnDice) : null) ??
-        (offersTool(catalogue, toolCall.name)
-          ? await answerModelCall(context, turn, toolCall)
-          : { error: `The engine has no action called "${toolCall.name}".`, retry: true });
+        (movesInOrder.has(toolCall)
+          ? runLocationCall(toolCall)
+          : offersTool(catalogue, toolCall.name)
+            ? await answerModelCall(context, turn, toolCall)
+            : { error: `The engine has no action called "${toolCall.name}".`, retry: true });
       if (cardKey) {
         const stop = drawStopsCast(toolCall.name, outcome);
         if (stop) castStopped.set(cardKey, stop);
@@ -2470,7 +2528,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // the story that finds nothing, or bookkeeping answered above, takes no
       // prose back, as it never did when it ended the turn (issue 68's
       // passage beside recall_story stays on screen through the turn's tail).
-      const unseen = ((above === null && "error" in outcome) || TOLD_FROM_RESULT.has(offeredAs(toolCall.name))) && withdraw();
+      // (A move kept for its place in the order is bookkeeping still.)
+      const unseen = ((above === null && !movesInOrder.has(toolCall) && "error" in outcome) || TOLD_FROM_RESULT.has(offeredAs(toolCall.name))) && withdraw();
       const told =
         narration && (UNSEEN_CHECKS.has(toolCall.name) || rollingBeatCall(toolCall)) && !("error" in outcome)
           ? { ...outcome, table: UNSEEN_CHECK_NOTE }

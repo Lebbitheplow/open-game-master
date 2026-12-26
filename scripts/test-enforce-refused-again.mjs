@@ -154,6 +154,83 @@ await test("A shove that names no enemy of the fight, sent again unchanged: the 
   assert.notEqual(third.error, first.error, `the corrected shove was not read afresh: ${JSON.stringify(third)}`);
 });
 
+// ---- a move, and the calls around it (arc run 2026-12-26, turn f9810f) ----
+
+// Two heroes at the market; one call for each scene of a party that parts.
+async function market() {
+  const table = await openWorld({ gameSettings: { ttsEnabled: false, narrationGuard: false } });
+  model.pointAt(table);
+  const [grusha, ilvane] = ["Grusha", "Ilvane"].map((name) => table.addHero({ name, class: "fighter", level: 3, maxHp: 30, gold: 20 }));
+  const moved = await table.invoke("move_party", { name: "Market row", visionClear: true, layoutDescription: "A shingle street of four shops." });
+  assert.equal(moved.ok, true, moved.error);
+  const ink = () => call("grant_item", { characterId: ilvane.id, items: [{ item: "a bottle of oak-gall ink", tags: [] }], reason: "bought over the counter" });
+  const leave = () => call("move_party", { name: "The apothecary", visionClear: true, layoutDescription: "Shelves of stoppered jars.", characterIds: [grusha.id] });
+  const has = () => table.sheet(ilvane.id).equipment.some((line) => /oak-gall ink/i.test(line.name));
+  return { table, grusha, ilvane, ink, leave, has };
+}
+
+await test("A call sent before the move that leaves its hero behind runs before the move: the ink is bought, then the scene goes across the row.", async () => {
+  const { table, grusha, ilvane, ink, leave, has } = await market();
+  model.script([reply({ calls: [ink(), leave()] }), reply({ text: "Ilvane pockets the ink while Grusha crosses the row." })]);
+  model.claims([]);
+  await model.turn(table, "I go across to the apothecary.", grusha.id, grusha.userId);
+  const [bought, moved] = model.results(model.requests[1]);
+  assert.equal(bought.result.error, undefined, `the call before the move was judged after it: ${JSON.stringify(bought.result)}`);
+  assert.equal(moved.result.error, undefined, JSON.stringify(moved.result));
+  assert.ok(has(), "no ink on the sheet");
+  const { getParty } = await import("../src/lib/db/party.ts");
+  assert.deepEqual(getParty(table.campaignId).away.map((group) => group.ids), [[ilvane.id]], "the move still parted the party");
+  table.close();
+});
+
+await test("A move sent first still runs first: what follows it happens in the new scene.", async () => {
+  const { table, grusha, ink, leave } = await market();
+  model.script([reply({ calls: [leave(), ink()] }), reply({ text: "Grusha crosses the row alone." })]);
+  model.claims([]);
+  await model.turn(table, "I go across to the apothecary.", grusha.id, grusha.userId);
+  const [moved, bought] = model.results(model.requests[1]);
+  assert.equal(moved.result.error, undefined, JSON.stringify(moved.result));
+  assert.match(String(bought.result.error), /is not in this scene/, "a call after the move reached a hero the move left behind");
+  table.close();
+});
+
+await test("A call refused for a hero out of the scene runs when it is sent again after the move its refusal asked for.", async () => {
+  const { table, grusha, ilvane, ink, has } = await market();
+  // The party has parted already: the scene is Grusha's, across the row.
+  const parted = await table.invoke("move_party", { name: "The apothecary", visionClear: true, layoutDescription: "Shelves of stoppered jars.", characterIds: [grusha.id] });
+  assert.equal(parted.ok, true, parted.error);
+  const cutBack = call("move_party", { name: "Market row", visionClear: true, characterIds: [ilvane.id] });
+  model.script([reply({ calls: [ink()] }), reply({ calls: [cutBack] }), reply({ calls: [ink()] }), reply({ text: "Back at the counter, Ilvane pays for her ink." })]);
+  model.claims([]);
+  await model.turn(table, "And Ilvane buys her ink at the general store.", grusha.id, grusha.userId);
+  const answer = (at) => model.results(model.requests[at]).at(-1).result;
+  assert.match(String(answer(1).error), /is not in this scene/, JSON.stringify(answer(1)));
+  assert.equal(answer(2).error, undefined, JSON.stringify(answer(2)));
+  assert.equal(answer(3).error, undefined, `the call the scene was cut for was answered from memory: ${JSON.stringify(answer(3))}`);
+  assert.ok(has(), "no ink on the sheet");
+  table.close();
+});
+
+await test("A person put on the roster by the loop's own set_npc lets the social check refused for their name run when it is sent again.", async () => {
+  const table = await openWorld({ gameSettings: { ttsEnabled: false, narrationGuard: false } });
+  model.pointAt(table);
+  const tobin = table.addHero({ name: "Tobin", class: "cleric", level: 3, maxHp: 24 });
+  const ask = () => call("social_check", { characterId: tobin.id, npc: "Marla Ashcombe", approach: "persuade", reason: "asks her to open the back room" });
+  model.script([
+    reply({ calls: [ask()] }),
+    reply({ calls: [call("set_npc", { name: "Marla Ashcombe", attitude: "indifferent", trait: "an apothecary who has been alone too long" })] }),
+    reply({ calls: [ask()] }),
+    reply({ text: "Marla weighs the dwarf's words." }),
+  ]);
+  model.claims([]);
+  await model.turn(table, "I lean on the counter and argue with Mistress Ashcombe until she opens the back room.", tobin.id, tobin.userId);
+  const first = model.results(model.requests[1]).at(-1).result;
+  const again = model.results(model.requests[3]).at(-1).result;
+  assert.equal(typeof first.error, "string", `the check ran for a name off the roster: ${JSON.stringify(first)}`);
+  assert.doesNotMatch(String(again.error ?? ""), SAME, `the check was answered from memory after set_npc: ${JSON.stringify(again)}`);
+  table.close();
+});
+
 model.close();
 world.close();
 finish();
