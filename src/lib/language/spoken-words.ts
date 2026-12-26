@@ -1,7 +1,7 @@
 import { tableAuthors } from "@/lib/db/homebrew";
 import { listSheets } from "@/lib/db/sheets";
 import { languagesNamedIn } from "@/lib/homebrew/language-data";
-import { mayHoldSpoken, sealSpoken, shownLine, spokenStream, wordsOf, type SpokenWords } from "@/lib/language/spoken-logic";
+import { hear, heardLine, mayHoldSpoken, sealSpoken, shownLine, spokenStream, wordsOf, type SpokenWords } from "@/lib/language/spoken-logic";
 import { languagesOnShelves, writtenIn } from "@/lib/language/table-dictionaries";
 import { followsLanguage } from "@/lib/language/understands-logic";
 
@@ -48,6 +48,14 @@ export function sealTakes(campaignId: string, takes: readonly string[], before: 
     return { text: result.text, spoken: result.spoken.map((entry) => ({ ...entry, take: index })) };
   });
   return { texts: sealed.map((take) => take.text), spoken: sealed.flatMap((take) => take.spoken) };
+}
+
+// A private note as each hero's player reads it: a line in a language that hero
+// does not follow is only its sound to them, as it is in the story. No sheet
+// is the GM's own copy.
+export function noteFor(campaignId: string, note: string): (sheetId: string) => string {
+  const { texts, spoken } = sealTakes(campaignId, [note]);
+  return (sheetId) => hear(texts[0], spoken.filter((entry) => !sheetId || entry.by.includes(sheetId)).map(heardLine));
 }
 
 // The narration's stream, its lines sealed as they are written.

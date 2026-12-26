@@ -381,6 +381,19 @@ await test("A translation leaves a line where it was, and a voice says it withou
   assert.doesNotMatch(plan.map((part) => part.text).join(" "), /Reedspeech|\*/);
 });
 
+await test("A whisper is words only to the hero who follows them.", async () => {
+  const { handleSendWhisper } = await import("../src/lib/dm/whispers.ts");
+  const { listWhispersForUser } = await import("../src/lib/db/dm-whispers.ts");
+  const { listSheets } = await import("../src/lib/db/sheets.ts");
+  const sheets = listSheets(world.campaignId);
+  const sent = handleSendWhisper(getCampaignById(world.campaignId), "", JSON.stringify({ characterIds: [tamsin.id, oke.id], message: 'Through the door: [Reedspeech: "She must not leave tonight."]' }), sheets, new Map(sheets.map((sheet) => [sheet.id, sheet])));
+  assert.equal(sent.ok, true, JSON.stringify(sent));
+  const read = (hero) => listWhispersForUser(world.campaignId, hero.userId).at(-1).content;
+  assert.equal(read(tamsin), 'Through the door: *(Reedspeech)* "She must not leave tonight."');
+  assert.match(read(oke), /^Through the door: \*\(Reedspeech\)\* "/);
+  assert.doesNotMatch(read(oke), /must not leave/);
+});
+
 await test("At the end of it all, nothing the table can read holds the words.", () => {
   assert.deepEqual(cellsWith(/takes the ferry|crosses before|late again|quietly past/).filter((cell) => !cell.startsWith("dm_turns.")), ["campaign_messages.spoken_json"]);
   assert.ok(getCampaignById(world.campaignId));

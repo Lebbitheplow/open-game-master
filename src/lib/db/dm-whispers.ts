@@ -1,4 +1,5 @@
 import { getDatabase, nowIso } from "@/lib/db/core";
+import { noteFor } from "@/lib/language/spoken-words";
 
 // Private line between the AI DM and individual players. 'to_player' rows
 // are DM-sent (send_whisper tool); 'to_dm' rows are players privately
@@ -52,6 +53,9 @@ export function insertWhisper(
   const db = getDatabase();
   const groupId = crypto.randomUUID();
   const now = nowIso();
+  // A line in a language of the world, written as the GM writes it in the
+  // story, is words only to a hero who follows it.
+  const words = noteFor(campaignId, content);
   db.transaction(() => {
     for (const recipient of recipients) {
       db.prepare(
@@ -64,7 +68,7 @@ export function insertWhisper(
         groupId,
         recipient.userId,
         recipient.characterId,
-        content,
+        words(recipient.characterId),
         now,
       );
     }
