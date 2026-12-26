@@ -1449,7 +1449,7 @@
         "ability abbreviation shown in a reaction card's prompt"
       ]
     ],
-    "lib/battlemap/hand-spells.ts#str-eq": [["key",1,"condition ids (engine vocabulary)"],["key",2,"curse ids, feature ids and costs (the reroll card's counter id)"],["key",1,"ODM's own ids and words (engine vocabulary)"]],
+    "lib/battlemap/hand-spells.ts#str-eq": [["key",1,"condition ids (engine vocabulary)"],["key",2,"curse ids, feature ids and costs (the reroll card's counter id)"],["key",1,"ODM's own ids and words (engine vocabulary)"],["key", 1, "a spell's casting time (engine vocabulary), for whether a weapon can be put away first"]],
     "lib/battlemap/hand-spells.ts#str-includes": [["english-source",1,"ODM's own tool error line"]],
     "lib/battlemap/hand-spells.ts#str-key": [["key",2,"curse ids, feature ids and costs"]],
     "lib/battlemap/hand-spells.ts#toLowerCase": [["key",1,"school icon key"]],

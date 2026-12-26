@@ -28,6 +28,7 @@ import { closeFallenFoes } from "@/lib/dm/party-bonds";
 import { healthState } from "@/lib/bestiary/health";
 import { searchesTheField } from "@/lib/srd/ammunition";
 import { recoverAmmo } from "@/lib/dm/ammo-tally";
+import { alliesTakeBack } from "@/lib/dm/ally-thrown";
 import { clearSpellConditionsByName } from "@/lib/dm/concentration";
 import { spellEffectsOnEnemyDamage } from "@/lib/dm/spell-effects";
 import { enemyDamageMath, fightOverLine } from "@/lib/dm/encounter-logic";
@@ -195,6 +196,23 @@ export function finishEncounter(
   // (PHB). Only ever non-empty when the `ammunition` variant rule is on, so
   // a table that never asked for it pays nothing here.
   const ammoRecovered = searchesTheField(outcome) ? recoverAmmo(encounter) : {};
+  // The weapons the party's allies threw come back to them (ally-thrown.ts).
+  const thrownBack = searchesTheField(outcome) ? alliesTakeBack(encounter) : [];
+  // Told to the table: the quiver on the sheet fills again with no word of
+  // why, and half of what was loosed is gone for good (SRD 5.1, Ammunition).
+  const gathered = [
+    ...Object.entries(ammoRecovered).map(([line, count]) => {
+      // "Pip: Arrows (16)" is the owner and their quiver line as it reads now.
+      const at = line.indexOf(": ");
+      return `${line.slice(0, at)} recovers ${count} of the ${line.slice(at + 2).replace(/\s*\(\d+\)\s*$/, "")} they loosed`;
+    }),
+    ...thrownBack,
+  ];
+  if (gathered.length) {
+    const seq = tableNoteSeq(campaign.id);
+    const message = insertCampaignMessage({ campaignId: campaign.id, seq, authorType: "system", glyph: "system-party", content: `Gathered from the field after the fight: ${gathered.join("; ")}.` });
+    publishWithSeq(campaign.id, seq, "message_added", { message });
+  }
 
   // What the fight was worth: every enemy row (a creature the party turned
   // with a Dominate spell was overcome all the same), and every character
@@ -262,6 +280,7 @@ export function finishEncounter(
         }
       : {}),
     ...(Object.keys(ammoRecovered).length ? { ammoRecovered } : {}),
+    ...(thrownBack.length ? { thrownBack } : {}),
     ...(itemsLeft.length
       ? { itemsLeft: `On the ground after the fight: ${itemsLeft.join("; ")}. The party can collect them (handle_item pick_up).` }
       : {}),

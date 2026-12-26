@@ -137,7 +137,11 @@ export const DEFAULT_DRAFT: CampaignDraft = {
     lingeringInjuries: false,
     powerfulCritical: false,
     criticalDamageMods: false,
-    ammunition: false,
+    // Counted at a new table (arc run F107: twenty arrows after seven shots,
+    // nothing ever spent). The server does all of it: a shot spends a piece,
+    // half of what was loosed comes back after the fight and the table is
+    // told. A table that would not count turns it off under Rules.
+    ammunition: true,
     supplies: false,
     restVariant: "standard",
   },

@@ -2099,7 +2099,7 @@
     "lib/dm/cast-buff.ts#whole": [["identity",1,"a variant by whole name or its choice"],["identity",1,"conditions by whole name (ODM's lowercase keys)"],["key", 1, "the caster's own stored name among the names a buff was just laid on, compared as stored"]],
     "lib/dm/ritual-outcome.ts#partial": [["key",1,"allowlisted cast tool names by exact protocol key"],["key",2,"published ritual receipts deduplicated by caster ID and the whole normalized spell label; no spell record is selected"]],
     "lib/dm/cast-guard.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
-    "lib/dm/cast-guard.ts#whole": [["identity",1,"a cantrip by whole name"]],
+    "lib/dm/cast-guard.ts#whole": [["identity",1,"a cantrip by whole name"],["key", 1, "the weapon row put away to cast, by its own stored name on the same sheet"]],
     "lib/dm/cast-guard.ts#whole-single": [["identity",1,"concentration, spells, downtime subjects, relationships, trade lines and zones by textKey (zoneKey is textKey plus ODM's English spell aliases) or normalizeName; turn and order keys"]],
     "lib/dm/cast.ts#partial": [["key",1,"the cast's names as last seen, keyed (textKey), to tell which are new and read their earlier lines again (issue 1027)"]],
     "lib/dm/companion-question-logic.ts#partial": [["search",3,"the addressed companion's whole name, or a capitalized part of it, at the start of speech, and the spell names on that companion's own sheet named in the question; the caster is already fixed by the tool, never chosen here"],["pattern",9,"speech punctuation, capitals, capability, polite request, aimed-cast and now syntax; no record named"],["pattern",6,"the companion asked about as the subject, in English, German, French and Spanish (aboutThem: \"Can Mira cast\", \"Kann Mira\", \"Est-ce que Mira peut\", \"¿Mira puede\"), built round the companion's own name, with the leading ¿ and the single-sentence test of a question typed with no mark (audit 2026-12-06 B3). A miss leaves the shared companion instruction in force; it does not infer a cast."],["pattern",2,"PLAIN_REQUEST and WANTED: a request to a companion in a table's plain words, in English, German, French and Spanish (\"kannst du mal\", \"kannst du uns\", \"peux-tu nous\", \"for us\", \"go ahead and\", \"so we can see\", \"damit wir\", \"pour qu'\", \"para que\"; audit 2026-12-06 B4). A miss leaves the shared companion instruction in force; it does not infer a cast."],["pattern",5,"split and recognize capability question clauses and their opening and closing punctuation; no record named"]],
@@ -2316,7 +2316,7 @@
     "lib/dm/ammo-tally.ts#whole": [["key",3,"the fight's ammunition tally by its own key; a recovered ammo line by its whole own name"]],
     "lib/dm/enemy-damage.ts#first": [["identity",1,"the one record an id copied with a block left out can be (id-copy-logic.ts), taken only when exactly one enemy or character fits; never a name"]],
     "lib/dm/enemy-damage.ts#fallback": [["identity",1,"a ref no enemy is named by tried as an id copied with a block left out (id-copy-logic.ts), only when exactly one enemy fits; otherwise refused with the enemies standing"]],
-    "lib/dm/enemy-damage.ts#partial": [["key",5,"damage types"]],
+    "lib/dm/enemy-damage.ts#partial": [["key",5,"damage types"],["parse", 1, "the owner and line of a recovered-ammunition key the engine itself wrote, and ODM's own \"(16)\" count on the line"]],
     "lib/dm/enemy-damage.ts#whole": [["key",1,"damage types"]],
     "lib/dm/enemy-exhaustion.ts#partial": [["identity",1,"exhaustion and its level, anchored"]],
     "lib/dm/enemy-defenses.ts#partial": [["key",1,"damage types"]],
@@ -4881,6 +4881,9 @@
     "lib/dm/turned-down-logic.ts#partial": [["pattern",2,"a table language's words of refusing and of joining clauses (withoutRefused), fixed lists: which clause of a player's line to leave out, no record's name"]],
     "lib/dm/cast-again-logic.ts#whole": [["identity", 1, "a running spell by its whole name through textKey, laid by the same caster's stored id"]],
     "lib/dm/cast-again-logic.ts#partial": [["key", 1, "ODM's own condition key and its \"(+5)\" form, the base key first"]],
+    "lib/dm/ally-thrown.ts#partial": [["key", 4, "the engine's own tally keys for a thrown weapon: the ally's stored id, a fixed mark, the attack and the target's id"]],
+    "lib/dm/ally-thrown.ts#whole": [["key", 1, "a stat block's own attack name against the name the tally key stored"]],
+    "lib/dm/ally-thrown.ts#keyed": [["key", 1, "the fight's ammunition tally by the engine's own key"]],
     "lib/dice/dice-sound.ts#number": [["key",1,"the Sound panel's stored volume, a number the app wrote itself"]]
   }
 }

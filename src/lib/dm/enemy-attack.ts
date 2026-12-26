@@ -13,6 +13,7 @@ import { parleyHolds } from "@/lib/dm/genre-cc-a-fixer";
 import { endRageBound } from "@/lib/dm/rage-bound";
 import { paBlowResists } from "@/lib/dm/genre-b-post-apocalyptic-blows";
 import { hostileTo, resolveCombatant } from "@/lib/dm/combatant";
+import { thrownWeaponUse } from "@/lib/dm/ally-thrown";
 import { enemyStrikesEnemy } from "@/lib/dm/enemy-strike";
 import { lashOutTarget } from "@/lib/dm/confusion";
 
@@ -757,6 +758,14 @@ export function handleEnemyAttack(
     }
     shots += mode.ranged ? 1 : 0;
     const ranged = mode.ranged;
+    // A party ally's thrown weapon is out of its hands until taken back
+    // (ally-thrown.ts).
+    const thrown = thrownWeaponUse(encounter, enemy, plannedAttack, ranged, { id: target.id, name: target.name });
+    if (thrown.skipped) {
+      swings.push({ attack: attack.name, skipped: thrown.skipped });
+      return;
+    }
+    notes.push(...thrown.notes);
     bulwark = ranged ? bulwarkCoverRaise(encounter.id, enemy.id, target.id, cover) : 0;
     // What the block deals instead at half its hit points or at range (a
     // swarm's weaker bite, a spear thrown), from here on the swing's blow.

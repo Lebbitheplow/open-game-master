@@ -480,6 +480,13 @@ export function getActiveEncounter(campaignId: string): Encounter | null {
   return row ? mapEncounter(row) : null;
 }
 
+// The fight's ammunition tally alone, for a writer that holds no fresh copy
+// of the whole encounter (src/lib/dm/ally-thrown.ts marks a thrown weapon in
+// the middle of an attack, whose other steps save the turn's budget).
+export function setEncounterAmmoSpent(id: string, tally: Encounter["ammoSpent"]) {
+  getDatabase().prepare(`UPDATE encounters SET ammo_spent_json = ?, updated_at = ? WHERE id = ?`).run(JSON.stringify(tally), nowIso(), id);
+}
+
 // When the campaign's last fight ended, or null when it has had none: what
 // a roll is older or newer than (src/lib/dm/encounter-open.ts carryHides
 // reads a hide made since).
