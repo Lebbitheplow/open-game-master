@@ -1969,18 +1969,18 @@ export const requestRollTool = {
           type: "string",
           enum: ["none", "advantage", "disadvantage"],
           description:
-            "Only for a circumstance the server cannot see: advantageSource 'other', named in advantageReason. It already applies conditions, exhaustion, untrained armor, Help, spells, items and the sheet's traits; Inspiration is useInspiration.",
+            "For an ally's help (advantageSource 'help', the ally named in advantageReason) or a circumstance the server cannot see ('other'). It already applies conditions, exhaustion, untrained armor, spells, items and the sheet's traits; Inspiration is useInspiration.",
         },
         advantageSource: {
           type: "string",
           enum: [...ADVANTAGE_SOURCES],
           description:
-            "Where the advantage or disadvantage comes from; only 'other' counts.",
+            "Where it comes from; only 'help' and 'other' count.",
         },
         advantageReason: {
           type: "string",
           description:
-            "The circumstance, in a few words; without one the server sets the claim aside.",
+            "The circumstance or who helps, in a few words; without one the server sets the claim aside.",
         },
         targetEnemyId: {
           type: "string",

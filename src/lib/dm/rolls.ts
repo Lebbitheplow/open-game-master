@@ -821,7 +821,7 @@ function resolveUnfloored(
     ...(exhaustion.note ? [exhaustion.note] : []),
     ...riders.inspirationNotes,
     ...effects.notes,
-    ...(helped ? ["spends the Help their ally gave them: advantage"] : []),
+    ...(helped ? [extras?.helper ? `with ${extras.helper.name}'s help: advantage (the Help they gave is spent)` : "spends the Help their ally gave them: advantage"] : []),
     ...(untrainedHelper ? [`${untrainedHelper}'s Help gives nothing here: they are not trained with ${args.tool}`] : []),
     ...riders.notes,
     ...(bond ? [bond.note] : []),

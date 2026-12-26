@@ -360,10 +360,12 @@ export function handleEnemyAttack(
     if (charmedBy(found.conditions, found.conditionMeta, aimed.id)) {
       return { error: `${found.displayName} is charmed by ${aimed.name} and cannot attack it.`, retry: true, stop: "target" };
     }
-    return enemyStrikesEnemy(campaign, turn, found, aimed.enemy, {
+    // The claim is held to the rule the character path holds
+    // (enemy-swing-odds.ts), and one set aside is said back with the strike.
+    const claim = claimedAdvantage({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: turn.actor === "ai" });
+    const struck = enemyStrikesEnemy(campaign, turn, found, aimed.enemy, {
       ...(args.attack ? { attack: args.attack } : {}),
-      // The claim is held to the rule the character path holds (enemy-swing-odds.ts).
-      advantage: claimedAdvantage({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: turn.actor === "ai" }).requested,
+      advantage: claim.requested,
       single: bonus || hasteSwing || Boolean(lash) || Boolean(swallowing) || conditionTurnShape(found.conditions).slowed,
       bonus,
       haste: hasteSwing,
@@ -372,6 +374,7 @@ export function handleEnemyAttack(
       sheets,
       sheetsById,
     });
+    return claim.requested === "none" && claim.note && !("error" in struck) ? { ...struck, advantageNote: claim.note } : struck;
   }
   const aimedSheet = getSheetById(aimed.id);
   if (!aimedSheet) {

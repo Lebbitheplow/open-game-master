@@ -30,6 +30,10 @@ import { takeLineage } from "@/lib/dm/lineage-watch";
 import { LUCK_SPEND } from "@/lib/dm/roll-riders";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { claimedAdvantage } from "@/lib/dm/pc-attack-options";
+import { giveHelp, rulingOnHelp } from "@/lib/dm/help-claim";
+import { heldHelp } from "@/lib/dm/help-logic";
+import { heldInspiration } from "@/lib/dm/roll-riders";
+import { mergeAdvantage } from "@/lib/dm/condition-logic";
 import { askedFields, unnamedTraitFields } from "@/lib/dm/roll-feature-riders";
 import { lightHangsOnSense } from "@/lib/dm/notice-logic";
 import { rollerLight } from "@/lib/dm/place-light";
@@ -152,12 +156,6 @@ export function handleRequestRoll(
     dc: rollDcFor(args, raw, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard")),
   };
 
-  // The AI's advantage stands only on a circumstance the server cannot see
-  // (the same rule as pc_attack's); the DM console rules freely.
-  if (turn.actor === "ai" && args.advantage && args.advantage !== "none") {
-    const claim = claimedAdvantage({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: true });
-    args = { ...args, advantage: claim.requested };
-  }
   // The character as stored, not the turn's copy: `sheets` is the party as
   // the turn opened, so what an earlier call of the same turn did to the
   // roller was not in it. A level of exhaustion from the forced march just
@@ -165,6 +163,41 @@ export function handleRequestRoll(
   // lit left a check by sight in the dark (play-test 2026-12-19).
   const opened = resolveSheetRef(args.characterId, sheets, sheetsById);
   const sheet = opened ? (getSheetById(opened.id) ?? opened) : opened;
+  // The AI's advantage stands only on a circumstance the server cannot see
+  // (the same rule as pc_attack's); the DM console rules freely. A claim set
+  // aside is said back with what the server reads it from (`claimNote`):
+  // dropped in silence, a helped check rolled one d20 and nobody was told
+  // (arc run 2026-12-26, F30).
+  let claimNote: string | null = null;
+  const claimsHelp = turn.actor === "ai" && args.advantage === "advantage" && args.advantageSource === "help";
+  if (turn.actor === "ai" && args.advantage && args.advantage !== "none") {
+    if (claimsHelp && (args.kind === "skill_check" || args.kind === "ability_check")) {
+      // Ruled on below, from who is there to help.
+      args = { ...args, advantage: "none" };
+    } else if (args.advantage === "advantage" && args.advantageSource === "inspiration" && sheet && heldInspiration(sheet)) {
+      // The claim says what useInspiration says, and they hold it: spent as
+      // that field spends it.
+      args = { ...args, advantage: "none", useInspiration: true };
+    } else {
+      const claim = claimedAdvantage({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: true, on: "check" });
+      args = { ...args, advantage: claim.requested };
+      claimNote = claim.requested === "none" ? claim.note : null;
+    }
+  }
+  // An ally's help with a check (SRD 5.1, Working Together), claimed on the
+  // call or written by the players beside the check (help-claim.ts). A Help
+  // already held from take_action is spent by the resolver itself.
+  const help =
+    turn.actor === "ai" && sheet && !args.petName && (args.kind === "skill_check" || args.kind === "ability_check") && !heldHelp(sheet, { check: true })
+      ? rulingOnHelp(campaign, sheet, sheets, { claimed: claimsHelp, claimReason: args.advantageReason, reason: args.reason, tool: args.tool })
+      : null;
+  const helper = help?.granted ? help.helper : null;
+  if (helper) {
+    args = { ...args, advantage: mergeAdvantage([args.advantage ?? "none", "advantage"]) };
+  } else if (help && !help.granted) {
+    claimNote = help.note;
+  }
+  const claimFields = () => (claimNote ? { advantageNote: claimNote } : {});
   // The dead roll nothing: not a check, not a save, not initiative. A pet's
   // check is the pet's roll, its owner only named in characterId.
   if (sheet && !args.petName) {
@@ -401,6 +434,7 @@ export function handleRequestRoll(
       ok: true,
       success: false,
       autoFailed: true,
+      ...claimFields(),
       note: `${sheet?.name ?? "The character"} automatically fails: ${resolved.notes.join("; ")}.${
         model ? " No dice are rolled; the table is shown the failure and its reason. Narrate it." : ""
       }${unlitSight ? " If what they look at is lit, send it again with seenIn." : ""}`,
@@ -413,6 +447,13 @@ export function handleRequestRoll(
   const contest = gated.opponent ? throwGatedContest(campaign, turn, args, gated.opponent, roller) : null;
   if (contest) {
     args = contest.args;
+  }
+  // The help is given now that the roll is sure to be made: an allied
+  // creature of the fight spends its action on it, and the table reads who
+  // helped.
+  if (helper && sheet) {
+    giveHelp(campaign, helper, sheet, skillRow?.name ?? `${args.ability ? `${ABILITY_NAMES[args.ability] ?? args.ability} ` : ""}check`);
+    resolved.conditionNotes = [`with ${helper.name}'s help: advantage (Working Together)`, ...(resolved.conditionNotes ?? [])];
   }
 
   // The inspiration die and a held Help are already baked into the
@@ -476,6 +517,7 @@ export function handleRequestRoll(
     return {
       ok: true,
       parked: true,
+      ...claimFields(),
       note: foretelling ? `Waiting on ${sheet.name} to roll or to use ${beforeRollWords(fresh, beforeOwn)}.` : `Waiting on ${sheet.name} to enter ${resolved.expression}.`,
     };
   }
@@ -541,6 +583,7 @@ export function handleRequestRoll(
       return {
         ok: true,
         parked: true,
+        ...claimFields(),
         note: `Waiting on ${sheet.name} to decide what to do with their roll.`,
       };
     }
@@ -603,6 +646,7 @@ export function handleRequestRoll(
       ...(contestLine ? { contest: contestLine } : {}),
       ...(outcome.crit ? { crit: outcome.crit } : {}),
       ...(resolved.conditionNotes ? { conditionEffects: resolved.conditionNotes } : {}),
+      ...claimFields(),
       ...(combatNote ? { combat: combatNote } : {}),
       ...(refilled.length ? { refilled } : {}),
       ...(moteLine ? { mote: moteLine } : {}),
