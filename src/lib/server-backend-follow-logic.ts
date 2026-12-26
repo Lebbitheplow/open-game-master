@@ -1,3 +1,4 @@
+import { customChatEndpoint } from "@/lib/openai-responses";
 import type { TextProvider } from "@/lib/text-models";
 import type { StorySettings } from "@/lib/types";
 
@@ -28,15 +29,10 @@ export const SERVER_BACKEND_FIELDS = [
   "comfyCheckpoint",
 ] as const satisfies ReadonlyArray<keyof ServerBackend>;
 
-// An address with and without its "/v1" is one server to the model client
-// (customChatEndpoint), so correcting the spelling moves nobody.
-const spelled = (address: string) =>
-  address
-    .trim()
-    .replace(/\/+$/, "")
-    .replace(/\/chat\/completions$/, "")
-    .replace(/\/v1$/, "");
-export const sameAddress = (a: string, b: string) => spelled(a) === spelled(b);
+// An address with and without its "/v1" is one server to the model client, so
+// correcting the spelling moves nobody. Blank is no address, and only itself.
+export const sameAddress = (a: string, b: string) =>
+  a.trim() && b.trim() ? customChatEndpoint(a) === customChatEndpoint(b) : a.trim() === b.trim();
 
 // The two providers that are a text server the admin points at. The agent
 // program has its own switch ("Narrate new campaigns with it") and its own
