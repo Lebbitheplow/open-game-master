@@ -935,6 +935,9 @@ const marketTable = campaigns.createCampaign(world.owner.id, {
 campaigns.setCampaignStatus(marketTable.id, "active");
 const marketHero = sheets.createSheet(marketTable.id, world.owner.id, 3, heroInput({ name: "Wren Ashby", class: "fighter", level: 3 }));
 const marketSecond = sheets.createSheet(marketTable.id, world.owner.id, 3, heroInput({ name: "Tamsin Ashby", class: "rogue", level: 3 }));
+// Coin for the counter: the scenario buys one thing in each viewport, and
+// the purchase leaves its line in the chat.
+sheets.patchSheet(marketHero.id, { gold: 400, copper: 0 });
 {
   const { upsertCurrentLocation } = await import("../../src/lib/db/locations.ts");
   const { handleOpenShop } = await import("../../src/lib/dm/shop-tools.ts");
