@@ -272,10 +272,10 @@ export function toldMessages<T extends CampaignMessage>(messages: readonly T[]):
 // the lines they hold.
 function sealedTakesOf(messageId: string): (SealedTakes & { campaignId: string }) | null {
   const row = getDatabase()
-    .prepare(`SELECT campaign_id, content, variants_json, spoken_json FROM campaign_messages WHERE id = ?`)
-    .get(messageId) as { campaign_id: string; content: string; variants_json: string | null; spoken_json: string | null } | undefined;
+    .prepare(`SELECT campaign_id, content, variants_json, variant_index, spoken_json FROM campaign_messages WHERE id = ?`)
+    .get(messageId) as Pick<MessageRow, "campaign_id" | "content" | "variants_json" | "variant_index" | "spoken_json"> | undefined;
   return row
-    ? { campaignId: row.campaign_id, texts: parseJson<string[] | null>(row.variants_json ?? "null", null) ?? [row.content], spoken: spokenOf(row.spoken_json) }
+    ? { campaignId: row.campaign_id, texts: parseJson<string[] | null>(row.variants_json ?? "null", null) ?? [row.content], spoken: spokenOf(row.spoken_json), shown: row.variant_index ?? 0 }
     : null;
 }
 

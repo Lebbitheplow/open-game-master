@@ -119,6 +119,17 @@ await test("A cut takes a line whole or leaves it whole, whatever sentence of it
   assert.equal(withoutSentences("Issa leans in over the rail. [sighs] She looks away.", ["Issa leans in"]), "[sighs] She looks away.");
 });
 
+await test("A line cut from a passage leaves the others their own words, though they all read alike.", () => {
+  const { text, spoken } = sealed('Issa turns. [Attic: "One of us."] Dovik nods. [Attic: "Two of them."] The rope creaks. [Attic: "Three days."]');
+  const edit = (was) => {
+    const out = sealSpoken(was, languageOf, seal, spoken, text);
+    return asTold(out.text, out.spoken);
+  };
+  assert.equal(edit(text.replace('*(Attic)* "..." ', "")), 'Issa turns. Dovik nods. [Attic: "Two of them."] The rope creaks. [Attic: "Three days."]');
+  assert.equal(edit(text.replace(' Dovik nods. *(Attic)* "..."', "")), 'Issa turns. [Attic: "One of us."] The rope creaks. [Attic: "Three days."]');
+  assert.equal(edit(text.replace("Dovik nods.", "Dovik frowns.")), 'Issa turns. [Attic: "One of us."] Dovik frowns. [Attic: "Two of them."] The rope creaks. [Attic: "Three days."]');
+});
+
 await test("Long text full of brackets is read at once.", () => {
   const started = performance.now();
   for (const text of ["[".repeat(20_000), "[Reedspeech: ".repeat(2_000), `[Reedspeech: "a${"\n ".repeat(6_000)}b`, `[Reedspeech: "a${" ".repeat(20_000)}b`, "*(Reedspeech)*   ".repeat(3_000)]) {

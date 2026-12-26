@@ -29,7 +29,8 @@ function sealerFor(campaignId: string) {
   };
 }
 
-export type SealedTakes = { texts: string[]; spoken: SpokenWords[] };
+// `shown` is the take the table reads, when a message holds several.
+export type SealedTakes = { texts: string[]; spoken: SpokenWords[]; shown?: number };
 
 // The takes of a message, sealed. `before` is the message as it stood: a take
 // it already held keeps its lines, and a changed one keeps those still in it.
@@ -41,7 +42,9 @@ export function sealTakes(campaignId: string, takes: readonly string[], before: 
   const linesOf = (take: number) => before.spoken.filter((entry) => (entry.take ?? 0) === take);
   const sealed = takes.map((take, index) => {
     const same = before.texts[index] === take ? index : before.texts.indexOf(take);
-    const result = same >= 0 ? { text: take, spoken: linesOf(same) } : sealSpoken(take, languageOf, seal, before.spoken);
+    // A changed take began as the one that is shown.
+    const from = before.shown ?? 0;
+    const result = same >= 0 ? { text: take, spoken: linesOf(same) } : sealSpoken(take, languageOf, seal, linesOf(from), before.texts[from]);
     return { text: result.text, spoken: result.spoken.map((entry) => ({ ...entry, take: index })) };
   });
   return { texts: sealed.map((take) => take.text), spoken: sealed.flatMap((take) => take.spoken) };

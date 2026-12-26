@@ -165,16 +165,47 @@ export function asTold(text: string, spoken: readonly SpokenWords[]): string {
   return spoken.length ? swapped(text, spoken.map(({ shown, mark }) => ({ from: shown, to: mark }))) : text;
 }
 
+type Held = { start: number; end: number; entry: SpokenWords };
+
+const heldIn = (text: string, lines: readonly SpokenWords[]): Held[] =>
+  placesOf(text, lines.map((entry) => entry.shown)).map(({ start, end, index }) => ({ start, end, entry: lines[index] }));
+
+// Where the lines a passage held stand in what it became. Lines in a language
+// with no dictionary all read the same, so a line is known by its place: what
+// stands before the change and after it is still the line it was. Taken in
+// order alone, one line cut from a passage gave every later one the words of
+// the line before it.
+function stillHeld(text: string, was: string, lines: readonly SpokenWords[]): Held[] {
+  let same = 0;
+  while (same < Math.min(text.length, was.length) && text[same] === was[same]) same += 1;
+  let tail = 0;
+  while (tail < Math.min(text.length, was.length) - same && text[text.length - 1 - tail] === was[was.length - 1 - tail]) tail += 1;
+  const stood = heldIn(was, lines);
+  const before = stood.filter((place) => place.end <= same);
+  const after = stood.filter((place) => place.start >= was.length - tail);
+  const from = before.at(-1)?.end ?? 0;
+  const shift = text.length - was.length;
+  const to = after.length ? after[0].start + shift : text.length;
+  const between = heldIn(text.slice(from, to), stood.filter((place) => !before.includes(place) && !after.includes(place)).map((place) => place.entry));
+  return [
+    ...before,
+    ...between.map((place) => ({ ...place, start: place.start + from, end: place.end + from })),
+    ...after.map((place) => ({ ...place, start: place.start + shift, end: place.end + shift })),
+  ];
+}
+
 // A passage with its lines sealed. `earlier` are the lines it held before it
-// was changed: one still standing is kept with those who followed it, whether
-// the change came sealed (a person's edit) or as told (a scene continued).
+// was changed, in the passage `was`: one still standing is kept with those who
+// followed it, whether the change came sealed (a person's edit) or as told (a
+// scene continued).
 export function sealSpoken(
   text: string,
   languageOf: LanguageOf,
   seal: (language: string, mark: string) => SpokenWords,
   earlier: readonly SpokenWords[] = [],
+  was = "",
 ): { text: string; spoken: SpokenWords[] } {
-  const held = placesOf(text, earlier.map((entry) => entry.shown)).map((place) => ({ ...place, entry: earlier[place.index] }));
+  const held = was ? stillHeld(text, was, earlier) : heldIn(text, earlier);
   const written = (mayHoldSpoken(text) ? spokenLines(text, languageOf) : [])
     .filter((line) => !held.some((place) => line.start < place.end && line.end > place.start))
     .map((line) => {
