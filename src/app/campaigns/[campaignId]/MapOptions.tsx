@@ -28,6 +28,7 @@ export function MapOptions({
   ownSets,
   rollPanel,
   backdropPanel,
+  partsPanel,
 }: {
   tools: MapTools;
   onTools: (next: MapTools) => void;
@@ -44,9 +45,11 @@ export function MapOptions({
   // The painted object set and the sets this map's skin dresses from.
   objects?: readonly ObjectEntry[];
   ownSets?: readonly string[];
-  // What the Roll and Align picture tools show; each surface has its own.
+  // What the Moving part, Roll and Align picture tools show; each surface has
+  // its own.
   rollPanel?: ReactNode;
   backdropPanel?: ReactNode;
+  partsPanel?: ReactNode;
 }) {
   const set = (patch: Partial<MapTools>) => onTools({ ...tools, ...patch });
   const entry = MODES.find((mode) => mode.mode === tools.mode);
@@ -124,6 +127,7 @@ export function MapOptions({
       {tools.mode === "select" ? (
         <FinePrint>What you select shows in the inspector, with everything that can be done to it.</FinePrint>
       ) : null}
+      {tools.mode === "part" ? partsPanel : null}
       {tools.mode === "roll" ? rollPanel : null}
       {tools.mode === "backdrop" ? backdropPanel : null}
     </div>

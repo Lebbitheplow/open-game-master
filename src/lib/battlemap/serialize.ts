@@ -1,10 +1,12 @@
-import { TERRAIN, tileIndex, type AmbientLight, type BattleToken, type MapLight, type TokenKind } from "@/lib/battlemap/types";
+import { PIT_FEET, TERRAIN, tileIndex, type AmbientLight, type BattleToken, type MapLight, type TokenKind } from "@/lib/battlemap/types";
 import { dropFeetOf } from "@/lib/battlemap/drop-logic";
 import { fallingDamageDice } from "@/lib/srd/hazards";
 import { footprintDistance, footprintTiles, type Footprint } from "@/lib/battlemap/footprint";
 import { describeScene, type DoorStates, type MapLabel } from "@/lib/battlemap/scene";
 import { withAnchors, type SpellZone } from "@/lib/battlemap/zones";
 import { describeZones } from "@/lib/battlemap/zones-describe";
+import { describeParts } from "@/lib/battlemap/parts-describe";
+import type { MovingPart } from "@/lib/battlemap/moving-parts";
 
 // Model-facing map text: an ASCII grid with token overlay letters plus a
 // token list carrying exact ids and coordinates. Target is under ~1.5k
@@ -26,6 +28,7 @@ export type SerializableMap = {
   // (src/lib/dm/drops.ts, src/lib/battlemap/unseen.ts).
   dropFeet?: number | null;
   found?: number[];
+  movingParts?: MovingPart[];
 };
 
 // The legend for the mirror canyon's ground, said only on a map that has it:
@@ -37,6 +40,9 @@ export function describeDrop(map: Pick<SerializableMap, "terrain" | "width" | "d
   if (has(TERRAIN.chasm) || has(TERRAIN.platform)) {
     const feet = dropFeetOf(map);
     lines.push(`_ chasm: a drop ${feet} ft deep (${fallingDamageDice(feet)}). Flyers cross it; anyone else who steps, is pushed or lands there falls and leaves the fight. The server drops them; do not roll the fall.`);
+  }
+  if (has(TERRAIN.pit)) {
+    lines.push(`& pit: ${PIT_FEET} ft deep. Whoever is pushed in falls (1d6) and stays there; climbing down or out costs double. The server does the fall.`);
   }
   if (has(TERRAIN.platform)) {
     lines.push("= unseen platform: footing over the chasm the party sees as the drop until a mirror shows it or someone stands on or searches it.");
@@ -141,6 +147,7 @@ export function serializeMapForPrompt(
   );
   lines.push(...describeDrop(map));
   lines.push(...describeScene({ doors: map.doors ?? {}, labels: map.labels ?? [] }));
+  lines.push(...describeParts(map.movingParts ?? []));
   lines.push(...describeZones(withAnchors(map.spellZones ?? [], tokens, map), map.width));
   // Column header uses last-digit ruler so wide maps stay aligned.
   const header = Array.from({ length: map.width }, (_, x) => String(x % 10)).join("");

@@ -3,7 +3,7 @@ import { isDwarf, speciesRulesFor, type SpeciesRules } from "@/lib/srd/race-id";
 import { textKey } from "@/lib/language/text-logic";
 import { pluralForms } from "@/lib/srd/name-forms";
 import { isWorkshopRow, magicItemBonus, rowName, withoutBonus, type RowItem } from "@/lib/srd/item-row";
-import { armorSpellings as around, SRD_ARMOR, type SrdArmor } from "@/lib/srd/armor-table";
+import { armorSpellings as around, PACK_ARMOR, SRD_ARMOR, type SrdArmor } from "@/lib/srd/armor-table";
 import { packBaseOf } from "@/lib/srd/pack-bases";
 import { holdsFeature } from "@/lib/srd/feature-names";
 
@@ -36,7 +36,7 @@ const ARMOR_ALIASES: Record<string, string[]> = { Shield: ["Wooden Shield"] };
 // shadows another armour's name.
 const byName = new Map<string, SrdArmor>();
 for (const pass of [(key: string) => [key], pluralForms]) {
-  for (const armor of SRD_ARMOR) {
+  for (const armor of [...SRD_ARMOR, ...PACK_ARMOR]) {
     for (const form of [armor.name, ...(ARMOR_ALIASES[armor.name] ?? [])].flatMap((name) => pass(armorKey(name))).flatMap(around)) {
       if (!byName.has(form)) {
         byName.set(form, armor);

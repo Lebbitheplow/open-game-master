@@ -14,6 +14,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { monsterBlockText } from "@/lib/help/monster-block-text";
 import { InfoDialog } from "@/components/ui/InfoDialog";
 import { MakeItYours } from "@/components/MakeItYours";
+import { ScrollStrip } from "@/components/ui/ScrollStrip";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import {
   describeContentEntry,
@@ -364,7 +365,7 @@ export default function ReferencePage() {
       }
     >
       {/* Four long labels do not fit 360 px: the row scrolls rather than clipping the last mode. */}
-      <div className="-mx-1 overflow-x-auto overflow-y-hidden overscroll-x-contain px-1 pb-1 [scrollbar-width:none]">
+      <ScrollStrip className="-mx-1 px-1 pb-1">
         <SegmentedControl
           options={modes}
           value={mode}
@@ -373,7 +374,7 @@ export default function ReferencePage() {
           size="sm"
           className="w-max"
         />
-      </div>
+      </ScrollStrip>
 
       {/* Keyed by mode so the incoming desk rises in instead of cutting. */}
       <div key={mode} className="motion-tab space-y-4">

@@ -9,6 +9,7 @@
 
 import { z } from "zod";
 import { replyJsonObject } from "../reply-json-logic.ts";
+import { DELIVERIES, type Delivery } from "./delivery-logic.ts";
 import type { Speaker } from "./speech.ts";
 import { QUOTE, QUOTE_OPEN, quotedText, speakerMatchers } from "./speech-prose.ts";
 import { namesPattern, textKey, WORD_CHAR, words } from "../language/text-logic.ts";
@@ -16,7 +17,7 @@ import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { DEED_KINDS, type DeedKind } from "./companion-values-logic.ts";
 import { BOND_MOVES, bondClaim, bondKindLine, type BondClaim } from "./story-moves-logic.ts";
 import { ARC_MARKER } from "./tool-text.ts";
-import { speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
+import { cutPieces, enoughLeft, speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 
 export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "fight_end", "flees", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond", "settled", "arrived", "rested", "elapsed"] as const;
 
@@ -55,7 +56,7 @@ export type NarrationClaim =
       quote: string;
     }
   | { kind: "aside"; quote: string }
-  | { kind: "speaker"; line: string; speaker: Speaker }
+  | { kind: "speaker"; line: string; speaker: Speaker; how?: Delivery }
   | { kind: "turn_over"; quote: string }
   // A deed a party character commits now (issue 503): who, by id and name.
   | { kind: "deed"; character: string; name: string; deed: DeedKind; quote: string }
@@ -257,7 +258,7 @@ const KIND_LINES: Record<Exclude<ClaimKind, "bond">, string> = {
     '{"kind":"turn_over","quote":Q}: the narration says the acting character\'s own turn is over now, or hands the turn to whoever acts next ("Your turn ends.", "It is now Bram\'s turn.", "The goblins act next."); in a player\'s words, that they end their turn ("...then I end my turn.", "That\'s my turn."). Never for: a question, whether about what they do next or about ending the turn ("Do you use your last step or end your turn here?"); an offer of what they could still do; a turn that ends only later or not yet ("Don\'t end my turn yet.", "Before I end my turn I cast Web."); an action or a bonus action taken on its own, such as an attack, a spell, Second Wind, a Dash or a Dodge, since movement and the rest of the turn can still follow it.',
   deed: `{"kind":"deed","actor":PARTY_REF,"deed":DEED,"quote":Q}: a party character commits one of these deeds now. DEED is one of: murder_helpless (kills someone who cannot fight back: a prisoner, the bound, the surrendered, the sleeping), torture, theft_from_poor, necromancy (raises or commands the dead), desecration (of graves, the dead or a holy place), slaving (takes, sells or keeps slaves), cruelty, betrayal (of an ally), broke_word, mercy (spares a beaten foe who could be killed), laid_to_rest (buries or gives rites to the dead), freed_captives (sets prisoners, slaves or hostages free), upheld_law (hands a wrongdoer to the law instead of killing, freeing or selling them). Never for a threat, a plan, a deed someone else does, or killing an enemy who is still fighting.`,
   speaker:
-    '{"kind":"speaker","ref":SPEAKER_REF,"quote":Q}: the one claim about quoted dialogue, saying only who speaks a line of it; quote is copied from inside that line\'s quotation marks. Only when the words around the line tie it to one listed person: a tag that names them or one of their other names, the person the narration is about just before or after it, or a word like "she" that points back to them. Leave the line out when its tag names nobody ("a guard calls", "you say"), when it answers the line before with no tag of its own, or when you would be guessing: a line left out stays the narrator\'s, and a line given to the wrong person is a mistake. One claim per quoted line. When those words name the speaker outright, with a name written with a capital, and that person has no speaker ref, give their name instead of a ref, copied as the narration writes it: {"kind":"speaker","name":NAME,"quote":Q} ("...," says Tomas; Tomas the smith looks up. "..."). Never a name for someone the narration only describes ("a guard", "the cook", "the hooded figure").',
+    '{"kind":"speaker","ref":SPEAKER_REF,"quote":Q,"how":HOW}: the one claim about quoted dialogue, saying only who speaks a line of it; quote is copied from inside that line\'s quotation marks. Only when the words around the line tie it to one listed person: a tag that names them or one of their other names, the person the narration is about just before or after it, or a word like "she" that points back to them. Leave the line out when its tag names nobody ("a guard calls", "you say"), when it answers the line before with no tag of its own, or when you would be guessing: a line left out stays the narrator\'s, and a line given to the wrong person is a mistake. One claim per quoted line. When those words name the speaker outright, with a name written with a capital, and that person has no speaker ref, give their name instead of a ref, copied as the narration writes it: {"kind":"speaker","name":NAME,"quote":Q,"how":HOW} ("...," says Tomas; Tomas the smith looks up. "..."). Never a name for someone the narration only describes ("a guard", "the cook", "the hooded figure"). HOW is exactly one of these eight words: plain, whisper, soft, shout, laugh, cry, angry, afraid. It is how the speaker sounds or feels as they say the line, by its tag or the sentence just before or after it, never by the line\'s own words. Most lines are plain: says, asks, says dryly, or nothing told about it. A line yelled is shout, one said chuckling is laugh, one murmured is soft, one said in tears or with a breaking voice is cry, one said shaking or pale is afraid, one said in fury is angry.',
 };
 
 // The plain English ways a player ends their turn, read only at an English
@@ -271,7 +272,7 @@ const KIND_LINES: Record<Exclude<ClaimKind, "bond">, string> = {
 // ("I'm done for", "that's all I've got" say something else): beside a
 // turned-down attack ("No more attacks, I'm done.") they were asked again
 // instead of ending it (issue 761).
-const ENGLISH_ENDS_TURN =
+export const ENGLISH_ENDS_TURN =
   /\b(?:end(?:s|ing)?|finish(?:es|ing)?) (?:(?:my|the|his|her|their) )?turn\b|\bthat['’]?s (?:it for )?my turn\b|\bmy turn is (?:over|done)\b|\b(?:i['’]?m|i am) (?:all )?(?:done|finished)(?: for (?:now|this turn|the turn))?(?=\s*(?:[.!;\n]|$))|\bthat(?:['’]?s| is) all(?: for (?:me|now|this turn))?(?=\s*(?:[.!;\n]|$))/gi;
 
 // Words before the phrase, in its own clause, that say the turn is not ending
@@ -534,9 +535,10 @@ const claimSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("aside"), quote: quoteField }),
   z.object({ kind: z.literal("turn_over"), quote: quoteField }),
   // A ref for a listed person, or a name for someone the table does not list
-  // yet (issue 1027).
+  // yet (issue 1027). "plain", which the reader answers for most lines, and any
+  // word that is no delivery cost the line its manner, never its speaker.
   z
-    .object({ kind: z.literal("speaker"), ref: z.string().min(1).max(120).optional(), name: z.string().trim().min(1).max(60).optional(), quote: quoteField })
+    .object({ kind: z.literal("speaker"), ref: z.string().min(1).max(120).optional(), name: z.string().trim().min(1).max(60).optional(), quote: quoteField, how: z.enum(DELIVERIES).optional().catch(undefined) })
     .refine((claim) => Boolean(claim.ref || claim.name)),
   z.object({ kind: z.literal("deed"), actor: z.string().min(1).max(120), deed: z.enum(DEED_KINDS), quote: quoteField }),
   z.object({ kind: z.literal("bond"), move: z.enum(BOND_MOVES), by: z.string().min(1).max(120), to: z.string().min(1).max(120), quote: quoteField }),
@@ -648,6 +650,32 @@ export function experienceFigure(quote: string, value: number): boolean {
   return after.test(quote);
 }
 
+// Coin counted is a purse's, never a wound: "Es sind zehn Goldstücke" was
+// read as ten damage or healing, and the party left while the narrator was
+// sent back (play tests r18 D#7, r19 F#5, r22 J#4). A figure in digits is
+// coin when a word for coin follows it within a word ("12 Münzen", "20 pièces
+// d'or", "15 shiny coins"). One the prose spells out ("zehn") cannot be found
+// in the quote, so there the quote must name coin and hold no word of harm or
+// healing. A metal by itself counts only right after the figure, or closing
+// the phrase: a golden blade may well strike for ten.
+const COIN_NOUNS = [
+  "(?:gold|silver|copper|platinum|electrum)\\s+(?:pieces?|coins?)(?!\\p{L})|coins?(?!\\p{L})",
+  "(?:gold|silber|kupfer|platin|elektrum)?(?:stücke?n?(?!\\p{L})|münz)",
+  "pièces?(?!\\p{L})|monedas?(?!\\p{L})|monet[ae](?!\\p{L})|moedas?(?!\\p{L})|peças?(?!\\p{L})",
+  "(?:goud|zilver|koper)stuk|munt(?:en|stuk|je)|(?:guld|gull|sølv|silver|kobber|koppar)?(?:mønt|mynt|stykke)",
+  "kolik|raha|érmé|érme|koin|keping|bonn|монет|червон|sikke",
+].join("|");
+const COIN_METALS = "gold|silver|copper|silber|kupfer|or|oro|plata|cobre|argento|ouro|goud|guld|gull|kulta|kultaa|arany|emas|óir|золот\\p{L}*|altın|gp|sp|cp|pp|gm|sm|km|po|mo|gs";
+const HARM_STEMS =
+  "schaden|treffer|trifft|treffen|getroffen|verletz|verwund|heil|damage|hit|strike|struck|bite|wound|heal|dégât|degat|bless|soin|soign|touch|daño|dano|herid|hiere|golpe|cura|dann[oi]|ferit|colpi|ferid|schade|gewond|raakt|genez|skade|skada|såre|sårar|ramme|træff|träff|läk|vahin|osuu|osum|paran|sebz|sérül|gyógy|talál|kerusakan|luka|sembuh|damáiste|gortaí|урон|ран[аеиуы]|ранит|леч|исцел|удар|hasar|yara|iyileş|vur|hp|tp|pv|pf|lp";
+export function coinFigure(quote: string, value: number): boolean {
+  const word = (body: string) => `(?<!\\p{L})(?:${body})`;
+  if (new RegExp(`(?<!\\d)${value}(?!\\d)`, "u").test(quote)) {
+    return new RegExp(`(?<!\\d)${value}\\s*(?:\\p{L}+['’]?\\s+)?${word(`${COIN_NOUNS}|(?:${COIN_METALS})(?![\\p{L}-])`)}`, "iu").test(quote);
+  }
+  return new RegExp(`${word(COIN_NOUNS)}|${word(COIN_METALS)}(?=\\s*(?:[.,;:!?]|$))`, "iu").test(quote) && !new RegExp(word(HARM_STEMS), "iu").test(quote);
+}
+
 // The claims that may act: shaped as their kind, asked for, quoting the
 // narration word for word, and naming only refs, spells, skills and
 // abilities the engine knows. Anything else is dropped, so an invented
@@ -703,7 +731,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         }
         break;
       case "amount":
-        if (!experienceFigure(claim.quote, claim.value)) {
+        if (!experienceFigure(claim.quote, claim.value) && !coinFigure(claim.quote, claim.value)) {
           kept.push(claim);
         }
         break;
@@ -806,7 +834,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         const proposed: Speaker | undefined = !speaker && claim.name && !claim.ref ? { kind: "npc", id: "", name: claim.name, proposed: true } : undefined;
         const line = speaker || proposed ? speakerLine(context.text, claim.quote) : null;
         if (line && (speaker || proposed)) {
-          kept.push({ kind: "speaker", line, speaker: (speaker ?? proposed) as Speaker });
+          kept.push({ kind: "speaker", line, speaker: (speaker ?? proposed) as Speaker, ...(claim.how ? { how: claim.how } : {}) });
         }
         break;
       }
@@ -843,25 +871,25 @@ export function withoutSentences(text: string, quotes: readonly string[]): strin
   // Where each cut sentence starts, where it ends, and the speech mark it
   // leaves for the sentences of its speech that stay (quote-logic.ts).
   const removals = new Map<number, SentenceCut>();
-  const sentences = [...text.matchAll(CUT_SENTENCE)];
+  const sentences = cutPieces(text, CUT_SENTENCE);
   const cut = (quote: string) => {
-    const sentence = sentences.find((match) => squash(match[0]).includes(quote));
-    if (sentence?.index === undefined) {
+    const sentence = sentences.find((match) => squash(match.text).includes(quote));
+    if (!sentence) {
       return false;
     }
     // Swallow trailing bold markers so no orphan ** litters the narration
     // (leading ones sit inside the sentence match already).
-    let end = sentence.index + sentence[0].length;
+    let end = sentence.index + sentence.text.length;
     if (text.slice(end, end + 2) === "**") {
       end += 2;
     }
     // And the closers of a bracket the sentence left open: a sentence stops at
     // its full stop, so cutting "*(I'll set the hour first.)*" left ")*" in the
     // story (issue 744). One opened in a sentence that stays keeps its closers.
-    if (count(sentence[0], /[([]/g) > count(sentence[0], /[)\]]/g)) {
+    if (count(sentence.text, /[([]/g) > count(sentence.text, /[)\]]/g)) {
       end += /^[)\]]+[*_]*/.exec(text.slice(end))?.[0].length ?? 0;
     }
-    removals.set(sentence.index, { end, ...speechMarkLeft(sentence[0]) });
+    removals.set(sentence.index, { end, ...speechMarkLeft(sentence.text) });
     return true;
   };
   for (const quote of quotes) {
@@ -878,6 +906,37 @@ export function withoutSentences(text: string, quotes: readonly string[]): strin
     .replace(/[ \t]{2,}/g, " ")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
+}
+
+const sentenceCount = (text: string) => (text.match(/[^.!?\n]+[.!?]*/g) ?? []).filter((piece) => words(piece).length > 0).length;
+
+// The parts with the sentences the quotes name cut out, as far as enough of
+// the story is left (enoughLeft). A quote that runs over several sentences
+// names a hand-off only in its last one, so when cutting all of them takes
+// the answer, only each such quote's last sentence goes. When even that
+// leaves too little, the narration stays whole, unless it was a single
+// sentence to begin with: then it is the hand-off and nothing else. Null
+// when nothing is cut.
+export function cutKeepingEnough(parts: readonly string[], quotes: readonly string[]): { parts: string[]; how: "all" | "last" | "whole" } | null {
+  const wanted = quotes.filter((quote) => squash(quote));
+  if (!wanted.length) {
+    return null;
+  }
+  const before = parts.join("\n\n").trim();
+  const cutWith = (cuts: readonly string[]) => parts.map((part) => withoutSentences(part, cuts).trim()).filter(Boolean);
+  const all = cutWith(wanted);
+  if (all.join("\n\n") === before) {
+    return null;
+  }
+  if (enoughLeft(before, all.join("\n\n"))) {
+    return { parts: all, how: "all" };
+  }
+  const last = wanted.map((quote) => (quote.match(/[^.!?\n]+[.!?]*/g) ?? []).filter((piece) => squash(piece)).at(-1) ?? quote);
+  const trailing = cutWith(last);
+  if (trailing.join("\n\n") !== before && enoughLeft(before, trailing.join("\n\n"))) {
+    return { parts: trailing, how: "last" };
+  }
+  return sentenceCount(before) <= 1 ? { parts: all, how: "all" } : { parts: [...parts], how: "whole" };
 }
 
 // A reply's prose with the narrator's asides cut out, by the reader's aside

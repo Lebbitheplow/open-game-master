@@ -16,8 +16,10 @@ import {
   withoutLineLabels,
   withoutCombatBookkeeping,
   withoutCompanionLabel,
+  withoutForeignScript,
   withoutEarlierPassages,
   withoutOrphanClosers,
+  withoutRepeatedParagraphs,
   withoutRepeatedSentences,
   withoutToolTalk,
   withoutTableSelfTalk,
@@ -624,6 +626,44 @@ check("the Party list's companion label copied into the story goes, and the sent
   assert.deepEqual(tableNarrationParts(["Rhazul Kaldrex [AI companion under your control] nickt."], [], "german"), ["Rhazul Kaldrex nickt."]);
 });
 
+// Play test 2026-12-20 (r27): Qwen3.6-35B slipped Chinese into German prose.
+check("a run of a foreign script goes, in any sentence and any table language; names, Russian tables and other text stay", () => {
+  assert.equal(withoutForeignScript("Das ist zu weit für einen 近战angriff.", "german"), "Das ist zu weit für einen angriff.");
+  assert.equal(withoutForeignScript("Er führt einen 近战 Angriff aus.", "german"), "Er führt einen Angriff aus.");
+  assert.equal(withoutForeignScript("Ein Nahkampf-近战 ist nötig.", "german"), "Ein Nahkampf ist nötig.");
+  assert.equal(withoutForeignScript("Der 近战-Angriff trifft.", "german"), "Der Angriff trifft.");
+  assert.equal(withoutForeignScript("Der Angriff (近战) trifft.", "german"), "Der Angriff trifft.");
+  assert.equal(withoutForeignScript("The goblin makes a 近战攻击 at you.", "english"), "The goblin makes a at you.");
+  assert.equal(withoutForeignScript("Le gobelin lance une атака rapide.", "french"), "Le gobelin lance une rapide.");
+  assert.equal(withoutForeignScript("El trasgo hace un 공격 contra ti.", "spanish"), "El trasgo hace un contra ti.");
+  assert.equal(withoutForeignScript("Der Nebel lichtet sich. 你好，世界！ Grima nickt.", "german"), "Der Nebel lichtet sich. Grima nickt.");
+  assert.equal(withoutForeignScript("Der Nebel lichtet sich.", "german"), "Der Nebel lichtet sich.");
+  assert.equal(withoutForeignScript("Дождь идёт. Он взял 近战 меч.", "russian"), "Дождь идёт. Он взял меч.");
+  assert.equal(withoutForeignScript("Дождь идёт, Grima.", "russian"), "Дождь идёт, Grima.");
+  assert.equal(withoutForeignScript("Li Wei (李伟) nickt.", "german", ["李伟"]), "Li Wei (李伟) nickt.");
+  assert.equal(withoutForeignScript("李伟 nickt dem 近战 Kämpfer zu.", "german", ["李伟"]), "李伟 nickt dem Kämpfer zu.");
+  assert.deepEqual(tableNarrationParts(["Das ist zu weit für einen 近战angriff. Grima wartet."], [], "german"), ["Das ist zu weit für einen angriff. Grima wartet."]);
+});
+
+// The table language lists sixteen languages. A group that plays in another
+// leaves the setting on English and the narrator follows the players.
+check("a table that plays in a script the language setting does not list keeps its story", () => {
+  const chinese = "哥布林嚎叫着倒下。你听见门后有脚步声。你要怎么做？";
+  assert.equal(withoutForeignScript(chinese, "english"), chinese, "a passage told in the script");
+  assert.deepEqual(tableNarrationParts([chinese, "Гоблін падає. Що ви робите?"], [], "english"), [chinese, "Гоблін падає. Що ви робите?"]);
+  const mixed = "The goblin falls. 门后有脚步声。 The torch gutters.";
+  assert.equal(withoutForeignScript(mixed, "english", [], ["我检查门"]), mixed, "the players write in it");
+  assert.equal(withoutForeignScript(mixed, "english", [], ["I check the door"]), "The goblin falls. The torch gutters.");
+  assert.equal(withoutForeignScript("近战", "english"), "近战", "a reply is never emptied");
+});
+
+check("a word the table wrote, a name it spells and a line said aloud in another script stay", () => {
+  assert.equal(withoutForeignScript("The rune 火 glows on the 近战 door.", "english", [], ["I trace the rune 火 with a finger"]), "The rune 火 glows on the door.");
+  assert.equal(withoutForeignScript('The guard says "Здравствуйте, путник!" and bows.', "english"), 'The guard says "Здравствуйте, путник!" and bows.');
+  assert.equal(withoutForeignScript("Der Wirt ruft „你好！“ und winkt.", "german"), "Der Wirt ruft „你好！“ und winkt.");
+  assert.deepEqual(tableNarrationParts(["李伟 nods at the 近战 guard."], [], "english", [], { names: ["李伟"], written: [] }), ["李伟 nods at the guard."]);
+});
+
 // Play test 2026-12-20 (J#10): Qwen3.6-35B planned its reply in German, with
 // no tag around it, and the table read it as the story.
 check("the narrator planning its reply in the table's language goes; the story and anyone speaking of a player stay", () => {
@@ -658,6 +698,33 @@ check("a passage with a game in it keeps its gamblers, and a tale promised to th
   const spanish = "En la mesa de juego ruedan los dados. El jugador ha ganado tres rondas seguidas.";
   assert.equal(withoutTableSelfTalk(spanish, "spanish"), spanish);
   assert.equal(withoutTableSelfTalk("El jugador quiere correr. El goblin ríe.", "spanish"), "El goblin ríe.");
+});
+
+// Play run K4#14 and K4#21: a paragraph said again in one message, or one the
+// GM told many messages back.
+check("a paragraph repeated word for word is cut, whatever the window, and nothing short or spoken is", () => {
+  const nebel = "Der Nebel liegt schwer über dem Moor, und irgendwo in der Ferne heult ein Tier.";
+  const kurz = "Ein Rabe krächzt zweimal laut.";
+  const earlier = [`${nebel}\n\nDie Tür knarrt.`, ...Array.from({ length: 30 }, (_, i) => `Nachricht ${i} der Geschichte mit eigenen Worten.`)];
+  // Far back in the window, with other spacing and punctuation.
+  assert.deepEqual(withoutRepeatedParagraphs([`Neues geschieht am Tor, und die Wachen treten vor.\n\n${nebel.replace(",", " ,").toUpperCase()}`], earlier), ["Neues geschieht am Tor, und die Wachen treten vor."]);
+  // Twice in one message, across its parts, and short paragraphs of six words or more.
+  const rune = "Die Rune leuchtet blass auf dem Stein.";
+  assert.deepEqual(withoutRepeatedParagraphs([`${rune}\n\nDer Wind dreht.\n\n${rune}`, `${rune}\n\nEin neuer Gedanke kommt dir in den Sinn, Held.`], []), [`${rune}\n\nDer Wind dreht.`, "Ein neuer Gedanke kommt dir in den Sinn, Held."]);
+  // A one-liner under six words, a spoken refrain and a quoted line stay.
+  const refrain = "„Wir halten die Linie, bis der Morgen graut.“";
+  const text = `${kurz}\n\n${refrain}\n\nDer Hauptmann nickt.`;
+  assert.deepEqual(withoutRepeatedParagraphs([`${text}\n\nAndere Worte folgen hier, lang genug.`], [text]), [`${text}\n\nAndere Worte folgen hier, lang genug.`]);
+  // The question a round ends on is asked again every round.
+  const asks = "Kara, it is your turn. What do you do now?";
+  const round = `The ogre's club cracks the flagstones beside you.\n\n${asks}`;
+  assert.deepEqual(withoutRepeatedParagraphs([round], [`The goblin falls.\n\n${asks}`]), [round]);
+  // A notice a player asked to hear again is most of the reply, and stays.
+  const notice = "The notice by the gate reads that the bridge is shut until the river falls, by order of the reeve, and that travellers must take the ford at the old mill.";
+  const reread = `You lean in and look again.\n\n${notice}`;
+  assert.deepEqual(withoutRepeatedParagraphs([reread], [notice]), [reread]);
+  // A reply that is only old paragraphs is not emptied.
+  assert.deepEqual(withoutRepeatedParagraphs([nebel], [nebel]), [nebel]);
 });
 
 console.log(`narration tidy: ${passed} checks passed`);

@@ -182,11 +182,14 @@ export function advanceClock(
     publishEphemeral(campaignId, "relationships_updated", {});
   }
   const after = getClock(campaignId);
-  // The event log lists the time a turn moved on and offers that turn's
-  // revert, a clock-only turn's too (issue #622).
-  if (turnId) {
-    publishPersisted(campaignId, "clock_changed", { clock: after, move: clockTurnOf(campaignId, turnId) });
-  }
+  // The header shows the time to every seat, so it is told in a turn and out
+  // of one (armor put on from the sheet, the GM's own controls). In a turn the
+  // event log lists the move and offers its revert, a clock-only turn's too
+  // (issue #622).
+  publishPersisted(campaignId, "clock_changed", {
+    clock: after,
+    ...(turnId ? { move: clockTurnOf(campaignId, turnId) } : {}),
+  });
   return { clock: after, minutes: moved.minutes, deathSaves, hourSaves };
 }
 

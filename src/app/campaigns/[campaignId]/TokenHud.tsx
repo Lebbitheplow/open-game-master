@@ -13,6 +13,7 @@ import {
   Sparkles,
   Tag,
   Trash2,
+  UserMinus,
   Wind,
   Wand2,
   X,
@@ -43,9 +44,16 @@ function lean(component: number): number {
   return Math.max(-1, Math.min(1, component / 0.5));
 }
 
+// A dial of seven: a little past the half circle, and the half-width of the
+// figure whose arc (dial-side.ts dialRadius) leaves each sigil its own 40 px.
+const SPREAD_CROWDED = Math.PI * 1.16;
+const CROWDED_HALF = 38;
+
 export type HudAction = {
   id: string;
   label: string;
+  // The whole of it, where the name beside the sigil is short for something.
+  name?: string;
   icon: typeof Hand;
   tone?: "gold" | "ember" | "plain";
   // The engine's reason this cannot be done now; the sigil dims and a press
@@ -88,6 +96,8 @@ export function dmActions(
     heal: () => void;
     condition: () => void;
     remove: () => void;
+    // Absent on a host that cannot (TakeOutOfFight.tsx).
+    takeOut?: () => void;
   },
 ): HudAction[] {
   const adhoc = token.kind === "npc" || token.kind === "prop";
@@ -112,6 +122,9 @@ export function dmActions(
   }
   if (token.kind === "pc") {
     actions.push({ id: "heal", label: t("Heal"), icon: Heart, onPick: handlers.heal });
+  }
+  if (token.kind === "enemy" && handlers.takeOut) {
+    actions.push({ id: "take-out", label: t("Take out"), name: t("Take out of the fight"), icon: UserMinus, tone: "ember", onPick: handlers.takeOut });
   }
   if (adhoc) {
     actions.push({ id: "remove", label: t("Take off"), icon: Trash2, tone: "ember", onPick: handlers.remove });
@@ -166,6 +179,7 @@ export function TokenHud({
   // where the figure sits on screen without the figure moving.
   const [panX, panY, camZoom] = [camera?.x, camera?.y, camera?.zoom];
   const across = anchor ? anchor[2] - anchor[1] : footprint / boardWidth;
+  const crowd = actions.length > 6 ? CROWDED_HALF : 0;
   useLayoutEffect(() => {
     const at = centre.current?.getBoundingClientRect();
     const view = centre.current?.closest(".board-view");
@@ -181,7 +195,9 @@ export function TokenHud({
     if (!at || !frame || !shown || !(zoom > 0)) return;
     // The figure's half-width on screen (an addon's anchor is a share of
     // the board's height).
-    const half = ((anchor ? shown.height : shown.width) * across) / 2;
+    // Seven sigils need a wider arc than six, or each covers a part of the
+    // next: they ask for the room a larger figure would.
+    const half = Math.max(((anchor ? shown.height : shown.width) * across) / 2, crowd);
     // Its size undone, the dial reaches the same on screen at any zoom.
     const next = fitDial({ x: at.left, y: at.top }, frame, half);
     setFit((current) =>
@@ -189,10 +205,10 @@ export function TokenHud({
         ? current
         : { ...next, zoom },
     );
-  }, [cx, cy, panX, panY, camZoom, across, anchor]);
+  }, [cx, cy, panX, panY, camZoom, across, anchor, crowd]);
   const side = fit?.side ?? (flip ? "down" : "up");
   const radius = fit?.radius ?? DIAL_RADIUS;
-  const spread = Math.min(Math.PI, actions.length * 0.52);
+  const spread = actions.length > 6 ? SPREAD_CROWDED : Math.min(Math.PI, actions.length * 0.52);
   const middle = DIAL_CENTRE[side];
   const start = middle - spread / 2;
   // Close sits across the figure from the arc, drawn in to stay inside the
@@ -232,8 +248,8 @@ export function TokenHud({
               key={action.id}
               type="button"
               role="menuitem"
-              title={action.disabled ?? action.label}
-              aria-label={action.disabled ? `${action.label}: ${action.disabled}` : action.label}
+              title={action.disabled ?? action.name ?? action.label}
+              aria-label={action.disabled ? `${action.name ?? action.label}: ${action.disabled}` : action.name ?? action.label}
               aria-disabled={action.disabled ? "true" : undefined}
               data-refused={action.disabled ? "true" : undefined}
               onClick={(event) => {
@@ -261,7 +277,7 @@ export function TokenHud({
               }}
             >
               <Icon className="size-4" />
-              <span className="sr-only">{action.label}</span>
+              <span className="sr-only">{action.name ?? action.label}</span>
             </button>
           );
         })}
@@ -300,7 +316,7 @@ export function TokenHud({
               data-native-board-occluder
               key={`label-${action.id}`}
               // Each name arrives with its sigil, on the same stagger.
-              className="fx-pop pointer-events-none absolute whitespace-nowrap font-display text-[9px] font-semibold uppercase tracking-[0.14em] text-[#dedbec] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]"
+              className="fx-pop pointer-events-none absolute whitespace-nowrap font-display text-(length:--text-caps) font-semibold uppercase tracking-[0.14em] text-[#dedbec] max-sm:text-(length:--text-mark) drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]"
               style={{
                 left: x,
                 top: y,

@@ -6,6 +6,7 @@ import {
   type LibraryCharacter,
 } from "@/lib/db/characters";
 import { linkSheetToLibrary } from "@/lib/db/sheets";
+import { travellingExtras } from "@/lib/srd/extra-feats";
 import { createSheetSchema, type CharacterSheet } from "@/lib/schemas/sheet";
 
 // "Save to my characters" on a companion's card. A companion built by hand is
@@ -56,7 +57,7 @@ export function keepCompanion(sheet: CharacterSheet, userId: string): KeptCompan
   }
   // The voice the GM plays them from rides as the backstory, which is what a
   // library companion brought to a table is played from.
-  const input = { ...parsed.data, backstory: parsed.data.backstory || sheet.personality.slice(0, 2_000) };
+  const input = { ...travellingExtras(parsed.data), backstory: parsed.data.backstory || sheet.personality.slice(0, 2_000) };
   const character = createCharacter(userId, sheet.level, input, "companion", "", sheet.xp);
   if (linked) {
     return { character, how: "copied", keptLevel: null, sheet };

@@ -24,6 +24,7 @@ import {
   type CombatSide,
   type CombatantKind,
 } from "@/lib/dm/combat-sides-logic";
+import { outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes";
 import { isDefeated } from "@/lib/dm/knockout";
 import { unknownRef, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
@@ -61,6 +62,23 @@ export function sideOf(encounter: SidedEncounter, kind: CombatantKind, id: strin
     }
   }
   return storedSide(encounter.sides, kind, id);
+}
+
+// Whether a creature runs for its broken nerve (morale.ts). One a spell has since turned
+// to the party's side does as its new master bids: it was refused every
+// attack ordered of it, and ran from its own allies' enemies.
+export function nerveBroken(encounter: SidedEncounter | null, enemy: EncounterEnemy): boolean {
+  return enemy.broken === true && encounter !== null && sideOf(encounter, "enemy", enemy.id, enemy) === "foe";
+}
+
+// The enemy rows that make the side against the party, fallen ones included:
+// the group whose nerve is tested together (morale.ts moraleSide), whose
+// leader rallies it (rally.ts) and lifts its wits (wits.ts). Not the ones
+// fighting for the party (a creature it dominates, an NPC at its side), and
+// not a mount its rider steers, which has no turn and no will of its own in
+// the fight. Here, so the board's view can ask without importing morale.
+export function foeRows<Row extends EncounterEnemy>(encounter: SidedEncounter, rows: readonly Row[]): Row[] {
+  return rows.filter((enemy) => !enemy.ledBy && sideOf(encounter, "enemy", enemy.id, enemy) === "foe");
 }
 
 export function sheetSide(encounter: SidedEncounter | null, sheetId: string): CombatSide {
@@ -181,7 +199,8 @@ export function sheetsOnSide(campaignId: string, encounter: Encounter, side: Com
 // The refusal of a target nothing matched, listing who could be meant: the
 // enemies standing and, when any fight on the foes' side, those sheets too.
 export function unknownCombatantRef(campaignId: string, encounter: Encounter | null, field: string, ref: string | undefined, tail = ""): ToolError {
-  return unknownRef(field, ref, encounter ? foesStanding(campaignId, encounter) : [], tail);
+  const words = [encounter ? takenOutLine(encounter, ref) : null, tail].filter(Boolean).join(" ");
+  return outsiderRefusal(campaignId, encounter, ref, tail) ?? unknownRef(field, ref, encounter ? foesStanding(campaignId, encounter) : [], words);
 }
 
 function foesStanding(campaignId: string, encounter: Encounter): { id: string; name: string }[] {

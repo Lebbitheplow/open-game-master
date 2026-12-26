@@ -265,3 +265,16 @@ html[data-theme="light"] .kit-date-day[data-on] { color: #fffdf7; background: li
   .kit-select-chevron,
   .kit-slider-bubble { transition: none; }
 }
+
+/* ---- a strip that scrolls sideways ----
+   It has no scrollbar, so the edge the rest of it lies past fades
+   (use-scroll-edges.ts writes the marks). The mask is there only while there
+   is more: a mask on a strip that fits would cost a layer for nothing. */
+:is([data-more-start], [data-more-end]) {
+  --more-start: 0px;
+  --more-end: 0px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--more-start), #000 calc(100% - var(--more-end)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--more-start), #000 calc(100% - var(--more-end)), transparent);
+}
+[data-more-start] { --more-start: 2rem; }
+[data-more-end] { --more-end: 2rem; }

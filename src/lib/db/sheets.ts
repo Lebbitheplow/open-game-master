@@ -5,6 +5,7 @@ import { rollExpression } from "@/lib/dice";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { touchCampaign } from "@/lib/db/campaigns";
 import { awaySheet } from "@/lib/db/departures";
+import { shownFromRow, withDormant } from "@/lib/db/level-up-switch";
 import { effectiveMaxHp, endedByRegain, maxHpRiders, removeConditions, tempHpClaims, withoutTempHpClaims, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { settlePact, vanishStrays } from "@/lib/dm/mt-srd-pact";
 import { endedByFallingUnconscious, endedByLosingWeapon, fellUnconscious, proneAsItFalls, rageSuspension } from "@/lib/dm/mt-srd-unconscious";
@@ -37,6 +38,7 @@ import {
   type CharacterSheet,
   type CreateSheetInput,
   type EquipmentItem,
+  type ExtraFeat,
   type FullPatchSheetInput,
 } from "@/lib/schemas/sheet";
 import { textKey } from "@/lib/language/text-logic";
@@ -111,6 +113,7 @@ type SheetRow = {
   personality: string | null;
   hand_layout_json?: string | null;
   feat_choices_json?: string | null;
+  extra_feats_json?: string | null;
   attraction_json?: string | null;
   former_sheet_ids_json?: string | null;
   open_to_advances?: number | null;
@@ -141,6 +144,7 @@ function mapSheet(row: SheetRow): CharacterSheet {
   // builder's ("Minotaur (Bhain Kwai)"); a bundled id reads as its words.
   const raceLabel = homebrewRaceLabel(row.user_id, row.race, row.campaign_id) ?? serverSpeciesName(row.race) ?? undefined;
   const backgroundLabel = homebrewLabel(row.user_id, row.background, "background", row.campaign_id);
+  const held = shownFromRow(row.campaign_id, row.conditions_json, row.condition_meta_json);
   return {
     id: row.id,
     campaignId: row.campaign_id,
@@ -189,8 +193,8 @@ function mapSheet(row: SheetRow): CharacterSheet {
     feats: parseJson(row.feats_json, []),
     features: parseJson(row.features_json, []),
     spellcasting,
-    conditions: parseJson(row.conditions_json, []),
-    conditionMeta: parseJson<CharacterSheet["conditionMeta"]>(row.condition_meta_json, {}),
+    conditions: held.conditions,
+    conditionMeta: held.meta as CharacterSheet["conditionMeta"],
     resources: parseJson<CharacterSheet["resources"]>(row.resources_json, {}),
     wildShape: parseJson<CharacterSheet["wildShape"]>(row.wild_shape_json, null),
     // A familiar stored with an attack the creature table has since put
@@ -220,6 +224,7 @@ function mapSheet(row: SheetRow): CharacterSheet {
     personality: row.personality ?? "",
     ...handLayoutOf(row.hand_layout_json),
     ...featChoicesOf(row.feat_choices_json),
+    ...extraFeatsOf(row.extra_feats_json),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -243,6 +248,14 @@ function featChoicesOf(json: string | null | undefined): { featChoices?: FeatCho
 const featChoicesJson = (choices: FeatChoices | undefined): string | null =>
   choices && Object.keys(choices).length ? JSON.stringify(choices) : null;
 
+// The feats beyond what was earned, present only where there are some.
+function extraFeatsOf(json: string | null | undefined): { extraFeats?: ExtraFeat[] } {
+  const extras = json ? parseJson<ExtraFeat[] | null>(json, null) : null;
+  return Array.isArray(extras) && extras.length ? { extraFeats: extras } : {};
+}
+
+const extraFeatsJson = (extras: ExtraFeat[] | undefined): string | null => (extras?.length ? JSON.stringify(extras) : null);
+
 // The player's arrangement of this character's Hand (issue 231), or null to
 // go back to the automatic split. Only the layout column is written: it is a
 // preference, so nothing else on the sheet moves and updated_at stays.
@@ -260,7 +273,7 @@ const SHEET_COLUMNS = `
   classes_json, hit_dice_pools_json,
   proficiencies_json, equipment_json, gold, copper, feats_json, features_json,
   spellcasting_json, conditions_json, condition_meta_json, resources_json, wild_shape_json, pets_json, summon_json, foretold_json, omen, watching_encounter_id, exhaustion, death_saves_json, concentrating_on, concentration_rounds,
-  portrait_json, notes, backstory, hopes, persona_json, appearance, is_companion, companion_kind, commanded_by, played_by, personality, hand_layout_json, feat_choices_json,
+  portrait_json, notes, backstory, hopes, persona_json, appearance, is_companion, companion_kind, commanded_by, played_by, personality, hand_layout_json, feat_choices_json, extra_feats_json,
   attraction_json, open_to_advances, open_to_pacts, former_sheet_ids_json, created_at, updated_at
 `;
 
@@ -650,9 +663,9 @@ export function createSheet(
         level, xp, abilities_json, max_hp, current_hp, temp_hp, ac, ac_override, speed,
         hit_dice_json, classes_json, hit_dice_pools_json, proficiencies_json, equipment_json, gold, copper, feats_json,
         features_json, resources_json, spellcasting_json, conditions_json, portrait_json,
-        notes, backstory, hopes, persona_json, appearance, feat_choices_json, attraction_json, created_at, updated_at
+        notes, backstory, hopes, persona_json, appearance, feat_choices_json, extra_feats_json, attraction_json, created_at, updated_at
       )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '[]', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '[]', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `,
   ).run(
     id,
@@ -705,6 +718,7 @@ export function createSheet(
     // library sheet_json blobs and companion drafts predate the field.
     (input.appearance ?? "").trim().slice(0, 500),
     featChoicesJson(input.featChoices),
+    extraFeatsJson(input.extraFeats),
     // Older library sheet_json blobs and companion drafts predate the field.
     attractionJson(input.attraction),
     now,
@@ -939,7 +953,8 @@ export function patchSheet(
   // points it returns were never lost, so nothing ends on their regain.
   // `guessing`: the engine's own guess at what is in hand, which keeps its
   // marks (src/lib/dm/held-default.ts keepHeldGuess).
-  options: { restoring?: boolean; guessing?: boolean } = {},
+  // undone: the conditions the change being taken back had written.
+  options: { restoring?: boolean; guessing?: boolean; undone?: readonly string[] } = {},
 ): CharacterSheet | null {
   const existing = getSheetById(sheetId);
   if (!existing) {
@@ -1090,6 +1105,7 @@ export function patchSheet(
     persona: patch.persona ?? existing.persona,
     hopes: patch.hopes ?? existing.hopes ?? "",
     featChoices: patch.featChoices ?? existing.featChoices,
+    extraFeats: patch.extraFeats ?? existing.extraFeats,
   };
 
   // A level or a class that changed, by any path, brings its features, hit
@@ -1270,6 +1286,7 @@ export function patchSheet(
     });
   }
 
+  const kept = withDormant("character_sheets", sheetId, { conditions: next.conditions, meta: next.conditionMeta as ConditionMetaMap }, options.undone);
   getDatabase()
     .prepare(
       `
@@ -1281,7 +1298,7 @@ export function patchSheet(
           spellcasting_json = ?, wild_shape_json = ?, pets_json = ?, foretold_json = ?, omen = ?, exhaustion = ?, death_saves_json = ?, concentrating_on = ?, concentration_rounds = ?,
           feats_json = ?, features_json = ?, subclass = ?,
           classes_json = ?, hit_dice_pools_json = ?,
-          portrait_json = ?, notes = ?, backstory = ?, hopes = ?, persona_json = ?, feat_choices_json = ?, updated_at = ?
+          portrait_json = ?, notes = ?, backstory = ?, hopes = ?, persona_json = ?, feat_choices_json = ?, extra_feats_json = ?, updated_at = ?
         WHERE id = ?
       `,
     )
@@ -1305,8 +1322,8 @@ export function patchSheet(
       next.level,
       next.gold,
       next.copper,
-      JSON.stringify(next.conditions),
-      JSON.stringify(next.conditionMeta),
+      JSON.stringify(kept.conditions),
+      JSON.stringify(kept.meta),
       JSON.stringify(next.resources),
       JSON.stringify(next.equipment),
       JSON.stringify(next.hitDice),
@@ -1330,6 +1347,7 @@ export function patchSheet(
       next.hopes ?? "",
       personaJson(next.persona),
       featChoicesJson(next.featChoices),
+      extraFeatsJson(next.extraFeats),
       nowIso(),
       sheetId,
     );

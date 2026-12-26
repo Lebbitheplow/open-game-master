@@ -260,7 +260,7 @@ export const ROW_GROUP: Record<string, TableGroupId> = {
 // Words a person might search for that the group's title and summary do not
 // say: the controls' own labels and the everyday names for them.
 const KEYWORDS: Record<TableGroupId, string> = {
-  world: "world pack setting genre universe language length saga custom",
+  world: "world pack setting genre universe language translate translation length saga custom",
   character: "dice real dice physical dice digital dice server dice hit points hp level wealth gold kit gear stats ability scores reroll 4d6 multiclass multiclassing class",
   narration: "narration narrator voice voices read aloud speech tts speak pace character voices volume",
   atmosphere: "theme appearance woodland gothic arcane maps map ambience music sound audio scene theatre inserts faces portraits",

@@ -1,5 +1,6 @@
 import { clamp, text, type Raw } from "@/lib/homebrew/coerce";
 import { englishToolEntry } from "@/lib/srd/tool-choices";
+import { LANGUAGE_NAME_MAX } from "@/lib/schemas/sheet";
 import { checkWorkshopUse } from "@/lib/srd/workshop-uses";
 
 // A workshop background in the fields the builder and the creation check
@@ -65,7 +66,7 @@ export function backgroundGrantsOf(raw: unknown): BackgroundGrants | null {
     ...(choiceCount ? { skillChoice: { count: choiceCount, from: choiceFrom } } : {}),
     tools: words(source.tools, 8, 120).map(englishToolEntry),
     languages: clamp(source.languages, 0, 8, 0),
-    knownLanguages: words(source.knownLanguages, 6, 30),
+    knownLanguages: words(source.knownLanguages, 6, LANGUAGE_NAME_MAX),
     equipment: kitLines(source.equipment),
     purse: clamp(source.purse, 0, 10_000, 0),
   };

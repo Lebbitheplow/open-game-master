@@ -8,6 +8,8 @@ import type { MapTheme } from "@/lib/battlemap/generate";
 import type { HealthWord } from "@/lib/battlemap/health-words";
 import type { TokenIntent } from "@/lib/battlemap/intent";
 import type { DoorStates, LightZone, MapDrawing, MapLabel } from "@/lib/battlemap/scene";
+import type { MovingPart } from "@/lib/battlemap/moving-parts";
+import type { ViewParts } from "@/lib/battlemap/view-parts";
 import type { MapSkin } from "@/lib/battlemap/skins";
 import type { AmbientLight, TokenKind } from "@/lib/battlemap/types";
 import type { TargetEdge, TargetSight } from "@/lib/battlemap/view-tactics";
@@ -130,6 +132,11 @@ export type PlayerMapView = {
   drawings: MapDrawing[];
   doors?: DoorStates;
   zones?: LightZone[];
+  // The board's moving parts as this viewer knows them (view-parts.ts), and
+  // for the GM every one of them whole. Absent on a board with none, and
+  // from an older server.
+  moving?: ViewParts;
+  movingParts?: MovingPart[];
   overlayPath?: string;
   // The stage layer (docs/vtt-parity-implementation-plan.md section 1.1).
   // Every entry states a fact the engine holds: conditions with rounds

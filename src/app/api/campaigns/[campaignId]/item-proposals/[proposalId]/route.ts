@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { isErrorResponse, steersStory, requireMember } from "@/lib/campaign-api";
+import { capsFor, isErrorResponse, steersStory, requireMember } from "@/lib/campaign-api";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
-import { allocateSeq } from "@/lib/db/campaigns";
+import { allocateSeq, getCampaignById } from "@/lib/db/campaigns";
 import { getItemProposal, recordProposalOutcome as resolveOutcome, resolveItemProposal, type ItemProposal } from "@/lib/db/item-proposals";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
@@ -19,12 +19,15 @@ import {
   type OfferResolution,
 } from "@/lib/dm/proposal-logic";
 import { publicItemProposal } from "@/lib/dm/proposal-intercept";
+import { offerVisibleTo } from "@/lib/dm/proposal-view";
+import { privateNote } from "@/lib/dm/private-note";
 import { ADVANCE_TOOL } from "@/lib/dm/advance-logic";
 import { APPROACH_TOOL, isApproachChoice } from "@/lib/dm/pact-logic";
 import { answerApproach, canResolveApproach, runsTable } from "@/lib/dm/pact-players";
 import { advancesAllowed } from "@/lib/dm/advance-tick";
 import { announceAdvanceSettled, canResolveAdvance, settleNpcAdvance } from "@/lib/dm/npc-advance";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
+import { requestT } from "@/lib/request-locale";
 import type { SystemGlyph } from "@/lib/system-glyphs";
 
 export const runtime = "nodejs";
@@ -51,13 +54,22 @@ function announceSettled(
   who: { characterName: string; byLead: boolean; withdrawnBy?: string },
   outcome: string,
 ) {
+  const words = resolutionNote({ status, summary: proposal.summary, ...who, outcome });
+  // An offer only its player could see (a god's gift) is settled as quietly:
+  // they and the GM are told, the table is not.
+  if (proposal.ownerOnly) {
+    const campaign = getCampaignById(campaignId);
+    const sheet = getSheetById(proposal.characterId);
+    if (campaign && sheet) privateNote(campaign, sheet, words);
+    return;
+  }
   const seq = allocateSeq(campaignId);
   const message = insertCampaignMessage({
     campaignId,
     seq,
     authorType: "system",
     glyph: glyphFor(proposal.toolName),
-    content: `${OFFER_NOTE_PREFIX}${resolutionNote({ status, summary: proposal.summary, ...who, outcome })}`,
+    content: `${OFFER_NOTE_PREFIX}${words}`,
   });
   publishWithSeq(campaignId, seq, "message_added", { message });
 }
@@ -88,7 +100,7 @@ export async function POST(
 
   const proposal = getItemProposal(proposalId);
   if (!proposal || proposal.campaignId !== campaignId) {
-    return Response.json({ error: "Offer not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Offer not found.") }, { status: 404 });
   }
   if (proposal.status !== "pending") {
     return Response.json({ error: "The offer was already resolved." }, { status: 400 });
@@ -101,7 +113,7 @@ export async function POST(
   if (proposal.toolName === APPROACH_TOOL) {
     const runs = runsTable(context.campaign, context.user.id);
     if (!actorIsOwner && !runs) {
-      return Response.json({ error: "Offer not found." }, { status: 404 });
+      return Response.json({ error: requestT(request)("Offer not found.") }, { status: 404 });
     }
     if (!canResolveApproach(action, actorIsOwner, runs)) {
       return Response.json({ error: action === "cancel" ? "Only whoever runs the story can withdraw this." : "Only that character's player can answer this." }, { status: 403 });
@@ -144,6 +156,10 @@ export async function POST(
       return Response.json({ error: "Romance is off at this table now, so the advance was withdrawn." }, { status: 409 });
     }
     return Response.json({ proposal: publicItemProposal(settled) });
+  }
+  // Any other offer made to one player alone does not exist for the rest.
+  if (!offerVisibleTo(proposal, context.user.id, capsFor(context))) {
+    return Response.json({ error: requestT(request)("Offer not found.") }, { status: 404 });
   }
   const isTrade = proposal.toolName === "trade";
   // Whose offer it is to answer: the counterparty of a trade, else the

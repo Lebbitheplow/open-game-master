@@ -2199,9 +2199,9 @@
       "shape": "object",
       "src": "/assets/props/objects/lever.webp",
       "width": 256,
-      "height": 179,
-      "bytes": 6720,
-      "seed": 496626436,
+      "height": 221,
+      "bytes": 5838,
+      "seed": 1492598066,
       "label": "Lever",
       "sets": [
         "dungeon",
@@ -3126,10 +3126,10 @@
       "id": "pressure-plate",
       "shape": "object",
       "src": "/assets/props/objects/pressure-plate.webp",
-      "width": 247,
-      "height": 256,
-      "bytes": 10654,
-      "seed": 1538384060,
+      "width": 256,
+      "height": 249,
+      "bytes": 13524,
+      "seed": 536457611,
       "label": "Pressure plate",
       "sets": [
         "dungeon"

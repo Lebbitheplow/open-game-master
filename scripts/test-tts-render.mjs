@@ -26,7 +26,7 @@ await test("clips come back in order however long each takes", async () => {
   let running = 0;
   let peak = 0;
   const heard = [];
-  const clips = await renderSpeech(requests, backend, (audio, index) => heard.push([index, audio.toString()]), {
+  const clips = await renderSpeech(requests, backend, (audio) => heard.push(audio.toString()), {
     concurrency: 2,
     synthesize: async (text) => {
       running += 1;
@@ -37,7 +37,7 @@ await test("clips come back in order however long each takes", async () => {
     },
   });
   assert.deepEqual(clips.map((clip) => clip.toString()), requests.map((request) => request.text));
-  assert.deepEqual(heard.map(([index]) => index), [0, 1, 2], "listeners get them in the order they are heard");
+  assert.deepEqual(heard, requests.map((request) => request.text), "listeners get them in the order they are heard");
   assert.equal(peak, 2, "two at a time, never more");
 });
 
@@ -92,6 +92,49 @@ await test("a passage is heard while it is still being made", async () => {
   const cut = liveNarrationStream("camp", "msg2").getReader();
   closeLiveNarration("msg2", failing, "failed");
   await assert.rejects(cut.read(), /Narration failed/);
+});
+
+await test("a clip is heard as it is made, and never out of its place", async () => {
+  const requests = [fresh("first"), fresh("second")];
+  const one = requests[0].text;
+  const heard = [];
+  const gates = {};
+  const rendering = renderSpeech(requests, backend, (audio) => heard.push(audio.toString()), {
+    concurrency: 2,
+    synthesize: async (text, voice, speed, server, { onAudio }) => {
+      const name = text === one ? "one" : "two";
+      onAudio(Buffer.from(`${name}a `));
+      await new Promise((resolve) => (gates[name] = resolve));
+      onAudio(Buffer.from(`${name}b `));
+      return Buffer.from(`${name}a ${name}b `);
+    },
+  });
+  await wait(5);
+  assert.deepEqual(heard, ["onea "], "the first clip is heard before it is finished; the second waits for its turn");
+  gates.two();
+  await wait(5);
+  assert.deepEqual(heard, ["onea "], "a later clip that finishes first still waits");
+  gates.one();
+  const clips = await rendering;
+  assert.deepEqual(heard, ["onea ", "oneb ", "twoa ", "twob "], "every part once, in order");
+  assert.equal(Buffer.concat(clips).toString(), heard.join(""), "the saved passage is what was heard");
+
+  // Kept from before, a clip has no parts: it is handed over whole.
+  heard.length = 0;
+  await renderSpeech([requests[1], requests[0]], backend, (audio) => heard.push(audio.toString()), { synthesize: async () => assert.fail("asked again") });
+  assert.deepEqual(heard, ["twoa twob ", "onea oneb "]);
+});
+
+await test("the same words said another way are another clip", async () => {
+  const line = fresh("Come here.");
+  const asked = [];
+  const synthesize = async (text, voice, speed, server, { how }) => {
+    asked.push(how);
+    return Buffer.from(how ?? "plain");
+  };
+  const clips = await renderSpeech([line, { ...line, how: "whisper" }, line, { ...line, how: "whisper" }], backend, undefined, { synthesize });
+  assert.deepEqual(asked, [undefined, "whisper"]);
+  assert.deepEqual(clips.map(String), ["plain", "whisper", "plain", "whisper"]);
 });
 
 await test("the limit is a small whole number", async () => {

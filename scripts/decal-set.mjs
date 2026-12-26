@@ -137,3 +137,13 @@ export const SCATTER_LIST = SCATTERS.map(([id, detail, on]) => ({
 }));
 
 export const DECAL_LIST = [...EDGE_LIST, ...SCATTER_LIST];
+
+// Marks the board itself lays over the ground to say something about a square
+// (this floor is about to give way). They are painted like the rest, but the
+// renderer never scatters them and nobody stamps them, so they stay out of
+// the manifest. The model paints black on white, and the dark is the alpha.
+const MARKS = [
+  ["cracked-ground", "deep black jagged cracks in a stone floor, one wide split across the middle with smaller branching cracks, nothing else, ink black cracks on a plain flat pure white background"],
+];
+
+export const MARK_LIST = MARKS.map(([id, detail]) => ({ id, shape: "mark", detail, width: 1024, height: 1024, prompt: `${detail}, ${MAP_STYLE}` }));

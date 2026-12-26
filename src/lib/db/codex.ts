@@ -4,7 +4,7 @@ import type { RenameChange } from "@/lib/codex/rename-logic";
 
 // The codex's own rows (notes wave C1): a GM's pin or hide on an entry, and
 // the renames everywhere with what each one changed, so it can be undone.
-// The tables are made in src/lib/db/core.ts.
+// The tables are made in src/lib/db/schema.
 
 export function codexMarks(campaignId: string): Map<string, CodexMark> {
   const rows = getDatabase()

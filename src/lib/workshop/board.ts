@@ -83,6 +83,11 @@ export type BeatLinks = {
   mapId?: string;
   encounterId?: string;
   locationId?: string;
+  // The WorldForge secret a "Something hidden" card uses. Unlike the picks
+  // above, which point at another record, this makes the two one: the same
+  // words, the same clues, one "the party knows" (src/lib/db/card-secrets.ts).
+  // Only a hidden card holds one.
+  secretId?: string;
 };
 
 // What an arrow means (#157). An arrow with no route is "then this": the
@@ -157,13 +162,29 @@ function id(value: unknown): string | undefined {
 export function normalizeLinks(raw: unknown): BeatLinks {
   const source = (raw ?? {}) as Record<string, unknown>;
   const links: BeatLinks = {};
-  for (const field of ["npcId", "mapId", "encounterId", "locationId"] as const) {
+  for (const field of ["npcId", "mapId", "encounterId", "locationId", "secretId"] as const) {
     const value = id(source[field]);
     if (value) {
       links[field] = value;
     }
   }
   return links;
+}
+
+// The links a card of this kind may hold. A hidden card turned into a place
+// or a quest is read by the players, so it lets go of its secret: an edit of
+// the secret must never write its words onto something the party reads.
+export function linksForKind(kind: BeatKind, links: BeatLinks): BeatLinks {
+  if (kind === "secret" || !links.secretId) return links;
+  const kept = { ...links };
+  delete kept.secretId;
+  return kept;
+}
+
+// What a hidden card reveals, as clues and "the party knows" name it: the
+// world secret it uses, or the card itself.
+export function revelationIdOf(card: Pick<Beat, "id" | "kind" | "links">): string {
+  return (card.kind === "secret" && card.links.secretId) || card.id;
 }
 
 // Only arrows the card actually has can carry a route, and a route needs a
@@ -183,6 +204,12 @@ export function normalizeRoutes(raw: unknown, edges: string[]): Record<string, E
 
 export function routeOf(beat: Pick<Beat, "routes">, target: string): RouteKind | "then" {
   return beat.routes?.[target]?.kind ?? "then";
+}
+
+// What a saved version of a card holds: its words, its kind, what it picks
+// and where its arrows go.
+export function cardVersionData(beat: Omit<Beat, "id">): Record<string, unknown> {
+  return { kind: beat.kind, title: beat.title, body: beat.body, links: beat.links, edges: beat.edges, routes: beat.routes ?? {} };
 }
 
 export type BeatCheck = { beat: Omit<Beat, "id"> } | { error: string };
@@ -212,12 +239,13 @@ export function checkBeat(raw: unknown): BeatCheck {
     return Number.isFinite(number) ? Math.min(4_000, Math.max(0, number)) : 0;
   };
   const unique = [...new Set(edges)];
+  const kind = normalizeBeatKind(source.kind);
   return {
     beat: {
-      kind: normalizeBeatKind(source.kind),
+      kind,
       title,
       body: text(source.body, BODY_MAX),
-      links: normalizeLinks(source.links),
+      links: linksForKind(kind, normalizeLinks(source.links)),
       edges: unique,
       routes: normalizeRoutes(source.routes, unique),
       x: coordinate(source.x),
@@ -306,6 +334,9 @@ export type BoardInventory = {
   maps: InventoryEntry[];
   encounters: InventoryEntry[];
   locations: InventoryEntry[];
+  // The secrets written in WorldForge, with their words, so the editor can
+  // show what a card is about to say. A host from before the pick sends none.
+  secrets?: Array<InventoryEntry & { body: string }>;
 };
 
 export function emptyInventory(): BoardInventory {
@@ -323,10 +354,11 @@ export function linksWithin(links: BeatLinks, inventory: BoardInventory): BeatLi
     ["mapId", "maps"],
     ["encounterId", "encounters"],
     ["locationId", "locations"],
+    ["secretId", "secrets"],
   ];
   for (const [field, bucket] of buckets) {
     const id = links[field];
-    if (id && inventory[bucket].some((entry) => entry.id === id)) {
+    if (id && inventory[bucket]?.some((entry) => entry.id === id)) {
       kept[field] = id;
     }
   }
@@ -363,7 +395,8 @@ export const MAX_SUGGESTIONS = 8;
 // "you have written four factions and no reason for the party to care about
 // any of them" is arithmetic, not insight. The model is offered on top, for
 // the prose of a card once a DM has decided to write it.
-// `clued` holds the hidden cards that have clues written for them
+// `clued` holds the revelations that have clues written for them, a hidden
+// card's or the world secret it uses (revelationIdOf)
 // (src/lib/story/clues-logic.ts): a clue is a way in, so such a secret is not
 // "one the table never learns".
 export function suggestTopics(beats: Beat[], inventory: BoardInventory, clued: ReadonlySet<string> = new Set()): Suggestion[] {
@@ -432,7 +465,7 @@ export function suggestTopics(beats: Beat[], inventory: BoardInventory, clued: R
       });
     }
     // A secret nothing reveals stays secret forever, which makes it scenery.
-    if (node.kind === "secret" && node.in.length === 0 && !clued.has(node.id)) {
+    if (node.kind === "secret" && node.in.length === 0 && !clued.has(revelationIdOf(node))) {
       add({
         id: `reveal:${node.id}`,
         kind: "event",
@@ -473,7 +506,8 @@ export function suggestTopics(beats: Beat[], inventory: BoardInventory, clued: R
   // is the check a DM cannot do by eye once the workshop has thirty NPCs.
   const linked = (field: keyof BeatLinks) =>
     new Set(board.nodes.map((node) => node.links[field]).filter(Boolean) as string[]);
-  const unused: Array<[keyof BeatLinks, keyof BoardInventory, BeatKind, string]> = [
+  // A WorldForge secret needs no card to be learned: its clues do that.
+  const unused: Array<[keyof BeatLinks, Exclude<keyof BoardInventory, "secrets">, BeatKind, string]> = [
     ["npcId", "npcs", "npc_moment", "never appears in anything on the board"],
     ["mapId", "maps", "encounter", "is a map nobody visits"],
     ["encounterId", "encounters", "hook", "is a prepared fight nothing leads to"],

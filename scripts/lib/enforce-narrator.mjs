@@ -43,8 +43,15 @@ const SCARE_PROMPT_START = "You read one passage a horror tabletop game's narrat
 // partyRecapSystem, seatRecapSystem), spelled here as the others are. A
 // session ending starts them in the background, so they are answered apart
 // from a test's script.
+// The read of a player's words for whether they cast a spell the story told
+// with nothing behind it (src/lib/dm/cast-asked-logic.ts
+// CAST_ASKED_PROMPT_START), spelled here as the others are.
+const CAST_ASKED_PROMPT_START = "You read what a tabletop RPG player wrote for their own character and tell whether they cast one spell";
 const RECAP_PART_START = "You condense one part of a tabletop RPG session";
 const RECAP_PARTY_START = "Write the recap of session ";
+// A message put into a player's language (src/lib/story-translation-logic.ts
+// translationMessages), spelled here as the others are.
+const TRANSLATION_PROMPT_START = "You translate a tabletop RPG story for the players at one table.";
 const RECAP_SEAT_PATTERN = /^Write .+'s own recap of a tabletop RPG session/;
 
 export function isRecapRead(body) {
@@ -121,6 +128,17 @@ export async function settleQueue(campaignId, ms = 30_000) {
     }
     await new Promise((resolve) => setTimeout(resolve, 25));
   }
+  // A turn that ends starts the history compaction without the queue
+  // (src/lib/dm/compaction.ts compactHistoryInBackground, fire and forget). Its
+  // read is a chat request like the narrator's, so one still running when the
+  // next test scripts its replies takes the first of them.
+  const compaction = globalThis.__odmCompaction?.get(campaignId);
+  while (compaction?.inFlight) {
+    if (Date.now() > until) {
+      throw new Error(`the history compaction for ${campaignId} never finished`);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
 }
 
 // A fake OpenAI-compatible server. Each /chat/completions request takes the
@@ -133,7 +151,8 @@ export async function settleQueue(campaignId, ms = 30_000) {
 // the chat requests, in model.slotLog. model.slots says what the test wants
 // of it next: restart() empties the slots as a restarted server's are,
 // loseFiles() forgets the files, restoreAfter(ms) keeps a restore waiting on
-// its slot, and cached is what each reply reports reused.
+// its slot, and cached is what each reply reports reused. With noSlotSave it
+// was started without --slot-save-path: it has the slots and not the actions.
 //
 // fakeModel({ counts: { share: 0.7 } }) is a llama-server that renders a
 // request by its template and counts it (src/lib/dm/tool-cost.ts): it answers
@@ -152,7 +171,7 @@ export async function settleQueue(campaignId, ms = 30_000) {
 // Either kind answers 500, in llama-server's words, to a request whose
 // history holds a call with arguments that are no JSON (strict-chat-shape.mjs
 // unreadableCallArguments).
-export async function fakeModel({ slots = 0, counts = null, strict = true } = {}) {
+export async function fakeModel({ slots = 0, counts = null, strict = true, noSlotSave = false } = {}) {
   const shapeFaults = [];
   const counted = [];
   let script = [];
@@ -171,10 +190,14 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
   let wordScript = [];
   const wordRequests = [];
   const proposalRequests = [];
+  let castAskedScript = [];
+  const castAskedRequests = [];
   let scareScript = [];
   const scareRequests = [];
   let recapScript = [];
   const recapRequests = [];
+  let translator = null;
+  const translationRequests = [];
   let partingGate = null;
   const fallback = reply({ text: "The moment settles, and the table waits on the next move." });
 
@@ -220,6 +243,12 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
       res.writeHead(status, { "Content-Type": "application/json" });
       res.end(JSON.stringify(value));
     };
+    // As a llama-server that hosts several models does (router mode, which
+    // the desktop app's AI engine runs in): a request that names no model has
+    // no slots to go to.
+    if (!(req.method === "GET" ? url.searchParams.get("model") : body?.model)) {
+      return json(400, { error: { code: 400, message: "model name is missing from the request", type: "invalid_request_error" } });
+    }
     if (req.method === "GET" && url.pathname === "/props") {
       return json(200, { total_slots: slots, n_ctx: 65536 });
     }
@@ -227,6 +256,9 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
       return json(200, Array.from({ length: slots }, (_, id) => ({ id, id_task: slotState.restarted ? -1 : 7, n_prompt_tokens: slotState.restarted ? 0 : 30_000 })));
     }
     const action = /^\/slots\/(\d+)$/.exec(url.pathname);
+    if (req.method === "POST" && action && noSlotSave) {
+      return json(501, { error: { code: 501, message: "This server does not support slots action. Start it with `--slot-save-path`", type: "not_supported_error" } });
+    }
     if (req.method === "POST" && action) {
       const kind = url.searchParams.get("action");
       const file = String(body?.filename ?? "");
@@ -348,6 +380,14 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
         res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(wordScript.shift()) } }] }));
         return;
       }
+      // The read of a player's words for a cast nothing paid for: not asked
+      // for, unless the test says with model.castAsked([...]).
+      if (String(body.messages?.[0]?.content ?? "").startsWith(CAST_ASKED_PROMPT_START)) {
+        castAskedRequests.push(body);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(castAskedScript.shift() ?? { casts: false, on: null }) } }] }));
+        return;
+      }
       // The read of a turn for a pop scare: no scare, unless the test says
       // what the reader saw with model.scares([...]).
       if (String(body.messages?.[0]?.content ?? "").startsWith(SCARE_PROMPT_START)) {
@@ -381,6 +421,24 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
           return;
         }
         completion(res, reply({ text: answer }));
+        return;
+      }
+      // A story message put into another language
+      // (src/lib/dm/story-translation.ts): marked with the language, unless
+      // the test says otherwise with model.translator((text, language) =>
+      // string, failure() or a promise of either).
+      if (String(body.messages?.[0]?.content ?? "").startsWith(TRANSLATION_PROMPT_START)) {
+        translationRequests.push(body);
+        const text = String(body.messages[1].content).replace(/^<text>\n|\n<\/text>$/g, "");
+        const language = / into ([^.]+)\./.exec(body.messages[0].content)[1];
+        Promise.resolve(translator ? translator(text, language) : `«${language}» ${text}`).then((answer) => {
+          if (answer?.fail) {
+            res.writeHead(answer.fail.status, { "Content-Type": "application/json" });
+            res.end(JSON.stringify({ error: { message: answer.fail.message, type: "server_error" } }));
+            return;
+          }
+          (body.stream ? sse : completion)(res, reply({ text: answer }));
+        });
         return;
       }
       if (isReaderRequest(body)) {
@@ -497,6 +555,13 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
     // line it wants read afresh differently.
     wordRequests,
     // What the pop scare read of each turn answers, in order.
+    // What the read of a player's words says of a cast nothing paid for:
+    // { casts, on } for each read, in order.
+    castAsked: (entries) => {
+      castAskedScript = [...entries];
+      castAskedRequests.length = 0;
+    },
+    castAskedRequests,
     scares: (entries) => {
       scareScript = [...entries];
       scareRequests.length = 0;
@@ -508,6 +573,12 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
     recaps: (entries) => {
       recapScript = [...entries];
       recapRequests.length = 0;
+    },
+    // Who answers the story's translations, and the requests they were sent.
+    translationRequests,
+    translator: (answer) => {
+      translator = answer;
+      translationRequests.length = 0;
     },
     words: (entries) => {
       wordScript = [...entries];

@@ -14,7 +14,11 @@
 //     the call that needs it: a fight's end, the next fight's start, a server
 //     restart;
 //   - a snapshot the server lost, or one that turned out not to be reused,
-//     is written again.
+//     is written again;
+//   - a server that forgets a first message its slot still held has it saved
+//     after a turn's first call and put back after every turn;
+//   - a companion's answer to a question and an out-of-character answer are
+//     read on the table's own slot, from the first messages of its turns.
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
@@ -25,8 +29,9 @@ import { call, fakeModel, held, reply, settleQueue } from "./lib/enforce-narrato
 // would be sent ahead.
 process.env.DM_TURN_WARMUP = "1";
 
+const { THIS_MOMENT_HEADING } = await import("../src/lib/prompt-boundary.ts");
 const { test, finish } = suite("test-enforce-prompt-snapshot");
-const { fileToWrite, helperSlotFor, slotActionsOffered, slotIsEmpty, snapshotFileName, turnSlotFor, withEntry, withoutFile, SNAPSHOT_FILES } =
+const { fileToWrite, helperSlotFor, slotActionsOffered, slotIsEmpty, snapshotFileName, tableTurnSlot, turnSlotFor, TABLE_PLAYS_MS, withEntry, withoutFile, SNAPSHOT_FILES } =
   await import("../src/lib/dm/prompt-snapshot-logic.ts");
 
 // ---- the choices, on their own ----
@@ -35,7 +40,24 @@ await test("A table's turns take one slot and everything else the server's last;
   assert.equal(turnSlotFor(1, 0), 0);
   assert.equal(helperSlotFor(1), null);
   assert.deepEqual([turnSlotFor(2, 0), turnSlotFor(2, 1), helperSlotFor(2)], [0, 0, 1]);
-  assert.deepEqual([turnSlotFor(4, 0), turnSlotFor(4, 1), turnSlotFor(4, 2), turnSlotFor(4, 3), helperSlotFor(4)], [0, 1, 2, 0, 3]);
+  assert.deepEqual([turnSlotFor(3, 0), turnSlotFor(3, 1), turnSlotFor(3, 2), helperSlotFor(3)], [0, 0, 0, 2]);
+  assert.deepEqual([turnSlotFor(4, 0), turnSlotFor(4, 1), turnSlotFor(4, 2), helperSlotFor(4)], [0, 1, 0, 3]);
+});
+
+await test("With slots to spare each reader's instructions keep a slot of their own, and a short call takes the last.", () => {
+  const long = (key) => ({ key, chars: 9_000 });
+  const holds = new Map();
+  assert.equal(helperSlotFor(6, long("claims"), holds), 2);
+  holds.set(2, { key: "claims", at: 1 });
+  assert.equal(helperSlotFor(6, long("items"), holds), 3, "the item reader took the claims reader's slot");
+  holds.set(3, { key: "items", at: 2 });
+  assert.equal(helperSlotFor(6, long("speakers"), holds), 4);
+  holds.set(4, { key: "speakers", at: 3 });
+  assert.equal(helperSlotFor(6, long("claims"), holds), 2, "a reader is sent back to the slot that holds its instructions");
+  assert.equal(helperSlotFor(6, { key: "parting", chars: 1_500 }, holds), 5, "a short call takes the last slot");
+  assert.equal(helperSlotFor(6, long("fourth"), holds), 2, "with every slot held, the one used longest ago");
+  assert.equal(helperSlotFor(2, long("claims"), new Map()), 1);
+  assert.deepEqual([helperSlotFor(3, long("claims"), new Map()), helperSlotFor(3, { key: "parting", chars: 1_500 }, new Map())], [1, 2], "on three slots the readers have one and the short calls the last");
 });
 
 await test("A first message is saved to the file that holds it, else an unused name, else the one used longest ago; one entry per file and per first message.", () => {
@@ -90,15 +112,15 @@ const head = (request) => request.messages[0].content;
 const sentAhead = (request) => request.messages.length === 2 && /The table is reading/.test(String(request.messages[1].content));
 // Past the turn's end, the check the table's events schedule after it, any
 // warm-up, and a save posted as the turn ended.
-const quiet = async () => {
-  await settleQueue(world.campaignId);
+const quiet = async (narrator = model, table = world) => {
+  await settleQueue(table.campaignId);
   let seen = -1;
   const until = Date.now() + 8_000;
   while (Date.now() < until) {
-    if (!globalThis.__odmTurnHeadChecks?.size && !globalThis.__odmTurnWarmups?.size && seen === model.slotLog.length) {
+    if (!globalThis.__odmTurnHeadChecks?.size && !globalThis.__odmTurnWarmups?.size && seen === narrator.slotLog.length) {
       break;
     }
-    seen = model.slotLog.length;
+    seen = narrator.slotLog.length;
     await new Promise((resolve) => setTimeout(resolve, 120));
   }
 };
@@ -192,8 +214,12 @@ await test("A fight's first message is read once and saved; the fight's end, and
   world.clearDice();
   await quiet();
   assert.equal(world.encounter(), null, "the fight did not end");
-  assert.equal(head(model.requests[1]), calm);
-  assert.deepEqual(actions(), ["restore:0:1"], "the first message of no fight was not restored before the call after the fight");
+  // The turn keeps the fight's tool list to its end (turn.ts
+  // keepsToolsThroughFightEnd), so the call after the blow still has the
+  // fight's first message and nothing is restored mid-turn; the swap happens
+  // once, ahead of the next turn.
+  assert.equal(head(model.requests[1]), fighting);
+  assert.deepEqual(actions(), ["restore:0:2"], "the first message of no fight was not restored ahead of the next turn, after the turn's two calls");
   assert.equal(model.slotLog[0].file, calmFile);
 
   // The next fight starts from the fight's snapshot.
@@ -275,6 +301,146 @@ await test("A snapshot the server lost, or one a call did not reuse, is written 
   model.slots.cached = 20_000;
   await quiet();
   assert.deepEqual(actions(), ["restore:0:0", "save:0:1"], "a snapshot no call reused was kept");
+});
+
+// A recurrent model's server goes back only to a checkpoint, and a turn's
+// later calls push the one at the first message's end out (2026-12-22).
+await test("A server that forgets a first message it held has it saved after the turn's first call, and put back between turns from then on.", async () => {
+  fresh();
+  model.slots.cached = 0;
+  model.script([reply({ text: "The lane is quiet again." })]);
+  await model.turn(world, "I wait a while longer.", alden.id, alden.userId);
+  model.slots.cached = 20_000;
+  await quiet();
+  assert.deepEqual(actions(), ["save:0:1", "restore:0:1"], "the forgotten first message was not saved and put back");
+  const file = model.slotLog[0].file;
+
+  // Put back already: the next turn waits on nothing, and it is done again
+  // once that turn has used the slot.
+  fresh();
+  model.script([reply({ text: "A dog barks, far off." })]);
+  await model.turn(world, "I listen for the dog.", alden.id, alden.userId);
+  await quiet();
+  assert.deepEqual(actions(), ["restore:0:1"], "the turn restored what the slot had been put back to, or its end did not put it back");
+  assert.equal(model.slotLog[0].file, file);
+
+  // Restarted while the table read: put back before the first call.
+  fresh();
+  model.slots.restart();
+  model.script([reply({ text: "Nothing moves in the yard." })]);
+  await model.turn(world, "I look into the yard.", alden.id, alden.userId);
+  await quiet();
+  assert.deepEqual(actions(), ["restore:0:0", "restore:0:1"]);
+});
+
+await test("With no snapshots to put back, every table that plays keeps a slot of its own; with more tables than slots none is pinned.", () => {
+  const tables = new Map();
+  assert.equal(tableTurnSlot(tables, "a", 3, 0), 0);
+  assert.equal(tableTurnSlot(tables, "b", 3, 1_000), 1, "two tables were put on one slot");
+  assert.equal(tableTurnSlot(tables, "a", 3, 2_000), 0);
+  assert.equal(helperSlotFor(3, { key: "claims", chars: 9_000 }, new Map(), 2), 2, "a helper took a table's slot");
+  assert.equal(tableTurnSlot(tables, "c", 3, 3_000), null, "a third table on two turn slots");
+  assert.equal(tableTurnSlot(tables, "a", 3, 4_000), null, "a pinned table beside unpinned ones loses its prompt to them");
+  // The other two stopped playing: the slots are given out again.
+  assert.equal(tableTurnSlot(tables, "a", 3, 4_001 + TABLE_PLAYS_MS), 0);
+  assert.equal(tables.size, 1);
+  assert.equal(tableTurnSlot(new Map(), "a", 1, 0), null);
+});
+
+await test("Two tables on two slots and no --slot-save-path: neither is pinned to the other's slot, and the helpers are left to the server too.", async () => {
+  const twin = await fakeModel({ slots: 2, noSlotSave: true });
+  const slotsOf = async (name) => {
+    const own = await openWorld({ gameSettings: { ttsEnabled: false } });
+    twin.pointAt(own);
+    const hand = hero(own, name);
+    const read = twin.readerRequests.length;
+    twin.script([reply({ text: `The road runs on under ${name}'s feet.` })]);
+    await twin.turn(own, "I walk on.", hand.id, hand.userId);
+    await settleQueue(own.campaignId);
+    return { turn: twin.requests.map((request) => request.id_slot), helpers: twin.readerRequests.slice(read).map((request) => request.id_slot) };
+  };
+  const first = await slotsOf("Orla");
+  assert.ok(first.turn.length && first.turn.every((slot) => slot === 1), `the only table's turn went to ${first.turn}`);
+  const second = await slotsOf("Pell");
+  assert.ok(second.turn.length && second.turn.every((slot) => slot === undefined), `the second table's turn was pinned to ${second.turn}`);
+  assert.ok(second.helpers.length && second.helpers.every((slot) => slot === undefined), `a helper was pinned to ${second.helpers}`);
+  twin.close();
+});
+
+for (const slots of [2, 3]) {
+  await test(`${slots} slots and no --slot-save-path: turns keep the last slot, which the server empties last, helper calls the others, and nothing is saved or put back.`, async () => {
+    const twin = await fakeModel({ slots, noSlotSave: true });
+    const twinWorld = await openWorld({ gameSettings: { ttsEnabled: false } });
+    twin.pointAt(twinWorld);
+    const brom = hero(twinWorld, "Brom Tay");
+    // A server that forgets as well: nothing here can be put back for it.
+    twin.slots.cached = 0;
+    for (const words of ["I walk on.", "I walk further."]) {
+      twin.script([reply({ text: `The road runs on under a grey sky. ${words}` })]);
+      await twin.turn(twinWorld, words, brom.id, brom.userId);
+      await settleQueue(twinWorld.campaignId);
+      assert.ok(twin.requests.length >= 1 && twin.requests.every((request) => request.id_slot === slots - 1), "a turn's call left its slot");
+      assert.ok(twin.readerRequests.length >= 1, "the claims reader read nothing");
+      const helperSlots = twin.readerRequests.map((request) => request.id_slot);
+      assert.ok(helperSlots.every((slot) => slot >= 0 && slot < slots - 1), `a helper call went to slots ${helperSlots}`);
+    }
+    assert.deepEqual(twin.slotLog, [], "a save or a restore was tried on a server that has none");
+    twin.close();
+  });
+}
+
+// A question to a companion is answered with no tool loop, and went out on
+// whatever slot was believed to hold its prompt: with the app just started
+// none was named, and after a restart, a fight or a change of the rules the
+// whole prompt was read on the helpers' slot and again on the table's.
+await test("A question to a companion and one out of character are read on the table's own slot, from the same first messages as a turn.", async () => {
+  const talk = await fakeModel({ slots: 2 });
+  const talkWorld = await openWorld({ gameSettings: { ttsEnabled: false } });
+  talk.pointAt(talkWorld);
+  const arin = hero(talkWorld, "Arin Tay");
+  const joined = await talkWorld.invoke("add_companion", { name: "Maren", class: "fighter", race: "human", level: 1, kind: "party", gender: "Female", personality: "Careful." });
+  assert.ok(joined.ok, joined.error);
+  talkWorld.say("dm", "A book and a shield lie on the table.");
+  const play = async (line, text) => {
+    talk.slotLog.length = 0;
+    talk.script([reply({ text })]);
+    await talk.turn(talkWorld, line, arin.id, arin.userId);
+    await quiet(talk, talkWorld);
+    const asked = talk.requests.filter((request) => !sentAhead(request));
+    assert.ok(asked.length >= 1 && asked.every((request) => request.id_slot === 0), `"${line}" was sent to slot ${asked.map((request) => request.id_slot)}`);
+    return asked[0];
+  };
+  const answer = JSON.stringify({ answer: "I could not say." });
+  // The app's first call to this narrator.
+  const first = await play('"Maren, is the book magical?"', answer);
+  assert.match(first.messages.at(-1).content, /^Answer this as "Maren"/, "the question took another path: the fixture proves nothing");
+  assert.equal(first.tool_choice, "none");
+  const turn = await play("I sit down.", "The bench creaks.");
+  const second = await play('"Maren, is the shield old?"', answer);
+  const aside = await play("(ooc) @GM how does cover work here?", "Half cover adds two to AC.");
+  assert.match(aside.messages.at(-1).content, /out of character/, "the aside took another path: the fixture proves nothing");
+  const next = await play("I stand up again.", "The bench creaks once more.");
+  for (const [what, request] of [["the first answer", first], ["the second answer", second], ["the aside", aside], ["the turn after", next]]) {
+    assert.deepEqual(request.tools, turn.tools, `${what} was read behind other tools`);
+    assert.deepEqual(request.messages.slice(0, 2), turn.messages.slice(0, 2), `${what} does not open on the rules and the standing state`);
+    assert.ok(request.messages[2].content.startsWith(THIS_MOMENT_HEADING), `${what} has the moment elsewhere`);
+  }
+
+  // The server restarted: the answer has the first message put back.
+  talk.slots.restart();
+  await play('"Maren, is the door open?"', answer);
+  assert.deepEqual(talk.slotLog.map((entry) => `${entry.action}:${entry.slot}:${entry.after}`), ["restore:0:0"], "a restarted server was left to read the prompt again");
+
+  // Advice has a prompt of its own, a few hundred words with nothing of the
+  // turn's in it, and takes nothing the table's slot keeps.
+  talk.script([reply({ text: JSON.stringify(["I would leave the book."]) })]);
+  await talk.turn(talkWorld, '"Maren, should we take the book?"', arin.id, arin.userId);
+  await quiet(talk, talkWorld);
+  const [advice] = talk.requests;
+  assert.equal(advice.messages.length, 1);
+  assert.ok(advice.messages[0].content.length < 4_000);
+  assert.equal(advice.id_slot, 1, "advice was read over the turn's prompt");
+  talk.close();
 });
 
 process.env.DM_TURN_WARMUP = "0";

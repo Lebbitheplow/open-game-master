@@ -32,7 +32,7 @@ delete process.env.OPENAI_COMPAT_CONTEXT;
 register("./lib/register-alias.mjs", import.meta.url);
 
 // ---- fake backends -------------------------------------------------------------
-const seen = { chat: [], ollama: [] };
+const seen = { chat: [], ollama: [], counted: [] };
 // Per model: "ok", "fail" (500), a window it refuses past ("n_ctx:4096"), or
 // a tokenizer that counts more than the app's estimate against its window
 // ("counts:1.25:16384", llama-server's refusal with its own count;
@@ -156,6 +156,22 @@ const server = http.createServer((req, res) => {
       res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ model_info: {} }));
       return;
     }
+    // A llama-server that counts its own prompts (src/lib/dm/tool-cost.ts):
+    // the render is the messages' text, a token is four characters.
+    if (req.url.startsWith("/props") && req.headers.authorization === "Bearer exact-key") {
+      res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ default_generation_settings: { n_ctx: 8_000 } }));
+      return;
+    }
+    if (req.url === "/apply-template") {
+      seen.counted.push("/apply-template");
+      res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ prompt: body.messages.map((message) => message.content).join("\n") }));
+      return;
+    }
+    if (req.url === "/tokenize") {
+      seen.counted.push("/tokenize");
+      res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ tokens: Array.from({ length: Math.ceil(body.content.length / 4) }, () => 1) }));
+      return;
+    }
     // A keyed llama-server router: /props answers only with the key.
     if (req.url.startsWith("/props")) {
       seen.props = [...(seen.props ?? []), req.headers.authorization ?? ""];
@@ -178,7 +194,7 @@ const { listTurnModelCalls, summarizeModelCalls } = await import("../src/lib/usa
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { learnContextWindow, forgetContextWindows, contextOverflowWindow, storyContextTokens, probeCustomContextWindow } = await import("../src/lib/model-client.ts");
 const { asInteractive } = await import("../src/lib/dm/inference-gate.ts");
-const { calibrationFor, resetCalibration } = await import("../src/lib/dm/token-calibration.ts");
+const { calibrationFor, noteRefusedInput, resetCalibration } = await import("../src/lib/dm/token-calibration.ts");
 const { requestTokens } = await import("../src/lib/dm/request-fit.ts");
 
 const words = (tokens) => "word ".repeat(Math.ceil((tokens * 4) / 5)).trim();
@@ -475,6 +491,35 @@ const lastCalls = (n) =>
   console.log("ok: a refusal that names the window already fitted to teaches the token estimate, and the call is fitted once more");
 }
 
+// ---- 4b2. a learned ratio that is too high does not refuse a request the server counts to fit ------
+{
+  delete process.env.OPENAI_COMPAT_CONTEXT;
+  forgetContextWindows();
+  resetCalibration();
+  const exactSettings = (model) => settings({ customModel: model, customApiKey: "exact-key" });
+  const key = `custom|${base}/v1|exact`;
+  assert.equal(await probeCustomContextWindow(`${base}/v1`, "exact-key", "exact"), 8_000, "the server reports its window");
+  const big = [{ role: "system", content: words(5_000) }, { role: "user", content: "I open the door." }];
+  // The ratio was pushed to the cap (a refusal, an odd call) and the real prompt is what was estimated.
+  noteRefusedInput(key, 10_000, 40_000);
+  assert.equal(calibrationFor(key), 1.6);
+  seen.chat.length = 0;
+  seen.counted.length = 0;
+  const result = await requestDmMessage(exactSettings("exact"), big, { meta: { task: "turn" } });
+  assert.ok(!result.error, `the request went out: ${result.error?.status}`);
+  assert.equal(seen.chat.length, 1);
+  assert.equal(seen.chat[0].messages[0].content, big[0].content, "nothing was cut for a ratio the server's count disproves");
+  assert.ok(seen.counted.filter((path) => path === "/apply-template").length <= 1, `one render for the request: ${seen.counted}`);
+  assert.ok(calibrationFor(key) < 1.1, `the exact count corrected the ratio (${calibrationFor(key)})`);
+  // A request clearly under budget is never counted.
+  seen.counted.length = 0;
+  resetCalibration();
+  const small = [{ role: "system", content: words(500) }, { role: "user", content: "I open the door." }];
+  assert.ok(!(await requestDmMessage(exactSettings("exact"), small, { meta: { task: "turn" } })).error);
+  assert.equal(seen.counted.length, 0, "no render, no count");
+  console.log("ok: the server's exact count beats a learned ratio before a request is cut or refused for size");
+}
+
 // ---- 4c. the lines a turn's earlier calls left out ride on its later calls -----------
 {
   process.env.OPENAI_COMPAT_CONTEXT = "65536";
@@ -746,6 +791,67 @@ const lastCalls = (n) =>
   fake.close();
   forgetContextWindows();
   console.log("ok: a helper call on an effort template asks for low; a turn's call and a switch template never do");
+}
+
+// ---- 11. a template that opens the prompt with the thinking switch ------------------
+// Qwen4's template writes "Reasoning effort is set to high." or "off." ahead of
+// the first message, so a turn whose calls differed in the switch had its whole
+// prompt read again at each change. Its calls with tools keep the switch on and
+// ask for no thinking by budget; a template that only changes how the reply
+// opens (Qwen3.6) is called as it always was.
+{
+  const bodies = [];
+  const fake = http.createServer((req, res) => {
+    const chunks = [];
+    req.on("data", (chunk) => chunks.push(chunk));
+    req.on("end", () => {
+      const send = (value) => res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify(value));
+      const body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString("utf8")) : {};
+      const leads = req.url.includes("/leads/");
+      if (req.url.includes("/props")) return send({ n_ctx: 65_536, chat_template: "{% if enable_thinking %}...{% endif %}<tool_call>" });
+      if (req.url.endsWith("/apply-template")) {
+        const on = body.chat_template_kwargs?.enable_thinking;
+        const text = body.messages.map((message) => message.content).join("\n");
+        return send({ prompt: leads ? `Reasoning effort is set to ${on ? "high" : "off"}.\n${text}` : `${text}\n${on ? "<think>" : "<think></think>"}` });
+      }
+      if (req.url.endsWith("/tokenize")) return send({ tokens: leads ? [248058] : [27, 14172, 62] });
+      if (req.url.endsWith("/chat/completions")) {
+        bodies.push(body);
+        return send({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: "Done." } }], usage: { prompt_tokens: 9, completion_tokens: 2 } });
+      }
+      res.writeHead(404).end();
+    });
+  });
+  await new Promise((resolve) => fake.listen(0, "127.0.0.1", resolve));
+  const at = (kind) => `http://127.0.0.1:${fake.address().port}/${kind}/v1`;
+  const read = [{ role: "system", content: "Narrate." }, { role: "user", content: "I open the door." }];
+  const tools = [{ type: "function", function: { name: "request_roll", description: "Roll.", parameters: { type: "object", properties: {} } } }];
+  const ask = async (kind, options) => {
+    await requestDmMessage(settings({ customBaseUrl: at(kind), customModel: `narrator-${kind}` }), read, { meta: { task: "turn" }, ...options });
+    return bodies.at(-1);
+  };
+  forgetContextWindows();
+  for (const kind of ["leads", "tail"]) await probeCustomContextWindow(at(kind), "", `narrator-${kind}`);
+
+  const thinks = await ask("leads", { tools, toolChoice: "auto", thinking: true });
+  assert.equal(thinks.chat_template_kwargs.enable_thinking, true);
+  assert.equal(thinks.reasoning_budget_tokens, undefined, "a call that thinks has no budget put on it");
+  assert.equal(thinks.logit_bias, undefined, "a call that may use a tool is not kept from one");
+  const tells = await ask("leads", { tools, toolChoice: "none", thinking: false });
+  assert.equal(tells.chat_template_kwargs.enable_thinking, true, "the prompt opens as the turn's other calls had it");
+  assert.equal(tells.reasoning_budget_tokens, 0, "and it does not think");
+  assert.deepEqual(tells.logit_bias, [[248058, false]], "a call told to use no tool cannot open one");
+  const bare = await ask("leads", { tools: [], toolChoice: "none", thinking: false });
+  assert.equal(bare.chat_template_kwargs.enable_thinking, false, "a call without tools shares no prompt with the turn");
+  assert.equal(bare.reasoning_budget_tokens, undefined);
+  assert.equal(bare.logit_bias, undefined);
+  const tail = await ask("tail", { tools, toolChoice: "none", thinking: false });
+  assert.equal(tail.chat_template_kwargs.enable_thinking, false, "a template whose prompt opens the same either way keeps its switch");
+  assert.equal(tail.reasoning_budget_tokens, undefined);
+  assert.equal(tail.logit_bias, undefined, "a tag of several tokens is not banned: they open other words too");
+  fake.close();
+  forgetContextWindows();
+  console.log("ok: a template that opens with the thinking switch gets one opening for the whole turn");
 }
 
 server.close();

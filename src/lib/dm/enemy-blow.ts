@@ -11,6 +11,8 @@ import { listSheets } from "@/lib/db/sheets";
 import { getDmTurn, type DmTurn, type PendingRoll } from "@/lib/db/dm-turns";
 import { landRoll, type StoredRoll } from "@/lib/db/rolls";
 import { healthState } from "@/lib/bestiary/health";
+import { withActor } from "@/lib/dm/acting-party";
+import { fallLines } from "@/lib/dm/foe-falls";
 import { resistsAllDamage } from "@/lib/dm/condition-logic";
 import type { WeaponMaterial } from "@/lib/dm/damage-logic";
 import { damageParts, type TypedRider } from "@/lib/dm/damage-parts";
@@ -115,6 +117,7 @@ export function landTypedParts(input: {
   spell?: boolean;
   nonlethal?: boolean;
   holdVictory?: boolean;
+  holdMorale?: boolean;
   crit?: boolean;
   concentrationDisadvantage?: boolean;
 }): Record<string, unknown> {
@@ -158,6 +161,7 @@ export function landTypedParts(input: {
           magical: true,
           ...(input.nonlethal ? { nonlethal: true } : {}),
           ...(input.holdVictory ? { holdVictory: true } : {}),
+          ...(input.holdMorale ? { holdMorale: true } : {}),
           ...(input.crit ? { crit: true } : {}),
           // The total lands untyped, so a radiant part says so itself
           // (Undead Fortitude: "unless the damage is radiant").
@@ -278,8 +282,11 @@ export function autoApplyDamageRoll(
       warning: `targetEnemyId "${targetEnemyRef}" matched no living enemy; the damage was NOT applied. Call apply_damage with an exact enemyId from GAME STATE.`,
     };
   }
+  // Whose dice they are, for what a fall pays its killer (foe-falls.ts). A
+  // pet's are not its owner's own.
+  const roller = roll.attacker?.kind === "sheet" ? { kind: "sheet" as const, ref: roll.attacker.id } : null;
   const result = landRoll(roll.id, enemy.id, () =>
-    applyBlow(campaign, turn, encounter, enemy, roll, sheets, sheetsById, damageType, blow),
+    withActor(roller, () => applyBlow(campaign, turn, encounter, enemy, roll, sheets, sheetsById, damageType, blow)),
   );
   if (!("error" in result)) {
     result.note = result.dead
@@ -287,6 +294,27 @@ export function autoApplyDamageRoll(
       : `The server already applied this damage to ${enemy.displayName}. Do NOT call apply_damage for this hit.`;
   }
   return result;
+}
+
+// What a blow did beyond the creature it struck, for a door that puts its
+// result into sentences for the GM: whose nerve it broke (morale.ts), and who
+// is still there once the fight is won (cast-foes.ts). A player's own dice
+// told neither, so the GM swung with creatures that had broken.
+export function sideLines(applied: Record<string, unknown>): string[] {
+  return [applied.morale, applied.stillStanding].filter((line): line is string => typeof line === "string" && line.length > 0);
+}
+
+// What a call that strikes several creatures says of the fight one of them
+// ended by falling, for its own result.
+export function endingOf(applied: Record<string, unknown>): Record<string, unknown> {
+  return applied.encounterOver
+    ? {
+        encounterOver: true,
+        outcome: applied.outcome,
+        ...(applied.xpAwarded ? { xpAwarded: applied.xpAwarded } : {}),
+        ...(applied.stillStanding ? { stillStanding: applied.stillStanding } : {}),
+      }
+    : {};
 }
 
 // Physical-dice variant, called from the pending-rolls route when a player
@@ -336,9 +364,11 @@ export function applyPendingDamageRoll(pending: PendingRoll, roll: StoredRoll): 
       applied.dead ? "SLAIN" : String(applied.health)
     }).`,
   ];
+  parts.push(...fallLines(applied));
   if (applied.encounterOver) {
     parts.push(`The encounter ended: ${String(applied.outcome)}. XP was awarded automatically.`);
   }
+  parts.push(...sideLines(applied));
   parts.push("Do NOT call apply_damage for this hit; narrate from this state, in words: no hit points and no damage figure.");
   return parts.join(" ");
 }

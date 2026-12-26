@@ -18,6 +18,7 @@ import { readWeightLb } from "@/lib/content/weight";
 import { textKey } from "@/lib/language/text-logic";
 import { blankClassData } from "@/lib/homebrew/class-data";
 import { blankOptionPoolData, checkOptionPool } from "@/lib/homebrew/option-pool-data";
+import { languageNameProblem } from "@/lib/homebrew/language-data";
 import { homebrewLimitProblems } from "@/lib/homebrew/limits";
 import { withoutAdjust } from "@/lib/workshop/adjust-recipe-logic";
 
@@ -68,6 +69,8 @@ export function blankDraft(kind: EditorKind): HomebrewDraft {
     case "enhancement":
       // A rune for a melee weapon, a day's work: every field stays editable.
       return { kind, name: "", data: { desc: "", noun: "rune", appliesTo: ["melee"], effects: [] } };
+    case "language":
+      return { kind, name: "", data: { desc: "", speakers: "", sound: "", dictionary: "", guide: "" } };
     case "archetype":
       return { kind, name: "", data: { desc: "", classSlug: "fighter", levels: {} } };
     case "hazard":
@@ -237,6 +240,10 @@ function kindFindings(draft: HomebrewDraft, variantRules: Partial<VariantRules>)
   if (draft.kind === "archetype") return subclassFindings(draft.data);
   if (draft.kind === "class") return classFindings(draft.data);
   if (draft.kind === "hazard") return hazardFindings(draft.data);
+  if (draft.kind === "language") {
+    const problem = languageNameProblem(draft.name);
+    return problem ? [{ level: "error", text: problem.key, message: problem }] : [];
+  }
   if (draft.kind === "option_pool") {
     // What the save would refuse, said while the pool is written.
     const checked = checkOptionPool(draft.data);
@@ -466,6 +473,7 @@ export function draftFromCatalog(
       // A pool starts from a published list in its own editor (src/lib/workshop/pool-starters.ts).
       return base;
     case "enhancement":
+    case "language":
       return base;
     case "archetype":
       return {

@@ -10,6 +10,7 @@ import { Select } from "@/components/ui/Select";
 import { NumberField, SelectField, TextArea, TextField, ToggleChips } from "@/app/workshop/homebrew/fields";
 import { ChipList } from "@/app/workshop/plugin/fields";
 import { MechGroup, list, num, sub } from "@/app/workshop/homebrew/MechGroup";
+import { useTableLanguages } from "@/components/useTableLanguages";
 import { LANGUAGES, TOOL_PROFICIENCIES, VISION_SUGGESTIONS } from "@/lib/workshop/pickers";
 import { SKILL_IDS } from "@/lib/homebrew/item-magic-schema";
 import { SRD_WEAPONS } from "@/lib/srd/weapons";
@@ -123,6 +124,7 @@ function AbilityIncreases({ data, set }: Props) {
 
 function Languages({ data, set }: Props) {
   const t = useT();
+  const { languages } = useTableLanguages(LANGUAGES);
   const known = languageList(data.languages);
   const choice = sub(data.languageChoice);
   const from = list(choice.from);
@@ -133,7 +135,7 @@ function Languages({ data, set }: Props) {
   return (
     <div className="space-y-1.5 text-sm">
       <SectionHead title={t("Languages")} glyph="system-lore" className="mb-1" />
-      <ChipList items={known} onChange={(languages) => set({ languages })} options={LANGUAGES} labelFor={(value) => workshopChoiceLabel(value, LANGUAGES, t.locale)} prompt={t("Add a language")} max={12} />
+      <ChipList items={known} onChange={(languages) => set({ languages })} options={languages} labelFor={(value) => workshopChoiceLabel(value, LANGUAGES, t.locale)} prompt={t("Add a language")} max={12} />
       <div className="flex flex-wrap items-center gap-2 text-[11px] text-stone-400">
         <span>{t("Plus")}</span>
         <NumberStepper size="sm" label={t("Languages of the player's choice")} value={num(data.bonusLanguages)} min={0} max={4} onChange={(bonusLanguages) => set({ bonusLanguages: bonusLanguages || undefined })} />
@@ -141,7 +143,7 @@ function Languages({ data, set }: Props) {
       </div>
       <div className="space-y-1">
         <span className="text-[11px] text-stone-400">{t("Or a pick from a short list (\"Common or Undercommon\")")}</span>
-        <ChipList items={from} onChange={(next) => putChoice({ from: next })} options={LANGUAGES} labelFor={(value) => workshopChoiceLabel(value, LANGUAGES, t.locale)} prompt={t("Offer a language")} max={12} />
+        <ChipList items={from} onChange={(next) => putChoice({ from: next })} options={languages} labelFor={(value) => workshopChoiceLabel(value, LANGUAGES, t.locale)} prompt={t("Offer a language")} max={12} />
         {from.length ? (
           <span className="live-in flex items-center gap-2 text-[11px] text-stone-400">
             {t("The player picks")}
@@ -307,6 +309,9 @@ export function SpeciesFields({ data, set }: Props) {
           label={t("Vision")}
           value={String(data.vision ?? "")}
           onChange={(vision) => set({ vision })}
+          // An example of what to type, and the board reads the word in English
+          // (los.ts darkvisionTilesFromText): a translated one would show an
+          // author words that give their species no darkvision.
           placeholder="Darkvision 60 ft"
           maxLength={120}
           suggestions={VISION_SUGGESTIONS}
@@ -338,7 +343,7 @@ export function SpeciesFields({ data, set }: Props) {
           label={t("Traits")}
           value={String(data.traits ?? "")} readingPath="traits"
           onChange={(traits) => set({ traits })}
-          placeholder={"**_Marsh Stride._** Difficult terrain in wetlands costs you no extra movement.\n\n**_Reed Sight._** You have advantage on Perception checks in tall grass."}
+          placeholder={t("**_Marsh Stride._** Difficult terrain in wetlands costs you no extra movement.\n\n**_Reed Sight._** You have advantage on Perception checks in tall grass.")}
           rows={6}
           maxLength={6000}
           hint={t("One trait per paragraph, its name in bold with a full stop: **Marsh Stride.** or **_Marsh Stride._** The traits the table reads are listed below. A trait picked above, or named like a published one (Draconic Ancestry, Dwarven Toughness, Lucky, Infernal Legacy), is run by the engine at the table.")}

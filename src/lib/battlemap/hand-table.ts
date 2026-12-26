@@ -50,6 +50,7 @@ export function turnFromEncounter(
     ...(own?.marks?.length ? { marks: own.marks } : {}),
     ...(own?.flurryStrikes ? { flurryStrikes: own.flurryStrikes } : {}),
     ...(own?.slowed ? { slowed: true } : {}),
+    ...(own?.either ? { either: true } : {}),
     ...(own?.castThisAction ? { castThisAction: true } : {}),
     ...(own && own.lightMeleeAttack !== undefined ? { lightMeleeAttack: own.lightMeleeAttack } : {}),
     ...(own && own.oneHandMeleeAttack !== undefined ? { oneHandMeleeAttack: own.oneHandMeleeAttack } : {}),
@@ -80,14 +81,16 @@ export function turnCharacterId(
 
 export function turnPips(turn: HandTurn): TurnPip[] {
   // Slow: "either an action or a bonus action, not both", and no reaction.
+  // Strife takes the first half of that and leaves the reaction.
   const acted = turn.actionUsed || turn.attacksMade > 0;
+  const oneOnly = Boolean(turn.slowed || turn.either);
   return [
     {
       label: "Action",
-      used: (turn.actionUsed && (turn.extraActions ?? 0) <= 0 && (turn.grantedActions ?? 0) <= 0) || Boolean(turn.slowed && turn.bonusUsed),
+      used: (turn.actionUsed && (turn.extraActions ?? 0) <= 0 && (turn.grantedActions ?? 0) <= 0) || (oneOnly && turn.bonusUsed),
       cost: "action",
     },
-    { label: "Bonus", used: turn.bonusUsed || Boolean(turn.slowed && acted), cost: "bonus" },
+    { label: "Bonus", used: turn.bonusUsed || (oneOnly && acted), cost: "bonus" },
     { label: "Reaction", used: turn.reactionUsed || Boolean(turn.slowed), cost: "reaction" },
   ];
 }

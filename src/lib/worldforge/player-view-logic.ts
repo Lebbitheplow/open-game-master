@@ -11,7 +11,8 @@
 //     secrets, src/lib/db/overworld.ts), so a place hidden until the party
 //     goes there is left out until it is visited;
 //   - Atlas maps through partyAtlas (src/lib/worldforge/party-atlas.ts);
-//   - factions as the Factions panel answers a player (no goal, no power);
+//   - factions as the Factions panel answers a player (no goal, no power, and
+//     none the party has not heard of);
 //   - the people the party has met or heard named;
 //   - the WorldForge secrets the party has learned, and only those.
 // What never reaches a player is not here at all: hidden truths, the
@@ -19,7 +20,7 @@
 // The preview names how many entries it left out so the GM can see that
 // something was held back without the preview showing what.
 
-import { loreReadableBy, stripSecretBlocks, type WorldLoreEntry } from "../dm/world-lore-logic.ts";
+import { loreReadableBy, sealedFence, stripSecretBlocks, type LoreReader, type WorldLoreEntry } from "../dm/world-lore-logic.ts";
 import { placeHiddenFromPlayers } from "../overworld/place-visibility.ts";
 import type { PartyAtlas } from "./party-atlas.ts";
 import type { Secret } from "./model.ts";
@@ -28,10 +29,11 @@ import type { PlaceStateKind } from "../world/place-state-logic.ts";
 export type PlayerLoreEntry = Omit<WorldLoreEntry, "priority" | "canon" | "unpublished" | "audience"> & { audience: null };
 
 // The lore a player who was written nothing by name reads, each body with
-// its secret passages taken out, and how many entries were written for
+// its secret passages taken out and its passages in a language sealed, and how many entries were written for
 // named players only. A GM field (the priority, the canon state) is dropped:
 // it is the author's working, not the world.
-export function playerLore(entries: WorldLoreEntry[]): { entries: PlayerLoreEntry[]; forSome: number; heldBack: number } {
+// `original`: how those passages look on the page (LoreReader).
+export function playerLore(entries: WorldLoreEntry[], original?: LoreReader["original"]): { entries: PlayerLoreEntry[]; forSome: number; heldBack: number } {
   const shown: PlayerLoreEntry[] = [];
   let forSome = 0;
   for (const entry of entries) {
@@ -41,7 +43,7 @@ export function playerLore(entries: WorldLoreEntry[]): { entries: PlayerLoreEntr
       void _canon;
       void _unpublished;
       void _audience;
-      shown.push({ ...rest, audience: null, body: stripSecretBlocks(entry.body) });
+      shown.push({ ...rest, audience: null, body: stripSecretBlocks(entry.body, { sealed: sealedFence, original }) });
     } else if (entry.visibility === "party" && !entry.unpublished && entry.audience?.length) {
       forSome += 1;
     }
@@ -64,6 +66,7 @@ export type PlayerWorld = {
   places: PlayerPlace[];
   hiddenPlaces: number;
   factions: PlayerFaction[];
+  hiddenFactions: number;
   people: PlayerPerson[];
   unknownPeople: number;
   secrets: PlayerSecret[];
@@ -74,14 +77,15 @@ export type PlayerWorld = {
 
 export function playerWorld(input: {
   lore: WorldLoreEntry[];
+  original?: LoreReader["original"];
   places: Array<{ id: string; name: string; visited: boolean; isCurrent: boolean; hidden?: boolean; state?: PlayerPlaceState | null }>;
-  factions: Array<{ id: string; name: string; blurb: string; attitude: string }>;
+  factions: Array<{ id: string; name: string; blurb: string; attitude: string; hidden?: boolean }>;
   npcs: Array<{ id: string; name: string; metAt: string; heardAt: string; archived?: boolean }>;
   secrets: Secret[];
   atlas: PartyAtlas;
   maps: number;
 }): PlayerWorld {
-  const lore = playerLore(input.lore);
+  const lore = playerLore(input.lore, input.original);
   const readable = new Map(lore.entries.map((entry) => [`lore:${entry.id}`, entry.title]));
   const places = input.places.filter((place) => !placeHiddenFromPlayers(place));
   const people = input.npcs.filter((npc) => !npc.archived && (npc.metAt || npc.heardAt));
@@ -96,7 +100,8 @@ export function playerWorld(input: {
       ...(place.state ? { state: { kind: place.state.kind, factionName: place.state.factionName } } : {}),
     })),
     hiddenPlaces: input.places.length - places.length,
-    factions: input.factions.map((faction) => ({ id: faction.id, name: faction.name, blurb: faction.blurb, attitude: faction.attitude })),
+    hiddenFactions: input.factions.filter((faction) => faction.hidden).length,
+    factions: input.factions.filter((faction) => !faction.hidden).map((faction) => ({ id: faction.id, name: faction.name, blurb: faction.blurb, attitude: faction.attitude })),
     people: people.map((npc) => ({ id: npc.id, name: npc.name })),
     unknownPeople: input.npcs.filter((npc) => !npc.archived).length - people.length,
     // Where the players read it, when the reveal wrote it into lore they may

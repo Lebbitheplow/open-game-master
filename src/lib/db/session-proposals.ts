@@ -3,7 +3,7 @@ import { sessionHoldFrom } from "@/lib/dm/session-hold-logic";
 import type { Proposal } from "@/lib/worldforge/session-proposals-logic";
 
 // What a session that ended proposed for its campaign's world (schema note
-// in core.ts; the reading: src/lib/dm/session-proposals.ts). One row per
+// in src/lib/db/schema; the reading: src/lib/dm/session-proposals.ts). One row per
 // session: being read, ready with its list, or failed with why. Applying or
 // dismissing a proposal marks it in the list, so a reload shows what is
 // left to decide.

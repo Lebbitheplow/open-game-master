@@ -280,6 +280,9 @@ try {
     assert.equal(document.documentElement.dataset.appearance, "gothic");
     assert.equal(document.documentElement.dataset.theme, "light");
     assert.equal(document.documentElement.style.fontSize, "120%");
+    assert.equal(document.documentElement.dataset.textSize, "large", "the table's header is told the text is large");
+    prefs.writeUiScale(1.1);
+    assert.equal(document.documentElement.dataset.textSize, undefined);
   });
 } finally {
   if (originalWindow === undefined) delete globalThis.window; else globalThis.window = originalWindow;

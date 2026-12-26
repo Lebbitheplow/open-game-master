@@ -1,4 +1,5 @@
 import type { WorldLoreEntry } from "@/lib/dm/world-lore-logic";
+import { markFences } from "@/lib/dm/world-lore-logic";
 import { hasInlineDice } from "@/lib/dm/inline-dice-logic";
 import { loreAsRolled } from "@/lib/db/inline-rolls";
 import { campaignLanguage } from "@/lib/db/campaigns";
@@ -156,7 +157,7 @@ export async function handleSearchLore(
         id: `lore:${entry.id}`,
         source: "world lore",
         ref: `${entry.category}: ${entry.title}`,
-        text: passage(entry.body),
+        text: passage(markFences(entry.body)),
         haystack: `${entry.title} ${entry.tags.join(" ")} ${entry.body}`,
         embedding,
         ...(entry.canon ? { canon: canonMeaning(entry.canon) } : {}),
@@ -173,6 +174,11 @@ export async function handleSearchLore(
     const arc = getCampaignById(campaignId)?.storyArc ?? null;
     for (const card of listPrepCards(campaignId)) {
       const placement = placementOf(arc, card.cardId);
+      // Found below as the WorldForge secret it uses, with who keeps it. One
+      // the arc holds is listed for its place in it.
+      if (card.secretId && category === "any" && !placement) {
+        continue;
+      }
       const standing =
         placement?.kind === "beat"
           ? `beat ${placement.number}, ${placement.status}`
@@ -290,7 +296,7 @@ export async function handleSearchLore(
     .map(({ source, ref, text, canon, lore }) => ({
       source,
       ref,
-      text: lore ? passage(loreAsRolled(campaignId, lore).body) : text,
+      text: lore ? passage(markFences(loreAsRolled(campaignId, lore).body)) : text,
       ...(canon ? { canon } : {}),
     }));
   if (!results.length) {

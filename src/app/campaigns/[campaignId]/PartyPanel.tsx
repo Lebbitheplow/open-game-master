@@ -17,6 +17,7 @@ import type { PublicEncounter } from "@/lib/db/encounter-view";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { spellGlyphIcon } from "@/lib/battlemap/spell-glyph-table";
 import { SectionHead } from "@/components/ui/SectionHead";
+import { PartyStash } from "@/app/campaigns/[campaignId]/PartyStash";
 import { PartyGone } from "@/app/campaigns/[campaignId]/PartyGone";
 import type { DepartingSheet } from "@/app/campaigns/[campaignId]/departing";
 import { KitButton } from "./PanelKit";
@@ -45,6 +46,7 @@ import { hostOffers, offersImages, useCapabilities } from "@/lib/use-capabilitie
 import { offSide, SideBadge } from "@/app/campaigns/[campaignId]/SideBadge";
 import { MyDiceButton } from "@/app/campaigns/[campaignId]/MyDiceDialog";
 import { DiceLookButton } from "@/components/DiceLookEditor";
+import { ExtraFeatAsk } from "@/app/campaigns/[campaignId]/ExtraFeatAsk";
 import { LeadEditDialog } from "@/app/campaigns/[campaignId]/LeadEditDialog";
 import type { CampaignMember } from "@/lib/campaign-types";
 import type { Note } from "@/lib/db/notes";
@@ -291,6 +293,7 @@ export function PartyPanel({
   onLevelUp,
   party,
   arrangesFormation = false,
+  runsTable = false,
   partyStory,
   romanceNotes = false,
 }: {
@@ -310,6 +313,9 @@ export function PartyPanel({
   // arranges it (the party lead, or the DM seat where a person runs it).
   party?: PartyState;
   arrangesFormation?: boolean;
+  // This seat runs the game (the GM seat), so it moves things in and out of
+  // the party stash for any character.
+  runsTable?: boolean;
   // Why this party is together (PartyStory.tsx), at a table that plays: who
   // may write it. Left out (a workshop), no card.
   partyStory?: { canWrite: boolean };
@@ -565,7 +571,7 @@ export function PartyPanel({
                   {lights[sheet.id] ? <LightBar light={lights[sheet.id]} /> : null}
                   {mine && myOwn.length > 1 && switchesHeroes(myOwn, multiCharacter) && (multiCharacter !== "off" || !heroFell(sheet)) ? (
                     mySheet?.id === sheet.id ? (
-                      <span className="eyebrow rounded-sm border border-amber-500/50 bg-amber-400/10 px-1 text-[9px] text-amber-300">{t("playing")}</span>
+                      <span className="eyebrow rounded-sm border border-amber-500/50 bg-amber-400/10 px-1 text-(length:--text-caps) text-amber-300">{t("playing")}</span>
                     ) : (
                       <span
                         role="button"
@@ -583,7 +589,7 @@ export function PartyPanel({
                           event.stopPropagation();
                           if (switching !== sheet.id) void playAs(sheet.id);
                         }}
-                        className="eyebrow inline-flex cursor-pointer items-center rounded-sm border border-stone-600 px-1 text-[9px] text-stone-300 transition-colors duration-[var(--dur-quick,150ms)] hover:border-amber-500/60 hover:text-amber-200 aria-disabled:opacity-50 motion-press"
+                        className="eyebrow inline-flex cursor-pointer items-center rounded-sm border border-stone-600 px-1 text-(length:--text-caps) text-stone-300 transition-colors duration-[var(--dur-quick,150ms)] hover:border-amber-500/60 hover:text-amber-200 aria-disabled:opacity-50 motion-press"
                       >
                         {t("Play as")}
                       </span>
@@ -670,6 +676,7 @@ export function PartyPanel({
               />
             </div>
 
+            {campaignId ? <ExtraFeatAsk campaignId={campaignId} sheet={sheet} steersStory={steersStory} className="mt-2" /> : null}
             {romanceNotes ? <RomanceNote sheet={sheet} /> : null}
             {sheet.isCompanion ? <CompanionBondLine name={sheet.name} bonds={bonds} /> : null}
 
@@ -853,7 +860,7 @@ export function PartyPanel({
                     statLabel === "AC" ? (acView(sheet, t).note ?? undefined) : undefined
                   }
                 >
-                  <span className="eyebrow text-[9px] text-stone-500">{({ "AC": t("AC"), "PP": t("PP"), "Init": t("Init") } as Record<string, string>)[statLabel] ?? String(statLabel)}</span>
+                  <span className="eyebrow text-(length:--text-caps) text-stone-500">{({ "AC": t("AC"), "PP": t("PP"), "Init": t("Init") } as Record<string, string>)[statLabel] ?? String(statLabel)}</span>
                   <span className={cn("font-mono text-[13px]", shape && statLabel === "AC" ? "text-lime-300" : "text-stone-100")}>{statValue}</span>
                 </span>
               ))}
@@ -895,7 +902,8 @@ export function PartyPanel({
                       title={detail || undefined}
                     >
                       <GameIcon icon={{ kind: "condition", key: conditionIconKey(condition) }} size="size-4" className="border-red-800/60" />
-                      {conditionWord(condition, t, locale)}
+                      {/* The name keeps its width and the detail gives way: "fatigue 2" broke over two lines. */}
+                      <span className="max-w-full shrink-0">{conditionWord(condition, t, locale)}</span>
                       {detail ? <span className="truncate text-red-300/70">({detail})</span> : null}
                     </span>
                   );
@@ -981,6 +989,11 @@ export function PartyPanel({
           </div>
         );
       })}
+
+      {/* What the party carries together (issue #1593), at a table that plays. */}
+      {partyStory && campaignId && party && hostOffers(capabilities, "partyStash") ? (
+        <PartyStash campaignId={campaignId} party={party} sheets={sheets} meUserId={meUserId} activeSheetId={mySheet?.id ?? ""} runsTable={runsTable} inCombat={inCombat} />
+      ) : null}
 
       {/* Who left the party (issue 503): a departing card dims and files
           under Gone. */}

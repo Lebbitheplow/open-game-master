@@ -20,6 +20,7 @@ export function HandoutStage({
   userId,
   steersStory,
   canTakeDown,
+  reading,
   onDismiss,
 }: {
   campaignId: string;
@@ -30,6 +31,9 @@ export function HandoutStage({
   // Holds the DM seat. The take-down runs through the DM's engine route,
   // so an AI campaign's lead sees the handout but cannot take it down.
   canTakeDown: boolean;
+  // What this seat's heroes read (readingKey): a page written in a language
+  // is asked for again when a spell opens it to them, and when it ends.
+  reading: string;
   // The DM's take-down; players fold locally.
   onDismiss: (id: string) => Promise<void>;
 }) {
@@ -50,7 +54,9 @@ export function HandoutStage({
       return;
     }
     let cancelled = false;
-    fetch(`/api/campaigns/${campaignId}/lore`)
+    // The table's shared screen may be signed in as the GM: it asks for what
+    // the players read, and for a player's own seat this changes nothing.
+    fetch(`/api/campaigns/${campaignId}/lore${steersStory ? "" : "?as=player"}`)
       .then((response) => (response.ok ? response.json() : null))
       .then((data: { entries?: LoreEntryView[] } | null) => {
         if (!cancelled) {
@@ -66,14 +72,15 @@ export function HandoutStage({
     return () => {
       cancelled = true;
     };
-  }, [campaignId, loreId]);
+  }, [campaignId, loreId, reading, steersStory]);
 
   useEffect(() => {
     if (!handout) {
       return;
     }
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      // One a dialog over the page closed on (the dictionary) is not the page's.
+      if (event.key === "Escape" && !event.defaultPrevented) {
         setFolded(handout.id);
       }
     };
@@ -86,7 +93,7 @@ export function HandoutStage({
   }
   const style = handout.style;
   const image = handout.imagePath ?? entry?.imagePath ?? "";
-  const body = loreId ? entry?.body ?? "" : handout.body ?? "";
+  const body = [handout.body, loreId ? (entry?.writtenBody ?? entry?.body) : ""].filter(Boolean).join("\n\n");
   const roll = async (expression: string) => {
     const response = await fetch(`/api/campaigns/${campaignId}/rolls`, {
       method: "POST",

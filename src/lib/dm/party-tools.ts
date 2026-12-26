@@ -5,10 +5,11 @@ import { getParty, updateParty } from "@/lib/db/party";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
-import { addPartyItem, removePartyItem, splitBankedXp } from "@/lib/dm/party-logic";
-import { grantItemMath, removeItemMath } from "@/lib/dm/mutation-math";
-import { capacityProblem } from "@/lib/dm/load-rules";
-import { addCopper, formatCopper, formatPrice, parseCoins, purseCopper, unreadCoins } from "@/lib/srd/currency";
+import { notInPack, splitBankedXp } from "@/lib/dm/party-logic";
+import { moveStash } from "@/lib/dm/party-stash";
+import { NO_STASH_MOVE, type StashMove } from "@/lib/dm/party-stash-logic";
+import { formatCopper, formatPrice, parseCoins, unreadCoins } from "@/lib/srd/currency";
+import { lineNamed } from "@/lib/srd/item-row";
 import { translate } from "@/lib/messages-logic";
 
 // The tool refusals read the model's protocol: pinned English.
@@ -23,10 +24,8 @@ import { fittedText } from "@/lib/dm/fitted-text";
 
 // Moving things between a character and the party.
 //
-// Every transfer here is two writes that must agree: coin leaving a purse has
-// to arrive in the common one, and an item stowed has to leave the hands that
-// stowed it. Doing that in one place is the point of the party record; before
-// it, "put the rope in the party's kit" meant picking a character to blame.
+// The storyteller's door to the party stash. The move itself is party-stash.ts,
+// which the players' own window uses too.
 
 export const PARTY_TOOL_NAMES = ["party_stash"] as const;
 
@@ -90,10 +89,9 @@ function publishParty(campaignId: string, party: ReturnType<typeof getParty>) {
   publishPersisted(campaignId, "party_updated", { party });
 }
 
-// A sheet the stash or the banked experience changed, told to the table:
-// the party_updated beside it carries the party alone, so the player's pack,
-// purse and experience stayed as they were until another sheet change came
-// (issue #1430).
+// A sheet the banked experience changed, told to the table: the
+// party_updated beside it carries the party alone, so the player's experience
+// stayed as it was until another sheet change came (issue #1430).
 function saveSheet(campaignId: string, sheetId: string, patch: FullPatchSheetInput) {
   const updated = patchSheet(sheetId, patch);
   if (updated) {
@@ -137,63 +135,27 @@ export function handlePartyStash(
   // Re-read: the sheet handed in may be a snapshot from the start of the turn.
   const fresh = getSheetById(sheet.id) ?? sheet;
 
+  const move = (part: Partial<StashMove>) => moveStash(campaign, fresh, { ...NO_STASH_MOVE, ...part }, "dm");
+
   if (args.do === "stow" || args.do === "take") {
     const name = (args.item ?? "").trim();
     if (!name) {
       return { error: "Name the item in item.", retry: true };
     }
-    const qty = args.qty ?? 1;
-
-    if (args.do === "stow") {
-      const taken = removeItemMath(fresh.equipment, name, qty);
-      if (!taken) {
-        return notCarried(fresh.name, fresh.equipment.map((item) => item.name), name, isTableGearName(campaign.id, name));
-      }
-      const { srdName, tags, worth, spell } = taken.item;
-      const added = addPartyItem(getParty(campaign.id).inventory, {
-        name: taken.item.name,
-        qty: taken.removed,
-        weight: taken.item.weight,
-        identified: taken.item.identified,
-        srdName,
-        tags,
-        worth,
-        spell,
-      });
-      if ("error" in added) {
-        return added;
-      }
-      saveSheet(campaign.id, fresh.id, { equipment: taken.equipment });
-      const party = updateParty(campaign.id, (current) => ({ ...current, inventory: added.inventory }));
-      publishParty(campaign.id, party);
-      tableNote(campaign, `${fresh.name} puts ${taken.item.name}${taken.removed > 1 ? ` x${taken.removed}` : ""} in the party's pack.`, "cue-bell");
-      return { ok: true, stowed: taken.item.name, qty: taken.removed };
+    const items: readonly { name: string; qty: number }[] = args.do === "stow" ? fresh.equipment : getParty(campaign.id).inventory;
+    const row = lineNamed(items, name);
+    if (row < 0) {
+      return args.do === "stow"
+        ? notCarried(fresh.name, items.map((item) => item.name), name, isTableGearName(campaign.id, name))
+        : notInPack(getParty(campaign.id).inventory, name, isTableGearName(campaign.id, name));
     }
-
-    const party = getParty(campaign.id);
-    const taken = removePartyItem(party.inventory, name, isTableGearName(campaign.id, name), qty);
-    if ("error" in taken) {
-      return taken;
+    // More than there is moves what there is, as the other item tools count.
+    const line = { name: items[row].name, qty: Math.min(items[row].qty, args.qty ?? 1), row };
+    const moved = move(args.do === "stow" ? { put: [line] } : { take: [line] });
+    if ("tool" in moved) {
+      return moved.tool;
     }
-    const { srdName, tags, worth, spell, weight } = taken.item;
-    const granted = grantItemMath(fresh.equipment, taken.item.name, taken.removed, {
-      identified: taken.item.identified !== false,
-      srdName,
-      tags,
-      worth,
-      spell,
-      weight,
-    });
-    // Strength x 15 is all they can carry, as a grant holds it (load-rules.ts).
-    const tooHeavy = capacityProblem(fresh, granted.equipment, taken.item.name);
-    if (tooHeavy) {
-      return { ...tooHeavy, error: `${tooHeavy.error} It stays in the party's pack.` };
-    }
-    saveSheet(campaign.id, fresh.id, { equipment: granted.equipment });
-    const next = updateParty(campaign.id, (current) => ({ ...current, inventory: taken.inventory }));
-    publishParty(campaign.id, next);
-    tableNote(campaign, `${fresh.name} takes ${taken.item.name}${taken.removed > 1 ? ` x${taken.removed}` : ""} from the party's pack.`, "cue-bell");
-    return { ok: true, took: taken.item.name, qty: taken.removed };
+    return args.do === "stow" ? { ok: true, stowed: line.name, qty: line.qty } : { ok: true, took: line.name, qty: line.qty };
   }
 
   // Money. Coins win over the whole gold when both are sent, for the
@@ -207,38 +169,12 @@ export function handlePartyStash(
   if (copper <= 0) {
     return { error: "Say how much: coins like '3 gp 4 sp', or gold in whole pieces.", retry: true };
   }
-
-  if (args.do === "deposit") {
-    const change = addCopper({ gold: fresh.gold, copper: fresh.copper }, -copper);
-    if (change.short > 0) {
-      return {
-        error: `${fresh.name} only has ${formatCopper(purseCopper({ gold: fresh.gold, copper: fresh.copper }))}.`,
-        refused: "rules",
-      };
-    }
-    saveSheet(campaign.id, fresh.id, { gold: change.purse.gold, copper: change.purse.copper });
-    const party = updateParty(campaign.id, (current) => ({
-      ...current,
-      copper: current.copper + copper,
-    }));
-    publishParty(campaign.id, party);
-    tableNote(campaign, `${fresh.name} puts ${formatPrice(copper)} in the common purse.`, "cue-coin");
-    return { ok: true, deposited: formatPrice(copper), purse: formatCopper(party.copper) };
+  const moved = move(args.do === "deposit" ? { putCp: copper } : { takeCp: copper });
+  if ("tool" in moved) {
+    return moved.tool;
   }
-
-  const party = getParty(campaign.id);
-  if (party.copper < copper) {
-    return { error: `The common purse holds ${formatCopper(party.copper)}.`, refused: "rules" };
-  }
-  const change = addCopper({ gold: fresh.gold, copper: fresh.copper }, copper);
-  saveSheet(campaign.id, fresh.id, { gold: change.purse.gold, copper: change.purse.copper });
-  const next = updateParty(campaign.id, (current) => ({
-    ...current,
-    copper: Math.max(0, current.copper - copper),
-  }));
-  publishParty(campaign.id, next);
-  tableNote(campaign, `${fresh.name} takes ${formatPrice(copper)} from the common purse.`, "cue-coin");
-  return { ok: true, withdrew: formatPrice(copper), purse: formatCopper(next.copper) };
+  const purse = formatCopper(moved.party.copper);
+  return args.do === "deposit" ? { ok: true, deposited: formatPrice(copper), purse } : { ok: true, withdrew: formatPrice(copper), purse };
 }
 
 // Handing out what the party banked. Not an adjudication: the DM decides when

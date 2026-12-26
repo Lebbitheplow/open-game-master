@@ -22,7 +22,7 @@ type Row = {
 // derived personality (set_npc, npc_reaction), and so does a lasting
 // companion's row, seeded from the sheet's name and personality text, which
 // a departed companion keeps in its snapshot. Run once by the migration
-// (src/lib/db/core.ts), and for its one campaign by a rewind
+// (src/lib/db/schema), and for its one campaign by a rewind
 // (src/lib/db/snapshots.ts restoreSnapshot), whose snapshot may predate the
 // fix, and by a module's import (src/lib/db/workshop-bundle.ts). A repaired
 // row is never moved again. Returns how many it moved.

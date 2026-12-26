@@ -54,13 +54,14 @@ import { castToNoEffect, spellReachProblem, spellWardOn } from "@/lib/dm/cast-re
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { spellHeldProblem } from "@/lib/dm/cast-rules";
 import { handleStabilize } from "@/lib/dm/stabilize";
-import { effectiveMaxHp } from "@/lib/dm/condition-logic";
+import { effectiveMaxHp, removeConditions } from "@/lib/dm/condition-logic";
 import { wakeConditions } from "@/lib/dm/vitals-logic";
 import { describeMinutes, minutesSinceDeath } from "@/lib/dm/revival";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { holdsFeature } from "@/lib/srd/feature-names";
+import { DOOMED, tracksEased } from "@/lib/srd/level-up-logic";
 
 type Cast = (args: Record<string, unknown>) => ToolResult;
 
@@ -431,7 +432,11 @@ export function returnToLife(
   // comes back at the fifth. The maximum below is read at the new level.
   const exhaustion = Math.max(0, (before.exhaustion ?? 0) - 1);
   const fresh = { ...before, exhaustion };
-  const woke = wakeConditions(fresh);
+  const risen = wakeConditions(fresh);
+  // Level Up's tracks ease a level with it, and a doom has had its due.
+  const met = removeConditions(risen.conditions, risen.conditionMeta, [DOOMED]);
+  const eased = tracksEased(met.conditions);
+  const woke = { conditions: eased?.conditions ?? met.conditions, conditionMeta: met.meta };
   const hp = rule.hp === "all" ? effectiveMaxHp(fresh) : rule.hp === "one" ? 1 : Math.max(1, Math.min(effectiveMaxHp(fresh), rule.hp));
   // Coming back is an ordeal (Raise Dead, Resurrection): -4 to attack rolls
   // and saving throws, one less after each long rest.

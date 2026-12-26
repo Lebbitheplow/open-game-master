@@ -82,7 +82,7 @@ export function strictBooleanArgs(rawArguments: string): string {
 // ---- the door -----------------------------------------------------------
 //
 // What every GM tool call's arguments pass, once, before any gate or handler
-// reads them: the model's turn loop (src/lib/dm/turn.ts resolveModelCall)
+// reads them: the model's turn loop (src/lib/dm/turn-resolve.ts resolveModelCall)
 // and the console's and agent programs' dispatch (src/lib/dm/invoke-
 // dispatch.ts) call it through turn.ts modelCallArguments, and a new caller
 // of a handler goes through it too. Each slip was read one way at one door
@@ -130,7 +130,8 @@ export function doorArgs(
     sheets = [],
     alsoNames,
     whoseTurn = "",
-  }: { properties?: Record<string, DoorField>; required?: readonly string[]; sheets?: readonly DoorRecord[]; alsoNames?: DoorAlsoNames; whoseTurn?: string },
+    unlisted = "",
+  }: { properties?: Record<string, DoorField>; required?: readonly string[]; sheets?: readonly DoorRecord[]; alsoNames?: DoorAlsoNames; whoseTurn?: string; unlisted?: string },
 ): { rawArguments: string } | { refusal: ToolError } {
   let parsed: unknown;
   try {
@@ -188,7 +189,7 @@ export function doorArgs(
         const listed = [...new Set(sheets.map((sheet) => `${sheet.name} (${sheet.id})`))];
         // Said as the handlers it stands in front of said it (travel's "names
         // nobody at this table ... Nothing moved"), for every list.
-        return { refusal: { error: `Unknown ${key} "${ref}": it names nobody at this table. Use one of: ${listed.join(", ")}. Nothing moved and nothing was spent: nothing was done for anyone in the list.`, retry: true } };
+        return { refusal: { error: `Unknown ${key} "${ref}": it names nobody at this table. Use one of: ${listed.join(", ")}. Nothing moved and nothing was spent: nothing was done for anyone in the list.${unlisted ? ` ${unlisted}` : ""}`, retry: true } };
       }
       ids.push(id);
     }

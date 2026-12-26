@@ -27,6 +27,8 @@ export type ContentScope = {
   campaignId: string | null;
   // The asker is one of the authors whose shelves count.
   admitted: boolean;
+  // The table plays the Level Up add-on (src/lib/content/levelup-logic.ts).
+  levelUp?: boolean;
 };
 
 export function contentScopeFor(url: URL, userId: string): ContentScope | { error: string; status: number } {
@@ -49,7 +51,7 @@ export function contentScopeFor(url: URL, userId: string): ContentScope | { erro
     return { error: "Campaign not found.", status: 404 };
   }
   const authors = tableAuthors(campaign.id);
-  return { userIds: authors, campaignId: campaign.id, admitted: authors.includes(userId) };
+  return { userIds: authors, campaignId: campaign.id, admitted: authors.includes(userId), levelUp: campaign.gameSettings.levelUp };
 }
 
 const KIND_OF: Record<string, HomebrewKind> = {
@@ -62,6 +64,7 @@ const KIND_OF: Record<string, HomebrewKind> = {
   archetypes: "archetype",
   monsters: "monster",
   hazards: "hazard",
+  languages: "language",
 };
 
 // The asker's own entries of a kind that this table does not admit, by name,

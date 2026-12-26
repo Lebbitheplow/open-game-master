@@ -31,6 +31,15 @@ export function isDefeated(enemy: EnemyShape): boolean {
   return enemy.status !== "alive" || isKnockedOut(enemy);
 }
 
+// Whether a blow reduced a creature to 0 hit points: killed it, knocked it
+// out, left a troll down to regenerate, or a character on the foes' side
+// dying (issue 1548: "reduces a creature to 0 hit points" was read as a death
+// alone). `before` is the creature as the blow found it: one already lying at
+// 0 is finished off, not reduced again.
+export function reducedToZero(before: { currentHp: number }, applied: Record<string, unknown>): boolean {
+  return before.currentHp > 0 && (applied.dead === true || applied.down === true || applied.knockedOut === true);
+}
+
 // The conditions and meta a knockout leaves: unconscious (which is prone as
 // well) and nothing else of what it held on to. `wakeAfterHours` is the 1d4
 // the blow rolled for the hours until it comes to with 1 hit point, kept so

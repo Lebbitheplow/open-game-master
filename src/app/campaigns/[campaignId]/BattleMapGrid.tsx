@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { HostSvgImage } from "@/components/ui/HostSvgImage";
 import {
@@ -10,9 +10,11 @@ import {
   TILE,
 } from "@/app/campaigns/[campaignId]/battleMapCells";
 import { BrinkStep } from "@/app/campaigns/[campaignId]/battleMapCanyon";
+import type { PitLook } from "@/app/campaigns/[campaignId]/usePitPicture";
 import {
   AuraLayer,
   DrawingLayer,
+  LeavingFigures,
   StageDefs,
   TargetLines,
   TokenFigure,
@@ -39,6 +41,12 @@ import type { PlayerMapView } from "@/lib/battlemap/view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { sheetFormFace } from "@/lib/form-face-logic";
 import { textKey } from "@/lib/language/text-logic";
+
+// The ground that moves is drawn by code of its own, fetched beside the board
+// rather than before it. The change player is mounted with every board: a
+// hidden floor gives no sign of itself until the moment it opens.
+const BoardShift = lazy(() => import("@/app/campaigns/[campaignId]/BoardShift").then((module) => ({ default: module.BoardShift })));
+const BoardPartMarks = lazy(() => import("@/app/campaigns/[campaignId]/BoardPartMarks").then((module) => ({ default: module.BoardPartMarks })));
 
 const NO_FX: FxEvent[] = [];
 const NOOP = () => {};
@@ -114,6 +122,8 @@ export const BattleMapGrid = memo(
     onFxPlayed = NOOP,
     onLabelClick,
     painted = null,
+    pits = null,
+    genre,
     faces,
     onTokenHover,
   }: {
@@ -123,6 +133,10 @@ export const BattleMapGrid = memo(
     // null while the drawn terrain stands in for it (usePaintedMap.ts).
     // Never set on a map that carries its own backdrop.
     painted?: HTMLCanvasElement | null;
+    // The pits, painted apart from it (usePitPicture.ts).
+    pits?: PitLook;
+    // The campaign's setting, for what a bridge or a trapdoor is made of.
+    genre?: string | null;
     // A face for every token that has one, by the token's refId: a portrait,
     // a placeholder plate, a monster's art. A token without one falls back to
     // its initial (docs/visual-overhaul-plan.md 5.1).
@@ -154,17 +168,25 @@ export const BattleMapGrid = memo(
     const tokenHoverRef = useRef(onTokenHover);
     const hoveredTokenRef = useRef<string | null>(null);
     // The painted canvas is placed by hand: React never renders it, only the
-    // foreignObject slot it sits in, so a repaint is one element swap and no
-    // encode. The slot is sized in board units and the canvas fills it
-    // (usePaintedMap.ts styles it), which is exactly how the <image> that
-    // used to sit here was stretched.
+    // slot it sits in, so a repaint is one element swap and no encode. The
+    // slot lies under the drawing and the canvas fills it (usePaintedMap.ts
+    // styles it).
     const paintedSlotRef = useRef<HTMLDivElement | null>(null);
     useLayoutEffect(() => {
       const slot = paintedSlotRef.current;
-      if (!slot || slot.firstChild === painted) {
+      if (!slot || slot.lastChild === painted) {
         return;
       }
+      // The old picture stays under the new one while that rises in
+      // (usePaintedMap.ts takes it away), or the whole board would dip to its bare tiles
+      // each time a square of it changed.
+      const previous = painted ? slot.lastElementChild : null;
       slot.textContent = "";
+      if (previous instanceof HTMLCanvasElement) {
+        previous.style.animation = "none";
+        delete previous.dataset.paintedMap;
+        slot.appendChild(previous);
+      }
       if (painted) {
         slot.appendChild(painted);
       }
@@ -311,7 +333,7 @@ export const BattleMapGrid = memo(
       });
     }
     const revealed = reveal.mapId === view.mapId ? reveal.found : NO_FOUND;
-    const cells = useMemo(() => buildCells(view, palette, isPainted, revealed), [view, palette, isPainted, revealed]);
+    const cells = useMemo(() => buildCells(view, palette, isPainted, revealed, pits), [view, palette, isPainted, revealed, pits]);
 
     // A transparent grid that makes every tile a click and hover target.
     // It sits UNDER the tokens so that clicking a figure still reaches the
@@ -418,9 +440,25 @@ export const BattleMapGrid = memo(
 
     return (
       <div ref={frameRef} className="relative">
+      {/* The painted board: the same layer as a backdrop, drawn from the
+          terrain itself, so it needs no register and no tint
+          (render/painted.ts). It is a layer of the page UNDER the drawing,
+          never a foreignObject inside it: Safari paints any HTML in an SVG
+          that has a layer of its own (a canvas on the graphics chip, one
+          that fades in) over everything the SVG draws after it, and at its
+          own scale, which hid every figure on an iPad and an iPhone (issue
+          1599). The inset is the drawing's border. */}
+      {isPainted ? (
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg border border-transparent bg-stone-950">
+          <div ref={paintedSlotRef} className="grid h-full w-full" />
+        </div>
+      ) : null}
       <svg
         viewBox={`0 0 ${width * TILE} ${height * TILE}`}
-        className="h-auto w-full select-none rounded-lg border border-stone-800 bg-stone-950"
+        className={cn(
+          "relative h-auto w-full select-none rounded-lg border border-stone-800",
+          !isPainted && "bg-stone-950",
+        )}
         role="img"
         aria-label="Battle map"
         onClick={handleSvgClick}
@@ -489,15 +527,16 @@ export const BattleMapGrid = memo(
             preserveAspectRatio="none"
             pointerEvents="none"
           />
-        ) : painted ? (
-          // The painted board: the same layer, drawn from the terrain itself,
-          // so it needs no register and no tint (render/painted.ts). The
-          // canvas goes into the slot above, not through an image URL.
-          <foreignObject x={0} y={0} width={width * TILE} height={height * TILE} pointerEvents="none">
-            <div ref={paintedSlotRef} style={{ width: "100%", height: "100%" }} />
-          </foreignObject>
         ) : null}
         {cells}
+        <Suspense fallback={null}>
+          <BoardShift view={view} painted={isPainted ? painted : null} pits={pits} genre={genre} />
+        </Suspense>
+        {view.moving || view.movingParts?.length ? (
+          <Suspense fallback={null}>
+            <BoardPartMarks moving={view.moving} all={view.movingParts} terrain={view.terrain} width={width} genre={genre} />
+          </Suspense>
+        ) : null}
         {overlay?.brink ? <BrinkStep key={`brink-${overlay.brink.x}-${overlay.brink.y}`} x={overlay.brink.x} y={overlay.brink.y} /> : null}
         {/* The DM's overlay, the annotated picture, in the backdrop's
             register. Only the DM's projection carries it. */}
@@ -567,6 +606,7 @@ export const BattleMapGrid = memo(
             />
           );
         })}
+        <LeavingFigures view={view} portraits={portraitsByRef} />
         {/* Things dropped on the board (issue #424), over the figures. */}
         {view.drops?.length ? <DropLayer drops={view.drops} /> : null}
         <TargetLines tokens={view.tokens} targets={view.targets} footprints={view.tokenFootprint} />
@@ -747,6 +787,8 @@ export const BattleMapGrid = memo(
     prev.view === next.view &&
     prev.sheets === next.sheets &&
     prev.painted === next.painted &&
+    prev.pits === next.pits &&
+    prev.genre === next.genre &&
     prev.faces === next.faces &&
     // The overlay is compared by reference, so a parent that rebuilds it
     // every render would defeat the memo. BattleMapPanel memoizes it.

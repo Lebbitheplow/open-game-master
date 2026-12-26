@@ -32,6 +32,9 @@ export const ACTIONS = [
   "improvise",
   // Shake a sleeper awake (shake-awake.ts).
   "wake",
+  // A leader calls its broken side back (issue 1501, rally.ts): an enemy's
+  // alone, sent with enemyId. One word here, as ruled, and no tool of its own.
+  "rally",
 ] as const;
 
 // The words each action is priced under. Haste's extra action reads them
@@ -52,6 +55,7 @@ const ACTION_WORDS: Record<(typeof ACTIONS)[number], string> = {
   pin: "pin",
   improvise: "an improvised action",
   wake: "shaking a sleeper awake",
+  rally: "a rally",
 };
 
 const MOVES = new Set<string>(["dodge", "dash", "disengage", "hide"]);

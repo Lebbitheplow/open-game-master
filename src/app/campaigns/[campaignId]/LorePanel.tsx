@@ -56,7 +56,7 @@ export function LorePanel({
   // The table, for the "some players" audience. Absent in the workshop.
   members?: Array<{ userId: string; username: string }>;
   // Bumped when the lore changed elsewhere (the workshop's live versions).
-  refreshKey?: number;
+  refreshKey?: number | string;
   // In the workshop only (src/app/workshop/world/WorldEntryLink.tsx): the
   // record to open on arrival, and the way to its WorldForge entry.
   openId?: string | null;
@@ -467,7 +467,7 @@ export function LorePanel({
         ) : !loaded && loadError ? (
           <LoadFailed error={loadError} onRetry={retry} />
         ) : (
-          <LoreLenses campaignId={campaignId} steersStory={steersStory} targets={targets} refreshKey={refreshKey + reload}>
+          <LoreLenses campaignId={campaignId} steersStory={steersStory} targets={targets} refreshKey={`${refreshKey}:${reload}`}>
             <LoreRows
               entries={entries}
               steersStory={steersStory}
@@ -539,7 +539,7 @@ export function LorePanel({
           {editorForm}
         </div>
       ) : null}
-      <LoreLenses campaignId={campaignId} steersStory={steersStory} targets={targets} refreshKey={refreshKey + reload}>
+      <LoreLenses campaignId={campaignId} steersStory={steersStory} targets={targets} refreshKey={`${refreshKey}:${reload}`}>
       {categories.map((category) => (
         <div key={category} className="mb-2">
           <SectionHead title={CATEGORY_LABELS[category]} glyph="tab-journal" level="h4" aside={entries.filter((entry) => entry.category === category).length} />

@@ -14,9 +14,11 @@
 // model and the console reach it through apply_damage with targets (issue
 // #471); split_damage stays its name in the engine.
 import { z } from "zod";
-import { getActiveEncounter } from "@/lib/db/encounters";
+import { getActiveEncounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { applyDmMutation } from "@/lib/dm/mutations";
-import { applyEnemyDamage, resolveEnemyRef } from "@/lib/dm/enemy-damage";
+import { applyEnemyDamage, publishEncounter, resolveEnemyRef } from "@/lib/dm/enemy-damage";
+import { endingOf } from "@/lib/dm/enemy-blow";
+import { moraleAfterBlow } from "@/lib/dm/morale";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -71,6 +73,10 @@ export function handleSplitDamage(
   const encounter = getActiveEncounter(campaign.id);
   const applied: string[] = [];
   const skipped: string[] = [];
+  // What the whole of it did to the fight: it ended, or it broke somebody's
+  // nerve (morale.ts), tested once when every share has landed.
+  let after: Record<string, unknown> = {};
+  const struck: EncounterEnemy[] = [];
 
   for (const target of args.targets) {
     // A share of zero is a real answer ("that one is immune"), not a
@@ -98,6 +104,7 @@ export function handleSplitDamage(
         skipped.push(`${target.enemyId} (not a living enemy)`);
         continue;
       }
+      struck.push(enemy);
       const result = applyEnemyDamage(
         campaign,
         turn,
@@ -107,8 +114,9 @@ export function handleSplitDamage(
         sheets,
         sheetsById,
         args.type,
-        { magical: args.magical === true },
+        { magical: args.magical === true, holdMorale: true },
       );
+      after = { ...after, ...endingOf(result) };
       applied.push(
         "error" in result
           ? `${enemy.displayName}: ${String(result.error)}`
@@ -144,6 +152,11 @@ export function handleSplitDamage(
     skipped.push("a target with no id");
   }
 
+  const morale = encounter && !after.encounterOver ? moraleAfterBlow(campaign, turn, encounter, struck) : null;
+  if (morale) {
+    after = { morale };
+    publishEncounter(campaign.id);
+  }
   if (!applied.length && !skipped.length) {
     return { error: "None of those targets could be found.", retry: true };
   }
@@ -151,6 +164,7 @@ export function handleSplitDamage(
     ok: true,
     applied,
     ...(skipped.length ? { untouched: skipped } : {}),
+    ...after,
     note: "The server already applied all of this. Narrate it; do not apply it again.",
   };
 }

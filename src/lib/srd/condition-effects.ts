@@ -25,6 +25,7 @@ import { GENRE_B_MYSTERY_CONDITION_EFFECTS } from "@/lib/srd/genre-b-mystery-con
 import { GENRE_B_PA_CONDITION_EFFECTS } from "@/lib/srd/genre-b-post-apocalyptic-conditions";
 import { GENRE_B_STEAMPUNK_CONDITION_EFFECTS } from "@/lib/srd/genre-b-steampunk-conditions";
 import { GENRE_GB_CONDITION_EFFECTS } from "@/lib/srd/genre-gb-conditions";
+import { LEVEL_UP_CONDITION_EFFECTS } from "@/lib/srd/level-up-conditions";
 import { NUMBERED_CONDITION_EFFECTS, STRIKE_CONDITION_EFFECTS } from "@/lib/srd/condition-effects-spells";
 import type { ConditionEffectRow, SaveAbilityId } from "@/lib/srd/condition-effect-types";
 import { isConditionNamed } from "@/lib/srd/feature-names";
@@ -844,6 +845,7 @@ export const CONDITION_EFFECTS: ConditionEffectRow[] = [
   ...GENRE_B_CONDITION_EFFECTS,
   ...GENRE_B_MYSTERY_CONDITION_EFFECTS,
   ...GENRE_B_PA_CONDITION_EFFECTS,
+  ...LEVEL_UP_CONDITION_EFFECTS,
 ];
 
 // The registry row a condition name resolves to, or null: a row's term as
@@ -1035,10 +1037,15 @@ export function conditionRollRiders(
 }
 
 function matchesRollKind(
-  grant: { kind: "save" | "check"; ability?: SaveAbilityId },
+  grant: { kind: "save" | "check" | "attack"; ability?: SaveAbilityId },
   kind: RollRiderKind,
   ability?: SaveAbilityId,
 ): boolean {
+  // An attack whose caller names no ability is a blow: a creature's weapon
+  // line gives a bonus and no ability, and its spells name theirs.
+  if (grant.kind === "attack") {
+    return kind === "attack" && (!grant.ability || grant.ability === (ability ?? "str"));
+  }
   // Initiative is a Dexterity check (SRD 5.1, Initiative): a grant on every
   // ability check or on Dexterity checks rides it (Foresight, Cat's Grace,
   // a Dexterity curse), which the initiative roll used to lose.
@@ -1176,6 +1183,15 @@ export function conditionResistances(conditions: string[], options?: { magical?:
 // `whole`: nothing slows it (Unstoppable: "Your speed cannot be reduced"): a
 // penalty, a slowing multiplier or a lower set speed is passed over.
 export function conditionSpeed(conditions: string[], baseSpeed: number, whole = false): number {
+  // Worn out past hurrying (fatigue 6): nothing raises the speed over it.
+  const caps = whole ? [] : activeConditionEffects(conditions).map(({ row }) => row.speedCap).filter((value): value is number => value !== undefined);
+  if (caps.length) {
+    return Math.min(...caps, uncappedSpeed(conditions, baseSpeed, whole));
+  }
+  return uncappedSpeed(conditions, baseSpeed, whole);
+}
+
+function uncappedSpeed(conditions: string[], baseSpeed: number, whole: boolean): number {
   let speed = baseSpeed;
   let multiplier = 1;
   // A form with a speed of its own (Gaseous Form) replaces the walk.
@@ -1207,7 +1223,9 @@ export function conditionSpeed(conditions: string[], baseSpeed: number, whole = 
 // effect that lands mid-turn counts on that turn.
 // actionHeld: the turn's action is spent before it begins (a spell of a
 // minute or more being cast, src/lib/dm/long-casting-logic.ts).
-export type TurnShape = { extraActions: number; slowed: boolean; actionHeld?: boolean };
+// either: strife's half of Slow, an action or a bonus action and nothing
+// said of attacks or reactions.
+export type TurnShape = { extraActions: number; slowed: boolean; either?: boolean; actionHeld?: boolean };
 
 // Attacks the holder's conditions add to the Attack action, read by the turn
 // budget (src/lib/dm/turn-budget.ts attacksAllowedFor) and so by the Hand.
@@ -1225,6 +1243,7 @@ export function conditionTurnShape(conditions: string[]): TurnShape {
   return {
     extraActions: conditionExtraActions(conditions),
     slowed: rows.some(({ row }) => row.actionOrBonus === true),
+    ...(rows.some(({ row }) => row.eitherAction === true) ? { either: true } : {}),
     ...(rows.some(({ row }) => row.holdsAction === true) ? { actionHeld: true } : {}),
   };
 }

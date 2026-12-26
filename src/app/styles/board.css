@@ -76,6 +76,17 @@
     transform var(--dur-move) var(--ease-settle),
     opacity var(--dur-move) var(--ease-settle);
 }
+/* A figure set down on the board fades in; one lifted off it fades out and up
+   (BoardStage.tsx LeavingFigures keeps it that long). */
+.token-figure { animation: token-in var(--dur-move) var(--ease-settle) backwards; }
+.token-out { animation: token-out var(--dur-move) var(--ease-settle) both; }
+.token-out .token-figure { animation: none; }
+@keyframes token-in {
+  from { opacity: 0; }
+}
+@keyframes token-out {
+  to { opacity: 0; transform: translateY(-10px); }
+}
 /* Aiming: the cone of attention, the flowing arc and the turning reticle. The
    loops travel a whole number of dash periods so they never visibly skip, at
    the mockup's pace (40 px in 700 ms, 24 px in 1200 ms). */
@@ -342,13 +353,22 @@ html[data-effects="low"] .board-view:focus > .board-keys-strip { animation-name:
    tall the board is: a column of camera buttons taller than the board lies
    down along the bottom edge, and End turn steps up out of its way. */
 .board-corner { position: absolute; inset: 0; z-index: 10; pointer-events: none; container: board-corner / size; }
-/* The board keeps its own size whatever the reader's Text size (Settings >
-   Appearance): its squares are drawn in pixels, so what stands on it (the
-   turn's labels, the camera buttons, End turn) is drawn at the default size
-   too. Grown with the text, at 150% they outgrew a phone's board and stood
-   on one another. */
+/* What stands on the board (the turn's labels, the camera buttons, End turn)
+   follows the reader's Text size (Settings > Appearance) where the board has
+   the room. A phone's or a laptop's has not: at 150% they outgrew it and
+   stood on one another, so there they are drawn at the default size, like
+   the squares, which are pixels. */
+.board-view { --board-zoom: calc(1 / var(--ui-scale, 1)); }
+@media (min-width: 100rem) and (min-height: 56rem) {
+  .board-view { --board-zoom: 1; }
+}
+/* Large text leaves even that board less height than the camera column and
+   the turn's plate need between them, so they stop growing at 120%. */
+@media (min-width: 100rem) and (max-width: 159.99rem) and (min-height: 56rem) {
+  html[data-text-size="large"] .board-view { --board-zoom: calc(1.2 / var(--ui-scale, 1)); }
+}
 .board-view .board-turn-hud,
-.board-view .board-corner { zoom: calc(1 / var(--ui-scale, 1)); }
+.board-view .board-corner { zoom: var(--board-zoom); }
 .board-corner > * { pointer-events: auto; }
 @container board-corner (max-height: 11.5rem) {
   .board-cam { flex-direction: row-reverse; }
@@ -395,7 +415,7 @@ html[data-effects="low"] .board-view:focus > .board-keys-strip { animation-name:
   font-family: var(--font-display), Georgia, serif;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  font-size: 9px;
+  font-size: var(--text-caps);
   font-weight: 600;
   color: rgba(212, 171, 58, 0.85);
   text-shadow: 0 1px 3px rgba(4, 2, 12, 0.9);
@@ -541,6 +561,16 @@ html[data-theme="light"] .board-panel .board-order-above .board-eyebrow { color:
 }
 .intent-toast {
   animation: intent-toast-in var(--dur-quick) var(--ease-snap) both;
+}
+/* In the board's frame (BoardIntent.tsx FramedSentence) the sentence is centred
+   by its margins and may wrap, so its entrance only falls: the map's own
+   toast is centred by the transform its entrance ends on. */
+@keyframes intent-toast-framed-in {
+  0% { opacity: 0; transform: translateY(-8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.intent-toast-framed {
+  animation-name: intent-toast-framed-in;
 }
 
 /* ---- 5.4 the skill-check card ---- */
@@ -776,6 +806,11 @@ html[data-theme="light"] .check-card[data-crit="nat20"] {
   display: none;
 }
 [data-effects="low"] .token-lift,
+[data-effects="low"] .token-figure,
+[data-effects="low"] .token-out {
+  animation: none;
+}
+[data-effects="low"] .token-out { opacity: 0; }
 [data-effects="low"] .token-move.token-figure,
 [data-effects="low"] .board-spot {
   transition: none;
@@ -791,6 +826,9 @@ html[data-theme="light"] .check-card[data-crit="nat20"] {
   .board-banner-rule {
     display: none;
   }
+  .token-out { opacity: 0; }
+  .token-figure,
+  .token-out,
   .board-torch,
   .board-unseen-shimmer,
   .board-brink,

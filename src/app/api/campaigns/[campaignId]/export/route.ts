@@ -1,9 +1,10 @@
 import { z } from "zod";
 import { isErrorResponse, requireMember } from "@/lib/campaign-api";
+import { collectCampaignData, renderCampaignData } from "@/lib/export/campaign-data";
 import { collectExport } from "@/lib/export/export-collect";
 import { CONTENT_TYPES, EXPORT_FORMATS, pickSections } from "@/lib/export/export-model";
 import { exportReaderFor, exportScopeFor } from "@/lib/export/export-request";
-import { exportFilename } from "@/lib/export/story-document";
+import { campaignDataFilename, exportFilename } from "@/lib/export/story-document";
 import { renderStoryHtml } from "@/lib/export/html";
 import { renderStoryMarkdown } from "@/lib/export/markdown";
 import { renderStoryOdt } from "@/lib/export/odt";
@@ -39,6 +40,18 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
     return Response.json({ error: t("This table has not had that session.") }, { status: 404 });
   }
   const reader = exportReaderFor(context, search.get("copy") === "gm");
+  if (format === "json") {
+    if (scope.kind === "session") {
+      return Response.json({ error: t("Campaign data is always the whole campaign.") }, { status: 400 });
+    }
+    const data = collectCampaignData(campaignId, reader);
+    if (!data) {
+      return Response.json({ error: t("Campaign not found.") }, { status: 404 });
+    }
+    return new Response(renderCampaignData(data), {
+      headers: { "Content-Type": CONTENT_TYPES.json, "Content-Disposition": attachmentDisposition(campaignDataFilename(data)) },
+    });
+  }
   const doc = await collectExport({ campaignId, reader, scope, sections });
   if (!doc) {
     return Response.json({ error: t("Campaign not found.") }, { status: 404 });

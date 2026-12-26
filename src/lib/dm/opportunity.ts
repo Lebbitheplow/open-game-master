@@ -8,7 +8,7 @@ import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { getActiveEncounter, getEnemy, listEnemies, saveEncounter } from "@/lib/db/encounters";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
-import { sideOf } from "@/lib/dm/combatant";
+import { nerveBroken, sideOf } from "@/lib/dm/combatant";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { enemiesStrikeWalker } from "@/lib/dm/opportunity-sides";
 import { echoTokens } from "@/lib/dm/mt-fb-echo";
@@ -206,6 +206,12 @@ export function resolveOpportunityAttacks(
     if (enemy.ledBy) {
       continue;
     }
+    // Its nerve broke: it runs or yields, and swings at nobody who walks
+    // away. The SRD's own creature that can only run, a turned one, has no
+    // reactions either.
+    if (nerveBroken(encounter, enemy)) {
+      continue;
+    }
     // The reacting side must be able to react (Shocking Grasp and Slow take
     // the reaction away), and to see who is leaving.
     if (
@@ -313,7 +319,7 @@ export function resolveOpportunityAttacks(
       targetAlert: holdsFeat(sheet, "Alert"),
     });
     const light = lightOnAttack(sight, { attacker: enemy.displayName, target: sheet.name });
-    const own = enemyOpportunityRiders(campaign.id, enemy);
+    const own = enemyOpportunityRiders(campaign.id, enemy, attack);
     // Pack Tactics, as on its own turn (enemy-swing-odds.ts): an ally of the
     // creature, up and able, within 5 feet of the leaver where it left the
     // reach (SRD 5.1). The reaction's swing never read it, so a wolf beside
@@ -603,7 +609,8 @@ export function resolvePcOpportunityWalk(
   // Whether the walk can go no further: dropped, or its speed at 0.
   const walkEnds = () => {
     const foe = getFoe(enemyId);
-    if (!foe || foe.status !== "alive" || (isSheetFoe(foe) && foe.currentHp <= 0)) {
+    // Down at 0 is as far as it goes, a troll that will rise included.
+    if (!foe || foe.status !== "alive" || foe.currentHp <= 0) {
       return true;
     }
     return !isSheetFoe(foe) && enemySpeedTiles(foe) === 0;
@@ -697,7 +704,7 @@ export function resolvePcOpportunityWalk(
     }
     const { moverAt, resolved, natural } = reach;
     const enemy = getFoe(enemyId);
-    if (!enemy || enemy.status !== "alive" || (isSheetFoe(enemy) && enemy.currentHp <= 0)) {
+    if (!enemy || enemy.status !== "alive" || enemy.currentHp <= 0) {
       break;
     }
     if (unseenBy(encounter.id, { ...sheet, senses: characterSenses(sheet) }, enemy, moverAt)) {

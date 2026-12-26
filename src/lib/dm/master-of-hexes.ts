@@ -2,7 +2,7 @@
 // Curse dies, you can move the curse to another creature ... you don't regain
 // hit points from the first creature's death when you do."
 //
-// The curse's healing lands as the creature dies (authored-hooks.ts); for a
+// The curse's healing lands as the creature dies (foe-falls.ts); for a
 // holder of Master of Hexes it leaves a marker naming what it gave, until the
 // end of the warlock's next turn. Moving the curse (the spend, which answers
 // the death record: authored-spends.ts triggerRefusal) takes those hit points

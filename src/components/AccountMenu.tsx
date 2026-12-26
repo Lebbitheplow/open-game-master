@@ -7,14 +7,12 @@ import { AppWindow, BookOpen, CircleHelp, Info, LogOut, Palette, SlidersHorizont
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
-import type { ReactNode } from "react";
 import { AboutDialog } from "@/components/AboutDialog";
 import { HelpDialog } from "@/components/HelpDialog";
 import { setThemePanelOpen } from "@/lib/theme-mode";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { headerButtonClass } from "@/app/campaigns/[campaignId]/headerButton";
 import { GameIcon } from "@/components/ui/GameIcon";
-import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
 import { readWrite } from "@/lib/load-state";
 import { appNotice } from "@/components/ui/ConfirmDialog";
@@ -23,41 +21,6 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // window.odmShell is set once before any page script runs and never changes.
 const subscribeNever = () => () => {};
-
-// The book tile and wordmark at the top of a page. In a browser it leads
-// to this server's home; inside the desktop or Android app it leads to the
-// app's own home screen, because that is what the same mark does on every
-// screen of the app, and a mark that does one thing here and nothing there
-// is the first thing a newcomer trips over.
-export function AppBrand({
-  children,
-  className,
-}: {
-  // The tile and wordmark, laid out by the caller.
-  children: ReactNode;
-  className?: string;
-}) {
-  const shell = useSyncExternalStore<ShellHost | null>(subscribeNever, shellHost, () => null);
-  const t = useT();
-  const classes = cn(
-    "flex min-w-0 items-center gap-2.5 rounded-md text-left outline-none transition-colors hover:text-amber-200 focus-visible:text-amber-200",
-    className,
-  );
-  if (shell) {
-    return (
-      <Tooltip content={t("Back to the app's home screen")} side="bottom">
-        <button type="button" onClick={() => shell.showServers()} aria-label={t("App home")} className={classes}>
-          {children}
-        </button>
-      </Tooltip>
-    );
-  }
-  return (
-    <Link href="/" className={classes}>
-      {children}
-    </Link>
-  );
-}
 
 // Inside the desktop or Android app, the one visible way back to the app's
 // own home screen (its servers, device world and settings) from any page:
@@ -183,7 +146,7 @@ export function AccountMenu({
               )}
               <span className="min-w-0">
                 <span className="gold-title block truncate font-display text-sm tracking-wide">{user.username}</span>
-                <span className="eyebrow block text-[9px] text-stone-500">{user.isAdmin ? t("Keeper of this server") : t("Adventurer")}</span>
+                <span className="eyebrow block text-(length:--text-caps) text-stone-500">{user.isAdmin ? t("Keeper of this server") : t("Adventurer")}</span>
               </span>
             </div>
             {pathname !== "/" ? (

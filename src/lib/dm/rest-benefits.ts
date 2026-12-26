@@ -13,12 +13,14 @@ import { breakConcentration } from "@/lib/dm/concentration";
 import { holdsDestructiveWrath, spendWrath } from "@/lib/dm/destructive-wrath";
 import { foretoldWords } from "@/lib/dm/foretold-logic";
 import { soulTrinketAtRestEnd } from "@/lib/dm/mt-mr-trinkets";
+import { rewriteStash } from "@/lib/dm/party-stash";
 import { longRestPatch } from "@/lib/dm/rest-logic";
 import { tranquilityAfterLongRest } from "@/lib/dm/srd-defenses";
 import { holdsNightmareCurse, NIGHTMARE_REST } from "@/lib/dm/nightmare-curse-logic";
 import { goingWithout } from "@/lib/dm/supplies";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { CharacterSheet, FullPatchSheetInput } from "@/lib/schemas/sheet";
+import { withoutConjuredAtLongRest } from "@/lib/srd/ar-ws-conjured";
 import { sleeplessBy } from "@/lib/srd/mt-species-traits";
 
 // A long rest's benefits, with no clock of their own. take_rest moves the
@@ -155,6 +157,11 @@ export function grantLongRest(
     if (restPatch.foretold?.length) {
       out.portents.push(`${sheet.name}'s Portent foretells ${foretoldWords(restPatch.foretold)}`);
     }
+  }
+  // The night ends the same things in the shared pack as in a hero's own
+  // (rest-logic.ts longRestPatch): a scroll put away outlasted it.
+  if (out.restedIds.length) {
+    rewriteStash(campaign.id, (row) => (withoutConjuredAtLongRest([row]) ? null : row));
   }
   recordLongRests(campaign.id, resting, endsAt);
   recordRestEnds(campaign.id, resting);

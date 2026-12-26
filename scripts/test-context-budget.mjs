@@ -407,6 +407,28 @@ check("the packing window takes the tool definitions and the grown reserve off t
   assert.equal(promptWindowTokens(Number.NaN, Number.NaN), promptWindowTokens(DEFAULT_CONTEXT_TOKENS, 0), "bad inputs fall back");
 });
 
+check("the packing window is cut by the ratio the request fit scales its estimate by", () => {
+  // K5#30: a prompt packed against the raw estimate was refused by the fit,
+  // which charges the same estimate times the learned ratio, with nothing
+  // left to trim but blocks the planner had already packed. What the planner
+  // packs, scaled, must fit what the fit allows.
+  const window = 65_536;
+  const tools = 27_746;
+  assert.equal(promptWindowTokens(window, tools, 1), promptWindowTokens(window, tools), "a ratio of 1 changes nothing");
+  const ratio = 1.15;
+  const packed = usableTokens(promptWindowTokens(window, tools, ratio));
+  const request = Math.ceil((packed + tools) * ratio) + 64 + 4_096;
+  assert.ok(request <= window, `a prompt packed to the limit, scaled, fits the window (${request} <= ${window})`);
+  assert.ok(promptWindowTokens(window, tools, ratio) < promptWindowTokens(window, tools), "and room was taken for it");
+  // Tools the server counted are not scaled by the fit, so their share of the
+  // ratio is left to the transcript.
+  const counted = usableTokens(promptWindowTokens(window, tools, ratio, true));
+  assert.ok(counted > packed, `${counted} > ${packed}`);
+  assert.ok(Math.ceil(counted * ratio) + tools + 64 + 4_096 <= window, "and it still fits");
+  assert.equal(promptWindowTokens(window, tools, 0.5), promptWindowTokens(window, tools), "a ratio under 1 is never believed");
+  assert.equal(promptWindowTokens(window, tools, Number.NaN), promptWindowTokens(window, tools));
+});
+
 check("the transcript a summary covers is left out, but the newest few at the seam", () => {
   const entries = Array.from({ length: 20 }, (_, at) => ({ seq: at * 2 + 1 }));
   assert.equal(SUMMARY_SEAM_FLOOR, 6);
@@ -450,6 +472,15 @@ check("a room too small for history still keeps the newest line and the newest G
   const gmFits = fitHistory([{ id: "older", text: filler(30), gm: true }, { id: "gm", text: filler(10), gm: true }, { id: "move", text: filler(10) }], 25);
   assert.deepEqual(gmFits.kept.map((entry) => entry.id), ["gm", "move"], "a GM line inside the allowance needs no older one");
   // Every line fits: nothing is added, nothing cut.
+  // A steady cut keeps its first line while lines are added, and leaves the
+  // turn's own calls their room in a window that is nearly full.
+  const lines = Array.from({ length: 60 }, (_, index) => ({ id: `s${index}`, text: filler(200), gm: index % 2 === 0 }));
+  const starts = Array.from({ length: 12 }, (_, more) => fitHistory(lines.slice(0, 40 + more), 4_096, { roomTokens: 20_000 }).kept[0].id);
+  assert.ok(new Set(starts).size <= 3, `the transcript began on ${new Set(starts).size} different lines in 12 turns`);
+  for (let count = 20; count <= lines.length; count += 1) {
+    const { tokens } = fitHistory(lines.slice(0, count), 4_096, { roomTokens: 6_500 });
+    assert.ok(6_500 - tokens >= 1_500, `${count} lines left ${6_500 - tokens} tokens for the turn's calls`);
+  }
   const all = fitHistory(entries.slice(3), 10_000);
   assert.deepEqual(all.kept.map((entry) => entry.id), ["p2", "move"]);
   assert.equal(all.dropped, 0);

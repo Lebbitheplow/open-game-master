@@ -61,6 +61,11 @@ process.env.DM_TURN_WARMUP ??= "0";
 // in the order the engine throws them and count a block's own hit points
 // down. A suite about the roll sets ENEMY_HIT_POINTS to "rolled".
 process.env.ENEMY_HIT_POINTS ??= "average";
+// Nor a save for their nerve whenever a leader falls or half a side is down
+// (src/lib/dm/morale.ts): it would take dice queued for other rolls, and a
+// creature that broke would run from the attack a suite scripted for it. A
+// suite about morale sets ENEMY_MORALE to "rolled".
+process.env.ENEMY_MORALE ??= "steady";
 // Nor a storyteller dialled by accident (issue 414): with nothing named, a
 // campaign copies the shipped default backend, the llama-server address
 // 127.0.0.1:8001, so a suite that queued a DM turn without a fake model of

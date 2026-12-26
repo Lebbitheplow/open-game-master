@@ -6,6 +6,8 @@ import { parseDoorKey } from "@/lib/battlemap/scene";
 import { TERRAIN, type MapLight, type XY } from "@/lib/battlemap/types";
 import type { CanvasTool } from "@/app/campaigns/[campaignId]/TerrainCanvas";
 import { canyonGround, drawCanyonMarks, groundChar } from "@/app/campaigns/[campaignId]/canyonDraw";
+import { drawPit } from "@/app/campaigns/[campaignId]/pitDraw";
+import { PIT_FLOOR } from "@/app/campaigns/[campaignId]/pitLook";
 
 // The drawing passes behind TerrainCanvas, as plain functions over a 2D
 // context so the component keeps only its pointer logic. Nothing here
@@ -19,6 +21,7 @@ const TILE_FILL: Record<string, string> = {
   [TERRAIN.door]: "#6b4f2a",
   [TERRAIN.lowwall]: "#5a5147",
   [TERRAIN.climb]: "#5b4a33",
+  [TERRAIN.pit]: PIT_FLOOR,
   // The canyon's kinds are drawn whole by canyonDraw.ts (the gorge, the
   // slab, the pane, the framed mirror, the pool); these are what sits under
   // them: the dark of the drop, a mirror's wall, a pane's floor.
@@ -54,6 +57,7 @@ const BRUSH_PREVIEW: Record<string, string> = {
   [TERRAIN.door]: "rgba(220, 150, 70, 0.6)",
   [TERRAIN.lowwall]: "rgba(190, 180, 160, 0.6)",
   [TERRAIN.climb]: "rgba(232, 200, 130, 0.6)",
+  [TERRAIN.pit]: "rgba(59, 48, 36, 0.8)",
   [TERRAIN.chasm]: "rgba(10, 13, 22, 0.78)",
   [TERRAIN.platform]: "rgba(165, 235, 255, 0.55)",
   [TERRAIN.unseenwall]: "rgba(214, 243, 255, 0.5)",
@@ -127,6 +131,7 @@ export function drawGround(
         drawClimbMarks(context, x * tile, y * tile, tile);
       }
       drawCanyonMarks(context, { terrain, width, height, x, y, tile, under });
+      drawPit(context, { terrain, width, height, x, y, tile });
     }
   }
 }
@@ -182,6 +187,7 @@ export function drawPaintedGround(
     if (changed || ch === TERRAIN.platform || ch === TERRAIN.unseenwall) {
       drawCanyonMarks(context, { terrain, width, height, x, y, tile, under, overPicture: !changed });
     }
+    if (changed) drawPit(context, { terrain, width, height, x, y, tile });
   }
 }
 
@@ -521,6 +527,15 @@ export function drawToolPreview(
             : ZONE_TINT[tool.ambient];
       context.fillRect(x0 * tile, y0 * tile, (x1 - x0 + 1) * tile, (y1 - y0 + 1) * tile);
       context.strokeRect(x0 * tile, y0 * tile, (x1 - x0 + 1) * tile, (y1 - y0 + 1) * tile);
+      return;
+    }
+    case "part": {
+      const [from, to] = [drag?.from ?? hover, drag?.to ?? hover];
+      const [x0, y0] = [Math.min(from.x, to.x), Math.min(from.y, to.y)];
+      const [w, h] = [Math.abs(from.x - to.x) + 1, Math.abs(from.y - to.y) + 1];
+      context.fillStyle = "rgba(196, 181, 253, 0.28)";
+      context.fillRect(x0 * tile, y0 * tile, w * tile, h * tile);
+      context.strokeRect(x0 * tile, y0 * tile, w * tile, h * tile);
       return;
     }
     case "light": {

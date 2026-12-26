@@ -55,6 +55,7 @@ const DRAFT_KEYS = [
   "relationships",
   "romance",
   "variantRules",
+  "levelUp",
   "companions",
   "maxCompanions",
   "maxGuests",

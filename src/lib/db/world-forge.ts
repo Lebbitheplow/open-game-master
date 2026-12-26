@@ -1,7 +1,10 @@
 import { keepPartyFields } from "@/lib/worldforge/party-atlas";
+import { secretsSaved, usedSecrets } from "@/lib/db/card-secrets";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { createNpcFromDraft, deleteNpc, getNpcById, listNpcs, renameNpc, setNpcPlace, setNpcPortrait, updateNpcFromDraft } from "@/lib/db/npcs";
 import { getLocation, getLocationByName, insertKnownLocation, listLocations, renameLocation, setLocationLayout, setLocationParent } from "@/lib/db/locations";
+import { getParty } from "@/lib/db/party";
+import type { FactionKind } from "@/lib/dm/faction-ranks-logic";
 import { deleteFaction, getFaction, insertFaction, listFactions, updateFaction } from "@/lib/db/factions";
 import { deleteLoreEntry, getLoreEntry, insertLoreEntry, listLoreEntries, updateLoreEntry } from "@/lib/db/lore";
 import { draftFrom, normalizeNpcDraft } from "@/lib/npcs/forge";
@@ -12,6 +15,7 @@ import { keepRegionFields } from "@/lib/worldforge/atlas-frame";
 import {
   SLICES,
   emptyDoc,
+  factionTypeFor,
   parseRef,
   pruneDoc,
   readDoc,
@@ -90,12 +94,16 @@ export function hasWorldDoc(campaignId: string): boolean {
 }
 
 export function saveWorldDoc(campaignId: string, doc: WorldDoc) {
+  const used = usedSecrets(campaignId);
   getDatabase()
     .prepare(
       `INSERT INTO world_forge (campaign_id, doc_json, updated_at) VALUES (?, ?, ?)
        ON CONFLICT(campaign_id) DO UPDATE SET doc_json = excluded.doc_json, updated_at = excluded.updated_at`,
     )
     .run(campaignId, JSON.stringify(doc), nowIso());
+  // A secret's words and clues are also those of the Storyboard card that
+  // uses it (src/lib/db/card-secrets.ts).
+  if (used) secretsSaved(campaignId, used);
 }
 
 // Changes the slices given, each read through its floor. Entries are not a
@@ -234,6 +242,13 @@ function filedEntry(doc: Pick<WorldDoc, "types">, entry: Entry, category: WorldL
   return { ...entry, typeId: typeFor(doc, "lore", entry.typeId, category).id };
 }
 
+// A faction's overlay with the type its row says it is (factionTypeFor): a
+// god made in Factions reads as one here, and every reader of an entity
+// names the same type without being handed the row's kind.
+function kindEntry(doc: Pick<WorldDoc, "types">, entry: Entry, kind: FactionKind): Entry {
+  return { ...entry, typeId: factionTypeFor(doc, entry, kind === "deity").id };
+}
+
 export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(campaignId)): WorldEntity[] {
   const entry = (ref: string) => doc.entries[ref] ?? readEntry({});
   const factionNames = new Map(listFactions(campaignId).map((faction) => [faction.id, faction.name]));
@@ -287,7 +302,7 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
   }
   for (const faction of listFactions(campaignId)) {
     const ref = refOf("faction", faction.id);
-    const own = entry(ref);
+    const own = kindEntry(doc, entry(ref), faction.kind);
     out.push({
       ref, shelf: "faction", id: faction.id, name: faction.name, tagline: faction.blurb, text: "", aliases: own.aliases, tags: faction.tags, portrait: faction.portraitPath, entry: own, createdAt: faction.createdAt,
       // A god (a faction of kind "deity", src/lib/dm/faction-ranks-logic.ts)
@@ -298,7 +313,10 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
         power: faction.power,
         goal: faction.goal,
         ...(faction.kind === "deity" ? { god: true } : {}),
+        ...(faction.hidden ? { unheard: true } : {}),
         ...(faction.ranks.length ? { ranks: faction.ranks.map((rank) => rank.name).join(", ") } : {}),
+        ...(faction.values.honours.length ? { honours: faction.values.honours.join(", ") } : {}),
+        ...(faction.values.abhors.length ? { abhors: faction.values.abhors.join(", ") } : {}),
       },
     });
   }
@@ -362,7 +380,7 @@ function keptEntity(campaignId: string, doc: WorldDoc, ref: string): KeptEntity 
   }
   if (parsed?.shelf === "faction") {
     const faction = getFaction(parsed.id);
-    return faction?.campaignId === campaignId ? { shelf: "faction", name: faction.name, tagline: faction.blurb, text: "", aliases: entry.aliases, tags: faction.tags, entry } : undefined;
+    return faction?.campaignId === campaignId ? { shelf: "faction", name: faction.name, tagline: faction.blurb, text: "", aliases: entry.aliases, tags: faction.tags, entry: kindEntry(doc, entry, faction.kind) } : undefined;
   }
   const lore = parsed ? getLoreEntry(parsed.id) : null;
   return lore?.campaignId === campaignId ? { shelf: "lore", name: lore.title, tagline: "", text: lore.body, aliases: entry.aliases, tags: lore.tags, entry: filedEntry(doc, entry, lore.category) } : undefined;
@@ -417,6 +435,9 @@ export type EntityPatch = {
   aliases?: string[];
   tags?: string[];
   portrait?: string;
+  // A faction or a god the party has not heard of yet, said as it is made;
+  // Factions shows it to them or hides it again.
+  hidden?: boolean;
 } & Partial<Pick<Entry, "typeId" | "folderId" | "canon" | "article" | "hiddenTruth" | "notes" | "fields" | "bindings">>;
 
 export type EntityResult = { entity: WorldEntity } | { error: string; status?: number; conflicts?: EntryConflict[]; entity?: WorldEntity };
@@ -428,7 +449,7 @@ const cleanList = (value: unknown, max: number, each: number) =>
 type Failure = { error: string; status?: number };
 
 // Makes the record on a type's shelf. No overlay yet.
-export function createRecord(campaignId: string, type: WorldType, input: { name?: unknown; tagline?: unknown; text?: unknown }): { ref: string } | Failure {
+export function createRecord(campaignId: string, type: WorldType, input: { name?: unknown; tagline?: unknown; text?: unknown; hidden?: unknown; god?: unknown }): { ref: string } | Failure {
   const name = clean(input.name, 80) ?? "";
   if (!name) return { error: "An entry needs a name." };
   if (type.shelf === "npc") {
@@ -443,7 +464,7 @@ export function createRecord(campaignId: string, type: WorldType, input: { name?
     return place ? { ref: refOf("location", place.id) } : { error: "That place could not be made." };
   }
   if (type.shelf === "faction") {
-    return { ref: refOf("faction", insertFaction(campaignId, { name, blurb: clean(input.tagline, 400) ?? "" }).id) };
+    return { ref: refOf("faction", insertFaction(campaignId, { name, blurb: clean(input.tagline, 400) ?? "", kind: type.god || input.god === true ? "deity" : "faction", hidden: input.hidden === true }).id) };
   }
   const lore = insertLoreEntry({ campaignId, category: type.loreCategory, title: name.slice(0, 120), body: clean(input.text, LORE_BODY_MAX) ?? "", tags: [], visibility: "party" });
   return { ref: refOf("lore", lore.id) };
@@ -451,7 +472,9 @@ export function createRecord(campaignId: string, type: WorldType, input: { name?
 
 // Writes what lives in the record's own row: its name, its line or its
 // text, its aliases, tags and picture where the row has columns for them.
-export function writeRecord(campaignId: string, ref: string, patch: EntityPatch, lore?: WorldType): Failure | null {
+// `type`, when it was just chosen: the category a lore row files under, and
+// whether a faction row is a god.
+export function writeRecord(campaignId: string, ref: string, patch: EntityPatch, type?: WorldType): Failure | null {
   const parsed = parseRef(ref);
   if (!parsed || !ownedBy(campaignId, ref)) return { error: "No such entry in this workshop.", status: 404 };
   const { shelf, id } = parsed;
@@ -486,7 +509,11 @@ export function writeRecord(campaignId: string, ref: string, patch: EntityPatch,
       getDatabase().prepare(`UPDATE locations SET aliases_json = ? WHERE id = ? AND campaign_id = ?`).run(JSON.stringify(kept), id, campaignId);
     }
   } else if (shelf === "faction") {
+    if (type && !type.god && Object.values(getParty(campaignId).patrons).includes(id)) {
+      return { error: `Someone at the table worships ${getFaction(id)!.name}. Change their patron before it stops being a god.`, status: 409 };
+    }
     updateFaction(id, {
+      ...(type ? { kind: type.god ? "deity" : "faction" } : {}),
       ...(name ? { name } : {}),
       ...(patch.tagline !== undefined ? { blurb: clean(patch.tagline, 400) ?? "" } : {}),
       ...(tags ? { tags } : {}),
@@ -498,7 +525,7 @@ export function writeRecord(campaignId: string, ref: string, patch: EntityPatch,
       ...(patch.text !== undefined ? { body: clean(patch.text, LORE_BODY_MAX) ?? "" } : {}),
       ...(tags ? { tags } : {}),
       ...(portrait !== undefined ? { imagePath: portrait } : {}),
-      ...(lore ? { category: lore.loreCategory } : {}),
+      ...(type ? { category: type.loreCategory } : {}),
     });
   }
   return null;
@@ -509,11 +536,11 @@ export function writeRecord(campaignId: string, ref: string, patch: EntityPatch,
 // rows. Field values are checked against the type: a number field keeps a
 // number, a pick keeps one of its options.
 export function nextEntry(doc: WorldDoc, ref: string, patch: EntityPatch): Entry {
-  const shelf = parseRef(ref)!.shelf;
+  const { shelf, id } = parseRef(ref)!;
   const before = doc.entries[ref] ?? readEntry({});
   const typeId = patch.typeId && doc.types.some((type) => type.id === patch.typeId && type.shelf === shelf) ? patch.typeId : before.typeId;
-  const type = typeFor(doc, shelf, typeId);
   const fields = patch.fields === undefined ? { ...before.fields } : readEntry({ fields: patch.fields }).fields;
+  const type = shelf === "faction" ? factionTypeFor(doc, { typeId, fields }, getFaction(id)?.kind === "deity") : typeFor(doc, shelf, typeId);
   for (const def of type.fields) {
     const value = fields[def.id];
     if (value === undefined) continue;
@@ -718,12 +745,16 @@ function writeEntity(campaignId: string, doc: WorldDoc, ref: string, patch: Enti
   if (refused) return refused;
   const origin = doc.origins?.[originKey("entries", ref)];
   const before = origin?.kept ? keptEntity(campaignId, doc, ref) : undefined;
-  const lore = patch.typeId ? doc.types.find((type) => type.id === patch.typeId && type.shelf === "lore") : undefined;
   // The entry as the editor last saved it, for "Earlier versions"
   // (src/lib/db/record-versions.ts), read before the record is written.
   const was = worldEntities(campaignId, doc).find((entity) => entity.ref === ref);
+  // A faction's type is read off its row, so only going from a god's type to
+  // another kind's, or back, says anything about the row.
+  const chosen = patch.typeId ? doc.types.find((type) => type.id === patch.typeId && type.shelf === was?.shelf) : undefined;
+  const now = doc.types.find((type) => type.id === was?.entry.typeId);
+  const type = chosen && (chosen.shelf === "lore" || Boolean(chosen.god) !== Boolean(now?.god)) ? chosen : undefined;
   const wasSavedAt = recordSavedAt(ref);
-  const failed = writeRecord(campaignId, ref, patch, lore);
+  const failed = writeRecord(campaignId, ref, patch, type);
   if (failed) return failed;
   doc.entries[ref] = nextEntry(doc, ref, patch);
   const after = before ? keptEntity(campaignId, doc, ref) : undefined;
@@ -735,9 +766,9 @@ function writeEntity(campaignId: string, doc: WorldDoc, ref: string, patch: Enti
   }
   saveWorldDoc(campaignId, doc);
   const result = entityOf(campaignId, doc, ref);
-  const now = "entity" in result ? result.entity : undefined;
-  if (was && now) {
-    keepRecordVersion("world", campaignId, ref, { name: was.name, data: editableOf(doc, was), savedAt: wasSavedAt }, { name: now.name, data: editableOf(doc, now) });
+  const saved = "entity" in result ? result.entity : undefined;
+  if (was && saved) {
+    keepRecordVersion("world", campaignId, ref, { name: was.name, data: editableOf(doc, was), savedAt: wasSavedAt }, { name: saved.name, data: editableOf(doc, saved) });
   }
   return result;
 }

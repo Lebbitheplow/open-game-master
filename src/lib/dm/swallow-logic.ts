@@ -17,6 +17,22 @@ import type { EnemyStats } from "@/lib/bestiary/statblock";
 import { abilityKey } from "@/lib/dm/monster-abilities";
 import { ABILITY_WORDS } from "@/lib/dm/save-effect";
 
+// The creature a character or a creature is inside, by the source its
+// "swallowed" names, or null.
+export function swallowerIn(conditions: readonly string[], meta: unknown): string | null {
+  const name = conditions.find((entry) => entry.toLowerCase() === "swallowed");
+  return name ? ((meta as Record<string, { source?: string } | undefined> | null | undefined)?.[name]?.source ?? null) : null;
+}
+
+// Whether a swallower's wall stands between an attacker and its target
+// (swallow.ts swallowCover words the refusal): a creature inside is covered
+// from everything outside it, its swallower too, and strikes only its
+// swallower and whoever is in there with it. `fromInside`, `toInside`: the
+// creature each is inside (swallowerIn).
+export function swallowerBetween(fromInside: string | null, toInside: string | null, toId: string): boolean {
+  return fromInside !== toInside && fromInside !== toId;
+}
+
 export type SwallowRule = {
   // The entry that swallows, as printed: "Swallow", or the "Bite" that does.
   entry: string;

@@ -129,7 +129,7 @@ export function ClassChoices({
           help={
             styleSlots - state.stylePicks.length > 0 ? (
               <span className="text-amber-300">
-                {t(" still to choose. A fighting style is a permanent edge with one kind of weapon or armour; read each card before picking.", { count: styleSlots - state.stylePicks.length })}
+                {t("{count} still to choose. A fighting style is a permanent edge with one kind of weapon or armour; read each card before picking.", { count: styleSlots - state.stylePicks.length })}
               </span>
             ) : undefined
           }

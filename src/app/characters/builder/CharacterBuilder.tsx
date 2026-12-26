@@ -11,6 +11,7 @@ import { ui } from "@/lib/ui";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { textKey } from "@/lib/language/text-logic";
 import { subclassName, contentName } from "@/lib/content/names";
+import { ExtraFeatsStay, useBareInitial } from "./bareInitial";
 import { CardText } from "./CardText";
 import { prefersStillMotion, useEffectsRoot } from "@/lib/effects-mode";
 import type { Genre } from "@/lib/schemas/game-settings";
@@ -205,9 +206,11 @@ function droppedMessage(t: (key: string, vars?: Record<string, string | number>)
 // (src/lib/content-scope.tsx): its DMs' workshop species, feats, spells and
 // subclasses are offered, the same ones the server admits.
 export default function CharacterBuilder(props: Parameters<typeof CharacterBuilderForm>[0]) {
+  const bare = useBareInitial({ initial: props.initial, level: props.initialLevel, campaignId: props.campaignId, onSubmit: props.onSubmit });
   return (
     <ContentScopeProvider campaignId={props.campaignId}>
-      <CharacterBuilderForm {...props} />
+      <ExtraFeatsStay sheet={props.initial} />
+      <CharacterBuilderForm {...props} {...bare} />
     </ContentScopeProvider>
   );
 }
@@ -220,6 +223,7 @@ function CharacterBuilderForm({
   initial,
   initialLevel,
   startLevel,
+  levelClass,
   levelNote,
   submitLabel,
   onSubmit,
@@ -254,6 +258,9 @@ function CharacterBuilderForm({
   // Open a stored character this many levels up ("Level up" in the library),
   // or a new one at this level when the door knows it (door.ts).
   startLevel?: number;
+  // The class of a stored character that takes those levels, when it has
+  // more than one (the level-up sheet's choice).
+  levelClass?: string;
   // Where that level came from, said under the level select.
   levelNote?: string;
   submitLabel: string;
@@ -308,7 +315,7 @@ function CharacterBuilderForm({
     ...(initial?.feats ?? []),
     ...(initial?.asiChoices ?? []).flatMap((choice) => (choice.mode === "feat" ? [choice.feat] : [])),
   ]);
-  const state = useBuilderState({ initial, initialFeatDescs, initialLevel, fixedLevel, startLevel, races, classes, backgrounds, rowsLoaded: loaded });
+  const state = useBuilderState({ initial, initialFeatDescs, initialLevel, fixedLevel, startLevel, levelClass, races, classes, backgrounds, rowsLoaded: loaded });
   // No stand-in for a race, class or background the player has not chosen:
   // the first row used to be shown as if picked ("Continue as Aarakocra"),
   // so the step's own race gate could never hold, and an untouched

@@ -2,7 +2,8 @@ import { textKey } from "@/lib/language/text-logic";
 
 // The places a character sheet names a Homebrew entry by its NAME, in one
 // list, so every reader and writer of those names agrees on them: the
-// subclass a class took, the spells on every list, the feats, the items.
+// subclass a class took, the spells on every list, the feats, the items, the
+// languages.
 // Species, backgrounds and workshop classes are held by id and are not here.
 //
 // Three callers need the same list. A Homebrew rename carries the sheets
@@ -14,7 +15,7 @@ import { textKey } from "@/lib/language/text-logic";
 // Pure, and shaped for both a library sheet (CreateSheetInput) and a table's
 // sheet (CharacterSheet): a field one of them lacks is skipped.
 
-export type SheetRefKind = "archetype" | "spell" | "feat" | "item";
+export type SheetRefKind = "archetype" | "spell" | "feat" | "item" | "language";
 
 type Rec = Record<string, unknown>;
 
@@ -27,7 +28,7 @@ const RACIAL_CANTRIP_FEATURE = /^(racial cantrip:\s*)(.+)$/i;
 
 // Every name a sheet holds, by kind. A subclass is read with the class that
 // took it, since two classes may each have a subclass of one name.
-export function sheetRefNames(sheet: unknown): { archetype: Array<{ classId: string; name: string }>; spell: string[]; feat: string[]; item: string[] } {
+export function sheetRefNames(sheet: unknown): { archetype: Array<{ classId: string; name: string }>; spell: string[]; feat: string[]; item: string[]; language: string[] } {
   const record = isRec(sheet) ? sheet : {};
   const classes = Array.isArray(record.classes) ? record.classes.filter(isRec) : [];
   const archetype = [
@@ -41,14 +42,23 @@ export function sheetRefNames(sheet: unknown): { archetype: Array<{ classId: str
   const spell = [
     ...lists.flatMap((list) => SPELL_LISTS.flatMap((field) => strings(list[field]))),
     ...choices.flatMap((picks) => [...strings(picks.spells), ...strings(picks.cantrips)]),
+    ...(Array.isArray(record.extraFeats) ? record.extraFeats : [])
+      .flatMap((extra) => (isRec(extra) && isRec(extra.picks) ? [...strings(extra.picks.spells), ...strings(extra.picks.cantrips)] : [])),
     ...(isRec(record.racialChoices) && typeof record.racialChoices.cantrip === "string" ? [record.racialChoices.cantrip] : []),
     ...(isRec(record.racialChoices) ? strings(record.racialChoices.cantrips) : []),
     ...equipment.flatMap((item) => (typeof item.spell === "string" ? [item.spell] : [])),
   ].filter((name) => name.trim());
   const asi = Array.isArray(record.asiChoices) ? record.asiChoices.filter(isRec) : [];
-  const feat = [...strings(record.feats), ...asi.flatMap((choice) => (choice.mode === "feat" && typeof choice.feat === "string" ? [choice.feat] : []))];
+  const extras = Array.isArray(record.extraFeats) ? record.extraFeats.filter(isRec) : [];
+  const feat = [...strings(record.feats), ...extras.flatMap((extra) => (typeof extra.feat === "string" ? [extra.feat] : [])), ...asi.flatMap((choice) => (choice.mode === "feat" && typeof choice.feat === "string" ? [choice.feat] : []))];
   const item = equipment.flatMap((item) => (typeof item.name === "string" && item.identified !== false ? [item.name] : []));
-  return { archetype, spell: [...new Set(spell)], feat: [...new Set(feat)], item: [...new Set(item)] };
+  // The languages known, and the picks that taught some of them.
+  const language = [
+    ...(isRec(record.proficiencies) ? strings(record.proficiencies.languages) : []),
+    ...choices.flatMap((picks) => strings(picks.languages)),
+    ...extras.flatMap((extra) => (isRec(extra.picks) ? strings(extra.picks.languages) : [])),
+  ];
+  return { archetype, spell: [...new Set(spell)], feat: [...new Set(feat)], item: [...new Set(item)], language: [...new Set(language)] };
 }
 
 // The name a reference should read now, or the same name when it is not one
@@ -108,6 +118,11 @@ export function renameSheetRefs<T>(sheet: T, rename: SheetRenamer): { sheet: T; 
     }
     record.spellcasting = casting;
   }
+  // The languages known, and the species' option that granted some of them.
+  const speaking = (value: unknown) => (isRec(value) && Array.isArray(value.languages) ? { ...value, languages: list("language", value.languages) } : value);
+  if (isRec(record.proficiencies)) {
+    record.proficiencies = speaking(record.proficiencies);
+  }
   if (typeof record.concentratingOn === "string" && record.concentratingOn) {
     record.concentratingOn = to("spell", record.concentratingOn);
   }
@@ -117,6 +132,7 @@ export function renameSheetRefs<T>(sheet: T, rename: SheetRenamer): { sheet: T; 
     const choices: Rec = { ...record.racialChoices };
     if (typeof choices.cantrip === "string" && choices.cantrip) choices.cantrip = to("spell", choices.cantrip);
     if (Array.isArray(choices.cantrips)) choices.cantrips = list("spell", choices.cantrips);
+    if (isRec(choices.variantGrants)) choices.variantGrants = speaking(choices.variantGrants);
     record.racialChoices = choices;
   }
   if (Array.isArray(record.features)) {
@@ -134,8 +150,9 @@ export function renameSheetRefs<T>(sheet: T, rename: SheetRenamer): { sheet: T; 
       return next;
     });
   }
-  // A feat is held in four places: the list, the improvement it was taken
-  // with, its picks (keyed by its name) and the feature it wrote.
+  // A feat is held in five places: the list, the improvement it was taken
+  // with, its picks (keyed by its name), the feature it wrote, and the entry
+  // that says it is extra (with the spells that entry picked and added).
   const renamedFeats = new Map<string, string>();
   const feat = (name: string) => {
     const next = to("feat", name);
@@ -150,6 +167,20 @@ export function renameSheetRefs<T>(sheet: T, rename: SheetRenamer): { sheet: T; 
       isRec(choice) && choice.mode === "feat" && typeof choice.feat === "string" ? { ...choice, feat: feat(choice.feat) } : choice,
     );
   }
+  if (Array.isArray(record.extraFeats)) {
+    const spellsOf = (value: unknown, fields: string[]) =>
+      isRec(value) ? { ...value, ...Object.fromEntries(fields.filter((field) => field in value).map((field) => [field, list("spell", value[field])])) } : value;
+    record.extraFeats = record.extraFeats.map((extra) =>
+      isRec(extra) && typeof extra.feat === "string"
+        ? {
+            ...extra,
+            feat: feat(extra.feat),
+            ...(extra.picks ? { picks: speaking(spellsOf(extra.picks, ["spells", "cantrips"])) } : {}),
+            ...(extra.gave ? { gave: speaking(spellsOf(extra.gave, ["spells", "cantrips", "rituals"])) } : {}),
+          }
+        : extra,
+    );
+  }
   if (isRec(record.featChoices)) {
     record.featChoices = Object.fromEntries(
       Object.entries(record.featChoices).map(([key, picks]) => {
@@ -157,7 +188,7 @@ export function renameSheetRefs<T>(sheet: T, rename: SheetRenamer): { sheet: T; 
         const asked = rename("feat", key);
         const renamed = renamedFeats.get(textKey(key)) ?? (textKey(asked) !== textKey(key) ? asked : null);
         const value = isRec(picks)
-          ? { ...picks, ...(Array.isArray(picks.spells) ? { spells: list("spell", picks.spells) } : {}), ...(Array.isArray(picks.cantrips) ? { cantrips: list("spell", picks.cantrips) } : {}) }
+          ? { ...picks, ...(Array.isArray(picks.spells) ? { spells: list("spell", picks.spells) } : {}), ...(Array.isArray(picks.cantrips) ? { cantrips: list("spell", picks.cantrips) } : {}), ...(Array.isArray(picks.languages) ? { languages: list("language", picks.languages) } : {}) }
           : picks;
         if (renamed) changed = true;
         return [renamed ? textKey(renamed) : key, value];

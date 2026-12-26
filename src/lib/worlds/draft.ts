@@ -23,7 +23,7 @@ import {
   PACK_ART_KEY,
   packArtSlots,
 } from "@/lib/worlds/art";
-import { worldPackSchema, type WorldPack } from "@/lib/worlds/types";
+import { monsterSoundsSchema, worldPackSchema, type WorldPack } from "@/lib/worlds/types";
 import { packIdFrom } from "@/lib/workshop/to-pack";
 import { textKey } from "@/lib/language/text-logic";
 import { CLIMATES } from "@/lib/srd/weather";
@@ -111,6 +111,7 @@ export const worldPackDraftSchema = z.object({
         cr: z.number().min(0).default(0),
         type: z.string().max(20).default(""),
         blurb: z.string().max(200).default(""),
+        sounds: monsterSoundsSchema.optional(),
       }),
     )
     .max(DRAFT_LIST_MAX)
@@ -123,6 +124,9 @@ export const worldPackDraftSchema = z.object({
     })
     .default({ people: [], places: [] }),
   climate: climateDraft,
+  // Carried through an edit, with no control in the editor: a pack that
+  // switches the Level Up add-on on says so in its file (docs/worlds.md).
+  levelUp: z.boolean().catch(false).default(false),
   realms: z.array(realmDraft).max(PACK_REALMS_MAX).default([]),
   factions: z.array(pairDraft).max(DRAFT_LIST_MAX).default([]),
   locations: z.array(pairDraft).max(DRAFT_LIST_MAX).default([]),
@@ -234,6 +238,7 @@ export function finishDraft(draft: WorldPackDraft): Record<string, unknown> {
     // Only a pack that names them carries them, so a pack of one land reads
     // exactly as it did before realms.
     ...(draft.climate ? { climate: draft.climate } : {}),
+    ...(draft.levelUp ? { levelUp: true } : {}),
     ...(realms.length ? { realms } : {}),
     ...named,
     spells: draft.spells.map(trimAll).filter((entry) => isFilled(entry, ["from", "name"])),

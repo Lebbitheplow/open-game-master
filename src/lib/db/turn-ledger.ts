@@ -69,7 +69,7 @@ function mapCorrection(row: CorrectionRow): TurnCorrection {
 }
 
 // A person narrates at this table (src/lib/dm/viewer.ts hasHumanDm, read
-// from the row as src/lib/db/core.ts reads it at boot).
+// from the row as src/lib/db/sheet-resync.ts reads it at boot).
 export function personRunsCampaign(campaignId: string): boolean {
   const row = getDatabase()
     .prepare(`SELECT human_dm_user_id, game_settings_json FROM campaigns WHERE id = ?`)
@@ -228,12 +228,12 @@ function latestAiTurnSince(campaignId: string, sinceIso: string): { id: string; 
 }
 
 // A person's fix to the fight the AI is running (an enemy's hit points, the
-// turn order), tied to the fight's latest AI turn and marked inferred. The
+// turn order, a creature taken out of it), tied to the fight's latest AI turn and marked inferred. The
 // tool is the last call of that turn that named the enemy or slot, if any.
 export function recordFightCorrection(input: {
   campaignId: string;
   fightStartedAt: string;
-  kind: "enemy_hp" | "initiative";
+  kind: "enemy_hp" | "initiative" | "taken_out";
   userId: string;
   refId?: string | null;
 }): string | null {

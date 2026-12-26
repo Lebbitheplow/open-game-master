@@ -12,6 +12,8 @@ import { Tooltip } from "@/components/ui/Tooltip";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
+import type { CampaignClock } from "@/lib/dm/calendar";
+import { shortClockWords } from "@/lib/dm/calendar-words";
 import { headerButtonClass } from "@/app/campaigns/[campaignId]/headerButton";
 import { VoiceDock } from "@/app/campaigns/[campaignId]/VoiceDock";
 import { hostOffers, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
@@ -78,9 +80,7 @@ function HeaderAudioControl({
   const icon = <HeaderGlyph glyph={glyph} off={quiet} />;
   // Beside the button, not in it: the button's press effect clips what it
   // holds (.motion-press is overflow: hidden), and the table's are round.
-  // Placed from the row's left edge, where the button starts, so the button
-  // and its volume slider stay siblings for the header's hover reveal
-  // (.session-hbtn ~ .session-volume in world.css).
+  // Placed from the row's left edge, where the button starts.
   const badge = waiting ? (
     <span
       key={held}
@@ -92,8 +92,9 @@ function HeaderAudioControl({
   ) : null;
   const percent = (value: number) => `${Math.round(value * 100)}%`;
   return (
-    <div className="relative hidden items-center sm:flex">
-      <Tooltip content={toggleLabel} side="bottom">
+    <div className="session-sound relative hidden items-center sm:flex">
+      {/* To the side: the slider opens under the button (world.css). */}
+      <Tooltip content={toggleLabel} side="left">
         <button
           type="button"
           onPointerDown={notePress}
@@ -141,6 +142,7 @@ function HeaderAudioControl({
 export const SessionHeader = memo(function SessionHeader({
   title,
   scene,
+  clock,
   user,
   dice3d,
   onToggleDice3d,
@@ -163,6 +165,8 @@ export const SessionHeader = memo(function SessionHeader({
 }: {
   title: string;
   scene: string;
+  // The in-game date and time, at the head of the scene line (issue 1607).
+  clock: CampaignClock;
   user: AccountMenuUser;
   dice3d: boolean;
   onToggleDice3d: () => void;
@@ -210,6 +214,7 @@ export const SessionHeader = memo(function SessionHeader({
   exit?: HeaderExit;
 }) {
   const t = useT();
+  const now = shortClockWords(t, clock);
   const out = exit ?? ALL_CAMPAIGNS;
   // The way out's label: the caller's own, or the shared "All campaigns" for
   // the default door (ALL_CAMPAIGNS, whose English label lives in the menu).
@@ -240,6 +245,11 @@ export const SessionHeader = memo(function SessionHeader({
       <div className="session-heading min-w-0 flex-1">
         <h1 className="gold-title session-title font-display">{title}</h1>
         <p key={scene} className="live-in truncate font-serif text-xs italic text-stone-400">
+          {/* The time leads, so a long scene's name is what the line cuts
+              short. A phone has room for the part of the day alone. */}
+          <span data-clock="date" className="not-italic tabular-nums max-sm:hidden">{now.date}</span>
+          <span data-clock="part" className="inline-block not-italic first-letter:uppercase sm:hidden">{now.part}</span>
+          {" · "}
           {scene || t("The adventure unfolds")}
         </p>
       </div>
@@ -393,10 +403,10 @@ export const SessionHeader = memo(function SessionHeader({
           <Link
             href={out.href}
             aria-label={exitLabel}
-            className={cn(ui.btnSmall, "hidden h-9 gap-1.5 py-0 pl-1 sm:inline-flex")}
+            className={cn(ui.btnSmall, "session-hplace hidden h-9 gap-1.5 py-0 sm:inline-flex")}
           >
             <HeaderGlyph glyph={out.glyph} />
-            <span className="hidden md:inline">{exitLabel}</span>
+            <span className="session-hlabel">{exitLabel}</span>
           </Link>
         </Tooltip>
         <AppHomeButton className="hidden sm:block" />
@@ -429,10 +439,10 @@ function PrepButton({ control }: { control: PrepControl }) {
         aria-pressed={control.open}
         data-campaign-prep=""
         data-tour="header-prep"
-        className={cn(ui.btnSmall, "hidden h-9 gap-1.5 py-0 pl-1 sm:inline-flex", control.open && "border-amber-400/70 text-amber-100")}
+        className={cn(ui.btnSmall, "session-hplace hidden h-9 gap-1.5 py-0 sm:inline-flex", control.open && "border-amber-400/70 text-amber-100")}
       >
         <HeaderGlyph glyph={control.open ? "tab-session" : "tab-journal"} />
-        <span key={label} className="live-in hidden md:inline">{label}</span>
+        <span key={label} className="session-hlabel live-in">{label}</span>
       </button>
     </Tooltip>
   );
@@ -455,10 +465,10 @@ function SessionButton({ control }: { control: SessionControl }) {
         onClick={control.held ? control.onStart : control.onEnd}
         aria-label={label}
         data-session-control={control.held ? "start" : "end"}
-        className={cn(ui.btnSmall, "hidden h-9 gap-1.5 py-0 pl-1 sm:inline-flex", control.held && "border-amber-400/70 text-amber-100")}
+        className={cn(ui.btnSmall, "session-hplace hidden h-9 gap-1.5 py-0 sm:inline-flex", control.held && "border-amber-400/70 text-amber-100")}
       >
         <HeaderGlyph glyph={control.held ? "tab-session" : "rest-long"} />
-        <span key={label} className="live-in hidden md:inline">{label}</span>
+        <span key={label} className="session-hlabel live-in">{label}</span>
       </button>
     </Tooltip>
   );
@@ -477,10 +487,10 @@ function AddSessionButton({ onAdd }: { onAdd: () => void }) {
         onClick={onAdd}
         aria-label={label}
         data-session-add=""
-        className={cn(ui.btnSmall, "hidden h-9 gap-1.5 py-0 pl-1 sm:inline-flex")}
+        className={cn(ui.btnSmall, "session-hplace hidden h-9 gap-1.5 py-0 sm:inline-flex")}
       >
-        <HeaderGlyph glyph="tab-journal" />
-        <span className="hidden lg:inline">{label}</span>
+        <HeaderGlyph glyph="ui-upload" />
+        <span className="session-hlabel">{label}</span>
       </button>
     </Tooltip>
   );

@@ -1,12 +1,16 @@
 import { skinForGenre, tileJitter, type OverworldTile, type XY } from "@/lib/overworld/logic";
 import type { DrawnPlaceState } from "@/app/campaigns/[campaignId]/placeStateDraw";
 import type { OverworldLabel, OverworldPath, PathKind } from "@/lib/overworld/features";
+import type { OverworldKingdoms } from "@/lib/overworld/kingdoms";
+import { drawKingdomLand, drawKingdomNames } from "@/app/campaigns/[campaignId]/kingdomDraw";
 import type { CrossingKind, RealmKind } from "@/lib/realms/realm-logic";
 import type { RealmEntry, RealmExit } from "@/lib/realms/realm-screen-logic";
 import {
+  dotBoxes,
   drawNames,
   drawPlaceMarks,
   OVERWORLD_TILE,
+  wordBoxes,
   type DrawnNames,
 } from "@/app/campaigns/[campaignId]/regionPlaces";
 
@@ -49,6 +53,8 @@ export type OverworldData = {
     params: Record<string, number>;
     paths: OverworldPath[];
     labels: OverworldLabel[];
+    // Whose land is whose (issue 1590). Absent from an older host.
+    kingdoms?: OverworldKingdoms;
     backdropPath: string;
     notes?: string;
   };
@@ -249,6 +255,8 @@ export function drawOverworld(
     }
   }
 
+  drawKingdomLand(context, data.map, tile);
+
   // Borders under rivers under roads: a road crossing a river reads as a
   // bridge, and a border is the faintest of the three.
   for (const kind of ["border", "river", "road"] as const) {
@@ -268,6 +276,10 @@ export function drawOverworld(
   const centre = (at: XY): XY => ({ x: at.x * tile + tile / 2, y: at.y * tile + tile / 2 });
   drawExitMarks(context, options.exits ?? [], px, options.chosenExitId ?? null);
 
+  const words = wordBoxes(context, data);
+  words.push(
+    ...drawKingdomNames(context, data.map, tile, { px, taken: [...words, ...dotBoxes(places, px)], all: Boolean(options.allNames) }),
+  );
   drawLabels(context, data.map.labels ?? [], tile);
 
   // The party marker, on top of every dot: a party between two places has
@@ -286,7 +298,7 @@ export function drawOverworld(
     context.stroke();
   }
 
-  return drawNames(context, data, places, { lit, px, party, options });
+  return drawNames(context, data, places, { lit, px, party, words, options });
 }
 
 // The whole map at one tile per OVERWORLD_TILE pixels, as a PNG. Drawn from

@@ -3,6 +3,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { GameIcon } from "@/components/ui/GameIcon";
+import { useLanguageBooks } from "@/components/language-books";
 import { GameTerm } from "@/components/ui/GameTerm";
 import { InfoChipList } from "@/components/ui/InfoDialog";
 import { CountPop } from "@/components/ui/Reveal";
@@ -11,7 +12,10 @@ import { conditionIconKey } from "@/lib/battlemap/condition-glyphs";
 import { describeConditionDuration } from "@/lib/dm/condition-logic";
 import { backgroundFeatureReference, contentSlug, describeFeature, speciesTraitReference } from "@/lib/help";
 import { useClassFeatureText } from "@/lib/classes/use-feature-text";
-import { ABILITIES } from "@/lib/schemas/sheet";
+import { ABILITIES, type ExtraFeat } from "@/lib/schemas/sheet";
+import { appliedExtras } from "@/lib/srd/extra-feats";
+import { textKey } from "@/lib/language/text-logic";
+import { giftWords } from "./extra-feat-words";
 import { formatModifier, skillLabel, SRD_SKILLS } from "@/lib/srd";
 import { useLocale, useT } from "@/lib/locale";
 import { wearingIsExplicit } from "@/lib/srd/armor";
@@ -293,18 +297,30 @@ export function TrainingLines({
     if (capHit !== capFirst) return capHit;
     return title;
   };
+  // A language of the table's own with a dictionary opens it from here.
+  const { book, open } = useLanguageBooks();
   const rows: Array<[string, string[]]> = [
-    [t("Languages"), proficiencies.languages],
+    [t("Languages"), proficiencies.languages.filter((name) => !book(name))],
     [t("Tools"), proficiencies.tools],
     [t("Armor"), proficiencies.armor],
     [t("Weapons", { context: "sheet.training.weapons" }), proficiencies.weapons],
   ];
+  const books = [...new Set(proficiencies.languages)].filter((name) => book(name));
   return (
     <dl className="stagger-up grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
-      {rows.map(([label, values]) => (
+      {rows.map(([label, values], at) => (
         <div key={label} className="contents">
           <dt className="text-stone-500">{label}</dt>
-          <dd className="text-stone-200">{values.length ? [...new Set(values.map(localizeValue))].join(", ") : <span className="text-stone-400">{t("none", { context: "sheet.training.none" })}</span>}</dd>
+          <dd className="text-stone-200">{values.length ? [...new Set(values.map(localizeValue))].join(", ") : at === 0 && books.length ? null : <span className="text-stone-400">{t("none", { context: "sheet.training.none" })}</span>}{at === 0
+            ? books.map((name, place) => (
+                <span key={name}>
+                  {place || values.length ? ", " : ""}
+                  <button type="button" onClick={() => open(name)} title={t("Open the dictionary")} aria-haspopup="dialog" data-testid="sheet-language-book" className="relative cursor-help rounded-sm underline decoration-amber-500/60 decoration-dotted after:absolute after:-inset-x-1 after:-inset-y-3 underline-offset-2 transition-colors hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">
+                    {name}
+                  </button>
+                </span>
+              ))
+            : null}</dd>
         </div>
       ))}
       {conditional.length ? (
@@ -457,15 +473,38 @@ export function FeatureChips({
   );
 }
 
-export function FeatChips({ feats, classId, subclass }: { feats: string[]; classId: string; subclass?: string | null }) {
+export function FeatChips({
+  feats,
+  extraFeats,
+  classId,
+  subclass,
+}: {
+  feats: string[];
+  // The ones beyond what the character earned (issue 1542): each says on its
+  // chip who gave it.
+  extraFeats?: ExtraFeat[];
+  classId: string;
+  subclass?: string | null;
+}) {
+  const t = useT();
   const locale = useLocale();
+  const extras = [...appliedExtras({ extraFeats })];
+  // An extra stands after an earned feat of the same name (extra-feats.ts).
+  const giftOf = feats
+    .map((_, index) => {
+      const at = extras.findLastIndex((entry) => textKey(entry.feat) === textKey(feats[feats.length - 1 - index]));
+      return at < 0 ? null : extras.splice(at, 1)[0];
+    })
+    .reverse();
   return (
     <InfoChipList
-      items={feats.map((feat) => ({
+      items={feats.map((feat, index) => ({
         // The stored English name reads in the reader's language (the
         // official maps); the reference lookup stays the stored name.
         name: contentName("feats", feat, locale),
         icon: { kind: "feat" as const, key: feat },
+        note: giftOf[index] ? `(${giftWords(giftOf[index], t)})` : undefined,
+        meta: giftOf[index] ? giftWords(giftOf[index], t) : undefined,
         text: describeFeature(classId, subclass ?? "", feat, locale) ?? undefined,
         reference: { kind: "feats", slug: contentSlug(feat), name: feat },
       }))}

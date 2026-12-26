@@ -18,6 +18,7 @@ import {
   placeTokens,
   replaceBattleMapTerrain,
   setBattleMapBackdrop,
+  setBattleMapMovingParts,
   setBattleMapScene,
   setBattleMapTerrain,
   type BattleMap,
@@ -29,6 +30,7 @@ import { sceneSheets } from "@/lib/dm/party-split";
 import { generateBattleMap, type GeneratedMap, type MapTheme } from "@/lib/battlemap/generate";
 import { nearestOpenTile, paintTerrain } from "@/lib/battlemap/paint";
 import { compilePaint, emptyPaintIsFine, type PaintRequest } from "@/lib/battlemap/tools";
+import { normalizeMovingParts } from "@/lib/battlemap/moving-parts";
 import { toggleDoor } from "@/lib/battlemap/scene";
 import { tileIndex, type AmbientLight, type XY } from "@/lib/battlemap/types";
 import type { BackdropTransform } from "@/lib/battlemap/backdrop";
@@ -349,6 +351,7 @@ export function studioState(campaign: Campaign) {
           overlayPath: map.overlayPath,
           skin: map.skin,
           dropFeet: map.dropFeet,
+          movingParts: map.movingParts,
         }
       : null,
   };
@@ -362,6 +365,24 @@ export function setStudioDropFeet(campaign: Campaign, feet: number | null): { ok
     return { error: "There is no board on the table." };
   }
   setBattleMapDropFeet(map.id, feet);
+  return { ok: true };
+}
+
+// The live board's moving parts, handed over whole. A part that was there
+// keeps what it has done (the squares it opened go back when it does); a part
+// taken off the list leaves the ground as it is now.
+export function setStudioMovingParts(campaign: Campaign, raw: unknown): { ok: true } | { error: string } {
+  const board = getActiveBoard(campaign.id);
+  const map = board ? getBattleMapForEncounter(board.id) : null;
+  if (!map) {
+    return { error: "There is no board on the table." };
+  }
+  const done = new Map(map.movingParts.map((part) => [part.id, part.state]));
+  setBattleMapMovingParts(
+    map.id,
+    normalizeMovingParts(raw, map.width, map.height).map((part) => ({ ...part, state: done.get(part.id) ?? part.state })),
+  );
+  publishBattleMapUpdate(campaign.id);
   return { ok: true };
 }
 

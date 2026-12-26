@@ -41,19 +41,23 @@ import { hostilesInSight } from "@/lib/dm/enemy-aggressive";
 import { heldTurnRefusal } from "@/lib/dm/flee-logic";
 import { hasTrait } from "@/lib/dm/monster-abilities";
 import { conditionTurnShape } from "@/lib/srd/condition-effects";
+import { conditionBlocksDash } from "@/lib/srd/condition-effect-queries";
 import { toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { listSheets } from "@/lib/db/sheets";
 import { shakeAwake } from "@/lib/dm/shake-awake";
+import { rallyBy } from "@/lib/dm/rally";
+import { searchBy } from "@/lib/dm/enemy-search";
 
-// Slow: an action or a bonus action on its turn, not both (SRD 5.1). The
-// refusal, or null.
+// Slow: an action or a bonus action on its turn, not both (SRD 5.1), and
+// strife's third level with it. The refusal, or null.
 export function slowedOut(encounter: Encounter, enemy: EncounterEnemy, kind: "action" | "bonus"): ToolError | null {
-  if (!conditionTurnShape(enemy.conditions).slowed) {
+  const shape = conditionTurnShape(enemy.conditions);
+  if (!shape.slowed && !shape.either) {
     return null;
   }
   const other = kind === "bonus" ? enemyActedThisRound(encounter, enemy.id) : enemyBonusThisRound(encounter, enemy.id);
   return other
-    ? { error: `${enemy.displayName} is slowed: it takes an action or a bonus action this turn, not both, and it has taken its ${kind === "bonus" ? "action" : "bonus action"}.`, refused: "rules" }
+    ? { error: `${enemy.displayName} is ${shape.slowed ? "slowed" : "worn down by strife"}: it takes an action or a bonus action this turn, not both, and it has taken its ${kind === "bonus" ? "action" : "bonus action"}.`, refused: "rules" }
     : null;
 }
 
@@ -337,6 +341,52 @@ function wake(campaign: Campaign, enemy: EncounterEnemy, encounter: Encounter, b
   return "error" in done ? done : { ...done, cost: COSTS[route] };
 }
 
+// A leader calls its broken side back (issue 1501, rally.ts): its action,
+// paid once the call is known to reach someone, so a rally with nobody to
+// hear it leaves the leader its action for an attack. The engine rolls each
+// save; the result says who turned back.
+function rally(campaign: Campaign, turn: DmTurn, enemy: EncounterEnemy, encounter: Encounter, bonus: boolean): ToolResult {
+  const route = routeFor(encounter, enemy, bonus, null, false, "Rally");
+  if (typeof route !== "string") {
+    return route;
+  }
+  const done = rallyBy(campaign, turn, encounter, enemy, () => {
+    const live = getActiveEncounter(campaign.id) ?? encounter;
+    // An owed turn's rally closes it as an attack would (enemy-approach.ts).
+    spendEnemyAction(live, enemy.id);
+    noteSpent(live, enemy.id, route, "rally");
+    saveEncounter(live);
+  });
+  if ("error" in done) {
+    return done;
+  }
+  // The ones that turned back show it on the tracker and the board at once.
+  publishEncounter(campaign.id);
+  publishEphemeral(campaign.id, "battle_map_updated", {});
+  return { ok: true, action: "Rally", cost: COSTS[route], applied: done.report };
+}
+
+// It looks for the heroes its side has not found (enemy-search.ts): its
+// action, paid once there is somebody hidden to look for.
+function search(campaign: Campaign, turn: DmTurn, enemy: EncounterEnemy, encounter: Encounter, bonus: boolean): ToolResult {
+  const route = routeFor(encounter, enemy, bonus, null, false, "Search");
+  if (typeof route !== "string") {
+    return route;
+  }
+  const done = searchBy(campaign, turn, encounter, enemy, () => {
+    const live = getActiveEncounter(campaign.id) ?? encounter;
+    spendEnemyAction(live, enemy.id);
+    noteSpent(live, enemy.id, route, "search");
+    saveEncounter(live);
+  });
+  if ("error" in done) {
+    return done;
+  }
+  publishEncounter(campaign.id);
+  publishEphemeral(campaign.id, "battle_map_updated", {});
+  return { ok: true, action: "Search", cost: COSTS[route], applied: done.report };
+}
+
 export function handleEnemyTakeAction(
   campaign: Campaign,
   turn: DmTurn,
@@ -377,7 +427,7 @@ export function handleEnemyTakeAction(
       return toolError(allowed);
     }
     return {
-      error: `An enemy's take_action is dash, disengage, dodge, escape, wake, or use_object with Manacles on a character; ${args.action.replace(/_/g, " ")} is a character's here. Its attacks are enemy_attack, its spells and abilities cast_at_player or aoe_damage. Nothing was spent.`,
+      error: `An enemy's take_action is dash, disengage, dodge, escape, wake, search, a leader's rally, or use_object with Manacles on a character; ${args.action.replace(/_/g, " ")} is a character's here. Its attacks are enemy_attack, its spells and abilities cast_at_player or aoe_damage. Nothing was spent.`,
       retry: true,
     };
   }
@@ -390,8 +440,13 @@ export function handleEnemyTakeAction(
     return { error: commanded, refused: "rules" };
   }
   switch (args.action) {
-    case "dash":
+    case "dash": {
+      const worn = conditionBlocksDash(enemy.conditions);
+      if (worn) {
+        return { error: `${enemy.displayName} is at ${worn} and cannot Dash. Nothing was spent.`, refused: "rules" };
+      }
       return dash(campaign, enemy, encounter, bonus);
+    }
     case "disengage":
       return disengage(campaign, enemy, bonus);
     case "dodge":
@@ -400,5 +455,9 @@ export function handleEnemyTakeAction(
       return escape(campaign, turn, enemy, encounter, bonus, args.ability);
     case "wake":
       return wake(campaign, enemy, encounter, bonus, args);
+    case "rally":
+      return rally(campaign, turn, enemy, encounter, bonus);
+    case "search":
+      return search(campaign, turn, enemy, encounter, bonus);
   }
 }

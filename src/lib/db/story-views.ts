@@ -73,7 +73,7 @@ export type CluePayload = {
 export function cluePayload(campaign: Pick<Campaign, "id" | "ownerUserId" | "kind">): CluePayload {
   const clues = listStoryClues(campaign.id);
   const beats = listBeats(campaign.id);
-  const checks = new Map(revelationsOf(beats, clues).map((check) => [check.cardId, check]));
+  const checks = new Map(revelationsOf(beats, clues).map((check) => [check.revelationId, check]));
   const revelations = listRevelations(campaign.id).map((revelation): RevelationView => {
     const check = checks.get(revelation.id);
     const own = clues.filter((clue) => clue.revelationId === revelation.id);

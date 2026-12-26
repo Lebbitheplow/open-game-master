@@ -14,6 +14,7 @@
 @import "./styles/hand.css";
 @import "./styles/maps.css";
 @import "./styles/board.css";
+@import "./styles/board-parts.css";
 @import "./styles/board-refusal.css";
 @import "./styles/zones.css";
 @import "./styles/zones-aim.css";
@@ -63,6 +64,12 @@
 :root {
   --background: #0a0817;
   --foreground: #e9e6f4;
+  /* The two sizes under the 12px the build holds all text to
+     (scripts/lib/font-rem.mjs): a label in tracked capitals, and a figure
+     on a badge or a token that is a mark more than a word. Both follow the
+     reader's Text size. A sentence never takes either. */
+  --text-caps: 0.6875rem;
+  --text-mark: 0.5625rem;
 }
 
 @theme {
@@ -426,9 +433,11 @@ html {
   height: 100%;
   -webkit-text-size-adjust: 100%;
   color-scheme: dark;
-  /* The interface scale (section 14): set on <html> by src/lib/theme-mode.ts
-     as both the variable and the root font size. Canvases size in pixels. */
-  --ui-scale: 1;
+  /* The interface scale (section 14), --ui-scale, is set on <html> by
+     src/lib/theme-mode.ts as both the variable and the root font size.
+     Canvases size in pixels. No value stands here: the apps lay this rule on
+     the game's own root, below <html>, where a 1 undid the reader's Text size
+     for the cards and the board. Each use falls back to 1 itself. */
 }
 [data-theme="light"] html,
 html[data-theme="light"] {

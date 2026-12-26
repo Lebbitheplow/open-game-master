@@ -36,7 +36,7 @@ const { probeRecord } = await import("../src/lib/model-registry/probes.ts");
 const { DEFAULT_STORY_SETTINGS } = await import("../src/lib/defaults.ts");
 const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign, getCampaignById, setCampaignStatus, updateStorySettings } = await import("../src/lib/db/campaigns.ts");
-const { compactTurnTools, dmTurnTools, dmTurnTuning, profileSignals } = await import("../src/lib/dm/turn.ts");
+const { compactTurnTools, dmTurnTools, dmTurnTuning, profileSignals } = await import("../src/lib/dm/turn-tools.ts");
 const { TOOLS_CLOSED_NOTE, requestDmMessage } = await import("../src/lib/dm/model.ts");
 
 let passed = 0;
@@ -88,6 +88,7 @@ globalThis.fetch = async (url, init) => {
     return sse([{ choices: [{ delta: { reasoning_content: "Need to call update_location." } }] }, { choices: [{ delta: {}, finish_reason: "stop" }] }]);
   }
   if (model === "capped") return sse([{ choices: [{ delta: { reasoning_content: "Thinking on..." } }] }, { choices: [{ delta: {}, finish_reason: "length" }] }]);
+  if (model === "tokens" && body.tools?.length) return sse(text("<|tool_call>call:request_roll{kind:", '<|"|>custom<|"|>}<tool_call|>'));
   if (model === "leaky" && body.tools?.length) return sse(fragments([ARGS]));
   return sse(text("The tumblers give ", "one by one, and the gate swings open."));
 };
@@ -147,6 +148,16 @@ const tokens = (value) => Math.ceil(JSON.stringify(value).length / 4);
   assert.equal(seen.length, 3);
   assert.equal(seen[2].tools, undefined, "the rescue call offers no tools, as narrateAfterToolLeak's does");
   ok("a tool call with the tools closed is rescued as a turn rescues it, and said");
+}
+
+{
+  // The call written in the model's control tokens is no narration (issue 1581).
+  seen.length = 0;
+  const result = await trial("tokens");
+  assert.equal(result.ok, true, JSON.stringify(result));
+  assert.match(result.stages.narration.detail, /tools were taken away/);
+  assert.equal(seen.length, 3);
+  ok("a call written as text with the tools closed is not taken for narration");
 }
 
 {

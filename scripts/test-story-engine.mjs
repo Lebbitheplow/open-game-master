@@ -35,7 +35,7 @@ const { handleReadCard } = await import("../src/lib/dm/prep-card-tool.ts");
 const { handleStoryMark, storyPrepHeld } = await import("../src/lib/dm/story-tool.ts");
 const { moveStoryClock } = await import("../src/lib/dm/story-progress.ts");
 const { advanceClock } = await import("../src/lib/db/clock.ts");
-const { dmTurnTools } = await import("../src/lib/dm/turn.ts");
+const { dmTurnTools } = await import("../src/lib/dm/turn-tools.ts");
 const { nextSessionFor } = await import("../src/lib/db/next-session.ts");
 const { cluePayload } = await import("../src/lib/db/story-views.ts");
 

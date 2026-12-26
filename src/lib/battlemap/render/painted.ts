@@ -52,6 +52,9 @@ export type PaintRequest = {
   cell?: number;
   // Stamps the DM placed, drawn at full size over the dressing.
   stamps?: PaintStamp[];
+  // Whether the pits are cut into the picture. The play board leaves them out
+  // and lays its own over it (usePitPicture.ts), so a floor opens at once.
+  pits?: boolean;
 };
 
 let manifests: Promise<Manifests | null> | null = null;
@@ -182,14 +185,15 @@ function seedOf(key: string): number {
 // party finds them (unseen.ts shownTerrain). So the picture, and the dressing
 // laid from these rows, are the same before a square is found and after, and
 // for the GM's board too. The play board draws the found slabs and panes
-// over it (battleMapCanyon.tsx).
+// over it (battleMapCanyon.tsx). A pit is painted as the floor it opened in:
+// the hole is cut into that afterwards (pits.ts), here or by the board.
 function terrainRows({ terrain, width, height }: Pick<PaintRequest, "terrain" | "width" | "height">): string[] {
   const shown = paintedGround(terrain, width, height);
   return Array.from({ length: height }, (_, y) => shown.slice(y * width, (y + 1) * width).padEnd(width, " "));
 }
 
 function paintedGround(terrain: string, width: number, height: number): string {
-  if (!terrain.includes(TERRAIN.platform) && !terrain.includes(TERRAIN.unseenwall)) {
+  if (![TERRAIN.platform, TERRAIN.unseenwall, TERRAIN.pit].some((ch) => terrain.includes(ch))) {
     return terrain;
   }
   const looks = apparentWalls(terrain, width, height);
@@ -203,6 +207,8 @@ function paintedGround(terrain: string, width: number, height: number): string {
       // reads a wall with nothing to vote for.
       const ground = looks.get(index) ?? TERRAIN.floor;
       out += ground === " " ? TERRAIN.floor : ground;
+    } else if (ch === TERRAIN.pit) {
+      out += TERRAIN.floor;
     } else {
       out += ch;
     }
@@ -235,6 +241,7 @@ export function paintKey(request: PaintRequest): string {
     request.quality,
     mapSkinKey(request.skin),
     request.dressing === false ? "bare" : "",
+    request.pits ? "pits" : "",
     request.cell ?? "",
     (request.stamps ?? []).map((stamp) => `${stamp.x},${stamp.y},${stamp.id}`).join(";"),
     request.terrain,
@@ -276,7 +283,50 @@ export async function paintCanvas(request: PaintRequest): Promise<HTMLCanvasElem
     },
     canvas,
   );
+  const context = request.pits && request.terrain.includes(TERRAIN.pit) ? canvas.getContext("2d") : null;
+  const art = context ? await pitPictures(all, skin) : null;
+  if (context && art) (await loadPits()).drawPits(context, request, canvas.width / request.width, art);
   return canvas;
+}
+
+// The pits have code of their own, fetched by the first map that has one.
+const loadPits = () => import("@/lib/battlemap/render/pits");
+
+async function pitPictures(all: Manifests, skin: Skin): Promise<{ wall: ImageBitmap; floor: ImageBitmap } | null> {
+  const { pitArt, pitTile } = await loadPits();
+  const [wall, floor] = await Promise.all(
+    [pitArt(skin.id).wall, pitArt(skin.id).floor].map((tile) => {
+      const { id, variant } = pitTile(tile);
+      const entry = all.tiles.get(id);
+      return entry ? picture(entry.variants?.[variant] ?? entry.src) : null;
+    }),
+  );
+  return wall && floor ? { wall, floor } : null;
+}
+
+export type PitPicture = { canvas: HTMLCanvasElement; x: number; y: number; width: number; height: number };
+
+// The pits alone, on nothing, for a board that lays them over its picture or
+// over the GM's own: cut to the squares they cover. Null without the painted
+// sets, where the board draws its own.
+export async function paintPits(request: Omit<PaintRequest, "seedKey">): Promise<PitPicture | null> {
+  const all = typeof document === "undefined" ? null : await loadManifests();
+  const art = all ? await pitPictures(all, resolveSkin(request.genre, request.theme, request.skin, all.categories)) : null;
+  const { drawPits, pitSides } = await loadPits();
+  const squares = pitSides(request);
+  if (!art || !squares.length) return null;
+  const xs = squares.map(({ x }) => x);
+  const ys = squares.map(({ y }) => y);
+  const box = { x: Math.min(...xs), y: Math.min(...ys), width: 1 + Math.max(...xs) - Math.min(...xs), height: 1 + Math.max(...ys) - Math.min(...ys) };
+  const cell = request.cell ?? cellSizeFor(request.width, request.height, request.quality);
+  const canvas = document.createElement("canvas");
+  canvas.width = box.width * cell;
+  canvas.height = box.height * cell;
+  const context = canvas.getContext("2d");
+  if (!context) return null;
+  context.translate(-box.x * cell, -box.y * cell);
+  drawPits(context, request, cell, art);
+  return { canvas, ...box };
 }
 
 // Lets a painted canvas go: a zero-size canvas has no backing store, so the
@@ -294,12 +344,12 @@ export const THUMB_CELL = 8;
 const THUMB_LIMIT = 120;
 const thumbs = new Map<string, Promise<string | null>>();
 
-export type ThumbRequest = Omit<PaintRequest, "quality" | "cell" | "dressing">;
+export type ThumbRequest = Omit<PaintRequest, "quality" | "cell" | "dressing" | "pits">;
 
 // `cell` is 8 for a strip of small tiles; a gallery card asks for more so the
 // picture is not soft at the size it is shown.
 export function thumbRequest(request: ThumbRequest, cell: number = THUMB_CELL): PaintRequest {
-  return { ...request, quality: "low", cell: Math.max(4, Math.min(24, Math.round(cell))), dressing: false };
+  return { ...request, pits: true, quality: "low", cell: Math.max(4, Math.min(24, Math.round(cell))), dressing: false };
 }
 
 export function paintThumb(request: ThumbRequest, cell: number = THUMB_CELL): Promise<string | null> {

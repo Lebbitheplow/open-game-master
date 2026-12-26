@@ -8,6 +8,7 @@
 // on the other side (a creature the party dominates) is struck stat block
 // against stat block (src/lib/dm/enemy-strike.ts).
 
+import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { parleyHolds } from "@/lib/dm/genre-cc-a-fixer";
 import { endRageBound } from "@/lib/dm/rage-bound";
 import { paBlowResists } from "@/lib/dm/genre-b-post-apocalyptic-blows";
@@ -20,7 +21,7 @@ import { readiedHolder } from "@/lib/dm/readied-release";
 import { hitTraitDice } from "@/lib/dm/side-allies";
 import type { EncounterEnemy } from "@/lib/db/encounters";
 import { mirrorImageDecoy, sanctuaryRefusal } from "@/lib/dm/spell-defenses";
-import { enfeebledBlow, measureRetort, spellRetort, spendEnemyRiders } from "@/lib/dm/spell-retort";
+import { castAbility, enfeebledBlow, measureRetort, spellRetort, spendEnemyRiders } from "@/lib/dm/spell-retort";
 import { joinRetorts, riderMarkOf, type WaitingAnswer } from "@/lib/dm/retort-logic";
 import { z } from "zod";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -48,6 +49,8 @@ import { enemyStrikesEcho } from "@/lib/dm/mt-fb-echo";
 import { enemyStrikesBody } from "@/lib/dm/spirit-projection";
 import { hasteActionOpen, slowedOut } from "@/lib/dm/enemy-actions";
 import { heldTurnRefusal } from "@/lib/dm/flee-logic";
+import { brokenRefusal } from "@/lib/dm/morale";
+import { aimAtHero } from "@/lib/dm/enemy-found";
 import { enemyTurnEntry, rangedBackstop, recordEnemyTurn, routineAttacksLeft } from "@/lib/dm/enemy-turn-logic";
 import { attackHold, spellAttackHold } from "@/lib/dm/spell-planes";
 import { reachThroughProblem } from "@/lib/dm/zone-rules";
@@ -197,7 +200,7 @@ export function handleEnemyAttack(
   landWaits(campaign, turn, { tell: true });
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: enemy_attack works only in a fight. Call start_encounter first.", retry: true };
+    return noFightRefusal(campaign.id, "No active encounter: enemy_attack works only in a fight. Call start_encounter first.", rawArguments);
   }
   // A mark that rode a rage now over goes before the odds are read
   // (rage-bound.ts: Ancestral Protectors).
@@ -267,6 +270,13 @@ export function handleEnemyAttack(
   const commanded = heldTurnRefusal(found, "attack");
   if (commanded) {
     return { error: commanded, refused: "rules", stop: "commanded" };
+  }
+  // A creature whose nerve broke runs or yields: no attack (issue 1501,
+  // morale.ts). A legendary strike is spent on another creature's turn and
+  // is held to it all the same.
+  const nerve = brokenRefusal(found, turn, "attack");
+  if (nerve) {
+    return nerve;
   }
   // An Echo Knight's echo, named as the board names it, is no combatant: the
   // swing is rolled against its own armor class (mt-fb-echo.ts).
@@ -363,10 +373,21 @@ export function handleEnemyAttack(
       sheetsById,
     });
   }
-  const target = getSheetById(aimed.id);
-  if (!target) {
+  const aimedSheet = getSheetById(aimed.id);
+  if (!aimedSheet) {
     return unknownSheetRef("targetCharacterId", args.targetCharacterId, sheets);
   }
+  // A hero its side has not found is no target (issue 1501, enemy-found.ts):
+  // asked before anything is walked, rolled or spent, Sanctuary's save
+  // included, and of the mount or pet in that hero's square too. Not of
+  // Confusion's lash-out: its d10 picked that creature, not the storyteller.
+  const aim = engine.anySide || lash ? null : aimAtHero(campaign, turn, encounter, found, aimedSheet);
+  if (aim && "refused" in aim) {
+    return aim.refused;
+  }
+  // Read again: the creature's clear view may just have ended their hiding,
+  // and the swing must not roll at the disadvantage a hidden target gives.
+  const target = aim ? (getSheetById(aimed.id) ?? aimedSheet) : aimedSheet;
   // Refused before anything is spent: no mount, or one with no numbers.
   const unmounted = args.targetMount ? mountTargetProblem(campaign.id, target) : null;
   if (unmounted) {
@@ -560,15 +581,16 @@ export function handleEnemyAttack(
   };
   // A spell a character left on the creature (Bane's d4 off, Bless's d4 on)
   // counts on every swing, as it would on a character's attack.
-  let riders = conditionRollRiders(standing.conditions, "attack");
-  const notes: string[] = riderTakes ? [riderTakes] : [];
+  // Read for each swing by its own attack: one routine can mix a blow, which
+  // fatigue weighs on, with a spell attack, which strife does.
+  let weighing = standing.conditions;
+  const notes: string[] = [...(aim && "sighted" in aim ? [aim.sighted] : []), ...(riderTakes ? [riderTakes] : [])];
   if (stood) {
     notes.push(`${enemy.displayName} stands up (half its speed)`);
   }
   if (cover) {
     notes.push(`${target.name} has ${cover === 2 ? "half" : "three-quarters"} cover: +${cover} AC`);
   }
-  notes.push(...riders.notes);
 
   // The action is spent by taking it, hit or miss. Read fresh: the walk up
   // to the target may have spent a character's reaction on this same row.
@@ -755,6 +777,8 @@ export function handleEnemyAttack(
       return;
     }
     lastSwing = { attack, ranged };
+    const riders = conditionRollRiders(weighing, "attack", castAbility(attack, standing.stats));
+    notes.push(...riders.notes.filter((note) => !notes.includes(note)));
     // Every source of advantage on this swing (src/lib/dm/enemy-swing-odds.ts).
     const odds = enemySwingOdds({
       campaign,
@@ -803,7 +827,7 @@ export function handleEnemyAttack(
       purpose: { roller: "enemy", kind: "attack", who: enemy.displayName },
     });
     // A one-shot rider (Vicious Mockery) is spent by the roll it rode (spell-retort.ts).
-    riders = spendEnemyRiders(standing, riders);
+    weighing = spendEnemyRiders(standing, riders) ?? weighing;
     const hitRoll = recordRoll({
       campaignId: campaign.id,
       characterId: target.id,

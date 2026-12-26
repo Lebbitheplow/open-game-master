@@ -12,6 +12,7 @@
 import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
 import { heldUnlimitedState, sheetCounter, sheetResourceDef, type ResourceDef } from "@/lib/srd/class-resources";
 import { isNamed } from "@/lib/srd/feature-names";
+import { rowName } from "@/lib/srd/item-row";
 import { healsOf } from "@/lib/srd/item-tags";
 import { scrollHolding } from "@/lib/dm/learn-rules";
 import { containsPhrase } from "@/lib/language/text-logic";
@@ -83,8 +84,12 @@ export type HealSource =
 const saidHolds = (said: readonly string[], ...names: Array<string | undefined>) =>
   names.some((name) => Boolean(name) && said.some((words) => containsPhrase(words, name as string)));
 
-function healingItem(sheet: Holder, said: readonly string[]): EquipmentItem | null {
-  return sheet.equipment.find((item) => item.qty > 0 && healsOf(item) !== null && saidHolds(said, item.name, item.srdName)) ?? null;
+// What the table's language calls a spell or an item the sheet names in
+// English (content/names.ts contentName); the name as it is where it has none.
+type LocalName = (kind: "spells" | "items", name: string) => string;
+
+function healingItem(sheet: Holder, said: readonly string[], local: LocalName): EquipmentItem | null {
+  return sheet.equipment.find((item) => item.qty > 0 && healsOf(item) !== null && saidHolds(said, item.name, item.srdName, local("items", rowName(item)))) ?? null;
 }
 
 function healingCounter(sheet: Holder, said: readonly string[]): ResourceDef | null {
@@ -97,10 +102,10 @@ function healingCounter(sheet: Holder, said: readonly string[]): ResourceDef | n
   return null;
 }
 
-function healingSpellHeld(sheet: Holder, said: readonly string[], heals: (spell: string) => boolean): string | null {
+function healingSpellHeld(sheet: Holder, said: readonly string[], heals: (spell: string) => boolean, local: LocalName): string | null {
   const casting = sheet.spellcasting;
   const held = casting ? [casting, ...(casting.casters ?? [])].flatMap((entry) => [...(entry.cantrips ?? []), ...entry.known, ...entry.prepared]) : [];
-  return held.find((spell) => saidHolds(said, spell) && heals(spell)) ?? null;
+  return held.find((spell) => saidHolds(said, spell, local("spells", spell)) && heals(spell)) ?? null;
 }
 
 // What the words sent with a heal (its reason, a spell field naming no
@@ -109,9 +114,9 @@ function healingSpellHeld(sheet: Holder, said: readonly string[], heals: (spell:
 // sheets come whoever heals first, then the one healed, then the rest. Null
 // when the words name none of them: the dice are then the GM's own ruling (a
 // healing spring), which heal rolls as before.
-export function healSourceNamed(said: readonly string[], sheets: readonly Holder[], healingSpell: (spell: string) => boolean): HealSource | null {
+export function healSourceNamed(said: readonly string[], sheets: readonly Holder[], healingSpell: (spell: string) => boolean, local: LocalName = (_kind, name) => name): HealSource | null {
   for (const holder of sheets) {
-    const item = healingItem(holder, said);
+    const item = healingItem(holder, said, local);
     if (item) {
       return { kind: "item", holder, item: item.name };
     }
@@ -123,7 +128,7 @@ export function healSourceNamed(said: readonly string[], sheets: readonly Holder
     }
   }
   for (const holder of sheets) {
-    const spell = healingSpellHeld(holder, said, healingSpell);
+    const spell = healingSpellHeld(holder, said, healingSpell, local);
     if (spell) {
       return { kind: "spell", holder, spell };
     }

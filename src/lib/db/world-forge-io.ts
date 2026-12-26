@@ -3,16 +3,20 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { getDatabase } from "@/lib/db/core";
 import { getCampaignById } from "@/lib/db/campaigns";
+import { updateFaction } from "@/lib/db/factions";
 import { landScenes, planBoardExport } from "@/lib/db/world-forge-scenes";
 import { sceneLossLines, type SceneLoss } from "@/lib/worldforge/scenes";
 import { aspectOfBytes, importBridge } from "@/lib/db/atlas-region";
 import { admitUpload, type UploadAccount, type UploadRefusal } from "@/lib/upload-budget";
 import { decodeBundleImage, encodeBundleImage, type BundleImage } from "@/lib/workshop/bundle";
 import { isUploadedImagePath } from "@/lib/uploads";
-import { createRecord, getWorldDoc, nextEntry, saveWorldDoc, worldEntities, worldView, writeRecord, type WorldEntity } from "@/lib/db/world-forge";
+import { createRecord, getWorldDoc, nextEntry, saveWorldDoc, updateWorldEntity, worldEntities, worldView, writeRecord, type WorldEntity } from "@/lib/db/world-forge";
 import type { ForgeApplied } from "@/lib/worldforge/forge";
+import { FORGE_APPLY } from "@/lib/worldforge/forge-reading";
+import { appendLine } from "@/lib/worldforge/session-proposals-logic";
+import { accountInRow } from "@/lib/worldforge/account";
 import { firstSentence, readWorldForge, writeWorldForge, type ExportRecord, type WorldImport } from "@/lib/worldforge/format";
-import { LIMITS, LINK_LABELS, isPlaceBinding, newId, parseRef, readEntry, refOf, remapDoc, type Binding, type Entry, type PlaceBindingKind, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
+import { GOD_TYPE_ID, LIMITS, LINK_LABELS, isPlaceBinding, newId, parseRef, readEntry, refOf, remapDoc, settleGodName, type Binding, type Entry, type PlaceBindingKind, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
 import {
   IMPORT_SLICES,
   firstReadings,
@@ -87,12 +91,15 @@ function mergeTypes(doc: WorldDoc, incoming: WorldType[]) {
   const types = new Map<string, string>();
   const fields = new Map<string, Map<string, string>>();
   for (const type of incoming) {
-    let target = doc.types.find((own) => own.shelf === type.shelf && textKey(own.name) === textKey(type.name));
+    // The type the app made for gods is one type under either of its names.
+    let target =
+      doc.types.find((own) => own.shelf === type.shelf && Boolean(own.god) === Boolean(type.god) && textKey(own.name) === textKey(type.name)) ??
+      (type.id === GOD_TYPE_ID && type.god ? doc.types.find((own) => own.id === GOD_TYPE_ID && own.god) : undefined);
     if (!target && doc.types.length < LIMITS.types) {
       target = { ...type, id: doc.types.some((own) => own.id === type.id) ? newId("t") : type.id, fields: [] };
       doc.types.push(target);
     }
-    target ??= doc.types.find((own) => own.shelf === type.shelf) ?? doc.types[0];
+    target ??= doc.types.find((own) => own.shelf === type.shelf && Boolean(own.god) === Boolean(type.god)) ?? doc.types.find((own) => own.shelf === type.shelf) ?? doc.types[0];
     const map = new Map<string, string>();
     for (const field of type.fields) {
       let own = target.fields.find((entry) => entry.kind === field.kind && textKey(entry.name) === textKey(field.name));
@@ -105,6 +112,7 @@ function mergeTypes(doc: WorldDoc, incoming: WorldType[]) {
     types.set(type.id, target.id);
     fields.set(type.id, map);
   }
+  doc.types = settleGodName(doc.types);
   return { types, fields };
 }
 
@@ -151,6 +159,7 @@ function recordValues(entity: WorldEntity): Values {
     notes: entity.entry.notes,
     ...fieldValues(entity.entry.fields),
     ...(entity.shelf === "lore" ? { dmOnly: entity.table.visibility === "dm" } : {}),
+    ...(entity.shelf === "faction" ? { dmOnly: entity.table.unheard === true, god: entity.table.god === true } : {}),
   };
 }
 
@@ -259,6 +268,14 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
         const from = originFrom(source, "entries", record.entry.wfId || record.ref);
         const ownedRef = owned.get(from)?.slice("entries/".length);
         let ref = ownedRef && byRef.has(ownedRef) ? ownedRef : "";
+        // The file's lore about a god its author has since made one
+        // characters can worship (src/lib/db/lore-god.ts): the god stands as
+        // it is here, and the file's links and dates still find it.
+        if (ref && parseRef(ref)?.shelf !== record.shelf) {
+          skipped.push(`${record.name}: it is a god in Factions here now, so the file's lore entry was left out.`);
+          refMap.set(record.ref, ref);
+          return;
+        }
         ref ||= byWfId.get(`${record.shelf}|${record.entry.wfId}`) ?? "";
         if (!ref) {
           // The same name here, the author's own or another world's: one
@@ -286,7 +303,8 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
           hiddenTruth: entry.hiddenTruth,
           notes: entry.notes,
           ...fieldValues(entry.fields),
-          ...(record.shelf === "lore" ? { dmOnly: Boolean(record.dmOnly) } : {}),
+          ...(record.shelf === "lore" || record.shelf === "faction" ? { dmOnly: Boolean(record.dmOnly) } : {}),
+          ...(record.shelf === "faction" ? { god: Boolean(record.god) } : {}),
         };
         let take: Values;
         if (ref) {
@@ -301,7 +319,7 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
           merged.pending.forEach((item) => pending.push({ origin: key, ...item }));
           for (const words of new Set(merged.clashes.map((key) => valueWords(key, fieldName(doc))))) conflicts.push(`${record.name}: kept your ${words} over the file's.`);
         } else {
-          const made = createRecord(campaignId, type, record);
+          const made = createRecord(campaignId, type, { ...record, hidden: record.shelf === "faction" && record.dmOnly === true });
           if ("error" in made) {
             skipped.push(`${record.name}: ${made.error}`);
             return;
@@ -337,9 +355,12 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
         // One that is not canon yet is held back from players by its canon
         // alone (src/lib/db/world-publication.ts), so its audience is left
         // as the author set it and publishing it later needs no second step.
-        const lore = parseRef(ref);
-        if (lore?.shelf === "lore" && "dmOnly" in take) {
-          getDatabase().prepare(`UPDATE lore_entries SET visibility = ? WHERE id = ?`).run(take.dmOnly ? "dm" : "party", lore.id);
+        const row = parseRef(ref);
+        if (row?.shelf === "lore" && "dmOnly" in take) {
+          getDatabase().prepare(`UPDATE lore_entries SET visibility = ? WHERE id = ?`).run(take.dmOnly ? "dm" : "party", row.id);
+        }
+        if (row?.shelf === "faction" && !fresh.has(ref)) {
+          updateFaction(row.id, { ...("dmOnly" in take ? { hidden: take.dmOnly === true } : {}), ...("god" in take ? { kind: take.god ? "deity" : "faction" } : {}) });
         }
       });
       const after = new Map(worldEntities(campaignId, doc).map((entity) => [entity.ref, recordValues(entity)]));
@@ -434,7 +455,8 @@ export function exportWorldForge(campaignId: string): Record<string, unknown> {
     portrait: inline(entity.portrait, entity.name),
     entry: { ...entity.entry, aliases: entity.aliases },
     createdAt: entity.createdAt,
-    ...(entity.shelf === "lore" && entity.table.visibility === "dm" ? { dmOnly: true } : {}),
+    ...(entity.table.visibility === "dm" || entity.table.unheard === true ? { dmOnly: true } : {}),
+    ...(entity.table.god === true ? { god: true } : {}),
   }));
   const mapImages: Record<string, string> = {};
   for (const atlas of doc.maps) {
@@ -618,7 +640,7 @@ export function keptNotes(campaignId: string): string[] {
 // world outline (src/lib/dm/world-outline.ts) makes its entries one at a
 // time through this same door, and its links once both ends exist.
 
-export function applyForge(campaignId: string, input: { entities: unknown; links: unknown; stubs: unknown }): ForgeApplied {
+export function applyForge(campaignId: string, input: { entities: unknown; links: unknown; stubs: unknown; notes?: unknown }): ForgeApplied {
   const doc = getWorldDoc(campaignId);
   const present = worldEntities(campaignId, doc);
   const live = new Set(present.map((entity) => entity.ref));
@@ -627,7 +649,7 @@ export function applyForge(campaignId: string, input: { entities: unknown; links
   const made: ForgeApplied["made"] = [];
   const failed: ForgeApplied["failed"] = [];
   const text = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
-  for (const raw of (Array.isArray(input.entities) ? input.entities : []).slice(0, 60)) {
+  for (const raw of (Array.isArray(input.entities) ? input.entities : []).slice(0, FORGE_APPLY.entities)) {
     const row = (raw ?? {}) as Record<string, unknown>;
     const key = text(row.key, 20);
     const name = text(row.name, 80);
@@ -659,7 +681,7 @@ export function applyForge(campaignId: string, input: { entities: unknown; links
   const known = new Set(doc.links.map((link) => `${link.from}|${link.to}|${link.label}`));
   const linksLeft: ForgeApplied["linksLeft"] = [];
   let linked = 0;
-  for (const raw of (Array.isArray(input.links) ? input.links : []).slice(0, 120)) {
+  for (const raw of (Array.isArray(input.links) ? input.links : []).slice(0, FORGE_APPLY.links)) {
     const row = (raw ?? {}) as Record<string, unknown>;
     const fromKey = text(row.from, 120);
     const toKey = text(row.to, 120);
@@ -692,7 +714,7 @@ export function applyForge(campaignId: string, input: { entities: unknown; links
   const stubNames = new Set(doc.stubs.map((stub) => textKey(stub.name)));
   const stubsLeft: ForgeApplied["stubsLeft"] = [];
   let stubs = 0;
-  for (const raw of (Array.isArray(input.stubs) ? input.stubs : []).slice(0, 60)) {
+  for (const raw of (Array.isArray(input.stubs) ? input.stubs : []).slice(0, FORGE_APPLY.stubs)) {
     const name = text(raw, 120);
     if (!name) continue;
     if (stubNames.has(textKey(name))) {
@@ -708,9 +730,37 @@ export function applyForge(campaignId: string, input: { entities: unknown; links
     stubs += 1;
   }
   saveWorldDoc(campaignId, doc);
+  // Notes go through the entry's own save, one by one, after its own words
+  // (its hidden truth's, for a secret): nothing written there is replaced,
+  // and "Earlier versions" keeps the entry as it was. One the entry has no
+  // room for is refused here, where a save would cut it short.
+  const notesLeft: NonNullable<ForgeApplied["notesLeft"]> = [];
+  let noted = 0;
+  for (const raw of (Array.isArray(input.notes) ? input.notes : []).slice(0, FORGE_APPLY.notes)) {
+    const row = (raw ?? {}) as Record<string, unknown>;
+    const ref = text(row.ref, 120);
+    const words = text(row.text, 600);
+    if (!words) continue;
+    const entity = worldView(campaignId).entities.find((entry) => entry.ref === ref);
+    if (!entity) {
+      notesLeft.push({ name: text(row.name, 80) || "an entry", why: "it is no longer in the world" });
+      continue;
+    }
+    const key = row.secret === true ? "hiddenTruth" : accountInRow(entity.shelf) ? "text" : "article";
+    const next = appendLine(key === "text" ? entity.text : entity.entry[key], words);
+    if (next.length > (key === "hiddenTruth" ? LIMITS.note : LIMITS.article)) {
+      notesLeft.push({ name: entity.name, why: "its text has no room left" });
+      continue;
+    }
+    const written = updateWorldEntity(campaignId, ref, { [key]: next });
+    if ("error" in written) notesLeft.push({ name: entity.name, why: written.error });
+    else noted += 1;
+  }
   return {
     created: made.length,
     links: linked,
+    notes: noted,
+    notesLeft,
     stubs,
     skipped: failed.map((row) => `${row.name}: ${row.error}`),
     made,

@@ -7,7 +7,9 @@ import { AZGAAR_LIMITS, importAzgaar } from "@/lib/overworld/azgaar";
 import { getOverworld } from "@/lib/db/overworld";
 import { getRealm, partyRealm } from "@/lib/db/realms";
 import { publishEphemeral } from "@/lib/events";
+import { requestT } from "@/lib/request-locale";
 import { recordsChanged } from "@/lib/workshop/record-events";
+import { recordSaved } from "@/lib/workshop/record-guard";
 import { takeWorkshopSnapshot } from "@/lib/db/workshop-snapshots";
 
 export const runtime = "nodejs";
@@ -15,9 +17,9 @@ export const dynamic = "force-dynamic";
 
 // A map drawn in Azgaar's Fantasy Map Generator, read into the region grid
 // (src/lib/overworld/azgaar.ts). The files arrive as text; the importer
-// decides what each feature is. What it makes replaces the ground and the
-// lines over it, and each burg becomes a known place anchored where the
-// file put it. Pins, labels, notes and the backdrop are carried the way a
+// decides what each feature is. What it makes replaces the ground, the
+// lines over it and the kingdoms that hold it, and each burg becomes a known
+// place anchored where the file put it. Pins, labels, notes and the backdrop are carried the way a
 // reroll carries them (src/lib/db/overworld.ts).
 //
 // `realmId` names whose Region map (issue 1352): absent, the realm the
@@ -43,7 +45,7 @@ export async function POST(
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Hand over one or more GeoJSON files." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Hand over one or more map files.") }, { status: 400 });
   }
   if (parsed.data.realmId !== undefined && !getRealm(campaignId, parsed.data.realmId)) {
     return Response.json({ error: "There is no such realm in this campaign." }, { status: 400 });
@@ -60,6 +62,9 @@ export async function POST(
   };
   const done = (summary: Record<string, number>) => {
     recordsChanged(campaignId, "location", "world");
+    // The whole map was just rewritten: a co-author still looking at the old
+    // one has their next edit refused rather than laid over this.
+    recordSaved(campaignId, "region", parsed.data.realmId ?? "home", context.user.id);
     publishEphemeral(campaignId, "region_updated", { realmId });
     return Response.json({ ...overworldView(campaignId, true, realmId), summary });
   };

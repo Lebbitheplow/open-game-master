@@ -24,6 +24,7 @@ import { durationArgsFor, type ConditionMetaMap } from "@/lib/dm/condition-logic
 import { normalizeAbility } from "@/lib/dm/arg-coerce";
 import { resolveEnemyRef } from "@/lib/dm/enemy-damage";
 import { prepareEnemyUse, type EnemyUse } from "@/lib/dm/enemy-casting";
+import { aimAtHero, aimsAtNamed } from "@/lib/dm/enemy-found";
 import { rollCharacterSave, type SaveOrigin } from "@/lib/dm/forced-save";
 import { noteSaveDamage, recordTrigger } from "@/lib/dm/last-save";
 import { openEffect } from "@/lib/dm/last-hit";
@@ -55,6 +56,7 @@ import { isConditionNamed, isNamed } from "@/lib/srd/feature-names";
 import { authoredWardSave } from "@/lib/dm/ar-wbf-warlock-ward";
 import { castAtPet } from "@/lib/dm/pet-save";
 import { spellAreaShape } from "@/lib/dm/aoe-shape";
+import { tracksPlayed } from "@/lib/dm/level-up-tracks";
 
 // cast_at_player: a save forced on ONE character, by an enemy's spell or
 // ability or by a hazard (SRD 5.1, Saving Throws). The mirror of
@@ -253,6 +255,33 @@ export function layFailedSaveExtras(
       landed.push(condition);
     }
   }
+  return [...landed, ...layStrain(campaign, turn, sheet, use, reason)];
+}
+
+// The fatigue, strife or rattled a failed save lays at a table that plays the
+// Level Up add-on (save-strain.ts), nothing at any other.
+function layStrain(campaign: Campaign, turn: DmTurn, sheet: CharacterSheet, use: EnemyUse, reason: string): string[] {
+  if (!use.strain?.length || !tracksPlayed(campaign)) {
+    return [];
+  }
+  const landed: string[] = [];
+  for (const { name, levels, rounds } of use.strain) {
+    let last: string | null = null;
+    for (let each = 0; each < (levels ?? 1); each += 1) {
+      const standing = getSheetById(sheet.id);
+      if (!standing || standing.currentHp <= 0) {
+        break;
+      }
+      const applied = handleSetCondition(campaign, turn.id, standing, { condition: name, sourceEnemyId: use.enemy.id, ...(rounds ? durationArgsFor(rounds) : {}) }, reason);
+      if ("error" in applied) {
+        break;
+      }
+      last = typeof applied.condition === "string" ? applied.condition : name;
+    }
+    if (last) {
+      landed.push(last);
+    }
+  }
   return landed;
 }
 
@@ -340,6 +369,23 @@ export function handleCastAtPlayer(
   // back from the call's words.
   by?: RollSource,
 ): ToolResult {
+  // The caster's clear view of a hidden hero ends the hiding on the way
+  // (enemy-found.ts): said in whichever result the cast comes back with, so
+  // the storyteller reads why a hero the state called hidden was aimed at.
+  const learned: { sighted?: string } = {};
+  const out = castAtPlayer(campaign, turn, rawArguments, sheets, sheetsById, by, learned);
+  return learned.sighted && !out.error ? { ...out, found: learned.sighted } : out;
+}
+
+function castAtPlayer(
+  campaign: Campaign,
+  turn: DmTurn,
+  rawArguments: string,
+  sheets: CharacterSheet[],
+  sheetsById: Map<string, CharacterSheet>,
+  by: RollSource | undefined,
+  learned: { sighted?: string },
+): ToolResult {
   let args: z.infer<typeof castAtPlayerSchema>;
   try {
     args = castAtPlayerSchema.parse(JSON.parse(rawArguments || "{}"));
@@ -401,9 +447,22 @@ export function handleCastAtPlayer(
       source: args.source,
       targetIds: [sheet.id],
       sent: { save: args.saveAbility, dc: args.dc, damage: args.damage },
+      turn,
     });
     if ("error" in prepared) {
       return prepared;
+    }
+    // A spell or an ability aimed at one hero is held as an attack is: not
+    // at a hero the caster's side has not found (issue 1501, enemy-found.ts).
+    // An area resolved on one character catches whoever stands in it. Asked
+    // once the use itself is allowed and before any save is rolled.
+    const fight = getActiveEncounter(campaign.id);
+    const aim = fight && aimsAtNamed(campaign, prepared.enemy, { ability: args.spell ? undefined : prepared.name, spell: args.spell }) ? aimAtHero(campaign, turn, fight, prepared.enemy, sheet) : null;
+    if (aim && "refused" in aim) {
+      return aim.refused;
+    }
+    if (aim) {
+      learned.sighted = aim.sighted;
     }
     // Withstood before, and immune to it for the while its block says
     // (save-immunity.ts): no save is asked, and the creature keeps its action.
@@ -468,7 +527,7 @@ export function handleCastAtPlayer(
   const conditionName = byBlock ? use?.condition : args.condition;
   const rounds = byBlock ? use?.rounds : args.rounds;
   const saveEnds = byBlock ? Boolean(use?.saveEnds) : !args.rounds;
-  if (!damage && !conditionName) {
+  if (!damage && !conditionName && !(byBlock && use?.strain && tracksPlayed(campaign))) {
     return {
       error: use?.fromBlock
         ? `${use.name} forces no save with damage or a condition on ${use.enemy.displayName}'s block; narrate what it does, or use its attacks.`
@@ -724,8 +783,8 @@ export function handleCastAtPlayer(
     }
   }
   // A failure by a margin with no first condition (a breath that also
-  // frightens on a failure by 5): only the margin's condition.
-  if (!conditionName && !saved && use?.fromBlock && use.failBy) {
+  // frightens on a failure by 5), or with a level of strife alone: only those.
+  if (!conditionName && !saved && use?.fromBlock && (use.failBy || use.strain)) {
     const extras = layFailedSaveExtras(campaign, turn, sheet, use, { ability, dc, total: save.total }, { rounds, saveEnds }, source, sheets, sheetsById);
     if (extras.length) {
       base.conditionApplied = extras.join(", ");

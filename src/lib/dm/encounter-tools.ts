@@ -3,7 +3,7 @@ import { FIGHT_CAST_NOTE } from "@/lib/dm/foe-carry-logic";
 import { layStandingWards } from "@/lib/dm/genre-gh-wards";
 import { hiddenNow } from "@/lib/dm/board-hidden";
 import { cannotBeSurprised } from "@/lib/dm/surprise-guard";
-import { resolveCombatant, sheetsOnSide, sideOf, standingOn } from "@/lib/dm/combatant";
+import { resolveCombatant, sheetsOnSide, sideOf, standingOn, type Combatant } from "@/lib/dm/combatant";
 import { attacksLeft, budgetApplies, type TurnBudget } from "@/lib/dm/action-budget";
 import { turnStillOwes } from "@/lib/dm/turn-budget";
 import { turnAllSpent } from "@/lib/dm/turn-spent";
@@ -60,10 +60,14 @@ import { endTurnToolLine, endTurnWaitsLine, attackRollWithPlayer } from "@/lib/d
 import { rollExpression } from "@/lib/dice";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { computeSheetDerived } from "@/lib/srd";
-import { fightingParty, MAX_COMBATANTS, rosterBudget } from "@/lib/dm/party-budget";
+import { fitStandIns, fittedLine, hostilesNotIn, unknownMonsterRefusal } from "@/lib/dm/cast-foes";
+import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
+import { notInFightLine } from "@/lib/dm/cast-foes-logic";
+import { repeatedWave } from "@/lib/dm/repeated-wave";
+import { fightingParty, keepThePeople, MAX_COMBATANTS, rosterBudget } from "@/lib/dm/party-budget";
 import { suggestEnemies } from "@/lib/bestiary";
 import { paintFightingCast } from "@/lib/dm/fight-portraits";
-import { carriedIndexes, enemyRequestSchema, enterHidden, fieldedStats, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
+import { arrivalSounds, carriedIndexes, enemyRequestSchema, enterHidden, fieldedStats, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
 import { linkPairs, onOwnToken, seatFreedMounts, takingOwnTurn, unseatLedMounts } from "@/lib/dm/enemy-riders";
 import { arrivalsFor, unknownReturning } from "@/lib/dm/foe-return";
 import { fieldPartyNpcs, partyNpcRows } from "@/lib/dm/party-npcs-fight";
@@ -83,7 +87,6 @@ import {
   buildOrder,
   nameArrivals,
   passWaits,
-  rankEnemyTargets,
   resolveEncounterOutcome,
   spliceIntoOrder,
   withoutReflexTurns,
@@ -97,7 +100,6 @@ import {
   markEnemyActed,
   oweEnemiesAnAction,
 } from "@/lib/dm/can-act";
-import { acWithEffects, enemyAcWithEffects } from "@/lib/dm/ac-effects";
 import { characterInitiativeExpression } from "@/lib/dm/contest-roll";
 import { followCombatAmbience } from "@/lib/dm/ambience-tools";
 import {
@@ -117,9 +119,15 @@ import {
   unknownEnemyRef,
 } from "@/lib/dm/enemy-damage";
 import { enemyFalls } from "@/lib/dm/enemy-fall";
-import { enemyCallOutOfTurn } from "@/lib/dm/enemy-turn-order";
+import { rallyTurn } from "@/lib/dm/rally-turn";
+import { searchTurn } from "@/lib/dm/enemy-search-turn";
+import { enemyCallOutOfTurn, onItsOwnTurn } from "@/lib/dm/enemy-turn-order";
 import { forgetEnemyTurns } from "@/lib/dm/enemy-turn-logic";
 import { approachTurn, fleeTurn } from "@/lib/dm/enemy-flight";
+import { brokenTurn } from "@/lib/dm/morale-turn";
+import { rankFoes } from "@/lib/dm/wits-turn";
+import { settleFinding } from "@/lib/dm/enemy-found";
+import { sightedLine } from "@/lib/dm/enemy-found-logic";
 import { playStandInSpecial } from "@/lib/dm/enemy-special";
 import { characterCallUnasked, playerEndsTurnInWords, sentMeanwhile } from "@/lib/dm/player-word";
 import {
@@ -181,7 +189,7 @@ import { heldMoveLine, holdMoveForWatch } from "@/lib/dm/turn-hold";
 import { sweepSummons } from "@/lib/dm/summon-store";
 import { endConcentrationOnFadedSummons } from "@/lib/dm/concentration-upkeep";
 import { afflictionsAtCombatStart } from "@/lib/dm/afflictions";
-import { ENEMY_TURNS_CUE, enemiesDue, enemiesOwedTurn, holdForEnemies, noteLostTurns, settleDue } from "@/lib/dm/enemies-due";
+import { ENEMY_TURNS_CUE, enemiesDue, enemiesOwedTurn, holdForEnemies, noteLostTurns, personRunsTable, settleDue } from "@/lib/dm/enemies-due";
 import { closeHitsAtTurnEnd } from "@/lib/dm/last-hit";
 import { recordEnemyTurnEnds } from "@/lib/dm/last-save";
 import { approachForCompanion } from "@/lib/dm/companion-approach";
@@ -328,6 +336,9 @@ function handleStartEncounter(
   // character it rolls for); a person's fight is asked for its rolls by the
   // console's façade (src/lib/dm/initiative-ask.ts), on the person's turn.
   actor: DmTurn["actor"] = "human_dm",
+  // A fight a person prepared (prepared-encounter-tool.ts): its roster is
+  // theirs, and is never taken for the last wave come again.
+  prepared = false,
 ): ToolResult {
   const parsed = parseStartArgs(rawArguments);
   if (!("args" in parsed)) {
@@ -365,10 +376,7 @@ function handleStartEncounter(
   // Resolve every requested enemy before creating anything.
   const outcome = resolveEnemyRequests(campaign.gameSettings, args.enemies, spellAuthorsFor(campaign), campaign.id);
   if ("unknownMonster" in outcome) {
-    return {
-      error: `Unknown monster "${outcome.unknownMonster}". Use a real monster slug or name, or pass cr for an invented enemy. Good picks for this world: ${suggestionLines(campaign, sheets)}.`,
-      retry: true,
-    };
+    return unknownMonsterRefusal(campaign.id, outcome.unknownMonster, args.enemies.length, `Good picks for this world: ${suggestionLines(campaign, sheets)}.`);
   }
   if ("unknownReturning" in outcome) {
     return unknownReturning(campaign.id, outcome.unknownReturning);
@@ -377,6 +385,12 @@ function handleStartEncounter(
     return { error: `${outcome.badMount} No fight was started.`, refused: "rules" };
   }
   const resolved = outcome.resolved;
+  // The AI's alone to be sent back: a person who runs another two rats at
+  // the party means to (issue 1567).
+  const again = actor === "ai" && !prepared ? repeatedWave(campaign, resolved, args.summary ?? "") : null;
+  if (again && "refused" in again) {
+    return again.refused;
+  }
   // A character named as a foe fights as its own sheet (issue 503,
   // src/lib/dm/sheet-foes.ts): no enemy row, and not one of the party.
   const rows = resolved.filter((entry) => !entry.sheetFoe);
@@ -429,10 +443,11 @@ function handleStartEncounter(
   // measured against the characters who fight it (src/lib/dm/party-budget.ts):
   // the dead and a player's benched characters do not.
   const partyLevels = fightingParty(campaign, sheets).map((sheet) => sheet.level);
+  fitStandIns(campaign, partyLevels, standingRoster);
   const { evaluation, ceiling, stagedXp, tooDeadly } = rosterBudget(campaign, partyLevels, standingRoster);
   if (tooDeadly) {
     return {
-      error: `Too deadly for this party: adjusted XP ${stagedXp} vs an allowed ceiling of ${ceiling} (difficulty ${campaign.difficulty}). Use fewer or weaker enemies. Good picks for this world: ${suggestionLines(campaign, sheets)}.`,
+      error: `Too deadly for this party: adjusted XP ${stagedXp} vs an allowed ceiling of ${ceiling} (difficulty ${campaign.difficulty}). Use fewer or weaker enemies.${keepThePeople(campaign, partyLevels, standingRoster)} Good picks for this world: ${suggestionLines(campaign, sheets)}.`,
       retry: true,
     };
   }
@@ -599,6 +614,7 @@ function handleStartEncounter(
   const rollList = asked
     .map((sheet) => `${sheet.name} (characterId=${sheet.id})`)
     .join(", ");
+  const outside = actor === "ai" ? hostilesNotIn(campaign, encounter).map((npc) => npc.name) : [];
   const surprisedNames = [
     ...sheets.filter((sheet) => encounter.surprisedIds.includes(sheet.id)).map((sheet) => sheet.name),
     ...enemies.filter((enemy) => encounter.surprisedIds.includes(enemy.id)).map((enemy) => enemy.displayName),
@@ -606,6 +622,7 @@ function handleStartEncounter(
   return {
     ok: true,
     encounterId: encounter.id,
+    ...arrivalSounds(campaign, enemies.filter((_, index) => !rows[index]?.hidden)),
     enemies: enemies.map((enemy, index) => {
       const carry = arrivals.carries[index];
       return {
@@ -613,7 +630,7 @@ function handleStartEncounter(
         name: enemy.displayName,
         ac: enemy.ac,
         hp: `${enemy.currentHp}/${enemy.maxHp}`,
-        ...(carry ? { returning: carry.line } : {}),
+        ...(carry ? { returning: carry.line } : fittedLine(rows[index])),
         ...(rows[index]?.hidden ? { hidden: UNSEEN_SPAWN_NOTE } : {}),
         ...pairLine(enemies, enemy),
       };
@@ -631,6 +648,10 @@ function handleStartEncounter(
           alliesNote: `${allies.map((ally) => ally.displayName).join(", ")} travel with the party and stand on its side of the board, with initiative and a token: foes may strike them, and on their turns you play them with the enemy tools against the foes (a prisoner in bonds does nothing). Each chooses for themselves whether and whom to strike, as you judge them, heeding orders like a call to hold. A turn you leave unplayed, they hold; the server never swings for them. If one falls, their record follows when the fight ends. One the story left behind earlier is not here: send npc_state withParty false for them (for a prisoner, heldBy whoever holds them now) so no later fight fields them.`,
         }
       : {}),
+    ...(again && "note" in again ? { again: again.note } : {}),
+    // Hostile, here, and left out of the roster: said while the opening is
+    // still to be told (issue 1567).
+    ...(outside.length ? { notInThisFight: notInFightLine(outside) } : {}),
     difficulty: `${evaluation.verdict} for this party`,
     ...(evaluation.verdict === "deadly" || evaluation.verdict === "beyond_deadly"
       ? { warning: "This fight can kill characters. Telegraph the danger." }
@@ -732,10 +753,6 @@ function nextTurn(
   const anyone = advanceOrder(order, fromIndex, (entry) => entry.kind === "pc" || acts(entry));
   return anyone && { ...anyone, acts: false };
 }
-
-// Armor Class with every active effect folded in lives in
-// src/lib/dm/ac-effects.ts; re-exported for the callers that learned it here.
-export { acWithEffects };
 
 // Whose move the floor says it is lives in src/lib/dm/initiative-floor.ts
 // (issue 503 hands a companion's turn to the DM from the conscience, which
@@ -1087,7 +1104,7 @@ function handleDamageEnemy(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter. Call start_encounter first.", retry: true };
+    return noFightRefusal(campaign.id, "No active encounter. Call start_encounter first.", rawArguments);
   }
   let args: z.infer<typeof damageArgsSchema>;
   try {
@@ -1584,10 +1601,10 @@ export function applyEncounterCall(
   sheetsById: Map<string, CharacterSheet>,
   // pc_attack only: physical-dice roster and the call id its parked to-hit
   // roll answers on resume.
-  callContext?: { realDiceUserIds: Set<string>; toolCallId: string | null },
+  callContext?: { realDiceUserIds: Set<string>; toolCallId: string | null; prepared?: boolean },
 ): { result: ToolResult } {
   // Whose call it is, for what its damage counts toward (acting-party.ts).
-  const { result } = withActor(actorOfCall(toolName, rawArguments), () => encounterCall(campaign, turn, toolName, rawArguments, sheets, sheetsById, callContext));
+  const { result } = withActor(actorOfCall(toolName, rawArguments, (ref) => resolveSheetRef(ref, sheets, sheetsById)?.id), () => encounterCall(campaign, turn, toolName, rawArguments, sheets, sheetsById, callContext));
   return { result: settleLegendaryFollowUp(campaign, toolName, rawArguments, result) };
 }
 
@@ -1598,7 +1615,7 @@ function encounterCall(
   rawArguments: string,
   sheets: CharacterSheet[],
   sheetsById: Map<string, CharacterSheet>,
-  callContext?: { realDiceUserIds: Set<string>; toolCallId: string | null },
+  callContext?: { realDiceUserIds: Set<string>; toolCallId: string | null; prepared?: boolean },
 ): { result: ToolResult } {
   // A companion's unpaid share refuses its attack (issue 503,
   // src/lib/dm/party-conduct.ts).
@@ -1608,7 +1625,7 @@ function encounterCall(
   }
   switch (toolName) {
     case "start_encounter": {
-      const started = handleStartEncounter(campaign, rawArguments, sheets, turn.actor);
+      const started = handleStartEncounter(campaign, rawArguments, sheets, turn.actor, callContext?.prepared);
       // Entering combat is great stress for cackle fever (afflictions.ts).
       const stress = "error" in started ? [] : afflictionsAtCombatStart(campaign, turn.id);
       return { result: stress.length ? { ...started, afflictions: stress } : started };
@@ -1618,7 +1635,7 @@ function encounterCall(
       // person prepared.
       return {
         result: runPreparedEncounter(campaign, rawArguments, (startArguments) =>
-          applyEncounterCall(campaign, turn, "start_encounter", startArguments, sheets, sheetsById, callContext).result,
+          applyEncounterCall(campaign, turn, "start_encounter", startArguments, sheets, sheetsById, { realDiceUserIds: new Set(), toolCallId: null, ...callContext, prepared: true }).result,
         ),
       };
     case "pc_attack": {
@@ -2394,7 +2411,7 @@ function playSkippedEnemy(
   sheetsById: Map<string, CharacterSheet>,
 ): string[] | null {
   const played = runHeld(campaign, turn, { name: BACKSTOP_CALL, rawArguments: JSON.stringify({ enemyId }), toolCallId: null }, () =>
-    playSkippedEnemyNow(campaign, turn, encounter, enemyId, hidden, sheets, sheetsById),
+    onItsOwnTurn(enemyId, () => playSkippedEnemyNow(campaign, turn, encounter, enemyId, hidden, sheets, sheetsById)),
   );
   return isHeldPark(played) ? null : (played as string[]);
 }
@@ -2409,7 +2426,9 @@ registerNamedHeldRunner(BACKSTOP_CALL, (campaign, turn, call) => {
     return { ok: true, lines: [] };
   }
   const sheets = listSheets(campaign.id);
-  const lines = playSkippedEnemyNow(campaign, turn, encounter, enemyId, hiddenNow(encounter.id), sheets, new Map(sheets.map((sheet) => [sheet.id, sheet])));
+  const lines = onItsOwnTurn(enemyId, () =>
+    playSkippedEnemyNow(campaign, turn, encounter, enemyId, hiddenNow(encounter.id), sheets, new Map(sheets.map((sheet) => [sheet.id, sheet]))),
+  );
   postSkippedNote(campaign, turn, lines, true);
   return { ok: true, lines };
 });
@@ -2461,6 +2480,18 @@ function playSkippedEnemyNow(
   if (fled) {
     return [fled];
   }
+  // One whose nerve broke gets away or yields (issue 1501, morale-turn.ts):
+  // the attack played here would be refused, and it would stand still.
+  const broke = brokenTurn(campaign, turn, enemy, sheets, sheetsById);
+  if (broke) {
+    return [broke];
+  }
+  // A leader whose nerve held calls its broken side back (issue 1501,
+  // rally-turn.ts): its action, in place of the attack played below.
+  const rallied = rallyTurn(campaign, turn, enemy);
+  if (rallied) {
+    return [rallied];
+  }
   const lines: string[] = [];
   // Command's Approach walks it to its caster; within 5 feet its turn ends.
   const drawn = approachTurn(campaign, turn, enemy, sheets, sheetsById);
@@ -2481,25 +2512,36 @@ function playSkippedEnemyNow(
   if (!foes.length && !lash) {
     return [...lines, standStillLine(name, { why: "no_foe" })];
   }
-  const map = getBattleMapForEncounter(encounter.id);
-  const attackerToken = map ? getTokenByRef(map.id, enemy.id) : null;
   const ordered = dominationOrderOf(enemy.conditions, enemy.conditionMeta as Record<string, Record<string, unknown>>);
   const forced = lash ?? (ordered && foes.some((foe) => foe.id === ordered) ? ordered : null);
-  const ranked = forced
-    ? [forced]
-    : rankEnemyTargets(
-        attackerToken ? { x: attackerToken.x, y: attackerToken.y } : null,
-        foes.map((foe) => {
-          const token = map ? getTokenByRef(map.id, foe.id) : null;
-          const conditions = (foe.kind === "sheet" ? foe.sheet.conditions : foe.enemy.conditions).map((entry) => entry.toLowerCase());
-          return {
-            characterId: foe.id,
-            ac: foe.kind === "sheet" ? acWithEffects(campaign.id, foe.sheet) : enemyAcWithEffects(campaign.id, foe.enemy),
-            position: token ? { x: token.x, y: token.y } : null,
-            unseen: conditions.includes("hidden") || conditions.includes("invisible"),
-          };
-        }),
-      );
+  // A hero its side has not found is not the server's to pick either (issue
+  // 1501, enemy-found.ts): the attack played here would be refused at the
+  // AI's table and land at a person's, so the rule is kept before the pick,
+  // whoever asked for the turn. One in its side's plain view is found here.
+  const aimable = forced
+    ? foes
+    : foes.flatMap((foe): Combatant[] => {
+        if (foe.kind !== "sheet") {
+          // One the party has not been shown is not named by a creature
+          // fighting for the party: its badge does not mark it either.
+          return foe.side === "foe" && hidden.has(foe.id) ? [] : [foe];
+        }
+        const settled = settleFinding(campaign, live, enemy, foe.sheet);
+        if (settled.note) {
+          lines.push(sightedLine(foe.name));
+        }
+        const fresh = settled.found ? getSheetById(foe.id) : null;
+        return fresh ? [{ ...foe, sheet: fresh }] : [];
+      });
+  // All of them hidden from it: it looks for them (enemy-search-turn.ts).
+  const searched = aimable.length ? null : searchTurn(campaign, turn, enemy, name);
+  if (searched) {
+    return [...lines, searched];
+  }
+  // Whom its wits send it for, best first (issue 1501, wits-turn.ts): the
+  // ranking the board's badge showed the table before this turn came.
+  // The fight read again: Command's walk above spent some of its movement.
+  const ranked = forced ? [forced] : rankFoes(campaign, getActiveEncounter(campaign.id) ?? live, enemy, aimable).map((aim) => aim.id);
   // Its breath, or another limited action of its block, when one is ready
   // and worth the turn (src/lib/dm/enemy-special.ts): before this the turn
   // the server played only ever swung an attack, so a dragon the storyteller
@@ -3433,18 +3475,36 @@ export function handOnEnemyTurns(campaign: Campaign, turn: DmTurn, play: boolean
   if (due.length) {
     recordEnemyTurnEnds(campaign.id, encounter, due);
   }
+  openTurnUpNext(campaign, due.length > 0);
+  return null;
+}
+
+// The enemies before the character up next have had their turns: the hold
+// lifts and theirs begins (src/lib/dm/held-turn.ts), with what the pass left
+// for after them, the round turning over and the dying's saves (issue 713).
+function openTurnUpNext(campaign: Campaign, enemiesPlayed: boolean) {
   releaseEnemyHold(campaign);
-  // The enemies before the character up next have had their turns: theirs
-  // begins (src/lib/dm/held-turn.ts).
   beginHeldTurn(campaign, true);
-  // What the pass left for after them: the round turning over, the dying's
-  // saves (issue 713).
   finishPass(campaign);
-  if (due.length) {
+  if (enemiesPlayed) {
     deathSaveAsTurnBegins(campaign);
   }
   publishEncounter(campaign.id);
-  return null;
+}
+
+// The last enemy the turn up next was held for has left the fight without
+// taking its turn (src/lib/dm/fight-removal.ts): nobody is left to hand the
+// turn on, so it opens now, and a table the AI runs is woken for a turn it
+// plays, as after any other pass.
+export function openTurnHeldForNobody(campaign: Campaign) {
+  const encounter = getActiveEncounter(campaign.id);
+  if (!encounter?.orderReady || enemiesDue(encounter).length) {
+    return;
+  }
+  openTurnUpNext(campaign, true);
+  if (!personRunsTable(campaign)) {
+    wakeForNextTurn(campaign);
+  }
 }
 
 // The floor held for the enemies' turns opens into the fight's floor.

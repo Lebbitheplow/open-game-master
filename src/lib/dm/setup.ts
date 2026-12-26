@@ -14,7 +14,7 @@ import { publishPersisted } from "@/lib/events";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { requestDmMessage } from "@/lib/dm/model";
 import { partyStoryOf, partyStorySetupLines } from "@/lib/dm/party-story";
-import { backgroundWords, classWords, raceWords } from "@/lib/sheet-words";
+import { backgroundWords, callingWords, raceWords } from "@/lib/sheet-words";
 import { defaultClock } from "@/lib/dm/calendar";
 import { getClock, setClockInstant } from "@/lib/db/clock";
 import { getCurrentLocation, upsertCurrentLocation } from "@/lib/db/locations";
@@ -42,7 +42,7 @@ export async function runStorySetup(campaignId: string) {
   const preset = presetFor(settingHere(campaign));
   const sheets = listSheets(campaignId);
   const party = sheets
-    .map((sheet) => `- ${sheet.name}: level ${sheet.level} ${raceWords(sheet)} ${classWords(sheet.class)}${sheet.subclass ? ` (${sheet.subclass})` : ""}, background ${backgroundWords(sheet) || "unknown"}${sheet.hopes ? `; their player hopes the story holds: ${sheet.hopes}` : ""}`)
+    .map((sheet) => `- ${sheet.name}: level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}, background ${backgroundWords(sheet) || "unknown"}${sheet.hopes ? `; their player hopes the story holds: ${sheet.hopes}` : ""}`)
     .join("\n");
 
   const worldHints = [

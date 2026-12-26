@@ -14,8 +14,12 @@ import {
   normalizeLoreInput,
   normalizeLoreStyle,
   loreBodyOverflow,
+  sealedFence,
   stripSecretBlocks,
+  withWriting,
 } from "@/lib/dm/world-lore-logic";
+import { loreReaderFor } from "@/lib/dm/lore-reader";
+import { hasWriting, writtenIn } from "@/lib/language/table-dictionaries";
 import { loreEntryBodySchema } from "@/lib/schemas/lore-entry";
 import { isUploadedImagePath, isUploadedPdfPath } from "@/lib/uploads";
 import { publishEphemeral } from "@/lib/events";
@@ -23,6 +27,8 @@ import { recordsChanged } from "@/lib/workshop/record-events";
 import { normalizeLoreAliases, normalizeLorePriority } from "@/lib/dm/lore-keys-logic";
 import { loreAliasesOf, setLoreAliases } from "@/lib/db/world-forge";
 import { playerLore } from "@/lib/worldforge/player-view-logic";
+import { engineLine } from "@/lib/i18n/engine-lines";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -55,13 +61,20 @@ export async function GET(
   // text would key the totals to other words, and every reading would roll
   // them afresh for the other side.
   const asRolled = (entry: ReturnType<typeof listLoreEntries>[number]) => (table && hasInlineDice(entry.body) ? loreAsRolled(campaignId, entry) : entry);
-  if (dm && new URL(request.url).searchParams.get("as") === "player") {
+  const query = new URL(request.url).searchParams;
+  if (dm && query.get("as") === "player") {
     // The player's view reads the numbers the players read.
-    return Response.json(playerLore(listLoreEntries(campaignId).map(asRolled)));
+    return Response.json(playerLore(listLoreEntries(campaignId).map(asRolled), writtenIn(campaignId)));
   }
   const entries = loreVisibleTo(listLoreEntries(campaignId), dm, context.user.id);
   const aliases = dm ? loreAliasesOf(campaignId) : new Map<string, string[]>();
-  // A secret passage never crosses the wire to a player's browser.
+  // A secret passage never crosses the wire to a player's browser, nor the
+  // words of one written in a language none of their heroes reads.
+  const reader = loreReaderFor(campaignId, context.user.id);
+  const written = writtenIn(campaignId);
+  // An agent program's read (src/lib/agents): how a passage looks on the page
+  // is words nobody can follow, and would only lengthen what it reads.
+  const page = query.get("for") !== "model";
   return Response.json({
     entries: dm
       ? entries.map((entry) => ({
@@ -69,9 +82,16 @@ export async function GET(
           // The other names an entry is found by are the GM's working: an
           // alias can be the very name a secret hides behind.
           aliases: aliases.get(entry.id) ?? [],
+          // The browser has no dictionary to write a passage with, so a page
+          // with one comes twice more: as the GM reads it, how each passage
+          // looks beside its words, and as a player who reads none of it
+          // holds it, for the handout the GM prints or shares.
+          ...(page && hasWriting(entry.body, written)
+            ? { writtenBody: withWriting(entry.body, written), playerBody: stripSecretBlocks(entry.body, { sealed: sealedFence, original: written }) }
+            : {}),
           ...(table && hasInlineDice(entry.body) ? { rolled: keptInlineTotals(campaignId, loreSubject(entry.id), entry.body) } : {}),
         }))
-      : entries.map((entry) => ({ ...entry, body: stripSecretBlocks(asRolled(entry).body) })),
+      : entries.map((entry) => ({ ...entry, body: stripSecretBlocks(asRolled(entry).body, page ? reader : { ...reader, original: undefined }) })),
   });
 }
 
@@ -80,31 +100,32 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
+  const t = requestT(request);
   const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = loreEntryBodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid lore entry." }, { status: 400 });
+    return Response.json({ error: t("Invalid lore entry.") }, { status: 400 });
   }
   const raw = parsed.data;
   // Over the cap is refused with what would be lost, never cut (issue #302).
   const overflow = loreBodyOverflow(raw.body);
   if (overflow) {
-    return Response.json({ error: overflow }, { status: 400 });
+    return Response.json({ error: engineLine(overflow, t) }, { status: 400 });
   }
   const input = normalizeLoreInput(raw);
   if (!input) {
-    return Response.json({ error: "Invalid lore entry." }, { status: 400 });
+    return Response.json({ error: t("Invalid lore entry.") }, { status: 400 });
   }
   // The picture went through /api/upload first; only a path this app wrote
   // is accepted, and anything else is refused rather than sanitized.
   if (raw.imagePath !== undefined && raw.imagePath !== "" && !isUploadedImagePath(raw.imagePath)) {
-    return Response.json({ error: "Not an uploaded file." }, { status: 400 });
+    return Response.json({ error: t("Not an uploaded file.") }, { status: 400 });
   }
   if (raw.attachmentPath !== undefined && raw.attachmentPath !== "" && !isUploadedPdfPath(raw.attachmentPath)) {
-    return Response.json({ error: "Not an uploaded PDF." }, { status: 400 });
+    return Response.json({ error: t("Not an uploaded PDF.") }, { status: 400 });
   }
   const entry = insertLoreEntry({
     campaignId,

@@ -20,6 +20,7 @@ import { HandSummonPick, PillChoice } from "@/app/campaigns/[campaignId]/HandSum
 import { mixRecord, stepMix, summonKindLabel, summonMix, summonPick } from "@/lib/battlemap/hand-summon";
 import type { SummonCatalogue } from "@/lib/srd/summon-spells";
 import { petFormOptions, petFormTyped, type PetFormCatalogue } from "@/lib/dm/pet-form-logic";
+import { hitDiceLeft } from "@/lib/srd/hit-dice-left";
 
 // The translator's shape, for the label helpers below: `t` comes in first
 // (src/lib/story-window.ts).
@@ -60,13 +61,6 @@ const SHARE_KEYS = {
 
 function sharesOf(t: T): Array<{ value: string; label: string }> {
   return (Object.keys(SHARE_KEYS) as Array<keyof typeof SHARE_KEYS>).map((value) => ({ value, label: t(SHARE_KEYS[value]) }));
-}
-
-function hitDiceLeft(sheet: CharacterSheet): number {
-  if (sheet.hitDicePools?.length) {
-    return sheet.hitDicePools.reduce((sum, pool) => sum + Math.max(0, pool.total - pool.spent), 0);
-  }
-  return Math.max(0, sheet.hitDice.total - sheet.hitDice.spent);
 }
 
 function enemyLabel(enemy: Enemy): string {

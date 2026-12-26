@@ -10,7 +10,7 @@ What each setup needs from the machine:
 | Setup | Machine |
 |---|---|
 | A human GM, an API key or an agent program | Any machine that runs Node or Docker; 2 GB of memory is comfortable. No graphics card. |
-| A local model, the minimum | 16 GB of graphics memory (a 16 GB card, or 24 GB of memory on a Mac) for gpt-oss-20b: 90 to 160 seconds a turn on an AMD BC-250 |
+| A local model, the minimum | 16 GB of graphics memory (a 16 GB card, or 24 GB of memory on a Mac) for Qwen4-35B-A3B at UD-IQ2_XXS: a median of 30 seconds a turn on an AMD BC-250 |
 | A local model, recommended | About 28 GB for Qwen3.6-35B-A3B at Q4, 45 GB at Q8: a median of 90 seconds a turn on a Framework Desktop (Ryzen AI Max+ 395, 128 GB shared) |
 | Local pictures (ComfyUI) | 8 GB of graphics memory or more for an SDXL-class model, on top of a local model's share ([image-generation.md](image-generation.md)) |
 
@@ -27,7 +27,15 @@ Software:
     `http://127.0.0.1:8001`, the address the app looks at first. The recommended
     model is Qwen3.6-35B-A3B
     ([text-backends.md](text-backends.md#the-recommended-gm-model-qwen36-35b-on-llamacpp)),
-    or gpt-oss-20b on a 16 GB card.
+    or Qwen4-35B-A3B on a 16 GB card
+    ([its command](text-backends.md#the-16-gb-tier-qwen4-35b-a3b)), with
+    gpt-oss-20b as the alternative there. Download the latest llama.cpp
+    release for your machine: the CUDA build for an NVIDIA card (Windows or
+    Linux), the Vulkan build for AMD (ROCm/HIP builds also work on supported
+    cards) and Intel Arc, the macOS build on Apple silicon. The same flags work
+    on Windows, Linux and macOS; on a machine whose graphics share system
+    memory (a Mac, an AMD Ryzen AI Max, a small board like the BC-250) add
+    `--cache-ram 0`.
     A server that lists exactly one chat model runs it with no model chosen;
     with several, pick one in the guided setup. Or:
   - any other model server with tool calling (Ollama, LM Studio, vLLM, TabbyAPI,
@@ -41,7 +49,8 @@ Software:
     ([agent-harness.md](agent-harness.md)).
 
   A local model needs at least 16 GB of graphics memory (a 16 GB card, or 24 GB
-  of memory on a Mac): gpt-oss-20b is the minimum, and the recommended
+  of memory on a Mac): Qwen4-35B-A3B at UD-IQ2_XXS is the pick at the
+  minimum, with gpt-oss-20b as the alternative, and the recommended
   Qwen3.6-35B-A3B needs about 28 GB at Q4
   ([text-backends.md](text-backends.md#hardware-for-a-local-model)). Below 16 GB
   is not supported. The storyteller needs a context window of at least 64K tokens

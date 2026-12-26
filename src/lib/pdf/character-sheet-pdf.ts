@@ -290,7 +290,7 @@ function drawHeader(ctx: Ctx, c: PdfCharacter) {
     ["Background", titleCase(c.background)],
     ["Alignment", c.alignment],
     ["Experience", String(c.xp)],
-    ["Subclass", c.subclass],
+    ["Subclass", classes.map((entry) => entry.subclass).filter(Boolean).join(" / ") || c.subclass],
   ];
   cells.forEach(([label, value], i) => {
     const col = i % 3;

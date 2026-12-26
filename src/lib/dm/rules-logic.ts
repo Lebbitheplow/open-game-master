@@ -186,9 +186,13 @@ export const REST_VARIANT_LINES: Record<VariantRules["restVariant"], string> = {
     "Heroic rests: a short rest takes 5 minutes and a long rest only requires 1 hour of downtime.",
 };
 
+// What the storyteller is told of the Level Up add-on, only where it is on.
+const LEVEL_UP_LINE =
+  "Level Up add-on: fatigue and strife are tracks of seven levels beside exhaustion, laid with set_condition \"fatigue\" or \"strife\" (a character gains one level a call; on an enemy \"fatigue 3\" sets that level). Use them where a Level Up creature, item or event says so; an SRD source still gives exhaustion, and neither is ever turned into the other. \"rattled\" (no reactions), \"doomed\" (dies within a day), \"slowed\" and \"confused\" are conditions too. The server applies every level's effect, and a long rest lowers each track by one; clear_condition removes one level.";
+
 // One line per non-default toggle; empty string when everything is stock.
-export function renderVariantRules(variant: VariantRules): string {
-  const lines: string[] = [];
+export function renderVariantRules(variant: VariantRules, levelUp = false): string {
+  const lines: string[] = levelUp ? [`- ${LEVEL_UP_LINE}`] : [];
   for (const key of Object.keys(VARIANT_RULE_LINES) as Array<
     Exclude<keyof VariantRules, "restVariant">
   >) {

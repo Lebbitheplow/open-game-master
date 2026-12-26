@@ -118,12 +118,12 @@ await test("A feature's healing goes through the same door: a mummy-rotted necro
   // Healer and Spirit Projection wrote hit points straight and skipped what
   // bars regaining them (src/lib/dm/regain.ts).
   const { caster } = await import("./lib/enforce-spell-kit.mjs");
-  const hooks = await import("../src/lib/dm/authored-hooks.ts");
+  const hooks = await import("../src/lib/dm/ar-ws-harvest.ts");
   await kit.endFight();
   const mage = world.addHero({ ...caster("wizard", "int", ["Ray of Sickness"], [], 9), maxHp: 60, subclass: "School of Necromancy" });
   await kit.fight(1);
   const [foe] = world.enemies();
-  const harvest = () => hooks.authoredOnKill(world.campaign(), world.encounter(), foe, mage.id, false, { level: 1, school: "necromancy" });
+  const harvest = () => hooks.grimHarvest(world.campaign(), world.encounter(), foe, mage.id, { level: 1, school: "necromancy" });
   world.patch(mage.id, { currentHp: 10, conditions: [ROT], conditionMeta: { [ROT]: { source: "mummy" } } });
   const cursed = harvest();
   assert.equal(world.sheet(mage.id).currentHp, 10, JSON.stringify(cursed));
@@ -133,7 +133,7 @@ await test("A feature's healing goes through the same door: a mummy-rotted necro
   await kit.fight(1);
   const [next] = world.enemies();
   world.patch(mage.id, { currentHp: 10, conditions: [], conditionMeta: {} });
-  hooks.authoredOnKill(world.campaign(), world.encounter(), next, mage.id, false, { level: 1, school: "necromancy" });
+  hooks.grimHarvest(world.campaign(), world.encounter(), next, mage.id, { level: 1, school: "necromancy" });
   assert.equal(world.sheet(mage.id).currentHp, 13);
 });
 

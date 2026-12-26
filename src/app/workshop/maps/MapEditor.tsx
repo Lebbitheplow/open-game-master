@@ -29,17 +29,19 @@ import type { MapToast } from "@/app/campaigns/[campaignId]/MapToasts";
 import { skinSwatches } from "@/app/campaigns/[campaignId]/mapUi";
 import { useCatalogue, usePaintedGround, usePaintedPreference } from "@/app/campaigns/[campaignId]/useMapPaint";
 import {
-  LIBRARY_CAPS,
   MODES,
   canvasToolFor,
   isPaintMode,
   mapHotkeyGroups,
+  surfaceCaps,
   useMapHotkeys,
   type MapTools,
 } from "@/app/campaigns/[campaignId]/MapToolbox";
 import { usePainter } from "@/app/campaigns/[campaignId]/usePainter";
+import { useMovingParts } from "@/app/campaigns/[campaignId]/useMovingParts";
 import { THEME_LABELS, type LibraryState, type PreparedMap } from "@/app/workshop/maps/types";
 import { useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // One prepared map, open for editing, in the editor's shape (docs/visual-
 // overhaul-plan.md 4.2): the name and the big actions along the top, the tool
@@ -84,6 +86,7 @@ export function MapEditor({
   remove,
   npcNames,
   toasts,
+  refuse,
   inSheet = false,
 }: {
   selected: PreparedMap;
@@ -100,6 +103,8 @@ export function MapEditor({
   npcNames?: readonly string[];
   // Refusals and confirmations, raised by the caller that made the request.
   toasts: MapToast[];
+  // Raises one of those for a refusal this side already knows.
+  refuse: (text: string) => void;
   // True inside the workshop's sheet, whose close button needs the corner.
   inSheet?: boolean;
 }) {
@@ -167,12 +172,22 @@ export function MapEditor({
     save: (next) => patch(next as Record<string, unknown>),
     kinds: ["labels", "props", "lights", "doors", "zones"],
   });
+  const caps = surfaceCaps("library", hostOffers(useCapabilities(), "movingParts"));
+  const moving = useMovingParts({
+    parts: selected.movingParts,
+    width: selected.width,
+    height: selected.height,
+    active: tools.mode === "part",
+    save: (movingParts) => patch({ movingParts }),
+    refuse,
+    lists: { maps: state.maps.filter((map) => map.id !== selected.id), objects: catalogue?.objects, ownSets: resolved.sets },
+  });
   const openKeys = useCallback(() => setKeysOpen(true), []);
   useMapHotkeys({
     enabled: true,
     tools,
     onTools,
-    caps: LIBRARY_CAPS,
+    caps,
     undo,
     onHelp: openKeys,
     onDelete: tools.mode === "select" ? selection.remove : undefined,
@@ -316,7 +331,7 @@ export function MapEditor({
         primary={primary}
         tools={tools}
         onTools={onTools}
-        caps={LIBRARY_CAPS}
+        caps={caps}
         onHelp={openKeys}
         toasts={toasts}
         closeGap={inSheet}
@@ -324,7 +339,7 @@ export function MapEditor({
           <MapOptions
             tools={tools}
             onTools={onTools}
-            caps={LIBRARY_CAPS}
+            caps={caps}
             counts={{
               lights: selected.lights.length,
               labels: selected.labels.length,
@@ -339,6 +354,7 @@ export function MapEditor({
             objects={catalogue?.objects}
             ownSets={resolved.sets}
             backdropPanel={backdropPanel}
+            partsPanel={moving.panel}
             rollPanel={
               <MapRollPanel
                 width={selected.width}
@@ -369,7 +385,7 @@ export function MapEditor({
             doors={selected.doors}
             zones={selected.zones}
             overlayPath={selected.overlayPath}
-            tool={canvasToolFor(tools, LIBRARY_CAPS)}
+            tool={canvasToolFor(tools, caps)}
             zoomable
             contain
             guard
@@ -399,6 +415,8 @@ export function MapEditor({
                 ],
               })
             }
+            onPart={moving.onPart}
+            parts={moving.marks}
             onPick={pick}
             onSelect={selection.onSelect}
             selected={tools.mode === "select" ? selection.boxes : undefined}
@@ -416,7 +434,7 @@ export function MapEditor({
             extra={
               selected.seed ? (
                 <span className="flex shrink-0 items-baseline gap-1.5">
-                  <span className="font-display text-[8px] uppercase tracking-[0.16em] text-stone-600">{t("Seed")}</span>
+                  <span className="font-display text-(length:--text-caps) uppercase tracking-[0.16em] text-stone-600">{t("Seed")}</span>
                   <span className="font-code text-[10px] text-stone-300">{selected.seed}</span>
                 </span>
               ) : null
@@ -501,7 +519,7 @@ export function MapEditor({
         }
       />
       {selection.dialog}
-      <HotkeyOverlay open={keysOpen} onOpenChange={setKeysOpen} groups={mapHotkeyGroups(LIBRARY_CAPS)} />
+      <HotkeyOverlay open={keysOpen} onOpenChange={setKeysOpen} groups={mapHotkeyGroups(caps)} />
     </>
   );
 }

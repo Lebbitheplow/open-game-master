@@ -2,9 +2,10 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { closeStandInTurn, openStandInTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { publishEphemeral } from "@/lib/events";
 import { getActiveBoard, getEnemy, listEnemies, patchEnemyHp } from "@/lib/db/encounters";
-import { deleteToken, getBattleMapForEncounter, listStandings, type BattleMap } from "@/lib/db/battle-maps";
+import { deleteToken, getBattleMapForEncounter, getTokenByRef, listStandings, type BattleMap } from "@/lib/db/battle-maps";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
-import { dropFeetOf, hasDrop, heldAloft, overDrop } from "@/lib/battlemap/drop-logic";
+import { dropFeetOf, hasDrop, heldAloft, inPit, overDrop } from "@/lib/battlemap/drop-logic";
+import { PIT_FEET, type XY } from "@/lib/battlemap/types";
 import { footprintLookup } from "@/lib/battlemap/view";
 import { enemyFalls } from "@/lib/dm/enemy-fall";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
@@ -81,6 +82,54 @@ export function settleDrops(campaign: Campaign, turn?: DmTurn): string[] {
   return lines;
 }
 
+// A creature that a floor dropped into a pit, or a push sent over its edge,
+// falls the pit's ten feet and stays in it, prone and still in the fight: it
+// climbs out on its own turn. `refIds` are the ones that fell; whoever flies
+// or is held aloft does not.
+export function fallIntoPit(campaign: Campaign, refIds: readonly string[], turn?: DmTurn): string[] {
+  const encounter = getActiveBoard(campaign.id);
+  const map = encounter ? getBattleMapForEncounter(encounter.id) : null;
+  if (!encounter || !map || !refIds.length) {
+    return [];
+  }
+  const enemiesById = new Map(listEnemies(encounter.id).map((enemy) => [enemy.id, enemy]));
+  const footprintOf = footprintLookup(enemiesById);
+  const falling = listStandings(map.id).filter((token) => {
+    if (!refIds.includes(token.refId) || token.movement === "fly" || (token.kind === "enemy" && enemiesById.get(token.refId)?.status !== "alive")) {
+      return false;
+    }
+    const conditions = token.kind === "pc" ? (getSheetById(token.refId)?.conditions ?? []) : (enemiesById.get(token.refId)?.conditions ?? []);
+    return !heldAloft(conditions) && inPit(map.terrain, map.width, map.height, token, footprintOf(token));
+  });
+  if (!falling.length) {
+    return [];
+  }
+  const rolls = turn ?? openStandInTurn(campaign.id);
+  try {
+    const sheets = listSheets(campaign.id);
+    const sheetsById = new Map(sheets.map((sheet) => [sheet.id, sheet]));
+    return falling.map((token) => fall(campaign, rolls, map, encounter, token, sheets, sheetsById, PIT_FEET));
+  } finally {
+    if (!turn) {
+      closeStandInTurn(rolls);
+    }
+    publishEncounter(campaign.id);
+  }
+}
+
+// A push or a pull over the edge of a pit: the creature falls in. One that
+// was already down there is only shoved along its floor.
+export function pushedIntoPit(campaign: Campaign, refId: string, from: XY, turn?: DmTurn): string[] {
+  const encounter = getActiveBoard(campaign.id);
+  const map = encounter ? getBattleMapForEncounter(encounter.id) : null;
+  const token = map ? getTokenByRef(map.id, refId) : null;
+  if (!map || !token) {
+    return [];
+  }
+  const footprint = footprintLookup(new Map(listEnemies(map.encounterId).map((enemy) => [enemy.id, enemy])))(token);
+  return inPit(map.terrain, map.width, map.height, from, footprint) ? [] : fallIntoPit(campaign, [refId], turn);
+}
+
 function fall(
   campaign: Campaign,
   turn: DmTurn,
@@ -89,16 +138,23 @@ function fall(
   token: ReturnType<typeof listStandings>[number],
   sheets: ReturnType<typeof listSheets>,
   sheetsById: Map<string, ReturnType<typeof listSheets>[number]>,
+  // A pit's depth: they land in it and stay on the board. Absent, the chasm.
+  pitFeet?: number,
 ): string {
-  const feet = dropFeetOf(map);
+  const feet = pitFeet ?? dropFeetOf(map);
+  const into = pitFeet ? "pit" : "chasm";
   const where = `(${token.x},${token.y})`;
   if (token.kind === "enemy") {
     const enemy = getEnemy(token.refId);
     if (!enemy) {
-      return `${token.name} falls into the chasm at ${where}.`;
+      return `${token.name} falls into the ${into} at ${where}.`;
     }
     const outcome = enemyFalls(campaign, turn, encounter, enemy, feet, sheets, sheetsById);
     const after = getEnemy(enemy.id);
+    if (pitFeet) {
+      const hurt = typeof outcome.fall === "string" ? ` (${outcome.fall})` : "";
+      return `${enemy.displayName} falls ${feet} feet into the pit at ${where}${hurt}${after?.status === "alive" ? " and has to climb out" : ""}.`;
+    }
     // Down there it is out of the fight, alive or not.
     if (after && after.status === "alive") {
       patchEnemyHp(after.id, after.currentHp, "fled");
@@ -108,15 +164,18 @@ function fall(
   }
   const sheet = getSheetById(token.refId);
   if (!sheet) {
-    return `${token.name} falls into the chasm at ${where}.`;
+    return `${token.name} falls into the ${into} at ${where}.`;
   }
   const dice = fallingDamageDice(feet);
   if (dice === "0") {
-    return `${sheet.name} drops into the chasm at ${where}, unhurt, and is off the board until the GM places them back.`;
+    return `${sheet.name} drops into the ${into} at ${where}, unhurt${pitFeet ? "" : ", and is off the board until the GM places them back"}.`;
   }
-  const rolled = sourceDamage(campaign, turn, fallSource(), { characterId: sheet.id, targets: [sheetTarget(sheet)] }, thrownSaid("fall_into", dice, { type: "bludgeoning", at: feet }));
+  // "fall", not "fall_into": that sentence names a trap, and here there is none.
+  const rolled = sourceDamage(campaign, turn, fallSource(), { characterId: sheet.id, targets: [sheetTarget(sheet)] }, thrownSaid("fall", dice, { type: "bludgeoning", at: feet }));
   const watch = openFall(campaign.id, sheet.id);
-  applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { noCreature: true, amount: rolled.total, type: "bludgeoning", knocksProne: true, reason: "the chasm" });
+  applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { noCreature: true, amount: rolled.total, type: "bludgeoning", knocksProne: true, reason: `the ${into}` });
   watch.close(rolled.total);
-  return `${sheet.name} falls ${feet} feet into the chasm at ${where}: ${rolled.total} bludgeoning, prone at the bottom, off the board until the GM places them back.`;
+  return pitFeet
+    ? `${sheet.name} falls ${feet} feet into the pit at ${where}: ${rolled.total} bludgeoning, prone at the bottom, and has to climb out.`
+    : `${sheet.name} falls ${feet} feet into the chasm at ${where}: ${rolled.total} bludgeoning, prone at the bottom, off the board until the GM places them back.`;
 }

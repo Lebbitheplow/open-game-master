@@ -133,6 +133,24 @@ await test("A campaign made in the world starts in its first realm, with the res
   assert.equal(listRealms(plain.id)[0].name, "", "a table with no pack writes no realm");
 });
 
+await test("A world built on Level Up starts its campaigns with the add-on on, and an edited pack still says so.", async () => {
+  const installed = await installWorldPack({ ...base, id: "twin_levels", levelUp: true });
+  assert.ok(installed.ok, installed.error);
+  resetWorldPackCache();
+  const make = (worldPack) =>
+    createCampaign(world.owner.id, { title: "x", description: "", theme: "", maxPlayers: 4, startingLevel: 1, difficulty: "normal", gameSettings: { genre: "high_fantasy", worldPack } });
+  assert.equal(make("twin_levels").gameSettings.levelUp, true);
+  assert.equal(make("twin_shores").gameSettings.levelUp, false, "a world that says nothing leaves it off");
+  const { cloneCampaign } = await import("../src/lib/db/campaign-clone.ts");
+  const { updateGameSettings, getCampaignById } = await import("../src/lib/db/campaigns.ts");
+  const off = make("twin_levels");
+  updateGameSettings(off.id, { levelUp: false });
+  const copy = cloneCampaign(world.owner.id, off.id);
+  assert.equal(getCampaignById(copy.campaign.id).gameSettings.levelUp, false, "a copy keeps the add-on off, as its table had it");
+  assert.equal(finishDraft(draftFromPack(worldPackSchema.parse({ ...base, levelUp: true }))).levelUp, true);
+  assert.equal("levelUp" in finishDraft(draftFromPack(worldPackSchema.parse(base))), false);
+});
+
 await test("A workshop of several lands compiles into a pack draft that names them, home first.", () => {
   const bundle = workshopBundleSchema.parse({
     kind: "odm.workshop",

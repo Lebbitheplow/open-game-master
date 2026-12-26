@@ -10,7 +10,8 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
 import { getEncounter, getEnemy, listEnemies, type EncounterEnemy } from "@/lib/db/encounters";
 import { latestAppearance, survivorsOfLastFight } from "@/lib/db/foe-history";
-import { carriedState, foesAboutLine, lastFightLine, namesSurvivor, owedXp } from "@/lib/dm/foe-carry-logic";
+import { dormantOf } from "@/lib/db/level-up-switch";
+import { carriedState, foesAboutLine, lastFightLine, lyingKnockedOut, namesSurvivor, owedXp } from "@/lib/dm/foe-carry-logic";
 import type { AbilityLedger } from "@/lib/dm/monster-abilities";
 import { unknownRef, type ToolError } from "@/lib/dm/tool-errors";
 import { resolveMonster } from "@/lib/bestiary";
@@ -126,12 +127,16 @@ export function arrivalsFor(
     }
     // A creature that left this same fight and comes back to it was paid
     // for on its first row already.
-    const xp = sameFight ? 0 : owedXp(prev.xp, fight.outcome);
+    const xp = sameFight ? 0 : owedXp(prev.xp, fight.outcome, lyingKnockedOut(prev));
     const pool = fight.legendary.pools[prev.id];
     const ledger = fight.legendary.abilities?.[prev.id];
     const keep = !carried.rested && (pool || ledger);
+    // The levels it holds at a table that switched the Level Up add-on off go
+    // with it unseen, as a hero's wait on the sheet: they were left on the old
+    // row, and switching on again did not bring them back.
+    const waiting = dormantOf("encounter_enemies", prev.id);
     carries.push({
-      arrives: { currentHp: carried.currentHp, conditions: carried.conditions, conditionMeta: carried.conditionMeta, xp, carriedFrom: prev.id },
+      arrives: { currentHp: carried.currentHp, conditions: [...carried.conditions, ...waiting.conditions], conditionMeta: { ...carried.conditionMeta, ...waiting.meta }, xp, carriedFrom: prev.id },
       knockedOut: carried.knockedOut,
       line: carried.line,
       ...(sameFight ? { rejoin: prev.id } : {}),

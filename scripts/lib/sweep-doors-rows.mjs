@@ -269,6 +269,26 @@ const ENEMY_ACTION = {
     },
     args: (t) => ({ targetEnemyId: far(t) }),
   },
+  // The second goblin's nerve has failed and the first is their captain: the
+  // AI's rally is the side's leader's alone (src/lib/dm/rally.ts).
+  rally: {
+    prelude: async (t) => {
+      const { setEnemyBroken } = await import("../../src/lib/db/encounters.ts");
+      t.kit.setEnemy(adj(t), { stats: { cr: 1 } });
+      setEnemyBroken(far(t), true);
+    },
+    args: () => ({}),
+  },
+  // Brom hid in a corner walled off from the field, so the goblins' side has
+  // not found him (src/lib/dm/enemy-search.ts).
+  search: {
+    prelude: (t) => {
+      t.kit.openField([[1, 0, "#"], [0, 1, "#"], [1, 1, "#"]]);
+      t.kit.place(t.brom.id, 0, 0);
+      t.world.patch(t.brom.id, { conditions: ["hidden"], conditionMeta: { hidden: { rounds: 10, stealth: 12 } } });
+    },
+    args: () => ({}),
+  },
 };
 
 export function enemyRows(catalog) {

@@ -2,12 +2,15 @@
 // spell planned by aoe-spell.ts, an enemy's breath or spell by enemy-casting.ts,
 // a trap). Split out of encounter-tools-extra.ts; never imports encounter-tools.
 
+import { outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes";
+import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { sheetIntelligence, sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
 import { proofUnresisted } from "@/lib/dm/genre-gh-proof";
 import { echoAreaSave } from "@/lib/dm/mt-fb-echo";
 import { beguilingBroken } from "@/lib/dm/mt-fb-arrow-riders";
 import { magicImmunityNote } from "@/lib/dm/monster-traits";
 import { abilityAreaShape, areaProblem, spellAreaShape } from "@/lib/dm/aoe-shape";
+import { aimAtHero, aimsAtNamed } from "@/lib/dm/enemy-found";
 import { spellFactsFor } from "@/lib/content";
 import { bindsWorthResisting } from "@/lib/dm/legendary-logic";
 import { elementalAdeptApplies, flamesOfPhlegethosApplies, floorDamageDice, rerollOnesDice } from "@/lib/srd/feat-combat";
@@ -63,14 +66,18 @@ import { textKey } from "@/lib/language/text-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { spellReachProblem, spellWardOn } from "@/lib/dm/cast-reach";
 import { partsTaken, partsTotal, splitDamageExpression, type DamagePart } from "@/lib/dm/aoe-parts";
-import { landTypedParts } from "@/lib/dm/enemy-blow";
+import { endingOf, landTypedParts } from "@/lib/dm/enemy-blow";
+import { moraleAfterBlow } from "@/lib/dm/morale";
 import { castingHold, outOfReach } from "@/lib/dm/spell-planes";
 import { castPrismaticSpray, isPrismaticSpray } from "@/lib/dm/prismatic";
 import { badArguments, unknownRef, type ToolResult } from "@/lib/dm/tool-errors";
 import { swallowCover } from "@/lib/dm/swallow";
 import { markSpellDamage } from "@/lib/dm/spell-damage-mark";
 import { spellKill } from "@/lib/dm/ar-ws-harvest";
+import { fallLines } from "@/lib/dm/foe-falls";
 import { spellBombardment } from "@/lib/dm/ar-ws-bombardment";
+import { captureAreaFx, publishResolvedAreaFx } from "@/lib/dm/resolved-area-fx";
+import { tracksPlayed } from "@/lib/dm/level-up-tracks";
 
 export { aoeDamageTool } from "@/lib/dm/aoe-damage-tool";
 const aoeArgsSchema = z.object({
@@ -111,7 +118,7 @@ export function handleAoeDamage(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: aoe_damage hits creatures in a fight. Call start_encounter first.", retry: true };
+    return noFightRefusal(campaign.id, "No active encounter: aoe_damage hits creatures in a fight. Call start_encounter first.", rawArguments);
   }
   let args: z.infer<typeof aoeArgsSchema>;
   try {
@@ -345,11 +352,15 @@ export function handleAoeDamage(
     // Only ids that named nobody: refused with the creatures there are, as
     // every other id is (tool-errors.ts unknownRef).
     if (unmatched.length) {
+      const outside = unmatched.map((ref) => outsiderRefusal(campaign.id, encounter, ref)).find(Boolean);
+      if (outside) {
+        return outside;
+      }
       const living = listEnemies(encounter.id).filter((enemy) => enemy.status === "alive");
       return unknownRef("target", unmatched.join(", "), [
         ...living.map((enemy) => ({ id: enemy.id, name: enemy.displayName })),
         ...sheets.map((sheet) => ({ id: sheet.id, name: sheet.name })),
-      ]);
+      ], unmatched.map((ref) => takenOutLine(encounter, ref)).filter(Boolean).join(" "));
     }
     return {
       error:
@@ -440,8 +451,8 @@ export function handleAoeDamage(
     plan = planned;
     // Prismatic Spray rolls a ray for each creature (prismatic.ts).
     if (isPrismaticSpray(planned.runsAs ?? planned.spell)) {
-      const results = castPrismaticSpray({ campaign, turn, caster: planned.caster, dc: planned.dc, slotLevel: planned.slotLevel, enemies: enemyTargets, characters: pcTargets.filter((sheet) => !planned.sculpted.includes(sheet.id)), sheets, sheetsById });
-      return { ok: true, spell: planned.spell, caster: planned.caster.name, dc: planned.dc, saveAbility: "dex", results, ...(planned.corrections.length ? { corrected: planned.corrections } : {}), ...(skippedDead.length ? { skippedDead } : {}) };
+      const { results, after } = castPrismaticSpray({ campaign, turn, caster: planned.caster, dc: planned.dc, slotLevel: planned.slotLevel, enemies: enemyTargets, characters: pcTargets.filter((sheet) => !planned.sculpted.includes(sheet.id)), sheets, sheetsById });
+      return { ok: true, spell: planned.spell, caster: planned.caster.name, dc: planned.dc, saveAbility: "dex", results, ...(planned.corrections.length ? { corrected: planned.corrections } : {}), ...(skippedDead.length ? { skippedDead } : {}), ...after };
     }
     // Limited Magic Immunity (the rakshasa): the area washes over it.
     const level = args.level ?? spellFactsFor(planned.spell)?.level ?? 0;
@@ -472,6 +483,7 @@ export function handleAoeDamage(
       spell: args.spell,
       targetIds: pcTargets.map((sheet) => sheet.id),
       sent: { save: args.saveAbility, dc: args.dc, damage: typeof args.damage === "string" ? args.damage : undefined },
+      turn,
     });
     if ("error" in prepared) {
       return prepared;
@@ -489,12 +501,27 @@ export function handleAoeDamage(
     if (!prepared.hitPointPool && (!args.saveAbility || !args.dc) && (enemyTargets.length || pcTargets.length)) {
       return { error: `${prepared.enemy.displayName}'s block gives ${prepared.name} no save and DC; send saveAbility and dc with it. Nothing was spent.`, retry: true };
     }
-    if (args.damage === undefined && !prepared.condition && !prepared.hitPointPool && !zoneRowFor(prepared.name)) {
+    if (args.damage === undefined && !prepared.condition && !(prepared.strain && tracksPlayed(campaign)) && !prepared.hitPointPool && !zoneRowFor(prepared.name)) {
       return { error: `${prepared.name} forces no save with damage or a condition on ${prepared.enemy.displayName}'s block; narrate what it does, or use its attacks.`, retry: true };
     }
     // One breath, one cone: everyone caught fits one placement of the shape
     // the block prints (src/lib/dm/aoe-shape.ts).
     const area = args.enemyAbility ? abilityAreaShape(prepared.enemy.stats, args.enemyAbility) : args.spell ? spellAreaShape(args.spell, spellAuthorsFor(campaign)) : null;
+    // With no area on its block it names its targets, the same act as
+    // cast_at_player by another door: not at a hero the caster's side has
+    // not found (issue 1501, enemy-found.ts). A block that lists nothing
+    // keeps the caller's own area, and an area catches whoever stands in it.
+    if (!area && prepared.fromBlock && aimsAtNamed(campaign, prepared.enemy, { ability: args.spell ? undefined : prepared.name, spell: args.spell })) {
+      for (const sheet of pcTargets) {
+        const aim = aimAtHero(campaign, turn, encounter, prepared.enemy, sheet);
+        if (aim && "refused" in aim) {
+          return aim.refused;
+        }
+        if (aim) {
+          corrections.push(aim.sighted);
+        }
+      }
+    }
     if (area) {
       const problem = areaProblem({
         encounterId: encounter.id,
@@ -522,7 +549,7 @@ export function handleAoeDamage(
   if (plan?.mech?.hitPointPool) {
     return aoePool(campaign, encounter.id, plan, enemyTargets, corrections);
   }
-  if (args.damage === undefined && !plan?.conditions.length && !plan?.mech?.riders && !enemyUse?.condition && !laysCondition && !areaOnly) {
+  if (args.damage === undefined && !plan?.conditions.length && !plan?.mech?.riders && !enemyUse?.condition && !(enemyUse?.strain && tracksPlayed(campaign)) && !laysCondition && !areaOnly) {
     return { error: "aoe_damage needs damage (dice or a number), a condition, or a known spell that lays one.", retry: true };
   }
 
@@ -647,12 +674,28 @@ export function handleAoeDamage(
 
   const results: Array<Record<string, unknown>> = [];
   let encounterOver: Record<string, unknown> = {};
+  // Each enemy the blast hurt, as it stood when the blast reached it.
+  const blasted: EncounterEnemy[] = [];
 
   // Cover between a creature and the area's origin (its point, or the
   // caster for a cone, a line or an area sent with no point) counts on a
   // Dexterity save, unless the spell says it does not (SRD 5.1, Cover).
   const origin = zonePlacement(args).at;
   const originRef = plan?.caster.id ?? enemyUse?.enemy.id;
+  // Snapshot the validated placement and token anchors before resolving harm.
+  // The results below retain enemy and character order, before echo rows.
+  const areaFx = args.spell && originRef && !repeating
+    ? captureAreaFx({
+        campaign,
+        encounterId: encounter.id,
+        casterId: originRef,
+        spell: args.spell,
+        authors: spellAuthorsFor(campaign),
+        placement: zonePlacement(args),
+        boardPlaced: Boolean(onBoard?.blast && onBoard.caught && !("error" in onBoard.caught)),
+        refs: [...enemyTargets.map((enemy) => enemy.id), ...pcTargets.map((sheet) => sheet.id)],
+      })
+    : null;
   const saveCover = (refId: string): number =>
     plan?.mech?.ignoresCover ? 0 : origin ? coverFromPoint(encounter.id, origin, refId) : originRef ? coverFor(encounter.id, originRef, refId) : 0;
 
@@ -763,13 +806,11 @@ export function handleAoeDamage(
       if (applied.dead) {
         row.dead = true;
       }
-      if (applied.encounterOver) {
-        encounterOver = {
-          encounterOver: true,
-          outcome: applied.outcome,
-          ...(applied.xpAwarded ? { xpAwarded: applied.xpAwarded } : {}),
-        };
+      // What its fall set off (foe-falls.ts).
+      if (fallLines(applied).length) {
+        row.subclassFeatures = fallLines(applied);
       }
+      encounterOver = { ...encounterOver, ...endingOf(applied) };
     };
     const landing = taken.filter((entry) => entry.amount > 0);
     const [firstPart, secondPart] = landing;
@@ -779,6 +820,9 @@ export function handleAoeDamage(
       markSpellDamage(campaign.id, plan.caster.id, enemy.id, plan.spell);
     }
     const now = getEnemy(enemy.id) ?? enemy;
+    if (firstPart) {
+      blasted.push(now);
+    }
     if (firstPart && secondPart && now.status === "alive") {
       // Two types are one wound, each meeting its own resistance. Landed one
       // at a time, an enemy concentrating saved twice at the lower DCs.
@@ -794,6 +838,7 @@ export function handleAoeDamage(
           weapon: { magical: true, ...(plan && elementalAdeptApplies(plan.caster, firstPart.type) ? { ignoreResistanceBy: "Elemental Adept" } : {}) },
           ...(plan && secondPart.type && elementalAdeptApplies(plan.caster, secondPart.type) ? { ignoreTypes: { types: [secondPart.type], by: "Elemental Adept" } } : {}),
           spell: true,
+          holdMorale: true,
         }),
       );
     } else if (firstPart && now.status === "alive") {
@@ -808,15 +853,14 @@ export function handleAoeDamage(
           sheetsById,
           firstPart.type,
           // An enemy's spell is a spell's damage too (casterEnemyId).
-          plan || args.spell ? { magical: true, spell: true, ...(plan && elementalAdeptApplies(plan.caster, firstPart.type) ? { ignoreResistance: true } : {}) } : undefined,
+          { holdMorale: true, ...(plan || args.spell ? { magical: true, spell: true, ...(plan && elementalAdeptApplies(plan.caster, firstPart.type) ? { ignoreResistance: true } : {}) } : {}) },
         ),
       );
     }
-    // A character's spell killed it: Grim Harvest and the features that answer
-    // any kill (ar-ws-harvest.ts).
+    // A character's spell killed it: Grim Harvest (ar-ws-harvest.ts).
     const onKill = plan && row.dead ? spellKill(campaign, encounter, enemy, plan.caster.id, { spell: plan.spell, spellLevel: plan.spellLevel, slotLevel: plan.slotLevel }) : [];
     if (onKill.length) {
-      row.subclassFeatures = onKill;
+      row.subclassFeatures = [...fallLines(row), ...onKill];
     }
     // What the failure cost, so legendary_resist can settle it as a success
     // (src/lib/dm/legendary-tools.ts): the conditions and the hit points a
@@ -857,6 +901,12 @@ export function handleAoeDamage(
       row.note = untouched;
     }
     results.push(row);
+  }
+
+  // The nerve of those the blast left standing (morale.ts), tested once.
+  const morale = encounterOver.encounterOver ? null : moraleAfterBlow(campaign, turn, encounter, blasted);
+  if (morale) {
+    publishEncounter(campaign.id);
   }
 
   // Character saves use real sheet modifiers and publish dice cards; the
@@ -912,7 +962,7 @@ export function handleAoeDamage(
   // with it; a repeatable save re-rolls each round.
   // The conditions listed with it and one a failure by a margin adds land
   // the same way (cast-at-player.ts layFailedSaveExtras).
-  if (enemyUse?.condition || enemyUse?.failBy) {
+  if (enemyUse?.condition || enemyUse?.failBy || enemyUse?.strain) {
     for (const sheet of pcTargets) {
       const row = results.find((entry) => entry.target === sheet.name);
       const standing = getSheetById(sheet.id);
@@ -973,6 +1023,8 @@ export function handleAoeDamage(
     markRepeatStruck(campaign, plan.spell, plan.caster.id, [...enemyTargets.map((enemy) => enemy.id), ...pcTargets.map((sheet) => sheet.id)]);
   }
 
+  publishResolvedAreaFx(campaign.id, areaFx, results, halfOnSave, args.type);
+
   return {
     ok: true,
     ...(plan ? { spell: plan.spell, caster: plan.caster.name } : {}),
@@ -997,6 +1049,7 @@ export function handleAoeDamage(
     ...(enemyUse?.followUp
       ? { next: `${enemyUse.name} also forces a second save on the creatures its text names: resolve it with aoe_damage or cast_at_player, casterEnemyId ${enemyUse.enemy.id} and enemyAbility "${enemyUse.followUp}".` }
       : {}),
+    ...(morale ? { morale } : {}),
     ...encounterOver,
   };
 }

@@ -24,7 +24,7 @@ import {
   Undo2,
   X,
 } from "lucide-react";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BattleMapGrid, type MapOverlay } from "@/app/campaigns/[campaignId]/BattleMapGrid";
 import {
   BoardToolRail,
@@ -80,6 +80,7 @@ import { characterPlaceholder, monsterPlaceholder, npcPlaceholder } from "@/lib/
 import { enemyFace } from "@/lib/enemy-face-logic";
 import { sheetFormFace } from "@/lib/form-face-logic";
 import { usePaintedMap } from "@/app/campaigns/[campaignId]/usePaintedMap";
+import { usePitPicture } from "@/app/campaigns/[campaignId]/usePitPicture";
 import { useDocked, useShortWindow } from "@/app/campaigns/[campaignId]/useDocked";
 import {
   FieldDie,
@@ -95,6 +96,7 @@ import { IntentLayer } from "@/app/campaigns/[campaignId]/BoardIntent";
 import { BoardMapKey } from "@/app/campaigns/[campaignId]/BoardMapKey";
 import { BoardCameraControls, BoardKeyStrip, BoardOrderDialog, BoardOrderStrip, boardHintText, PlayAsStrip } from "@/app/campaigns/[campaignId]/BoardPanelParts";
 import type { StageToken } from "@/app/campaigns/[campaignId]/BoardStage";
+import { TakenOutStrip, TakeOutButton, useTakeOut, type Combatant } from "@/app/campaigns/[campaignId]/TakeOutOfFight";
 import type { TokenIntent } from "@/lib/battlemap/intent";
 import { familyIconPath } from "@/lib/icons";
 import { TabletopOrder } from "@/app/campaigns/[campaignId]/CinematicParts";
@@ -104,6 +106,11 @@ import { createAnchorStore, type AnchorStore, type Anchor, type BoardActionMenu,
 import { healthLabel } from "@/lib/battlemap/health-words";
 import { copyText } from "@/lib/clipboard";
 import { HAND_AIM_EVENT, HAND_TARGET_EVENT, HAND_BOARD_ACTION_EVENT, HAND_BOARD_STATUS_EVENT, HAND_BOARD_CONTROL_EVENT, HAND_BOARD_SURFACE_EVENT, type HandAimDetail, type HandBoardAction, type HandBoardStatus } from "@/lib/battlemap/hand-play";
+import { turnAndRoundWords, turnWords } from "@/lib/battlemap/turn-words";
+import { ENEMY_TURN_NAME } from "@/lib/dm/turn-owner";
+
+// The buttons of a map's moving parts, fetched by a board that has some.
+const BoardPartsBar = lazy(() => import("@/app/campaigns/[campaignId]/BoardPartsBar").then((module) => ({ default: module.BoardPartsBar })));
 
 // The tactical battle map tab.
 //
@@ -130,6 +137,10 @@ const NOOP = () => {};
 // it. A finger's height on a narrow board, the old size where there is room.
 const TURN_BUTTON =
   "motion-press min-h-10 rounded-lg border border-[rgba(107,99,148,0.5)] bg-[rgba(13,11,28,0.9)] px-3 py-1.5 text-[#e9e6f4] shadow-elev-1 hover:border-[rgba(212,171,58,0.6)] hover:text-[#f9ecc8] disabled:opacity-50 @md:min-h-0";
+// End turn is the one gold button on a board: it is what a turn comes to, and
+// no card or banner beside the board repeats it (SessionView.tsx boardEndsTurn).
+const END_TURN_BUTTON =
+  "board-endturn-key motion-press theme-key theme-key-primary min-h-10 rounded-lg border px-4 py-1.5 shadow-elev-2 disabled:opacity-50";
 
 // `refId` and `name` only when the token is a mounted pair's and the one
 // the dial is working on is the mount under its rider.
@@ -139,6 +150,9 @@ type Prompt = {
   refId?: string;
   name?: string;
 };
+// What the dial asks of a token: the three above open a field, and the last
+// is done as it stands (TakeOutOfFight.tsx).
+type DialAsk = Omit<Prompt, "kind"> & { kind: Prompt["kind"] | "take-out" };
 
 // The plate and the action ring sit on the figure an addon's view drew. The
 // anchor is read here, not in the panel, so a camera sweep in the view
@@ -171,6 +185,7 @@ export function BattleMapPanel({
   turnBudget = null,
   fieldRoll = null,
   visible = true,
+  handDock,
   meUserId = "",
   activeSheetId = "",
   multiCharacter = "off",
@@ -230,6 +245,9 @@ export function BattleMapPanel({
   fieldRoll?: { label: string } | null;
   // Whether the panel is on screen; the sky's weather rests while it is not.
   visible?: boolean;
+  // Takes the element the Hand is dealt into, right under the board: a
+  // phone's Battle tab, where the desk is on another screen (SessionView.tsx).
+  handDock?: (element: HTMLDivElement | null) => void;
 }) {
   const t = useT();
   // A face for every token: the character's plate by lineage and class (an
@@ -291,7 +309,16 @@ export function BattleMapPanel({
   const [pairAskId, setPairAskId] = useState<string | null>(null);
   // The GM's dial on a pair's token, its Damage or Condition waiting on the
   // same choice: the dial used to reach the rider alone.
-  const [dialAsk, setDialAsk] = useState<Prompt | null>(null);
+  const [dialAsk, setDialAsk] = useState<DialAsk | null>(null);
+  // Take out of the fight, for whoever steers the story: on the GM's dial, or
+  // on a figure's plate for the lead of a table the AI runs, who has no dial
+  // on anybody else's figure. Whoever was taken out last stays under the
+  // board with the way back, read off the fight so it outlives this panel (a
+  // phone's tab, a resync), until another figure is tapped.
+  const takeOut = useTakeOut(campaignId);
+  const offersTakeOut = takeOut.offered && Boolean(encounter) && (canDirect || canFocusPing);
+  const lastTaken = encounter?.takenOut?.at(-1);
+  const [passedId, setPassedId] = useState<string | null>(null);
   // An addon's way of drawing the board (AddonBoardView.tsx), when this
   // device chose one: offered for every board, or only on the maps that
   // addon's generator made when it needs their data.
@@ -462,6 +489,7 @@ export function BattleMapPanel({
   const covered = Boolean(addonView) && (!drawActive || nativeBattlefieldActive);
   // The board's picture, painted on this device from the terrain it was sent.
   const painted = usePaintedMap(view, genre, covered);
+  const pits = usePitPicture(view, genre, covered);
   // Share the map as a picture: painted afresh from what this player has
   // explored (mapShare.ts); a map on an imported backdrop is not offered.
   const { share, dialog: shareDialog } = useShare();
@@ -616,6 +644,16 @@ export function BattleMapPanel({
       setHover(null);
       const feet = (done.undone as { feet?: unknown } | undefined)?.feet;
       moveNotes.push([{ text: typeof feet === "number" ? t("Back where you stood: {feet} feet of movement returned.", { feet }) : t("Back where you stood."), tone: "move" }]);
+    }
+    await refreshBattleMap();
+  }
+
+  // A lever or a way beside the character, worked by its player; or any part
+  // of the map, worked by the GM (src/lib/dm/moving-parts.ts).
+  async function workPart(partId: string, deed: "go" | "back" | null) {
+    const done = await (deed ? post("/dm/map-studio", { do: "part", partId, deed }) : post("/battle-map/part", { partId }));
+    if (done && typeof done.note === "string" && done.note) {
+      moveNotes.push([{ text: done.note, tone: "move" }]);
     }
     await refreshBattleMap();
   }
@@ -1105,6 +1143,7 @@ export function BattleMapPanel({
       return;
     }
     setNativeSelection({ mapId: view.mapId, tokenId });
+    setPassedId(lastTaken?.id ?? null);
     // Aiming an area: a figure is the square it stands on.
     if (areaAim.tap(token.x, token.y)) {
       return;
@@ -1199,14 +1238,24 @@ export function BattleMapPanel({
   const commanding = myTurn && Boolean(mySheet?.isCompanion);
   // The dial's Damage or Condition: on a mounted pair's token it asks which
   // of the two first, in the words a player's tap is asked in.
-  const dialOn = (asked: Prompt) => {
+  const dialOn = (asked: DialAsk) => {
     const token = tokensById.get(asked.tokenId);
     if (token?.kind === "enemy" && mountOfRider.has(token.refId)) {
       setDialAsk(asked);
       setHudTokenId(null);
       return;
     }
-    setPrompt(asked);
+    answerDial(asked, token);
+  };
+  const answerDial = ({ kind, ...asked }: DialAsk, token: Combatant | StageToken | undefined) => {
+    if (kind !== "take-out") {
+      setPrompt({ kind, ...asked });
+      return;
+    }
+    setHudTokenId(null);
+    if (token) {
+      void takeOut.takeOut({ id: "refId" in token ? token.refId : token.id, name: token.name });
+    }
   };
   const hudActions: HudAction[] = useMemo(() => {
     if (!hudToken) {
@@ -1249,6 +1298,7 @@ export function BattleMapPanel({
           void board({ do: "remove", tokenId: hudToken.id });
           setHudTokenId(null);
         },
+        ...(offersTakeOut ? { takeOut: () => dialOn({ kind: "take-out", tokenId: hudToken.id }) } : {}),
       }), ...details];
     }
     // The same engine questions the Hand asks (src/lib/battlemap/hand-hud.ts),
@@ -1274,7 +1324,7 @@ export function BattleMapPanel({
     } }) : actions), ...details];
     // `board` is a closure over state; the actions are rebuilt per token.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hudToken, canDirect, onCompose, mySheet, encounter, myTurn, view.currentTurnName, scene, nativeHudSupported, nativeHudActive, nativeBattlefieldActive, campaignId, t]);
+  }, [hudToken, canDirect, onCompose, mySheet, encounter, myTurn, view.currentTurnName, scene, nativeHudSupported, nativeHudActive, nativeBattlefieldActive, campaignId, offersTakeOut, t]);
 
   const closeHud = useCallback(() => {
     setNativeSelection(null); setPlateTokenId(null); setPlatePinned(false);
@@ -1285,8 +1335,8 @@ export function BattleMapPanel({
   const nativeActionMenu = useMemo<BoardActionMenu | null>(() => hudToken && !prompt ? {
     tokenId: hudToken.id,
     hint: hudHint,
-    actions: [...(targeting ? [] : hudActions).map(action => ({ id: action.id, label: action.label, disabled: busy || endingTurn || handStatus?.sending ? t("Please wait for the current request.") : action.disabled ?? null })), { id: "close", label: t("Close", { context: "board.close" }), disabled: null }],
-  } : null, [hudToken, hudActions, targeting, hudHint, prompt, busy, endingTurn, handStatus?.sending, t]);
+    actions: [...(targeting ? [] : hudActions).map(action => ({ id: action.id, label: action.name ?? action.label, disabled: busy || takeOut.busy || endingTurn || handStatus?.sending ? t("Please wait for the current request.") : action.disabled ?? null })), { id: "close", label: t("Close", { context: "board.close" }), disabled: null }],
+  } : null, [hudToken, hudActions, targeting, hudHint, prompt, busy, takeOut.busy, endingTurn, handStatus?.sending, t]);
 
   const closePanel: BoardControl = { id: "panel-close", label: t("Close", { context: "board.close" }), disabled: null };
   const choose = (id: BoardControlId, label: string, value: string, options: Array<{ value: string; label: string; disabled: string | null }>): BoardControl => ({ id, label, value, disabled: null, options });
@@ -1329,7 +1379,7 @@ export function BattleMapPanel({
           return [edge.blocked ? t("No line of sight") : edge.cover ? t("Cover: +{ac} AC", { ac: edge.cover }) : "", edge.flanking ? t("Flanked: advantage in melee") : "", edge.hostileBeside && !edge.adjacent ? t("Ranged at disadvantage: enemy beside you") : ""];
         })() : [])].filter(Boolean),
     } : null,
-    turn: view.currentTurnName ? t("{name}'s turn · Round {round}", { name: view.currentTurnName, round: view.round }) : "",
+    turn: view.currentTurnName ? turnAndRoundWords(t, view.currentTurnName, view.round) : "",
     stats: [myTurn ? t("{feet} ft left", { feet: view.budgetLeft * TILE_FEET }) : "", mySheet ? t("HP {hp}/{max} · AC {ac}", { hp: mySheet.currentHp, max: effectiveMaxHp(mySheet), ac: mySheet.ac }) : "",
       myTurn && turnBudget ? t("Action {action} · Bonus {bonus} · Reaction {reaction}", { action: turnBudget.action ? t("ready", { context: "board.hud.budget.actionReady" }) : t("spent", { context: "board.hud.budget.actionSpent" }), bonus: turnBudget.bonus ? t("ready", { context: "board.hud.budget.bonusReady" }) : t("spent", { context: "board.hud.budget.bonusSpent" }), reaction: turnBudget.reaction ? t("ready", { context: "board.hud.budget.reactionReady" }) : t("spent", { context: "board.hud.budget.reactionSpent" }) }) : "",
       encounter?.orderReady ? t("Order: {names}", { names: encounter.order.map(entry => entry.name).join(" → ") }) : ""].filter(Boolean),
@@ -1520,6 +1570,8 @@ export function BattleMapPanel({
           view={gridView}
           sheets={sheets}
           painted={picture}
+          pits={pits}
+          genre={genre}
           faces={faces}
           onTileClick={canDirect || canMove || pointing || areaAim.active ? handleTile : undefined}
           onTileHover={
@@ -1695,6 +1747,22 @@ export function BattleMapPanel({
                 edge={plateToken.kind === "enemy" ? view.edges?.[plateToken.refId] : undefined}
                 pinned={platePinned}
                 onClose={closePlate}
+                foot={
+                  offersTakeOut && !canDirect && plateToken.kind === "enemy"
+                    ? [{ id: plateToken.refId, name: plateToken.name }, mountOfRider.get(plateToken.refId)].flatMap((creature) =>
+                        creature ? (
+                          <TakeOutButton
+                            key={creature.id}
+                            words
+                            creature={creature}
+                            takeOut={takeOut}
+                            onTaken={closePlate}
+                            className="w-full justify-start px-1.5 text-[11px] text-[#d8d3ea] hover:text-[#ffbe8f]"
+                          />
+                        ) : [],
+                      )
+                    : undefined
+                }
               />
             )}
           </Anchored>
@@ -1707,7 +1775,7 @@ export function BattleMapPanel({
         // The GM's timer, top centre of the board: the turn's time left,
         // where every seat is already looking. The GM's own tracker rings
         // its bell, so the GM's board stays quiet.
-        <div className="pointer-events-none absolute left-1/2 top-2 z-10 -translate-x-1/2 @md:top-3.5">
+        <div className="board-timer pointer-events-none absolute left-1/2 top-2 z-10 -translate-x-1/2 @md:top-3.5">
           <TableTimerBadge timer={tableTimer} encounter={encounter} quiet={canDirect} />
         </div>
       ) : null}
@@ -1734,7 +1802,7 @@ export function BattleMapPanel({
         />
       ) : null}
       {!scene && bannerKey ? (
-        <TurnBanner key={bannerKey} text={commanding ? t("{name}: your orders", { name: view.currentTurnName }) : myTurn ? t("Your turn") : view.currentTurnName} mine={myTurn} />
+        <TurnBanner key={bannerKey} text={commanding ? t("{name}: your orders", { name: view.currentTurnName }) : myTurn ? t("Your turn") : view.currentTurnName === ENEMY_TURN_NAME ? t("The enemy's turn") : view.currentTurnName} mine={myTurn} />
       ) : null}
       {fieldRoll ? <FieldDie label={fieldRoll.label} /> : null}
       <BoardMoveNotes notes={moveNotes.notes} />
@@ -1783,9 +1851,9 @@ export function BattleMapPanel({
             onClick={() => void endTurn()}
             disabled={endingTurn || Boolean(turnHeld)}
             aria-busy={turnHeld ? true : undefined}
-            className={TURN_BUTTON}
+            className={END_TURN_BUTTON}
           >
-            <span className="block font-display text-[10px] font-semibold uppercase tracking-[0.16em]">{turnHeld ? t("Ending turn…") : t("End turn")}</span>
+            <span className="block font-display text-xs font-semibold uppercase tracking-[0.12em]">{turnHeld ? t("Ending turn…") : t("End turn")}</span>
           </button>
           {turnHeld ? <TurnHoldNote held={turnHeld} mine className="max-w-56 rounded bg-black/60 px-2 py-1" /> : null}
         </div>
@@ -1804,7 +1872,7 @@ export function BattleMapPanel({
       {cam.locked ? null : <BoardKeyStrip />}
       {/* What the canyon's ground means, on a board that has any (BoardMapKey.tsx).
           An addon's own view draws its board its own way, so it has no key here. */}
-      {addonView ? null : <BoardMapKey terrain={gridView.terrain} gm={view.fullVision} theme={view.theme} raised={cam.locked} />}
+      {addonView ? null : <BoardMapKey terrain={gridView.terrain} gm={view.fullVision} theme={view.theme} genre={genre} skin={view.skin} raised={cam.locked} />}
       {cam.locked ? (
         <div className="board-foot-note absolute bottom-2 left-2 z-10 flex items-center gap-2 rounded-md border border-amber-800/60 bg-stone-950/90 px-2 py-1 text-[11px] text-amber-200 shadow-elev-1">
           <Lock className="size-3" />
@@ -1818,7 +1886,7 @@ export function BattleMapPanel({
       ) : null}
       </> : null}
       <span className="sr-only" aria-live="polite">
-        {!scene && view.currentTurnName ? (commanding ? t("{name}'s turn: your orders.", { name: view.currentTurnName }) : myTurn ? t("Your turn.") : t("{name}'s turn.", { name: view.currentTurnName })) : ""}
+        {!scene && view.currentTurnName ? (commanding ? t("{name}'s turn: your orders.", { name: view.currentTurnName }) : myTurn ? t("Your turn.") : view.currentTurnName === ENEMY_TURN_NAME ? t("The enemy's turn.") : t("{name}'s turn.", { name: view.currentTurnName })) : ""}
       </span>
     </div>
   );
@@ -1867,7 +1935,19 @@ export function BattleMapPanel({
           })}
         </p>
       </div>
+      {(canDirect ? view.movingParts : view.moving?.parts)?.length ? (
+        <Suspense fallback={null}>
+          <BoardPartsBar
+            inReach={canDirect ? [] : (view.moving?.parts.filter((part) => part.use && part.reach) ?? [])}
+            all={canDirect ? (view.movingParts ?? null) : null}
+            busy={busy}
+            onUse={(partId) => void workPart(partId, null)}
+            onDeed={(partId, deed) => void workPart(partId, deed)}
+          />
+        </Suspense>
+      ) : null}
       {error ? <p className="text-[11px] text-red-400">{error}</p> : null}
+      {offersTakeOut ? <TakenOutStrip creatures={lastTaken && lastTaken.id !== passedId ? [lastTaken] : undefined} takeOut={takeOut} /> : null}
       {pairAsk ? (
         <TargetChips
           label={t("{rider} or {mount}?", { rider: pairAsk.token.name, mount: pairAsk.mount.name })}
@@ -1881,7 +1961,7 @@ export function BattleMapPanel({
               return;
             }
             const mount = refId === pairAsk.mount.id ? pairAsk.mount : null;
-            setPrompt({ ...dialAsk, ...(mount ? { refId: mount.id, name: mount.name } : {}) });
+            answerDial({ ...dialAsk, ...(mount ? { refId: mount.id, name: mount.name } : {}) }, mount ?? pairAsk.token);
             setDialAsk(null);
           }}
         />
@@ -1958,7 +2038,7 @@ export function BattleMapPanel({
               {t("Round {round}", { round: view.round })}
               {view.currentTurnName ? (
                 <span className="text-xs font-normal text-stone-400">
-                  {t("{name}'s turn", { name: view.currentTurnName })}
+                  {turnWords(t, view.currentTurnName)}
                 </span>
               ) : null}
             </>
@@ -2009,6 +2089,7 @@ export function BattleMapPanel({
       ) : null}
       {orderInRow ? null : orderAboveBoard}
       {gridWith(enlarged ? null : painted)}
+      {handDock ? <div ref={handDock} className="board-hand-dock" /> : null}
       {canDirect && tool === "place" && !nativeBattlefieldActive ? (
         <PlaceTokenForm
           kind={placeKind}

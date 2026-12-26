@@ -1,7 +1,7 @@
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { allocateSeq } from "@/lib/db/campaigns";
 import { audienceOf } from "@/lib/event-audience";
-import { isSeatOnly, payloadForViewer, tablePayloadFor, viewerFor, type Viewer } from "@/lib/table-delivery";
+import { differsBySeat, isSeatOnly, payloadForViewer, tablePayloadFor, viewerFor, type Viewer } from "@/lib/table-delivery";
 
 type Subscriber = (chunk: string) => void;
 
@@ -27,6 +27,10 @@ declare global {
   // down at it, so the next turn's first message is checked against what
   // the narrator holds (src/lib/dm/turn-warmup.ts scheduleNextTurnCheck).
   var __odmTurnHeadHook: ((campaignId: string) => void) | undefined;
+  // Set by src/lib/dm/story-translation.ts: a message was added or its words
+  // changed, so the players who read another language are owed it in theirs.
+  // Here rather than at the eighty places that publish a message.
+  var __odmStoryTranslationHook: ((campaignId: string, type: string, payload: unknown) => void) | undefined;
   // Deliveries waiting on a held call's first run (src/lib/dm/held-call.ts):
   // sent if the run stands, dropped with it if it waits for a player's dice.
   var __odmHeldDeliveries: Array<() => void> | null | undefined;
@@ -180,7 +184,11 @@ export function publishWithSeq(campaignId: string, seq: number, type: string, pa
   send(() => {
     deliver(campaignId, seq, type, stored, payload);
     globalThis.__odmVoiceEventHook?.(campaignId, type);
-    globalThis.__odmTurnHeadHook?.(campaignId);
+    globalThis.__odmStoryTranslationHook?.(campaignId, type, payload);
+    // A translation is a view for its reader; the narrator never reads it.
+    if (type !== "message_translated") {
+      globalThis.__odmTurnHeadHook?.(campaignId);
+    }
   });
   return seq;
 }
@@ -189,14 +197,15 @@ export function publishWithSeq(campaignId: string, seq: number, type: string, pa
 // declared (src/lib/event-audience.ts) reaches nobody and is logged: the
 // stream denies by default, so a new event is never a spoiler by accident.
 // A table event that stored as it was published takes the fast path, one
-// text for every seat; anything else is sent seat by seat.
+// text for every seat; anything else is sent seat by seat, a message with a
+// line only some of the heroes follow among them.
 function deliver(campaignId: string, seq: number | undefined, type: string, stored: unknown, original: unknown) {
   const audience = audienceOf(type);
   if (!audience) {
     console.error(`[events] "${type}" is not in the audience table (src/lib/event-audience.ts); sent to nobody`);
     return;
   }
-  if (audience.kind === "table" && stored === original) {
+  if (audience.kind === "table" && stored === original && !differsBySeat(stored)) {
     fanOut(campaignId, sseChunk(type, stored, seq));
   } else {
     fanOutBySeat(campaignId, seq, type, stored, original);
@@ -264,7 +273,7 @@ export function publishEphemeral(campaignId: string, type: string, payload: unkn
     globalThis.__odmVoiceEventHook?.(campaignId, type);
     // A roster or world change is ephemeral too; the narration's own stream
     // and the DM's status are not table changes.
-    if (type !== "dm_delta" && type !== "dm_status") {
+    if (type !== "dm_delta" && type !== "dm_status" && type !== "message_translating") {
       globalThis.__odmTurnHeadHook?.(campaignId);
     }
   });

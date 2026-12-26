@@ -54,6 +54,7 @@ export const DEFAULT_GAME_SETTING_KEYS = [
   "relationships",
   "romance",
   "variantRules",
+  "levelUp",
   "companions",
   "maxCompanions",
   "maxGuests",

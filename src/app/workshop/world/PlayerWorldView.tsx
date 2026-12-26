@@ -108,6 +108,7 @@ export function PlayerWorldView({ campaignId, refreshKey }: { campaignId: string
 
       <Section title={t("Factions")} glyph="tab-party" count={world.factions.length}>
         <Names names={world.factions.map((faction) => ({ id: faction.id, name: faction.name, note: faction.blurb.length > 60 ? `${faction.blurb.slice(0, 57).trimEnd()}...` : faction.blurb }))} empty={t("No factions yet.")} />
+        {left(world.hiddenFactions ?? 0, tp("{n} of them the party has not heard of yet.", "{n} of them the party has not heard of yet.", { count: world.hiddenFactions ?? 0, n: world.hiddenFactions ?? 0 }))}
       </Section>
 
       <Section title={t("Maps shown to them")} glyph="tab-map" count={world.atlas.maps.length}>

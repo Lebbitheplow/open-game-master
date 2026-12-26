@@ -1,5 +1,6 @@
 import type { SaveAbility } from "@/lib/bestiary/statblock";
 import { textKey } from "@/lib/language/text-logic";
+import { readStrain, type Strain } from "@/lib/dm/save-strain";
 
 // The clause a save prints, as numbers the engine runs (SRD 5.1, Saving
 // Throws): the DC and ability, the dice, and what a FAILED save lays and for
@@ -66,6 +67,9 @@ export type SaveEffect = {
   // is also frightened". The condition lands only when the save misses the
   // DC by at least the margin.
   failBy?: { margin: number; condition: string };
+  // Fatigue, strife or rattled a failure lays, at a table that plays the Level
+  // Up add-on (save-strain.ts).
+  strain?: Strain[];
   // The ability says it is magic ("against this magic"), which Magic
   // Resistance answers.
   magical?: boolean;
@@ -283,6 +287,10 @@ export function parseSaveEffect(raw: string): SaveEffect {
   const sentences = sentencesOf(text);
   const reading = save ? readFailure(text, sentences, save.index) : readUnsaved(text);
   Object.assign(out, reading);
+  const strain = save ? readStrain(failureClauses(sentences, save.index), roundsIn) : [];
+  if (strain.length) {
+    out.strain = strain;
+  }
   // What a repeat save brings ("becoming petrified on a failure", "until
   // freed by greater restoration") is not the first failure's.
   const repeat = sentences.findIndex((sentence, position) => position > 0 && REPEAT.test(sentence.text));
@@ -356,6 +364,22 @@ function kindList(raw: string): string[] {
 function readUnsaved(text: string): SaveEffect {
   const condition = new RegExp(`(?:or|and)\\s+(?:be\\s+|become\\s+|is\\s+)?(knocked prone|${CONDITION_WORDS.join("|")})`, "i").exec(text);
   return condition ? { condition: conditionName(condition[1]) } : {};
+}
+
+// The save's own sentence from the save on, and the ones after it that say
+// what a failure does, up to the next save and leaving out a heavier
+// failure's: what save-strain.ts reads.
+function failureClauses(sentences: Sentence[], at: number): string[] {
+  const own = sentences.findLastIndex((sentence) => sentence.start <= at);
+  if (own < 0) {
+    return [];
+  }
+  const later = sentences.slice(own + 1);
+  const end = later.findIndex((sentence) => SAVE_DC.test(sentence.text) || REPEAT.test(sentence.text));
+  return [
+    sentences[own].text.slice(at - sentences[own].start),
+    ...later.slice(0, end < 0 ? undefined : end).map((sentence) => sentence.text).filter((line) => FAILURE.test(line) && !FAIL_BY.test(line)),
+  ];
 }
 
 // What the failed save at `at` lays: from the save's own sentence ("or be

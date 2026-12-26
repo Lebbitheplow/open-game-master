@@ -78,9 +78,12 @@ const GREETING = [
   { role: "system", content: "Reply briefly in Russian." },
   { role: "user", content: "Скажи одно короткое приветствие." },
 ];
+// The same words stand when the tool's result comes back, so they ask for the
+// sentence the last stage waits for: "Do not answer in prose" was obeyed there
+// too, and a model that calls tools well failed the probe (issue 1581).
 const TOOL_ASK = [
   { role: "system", content: "You must use the supplied function tool when asked." },
-  { role: "user", content: "Call probe_echo with word=куб and n=7. Do not answer in prose." },
+  { role: "user", content: "Call probe_echo with word=куб and n=7. Once you have its result, say in one short sentence what it returned." },
 ];
 const TOOL_FUNCTION = {
   name: "probe_echo",

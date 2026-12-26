@@ -25,6 +25,7 @@ import {
 import { areaArgs, describePick, hasPick, pickWords, type AreaPick, type HandArea } from "@/lib/battlemap/hand-area";
 import type { HandShare } from "@/lib/battlemap/hand-intent";
 import { cardDisplayName, conditionWord } from "@/lib/battlemap/hand-display";
+import { shareWords } from "@/lib/battlemap/played-sentence-words";
 import { contentName } from "@/lib/content/names";
 import { textKey } from "@/lib/language/text-logic";
 import { translate, type Locale } from "@/lib/messages-logic";
@@ -110,13 +111,10 @@ export function stepShare(card: HandCard, aim: HandAim | null, current: HandShar
   return next > 0 ? [...rest, { id: target.id, name: target.name, count: next }] : rest;
 }
 
-const plural = (count: number, unit: string) => `${count} ${unit}${count === 1 ? "" : "s"}`;
-
 // The shares in the sentence: "Goblin 1 (2 darts) and Goblin 2 (1 dart)",
-// or "Kara, Rook and Sefa".
-export function sharePhrase(card: HandCard, list: HandShare[]): string {
-  const names = list.map((share) => (card.shares?.stack ? `${share.name ?? share.id} (${plural(share.count, card.shares.unit)})` : share.name ?? share.id));
-  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0] ?? "";
+// or "Kara, Rook and Sefa"; in the reader's words when `t` is theirs.
+export function sharePhrase(card: HandCard, list: HandShare[], t: T = enT): string {
+  return shareWords(list, card.shares?.stack ? card.shares.unit : null, t);
 }
 
 // Why a sight-bound card (HandCard.sight) cannot be aimed at this creature,
@@ -532,7 +530,7 @@ export function composeDisplaySentence(
   if (intent.card === "spell") {
     const spell = contentName("spells", intent.spell, locale);
     const shared = shareList(card, aim, choices);
-    const named = shared.length > 1 || (shared.length === 1 && shared.every((share) => share.count > 1)) ? sharePhrase(card, shared) : who;
+    const named = shared.length > 1 || (shared.length === 1 && shared.every((share) => share.count > 1)) ? sharePhrase(card, shared, t) : who;
     const where = !named ? "" : aim?.kind === "enemy" ? ` ${t("at {who}", { who: named })}` : ` ${t("on {who}", { who: named })}`;
     const slot = intent.item ? "" : intent.slotLevel ? ` ${t("using a level {level} slot", { level: intent.slotLevel })}` : "";
     const ring = intent.item ? ` ${t("from my {item}", { item: contentName("items", intent.item, locale) })}` : "";
@@ -563,7 +561,7 @@ export function composeDisplaySentence(
   }
   if (intent.card === "feature") {
     const shared = shareList(card, aim, choices);
-    const chosen = shared.length > 1 ? sharePhrase(card, shared) : who;
+    const chosen = shared.length > 1 ? sharePhrase(card, shared, t) : who;
     const where = !chosen || aim?.kind === "self" ? "" : ` ${t("on {who}", { who: chosen })}`;
     const how = card.cost === "bonus" ? ` ${t("as a bonus action")}` : "";
     const picked = chosenLabel(card, choices);

@@ -11,13 +11,16 @@ import type { EncounterTemplate } from "@/lib/db/encounter-templates";
 import type { ArmedFightEvent } from "@/lib/db/fight-events";
 import { getPreparedMap } from "@/lib/db/prepared-maps";
 import { listSheets } from "@/lib/db/sheets";
+import { inPit } from "@/lib/battlemap/drop-logic";
 import { planGroundChange } from "@/lib/battlemap/ground-change";
 import { footprintLookup } from "@/lib/battlemap/view";
-import { fitEventsToBoard, outcomeLine, type FightAction, type FightEvent } from "@/lib/dm/fight-event-logic";
+import { fitEventsToBoard, outcomeLine, UNSEEN, type FightAction, type FightEvent } from "@/lib/dm/fight-event-logic";
 import { sameBoard, type BoardStamp } from "@/lib/dm/fight-ground-logic";
 import { isDefeated } from "@/lib/dm/knockout";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
-import { settleDrops } from "@/lib/dm/drops";
+import { hiddenNow } from "@/lib/dm/board-hidden";
+import { namesPattern } from "@/lib/language/text-logic";
+import { fallIntoPit, settleDrops } from "@/lib/dm/drops";
 
 // "The ground changes" at the table (issue 685; what it is:
 // src/lib/dm/fight-ground-logic.ts). The squares name the fight's prepared
@@ -85,8 +88,15 @@ export function changeGround(
   // so the fog memory goes, as it does for a GM's painted wall.
   clearExplored(map.id);
   publishBattleMapUpdate(campaign.id);
-  // Ground that opened into the drop under someone on foot drops them.
-  const fell = settleDrops(campaign);
+  // Ground that opened into the drop, or into a pit, under someone on foot
+  // drops them. Whoever was already on a pit's floor has no farther to fall.
+  const above = tokens.filter((token) => !inPit(map.terrain, map.width, map.height, token, footprint(token)));
+  // The table reads this line, so one the GM keeps off the board falls
+  // unnamed, read before the fall can end anyone.
+  const hidden = hiddenNow(armed.encounterId);
+  const names = enemies.filter((enemy) => hidden.has(enemy.id)).map((enemy) => enemy.displayName);
+  const kept = names.length ? namesPattern(names, "giu") : null;
+  const fell = [...settleDrops(campaign), ...fallIntoPit(campaign, above.map((token) => token.refId))].map((text) => (kept ? text.replace(kept, UNSEEN) : text));
   const line = outcomeLine({ kind: "ground", terrain: action.terrain, moved: movedNames(campaign, tokens, plan.moves, enemies) });
   return { line: fell.length ? `${line} ${fell.join(" ")}` : line };
 }

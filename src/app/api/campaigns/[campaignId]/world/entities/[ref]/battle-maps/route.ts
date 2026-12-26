@@ -10,6 +10,8 @@ import { EMPTY_TEMPLATE_EXTRAS, EMPTY_TEMPLATE_MAP, TEMPLATE_NAME_MAX } from "@/
 import { publishEphemeral } from "@/lib/events";
 import { recordsChanged } from "@/lib/workshop/record-events";
 import { parseRef } from "@/lib/worldforge/model";
+import { engineLine } from "@/lib/i18n/engine-lines";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -35,6 +37,7 @@ const bodySchema = z.discriminatedUnion("make", [
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string; ref: string }> }) {
   const { campaignId, ref: rawRef } = await params;
+  const t = requestT(request);
   const context = await requireStoryAuthority(campaignId);
   if (isErrorResponse(context)) {
     return context;
@@ -42,11 +45,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   const ref = rawRef.includes("%") ? decodeURIComponent(rawRef) : rawRef;
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (parseRef(ref)?.shelf !== "location" || !parsed.success) {
-    return Response.json({ error: "Only a place has battle maps and encounters." }, { status: 400 });
+    return Response.json({ error: t("Only a place has battle maps and encounters.") }, { status: 400 });
   }
   const place = worldEntities(campaignId).find((entry) => entry.ref === ref);
   if (!place) {
-    return Response.json({ error: "No such place in this world." }, { status: 404 });
+    return Response.json({ error: t("No such place in this world.") }, { status: 404 });
   }
   const name = place.name.slice(0, TEMPLATE_NAME_MAX);
   const body = parsed.data;
@@ -54,13 +57,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   if (body.make === "map") {
     const made = createLibraryMap(context.campaign, { name: name.slice(0, 80), blank: "ground" });
     if ("error" in made) {
-      return Response.json({ error: made.error }, { status: 400 });
+      return Response.json({ error: engineLine(made.error, t) }, { status: 400 });
     }
     const linked = linkToPlace(campaignId, ref, { kind: "map", ref: made.map.id });
     if ("error" in linked) {
       // A map nobody can find from the place is not what was asked for.
       deletePreparedMap(campaignId, made.map.id);
-      return Response.json({ error: linked.error }, { status: linked.status ?? 400 });
+      return Response.json({ error: engineLine(linked.error, t) }, { status: linked.status ?? 400 });
     }
     changed(campaignId);
     return Response.json({ entity: linked.entity, made: { kind: "map", id: made.map.id } }, { status: 201 });
@@ -72,13 +75,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   const authors = { userIds: tableAuthors(campaignId) };
   const monster = resolveMonster(body.monster, setting, authors);
   if (!monster) {
-    return Response.json({ error: "No monster by that name at this table." }, { status: 400 });
+    return Response.json({ error: t("No monster by that name at this table.") }, { status: 400 });
   }
   const byName = resolveMonster(monster.reskinName ?? monster.baseName, setting, authors);
   const label = byName && byName.slug === monster.slug ? monster.reskinName ?? monster.baseName : monster.slug;
   const maps = new Set(place.bound.filter((record) => record.kind === "map" && record.found).map((record) => record.ownId));
   if (body.mapId && !maps.has(body.mapId)) {
-    return Response.json({ error: "That battle map is not one of this place's." }, { status: 400 });
+    return Response.json({ error: t("That battle map is not one of this place's.") }, { status: 400 });
   }
   const template = insertEncounterTemplate({
     campaignId,
@@ -93,7 +96,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   const linked = linkToPlace(campaignId, ref, { kind: "encounter", ref: template.id });
   if ("error" in linked) {
     deleteEncounterTemplate(template.id);
-    return Response.json({ error: linked.error }, { status: linked.status ?? 400 });
+    return Response.json({ error: engineLine(linked.error, t) }, { status: linked.status ?? 400 });
   }
   changed(campaignId);
   return Response.json({ entity: linked.entity, made: { kind: "encounter", id: template.id } }, { status: 201 });

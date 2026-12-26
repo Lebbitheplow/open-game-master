@@ -5,7 +5,7 @@ import { forgetTableUses } from "./table-uses.ts";
 
 // The workshop feats a table plays with: its owner's and its DMs' (the same
 // authors src/lib/db/homebrew.ts tableAuthors reads), by lower-case name,
-// with the published feat each runs as and its text. src/lib/db/core.ts
+// with the published feat each runs as and its text. src/lib/db/sheet-resync.ts
 // registers this as src/lib/srd/feat-effects.ts's reader; it reads the
 // database it is handed so the boot backfill can use it before any other
 // module loads.

@@ -4,6 +4,9 @@ import { correctionsField } from "@/lib/correction-reasons";
 import { getDatabase } from "@/lib/db/core";
 import { coherentCorrection } from "@/lib/dm/correction-rules";
 import { sheetForViewer } from "@/lib/dm/sheet-view";
+import { refusal } from "@/lib/characters/admit";
+import { giverName, withGifts } from "@/lib/characters/extra-feats";
+import { giftChangeSchema } from "@/lib/srd/extra-feats";
 import { getSheetById, patchSheet, sheetIsAway } from "@/lib/db/sheets";
 import { insertSheetAudit, type SheetAuditEntry } from "@/lib/db/sheet-audit";
 import { auditRowCorrected, recordTurnCorrection } from "@/lib/db/turn-ledger";
@@ -43,6 +46,16 @@ export async function PATCH(
   if (raw && typeof raw === "object" && raw.spellcasting && typeof raw.spellcasting === "object") {
     raw.spellcasting = layOver(sheet.spellcasting ?? {}, raw.spellcasting);
   }
+  // A feat beyond what was earned is asked for as `gifts` (issue 1542), so
+  // its picks are judged and what it adds is the server's to write; the
+  // record itself is never taken from a request.
+  const gifts = giftChangeSchema.optional().safeParse(raw?.gifts ?? undefined);
+  if (!gifts.success) {
+    return Response.json({ error: t("Those feats could not be read.") }, { status: 400 });
+  }
+  if (raw && typeof raw === "object") {
+    delete raw.extraFeats;
+  }
   const parsed = fullPatchSheetSchema.safeParse(raw);
   if (!parsed.success) {
     return Response.json(
@@ -54,7 +67,12 @@ export async function PATCH(
   // Permissive, and still a sheet: a counter cannot hold more spent than it
   // has (src/lib/dm/correction-rules.ts). What was held is said in the
   // answer, and the audit row records what was stored.
-  const { patch, held } = coherentCorrection(parsed.data);
+  const { patch: corrected, held } = coherentCorrection(parsed.data);
+  const gifted = withGifts(sheet, corrected, gifts.data, { by: giverName(context.user.id), campaignId });
+  if (!gifted.ok) {
+    return refusal(gifted.problems);
+  }
+  const patch = gifted.patch;
   // The fields this edit really changes: a dialog that sends the whole sheet
   // corrects only what differs. The newest AI change that wrote one of them
   // is what the correction ledger counts as fixed (issue #460).
@@ -62,7 +80,7 @@ export async function PATCH(
     (field) => JSON.stringify((patch as Record<string, unknown>)[field]) !== JSON.stringify((sheet as unknown as Record<string, unknown>)[field]),
   );
   const saved = getDatabase().transaction(() => {
-    const corrected = auditRowCorrected(campaignId, sheet.id, changed);
+    const fixes = auditRowCorrected(campaignId, sheet.id, changed);
     const updated = patchSheet(sheet.id, patch);
     if (!updated) {
       return null;
@@ -79,14 +97,14 @@ export async function PATCH(
       before: sheet,
       patch: patch as Record<string, unknown>,
     });
-    const correctionId = corrected
+    const correctionId = fixes
       ? recordTurnCorrection({
           campaignId,
-          turnId: corrected.turnId,
+          turnId: fixes.turnId,
           attribution: "direct",
           kind: "sheet_edit",
-          auditId: corrected.auditId,
-          tool: corrected.tool,
+          auditId: fixes.auditId,
+          tool: fixes.tool,
           userId: context.user.id,
         })
       : null;

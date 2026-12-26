@@ -19,8 +19,21 @@
 //     takes the turn's prompt;
 //   - before a call whose first message the slot does not hold, its snapshot
 //     is restored when there is one;
-//   - after a turn or a warm-up, a first message with no snapshot is saved.
-// A server that does not offer it is asked once and left alone.
+//   - after a turn or a warm-up, a first message with no snapshot is saved;
+//   - a server that keeps the slot and still cannot go back to the first
+//     message (below) has it put back after each turn, while the table reads.
+//
+// A model with a recurrent state (Qwen4, and hybrids like it) cannot drop the
+// end of a prompt: llama-server goes back only to a checkpoint it made on the
+// way, keeps a few of them a slot (--ctx-checkpoints, 63 MB each on Qwen4
+// 35B), and throws the oldest away first, which is the one at the end of the
+// first message. A turn of four calls was enough: the next one read 57K to
+// 65K tokens again, 122 to 148 seconds on a BC-250 (2026-12-22). A snapshot
+// written at a turn's end has lost that checkpoint too, so for such a server
+// it is written right after a turn's first call.
+// A server that does not offer it is asked once and left alone, but for its
+// slots: with two or more, a table's turns and the helper calls still keep
+// apart (Narrator.actions).
 import { createHash } from "node:crypto";
 import { getAppSetting, setAppSetting } from "@/lib/db/app-settings";
 import { normalizeBaseUrl } from "@/lib/dm/context-probe-logic";
@@ -29,9 +42,14 @@ import {
   helperSlotFor,
   slotActionsOffered,
   slotIsEmpty,
+  snapshotServes,
+  tableTurnSlot,
+  type TableTurn,
   turnSlotFor,
+  unsavedSlot,
   withEntry,
   withoutFile,
+  type HelperHold,
   type SnapshotEntry,
 } from "@/lib/dm/prompt-snapshot-logic";
 import { endpointKind } from "@/lib/dm/sampling-logic";
@@ -55,20 +73,42 @@ const REUSED_AT_LEAST_TOKENS = 1_000;
 type Narrator = {
   id: string;
   base: string;
+  // Named in every request about the slots: a llama-server that hosts several
+  // models (router mode, which the desktop app's own AI engine runs in) hands
+  // it to the one that owns them, and refuses one that names none. A server
+  // with one model ignores it.
+  model: string;
   auth: string;
   // The names of this narrator's files on its disk.
   prefix: string;
+  // Whether the app drives this server's slots at all: it offers snapshot
+  // actions, or it has a second slot to keep helper calls off the turn's.
   offered: boolean;
+  // Whether save and restore work, which takes --slot-save-path. A server
+  // with slots and no such path still keeps the helpers on their own.
+  actions: boolean;
   totalSlots: number;
   checkedAt: number;
   // What each slot was last sent as a first message, as far as the app
   // knows; null after a call that may have taken it.
   holds: Map<number, string | null>;
+  // The same for the slots that take everything else.
+  helpers: Map<number, HelperHold>;
   // The tables, in the order they first called.
   tables: string[];
+  // On a server that saves no snapshots: the tables playing now, each with
+  // the slot its turns keep (tableTurnSlot).
+  playing: Map<string, TableTurn>;
   saving: Set<string>;
   // The file restored for the call a slot is about to take.
   restored: Map<number, string>;
+  // Slots whose next first call was sent to a prompt they were believed to
+  // hold: what it reuses says whether the server forgot it.
+  expected: Set<number>;
+  // Slots put back to their first message with nothing sent since, and those
+  // being put back.
+  fresh: Set<number>;
+  refreshing: Map<number, Promise<void>>;
 };
 
 declare global {
@@ -136,6 +176,8 @@ async function getJson(narrator: Pick<Narrator, "base" | "auth">, path: string):
   }
 }
 
+const modelQuery = (narrator: Pick<Narrator, "model">) => `model=${encodeURIComponent(narrator.model)}`;
+
 // Asks the server whether it saves slots, and how many it has. An action it
 // does not know is refused by name only when slot actions are on, and touches
 // no slot (a restore of a file that is not there would clear one).
@@ -147,34 +189,49 @@ async function probe(address: NarratorAddress): Promise<Narrator | null> {
   const narrator: Narrator = known ?? {
     id,
     base,
+    model: address.model.trim(),
     auth,
     prefix: `ogm-${createHash("sha1").update(id).digest("hex").slice(0, 8)}`,
     offered: false,
+    actions: false,
     totalSlots: 1,
     checkedAt: 0,
     holds: new Map(),
+    helpers: new Map(),
     tables: [],
+    playing: new Map(),
     saving: new Set(),
     restored: new Map(),
+    expected: new Set(),
+    fresh: new Set(),
+    refreshing: new Map(),
   };
   narrator.auth = auth;
   try {
-    const answer = await post(narrator, "/slots/0?action=probe", {}, PROBE_TIMEOUT_MS);
-    narrator.offered = slotActionsOffered(answer.status, answer.text);
-    if (narrator.offered) {
-      // How many slots: /props says, and the slots themselves when it does not.
-      const props = (await getJson(narrator, `/props?model=${encodeURIComponent(address.model)}`)) as { total_slots?: unknown } | null;
-      const slots = Number(props?.total_slots) >= 1 ? null : await getJson(narrator, "/slots");
-      const total = Number(props?.total_slots) >= 1 ? Number(props?.total_slots) : Array.isArray(slots) ? slots.length : 1;
-      narrator.totalSlots = Math.max(1, Math.floor(total));
-    }
+    const answer = await post(narrator, "/slots/0?action=probe", { model: narrator.model }, PROBE_TIMEOUT_MS);
+    narrator.actions = slotActionsOffered(answer.status, answer.text);
+    // How many slots: /props says, and the slots themselves when it does not
+    // (asked only of a server that offers their actions).
+    const props = (await getJson(narrator, `/props?${modelQuery(narrator)}`)) as { total_slots?: unknown } | null;
+    const said = Number(props?.total_slots);
+    const slots = said >= 1 || !narrator.actions ? null : await getJson(narrator, `/slots?${modelQuery(narrator)}`);
+    narrator.totalSlots = Math.max(1, Math.floor(said >= 1 ? said : Array.isArray(slots) ? slots.length : 1));
+    // Two slots or more without --slot-save-path: nothing is saved or put
+    // back, but a table's turns keep a slot and the helper calls the others.
+    // Left to the server, a helper took whichever slot was free and threw a
+    // turn's 50K prompt away (3 of 11 turns in the night test of 2026-12-23).
+    narrator.offered = narrator.actions || narrator.totalSlots >= 2;
   } catch {
     // Not listening, or not a llama-server: nothing is offered.
     narrator.offered = false;
+    narrator.actions = false;
   }
   if (!narrator.offered) {
     narrator.holds.clear();
+    narrator.helpers.clear();
     narrator.restored.clear();
+    narrator.expected.clear();
+    narrator.fresh.clear();
   }
   narrator.checkedAt = Date.now();
   narrators().set(id, narrator);
@@ -229,10 +286,31 @@ function writeEntries(narrator: Narrator, entries: SnapshotEntry[]): void {
   }
 }
 
+// Whether this narrator was seen to forget a first message its slot still
+// held. Kept with the snapshots: an app started again would otherwise pay for
+// one whole reading to learn it.
+const forgetsKey = (narrator: Narrator) => `${narrator.id}#forgets`;
+
+function forgets(narrator: Narrator): boolean {
+  return getAppSetting<Record<string, unknown>>(STORE_SETTING, {})?.[forgetsKey(narrator)] === true;
+}
+
+function noteForgets(narrator: Narrator): void {
+  try {
+    const stored = getAppSetting<Record<string, unknown>>(STORE_SETTING, {});
+    setAppSetting(STORE_SETTING, { ...(stored && typeof stored === "object" ? stored : {}), [forgetsKey(narrator)]: true });
+  } catch (error) {
+    console.warn("[dm] could not record that the narrator forgets its prompt", error);
+  }
+}
+
 async function slotAction(narrator: Narrator, slot: number, action: "save" | "restore", file: string): Promise<boolean> {
+  if (!narrator.actions) {
+    return false;
+  }
   const started = Date.now();
   try {
-    const answer = await post(narrator, `/slots/${slot}?action=${action}`, { filename: file }, SNAPSHOT_ACTION_TIMEOUT_MS);
+    const answer = await post(narrator, `/slots/${slot}?action=${action}`, { model: narrator.model, filename: file }, SNAPSHOT_ACTION_TIMEOUT_MS);
     if (answer.status !== 200) {
       console.warn(`[dm] the narrator could not ${action} a prompt snapshot (${answer.status}): ${answer.text.slice(0, 200)}`);
       return false;
@@ -256,7 +334,7 @@ function tableSlot(narrator: Narrator, campaignId: string): number {
 }
 
 async function restartedSince(narrator: Narrator, slot: number): Promise<boolean> {
-  return slotIsEmpty(await getJson(narrator, "/slots"), slot);
+  return slotIsEmpty(await getJson(narrator, `/slots?${modelQuery(narrator)}`), slot);
 }
 
 // Before a table's call whose first message is `key`: the slot the call goes
@@ -270,12 +348,32 @@ export async function readyPromptHead(address: NarratorAddress, campaignId: stri
   if (!narrator) {
     return undefined;
   }
+  if (!narrator.actions) {
+    const own = tableTurnSlot(narrator.playing, campaignId, narrator.totalSlots, Date.now());
+    if (own === null) {
+      narrator.holds.clear();
+      return undefined;
+    }
+    const slot = unsavedSlot(narrator.totalSlots, own);
+    narrator.holds.set(slot, key);
+    return slot;
+  }
   const slot = tableSlot(narrator, campaignId);
+  await narrator.refreshing.get(slot);
   let held = narrator.holds.get(slot) ?? null;
   if (held === key && check && (await restartedSince(narrator, slot))) {
     held = null;
   }
   narrator.restored.delete(slot);
+  narrator.expected.delete(slot);
+  const fresh = narrator.fresh.delete(slot);
+  if (held === key && check && !fresh) {
+    if (forgets(narrator) && snapshotServes(readEntries(narrator).find((entry) => entry.key === key), undefined)) {
+      held = null;
+    } else {
+      narrator.expected.add(slot);
+    }
+  }
   if (held !== key) {
     const entry = readEntries(narrator).find((candidate) => candidate.key === key);
     if (entry) {
@@ -294,41 +392,88 @@ export async function readyPromptHead(address: NarratorAddress, campaignId: stri
 }
 
 // After the call readyPromptHead prepared: what it reused says whether the
-// snapshot restored for it was the right one.
-export function notePromptReuse(address: NarratorAddress, campaignId: string, cachedTokens: number | undefined): void {
+// snapshot restored for it was the right one, and whether the server forgot a
+// first message it was believed to hold. `first` is a turn's first call, with
+// the fight's rules it carried when one is on: a server that forgets has its
+// snapshot written now, ahead of the turn's next call, unless one serves.
+export function notePromptReuse(
+  address: NarratorAddress,
+  campaignId: string,
+  cachedTokens: number | undefined,
+  first?: { key: string; fight?: string },
+): void {
   const narrator = knownNarrator(address);
-  if (!narrator) {
+  if (!narrator?.actions) {
     return;
   }
   const slot = tableSlot(narrator, campaignId);
   const file = narrator.restored.get(slot);
   narrator.restored.delete(slot);
-  if (file && cachedTokens !== undefined && cachedTokens < REUSED_AT_LEAST_TOKENS) {
+  const reread = cachedTokens !== undefined && cachedTokens < REUSED_AT_LEAST_TOKENS;
+  if (file && reread) {
     console.warn(`[dm] a restored prompt snapshot (${file}) was not reused; it will be written again`);
     writeEntries(narrator, withoutFile(readEntries(narrator), file));
+  }
+  if (narrator.expected.delete(slot) && reread) {
+    noteForgets(narrator);
+  }
+  if (first && forgets(narrator)) {
+    const fight = first.fight ? createHash("sha1").update(first.fight).digest("hex").slice(0, 12) : undefined;
+    if (!snapshotServes(readEntries(narrator).find((entry) => entry.key === first.key), fight)) {
+      void writeSnapshot(narrator, slot, first.key, { clean: true, ...(fight ? { fight } : {}) });
+    }
   }
 }
 
 // Whether this narrator was found to keep prompt snapshots (a turn has asked).
 export function keepsPromptSnapshots(address: NarratorAddress): boolean {
-  return knownNarrator(address) !== null;
+  return knownNarrator(address)?.actions === true;
 }
 
-// Saves the first message the table's slot holds when no snapshot of it
-// exists. Resolves true once one does. Never throws.
-export async function keepPromptHead(address: NarratorAddress, campaignId: string, key: string): Promise<boolean> {
+// After a turn, or after a warm-up (`clean`: nothing but the first message
+// was read): saves the first message the table's slot holds when no snapshot
+// of it exists. Resolves true once one does. A server that forgets gets its
+// first message put back instead, and nothing written that would not serve.
+// Never throws.
+export async function keepPromptHead(address: NarratorAddress, campaignId: string, key: string, clean = false): Promise<boolean> {
+  const narrator = knownNarrator(address);
+  if (!narrator?.actions) {
+    return false;
+  }
+  const slot = tableSlot(narrator, campaignId);
+  if (narrator.holds.get(slot) !== key) {
+    return false;
+  }
+  const entry = readEntries(narrator).find((candidate) => candidate.key === key);
+  if (!clean && forgets(narrator)) {
+    if (entry?.clean) {
+      await putBack(narrator, slot, entry);
+    }
+    return Boolean(entry?.clean);
+  }
+  return entry ? true : writeSnapshot(narrator, slot, key, { clean });
+}
+
+// Puts a slot back to its first message while the table reads, once until
+// the next call takes it.
+async function putBack(narrator: Narrator, slot: number, entry: SnapshotEntry): Promise<void> {
+  if (narrator.fresh.has(slot) || narrator.refreshing.has(slot)) {
+    return narrator.refreshing.get(slot);
+  }
+  const work = slotAction(narrator, slot, "restore", entry.file).then((done) => {
+    narrator.refreshing.delete(slot);
+    if (done && narrator.holds.get(slot) === entry.key) {
+      narrator.fresh.add(slot);
+    } else if (!done) {
+      writeEntries(narrator, withoutFile(readEntries(narrator), entry.file));
+    }
+  });
+  narrator.refreshing.set(slot, work);
+  return work;
+}
+
+async function writeSnapshot(narrator: Narrator, slot: number, key: string, made: Pick<SnapshotEntry, "clean" | "fight">): Promise<boolean> {
   try {
-    const narrator = knownNarrator(address);
-    if (!narrator) {
-      return false;
-    }
-    const slot = tableSlot(narrator, campaignId);
-    if (narrator.holds.get(slot) !== key) {
-      return false;
-    }
-    if (readEntries(narrator).some((entry) => entry.key === key)) {
-      return true;
-    }
     if (narrator.saving.has(key)) {
       return false;
     }
@@ -343,7 +488,7 @@ export async function keepPromptHead(address: NarratorAddress, campaignId: strin
       if (!saved || narrator.holds.get(slot) !== key) {
         return false;
       }
-      writeEntries(narrator, withEntry(readEntries(narrator), { file, key, at: Date.now() }));
+      writeEntries(narrator, withEntry(readEntries(narrator), { file, key, at: Date.now(), ...made }));
       return true;
     } finally {
       narrator.saving.delete(key);
@@ -369,14 +514,25 @@ export function slotForOtherCall(address: NarratorAddress, first: unknown, tools
     const key = promptHeadKey(address, first, tools);
     for (const [slot, held] of narrator.holds) {
       if (held === key) {
+        narrator.fresh.delete(slot);
         return slot;
       }
     }
   }
-  const helper = helperSlotFor(narrator.totalSlots);
-  if (helper === null) {
-    narrator.holds.clear();
+  const long = typeof first === "string" ? { key: promptHeadKey(address, first, tools), chars: first.length } : undefined;
+  const kept = [...narrator.playing.values()].flatMap((turn) => turn.slot ?? []);
+  if (!narrator.actions && narrator.playing.size && !kept.length) {
+    // More tables than slots: their turns are not pinned, nor is this.
     return undefined;
   }
-  return helper;
+  const helper = helperSlotFor(narrator.totalSlots, long, narrator.helpers, narrator.actions ? undefined : Math.max(0, ...kept) + 1);
+  if (helper === null) {
+    narrator.holds.clear();
+    narrator.fresh.clear();
+    return undefined;
+  }
+  if (long) {
+    narrator.helpers.set(helper, { key: long.key, at: Date.now() });
+  }
+  return narrator.actions ? helper : unsavedSlot(narrator.totalSlots, helper);
 }

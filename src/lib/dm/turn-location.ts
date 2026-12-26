@@ -1,0 +1,363 @@
+// The party moved or the place it stands in described: update_location and
+// move_party.
+import { getClock, setArrival, setTravelPace } from "@/lib/db/clock";
+import { HOME_REALM } from "@/lib/realms/realm-logic";
+import { discoverRealm, getRealmByName } from "@/lib/db/realms";
+import { arrivalAllows, crossingNeeded } from "@/lib/dm/realm-travel";
+import { climateOfRealm } from "@/lib/realms/realm-here";
+import { refreshSky } from "@/lib/dm/sky";
+import { carryDroppedItems } from "@/lib/db/dropped-items";
+import { markSceneStart, setCampaignScene, type Campaign } from "@/lib/db/campaigns";
+import { heldNarrationSeq } from "@/lib/dm/narration-slot";
+import { publishEphemeral, publishPersisted } from "@/lib/events";
+import { imageProducerReady } from "@/lib/image-generate";
+import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
+import { followersOf, isUnnamedPlace, noteWalk, planPartyMove, settlePartyMove } from "@/lib/dm/party-split";
+import { ridingAboard } from "@/lib/dm/march-state";
+import { enqueueLocationMap } from "@/lib/dm/maps";
+import {
+  getCurrentLocation,
+  getLocationByName,
+  setLocationLinks,
+  updateCurrentLocationDetails,
+  upsertCurrentLocation,
+  withNewNames,
+} from "@/lib/db/locations";
+import { placeArrival } from "@/lib/db/overworld-arrival";
+import { settleArrival } from "@/lib/db/overworld-here";
+import { filePlace } from "@/lib/dm/place-filing";
+import { normalizeDirection, normalizeDistance } from "@/lib/overworld/places";
+import { sceneHoldsSettlement, villageTerrainOf } from "@/lib/overworld/settlement";
+import { hearNewsOnArrival } from "@/lib/world/news";
+import { sceneIds } from "@/lib/ambience/catalog";
+import { followSceneAmbience } from "@/lib/dm/ambience-tools";
+import { placeIsWritten, populateSettlement } from "@/lib/dm/settlement";
+
+// move_party / update_location: record the structured area state, keep the
+// campaign scene in sync, and kick off a map render when vision allows.
+// Exported for the adjudication façade (src/lib/dm/invoke.ts).
+//
+// picturesAvailable is the caller's answer to imagesAvailable(), asked before
+// the call because this bookkeeping stays synchronous. A server whose setup
+// said "no pictures" still has ComfyUI as its fallback backend, so without it
+// every new area queued a map that could only fail, in front of the table.
+export function handleLocationCall(
+  campaign: Campaign,
+  toolName: string,
+  rawArguments: string,
+  picturesAvailable: boolean,
+  // A person at the console naming who goes (invoke-dispatch, not the AI):
+  // their pick stands even on the table's first move.
+  byPerson = false,
+): ToolResult {
+  let args: {
+    name?: unknown;
+    layoutDescription?: unknown;
+    connections?: unknown;
+    visionClear?: unknown;
+    scene?: unknown;
+    partOf?: unknown;
+    direction?: unknown;
+    distance?: unknown;
+    characterIds?: unknown;
+    aboard?: unknown;
+  };
+  try {
+    args = JSON.parse(rawArguments || "{}");
+  } catch (error) {
+    return badArguments("Invalid arguments.", error, rawArguments);
+  }
+  // Where the place sits in the region (issue 548): the bigger place it is
+  // part of, and for a new place reached by travel, which way and how far it
+  // lies from where the party set out. A direction or distance off the list
+  // is no hint at all rather than a refusal: the arrival is the part that
+  // matters.
+  const partOf = typeof args.partOf === "string" ? args.partOf.trim().slice(0, 80) : "";
+  const direction = normalizeDirection(args.direction);
+  const distance = normalizeDistance(args.distance);
+  // A kind of place off the sound list is no sound rather than a refusal,
+  // for the same reason: a refused move_party left a table's narration in a
+  // village the map never reached. The note names the list for next time.
+  const beds = sceneIds();
+  const sceneOffList = args.scene !== undefined && !beds.includes(String(args.scene));
+  const scene = args.scene === undefined || sceneOffList ? undefined : String(args.scene);
+  const sceneNote = sceneOffList
+    ? ` The scene "${String(args.scene)}" is not one of the sounds, so the sound was left as it was; the sounds are: ${beds.join(", ")}.`
+    : "";
+  const layoutDescription =
+    typeof args.layoutDescription === "string" ? args.layoutDescription : undefined;
+  const connections = Array.isArray(args.connections)
+    ? args.connections.map(String).slice(0, 12)
+    : undefined;
+  const visionClear = args.visionClear === true;
+
+  let location;
+  let previousLayout = "";
+  let movedToNewLocation = false;
+  // A return that left out the layout, as the location rule asks, to a place
+  // that has one on record: the model is told how the place was left, since
+  // away from it GAME STATE shows only the current place's layout and its
+  // narration of the return would otherwise invent the room anew. (A place
+  // known only as somebody's route has a row but no layout yet.)
+  let returnedTo = false;
+  // What the world simulation just wrote here, so the model narrates it
+  // rather than asking generate_settlement for a place already peopled.
+  let peopled: string | null = null;
+  // What the party heard walking in (src/lib/world/news.ts), told once here.
+  let heardNews: string[] = [];
+  // The places this call made, and the one the party set out from, for
+  // where a new place lands on the region map.
+  const madeIds: string[] = [];
+  let setOutFrom: string | null = null;
+  // The sound of the place the party walked out of, so it does not follow
+  // them to a place with no kind of its own (#929).
+  let leftBed: string | null = null;
+  let split = "";
+  // The scene left one group of a split party for another (issue 951):
+  // nobody walked from the last place to this one.
+  let cutTo = false;
+  // Things lying aboard what the party travels on, carried along.
+  let carried = 0;
+  if (toolName === "move_party") {
+    const name = typeof args.name === "string" ? args.name.trim() : "";
+    if (!name) {
+      return { error: "move_party needs a location name.", retry: true };
+    }
+    const previous = getCurrentLocation(campaign.id);
+    const onRecord = getLocationByName(campaign.id, name);
+    // Who goes, read against who is where (src/lib/dm/party-split.ts), before
+    // the place changes. A party that has not set out yet has not split: the
+    // model's first move_party of a table names nobody left behind, whatever
+    // it lists. (Until 2026-11-14 a table with no place was offered the tool
+    // without the field; it is one tool now, see dmTurnTools.) A person who
+    // picked "Who goes" meant it, so theirs splits the party wherever it
+    // stands.
+    const move = previous || byPerson ? planPartyMove(campaign, args.characterIds, name, previous?.name ?? "", byPerson) : null;
+    cutTo = Boolean(move) && !move?.outcome.followed;
+    // Another realm is reached by a crossing, never by a step (issue 1352):
+    // a place across the sea or on another plane needs the arrival a
+    // finished voyage or a travel spell grants (src/lib/dm/realm-travel.ts),
+    // and the far end of a crossing still under way is not there yet. A
+    // scene cutting to the rest of a split party crosses nothing, and a
+    // person at the console is the table's own authority on where it goes.
+    const here = previous?.realmId ?? HOME_REALM;
+    const credit = getClock(campaign.id).arrival;
+    // Where a move goes: a place on record lies in its own realm. A new place
+    // lies in the party's realm, unless the call names another realm for it:
+    // the realm's own name as the place, or a partOf that is a place or a
+    // realm across the water. A live table on the 20B model landed with
+    // move_party "Isle of Vey" (partOf "Isle of Vey") when the GM had made
+    // the Isle a realm, and a new place of that name was made at home, so
+    // the step crossed the sea for free.
+    const namedRealm = onRecord ? null : getRealmByName(campaign.id, name);
+    const parentRealm = onRecord || !partOf ? undefined : (getLocationByName(campaign.id, partOf)?.realmId ?? getRealmByName(campaign.id, partOf)?.id);
+    const intoRealm = onRecord?.realmId ?? (namedRealm && namedRealm.id !== here ? namedRealm.id : parentRealm !== undefined && parentRealm !== here ? parentRealm : here);
+    if (!byPerson && previous && !cutTo && intoRealm !== here && !arrivalAllows(campaign.id, intoRealm, onRecord?.name ?? name)) {
+      return { error: crossingNeeded(campaign.id, onRecord?.name ?? name, intoRealm), refused: "rules" };
+    }
+    // A new place made in another realm lies there: one a crossing or a
+    // spell let the party into by name, or where a spell that lands "in or
+    // near" a place (Plane Shift with no circle) lets the GM say where.
+    const landsIn = onRecord ? undefined : intoRealm !== here ? intoRealm : credit && !credit.place && credit.realm !== here ? credit.realm : undefined;
+    location = upsertCurrentLocation({
+      campaignId: campaign.id,
+      name,
+      layoutDescription,
+      connections,
+      // Some of the party going on: whoever travels with it stays put.
+      followers: followersOf(move),
+      ...(landsIn !== undefined ? { realmId: landsIn } : {}),
+    });
+    // The crossing is spent the moment the party stands in its realm; the
+    // realm is the table's to know from now on.
+    if (location.realmId !== here) {
+      setArrival(campaign.id, null);
+      if (discoverRealm(campaign.id, location.realmId)) {
+        publishEphemeral(campaign.id, "realms_updated", { at: Date.now() });
+      }
+      // Another realm, another sky (issue 1352): a land under another
+      // climate shows its own weather on arrival, not the sea's until dawn.
+      if (climateOfRealm(campaign, here) !== climateOfRealm(campaign, location.realmId)) {
+        refreshSky(campaign.id, { fresh: true });
+      }
+    }
+    if (!onRecord) {
+      madeIds.push(location.id);
+    }
+    // A group that came from elsewhere set out from where it was.
+    const cameFrom = cutTo && move?.outcome.origin ? getLocationByName(campaign.id, move.outcome.origin) : null;
+    setOutFrom = cutTo ? (cameFrom?.id ?? null) : (previous?.id ?? null);
+    movedToNewLocation = !previous || previous.id !== location.id;
+    // Aboard a raft, a boat or a cart, what lies on its deck comes along: the
+    // model says so, or the last leg was ridden aboard (travel's aboard) and
+    // no time has passed since. Not on a split: who took the boat is unsaid.
+    if (movedToNewLocation && previous && !cutTo && !move?.outcome.stayed.length && (args.aboard === true || ridingAboard(getClock(campaign.id)))) {
+      carried = carryDroppedItems(campaign.id, previous.name, location.name);
+    }
+    // Arriving where the march was going ends it, as a rest or pass_time
+    // does (play-test 2026-12-19: stealth at the goblin camp was refused as
+    // stealth on a normal-pace march, and two turns stalled). The next
+    // travel sets a pace again. Not a cut to the others of a split party,
+    // and not a move aboard a vessel still under way.
+    if (movedToNewLocation && previous && !cutTo && args.aboard !== true && getClock(campaign.id).travelPace) {
+      setTravelPace(campaign.id, null);
+    }
+    leftBed = movedToNewLocation ? previous?.ambience?.bed || null : null;
+    returnedTo =
+      movedToNewLocation &&
+      onRecord?.id === location.id &&
+      onRecord.layoutDescription.trim() !== "" &&
+      !layoutDescription?.trim();
+    // Somewhere unwritten, with the world simulation on, gets its people
+    // before the model narrates it (docs/vtt-parity-implementation-plan.md
+    // 12.1). Anywhere already peopled is left as it was, and so is a place
+    // whose kind holds no settlement: a dungeon, a forest, the open sea
+    // (src/lib/overworld/settlement.ts UNSETTLED_SCENES). The kind is the
+    // one this call sends, else the one the place already has.
+    const kind = scene ?? location.ambience?.bed;
+    // Only a place the whole party walks into: where some of them slip off
+    // to while the others stay (the mill's office, a warehouse down the
+    // quay) is a spot in the scene, not a village, and nor is the scene
+    // cutting between two groups an arrival. A live table's rogue went
+    // through the office door, the server recorded the parting itself, and
+    // "Office" was written up as a village of a hundred roofs with six
+    // people and two shops; so was the stand-in place it left the others at
+    // (2026-12-12).
+    const wholeParty = !move || (!move.outcome.split && !move.outcome.wasSplit);
+    if (movedToNewLocation && wholeParty && !isUnnamedPlace(location.name) && campaign.gameSettings.worldSimulation && !location.layoutDescription.trim() && !placeIsWritten(campaign, location)) {
+      if (sceneHoldsSettlement(kind)) {
+        const outcome = populateSettlement(campaign, location, {});
+        if (!("error" in outcome)) {
+          peopled = `The server peopled ${location.name}: ${outcome.npcs} people and ${outcome.shops} shops, now in GAME STATE; generate_settlement is not needed.`;
+        }
+        location = getCurrentLocation(campaign.id) ?? location;
+      } else {
+        // A coast or a riverbank is wild until someone says a village stands
+        // on it: the one call that peoples it is named, with its terrain.
+        const terrain = villageTerrainOf(kind);
+        peopled = terrain ? `Nobody lives at ${location.name} by the server's record: it is ${kind} country. If a village or a town stands here, call generate_settlement (terrain "${terrain}") before you narrate its people.` : null;
+      }
+    }
+    // The whole party walking in sees what has happened to the place, and
+    // where people live, hears the news (src/lib/world/news.ts). By code: the
+    // storyteller reads what they heard as party facts, not from this call.
+    if (movedToNewLocation && wholeParty && !cutTo) {
+      heardNews = hearNewsOnArrival(campaign, location, previous?.id ?? null);
+    }
+    // Keep the old area linked to the new one so routes stay consistent. A
+    // cut is no route: the two groups may be a day's ride apart.
+    if (previous && previous.id !== location.id && !cutTo) {
+      const merged = withNewNames(location.connections, [previous.name]);
+      if (merged.length !== location.connections.length) {
+        location =
+          updateCurrentLocationDetails(campaign.id, { connections: merged }) ?? location;
+      }
+    }
+    setCampaignScene(campaign.id, location.name);
+    // A new place's narration is what an improvised action may use there
+    // (improvise.ts); this turn's narration, wherever it sits, is its first.
+    if (movedToNewLocation) {
+      markSceneStart(campaign.id, heldNarrationSeq(campaign.id));
+    }
+    // The scene line under the title reads the campaign's scene, which only
+    // the opening ever told the table; it named the first place for the
+    // whole campaign.
+    publishPersisted(campaign.id, "campaign_updated", { scene: location.name });
+    // Who is where now is kept, the table is told, and a companion holding a
+    // plan to slip away may take the moment (issue 563).
+    split = move ? settlePartyMove(campaign, { ...move, to: location.name }) : "";
+    if (movedToNewLocation && previous && !cutTo) {
+      noteWalk(campaign.id, previous.name);
+    }
+  } else {
+    previousLayout = getCurrentLocation(campaign.id)?.layoutDescription ?? "";
+    location = updateCurrentLocationDetails(campaign.id, { layoutDescription, connections });
+    if (!location) {
+      return { error: "No current location; call move_party first.", retry: true };
+    }
+  }
+
+  // A part of a bigger place folds into it on the region map
+  // (src/lib/dm/place-filing.ts). A bigger place named for the first time is
+  // made here and announced like any place, and a partOf that cannot apply
+  // is reported without undoing the move.
+  const filed = filePlace(campaign.id, {
+    locationId: location.id,
+    isNew: madeIds.includes(location.id),
+    partOf,
+    setOutFrom,
+    distance,
+    hasBearing: Boolean(direction || distance),
+  });
+  location = filed.location ?? location;
+  const filedNote = filed.note;
+  if (filed.parentMade) {
+    madeIds.push(filed.parentMade.id);
+    publishPersisted(campaign.id, "location_updated", { location: filed.parentMade });
+  }
+  if (madeIds.length) {
+    placeArrival(campaign.id, { locationId: location.id, fromId: setOutFrom, newIds: madeIds, direction, distance });
+  }
+  // After the place has its spot. A scene cut to the rest of a split party
+  // walked nobody over a border, and a step below decks leaves the ship where
+  // the GM put it.
+  const arrived = movedToNewLocation && !cutTo && args.aboard !== true;
+  const borderNote = arrived ? settleArrival(campaign.id, { fromId: setOutFrom, toId: location.id }) : "";
+
+  // The kind of place is its sound: stored as the place's bed, so the
+  // battle map and the stand-in picture read the same value.
+  if (scene !== undefined) {
+    const ambience = { bed: scene, music: location.ambience?.music ?? "" };
+    setLocationLinks(location.id, { ambience });
+    location = { ...location, ambience };
+  }
+
+  publishPersisted(campaign.id, "location_updated", { location });
+
+  // The place is what the room should be hearing, so a DM who never touches
+  // the sound controls still gets a cave that sounds like one; a held layer
+  // and a table with scene following switched off are both left alone
+  // inside the helper.
+  followSceneAmbience(campaign, location.ambience?.bed || null, leftBed);
+
+  // Render when the area has no map yet, or when an update materially
+  // changed the recorded layout.
+  const layoutRevised =
+    toolName === "update_location" && location.layoutDescription !== previousLayout;
+  const mapEnqueued =
+    visionClear &&
+    campaign.gameSettings.mapsEnabled &&
+    picturesAvailable &&
+    imageProducerReady(campaign.settings) &&
+    (!location.mapImage || layoutRevised);
+  if (mapEnqueued) {
+    void enqueueLocationMap(campaign, location.id);
+  }
+
+  const recorded = location.layoutDescription.trim();
+  return {
+    ok: true,
+    location: location.name,
+    note:
+      (returnedTo && recorded
+        ? `Recorded. ${cutTo ? "The scene is" : "The party is back"} at ${location.name}, as it was left: ${recorded} Continue the scene.`
+        : peopled
+          ? `Recorded. ${peopled} Continue the scene.`
+          : "Recorded. Continue the scene.") +
+      filedNote +
+      borderNote +
+      (carried ? ` ${carried} thing(s) lying aboard came along and lie here now.` : "") +
+      (split ? ` ${split}` : "") +
+      (heardNews.length ? ` Word the party hears here, to tell in the scene: ${heardNews.join(" ")}` : "") +
+      sceneNote,
+    // Consumed by advance() as the chapter-break and inline-map signals,
+    // then stripped before the result reaches the model.
+    ...(movedToNewLocation
+      ? {
+          movedToNewLocation: true,
+          _locationId: location.id,
+          _mapAvailable: mapEnqueued || Boolean(location.mapImage),
+        }
+      : {}),
+  };
+}

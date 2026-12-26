@@ -13,7 +13,7 @@
 //   - an advantage claimed with its reason names where it comes from.
 //
 // Only the model's calls pass through here: those the AI's turn runs itself
-// (resolveModelCall in src/lib/dm/turn.ts) and the rest through
+// (resolveModelCall in src/lib/dm/turn-resolve.ts) and the rest through
 // dispatchAdjudication. The engine's own paths call the handlers directly,
 // and the console and the party lead keep their free hand.
 
@@ -26,9 +26,11 @@ import { hiddenNow } from "@/lib/dm/board-hidden";
 import { getRoll, type StoredRoll } from "@/lib/db/rolls";
 import { awayRefusal, canCrossAway } from "@/lib/dm/fight-away-logic";
 import { sceneCallRefusal } from "@/lib/dm/party-split";
-import { lentGearHeld, spendUnasked } from "@/lib/dm/player-word";
+import { LOOK_GATED, lentGearHeld, lookedOnly, lootLookedOnly, moveUnstated, spendUnasked } from "@/lib/dm/player-word";
 import { isValidExpression } from "@/lib/dice";
 import { spellFactsFor, spellMechanicsFor } from "@/lib/content";
+import { contentName } from "@/lib/content/names";
+import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { slotRedirect } from "@/lib/dm/cast-redirect";
 import { castSpell } from "@/lib/dm/cast-guard";
 import { spellHeldProblem } from "@/lib/dm/cast-rules";
@@ -58,12 +60,18 @@ import { gearFromHomebrewData } from "@/lib/homebrew/item-data";
 import { unrevealedLine } from "@/lib/dm/mutation-math";
 import { enemyHoldsItem } from "@/lib/dm/gear-ground";
 import { listAuditSince } from "@/lib/db/sheet-audit";
+import { textKey } from "@/lib/language/text-logic";
 import { conditionUsed, effectUsed, foeTarget, healingOnParts, keptTarget, namedUsed, rollAbility, rollSkill, saveSaid, sheetTarget, thrownSaid, unnamedTarget, unseenTarget, type RollTarget } from "@/lib/roll-parts";
 
 export type GateContext = {
   campaign: Campaign;
   turn: DmTurn;
   sheetsById: Map<string, CharacterSheet>;
+  // The server's own call, carried out for something the narration or a
+  // player's words already settled (turn.ts runItemCall, a slotless cast):
+  // the players'-words gates below hold the model's calls, never the
+  // engine's, and no read of those words is made for it.
+  engine?: boolean;
 };
 
 // The call to run (its arguments, perhaps with the server's own roll in
@@ -111,7 +119,7 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
   }
   // Dice sent to a damage or healing tool are rolled by the server whoever
   // sends them (the console's forms take dice too).
-  if (ctx.turn.actor !== "ai") {
+  if (ctx.turn.actor !== "ai" || ctx.engine) {
     return NUMBER_TOOLS.has(name) && typeof args.dice === "string" ? number(ctx, args, name === "heal" ? "healing" : "damage", targetOf(name, args)) : { args: rawArguments };
   }
   // A stand-in plays a lent hero with what it carries; giving its gear away
@@ -119,6 +127,14 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
   const lent = lentGearHeld(ctx.campaign, name, args, ctx.sheetsById);
   if (lent) {
     return { result: lent };
+  }
+  // Words that only look or ask change nothing (player-word.ts lookedOnly).
+  if (LOOK_GATED.has(name)) {
+    const ref = String((typeof args.characterId === "string" ? args.characterId : args.token) ?? "");
+    const looked = ref ? lookedOnly(ctx.campaign.id, ctx.turn, resolveSheetRef(ref, [...ctx.sheetsById.values()], ctx.sheetsById) ?? null, changeOf(name, args)) : null;
+    if (looked) {
+      return { result: looked };
+    }
   }
   switch (name) {
     case "apply_damage":
@@ -188,6 +204,13 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
       const twice = fightXpTwice(ctx, name, args);
       return twice ? { result: twice } : { args: rawArguments };
     }
+    // Loot answers a find, never a look or a count of one's own purse; a party
+    // moves when a player says it goes (player-word.ts).
+    case "roll_treasure":
+    case "move_party": {
+      const held = name === "roll_treasure" ? lootLookedOnly(ctx.campaign.id, ctx.turn) : moveUnstated(ctx.campaign.id, ctx.turn, String(args.name ?? ""));
+      return held ? { result: held } : { args: rawArguments };
+    }
     // Coin a purse does not hold is not paid (coinShort below).
     case "modify_gold": {
       const short = coinShort(ctx, args);
@@ -220,7 +243,15 @@ function healNamedElsewhere(ctx: GateContext, args: Record<string, unknown>): To
   const healer = ctx.sheetsById.get(String((typeof args.casterId === "string" ? args.casterId : args.healerId) ?? ""));
   const sheets = [...new Set([...(healer ? [healer] : []), target, ...ctx.sheetsById.values()])];
   const authors = spellAuthorsFor(ctx.campaign);
-  const source = healSourceNamed(said, sheets, (spell) => spellMechanicsFor({ spell, userIds: authors })?.mech.resolution === "heal");
+  // The words are the table's language's, and the sheet's names English: a
+  // heal whose reason was "Лечение ран" healed with no slot spent (issue 1568).
+  const locale = localeOfTableLanguage(ctx.campaign.gameSettings.tableLanguage);
+  const source = healSourceNamed(
+    said,
+    sheets,
+    (spell) => spellMechanicsFor({ spell, userIds: authors })?.mech.resolution === "heal",
+    (kind, name) => contentName(kind, name, locale),
+  );
   return source ? healElsewhere(source, target, Number(args.amount) >= 1 ? Number(args.amount) : undefined) : null;
 }
 
@@ -288,6 +319,16 @@ function fightXpTwice(ctx: GateContext, name: string, args: Record<string, unkno
   };
 }
 
+// Which way a call that only answers a look moves coin or an item
+// (player-word.ts lookedOnly): coin in, or something out.
+function changeOf(name: string, args: Record<string, unknown>): { gain?: boolean; loss?: string } {
+  if (name === "remove_item") {
+    return { loss: `${name} ${String(args.item ?? "")}` };
+  }
+  const move = name === "modify_gold" ? coinMove(args.delta, args.coins) : null;
+  return !move || "problem" in move ? {} : move.copper < 0 ? { loss: name } : { gain: true };
+}
+
 // A spend the purse cannot cover is refused, with nothing taken: nobody at a
 // table pays 50 gp out of 5, and the purchase tool and the server's own
 // hand-off already refuse it (purchase-math.ts, item-claims-logic.ts). The
@@ -319,7 +360,10 @@ function coinShort(ctx: GateContext, args: Record<string, unknown>): ToolError |
 // out of one no turn holds the casting open, and the second call paid again.
 // A spell cast into a ring is stored, not resolved. Only a cast that would
 // have been paid is sent on: one the caster cannot make (no such spell held,
-// no slot left) keeps the guard's own refusal, which says why.
+// no slot left) keeps the guard's own refusal, which says why. One cast on
+// someone with no sheet (onNpc) is paid here, since no other tool can carry
+// it; a party character or a pet named there has hit points of their own, and
+// goes on to the tool that writes them.
 function slotCast(ctx: GateContext, args: Record<string, unknown>, rawArguments: string): GateOutcome {
   const spell = typeof args.spell === "string" ? args.spell.trim() : "";
   const storing = typeof args.storeIn === "string" && Boolean(args.storeIn.trim());
@@ -328,8 +372,11 @@ function slotCast(ctx: GateContext, args: Record<string, unknown>, rawArguments:
   if (!spell || storing || fighting) {
     return { args: rawArguments };
   }
-  const redirect = slotRedirect(spellMechanicsFor({ spell, userIds: spellAuthorsFor(ctx.campaign) }));
-  const sheet = redirect ? resolveSheetRef(String(args.characterId ?? ""), [...ctx.sheetsById.values()], ctx.sheetsById) : null;
+  const onNpc = typeof args.onNpc === "string" ? args.onNpc.trim() : "";
+  const sheets = [...ctx.sheetsById.values()];
+  const kept = Boolean(resolveSheetRef(onNpc, sheets, ctx.sheetsById)) || sheets.some((entry) => (entry.pets ?? []).some((pet) => textKey(pet.name) === textKey(onNpc)));
+  const redirect = slotRedirect(spellMechanicsFor({ spell, userIds: spellAuthorsFor(ctx.campaign) }), Boolean(onNpc) && !kept);
+  const sheet = redirect ? resolveSheetRef(String(args.characterId ?? ""), sheets, ctx.sheetsById) : null;
   if (!redirect || !sheet) {
     return { args: rawArguments };
   }

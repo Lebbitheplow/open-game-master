@@ -194,7 +194,7 @@ export const WORKBENCH_TOOLS: WorkbenchTool[] = [
     properties: campaignIdProp,
     required: ["campaignId"],
     method: "GET",
-    path: (a) => `/api/campaigns/${seg(a.campaignId)}/lore`,
+    path: (a) => `/api/campaigns/${seg(a.campaignId)}/lore?for=model`,
   },
   {
     name: "odm_get_facts",

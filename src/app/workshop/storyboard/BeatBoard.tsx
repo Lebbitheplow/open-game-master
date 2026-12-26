@@ -96,8 +96,20 @@ export function BeatBoard({
               </span>
               <span className="font-display tracking-wide text-amber-50">{node.title}</span>
               {line ? <span className="line-clamp-1 text-sm text-stone-300">{line}</span> : null}
-              {links.length ? (
+              {links.length || node.links.secretId ? (
                 <span className="flex flex-wrap gap-1">
+                  {node.links.secretId ? (
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px]",
+                        broken[node.id]?.includes("secretId") ? "border-amber-500/50 text-amber-300" : "border-stone-700 text-stone-400",
+                      )}
+                    >
+                      <GameIcon icon={{ kind: "glyph", key: LINK_GLYPH.secretId }} size="size-4" />
+                      {t("WorldForge secret")}
+                      {broken[node.id]?.includes("secretId") ? <span> {t("missing")}</span> : null}
+                    </span>
+                  ) : null}
                   {links.map((link) => (
                     <span
                       key={link.field}

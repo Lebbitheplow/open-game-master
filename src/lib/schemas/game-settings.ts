@@ -59,6 +59,11 @@ export const gameSettingsSchema = z.object({
   customGenreText: z.string().trim().max(500).default(""),
   // The language the table plays in (game-settings-options.ts).
   tableLanguage: z.enum(TABLE_LANGUAGES).default("english"),
+  // The host's yes to translating the story, on a paid model, for players
+  // who read another language than the table's
+  // (src/lib/dm/story-translation.ts). A model on the host's own machine
+  // costs nothing, needs no yes and never reads this.
+  storyTranslation: z.boolean().default(false),
   // Selected pre-configured world (src/lib/worlds/packs), or "" for a plain
   // genre. Choosing a pack ALSO writes its baseGenre into `genre` above, so
   // every existing genre consumer keeps working and a pack that is later
@@ -244,6 +249,12 @@ export const gameSettingsSchema = z.object({
       level: z.number().int().min(1).max(20).default(3),
     })
     .default({ size: 4, level: 3 }),
+  // The Level Up add-on (issue #1586): fatigue and strife as tracks beside
+  // exhaustion, rattled and doomed, and the creatures and items that lay them.
+  // Beside the variant rules and not one of them, so that a ruleset laid over
+  // a campaign never switches it off unasked: off, what the party had gained
+  // waits unseen on their sheets (src/lib/srd/level-up-logic.ts).
+  levelUp: z.boolean().default(false),
   variantRules: z
     .object({
       flanking: z.boolean().default(false),

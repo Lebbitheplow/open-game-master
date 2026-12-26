@@ -109,7 +109,7 @@ await test("W03 pass_time sends a night's sleep to take_rest, in the full descri
   // and rests nobody, so a night at an inn sent to it restored no hit point,
   // slot or hit die. The compact profile keeps only the first sentence,
   // which offered "a night at an inn" and "a week of downtime".
-  const { dmTurnTools } = await import("../src/lib/dm/turn.ts");
+  const { dmTurnTools } = await import("../src/lib/dm/turn-tools.ts");
   const { compactTool } = await import("../src/lib/dm/tool-profiles.ts");
   const tool = dmTurnTools(world.campaign(), false, true, false).find((entry) => entry.function.name === "pass_time");
   assert.ok(tool, "pass_time is offered out of a fight");

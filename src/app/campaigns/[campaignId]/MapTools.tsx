@@ -62,8 +62,10 @@ export function BrushPalette({
   swatches?: Record<string, string>;
 }) {
   const t = useT();
-  const chasms = hostOffers(useCapabilities(), "chasmTerrain");
-  const brushes = chasms ? BRUSHES : BRUSHES.filter((option) => !CHASM_BRUSHES.includes(option));
+  const capabilities = useCapabilities();
+  const chasms = hostOffers(capabilities, "chasmTerrain");
+  const pits = hostOffers(capabilities, "movingParts");
+  const brushes = BRUSHES.filter((option) => (chasms || !CHASM_BRUSHES.includes(option)) && (pits || option !== "pit"));
   return (
     <div className="space-y-2">
       <ul data-pill-group="" className="space-y-1">
@@ -89,7 +91,7 @@ export function BrushPalette({
                 <span className="min-w-0 flex-1">
                   <span className={cn("flex items-center justify-between text-[12px]", active ? "text-amber-100" : "text-stone-200")}>
                     {brushLabel(t, option)}
-                    <span className="font-mono text-[8px] text-stone-600">{key}</span>
+                    <span className="font-mono text-(length:--text-mark) text-stone-600">{key}</span>
                   </span>
                   <span className="block font-mono text-[9px] leading-tight text-stone-500">{brushEffect(t, option)}</span>
                 </span>
@@ -100,7 +102,7 @@ export function BrushPalette({
       </ul>
       {radius !== undefined && onRadius ? (
         <div className="space-y-1">
-          <div className="flex items-center justify-between font-display text-[9px] uppercase tracking-[0.14em] text-stone-500">
+          <div className="flex items-center justify-between font-display text-(length:--text-caps) uppercase tracking-[0.14em] text-stone-500">
             {t("Nib")}
             <span className="font-mono normal-case tracking-normal text-amber-200">
               {t("{n} × {n} tiles", { n: radius * 2 + 1 })}
@@ -283,7 +285,7 @@ export function BackdropControls({
 
   return (
     <div className="space-y-2">
-      <p className="flex items-center gap-1.5 font-display text-[9px] uppercase tracking-[0.14em] text-stone-500">
+      <p className="flex items-center gap-1.5 font-display text-(length:--text-caps) uppercase tracking-[0.14em] text-stone-500">
         <ImageIcon className="size-3.5" /> {t("Picture under the grid")}
       </p>
       <div className="flex flex-wrap items-center gap-1.5">

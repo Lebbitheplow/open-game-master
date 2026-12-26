@@ -10,9 +10,10 @@ import { listSheets, patchSheet } from "@/lib/db/sheets";
 import { regainedSettle } from "@/lib/dm/vitals-logic";
 import { liveTurnChanges } from "@/lib/db/turn-changes";
 import { forgetTurnItemCasts } from "@/lib/db/item-cast-credits";
-import { REVERT_WINDOW_TURNS, revertWindowStart, turnHasKeptRows } from "@/lib/db/turn-rows";
+import { listKeptRows, REVERT_WINDOW_TURNS, revertWindowStart, turnHasKeptRows } from "@/lib/db/turn-rows";
 import { describeInstant } from "@/lib/dm/calendar";
 import { floorWithoutDeparted } from "@/lib/dm/departed-floor";
+import { sweepTakenOut } from "@/lib/dm/fight-removal-revert";
 import { forgetTurnAnswers, forgetTurnHits } from "@/lib/dm/last-hit";
 import { turnStillPlaying } from "@/lib/dm/queue";
 import { publishSceneState } from "@/lib/dm/scene-state";
@@ -147,6 +148,7 @@ export function runTurnRevert(
       publishPersisted(campaignId, "message_updated", { message });
     }
     // After the sheets too: the fight's events, the test dice, the cards.
+    const keptRows = rows ? listKeptRows(turnId) : [];
     const takenBack = changes.length || rows ? takeBackTurnChanges(campaign, turnId, changes) : 0;
     if (takenBack) {
       // `reverted`: the event log stops offering what the turn kept.
@@ -159,6 +161,8 @@ export function runTurnRevert(
     // has left.
     if (takenBack) {
       sweepAwayFromRestored(campaignId);
+      // Nor does a creature taken out of the fight since come back with it.
+      sweepTakenOut(campaign, keptRows);
       // Nor does the floor the turn found wait on them.
       const without = floorWithoutDeparted(campaignId);
       if (without) {

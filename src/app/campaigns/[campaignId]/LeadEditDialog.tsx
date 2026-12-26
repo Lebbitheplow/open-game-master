@@ -35,7 +35,10 @@ import { contentName } from "@/lib/content/names";
 import { isCantripName } from "@/lib/srd/spell-lists";
 import { spellStyleFor } from "@/lib/srd/spell-prep";
 import { priceText } from "@/lib/srd/currency";
+import ExtraFeatEditor from "@/app/characters/builder/ExtraFeatEditor";
 import MultiContentPicker from "@/app/characters/builder/MultiContentPicker";
+import { giftChangeOf, NO_GIFTS, type GiftDraft } from "@/lib/characters/gift-draft-logic";
+import { earnedFeats } from "@/lib/srd/extra-feats";
 import { ABILITIES, type Ability, type CharacterSheet, type Proficiencies } from "@/lib/schemas/sheet";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { useLocale, useT } from "@/lib/locale";
@@ -131,6 +134,10 @@ export function LeadEditDialog({
     ...(pact ? { pact: { max: String(pact.max), used: String(pact.used) } } : {}),
   }));
   const [feats, setFeats] = useState<string[]>(sheet.feats);
+  // Feats beyond what the hero earned (issue 1542), given whole. An older
+  // host knows a feat list alone.
+  const givesFeats = hostOffers(useCapabilities(), "extraFeats");
+  const [gifts, setGifts] = useState<GiftDraft>(NO_GIFTS);
   // Scores and training: what a GM-made companion or a model's update can
   // get wrong and nothing in play puts right.
   const [abilities, setAbilities] = useState(sheet.abilities);
@@ -240,6 +247,10 @@ export function LeadEditDialog({
     }
     if (feats.join("|") !== sheet.feats.join("|")) {
       patch.feats = feats;
+    }
+    const giftChange = giftChangeOf(gifts);
+    if (giftChange) {
+      patch.gifts = giftChange;
     }
     if (ABILITIES.some((ability) => abilities[ability] !== sheet.abilities[ability])) {
       patch.abilities = abilities;
@@ -619,18 +630,39 @@ export function LeadEditDialog({
           <div className="mt-3 space-y-1 text-xs">
             <SectionHead title={t("Feats")} glyph="rest-level-up" level="h3" aside={feats.length || null} />
             <ChipList
-              values={feats}
+              values={givesFeats ? earnedFeats({ feats, extraFeats: sheet.extraFeats }) : feats}
               labelFor={featLabel}
-              onRemove={(value) => setFeats((list) => list.filter((entry) => entry !== value))}
+              // The first of its name: an extra one stands after an earned one.
+              onRemove={(value) => setFeats((list) => list.filter((_, index) => index !== list.indexOf(value)))}
             />
-            <MultiContentPicker
-              kind="feats"
-              placeholder={t("Search feats to add")}
-              selectedNames={feats}
-              onAdd={(entries) =>
-                setFeats((list) => [...list, ...entries.map((entry) => entry.name)])
-              }
-            />
+            {givesFeats ? (
+              <>
+                <p className="text-[11px] text-stone-500">
+                  {t("A feat you give here is extra: it spends no improvement, and everyone can see it is a gift.")}
+                </p>
+                <ExtraFeatEditor
+                  sheet={{
+                    ...sheet,
+                    feats,
+                    abilities,
+                    maxHp: Number(maxHp) || sheet.maxHp,
+                    proficiencies: trainingFrom(sheet.proficiencies, skillLevels, ABILITIES.filter((ability) => saves.includes(ability))),
+                  }}
+                  level={sheet.level}
+                  draft={gifts}
+                  onChange={setGifts}
+                />
+              </>
+            ) : (
+              <MultiContentPicker
+                kind="feats"
+                placeholder={t("Search feats to add")}
+                selectedNames={feats}
+                onAdd={(entries) =>
+                  setFeats((list) => [...list, ...entries.map((entry) => entry.name)])
+                }
+              />
+            )}
           </div>
           <label className="mt-2 block space-y-1 text-xs">
             <span className="text-stone-400">{t("Reason (shown in the log)")}</span>

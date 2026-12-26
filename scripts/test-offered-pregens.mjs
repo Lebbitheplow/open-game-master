@@ -18,7 +18,8 @@ const campaigns = await import("../src/lib/db/campaigns.ts");
 const { createWorkshop } = await import("../src/lib/db/workshops.ts");
 const { recordOrigin } = await import("../src/lib/db/content-origins.ts");
 const { drawsFrom, linkWorkshop } = await import("../src/lib/db/campaign-workshops.ts");
-const { backfillWorkshopLinks, getDatabase } = await import("../src/lib/db/core.ts");
+const { getDatabase } = await import("../src/lib/db/core.ts");
+const { backfillWorkshopLinks } = await import("../src/lib/db/schema/backfills.ts");
 const { setHouseRules } = await import("../src/lib/db/rules.ts");
 const { owedChoices } = await import("../src/lib/srd/owed-choices.ts");
 

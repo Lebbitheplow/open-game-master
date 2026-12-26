@@ -32,6 +32,16 @@ export const LAST_CONDITION_EFFECTS: ConditionEffectRow[] = [
     seesInvisible: true,
   },
   {
+    id: "comprehend_languages",
+    match: ["comprehend languages"],
+    summary: "Comprehend Languages: they understand any language they hear and read any they touch, but speak only their own.",
+  },
+  {
+    id: "tongues",
+    match: ["tongues"],
+    summary: "Tongues: they understand any language they hear, and any creature that knows a language understands them.",
+  },
+  {
     id: "true_seeing",
     match: ["true seeing"],
     summary: "True Seeing: truesight 120 feet: they see invisible creatures and into magical darkness.",

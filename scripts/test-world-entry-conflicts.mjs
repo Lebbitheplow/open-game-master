@@ -37,7 +37,7 @@ const save = (ref, editor) => {
   return updateWorldEntity(workshopId, ref, { ...patch, base });
 };
 
-const made = createWorldEntity(workshopId, { typeId: deity.id, name: "The Lamplighter", text: "Keeper of harbour lights." });
+const made = createWorldEntity(workshopId, { typeId: deity.id, name: "The Lamplighter", article: "Keeper of harbour lights." });
 assert.ok(made.entity, made.error);
 const ref = made.entity.ref;
 
@@ -73,25 +73,25 @@ await test("Two authors filling different type fields both keep theirs.", () => 
 await test("The same field changed two ways is reported, and nothing from that save is written.", () => {
   const ana = open(ref);
   const ben = open(ref);
-  ana.mine.text = "Ana's account.";
-  ben.mine.text = "Ben's account.";
+  ana.mine.article = "Ana's account.";
+  ben.mine.article = "Ben's account.";
   ben.mine.hiddenTruth = "Ben's secret.";
   assert.ok(save(ref, ana).entity);
   const clash = save(ref, ben);
   assert.equal(clash.status, 409);
-  assert.deepEqual(clash.conflicts.map((conflict) => conflict.key), ["text"]);
+  assert.deepEqual(clash.conflicts.map((conflict) => conflict.key), ["article"]);
   assert.equal(clash.conflicts[0].theirs, "Ana's account.");
-  assert.equal(clash.entity.text, "Ana's account.", "the conflict carries the entry as it is now");
+  assert.equal(clash.entity.entry.article, "Ana's account.", "the conflict carries the entry as it is now");
   const now = find(ref);
-  assert.equal(now.text, "Ana's account.");
+  assert.equal(now.entry.article, "Ana's account.");
   assert.notEqual(now.entry.hiddenTruth, "Ben's secret.", "a clashing save writes none of its fields");
 });
 
 await test("After a clash the second author can keep theirs: saving against the new base writes it.", () => {
   const ben = open(ref);
-  ben.mine.text = "Ben's account, kept on purpose.";
+  ben.mine.article = "Ben's account, kept on purpose.";
   assert.ok(save(ref, ben).entity);
-  assert.equal(find(ref).text, "Ben's account, kept on purpose.");
+  assert.equal(find(ref).entry.article, "Ben's account, kept on purpose.");
 });
 
 await test("A type field changed two ways is reported by its name.", () => {

@@ -15,6 +15,7 @@ import {
   withSection,
 } from "@/lib/bestiary/block-sections";
 import type { EnemyStats, SaveAbility } from "@/lib/bestiary/statblock";
+import { useTableLanguages } from "@/components/useTableLanguages";
 import { LANGUAGES, appendTerm } from "@/lib/workshop/pickers";
 import { AddFromList } from "@/components/ui/AddFromList";
 import { ContentPick } from "@/components/ui/ContentPick";
@@ -262,6 +263,7 @@ export function SkillsAndSenses({ draft, onChange }: { draft: MonsterDraft; onCh
 
 export function LanguagesAndHabitat({ draft, onChange }: { draft: MonsterDraft; onChange: (draft: MonsterDraft) => void }) {
   const t = useT();
+  const { languages } = useTableLanguages(LANGUAGES);
   const stats = draft.stats;
   const set: Setter = (patch) => onChange({ ...draft, stats: { ...stats, ...patch } });
   const environment = stats.environment ?? [];
@@ -281,7 +283,7 @@ export function LanguagesAndHabitat({ draft, onChange }: { draft: MonsterDraft; 
             />
             <AddFromList
               prompt={t("Add")}
-              options={LANGUAGES}
+              options={languages}
               onPick={(term) => set({ languages: appendTerm(stats.languages ?? "", term) })}
             />
           </div>

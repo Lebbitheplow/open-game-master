@@ -32,6 +32,7 @@ import { listSheets } from "@/lib/db/sheets";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { isNamed } from "@/lib/srd/feature-names";
+import { hitDiceLeft } from "@/lib/srd/hit-dice-left";
 
 export function defensiveDuelist(ctx: Ctx): ToolResult {
   const { campaign, sheet } = ctx;
@@ -374,7 +375,7 @@ export function reservesRecovery(ctx: Ctx, which: "ki" | "sorcery_points"): Tool
   if (state.used < state.max) {
     return { error: `${feat} works only with no ${which === "ki" ? "ki points" : "sorcery points"} left, and ${sheet.name} still has ${state.max - state.used}. Nothing was spent.`, refused: "rules" };
   }
-  if (fresh.hitDice.total - fresh.hitDice.spent < 1) {
+  if (hitDiceLeft(fresh) < 1) {
     return { error: `${sheet.name} has no Hit Die left to spend on ${feat}. Nothing was spent.`, refused: "rules" };
   }
   spendReaction(ctx);

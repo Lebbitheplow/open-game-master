@@ -43,6 +43,7 @@ import { EmbeddingLanguageNotice } from "@/app/campaigns/[campaignId]/EmbeddingL
 import { StreamInterruptedNotice } from "@/app/campaigns/[campaignId]/SessionBanner";
 import { revealSettingsRow } from "@/app/campaigns/[campaignId]/reveal-settings-row";
 import { seesEmbeddingWarning } from "@/lib/embedding-language-logic";
+import { readingKey } from "@/lib/language/understands-logic";
 import { StorySetupNotice } from "@/components/StorySetupNotice";
 import {
   storySetupKeptKey,
@@ -56,6 +57,9 @@ import {
 // are opened, not with the lobby.
 const CompanionBuilderDialog = lazy(() =>
   import("@/app/campaigns/[campaignId]/CompanionBuilderDialog").then((module) => ({ default: module.CompanionBuilderDialog })),
+);
+const LeadEditDialog = lazy(() =>
+  import("@/app/campaigns/[campaignId]/LeadEditDialog").then((module) => ({ default: module.LeadEditDialog })),
 );
 const EditCampaignDialog = lazy(() =>
   import("@/app/campaigns/[campaignId]/EditCampaignDialog").then((module) => ({ default: module.EditCampaignDialog })),
@@ -101,6 +105,8 @@ export function Lobby({
   // creator chose to keep it on (remembered per table on this device), and
   // the turn-off request in flight.
   const [storySetupKept, setStorySetupKept] = useState(false);
+  // The hero whose sheet whoever runs the story is adjusting before play.
+  const [adjustingId, setAdjustingId] = useState("");
   const [storySetupBusy, setStorySetupBusy] = useState(false);
   const [storySetupError, setStorySetupError] = useState("");
   const keptCampaignId = campaign?.id ?? "";
@@ -165,6 +171,7 @@ export function Lobby({
   const myMember = members.find((member) => member.userId === me.id);
   const mySheet = sheets.find((sheet) => sheet.id === state.activeSheetId && sheet.userId === me.id)
     ?? sheets.find((sheet) => sheet.userId === me.id && !sheet.isCompanion);
+  const adjusting = sheets.find((sheet) => sheet.id === adjustingId);
   const mySheets = sheets.filter((sheet) => sheet.userId === me.id && !sheet.isCompanion);
   async function selectCharacter(characterId: string) {
     setBusy(true);
@@ -582,6 +589,9 @@ export function Lobby({
               canBuildCompanion={canBuildCompanion}
               onBuildCompanion={() => setBuildingCompanion(true)}
               onDismissCompanion={dismissCompanion}
+              campaignId={campaign.id}
+              steersStory={steersStory}
+              onAdjust={steersStory ? setAdjustingId : undefined}
               inPlay={prep}
               joinsOpen={campaign.gameSettings.midGameJoinOpen}
               className="lobby-enter order-3"
@@ -631,6 +641,8 @@ export function Lobby({
               onStart={() => void activate(t("Could not start the campaign."))}
               onBeginSolo={() => void beginSolo()}
               onRemoveCharacter={() => void removeCharacter()}
+              // Alone at the table there is no party list to do it from.
+              onAdjust={steersStory && isSolo ? setAdjustingId : undefined}
               onDelete={() => void deleteCampaign()}
             />
             )}
@@ -666,7 +678,7 @@ export function Lobby({
             />
             {/* Brought-in lore and house rules show at once: both panels
                 fetch their own, so they read again when prep lands. */}
-            <LorePanel campaignId={campaign.id} steersStory={steersStory} isDm={adjudicates} refreshKey={state.loreVersion + state.prepVersion} picturesOn={Boolean(campaign.settings?.imageGenerationEnabled)} />
+            <LorePanel campaignId={campaign.id} steersStory={steersStory} isDm={adjudicates} refreshKey={`${state.loreVersion + state.prepVersion}:${readingKey(sheets, me.id)}`} picturesOn={Boolean(campaign.settings?.imageGenerationEnabled)} />
             {/* Prep keeps happening after session one, so the import is not only
                 a creation-time step. Gated on story authority rather than on the
                 lead, because in a human-DM campaign the lead is a player and the
@@ -767,6 +779,10 @@ export function Lobby({
       <Suspense fallback={null}>
       {editing ? (
         <EditCampaignDialog campaign={campaign} onClose={() => setEditing(false)} />
+      ) : null}
+
+      {adjusting ? (
+        <LeadEditDialog campaignId={campaign.id} sheet={adjusting} onClose={() => setAdjustingId("")} />
       ) : null}
 
       {buildingCompanion ? (

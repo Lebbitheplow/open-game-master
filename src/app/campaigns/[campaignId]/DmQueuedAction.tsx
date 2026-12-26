@@ -6,7 +6,9 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { GameIcon } from "@/components/ui/GameIcon";
 import type { CampaignMessage } from "@/lib/db/messages";
-import { useT } from "@/lib/locale";
+import { useLocale, useT } from "@/lib/locale";
+import { playerLineWords } from "@/app/campaigns/[campaignId]/MessageParts";
+import { useShownWords } from "@/app/campaigns/[campaignId]/translated-words";
 
 // One row of the GM console's "Waiting on you" list: a player's action the
 // GM has not answered yet. A row whose card the engine can take whole offers
@@ -60,6 +62,10 @@ export function QueuedAction({
   onAsk: (words: string) => void;
 }) {
   const t = useT();
+  const locale = useLocale();
+  const shown = useShownWords(message);
+  // A played card's sentence reads as the chat shows it.
+  const words = shown.isTable ? playerLineWords(t, locale, message) : shown.text;
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
   const hintId = useId();
@@ -94,7 +100,7 @@ export function QueuedAction({
   return (
     <>
       <p className="font-display text-[11px] tracking-[0.12em] text-amber-200/90">{name}</p>
-      <p className="whitespace-pre-wrap text-sm text-stone-200">{message.content}</p>
+      <p className="whitespace-pre-wrap text-sm text-stone-200">{words}</p>
       <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
         <button
           type="button"

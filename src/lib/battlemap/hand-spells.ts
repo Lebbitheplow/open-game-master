@@ -85,6 +85,7 @@ import { forPlayers } from "@/lib/language/player-text";
 import { INFUSE_COUNTER, infusionPicks } from "@/lib/srd/infusion-picks";
 import { countersSpentByActions } from "@/lib/srd/action-cost";
 import { heldFeatureActions } from "@/lib/srd/workshop-actions";
+import { conditionCantripsOnly } from "@/lib/srd/condition-effect-queries";
 
 // ---- spells ----
 
@@ -377,7 +378,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   }
   // A spell attack carries what pc_attack adds to any attack its caster
   // makes (hand-attack-lines.ts): Bless's die on the roll, Hex's on the hit.
-  const struck = toHit !== null ? spellAttackLines(sheet, toHit, isMeleeSpellAttack(engine, spellReach.kind, fact.mech?.attack, spellReach.kind === "feet" ? spellReach.feet : undefined), options.board?.attackAura) : null;
+  const struck = toHit !== null ? spellAttackLines(sheet, toHit, isMeleeSpellAttack(engine, spellReach.kind, fact.mech?.attack, spellReach.kind === "feet" ? spellReach.feet : undefined), options.board?.attackAura, sheet.spellcasting?.ability) : null;
   if (struck?.onHit && damage) damage = `${damage}${struck.onHit}`;
   const dice = heals
     ? damage ? t("heals {dice}", { dice: damage }) : t("heals")
@@ -409,9 +410,22 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // translation pass covers the spell notes (issue #1499).
   // A die that follows the target (Toll the Dead, issue 1539): the card is
   // drawn before a target is picked, so it shows the plain dice and says
-  // what a creature missing hit points takes; the engine rolls the right one.
+  // what a hurt creature takes; the engine rolls the right one. So with the
+  // dice it adds against some creatures (Rive, Divine Retribution).
   if (rolled?.wounded && damage && !beam) {
-    notes.push(t("{dice} against a creature missing hit points.", { dice: rolled.wounded }));
+    notes.push(
+      rolled.woundedAt === "half"
+        ? t("{dice} against a creature below half its hit points.", { dice: rolled.wounded })
+        : t("{dice} against a creature missing hit points.", { dice: rolled.wounded }),
+    );
+  }
+  if (rolled?.bonus && damage && !beam) {
+    const more = `${rolled.bonus.dice}${rolled.bonus.type ? ` ${damageTypeWord(rolled.bonus.type, locale)}` : ""}`;
+    const kinds = [...rolled.bonus.types.map((type) => t(type.charAt(0).toUpperCase() + type.slice(1))), ...(rolled.bonus.water ? [t("creatures made mostly of water")] : [])];
+    notes.push(rolled.bonus.foreign ? t("+{dice} against a creature not native to this plane.", { dice: more }) : t("+{dice} against: {kinds}.", { dice: more, kinds: kinds.join(", ") }));
+  }
+  if (mech.stormDice && damage) {
+    notes.push(t("+{dice} when cast outdoors in a storm.", { dice: mech.stormDice }));
   }
   const note = mech.note ? t(forPlayers(mech.note)) : "";
   if (note) notes.push(note);
@@ -595,6 +609,8 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     card,
     standingGate(sheet, turn, cost === "reaction" ? "reaction" : "cast", t),
     problem(casterStateProblem(sheet)),
+    // Strife 6 leaves a caster their cantrips (cast-guard.ts asks the same).
+    fact.level > 0 && conditionCantripsOnly(sheet.conditions) ? { reason: t("Strife this deep leaves {name} only cantrips.", { name: sheet.name }), spent: false } : null,
     // Arcane Deflection's price, as the cast door asks it (ar-ws-deflection-mark.ts).
     problem(deflectionCastProblem(sheet, facts?.name ?? name, fact.level)),
     // The components as this caster makes them (an Archdruid's druid spells

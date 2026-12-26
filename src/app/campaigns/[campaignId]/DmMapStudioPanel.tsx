@@ -6,8 +6,10 @@ import { HotkeyOverlay } from "@/components/ui/HotkeyOverlay";
 import { useMapSelection } from "@/app/campaigns/[campaignId]/useMapSelection";
 import { removeObjects, setDmOnly, type MapObjects } from "@/lib/battlemap/objects";
 import type { MapTheme } from "@/lib/battlemap/generate";
+import type { MovingPart } from "@/lib/battlemap/moving-parts";
 import { BRUSH_LABEL_KEYS, type Brush as BrushName } from "@/lib/battlemap/paint";
 import { useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { resolveSkin, type MapSkin } from "@/lib/battlemap/skins";
 import { TERRAIN, tileAt, type AmbientLight, type MapLight } from "@/lib/battlemap/types";
 import type { Backdrop, BackdropTransform } from "@/lib/battlemap/backdrop";
@@ -24,17 +26,18 @@ import { useMapToasts } from "@/app/campaigns/[campaignId]/MapToasts";
 import { FinePrint, mapButton, skinSwatches } from "@/app/campaigns/[campaignId]/mapUi";
 import { useCatalogue, usePaintedGround, usePaintedPreference } from "@/app/campaigns/[campaignId]/useMapPaint";
 import {
-  BOARD_CAPS,
   DEFAULT_MAP_TOOLS,
   MODES,
   canvasToolFor,
   isPaintMode,
   mapHotkeyGroups,
+  surfaceCaps,
   useMapHotkeys,
   type MapTools,
 } from "@/app/campaigns/[campaignId]/MapToolbox";
 import type { DoorStates, LightZone, MapLabel } from "@/lib/battlemap/scene";
 import { usePainter } from "@/app/campaigns/[campaignId]/usePainter";
+import { useMovingParts, type PartDeed } from "@/app/campaigns/[campaignId]/useMovingParts";
 import { MapForge } from "@/app/workshop/maps/MapForge";
 import type { ForgeMap } from "@/app/workshop/maps/ForgePreview";
 import type { ForgeRoll } from "@/app/workshop/maps/forge";
@@ -46,7 +49,7 @@ import type { ForgeRoll } from "@/app/workshop/maps/forge";
 // exists only in this response: nobody else sees it until it is applied. The
 // editor under it is the live board, in the same rail, canvas and layers shape
 // the workshop's editor has, holding what the live board can hold
-// (BOARD_CAPS: no props, which are tokens there, and no placed lights). The
+// (mapToolState.ts BOARD_CAPS: no props, which are tokens there, and no placed lights). The
 // server validates every stroke (src/lib/battlemap/paint.ts), so a wall
 // through a combatant comes back as a sentence rather than a broken field.
 
@@ -74,6 +77,7 @@ type StudioMap = {
   overlayPath?: string;
   skin?: MapSkin;
   dropFeet?: number | null;
+  movingParts?: MovingPart[];
 };
 
 type StudioState = {
@@ -238,12 +242,13 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
     save: (patch) => mark(patch as Record<string, unknown>),
     kinds: ["labels", "zones", "doors"],
   });
+  const caps = surfaceCaps("board", hostOffers(useCapabilities(), "movingParts"));
   const openKeys = useCallback(() => setKeysOpen(true), []);
   useMapHotkeys({
     enabled: Boolean(board),
     tools,
     onTools: setTools,
-    caps: BOARD_CAPS,
+    caps,
     undo,
     onHelp: openKeys,
     onDelete: tools.mode === "select" ? selection.remove : undefined,
@@ -278,6 +283,43 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
     }
     return out;
   }, [board?.terrain]);
+
+  // The library's maps, for a way that leads to one: asked for once the tool
+  // is taken up.
+  const [maps, setMaps] = useState<Array<{ id: string; name: string }>>([]);
+  const placing = tools.mode === "part";
+  useEffect(() => {
+    if (!placing) {
+      return;
+    }
+    void fetch(`/api/campaigns/${campaignId}/dm/maps`)
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body: { maps?: Array<{ id: string; name: string }> } | null) => (body?.maps ? setMaps(body.maps.map(({ id, name }) => ({ id, name }))) : undefined))
+      .catch(() => undefined);
+  }, [placing, campaignId]);
+  const moving = useMovingParts({
+    parts: board?.movingParts,
+    width: board?.width ?? 1,
+    height: board?.height ?? 1,
+    active: placing,
+    save: async (movingParts) => {
+      const kept = await post({ do: "parts", movingParts });
+      await load();
+      return Boolean(kept);
+    },
+    refuse: push,
+    onDeed: (partId, deed) => void workPart(partId, deed),
+    lists: { maps, objects: catalogue?.objects, ownSets: resolved.sets },
+  });
+
+  // Worked from here it falls on whoever is standing there, as at the table.
+  async function workPart(partId: string, deed: PartDeed) {
+    const done = await post({ do: "part", partId, deed });
+    if (typeof done?.note === "string" && done.note) {
+      push(done.note, "done");
+    }
+    await load();
+  }
 
   // A tap on a labelled tile takes the label away; anywhere else puts the
   // dial's text there.
@@ -391,19 +433,20 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
             controls={controls}
             tools={tools}
             onTools={setTools}
-            caps={BOARD_CAPS}
+            caps={caps}
             onHelp={openKeys}
             toasts={toasts}
             options={
               <MapOptions
                 tools={tools}
                 onTools={setTools}
-                caps={BOARD_CAPS}
+                caps={caps}
                 counts={{ labels: board.labels?.length ?? 0, zones: board.zones?.length ?? 0 }}
                 onClearLabels={() => void mark({ labels: [] })}
                 onClearZones={() => void mark({ zones: [] })}
                 swatches={swatches}
                 backdropPanel={backdropPanel}
+                partsPanel={moving.panel}
                 rollPanel={
                   <div className="space-y-2">
                     <FinePrint>
@@ -428,7 +471,7 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
                 doors={board.doors}
                 zones={board.zones}
                 overlayPath={board.overlayPath}
-                tool={canvasToolFor(tools, BOARD_CAPS)}
+                tool={canvasToolFor(tools, caps)}
                 zoomable
                 contain
                 guard
@@ -453,6 +496,8 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
                 }
                 onShape={(from, to) => void painter.shape(tools.mode, tools.brush, from, to)}
                 onStamp={(x, y) => void painter.edit({ stamp: { kind: tools.stamp, x, y, ...tools.stampSize } })}
+                onPart={moving.onPart}
+                parts={moving.marks}
                 onPick={(x, y) => {
                   const brush = CHAR_TO_BRUSH[tileAt(board.terrain, board.width, x, y)];
                   if (brush) {
@@ -532,7 +577,7 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
         </div>
       ) : null}
       {selection.dialog}
-      <HotkeyOverlay open={keysOpen} onOpenChange={setKeysOpen} groups={mapHotkeyGroups(BOARD_CAPS)} />
+      <HotkeyOverlay open={keysOpen} onOpenChange={setKeysOpen} groups={mapHotkeyGroups(caps)} />
     </div>
   );
 }

@@ -80,7 +80,7 @@ export function featBonusStrikes(sheet: CharacterSheet, pick: (fits: (entry: Car
   }
   if (holdsFeat(sheet, "Great Weapon Master")) {
     const weapon = pick((entry) => melee(entry) && Boolean(entry.srd.properties?.includes("heavy"))) ?? pick(melee) ?? null;
-    out.push({ feat: "Great Weapon Master", weapon, rules: "After a melee critical hit or a kill this turn: one melee weapon attack as a bonus action." });
+    out.push({ feat: "Great Weapon Master", weapon, rules: "After a melee critical hit, or dropping a creature to 0 hit points with a melee weapon, this turn: one melee weapon attack as a bonus action." });
   }
   if (holdsFeat(sheet, "Charger")) {
     out.push({ feat: "Charger", weapon: pick(melee) ?? null, rules: "After a Dash: one melee weapon attack as a bonus action, +5 damage when you ran at least 10 feet straight at the target." });

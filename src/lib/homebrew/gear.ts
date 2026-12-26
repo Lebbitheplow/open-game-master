@@ -11,6 +11,7 @@ import { normalizeBackgroundData } from "@/lib/homebrew/background-data";
 import { normalizeHazardData } from "@/lib/homebrew/hazard-data";
 import { GEAR_LIMITS, normalizeEffects, normalizeItemData, type HomebrewData, type Outcome } from "@/lib/homebrew/item-data";
 import { describeEnhancement, normalizeEnhancementData, readEnhancement } from "@/lib/homebrew/enhancement-data";
+import { normalizeLanguageData, readLanguage } from "@/lib/homebrew/language-data";
 import { describeGrowth, type ItemGrowth } from "@/lib/homebrew/item-growth";
 import { describeCraftCost, type CraftCost } from "@/lib/homebrew/craft-cost";
 import { checkSpellMech } from "@/lib/homebrew/spell-mech-schema";
@@ -383,6 +384,11 @@ function normalizeHomebrewKind(
       const checked = normalizeEnhancementData(raw, normalizeEffects);
       return "error" in checked ? checked : { data: checked.data as HomebrewData };
     }
+    case "language": {
+      // A language of the author's own (src/lib/homebrew/language-data.ts).
+      const checked = normalizeLanguageData(raw, name);
+      return "error" in checked ? checked : { data: checked.data as HomebrewData };
+    }
     case "archetype": {
       // A subclass may be refused: what its player chooses (a bloodline,
       // an element) is held to its limits by name (issue #833,
@@ -418,6 +424,9 @@ export function describeHomebrew(kind: HomebrewKind, data: Raw): string {
   }
   if (kind === "enhancement") {
     return describeEnhancement(readEnhancement(data), describeEffect).slice(0, 200);
+  }
+  if (kind === "language") {
+    return readLanguage(data).speakers;
   }
   if (kind === "hazard") {
     const block = (data[String(data.hazardKind)] ?? {}) as { summary?: string };

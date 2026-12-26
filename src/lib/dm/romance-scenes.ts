@@ -38,7 +38,7 @@ import { personOpen } from "@/lib/dm/romance-exclusive";
 //   last is refused with when it can come: romance_advance (the AI's and the
 //   console's Social > Romance alike, marriage included), an NPC's first
 //   move as it is made and as the server rolls for one.
-// - After each narration (an AI turn's, src/lib/dm/turn.ts finalize; a
+// - After each narration (an AI turn's, src/lib/dm/turn-finalize.ts finalize; a
 //   person's or an agent program's, the narrate route) the scene that was
 //   due is read against it, and the next one is chosen.
 // - While a scene is due, the AI is handed a director note for it

@@ -147,21 +147,25 @@ function deskView(state: BuilderState, derived: BuilderDerived, desk: CasterDesk
 // the one desk it always had; several get a tab each, real tabs with their
 // panels, one tab stop with the arrows between them (F16). Every panel stays
 // mounted, so a half-made swap or a book phase survives a look at another.
-function CasterSpells({
+export function CasterSpells({
   state,
   derived,
   klass,
   pack,
+  opensOn,
 }: {
   state: BuilderState;
   derived: BuilderDerived;
   klass: ClassOption;
   pack: WorldPack | null;
+  // The class whose tab shows first (the one a level-up is for), where it
+  // casts; the first casting class otherwise.
+  opensOn?: string;
 }) {
   const t = useT();
   const desks = (derived.casterDesks ?? []).filter((desk) => desk.casts);
   const keys = desks.map((desk) => desk.classId);
-  const [chosen, setChosen] = useState<string | null>(null);
+  const [chosen, setChosen] = useState<string | null>(opensOn ?? null);
   const shown = chosen && keys.includes(chosen) ? chosen : (keys[0] ?? null);
   const roving = useRovingGroup({ keys, chosen: shown });
   const baseId = useId();

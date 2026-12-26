@@ -18,11 +18,13 @@ import type { WordReading } from "@/lib/dm/player-word-logic";
 // the player only asked (issue 761). `ends` is its own answer because
 // gpt-oss-20b, asked for declines, read "Ich greife nicht mehr an, ich beende
 // meinen Zug" as no act.
-const SYSTEM = `You read what a tabletop RPG player wrote for their own character during a fight, in any language, and answer with exactly one JSON object and nothing else: {"acts":true|false,"holds":true|false,"declines":true|false,"ends":true|false}.
+const SYSTEM = `You read what a tabletop RPG player wrote for their own character during a fight, in any language, and answer with exactly one JSON object and nothing else: {"acts":true|false,"holds":true|false,"declines":true|false,"ends":true|false,"looks":true|false,"moves":true|false}.
 acts: the words ask for something their character does now: an attack, a spell, a move, an action (dodge, dash, hide, help, ready), using an item or a feature, or ending their turn. A question about the scene, a remark, talk with other characters, or only saying what their character will not do is not acting.
 holds: the words keep their character where they stand ("hold still", "I stay put", "I don't move", "I wait here", "I stand my ground"). Holding a door or casting Hold Person is not a hold.
 declines: the words say their character will not do an action ("I won't attack again", "no more spells").
-ends: the words end their turn now ("I end my turn", "that's my turn", "I'm done").`;
+ends: the words end their turn now ("I end my turn", "that's my turn", "I'm done").
+looks: the words only look at, examine, ask about or listen to something, or check what the character already carries by looking in their own purse or pack or counting what they hold, and do nothing to it: no taking, using, giving, climbing, opening, counting out or moving ("I look at the hole", "She studies the door", "I count my gold"). Searching, looking under or behind something, picking up or opening is not looking.
+moves: the words say their character or the party goes, walks, travels, enters, leaves or arrives somewhere else, or ask to ("we head to the inn", "let's go in", "may we enter?"). Looking, searching or doing something where they stand is not moving.`;
 
 const readings = new Map<string, WordReading>();
 const MAX_KEPT = 200;
@@ -41,7 +43,7 @@ export function parseWordReading(reply: string): WordReading | null {
   }
   try {
     const parsed = JSON.parse(found[0]) as Record<string, unknown>;
-    return typeof parsed.acts === "boolean" && typeof parsed.holds === "boolean" ? { acts: parsed.acts, holds: parsed.holds, declines: parsed.declines === true, ends: parsed.ends === true }
+    return typeof parsed.acts === "boolean" && typeof parsed.holds === "boolean" ? { acts: parsed.acts, holds: parsed.holds, declines: parsed.declines === true, ends: parsed.ends === true, looks: parsed.looks === true, ...(typeof parsed.moves === "boolean" ? { moves: parsed.moves } : {}) }
       : null;
   } catch {
     return null;

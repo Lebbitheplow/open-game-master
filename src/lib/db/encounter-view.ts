@@ -4,7 +4,7 @@ import { type LastSave } from "@/lib/dm/last-save";
 import { triggerRecords } from "@/lib/dm/reaction-triggers";
 import type { TriggerRecordView } from "@/lib/srd/trigger-table";
 import { defaultSide, type CombatSide } from "@/lib/dm/combat-sides-logic";
-import { sideOf } from "@/lib/dm/combatant";
+import { nerveBroken, sideOf } from "@/lib/dm/combatant";
 import { lairChoices, legendaryProfile } from "@/lib/dm/legendary-logic";
 import { enemyActionsView, type PublicEnemyActions, type PublicEnemyMovement } from "@/lib/dm/enemy-actions-view";
 import { enemyMoveBudget } from "@/lib/dm/enemy-speed";
@@ -36,6 +36,7 @@ import {
   type EncounterStatus,
   type EnemyStatus,
 } from "@/lib/db/encounters";
+import { listRemovals } from "@/lib/db/fight-removals";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
 
 // What a client is allowed to know about a fight. Split out of
@@ -65,6 +66,11 @@ export type PublicEncounter = {
   enemyTurns?: boolean;
   // DM view only: an AI companion is up, and nobody at the table holds it.
   companionTurn?: { id: string; name: string };
+  // The creatures taken out of this fight that can still be put back
+  // (src/lib/dm/fight-return.ts). One the table never saw is in the view of
+  // whoever runs the fight alone. Absent when there are none, and from an
+  // older server.
+  takenOut?: Array<{ id: string; name: string }>;
   order: Array<{
     kind: "pc" | "enemy" | "npc";
     id: string;
@@ -162,6 +168,11 @@ export type PublicEncounter = {
     maxHp?: number;
     ac?: number;
     initiative?: number | null;
+    // DM view only: its nerve failed a morale save (src/lib/dm/morale.ts), so
+    // it runs or yields until the person running the fight steadies it
+    // (/dm/steady). Absent while it holds, and from an older server, so a
+    // screen that sees it always has the route behind it.
+    broken?: true;
     // DM view only: legendary actions left this round and resistances
     // left this fight (docs/vtt-parity-implementation-plan.md 4.1).
     legendary?: { actions: number; actionsMax: number; resistances: number; resistancesMax: number };
@@ -246,6 +257,8 @@ export type PublicTurn = {
   // offered a slowed fighter the bonus action and the swings the engine
   // refused.
   slowed?: boolean;
+  // Strife's half of it (src/lib/srd/level-up-conditions.ts): the first rule alone.
+  either?: boolean;
   dashed?: boolean;
   // How many Dashes the turn has taken, when more than one.
   dashes?: number;
@@ -321,6 +334,7 @@ function turnView(encounter: Encounter): { turn?: PublicTurn } {
       ...(budget.oncePerTurn.length ? { marks: budget.oncePerTurn } : {}),
       ...(budget.flurryStrikes ? { flurryStrikes: budget.flurryStrikes } : {}),
       ...(budget.slowed ? { slowed: true } : {}),
+      ...(budget.either ? { either: true } : {}),
       ...(budget.dashed ? { dashed: true } : {}),
       ...((budget.dashes ?? 0) > 1 ? { dashes: budget.dashes } : {}),
       ...(budget.disengaged ? { disengaged: true } : {}),
@@ -428,6 +442,13 @@ function movementView(encounter: Encounter, enemy: EncounterEnemy, map: BattleMa
   }
   const budget = enemyMoveBudget(encounter, enemy, token);
   return { speedFeet: budget.speedTiles * 5, leftFeet: budget.tilesLeft * 5, dashes: budget.dashes, disengaged: budget.disengaged };
+}
+
+function takenOutView(encounterId: string, showNumbers: boolean): Pick<PublicEncounter, "takenOut"> {
+  const takenOut = listRemovals(encounterId)
+    .filter((removal) => showNumbers || !removal.hidden)
+    .map((removal) => ({ id: removal.enemyId, name: removal.name }));
+  return takenOut.length ? { takenOut } : {};
 }
 
 export function publicEncounter(
@@ -545,6 +566,7 @@ export function publicEncounter(
             // What its attackers roll against, as GAME STATE says it.
             ac: enemyAcWithEffects(encounter.campaignId, enemy),
             initiative: enemy.initiative,
+            ...(enemy.status === "alive" && nerveBroken(encounter, enemy) ? { broken: true as const } : {}),
             ...legendaryView(encounter, enemy),
             actions: enemyActionsView(encounter, enemy, movementView(encounter, enemy, board), lair ?? undefined),
           }
@@ -565,6 +587,7 @@ export function publicEncounter(
       ? { lastHits: options.lastHits.map((record) => lastHitView(record, hidden, showNumbers)) }
       : {}),
     ...sidesView(encounter, enemies, hidden, showNumbers),
+    ...takenOutView(encounter.id, showNumbers),
     ...savesView(options.lastSaves, hidden, showNumbers),
   };
 }

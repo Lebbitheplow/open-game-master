@@ -1,13 +1,22 @@
 "use client";
 
 import { Crosshair, Footprints, Sparkles, Swords, Zap } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
 import { TILE } from "@/app/campaigns/[campaignId]/battleMapCells";
 import { TokenFace } from "@/app/campaigns/[campaignId]/BoardChrome";
 import type { StageToken } from "@/app/campaigns/[campaignId]/BoardStage";
-import { intentArc, intentSentence, visibleIntents, type TokenIntent } from "@/lib/battlemap/intent";
+import {
+  INTENT_TOAST_MARGIN,
+  intentArc,
+  intentSentence,
+  intentToastTop,
+  visibleIntents,
+  type FrameBox,
+  type TokenIntent,
+} from "@/lib/battlemap/intent";
 
 // Enemy intent on the board (docs/visual-overhaul-plan.md 5.6): a breathing
 // badge over each enemy that means to do something, the diamond-scale arc to
@@ -25,6 +34,83 @@ const GLYPH = {
   move: Footprints,
   other: Zap,
 } as const;
+
+// The board frame's own chrome (BoardChrome.tsx, and BattleMapPanel.tsx for
+// the GM's timer and the corner): the order, the turn's pips and plate, the
+// timer, End turn and the camera's buttons. The sentence stands clear of it.
+const FRAME_CHROME = '.board-turn-hud > :not(.board-eyebrow), [data-tour="battle-initiative"], .board-timer, .board-corner > *';
+// The turn's heading gives way when no band is free: the order says whose
+// turn it is too.
+const FRAME_YIELDING = ".board-turn-hud > .board-eyebrow";
+
+// The sentence on a narrow board (a phone, the side panel): in the board's
+// frame, not on the map. The map's own layer moves and grows with the
+// camera, so a sentence drawn on it ran under the turn's pips and off the
+// frame's edge. Here it wraps to the frame's width and takes a band the
+// chrome leaves free (intent.ts intentToastTop), measured as it is lit and
+// again whenever the frame, the chrome or its own words change size or settle. It
+// carries no faces: the lit badge and its arc show who and whom, and two
+// faces cost a phone a line of the sentence.
+function FramedSentence({ frame, children }: { frame: HTMLElement; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [top, setTop] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    const toast = ref.current;
+    if (!toast) {
+      return;
+    }
+    const chrome = [...frame.querySelectorAll<HTMLElement>(FRAME_CHROME)];
+    const yielding = [...frame.querySelectorAll<HTMLElement>(FRAME_YIELDING)];
+    const place = () => {
+      const edge = frame.getBoundingClientRect();
+      // The enlarged board grows open, and what is measured meanwhile is
+      // that much smaller than what it is laid out as: read in the frame's
+      // own pixels, the sentence lands clear of the plate and not on it.
+      const scale = edge.width / frame.offsetWidth || 1;
+      const within = (node: HTMLElement): FrameBox => {
+        const box = node.getBoundingClientRect();
+        return { left: (box.left - edge.left) / scale, top: (box.top - edge.top) / scale, right: (box.right - edge.left) / scale, bottom: (box.bottom - edge.top) / scale };
+      };
+      const drawn = (box: FrameBox) => box.right > box.left && box.bottom > box.top;
+      const own = within(toast);
+      setTop(
+        intentToastTop(
+          { left: own.left, right: own.right, height: own.bottom - own.top },
+          chrome.map(within).filter(drawn),
+          edge.height / scale,
+          yielding.map(within).filter(drawn),
+        ),
+      );
+    };
+    place();
+    const watch = new ResizeObserver(place);
+    for (const node of [frame, toast, ...chrome, ...yielding]) {
+      watch.observe(node);
+    }
+    // A plate still sliding in changes place and not size, so its arrival is
+    // heard of here.
+    frame.addEventListener("animationend", place);
+    frame.addEventListener("transitionend", place);
+    return () => {
+      watch.disconnect();
+      frame.removeEventListener("animationend", place);
+      frame.removeEventListener("transitionend", place);
+    };
+  }, [frame]);
+  return createPortal(
+    <div
+      ref={ref}
+      role="status"
+      // Laid out before it is placed, so the first frame drawn is already
+      // clear of the chrome.
+      style={{ top: top ?? INTENT_TOAST_MARGIN, visibility: top === null ? "hidden" : undefined }}
+      className="intent-toast intent-toast-framed pointer-events-none absolute inset-x-0 z-10 mx-auto w-max max-w-[calc(100%-1rem)] rounded-[14px] border border-[rgba(220,38,38,0.5)] bg-[rgba(8,6,18,0.94)] px-3 py-1.5 text-center font-serif text-[12.5px] leading-snug text-[#e9e6f4] shadow-[0_8px_24px_rgba(4,2,12,0.6)] @md:hidden"
+    >
+      {children}
+    </div>,
+    frame,
+  );
+}
 
 export function IntentLayer({
   intents,
@@ -44,6 +130,10 @@ export function IntentLayer({
   faceOf: (token: StageToken) => Array<string | null | undefined>;
 }) {
   const [litId, setLitId] = useState<string | null>(null);
+  // The board's frame this layer is drawn in: the panel's or the enlarged
+  // board's. A layer drawn in no frame keeps its sentence on the map.
+  const [frame, setFrame] = useState<HTMLElement | null>(null);
+  const findFrame = useCallback((node: HTMLDivElement | null) => setFrame(node?.closest<HTMLElement>(".board-view") ?? null), []);
   const t = useT();
   const byId = useMemo(() => new Map(tokens.map((token) => [token.id, token])), [tokens]);
   const shown = useMemo(
@@ -63,7 +153,7 @@ export function IntentLayer({
   const arc = litActor && litTarget ? intentArc(centre(litActor), centre(litTarget)) : null;
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-10" data-layer="intent">
+    <div ref={findFrame} className="pointer-events-none absolute inset-0 z-10" data-layer="intent">
       {arc ? (
         <svg
           viewBox={`0 0 ${boardWidth * TILE} ${boardHeight * TILE}`}
@@ -131,34 +221,46 @@ export function IntentLayer({
             >
               <Icon className="size-2.5" strokeWidth={2.4} style={{ color: isLit ? "#fff" : "#fca5a5" }} />
             </span>
-            <span className="font-mono text-[9px] leading-none" style={{ color: isLit ? "#fecaca" : "#f87171" }}>
+            <span className="font-mono text-(length:--text-mark) leading-none" style={{ color: isLit ? "#fecaca" : "#f87171" }}>
               {typeof intent.expected === "number" ? intent.expected : likely ? "?" : "!"}
             </span>
           </button>
         );
       })}
       {lit && litActor ? (
-        <div
-          role="status"
-          className="intent-toast absolute left-1/2 top-3 z-10 flex max-w-[92%] items-center gap-2 rounded-full border border-[rgba(220,38,38,0.5)] bg-[rgba(8,6,18,0.94)] py-[5px] pl-[5px] pr-[11px] shadow-[0_8px_24px_rgba(4,2,12,0.6)]"
-        >
-          <TokenFace
-            candidates={faceOf(litActor)}
-            name={litActor.name}
-            enemy
-            className="size-6 rounded-full border border-[rgba(220,38,38,0.7)]"
-          />
-          <span className="min-w-0 truncate font-serif text-[12.5px] text-[#e9e6f4]">
-            {intentSentence(lit, litActor.name, litTarget?.name, t)}
-          </span>
-          {litTarget ? (
+        <>
+          <div
+            role="status"
+            // Where the board is wide the sentence stays on the map, between
+            // the order and the turn's heading. Narrower, the frame has it.
+            className={cn(
+              "intent-toast absolute left-1/2 top-3 z-10 max-w-[92%] items-center gap-2 rounded-full border border-[rgba(220,38,38,0.5)] bg-[rgba(8,6,18,0.94)] py-[5px] pl-[5px] pr-[11px] shadow-[0_8px_24px_rgba(4,2,12,0.6)]",
+              frame ? "hidden @md:flex" : "flex",
+            )}
+          >
             <TokenFace
-              candidates={faceOf(litTarget)}
-              name={litTarget.name}
-              className="size-6 rounded-full border border-[rgba(227,193,92,0.6)]"
+              candidates={faceOf(litActor)}
+              name={litActor.name}
+              enemy
+              className="size-6 rounded-full border border-[rgba(220,38,38,0.7)]"
             />
+            <span className="intent-words min-w-0 truncate font-serif text-[12.5px] text-[#e9e6f4]">
+              {intentSentence(lit, litActor.name, litTarget?.name, t)}
+            </span>
+            {litTarget ? (
+              <TokenFace
+                candidates={faceOf(litTarget)}
+                name={litTarget.name}
+                className="size-6 rounded-full border border-[rgba(227,193,92,0.6)]"
+              />
+            ) : null}
+          </div>
+          {frame ? (
+            <FramedSentence frame={frame}>
+              <span className="intent-words">{intentSentence(lit, litActor.name, litTarget?.name, t)}</span>
+            </FramedSentence>
           ) : null}
-        </div>
+        </>
       ) : null}
     </div>
   );

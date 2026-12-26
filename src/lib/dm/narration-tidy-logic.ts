@@ -1,12 +1,12 @@
 // What the table reads of a turn the model narrated over several calls
-// (src/lib/dm/turn.ts finalize): the fight's bookkeeping taken out of the
+// (src/lib/dm/turn-finalize.ts finalize): the fight's bookkeeping taken out of the
 // story, and a sentence the turn already said not said again.
 //
 // Dependency-free so scripts/test-narration-tidy.mjs can import it directly.
 
 import { namesPattern, textKey } from "../language/text-logic.ts";
 import { withoutOocLabels } from "./ooc-question.ts";
-import { emphasisSpans, QUOTE, quotedText, setPiece, speechMarkLeft, UNSPOKEN_MARKS, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
+import { cutPieces, emphasisSpans, enoughLeft, QUOTE, quotedText, setPiece, speechMarkLeft, UNSPOKEN_MARKS, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 import { ARC_MARKER, DM_TOOL_NAME_PATTERN, withoutRollMarkers, withoutWithdrawnPassage } from "./tool-text.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 
@@ -19,6 +19,11 @@ const MIN_REPEAT_CHARS = 30;
 // a » after a space (« Bien. »), unless a word follows it at once: that » opens
 // the next line set the German way.
 const SENTENCE = /[^.!?\n]+(?:[.!?]+(?:["'”’“«)\]]|[ \u00a0\u202f]»(?![\p{L}\p{N}]))*)?\s*|\s+/gu;
+
+const sentencesToCut = (text: string): string[] => {
+  const pieces = cutPieces(text, SENTENCE).map((piece) => piece.text);
+  return pieces.length ? pieces : [text];
+};
 
 // A sentence cut at a line's start leaves the next one's own space there
 // (" What do you do next?"); an indented list item keeps its indent.
@@ -51,14 +56,14 @@ export function withoutRepeatedSentences(parts: readonly string[]): string[] {
     const verse = emphasisSpans(part);
     const cuts = new Map<number, SentenceCut>();
     const pieces: { index: number; text: string; long: boolean; again: boolean }[] = [];
-    for (const piece of part.matchAll(SENTENCE)) {
-      const key = textKey(piece[0]);
+    for (const piece of cutPieces(part, SENTENCE)) {
+      const key = textKey(piece.text);
       if (!key || verse.some(([start, end]) => piece.index >= start && piece.index < end)) {
         continue;
       }
       const long = key.length >= MIN_REPEAT_CHARS;
       const said = long ? seen : seenShort;
-      pieces.push({ index: piece.index, text: piece[0], long, again: said.has(key) });
+      pieces.push({ index: piece.index, text: piece.text, long, again: said.has(key) });
       said.add(key);
     }
     const paragraphs = new Map<number, typeof pieces>();
@@ -108,7 +113,7 @@ export function withoutToolTalk(text: string): string {
     return text;
   }
   let out = "";
-  for (const piece of text.match(SENTENCE) ?? [text]) {
+  for (const piece of sentencesToCut(text)) {
     out += talk(piece) ? (/\s*$/.exec(piece)?.[0] ?? "") : piece;
   }
   return tidyBlankLines(out);
@@ -161,14 +166,113 @@ export function withoutTableSelfTalk(text: string, language: TableLanguage): str
   }
   const game = Boolean(TABLE_GAME[language]?.test(text));
   const said = (piece: string) => (talk.planning.test(piece) || (!game && talk.ofPlayer.test(piece))) && !SPEECH_MARK.test(piece);
-  if (!(text.match(SENTENCE) ?? []).some(said)) {
+  if (!sentencesToCut(text).some(said)) {
     return text;
   }
   let out = "";
-  for (const piece of text.match(SENTENCE) ?? [text]) {
+  for (const piece of sentencesToCut(text)) {
     out += said(piece) ? (/\s*$/.exec(piece)?.[0] ?? "") : piece;
   }
   return tidyBlankLines(out);
+}
+
+// A word of another script in the story: Qwen3.6-35B wrote "zu weit für einen
+// 近战angriff" into German narration (play test 2026-12-20, r27). The model
+// slips a word of its own training language into the sentence, so the check
+// is by script, not by phrase: a run of Han, Kana, Hangul, Arabic, Hebrew,
+// Thai or Devanagari letters is foreign at every table language the app
+// offers, and Cyrillic everywhere but at a Russian table. A run goes alone,
+// with the hyphen or the space it leaves behind, when the sentence stays
+// readable; a sentence that is mostly foreign goes whole.
+//
+// Only a slip goes. A group may play in a language the setting does not list
+// (Chinese or Ukrainian at a table left on English), and the narrator follows
+// theirs: when a player writes in such a script, or the passage is mostly
+// written in one, it stands as told. So do a name the table spells in it, a
+// word a player wrote, and a line someone says aloud in it.
+const FOREIGN_SCRIPTS = ["Han", "Hiragana", "Katakana", "Hangul", "Arabic", "Hebrew", "Thai", "Devanagari"];
+const foreignScriptCache = new Map<boolean, { letter: RegExp; run: RegExp }>();
+
+function foreignScript(language: TableLanguage) {
+  const cyrillic = language !== "russian";
+  let found = foreignScriptCache.get(cyrillic);
+  if (!found) {
+    const scripts = cyrillic ? [...FOREIGN_SCRIPTS, "Cyrillic"] : FOREIGN_SCRIPTS;
+    const letter = `[${scripts.map((script) => `\\p{Script=${script}}`).join("")}]`;
+    const punctuation = "[\\u3000-\\u303F\\uFF01-\\uFF0F\\uFF1A-\\uFF20\\u00B7]";
+    found = {
+      letter: new RegExp(letter, "u"),
+      run: new RegExp(`[-\u2013]?${letter}(?:(?:${letter}|${punctuation}|[ \\t])*${letter})?${punctuation}*[-\u2013]?`, "gu"),
+    };
+    foreignScriptCache.set(cyrillic, found);
+  }
+  return found;
+}
+
+const NAME_OPEN = "\uE000";
+const NAME_CLOSE = "\uE001";
+
+// Words between speech marks, for a line said aloud in the script.
+const SAID_ALOUD = /["“”„‟«»‚「『][^"“”„‟«»‚「」『』\n]{1,400}["“”‟«»’」』]/gu;
+
+export function withoutForeignScript(text: string, language: TableLanguage, names: readonly string[] = [], written: readonly string[] = []): string {
+  const { letter, run } = foreignScript(language);
+  if (!letter.test(text)) {
+    return text;
+  }
+  const letters = (piece: string) => (piece.match(/\p{L}/gu) ?? []).length;
+  const foreignLetters = (piece: string) => letters((piece.match(run) ?? []).join(""));
+  const mostlyForeign = (piece: string) => letter.test(piece) && foreignLetters(piece) * 2 >= letters(piece);
+  if (mostlyForeign(text) || written.some(mostlyForeign)) {
+    return text;
+  }
+  // What stays is set aside while the rest is read, and put back as it was.
+  const kept = new Map<string, string>();
+  const keep = (piece: string) => {
+    const mark = `${NAME_OPEN}${kept.size}${NAME_CLOSE}`;
+    kept.set(mark, piece);
+    return mark;
+  };
+  let masked = text;
+  const spelled = [...new Set(names.map((name) => name.trim()).filter((name) => name && letter.test(name)))].sort((a, b) => b.length - a.length);
+  for (const name of spelled) {
+    masked = masked.split(name).join(keep(name));
+  }
+  masked = masked.replace(SAID_ALOUD, (said) => (mostlyForeign(said) ? keep(said) : said));
+  masked = masked.replace(run, (found) => {
+    const word = found.replace(/^[-\u2013]|[^\p{L}\p{M}\p{N}]+$/gu, "");
+    return written.some((line) => line.includes(word)) ? keep(found) : found;
+  });
+  let out = "";
+  for (const piece of sentencesToCut(masked)) {
+    if (!letter.test(piece)) {
+      out += piece;
+      continue;
+    }
+    const foreign = foreignLetters(piece);
+    if (letters(piece) - foreign <= foreign) {
+      out += /\s*$/.exec(piece)?.[0] ?? "";
+      continue;
+    }
+    let cleaned = piece.replace(run, (found, at: number, whole: string) => {
+      // "A-近战-B" keeps one hyphen between the words it joined.
+      const before = whole[at - 1] ?? "";
+      const after = whole[at + found.length] ?? "";
+      const joined = /[-\u2013]/.test(found[0] ?? "") && /[-\u2013]/.test(found[found.length - 1] ?? "") && /[\p{L}\p{N}]/u.test(before) && /[\p{L}\p{N}]/u.test(after);
+      return joined ? "-" : "";
+    });
+    cleaned = cleaned
+      .replace(/[(\[][ \t]*[)\]]/gu, "")
+      .replace(/[ \t]{2,}/g, " ")
+      .replace(/[ \t]+([,.;:!?])/g, "$1");
+    out += cleaned;
+  }
+  // Last set aside first back: a line said aloud may hold a name.
+  for (const [mark, piece] of [...kept].reverse()) {
+    out = out.split(mark).join(piece);
+  }
+  const told = tidyBlankLines(out);
+  return told.trim() ? told : text;
 }
 
 // A line of nothing but the closers of an aside or a quote nobody opened:
@@ -263,9 +367,9 @@ export function createOrphanCloserFilter() {
 // lines, tool talk and fight bookkeeping the table never read.
 // `party` are the party's characters by name, for the label a reply may open
 // on (withoutLineLabels).
-export function tableNarrationParts(parts: readonly string[], names: readonly string[], language: TableLanguage, party: readonly string[] = []): string[] {
+export function tableNarrationParts(parts: readonly string[], names: readonly string[], language: TableLanguage, party: readonly string[] = [], spelling: { names: readonly string[]; written: readonly string[] } = { names: [], written: [] }): string[] {
   return withoutRepeatedSentences(
-    parts.map((part) => withoutOrphanClosers(withoutTableSelfTalk(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutCompanionLabel(withoutOocLabels(withoutWithdrawnPassage(part))), party)), names, language)), language))),
+    parts.map((part) => withoutOrphanClosers(withoutForeignScript(withoutTableSelfTalk(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutCompanionLabel(withoutOocLabels(withoutWithdrawnPassage(part))), party)), names, language)), language), language, [...names, ...party, ...spelling.names], spelling.written))),
   );
 }
 
@@ -603,6 +707,68 @@ export function withoutEarlierPassages(parts: readonly string[], earlier: readon
     .filter(Boolean);
   // Only a question or a short line left is no telling of the turn either.
   return kept.some((part) => longSentences(part).length > 0) ? kept : [...parts];
+}
+
+// How many words a paragraph needs to count as told twice: a shorter line is a
+// refrain, a cry or a one-line answer, which a story repeats on purpose.
+const MIN_REPEAT_WORDS = 6;
+
+// The paragraph's text as a repeat check compares it: words only, case, spacing
+// and punctuation squashed. Empty for a paragraph too short to count, or one
+// that is wholly a quotation or an emphasised block (a letter, a verse, a
+// spoken refrain: setPiece). Nor one that asks the table something: "Kara, it
+// is your turn. What do you do?" is said again every round, and the players
+// wait for it.
+function paragraphKey(paragraph: string): string {
+  if (setPiece(paragraph) || ENDS_ON_QUESTION.test(paragraph)) {
+    return "";
+  }
+  const key = textKey(paragraph);
+  return (key.match(WORD) ?? []).length >= MIN_REPEAT_WORDS ? key : "";
+}
+
+// What the table reads of a turn with every paragraph taken out that an
+// earlier paragraph of this same message, or any paragraph of the GM's
+// newest messages `earlier` (the scene's window, not only the few passages
+// withoutEarlierPassages reads), already told word for word. Qwen3.6-35B
+// printed again a paragraph of three replies back and, in another message,
+// short paragraphs each of which the sentence-wise check let stand (play run,
+// K4#14 and K4#21). A cut never takes the answer: when the paragraphs that
+// stay are too little of it (enoughLeft), or the turn is mostly what was told
+// before (pasteIsMostOf: the notice a player asked to hear again), the parts
+// stand as they were.
+export function withoutRepeatedParagraphs(parts: readonly string[], earlier: readonly string[]): string[] {
+  const told = new Set<string>();
+  for (const message of earlier) {
+    for (const paragraph of message.split(/\n{2,}/)) {
+      const key = paragraphKey(paragraph);
+      if (key) {
+        told.add(key);
+      }
+    }
+  }
+  const again: string[] = [];
+  const kept = parts
+    .map((part) =>
+      part
+        .split(/\n{2,}/)
+        .filter((paragraph) => {
+          const key = paragraphKey(paragraph);
+          if (!key || !told.has(key)) {
+            told.add(key);
+            return true;
+          }
+          again.push(paragraph);
+          return false;
+        })
+        .join("\n\n")
+        .trim(),
+    )
+    .filter(Boolean);
+  const before = parts.join("\n\n").trim();
+  const after = kept.join("\n\n");
+  const mostly = pasteIsMostOf(again, parts.flatMap((part) => part.split(/\n{2,}/)));
+  return after === before || mostly || !enoughLeft(before, after) ? [...parts] : kept;
 }
 
 // Sent once when a reply with no call wrote the story arc's bookkeeping

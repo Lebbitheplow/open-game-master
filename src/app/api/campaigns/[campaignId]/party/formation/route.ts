@@ -14,7 +14,8 @@ import {
   formationProblem,
   withdrawFormation,
 } from "@/lib/dm/formation-logic";
-import type { PartyState } from "@/lib/dm/party-logic";
+import { hiddenFactionIds } from "@/lib/db/factions";
+import { publicParty, type PartyState } from "@/lib/dm/party-logic";
 import { formationPartyIds } from "@/lib/dm/roster";
 import { heroFell } from "@/lib/characters/fallen-logic";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
@@ -170,5 +171,5 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   if (outcome.line) {
     tableLine(campaignId, outcome.line);
   }
-  return Response.json({ party });
+  return Response.json({ party: publicParty(party, hiddenFactionIds(campaignId)) });
 }

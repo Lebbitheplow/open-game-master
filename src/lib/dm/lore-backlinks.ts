@@ -2,7 +2,8 @@ import { listDmBeats } from "@/lib/db/dm-beats";
 import { listLoreEntries } from "@/lib/db/lore";
 import { listNpcs } from "@/lib/db/npcs";
 import { listNotesVisibleTo } from "@/lib/db/notes";
-import { loreBacklinks, loreReadableBy, type LoreMention } from "@/lib/dm/world-lore-logic";
+import { loreReaderFor } from "@/lib/dm/lore-reader";
+import { loreBacklinks, loreReadableBy, stripSecretBlocks, type LoreMention } from "@/lib/dm/world-lore-logic";
 
 // "Mentioned in" for one entry (docs/vtt-parity-implementation-plan.md
 // section 5.4): every other entry, the cast's own words, the DM's beats
@@ -20,6 +21,9 @@ export function backlinksFor(
     return [];
   }
   const sources: Array<{ kind: LoreMention["kind"]; id: string; name: string; text: string }> = [];
+  // A link inside a secret, or in a passage none of a player's heroes reads,
+  // tells them who the page is about: it counts only where they read it.
+  const reader = loreReaderFor(campaignId, viewer.userId);
   for (const entry of entries) {
     if (entry.id === entryId) {
       continue;
@@ -27,7 +31,7 @@ export function backlinksFor(
     if (!loreReadableBy(entry, viewer.steersStory, viewer.userId)) {
       continue;
     }
-    sources.push({ kind: "lore", id: entry.id, name: entry.title, text: entry.body });
+    sources.push({ kind: "lore", id: entry.id, name: entry.title, text: viewer.steersStory ? entry.body : stripSecretBlocks(entry.body, reader) });
   }
   if (viewer.steersStory) {
     for (const npc of listNpcs(campaignId)) {

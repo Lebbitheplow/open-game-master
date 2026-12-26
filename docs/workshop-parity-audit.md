@@ -12,7 +12,7 @@ Compendium Packs, Adventure Documents, Cards, Macros), fetched today, plus
 the dnd5e system's item and actor types. ODM's side comes from reading the
 workshop pages, the DM console panels they reuse, the engine modules under
 `src/lib/battlemap`, `src/lib/overworld`, `src/lib/bestiary`,
-`src/lib/npcs`, `src/lib/workshop`, and the schema in `src/lib/db/core.ts`.
+`src/lib/npcs`, `src/lib/workshop`, and the schema in `src/lib/db/schema`.
 
 ---
 
@@ -612,10 +612,6 @@ in the preview, and house rules are one of them.
 - Monster portraits: behind the thumbnails work in flight for the same
   reason.
 - Duplicate on storyboard beats and tag filters on every list: not done.
-- Azgaar state borders: the cells export carries state ids but no
-  boundaries, so borders are drawn by hand after an import.
-- The DM prompt does not yet read the region's lines and labels;
-  `describeFeatures` in `src/lib/overworld/features.ts` is written for it.
 - Pregens travel without portraits.
 
 ### Tests added

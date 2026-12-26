@@ -404,6 +404,7 @@ const KNOWN = {
 const REFUSED_OK = {
   "use_reaction.opportunity_attack": "the engine takes opportunity attacks itself on the board (reaction-tools.ts), so the tool refuses one: see opportunity.enemy_walks_off",
   "take_action.use_object": "a consumable goes through use_item",
+  "take_action.rally": "an enemy leader's action: a character sent it is told to send it with enemyId (action-tools.ts), and the saves it rolls are the enemies' own (test-enforce-rally.mjs)",
   "stabilize.spell": "the healer does not know Spare the Dying",
   "downtime.crafting": "the character has no tool proficiency",
   "relationship_beat.compliment": "a courtship beat before any courtship",
@@ -990,6 +991,7 @@ const NO_ROW = {
   legendary_action: "a creature's action", declare_intent: "a creature's intent",
   reveal_enemy: "marks an enemy's token as the creature it is; no die",
   hide_or_reveal: "keeps a figure, marker or door off the players' board or shows it; no die",
+  shift_ground: "the ground opens or closes; the leap clear and the fall are the board's own dice (moving-parts-run.ts)",
   legendary_resist: "a creature's resistance", lair_action: "the lair's action", set_movement: "the board's movement budget",
   end_encounter: "ends the fight",
   // Player spells and features whose d20, if any, is the creature's save.
@@ -1068,6 +1070,7 @@ const SITES = {
   "lib/dm/encounter-spawn.ts#fieldedStats": "F a creature's hit dice, rolled for its hit points as it enters a fight (test-enforce-rolled-hit-points.mjs)",
   "lib/dm/advance-tick.ts#tickAdvances": "F d100",
   "lib/dm/regeneration-ring.ts#ringHeals": "F a Ring of Regeneration's d6 for every ten minutes the clock moves (test-audit1115-rests.mjs R06): the item's healing dice, not a throw of the wearer",
+  "lib/dm/level-up-tracks.ts#doomMeta": "F the 2d12 hours a Level Up doom takes (test-level-up-addon.mjs): the clock's dice, not a throw of the doomed",
   "lib/dm/mummy-rot.ts#mummyRotClock": "F the curse's daily 3d6 off the hit point maximum (test-enforce-mummy-rot.mjs): the disease's dice, not a throw of the cursed",
   "lib/dm/after-roll.ts#rerollD20s": "H an extra d20 on the after-the-roll card (Lucky, Chronal Shift)",
   "lib/dm/after-roll.ts#spendAfterRoll": "H the die or d20 a choice on the after-the-roll card adds",

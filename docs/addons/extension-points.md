@@ -171,6 +171,7 @@ Result:
   | `\|` | low wall | blocks movement, not sight; half cover behind it |
   | `^` | climb | climbing (doubled cost without a climb speed) |
   | `_` | chasm | a drop: flyers cross it, anyone else who ends up there falls the map's drop depth and leaves the board |
+  | `&` | pit | a hole 10 feet deep: flyers cross it, anyone else who ends up there falls in and stands on its floor |
   | `=` | unseen platform | open ground over the drop; players see the drop until the party finds it |
   | `*` | unseen wall | blocks movement, flying and attacks, not sight; players see the ground around it until found |
   | `%` | mirror wall | a wall that shows players every unseen square in its line of sight |
@@ -414,6 +415,18 @@ area (`{ kind: "sphere" | "cone" | "line" | "cube", sizeFeet, tiles }`);
 the sound. Draw the swing, the bolt, the burst; the snapshot that follows has
 the result.
 
+Resolved area spell events may include optional `mapId`, `spell`, `amounts`
+and `landings`. When present, `from` is the impact origin and `fromTokenId`
+identifies the visible caster separately. The `to`, `toTokenId`, `outcomes`,
+`amounts` and `landings` arrays are aligned after viewer visibility filtering.
+`amounts` is omitted for viewers without permission to see damage numbers;
+a null entry means no known number. A false landing indicates no resolved
+damage or applied effect. The host may omit the origin, caster or spell
+identity and clip shape tiles to the visible region. Do not reconstruct hidden
+positions or invent damage. This notification is live-only; reconnecting
+does not replay past casts. Named casts without a definite placement and
+special-case or repeating spell handlers may not emit this notification.
+
 From your page to the table:
 
 ```js
@@ -616,7 +629,7 @@ latest state when `active` becomes true. Older views may ignore the hint.
   reachable,        // squares this viewer's figure can reach this turn
   moveAim,          // { x, y } a first tap aimed this viewer's walk at, or null
   zones,            // spell areas: [{ id, spell, caster, tone, look, cells, hot, label, untilRound }]
-  labels,           // [{ x, y, text, dmOnly }] pinned to squares
+  labels,           // [{ x, y, text, dmOnly }] pinned to squares, the known levers, plates and hidden ways among them
   marks,            // what people drew: [{ id, kind: "stroke" | "arrow" | "rect" | "ellipse", tone, points: [{ x, y }] }]
   intents,          // what each enemy means to do: [{ tokenId, verb, targetTokenId, expected, stale }]
   targets,          // who attacked whom this round: { tokenId: [tokenId, ...] }

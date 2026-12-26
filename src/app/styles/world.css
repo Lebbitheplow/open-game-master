@@ -143,13 +143,26 @@
   color: var(--ts-gold);
 }
 .ts-brand-book {
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
+  flex: none;
+  width: 2.125rem;
+  height: 2.125rem;
   filter: drop-shadow(0 4px 8px rgba(4, 2, 12, 0.6));
   transition: transform var(--dur-move) var(--ease-snap);
 }
 .ts-brand:hover .ts-brand-book { transform: rotate(-6deg) scale(1.06); }
+/* The mark is a die: pressed on the way home it rolls once, and the page it
+   opens is there by the time it lands. */
+:is(.ts-brand, .app-brand):active .d20-mark { animation: d20-mark-roll var(--dur-beat) var(--ease-settle); }
+@keyframes d20-mark-roll { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+/* While a page is still a skeleton the logo is a die in the air: it turns,
+   settles on its 20 and turns again until the page is there. */
+body:has(.page-skeleton) :is(.ts-brand, .app-brand, .page-skeleton) .d20-mark { animation: d20-mark-wait 1.6s var(--ease-settle) infinite; }
+@keyframes d20-mark-wait { 0% { transform: rotate(0deg); } 70%, 100% { transform: rotate(360deg); } }
+html[data-effects="low"] body:has(.page-skeleton) .d20-mark { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.ts-brand, .app-brand):active .d20-mark,
+  body:has(.page-skeleton) :is(.ts-brand, .app-brand, .page-skeleton) .d20-mark { animation: none; }
+}
 .ts-wordmark {
   font-family: var(--font-display);
   font-weight: 600;
@@ -306,7 +319,8 @@
 .ts-seat-line {
   margin-left: 14px;
   font-size: 14px;
-  color: var(--ts-ink-dim);
+  color: var(--ts-ink);
+  text-shadow: 0 1px 2px rgba(4, 2, 12, 0.95), 0 0 12px rgba(4, 2, 12, 0.85);
 }
 .ts-faces:empty + .ts-seat-line { margin-left: 0; }
 
@@ -576,7 +590,8 @@
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ts-ink-dim);
+  color: var(--ts-ink);
+  text-shadow: 0 1px 2px rgba(4, 2, 12, 0.95), 0 0 12px rgba(4, 2, 12, 0.85);
 }
 .ts-error {
   margin: 0;
@@ -661,7 +676,7 @@
   border: 1px solid color-mix(in srgb, var(--theme-night-amber-500, #d4ab3a) 30%, transparent);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 8.5px;
+  font-size: var(--text-caps);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--theme-night-amber-300, #ecd287);
@@ -1150,27 +1165,39 @@ html[data-theme="light"] .ts-below .ts-ghost:hover { background: var(--color-sto
 @media (max-width: 1179px) {
   .cine-stage .cine-ribbon-slot { display: none; }
 }
-/* Volume sliders fold into their buttons until reached for, so the title
-   keeps its room; a keyboard reaches them through focus. */
+/* A volume slider opens under its button while the pair is pointed at, or
+   holds the keyboard's focus. In the bar it took a gap when folded, and
+   opening there pushed the button out from under the pointer: a press meant
+   to mute landed on the slider. */
+.cine-stage .cine-header .session-volume { width: 4rem; }
 @media (hover: hover) and (min-width: 1024px) {
   .cine-stage .cine-header .session-volume {
-    width: 0;
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 0.4rem);
+    z-index: 40;
+    width: 8rem;
+    height: 2.25rem;
+    margin: 0;
+    padding-inline: 0.75rem;
+    translate: -50% -4px;
+    border-radius: 9999px;
+    border: 1px solid rgba(212, 171, 58, 0.4);
+    background: #151029;
+    box-shadow: 0 8px 22px rgba(4, 2, 12, 0.5);
     opacity: 0;
-    overflow: hidden;
-    margin-inline: -3px;
-    transition:
-      width var(--dur-move) var(--ease-settle) 600ms,
-      opacity var(--dur-quick) var(--ease-snap) 600ms,
-      margin var(--dur-move) var(--ease-settle) 600ms;
+    pointer-events: none;
+    transition: opacity var(--dur-quick) var(--ease-snap) 120ms, translate var(--dur-quick) var(--ease-snap) 120ms;
   }
-  .cine-stage .cine-header .session-hbtn:is(:hover, :focus-visible) ~ .session-volume,
-  .cine-stage .cine-header .session-volume:is(:hover, :focus-within) {
-    width: 4rem;
+  /* Holds the pointer on its way down from the button. */
+  .cine-stage .cine-header .session-volume::before { content: ""; position: absolute; inset: -0.6rem 0 100%; }
+  .cine-stage .cine-header .session-sound:is(:hover, :active, :has(:focus-visible)) .session-volume {
     opacity: 1;
-    overflow: visible;
-    margin-inline: 0;
+    pointer-events: auto;
+    translate: -50% 0;
     transition-delay: 0ms;
   }
+  html[data-theme="light"] .cine-stage .cine-header .session-volume { background: #fbf6e9; border-color: rgba(138, 107, 28, 0.55); box-shadow: 0 8px 20px rgba(60, 40, 10, 0.25); }
 }
 /* With the ribbon lit, the banner over the composer says only the round
    and holds its buttons; the order is read off the ribbon. */
@@ -1178,7 +1205,6 @@ html[data-theme="light"] .ts-below .ts-ghost:hover { background: var(--color-sto
   .cine-stage:has(.cine-ribbon) .cine-desk .session-banner[data-tone="blood"] .session-banner-body > span.block { display: none; }
 }
 .cine-stage .cine-header .session-hbtn-call { border-color: rgba(4, 120, 87, 0.7); }
-.cine-stage .cine-header .session-volume { width: 4rem; }
 .cine-ribbon-slot { flex: 0 1 auto; align-items: center; justify-content: center; min-width: 0; padding: 0 0.75rem; }
 
 /* The initiative ribbon: faces in rings, the current turn taller and lit. */
@@ -1427,7 +1453,9 @@ html[data-theme="light"] .ts-below .ts-ghost:hover { background: var(--color-sto
   letter-spacing: 0.14em;
   padding: 4px 9px;
 }
-.cine-stage :is(.cine-desk, .cine-fight-hand) .hand-label { color: var(--cine-gold); letter-spacing: 0.16em; }
+.cine-stage :is(.cine-desk, .cine-fight-hand) .hand-label { letter-spacing: 0.16em; }
+/* On the board the label keeps the night's gold in both themes (below). */
+.cine-stage .cine-desk .hand-label { color: var(--cine-gold); }
 /* The cards: the concept's indigo faces with a gold hairline. */
 .cine-stage .hand {
   --hand-face: linear-gradient(180deg, #2a2247, #110e22);
@@ -1468,6 +1496,10 @@ html[data-theme="light"] :is(.text-amber-300\/70, .text-amber-300\/80, .text-amb
 /* The More cell has no painting: its diamonds take a painting's height, so
    its name stands on the same line as the other cells' names. */
 .cine-stage .cine-bottombar .tab-more-diamonds { height: 2.2rem; }
+/* Seven cells across a phone leave no room for a larger painting: with large
+   text they stood on one another, and the bar took it from the page. */
+html[data-text-size="large"] .cine-stage .cine-bottombar .rail-glyph { width: 35px; height: 35px; }
+html[data-text-size="large"] .cine-stage .cine-bottombar .tab-more-diamonds { height: 35px; }
 .cine-stage [aria-current="page"] > .rail-glyph { border-color: rgba(244, 224, 166, 0.9); box-shadow: 0 0 0 1px rgba(212, 171, 58, 0.5), 0 0 16px rgba(212, 171, 58, 0.45); opacity: 1; }
 .cine-stage .cine-bottombar { background: linear-gradient(180deg, rgba(10, 8, 23, 0.8), rgba(10, 8, 23, 0.97)); border-top-color: rgba(212, 171, 58, 0.2); backdrop-filter: none; -webkit-backdrop-filter: none; }
 
@@ -1502,7 +1534,7 @@ html[data-theme="light"] :is(.text-amber-300\/70, .text-amber-300\/80, .text-amb
 .cine-quest-eyebrow {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 10px;
+  font-size: var(--text-caps);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--cine-gold);
@@ -1688,6 +1720,15 @@ html[data-theme="light"] :is(.text-amber-300\/70, .text-amber-300\/80, .text-amb
 .board-dock > *,
 .board-dock > .board-panel > * { flex: none; }
 .board-dock > .board-panel > .board-view { flex: 0 1 auto; min-height: 6rem; touch-action: none; }
+/* A phone's Battle tab deals the Hand under its board, so a card and its
+   target are on one screen. The panel scrolls, so the Hand needs no cap or
+   scroll of its own; the board keeps about the height it had with nothing
+   under it, so a figure can be tapped and its ring of actions fits. */
+.board-hand-dock:not(:has(.hand)) { display: none; }
+html[data-theme] .board-dock > .board-panel:has(> .board-hand-dock .hand) > .board-view { min-height: clamp(180px, 32dvh, 20rem); }
+html[data-theme] .side-panel-body .board-dock .board-hand-dock .hand { max-height: none; margin-bottom: 0; overflow: visible; }
+/* The Hand's own pips say what the turn has left, right under the board. */
+.board-dock > .board-panel:has(> .board-hand-dock .hand-pip) .turn-hud-pips { display: none; }
 /* In any fixed window the DM's tools keep to one line and scroll sideways,
    so a narrow window never trades rows of buttons for board. */
 :is(.cine-board-frame, .board-fill, .board-dock) .board-tools {
@@ -1884,6 +1925,11 @@ html[data-theme="light"] .board-panel > .board-view { background: #0d0b1c; }
 html[data-theme="light"]:not([data-theme-ornaments="true"]) .cine-tabletop,
 html[data-theme="light"][data-theme-ornaments="true"] .cine-tabletop .board-view,
 html[data-theme="light"] .ts-night {
+  /* A material's washes are mixed where the theme is set, on <html>, so by
+     day they reach here already pale: mixed again from the inks below. */
+  --material-panel-wash: linear-gradient(color-mix(in srgb, var(--color-stone-900) 85%, transparent), color-mix(in srgb, var(--color-stone-950) 90%, transparent));
+  --material-control-wash: linear-gradient(color-mix(in srgb, var(--color-stone-800) 72%, transparent), color-mix(in srgb, var(--color-stone-900) 85%, transparent));
+  --material-inset: var(--color-stone-950);
   --color-stone-950: var(--theme-night-stone-950, #0d0b1c);
   --color-stone-900: var(--theme-night-stone-900, #151229);
   --color-stone-800: var(--theme-night-stone-800, #211b3a);
@@ -1994,18 +2040,17 @@ html[data-theme="light"] .cine-stage .cine-header .session-menu-row { color: inh
 
 .app-brand { gap: 0.6rem; }
 .app-brand-book {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
+  flex: none;
+  width: 1.875rem;
+  height: 1.875rem;
+  color: var(--color-amber-400);
   filter: drop-shadow(0 3px 6px rgba(4, 2, 12, 0.5));
   transition: transform var(--dur-move) var(--ease-snap);
 }
 .app-brand:hover .app-brand-book { transform: rotate(-6deg) scale(1.06); }
-/* The d20 is gold lines only: by day a thin dark rim and a soft shadow keep
-   it from melting into parchment. By night it needs neither. */
-html[data-theme="light"] :is(.app-brand-book, .ts-brand-book) {
-  filter: drop-shadow(0 0 0.6px rgba(40, 26, 4, 0.9)) drop-shadow(0 0 1.5px rgba(40, 26, 4, 0.55)) drop-shadow(0 2px 4px rgba(40, 26, 4, 0.35));
-}
+/* By day the wordmark's gold is a dark one that stands on parchment by
+   itself; a night's shadow under it only muddied the lines. */
+html[data-theme="light"] .app-brand-book { filter: none; }
 .app-wordmark {
   font-family: var(--font-display);
   font-weight: 600;
@@ -2568,7 +2613,7 @@ html[data-effects="low"] .ts-title.ts-reveal { animation-name: ts-rise; }
 .cine-chronicle-eyebrow {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 10px;
+  font-size: var(--text-caps);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #e3c15c;
@@ -2599,7 +2644,7 @@ html[data-effects="low"] .ts-title.ts-reveal { animation-name: ts-rise; }
   background: rgba(16, 13, 32, 0.6);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 9.5px;
+  font-size: var(--text-caps);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #b9a46a;
@@ -2629,7 +2674,7 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
   box-shadow: 0 4px 14px rgba(4, 2, 12, 0.6);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 10px;
+  font-size: var(--text-caps);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #f4e0a6;
@@ -2691,7 +2736,7 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
 }
 .cine-chronicle-roll[data-crit="nat1"] { border-color: rgba(224, 112, 58, 0.5); background: rgba(224, 112, 58, 0.08); }
 .cine-chronicle-roll[data-crit="nat20"] { border-color: rgba(244, 224, 166, 0.8); background: rgba(212, 171, 58, 0.16); box-shadow: 0 0 14px rgba(212, 171, 58, 0.25); }
-.cine-chronicle-roll-head { font-family: var(--font-display); font-weight: 600; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #f4e0a6; }
+.cine-chronicle-roll-head { font-family: var(--font-display); font-weight: 600; font-size: var(--text-caps); letter-spacing: 0.14em; text-transform: uppercase; color: #f4e0a6; }
 .cine-chronicle-roll[data-crit="nat1"] .cine-chronicle-roll-head { color: #ff9d5c; }
 .cine-chronicle-roll-math { font-family: var(--font-mono); font-size: 12px; color: #c9c6db; }
 .cine-chronicle-desk { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(212, 171, 58, 0.25); }
@@ -2940,7 +2985,7 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
 .cine-fight-hand .hand-fold-word {
   display: inline;
   font-family: var(--font-display), Georgia, serif;
-  font-size: 10px;
+  font-size: var(--text-caps);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -2950,6 +2995,9 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
 .cine-fight-board:has(.board-view[data-panning]) > .cine-fight-hand { opacity: 0.2; }
 .cine-fight-hand > .session-hand-host > * { position: relative; max-width: 48rem; margin-inline: auto; pointer-events: none; }
 .cine-fight-hand > .session-hand-host > * :is(button, a, input, select, textarea, summary, [role="button"], [role="radio"], [tabindex]) { pointer-events: auto; }
+/* Not a card on its way to the table: it flies up past the Hand's heading, and
+   one that met a resting pointer there came home raised, over the buttons. */
+.cine-fight-hand > .session-hand-host > * .hand-card[data-played="true"][data-card-id] { pointer-events: none; }
 .cine-fight-hand .hand { margin-bottom: 0; }
 /* On the board the Hand's words stand on a painting, in either theme: the
    night's own ink, with a shadow to hold them over pale stone. */
@@ -2959,7 +3007,7 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
 .cine-fight-hand .hand > :first-child button:hover { color: #f4e0a6; }
 @media (min-width: 64rem) {
   .cine-fight-board[data-hand-on-board] > .board-panel > :not(.board-view, .board-head) { order: -1; }
-  .cine-fight-board[data-hand-on-board] .board-under-row { padding-right: 6rem; }
+  .cine-fight-board[data-hand-on-board] .board-under-row { padding-right: 7.5rem; }
   .cine-fight-board[data-hand-on-board] .board-under-row:not(:has(> :not(.board-hint))) { min-height: 1.75rem; }
   .cine-chat-staged .cine-fight-board[data-hand-on-board] .board-head {
     top: 0.65rem;
@@ -2976,7 +3024,7 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
   .cine-chat-staged .cine-fight-board[data-hand-on-board] .board-head-tools > button:hover { color: var(--color-amber-200); background: rgba(212, 171, 58, 0.14); }
   .cine-chat-staged .cine-fight-board[data-hand-on-board] .board-head-tools > button[aria-pressed="true"] { color: var(--color-amber-300); background: rgba(212, 171, 58, 0.2); }
   .cine-fight-board[data-hand-on-board] > .board-panel > .board-view { margin-top: 0.5rem; }
-  .cine-fight-board[data-hand-on-board] .board-corner { bottom: max(0px, calc(var(--hand-foot, 0px) - 0.75rem)); transition: bottom var(--dur-move) var(--ease-settle); }
+  .cine-fight-board[data-hand-on-board] .board-corner { bottom: max(0px, calc((var(--hand-foot, 0px) - 0.75rem) / var(--board-zoom, 1))); transition: bottom var(--dur-move) var(--ease-settle); }
   .cine-fight-board[data-hand-on-board] .board-keys-strip,
   .cine-fight-board[data-hand-on-board] .board-foot-note { bottom: calc(var(--hand-foot, 0px) - 0.25rem); transition: bottom var(--dur-move) var(--ease-settle); }
   /* On a laptop the strip of board above the cards is low (data-foot-band,
@@ -3055,7 +3103,7 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
   .cine-fight-board[data-hand-share] .hand-aim :is(.hand-rows-box, .hand-aim-send) { order: 2; position: sticky; bottom: 0; border: 0; border-radius: 0; padding: 0.25rem 0 0.375rem; background: var(--hand-panel), var(--color-stone-950); }
   .cine-fight-board[data-hand-share] .hand-aim .hand-rows-box { display: flex; flex: 1 1 1px; align-items: center; min-width: 0; }
   .cine-fight-board[data-hand-share] .hand-aim .hand-aim-send { flex: none; padding-left: 0.75rem; }
-  .cine-fight-board[data-hand-share] .hand-aim .hand-rows { flex-flow: row wrap; column-gap: 0.35rem; }
+  .cine-fight-board[data-hand-share] .hand-aim .hand-rows { flex-flow: row wrap; align-items: baseline; column-gap: 0.35rem; }
   .cine-fight-board[data-hand-share] .hand-aim .hand-row { gap: 0.35rem; border: 0; padding: 0; }
   .cine-fight-board[data-hand-share] .hand-aim .hand-row[data-said] { display: none; }
   .cine-fight-board[data-hand-share] .hand-aim .hand-row-key { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -3070,23 +3118,97 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
      never reach the Hand's heading or a reaction offered over the cards;
      the panel scrolls what is past that, under its heading, which keeps
      Close in view. */
-  .cine-fight-board[data-hand-share] .hand[data-read]:not([data-group-open]) > .hand-read-seat { position: absolute; inset: auto 0 var(--hand-tuck, 0px); z-index: 3; display: flex; flex-direction: column; max-height: 10.25rem; border-radius: 0.75rem; background: var(--hand-panel), var(--color-stone-950); }
+  .cine-fight-board[data-hand-share] .hand[data-read]:not([data-group-open]) > .hand-read-seat { position: absolute; inset: auto 0 var(--hand-tuck, 0px); z-index: 3; display: flex; flex-direction: column; max-height: min(10.25rem, calc(var(--hand-share) - 2.5rem)); border-radius: 0.75rem; background: var(--hand-panel), var(--color-stone-950); }
   .cine-fight-board[data-hand-share] .hand[data-read]:not([data-group-open]) .hand-read { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-top: 0; padding-top: 0; background: none; }
   .cine-fight-board[data-hand-share] .hand[data-read]:not([data-group-open]) .hand-read-seat > p { flex: none; padding-bottom: 0.25rem; }
   .cine-fight-board[data-hand-share] .hand[data-read]:not([data-group-open]) .hand-read-head { position: sticky; top: 0; z-index: 1; padding-block: 0.375rem 0.125rem; background: var(--hand-panel), var(--color-stone-950); }
   .cine-fight-board[data-hand-share] .hand[data-read]:not([data-group-open]) .hand-full-text-body { max-height: none; overflow: visible; }
-  /* The cards at rest give way the same: they slide under the frame's lower
-     edge by what the Hand is over its share (--hand-tuck), never so far that
-     a name goes under it, and a card under the pointer or the keyboard's
-     focus rises whole, its details with it. */
+  /* The cards at rest show their tops: what a card is, what it costs and its
+     name, with the head of its art. The rest is under the frame's lower edge
+     (--hand-tuck), so the map keeps the room, and a card under the pointer
+     or the keyboard's focus rises whole, its details with it. */
   .cine-fight-board[data-hand-tuck] .hand-fan { margin-bottom: calc(-1 * var(--hand-tuck)); clip-path: inset(-40rem -4rem var(--hand-tuck)); }
   .cine-fight-board[data-hand-tuck] .hand-card.motion-card:is(:hover, :focus-visible) { --lift: calc(-40px - var(--hand-tuck)); }
-  .cine-fight-board[data-hand-tuck] .hand-slot:has(> .hand-card:is(:hover, :focus-visible)) > .hand-preview { transform: rotate(calc(var(--rot, 0deg) * -1)) translateY(calc(-1 * var(--hand-tuck))); }
+  /* A raised card stands over the Hand's heading and the reactions offered
+     under it. It is held up by the pointer over the place it rose from, not
+     over itself: the pointer on its way to a button there lets it down. */
+  .cine-fight-board[data-hand-tuck] .hand-card.motion-card:not(:focus-visible) { pointer-events: none; }
+  .cine-fight-board[data-hand-tuck] .hand-card.motion-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: auto;
+    transform: translateY(calc(-1 * var(--lift, 0px) / var(--grow, 1)));
+    transition: transform 160ms var(--ease-snap);
+  }
+  .cine-fight-board[data-hand-tuck] .hand-card.motion-card[data-played="true"]::before { pointer-events: none; }
+  /* The card being read keeps the keyboard, and stays down behind its panel. */
+  .cine-fight-board[data-hand-share][data-hand-tuck] .hand[data-read]:not([data-group-open]) .hand-card.motion-card:is(:hover, :focus-visible) { --lift: 0px; --grow: 1; }
+  /* The raised card stands over the map with nothing under the frame's edge,
+     so its details open beside it, on the side toward the middle of the fan:
+     over it they ran off the top of the window. */
+  .cine-fight-board[data-hand-tuck] .hand-slot > .hand-preview {
+    top: calc(-44px - var(--hand-tuck));
+    bottom: auto;
+    left: calc(50% + var(--card-w) * 0.54 + 10px);
+    margin-left: 0;
+    transform-origin: 0 0;
+  }
+  .cine-fight-board[data-hand-tuck] .hand-slot[data-side="end"] > .hand-preview {
+    right: calc(50% + var(--card-w) * 0.54 + 10px);
+    left: auto;
+    transform-origin: 100% 0;
+  }
+  /* The strip is all that shows, so its cards stand clear of the group's
+     chips and search box instead of over their feet. */
+  .cine-fight-board[data-hand-tuck] .hand-group-bar + .hand-fan[data-group-open="true"] { margin-top: 0; }
+  /* An open group's way back is a key on the strip that shows, not a spine
+     down the cards' whole side: most of that was under the edge, its word
+     cut in half and its middle past reach. */
+  .cine-fight-board[data-hand-tuck] .hand-back {
+    top: 34px;
+    bottom: calc(var(--hand-tuck) + 5px);
+    width: 4.5rem;
+    max-width: 76px;
+    height: auto;
+    min-height: 40px;
+    justify-content: center;
+    gap: 2px;
+    padding: 2px 4px;
+  }
+  /* The way to the rest of the cards, on the other side, the same. */
+  .cine-fight-board[data-hand-tuck] .hand-more {
+    top: 50px;
+    bottom: calc(var(--hand-tuck) + 5px);
+    width: 4.5rem;
+    max-width: 76px;
+    height: auto;
+    min-height: 34px;
+    padding: 2px 4px;
+    writing-mode: horizontal-tb;
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+  }
+  .cine-fight-board[data-hand-tuck] .hand-back-word { writing-mode: horizontal-tb; text-align: center; letter-spacing: 0.06em; line-height: 1.15; }
   @media (prefers-reduced-motion: reduce) {
     .cine-fight-board[data-hand-on-board] :is(.board-corner, .board-keys-strip, .board-foot-note),
     .cine-fight-hand::before,
     .cine-fight-board > .cine-fight-hand { transition: none; }
   }
+}
+/* Large text in a laptop's window: what stands over the map (the move row, the
+   board's tools, the Hand's heading) keeps its default size, as the camera's
+   buttons do (board.css), or it is all there is to see of the board. The
+   cards still grow, and start put away (useHandCoversBoard, useDocked.ts). */
+@media (min-width: 64rem) and (max-height: 55.99rem) {
+  html[data-text-size="large"] .cine-fight-board :is(.board-under-row, .board-head-tools),
+  html[data-text-size="large"] .cine-fight-hand .hand > :first-child { zoom: calc(1 / var(--ui-scale, 1)); }
+  html[data-text-size="large"] .cine-fight-hand .hand-label { display: none; }
+  /* The Hand put away is this heading alone: End turn stands clear of it, and
+     the shade laid for the cards would only dim the little board there is. */
+  html[data-text-size="large"] .cine-fight-hand:not(:has(.hand-fan))::before { display: none; }
+  html[data-text-size="large"] .cine-fight-board[data-hand-on-board] .board-corner { bottom: calc(var(--hand-foot, 0px) / var(--board-zoom, 1)); }
 }
 /* The names in chips under the board are the order a second time only where
    the header's ribbon writes them under the faces. A phone and a narrower
@@ -3094,11 +3216,21 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
    are the one place the order is in words. */
 @media (min-width: 1180px) {
   .cine-stage:has(.cine-ribbon) .cine-chat-staged .cine-fight-board .board-order-strip { display: none; }
-  /* The board's own plates are those faces a third time. Where the strip
-     above the cards is too low to hold them they lay under the Hand's
-     heading, so the ribbon shows the faces there and the board keeps the
-     round's line, which is still the button that opens the order. */
-  .cine-stage:has(.cine-ribbon) .cine-fight-board[data-foot-band="tight"] .board-view [data-tour="battle-initiative"] > :last-child { display: none; }
+}
+/* The board's own plates are the ribbon's faces again, 200px lower: where the
+   header shows the ribbon the board keeps the round's line alone, which is
+   still the button that opens the order. A painted appearance shows the
+   ribbon from 1440px (theme-session.css); under that the board has the faces.
+   With large text the ribbon took a row of its own, and the board paid for
+   it, so there the board keeps the faces up to half as wide again. */
+@media (min-width: 1440px) {
+  html:not([data-text-size="large"]) .cine-stage:has(.cine-ribbon) .cine-fight-board .board-view [data-tour="battle-initiative"] > :last-child:not(.board-eyebrow) { display: none; }
+}
+@media (min-width: 2160px) {
+  .cine-stage:has(.cine-ribbon) .cine-fight-board .board-view [data-tour="battle-initiative"] > :last-child:not(.board-eyebrow) { display: none; }
+}
+@media (max-width: 2159px) {
+  html[data-text-size="large"] .cine-stage .cine-ribbon-slot { display: none; }
 }
 .cine-fight-controls { display: contents; }
 .cine-fight { display: flex; flex: 1; min-height: 0; gap: 12px; padding: 12px 12px 4px; }
@@ -3114,17 +3246,16 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
 @media (prefers-reduced-motion: reduce) {
   .cine-fight-board { animation: none; }
 }
-/* With the board staged the fan runs smaller and closer, so the board keeps
-   most of the column; the cards grow again on hover as they always do. */
-.cine-chat-staged .hand { --card-w: 128px; --card-h: 188px; --slot-w: 112px; margin-bottom: 4px; }
-.cine-chat-staged .hand-fan { height: calc(var(--card-h) + 48px); padding-top: 26px; }
+/* With the board staged the fan runs closer, and at rest only the cards'
+   tops show (--hand-tuck, useBoardCamera.ts), so a card's own height costs
+   the map nothing; it rises whole under the pointer or the focus. */
+.cine-chat-staged .hand { --card-w: calc(144px * var(--ui-scale, 1)); --card-h: calc(224px * var(--ui-scale, 1)); --slot-w: calc(124px * var(--ui-scale, 1)); margin-bottom: 4px; }
+.cine-chat-staged .hand-fan { height: calc(var(--card-h) + 34px); padding-top: 12px; }
 .cine-chat-staged .hand-card-body { gap: 4px; padding: 7px 9px 8px; }
-.cine-chat-staged .hand-art { flex-basis: 46px; }
-.cine-chat-staged .hand-name { font-size: 12px; }
-.cine-chat-staged .hand-rules { font-size: 9.5px; }
+.cine-chat-staged .hand-art { flex-basis: calc(52px * var(--ui-scale, 1)); }
+.cine-chat-staged .hand-name { font-size: 12.5px; }
 @media (min-height: 1000px) {
-  .cine-chat-staged .hand { --card-w: 150px; --card-h: 212px; --slot-w: 132px; }
-  .cine-chat-staged .hand-fan { height: calc(var(--card-h) + 64px); padding-top: 36px; }
+  .cine-chat-staged .hand { --card-w: calc(156px * var(--ui-scale, 1)); --card-h: calc(236px * var(--ui-scale, 1)); --slot-w: calc(136px * var(--ui-scale, 1)); }
 }
 /* Aiming on the stage: the fan folds behind the aim bar (the bar names the
    card), so the desk never grows and the board keeps its height. The board
@@ -3137,9 +3268,8 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
 .cine-chat-staged > .cine-fight { min-height: calc(280px + 1rem); }
 /* A short window: smaller cards first, so the desk seldom has to scroll. */
 @media (max-height: 860px) {
-  .cine-chat-staged .hand { --card-w: 106px; --card-h: 150px; --slot-w: 92px; }
-  .cine-chat-staged .hand-fan { height: calc(var(--card-h) + 34px); padding-top: 18px; }
-  .cine-chat-staged .hand-art { flex-basis: 36px; }
+  .cine-chat-staged .hand { --card-w: calc(132px * var(--ui-scale, 1)); --card-h: calc(204px * var(--ui-scale, 1)); --slot-w: calc(112px * var(--ui-scale, 1)); }
+  .cine-chat-staged .hand-art { flex-basis: calc(42px * var(--ui-scale, 1)); }
 }
 .cine-chat-staged .cine-desk { max-height: 62dvh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(107, 99, 148, 0.4) transparent; }
 /* A laptop's 768px: the board's floor comes down by what its frame stopped

@@ -85,7 +85,7 @@ await test("the board keeps a secret while a creature, a marker or a door is hid
   assert.equal(logic.boardHoldsSecrets(board({ doors: { "5,1": "locked" }, labels: [], tokens: [] })), false);
   assert.ok(autoGroups({ inEncounter: true, boardSecrets: true }).has("secrets"));
   assert.ok(!autoGroups({ inEncounter: true }).has("secrets"));
-  assert.deepEqual([...TOOL_GROUPS.secrets.tools], ["hide_or_reveal"]);
+  assert.deepEqual([...TOOL_GROUPS.secrets.tools], ["hide_or_reveal", "shift_ground"]);
 });
 
 await test("a console line ending in hidden fields its foes unseen; a name holding the word keeps it", () => {
@@ -130,7 +130,8 @@ const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/bat
 const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
 const { activePublicEncounter } = await import("../src/lib/db/encounter-view.ts");
 const { sceneSecretsLine } = await import("../src/lib/dm/board-secrets.ts");
-const { dmTurnTools, buildEncounterState, compactTurnTools, profileSignals } = await import("../src/lib/dm/turn.ts");
+const { dmTurnTools, compactTurnTools, profileSignals } = await import("../src/lib/dm/turn-tools.ts");
+const { buildEncounterState } = await import("../src/lib/dm/turn-encounter-state.ts");
 const { estimateTokens } = await import("../src/lib/dm/context-budget.ts");
 const { patchEnemyConditions, getEnemy } = await import("../src/lib/db/encounters.ts");
 const { getOverworld, overworldView, setOverworldPins } = await import("../src/lib/db/overworld.ts");

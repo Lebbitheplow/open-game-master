@@ -8,6 +8,9 @@ import { TERRAIN } from "@/lib/battlemap/types";
 import type { MapTheme } from "@/lib/battlemap/generate";
 import { PALETTES } from "@/app/campaigns/[campaignId]/battleMapCells";
 import { CanyonSwatch, type SwatchKind } from "@/app/campaigns/[campaignId]/battleMapCanyon";
+import { BoardPits, PitCrop } from "@/app/campaigns/[campaignId]/battleMapPit";
+import { usePitPicture } from "@/app/campaigns/[campaignId]/usePitPicture";
+import type { MapSkin } from "@/lib/battlemap/skins";
 
 // The map key: what the canyon's ground means, on the board itself
 // (docs/mirror-canyon-audit-2026-12-13.md). A gorge, a floating slab, a pane
@@ -50,7 +53,10 @@ function writeOpen(open: boolean) {
 // Narrower than this, the open card would cover much of the board.
 const NARROW_PX = 640;
 
-const KINDS: ReadonlyArray<readonly [string, SwatchKind]> = [
+type KeyKind = SwatchKind | "pit";
+
+const KINDS: ReadonlyArray<readonly [string, KeyKind]> = [
+  [TERRAIN.pit, "pit"],
   [TERRAIN.chasm, "chasm"],
   [TERRAIN.platform, "platform"],
   [TERRAIN.unseenwall, "unseenwall"],
@@ -59,7 +65,7 @@ const KINDS: ReadonlyArray<readonly [string, SwatchKind]> = [
 ];
 
 // The kinds a terrain holds, in the key's order.
-export function mapKeyKinds(terrain: string, gm: boolean): SwatchKind[] {
+export function mapKeyKinds(terrain: string, gm: boolean): KeyKind[] {
   const present = new Set<string>();
   for (let index = 0; index < terrain.length; index += 1) {
     present.add(terrain[index]);
@@ -71,7 +77,25 @@ export function mapKeyKinds(terrain: string, gm: boolean): SwatchKind[] {
   return kinds;
 }
 
-export function BoardMapKey({ terrain, gm, theme, raised = false }: { terrain: string; gm: boolean; theme: MapTheme; raised?: boolean }) {
+// One square of pit in the middle of a floor, as this board shows it.
+const PIT_SAMPLE = "....&....";
+
+function PitSwatch({ theme, genre, skin }: { theme: MapTheme; genre: string | null | undefined; skin: MapSkin | null | undefined }) {
+  const look = usePitPicture({ terrain: PIT_SAMPLE, width: 3, height: 3, theme, skin }, genre);
+  return (
+    <svg viewBox="0 0 32 32" className="board-map-key-swatch" aria-hidden="true" focusable="false">
+      {look === "soon" ? null : look ? (
+        <PitCrop look={look} index={PIT_SAMPLE.indexOf(TERRAIN.pit)} width={3} side={32} />
+      ) : (
+        <svg width={32} height={32} viewBox="32 32 32 32">
+          <BoardPits look={null} pits={[PIT_SAMPLE.indexOf(TERRAIN.pit)]} terrain={PIT_SAMPLE} width={3} side={32} />
+        </svg>
+      )}
+    </svg>
+  );
+}
+
+export function BoardMapKey({ terrain, gm, theme, genre, skin, raised = false }: { terrain: string; gm: boolean; theme: MapTheme; genre?: string | null; skin?: MapSkin | null; raised?: boolean }) {
   const t = useT();
   const cardId = useId();
   const choice = useSyncExternalStore(subscribe, readChoice, () => null);
@@ -80,6 +104,9 @@ export function BoardMapKey({ terrain, gm, theme, raised = false }: { terrain: s
   // one (a phone, the side panel), where the open card would cover the map.
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [narrow, setNarrow] = useState(false);
+  const kinds = useMemo(() => mapKeyKinds(terrain, gm), [terrain, gm]);
+  // The key may arrive in the middle of play, when a floor opens.
+  const has = kinds.length > 0;
   useLayoutEffect(() => {
     const frame = rootRef.current?.parentElement;
     if (!frame) {
@@ -90,14 +117,14 @@ export function BoardMapKey({ terrain, gm, theme, raised = false }: { terrain: s
     const observer = new ResizeObserver(measure);
     observer.observe(frame);
     return () => observer.disconnect();
-  }, []);
+  }, [has]);
   const open = choice === null ? !narrow : choice === "0";
-  const kinds = useMemo(() => mapKeyKinds(terrain, gm), [terrain, gm]);
-  if (kinds.length === 0) {
+  if (!has) {
     return null;
   }
   const palette = PALETTES[theme] ?? PALETTES.field;
-  const rows: Record<SwatchKind, { name: string; says: string }> = {
+  const rows: Record<KeyKind, { name: string; says: string }> = {
+    pit: { name: t("Pit"), says: t("A hole 10 feet deep. Climbing down or out costs double.") },
     chasm: { name: t("Chasm"), says: t("A deep drop. Anyone who steps off falls.") },
     platform: { name: t("Platform"), says: t("Solid footing over the drop.") },
     unseenwall: { name: t("Unseen wall"), says: t("Blocks the way, not sight.") },
@@ -111,7 +138,7 @@ export function BoardMapKey({ terrain, gm, theme, raised = false }: { terrain: s
         <ul>
           {kinds.map((kind) => (
             <li key={kind}>
-              <CanyonSwatch kind={kind} floor={palette.floor} wall={palette.wall} />
+              {kind === "pit" ? <PitSwatch theme={theme} genre={genre} skin={skin} /> : <CanyonSwatch kind={kind} floor={palette.floor} wall={palette.wall} />}
               <span>
                 <strong>{rows[kind].name}</strong>
                 <span>{rows[kind].says}</span>

@@ -1,9 +1,10 @@
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
-import { listFactions } from "@/lib/db/factions";
+import { hiddenFactionIds, listFactions } from "@/lib/db/factions";
 import { listLocations } from "@/lib/db/locations";
 import { listLoreEntries } from "@/lib/db/lore";
 import { listNpcs } from "@/lib/db/npcs";
 import { listPlaceRecords } from "@/lib/db/place-states";
+import { writtenIn } from "@/lib/language/table-dictionaries";
 import { placeStateForSeat } from "@/lib/world/place-state-logic";
 import { ordinaryPlayerAtlas } from "@/lib/db/party-atlas";
 import { getWorldDoc, withPlayLearned } from "@/lib/db/world-forge";
@@ -24,10 +25,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cam
   }
   // A secret worked out in play is one the party knows, as everywhere else.
   const doc = withPlayLearned(campaignId, getWorldDoc(campaignId));
-  const heard = new Map(listPlaceRecords(campaignId).map((record) => [record.locationId, placeStateForSeat(record.state, record.history, false).state]));
+  const hidden = hiddenFactionIds(campaignId);
+  const heard = new Map(listPlaceRecords(campaignId).map((record) => [record.locationId, placeStateForSeat(record.state, record.history, false, hidden).state]));
   return Response.json(
     playerWorld({
       lore: listLoreEntries(campaignId),
+      original: writtenIn(campaignId),
       // Each place with what the party has heard happened to it, and no more.
       places: listLocations(campaignId).map((place) => ({ ...place, state: heard.get(place.id) ?? null })),
       factions: listFactions(campaignId),

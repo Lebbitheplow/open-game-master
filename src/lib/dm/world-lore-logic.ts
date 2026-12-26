@@ -7,6 +7,7 @@ import { bestPassage } from "./passage.ts";
 import { canonMeaning } from "../worldforge/canon.ts";
 import type { Canon } from "../worldforge/model.ts";
 import { textKey } from "../language/text-logic.ts";
+import { languageFence, loreParts, originalFence, readings, withFences } from "./lore-fences-logic.ts";
 import type { LorePriority } from "./lore-keys-logic.ts";
 
 export const WORLD_LORE_CATEGORIES = [
@@ -81,16 +82,26 @@ export const LORE_TITLE_MAX = 120;
 export const LORE_BODY_MAX = 20_000;
 export const LORE_TAGS_MAX = 8;
 
-// What saving a body over the cap would cut, as a sentence for the editor
-// and the route, or "" when it fits. The routes refuse rather than slice.
-export function loreBodyOverflow(body: unknown): string {
+// What saving a body over the cap would cut, for the editor's own sentence,
+// or null when it fits.
+export function loreBodyOver(body: unknown): { length: number; max: number; over: number; lost: string } | null {
   const text = typeof body === "string" ? body.trim() : "";
   if (text.length <= LORE_BODY_MAX) {
-    return "";
+    return null;
   }
   const lost = text.slice(LORE_BODY_MAX).trim();
-  const shown = lost.length > 60 ? `${lost.slice(0, 60).trimEnd()}...` : lost;
-  return `This entry is ${text.length.toLocaleString("en-US")} characters; the limit is ${LORE_BODY_MAX.toLocaleString("en-US")}. The last ${(text.length - LORE_BODY_MAX).toLocaleString("en-US")} would be lost${shown ? `: "${shown}"` : ""}.`;
+  return { length: text.length, max: LORE_BODY_MAX, over: text.length - LORE_BODY_MAX, lost: lost.length > 60 ? `${lost.slice(0, 60).trimEnd()}...` : lost };
+}
+
+// The same as the routes' refusal, or "" when it fits: they refuse rather
+// than slice, and read it in the asker's language (src/lib/i18n/engine-lines.ts).
+export function loreBodyOverflow(body: unknown): string {
+  const cut = loreBodyOver(body);
+  if (!cut) {
+    return "";
+  }
+  const { length, max, over, lost } = cut;
+  return `This entry is ${length.toLocaleString("en-US")} characters; the limit is ${max.toLocaleString("en-US")}. The last ${over.toLocaleString("en-US")} would be lost: "${lost}".`;
 }
 
 export function normalizeLoreInput(input: {
@@ -182,28 +193,87 @@ export function loreVisibleTo(
 // The renderer keeps it for the DM seat and drops it for everyone else;
 // the prompt reads the whole body, so the model knows what it must not say.
 
-const SECRET_BLOCK = /^[ \t]*:::secret[ \t]*\n([\s\S]*?)^[ \t]*:::[ \t]*$/gm;
+//
+// A passage fenced in a language (":::language Elvish") is written in it:
+// the players whose hero reads it are sent the words, the rest only what it
+// is written in (src/lib/dm/lore-fences-logic.ts).
 
-export function hasSecretBlocks(body: string): boolean {
-  SECRET_BLOCK.lastIndex = 0;
-  return SECRET_BLOCK.test(body.replace(/\r\n/g, "\n"));
+export function hasFences(body: string): boolean {
+  return loreParts(body).some((part) => part.kind !== "text");
 }
 
-// The body without its secret passages, for any projection that is not
-// the DM seat. Blank lines left behind are collapsed so the page does not
-// show a gap where the secret was.
-export function stripSecretBlocks(body: string): string {
-  return body
-    .replace(/\r\n/g, "\n")
-    .replace(SECRET_BLOCK, "")
+// A player's reading of a body, for any projection that is not the DM seat:
+// no secret passage, and each passage in a language as this reader has it.
+// Asked for nothing more, a projection leaves those out whole, so one that
+// was never taught about them gives nothing away. Blank lines left behind
+// are collapsed so the page does not show a gap where a passage was.
+export type LoreReader = {
+  // Whether the reader's hero reads a language; nobody does by default.
+  reads?: (language: string) => boolean;
+  // What stands for a passage they do not. One they read keeps its fence,
+  // for the page to say what it is written in, and loses its own secrets.
+  sealed?: (language: string) => string;
+  // The passage as the page itself looks, in the language, or "" when the
+  // table has no dictionary to write it with. Read or not, every reader sees
+  // that much.
+  original?: (language: string, words: string) => string;
+};
+
+// How a passage looks on the page: its author's own wording for it, else what
+// the language's dictionary makes of the words. Its secrets are in neither.
+function writingOf(language: string, passage: { words: string; original: string }, original: LoreReader["original"]): string {
+  if (passage.original) return stripSecretBlocks(passage.original);
+  const words = original ? stripSecretBlocks(passage.words) : "";
+  return words && original ? original(language, words) : "";
+}
+
+// The body as whoever steers the story reads it: every word and secret they
+// wrote, and beside each passage in a language how it looks to the players.
+export function withWriting(body: string, original: NonNullable<LoreReader["original"]>): string {
+  return withFences(body, {
+    secret: (text) => `:::secret\n${withWriting(text, original)}\n:::`,
+    original: originalFence,
+    language: (language, text) => {
+      const written = readings(text).original ? "" : writingOf(language, readings(text), original);
+      return languageFence(language, written ? `${text}\n${originalFence(written)}` : text);
+    },
+  });
+}
+
+export function stripSecretBlocks(body: string, reader: LoreReader = {}): string {
+  return withFences(body, {
+    secret: () => "",
+    original: (text) => stripSecretBlocks(text, reader),
+    language: (language, text) => {
+      const reads = reader.reads?.(language) ?? false;
+      if (!reads && !reader.sealed) return "";
+      const passage = readings(text);
+      const words = stripSecretBlocks(passage.words, reader);
+      const written = writingOf(language, passage, reader.original);
+      if (reads) return languageFence(language, [words, ...(written ? [originalFence(written)] : [])].filter(Boolean).join("\n"));
+      return written ? languageFence(language, originalFence(written)) : (reader.sealed?.(language) ?? "");
+    },
+  })
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 }
 
-// The body with each secret passage marked, for the DM prompt: the model
-// must know the secret and must know it is one.
-export function markSecretBlocks(body: string): string {
-  return body.replace(/\r\n/g, "\n").replace(SECRET_BLOCK, (_match, inner: string) => `(SECRET, the party does not know: ${inner.trim()})`);
+// What a page is sent for a passage its reader cannot read: the fence with
+// nothing in it (src/components/ui/Markdown.tsx says what it is written in).
+export const sealedFence = (language: string): string => languageFence(language, "");
+
+// The body with each fenced passage marked, for the DM prompt: the model
+// must know the secret and must know it is one, and that not everybody reads
+// a passage in a language. One paragraph each, so a passage search
+// (passage.ts) never cuts the words away from what they are.
+export function markFences(body: string): string {
+  const flat = (text: string) => markFences(text).trim().replace(/\n\s*\n/g, "\n");
+  return withFences(body, {
+    secret: (text) => `(SECRET, the party does not know: ${flat(text)})`,
+    // How it looks on the page tells the GM nothing the words do not.
+    original: () => "",
+    language: (language, text) => `(Written in ${language || "an unknown language"}, only for those who read it: ${flat(text)})`,
+  });
 }
 
 // ---- backlinks ----
@@ -276,16 +346,16 @@ function clipBody(body: string, max: number): string {
 
 // An entry's excerpt for the prompt: the whole body when it fits, else the
 // passage nearest the moment when a scorer is given (passage.ts), else the
-// head. A body with a secret passage keeps the head, so a secret's marker is
-// never cut away from its words.
+// head. A body with a fenced passage keeps the head, so its marker is never
+// cut away from its words.
 export function loreExcerpt(entry: WorldLoreEntry, max: number, score?: (text: string) => number): string {
-  if (entry.body.length > max && score && !hasSecretBlocks(entry.body)) {
+  if (entry.body.length > max && score && !hasFences(entry.body)) {
     const passage = bestPassage(entry.body, score, max);
     if (passage) {
       return passage;
     }
   }
-  return clipBody(markSecretBlocks(entry.body), max);
+  return clipBody(markFences(entry.body), max);
 }
 
 // ---- the WORLD LORE prompt block (issue #305) ----
@@ -419,7 +489,7 @@ export function renderLoreBlock(input: {
     // The lead pinned these; they keep the excerpt they always had and come
     // first. One that does not fit is held back, and later ones still try.
     for (const entry of pinned) {
-      const line = entryLine(entry, clipBody(markSecretBlocks(entry.body), LORE_EXCERPT_STEPS[0]));
+      const line = entryLine(entry, clipBody(markFences(entry.body), LORE_EXCERPT_STEPS[0]));
       if (used + line.length + 1 > room) {
         out.push(trace(entry, false, "pinned; held back: over the lore budget", { pinned: true, overBudget: true }));
         left.push(entry.title);

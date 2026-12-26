@@ -63,7 +63,7 @@ export function actionCard(sheet: CharacterSheet, turn: HandTurn, held: HeldActi
   const base = mech.dice?.base ?? null;
   const damage = base ? withBonus(base, heals ? numbers.healBonus : numbers.damageBonus) : null;
   const melee = mech.resolution === "attack" && mech.attack === "melee";
-  const struck = mech.resolution === "attack" && numbers.attackBonus !== undefined ? spellAttackLines(sheet, numbers.attackBonus, melee, options.board?.attackAura) : null;
+  const struck = mech.resolution === "attack" && numbers.attackBonus !== undefined ? spellAttackLines(sheet, numbers.attackBonus, melee, options.board?.attackAura, sheet.spellcasting?.ability) : null;
   const save = mech.resolution === "save" && mech.save && numbers.saveDc !== undefined ? { ability: SAVE_LABEL[mech.save] ?? mech.save.toUpperCase(), dc: numbers.saveDc } : null;
   const type: HandCardType = heals ? "mend" : mech.resolution === "buff" ? "ward" : mech.condition ? "control" : mech.resolution === "summon" || mech.resolution === "utility" ? "feature" : "spell";
   const target: HandTarget =

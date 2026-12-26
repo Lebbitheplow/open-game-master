@@ -46,7 +46,8 @@ function published(kind: HomebrewEntry["kind"], name: string, classId = ""): boo
 // The sheet as another server can read it, and what of the owner's shelf it
 // depends on: what it holds by id, what it names, and what those name in
 // turn (a subclass's spells at every level, an item's spells, a
-// background's kit, a subclass's class and that class's other subclasses).
+// background's kit, the languages they teach, a subclass's class and that
+// class's other subclasses).
 export function characterFileShelf(userId: string, sheet: CreateSheetInput): { sheet: CreateSheetInput; homebrew: FileEntry[] } {
   const shelf = listHomebrew(userId, undefined, { archived: true }).filter((entry) => entry.kind !== "monster");
   const byId = new Map(shelf.map((entry) => [entry.id, entry]));
@@ -71,11 +72,14 @@ export function characterFileShelf(userId: string, sheet: CreateSheetInput): { s
   for (const name of uses.names.spell) if (!published("spell", name)) keep(named("spell", name));
   for (const name of uses.names.feat) if (!published("feat", name)) keep(named("feat", name));
   for (const name of uses.names.item) if (!published("item", name)) keep(named("item", name));
+  // A workshop language never has a published one's name.
+  for (const name of uses.names.language) keep(named("language", name));
   while (queue.length) {
     const entry = queue.shift()!;
     const refs = homebrewDataRefs(entry.kind, entry.data);
     for (const spell of refs.spell) if (!published("spell", spell)) keep(named("spell", spell));
     for (const item of refs.item) if (!published("item", item)) keep(named("item", item));
+    for (const language of refs.language) keep(named("language", language));
     const parent = entry.kind === "archetype" ? String(entry.data.classSlug ?? "") : "";
     if (isWorkshopClassId(parent)) keep(byId.get(parent.slice("homebrew-".length)));
     // The option pools it teaches travel with it (src/lib/srd/workshop-pools.ts).

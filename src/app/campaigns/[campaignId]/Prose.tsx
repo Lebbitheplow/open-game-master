@@ -1,4 +1,5 @@
-import { Fragment, memo } from "react";
+import { memo } from "react";
+import { LanguageText } from "@/components/language-books";
 import { parseInlineMarkdown } from "@/lib/dm/inline-markdown";
 
 // Narration with its emphasis rendered: the model's **bold** and *italic*
@@ -13,12 +14,12 @@ export const Prose = memo(function Prose({ text }: { text: string }) {
       {parseInlineMarkdown(text).map((span, index) =>
         span.bold ? (
           <strong key={index} className={span.italic ? "font-semibold italic" : "font-semibold"}>
-            {span.text}
+            <LanguageText text={span.text} />
           </strong>
         ) : span.italic ? (
-          <em key={index}>{span.text}</em>
+          <em key={index}><LanguageText text={span.text} /></em>
         ) : (
-          <Fragment key={index}>{span.text}</Fragment>
+          <LanguageText key={index} text={span.text} />
         ),
       )}
     </>

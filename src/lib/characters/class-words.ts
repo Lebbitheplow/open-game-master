@@ -39,6 +39,23 @@ export function classWordsAfterLevel(source: ClassWordsSource, nameOf: (id: stri
   return isSplit(source) ? classLevelWords(source, nameOf) : nameOf(source.class);
 }
 
+// The same with each class's subclass after it: "Fighter (Champion)", or
+// "Fighter 3 (Champion) / Rogue 2". A sheet's own `subclass` is its first
+// class's; put after a split's words it read as the last class's
+// ("Fighter 3 / Rogue 2 (Champion)", issue 1589).
+export function classAndSubclassWords(
+  source: Omit<ClassWordsSource, "classes"> & { subclass?: string | null; classes?: ReadonlyArray<{ id: string; level: number; subclass?: string }> | null },
+  nameOf: (id: string) => string = classDisplayName,
+  // A subclass's own words, by class; as stored by default.
+  subclassOf: (classId: string, subclass: string) => string = (_, subclass) => subclass,
+): string {
+  const after = (classId: string, subclass: string | null | undefined) =>
+    subclass?.trim() ? ` (${subclassOf(classId, subclass)})` : "";
+  return isSplit(source)
+    ? (source.classes ?? []).map((entry) => `${nameOf(entry.id)} ${entry.level}${after(entry.id, entry.subclass)}`).join(" / ")
+    : `${nameOf(source.class)}${after(source.class, source.subclass)}`;
+}
+
 // ---- names on a card ----
 //
 // A sheet keeps its species and classes as ids ("bhain-kwai", "plague_doctor"),

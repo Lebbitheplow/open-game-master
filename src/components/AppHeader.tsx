@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
-import { AccountMenu, AppBrand, AppHomeButton, type AccountMenuUser } from "@/components/AccountMenu";
+import { AccountMenu, AppHomeButton, type AccountMenuUser } from "@/components/AccountMenu";
+import { AppBrand } from "@/components/AppBrand";
+import { D20Mark } from "@/components/D20Mark";
 import { DeletionBanner } from "@/components/DeletionBanner";
 import { NotificationBell } from "@/components/NotificationBell";
 
@@ -47,12 +49,11 @@ export function AppHeader({
     // user resolves, so the page header below never jumps.
     <header className={cn("mb-6", className)}>
       <div className="flex min-h-9 items-center justify-between gap-3">
-      {/* The same mark the title screen wears: the closed book and the
+      {/* The same mark the title screen wears: the d20 and the
           spaced-caps wordmark, in the theme's gold here rather than the
           painting's. */}
       <AppBrand className="app-brand">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/ui/d20-mark.svg" alt="" className="app-brand-book" />
+        <D20Mark className="app-brand-book" />
         <span className="app-wordmark">Open Game Master</span>
       </AppBrand>
       {/* The cluster fades into a slot the row already reserves (min-h-9). */}

@@ -72,12 +72,14 @@ const REGISTRY = {
   "chapter-close.ts:__odmChapterPacing": { kind: PLUMBING, what: "chapter pacing counters, rebuilt from the transcript" },
   "chronal-shift.ts:__odmArmedShifts": { kind: PLUMBING, what: "armed only while one call runs" },
   "claims.ts:__odmReaderReplies": { kind: PLUMBING, what: "a cache of reader replies" },
+  "reader-call.ts:__odmReaderOpenings": { kind: PLUMBING, what: "which instructions a table's last read opened with, for the server's prompt cache" },
   "item-claims.ts:__odmItemReadings": { kind: PLUMBING, what: "a cache of the hand-off read's replies: empty, a passage is read again" },
   "item-claims.ts:__odmItemLooks": { kind: PLUMBING, what: "a cache of the second look's answers: empty, a gain or a payment is asked about again" },
   "compaction.ts:__odmCompaction": { kind: PLUMBING, what: "compaction in flight" },
   "context-retrieval.ts:__odmIdfCache": { kind: PLUMBING, what: "a cache" },
   "embedding-reindex.ts:__odmEmbeddingCatchUp": { kind: PLUMBING, what: "a catch-up in flight" },
   "fight-events.ts:firing": { kind: PLUMBING, what: "a lock while events fire" },
+  "moving-parts.ts:running": { kind: PLUMBING, what: "a lock while a map's moving part goes off" },
   "fusion-logic.ts:tokenMemo": { kind: PLUMBING, what: "a memo" },
   "inference-gate.ts:__odmInferenceGate": { kind: PLUMBING, what: "a gate on model calls" },
   "job-control.ts:__odmDmJobStorage": { kind: PLUMBING, what: "async context" },
@@ -89,7 +91,11 @@ const REGISTRY = {
   "loop.ts:__odmTurnOwedAfterDice": { kind: PLUMBING, what: "a turn owed once the narration parked on dice is told, owed again at boot when the parked turn's row says a person posted while it waited (test-real-dice-restart)" },
   "model.ts:__odmUtilityBreakers": { kind: PLUMBING, what: "circuit breakers" },
   "narration-slot.ts:__odmNarrationSlots": { kind: PLUMBING, what: "narration in flight; the place a parked turn's narration holds is kept on its row and its slot opened again at boot (test-real-dice-restart)" },
+  "cast-asked.ts:readings": { kind: PLUMBING, what: "a cache of a model's reading of whether a player asked for a cast; read again when empty" },
+  "turned-down-logic.ts:patterns": { kind: PLUMBING, what: "a cache of each language's refusal patterns, built again from the word lists when empty" },
+  "player-word.ts:lossesHeld": { kind: PLUMBING, what: "the losses refused once in a turn for a player who only looked; after a restart the GM is asked once more" },
   "player-word-read.ts:readings": { kind: PLUMBING, what: "a cache of a model's reading of a player's words; read again when empty" },
+  "narration-tidy-logic.ts:foreignScriptCache": { kind: PLUMBING, what: "two compiled patterns by table script (Cyrillic or not); rebuilt when empty" },
   "prompt-snapshot.ts:__odmSnapshotNarrators": { kind: PLUMBING, what: "prompt snapshots: what each narrator's slots hold, restored from the saved files when forgotten" },
   "prompt-snapshot.ts:__odmSnapshotProbes": { kind: PLUMBING, what: "prompt snapshots: a narrator being asked whether it keeps them" },
   "scare.ts:agentPictures": { kind: PLUMBING, what: "the picture a connected agent program asked for this turn, for its sting to find: empty, a scream after a restart plays as a sting and the picture lands as an ordinary one" },
@@ -115,20 +121,25 @@ const REGISTRY = {
   "tool-cost.ts:__odmToolCostProbes": { kind: PLUMBING, what: "the counts being asked for right now, so two turns ask once" },
   "tool-cost.ts:__odmToolBaselines": { kind: PLUMBING, what: "what a llama-server counts for a request with no tools, taken off each count: empty, it is counted again" },
   "tool-profiles.ts:GROUPED": { kind: PLUMBING, what: "built at load" },
+  "story-translation.ts:__odmTranslationLanes": { kind: PLUMBING, what: "translations waiting their turn: empty, the next page load asks for the newest again and an older one has its Translate button" },
+  "story-translation.ts:__odmTranslationsSent": { kind: PLUMBING, what: "the words each message was last sent in: empty, a stored translation is sent once more" },
+  "story-translation.ts:__odmTranslationsMaking": { kind: PLUMBING, what: "translations under way right now, so two askers wait for one call" },
+  "story-translation.ts:__odmTranslationsFailed": { kind: PLUMBING, what: "when a message last failed to translate, so it is let rest: empty, it is tried once more" },
+  "story-translation.ts:__odmTranslatedLines": { kind: PLUMBING, what: "lines just translated: empty, a post sent again is translated once more" },
   "suggest.ts:__odmSuggestSeats": { kind: PLUMBING, what: "Suggest: each player's last answer, the ask under way and their recent asks; a restart costs one repeated ask" },
   "turn-warmup.ts:__odmTurnHeads": { kind: PLUMBING, what: "prompt warm-ups" },
   "turn-warmup.ts:__odmTurnWarmups": { kind: PLUMBING, what: "prompt warm-ups" },
   "turn-warmup.ts:__odmTurnHeadChecks": { kind: PLUMBING, what: "prompt warm-ups: the check waiting after a change between turns" },
-  "turn.ts:CARDS_OUT": { kind: PLUMBING, what: "one call's scratch" },
+  "turn-resolve.ts:CARDS_OUT": { kind: PLUMBING, what: "one call's scratch" },
   "held-call.ts:PARKED": { kind: PLUMBING, what: "one call's scratch: which answers are a held call's park" },
   "held-call.ts:WATCHED": { kind: PLUMBING, what: "one call's scratch: the watch stop a held call's answer opened" },
   "held-call.ts:__odmNamedHeldRunners": { kind: PLUMBING, what: "the runners of calls the server makes itself (the backstop's creature turns), registered at load: a restart registers them again" },
   "held-call.ts:__odmWatchAnswered": { kind: PLUMBING, what: "the next held call is a stop's own, already answered; a restart's taken flag answers the calls a stop held (turn.ts resumeDmTurn)" },
   "ar-ws-after-call.ts:waiting": { kind: PLUMBING, what: "one call's scratch: what a held call left for its own end, landed or dropped inside that call's transaction, never across calls" },
-  "turn.ts:toolsSentByTurn": { kind: PLUMBING, what: "the tools a running turn was sent" },
-  "turn.ts:toolFieldsByName": { kind: PLUMBING, what: "a cache of each tool's parameter shapes for the argument door, built again from the tool catalogue when empty" },
+  "turn-context.ts:toolsSentByTurn": { kind: PLUMBING, what: "the tools a running turn was sent" },
+  "turn-tools.ts:toolFieldsByName": { kind: PLUMBING, what: "a cache of each tool's parameter shapes for the argument door, built again from the tool catalogue when empty" },
   "feature-action-answering.ts:answering": { kind: PLUMBING, what: "one call's scratch: the workshop reaction use_reaction is answering, marked and cleared inside that call, so the cast guard lets only it through" },
-  "turn.ts:refusedCalls": { kind: PLUMBING, what: "the calls one run of a turn answered with an error, so the same call sent again is not run again: after a restart the copy runs once more and is refused as before" },
+  "turn-resolve.ts:refusedCalls": { kind: PLUMBING, what: "the calls one run of a turn answered with an error, so the same call sent again is not run again: after a restart the copy runs once more and is refused as before" },
 };
 
 const found = scan();
@@ -152,9 +163,9 @@ await test(
       ],
     });
     const { world, mage, e1 } = ctx;
-    const hooks = await import("../src/lib/dm/authored-hooks.ts");
+    const hooks = await import("../src/lib/dm/ar-ws-harvest.ts");
     world.patch(mage.id, { currentHp: 10 });
-    const kill = (module) => module.authoredOnKill(world.campaign(), world.encounter(), e1, mage.id, false, { level: 1, school: "necromancy" });
+    const kill = (module) => module.grimHarvest(world.campaign(), world.encounter(), e1, mage.id, { level: 1, school: "necromancy" });
     const first = kill(hooks);
     // Staging that fails is the suite breaking, not the gap: plain errors.
     if (!first.some((line) => /regains/.test(line))) {
@@ -165,7 +176,7 @@ await test(
       throw new Error("setup: a second kill in the same turn heals again in the running server");
     }
     world.patch(mage.id, { currentHp: 10 });
-    const fresh = await restarted("lib/dm/authored-hooks.ts");
+    const fresh = await restarted("lib/dm/ar-ws-harvest.ts");
     assert.deepEqual(kill(fresh).filter((line) => /regains/.test(line)), [], "after a restart, a second kill in the same turn heals again: the once-a-turn mark was in memory only");
   },
 );

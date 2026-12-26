@@ -2,7 +2,7 @@
 
 import { ChevronLeft, ChevronRight, EyeOff, X } from "lucide-react";
 import { litOrderRows, pointerOrderIndex } from "@/lib/battlemap/initiative-rows";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -17,6 +17,7 @@ import type { TargetEdge } from "@/lib/battlemap/view-tactics";
 import { contentName } from "@/lib/content/names";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { variantUrl, type VariantWidth } from "@/lib/image-variant-url";
+import { turnWords } from "@/lib/battlemap/turn-words";
 
 // The chrome on the board as a stage (docs/visual-overhaul-plan.md 5.1): the
 // initiative rail, the turn HUD, the turn banner, the hover plate and the
@@ -187,7 +188,7 @@ export function InitiativeRail({
                 className={cn("absolute inset-0 size-full", entry.hidden && "opacity-50")}
               />
               {entry.initiative !== undefined ? (
-                <span className="absolute inset-x-0 bottom-0 bg-[rgba(8,6,18,0.85)] text-center font-mono text-[8px] leading-[11px] text-[#aeaac6] @md:text-[9px] @md:leading-3">
+                <span className="absolute inset-x-0 bottom-0 bg-[rgba(8,6,18,0.85)] text-center font-mono text-(length:--text-mark) leading-3 text-[#aeaac6] @md:text-(length:--text-caps) @md:leading-[14px]">
                   {entry.initiative}
                 </span>
               ) : null}
@@ -202,12 +203,12 @@ export function InitiativeRail({
           );
         })}
         {order.length > NARROW ? (
-          <span className="board-glass flex h-[38px] items-center rounded-[6px] px-1 font-mono text-[9px] @md:hidden">
+          <span className="board-glass flex h-[38px] items-center rounded-[6px] px-1 font-mono text-(length:--text-mark) @md:hidden">
             +{order.length - NARROW}
           </span>
         ) : null}
         {more > 0 ? (
-          <span className="board-glass hidden h-14 items-center rounded-[6px] px-1 font-mono text-[9px] @md:flex">
+          <span className="board-glass hidden h-14 items-center rounded-[6px] px-1 font-mono text-(length:--text-caps) @md:flex">
             +{more}
           </span>
         ) : null}
@@ -263,7 +264,7 @@ export function TurnHud({
   ].filter(Boolean);
   return (
     <div className="board-turn-hud pointer-events-none absolute right-2 top-2 z-10 flex max-w-[58%] flex-col items-end gap-1 @md:right-3.5 @md:top-3.5 @md:gap-[7px]">
-      <span className="board-eyebrow block max-w-full truncate text-right">{mine ? (commanded ? t("{name} · your orders", { name: actorName }) : t("{name} · your turn", { name: actorName })) : t("{name}'s turn", { name: actorName })}</span>
+      <span className="board-eyebrow block max-w-full truncate text-right">{mine ? (commanded ? t("{name} · your orders", { name: actorName }) : t("{name} · your turn", { name: actorName })) : turnWords(t, actorName)}</span>
       {mine && budget ? (
         // On a narrow board the pips and the stats sit under the rail's
         // plates instead of beside them, where there is no room.
@@ -440,6 +441,7 @@ export function TokenPlate({
   anchor,
   pinned = false,
   onClose,
+  foot,
 }: {
   token: StageToken;
   boardWidth: number;
@@ -457,6 +459,8 @@ export function TokenPlate({
   // closes by its own button, Escape, a tap on the board or anywhere else.
   pinned?: boolean;
   onClose?: () => void;
+  // Controls along the foot of a plate held open.
+  foot?: ReactNode;
 }) {
   const t = useT();
   const pin = useRef<HTMLSpanElement>(null);
@@ -568,6 +572,7 @@ export function TokenPlate({
       className={cn(
         "z-[70] flex items-start gap-2 rounded-lg border bg-[rgba(8,6,18,0.94)] p-1.5 text-[#e9e6f4] shadow-elev-2 outline-none",
         pinned ? "pointer-events-auto border-[rgba(227,193,92,0.45)] pr-12 sm:pr-10" : "pointer-events-none border-[rgba(107,99,148,0.4)]",
+        pinned && foot && "flex-wrap",
         // Measured where it will sit, before it is shown.
         spot ? "fixed animate-fade-up" : "invisible fixed left-0 top-0",
         crowded
@@ -661,6 +666,8 @@ export function TokenPlate({
           ) : null}
         </div>
       ) : null}
+      {/* Below the close button, so it takes back the room kept beside it. */}
+      {pinned && foot ? <div className="-mr-10 w-[calc(100%+2.5rem)] border-t border-[rgba(107,99,148,0.4)] pt-1 sm:-mr-8 sm:w-[calc(100%+2rem)]">{foot}</div> : null}
     </div>
   );
   return (

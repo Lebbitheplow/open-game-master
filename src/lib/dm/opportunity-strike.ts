@@ -24,6 +24,8 @@
 // attack (opportunity-wards.ts), and a War Caster's spell cast in the
 // swing's place.
 
+import type { EnemyAttack } from "@/lib/bestiary/statblock";
+import { castAbility } from "@/lib/dm/spell-retort";
 import { holdsFeature } from "@/lib/srd/feature-names";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
@@ -49,7 +51,9 @@ import { enemyAcWithEffects } from "@/lib/dm/ac-effects";
 import { coverFor } from "@/lib/dm/attack-spatial";
 import { isPactWeapon } from "@/lib/srd/pact-weapon";
 import { textKey } from "@/lib/language/text-logic";
-import { withStriker } from "@/lib/dm/acting-party";
+import { withActor, withMeleeBlow, withStriker } from "@/lib/dm/acting-party";
+import { fallLines } from "@/lib/dm/foe-falls";
+import { reducedToZero } from "@/lib/dm/knockout";
 import { attackSenses, attackSight, characterSenses, enemySenses, fearAsRolled, lightOnAttack } from "@/lib/dm/attack-light";
 import { adjudicateHit, weaponAttackProfile, type AttackProfile, type ResolvedWeapon } from "@/lib/dm/attack-logic";
 import { landNaturalOnHit } from "@/lib/dm/natural-onhit";
@@ -251,7 +255,7 @@ export function pcOpportunitySwing(input: {
     targetSeesAttacker: sight?.targetSees !== false,
   });
   const light = lightOnAttack(sight, { attacker: sheet.name, target: enemy.displayName });
-  const attackRiders = conditionRollRiders(sheet.conditions, "attack");
+  const attackRiders = conditionRollRiders(sheet.conditions, "attack", profile.ability);
   // The attacker's own body and gear, as the turn's swing reads them
   // (pc-attack-situation.ts): untrained armor, a heavy weapon in Small hands
   // and a heavy load (load-rules.ts) are each disadvantage, skipped here once.
@@ -424,7 +428,8 @@ export function pcOpportunitySwing(input: {
   const swing = withOpportunityTurn(campaign.id, (turn) => {
     const sheets = listSheets(campaign.id);
     // What struck, for a kill's growth (src/lib/dm/item-growth.ts).
-    const applied = withStriker({ sheetId: sheet.id, item: kind === "natural" || textKey(profile.weapon) === "unarmed strike" ? null : profile.weapon }, () =>
+    // And who, for what a fall sets off: the call running is the walker's.
+    const applied = withActor({ kind: "sheet", ref: sheet.id }, () => withMeleeBlow(true, () => withStriker({ sheetId: sheet.id, item: kind === "natural" || textKey(profile.weapon) === "unarmed strike" ? null : profile.weapon }, () =>
       landBlow({
         campaign,
         turn,
@@ -441,7 +446,7 @@ export function pcOpportunitySwing(input: {
         magical: strikesAsMagic({ kind, profile, riders, sheet }),
         holdVictory: true,
       }),
-    );
+    )));
     if (!("error" in applied)) {
       markRollApplied(damageRoll.id, enemy.id);
     }
@@ -463,7 +468,9 @@ export function pcOpportunitySwing(input: {
     });
     closeLog();
     const struck = getFoe(enemy.id);
-    const dropped = Boolean(applied.dead) || struck?.status === "dead";
+    // Down at 0 walks no further, dead or not (a troll that will rise).
+    const dropped = reducedToZero(enemy, applied) || struck?.status === "dead";
+    notes.push(...fallLines(applied));
     // What a natural attack's hit carries (a wolf's bite: a Strength save or
     // prone), as the turn's swing lands it (attack-blow.ts).
     // A Sword of Wounding's wound, once per turn (sword-wounding.ts).
@@ -526,8 +533,10 @@ function spendAttackCarriers(campaign: Campaign, sheet: CharacterSheet, enemy: E
 // on it (Bane's d4 off the roll, Bless's on), exhaustion 3 or more, and
 // Sunlight Sensitivity in direct sunlight. The reaction's swing read only
 // the conditions, so a Baned goblin's swing at a fleeing hero rolled whole.
-export function enemyOpportunityRiders(campaignId: string, enemy: EncounterEnemy) {
-  const riders = conditionRollRiders(enemy.conditions, "attack");
+// `attack` says whether the swing is a spell's, which strife 4 weighs on and
+// fatigue 4 does not (spell-retort.ts castAbility).
+export function enemyOpportunityRiders(campaignId: string, enemy: EncounterEnemy, attack: Pick<EnemyAttack, "spellAttack"> | undefined) {
+  const riders = conditionRollRiders(enemy.conditions, "attack", castAbility(attack, enemy.stats));
   const worn = enemyExhaustion(enemy.conditions) >= 3;
   const sunlit = hasTrait(enemy.stats, "sunlightSensitivity") && inDirectSunlight(campaignId);
   return {

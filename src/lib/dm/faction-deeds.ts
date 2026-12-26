@@ -65,7 +65,9 @@ export function standingFromDeed(campaign: Campaign, doer: CharacterSheet, beat:
       category: "world",
       subject: faction.name,
       fact: `${whose} with ${faction.name} ${delta > 0 ? "rose" : "fell"} for a deed by ${doer.name}: ${DEED_WORDS[beat]}.`,
-      knownBy: "party",
+      // How a god takes it is the worshipper's to know (faction-ranks.ts), and
+      // one the party has not heard of is the GM's.
+      knownBy: faction.hidden ? "dm" : deity ? [doer.id] : "party",
       source: "simulation",
     });
     notes.push(

@@ -71,7 +71,7 @@ export default {
     check(serious.length === 0, `axe: ${serious.map((violation) => `${violation.id} (${violation.help})`).join("; ")}`);
 
     const before = await measure(page);
-    check(before.root === 16 && before.small === 11, `at 100% the root is 16px and text-[11px] is 11px (${before.root}, ${before.small})`);
+    check(before.root === 16 && before.small === 12, `at 100% the root is 16px and text-[11px] is held to a readable 12px (${before.root}, ${before.small})`);
     check(before.tumble !== "none", `the d20 tumbles with motion on (${before.tumble})`);
     check(before.display !== before.sans, `Book sets titles in their own face (${before.display} against ${before.sans})`);
 
@@ -82,7 +82,7 @@ export default {
       const now = await measure(page);
       return now.root === 24 ? now : null;
     }, { label: "the root at 150%" });
-    check(big.small === 16.5, `a font size written in pixels follows Text size: text-[11px] at 150% is ${big.small}px, not 16.5px`);
+    check(big.small === 18, `a font size written in pixels follows Text size: text-[11px] at 150% is ${big.small}px, not 18px`);
     await t.shot("text-150");
 
     // Motion: Still stills what reduced motion stills, Match device restores it.
@@ -107,7 +107,7 @@ export default {
       await page.reload();
       block = await openSettings();
       const kept = await measure(page);
-      check(kept.root === 24 && kept.small === 16.5, `Text size held over a reload (${kept.root}, ${kept.small})`);
+      check(kept.root === 24 && kept.small === 18, `Text size held over a reload (${kept.root}, ${kept.small})`);
       check(kept.tumble === "none" && kept.motion === "reduce", `Still held over a reload (${kept.tumble}, ${kept.motion})`);
       check(kept.display === kept.sans, `Plain held over a reload (${kept.display})`);
     }

@@ -5,6 +5,7 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { AiDraftChip } from "@/components/AiDraftChip";
 import { aiWrote } from "@/lib/provenance/provenance-logic";
 import { forgetSpellPools } from "@/components/sheet/spell-pool-cache";
+import { forgetTableLanguages } from "@/components/useTableLanguages";
 import { EmptyState } from "@/components/EmptyState";
 import { LoadFailed } from "@/app/campaigns/[campaignId]/PanelKit";
 import { readLoad, useLoadStatus } from "@/lib/load-state";
@@ -85,6 +86,8 @@ export function HomebrewPanel({
   const offersPools = hostOffers(useCapabilities(), "optionPools");
   // An older host has no enhancement kind to save (src/lib/capabilities.ts).
   const offersEnhancements = hostOffers(useCapabilities(), "evolvingItems");
+  // And the languages of issue #1609.
+  const offersLanguages = hostOffers(useCapabilities(), "customLanguages");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<RowSort>("made");
   // `base`: when the entry the editor opened was last saved, sent with a
@@ -349,6 +352,7 @@ export function HomebrewPanel({
       // A saved spell or class changes what the spell pickers offer: what
       // they fetched before is asked for again (issue #833).
       if (draft.kind === "spell" || draft.kind === "class") forgetSpellPools();
+      if (draft.kind === "language") forgetTableLanguages();
       const saved = (payload as { entry?: HomebrewEntryView }).entry;
       setNotice(carriedNotice((payload as { carried?: Carried }).carried, t));
       // The form stays open and editable while the save and the shelf's
@@ -477,7 +481,7 @@ export function HomebrewPanel({
     <div className="space-y-3">
       <div data-tour="homebrew-kinds" className="w-fit max-w-full">
         <SegmentedControl
-          options={HOMEBREW_EDITOR_KINDS.filter((value) => (value !== "option_pool" || offersPools) && (value !== "enhancement" || offersEnhancements)).map((value) => ({
+          options={HOMEBREW_EDITOR_KINDS.filter((value) => (value !== "option_pool" || offersPools) && (value !== "enhancement" || offersEnhancements) && (value !== "language" || offersLanguages)).map((value) => ({
             value,
             label: `${KIND_LABELS[value]}${entries.some((entry) => entry.kind === value) ? ` ${entries.filter((entry) => entry.kind === value).length}` : ""}`,
           }))}
@@ -567,7 +571,7 @@ export function HomebrewPanel({
               <GameIcon icon={{ kind: "glyph", key: "system-homebrew" }} size="size-10" />
               <Plus className="absolute -bottom-1 -right-1 size-4 rounded-full bg-stone-900 text-amber-300" aria-hidden="true" />
             </span>
-            <span className="font-display tracking-wide">{({ "item": t("New item"), "spell": t("New spell"), "feat": t("New feat"), "background": t("New background"), "race": t("New species"), "class": t("New class"), "archetype": t("New subclass"), "hazard": t("New hazard"), "option_pool": t("New option pool"), "enhancement": t("New enhancement") } as Record<string, string>)[kind] ?? String(KIND_SINGULAR[kind])}</span>
+            <span className="font-display tracking-wide">{({ "item": t("New item"), "spell": t("New spell"), "feat": t("New feat"), "background": t("New background"), "race": t("New species"), "class": t("New class"), "archetype": t("New subclass"), "hazard": t("New hazard"), "option_pool": t("New option pool"), "enhancement": t("New enhancement"), "language": t("New language") } as Record<string, string>)[kind] ?? String(KIND_SINGULAR[kind])}</span>
           </button>
         </li>
       </ul>
@@ -658,7 +662,7 @@ export function HomebrewPanel({
             setConflict(null);
           }
         }}
-        title={editing?.id ? editing.draft.name || (({ "item": t("item"), "spell": t("spell"), "feat": t("feat"), "background": t("background"), "race": t("species"), "class": t("class"), "archetype": t("subclass"), "hazard": t("hazard"), "option_pool": t("option pool"), "enhancement": t("enhancement") } as Record<string, string>)[kind] ?? String(KIND_SINGULAR[kind])) : (({ "item": t("New item"), "spell": t("New spell"), "feat": t("New feat"), "background": t("New background"), "race": t("New species"), "class": t("New class"), "archetype": t("New subclass"), "hazard": t("New hazard"), "option_pool": t("New option pool"), "enhancement": t("New enhancement") } as Record<string, string>)[editing?.draft.kind ?? kind] ?? String(KIND_SINGULAR[editing?.draft.kind ?? kind]))}
+        title={editing?.id ? editing.draft.name || (({ "item": t("item"), "spell": t("spell"), "feat": t("feat"), "background": t("background"), "race": t("species"), "class": t("class"), "archetype": t("subclass"), "hazard": t("hazard"), "option_pool": t("option pool"), "enhancement": t("enhancement"), "language": t("language") } as Record<string, string>)[kind] ?? String(KIND_SINGULAR[kind])) : (({ "item": t("New item"), "spell": t("New spell"), "feat": t("New feat"), "background": t("New background"), "race": t("New species"), "class": t("New class"), "archetype": t("New subclass"), "hazard": t("New hazard"), "option_pool": t("New option pool"), "enhancement": t("New enhancement"), "language": t("New language") } as Record<string, string>)[editing?.draft.kind ?? kind] ?? String(KIND_SINGULAR[editing?.draft.kind ?? kind]))}
         className="top-0 h-dvh max-h-none rounded-none pt-[max(0.5rem,env(safe-area-inset-top))] lg:top-1/2 lg:h-auto lg:max-h-[92vh] lg:w-[min(96vw,56rem)] lg:rounded-xl"
       >
         {editing?.id && editing.draft.kind === "item" && campaignId && onWorldEntry ? (

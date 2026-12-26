@@ -36,7 +36,8 @@ import {
 } from "@/lib/schemas/game-settings-options";
 import { alliesShown, conscienceShown } from "@/app/campaigns/[campaignId]/table-settings-groups";
 import { NarrationStyleRows } from "@/app/campaigns/[campaignId]/NarrationStyleRows";
-import { useT, useTp } from "@/lib/locale";
+import { useLocale, useT, useTp } from "@/lib/locale";
+import { useStorySeat } from "@/app/campaigns/[campaignId]/story-language";
 import { useThemePanel } from "@/lib/theme-mode";
 
 // The bodies of the table settings' named groups (table-settings-groups.ts
@@ -65,6 +66,31 @@ export const WEALTH_SHORT: Record<GameSettings["startingWealth"], string> = {
 // push the whole panel sideways on a phone. Capped at the row's width and
 // ellipsised instead.
 const selectClass = "min-w-0 max-w-full";
+
+// The host's yes to translating the story on a model that bills them
+// (src/lib/dm/story-translation.ts). On their own machine it costs nothing
+// and is simply done, so this shows only when the model is paid and someone
+// at the table reads another language, or it is on and could be turned off.
+function StoryTranslationRow({ settings, patch }: Base) {
+  const t = useT();
+  const locale = useLocale();
+  const { languages, paid } = useStorySeat();
+  if (!paid || !(languages.length || settings.storyTranslation)) {
+    return null;
+  }
+  const names = new Intl.DisplayNames([locale], { type: "language" });
+  return (
+    <div data-settings-row="story-translation" className="reveal flex flex-wrap items-center gap-2">
+      <SettingToggle on={settings.storyTranslation} onToggle={() => patch({ storyTranslation: !settings.storyTranslation })}>
+        {t("Translate the story for players who read another language")}
+      </SettingToggle>
+      <span className="text-stone-500">
+        {languages.length ? `${t("Read at this table: {languages}.", { languages: languages.map((code) => names.of(code) ?? code).join(", ") })} ` : ""}
+        {t("What the GM and the players write shows in each player's menu language, with the original a tap away. Your model bills you for it: about one short call for each message and language.")}
+      </span>
+    </div>
+  );
+}
 
 export function WorldGroup({
   settings,
@@ -152,6 +178,7 @@ export function WorldGroup({
         />
         <span className="text-stone-500">{t("The Game Master writes the story in this language, and the server reads the story and your messages in it. The app and the rulebook read French, Spanish, German and Simplified Chinese; the rules reference reads French. Any language but English needs a multilingual embedding model on the server (EMBEDDING_MODEL in the README).")}</span>
       </div>
+      <StoryTranslationRow settings={settings} patch={patch} />
       <EmbeddingLanguageLine languages={[settings.tableLanguage]} />
       {aiNarrates ? (
         <div className="reveal flex flex-wrap items-center gap-2">

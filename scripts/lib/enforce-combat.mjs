@@ -54,6 +54,15 @@ export const TRAINED = {
   weapons: ["simple", "martial"],
 };
 
+// A foe left lying knocked out, as a nonlethal blow leaves it
+// (src/lib/dm/knockout.ts).
+export async function knockOut(enemyId) {
+  const { patchEnemyConditions, patchEnemyHp } = await import("../../src/lib/db/encounters.ts");
+  const { KNOCKED_OUT } = await import("../../src/lib/dm/knockout.ts");
+  patchEnemyHp(enemyId, 0, "alive");
+  patchEnemyConditions(enemyId, ["unconscious"], { unconscious: { source: KNOCKED_OUT } });
+}
+
 export async function combatKit(world) {
   const { getDatabase } = await import("../../src/lib/db/core.ts");
   const encounters = await import("../../src/lib/db/encounters.ts");

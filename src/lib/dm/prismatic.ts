@@ -26,6 +26,9 @@ import { publishPersisted } from "@/lib/events";
 import { spellMechanicsFor } from "@/lib/content";
 import { applyEnemyDamage, publishEncounter } from "@/lib/dm/enemy-damage";
 import { spellKill } from "@/lib/dm/ar-ws-harvest";
+import { endingOf } from "@/lib/dm/enemy-blow";
+import { fallLines } from "@/lib/dm/foe-falls";
+import { moraleAfterBlow } from "@/lib/dm/morale";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { handleSetCondition } from "@/lib/dm/set-condition";
 import { rollCharacterSave, rollEnemySave } from "@/lib/dm/forced-save";
@@ -98,11 +101,14 @@ function rayDamage(input: PrismaticCast, characterId: string, color: RayColor, t
 }
 
 // Every creature caught: its save, its rays, what each does. Returns the
-// result rows for aoe_damage.
-export function castPrismaticSpray(input: PrismaticCast): Array<Record<string, unknown>> {
+// result rows for aoe_damage, and what the spray did to the fight: it ended,
+// or it broke somebody's nerve (morale.ts), tested once for the whole spray.
+export function castPrismaticSpray(input: PrismaticCast): { results: Array<Record<string, unknown>>; after: Record<string, unknown> } {
   const { campaign, turn, caster, dc } = input;
   const encounter = getActiveEncounter(campaign.id);
   const rows: Array<Record<string, unknown>> = [];
+  let after: Record<string, unknown> = {};
+  const struck: EncounterEnemy[] = [];
   const indigo = spellMechanicsFor({ spell: INDIGO })?.mech.condition;
   for (const stale of input.enemies) {
     const enemy = getEnemy(stale.id) ?? stale;
@@ -112,6 +118,7 @@ export function castPrismaticSpray(input: PrismaticCast): Array<Record<string, u
     // The cone starts at the caster: cover between them counts (SRD 5.1, Cover).
     const save = rollEnemySave(campaign.id, enemy, "dex", dc, { magical: true, origin: { ref: caster.id }, record: { turn, save: saveSaid("against", "Prismatic Spray") } });
     const rays = rollRays(rayDie(input, caster.id, foeTarget(enemy)));
+    struck.push(enemy);
     const row: Record<string, unknown> = { target: enemy.displayName, save: save.total, success: save.success, rays: rays.map((ray) => RAYS[ray - 1].color) };
     const notes: string[] = [];
     for (const ray of rays) {
@@ -123,15 +130,20 @@ export function castPrismaticSpray(input: PrismaticCast): Array<Record<string, u
       if (type) {
         const rolled = rayDamage(input, caster.id, color, foeTarget(enemy));
         const amount = save.success ? Math.floor(rolled / 2) : rolled;
-        const applied = applyEnemyDamage(campaign, turn, encounter, now, amount, input.sheets, input.sheetsById, type, { magical: true, spell: true });
+        const applied = applyEnemyDamage(campaign, turn, encounter, now, amount, input.sheets, input.sheetsById, type, { magical: true, spell: true, holdMorale: true });
+        after = { ...after, ...endingOf(applied) };
         notes.push(`${color}: ${amount} ${type}`);
         row.health = applied.health;
+        // What its fall set off (foe-falls.ts).
+        if (fallLines(applied).length) {
+          row.subclassFeatures = fallLines(applied);
+        }
         if (applied.dead) {
           row.dead = true;
-          // Grim Harvest and the features that answer a kill (ar-ws-harvest.ts).
+          // Grim Harvest (ar-ws-harvest.ts).
           const onKill = spellKill(campaign, encounter, now, caster.id, { spell: "Prismatic Spray", slotLevel: input.slotLevel });
           if (onKill.length) {
-            row.subclassFeatures = onKill;
+            row.subclassFeatures = [...fallLines(row), ...onKill];
           }
         }
       } else if (!save.success && color === "indigo") {
@@ -147,6 +159,10 @@ export function castPrismaticSpray(input: PrismaticCast): Array<Record<string, u
     }
     row.effects = notes;
     rows.push(row);
+  }
+  const morale = encounter && !after.encounterOver ? moraleAfterBlow(campaign, turn, encounter, struck) : null;
+  if (morale) {
+    after = { morale };
   }
   publishEncounter(campaign.id);
   for (const stale of input.characters) {
@@ -179,7 +195,7 @@ export function castPrismaticSpray(input: PrismaticCast): Array<Record<string, u
     }
     rows.push({ target: sheet.name, save: save.total, success: save.success, rays: rays.map((ray) => RAYS[ray - 1].color), effects: notes });
   }
-  return rows;
+  return { results: rows, after };
 }
 
 function markSheet(campaign: Campaign, sheetId: string, mark: string, meta: ConditionMetaMap[string]) {

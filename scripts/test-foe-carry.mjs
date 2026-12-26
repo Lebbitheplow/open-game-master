@@ -14,7 +14,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { carriedState, carryConditions, fightRosterLine, foesAboutLine, lastFightLine, longRestsIn, namesSurvivor, outcomeShare, owedXp, wakeHoursOf } = await import(
+const { carriedState, carryConditions, fightRosterLine, foesAboutLine, lastFightLine, longRestsIn, namesSurvivor, outcomeShare, owedXp, paidShare, wakeHoursOf } = await import(
   "../src/lib/dm/foe-carry-logic.ts"
 );
 const { textKey } = await import("../src/lib/language/text-logic.ts");
@@ -139,6 +139,11 @@ test("XP: a fight won paid in full, a truce or a rout half, a party that fled no
   assert.equal(owedXp(100, "victory"), 0);
   assert.equal(owedXp(100, "truce"), 50);
   assert.equal(owedXp(100, "party_fled"), 100);
+  // One killed or knocked out before the rest ran was beaten all the same.
+  assert.equal(paidShare("enemies_fled", true), 1);
+  assert.equal(paidShare("enemies_fled", false), 0.5);
+  assert.equal(paidShare("party_fled", true), 0);
+  assert.equal(owedXp(100, "truce", true), 0, "knocked out and paid for");
 });
 
 test("a name brings back a survivor only when it is theirs alone and not the monster's own name", () => {

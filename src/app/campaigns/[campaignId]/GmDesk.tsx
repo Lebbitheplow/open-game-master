@@ -14,7 +14,7 @@ import type { TableCurtain } from "@/lib/dm/table-curtain-logic";
 // a screen built without it, the panel is the plain order it always was.
 export type GmDesk = {
   sheets: CharacterSheet[];
-  variantRules: { supplies?: boolean; popScares?: boolean };
+  variantRules: { supplies?: boolean; popScares?: boolean; levelUp?: boolean };
   tableTimer: TableTimer | null;
   curtain: TableCurtain | null;
   // The combatants standing on the board, by ref id: hiding is a board

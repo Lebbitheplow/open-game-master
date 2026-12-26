@@ -13,6 +13,7 @@ import { isMagicItem } from "@/lib/srd/magic-items";
 import { Face, useEscapeToSkip } from "@/app/campaigns/[campaignId]/moment-parts";
 import { translateAuditReason } from "@/app/campaigns/[campaignId]/MessageParts";
 import { restLine } from "@/app/campaigns/[campaignId]/moments-logic";
+import { useStashOpen } from "@/app/campaigns/[campaignId]/stash-window";
 import { Share2 } from "lucide-react";
 import { useShare } from "@/components/share/useShare";
 import { useShareCampaign } from "@/components/share/share-context";
@@ -169,11 +170,13 @@ function packOf(sheet: CharacterSheet): Map<string, number> {
 // The reward reveal: when something new lands in the viewer's own pack (a
 // find, a purchase, a gift), it turns over on a plate in its tier's colours
 // with its painted icon. Read off the sheet itself, so every way an item can
-// arrive is covered and nothing about how it arrives changes.
+// arrive is covered and nothing about how it arrives changes. The one way
+// left out is the player's own hand in the party stash (stash-window.ts).
 export function LootMoment({ sheet }: { sheet: CharacterSheet | null | undefined }) {
   const t = useT();
   const { share, dialog: shareDialog } = useShare();
   const where = useShareCampaign();
+  const stashOpen = useStashOpen();
   const signature = sheet ? `${sheet.id}|${sheet.equipment.map((item) => `${item.name}x${item.qty}`).join("|")}` : "";
   const [known, setKnown] = useState({ signature, id: sheet?.id ?? "", pack: sheet ? packOf(sheet) : new Map<string, number>() });
   const [queue, setQueue] = useState<Gain[]>([]);
@@ -181,7 +184,7 @@ export function LootMoment({ sheet }: { sheet: CharacterSheet | null | undefined
   if (sheet && known.signature !== signature) {
     const pack = packOf(sheet);
     // A different character under the same seat is a new baseline, not loot.
-    if (known.id === sheet.id) {
+    if (known.id === sheet.id && !stashOpen) {
       const gains: Gain[] = [];
       for (const [name, qty] of pack) {
         const before = known.pack.get(name) ?? 0;

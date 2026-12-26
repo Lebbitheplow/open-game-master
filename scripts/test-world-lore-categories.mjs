@@ -12,7 +12,7 @@ import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 
 const { test, finish } = suite("test-world-lore-categories");
-const { typeFor, defaultTypes, readDoc, LORE_CATEGORIES } = await import("../src/lib/worldforge/model.ts");
+const { typeFor, defaultTypes, loreDeityType, readDoc, LORE_CATEGORIES } = await import("../src/lib/worldforge/model.ts");
 const { entryLinks } = await import("../src/lib/worldforge/web.ts");
 const { worldView, updateWorldEntity, patchWorldDoc, getWorldDoc, saveWorldDoc } = await import("../src/lib/db/world-forge.ts");
 const { exportWorldForge } = await import("../src/lib/db/world-forge-io.ts");
@@ -32,7 +32,7 @@ const lore = (shop, category, title) => insertLoreEntry({ campaignId: shop, cate
 
 // The types a world kept before this change started with.
 const OLD_IDS = ["t_character", "t_location", "t_faction", "t_artifact", "t_deity", "t_culture", "t_other"];
-const oldTypes = () => defaultTypes().filter((type) => OLD_IDS.includes(type.id));
+const oldTypes = () => OLD_IDS.map((id) => (id === "t_deity" ? loreDeityType() : defaultTypes().find((type) => type.id === id)));
 
 await test("A lore entry from the World Lore reads in the wiki under its own category, not Other.", () => {
   const shop = createWorkshop(author.id, { title: "Categories" }).id;
@@ -50,7 +50,7 @@ await test("A world kept before the category types gets them once, before Other;
   const names = upgraded.types.map((type) => type.name);
   for (const name of ["Geography", "Factions", "History", "Magic", "Religion"]) assert.ok(names.includes(name), `${name} was not added`);
   assert.equal(names.at(-1), "Other", "the new types went after Other");
-  assert.equal(upgraded.version, 2);
+  assert.equal(upgraded.version, 3);
   assert.deepEqual(upgraded.types.map((type) => type.id), readDoc(JSON.parse(JSON.stringify(upgraded))).types.map((type) => type.id), "a saved world changed on its next read");
   const trimmed = readDoc({ version: 2, types: upgraded.types.filter((type) => type.id !== "t_history") });
   assert.ok(!trimmed.types.some((type) => type.id === "t_history"), "a type the author removed came back");
@@ -90,10 +90,10 @@ await test("Editing an untyped lore entry in the wiki leaves it filed by categor
 await test("Choosing a type in the wiki still files the entry and its row under that type's category.", () => {
   const shop = createWorkshop(author.id, { title: "Typed" }).id;
   const id = lore(shop, "history", "Sol Invictus");
-  const typed = updateWorldEntity(shop, `lore:${id}`, { typeId: "t_deity" });
+  const typed = updateWorldEntity(shop, `lore:${id}`, { typeId: "t_artifact" });
   assert.ok(!("error" in typed), JSON.stringify(typed));
-  assert.equal(shown(shop, id).name, "Deity");
-  assert.equal(getLoreEntry(id).category, "religion");
+  assert.equal(shown(shop, id).name, "Artifact");
+  assert.equal(getLoreEntry(id).category, "magic");
 });
 
 await test("A lore type moved to another category takes the entries filed under it along, rows and all.", () => {

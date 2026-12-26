@@ -8,12 +8,13 @@ import type { CastMember } from "@/lib/dm/cast";
 import type { CampaignMessage } from "@/lib/db/messages";
 import type { StoredRoll } from "@/lib/db/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { transcriptSheets, type DepartingSheet } from "@/app/campaigns/[campaignId]/departing";
+import { transcriptSheets, type DepartingSheet, type TranscriptSheet } from "@/app/campaigns/[campaignId]/departing";
 import { useGoneCompanions } from "@/app/campaigns/[campaignId]/useGoneCompanions";
 import { MessageItem } from "@/app/campaigns/[campaignId]/MessageItem";
-import { Prose } from "@/app/campaigns/[campaignId]/Prose";
+import { DmContent } from "@/app/campaigns/[campaignId]/MessageContent";
+import { useReadingPlace } from "@/app/campaigns/[campaignId]/useReadingPlace";
 import { dmStatusPhrase } from "@/app/campaigns/[campaignId]/dmStatusPhrases";
-import { useDmDraft, useDmDraftSeq } from "@/app/campaigns/[campaignId]/liveStore";
+import { useDmDraftContent, useDmDraftLines, useDmDraftSeq } from "@/app/campaigns/[campaignId]/liveStore";
 import { useLocale, useT } from "@/lib/locale";
 import { isNarration, voicedByServer } from "@/lib/dm/ooc-question";
 import { anchorFor, centeredTop } from "@/lib/chronicle-jump-logic";
@@ -38,26 +39,33 @@ const NO_DEPARTING: readonly DepartingSheet[] = [];
 const DmDraftBubble = memo(function DmDraftBubble({
   dmStatus,
   statusPhrase,
+  cast,
+  rollsById,
+  sheetsById,
   follow,
 }: {
   dmStatus: DmStatus;
   statusPhrase: string;
+  cast: CastMember[];
+  rollsById: Map<string, StoredRoll>;
+  sheetsById: ReadonlyMap<string, TranscriptSheet>;
   follow: (behavior: ScrollBehavior) => void;
 }) {
   const t = useT();
-  const dmDraft = useDmDraft();
+  const dmDraft = useDmDraftContent();
+  const lines = useDmDraftLines();
   useEffect(() => {
     follow(dmDraft ? "auto" : "smooth");
   }, [dmDraft, dmStatus, follow]);
 
   if (dmDraft) {
+    // Built as the passage it becomes (MessageItem): same heading, same body.
     return (
-      <div className="session-dm animate-fade-up">
+      <div data-draft="" className="session-dm animate-fade-up">
         <SectionHead title={t("Game Master")} glyph="tab-dm" level="h4" />
-        <p className="session-dm-body whitespace-pre-wrap text-pretty font-serif text-base leading-relaxed text-stone-100">
-          <Prose text={dmDraft} />
-          <span className="stream-caret" aria-hidden="true" />
-        </p>
+        <div className="session-dm-body">
+          <DmContent content={dmDraft} lines={lines} cast={cast} rollsById={rollsById} sheetsById={sheetsById} caret />
+        </div>
       </div>
     );
   }
@@ -160,6 +168,7 @@ export function MessageList({
   const nearBottomRef = useRef(true);
   const lastTopRef = useRef(0);
   const lastHeightRef = useRef(0);
+  const lastPaneRef = useRef(0);
   const scrollPendingRef = useRef(false);
   // The flavor line follows the interface's language, pool and all.
   const locale = useLocale();
@@ -324,6 +333,15 @@ export function MessageList({
     return "";
   }, [messages]);
 
+  // The line being read stays put while its passage is drawn anew, and the
+  // pane's new measures are noted so the move is not taken for the reader's.
+  const placeHeld = useReadingPlace(containerRef, messages, () => {
+    const el = containerRef.current;
+    if (el) {
+      lastTopRef.current = el.scrollTop;
+      lastHeightRef.current = el.scrollHeight;
+    }
+  });
   // Follow the conversation only while the reader is already at the bottom;
   // scrolling up to reread must not be yanked back. During narration
   // streaming the draft bubble calls this per token, so scrolling is
@@ -331,19 +349,19 @@ export function MessageList({
   // animations (a real jank source in Firefox). It moves this pane alone:
   // scrollIntoView also moves every scroller up to the window (issue 760).
   const follow = useCallback((behavior: ScrollBehavior) => {
-    if (!nearBottomRef.current || scrollPendingRef.current) {
+    if (!nearBottomRef.current || scrollPendingRef.current || placeHeld()) {
       return;
     }
     scrollPendingRef.current = true;
     requestAnimationFrame(() => {
       scrollPendingRef.current = false;
       const el = containerRef.current;
-      if (!el || !nearBottomRef.current) return;
+      if (!el || !nearBottomRef.current || placeHeld()) return;
       el.scrollTo({ top: el.scrollHeight, behavior });
       lastTopRef.current = el.scrollTop;
       lastHeightRef.current = el.scrollHeight;
     });
-  }, []);
+  }, [placeHeld]);
   // Keyed on the newest message and its length as well as the count: the
   // list is capped at 200 (useCampaignStream), so past that a new line
   // leaves the count where it was, and an edit or a continued scene never
@@ -410,6 +428,7 @@ export function MessageList({
     if (!el || typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(() => {
       if (nearBottomRef.current) el.scrollTop = el.scrollHeight;
+      lastPaneRef.current = el.clientHeight;
     });
     observer.observe(el);
     return () => observer.disconnect();
@@ -422,7 +441,7 @@ export function MessageList({
   const draftSeq = useDmDraftSeq();
   const draftAt = draftSeq === null ? -1 : messages.findIndex((message) => message.seq > draftSeq);
   const draftBubble = (
-    <DmDraftBubble key="dm-draft" dmStatus={dmStatus} statusPhrase={statusPhrase} follow={follow} />
+    <DmDraftBubble key="dm-draft" dmStatus={dmStatus} statusPhrase={statusPhrase} cast={cast} rollsById={rollsById} sheetsById={sheetsById} follow={follow} />
   );
 
   // Only the reader scrolling up leaves the end. A pane that shrinks also
@@ -433,24 +452,28 @@ export function MessageList({
   // clear the 120px band, so the reader was pulled back to the input (issue
   // 760). follow() records where it put the pane, so a move up from there is
   // the reader's, and a pane that grew and clamped the scroll is still at the
-  // end.
+  // end. The pane's own height is read too: as a phone's keyboard closes, the
+  // pane grows with the window and shrinks again when the bars come back, all
+  // in one frame, and the scroll that leaves behind is not the reader's.
   function handleScroll() {
     const el = containerRef.current;
     if (el) {
       const gap = el.scrollHeight - el.scrollTop - el.clientHeight;
+      const paneMoved = el.clientHeight !== lastPaneRef.current;
       // What is in the pane got shorter (the empty chronicle's card gave way
       // to the first line): the browser pulled the scroll up, the reader did
       // not. Read as leaving the end, it stopped the follow for good while
       // the new line was still growing in, and the next line sent on a phone
       // in a fight landed under the fold.
       const shrank = el.scrollHeight < lastHeightRef.current - 1;
-      if (!shrank && el.scrollTop < lastTopRef.current - 1 && gap > 1) {
+      if (!paneMoved && !shrank && el.scrollTop < lastTopRef.current - 1 && gap > 1) {
         nearBottomRef.current = false;
       } else if (gap < 120) {
         nearBottomRef.current = true;
       }
       lastTopRef.current = el.scrollTop;
       lastHeightRef.current = el.scrollHeight;
+      lastPaneRef.current = el.clientHeight;
     }
   }
 
@@ -512,8 +535,8 @@ export function MessageList({
       {draftAt === -1 ? draftBubble : null}
 
       {/* The list's foot: its gap keeps the last line off the box, and
-          hand.css counts back from it. */}
-      <div />
+          hand.css counts back from it. useReadingPlace gives it height. */}
+      <div data-foot="" />
       </div>
     </div>
   );

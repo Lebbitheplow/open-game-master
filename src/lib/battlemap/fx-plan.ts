@@ -46,7 +46,17 @@ export type FxEvent = {
   outcome?: FxOutcome;
   // Per-target outcomes for an area, parallel to `to` when it is a list.
   outcomes?: FxOutcome[];
+  // Resolved area metadata. Arrays are parallel to the target squares/IDs.
+  // The server projects these per viewer before anything reaches the wire.
+  mapId?: string;
+  spell?: string;
+  amounts?: Array<number | null>;
+  landings?: boolean[];
   damageType?: string;
+  // Tokens in this area only the GM sees. Sent to the seats that see the
+  // whole map, so a TV opened from the GM's seat can leave them out
+  // (tv-projection.ts tableFx).
+  tableHides?: string[];
   // Melee or ranged decides arc versus bolt.
   ranged?: boolean;
   // Shown as a floating number. Omitted when the viewer may not see real
@@ -217,10 +227,14 @@ export type AreaTarget = {
   tokenId?: string;
   saved: boolean;
   damage?: number;
+  landed?: boolean;
 };
 
 export type AreaPlan = {
   origin: XY;
+  casterTokenId?: string;
+  mapId?: string;
+  spell?: string;
   shape: FxShape;
   targets: AreaTarget[];
   halfOnSave: boolean;
@@ -243,9 +257,14 @@ export function planAreaFx(input: AreaPlan): FxEvent | null {
     id: fxId("area"),
     kind: "template",
     from: input.origin,
+    ...(input.casterTokenId ? { fromTokenId: input.casterTokenId } : {}),
+    ...(input.mapId ? { mapId: input.mapId } : {}),
+    ...(input.spell ? { spell: input.spell } : {}),
     to: input.targets.map((target) => target.at),
     toTokenId: input.targets.map((target) => target.tokenId ?? ""),
     outcomes,
+    ...(input.targets.some((target) => target.damage !== undefined) ? { amounts: input.targets.map((target) => target.damage ?? null) } : {}),
+    ...(input.targets.some((target) => target.landed !== undefined) ? { landings: input.targets.map((target) => target.landed ?? false) } : {}),
     shape: input.shape,
     ...(input.damageType ? { damageType: input.damageType } : {}),
     sting: spellSting(input.damageType),
@@ -379,10 +398,11 @@ export function fxTone(fx: FxEvent): string {
 // effect with the number removed. The ring and health word still change,
 // because those are what the projection gives them anyway.
 export function redactFx(fx: FxEvent): FxEvent {
-  if (fx.amount === undefined) {
+  if (fx.amount === undefined && fx.amounts === undefined) {
     return fx;
   }
   const rest: FxEvent = { ...fx };
   delete rest.amount;
+  delete rest.amounts;
   return rest;
 }

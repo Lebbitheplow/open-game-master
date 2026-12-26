@@ -118,7 +118,7 @@ export function LoreEntryRow({
               share({
                 kind: "card" as const,
                 label: entry.title,
-                spec: handoutCard({ t, title: entry.title, body: entry.body, imageUrl: entry.imagePath || null, category: capitalized(entry.category.replace(/_/g, " ")), campaignName: where?.campaignName }),
+                spec: handoutCard({ t, title: entry.title, body: entry.playerBody ?? entry.body, imageUrl: entry.imagePath || null, category: capitalized(entry.category.replace(/_/g, " ")), campaignName: where?.campaignName }),
                 sources: entry.imagePath ? { picture: entry.imagePath } : {},
                 campaignId: where?.campaignId ?? campaignId,
               }),

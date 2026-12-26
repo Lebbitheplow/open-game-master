@@ -30,7 +30,7 @@ import type { DmMode } from "./dm/viewer.ts";
 // rewrite (issue 570). "unread": the prose reader failed, so nothing was checked.
 // "off": the table turned the outcome check off. "none": no narration to
 // check, or the guard never ran (a turn that failed first).
-export const GUARD_OUTCOMES = ["quiet", "rewritten", "cast", "kept_short", "kept_unresolved", "call_failed", "unread", "off", "none"] as const;
+export const GUARD_OUTCOMES = ["quiet", "rewritten", "cast", "kept_short", "kept_unresolved", "cut_late", "call_failed", "unread", "off", "none"] as const;
 export type GuardOutcome = (typeof GUARD_OUTCOMES)[number];
 
 // The contradiction kinds a guard found (src/lib/dm/engine-boundary.ts
@@ -101,7 +101,7 @@ export function isClean(row: QualityRow, corrections: readonly LedgerCorrection[
   );
 }
 
-const GUARD_FIRED = new Set<GuardOutcome>(["rewritten", "cast", "kept_short", "kept_unresolved", "call_failed"]);
+const GUARD_FIRED = new Set<GuardOutcome>(["rewritten", "cast", "kept_short", "kept_unresolved", "cut_late", "call_failed"]);
 const GUARD_UNCHECKED = new Set<GuardOutcome>(["unread", "off"]);
 
 export type QualityGroup = {

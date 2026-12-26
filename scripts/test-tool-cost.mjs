@@ -21,7 +21,7 @@ const { forgetToolCosts, measuredToolTokens } = await import("../src/lib/dm/tool
 const { forgetContextWindows } = await import("../src/lib/model-client.ts");
 const { toolDefinitionTokens } = await import("../src/lib/dm/request-fit.ts");
 const { promptWindowTokens } = await import("../src/lib/dm/context-budget.ts");
-const { dmTurnTools, dmTurnToolTokens, dmTurnTuning } = await import("../src/lib/dm/turn.ts");
+const { dmTurnTools, dmTurnToolTokens, dmTurnTuning } = await import("../src/lib/dm/turn-tools.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 
 const tool = (name) => ({ type: "function", function: { name, description: "Does a thing at the table.", parameters: { type: "object", properties: {} } } });
@@ -108,7 +108,9 @@ await test("A llama-server counts the tools: the prompt is packed against that c
   assert.ok(renders <= 1 + lists, `${renders} renders for ${lists} lists`);
   assert.equal(counting.model.counted.filter((path) => path === "/tokenize").length, renders, "a count for each render");
   // Kept: asked again, the answer comes without the server.
-  assert.equal(measuredToolTokens({ baseUrl: counting.campaign.settings.customBaseUrl, apiKey: "", model: "fake" }, counting.sets[0]), cost(counting.sets[0]));
+  // Within the rounding of a count less the tools-free count, as above.
+  const again = measuredToolTokens({ baseUrl: counting.campaign.settings.customBaseUrl, apiKey: "", model: "fake" }, counting.sets[0]);
+  assert.ok(again !== null && Math.abs(again - cost(counting.sets[0])) <= 2, `asked again it says ${again}, the server's count is ${cost(counting.sets[0])}`);
 });
 
 await test("A count that does not hold up is not used: a server whose template leaves the tools out, and one that prices them at next to nothing", async () => {

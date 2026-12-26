@@ -11,7 +11,8 @@ import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { readerSystem } from "@/lib/dm/claims-logic";
 import { collectExchanges, type GuardMessage } from "@/lib/dm/engine-boundary";
 import { gearKindOf } from "@/lib/dm/gear-hands";
-import { askReader } from "@/lib/dm/reader-call";
+import { lootLookedOnly } from "@/lib/dm/player-word";
+import { askReader, lastReaderOpening } from "@/lib/dm/reader-call";
 import { normalizeSubject } from "@/lib/dm/fact-logic";
 import {
   ITEM_NOTE,
@@ -112,9 +113,14 @@ export function itemsReadable(campaign: Campaign, sheets: readonly CharacterShee
   });
 }
 
-// The system prompt the read rides: the claims reader's own, as a read that
-// asks no speaker and no bond sends it (see the head of item-read-logic.ts).
 const SKILL_IDS = SRD_SKILLS.map((skill) => skill.id);
+
+// The system prompt the read rides (see the head of item-read-logic.ts): the
+// claims reader's own, as it last read this table, or as a read that asks no
+// speaker and no bond sends it.
+function rides(campaignId: string): string {
+  return lastReaderOpening(campaignId) ?? readerSystem(SKILL_IDS, false);
+}
 
 // Readings kept for a few minutes, a bounded handful: a retried or resumed
 // turn reads its kept narration again, and the same request is the same
@@ -151,7 +157,7 @@ export async function readItemMoves(
   const carried = carriedRefs(sheets);
   const party = sheets.filter((sheet) => !sheet.summon).map((sheet) => ({ ref: sheet.id, name: sheet.name }));
   const messages = [
-    { role: "system" as const, content: readerSystem(SKILL_IDS, false) },
+    { role: "system" as const, content: rides(campaign.id) },
     {
       role: "user" as const,
       content: itemRequest(
@@ -162,9 +168,10 @@ export async function readItemMoves(
     },
   ];
   // The model that read it is part of the request: another backend reads anew.
+  // The opening it rode is not: that changes with the turn, never the question.
   const route = campaign.settings;
   const key = createHash("sha1")
-    .update(JSON.stringify([campaign.id, route.textProvider, route.customBaseUrl, route.customModel, route.localTextModel, route.utilityProvider, route.utilityBaseUrl, route.utilityModel, messages]))
+    .update(JSON.stringify([campaign.id, route.textProvider, route.customBaseUrl, route.customModel, route.localTextModel, route.utilityProvider, route.utilityBaseUrl, route.utilityModel, messages[1].content]))
     .digest("hex");
   const known = readings().get(key);
   let reply = known && Date.now() - known.at < READING_TTL_MS ? known.reply : null;
@@ -241,7 +248,7 @@ export async function standingClaims(
     if (answer === null && asked < SECOND_LOOKS) {
       asked += 1;
       const messages = [
-        { role: "system" as const, content: readerSystem(SKILL_IDS, false) },
+        { role: "system" as const, content: rides(campaign.id) },
         { role: "user" as const, content: secondLookRequest(claim, said, input.text) },
       ];
       const reply = await askReader(campaign.settings, messages, { task: "item_look" }, (text) => secondLookAnswer(stripReasoningArtifacts(text)) !== null);
@@ -422,11 +429,15 @@ export async function settleItemClaims(
   // is still in their purse: "Arin hands Bela ten gold" is read as Arin's
   // payment and Bela's gain, and crediting the gain alone made ten gold out
   // of nothing.
+  // Nor for words that only counted a purse or looked at something, which the
+  // narrator's own modify_gold is refused for (player-word.ts lookedOnly): a
+  // count told as coin found is a note for the GM and pays nothing.
+  const counted = input.turn !== null && lootLookedOnly(campaign.id, input.turn) !== null;
   const trade = tradeHalves(open.owed);
   const unpaid = (claim: ItemClaim) => [...looked, ...refused].some((other) => other.character !== claim.character && other.copper !== undefined && other.change !== "gains");
   const left: ItemClaim[] = [];
   for (const claim of looked) {
-    const sheet = input.unasked && input.run && input.told !== undefined && !trade.has(claim) && !unpaid(claim) ? getSheetById(claim.character) : null;
+    const sheet = input.unasked && input.run && input.told !== undefined && !counted && !trade.has(claim) && !unpaid(claim) ? getSheetById(claim.character) : null;
     const call = sheet ? foundCoin(claim, { told: input.told ?? "", language: campaign.gameSettings.tableLanguage, purse: purseCopper(sheet) }) : null;
     const result = call && input.run ? await input.run(call) : null;
     if (result && typeof result.error !== "string") {

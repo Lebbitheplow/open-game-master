@@ -56,7 +56,10 @@ export const FIELD_KIND_LABELS: Record<FieldKind, string> = {
 export type FieldRole = "" | "birth" | "death";
 
 export type FieldDef = { id: string; name: string; kind: FieldKind; options: string[]; authorOnly: boolean; role: FieldRole };
-export type WorldType = { id: string; name: string; color: string; shelf: Shelf; loreCategory: LoreCategory; fields: FieldDef[] };
+// `god` marks a type of the faction shelf whose entries are gods: factions of
+// kind "deity" (src/lib/dm/faction-ranks-logic.ts), which characters can
+// worship. Absent on every other type.
+export type WorldType = { id: string; name: string; color: string; shelf: Shelf; loreCategory: LoreCategory; fields: FieldDef[]; god?: true };
 
 // A year in one of the world's calendars: the shape WorldForge gives events
 // and year fields alike, so one conversion serves both.
@@ -278,8 +281,9 @@ export type Origin = { from: string; at: Record<string, string>; kept?: Record<s
 
 export type WorldDoc = {
   // 2 once the world has had the plain lore category types offered
-  // (withCategoryTypes); a document kept before them reads as 1.
-  version: 1 | 2;
+  // (withCategoryTypes), 3 once it has a type for gods on the faction shelf
+  // (withGodType); a document kept before either reads as 1.
+  version: 1 | 2 | 3;
   types: WorldType[];
   entries: Record<string, Entry>;
   links: WorldLink[];
@@ -357,8 +361,8 @@ const ALIGNMENTS = ["lawful good", "neutral good", "chaotic good", "lawful neutr
 // without fields of its own, named as the World Lore and Lore panel name
 // the category (issue 1267). Lore written there (and the DM's) carries a
 // category and no type, and read as Other in the wiki whatever its
-// category was. Artifact and Deity file under magic and religion, but a
-// lore entry about how magic works is no artifact (audit WF-08).
+// category was. Artifact files under magic, but a lore entry about how magic
+// works is no artifact (audit WF-08).
 const CATEGORY_TYPES: WorldType[] = [
   { id: "t_geography", name: "Geography", color: "#7da868", shelf: "lore", loreCategory: "geography", fields: [] },
   { id: "t_lore_factions", name: "Factions", color: "#b8608a", shelf: "lore", loreCategory: "factions", fields: [] },
@@ -367,18 +371,39 @@ const CATEGORY_TYPES: WorldType[] = [
   { id: "t_religion", name: "Religion", color: "#c27c6a", shelf: "lore", loreCategory: "religion", fields: [] },
 ];
 
+const field = (id: string, name: string, kind: FieldKind, extra: Partial<FieldDef> = {}): FieldDef => ({
+  id, name, kind, options: [], authorOnly: false, role: "", ...extra,
+});
+const deityFields = () => [field("f_domains", "Domains", "text"), field("f_alignment", "Alignment", "select", { options: ALIGNMENTS })];
+
+// The type a world's gods read as. One of its own rather than the lore type
+// below under a new shelf: a world, a bundle or a file from before it may
+// still hold lore entries of that one, and an entry never changes shelf by
+// being opened.
+export const GOD_TYPE_ID = "t_god";
+export const godType = (): WorldType => ({ id: GOD_TYPE_ID, name: "Deity", color: "#d08a3c", shelf: "faction", loreCategory: "religion", fields: deityFields(), god: true });
+
+// The Deity every world had on its lore shelf until gods had a type of their
+// own: the same god was written there and again in Factions.
+export const LORE_DEITY_ID = "t_deity";
+export const loreDeityType = (): WorldType => ({ id: LORE_DEITY_ID, name: "Deity", color: "#d08a3c", shelf: "lore", loreCategory: "religion", fields: deityFields() });
+
+const GOD_NAMES = new Set(["deity", "deities", "god", "gods"]);
+// Whether a lore entry of this type may be about a god, which is what offers
+// "Make this a god characters can worship": the lore type above, and one an
+// author named or fielded like it.
+export const isLoreDeity = (type: Pick<WorldType, "id" | "name" | "shelf">): boolean =>
+  type.shelf === "lore" && (type.id === LORE_DEITY_ID || GOD_NAMES.has(textKey(type.name)));
+
 // The types a new world starts with: WorldForge's five, the two a fantasy
 // table reaches for first, and a plain one for each lore category.
 export function defaultTypes(): WorldType[] {
-  const field = (id: string, name: string, kind: FieldKind, extra: Partial<FieldDef> = {}): FieldDef => ({
-    id, name, kind, options: [], authorOnly: false, role: "", ...extra,
-  });
   return [
     { id: "t_character", name: "Character", color: "#c44444", shelf: "npc", loreCategory: "other", fields: [field("f_born", "Born", "year", { role: "birth" }), field("f_died", "Died", "year", { role: "death" }), field("f_species", "Species", "text")] },
     { id: "t_location", name: "Location", color: "#3d9e9e", shelf: "location", loreCategory: "geography", fields: [field("f_population", "Population", "number"), field("f_ruler", "Ruled by", "text")] },
     { id: "t_faction", name: "Faction", color: "#c9a84c", shelf: "faction", loreCategory: "factions", fields: [field("f_founded", "Founded", "year"), field("f_seat", "Seat of power", "text")] },
+    godType(),
     { id: "t_artifact", name: "Artifact", color: "#a090e0", shelf: "lore", loreCategory: "magic", fields: [field("f_maker", "Made by", "text")] },
-    { id: "t_deity", name: "Deity", color: "#d08a3c", shelf: "lore", loreCategory: "religion", fields: [field("f_domains", "Domains", "text"), field("f_alignment", "Alignment", "select", { options: ALIGNMENTS })] },
     { id: "t_culture", name: "Culture", color: "#5d9b8a", shelf: "lore", loreCategory: "culture", fields: [] },
     ...CATEGORY_TYPES.map((type) => ({ ...type, fields: [] })),
     { id: "t_other", name: "Other", color: "#7a6e54", shelf: "lore", loreCategory: "other", fields: [] },
@@ -402,8 +427,30 @@ function withCategoryTypes(types: WorldType[]): WorldType[] {
   return at < 0 ? [...types, ...missing] : [...types.slice(0, at), ...missing, ...types.slice(at)];
 }
 
+// A world kept before gods had a type (version 2 or older) gets it once,
+// after its other faction types. The old lore Deity makes way only while
+// nothing in the world uses it and nobody changed it; an entry of it stays
+// the lore it is until its author says otherwise (a lore god may be a
+// secret).
+function withGodType(types: WorldType[], entries: Record<string, Entry>): WorldType[] {
+  if (types.some((type) => type.god)) return types;
+  const used = Object.entries(entries).some(([key, entry]) => entry.typeId === LORE_DEITY_ID && key.startsWith("lore:"));
+  const stock = JSON.stringify(loreDeityType());
+  const kept = used ? types : types.filter((type) => type.id !== LORE_DEITY_ID || JSON.stringify(type) !== stock);
+  if (kept.length >= LIMITS.types) return types;
+  const at = kept.findLastIndex((type) => type.shelf === "faction") + 1;
+  return settleGodName([...kept.slice(0, at), godType(), ...kept.slice(at)]);
+}
+
+// Two types called Deity, one a god and one lore, could not be told apart in
+// a list, so the one the app made is called God beside an author's.
+export function settleGodName(types: WorldType[]): WorldType[] {
+  const taken = new Set(types.filter((type) => type.id !== GOD_TYPE_ID).map((type) => textKey(type.name)));
+  return types.map((type) => (type.id === GOD_TYPE_ID && type.name === "Deity" && taken.has(textKey("Deity")) && !taken.has(textKey("God")) ? { ...type, name: "God" } : type));
+}
+
 export function emptyDoc(): WorldDoc {
-  return { version: 2, types: defaultTypes(), entries: {}, links: [], folders: [], calendars: [], events: [], secrets: [], stubs: [], maps: [], pins: [] };
+  return { version: 3, types: defaultTypes(), entries: {}, links: [], folders: [], calendars: [], events: [], secrets: [], stubs: [], maps: [], pins: [] };
 }
 
 // ---- refs ----
@@ -496,13 +543,15 @@ function readType(value: unknown): WorldType | null {
   const id = idOf(raw.id);
   const name = str(raw.name, 40);
   if (!id || !name) return null;
+  const shelf = oneOf(raw.shelf, SHELVES, "lore");
   return {
     id,
     name,
     color: color(raw.color),
-    shelf: oneOf(raw.shelf, SHELVES, "lore"),
+    shelf,
     loreCategory: oneOf(raw.loreCategory, LORE_CATEGORIES, "other"),
     fields: uniqueById(list(raw.fields, LIMITS.fieldsPerType).map(readField).filter((f): f is FieldDef => f !== null)),
+    ...(shelf === "faction" && raw.god === true ? { god: true as const } : {}),
   };
 }
 
@@ -744,7 +793,10 @@ export function readDoc(value: unknown): WorldDoc {
     }
   }
   if (raw.origins !== undefined) doc.origins = readOrigins(raw.origins);
-  if (raw.types !== undefined && raw.version !== 2) doc.types = withCategoryTypes(doc.types);
+  if (raw.types !== undefined && raw.version !== 3) {
+    if (raw.version !== 2) doc.types = withCategoryTypes(doc.types);
+    doc.types = withGodType(doc.types, doc.entries);
+  }
   return doc;
 }
 
@@ -764,12 +816,25 @@ export function readDoc(value: unknown): WorldDoc {
 // edit in the wiki saved it.
 export function typeFor(doc: Pick<WorldDoc, "types">, shelf: Shelf, typeId: string, category?: LoreCategory): WorldType {
   const plainest = (types: WorldType[]) =>
-    types.find((type) => type.shelf === shelf && (shelf !== "lore" || type.loreCategory === "other")) ?? types.find((type) => type.shelf === shelf);
+    types.find((type) => type.shelf === shelf && !type.god && (shelf !== "lore" || type.loreCategory === "other")) ?? types.find((type) => type.shelf === shelf);
   const own = doc.types.find((type) => type.id === typeId && type.shelf === shelf);
   if (shelf === "lore" && category && own?.loreCategory !== category) {
     return doc.types.find((type) => type.shelf === "lore" && type.loreCategory === category && !type.fields.length) ?? plainest(doc.types) ?? plainest(defaultTypes())!;
   }
   return own ?? plainest(doc.types) ?? plainest(defaultTypes())!;
+}
+
+// The type a faction row reads as. Its row says whether it is a god
+// (Factions, an import and the authoring tools all write it there), so an
+// entry whose type says otherwise reads as the world's first type that
+// agrees. A god made before gods had a type keeps its own while a field of
+// that type is filled in, or what its author wrote there would leave the
+// page.
+export function factionTypeFor(doc: Pick<WorldDoc, "types">, entry: Pick<Entry, "typeId" | "fields">, deity: boolean): WorldType {
+  const own = doc.types.find((type) => type.id === entry.typeId && type.shelf === "faction");
+  if (own && Boolean(own.god) === deity) return own;
+  if (own && deity && own.fields.some((def) => entry.fields[def.id] !== undefined)) return own;
+  return doc.types.find((type) => type.shelf === "faction" && Boolean(type.god) === deity) ?? typeFor(doc, "faction", "");
 }
 
 // Every ref in the document rewritten through `map`; a ref that maps to

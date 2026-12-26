@@ -57,7 +57,10 @@ function formsNow(maker: CharacterSheet, spell: string): SummonForm[] | null {
   }
 }
 
-const KINDS = [STEEL_DEFENDER, HOMUNCULUS, DRONES, DIRE_RAT, FAMILIAR, BONDED_BEAST];
+// Read as it is asked for, not as this file loads: the files that name them
+// sit on an import loop with the combat engine, and whichever loads first
+// decides which are there yet.
+const kinds = () => [STEEL_DEFENDER, HOMUNCULUS, DRONES, DIRE_RAT, FAMILIAR, BONDED_BEAST];
 
 // Which block a standing companion takes: the one of its own form (the
 // bonded beast or Twin Bond's scout), else the one in its place in the
@@ -75,7 +78,7 @@ function blockFor(forms: SummonForm[], creature: CharacterSheet, index: number):
 // numbers moved.
 export function rescaleStandingSummons(campaign: Campaign, maker: CharacterSheet): string[] {
   const lines: string[] = [];
-  for (const spell of KINDS) {
+  for (const spell of kinds()) {
     const standing = summonsOf(campaign.id, maker.id, spell)
       .map((stale) => getSheetById(stale.id) ?? stale)
       .filter((creature) => creature.summon && !creature.summon.unbound);

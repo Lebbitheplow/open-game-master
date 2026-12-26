@@ -11,7 +11,7 @@ const { THREE_CLUE_RULE, checkClue, clueWarnings, findClue, normalizeClueTarget,
   "../src/lib/story/clues-logic.ts"
 );
 const { compileBoard, summarizeCompile } = await import("../src/lib/workshop/board-compile.ts");
-const { emptyInventory, suggestTopics } = await import("../src/lib/workshop/board.ts");
+const { brokenLinks, checkBeat, emptyInventory, linksWithin, suggestTopics } = await import("../src/lib/workshop/board.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -125,6 +125,32 @@ test("a hidden card with clues is not suggested as one the table never learns", 
   assert.ok(without.some((suggestion) => suggestion.id === "reveal:s"));
   const withClue = suggestTopics(lonely, emptyInventory(), new Set(["s"]));
   assert.ok(!withClue.some((suggestion) => suggestion.id === "reveal:s"));
+});
+
+test("a card that uses a world secret is that secret: clues on it count, and it is warned about once", () => {
+  const linked = board.map((entry) => (entry.id === "secret" ? { ...entry, links: { secretId: "sec_reeve" } } : entry));
+  const [check] = revelationsOf(linked, [clue("c1", "sec_reeve")]);
+  assert.deepEqual([check.cardId, check.revelationId, check.clues, check.scenes], ["secret", "sec_reeve", 1, 1]);
+  assert.deepEqual(clueWarnings(linked, [clue("c1", "sec_reeve"), clue("c2", "sec_reeve")]), [], "two clues and the arrow into it are three ways in, and none is an orphan");
+  assert.equal(clueWarnings(linked, [clue("c1", "sec_reeve")]).length, 1);
+  const lonely = [{ ...card("s", "secret", "The heir lives"), links: { secretId: "sec_heir" } }];
+  assert.ok(!suggestTopics(lonely, emptyInventory(), new Set(["sec_heir"])).some((suggestion) => suggestion.id === "reveal:s"));
+  assert.equal(compileBoard(linked).notes.find((note) => note.cardId === "secret").secretId, "sec_reeve");
+  const lines = summarizeCompile(compileBoard(linked), false).lines;
+  assert.ok(lines.includes("1 GM-only note") && lines.includes("1 hidden card the GM reads in WorldForge's secrets"), lines.join(" | "));
+});
+
+test("only a hidden card holds a secret, and only one the world has", () => {
+  const sent = { kind: "secret", title: "The heir lives", links: { secretId: "sec_heir" } };
+  assert.equal(checkBeat(sent).beat.links.secretId, "sec_heir");
+  // Any other kind becomes something the players read.
+  for (const kind of ["setting", "backstory", "event", "encounter", "hook", "npc_moment"]) {
+    assert.equal(checkBeat({ ...sent, kind }).beat.links.secretId, undefined, kind);
+  }
+  const world = { ...emptyInventory(), secrets: [{ id: "sec_heir", name: "The heir lives", body: "" }] };
+  assert.deepEqual(linksWithin({ secretId: "sec_heir" }, world), { secretId: "sec_heir" });
+  assert.deepEqual(linksWithin({ secretId: "sec_other" }, world), {});
+  assert.deepEqual(brokenLinks({ links: { secretId: "sec_heir" } }, emptyInventory()), ["secretId"]);
 });
 
 console.log(`story clues: ${passed} passed`);

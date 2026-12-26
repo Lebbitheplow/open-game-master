@@ -58,6 +58,7 @@ import { fearAsRolled } from "@/lib/dm/attack-light";
 import { coverFor, coverFromPoint } from "@/lib/dm/attack-spatial";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { spendResistance } from "@/lib/dm/legendary-logic";
+import { conditionConcentrationDisadvantage } from "@/lib/srd/condition-effect-queries";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { pcMoveBudget } from "@/lib/battlemap/view";
 import { speedToTiles } from "@/lib/battlemap/movement";
@@ -383,6 +384,18 @@ function coverNote(bonus: number): string[] {
 // A character's forced save, rolled, published as a dice card and recorded
 // on the turn (when there is one: a save the clock or a damage hook rolls has
 // none).
+// Strife 2 weighs on every save made to keep concentration, whatever forces
+// it: a blow, an area (Sleet Storm), ground that shakes. An advantage of the
+// same save cancels with it (SRD 5.1, Advantage and Disadvantage).
+type SaveLean = { advantage: "advantage" | "disadvantage"; reason: string };
+function strained(claim: SaveLean | null, conditions: string[]): SaveLean | null {
+  const strain = conditionConcentrationDisadvantage(conditions);
+  if (!strain) {
+    return claim;
+  }
+  return claim?.advantage === "advantage" ? null : { advantage: "disadvantage", reason: `${strain}: disadvantage to keep concentration` };
+}
+
 export function rollCharacterSave(
   campaign: Campaign,
   turn: DmTurn | null,
@@ -425,7 +438,8 @@ export function rollCharacterSave(
   // (its sites hand no `resists`).
   // Nemesis Study: a save the detective's nemesis forces (genre-b-mystery-dossier.ts).
   const stride = extra?.purpose === "concentration" ? null : landsStrideClaim(sheet, extra?.area ? { name: extra.area } : said.from);
-  const claimed = claim ?? horrorCultSave(sheet, resists, from) ?? (diehard ? { advantage: "advantage" as const, reason: "Diehard: advantage against exhaustion" } : null) ?? nemesisClaim(campaign.id, sheet, from) ?? stride;
+  const leaned = claim ?? horrorCultSave(sheet, resists, from) ?? (diehard ? { advantage: "advantage" as const, reason: "Diehard: advantage against exhaustion" } : null) ?? nemesisClaim(campaign.id, sheet, from) ?? stride;
+  const claimed = extra?.purpose === "concentration" ? strained(leaned, sheet.conditions) : leaned;
   const waits = heldDieWaits(sheet, dc);
   const resolved = resolveRollExpression(
     {
@@ -591,6 +605,10 @@ export function rollEnemySave(
     // The damage the spell deals ("fire", "fire, radiant"), for a lean that
     // holds against some types only (Corona of Light, authored-saves.ts).
     damageType?: string;
+    // A flat number added to the roll by whoever helps it: a rallying
+    // leader's Charisma (src/lib/dm/rally.ts). In the dice, so the total the
+    // GM's roll row shows is the total the save was judged on.
+    bonus?: number;
   } = {},
 ): ForcedSave {
   // A Beguiling Arrow's charm ends when its ally forces the creature to save
@@ -670,6 +688,7 @@ export function rollEnemySave(
     ...(sunWeak ? ["disadvantage" as const] : []),
     ...(options.advantage ? ["advantage" as const] : []),
     ...(options.disadvantage ? ["disadvantage" as const] : []),
+    ...(record?.purpose === "concentration" && conditionConcentrationDisadvantage(enemy.conditions) ? ["disadvantage" as const] : []),
     ...(named ? ["disadvantage" as const] : []),
     ...riders.advantageSources,
     ...authored.sources,
@@ -681,7 +700,7 @@ export function rollEnemySave(
   // (aura.ts allyCreatureSaveAura): "you or a friendly creature within 10
   // feet of you" (SRD 5.1), measured on the board as a character's is.
   const aura = allyCreatureSaveAura(campaignId, enemy);
-  const expression = `${d20Expression(saveModFor(enemy.stats, ability) + effect.bonus + covered + (aura?.bonus ?? 0), advantage)}${riders.diceSuffix}`;
+  const expression = `${d20Expression(saveModFor(enemy.stats, ability) + effect.bonus + covered + (aura?.bonus ?? 0) + (options.bonus ?? 0), advantage)}${riders.diceSuffix}`;
   let outcome = rollExpression(expression, undefined, { purpose });
   // A Chronal Shift a watching wizard set on this save (chronal-shift.ts):
   // a success is rolled again, and the second roll stands. Legendary

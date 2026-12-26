@@ -151,14 +151,14 @@ await test("An outline is read strictly: lore types, names the world has, reserv
   assert.equal(row("Abbess Corra Vane").shelf, "npc");
   assert.equal(row("Abbess Corra Vane").hiddenTruth, "She sells dry berths to the smugglers.");
   assert.equal(row("The Drowning").typeId, "t_other", "a lore type the world lacks did not fall to Other");
-  assert.equal(row("Saint Marrow").typeId, "t_deity");
+  assert.equal(row("Saint Marrow").typeId, "t_god", "a god drafted from an outline is one characters can worship");
   assert.equal(row("Mira Fenn").existing, entity("Mira Fenn").ref, "a name the world has was not shown as there");
   assert.equal(row("Gullhaven").existing, entity("Gullhaven").ref);
   assert.equal(row("The Watcher in the Well"), undefined, "a beholder by another name came through");
   assert.ok(outline.left.some((line) => line.includes("The Watcher in the Well") && line.includes("beholder")), outline.left.join(" | "));
   assert.equal(row("Reef Owlbear").basis, "Owlbear");
   assert.equal(row("Tide Hook").itemKind, "weapon");
-  assert.deepEqual(outlineCounts(outline), { people: 3, places: 2, factions: 1, lore: 2, creatures: 2, items: 2 });
+  assert.deepEqual(outlineCounts(outline), { people: 3, places: 2, factions: 2, lore: 1, creatures: 2, items: 2 });
   // The link to a name nobody has, and the word WorldForge does not use, are gone.
   assert.deepEqual(outline.links.map((link) => link.label).sort(), ["friend of", "guards", "lives in", "member of"]);
   assert.equal(outline.links.find((link) => link.label === "friend of").to, entity("Mira Fenn").ref);

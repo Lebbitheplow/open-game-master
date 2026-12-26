@@ -12,7 +12,8 @@ import { coalesceRefresh } from "@/app/campaigns/[campaignId]/coalesce";
 import { createStreamNotice, createStreamWatchdog } from "@/app/campaigns/[campaignId]/streamWatchdog";
 import {
   appendDmDraft,
-  clearDmDraft,
+  announcePassageRedraw,
+  landDmDraft,
   replaceDmDraft,
   setDmDraftSeq,
   resetLiveStores,
@@ -26,6 +27,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { Chapter } from "@/lib/db/chapters";
 import type { CharacterEvent } from "@/lib/db/character-events";
 import type { ClockTurn } from "@/lib/db/clock-moves";
+import type { CampaignClock } from "@/lib/dm/calendar";
 import type { TurnChangeView } from "@/lib/db/turn-changes";
 import { changesWindow } from "@/lib/sheet-audit-logic";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
@@ -36,6 +38,9 @@ import type { StoredRoll } from "@/lib/db/rolls";
 import type { RollParts } from "@/lib/roll-parts";
 import type { CardLine } from "@/lib/roll-words";
 import type { DmWhisper, InboxWhisper } from "@/lib/db/dm-whispers";
+import { odmLocaleHeaders } from "@/lib/locale";
+import type { Locale } from "@/lib/i18n/translate";
+import { storyLocaleFor, type MessageTranslation, type StoryReader } from "@/lib/story-language-logic";
 import { queuedIntents } from "@/lib/dm/intent-queue";
 import type { CampaignAsk } from "@/lib/db/asks";
 import type { WorldFact } from "@/lib/db/facts";
@@ -209,7 +214,30 @@ export type CampaignLocation = {
   updatedAt: string;
 };
 
+// The language this seat reads the story in and what translating it costs
+// the host (src/lib/dm/story-translation.ts).
+export type StoryLanguage = {
+  // What the page load said of its reader; null from an older host, and
+  // then everyone reads the table's own words.
+  reader: StoryReader | null;
+  // "paid" is translated once the host has turned it on; "none" when no
+  // model would answer.
+  cost: "none" | "free" | "paid";
+  // The other languages read at the table: only for whoever steers the
+  // story, whose switch is shown by them.
+  languages: Locale[];
+};
+
+// The seat's own story language, or null when it reads the table's.
+export function storyLocaleOf(state: Pick<CampaignState, "storyLanguage" | "campaign">): Locale | null {
+  return state.campaign ? storyLocaleFor(state.storyLanguage.reader, state.campaign.gameSettings.tableLanguage) : null;
+}
+
 export type CampaignState = {
+  storyLanguage: StoryLanguage;
+  // Translations on their way to this seat, and ones that failed, by
+  // message.
+  translating: Record<string, "working" | "failed">;
   streamInterrupted: boolean;
   loading: boolean;
   error: string;
@@ -450,6 +478,8 @@ export type CampaignState = {
 };
 
 const initialState: CampaignState = {
+  storyLanguage: { reader: null, cost: "none", languages: [] },
+  translating: {},
   streamInterrupted: false,
   loading: true,
   error: "",
@@ -585,6 +615,15 @@ function upsertBy<T>(list: T[], item: T, key: (entry: T) => string): T[] {
   const next = [...list];
   next[index] = item;
   return next;
+}
+
+// A message sent again for something other than its words (a picture landed,
+// a card was given back) keeps the translation this seat holds; one whose
+// words changed waits for its own. What it hears of a line in another
+// language is on every message it is sent (src/lib/table-delivery.ts).
+function withHeldTranslation(updated: CampaignMessage, held: CampaignMessage): CampaignMessage {
+  const translation: MessageTranslation | undefined = updated.translation ?? (updated.content === held.content ? held.translation : undefined);
+  return translation ? { ...updated, translation } : updated;
 }
 
 // Messages arrive in seq order but for one case: a DM narration written into
@@ -1149,6 +1188,12 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
         // log offers the turn's revert while its time is out (issue #622).
         case "clock_changed": {
           const move = payload.move as ClockTurn | null | undefined;
+          // The header reads the time off the campaign (issue 1607), so it
+          // follows the clock without another snapshot.
+          const clock = payload.clock as CampaignClock | null | undefined;
+          if (state.campaign && clock?.calendar && typeof clock.instant === "number") {
+            next.campaign = { ...state.campaign, clock };
+          }
           if (move?.turnId) {
             next.clockTurns = upsertBy(state.clockTurns.slice(-50), move, (entry) => entry.turnId);
           }
@@ -1267,11 +1312,32 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
           const updated = payload.message as CampaignMessage | undefined;
           if (updated) {
             next.messages = state.messages.map((message) =>
-              message.id === updated.id ? updated : message,
+              message.id === updated.id ? withHeldTranslation(updated, message) : message,
             );
           }
           return next;
         }
+        // A message in this seat's language (src/lib/dm/story-translation.ts).
+        // Every language at the table rides the stream; a seat keeps its own.
+        case "message_translated": {
+          const { messageId, locale, content } = payload as { messageId: string; locale: Locale; content: string };
+          if (locale !== storyLocaleOf(state)) {
+            return next;
+          }
+          next.messages = state.messages.map((message) => (message.id === messageId ? { ...message, translation: { locale, content } } : message));
+          next.translating = withoutKey(state.translating, messageId);
+          return next;
+        }
+        case "message_translating": {
+          const { messageId, locale, state: stage } = payload as { messageId: string; locale: Locale; state: "working" | "failed" };
+          if (locale === storyLocaleOf(state)) {
+            next.translating = { ...state.translating, [messageId]: stage };
+          }
+          return next;
+        }
+        case "story_languages":
+          next.storyLanguage = { ...state.storyLanguage, languages: (payload.languages as Locale[]) ?? [] };
+          return next;
         case "image_ready":
           next.messages = state.messages.map((message) =>
             message.id === payload.messageId
@@ -1342,6 +1408,7 @@ function endsDmTurn(message: CampaignMessage): boolean {
 
 const PERSISTED_EVENTS = [
   "message_added",
+  "message_translated",
   "story_clock_filled",
   "coordination_updated",
   "message_updated",
@@ -1424,6 +1491,8 @@ const PERSISTED_EVENTS = [
   "turn_changed",
 ];
 const EPHEMERAL_EVENTS = [
+  "message_translating",
+  "story_languages",
   // A visual effect planned from a resolved outcome. Worthless after the
   // moment, like a sting, so never replayed.
   "fx",
@@ -1622,7 +1691,7 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
   // retrying and the table keeps what it has), while a refusal still shows.
   const loadSnapshot = useCallback(async (quiet: boolean): Promise<number> => {
     try {
-      const response = await fetch(`/api/campaigns/${campaignId}`);
+      const response = await fetch(`/api/campaigns/${campaignId}`, { headers: odmLocaleHeaders() });
       const answeredBy = answeringOrigin(response.url);
       if (response.status === 401) {
         navigateTo("/");
@@ -1671,6 +1740,9 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
           cast: data.cast ?? [],
           sheets: data.sheets,
           messages: data.messages,
+          // An older host says nothing of it: everyone reads the table's words.
+          storyLanguage: data.storyLanguage ?? { reader: null, cost: "none", languages: [] },
+          translating: Object.fromEntries(((data.storyLanguage?.underWay as string[] | undefined) ?? []).map((id) => [id, "working" as const])),
           rolls: data.rolls,
           pendingRolls: data.pendingRolls ?? [],
           auditLog: data.auditLog ?? [],
@@ -1970,7 +2042,7 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
           // The two values that tick fastest go to the live store, read by
           // the draft bubble and the voice dock alone (liveStore.ts).
           if (eventType === "dm_delta") {
-            appendDmDraft(String(payload.text ?? ""));
+            appendDmDraft(String(payload.text ?? ""), payload.lines, payload.rolls);
           } else if (eventType === "dm_draft_reset") {
             replaceDmDraft(String(payload.text ?? ""));
           } else if (eventType === "dm_draft_seq") {
@@ -1978,7 +2050,9 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
           } else if (eventType === "voice_speaking") {
             setVoiceSpeaking({ userId: String(payload.userId ?? ""), at: Date.now() });
           } else if (eventType === "message_added" && endsDmTurn(payload.message as CampaignMessage)) {
-            clearDmDraft();
+            landDmDraft((payload.message as CampaignMessage).id);
+          } else if (eventType === "message_updated" || eventType === "message_translated") {
+            announcePassageRedraw();
           }
           dispatch({ type: "event", eventType, seq, payload });
           // A control outside this state that follows the GM's turns (the

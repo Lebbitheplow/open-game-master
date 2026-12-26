@@ -1,7 +1,7 @@
 // A database made before the Plan scope of Ask (issue 1227) holds
 // campaign_asks with CHECK (scope IN ('story','rules','sheet')), which
 // refuses a planning ask. The boot schema pass rebuilds the table once
-// (src/lib/db/core.ts rebuildAskScopes): the rows and the index survive, the
+// (src/lib/db/schema/rebuilds.ts rebuildAskScopes): the rows and the index survive, the
 // new scope is accepted, and a second boot changes nothing.
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";

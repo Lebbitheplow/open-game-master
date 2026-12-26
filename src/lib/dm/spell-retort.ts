@@ -14,14 +14,16 @@
 // swing, and taken back when a reaction turns the swing into a miss
 // (takeRetortBack, retort-logic.ts).
 
+import { withActor } from "@/lib/dm/acting-party";
 import { spellKill } from "@/lib/dm/ar-ws-harvest";
+import { fallLines } from "@/lib/dm/foe-falls";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy, patchEnemyConditions, patchEnemyHp, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
 import { spellSaveDcFor } from "@/lib/srd";
-import type { EnemyAttack } from "@/lib/bestiary/statblock";
-import { conditionRollRiders, type ConditionRollRiders } from "@/lib/srd/condition-effects";
+import type { EnemyAttack, EnemyStats, SaveAbility } from "@/lib/bestiary/statblock";
+import type { ConditionRollRiders } from "@/lib/srd/condition-effects";
 import { instancesOf, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { lessenedRetort, retortBack, retortOf, type Retort, type RetortCreature, type WaitingAnswer } from "@/lib/dm/retort-logic";
 import { meetEnemyPart } from "@/lib/dm/enemy-defenses";
@@ -34,16 +36,24 @@ import { castParts, foeTarget, saveSaid } from "@/lib/roll-parts";
 import { isConditionNamed, isNamed, nameChoice } from "@/lib/srd/feature-names";
 import { textKey } from "@/lib/language/text-logic";
 
-// The riders of the attacker's next swing, with what this one spent taken
-// off the creature (the spent condition leaves its row).
-export function spendEnemyRiders(enemy: EncounterEnemy, riders: ConditionRollRiders): ConditionRollRiders {
+// The ability a creature's spell attack is made with, for a condition that
+// weighs on attacks by ability (strife 4, fatigue 4), and undefined for a
+// weapon's, whose printed line names none and is read as a blow.
+export function castAbility(attack: Pick<EnemyAttack, "spellAttack"> | undefined, stats: Pick<EnemyStats, "spellcasting">): SaveAbility | undefined {
+  return attack?.spellAttack ? (stats.spellcasting?.ability ?? "cha") : undefined;
+}
+
+// Takes what a swing spent off the creature (the spent condition leaves its
+// row), and answers the conditions left for its next swing, null when nothing
+// was spent.
+export function spendEnemyRiders(enemy: EncounterEnemy, riders: ConditionRollRiders): string[] | null {
   if (!riders.spent.length) {
-    return riders;
+    return null;
   }
   const live = getEnemy(enemy.id) ?? enemy;
   const cleared = removeConditions(live.conditions, live.conditionMeta, riders.spent);
   patchEnemyConditions(live.id, cleared.conditions, cleared.meta);
-  return conditionRollRiders(cleared.conditions, "attack");
+  return cleared.conditions;
 }
 
 // Ray of Enfeeblement's hit: enfeebled, a Constitution save at the end of
@@ -212,10 +222,12 @@ function agathysFrost(
   if (waits && wouldDrop(campaign.id, live, cold, "cold", true)) {
     return { lines: [waitLine(held.name, AGATHYS, live.displayName, cold, "cold")], waiting: { by: AGATHYS, enemyId: live.id, holderId: held.id, amount: cold, type: "cold", spell: true } };
   }
-  const applied = applyEnemyDamage(campaign, turn, encounter, live, cold, sheets, sheetsById, "cold", { magical: true, spell: true });
+  // The holder's damage, in the attacker's own call.
+  const applied = withActor({ kind: "sheet", ref: held.id }, () => applyEnemyDamage(campaign, turn, encounter, live, cold, sheets, sheetsById, "cold", { magical: true, spell: true }));
   return {
     lines: [
       `${held.name}'s Armor of Agathys freezes ${live.displayName} for ${applied.damageApplied ?? cold} cold damage.`,
+      ...fallLines(applied),
       ...(applied.dead ? spellKill(campaign, encounter, live, held.id, { spell: AGATHYS }) : []),
     ],
   };
@@ -231,10 +243,11 @@ export function landAnswer(campaign: Campaign, turn: DmTurn, answer: WaitingAnsw
   if (!encounter || !live || live.status !== "alive") {
     return [];
   }
-  const applied = applyEnemyDamage(campaign, turn, encounter, live, answer.amount, sheets, sheetsById, answer.type, { magical: true, ...(answer.spell ? { spell: true } : {}), ...(holdVictory ? { holdVictory: true } : {}) });
+  const applied = withActor({ kind: "sheet", ref: answer.holderId }, () => applyEnemyDamage(campaign, turn, encounter, live, answer.amount, sheets, sheetsById, answer.type, { magical: true, ...(answer.spell ? { spell: true } : {}), ...(holdVictory ? { holdVictory: true } : {}) }));
   const holder = getSheetById(answer.holderId)?.name ?? "The character";
   return [
     `${holder}'s ${answer.by} lands now that the hit stands: ${live.displayName} takes ${applied.damageApplied ?? answer.amount} ${answer.type} damage${applied.dead ? " and falls" : ""}.`,
+    ...fallLines(applied),
     ...(applied.dead && answer.spell ? spellKill(campaign, encounter, live, answer.holderId, { spell: answer.by }) : []),
   ];
 }
@@ -311,12 +324,12 @@ export function spellRetort(
         waiting.push({ by: "Fire Shield", enemyId: live.id, holderId: target.id, amount: rolled, type, spell: true });
         lines.push(waitLine(target.name, "Fire Shield", live.displayName, rolled, type));
       } else {
-        const applied = applyEnemyDamage(campaign, turn, encounter, live, rolled, sheets, sheetsById, type, { magical: true, spell: true });
+        const applied = withActor({ kind: "sheet", ref: target.id }, () => applyEnemyDamage(campaign, turn, encounter, live, rolled, sheets, sheetsById, type, { magical: true, spell: true }));
         by.push("Fire Shield");
         shares["Fire Shield"] = live.currentHp - hpOf(live.id);
         lines.push(`${target.name}'s Fire Shield sears ${live.displayName} for ${applied.damageApplied ?? rolled} ${type} damage.`);
         // The shield killed it: Grim Harvest for its bearer (ar-ws-harvest.ts).
-        lines.push(...(applied.dead ? spellKill(campaign, encounter, live, target.id, { spell: "Fire Shield" }) : []));
+        lines.push(...fallLines(applied), ...(applied.dead ? spellKill(campaign, encounter, live, target.id, { spell: "Fire Shield" }) : []));
       }
     }
   }
@@ -383,5 +396,5 @@ export function curseBurn(
   const applied = applyEnemyDamage(campaign, turn, encounter, enemy, rolled, sheets, sheetsById, rider.type, { magical: true, spell: true });
   // The curse's own necrotic killed it (ar-ws-harvest.ts).
   const onKill = applied.dead ? spellKill(campaign, encounter, enemy, casterId, { spell: "Bestow Curse" }) : [];
-  return [`Bestow Curse: ${rolled} necrotic more to ${enemy.displayName}.`, ...onKill].join(" ");
+  return [`Bestow Curse: ${rolled} necrotic more to ${enemy.displayName}.`, ...fallLines(applied), ...onKill].join(" ");
 }

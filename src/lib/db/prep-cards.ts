@@ -19,11 +19,12 @@ type Row = {
   cues: string;
   trigger: string;
   role: string;
+  secret_id: string;
   created_at: string;
   updated_at: string;
 };
 
-const COLUMNS = "id, campaign_id, card_id, source_id, source_title, kind, title, body, cues, trigger, role, created_at, updated_at";
+const COLUMNS = "id, campaign_id, card_id, source_id, source_title, kind, title, body, cues, trigger, role, secret_id, created_at, updated_at";
 
 function mapRow(row: Row): PrepCard {
   return {
@@ -38,6 +39,7 @@ function mapRow(row: Row): PrepCard {
     cues: row.cues,
     trigger: row.trigger,
     role: normalizePrepRole(row.role),
+    secretId: row.secret_id,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };

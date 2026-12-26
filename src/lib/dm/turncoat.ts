@@ -42,6 +42,12 @@ export function registerFightStarter(start: FightStarter) {
   fightStarter = start;
 }
 
+// The same starter for the board's own surprises (a mimic, a statue that
+// wakes: moving-parts-run.ts), which sit below encounter-tools as this does.
+export function startFightWith(campaign: Campaign, name: string, summary: string): ToolResult | null {
+  return fightStarter ? fightStarter(campaign, name, summary) : null;
+}
+
 export type TurnOutcome = {
   companion: string;
   response: DepartureResponse;

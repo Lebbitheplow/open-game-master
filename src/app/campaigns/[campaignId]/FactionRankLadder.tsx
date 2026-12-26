@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Minus, Plus } from "lucide-react";
+import { ChevronDown, Lock, Minus, Plus } from "lucide-react";
 import { useId, useState } from "react";
 import { cn } from "@/lib/cn";
 import { REPUTATION_MAX, REPUTATION_MIN, reputationLabel } from "@/lib/dm/faction-logic";
@@ -16,7 +16,8 @@ import { KitButton } from "./PanelKit";
 // the server settles the ranks it crosses.
 
 export type RankView = Omit<FactionRank, "hook"> & { hook?: string };
-export type Worshipper = { id: string; name: string; favour: number; patron: boolean; rankId: string | null };
+// nextRankId arrives from a host with private favour.
+export type Worshipper = { id: string; name: string; favour: number; patron: boolean; rankId: string | null; nextRankId?: string | null };
 
 const STEPS = Array.from({ length: REPUTATION_MAX - REPUTATION_MIN + 1 }, (_, index) => REPUTATION_MIN + index);
 const signed = (step: number) => `${step > 0 ? "+" : ""}${step}`;
@@ -48,7 +49,7 @@ export function StandingSteps({
   const t = useT();
   const rankAt = new Map(ranks.map((rank) => [rank.at, rank]));
   return (
-    <div className="mt-1 flex items-center gap-1" role="group" aria-label={label} title={t("The party is {word} to them", { word: reputationLabel(t, standing) })}>
+    <div className="mt-1 flex flex-wrap items-center gap-1" role="group" aria-label={label} title={t("The party is {word} to them", { word: reputationLabel(t, standing) })}>
       {STEPS.map((step) => (
         <button
           key={step}
@@ -79,7 +80,7 @@ export function FactionRankLadder({ ranks, rankId, nextRankId }: { ranks: readon
   }
   const held = ranks.find((rank) => rank.id === rankId) ?? null;
   return (
-    <div className="mt-1 space-y-1" data-faction-ranks="">
+    <div className="mt-1 flex flex-col items-start gap-1" data-faction-ranks="">
       {held ? (
         <p key={held.id} className="count-pop text-xs text-amber-200" data-rank-held={held.id}>
           {held.at > 0 ? t("Rank: {name}", { name: held.name }) : t("Marked as: {name}", { name: held.name })}
@@ -96,7 +97,7 @@ export function FactionRankLadder({ ranks, rankId, nextRankId }: { ranks: readon
         {t("What its ranks bring")}
       </button>
       {open ? (
-        <ul id={listId} className="stagger mt-1 space-y-1">
+        <ul id={listId} className="stagger mt-1 w-full space-y-1">
           {[...ranks].sort((a, b) => b.at - a.at).map((rank) => (
             <li
               key={rank.id}
@@ -117,60 +118,83 @@ export function FactionRankLadder({ ranks, rankId, nextRankId }: { ranks: readon
   );
 }
 
-// A god's worshippers, each with their own favour and rank.
+// A god's worshippers. The reader's own characters (every one, for whoever
+// steers the story) carry their favour and rank; the rest are named and no
+// more, which is all the server sends of them. `keptPrivate`: the host keeps
+// them so, and the reader is told it.
 export function WorshipperFavour({
   worshippers,
+  faithful = [],
   ranks,
   steersStory,
+  keptPrivate = false,
   onSet,
 }: {
   worshippers: readonly Worshipper[];
+  faithful?: ReadonlyArray<{ id: string; name: string }>;
   ranks: readonly RankView[];
   steersStory: boolean;
+  keptPrivate?: boolean;
   onSet: (characterId: string, step: number) => void;
 }) {
   const t = useT();
-  if (!worshippers.length) {
+  const others = faithful.filter((entry) => !worshippers.some((worshipper) => worshipper.id === entry.id));
+  if (!worshippers.length && !others.length) {
     return <p className="mt-1 text-[11px] text-stone-500">{t("Nobody worships this god yet. A player names a patron on their character's sheet.")}</p>;
   }
   return (
-    <ul className="stagger mt-1 space-y-1">
-      {worshippers.map((worshipper) => {
-        const rank = ranks.find((entry) => entry.id === worshipper.rankId) ?? null;
-        return (
-          <li key={worshipper.id} className="reveal">
-            <p className="flex flex-wrap items-center gap-x-1.5 text-[11px] text-stone-300">
-              <span className="font-medium">{worshipper.name}</span>
-              {!worshipper.patron ? <span className="text-stone-500">{t("(not a worshipper)")}</span> : null}
-              {rank ? (
-                <span key={rank.id} className="count-pop text-amber-200">
-                  {rank.name}
-                </span>
-              ) : null}
-            </p>
-            <div className="flex flex-wrap items-center gap-1">
-              <StandingSteps
-                standing={worshipper.favour}
-                ranks={ranks}
-                enabled={steersStory}
-                label={t("{name}'s favour", { name: worshipper.name })}
-                onSet={(step) => onSet(worshipper.id, step)}
-              />
-              {/* The ladder's steps are too small for a finger; these are not. */}
-              {steersStory ? (
-                <span className="flex items-center gap-0.5">
-                  <KitButton tone="icon" always disabled={worshipper.favour <= REPUTATION_MIN} aria-label={t("Lower {name}'s favour", { name: worshipper.name })} onClick={() => onSet(worshipper.id, worshipper.favour - 1)}>
-                    <Minus className="size-3.5" />
-                  </KitButton>
-                  <KitButton tone="icon" always disabled={worshipper.favour >= REPUTATION_MAX} aria-label={t("Raise {name}'s favour", { name: worshipper.name })} onClick={() => onSet(worshipper.id, worshipper.favour + 1)}>
-                    <Plus className="size-3.5" />
-                  </KitButton>
-                </span>
-              ) : null}
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+    <div className="mt-1 space-y-1">
+      {worshippers.length ? (
+        <ul className="stagger space-y-1">
+          {worshippers.map((worshipper) => {
+            const rank = ranks.find((entry) => entry.id === worshipper.rankId) ?? null;
+            return (
+              <li key={worshipper.id} className="reveal">
+                <p className="flex flex-wrap items-center gap-x-1.5 text-[11px] text-stone-300">
+                  <span className="font-medium">{worshipper.name}</span>
+                  {!worshipper.patron ? <span className="text-stone-500">{t("(not a worshipper)")}</span> : null}
+                  {rank ? (
+                    <span key={rank.id} className="count-pop text-amber-200">
+                      {rank.name}
+                    </span>
+                  ) : null}
+                </p>
+                <div className="flex flex-wrap items-center gap-1">
+                  <StandingSteps
+                    standing={worshipper.favour}
+                    ranks={ranks}
+                    enabled={steersStory}
+                    label={t("{name}'s favour", { name: worshipper.name })}
+                    onSet={(step) => onSet(worshipper.id, step)}
+                  />
+                  {/* The ladder's steps are too small for a finger; these are not. */}
+                  {steersStory ? (
+                    <span className="flex items-center gap-0.5">
+                      <KitButton tone="icon" always disabled={worshipper.favour <= REPUTATION_MIN} aria-label={t("Lower {name}'s favour", { name: worshipper.name })} onClick={() => onSet(worshipper.id, worshipper.favour - 1)}>
+                        <Minus className="size-3.5" />
+                      </KitButton>
+                      <KitButton tone="icon" always disabled={worshipper.favour >= REPUTATION_MAX} aria-label={t("Raise {name}'s favour", { name: worshipper.name })} onClick={() => onSet(worshipper.id, worshipper.favour + 1)}>
+                        <Plus className="size-3.5" />
+                      </KitButton>
+                    </span>
+                  ) : null}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+      {worshippers.length && keptPrivate && !steersStory ? (
+        <p className="flex items-center gap-1 text-[11px] text-stone-500" data-favour-private="">
+          <Lock aria-hidden className="size-3 shrink-0" />
+          {t("Only you and whoever runs the story see this favour.")}
+        </p>
+      ) : null}
+      {others.length ? (
+        <p className="reveal text-[11px] text-stone-400" data-faithful="">
+          {t("Worshipped by {names}", { names: others.map((entry) => entry.name).join(", ") })}
+        </p>
+      ) : null}
+    </div>
   );
 }

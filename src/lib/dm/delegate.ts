@@ -4,17 +4,22 @@ import {
   getActiveEncounter,
   getEnemy,
   listEnemies,
+  type Encounter,
   type EncounterEnemy,
 } from "@/lib/db/encounters";
 import { approachTurn, runAway } from "@/lib/dm/enemy-flight";
 import { fleeHold, holdsCalm } from "@/lib/dm/flee-logic";
+import { brokenTurn } from "@/lib/dm/morale-turn";
+import { settleFinding } from "@/lib/dm/enemy-found";
+import { sightedLine } from "@/lib/dm/enemy-found-logic";
+import { hiddenNow } from "@/lib/dm/board-hidden";
 import { getBattleMapForEncounter } from "@/lib/db/battle-maps";
 import { getTokenByRef } from "@/lib/db/battle-maps";
 import type { BattleToken } from "@/lib/battlemap/types";
 import { tilesApart } from "@/lib/dm/board-reach";
 
 import { getCampaignMessage, insertCampaignMessage, setMessageVariants } from "@/lib/db/messages";
-import { listSheets } from "@/lib/db/sheets";
+import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { effectiveAcFor } from "@/lib/srd";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { arcTextTimeoutMs } from "@/lib/model-client";
@@ -35,8 +40,15 @@ import { enqueueNarrationAudio } from "@/lib/tts";
 import { mergeLines } from "@/lib/dm/speech";
 import { modelLines } from "@/lib/dm/speech-lines";
 import { extractStoryText, stripReasoningArtifacts } from "@/lib/story-prompt";
-import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { canEnemyAct } from "@/lib/dm/can-act";
+import { rallyTurn } from "@/lib/dm/rally-turn";
+import { searchTurn } from "@/lib/dm/enemy-search-turn";
+import { WITS_WORDS } from "@/lib/dm/intent";
+import { aimHold, witsIn } from "@/lib/dm/wits";
+import { dominationOrderOf, otherSide, type CombatSide } from "@/lib/dm/combat-sides-logic";
+import { sideOf, type Combatant } from "@/lib/dm/combatant";
+import { isDefeated } from "@/lib/dm/knockout";
+import { rankFoes } from "@/lib/dm/wits-turn";
 import { incapacitatedBy } from "@/lib/dm/condition-logic";
 import { spellTurnHold } from "@/lib/srd/condition-effect-queries";
 import { attackLine, attackStopOf, standStillLine, stillFromStop } from "@/lib/dm/turn-lines-logic";
@@ -89,28 +101,40 @@ function describeEnemy(enemy: EncounterEnemy): string {
     .join(" ");
 }
 
-function describeParty(
-  sheets: CharacterSheet[],
+function describeFoes(
+  foes: Combatant[],
   distances: Map<string, number | null>,
 ): string {
-  return sheets
-    .map((sheet) => {
-      const feet = distances.get(sheet.id);
+  return foes
+    .map((foe) => {
+      const body = foe.kind === "sheet" ? foe.sheet : foe.enemy;
+      const feet = distances.get(foe.id);
       const where = feet === null || feet === undefined ? "" : `, ${feet} ft. away`;
-      const state = sheet.conditions.length ? `, ${sheet.conditions.join(", ")}` : "";
-      return `- ${sheet.name} (id ${sheet.id}): ${sheet.currentHp} of ${sheet.maxHp} hit points, AC ${effectiveAcFor(sheet)}${where}${state}`;
+      const state = body.conditions.length ? `, ${body.conditions.join(", ")}` : "";
+      return `- ${foe.name} (id ${foe.id}): ${body.currentHp} of ${body.maxHp} hit points, AC ${foe.kind === "sheet" ? effectiveAcFor(foe.sheet) : foe.enemy.ac}${where}${state}`;
     })
     .join("\n");
 }
 
+// How this monster fights and whom the engine expects it to go for (issue
+// 1501, step 4: its wits, src/lib/dm/intent.ts), in one line of this small
+// call's own prompt. The storyteller's prompt carries none of it. Advice and
+// no more: whatever target the model names is played, and the line only says
+// what the engine itself would do with the turn.
+function describeWits(encounter: Encounter, enemy: EncounterEnemy, likely: Combatant): string {
+  const wits = witsIn(encounter, enemy);
+  return `${wits ? `${WITS_WORDS[wits]} ` : ""}Likely target: ${likely.name} (id ${likely.id}).`;
+}
+
 // One decision for one monster. Returns null when the model is unreachable or
 // answers with nonsense, and the caller falls back to the engine's own
-// nearest-target basic attack, so a delegated monster's turn can never
-// silently vanish because a model was having a bad day.
+// basic attack on the target its wits pick, so a delegated monster's turn
+// can never silently vanish because a model was having a bad day.
 async function decideMonsterTurn(
   campaign: Campaign,
   enemy: EncounterEnemy,
-  party: string,
+  foes: string,
+  wits: string,
 ): Promise<MonsterDecision | null> {
   const { message, error } = await trackUtilityCall(campaign.id, "monster", () =>
     requestUtilityMessage(
@@ -119,7 +143,7 @@ async function decideMonsterTurn(
         { role: "system", content: MONSTER_SYSTEM },
         {
           role: "user",
-          content: `The monster:\n${describeEnemy(enemy)}\n\nThe party it can see:\n${party}`,
+          content: `The monster:\n${describeEnemy(enemy)}\n\nHow it fights: ${wits}\n\n${foes}`,
         },
       ],
       { meta: { task: "monster_turn" }, timeoutMs: arcTextTimeoutMs() },
@@ -149,6 +173,22 @@ function livingEnemies(campaignId: string): EncounterEnemy[] {
   return listEnemies(encounter.id)
     .filter((enemy) => enemy.status === "alive" && enemy.currentHp > 0)
     .sort((a, b) => (b.initiative ?? 0) - (a.initiative ?? 0));
+}
+
+// Everyone standing against a side: characters by their sheets and not by
+// the order, which a person may run the monsters before it is set, and the
+// creatures fighting on the other side, less any the party has not been shown.
+function standingAgainst(campaignId: string, encounter: Encounter, side: CombatSide): Combatant[] {
+  const against = otherSide(side);
+  const unseen = hiddenNow(encounter.id);
+  return [
+    ...listSheets(campaignId)
+      .filter((sheet) => sheet.currentHp > 0 && !encounter.awayIds.includes(sheet.id) && sideOf(encounter, "sheet", sheet.id, sheet) === against)
+      .map((sheet) => ({ kind: "sheet" as const, id: sheet.id, name: sheet.name, side: against, sheet })),
+    ...listEnemies(encounter.id)
+      .filter((row) => !isDefeated(row) && !unseen.has(row.id) && sideOf(encounter, "enemy", row.id, row) === against)
+      .map((row) => ({ kind: "enemy" as const, id: row.id, name: row.displayName, side: against, enemy: row })),
+  ];
 }
 
 // Why the engine would refuse this enemy its action now, or null.
@@ -203,19 +243,29 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
           }
           continue;
         }
-        // Re-read the party inside the loop: the first goblin may have
-        // dropped the target the second one was about to pick.
-        const sheets = listSheets(campaign.id).filter((sheet) => sheet.currentHp > 0);
-        if (!sheets.length) {
-          break;
+        // Whoever stands against it now, read inside the loop: the first
+        // goblin may have dropped the target the second one was about to
+        // pick. By side, as the server's own play reads it (combatant.ts):
+        // the enemies for a creature the party dominates, and that creature
+        // among the marks of the ones it now fights. Its friends were shown
+        // to it as "the party it can see", and every blow was refused.
+        const side = sideOf(encounter, "enemy", enemy.id);
+        const foes = standingAgainst(campaign.id, encounter, side);
+        if (!foes.length) {
+          continue;
+        }
+        // An NPC travelling with the party is the GM's to play.
+        if (enemy.npcId && side === "party") {
+          notes.push(standStillLine(enemy.displayName, { why: "other" }));
+          continue;
         }
         const map = getBattleMapForEncounter(encounter.id);
         const attacker = map ? getTokenByRef(map.id, enemy.id) : null;
         const distances = new Map<string, number | null>(
-          sheets.map((sheet) => {
-            const token = map ? getTokenByRef(map.id, sheet.id) : null;
+          foes.map((foe) => {
+            const token = map ? getTokenByRef(map.id, foe.id) : null;
             return [
-              sheet.id,
+              foe.id,
               attacker && token ? feetBetween(attacker, token) : null,
             ];
           }),
@@ -227,6 +277,20 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
         if (fleeHold(fresh.conditions)) {
           const everyone = listSheets(campaign.id);
           notes.push(runAway(campaign, turn, fresh, everyone, new Map(everyone.map((sheet) => [sheet.id, sheet])), fleeHold(fresh.conditions) ?? "fleeing"));
+          continue;
+        }
+        // Nor is a broken nerve (issue 1501, morale-turn.ts): it gets away or yields.
+        const table = listSheets(campaign.id);
+        const broke = brokenTurn(campaign, turn, fresh, table, new Map(table.map((sheet) => [sheet.id, sheet])));
+        if (broke) {
+          notes.push(broke);
+          continue;
+        }
+        // A leader whose side has broken calls it back (rally-turn.ts): the
+        // engine's to play, with no word asked of the monster's model.
+        const rallied = rallyTurn(campaign, turn, fresh);
+        if (rallied) {
+          notes.push(rallied);
           continue;
         }
         if (holdsCalm(fresh.conditions)) {
@@ -241,11 +305,48 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
             continue;
           }
         }
-        const decision = await decideMonsterTurn(
-          campaign,
-          enemy,
-          describeParty(sheets, distances),
-        );
+        // "The party it can see": a hero its side has not found is left out
+        // of what the monster's model is shown and of the fallback's nearest
+        // target (issue 1501, enemy-found.ts), so its choice is not one the
+        // engine then refuses. One in its side's plain view is found here.
+        const inSight = foes.flatMap((foe): Combatant[] => {
+          if (foe.kind !== "sheet") {
+            return [foe];
+          }
+          const settled = settleFinding(campaign, encounter, fresh, foe.sheet);
+          if (settled.note) {
+            notes.push(sightedLine(foe.name));
+          }
+          return settled.found ? [{ ...foe, sheet: getSheetById(foe.id) ?? foe.sheet }] : [];
+        });
+        if (!inSight.length) {
+          notes.push(searchTurn(campaign, turn, fresh, enemy.displayName) ?? standStillLine(enemy.displayName, { why: "no_target" }));
+          continue;
+        }
+        // Whom its wits send it for among them (wits-turn.ts): said to the
+        // monster's model, and played if that model gives no usable answer.
+        const fight = getActiveEncounter(campaign.id) ?? encounter;
+        // Nor is it shown one it cannot strike at all (its charmer, a hero in
+        // another creature's belly): the model's choice of them was refused
+        // and the turn lost.
+        const open = inSight.filter((foe) => !aimHold(fresh, foe.kind === "sheet" ? foe.sheet : foe.enemy).barred);
+        // A Dominate spell's order says whom it attacks, and no model is asked.
+        const order = dominationOrderOf(fresh.conditions, fresh.conditionMeta as Record<string, Record<string, unknown>>);
+        const sent = open.find((foe) => foe.id === order);
+        const [first] = rankFoes(campaign, fight, fresh, open);
+        const likely = sent ?? open.find((foe) => foe.id === first?.id);
+        if (!likely) {
+          notes.push(standStillLine(enemy.displayName, { why: "no_target" }));
+          continue;
+        }
+        const decision = sent
+          ? null
+          : await decideMonsterTurn(
+              campaign,
+              enemy,
+              `${side === "party" ? "The foes it can see" : "The party it can see"}:\n${describeFoes(open, distances)}`,
+              describeWits(fight, fresh, likely),
+            );
         // Falling back is a run from the party that keeps it in the fight:
         // a Dash and the walk away (enemy-flight.ts).
         if (decision?.action === "retreat") {
@@ -253,13 +354,13 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
           notes.push(runAway(campaign, turn, fresh, everyone, new Map(everyone.map((sheet) => [sheet.id, sheet])), "falling back"));
           continue;
         }
-        // No usable decision: the nearest living target and a plain attack,
+        // No usable decision: a plain attack on the target its wits pick,
         // which is exactly what the engine's own skipped-enemy fallback does.
         const call = decision
           ? monsterAdjudication(enemy.id, decision)
           : {
               name: "enemy_attack",
-              args: { enemyId: enemy.id, targetCharacterId: nearest(sheets, distances) },
+              args: { enemyId: enemy.id, targetCharacterId: likely.id },
             };
         if (!call) {
           notes.push(`${enemy.displayName} holds.`);
@@ -274,7 +375,7 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
           // told why in its own words: the tool's sentence, written for the
           // model, used to go to the table whole (issue #666).
           const stop = outcome.why ? attackStopOf(outcome.why.stop) : null;
-          const target = sheets.find((sheet) => sheet.id === call.args.targetCharacterId)?.name ?? "its target";
+          const target = foes.find((foe) => foe.id === call.args.targetCharacterId)?.name ?? "its target";
           // Its turn not come yet stops any of its actions, not only an attack.
           notes.push(
             stop === "turn"
@@ -328,22 +429,6 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
     publishWithSeq(campaign.id, seq, "message_added", { message });
   }
   return { notes };
-}
-
-function nearest(
-  sheets: CharacterSheet[],
-  distances: Map<string, number | null>,
-): string {
-  let best = sheets[0]?.id ?? "";
-  let bestFeet = Number.POSITIVE_INFINITY;
-  for (const sheet of sheets) {
-    const feet = distances.get(sheet.id);
-    if (feet !== null && feet !== undefined && feet < bestFeet) {
-      best = sheet.id;
-      bestFeet = feet;
-    }
-  }
-  return best;
 }
 
 function summarizeMonsterCall(

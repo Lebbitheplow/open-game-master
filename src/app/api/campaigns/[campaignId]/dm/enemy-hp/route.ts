@@ -7,6 +7,8 @@ import { recordFightCorrection } from "@/lib/db/turn-ledger";
 import { enemyHpCorrection } from "@/lib/dm/catalog-enemy-hp";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { fixEnemyHp } from "@/lib/dm/enemy-hp-fix";
+import { engineLine } from "@/lib/i18n/engine-lines";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -24,22 +26,23 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
+  const t = requestT(request);
   const context = await requireDm(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Name the enemy and the hit points it now has." }, { status: 400 });
+    return Response.json({ error: t("Name the enemy and the hit points it now has.") }, { status: 400 });
   }
   const encounter = getActiveEncounter(campaignId);
   const enemy = getEnemy(parsed.data.enemyId);
   if (!encounter || !enemy || enemy.encounterId !== encounter.id) {
-    return Response.json({ error: "That enemy is not in the fight running now." }, { status: 404 });
+    return Response.json({ error: t("That enemy is not in the fight running now.") }, { status: 404 });
   }
   const correction = enemyHpCorrection(enemy, parsed.data.currentHp);
   if ("error" in correction) {
-    return Response.json({ error: correction.error }, { status: 409 });
+    return Response.json({ error: engineLine(correction.error, t) }, { status: 409 });
   }
   // The fix and its ledger row (issue #460) land together: the fight's
   // latest AI turn is the one corrected, inferred, since the fix names only

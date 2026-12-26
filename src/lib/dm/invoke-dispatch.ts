@@ -44,6 +44,7 @@ import { takeStartleSting } from "@/lib/dm/scare";
 import { handleDismount, handleMountUp } from "@/lib/dm/mount-tools";
 import { handleItemCall } from "@/lib/dm/gear-tool";
 import { handleHideOrReveal } from "@/lib/dm/board-secrets";
+import { handleShiftGround } from "@/lib/dm/shift-ground";
 import {
   handleDamageObject,
   handlePassTime,
@@ -63,13 +64,9 @@ import { handleAdjustReputation, handleFactionNote } from "@/lib/dm/faction-tool
 import { handleStoryMark } from "@/lib/dm/story-tool";
 import { handleBuyItem, handleHaggle, handleOpenShop, handleSellItem } from "@/lib/dm/shop-tools";
 import { handleGenerateSettlement } from "@/lib/dm/settlement-tools";
-import {
-  handleLocationCall,
-  handleRecordEvent,
-  handleRequestPlayerInput,
-  modelCallArguments,
-  oneCastingCall,
-} from "@/lib/dm/turn";
+import { handleLocationCall } from "@/lib/dm/turn-location";
+import { handleRecordEvent, handleRequestPlayerInput } from "@/lib/dm/turn-player-tools";
+import { modelCallArguments, oneCastingCall } from "@/lib/dm/turn-tools";
 import { imagesAvailable } from "@/lib/capabilities";
 import { imageProducerReady } from "@/lib/image-generate";
 import { handleGenerateImage } from "@/lib/dm/images";
@@ -116,6 +113,8 @@ export type DispatchContext = {
   // a delegated turn). Its request_roll is marked as asked for, as the turn
   // loop's is (invoke-roll.ts aiAsked).
   aiCall?: boolean;
+  // The server's own call (ai-gate.ts GateContext.engine).
+  engine?: boolean;
 };
 
 export async function dispatchAdjudication(
@@ -185,10 +184,12 @@ async function dispatchCall(
   // A connected agent program is held to its player's words as the AI is
   // (src/lib/dm/player-word.ts); at a table in another language they are
   // read once first.
-  await prepareWordFor(campaign, turn ?? null, coerced, name);
+  if (!context.engine) {
+    await prepareWordFor(campaign, turn ?? null, coerced, name);
+  }
   // The model's damage, healing and binding conditions are the server's to
   // roll (src/lib/dm/ai-gate.ts); the console keeps its free hand.
-  const gated = context.serverBuilt ? { args: coerced } : gateAiCall(name, coerced, { campaign, turn, sheetsById });
+  const gated = context.serverBuilt ? { args: coerced } : gateAiCall(name, coerced, { campaign, turn, sheetsById, engine: context.engine });
   if ("result" in gated) {
     return gated.result;
   }
@@ -378,6 +379,8 @@ function engineCall(
       return handleItemCall(campaign, rawArguments, sheets, sheetsById, turn);
     case "hide_or_reveal":
       return handleHideOrReveal(campaign, rawArguments);
+    case "shift_ground":
+      return handleShiftGround(campaign, turn, rawArguments);
     case "damage_object":
       return handleDamageObject(rawArguments, campaign, turn);
     case "add_companion":

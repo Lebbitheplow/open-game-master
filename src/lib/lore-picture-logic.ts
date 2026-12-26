@@ -15,15 +15,11 @@ import { leadOf } from "./worldforge/account.ts";
 // start of the entry is what is painted; the rest would only be cut.
 export const LORE_PICTURE_WORDS = 420;
 
-// The entry as plain words for a painter: no secret passage, no markdown
+// The entry as plain words for a painter: no secret passage, none in a
+// language somebody may not read, no markdown
 // marks, and a [[link]] read as the name it shows.
 export function lorePictureText(body: string, max = LORE_PICTURE_WORDS): string {
-  const open = stripSecretBlocks(body);
-  // A secret fence left open (no closing :::) hides the rest of the entry
-  // from players, so it hides it from the painter too.
-  const unclosed = open.search(/^[ \t]*:::secret[ \t]*$/m);
-  const shown = unclosed >= 0 ? open.slice(0, unclosed) : open;
-  const plain = shown
+  const plain = stripSecretBlocks(body)
     .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, "$2")
     .replace(/\[\[([^\]]+)\]\]/g, "$1")
     .replace(/^[ \t]*:::[^\n]*$/gm, "")

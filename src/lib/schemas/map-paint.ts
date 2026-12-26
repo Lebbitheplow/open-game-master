@@ -11,6 +11,7 @@ import {
   SCENE_LIMITS,
   ZONE_KINDS,
 } from "@/lib/battlemap/scene";
+import { PART_AFTER, PART_LIMITS, PART_SKILLS, PART_STYLES, PART_WHO } from "@/lib/battlemap/moving-parts";
 import { isUploadedImagePath } from "@/lib/uploads";
 
 // What a paint request looks like on the wire, shared by the studio (the
@@ -130,3 +131,45 @@ export function hasScene(body: z.infer<typeof sceneRequestSchema>): boolean {
       body.ambience,
   );
 }
+
+// A map's moving parts (src/lib/battlemap/moving-parts.ts), handed over whole
+// and cleaned against the map they land on. What a part has done on a live
+// board is the server's: a `state` sent with one is dropped here.
+const brush = z.enum(BRUSHES as unknown as [string, ...string[]]);
+const travel = z.number().int().min(-PART_LIMITS.travel).max(PART_LIMITS.travel);
+const who = z.enum(PART_WHO).default("any");
+const dc = z.number().int().min(1).max(PART_LIMITS.dc);
+const partSchema = z.object({
+  id: z.string().max(40).optional(),
+  name: z.string().trim().max(PART_LIMITS.name).default(""),
+  tiles: z.array(xy).min(1).max(PART_LIMITS.tiles),
+  pads: z.array(xy).max(PART_LIMITS.pads).default([]),
+  does: z.discriminatedUnion("kind", [
+    z.object({ kind: z.literal("ground"), to: brush, each: z.boolean().default(false) }),
+    z.object({ kind: z.literal("grow"), to: brush }),
+    z.object({ kind: z.literal("close"), to: brush }),
+    z.object({ kind: z.literal("move"), dx: travel, dy: travel, leaves: brush }),
+    z.object({ kind: z.literal("turn") }),
+    z.object({ kind: z.literal("prop"), name: z.string().trim().max(PART_LIMITS.name), stamp: z.string().max(64).default("") }),
+    z.object({ kind: z.literal("creature"), monster: z.string().trim().max(80) }),
+    z.object({ kind: z.literal("trap"), trap: z.string().trim().max(80) }),
+    z.object({ kind: z.literal("map"), mapId: z.string().max(80).default(""), name: z.string().trim().max(120).default("") }),
+  ]),
+  on: z.discriminatedUnion("kind", [
+    z.object({ kind: z.literal("step"), who, all: z.boolean().default(false) }),
+    z.object({ kind: z.literal("leave"), who }),
+    z.object({ kind: z.literal("use"), check: z.object({ skill: z.enum(PART_SKILLS), dc, fails: z.boolean().default(false) }).nullable().default(null) }),
+    z.object({ kind: z.literal("round"), round: z.number().int().min(1).max(99), every: z.number().int().min(0).max(PART_LIMITS.rounds).default(0) }),
+    z.object({ kind: z.literal("found") }),
+    z.object({ kind: z.literal("broken") }),
+    z.object({ kind: z.literal("hand") }),
+  ]),
+  delay: z.number().int().min(0).max(PART_LIMITS.rounds).default(0),
+  after: z.enum(PART_AFTER).default("once"),
+  rounds: z.number().int().min(1).max(PART_LIMITS.rounds).default(1),
+  shown: z.boolean().default(false),
+  spot: dc.nullable().default(null),
+  leap: dc.nullable().default(null),
+  style: z.enum(PART_STYLES).optional(),
+});
+export const movingPartsSchema = z.array(partSchema).max(PART_LIMITS.parts);

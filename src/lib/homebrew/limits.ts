@@ -3,6 +3,7 @@ import { RACE_LIMITS } from "@/lib/homebrew/race-data";
 import { SPECIES_APPEARANCE_MAX } from "@/lib/homebrew/species-pictures-logic";
 import { BACKGROUND_LIMITS } from "@/lib/homebrew/background-data";
 import { GEAR_LIMITS } from "@/lib/homebrew/item-data";
+import { DICTIONARY_LIMITS } from "@/lib/language/dictionary-logic";
 import { HOMEBREW_NAME_MAX, type HomebrewKind } from "@/lib/schemas/homebrew";
 
 // The lists and texts a homebrew entry holds more of than it keeps, each
@@ -154,6 +155,16 @@ export function homebrewLimitProblems(kind: HomebrewKind, raw: unknown): LimitPr
     const kit = Array.isArray(grants.equipment) ? grants.equipment.filter((line) => typeof line === "string" && line.trim()).length : 0;
     if (kit > BACKGROUND_LIMITS.kit) {
       out.push({ field: "grants.equipment", text: `The starting kit holds ${kit} items, and a kit keeps ${BACKGROUND_LIMITS.kit} at most. Remove some.`, message: { key: "The starting kit holds {count} items, and a kit keeps {maximum} at most. Remove some.", vars: { count: String(kit), maximum: String(BACKGROUND_LIMITS.kit) } } });
+    }
+  }
+  if (kind === "language") {
+    const dictionary = typeof data.dictionary === "string" ? data.dictionary.trim().length : 0;
+    if (dictionary > DICTIONARY_LIMITS.dictionary) {
+      out.push({ field: "dictionary", text: `The dictionary runs to ${count(dictionary)} characters, and a language keeps ${count(DICTIONARY_LIMITS.dictionary)} at most. Shorten it.`, message: { key: "The dictionary runs to {count} characters, and a language keeps {maximum} at most. Shorten it.", vars: { count: String(count(dictionary)), maximum: String(count(DICTIONARY_LIMITS.dictionary)) } } });
+    }
+    const guide = typeof data.guide === "string" ? data.guide.trim().length : 0;
+    if (guide > DICTIONARY_LIMITS.guide) {
+      out.push({ field: "guide", text: `The notes on speaking it run to ${count(guide)} characters, and a language keeps ${count(DICTIONARY_LIMITS.guide)} at most. Shorten them.`, message: { key: "The notes on speaking it run to {count} characters, and a language keeps {maximum} at most. Shorten them.", vars: { count: String(count(guide)), maximum: String(count(DICTIONARY_LIMITS.guide)) } } });
     }
   }
   // Every kind's description, which "Start from the books" copies whole.

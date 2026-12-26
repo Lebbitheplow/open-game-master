@@ -1,6 +1,7 @@
 import {
   Armchair,
   Brush as BrushIcon,
+  Cog,
   DoorClosed,
   Dices,
   Flame,
@@ -48,6 +49,7 @@ export type ToolMode =
   | "prop"
   | "door"
   | "zone"
+  | "part"
   | "pick"
   | "pan"
   | "select"
@@ -88,9 +90,16 @@ export const DEFAULT_MAP_TOOLS: MapTools = {
 
 // What this surface can hold. The library holds everything; the live board
 // holds no props (they are tokens there) and no lights yet.
-export type SurfaceCaps = { lights: boolean; props: boolean; scene: boolean };
-export const LIBRARY_CAPS: SurfaceCaps = { lights: true, props: true, scene: true };
-export const BOARD_CAPS: SurfaceCaps = { lights: false, props: false, scene: true };
+// `parts`: moving parts, on a host that knows them (surfaceCaps below).
+export type SurfaceCaps = { lights: boolean; props: boolean; scene: boolean; parts: boolean };
+export const LIBRARY_CAPS: SurfaceCaps = { lights: true, props: true, scene: true, parts: true };
+export const BOARD_CAPS: SurfaceCaps = { lights: false, props: false, scene: true, parts: true };
+const withoutParts = (caps: SurfaceCaps): SurfaceCaps => ({ ...caps, parts: false });
+const LIBRARY_CAPS_BEFORE = withoutParts(LIBRARY_CAPS);
+const BOARD_CAPS_BEFORE = withoutParts(BOARD_CAPS);
+// The same object each time, so nothing that depends on it runs again.
+export const surfaceCaps = (surface: "library" | "board", parts: boolean): SurfaceCaps =>
+  surface === "library" ? (parts ? LIBRARY_CAPS : LIBRARY_CAPS_BEFORE) : parts ? BOARD_CAPS : BOARD_CAPS_BEFORE;
 
 export const SHAPE_MODES: ReadonlyArray<ShapeTool> = ["line", "rect", "box", "fill"];
 
@@ -119,6 +128,8 @@ export function canvasToolFor(tools: MapTools, caps: SurfaceCaps): CanvasTool | 
       return caps.scene ? { kind: "door" } : null;
     case "zone":
       return caps.scene ? { kind: "zone", ambient: tools.zone, zoneKind: tools.zoneKind } : null;
+    case "part":
+      return caps.parts ? { kind: "part" } : null;
     case "pick":
       return { kind: "pick" };
     case "pan":
@@ -160,6 +171,7 @@ export const MODES: ReadonlyArray<{
   { mode: "label", label: "Label", key: "A", icon: Tag, hint: "Tap a tile to name it.", needs: "scene", group: "scene" },
   { mode: "prop", label: "Prop", key: "P", icon: Armchair, hint: "Tap a tile to put furniture or a bystander there.", needs: "props", group: "scene" },
   { mode: "zone", label: "Light zone", key: "Z", icon: Sun, hint: "Drag a box of light or dark.", needs: "scene", group: "scene" },
+  { mode: "part", label: "Moving part", key: "C", icon: Cog, hint: "Floors that open, gates on levers, rising water: ground that changes in play.", needs: "parts", group: "scene" },
   { mode: "roll", label: "Roll", key: "N", icon: Dices, hint: "Roll the whole field from a seed. It lands in the history, so undo puts the old one back.", group: "other" },
   { mode: "pan", label: "Move", key: "M", icon: Hand, hint: "Drag to move the map. Two fingers or the wheel zoom it.", group: "other" },
   { mode: "backdrop", label: "Align picture", key: "K", icon: ImageIcon, hint: "Drag the picture's corners into register with the grid.", group: "other" },
@@ -197,8 +209,10 @@ export const BRUSH_KEYS: Record<string, BrushName> = {
   "7": "climb",
   "8": "chasm",
   "9": "platform",
+  Q: "pit",
   // 0, - and = move the board's camera (useBoardCamera.ts), so the last
-  // three take a letter no tool holds: Unseen wall, mirror Wall, mirror pOol.
+  // four take a letter no tool holds: Unseen wall, mirror Wall, mirror pOol,
+  // and Q for the pit.
   U: "unseenwall",
   W: "mirrorwall",
   O: "mirrorpool",

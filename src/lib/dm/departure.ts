@@ -97,7 +97,7 @@ function reportFaction(campaignId: string, values: readonly CompanionValue[]): F
     }
   }
   if (values.some((held) => held.value === "respects_law")) {
-    return [...listFactions(campaignId)].sort((a, b) => b.power - a.power)[0] ?? null;
+    return listFactions(campaignId).filter((faction) => !faction.hidden).sort((a, b) => b.power - a.power)[0] ?? null;
   }
   return null;
 }
@@ -233,7 +233,9 @@ export function departNow(
   // Read before the bonds are parted: the friends it still has among the
   // ones it leaves (issue 563).
   const caresFor = friendsAtLeast(campaign.id, companion.name, sheets, "close");
-  const how = options.how ?? departureHow(response, where, faction?.name ?? "");
+  // The table reads how it left: not to whom, when the party has not heard of
+  // them.
+  const how = options.how ?? departureHow(response, where, faction && !faction.hidden ? faction.name : "");
   const hostile = options.hostile ?? turnsOnParty(response);
   let standing = "";
   if (response === "report" && faction) {

@@ -38,6 +38,7 @@ import { sourceDamage } from "@/lib/dm/roll-card";
 import { castSource, fallSource } from "@/lib/roll-sources";
 import { springTrapOn } from "@/lib/dm/trap-run";
 import { setTrapAt } from "@/lib/dm/set-traps";
+import { partNamed, workPartAsGm } from "@/lib/dm/moving-parts-worked";
 import { rollExpression } from "@/lib/dice";
 import { SAMPLE_TRAPS } from "@/lib/srd/trap-specs";
 import { hazardNamesAt, trapAt } from "@/lib/srd/table-hazards";
@@ -262,6 +263,16 @@ export function handleApplyHazard(
     }
     const set = setTrapAt(campaign, { name: args.trap, at: { x: args.fromX, y: args.fromY }, by: { kind: "enemy", id: "gm", name: "" }, hidden: true });
     return "error" in set ? set : { ok: true, placed: set.line };
+  }
+  // A moving part of the board by its name: it does what it was drawn to do,
+  // to whoever stands there (moving-parts.ts).
+  // Its whole name first, then a trap of the rules: a part called "Pit" does
+  // not answer for the Spiked Pit.
+  const words = args.type === "trap" ? (args.trap?.trim() ?? "") : "";
+  const part = words ? (partNamed(campaign, words, { whole: true }) ?? (trapAt(words, campaign.id) ? null : partNamed(campaign, words))) : null;
+  if (part) {
+    const worked = workPartAsGm(campaign, part.id, "go", turn);
+    return "error" in worked ? { error: worked.error, refused: "rules" } : { ok: true, moved: part.name, note: `${worked.full} The board shows it: narrate it, and do not roll its harm again.` };
   }
   // Who walks first or last, from the formation in force (issue 230).
   let named = args.characterIds ?? [];

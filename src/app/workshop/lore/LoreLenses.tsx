@@ -28,7 +28,7 @@ export function LoreLenses({
   campaignId: string;
   steersStory: boolean;
   targets: LoreLinkTarget[];
-  refreshKey: number;
+  refreshKey: number | string;
   children: ReactNode;
 }) {
   const t = useT();
@@ -68,7 +68,7 @@ export function LoreLenses({
 
 type PlayerAnswer = { entries: LoreEntryView[]; forSome: number; heldBack: number };
 
-function PlayerLore({ campaignId, targets, refreshKey }: { campaignId: string; targets: LoreLinkTarget[]; refreshKey: number }) {
+function PlayerLore({ campaignId, targets, refreshKey }: { campaignId: string; targets: LoreLinkTarget[]; refreshKey: number | string }) {
   const t = useT();
   const [answer, setAnswer] = useState<PlayerAnswer | null>(null);
   const [error, setError] = useState("");

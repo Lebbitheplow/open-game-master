@@ -219,7 +219,7 @@ await test("A multiclass Beast Master's companion has the floor of four times th
 // even offered the tool that makes it.
 await test("A Beast Master with no beast is told to GAME STATE, and a compact call is offered summon_pet, until the beast is bonded.", async () => {
   const { describeSheet } = await import("../src/lib/dm/prompt.ts");
-  const { profileSignals } = await import("../src/lib/dm/turn.ts");
+  const { profileSignals } = await import("../src/lib/dm/turn-tools.ts");
   const { autoGroups } = await import("../src/lib/dm/tool-profiles.ts");
   const world = await openWorld();
   const ranger = world.addHero({ class: "ranger", subclass: "Beast Master", level: 3, maxHp: 28 });
@@ -354,7 +354,7 @@ await test("A pet's check can be contested: its Stealth against a guard's Percep
 
 await test("A ranger of another subclass is owed no beast, and no pets tools open for them.", async () => {
   const { describeSheet } = await import("../src/lib/dm/prompt.ts");
-  const { profileSignals } = await import("../src/lib/dm/turn.ts");
+  const { profileSignals } = await import("../src/lib/dm/turn-tools.ts");
   const { autoGroups } = await import("../src/lib/dm/tool-profiles.ts");
   const world = await openWorld();
   const ranger = world.addHero({ class: "ranger", subclass: "Hunter", level: 3, maxHp: 28 });

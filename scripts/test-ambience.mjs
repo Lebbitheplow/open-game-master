@@ -25,11 +25,18 @@ const {
   underSky,
 } = await import("../src/lib/ambience/logic.ts");
 
+
 let passed = 0;
 function test(name, fn) {
   fn();
   passed += 1;
 }
+
+test("the pack schema stays off the sound catalog", () => {
+  // Every workshop page loads it.
+  const schema = readFileSync(new URL("../src/lib/worlds/types.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(schema, /from "@\/lib\/ambience\/catalog"/);
+});
 
 test("every cue is complete and uniquely named", () => {
   const ids = AMBIENCE_CUES.map((cue) => cue.id);

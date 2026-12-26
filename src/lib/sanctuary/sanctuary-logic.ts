@@ -108,6 +108,8 @@ export function depthScale(y: number): number {
   return Math.round((0.55 + 0.45 * Math.min(1, Math.max(0, (y - 30) / 60))) * 100) / 100;
 }
 
+export type Spot = { x: number; y: number };
+
 // A small deterministic hash, so a resident stands in the same place on
 // every device and every load until it wanders.
 export function hashOf(text: string): number {
@@ -123,44 +125,60 @@ function unit(seed: string): number {
   return (hashOf(seed) % 10_000) / 10_000;
 }
 
-export type Spot = { x: number; y: number };
+type Box = { x0: number; x1: number; y0: number; y1: number };
 
-// A place to stand in a zone, from a seed: the resident's id and how many
-// times it has wandered. Spots in one zone are spread by the seed alone, so
-// two residents can meet, as animals in a field do.
-export function spotIn(zone: Zone, seed: string): Spot {
-  const box = ZONE_BOXES[zone];
+// The front of the vale, open grass from edge to edge. A corner holds two or
+// three animals; the next to come stands here rather than on top of them.
+export const OPEN_GRASS: Box = { x0: 7, x1: 93, y0: 84, y1: 97 };
+
+function spotInBox(box: Box, seed: string): Spot {
   return {
     x: Math.round((box.x0 + unit(`${seed}:x`) * (box.x1 - box.x0)) * 10) / 10,
     y: Math.round((box.y0 + unit(`${seed}:y`) * (box.y1 - box.y0)) * 10) / 10,
   };
 }
 
-// How far apart two spots read on the painting: height counts for more, as
-// a creature a little nearer is drawn well clear of one behind it.
-function gapBetween(a: Spot, b: Spot): number {
-  return Math.hypot(a.x - b.x, (a.y - b.y) * 2.2);
+// A place to stand in a zone, from a seed: the resident's id and how many
+// times it has wandered.
+export function spotIn(zone: Zone, seed: string): Spot {
+  return spotInBox(ZONE_BOXES[zone], seed);
 }
 
-// A spot in a zone clear of the others where one can be found: the first of
-// a few seeded tries that keeps its distance, else the roomiest of them.
+// What a resident covers of the painting, in the painting's own hundredths:
+// its round face with its name under it, standing on its spot (sanctuary.css
+// .sanc-resident, at the width a laptop shows the vale).
+const FOOT_WIDE = 11;
+const faceTall = (y: number) => 21 * depthScale(y) + 6;
+
+// How much of each other two residents hide, as a share of one: 0 when both
+// faces and both names are in the clear.
+export function overlapOf(a: Spot, b: Spot): number {
+  const wide = Math.max(0, FOOT_WIDE - Math.abs(a.x - b.x)) / FOOT_WIDE;
+  const tall = Math.max(0, Math.min(a.y, b.y) - Math.max(a.y - faceTall(a.y), b.y - faceTall(b.y)));
+  return (wide * tall) / Math.min(faceTall(a.y), faceTall(b.y));
+}
+
+// A spot clear of the others: in the resident's own zone while that has room,
+// then on the open grass, and in a vale too full for either, wherever the
+// least is hidden.
 export function clearSpot(zone: Zone, seed: string, others: readonly Spot[]): Spot {
   let best = spotIn(zone, seed);
-  let bestGap = -1;
-  for (let attempt = 0; attempt < 16; attempt += 1) {
-    const spot = attempt === 0 ? best : spotIn(zone, `${seed}:${attempt}`);
-    const gap = others.length ? Math.min(...others.map((other) => gapBetween(other, spot))) : Infinity;
-    if (gap > bestGap) {
-      best = spot;
-      bestGap = gap;
+  let least = Infinity;
+  for (const box of [ZONE_BOXES[zone], OPEN_GRASS]) {
+    for (let attempt = 0; attempt < 160; attempt += 1) {
+      const spot = spotInBox(box, attempt === 0 ? seed : `${seed}:${attempt}`);
+      const hidden = others.reduce((sum, other) => sum + overlapOf(spot, other), 0);
+      if (hidden < least) {
+        best = spot;
+        least = hidden;
+      }
+      if (least === 0) return best;
     }
-    if (gap >= 10) break;
   }
   return best;
 }
 
-// Where each resident starts: its own zone, nudged apart from the ones
-// already placed so no two first appear stacked on one spot.
+// Where each resident starts: clear of the ones already placed.
 export function placeResidents(residents: ReadonlyArray<{ id: string; zone: Zone }>): Map<string, Spot> {
   const placed = new Map<string, Spot>();
   for (const resident of residents) {

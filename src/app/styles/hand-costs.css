@@ -44,8 +44,8 @@ html[data-theme="light"] {
   align-items: center;
   gap: 4px;
   font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.1em;
+  font-size: var(--text-caps);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
   border-radius: 999px;
@@ -86,7 +86,7 @@ html[data-theme="light"] .hand-cost:not([data-cost="action"], [data-cost="bonus"
   align-items: center;
   justify-content: center;
   width: 20px;
-  height: 18px;
+  height: var(--ribbon-h, 18px);
   border-radius: 14px 0 7px 0;
   background: var(--cost);
   color: var(--cost-ink);
@@ -104,7 +104,7 @@ html[data-theme="light"] .hand-cost:not([data-cost="action"], [data-cost="bonus"
 .hand-card:is([data-cost="action"], [data-cost="bonus"], [data-cost="reaction"]) .hand-card-edge {
   position: absolute;
   left: 0;
-  top: 18px;
+  top: var(--ribbon-h, 18px);
   bottom: 16px;
   display: block;
   width: 3px;

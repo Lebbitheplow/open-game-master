@@ -26,7 +26,8 @@ import { getSheetById } from "@/lib/db/sheets";
 import { spellSaveDcFor } from "@/lib/srd";
 import { textKey } from "@/lib/language/text-logic";
 import { spellDamageFor, spellFactsFor, spellMechanicsFor, spellSchoolFor } from "@/lib/content";
-import { effectiveMaxHp } from "@/lib/dm/condition-logic";
+import { castInStorm } from "@/lib/dm/cast-storm";
+import { sheetDiceTarget } from "@/lib/dm/summon-rules";
 import { castShares, type SpellMech } from "@/lib/srd/spell-mechanics";
 import { spellDamageRiders } from "@/lib/srd/spell-damage-riders";
 import { applyDmMutation, canonicalCondition, castBarred } from "@/lib/dm/mutations";
@@ -284,6 +285,8 @@ export function planAoeSpell(
   let saveAbility: SaveAbilityId = input.saveAbility ?? mech?.save ?? "dex";
   let halfOnSave = input.halfOnSave ?? true;
   let type = input.type;
+  // The type of the dice the creature caught adds (target-dice-logic.ts).
+  let bonusType: string | undefined;
   if (mech && (mech.resolution === "save" || mech.resolution === "auto")) {
     const scaled = mech.noDamage
       ? null
@@ -294,7 +297,8 @@ export function planAoeSpell(
           slotLevel: slotLevel ?? undefined,
           // A one-creature spell sent here with its one creature: the die
           // follows that creature's hit points (issue 1539).
-          target: caught === 1 ? (input.enemies[0] ?? { currentHp: input.characters[0].currentHp, maxHp: effectiveMaxHp(input.characters[0]) }) : null,
+          target: caught === 1 ? (input.enemies[0] ?? sheetDiceTarget(input.characters[0])) : null,
+          storm: castInStorm(campaign.id, caster, name, Boolean(cast.repeat)),
         });
     if (mech.noDamage) {
       damage = null;
@@ -304,6 +308,7 @@ export function planAoeSpell(
       const actionDamage = heldActionNumbers(caster, input.spell)?.damageBonus;
       damage = actionDamage ? `${scaled.dice}${actionDamage > 0 ? "+" : ""}${actionDamage}` : scaled.dice;
       corrections.push(scaled.note);
+      bonusType = scaled.secondType;
     }
     if (mech.save && mech.save !== saveAbility) {
       corrections.push(`${name} forces a ${mech.save.toUpperCase()} save; the server rolled the real one.`);
@@ -317,7 +322,7 @@ export function planAoeSpell(
   // A second type the caster picks (Destructive Wave's radiant or necrotic,
   // "your choice"), named as the damage type; the row's default otherwise.
   // Always radiant before: a paladin who chose necrotic could not say so.
-  const secondType = mech?.secondTypeChoice?.find((choice) => textKey(choice) === textKey(input.type ?? "")) ?? mech?.secondType;
+  const secondType = mech?.secondTypeChoice?.find((choice) => textKey(choice) === textKey(input.type ?? "")) ?? mech?.secondType ?? bonusType;
   // Multiclass: the DC follows the class whose list carries the spell.
   let dc = input.dc ?? 0;
   const realDc = spellSaveDcFor(caster, input.spell);
@@ -344,7 +349,7 @@ export function planAoeSpell(
   // A spell of two types rolls each type's dice on its own (aoe-damage.ts).
   // Split here, before a rider's die joins: appended to the whole, Enhanced
   // Bond's d8 read as the second type's dice and Ice Storm's cold as hail.
-  const ownSplit = damage ? splitDamageExpression(damage, mech?.secondType) : null;
+  const ownSplit = damage ? splitDamageExpression(damage, mech?.secondType ?? bonusType) : null;
   let damageParts: [string, string] | null = ownSplit ? [[ownSplit[0], ...riders.dice].join("+"), [ownSplit[1], ...riders.diceSecond].join("+")] : null;
   // A subclass feature's die rides the spell's one damage roll (Enhanced
   // Bond, Arcane Firearm): src/lib/srd/spell-damage-riders.ts.

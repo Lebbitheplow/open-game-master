@@ -27,6 +27,8 @@ import { SCENE_LIMITS } from "@/lib/battlemap/scene";
 import { setTokenVisibility } from "@/lib/dm/board";
 import { boardHoldsSecrets, doorsAfter, findSecretTarget, noticedSecrets, secretChoices, type SecretBoard } from "@/lib/dm/board-secrets-logic";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
+import { findParts } from "@/lib/dm/moving-parts";
+import { describeParts } from "@/lib/battlemap/parts-describe";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { publishPersisted } from "@/lib/events";
 import { invalidArguments, type ToolResult } from "@/lib/dm/tool-errors";
@@ -97,7 +99,7 @@ function secretBoard(map: NonNullable<ReturnType<typeof boardOf>>): SecretBoard 
 // tool for a small window (tool-profiles.ts ProfileSignals.boardSecrets).
 export function boardSecretsNow(campaignId: string): boolean {
   const map = boardOf(campaignId);
-  return map ? boardHoldsSecrets(secretBoard(map)) : false;
+  return map ? map.movingParts.length > 0 || boardHoldsSecrets(secretBoard(map)) : false;
 }
 
 // One line for the GM's state while an exploring board (a scene a person
@@ -112,9 +114,12 @@ export function sceneSecretsLine(campaignId: string): string {
     return "";
   }
   const secrets = secretBoard(map);
-  return boardHoldsSecrets(secrets)
+  const kept = boardHoldsSecrets(secrets)
     ? `The map board keeps these from the players until they find them: a check_notice that turns one up shows a secret door near whoever noticed, or a marker its reason names. ${secretChoices(secrets)}`
     : "";
+  // What the ground of the board will do (moving-parts.ts), which a scene's
+  // state said nothing of either.
+  return [kept, ...describeParts(map.movingParts)].filter(Boolean).join("\n");
 }
 
 // The GM's own record, as the board's other hands keep it (board.ts): seen
@@ -172,7 +177,8 @@ export function revealNoticed(
   if (lines.length) {
     publishBattleMapUpdate(campaign.id);
   }
-  return lines;
+  // Nearest them, a trapdoor or a loose floor nobody had seen (moving-parts.ts).
+  return [...lines, ...(input.aboutDoors && !found.door ? findParts(campaign, input.noticerIds, null) : [])];
 }
 
 export function handleHideOrReveal(campaign: Campaign, rawArguments: string): ToolResult {

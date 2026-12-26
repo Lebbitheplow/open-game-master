@@ -31,6 +31,7 @@ const SKIP = {
   "move_token|console": "at the console move_token walks no player's character (the GM drags the token on the board: the battle-map move route, in the routes sweep)",
   "move_token:disengage|console": "as move_token|console",
   "take_action:pin": "needs the Grappler feat and a grapple already held",
+  "take_action:rally": "an enemy leader's action: a character sent it is told to send it with enemyId (action-tools.ts); the enemies' matrix runs it",
 };
 
 const BOTH = ["console", "ai"];

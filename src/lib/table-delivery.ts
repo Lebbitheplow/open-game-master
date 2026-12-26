@@ -27,6 +27,9 @@
 //   the list of active effects is stored and sent without the ones the party
 //   cannot tell are there; the seats that read every effect through
 //   GET /dm/effects are sent them all, live;
+//   a blessing or curse a god's rank laid is among those left out, and its
+//   own player is sent it back; the party is stored and sent without anyone's
+//   favour with a god (src/lib/dm/party-logic.ts publicParty);
 //   a sheet's audit row is stored and sent with the character's notes and
 //   opt-ins blanked in its delta; the owner and the DM seats are sent it
 //   whole, as they are the sheet;
@@ -41,8 +44,13 @@
 //   (src/lib/overworld/place-visibility.ts), or any part of one, is sent to
 //   the seats that hold the story's secrets and to nobody else, whoever
 //   published it: a World tab save, a move to another realm, a map painted
-//   for it.
+//   for it;
+//   a line somebody says in a language of the world (issue #1609) is stored
+//   and sent as it sounds (src/lib/language/spoken-logic.ts); the players
+//   whose heroes followed it, and the seats that hold the story's secrets,
+//   are sent its words beside the message, and in the draft in its place.
 import { campaignSeats, capsFor, getCampaignById, type Campaign } from "@/lib/db/campaigns";
+import { spokenWordsOf, type CampaignMessage } from "@/lib/db/messages";
 import { getRoll } from "@/lib/db/rolls";
 import { getAuditEntry } from "@/lib/db/sheet-audit";
 import { getSheetById, listSheetsForUser } from "@/lib/db/sheets";
@@ -51,11 +59,17 @@ import { redactRoll, rollAccessFor, type RollView } from "@/lib/dm/viewer";
 import { audienceOf, type SeatRight } from "@/lib/event-audience";
 import { offerVisibleTo, publicItemProposal, readProposal } from "@/lib/dm/proposal-view";
 import { knownCast } from "@/lib/dm/cast-logic";
+import { hiddenFactionIds } from "@/lib/db/factions";
+import { publicParty, type PartyState } from "@/lib/dm/party-logic";
+import { listEffects } from "@/lib/db/active-effects";
 import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds } from "@/lib/db/battle-maps";
 import { getActiveEncounter, listEnemies } from "@/lib/db/encounters";
 import { listSheets } from "@/lib/db/sheets";
 import { hideNames, namesToHide } from "@/lib/hidden-names-logic";
+import { hear, heardLine, heardSpeakers, type HeardWords, type SpokenWords } from "@/lib/language/spoken-logic";
+import type { SpokenLine } from "@/lib/dm/speech";
 import { seatSentences } from "@/lib/roll-words";
+import { projectAreaFx, type ResolvedAreaFx } from "@/lib/battlemap/area-fx-view";
 import { getLocation, listLocations } from "@/lib/db/locations";
 import { placeHiddenFromPlayers, placesShownToPlayers } from "@/lib/overworld/place-visibility";
 
@@ -63,7 +77,7 @@ type Payload = Record<string, unknown>;
 type SheetLike = { id: string; userId: string; notes?: string; hopes?: string; openToAdvances?: boolean; openToPacts?: boolean };
 type RollLike = RollView & { id?: string; total?: number | null };
 type AuditLike = { id?: string; characterId: string; delta: Record<string, unknown> };
-type EffectLike = { visible?: boolean; targetId?: string };
+type EffectLike = { id?: string; visible?: boolean; targetId?: string; ownerOnly?: boolean };
 
 function asPayload(payload: unknown): Payload | null {
   return payload && typeof payload === "object" && !Array.isArray(payload)
@@ -183,8 +197,12 @@ export function isSeatOnly(type: string, payload: unknown): boolean {
 }
 
 // The payload as the whole table may hold it, which is what the log stores
-// and what the fast path sends every seat.
-export function tablePayload(type: string, payload: unknown): unknown {
+// and what the fast path sends every seat. `campaignId`: whose factions the
+// party has not heard of are kept out of its record.
+export function tablePayload(type: string, payload: unknown, campaignId?: string): unknown {
+  // Area templates contain map geometry and aligned private results. There
+  // is no table-wide safe original: project live for each authenticated seat.
+  if (type === "fx" && asPayload(payload)?.kind === "template") return null;
   const offer = ownerOnlyOfferOf(type, payload);
   if (offer) {
     return { proposal: { id: offer.id, ownerOnly: true } };
@@ -207,6 +225,10 @@ export function tablePayload(type: string, payload: unknown): unknown {
     delete rest.hiddenTargets;
     return { ...rest, effects: effects.filter((effect) => effect.visible === true && !hidden.has(String(effect.targetId ?? ""))) };
   }
+  if (type === "party_updated") {
+    const party = asPayload(asPayload(payload)?.party);
+    return party ? { ...(payload as Payload), party: publicParty(party as unknown as PartyState, campaignId ? hiddenFactionIds(campaignId) : new Set()) } : payload;
+  }
   const cast = castOf(type, payload);
   if (cast) {
     return { ...(payload as Payload), cast: knownCast(cast) };
@@ -218,6 +240,12 @@ export function tablePayload(type: string, payload: unknown): unknown {
       ...(payload as Payload),
       roll: redactRoll(roll as Parameters<typeof redactRoll>[0]),
     };
+  }
+  if (draftWords(type, payload)) {
+    const rest = { ...(payload as Payload) };
+    delete rest.spoken;
+    delete rest.said;
+    return rest;
   }
   const fx = dmNumberedFx(type, payload);
   if (fx) {
@@ -237,7 +265,7 @@ export function tablePayload(type: string, payload: unknown): unknown {
 // state; its stream (dm_delta, a token at a time) is left out of this.
 // A roll card waiting on its dice says whom its roll is against, as the
 // roll will (issue #1064): its words, its reason and its targets.
-const NAMING_TYPES: ReadonlySet<string> = new Set(["roll_result", "roll_pending", "sheet_audit", "message_added", "encounter_updated", "fx"]);
+const NAMING_TYPES: ReadonlySet<string> = new Set(["roll_result", "roll_pending", "sheet_audit", "message_added", "message_translated", "encounter_updated", "fx"]);
 
 // The creatures of a campaign's fight its table has not seen, by encounter:
 // one whose token the GM hides, kept as it leaves the board (a creature that
@@ -299,12 +327,73 @@ export function hiddenFromSeat<T>(campaignId: string, fullMap: boolean, value: T
     : value;
 }
 
+// ---- what is said in a language of the world ----
+
+function followed(spoken: readonly SpokenWords[], seat: { sheetIds: readonly string[]; every: boolean }): HeardWords[] {
+  return spoken.filter((entry) => seat.every || entry.by.some((id) => seat.sheetIds.includes(id))).map(heardLine);
+}
+
+// Messages as one seat is sent them, outside the stream or in it: with the
+// words of the lines its heroes followed. A creature the seat is not told of
+// is unseen in those words too.
+export function withHeard<T extends CampaignMessage>(campaignId: string, seat: { sheetIds: readonly string[]; every: boolean; fullMap: boolean }, messages: readonly T[]): T[] {
+  const spoken = messages.some((message) => message.spokenIn) ? spokenWordsOf(messages) : null;
+  if (!spoken) {
+    return [...messages];
+  }
+  return messages.map((message) => {
+    const heard = followed(spoken.get(message.id) ?? [], seat);
+    return heard.length ? { ...message, heard: hiddenFromSeat(campaignId, seat.fullMap, heard) } : message;
+  });
+}
+
+const spokenMessage = (payload: unknown): CampaignMessage | null => {
+  const message = asPayload(payload)?.message as CampaignMessage | undefined;
+  return message?.spokenIn ? message : null;
+};
+
+// The narration as it is written: { text, spoken, lines, said }: the lines of
+// the text that are said in a language, and those of the whole call when the
+// event names who speaks (a speaker can be settled after the words went out).
+// The table is sent the text and the speakers alone.
+const draftWords = (type: string, payload: unknown): { spoken: SpokenWords[]; said: SpokenWords[] } | null => {
+  const draft = type === "dm_delta" || type === "dm_draft_reset" ? asPayload(payload) : null;
+  const listed = (value: unknown) => (Array.isArray(value) ? (value as SpokenWords[]) : []);
+  return draft && (draft.spoken || draft.said) ? { spoken: listed(draft.spoken), said: listed(draft.said) } : null;
+};
+
+// Whether a table event is more to one seat than to another, though the log
+// holds it as it was published.
+export function differsBySeat(payload: unknown): boolean {
+  return spokenMessage(payload) !== null;
+}
+
+function heardBySeat(type: string, stored: unknown, viewer: Viewer | null, original: unknown): unknown {
+  const message = spokenMessage(stored);
+  const draft = draftWords(type, original);
+  const campaign = message || draft ? viewer?.campaign() : null;
+  if (!viewer || !campaign) {
+    return stored;
+  }
+  const caps = capsFor(campaign, viewer.userId);
+  const seat = { sheetIds: viewer.owned(), every: caps.secretStory, fullMap: caps.fullMap };
+  if (message) {
+    return { ...(stored as Payload), message: withHeard(campaign.id, seat, [message])[0] };
+  }
+  const { text, lines } = stored as { text?: unknown; lines?: SpokenLine[] };
+  return {
+    ...(stored as Payload),
+    text: hear(String(text ?? ""), followed(draft?.spoken ?? [], seat)),
+    ...(lines ? { lines: heardSpeakers(lines, followed(draft?.said ?? [], seat)) } : {}),
+  };
+}
+
 // The payload as the whole table may hold it, for a campaign: tablePayload,
 // with the creatures the table has not seen kept out of it. Every event of
 // a campaign is stored and sent through this (src/lib/events.ts).
 const NAMES_HIDDEN = new WeakSet<object>();
 export function tablePayloadFor(campaignId: string, type: string, payload: unknown): unknown {
-  const stored = tablePayload(type, payload);
+  const stored = tablePayload(type, payload, campaignId);
   if (!NAMING_TYPES.has(type) || !stored || typeof stored !== "object") {
     return stored;
   }
@@ -357,6 +446,15 @@ export function payloadForViewer(
   viewer: Viewer | null,
   original?: unknown,
 ): unknown | null {
+  if (type === "fx" && asPayload(original)?.kind === "template") {
+    const campaign = viewer?.campaign();
+    if (!viewer || !campaign) return null;
+    const caps = capsFor(campaign, viewer.userId);
+    // Projected from what this seat saw as the area was cast, not from the
+    // board as the blast left it (area-fx-view.ts).
+    const resolved = original as ResolvedAreaFx;
+    return projectAreaFx(resolved, resolved.seen?.[viewer.userId], caps.enemyNumbers);
+  }
   const audience = audienceOf(type);
   if (!audience) {
     return null;
@@ -370,7 +468,9 @@ export function payloadForViewer(
     return holds(viewer, audience.right) ? stored : null;
   }
   if (audience.kind === "table") {
-    return stored;
+    // A party logged before its favour was kept out of the log is filtered
+    // on the way out as well.
+    return type === "party_updated" ? tablePayload(type, stored, viewer?.campaign()?.id) : heardBySeat(type, stored, viewer, original);
   }
 
   if (type === "location_updated" || type === "location_map_ready") {
@@ -460,8 +560,18 @@ export function payloadForViewer(
       return original;
     }
     // The table's list, filtered again on the way out: one logged before it
-    // was filtered when stored holds the hidden effects too.
-    return tablePayload(type, stored);
+    // was filtered when stored holds the hidden effects too. A blessing its
+    // god laid on the viewer's own character is added back, live from the
+    // event and on replay from the database as it stands.
+    const shown = tablePayload(type, stored) as Payload;
+    const owned = viewer?.owned() ?? [];
+    const campaignId = viewer?.campaign()?.id;
+    if (!owned.length || !campaignId) {
+      return shown;
+    }
+    const all = effectsOf(type, original) ?? (listEffects(campaignId) as EffectLike[]);
+    const own = all.filter((effect) => effect.ownerOnly === true && owned.includes(String(effect.targetId ?? "")));
+    return own.length ? { ...shown, effects: [...(effectsOf(type, shown) ?? []), ...own] } : shown;
   }
 
   // The whole cast rides only live: cast_updated is ephemeral, and a fresh

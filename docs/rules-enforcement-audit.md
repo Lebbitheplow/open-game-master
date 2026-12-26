@@ -216,7 +216,8 @@ and caster features listed in `rules-coverage.md`.
   equipped, not the one free interaction a turn); a generic hazard's DC and
   dice (the SRD gives none; every hazard with numbers is resolved); enemy
   target choice and morale (the DM's decision in the SRD itself; the backstop
-  picks the nearest seen, lowest-AC target and `enemy_flees` records a rout).
+  picks by the creature's wits, the nearest seen or one already hurt, and
+  `enemy_flees` records a rout).
 - **Exploration.** Foraging and navigation (DMG, not SRD 5.1) and an
   interrupted rest (`take_rest` is atomic: not calling it is the
   interruption), counted as held by design.

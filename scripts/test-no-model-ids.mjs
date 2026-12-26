@@ -59,8 +59,8 @@ const PINNED_PATHS = new Map([
 // so this list only shrinks.
 const LEFTOVERS = new Map([
   ["src/app/setup/StartHints.tsx", {
-    ids: ["qwen3.6-35b-a3b-q8_0.gguf", "qwen3.6-35b", "qwen3.6-35b-a3b", "gpt-oss-20b", "gpt-oss-20b-mxfp4.gguf"],
-    why: "the guided setup's instructions for starting a model server, which name the model to download: the recommended storyteller, and gpt-oss-20b as the 16 GB minimum (the maintainer's call, 2026-10-19, docs/text-backends.md); its heading line names the storyteller inside t() since the French interface",
+    ids: ["qwen3.6-35b-a3b-q8_0.gguf", "qwen3.6-35b", "qwen3.6-35b-a3b", "qwen4-35b-a3b", "qwen4-35b-a3b-ud-iq2_xxs-00001-of-00002.gguf", "qwen4-35b", "gpt-oss-20b", "gpt-oss-20b-mxfp4.gguf"],
+    why: "the guided setup's instructions for starting a model server, which name the model to download: the recommended storyteller, Qwen4-35B-A3B for a 16 GB card (measured 2026-12 on the BC-250, docs/text-backends.md) and gpt-oss-20b as the 16 GB alternative (the maintainer's call, 2026-10-19); their heading lines name the storyteller inside t() since the French interface",
   }],
 ]);
 

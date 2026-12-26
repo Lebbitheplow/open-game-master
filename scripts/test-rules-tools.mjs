@@ -9,7 +9,7 @@ import { openWorld } from "./lib/enforce-world.mjs";
 const world = await openWorld();
 const { dmSystemText, encounterRulesText, groupGuidance } = await import("../src/lib/dm/prompt-rules.ts");
 const { ruleContextFor } = await import("../src/lib/dm/rule-context.ts");
-const { compactTurnTools, dmTurnTools, profileSignals } = await import("../src/lib/dm/turn.ts");
+const { compactTurnTools, dmTurnTools, profileSignals } = await import("../src/lib/dm/turn-tools.ts");
 const { TOOL_GROUPS, autoGroups, closedGroups } = await import("../src/lib/dm/tool-profiles.ts");
 const { readCardTool } = await import("../src/lib/dm/prep-card-tool.ts");
 const { runPreparedEncounterTool } = await import("../src/lib/dm/prepared-encounter-tool.ts");

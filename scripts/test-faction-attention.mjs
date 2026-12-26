@@ -23,7 +23,7 @@ const { renderFactionsForPrompt, FACTION_RULE } = await import("../src/lib/dm/fa
 const { factionAttention, factionsInPlay, recordFactionReview } = await import("../src/lib/dm/faction-attention.ts");
 const { handleAdjustReputation } = await import("../src/lib/dm/faction-tools.ts");
 const { autoGroups } = await import("../src/lib/dm/tool-profiles.ts");
-const { profileSignals } = await import("../src/lib/dm/turn.ts");
+const { profileSignals } = await import("../src/lib/dm/turn-tools.ts");
 
 const court = insertFaction(world.campaignId, { name: "The Reed Court", goal: "Own the ferry", attitude: "wary", power: 2, tags: [] });
 const guild = insertFaction(world.campaignId, { name: "Lantern Guild", goal: "", attitude: "neutral", power: 3, tags: [] });

@@ -104,7 +104,7 @@ function QuickTimes({ value, onPick }: { value: string; onPick: (next: string) =
 }
 
 function FieldLabel({ children }: { children: React.ReactNode }) {
-  return <span className="eyebrow mb-1 block text-[9px] text-stone-400">{children}</span>;
+  return <span className="eyebrow mb-1 block text-(length:--text-caps) text-stone-400">{children}</span>;
 }
 
 const RSVP_CHOICES: Array<{ value: RsvpResponse; labelKey: string; icon: typeof Check }> = [

@@ -10,12 +10,11 @@ const {
   OVERWORLD_SIZES,
   OVERWORLD_SIZE_LIMITS,
   decimate,
-  describeFeatures,
+  featuresNear,
   featureAt,
   normalizeLabels,
   normalizePaths,
   normalizeSize,
-  pathLength,
   sizeLabel,
   sizeName,
 } = await import("../src/lib/overworld/features.ts");
@@ -83,7 +82,6 @@ test("a path keeps its in-bounds points, drops repeats, and needs two to exist",
     { x: 5, y: 4 },
   ]);
   assert.ok(paths[0].id.length > 0);
-  assert.equal(pathLength(paths[0]), 7);
 });
 
 test("a resize is the same normalizer against the new size", () => {
@@ -145,21 +143,22 @@ test("what is under a tap: the label first, then the line that passes nearby", (
   assert.equal(featureAt(paths, labels, { x: 8, y: 5 }), null);
 });
 
-test("the map's lines and words, described", () => {
+test("the lines and words near a spot are found by name, nearest first", () => {
   const paths = normalizePaths(
     [
       { kind: "road", label: "Coast Road", points: [{ x: 0, y: 0 }, { x: 4, y: 0 }] },
+      { kind: "road", label: "coast road", points: [{ x: 4, y: 0 }, { x: 9, y: 0 }] },
       { kind: "border", points: [{ x: 0, y: 0 }, { x: 0, y: 1 }] },
+      { kind: "river", label: "Farwater", points: [{ x: 9, y: 9 }, { x: 0, y: 9 }] },
     ],
     10,
     10,
   );
   const labels = normalizeLabels([{ x: 2, y: 2, text: "Ashmoor", size: "large" }], 10, 10);
-  assert.deepEqual(describeFeatures(paths, labels), [
-    "Road: Coast Road, 4 tiles long.",
-    "Border: an unnamed border, 1 tile long.",
-    "Region label: Ashmoor.",
-  ]);
+  assert.deepEqual(
+    featuresNear(paths, labels, { x: 2, y: 1 }, 3).map((entry) => [entry.kind, entry.name]),
+    [["road", "Coast Road"], ["label", "Ashmoor"]],
+  );
 });
 
 console.log(`test-overworld-features: ${passed} passed`);

@@ -9,10 +9,14 @@
 //   a paladin with a slot;
 //   the GM console's Player attacks "Ammunition" (magicAmmo), Action's "Shake
 //   a sleeper awake" (shakeAwake) and "Their familiar helps" (familiarHelp),
-//   and Heal's "Their pet" (petHealing).
+//   and Heal's "Their pet" (petHealing);
+//   and, from issue 1568, Spend a slot's "Cast on someone with no sheet"
+//   (castOnNpc);
+//   and, from issue 1501, Action's "Rally the broken" (enemyRally), an enemy
+//   leader calling its side back.
 // Each is named for a screen reader, a finger's height on a phone, clean
 // under axe, and shot in the night and the day themes. Answered as a host
-// from before them (its features without these five), each is left out;
+// from before them (its features without these seven), each is left out;
 // that pass runs on the website only, since the app keeps its capabilities
 // for 30 seconds.
 // Nothing is played: the GM's teleports and the goblin's walks change the
@@ -91,7 +95,7 @@ async function pickCard(t, name) {
 }
 
 // The flags these controls came with: a host without them is one from before.
-const FLAGS = ["shakeAwake", "opportunitySmite", "magicAmmo", "petHealing", "familiarHelp"];
+const FLAGS = ["shakeAwake", "opportunitySmite", "magicAmmo", "petHealing", "familiarHelp", "castOnNpc", "enemyRally"];
 
 const scenario = {
   name: "audit-1116-controls",
@@ -288,7 +292,9 @@ const scenario = {
       const PLAYER_ATTACKS = /^Player attacks\b/;
       const ACTION = /^Action\b(?! Surge)/;
       const HEAL = /^Heal\b/;
+      const SPEND_SLOT = /^Spend a slot\b/;
       const WAKE_OPTION = "Shake a sleeper awake (Sleep, Hypnotic Pattern)";
+      const RALLY_OPTION = "Rally the broken (an enemy calls its side back)";
 
       await openTable(owl.id);
       await openForm("combat", PLAYER_ATTACKS, { role: "button", label: "Attacker" });
@@ -304,6 +310,11 @@ const scenario = {
       await wakeOption.first().scrollIntoViewIfNeeded();
       await fingerSized(wakeOption.first(), WAKE_OPTION);
       await bothThemes("console-wake-option", null);
+      const rallyOption = menu.getByRole("menuitemradio", { name: RALLY_OPTION, exact: true });
+      await eventually(() => rallyOption.count(), { label: `${RALLY_OPTION} among the actions` });
+      await rallyOption.first().scrollIntoViewIfNeeded();
+      await fingerSized(rallyOption.first(), RALLY_OPTION);
+      await bothThemes("console-rally-option", null);
       await t.tap(wakeOption.first());
       await eventually(async () => ((await field("button", "Action").first().textContent()) ?? "").includes(WAKE_OPTION), { label: `Action reads ${WAKE_OPTION}` });
       await emptyText("Their familiar helps");
@@ -312,6 +323,10 @@ const scenario = {
       await openForm("party", HEAL, { role: "button", label: "Character" });
       await emptyText("Their pet");
       await bothThemes("console-pet-heal", formScope);
+
+      await openForm("party", SPEND_SLOT, { role: "button", label: "Character" });
+      await emptyText("Cast on someone with no sheet");
+      await bothThemes("console-cast-on-npc", formScope);
 
       if (t.app) return;
 
@@ -332,9 +347,12 @@ const scenario = {
       const olderMenu = page.getByRole("menu").locator("visible=true").last();
       await eventually(() => olderMenu.getByRole("menuitemradio", { name: "Dodge", exact: true }).count(), { label: "the older host's Action choices" });
       check(!(await olderMenu.getByRole("menuitemradio", { name: WAKE_OPTION, exact: true }).count()), `an older host is offered ${WAKE_OPTION}`);
+      check(!(await olderMenu.getByRole("menuitemradio", { name: RALLY_OPTION, exact: true }).count()), `an older host is offered ${RALLY_OPTION}`);
       await page.keyboard.press("Escape");
       await openForm("party", HEAL, { role: "button", label: "Character" });
       check(!(await field("textbox", "Their pet").count()), "an older host's Heal asks Their pet");
+      await openForm("party", SPEND_SLOT, { role: "button", label: "Character" });
+      check(!(await field("textbox", "Cast on someone with no sheet").count()), "an older host's Spend a slot asks who has no sheet");
 
       await openTable(lantern.id);
       await openHand();

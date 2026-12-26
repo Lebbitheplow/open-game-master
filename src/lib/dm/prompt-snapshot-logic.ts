@@ -17,22 +17,112 @@ export type SnapshotEntry = {
   key: string;
   // When it was last written or restored.
   at: number;
+  // Written while the server could still go back to the first message: after
+  // a warm-up or a turn's first call, not at the end of a turn.
+  clean?: boolean;
+  // The fight's rules it holds after the first message (a hash), if any.
+  fight?: string;
 };
 
 // The slot a table's turns are pinned to. A server's last slot is left to
 // everything else sent to it (the claims reader, summaries, another table's
 // helper calls) when it has more than one: a helper call that took the turn's
-// slot threw its prompt away. The tables share the others in the order they
-// arrived.
-export function turnSlotFor(totalSlots: number, ordinal: number): number {
-  const turnSlots = Math.max(1, Math.floor(totalSlots) - 1);
-  return Math.abs(Math.floor(ordinal)) % turnSlots;
+// slot threw its prompt away. On four slots or more the turns keep two, on
+// fewer one, and the helpers have the rest (helperSlotFor). The tables share
+// the turns' slots in the order they arrived; one that finds another's prompt
+// there has its own put back in a second or two.
+function turnSlots(total: number): number {
+  return total >= 4 ? 2 : 1;
 }
 
-// The slot everything that is not a turn goes to, or null on a server with
-// one slot, where it shares the turn's.
-export function helperSlotFor(totalSlots: number): number | null {
-  return totalSlots >= 2 ? Math.floor(totalSlots) - 1 : null;
+export function turnSlotFor(totalSlots: number, ordinal: number): number {
+  return Math.abs(Math.floor(ordinal)) % turnSlots(Math.floor(totalSlots));
+}
+
+// How long after its last turn a table still counts as playing, for a server
+// that saves no snapshots.
+export const TABLE_PLAYS_MS = 30 * 60_000;
+
+// The table's turn on a server that saves no snapshots: when each last played.
+export type TableTurn = { slot: number | null; at: number };
+
+// The slot a table's turns keep on a server that saves no snapshots, or null
+// when there are not enough. Nothing puts a prompt back there, so two tables
+// on one slot would each read their whole prompt every turn: every table that
+// plays has a slot of its own, with the last left to the helpers. With more
+// tables than that none is pinned, and the server chooses, which sends each
+// call to the slot that holds most of its prompt. Notes the turn in `tables`.
+export function tableTurnSlot(tables: Map<string, TableTurn>, table: string, totalSlots: number, now: number): number | null {
+  for (const [id, turn] of tables) {
+    if (now - turn.at > TABLE_PLAYS_MS) {
+      tables.delete(id);
+    }
+  }
+  tables.set(table, { slot: tables.get(table)?.slot ?? null, at: now });
+  if (tables.size > Math.floor(totalSlots) - 1) {
+    for (const turn of tables.values()) {
+      turn.slot = null;
+    }
+    return null;
+  }
+  const own = tables.get(table)!;
+  if (own.slot === null) {
+    const taken = new Set([...tables.values()].map((turn) => turn.slot));
+    own.slot = 0;
+    while (taken.has(own.slot)) {
+      own.slot += 1;
+    }
+  }
+  return own.slot;
+}
+
+// The server's own number for a slot chosen above, where no snapshot can put a
+// prompt back: counted from the last. llama-server's slots share one cache by
+// default, and when it is full the server empties the idle slot with the
+// lowest number, so that must be a helper's 3K and not a table's 50K.
+export function unsavedSlot(totalSlots: number, slot: number): number {
+  return Math.floor(totalSlots) - 1 - slot;
+}
+
+// Whether a snapshot can stand in for what a server forgot: one written while
+// it could still go back to the first message, with this fight's rules when
+// one is on (a snapshot of a fight serves out of one as well).
+export function snapshotServes(entry: SnapshotEntry | undefined, fight: string | undefined): boolean {
+  return Boolean(entry?.clean) && (!fight || entry?.fight === fight);
+}
+
+// What each helper slot was last sent as a first message, and when.
+export type HelperHold = { key: string; at: number };
+
+// A first message shorter than this is read in a second or two: it goes to
+// the last slot, and never takes one that holds a reader's long instructions.
+export const LONG_HELPER_CHARS = 4_000;
+
+// The slot a call that is not a turn goes to, or null on a server with one
+// slot, where it shares the turn's. The readers of a turn (claims-logic.ts
+// readerSystem, item-claims.ts) each open with some 2,500 tokens that never
+// change, but not the same ones: sent to one slot in turn, each read its own
+// again, 6 to 8 seconds apiece on a BC-250 and two or three a turn
+// (2026-12-22). With slots to spare, each first message keeps its own.
+// `turns`: how many slots the turns have, where that is not turnSlots's.
+export function helperSlotFor(totalSlots: number, first?: { key: string; chars: number }, holds?: ReadonlyMap<number, HelperHold>, turns?: number): number | null {
+  const total = Math.floor(totalSlots);
+  if (total < 2) {
+    return null;
+  }
+  if (total < 3 || !first || first.chars < LONG_HELPER_CHARS) {
+    return total - 1;
+  }
+  const own = turns ?? turnSlots(total);
+  const slots = Array.from({ length: total - 1 - own }, (_, index) => index + own);
+  if (!slots.length) {
+    return total - 1;
+  }
+  return (
+    slots.find((slot) => holds?.get(slot)?.key === first.key) ??
+    slots.find((slot) => !holds?.has(slot)) ??
+    slots.reduce((oldest, slot) => ((holds?.get(slot)?.at ?? 0) < (holds?.get(oldest)?.at ?? 0) ? slot : oldest))
+  );
 }
 
 export function snapshotFileName(prefix: string, index: number): string {

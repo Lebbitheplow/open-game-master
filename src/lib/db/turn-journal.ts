@@ -96,6 +96,7 @@ export const OUTSIDE_TABLES: Readonly<Record<string, string>> = {
   world_paint_jobs: "art queued for a world",
   world_pack_drafts: "the world pack editor",
   world_forge: "the WorldForge editor",
+  message_translations: "a view of a message, found by its words and gone with it",
   rule_chunks: "the rules search index, rebuilt from the rules",
   scene_chunks: "the transcript search index, rebuilt from the transcript",
   campaign_workshops: "which workshops a campaign reads",
@@ -111,6 +112,7 @@ export const OUTSIDE_TABLES: Readonly<Record<string, string>> = {
   chapters: "a chapter's close is taken back by the chapter rewind, from its snapshot",
   sanctuary_care: "a player's care for a creature in their sanctuary",
   sanctuary_visits: "a friend's visit to a player's sanctuary",
+  fight_removals: "a creature a person took out of the fight: a correction beside the turns, with an Undo of its own",
 };
 
 // Columns no row image keeps, and whose writes alone keep nothing: the
