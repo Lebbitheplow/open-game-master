@@ -180,6 +180,57 @@ await test("A fight begun mid-turn with the player up keeps the turn's tool list
   await kit.endFight();
 });
 
+// The other edge: a turn that began in a fight and ends it (end_encounter, or
+// any path that leaves no active fight) keeps the list its calls were sent
+// for the rest of the turn, so the swap to the out-of-fight list happens once,
+// at the turn boundary the warm-up covers.
+await test("A fight that ends mid-turn keeps the fight's tool list for the rest of the turn.", async () => {
+  await settleQueue(world.campaignId);
+  await kit.endFight();
+  await settleQueue(world.campaignId);
+  await kit.fight(1);
+  const names = (request) => (request.tools ?? []).map((tool) => tool.function?.name);
+  model.script([
+    reply({ calls: [call("end_encounter", { summary: "The goblin yields." })] }),
+    reply({ calls: [call("grant_item", { character: "Alden Veyr", item: "Silver Coin" })] }),
+    reply({ text: "The goblin lowers its blade and the barn falls quiet." }),
+  ]);
+  await model.turn(world, "I take the goblin's surrender.", alden.id, alden.userId);
+  assert.equal(world.enemies().length, 0, "the fight did not end");
+  const first = model.requests.length - 3;
+  assert.ok(names(model.requests[first]).includes("end_encounter"), "the turn did not begin with the fight's list");
+  assert.deepEqual(names(model.requests[first + 1]), names(model.requests[first]), "the call after end_encounter was sent another tool list");
+  assert.deepEqual(names(model.requests[first + 2]), names(model.requests[first]), "the narration after end_encounter was sent another tool list");
+});
+
+// A model held to the tools it is sent cannot rest with the fight's list, so
+// a player who asks for the rest in the same words gets the other list.
+await test("A fight that ends in a turn whose player also asks to rest sends the tools of no fight.", async () => {
+  await settleQueue(world.campaignId);
+  await kit.endFight();
+  await settleQueue(world.campaignId);
+  await kit.fight(1);
+  const names = (request) => (request.tools ?? []).map((tool) => tool.function?.name);
+  model.script([
+    reply({ calls: [call("end_encounter", { summary: "The goblin yields." })] }),
+    reply({ text: "The goblin lowers its blade and the barn falls quiet." }),
+  ]);
+  const from = model.requests.length;
+  await model.turn(world, "I take the goblin's surrender, then we take a short rest.", alden.id, alden.userId);
+  assert.ok(!names(model.requests[from]).includes("take_rest"), "the turn did not begin with the fight's list");
+  assert.ok(names(model.requests[from + 1]).includes("take_rest"), "the rest the player asked for could not be taken");
+});
+
+await test("Words that ask for what follows a fight are read in every table language, and a blow is not one.", async () => {
+  const { asksPastFight } = await import("../src/lib/dm/turn-tools.ts");
+  for (const line of ["We make camp.", "Wir rasten kurz.", "On se repose ici.", "Descansamos un rato.", "Riposiamo qui.", "We gaan rusten.", "Vi hviler her.", "Vi vilar.", "Me lepäämme.", "Pihenünk egyet.", "Kami istirahat.", "Отдыхаем здесь.", "Biraz dinlenelim.", "I loot the body."]) {
+    assert.ok(asksPastFight(line), line);
+  }
+  for (const line of ["I strike the goblin.", "I attack the rest of them.", "Ich greife den Goblin an.", "J'attaque le gobelin.", "Ataco al trasgo.", "Attacco il goblin.", "Я атакую гоблина.", "Jeg angriber goblinen."]) {
+    assert.ok(!asksPastFight(line), line);
+  }
+});
+
 // The turn after a fight begins starts with the fight's tools, on a window
 // that keeps a list per side, which the narrator has not read: they are sent
 // ahead as the turn ends (src/lib/dm/turn-warmup.ts), and the next turn
@@ -302,8 +353,10 @@ await test("A fight that begins with an enemy up, or ends, mid-turn changes the 
     assert.equal(fightBegan(model.requests[0]), 0, "a turn that begins in the fight was told it had begun");
     assert.deepEqual(sentAhead(), []);
 
-    // Alden's blow ends the fight: the call after it has the tools and the
-    // rules of no fight, and so does the turn after.
+    // Alden's blow ends the fight: the call after it keeps the fight's tools
+    // and rules (the list holds for the rest of the turn, so the narrator's
+    // prompt is not read again for the last call), and the turn after starts
+    // with the tools and rules of no fight.
     assert.equal(world.encounter().order[world.encounter().turnIndex]?.characterId, alden.id, "it is not Alden's turn");
     const live = world.enemies().find((enemy) => enemy.id === goblin.id);
     kit.setEnemy(live.id, { maxHp: 3, currentHp: 3 });
@@ -320,10 +373,13 @@ await test("A fight that begins with an enemy up, or ends, mid-turn changes the 
     assert.equal(world.encounter(), null, "the fight did not end");
     const [swing, after] = model.requests;
     assert.equal(head(swing), fighting);
-    assert.ok(!names(after).includes("enemy_attack") && names(after).includes("start_encounter"), "the call after the fight kept the fight's tools");
-    assert.equal(head(after), exploring, "the tools of no fight went out under the fight's rules");
-    assert.deepEqual(sentAhead(), [], "the first message of no fight was read again after the turn that sent it");
-    const calmTools = after.tools;
+    assert.deepEqual(names(after), names(swing), "the call after the fight's end was sent another tool list");
+    assert.equal(head(after), fighting, "the call after the fight's end changed the first message");
+    // The swap happens once, at the turn's end: the warm-up sends the calm
+    // list and first message ahead, and the next turn starts with them.
+    assert.equal(sentAhead().length, 1, "the list of no fight was not sent ahead after the turn that ended the fight");
+    const calmTools = sentAhead()[0].tools;
+    assert.ok(!names(sentAhead()[0]).includes("enemy_attack") && names(sentAhead()[0]).includes("start_encounter"), "what was sent ahead was not the list of no fight");
 
     model.script([reply({ text: "Dust settles in the loft." })]);
     await model.turn(world, "I catch my breath.", alden.id, alden.userId);

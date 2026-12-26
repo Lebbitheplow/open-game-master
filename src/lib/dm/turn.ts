@@ -204,7 +204,7 @@ import { bindTurn, type CarriedTurn, haltOpeningTurn, type OpeningTurn, openTurn
 import { buildMapText } from "@/lib/dm/turn-encounter-state";
 import { cardReply, cardsPlayed, cardsToSettle, directCardKey, directCards, giveCardsBack } from "@/lib/dm/turn-cards";
 import { castFillsArea, castListed, castSlotlessFor, ritualReadingHint, runItemCall } from "@/lib/dm/turn-casts";
-import { compactToolsThatFit, dmTurnToolCatalogue, dmTurnTools, dmTurnTuning, handleMoreTools, keepsToolsThroughFightStart, modelCallArguments, offersTool } from "@/lib/dm/turn-tools";
+import { compactToolsThatFit, dmTurnToolCatalogue, dmTurnTools, dmTurnTuning, handleMoreTools, keepsToolsThroughFightEnd, keepsToolsThroughFightStart, modelCallArguments, offersTool } from "@/lib/dm/turn-tools";
 import { finalize, warmNextTurnFor } from "@/lib/dm/turn-finalize";
 import { handleLocationCall } from "@/lib/dm/turn-location";
 import { handleRecordEvent, parseSpotlightSheets, playerInputResult } from "@/lib/dm/turn-player-tools";
@@ -984,15 +984,19 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // the prompt's first message, and a narrator that keeps the prompt's
     // start reads the whole prompt again when it changes (33K to 42K tokens,
     // 80 to 125 seconds each on a BC-250, 2026-11-14): so only a fight
-    // starting or ending in the turn builds it anew, and a fight's start
-    // not even then when keepsToolsThroughFightStart covers it.
+    // starting in the turn builds it anew, and not even then when
+    // keepsToolsThroughFightStart covers it; one ending in the turn keeps it
+    // unless the players already asked for what follows
+    // (keepsToolsThroughFightEnd).
     const encounterNow = getActiveEncounter(campaignId);
     const inEncounter = Boolean(encounterNow);
     const sentBefore = sentTools;
     const keptTools: unknown[] | null =
       !compact &&
       sentBefore &&
-      (sentBefore.noFight === !inEncounter || (sentBefore.noFight && encounterNow && keepsToolsThroughFightStart(encounterNow, sheets)))
+      (sentBefore.noFight === !inEncounter ||
+        (sentBefore.noFight && encounterNow && keepsToolsThroughFightStart(encounterNow, sheets)) ||
+        keepsToolsThroughFightEnd(sentBefore.noFight, inEncounter, playerLinesSinceDm(campaignId).map((line) => line.content)))
         ? sentBefore.tools
         : null;
     const fitted: { tools: unknown[]; fits: boolean } = keptTools

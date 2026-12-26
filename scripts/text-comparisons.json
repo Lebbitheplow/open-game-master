@@ -2567,6 +2567,8 @@
     "lib/dm/turn-encounter-state.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/turn-encounter-state.ts#toUpperCase": [["display",1,"ability abbreviation shown"]],
     "lib/dm/turn-open.ts#toLowerCase": [["display",1,"stage name in a log line"]],
+    "lib/dm/turn-tools.ts#RegExp i": [["table-language",1,"stems for resting, camping, travelling, trading and looting in every table language, looked for in the players' lines of a turn whose fight just ended (keepsToolsThroughFightEnd): read at any table, a false hit reads the prompt once more and a miss leaves the deed to the next turn"]],
+    "lib/dm/turn-tools.ts#str-alt": [["table-language",12,"stems for resting, camping, travelling, trading and looting in every table language (PAST_FIGHT_STEMS), looked for in the players' lines of a turn whose fight just ended (keepsToolsThroughFightEnd); a false hit reads the prompt once more, a miss leaves the deed to the next turn"]],
     "lib/dm/turn-tools.ts#\\b": [["table-language",2,"meaning reader: a stat block's legendary and lair lines read for whether a foe has them (pack rows, and a workshop monster's trait lines; follow-up H)"]],
     "lib/dm/turn-tools.ts#re-word": [["table-language",1,"meaning reader: a stat block's legendary and lair lines read for whether a foe has them (pack rows, and a workshop monster's trait lines; follow-up H)"]],
     "lib/dm/turn-tools.ts#str-case": [["key",1,"tool names"]],
