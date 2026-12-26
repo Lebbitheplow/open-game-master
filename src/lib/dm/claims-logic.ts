@@ -645,24 +645,35 @@ function soleHeroAddressed(actor: string, party: ReadonlyMap<string, string>): s
 // after the figure; a figure of harm in the same quote is still read.
 const EXPERIENCE_WORDS = "(?:ep|xp|exp|px)(?!\\p{L})";
 const EXPERIENCE_STEMS = "(?:erfahrung|experien|expérien)";
-// Coin counted is a purse's, never a wound: "Es sind zehn Goldstücke" was
-// read as ten damage or healing, and the party left while the narrator was
-// sent back (play tests r18 D#7, r19 F#5, r22 J#4). The figure may be a word
-// ("zehn") the reader turned into a number, so the coin word is looked for
-// right after any one or two words that follow or precede the figure.
-const HARM_STEMS =
-  "(?<![\\p{L}])(?:schaden|treffer|trifft|getroffen|verletz|verwund|heil|damage|hit|hits|wound|heal|dégât|degat|blessure|soin|touch|daño|dano|herid|cura|hp|tp|pv)";
-const COIN_WORDS =
-  "(?:(?:gp|sp|cp|pp|gm|oro|plata|cobre)(?!\\p{L})|gold|münz|muenz|silber|kupfer|platin|elektrum|coins?(?!\\p{L})|pièces?(?!\\p{L})|monedas?(?!\\p{L}))";
 export function experienceFigure(quote: string, value: number): boolean {
   const after = new RegExp(`(?<!\\d)${value}\\s*(?:\\p{L}+['’]?\\s*){0,2}?(?:${EXPERIENCE_STEMS}|${EXPERIENCE_WORDS})`, "iu");
-  if (after.test(quote)) {
-    return true;
+  return after.test(quote);
+}
+
+// Coin counted is a purse's, never a wound: "Es sind zehn Goldstücke" was
+// read as ten damage or healing, and the party left while the narrator was
+// sent back (play tests r18 D#7, r19 F#5, r22 J#4). A figure in digits is
+// coin when a word for coin follows it within a word ("12 Münzen", "20 pièces
+// d'or", "15 shiny coins"). One the prose spells out ("zehn") cannot be found
+// in the quote, so there the quote must name coin and hold no word of harm or
+// healing. A metal by itself counts only right after the figure, or closing
+// the phrase: a golden blade may well strike for ten.
+const COIN_NOUNS = [
+  "(?:gold|silver|copper|platinum|electrum)\\s+(?:pieces?|coins?)(?!\\p{L})|coins?(?!\\p{L})",
+  "(?:gold|silber|kupfer|platin|elektrum)?(?:stücke?n?(?!\\p{L})|münz)",
+  "pièces?(?!\\p{L})|monedas?(?!\\p{L})|monet[ae](?!\\p{L})|moedas?(?!\\p{L})|peças?(?!\\p{L})",
+  "(?:goud|zilver|koper)stuk|munt(?:en|stuk|je)|(?:guld|gull|sølv|silver|kobber|koppar)?(?:mønt|mynt|stykke)",
+  "kolik|raha|érmé|érme|koin|keping|bonn|монет|червон|sikke",
+].join("|");
+const COIN_METALS = "gold|silver|copper|silber|kupfer|or|oro|plata|cobre|argento|ouro|goud|guld|gull|kulta|kultaa|arany|emas|óir|золот\\p{L}*|altın|gp|sp|cp|pp|gm|sm|km|po|mo|gs";
+const HARM_STEMS =
+  "schaden|treffer|trifft|treffen|getroffen|verletz|verwund|heil|damage|hit|strike|struck|bite|wound|heal|dégât|degat|bless|soin|soign|touch|daño|dano|herid|hiere|golpe|cura|dann[oi]|ferit|colpi|ferid|schade|gewond|raakt|genez|skade|skada|såre|sårar|ramme|træff|träff|läk|vahin|osuu|osum|paran|sebz|sérül|gyógy|talál|kerusakan|luka|sembuh|damáiste|gortaí|урон|ран[аеиуы]|ранит|леч|исцел|удар|hasar|yara|iyileş|vur|hp|tp|pv|pf|lp";
+export function coinFigure(quote: string, value: number): boolean {
+  const word = (body: string) => `(?<!\\p{L})(?:${body})`;
+  if (new RegExp(`(?<!\\d)${value}(?!\\d)`, "u").test(quote)) {
+    return new RegExp(`(?<!\\d)${value}\\s*(?:\\p{L}+['’]?\\s+)?${word(`${COIN_NOUNS}|(?:${COIN_METALS})(?![\\p{L}-])`)}`, "iu").test(quote);
   }
-  // The figure may stand as a word ("zehn Goldstücke") the reader turned into
-  // a number: a coin word in the quote, and no word of harm or healing, makes
-  // it a purse's count.
-  return new RegExp(`(?<![\\p{L}])${COIN_WORDS}`, "iu").test(quote) && !new RegExp(HARM_STEMS, "iu").test(quote);
+  return new RegExp(`${word(COIN_NOUNS)}|${word(COIN_METALS)}(?=\\s*(?:[.,;:!?]|$))`, "iu").test(quote) && !new RegExp(word(HARM_STEMS), "iu").test(quote);
 }
 
 // The claims that may act: shaped as their kind, asked for, quoting the
@@ -720,7 +731,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         }
         break;
       case "amount":
-        if (!experienceFigure(claim.quote, claim.value)) {
+        if (!experienceFigure(claim.quote, claim.value) && !coinFigure(claim.quote, claim.value)) {
           kept.push(claim);
         }
         break;

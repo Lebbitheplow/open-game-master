@@ -524,6 +524,11 @@ await test("A figure the narration gives as coins is no damage or healing, in an
     ["She counts 8 silver coins.", 8],
     ["Il y a 20 pièces d'or.", 20],
     ["Hay 30 monedas de oro.", 30],
+    ["Ci sono 25 monete d'oro.", 25],
+    ["Er liggen 14 goudstukken.", 14],
+    ["Там 40 золотых монет.", 40],
+    ["Der ligger 18 guldmønter.", 18],
+    ["The merchant asks fifty gold.", 50],
   ];
   for (const [text, figure] of lines) {
     const quote = text.replace(/\.$/, "");
@@ -533,6 +538,16 @@ await test("A figure the narration gives as coins is no damage or healing, in an
   }
   // A blow beside coin, and words that only begin like a coin code, still read.
   assert.equal(checkClaims([{ kind: "amount", value: 6, of: "damage", quote: "The spider bites for 6" }], context("The spider bites for 6.", ALL)).length, 1);
+  // Coin or gold elsewhere in the sentence takes no real wound out of it.
+  for (const [text, figure] of [
+    ["Die goldene Klinge beißt für zehn zu.", 10],
+    ["The golden blade opens her side for 7.", 7],
+    ["Coins scatter as the ogre slams him for 11.", 11],
+    ["La lame brise la pièce et mord pour 8.", 8],
+    ["Der Pfeil trifft den Münzbeutel für zehn.", 10],
+  ]) {
+    assert.equal(checkClaims([{ kind: "amount", value: figure, of: "damage", quote: text.replace(/\.$/, "") }], context(text, ALL)).length, 1, text);
+  }
   assert.equal(checkClaims([{ kind: "amount", value: 9, of: "damage", quote: "The gold-hilted blade hits for 9 damage" }], context("The gold-hilted blade hits for 9 damage.", ALL)).length, 1);
 });
 
