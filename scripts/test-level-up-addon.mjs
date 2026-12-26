@@ -161,6 +161,22 @@ await test("off: refused with the reason, and a story word stays a story word", 
   assert.deepEqual(plain.sheet(hero.id).conditions, ["rattled"]);
 });
 
+await test("a deep fatigue halves the hit dice everywhere they are counted or spent", async () => {
+  const { hitDiceLeft, hitDicePoolsLeft } = await import("../src/lib/srd/hit-dice-left.ts");
+  const { defaultShortRestDice } = await import("../src/lib/dm/rest-logic.ts");
+  const { hitDiceLine } = await import("../src/components/sheet/sheet-state.ts");
+  world.patch(kara.id, { currentHp: 5, conditions: ["fatigue 5"], hitDice: { die: "d10", total: 5, spent: 2 } });
+  const worn = world.sheet(kara.id);
+  assert.equal(hitDiceLeft(worn), 0, "half of five is two, and two are spent");
+  assert.equal(defaultShortRestDice(worn, 2), 0, "the rest plans dice that cannot be spent");
+  assert.equal(hitDiceLine(worn), "0/5d10");
+  const split = { conditions: ["fatigue 5"], hitDice: { die: "d10", total: 7, spent: 0 }, hitDicePools: [{ classId: "wizard", die: "d6", total: 5, spent: 0 }, { classId: "fighter", die: "d10", total: 2, spent: 0 }] };
+  assert.deepEqual(hitDicePoolsLeft(split).map((row) => row.left), [1, 2], "the biggest dice first, three in all");
+  assert.deepEqual(hitDicePoolsLeft({ ...split, conditions: [] }).map((row) => row.left), [5, 2]);
+  world.patch(kara.id, { currentHp: 50, hitDice: { die: "d10", total: 5, spent: 0 } });
+  clean(kara.id);
+});
+
 await test("the switch: levels vanish and stop applying, outlive a write, and come back as they were", async () => {
   clean(kara.id);
   world.patch(kara.id, { conditions: ["fatigue 3", RATTLED], conditionMeta: { [RATTLED]: { rounds: 7 } } });

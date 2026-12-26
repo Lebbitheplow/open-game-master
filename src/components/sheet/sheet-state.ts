@@ -41,6 +41,7 @@ import type { ItemTag } from "@/lib/schemas/item-tags";
 import { magicItemBonus } from "@/lib/srd/item-row";
 import { isSpellStorer, storedSpellsSummary } from "@/lib/srd/spell-storing";
 import { pluralOf } from "@/lib/messages-logic";
+import { hitDiceLeft, hitDicePoolsLeft } from "@/lib/srd/hit-dice-left";
 
 // The caller's translator (home/types.ts agoLabel pattern): the sentences
 // these views build follow the reader's language.
@@ -219,11 +220,11 @@ export function petConditionDetail(owner: CharacterSheet, pet: SheetPet, conditi
 export type HitDiceRow = { label: string; die: string; left: number; total: number };
 
 export function hitDiceRows(sheet: CharacterSheet): HitDiceRow[] {
-  const pools = sheet.hitDicePools?.length ? sheet.hitDicePools : null;
-  if (!pools) {
-    return [{ label: sheet.class, die: sheet.hitDice.die, left: sheet.hitDice.total - sheet.hitDice.spent, total: sheet.hitDice.total }];
-  }
-  return pools.map((pool) => ({ label: pool.classId, die: pool.die, left: pool.total - pool.spent, total: pool.total }));
+  return (
+    hitDicePoolsLeft(sheet)?.map(({ classId, die, left, total }) => ({ label: classId, die, left, total })) ?? [
+      { label: sheet.class, die: sheet.hitDice.die, left: hitDiceLeft(sheet), total: sheet.hitDice.total },
+    ]
+  );
 }
 
 // "2/3d10 + 1/2d8" for a vital tile.
