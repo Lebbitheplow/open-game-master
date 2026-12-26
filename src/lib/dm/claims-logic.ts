@@ -17,7 +17,7 @@ import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { DEED_KINDS, type DeedKind } from "./companion-values-logic.ts";
 import { BOND_MOVES, bondClaim, bondKindLine, type BondClaim } from "./story-moves-logic.ts";
 import { ARC_MARKER } from "./tool-text.ts";
-import { enoughLeft, speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
+import { cutPieces, enoughLeft, speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 
 export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "fight_end", "flees", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond", "settled", "arrived", "rested", "elapsed"] as const;
 
@@ -871,25 +871,25 @@ export function withoutSentences(text: string, quotes: readonly string[]): strin
   // Where each cut sentence starts, where it ends, and the speech mark it
   // leaves for the sentences of its speech that stay (quote-logic.ts).
   const removals = new Map<number, SentenceCut>();
-  const sentences = [...text.matchAll(CUT_SENTENCE)];
+  const sentences = cutPieces(text, CUT_SENTENCE);
   const cut = (quote: string) => {
-    const sentence = sentences.find((match) => squash(match[0]).includes(quote));
-    if (sentence?.index === undefined) {
+    const sentence = sentences.find((match) => squash(match.text).includes(quote));
+    if (!sentence) {
       return false;
     }
     // Swallow trailing bold markers so no orphan ** litters the narration
     // (leading ones sit inside the sentence match already).
-    let end = sentence.index + sentence[0].length;
+    let end = sentence.index + sentence.text.length;
     if (text.slice(end, end + 2) === "**") {
       end += 2;
     }
     // And the closers of a bracket the sentence left open: a sentence stops at
     // its full stop, so cutting "*(I'll set the hour first.)*" left ")*" in the
     // story (issue 744). One opened in a sentence that stays keeps its closers.
-    if (count(sentence[0], /[([]/g) > count(sentence[0], /[)\]]/g)) {
+    if (count(sentence.text, /[([]/g) > count(sentence.text, /[)\]]/g)) {
       end += /^[)\]]+[*_]*/.exec(text.slice(end))?.[0].length ?? 0;
     }
-    removals.set(sentence.index, { end, ...speechMarkLeft(sentence[0]) });
+    removals.set(sentence.index, { end, ...speechMarkLeft(sentence.text) });
     return true;
   };
   for (const quote of quotes) {

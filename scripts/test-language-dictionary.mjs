@@ -131,6 +131,13 @@ await test("A long page is written quickly.", () => {
   assert.ok(took < 1500, `${Math.round(took)} ms`);
 });
 
+await test("A line that is mostly blanks is read quickly.", () => {
+  const start = performance.now();
+  assert.deepEqual(parseDictionary(`sela${" ".repeat(39_000)}river`).unread, ["sela river"]);
+  assert.deepEqual(parseDictionary(`sela${" ".repeat(9_000)}= water`).words, [{ word: "sela", meaning: "water", said: "" }]);
+  assert.ok(performance.now() - start < 1000, `${Math.round(performance.now() - start)} ms`);
+});
+
 // ---- at the table ----
 
 const world = await openWorld();
@@ -219,6 +226,13 @@ await test("The list of languages every picker reads carries neither the diction
   const row = out.json.results.find((entry) => entry.name === "Reedspeech");
   assert.equal(row.data.speakers, "Ferry folk");
   assert.ok(!JSON.stringify(out.json).includes("SEH-lah") && !JSON.stringify(out.json).includes(GUIDE));
+  // Nor does one entry asked for by its id, under any kind.
+  const entryRoute = await world.route("content/[kind]/[slug]");
+  for (const kind of ["languages", "classes", "conditions", "items"]) {
+    const one = await call(entryRoute, "GET", undefined, { kind, slug: `homebrew:${tongue.id}` }, `http://test/?campaign=${world.campaignId}`);
+    assert.equal(one.status, 404, kind);
+    assert.ok(!JSON.stringify(one.json).includes("SEH-lah"), kind);
+  }
 });
 
 await test("Not one word of a dictionary reaches a prompt.", async () => {

@@ -4,6 +4,8 @@ import type { DirectQuestion } from "@/lib/dm/direct-npc-question";
 import { saidAloud } from "@/lib/dm/ooc-question";
 import { getCampaignById, listMembers, type Campaign } from "@/lib/db/campaigns";
 import { getDmTurn, type DmTurn } from "@/lib/db/dm-turns";
+import { tableAuthors } from "@/lib/db/homebrew";
+import { languagesOnShelves } from "@/lib/language/table-dictionaries";
 import { listRecentMessages, toldMessages, type CampaignMessage } from "@/lib/db/messages";
 import { getRoll, listRecentRolls, type StoredRoll } from "@/lib/db/rolls";
 import { listSheets } from "@/lib/db/sheets";
@@ -181,11 +183,13 @@ export function recentGmNarrations(campaignId: string): string[] {
 
 // What the table itself writes, for the foreign script check
 // (narration-tidy-logic.ts withoutForeignScript): the names of its heroes and
-// its people, and the lines its players wrote lately with the premise they
-// play. A script found there is theirs, never the model's slip.
+// its people and its own languages (a line whose label was taken for a slip
+// lost it, and its words went out to everyone), and the lines its players wrote
+// lately with the premise they play. A script found there is theirs, never the
+// model's slip.
 export function tableSpelling(campaign: Campaign): { names: string[]; written: string[] } {
   return {
-    names: [...listSheets(campaign.id).map((sheet) => sheet.name), ...listNpcs(campaign.id).map((npc) => npc.name)],
+    names: [...listSheets(campaign.id).map((sheet) => sheet.name), ...listNpcs(campaign.id).map((npc) => npc.name), ...languagesOnShelves(tableAuthors(campaign.id)).map((entry) => entry.name)],
     written: [
       ...listRecentMessages(campaign.id, 60)
         .filter((message) => message.authorType === "player")
@@ -201,8 +205,10 @@ export function tableSpelling(campaign: Campaign): { names: string[]; written: s
 // pasted from a scene's early turns lies far beyond the newest eight.
 const PARAGRAPH_WINDOW = 40;
 export function recentGmMessages(campaignId: string): string[] {
-  return listRecentMessages(campaignId, PARAGRAPH_WINDOW * 4)
+  const passages = listRecentMessages(campaignId, PARAGRAPH_WINDOW * 4)
     .filter((message) => message.authorType === "dm")
-    .slice(-PARAGRAPH_WINDOW)
-    .map((message) => message.content);
+    .slice(-PARAGRAPH_WINDOW);
+  // As they were told, or a paragraph with a line in a language of the world
+  // was never known again.
+  return toldMessages(passages).map((message) => message.content);
 }

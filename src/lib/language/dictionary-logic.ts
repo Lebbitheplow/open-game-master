@@ -43,7 +43,8 @@ export function parseDictionary(text: string): { words: DictionaryWord[]; unread
   const words: DictionaryWord[] = [];
   const unread: string[] = [];
   for (const raw of text.split(/\r?\n/)) {
-    const line = raw.trim();
+    // Blanks in a row are one, or a line of them took seconds to read.
+    const line = raw.trim().replace(/[^\S\t]+/gu, " ");
     if (!line) continue;
     const columns = line.split("\t").map((column) => column.trim());
     const pair = columns.length > 1 ? columns : (PAIR.exec(line)?.slice(1) ?? []);

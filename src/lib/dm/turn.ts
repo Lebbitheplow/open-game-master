@@ -131,7 +131,7 @@ import { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } from "@/lib/
 import { enforceEngineBoundary } from "@/lib/dm/narration-guard";
 import { noteUnstartedFight, settleFightTold } from "@/lib/dm/fight-told";
 import { UNWRITTEN, type SpokenWords } from "@/lib/language/spoken-logic";
-import { sealedStream, sealTakes } from "@/lib/language/spoken-words";
+import { lostBrackets, sealedStream, sealTakes, withOpenQuotes } from "@/lib/language/spoken-words";
 import { mostlyEnglishNarration, textKey } from "@/lib/language/text-logic";
 import { partingOwed, readParting, sceneCutDue, sceneHistory } from "@/lib/dm/party-split";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
@@ -2601,10 +2601,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // A translation that failed or came back English leaves the English
       // standing: the story in the wrong language reads better than none
       // (the maintainer's ruling, 2026-12-08).
-      if (translated && !mostlyEnglishNarration(translated, tableLanguage)) {
+      // So does one that let a line's brackets go, and with them the words
+      // only some of the heroes follow (spoken-words.ts).
+      if (translated && !mostlyEnglishNarration(translated, tableLanguage) && !lostBrackets(campaign.id, draftLanguageCheck, translated, true)) {
         turn.narrationParts = [translated];
       } else {
-        console.warn(`[dm-turn] turn ${turn.id}: the narration stayed in English after the language retry; it is shown as written.`);
+        console.warn(`[dm-turn] turn ${turn.id}: the language retry gave nothing to show; the narration stays in English, shown as written.`);
       }
     }
     // Last stop before the narration is persisted: cross-check the prose
@@ -2676,12 +2678,16 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // noted for the DM (issue 503, src/lib/dm/deed-claims.ts).
     // One the player declared, naming who it touched, the server records
     // first (src/lib/dm/story-moves-settle.ts recordDeclaredDeeds).
-    recordDeclaredDeeds(campaign, { turn, sheets, deeds: guarded.deeds });
-    noteUnrecordedDeeds(campaign, turn.conversation, guarded.deeds);
+    // What it quotes is kept where every seat reads it, so without the words
+    // of a line only some of the heroes follow.
+    const told = turn.narrationParts.join("\n\n");
+    const deeds = withOpenQuotes(campaign.id, told, guarded.deeds);
+    recordDeclaredDeeds(campaign, { turn, sheets, deeds });
+    noteUnrecordedDeeds(campaign, turn.conversation, deeds);
     // A romantic move or a kindness the story showed and no call recorded:
     // the engine records a declared one, or the GM reads a note next turn
     // (issue 641, src/lib/dm/story-moves-settle.ts).
-    settleStoryMoves(campaign, { turn, sheets, claims: [...guarded.deeds, ...(guarded.bonds ?? [])], record: true });
+    settleStoryMoves(campaign, { turn, sheets, claims: [...deeds, ...withOpenQuotes(campaign.id, told, guarded.bonds ?? [])], record: true });
     // A fight the narration that stands ended, or a foe it ran off, with no
     // call left to make it so (issue 1316, src/lib/dm/fight-told.ts): the
     // server makes the call the story made.

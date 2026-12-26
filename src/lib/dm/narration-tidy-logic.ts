@@ -6,7 +6,7 @@
 
 import { namesPattern, textKey } from "../language/text-logic.ts";
 import { withoutOocLabels } from "./ooc-question.ts";
-import { emphasisSpans, enoughLeft, QUOTE, quotedText, setPiece, speechMarkLeft, UNSPOKEN_MARKS, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
+import { cutPieces, emphasisSpans, enoughLeft, QUOTE, quotedText, setPiece, speechMarkLeft, UNSPOKEN_MARKS, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 import { ARC_MARKER, DM_TOOL_NAME_PATTERN, withoutRollMarkers, withoutWithdrawnPassage } from "./tool-text.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 
@@ -19,6 +19,11 @@ const MIN_REPEAT_CHARS = 30;
 // a » after a space (« Bien. »), unless a word follows it at once: that » opens
 // the next line set the German way.
 const SENTENCE = /[^.!?\n]+(?:[.!?]+(?:["'”’“«)\]]|[ \u00a0\u202f]»(?![\p{L}\p{N}]))*)?\s*|\s+/gu;
+
+const sentencesToCut = (text: string): string[] => {
+  const pieces = cutPieces(text, SENTENCE).map((piece) => piece.text);
+  return pieces.length ? pieces : [text];
+};
 
 // A sentence cut at a line's start leaves the next one's own space there
 // (" What do you do next?"); an indented list item keeps its indent.
@@ -51,14 +56,14 @@ export function withoutRepeatedSentences(parts: readonly string[]): string[] {
     const verse = emphasisSpans(part);
     const cuts = new Map<number, SentenceCut>();
     const pieces: { index: number; text: string; long: boolean; again: boolean }[] = [];
-    for (const piece of part.matchAll(SENTENCE)) {
-      const key = textKey(piece[0]);
+    for (const piece of cutPieces(part, SENTENCE)) {
+      const key = textKey(piece.text);
       if (!key || verse.some(([start, end]) => piece.index >= start && piece.index < end)) {
         continue;
       }
       const long = key.length >= MIN_REPEAT_CHARS;
       const said = long ? seen : seenShort;
-      pieces.push({ index: piece.index, text: piece[0], long, again: said.has(key) });
+      pieces.push({ index: piece.index, text: piece.text, long, again: said.has(key) });
       said.add(key);
     }
     const paragraphs = new Map<number, typeof pieces>();
@@ -108,7 +113,7 @@ export function withoutToolTalk(text: string): string {
     return text;
   }
   let out = "";
-  for (const piece of text.match(SENTENCE) ?? [text]) {
+  for (const piece of sentencesToCut(text)) {
     out += talk(piece) ? (/\s*$/.exec(piece)?.[0] ?? "") : piece;
   }
   return tidyBlankLines(out);
@@ -161,11 +166,11 @@ export function withoutTableSelfTalk(text: string, language: TableLanguage): str
   }
   const game = Boolean(TABLE_GAME[language]?.test(text));
   const said = (piece: string) => (talk.planning.test(piece) || (!game && talk.ofPlayer.test(piece))) && !SPEECH_MARK.test(piece);
-  if (!(text.match(SENTENCE) ?? []).some(said)) {
+  if (!sentencesToCut(text).some(said)) {
     return text;
   }
   let out = "";
-  for (const piece of text.match(SENTENCE) ?? [text]) {
+  for (const piece of sentencesToCut(text)) {
     out += said(piece) ? (/\s*$/.exec(piece)?.[0] ?? "") : piece;
   }
   return tidyBlankLines(out);
@@ -239,7 +244,7 @@ export function withoutForeignScript(text: string, language: TableLanguage, name
     return written.some((line) => line.includes(word)) ? keep(found) : found;
   });
   let out = "";
-  for (const piece of masked.match(SENTENCE) ?? [masked]) {
+  for (const piece of sentencesToCut(masked)) {
     if (!letter.test(piece)) {
       out += piece;
       continue;

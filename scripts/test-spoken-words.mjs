@@ -17,7 +17,9 @@ import { suite } from "./lib/enforce-harness.mjs";
 import { fakeModel, reply, settleQueue } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-spoken-words");
-const { asTold, hear, mayHoldSpoken, sealSpoken, sealedSpeakers, shownLine, spokenStream, withoutSpokenLabels, wordsOf } = await import("../src/lib/language/spoken-logic.ts");
+const { withoutSentences } = await import("../src/lib/dm/claims-logic.ts");
+const { withoutRepeatedSentences } = await import("../src/lib/dm/narration-tidy-logic.ts");
+const { asTold, hear, mayHoldSpoken, openQuote, sealSpoken, sealedSpeakers, shownLine, spokenStream, withoutSpokenLabels, wordsOf } = await import("../src/lib/language/spoken-logic.ts");
 
 // ---- the rules, on their own ----
 
@@ -95,6 +97,55 @@ await test("A line's speaker moves to what is shown of it, and no line is stored
   const two = sealed('[Reedspeech: "Wait."] [Reedspeech: "Go now."]');
   assert.deepEqual(sealedSpeakers([{ line: "Wait.", speaker: speaker("Issa") }, { line: "Go now.", speaker: speaker("Dovik") }], [two.text], two.spoken), []);
   assert.equal(withoutSpokenLabels('Issa: *(Reedspeech)* "Sela." *(quietly)* done'), 'Issa: "Sela." *(quietly)* done');
+});
+
+await test("A line is known by the colon a Chinese table's narrator writes, and is never mistaken for a note.", () => {
+  const out = sealed('Issa nods. [Reedspeech\uFF1A"Wait for dusk."] She goes. [Note\uFF1Alater]');
+  assert.equal(out.text, 'Issa nods. *(Reedspeech)* "..." She goes. [Note\uFF1Alater]');
+  assert.equal(wordsOf(out.spoken[0].mark), '"Wait for dusk."');
+});
+
+await test("A cut takes a line whole or leaves it whole, whatever sentence of it is named.", () => {
+  // Its first sentence cut alone took the label and the bracket with it, and
+  // the rest of the line stood on the page in plain words.
+  for (const mark of ['[Reedspeech: "Wait here. Go at dusk."]', "[Reedspeech: Wait here. Go at dusk.]", '[In Reedspeech, low: "Wait here." Then, "Go at dusk."]', '[Reedspeech\uFF1A"Wait here. Go at dusk."]']) {
+    const told = `Issa leans in over the rail. ${mark} She looks away down the river.`;
+    for (const quote of ["Wait here.", "Go at dusk."]) {
+      assert.doesNotMatch(sealed(withoutSentences(told, [quote])).text, /Wait here|at dusk/, `${mark} cut at ${quote}`);
+    }
+    const tidied = withoutRepeatedSentences(["Go at dusk. Wait here.", told]).join(" ").replace("Go at dusk. Wait here.", "");
+    assert.doesNotMatch(sealed(tidied).text, /Wait here|at dusk/, mark);
+  }
+  assert.equal(withoutSentences("Issa leans in over the rail. [sighs] She looks away.", ["Issa leans in"]), "[sighs] She looks away.");
+});
+
+await test("A line cut from a passage leaves the others their own words, though they all read alike.", () => {
+  const { text, spoken } = sealed('Issa turns. [Attic: "One of us."] Dovik nods. [Attic: "Two of them."] The rope creaks. [Attic: "Three days."]');
+  const edit = (was) => {
+    const out = sealSpoken(was, languageOf, seal, spoken, text);
+    return asTold(out.text, out.spoken);
+  };
+  assert.equal(edit(text.replace('*(Attic)* "..." ', "")), 'Issa turns. Dovik nods. [Attic: "Two of them."] The rope creaks. [Attic: "Three days."]');
+  assert.equal(edit(text.replace(' Dovik nods. *(Attic)* "..."', "")), 'Issa turns. [Attic: "One of us."] The rope creaks. [Attic: "Three days."]');
+  assert.equal(edit(text.replace("Dovik nods.", "Dovik frowns.")), 'Issa turns. [Attic: "One of us."] Dovik frowns. [Attic: "Two of them."] The rope creaks. [Attic: "Three days."]');
+});
+
+await test("What a record quotes of a passage holds no line's words.", () => {
+  const { spoken } = sealed('She gives him the coin. [Reedspeech: "I owe you my life, ferryman."]');
+  for (const quote of ['[Reedspeech: "I owe you my life, ferryman."]', "I owe you my life, ferryman.", "owe you my life", 'She gives him the coin. [Reedspeech: "I owe you my']) {
+    assert.doesNotMatch(openQuote(quote, spoken), /owe you/, quote);
+  }
+  assert.equal(openQuote("She gives him the coin.", spoken), "She gives him the coin.");
+});
+
+await test("Long text full of brackets is read at once.", () => {
+  const started = performance.now();
+  for (const text of ["[".repeat(20_000), "[Reedspeech: ".repeat(2_000), `[Reedspeech: "a${"\n ".repeat(6_000)}b`, `[Reedspeech: "a${" ".repeat(20_000)}b`, "*(Reedspeech)*   ".repeat(3_000)]) {
+    sealed(text);
+    withoutSpokenLabels(text);
+    withoutSentences(text, ["nothing of it"]);
+  }
+  assert.ok(performance.now() - started < 5_000, `${Math.round(performance.now() - started)} ms`);
 });
 
 // ---- at a table ----
@@ -338,8 +389,95 @@ await test("A translation leaves a line where it was, and a voice says it withou
   assert.doesNotMatch(plan.map((part) => part.text).join(" "), /Reedspeech|\*/);
 });
 
+await test("A whisper is words only to the hero who follows them.", async () => {
+  const { handleSendWhisper } = await import("../src/lib/dm/whispers.ts");
+  const { listWhispersForUser } = await import("../src/lib/db/dm-whispers.ts");
+  const { listSheets } = await import("../src/lib/db/sheets.ts");
+  const sheets = listSheets(world.campaignId);
+  const sent = handleSendWhisper(getCampaignById(world.campaignId), "", JSON.stringify({ characterIds: [tamsin.id, oke.id], message: 'Through the door: [Reedspeech: "She must not leave tonight."]' }), sheets, new Map(sheets.map((sheet) => [sheet.id, sheet])));
+  assert.equal(sent.ok, true, JSON.stringify(sent));
+  const read = (hero) => listWhispersForUser(world.campaignId, hero.userId).at(-1).content;
+  assert.equal(read(tamsin), 'Through the door: *(Reedspeech)* "She must not leave tonight."');
+  assert.match(read(oke), /^Through the door: \*\(Reedspeech\)\* "/);
+  assert.doesNotMatch(read(oke), /must not leave/);
+});
+
+await test("A deed the story shows is remembered without the words of a line.", async () => {
+  const { withOpenQuotes } = await import("../src/lib/language/spoken-words.ts");
+  const told = 'Tamsin cuts the rope. [Reedspeech: "You gave me back my daughter."] Marla weeps.';
+  const [deed] = withOpenQuotes(world.campaignId, told, [{ kind: "deed", quote: "You gave me back my daughter." }]);
+  assert.match(deed.quote, /^\*\(Reedspeech\)\* "/);
+  assert.doesNotMatch(deed.quote, /back my daughter/);
+});
+
+await test("A bond's memory, which every seat reads, never quotes a line: a whole turn.", async () => {
+  const TURN = 'Tamsin points Marla out to the watch. [Reedspeech: "You sold me and my daughter."] Marla is led off the quay.';
+  const { listRelationships } = await import("../src/lib/db/relationships.ts");
+  const { updateGameSettings } = await import("../src/lib/db/campaigns.ts");
+  const { insertFaction } = await import("../src/lib/db/factions.ts");
+  updateGameSettings(world.campaignId, { narrationGuard: true });
+  // Deeds are only read at a table with a faction, about people it tracks.
+  insertFaction(world.campaignId, { name: "The Harbour Watch" });
+  assert.equal((await world.invoke("set_npc", { name: "Marla", location: "The quay" })).ok, true);
+  model.claims([{ for: "sold me and my daughter", claims: [{ kind: "deed", actor: tamsin.id, deed: "betrayal", quote: "You sold me and my daughter." }] }]);
+  model.script([reply({ text: TURN })]);
+  await model.turn(world, "I betray Marla and hand her to the watch.", tamsin.id, tamsin.userId);
+  await settleQueue(world.campaignId);
+  model.claims([]);
+  const bond = listRelationships(world.campaignId).find((entry) => entry.subjectName === "Marla" && entry.characterId === tamsin.id);
+  assert.match(bond?.memories.at(-1)?.text ?? "", /^\*\(Reedspeech\)\* "/);
+  assert.deepEqual(cellsWith(/sold me and/).filter((cell) => !cell.startsWith("dm_turns.")), ["campaign_messages.spoken_json"]);
+});
+
+await test("A language named in another script keeps its label, and a pasted paragraph with a line in it is known again.", async () => {
+  const { recentGmMessages, tableSpelling } = await import("../src/lib/dm/turn-context.ts");
+  const { withoutForeignScript } = await import("../src/lib/dm/narration-tidy-logic.ts");
+  createHomebrew(world.owner.id, { kind: "language", name: "Речной", data: { desc: "", speakers: "", sound: "" } });
+  const spelling = tableSpelling(getCampaignById(world.campaignId));
+  const told = 'He nods. [Речной: "The lock is open."] He goes.';
+  const message = narrate(withoutForeignScript(told, "english", spelling.names, spelling.written));
+  assert.equal(message.content, 'He nods. *(Речной)* "..." He goes.');
+  assert.ok(recentGmMessages(world.campaignId).includes(told));
+});
+
+await test("A rewrite that tells a line in plain prose is not taken.", async () => {
+  const { lostBrackets } = await import("../src/lib/language/spoken-words.ts");
+  const told = 'Issa nods. [Reedspeech: "The gate is watched. Go home."] She goes.';
+  assert.equal(lostBrackets(world.campaignId, told, 'Issa nods. "The gate is watched," she says. She goes.'), true);
+  assert.equal(lostBrackets(world.campaignId, told, 'Issa waves. [Reedspeech: "The gate is watched."] She goes.'), false);
+  assert.equal(lostBrackets(world.campaignId, told, "Issa nods and goes."), false);
+  // Told aloud by somebody already, it is nobody's secret.
+  assert.equal(lostBrackets(world.campaignId, `${told} "Go home," Oke repeats.`, 'Issa nods. "Go home," Oke repeats.'), false);
+  // Put into another language, the words are others: the lines are counted.
+  assert.equal(lostBrackets(world.campaignId, told, 'Issa nickt. "Das Tor wird bewacht." Sie geht.', true), true);
+  assert.equal(lostBrackets(world.campaignId, told, 'Issa nickt. [Reedspeech: "Das Tor wird bewacht."] Sie geht.', true), false);
+});
+
+await test("A language renamed or taken off the shelf keeps its lines sealed, under the old name and the new.", async () => {
+  const { updateHomebrewCarried } = await import("../src/lib/db/homebrew-rename.ts");
+  const { getHomebrew, deleteHomebrew } = await import("../src/lib/db/homebrew.ts");
+  const { getSheetById } = await import("../src/lib/db/sheets.ts");
+  const made = createHomebrew(world.owner.id, { kind: "language", name: "Lockspeech", data: { desc: "", speakers: "", sound: "" } });
+  patchSheet(tamsin.id, { proficiencies: languages("Reedspeech", "Lockspeech") });
+  const old = narrate('[Lockspeech: "The tide turns at nine."] He bows.');
+  updateHomebrewCarried(world.owner.id, made.id, { name: "Sluicespeech" });
+  assert.ok(getSheetById(tamsin.id).proficiencies.languages.includes("Sluicespeech"));
+  assert.equal(toldMessages([getCampaignMessage(old.id)])[0].content, '[Sluicespeech: "The tide turns at nine."] He bows.');
+  for (const name of ["Lockspeech", "Sluicespeech"]) {
+    const line = narrate(`[${name}: "The tide turns at ten."] He bows.`);
+    assert.equal(line.content, '*(Sluicespeech)* "..." He bows.', name);
+    assert.deepEqual(spokenWordsOf([line]).get(line.id)[0].by, [tamsin.id], name);
+  }
+  deleteHomebrew(world.owner.id, made.id);
+  assert.equal(getHomebrew(world.owner.id, made.id), null);
+  for (const name of ["Lockspeech", "Sluicespeech"]) {
+    assert.doesNotMatch(narrate(`[${name}: "The tide turns at eleven."] He bows.`).content, /tide turns/, name);
+  }
+  patchSheet(tamsin.id, { proficiencies: languages("Reedspeech") });
+});
+
 await test("At the end of it all, nothing the table can read holds the words.", () => {
-  assert.deepEqual(cellsWith(/takes the ferry|crosses before|late again|quietly past/).filter((cell) => !cell.startsWith("dm_turns.")), ["campaign_messages.spoken_json"]);
+  assert.deepEqual(cellsWith(/takes the ferry|crosses before|late again|quietly past|sold me and|tide turns/).filter((cell) => !cell.startsWith("dm_turns.")), ["campaign_messages.spoken_json"]);
   assert.ok(getCampaignById(world.campaignId));
 });
 

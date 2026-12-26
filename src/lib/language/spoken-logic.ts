@@ -34,11 +34,14 @@ export type HeardWords = { shown: string; words: string };
 export type LanguageOf = (label: string) => string | null;
 
 const LABEL_MAX = 60;
-const LABEL = new RegExp(`^\\[([^\\[\\]\\n:]{1,${LABEL_MAX}})(:?)`, "u");
+// The colon after the name, as a Chinese table's narrator writes it too.
+const COLON = "[:\uFF1A]";
+const LABEL_TEXT = `[^\\[\\]\\n:\uFF1A]{1,${LABEL_MAX}}`;
+const LABEL = new RegExp(`^\\[(${LABEL_TEXT})(${COLON}?)`, "u");
 
 // Whether a text can hold a line at all, asked before any shelf is read.
 export function mayHoldSpoken(text: string): boolean {
-  return new RegExp(`\\[(?!roll:)[^\\[\\]\\n:]{1,${LABEL_MAX}}:`, "u").test(text);
+  return new RegExp(`\\[(?!roll:)${LABEL_TEXT}${COLON}`, "u").test(text);
 }
 
 function labelAt(text: string, at: number, languageOf: LanguageOf): { language: string | null; after: number; whole: boolean } {
@@ -63,8 +66,9 @@ function lineAt(text: string, at: number, languageOf: LanguageOf, ended: boolean
     return whole || ended ? "text" : "more";
   }
   const paragraph = () => {
-    const stop = /\s*\n\s*\n/u.exec(text.slice(after));
-    return stop ? after + stop.index : text.length;
+    // Two steps, not one pattern: a run of blanks was read again from each.
+    const stop = /\n[^\S\n]*\n/u.exec(text.slice(after));
+    return stop ? after + text.slice(after, after + stop.index).trimEnd().length : text.length;
   };
   let depth = 1;
   for (let index = after; index < text.length; index += 1) {
@@ -104,7 +108,7 @@ const quotesIn = (text: string) => [...text.matchAll(QUOTE)].map(quotedText);
 // The words of a line, in quotation marks: the marks it was written with, or
 // the keyboard's.
 export function wordsOf(mark: string): string {
-  const said = mark.slice(mark.indexOf(":") + 1).replace(/\]$/u, "").trim();
+  const said = mark.slice(mark.search(/[:\uFF1A]/u) + 1).replace(/\]$/u, "").trim();
   return !said || quotesIn(said).length || /[“”"«»„]/u.test(said) ? said : `"${said}"`;
 }
 
@@ -161,16 +165,47 @@ export function asTold(text: string, spoken: readonly SpokenWords[]): string {
   return spoken.length ? swapped(text, spoken.map(({ shown, mark }) => ({ from: shown, to: mark }))) : text;
 }
 
+type Held = { start: number; end: number; entry: SpokenWords };
+
+const heldIn = (text: string, lines: readonly SpokenWords[]): Held[] =>
+  placesOf(text, lines.map((entry) => entry.shown)).map(({ start, end, index }) => ({ start, end, entry: lines[index] }));
+
+// Where the lines a passage held stand in what it became. Lines in a language
+// with no dictionary all read the same, so a line is known by its place: what
+// stands before the change and after it is still the line it was. Taken in
+// order alone, one line cut from a passage gave every later one the words of
+// the line before it.
+function stillHeld(text: string, was: string, lines: readonly SpokenWords[]): Held[] {
+  let same = 0;
+  while (same < Math.min(text.length, was.length) && text[same] === was[same]) same += 1;
+  let tail = 0;
+  while (tail < Math.min(text.length, was.length) - same && text[text.length - 1 - tail] === was[was.length - 1 - tail]) tail += 1;
+  const stood = heldIn(was, lines);
+  const before = stood.filter((place) => place.end <= same);
+  const after = stood.filter((place) => place.start >= was.length - tail);
+  const from = before.at(-1)?.end ?? 0;
+  const shift = text.length - was.length;
+  const to = after.length ? after[0].start + shift : text.length;
+  const between = heldIn(text.slice(from, to), stood.filter((place) => !before.includes(place) && !after.includes(place)).map((place) => place.entry));
+  return [
+    ...before,
+    ...between.map((place) => ({ ...place, start: place.start + from, end: place.end + from })),
+    ...after.map((place) => ({ ...place, start: place.start + shift, end: place.end + shift })),
+  ];
+}
+
 // A passage with its lines sealed. `earlier` are the lines it held before it
-// was changed: one still standing is kept with those who followed it, whether
-// the change came sealed (a person's edit) or as told (a scene continued).
+// was changed, in the passage `was`: one still standing is kept with those who
+// followed it, whether the change came sealed (a person's edit) or as told (a
+// scene continued).
 export function sealSpoken(
   text: string,
   languageOf: LanguageOf,
   seal: (language: string, mark: string) => SpokenWords,
   earlier: readonly SpokenWords[] = [],
+  was = "",
 ): { text: string; spoken: SpokenWords[] } {
-  const held = placesOf(text, earlier.map((entry) => entry.shown)).map((place) => ({ ...place, entry: earlier[place.index] }));
+  const held = was ? stillHeld(text, was, earlier) : heldIn(text, earlier);
   const written = (mayHoldSpoken(text) ? spokenLines(text, languageOf) : [])
     .filter((line) => !held.some((place) => line.start < place.end && line.end > place.start))
     .map((line) => {
@@ -185,6 +220,37 @@ export function sealSpoken(
     cursor = end;
   }
   return { text: out + text.slice(cursor), spoken: lines.map((line) => line.entry) };
+}
+
+// What a line says, piece by piece, as it would be found in other prose: each
+// quotation whole and each longer sentence of it.
+function saidIn(mark: string): string[] {
+  const words = wordsOf(mark);
+  const quotes = quotesIn(words);
+  const pieces = (quotes.length ? quotes : [words]).flatMap((quote) => [quote, ...quote.split(/[.!?\u2026]+/u).filter((sentence) => textKey(sentence).split(" ").length > 2)]);
+  return [...new Set(pieces.map(textKey))].filter((key) => key.includes(" "));
+}
+
+const holdsWords = (text: string, key: string) => ` ${textKey(text)} `.includes(` ${key} `);
+
+// A sentence quoted from the narration as it was told, for a record the whole
+// table reads. One that quotes a line, or a part of it, says how it sounds.
+export function openQuote(quote: string, spoken: readonly SpokenWords[]): string {
+  const text = spoken.reduce((left, { mark, shown }) => left.split(mark).join(shown), quote);
+  const said = textKey(text).split(" ").filter(Boolean);
+  const line = spoken.find(({ mark }) => {
+    const words = ` ${textKey(wordsOf(mark))} `;
+    // Three words together are the line's; a shorter quote is all of it.
+    return said.length < 3 ? said.length > 0 && words.includes(` ${said.join(" ")} `) : said.some((_, at) => at + 3 <= said.length && words.includes(` ${said.slice(at, at + 3).join(" ")} `));
+  });
+  return line ? line.shown : text;
+}
+
+// Whether a passage written over says in plain prose what the one before it
+// said in brackets. `before` and `after` are sealed, so words the narrator had
+// told aloud already are not held against it.
+export function spillsWords(after: string, before: string, spoken: readonly SpokenWords[]): boolean {
+  return spoken.some(({ mark }) => saidIn(mark).some((key) => holdsWords(after, key) && !holdsWords(before, key)));
 }
 
 // Who speaks each line, by the words the sealed passages hold. A line whose
@@ -284,7 +350,7 @@ export function withoutSpokenLabels(text: string): string {
 // A passage as a reader of who speaks takes it: the line stands where it is
 // said, with neither the GM's brackets nor the language's name before it, so
 // the words around it say whose it is as they do for any other line.
-const SPOKEN_BRACKET = new RegExp(`\\[[^\\[\\]\\n:]{1,${LABEL_MAX}}:\\s*(?=[“"«„»])([^\\[\\]]*)\\]`, "gu");
+const SPOKEN_BRACKET = new RegExp(`\\[${LABEL_TEXT}${COLON}\\s*(?=[“"«„»])([^\\[\\]]*)\\]`, "gu");
 
 export function withoutSpokenMarks(text: string): string {
   return withoutSpokenLabels(text).replace(SPOKEN_BRACKET, "$1");

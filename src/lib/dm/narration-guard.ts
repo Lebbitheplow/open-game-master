@@ -26,6 +26,7 @@ import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 import { guardGate, liveStateFor, readClaims, readMissedDeeds, turnOverFor } from "@/lib/dm/claims";
 import { exchangeWords } from "@/lib/dm/story-moves";
+import { lostBrackets } from "@/lib/language/spoken-words";
 import type { GuardKind, GuardOutcome, GuardReport } from "@/lib/narrator-quality";
 
 // The DB/model rim of the engine-boundary guard. The ruling lives in
@@ -429,7 +430,9 @@ export async function enforceEngineBoundary(
   const retold = await readNarration(campaign, turn, sheets, [corrected], new Map());
   const { contradictions: remaining, lines: respoken, keptQuotes: rekept, fight: refight } = retold;
   const stillCrossed = lineViolations(corrected, lines, campaign.gameSettings.tableLanguage);
-  if (remaining.length + stillCrossed.length >= contradictions.length + crossed.length) {
+  // Nor is one that tells in plain prose what a line said in brackets, which
+  // only the heroes who follow its language are shown (spoken-words.ts).
+  if (remaining.length + stillCrossed.length >= contradictions.length + crossed.length || lostBrackets(campaign.id, narration, corrected)) {
     console.warn(
       `[engine-boundary] turn ${turn.id}: correction did not resolve the contradiction (${summary})`,
     );
