@@ -4,7 +4,7 @@ import { readWords } from "@/lib/dm/player-word-read";
 import { lineViolations } from "@/lib/dm/safety-lines-logic";
 import { tableT } from "@/lib/dm/lend-character";
 import { TABLE_LANGUAGE_NAMES } from "@/lib/schemas/game-settings-options";
-import { languageDirective, withLanguage } from "@/lib/dm/table-language-logic";
+import { languageNoteFor, withLanguage } from "@/lib/dm/table-language-logic";
 import { justRested } from "@/lib/db/clock";
 import { placeAcrossRealms } from "@/lib/realms/realm-here";
 import { hurtBy, moveBesideSpell, moveWithSpell } from "@/lib/dm/magic-arrival";
@@ -49,7 +49,8 @@ import { createStreamingArtifactFilter, extractReplyText, extractStoryText, stri
 import { salvageJsonToolCalls, salvageWrittenCalls } from "@/lib/dm/json-salvage";
 import { imagesAvailable } from "@/lib/capabilities";
 import { imageProducerReady } from "@/lib/image-generate";
-import { requestDmMessage, type DmCallResult } from "@/lib/dm/model";
+import { requestDmMessage, TOOLS_CLOSED_NOTE, type DmCallResult } from "@/lib/dm/model";
+import type { ChatMessage } from "@/lib/model-client";
 import { leftOut, leftOutPrompt } from "@/lib/dm/left-out-logic";
 import { stopWordsFor } from "@/lib/language/language";
 import { releaseHarnessConversation } from "@/lib/harness/bridge";
@@ -1089,20 +1090,23 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // resolves it below exactly as a call the model made, and the next call
     // narrates from the result (directCard).
     // After long tool exchanges the last instruction and tool outputs are
-    // often English. Repeat the table language on each actual narrator call,
-    // without saving duplicate instructions in the campaign conversation.
-    const proseLanguage = languageDirective(campaign.gameSettings.tableLanguage);
-    const narratorMessages = proseLanguage
-      ? [...turn.conversation, { role: "user" as const, content: proseLanguage }]
-      : turn.conversation;
-    const reply: DmCallResult = resolvesCard ? cardReply(direct) : await requestDmMessage(campaign.settings, narratorMessages, {
+    // often English, so every narrator call ends on the table's language. It
+    // stays in the turn's conversation where it was sent. Added to a copy for
+    // the one call, it was gone from the next, which then departed from what
+    // the narrator had read before that prompt's end; a hybrid model goes back
+    // only to a checkpoint, and read 55K tokens again (82 seconds) inside one
+    // turn. A call asked again finds it last and adds none.
+    const languageNote = resolvesCard ? "" : languageNoteFor(turn.conversation, campaign.gameSettings.tableLanguage);
+    if (languageNote) {
+      turn.conversation.push({ role: "user", content: languageNote });
+    }
+    const reply: DmCallResult = resolvesCard ? cardReply(direct) : await requestDmMessage(campaign.settings, turn.conversation, {
       tools,
       harness: {
         campaignId,
         catalogue: dmTurnToolCatalogue(campaign, imageEnabled, leanTools),
         turn: true,
-        // The reminder above is this call's alone; the program is kept
-        // under the turn's own conversation (issue 1308).
+        // The program is kept under the turn's own conversation (issue 1308).
         conversation: turn.conversation,
       },
       // Fitted again to the window before it goes: the prompt has grown by
@@ -1164,6 +1168,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     batcher.push(closers.push(filter.flush()) + closers.flush());
     batcher.flush();
     noteTurnCall(turn, callTask, tools, reply);
+    // An empty last reply was asked again with a note after the conversation:
+    // the narrator read it, so what the turn still sends goes on from it.
+    if (reply.toolsClosedRetried) {
+      turn.conversation.push({ role: "user", content: TOOLS_CLOSED_NOTE });
+    }
     setJobStage("resolving");
     if (process.env.DM_DEBUG) {
       console.log(
@@ -2751,7 +2760,7 @@ function planCorrection(toolsClosed: boolean): string {
 export const WRITTEN_ROLL_CORRECTION =
   "[System] That reply wrote a roll as text, which rolls nothing and was deleted. If the moment needs dice, call request_roll (or the check tool that fits) now and narrate from its result; if it needs none, narrate it.";
 
-async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated = false) {
+async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated = false, asked: ChatMessage[] = []) {
   const { campaign, sheets } = context;
   const campaignId = campaign.id;
   let filter = createStreamingArtifactFilter();
@@ -2763,8 +2772,13 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
     narrationShown(campaignId, turn.id);
     publishEphemeral(campaignId, "dm_delta", { text });
   });
+  // What this call and a first one before it (`asked`) added to the turn's
+  // conversation. It joins it once a narration came of it, so the guard's
+  // rewrite goes on from what the narrator read; a turn left to a retry,
+  // whose tools are open again, never holds it.
+  asked = [...asked, { role: "user", content: withLanguage(`${TOOLS_CLOSED_PROMPT}${repeated ? TOOLS_CLOSED_REPEAT_NOTE : ""}`, campaign.gameSettings.tableLanguage) }];
   const ask = (tools: unknown[]) =>
-    requestDmMessage(campaign.settings, [...turn.conversation, { role: "user", content: withLanguage(`${TOOLS_CLOSED_PROMPT}${repeated ? TOOLS_CLOSED_REPEAT_NOTE : ""}`, campaign.gameSettings.tableLanguage) }], {
+    requestDmMessage(campaign.settings, [...turn.conversation, ...asked], {
       tools,
       toolChoice: "none",
       harness: { campaignId, turn: true, conversation: turn.conversation },
@@ -2798,6 +2812,9 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
   batcher.flush();
   noteTurnCall(turn, "tools_closed_rescue", tools, rescue);
   turn.callIndex += 1;
+  if (rescue.toolsClosedRetried) {
+    asked.push({ role: "user", content: TOOLS_CLOSED_NOTE });
+  }
   if (process.env.DM_DEBUG) {
     console.log(
       `[dm-debug] tool-leak rescue: content=${JSON.stringify(String(message?.content ?? "").slice(0, 300))} error=${Boolean(error)}`,
@@ -2820,13 +2837,14 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
   }
   if (narration) {
     turn.narrationParts.push(narration);
+    turn.conversation.push(...asked);
   }
   saveDmTurn(turn);
   resetDraftIfWithheld(campaignId, turn, shown, shownFrom);
   // A copy of an earlier passage is asked for once more, told so; a second
   // copy stops the turn for a retry.
   if (again && !repeated) {
-    return narrateAfterToolLeak(context, turn, true);
+    return narrateAfterToolLeak(context, turn, true, asked);
   }
   if (again) {
     console.warn(`[dm-turn] the tools-closed narration repeated one of the last ${REPEAT_LOOKBACK} GM passages; the turn stops for a retry.`);

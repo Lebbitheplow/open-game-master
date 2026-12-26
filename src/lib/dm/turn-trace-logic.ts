@@ -16,6 +16,7 @@
 import { argsOf, modelCallsIn, resultOf, textOf, type StoredMessage } from "@/lib/dm/card-score-logic";
 import { DIRECT_CALL_ID_PREFIX, INTENT_CORRECTION_MARK } from "@/lib/dm/intent-logic";
 import { AGENT_MARK, UNBUILT_TURN_MARK } from "@/lib/dm/agent-mark";
+import { isLanguageNote } from "@/lib/dm/table-language-logic";
 
 // A person's call at a test table, kept on their turn in the conversation's
 // own shape (src/lib/dm/invoke.ts), so it reads like any other call here.
@@ -370,7 +371,9 @@ export function traceTurn(
       );
       continue;
     }
-    if (message.role === "user" && !isMark(message)) {
+    // The table-language note says the same before every call, so it is none
+    // of what happened.
+    if (message.role === "user" && !isMark(message) && !isLanguageNote(message)) {
       const text = textOf(message.content);
       const correction = text.includes(INTENT_CORRECTION_MARK);
       corrected = corrected || correction;
