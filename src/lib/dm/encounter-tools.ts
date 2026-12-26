@@ -82,6 +82,7 @@ import { releaseGrapplesHeldByAny } from "@/lib/dm/grapple";
 import { hasHumanDm } from "@/lib/dm/viewer";
 import { carryHides, decideAmbush, readyForTheFight, rollOpeningInitiative } from "@/lib/dm/encounter-open";
 import { textKey } from "@/lib/language/text-logic";
+import { sceneFromWord } from "@/lib/dm/scene-word-logic";
 import { heldRollUserIds, seatHolds } from "@/lib/dice/held-rolls";
 import { healthState } from "@/lib/bestiary/health";
 import {
@@ -353,9 +354,9 @@ function handleStartEncounter(
     };
   }
   const args = parsed.args;
-  if (args.scene !== undefined && !sceneIds().includes(args.scene)) {
-    return { error: `Unknown scene "${args.scene}"; use one of: ${sceneIds().join(", ")}.`, retry: true };
-  }
+  // A word that is no scene never refuses the fight (scene-word-logic.ts).
+  const sceneRead = sceneFromWord(args.scene, sceneIds());
+  args.scene = sceneRead.scene;
   if (args.building && args.scene !== undefined && !holdsBuilding(args.scene)) {
     return {
       error: `A building is drawn on outdoor ground, and scene "${args.scene}" is already indoors or underground. Leave scene out, or name the ground outside the building.`,
@@ -674,6 +675,7 @@ function handleStartEncounter(
     ...(placed?.distance ? { distance: placed.distance } : {}),
     ...(placed?.building ? { building: placed.building } : {}),
     ...(ambushLines.length ? { ambush: ambushLines.join(" ") } : {}),
+    ...(sceneRead.note ? { scene: sceneRead.note } : {}),
     ...(startsHidden.length ? { startsHidden: startsHidden.join(" ") } : {}),
     ...(ready.length ? { readied: `${ready.join(", ")} ${ready.length === 1 ? "was" : "were"} ready before the fight began: initiative with advantage, which the roll's card says.` } : {}),
     ...(awaySheets.length

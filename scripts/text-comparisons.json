@@ -4845,6 +4845,8 @@
     "lib/dm/cast-asked-logic.ts#str-eq": [["key",1,"the reader's own protocol word for the caster (self)"]],
     "lib/dm/turned-down-logic.ts#RegExp i": [["english-extra",2,"refusing and joining words of the fifteen table languages beside English (withoutRefused), read over a player's own words beside the utility model's reading of them that serves every language (cast-asked.ts, and the item reader's said): a miss leaves the request to that reading"]],
     "lib/dm/encounter-open.ts#toLowerCase": [["key", 3, "condition labels (engine vocabulary): hidden, ready for the fight"]],
+    "lib/dm/scene-word-logic.ts#toLowerCase": [["key", 1, "a scene word from a tool argument, folded to the catalogue's own ids"]],
+    "lib/dm/scene-word-logic.ts#str-key": [["english-extra", 1, "English words a model reaches for that the catalogue files under another scene id, read in a tool argument; a miss leaves the scene out and the fight opens all the same"]],
     "lib/dm/turned-down-logic.ts#str-alt": [["english-extra",21,"refusing and joining words of the fifteen table languages beside English (withoutRefused), read over a player's own words beside the utility model's reading of them that serves every language (cast-asked.ts, and the item reader's said): a miss leaves the request to that reading"]]
   }
 }
