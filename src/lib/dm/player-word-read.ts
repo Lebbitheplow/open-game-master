@@ -23,7 +23,7 @@ acts: the words ask for something their character does now: an attack, a spell, 
 holds: the words keep their character where they stand ("hold still", "I stay put", "I don't move", "I wait here", "I stand my ground"). Holding a door or casting Hold Person is not a hold.
 declines: the words say their character will not do an action ("I won't attack again", "no more spells").
 ends: the words end their turn now ("I end my turn", "that's my turn", "I'm done").
-looks: the words only look at, examine, ask about or listen to something, or check what the character already carries by looking in their own purse or pack or counting what they hold, and do nothing to it: no taking, using, giving, climbing, opening, counting out or moving ("I look at the hole", "She studies the door", "I count my gold"). Searching, picking up or opening is not looking.
+looks: the words only look at, examine, ask about or listen to something, or check what the character already carries by looking in their own purse or pack or counting what they hold, and do nothing to it: no taking, using, giving, climbing, opening, counting out or moving ("I look at the hole", "She studies the door", "I count my gold"). Searching, looking under or behind something, picking up or opening is not looking.
 moves: the words say their character or the party goes, walks, travels, enters, leaves or arrives somewhere else, or ask to ("we head to the inn", "let's go in", "may we enter?"). Looking, searching or doing something where they stand is not moving.`;
 
 const readings = new Map<string, WordReading>();
