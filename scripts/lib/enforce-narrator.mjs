@@ -128,6 +128,17 @@ export async function settleQueue(campaignId, ms = 30_000) {
     }
     await new Promise((resolve) => setTimeout(resolve, 25));
   }
+  // A turn that ends starts the history compaction without the queue
+  // (src/lib/dm/compaction.ts compactHistoryInBackground, fire and forget). Its
+  // read is a chat request like the narrator's, so one still running when the
+  // next test scripts its replies takes the first of them.
+  const compaction = globalThis.__odmCompaction?.get(campaignId);
+  while (compaction?.inFlight) {
+    if (Date.now() > until) {
+      throw new Error(`the history compaction for ${campaignId} never finished`);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
 }
 
 // A fake OpenAI-compatible server. Each /chat/completions request takes the

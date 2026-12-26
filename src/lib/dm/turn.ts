@@ -108,6 +108,8 @@ import { backstopTurn } from "@/lib/dm/backstop-calls";
 import { resumeBackstop } from "@/lib/dm/backstop-resume";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
 import { personRunsTable } from "@/lib/dm/enemies-due";
+import { playerEndsTurnInWords, playerOnlyEndsTurn, prepareWordFor } from "@/lib/dm/player-word";
+import { declaredTurnPrompt } from "@/lib/dm/turn-end-words-logic";
 import {
   narratorKeepsPromptStart,
   noteTurnHead,
@@ -944,6 +946,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // One shot at a reply that wrote a roll as text and called nothing
   // (writtenRollCorrection).
   let rollTextNudged = false;
+  // One shot at a fight turn the player declared and ended in words that
+  // the reply told with no call (declaredTurnPrompt).
+  let declaredNudged = false;
   // One shot at a reply that wrote the story arc's bookkeeping instead of
   // making the calls it stands for (arcBookkeepingPrompt, issue 941).
   let arcNudged = false;
@@ -1841,6 +1846,31 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         saveDmTurn(turn);
         continue;
       }
+      // The player declared their character's move and said the turn ends
+      // ("Ich laufe zum nächsten Goblin, greife an und beende meinen Zug"),
+      // and the reply only told it ("Sera eilt vorwärts ... kommt nur bis auf
+      // 25 Fuß heran"): no call moved them or ruled on anything, so nothing
+      // may end the turn (ruledFor) and the player's next line went to the
+      // same character. Qwen3.6-35B did so four turns in a row (play test
+      // 2026-12-20, J#11-14). Held back and sent once, while a call is left,
+      // to resolve what they declared with the tools.
+      const declaredBy =
+        !finalCall && toolsLeft && !declaredNudged && !toolCalls.length && keptProse() ? turnOverFor(campaignId, turn) : null;
+      const declarer = declaredBy ? sheets.find((sheet) => sheet.id === declaredBy) : undefined;
+      // Words that only end the turn hold nothing to resolve: the server ends
+      // it once this reply stands (playerOnlyEndsTurn, below). A table in a
+      // language with no list of phrasings has the words read once.
+      if (declarer && !ruledFor(turn.conversation, declarer) && !playerOnlyEndsTurn(campaign, declarer)) {
+        await prepareWordFor(campaign, turn, JSON.stringify({ characterId: declarer.id }), "end_turn");
+      }
+      if (declarer && !ruledFor(turn.conversation, declarer) && !playerOnlyEndsTurn(campaign, declarer) && playerEndsTurnInWords(campaign, declarer)) {
+        declaredNudged = true;
+        holdBack();
+        turn.conversation.push({ role: "assistant", content: visibleText || "", ...carried });
+        turn.conversation.push({ role: "user", content: declaredTurnPrompt(declarer.name) });
+        saveDmTurn(turn);
+        continue;
+      }
       // A reply that ticked a waypoint or closed the beat in words ("[waypoint=3]",
       // "The [NOW] beat is complete.") made none of the calls those stand
       // for: the journal it handed over never reached the sheet and the step
@@ -2641,13 +2671,15 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     }
     // The player's own words ended it ("...then I end my turn"), or their
     // action, bonus action and movement are all spent (turn-spent.ts), and
-    // the DM ruled on what they did, but nothing ended it: it ends now. An
+    // the DM ruled on what they did, but nothing ended it: it ends now. Words
+    // that only end the turn leave nothing to rule on (playerOnlyEndsTurn). An
     // announcement written by the narrator cannot take the player's turn.
     const waiting = turnOverFor(campaignId, turn);
     const walker = waiting ? sheets.find((sheet) => sheet.id === waiting) : undefined;
-    if (waiting && walker && ruledFor(turn.conversation, walker)) {
+    const bareEnd = Boolean(walker && playerOnlyEndsTurn(campaign, walker));
+    if (waiting && walker && (bareEnd || ruledFor(turn.conversation, walker))) {
       const spent = turnAllSpent(campaignId, waiting);
-      if (spent || (await readTurnEndInWords(campaign, sheets, turn, waiting))) {
+      if (spent || bareEnd || playerEndsTurnInWords(campaign, walker) || (await readTurnEndInWords(campaign, sheets, turn, waiting))) {
         console.warn(`[dm-turn] turn ${turn.id}: ${spent ? "the turn's action, bonus action and movement are spent" : "the player ended the turn in words"} and nothing ended it; it ends after the narration.`);
         resolveTurnFromPlayerWords(turn, waiting);
       }
