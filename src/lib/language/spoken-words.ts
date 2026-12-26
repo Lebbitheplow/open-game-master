@@ -1,7 +1,7 @@
 import { tableAuthors } from "@/lib/db/homebrew";
 import { listSheets } from "@/lib/db/sheets";
 import { languagesNamedIn } from "@/lib/homebrew/language-data";
-import { hear, heardLine, mayHoldSpoken, openQuote, sealSpoken, shownLine, spokenStream, wordsOf, type SpokenWords } from "@/lib/language/spoken-logic";
+import { hear, heardLine, mayHoldSpoken, openQuote, sealSpoken, shownLine, spillsWords, spokenStream, wordsOf, type SpokenWords } from "@/lib/language/spoken-logic";
 import { languagesOnShelves, writtenIn } from "@/lib/language/table-dictionaries";
 import { followsLanguage } from "@/lib/language/understands-logic";
 
@@ -63,6 +63,18 @@ export function noteFor(campaignId: string, note: string): (sheetId: string) => 
 export function withOpenQuotes<T extends { quote: string }>(campaignId: string, told: string, claims: readonly T[]): T[] {
   const { spoken } = claims.length ? sealTakes(campaignId, [told]) : { spoken: [] };
   return spoken.length ? claims.map((claim) => ({ ...claim, quote: openQuote(claim.quote, spoken) })) : [...claims];
+}
+
+// Whether a model's rewrite of a narration let go of a bracket and tells the
+// line in plain prose. `translated`: the words are other words now, so only
+// the lines can be counted.
+export function lostBrackets(campaignId: string, before: string, after: string, translated = false): boolean {
+  const was = sealTakes(campaignId, [before]);
+  if (!was.spoken.length) {
+    return false;
+  }
+  const now = sealTakes(campaignId, [after]);
+  return translated ? now.spoken.length < was.spoken.length : spillsWords(now.texts[0], was.texts[0], was.spoken);
 }
 
 // The narration's stream, its lines sealed as they are written.

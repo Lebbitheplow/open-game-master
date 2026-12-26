@@ -131,7 +131,7 @@ import { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } from "@/lib/
 import { enforceEngineBoundary } from "@/lib/dm/narration-guard";
 import { noteUnstartedFight, settleFightTold } from "@/lib/dm/fight-told";
 import { UNWRITTEN, type SpokenWords } from "@/lib/language/spoken-logic";
-import { sealedStream, sealTakes, withOpenQuotes } from "@/lib/language/spoken-words";
+import { lostBrackets, sealedStream, sealTakes, withOpenQuotes } from "@/lib/language/spoken-words";
 import { mostlyEnglishNarration, textKey } from "@/lib/language/text-logic";
 import { partingOwed, readParting, sceneCutDue, sceneHistory } from "@/lib/dm/party-split";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
@@ -2601,10 +2601,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // A translation that failed or came back English leaves the English
       // standing: the story in the wrong language reads better than none
       // (the maintainer's ruling, 2026-12-08).
-      if (translated && !mostlyEnglishNarration(translated, tableLanguage)) {
+      // So does one that let a line's brackets go, and with them the words
+      // only some of the heroes follow (spoken-words.ts).
+      if (translated && !mostlyEnglishNarration(translated, tableLanguage) && !lostBrackets(campaign.id, draftLanguageCheck, translated, true)) {
         turn.narrationParts = [translated];
       } else {
-        console.warn(`[dm-turn] turn ${turn.id}: the narration stayed in English after the language retry; it is shown as written.`);
+        console.warn(`[dm-turn] turn ${turn.id}: the language retry gave nothing to show; the narration stays in English, shown as written.`);
       }
     }
     // Last stop before the narration is persisted: cross-check the prose

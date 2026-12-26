@@ -429,6 +429,19 @@ await test("A bond's memory, which every seat reads, never quotes a line: a whol
   assert.deepEqual(cellsWith(/sold me and/).filter((cell) => !cell.startsWith("dm_turns.")), ["campaign_messages.spoken_json"]);
 });
 
+await test("A rewrite that tells a line in plain prose is not taken.", async () => {
+  const { lostBrackets } = await import("../src/lib/language/spoken-words.ts");
+  const told = 'Issa nods. [Reedspeech: "The gate is watched. Go home."] She goes.';
+  assert.equal(lostBrackets(world.campaignId, told, 'Issa nods. "The gate is watched," she says. She goes.'), true);
+  assert.equal(lostBrackets(world.campaignId, told, 'Issa waves. [Reedspeech: "The gate is watched."] She goes.'), false);
+  assert.equal(lostBrackets(world.campaignId, told, "Issa nods and goes."), false);
+  // Told aloud by somebody already, it is nobody's secret.
+  assert.equal(lostBrackets(world.campaignId, `${told} "Go home," Oke repeats.`, 'Issa nods. "Go home," Oke repeats.'), false);
+  // Put into another language, the words are others: the lines are counted.
+  assert.equal(lostBrackets(world.campaignId, told, 'Issa nickt. "Das Tor wird bewacht." Sie geht.', true), true);
+  assert.equal(lostBrackets(world.campaignId, told, 'Issa nickt. [Reedspeech: "Das Tor wird bewacht."] Sie geht.', true), false);
+});
+
 await test("At the end of it all, nothing the table can read holds the words.", () => {
   assert.deepEqual(cellsWith(/takes the ferry|crosses before|late again|quietly past|sold me and/).filter((cell) => !cell.startsWith("dm_turns.")), ["campaign_messages.spoken_json"]);
   assert.ok(getCampaignById(world.campaignId));

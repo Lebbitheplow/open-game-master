@@ -222,6 +222,17 @@ export function sealSpoken(
   return { text: out + text.slice(cursor), spoken: lines.map((line) => line.entry) };
 }
 
+// What a line says, piece by piece, as it would be found in other prose: each
+// quotation whole and each longer sentence of it.
+function saidIn(mark: string): string[] {
+  const words = wordsOf(mark);
+  const quotes = quotesIn(words);
+  const pieces = (quotes.length ? quotes : [words]).flatMap((quote) => [quote, ...quote.split(/[.!?\u2026]+/u).filter((sentence) => textKey(sentence).split(" ").length > 2)]);
+  return [...new Set(pieces.map(textKey))].filter((key) => key.includes(" "));
+}
+
+const holdsWords = (text: string, key: string) => ` ${textKey(text)} `.includes(` ${key} `);
+
 // A sentence quoted from the narration as it was told, for a record the whole
 // table reads. One that quotes a line, or a part of it, says how it sounds.
 export function openQuote(quote: string, spoken: readonly SpokenWords[]): string {
@@ -233,6 +244,13 @@ export function openQuote(quote: string, spoken: readonly SpokenWords[]): string
     return said.length < 3 ? said.length > 0 && words.includes(` ${said.join(" ")} `) : said.some((_, at) => at + 3 <= said.length && words.includes(` ${said.slice(at, at + 3).join(" ")} `));
   });
   return line ? line.shown : text;
+}
+
+// Whether a passage written over says in plain prose what the one before it
+// said in brackets. `before` and `after` are sealed, so words the narrator had
+// told aloud already are not held against it.
+export function spillsWords(after: string, before: string, spoken: readonly SpokenWords[]): boolean {
+  return spoken.some(({ mark }) => saidIn(mark).some((key) => holdsWords(after, key) && !holdsWords(before, key)));
 }
 
 // Who speaks each line, by the words the sealed passages hold. A line whose
