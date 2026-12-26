@@ -92,6 +92,7 @@ import { actPlanProblems, repairPlannedBeats, soundSteps, stepProblems, type Pla
 import { listNpcs } from "@/lib/db/npcs";
 import { storySoFar, storySoFarBlock } from "@/lib/dm/arc-story";
 import { CREATURE_TYPES } from "@/lib/bestiary/creature-type";
+import { notePlanningDone, notePlanningFailed } from "@/lib/dm/arc-planning";
 import { heroLine, sequelProblems, strangersProblems } from "@/lib/dm/arc-story-logic";
 import type { SagaPlan } from "@/lib/dm/arc-logic";
 
@@ -386,6 +387,10 @@ ${SAGA_STYLE_RULES}`;
 // `base`: the arc the job read before it awaited the model, so the table's
 // edits made meanwhile survive (db/campaigns.ts setStoryArc).
 function storeArc(campaignId: string, arc: StoryArc, base: StoryArc | null = null): boolean {
+  // A plan with a beat to play: whatever failed before is over.
+  if (!arcExhausted(arc)) {
+    notePlanningDone(campaignId);
+  }
   const changed = setStoryArc(campaignId, arc, base);
   if (changed) {
     publishEphemeral(campaignId, "quests_updated", { at: Date.now() });
@@ -531,6 +536,11 @@ export async function generateStoryArc(
         .json()
         .catch(() => null)) as { error?: string } | null;
       console.warn(`[arc] campaign ${campaignId}: the story arc was not planned; the model call failed (${error.status}): ${payload?.error ?? "no detail"}`);
+      // The lead is told, not only the log (a campaign began with no arc
+      // and nobody at the table knew). A stopped job is the lead's own doing.
+      if (error.status !== 499) {
+        notePlanningFailed(campaignId, "saga", "unreachable");
+      }
       return;
     }
     const raw = typeof message?.content === "string" ? message.content : "";
@@ -539,6 +549,7 @@ export async function generateStoryArc(
     );
     if (!plotted) {
       console.warn(`[arc] campaign ${campaignId}: the story arc was not planned; the model's reply was not a readable plan`);
+      notePlanningFailed(campaignId, "saga", failedBecause(campaignId));
       if (process.env.DM_DEBUG) {
         console.log("[dm-debug] arc generation: unparseable reply:", raw.slice(0, 500));
       }
@@ -905,6 +916,12 @@ You may NOT change, reword, reorder, or renumber the existing beats, and you may
 // some other way with it, so that it costs the table one call and no more.
 const schemaFailed = new Set<string>();
 
+// The campaigns whose last planner call got no answer at all, so that a plan
+// that came to nothing can say why (arc-planning.ts): the storyteller was
+// not reached, or it answered and the answer was no plan.
+const unanswered = new Set<string>();
+const failedBecause = (campaignId: string) => (unanswered.has(campaignId) ? "unreachable" : "unreadable");
+
 // Whether this storyteller is still sent reply schemas.
 function planSchemaFor(settings: Parameters<typeof storyRouteKey>[0]): boolean {
   return !schemaFailed.has(storyRouteKey(settings));
@@ -948,8 +965,10 @@ async function arcModelCall(
     if (process.env.DM_DEBUG) {
       console.log(`[dm-debug] ${label}: model call failed`);
     }
+    unanswered.add(campaignId);
     return null;
   }
+  unanswered.delete(campaignId);
   return typeof message?.content === "string" ? message.content : "";
 }
 
@@ -1062,6 +1081,7 @@ async function extendStoryArc(campaignId: string, arc: StoryArc): Promise<StoryA
     problems: (written) => actPlanProblems(plannedBeats(written), facts, { minBeats: 3 }),
   });
   if (!extension) {
+    notePlanningFailed(campaignId, "act", failedBecause(campaignId));
     return arc;
   }
   const next = applyArcExtension(arc, extension.plan);
@@ -1142,6 +1162,7 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
     problems: (written) => actPlanProblems(plannedBeats(written), facts, { minBeats: 3, finalBoss }),
   });
   if (!detail) {
+    notePlanningFailed(campaignId, "act", failedBecause(campaignId));
     return arc;
   }
   const next = applyActDetail(arc, detail.plan);
@@ -1179,6 +1200,7 @@ async function chainSaga(campaignId: string, arc: StoryArc): Promise<StoryArc> {
     .join("\n\n");
   const raw = await arcModelCall(campaignId, system, user, "saga chain", PLAN_SCHEMAS.sequel);
   if (raw === null) {
+    notePlanningFailed(campaignId, "sequel", "unreachable");
     return arc;
   }
   const sequel = await sagaFromPlan(
@@ -1195,9 +1217,12 @@ async function chainSaga(campaignId: string, arc: StoryArc): Promise<StoryArc> {
     if (process.env.DM_DEBUG) {
       console.log("[dm-debug] saga chain: unparseable reply:", raw.slice(0, 500));
     }
+    notePlanningFailed(campaignId, "sequel", failedBecause(campaignId));
     return arc;
   }
-  return applySagaChain(arc, sequel.arc, extractPreviousResolution(sequel.raw));
+  // A sequel written in the older whole-arc shape never went through the
+  // opening act's checks: its steps are read here, as a first plan's are.
+  return applySagaChain(arc, repairPlannedBeats(sequel.arc, planFacts(campaignId)), extractPreviousResolution(sequel.raw));
 }
 
 // The table overtook the plan (courseFromCheck "overtaken"): plot the rest

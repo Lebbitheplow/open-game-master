@@ -463,7 +463,7 @@ function strict(schema, where) {
 
 // ---- with a database and a scripted model -------------------------------------------------
 const requests = [];
-const script = { details: [], fills: [], refuseSchema: false, silentWithSchema: false };
+const script = { details: [], fills: [], plans: [], refuseSchema: false, silentWithSchema: false, down: false };
 const server = http.createServer((req, res) => {
   const chunks = [];
   req.on("data", (chunk) => chunks.push(chunk));
@@ -484,6 +484,10 @@ const server = http.createServer((req, res) => {
     ];
     const kind = kinds.find(([words]) => system.includes(words))?.[1] ?? "other";
     requests.push({ kind, system, user, format: body.response_format ?? null });
+    if (script.down) {
+      res.writeHead(503, { "Content-Type": "application/json" }).end(text({ error: { message: "The model is loading." } }));
+      return;
+    }
     if (script.refuseSchema && body.response_format) {
       res.writeHead(400, { "Content-Type": "application/json" }).end(text({ error: { message: "This server was built without grammar support: json_schema is not available." } }));
       return;
@@ -496,7 +500,7 @@ const server = http.createServer((req, res) => {
       detail: () => script.details.shift() ?? act3,
       fill: () => script.fills.shift() ?? { beats: [] },
       recap: () => ({ title: "The Flooded Quarter", recap: "You learned the rite." }),
-      plan: () => plan,
+      plan: () => script.plans.shift() ?? plan,
       opening: () => opening,
       other: () => "{}",
     };
@@ -515,6 +519,9 @@ const { generateStoryArc, planExhaustedArc } = await import("../src/lib/dm/arc.t
 
 const { createEncounter, endEncounter, insertEnemy, patchEnemyHp } = await import("../src/lib/db/encounters.ts");
 const { refreshStoryArc } = await import("../src/lib/dm/arc.ts");
+const { planningFailure } = await import("../src/lib/dm/arc-planning.ts");
+const { planningFailureNotice } = await import("../src/lib/dm/arc-planning-logic.ts");
+const { listNotifications } = await import("../src/lib/db/notifications.ts");
 
 const lead = createUser(`lead${randomBytes(3).toString("hex")}`, "x", { isAdmin: true });
 // The rest of the run's party, each with a player of their own.
@@ -709,6 +716,59 @@ try {
       [],
     ], "a talk with a hero, a hero's own act and a talk with the dead are no steps; a beat left with none is asked about at the next close");
     ok("steps written for a reworded beat are held to the same checks as an act's");
+  }
+
+  // ---- F1: a plan that could not be written is told to the lead, not only to the log -----
+  {
+    const told = () => listNotifications(lead.id).filter((entry) => entry.kind === "story_plan_failed");
+    const before = told().length;
+    // The first campaign of the run: the plan's reply unreadable twice.
+    const game = table("No plan at all", null);
+    script.plans = ["I would open with a storm.", "Still no plan."];
+    await generateStoryArc(game.id);
+    assert.equal(game.arc(), null);
+    const failure = planningFailure(game.id);
+    assert.deepEqual([failure.what, failure.reason], ["saga", "unreadable"], "the server remembers what failed and why");
+    assert.equal(told().length, before + 1, "and whoever steers the story is told");
+    const notice = told()[0];
+    assert.equal(notice.campaignId, game.id);
+    assert.equal(notice.href, `/campaigns/${game.id}`);
+    assert.equal(notice.body, "No plan at all: the story's plan could not be written, because the storyteller's answer was not a plan that could be read, twice over. Play goes on without one. Open Chapters, then the GM story arc, to plot it again.");
+    assert.equal(notice.body, planningFailureNotice("No plan at all", failure));
+    // Asked again and failing again is the trouble they already know of.
+    script.plans = ["no", "no"];
+    await generateStoryArc(game.id, { force: true });
+    assert.equal(told().length, before + 1, "the same failure is not told twice");
+    assert.ok(planningFailure(game.id));
+    // A plan written: the trouble is over.
+    script.plans = [];
+    await generateStoryArc(game.id, { force: true });
+    assert.equal(game.arc().beats.length, 3);
+    assert.equal(planningFailure(game.id), null);
+
+    // The storyteller not answering at all is said as that.
+    const silent = table("Storyteller down", null);
+    script.down = true;
+    await generateStoryArc(silent.id);
+    script.down = false;
+    assert.deepEqual([planningFailure(silent.id).what, planningFailure(silent.id).reason], ["saga", "unreachable"]);
+    assert.match(told()[0].body, /^Storyteller down: the story's plan could not be written, because the storyteller could not be reached\./);
+
+    // An act that could not be planned: the arc stands, the lead is told,
+    // and the next plan that lands clears it.
+    const act = table("No next act", playedThrough(1));
+    script.details = [BROKEN_ACT_3, BROKEN_ACT_3];
+    assert.equal(await planExhaustedArc(act.id), false);
+    assert.deepEqual([planningFailure(act.id).what, planningFailure(act.id).reason], ["act", "unreadable"]);
+    assert.match(told()[0].body, /^No next act: the story's next act could not be planned, because .* Play goes on, and it is tried again when the chapter closes\. Open Chapters, then the GM story arc, to ask now\.$/);
+    const known = told().length;
+    script.details = [BROKEN_ACT_3, BROKEN_ACT_3];
+    await planExhaustedArc(act.id);
+    assert.equal(told().length, known, "the retry at the next chapter does not tell them again");
+    script.details = [];
+    assert.equal(await planExhaustedArc(act.id), true);
+    assert.equal(planningFailure(act.id), null);
+    ok("a plan that cannot be written is remembered and told to the lead once, and forgotten when one is");
   }
 
   console.log(`test-arc-plan-shape: ${passed} checks passed`);
