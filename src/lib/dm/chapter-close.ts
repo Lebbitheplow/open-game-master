@@ -14,6 +14,7 @@ import {
   latestSeq,
   setCampaignSummaryState,
   allocateSeq,
+  type Campaign,
 } from "@/lib/db/campaigns";
 import {
   closeChapterRow,
@@ -27,14 +28,22 @@ import {
   insertCampaignMessage,
   listMessagesInSeqRange,
   listMessagesPage,
+  listRecentMessages,
 } from "@/lib/db/messages";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
 import {
   beatCountsToward,
+  closeHold,
+  holdStands,
   parseChapterJson,
   shouldCloseChapter,
   shouldJudgeBeat,
+  type TableMoment,
 } from "@/lib/dm/chapter-logic";
+import { getActiveEncounter } from "@/lib/db/encounters";
+import { listOpenPendingRolls } from "@/lib/db/dm-turns";
+import { getClock } from "@/lib/db/clock";
+import { sceneCutDue } from "@/lib/dm/party-split";
 import { recordExtractedFacts, retireFacts } from "@/lib/db/facts";
 import { listNpcs } from "@/lib/db/npcs";
 import { detectWitnesses } from "@/lib/dm/witness-logic";
@@ -178,6 +187,32 @@ function pacingFor(campaignId: string): ChapterPacing {
 // beat the story left behind.
 const CHAPTER_MAX = Number(process.env.DM_CHAPTER_MAX || 120);
 const MANUAL_MIN = 5;
+// How far past the cap a running fight may hold a chapter open
+// (chapter-logic.ts holdStands): half a chapter more, which no fight the
+// engine has seen needs, and then the chapter closes whatever the board says.
+const FIGHT_OVERRUN = Number(process.env.DM_CHAPTER_FIGHT_OVERRUN || 60);
+
+// What the table is in the middle of right now, read from the state the
+// engine keeps (chapter-logic.ts closeHold). A read that fails holds nothing:
+// a chapter that closes a turn early is better than one that never does.
+function tableMoment(campaign: Campaign): TableMoment {
+  const campaignId = campaign.id;
+  const read = (what: () => boolean): boolean => {
+    try {
+      return what();
+    } catch (error) {
+      console.error(`[chapter] campaign ${campaignId}: could not read the table's state before a close`, error);
+      return false;
+    }
+  };
+  return {
+    fight: read(() => Boolean(getActiveEncounter(campaignId))),
+    rollOwed: read(() => listOpenPendingRolls(campaignId).length > 0),
+    questionOpen: campaign.floor.mode === "spotlight",
+    sceneCutDue: read(() => Boolean(sceneCutDue(campaign, listRecentMessages(campaignId, 400)))),
+    restOpen: read(() => Boolean(getClock(campaignId).shortRest?.ids.length)),
+  };
+}
 // The chapter's play, one line per message, with what was said aloud at a
 // transcribed table (docs/vtt-parity-implementation-plan.md 13.3), so a
 // chapter the DM narrated out loud still closes with a summary of what
@@ -339,6 +374,20 @@ export async function maybeCloseChapter(
   ) {
     pacing.bossFell = true;
     pacing.beats = Math.max(pacing.beats, CHAPTER_BEATS);
+  }
+  // An automatic close, and the judging that leads to one, waits for the
+  // fight, the roll, the question, the scene cut or the rest the table is in
+  // the middle of. What the chapter earned above stays counted, so it closes
+  // at the end of the turn that ends the moment. The lead's own Close chapter
+  // is their call and is not held.
+  if (!signals.manual) {
+    const hold = closeHold(tableMoment(campaign));
+    if (holdStands(hold, messageCount, { max: CHAPTER_MAX, fightOverrun: FIGHT_OVERRUN })) {
+      if (process.env.DM_DEBUG) {
+        console.log(`[dm-debug] chapter ${chapter.index}: messages=${messageCount} beatsDone=${pacing.beats}/${CHAPTER_BEATS} held open (${hold})`);
+      }
+      return;
+    }
   }
   const exhausted = campaign.storyArc ? arcExhausted(campaign.storyArc) : false;
   const limits = { min: CHAPTER_MIN, max: CHAPTER_MAX, beatsRequired: CHAPTER_BEATS };
