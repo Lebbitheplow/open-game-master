@@ -2942,6 +2942,8 @@
     "lib/dm/usage-rules.ts#keyed": [["key",5,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/vitals-logic.ts#partial": [["identity",1,"a condition by whole name"]],
     "lib/dm/vitals-logic.ts#whole": [["identity",2,"a condition by whole name"]],
+    "lib/dm/quest-check-logic.ts#partial": [["parse",2,"the quest check's reply read as a bare list of step numbers (\"[2]\"): digits the server's own numbering gave, naming no record"]],
+    "lib/dm/quest-check-logic.ts#whole": [["identity",1,"a job the check proposes against the quests the log holds, by whole title through textKey, so the same job is never written down twice; a miss falls to the share of words the two hold (stems), and adds a quest only when neither finds it"]],
     "lib/dm/waypoint-logic.ts#keyed": [["key",3,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/waypoint-logic.ts#partial": [["pattern",4,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",2,"a message's paragraph cut at its sentence ends into runs a judge can be handed (passagesOf): prose cut by punctuation, in any language; no record is named or chosen by it"]],
     "lib/dm/waypoint-logic.ts#switch": [["key",1,"switches on tool names, event kinds, key names and kinds"]],

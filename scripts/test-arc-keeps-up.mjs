@@ -13,7 +13,8 @@
 //    reads the whole act; a claim checked against the record; a beat that
 //    closes by itself; a refresh that reads the act so far; a finished saga
 //    that rests, the homecoming, and the lead asked once whether the story
-//    ends here or goes on.
+//    ends here or goes on; quests ticked when the story finishes them and a
+//    job written down when it is taken.
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
@@ -36,6 +37,7 @@ register("./lib/register-alias.mjs", import.meta.url);
 const { closeHold, holdStands } = await import("../src/lib/dm/chapter-logic.ts");
 const { actTransition, applyArcDelta, completeBeat, normalizeStoryArc, renderArcForPrompt, restSaga, sagaComplete, storyRests } = await import("../src/lib/dm/arc-logic.ts");
 const { HOMECOMING_LINES, endingDue, endingOpen, endingRecordOf } = await import("../src/lib/dm/story-ending-logic.ts");
+const { jobAlreadyLogged, parseQuestCheck, questSteps, renderQuestSteps } = await import("../src/lib/dm/quest-check-logic.ts");
 const { closeTickedBeats, openActBeats, passagesForSteps, passagesOf, tickWaypoints, tickedOut } = await import("../src/lib/dm/waypoint-logic.ts");
 
 let passed = 0;
@@ -260,6 +262,34 @@ function finale(ticked = false) {
   ok("the lead is asked once a saga, after the homecoming and outside any moment the table is in");
 }
 
+// ---- pure: the quest check's list and its answer --------------------------------------
+{
+  const quest = (id, title, status, objectives) => ({ id, campaignId: "c", title, status, objectives, source: "arc", sourceRef: id, visibility: "party", createdAt: "", updatedAt: "" });
+  // The run's log at the saga's end: the main quest open with its goal unticked.
+  const log = [
+    quest("q1", "The Cracked Bells", "done", [{ id: "goal", text: "Track the source of the bell's renewed sound", done: true }]),
+    quest("q2", "The Ferry Job", "active", [{ id: "goal", text: "Investigate the nightly disappearances at Harrowmere and find out what is pulling people into the water", done: false }]),
+    quest("q3", "The Missing Daughter", "active", [{ id: "o1", text: "Find Mira, the fisherman's daughter", done: true }, { id: "o2", text: "Do it before the drowned bell rings again", done: false }]),
+    quest("q4", "A favour owed", "active", []),
+    quest("q5", "A thing kept quiet", "hidden", [{ id: "o1", text: "Never shown", done: false }]),
+  ];
+  const steps = questSteps(log);
+  assert.deepEqual(steps.map((step) => `${step.quest}/${step.objectiveId}`), ["The Ferry Job/goal", "The Missing Daughter/o2", "A favour owed/"], "open steps of open quests; a quest with no step is its own");
+  assert.equal(renderQuestSteps(steps), "Quest: The Ferry Job\n1. Investigate the nightly disappearances at Harrowmere and find out what is pulling people into the water\nQuest: The Missing Daughter\n2. Do it before the drowned bell rings again\nQuest: A favour owed\n3. A favour owed");
+
+  assert.deepEqual(parseQuestCheck('{"done": [1, 3, 9, 1], "taken": null}', 3), { done: [0, 2], taken: null }, "a number out of range or said twice is dropped");
+  assert.deepEqual(parseQuestCheck("[2]", 3), { done: [1], taken: null }, "a bare list is the steps done");
+  assert.deepEqual(parseQuestCheck('```json\n{"done": [], "taken": {"title": "The Alderman\'s Contract", "goal": "Stop the disappearances for Alderman Besskara: 50 gp a head, half paid now"}}\n```', 3).taken, { title: "The Alderman's Contract", goal: "Stop the disappearances for Alderman Besskara: 50 gp a head, half paid now" });
+  assert.deepEqual(parseQuestCheck("The party did well.", 3), { done: [], taken: null }, "prose changes no quest");
+  assert.equal(parseQuestCheck('{"done": [], "taken": {"title": "No goal"}}', 3).taken, null);
+
+  assert.equal(jobAlreadyLogged({ title: "the ferry job", goal: "x" }, log, "english"), true, "the same title");
+  assert.equal(jobAlreadyLogged({ title: "The Disappearances", goal: "Investigate the nightly disappearances at Harrowmere" }, log, "english"), true, "the same job under another title");
+  assert.equal(jobAlreadyLogged({ title: "The Alderman's Contract", goal: "Stop the disappearances for Alderman Besskara: 50 gp a head, half paid now" }, log, "english"), false, "a contract with its price is a job of its own");
+  assert.equal(jobAlreadyLogged({ title: "", goal: "" }, log, "english"), true, "a job with no words is never added");
+  ok("the quest check lists the open steps, reads its answer strictly, and never adds a job the log already holds");
+}
+
 // ---- a scripted model -----------------------------------------------------------------
 // Answers by what the request's system prompt asks for, so a test never has
 // to count calls. `script` holds what each kind answers next.
@@ -277,6 +307,7 @@ const KINDS = [
   ["checking which steps", "steps"],
   ["checking whether one specific story beat", "beat"],
   ["OFF-SCREEN side", "world"],
+  ["keep the quest log", "quests"],
 ];
 const DEFAULTS = {
   chapter: () => ({ title: "The Word Spoken", summary: "The party went down under the lake.", highlights: ["The party went down under the lake."], facts: [] }),
@@ -287,6 +318,7 @@ const DEFAULTS = {
   steps: () => "[]",
   beat: () => "NO",
   world: () => ({}),
+  quests: () => ({ done: [], taken: null }),
 };
 const server = http.createServer((req, res) => {
   const chunks = [];
@@ -328,6 +360,7 @@ const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign, getCampaignById, setCampaignStatus, setDmMode, setFloor, setStoryArc, updateStorySettings, allocateSeq } = await import("../src/lib/db/campaigns.ts");
 const { dmQueueDepth } = await import("../src/lib/dm/queue.ts");
 const { answerEnding, storyAtRest, storyEndingOn } = await import("../src/lib/dm/story-ending.ts");
+const { listQuests } = await import("../src/lib/db/quests.ts");
 const { createSheet } = await import("../src/lib/db/sheets.ts");
 const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { insertCampaignMessage, listMessagesPage } = await import("../src/lib/db/messages.ts");
@@ -674,6 +707,58 @@ try {
     assert.equal(storyEndingOn(getCampaignById(human.id)), null);
     assert.equal(storyAtRest(getCampaignById(human.id)), null);
     ok("ending the story marks the campaign ended, and a human GM's table is never asked");
+  }
+
+  // ---- #47: quests are ticked when done and written down when given --------------------
+  {
+    const game = table("The quest log", harrowmere());
+    const log = () => Object.fromEntries(listQuests(game.id).map((quest) => [quest.title, quest]));
+    assert.deepEqual(Object.keys(log()).sort(), ["The Ferry Job", "The Smuggler's Debt"], "the arc's threads are on the log from the start");
+    play(game, 20);
+    const stepOf = (user, words) => Number((user.match(new RegExp(`^(\\d+)\\. [^\\n]*${words}`, "m")) ?? [])[1]);
+    const contract = { title: "The Alderman's Contract", goal: "Stop the disappearances for Alderman Besskara: 50 gp a head, half paid now" };
+    fresh({ quests: ({ user }) => ({ done: [stepOf(user, "nightly disappearances")], taken: contract }) });
+    await maybeCloseChapter(game.id, { beatCompleted: false, manual: true });
+    const asked = sent("quests")[0];
+    assert.match(asked.user, /^The party's open quests:\nQuest: The Ferry Job\n1\. Investigate the nightly disappearances/m);
+    assert.match(asked.user, /The chapter that just closed, "The Word Spoken":\nThe party went down under the lake\./);
+    assert.match(asked.user, /How that chapter ended, word for word:/);
+    assert.equal(log()["The Ferry Job"].status, "done", "the main quest is finished when the story finishes it, with nobody asked");
+    assert.equal(log()["The Ferry Job"].objectives[0].done, true);
+    assert.equal(game.arc().subArcs.find((thread) => thread.name === "The Ferry Job").status, "resolved", "and its thread closes in the arc the GM steers by");
+    assert.equal(log()["The Smuggler's Debt"].status, "active", "a quest the story has not finished stays open");
+    assert.equal(log()["The Alderman's Contract"].objectives[0].text, contract.goal, "a job taken with its price is written down");
+    const told = notes(game.id).join("\n");
+    assert.match(told, /Quest finished: The Ferry Job\./);
+    assert.match(told, /New quest: The Alderman's Contract\./);
+
+    // The same job named again is not a second quest.
+    play(game, 20);
+    fresh({ quests: () => ({ done: [], taken: { title: "Besskara's Contract", goal: "Stop the disappearances for Alderman Besskara, 50 gp a head" } }) });
+    await maybeCloseChapter(game.id, { beatCompleted: false, manual: true });
+    assert.equal(listQuests(game.id).length, 3);
+    assert.doesNotMatch(sent("quests")[0].user, /The Ferry Job/, "a finished quest is not asked about again");
+    ok("a chapter's close ticks the quest the story finished and writes down the job the party took, once");
+  }
+
+  {
+    // The saga's end: the check is told the central conflict is settled.
+    const game = table("The log at the end", finale(true));
+    play(game, 20);
+    fresh({ quests: ({ user }) => ({ done: [Number((user.match(/^(\d+)\. Investigate/m) ?? [])[1])], taken: null }) });
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    assert.match(sent("quests")[0].user, /The saga "The Drowned Bell of Harrowmere" is over and its central conflict is settled\. A quest that was about that conflict is finished with it\./);
+    assert.match(sent("quests")[0].user, /What the story has finished in this act:\n- In the shattered chapel the Tidefather rises/, "with the beats the arc knows are done");
+    assert.equal(listQuests(game.id).find((quest) => quest.title === "The Ferry Job").status, "done", "at the saga's end the log shows the story as finished");
+
+    // A person in the GM's seat keeps their own log.
+    const human = table("A person's log", harrowmere());
+    setDmMode(human.id, "human", lead.id);
+    play(human, 20);
+    fresh();
+    await maybeCloseChapter(human.id, { beatCompleted: false, manual: true });
+    assert.equal(sent("quests").length, 0);
+    ok("the saga's end is told to the quest check, and a human GM's log is left alone");
   }
 
   console.log(`\n${passed} checks passed.`);

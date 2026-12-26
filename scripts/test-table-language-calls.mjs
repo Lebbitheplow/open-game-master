@@ -316,6 +316,9 @@ const CLASSIFIED = {
   "src/lib/dm/world-ai.ts": { prose: 1, machine: 0 },
   // The waypoint judge: a list of step numbers.
   "src/lib/dm/waypoint-tick.ts": { prose: 0, machine: 1 },
+  // The quest check at a chapter close: the numbers it answers are read by
+  // code, and the job it writes down is read on the party's quest log.
+  "src/lib/dm/quest-check.ts": { prose: 1, machine: 0 },
   // The image rewrite: English for an image model, never the table's language.
   "src/lib/image-english.ts": { prose: 0, machine: 1 },
   // A story message put into one player's language, or a player's line put

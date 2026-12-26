@@ -46,6 +46,9 @@ const SCARE_PROMPT_START = "You read one passage a horror tabletop game's narrat
 // The read of a player's words for whether they cast a spell the story told
 // with nothing behind it (src/lib/dm/cast-asked-logic.ts
 // CAST_ASKED_PROMPT_START), spelled here as the others are.
+// The quest check at a chapter close (src/lib/dm/quest-check.ts
+// QUEST_CHECK_SYSTEM), spelled here as the others are.
+const QUEST_CHECK_PROMPT_START = "You keep the quest log of a D&D campaign true to its story";
 const CAST_ASKED_PROMPT_START = "You read what a tabletop RPG player wrote for their own character and tell whether they cast one spell";
 const RECAP_PART_START = "You condense one part of a tabletop RPG session";
 const RECAP_PARTY_START = "Write the recap of session ";
@@ -403,6 +406,14 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
         proposalRequests.push(body);
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: "{}" } }] }));
+        return;
+      }
+      // The quest check at a chapter close (src/lib/dm/quest-check.ts
+      // QUEST_CHECK_SYSTEM): nothing finished and no job taken, so a scripted
+      // turn's replies are never spent on it.
+      if (String(body.messages?.[0]?.content ?? "").startsWith(QUEST_CHECK_PROMPT_START)) {
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify({ done: [], taken: null }) } }] }));
         return;
       }
       // The session recap's reads: a default recap, unless the test says what

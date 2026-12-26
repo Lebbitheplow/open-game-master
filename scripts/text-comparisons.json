@@ -2596,6 +2596,7 @@
     "lib/dm/vitals-logic.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/vitals-logic.ts#toLowerCase": [["key",3,"condition labels (engine vocabulary)"]],
     "lib/dm/waypoint-logic.ts#[a-z]": [["key",1,"model reply protocol (code fence, \"none\")"]],
+    "lib/dm/quest-check-logic.ts#[a-z]": [["key",1,"model reply protocol (a code fence around the quest check's JSON)"]],
     "lib/dm/waypoint-logic.ts#re-word": [["key",1,"the \"none\" answer ODM's own prompt asks the utility model for (protocol)"]],
     "lib/dm/waypoint-logic.ts#str-case": [["key",1,"tool names"]],
     "lib/dm/waypoint-logic.ts#str-eq": [["key",1,"a purchase's action, a tool schema enum"]],

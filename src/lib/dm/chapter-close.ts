@@ -45,6 +45,7 @@ import { listOpenPendingRolls } from "@/lib/db/dm-turns";
 import { getClock } from "@/lib/db/clock";
 import { sceneCutDue } from "@/lib/dm/party-split";
 import { askEndingWhenDue } from "@/lib/dm/story-ending";
+import { checkQuests } from "@/lib/dm/quest-check";
 import { recordExtractedFacts, retireFacts } from "@/lib/db/facts";
 import { listNpcs } from "@/lib/db/npcs";
 import { detectWitnesses } from "@/lib/dm/witness-logic";
@@ -658,6 +659,10 @@ export async function maybeCloseChapter(
   // Chapter boundaries are the arc's heartbeat: mark beats the chapter
   // accomplished, settle or open sub-arcs. Never throws (arc.ts swallows).
   await refreshStoryArc(campaignId, result.closed, { endAnnounced: endsAct, since: chapter.createdAt });
+  // The quest log follows the story: steps the chapter finished are ticked
+  // and a job the party took on is written down (quest-check.ts). Never
+  // throws.
+  await checkQuests(campaignId, result.closed);
   // The opened chapter starts in whatever act the refreshed arc is in.
   const arcAfter = getCampaignById(campaignId)?.storyArc ?? null;
   if (arcAfter) {
