@@ -174,13 +174,17 @@ export function withoutTableSelfTalk(text: string, language: TableLanguage): str
 // A word of another script in the story: Qwen3.6-35B wrote "zu weit für einen
 // 近战angriff" into German narration (play test 2026-12-20, r27). The model
 // slips a word of its own training language into the sentence, so the check
-// is by script, not by phrase: any run of Han, Kana, Hangul, Arabic, Hebrew,
+// is by script, not by phrase: a run of Han, Kana, Hangul, Arabic, Hebrew,
 // Thai or Devanagari letters is foreign at every table language the app
-// offers, and Cyrillic is foreign everywhere but at a Russian table (the one
-// table language written in it). A run goes alone, with the hyphen or the
-// space it leaves behind, when the sentence stays readable; a sentence that
-// is mostly foreign goes whole. A name the sheets spell in such a script is
-// kept as written.
+// offers, and Cyrillic everywhere but at a Russian table. A run goes alone,
+// with the hyphen or the space it leaves behind, when the sentence stays
+// readable; a sentence that is mostly foreign goes whole.
+//
+// Only a slip goes. A group may play in a language the setting does not list
+// (Chinese or Ukrainian at a table left on English), and the narrator follows
+// theirs: when a player writes in such a script, or the passage is mostly
+// written in one, it stands as told. So do a name the table spells in it, a
+// word a player wrote, and a line someone says aloud in it.
 const FOREIGN_SCRIPTS = ["Han", "Hiragana", "Katakana", "Hangul", "Arabic", "Hebrew", "Thai", "Devanagari"];
 const foreignScriptCache = new Map<boolean, { letter: RegExp; run: RegExp }>();
 
@@ -203,28 +207,45 @@ function foreignScript(language: TableLanguage) {
 const NAME_OPEN = "\uE000";
 const NAME_CLOSE = "\uE001";
 
-export function withoutForeignScript(text: string, language: TableLanguage, names: readonly string[] = []): string {
+// Words between speech marks, for a line said aloud in the script.
+const SAID_ALOUD = /["“”„‟«»‚「『][^"“”„‟«»‚「」『』\n]{1,400}["“”‟«»’」』]/gu;
+
+export function withoutForeignScript(text: string, language: TableLanguage, names: readonly string[] = [], written: readonly string[] = []): string {
   const { letter, run } = foreignScript(language);
-  // Names the sheets write in a foreign script are set aside while the rest
-  // is read, and put back as they were.
-  const kept = [...new Set(names.map((name) => name.trim()).filter((name) => name && letter.test(name)))].sort((a, b) => b.length - a.length);
-  let masked = text;
-  kept.forEach((name, index) => {
-    masked = masked.split(name).join(`${NAME_OPEN}${index}${NAME_CLOSE}`);
-  });
-  if (!letter.test(masked)) {
+  if (!letter.test(text)) {
     return text;
   }
   const letters = (piece: string) => (piece.match(/\p{L}/gu) ?? []).length;
+  const foreignLetters = (piece: string) => letters((piece.match(run) ?? []).join(""));
+  const mostlyForeign = (piece: string) => letter.test(piece) && foreignLetters(piece) * 2 >= letters(piece);
+  if (mostlyForeign(text) || written.some(mostlyForeign)) {
+    return text;
+  }
+  // What stays is set aside while the rest is read, and put back as it was.
+  const kept = new Map<string, string>();
+  const keep = (piece: string) => {
+    const mark = `${NAME_OPEN}${kept.size}${NAME_CLOSE}`;
+    kept.set(mark, piece);
+    return mark;
+  };
+  let masked = text;
+  const spelled = [...new Set(names.map((name) => name.trim()).filter((name) => name && letter.test(name)))].sort((a, b) => b.length - a.length);
+  for (const name of spelled) {
+    masked = masked.split(name).join(keep(name));
+  }
+  masked = masked.replace(SAID_ALOUD, (said) => (mostlyForeign(said) ? keep(said) : said));
+  masked = masked.replace(run, (found) => {
+    const word = found.replace(/^[-\u2013]|[^\p{L}\p{M}\p{N}]+$/gu, "");
+    return written.some((line) => line.includes(word)) ? keep(found) : found;
+  });
   let out = "";
   for (const piece of masked.match(SENTENCE) ?? [masked]) {
     if (!letter.test(piece)) {
       out += piece;
       continue;
     }
-    const foreign = letters((piece.match(run) ?? []).join(""));
-    const own = letters(piece) - foreign;
-    if (own <= foreign) {
+    const foreign = foreignLetters(piece);
+    if (letters(piece) - foreign <= foreign) {
       out += /\s*$/.exec(piece)?.[0] ?? "";
       continue;
     }
@@ -236,15 +257,17 @@ export function withoutForeignScript(text: string, language: TableLanguage, name
       return joined ? "-" : "";
     });
     cleaned = cleaned
-      .replace(/[(\[][ \t]*[)\]]|(?:„[ \t]*[“”]|«[ \t]*»|“[ \t]*”|"[ \t]*")/gu, "")
+      .replace(/[(\[][ \t]*[)\]]/gu, "")
       .replace(/[ \t]{2,}/g, " ")
       .replace(/[ \t]+([,.;:!?])/g, "$1");
     out += cleaned;
   }
-  for (let index = kept.length - 1; index >= 0; index -= 1) {
-    out = out.split(`${NAME_OPEN}${index}${NAME_CLOSE}`).join(kept[index] ?? "");
+  // Last set aside first back: a line said aloud may hold a name.
+  for (const [mark, piece] of [...kept].reverse()) {
+    out = out.split(mark).join(piece);
   }
-  return tidyBlankLines(out);
+  const told = tidyBlankLines(out);
+  return told.trim() ? told : text;
 }
 
 // A line of nothing but the closers of an aside or a quote nobody opened:
@@ -339,9 +362,9 @@ export function createOrphanCloserFilter() {
 // lines, tool talk and fight bookkeeping the table never read.
 // `party` are the party's characters by name, for the label a reply may open
 // on (withoutLineLabels).
-export function tableNarrationParts(parts: readonly string[], names: readonly string[], language: TableLanguage, party: readonly string[] = []): string[] {
+export function tableNarrationParts(parts: readonly string[], names: readonly string[], language: TableLanguage, party: readonly string[] = [], spelling: { names: readonly string[]; written: readonly string[] } = { names: [], written: [] }): string[] {
   return withoutRepeatedSentences(
-    parts.map((part) => withoutOrphanClosers(withoutForeignScript(withoutTableSelfTalk(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutCompanionLabel(withoutOocLabels(withoutWithdrawnPassage(part))), party)), names, language)), language), language, names))),
+    parts.map((part) => withoutOrphanClosers(withoutForeignScript(withoutTableSelfTalk(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutCompanionLabel(withoutOocLabels(withoutWithdrawnPassage(part))), party)), names, language)), language), language, [...names, ...party, ...spelling.names], spelling.written))),
   );
 }
 

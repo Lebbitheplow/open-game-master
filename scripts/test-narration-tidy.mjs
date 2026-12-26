@@ -644,6 +644,25 @@ check("a run of a foreign script goes, in any sentence and any table language; n
   assert.deepEqual(tableNarrationParts(["Das ist zu weit für einen 近战angriff. Grima wartet."], [], "german"), ["Das ist zu weit für einen angriff. Grima wartet."]);
 });
 
+// The table language lists sixteen languages. A group that plays in another
+// leaves the setting on English and the narrator follows the players.
+check("a table that plays in a script the language setting does not list keeps its story", () => {
+  const chinese = "哥布林嚎叫着倒下。你听见门后有脚步声。你要怎么做？";
+  assert.equal(withoutForeignScript(chinese, "english"), chinese, "a passage told in the script");
+  assert.deepEqual(tableNarrationParts([chinese, "Гоблін падає. Що ви робите?"], [], "english"), [chinese, "Гоблін падає. Що ви робите?"]);
+  const mixed = "The goblin falls. 门后有脚步声。 The torch gutters.";
+  assert.equal(withoutForeignScript(mixed, "english", [], ["我检查门"]), mixed, "the players write in it");
+  assert.equal(withoutForeignScript(mixed, "english", [], ["I check the door"]), "The goblin falls. The torch gutters.");
+  assert.equal(withoutForeignScript("近战", "english"), "近战", "a reply is never emptied");
+});
+
+check("a word the table wrote, a name it spells and a line said aloud in another script stay", () => {
+  assert.equal(withoutForeignScript("The rune 火 glows on the 近战 door.", "english", [], ["I trace the rune 火 with a finger"]), "The rune 火 glows on the door.");
+  assert.equal(withoutForeignScript('The guard says "Здравствуйте, путник!" and bows.', "english"), 'The guard says "Здравствуйте, путник!" and bows.');
+  assert.equal(withoutForeignScript("Der Wirt ruft „你好！“ und winkt.", "german"), "Der Wirt ruft „你好！“ und winkt.");
+  assert.deepEqual(tableNarrationParts(["李伟 nods at the 近战 guard."], [], "english", [], { names: ["李伟"], written: [] }), ["李伟 nods at the guard."]);
+});
+
 // Play test 2026-12-20 (J#10): Qwen3.6-35B planned its reply in German, with
 // no tag around it, and the table read it as the story.
 check("the narrator planning its reply in the table's language goes; the story and anyone speaking of a player stay", () => {

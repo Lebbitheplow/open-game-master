@@ -7,6 +7,7 @@ import { getDmTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { listRecentMessages, type CampaignMessage } from "@/lib/db/messages";
 import { getRoll, listRecentRolls, type StoredRoll } from "@/lib/db/rolls";
 import { listSheets } from "@/lib/db/sheets";
+import { listNpcs } from "@/lib/db/npcs";
 import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { isOocAnswer } from "@/lib/dm/ooc-question";
@@ -175,4 +176,21 @@ export function recentGmNarrations(campaignId: string): string[] {
     .filter((message) => message.authorType === "dm")
     .slice(-REPEAT_LOOKBACK)
     .map((message) => message.content);
+}
+
+// What the table itself writes, for the foreign script check
+// (narration-tidy-logic.ts withoutForeignScript): the names of its heroes and
+// its people, and the lines its players wrote lately with the premise they
+// play. A script found there is theirs, never the model's slip.
+export function tableSpelling(campaign: Campaign): { names: string[]; written: string[] } {
+  return {
+    names: [...listSheets(campaign.id).map((sheet) => sheet.name), ...listNpcs(campaign.id).map((npc) => npc.name)],
+    written: [
+      ...listRecentMessages(campaign.id, 60)
+        .filter((message) => message.authorType === "player")
+        .map((message) => message.content),
+      campaign.description,
+      campaign.scene,
+    ].filter(Boolean),
+  };
 }

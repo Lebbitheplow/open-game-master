@@ -58,7 +58,7 @@ import { settleTableWait } from "@/lib/dm/table-wait";
 import { wakeDm } from "@/lib/dm/wake";
 import { dmTurnTools, dmTurnTuning } from "@/lib/dm/turn-tools";
 import { handleLocationCall } from "@/lib/dm/turn-location";
-import { forgetToolsSent, playerLinesSinceDm, recentGmNarrations, turnCalls, type TurnContext } from "@/lib/dm/turn-context";
+import { forgetToolsSent, playerLinesSinceDm, recentGmNarrations, tableSpelling, turnCalls, type TurnContext } from "@/lib/dm/turn-context";
 
 // Whether a reply is owed to a group the scene is not with, once this one is
 // written: the turn that follows cuts to them.
@@ -158,6 +158,7 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
         fightNames(campaignId, turn.createdAt),
         campaignLanguage(campaignId),
         listSheets(campaignId).map((sheet) => sheet.name),
+        tableSpelling(context.campaign),
       ),
       playerLinesSinceDm(campaignId).map((line) => line.content),
     ),
