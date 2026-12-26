@@ -3,7 +3,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { bestiaryFor, reskinFor, resolveMonster, suggestEnemies } from "@/lib/bestiary";
 import type { MonsterSounds } from "@/lib/worlds/types";
-import { synthesizeStats } from "@/lib/bestiary/synthesize";
+import { madeUpFoeStats } from "@/lib/bestiary/made-up-foe";
 import type { EnemyStats } from "@/lib/bestiary/statblock";
 import { listSheets } from "@/lib/db/sheets";
 import { arcTextTimeoutMs } from "@/lib/model-client";
@@ -250,7 +250,7 @@ export function quickStatblock(
     return {
       name: ref || `CR ${input.cr} threat`,
       reskinName: null,
-      stats: synthesizeStats(input.cr),
+      stats: madeUpFoeStats(input.cr, ref),
       synthesized: true,
     };
   }

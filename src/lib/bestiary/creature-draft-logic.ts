@@ -311,6 +311,27 @@ export function ideaType(idea: string): CreatureType | null {
   return IDEA_TYPES.find(([pattern]) => pattern.test(idea))?.[1] ?? null;
 }
 
+// The kind a creature's NAME says it is, by a whole word of it ("Drowned
+// Sailor", "Clockwork Sentinels"): a name is not an idea in a sentence, so a
+// word that only starts like a kind ("Bonecrusher", "Thornwood Bandit")
+// names none. For a foe made up at the table (made-up-foe.ts), where a
+// wrong kind would hand out immunities.
+export function namedKind(name: string): CreatureType | null {
+  const words = name.split(/[^\p{L}]+/u).filter(Boolean);
+  for (const [pattern, type] of IDEA_TYPES) {
+    if (words.some((word) => [word, word.replace(/s$/i, "")].some((form) => pattern.exec(form)?.[0].length === form.length))) {
+      return type;
+    }
+  }
+  return null;
+}
+
+// What a kind of creature commonly shrugs off (TYPE_DEFENCE), for a block
+// built outside a rolled draft.
+export function kindDefence(type: CreatureType): Pick<DraftPicks, "resist" | "immune" | "conditionImmune"> {
+  return TYPE_DEFENCE[type] ?? { resist: [], immune: [], conditionImmune: [] };
+}
+
 export function rollPicks(input: DraftInput, rng: Rng): DraftPicks {
   const type = ideaType(input.idea) ?? from(rng, ENV_TYPES[input.environment]);
   const sizeRank = Math.max(0, Math.min(SIZES.length - 1, Math.round(1 + Math.min(4, input.cr / 5) + (rng() - 0.5))));

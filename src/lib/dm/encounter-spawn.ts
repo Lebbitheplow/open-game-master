@@ -25,6 +25,7 @@ import { storedRace } from "@/lib/npc-race";
 import { GENDERS, type Gender } from "@/lib/gender";
 import { pickedGender } from "@/lib/actor-sex-logic";
 import { synthesizeStats } from "@/lib/bestiary/synthesize";
+import { madeUpFoeStats } from "@/lib/bestiary/made-up-foe";
 import { encounterCeiling, evaluateEncounter } from "@/lib/srd/encounter-math";
 import { nameArrivals, spliceIntoOrder, unnumbered } from "@/lib/dm/encounter-logic";
 import { findSpawnTiles } from "@/lib/battlemap/tactics";
@@ -297,7 +298,9 @@ export function resolveEnemyRequests(
       }
       continue;
     }
-    const stats = match ? match.stats : synthesizeStats(request.cr ?? 0.5);
+    // A name the bestiary does not know, with a rating: what its name says it
+    // is decides its kind (made-up-foe.ts).
+    const stats = match ? match.stats : madeUpFoeStats(request.cr ?? 0.5, `${request.monster} ${request.name ?? ""}`);
     const displayName =
       request.name?.trim() || match?.reskinName || match?.baseName || request.monster.trim();
     if (npc && campaignId) {
