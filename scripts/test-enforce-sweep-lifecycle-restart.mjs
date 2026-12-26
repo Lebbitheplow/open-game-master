@@ -94,6 +94,7 @@ const REGISTRY = {
   "cast-asked.ts:readings": { kind: PLUMBING, what: "a cache of a model's reading of whether a player asked for a cast; read again when empty" },
   "turned-down-logic.ts:patterns": { kind: PLUMBING, what: "a cache of each language's refusal patterns, built again from the word lists when empty" },
   "player-word-read.ts:readings": { kind: PLUMBING, what: "a cache of a model's reading of a player's words; read again when empty" },
+  "narration-tidy-logic.ts:foreignScriptCache": { kind: PLUMBING, what: "two compiled patterns by table script (Cyrillic or not); rebuilt when empty" },
   "prompt-snapshot.ts:__odmSnapshotNarrators": { kind: PLUMBING, what: "prompt snapshots: what each narrator's slots hold, restored from the saved files when forgotten" },
   "prompt-snapshot.ts:__odmSnapshotProbes": { kind: PLUMBING, what: "prompt snapshots: a narrator being asked whether it keeps them" },
   "scare.ts:agentPictures": { kind: PLUMBING, what: "the picture a connected agent program asked for this turn, for its sting to find: empty, a scream after a restart plays as a sting and the picture lands as an ordinary one" },

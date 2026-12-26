@@ -11,8 +11,9 @@ import {
 import { withoutAsides, withoutUntoldTime } from "@/lib/dm/claims-logic";
 import { takeWithoutUnconfirmedArrival } from "@/lib/dm/confirmed-travel-arrival";
 import { fightNames } from "@/lib/db/encounters";
-import { tableNarrationParts, withoutCombatBookkeeping, withoutOrphanClosers, withoutRepeatedSentences, withoutToolTalk } from "@/lib/dm/narration-tidy-logic";
+import { tableNarrationParts, withoutCombatBookkeeping, withoutForeignScript, withoutOrphanClosers, withoutRepeatedSentences, withoutToolTalk } from "@/lib/dm/narration-tidy-logic";
 import { readAsides } from "@/lib/dm/claims";
+import { tableSpelling } from "@/lib/dm/turn-context";
 import { enqueueDmJob } from "@/lib/dm/queue";
 import { requestDmMessage } from "@/lib/dm/model";
 import { setDmStatus } from "@/lib/dm/status";
@@ -117,7 +118,8 @@ export async function runRenarrate(input: {
   // The last stands for the take a reroll replaces.
   const names = fightNames(campaign.id, turn.createdAt);
   const language = campaign.gameSettings.tableLanguage;
-  const parts = [...tableNarrationParts(turn.narrationParts.slice(0, -1), names, language, listSheets(campaign.id).map((sheet) => sheet.name)), ""];
+  const spelling = tableSpelling(campaign);
+  const parts = [...tableNarrationParts(turn.narrationParts.slice(0, -1), names, language, listSheets(campaign.id).map((sheet) => sheet.name), spelling), ""];
   const prompt = buildRenarrateMessages(
     turn.conversation,
     input.guidance,
@@ -172,7 +174,7 @@ export async function runRenarrate(input: {
     // And the fight's bookkeeping and tool talk, as a turn's own parts lose
     // them before the table reads them (turn.ts, narration-tidy-logic.ts),
     // and a sentence the parts ahead of it already said.
-    narration = withoutOrphanClosers(withoutToolTalk(withoutCombatBookkeeping(narration, names, language)));
+    narration = withoutOrphanClosers(withoutForeignScript(withoutToolTalk(withoutCombatBookkeeping(narration, names, language)), language, [...names, ...spelling.names], spelling.written));
     narration = withoutRepeatedSentences([...parts.slice(0, -1), narration]).slice(parts.length - 1).join("\n\n").trim();
     // And an arrival the turn never made: a take has no tools to move with.
     narration = takeWithoutUnconfirmedArrival(campaign, message, turn.conversation, narration);
