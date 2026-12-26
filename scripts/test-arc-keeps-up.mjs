@@ -5,9 +5,13 @@
 // the breath that ended the old one. Its sentences and its plan are the
 // fixtures here.
 //
-// 1. pure: the moments a close waits for;
+// 1. pure: the moments a close waits for; beats that close with their steps
+//    ticked, [NOW] or ahead; the passages of an act a judge is handed;
 // 2. with a database and a scripted model: a chapter held open through a
-//    fight, a question and a rest, and closed when the moment ends.
+//    fight, a question and a rest, and closed when the moment ends; steps
+//    ticked on beats ahead by the calls that do them and by a judge that
+//    reads the whole act; a claim checked against the record; a beat that
+//    closes by itself; a refresh that reads the act so far.
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
@@ -28,7 +32,8 @@ process.env.DM_CHAPTER_FIGHT_OVERRUN = "20";
 register("./lib/register-alias.mjs", import.meta.url);
 
 const { closeHold, holdStands } = await import("../src/lib/dm/chapter-logic.ts");
-const { normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
+const { applyArcDelta, normalizeStoryArc, renderArcForPrompt } = await import("../src/lib/dm/arc-logic.ts");
+const { closeTickedBeats, openActBeats, passagesForSteps, passagesOf, tickWaypoints, tickedOut } = await import("../src/lib/dm/waypoint-logic.ts");
 
 let passed = 0;
 function ok(name) {
@@ -115,6 +120,81 @@ function harrowmere(beats = {}) {
   ok("a close waits for a fight, a roll, a question, a scene cut and a rest, each within its bound");
 }
 
+// The run's own lines (messages 1095 and 1107): the journal and the letter,
+// found and read in chapter 4, two beats before the plan reached them.
+const FOUND =
+  "Tobin holds the lamp while Ilvane goes straight to Maerin's desk under the drowned window. She searches it top to bottom, then the false bottom of the inkwell drawer, and her fingers close on a journal bound in oiled hide, the cover still marked in Maerin's hand. In the same instant, pressed flat against the first page of her own spellbook, the one she has carried since the academy, she feels a paper that is not hers. A letter, sealed, in Maerin's handwriting, addressed to Ilvane.";
+const READ = "Ilvane breaks the seal and reads Maerin's letter aloud, all of it, her voice steady and only once catching on the last line.";
+const statuses = (arc) => arc.beats.map((beat) => beat.status);
+const ticks = (arc, number) => (arc.beats[number - 1].waypoints ?? []).map((waypoint) => waypoint.done);
+
+// ---- pure: beats that close with their steps ticked -----------------------------------
+{
+  const arc = harrowmere();
+  assert.deepEqual(openActBeats(arc).map((entry) => entry.number), [3, 4, 5, 6], "[NOW] and the beats ahead of it in the act in play");
+  assert.equal(tickedOut(arc.beats[2]), false);
+  assert.equal(tickedOut(arc.beats[0]), false, "a beat written with no steps is settled the old way");
+  assert.equal(closeTickedBeats(arc).arc, arc, "nothing ticked, nothing closed");
+
+  // The run's act 2: the party met Vesh and destroyed the Wardenless while
+  // the plan still stood on the row out to the gates.
+  let ahead = tickWaypoints(arc, 4, [0, 1]);
+  ahead = tickWaypoints(ahead, 6, [0]);
+  const settled = closeTickedBeats(ahead);
+  assert.deepEqual(settled.closed, [4, 6], "two beats ahead of [NOW] close at once");
+  assert.deepEqual(statuses(settled.arc), ["done", "done", "active", "done", "pending", "done"], "and [NOW] stays where the story stands");
+
+  // The whole act ticked: every beat closes in one pass.
+  let whole = arc;
+  for (const { beat, number } of openActBeats(arc)) {
+    whole = tickWaypoints(whole, number, beat.waypoints.map((_, index) => index));
+  }
+  assert.deepEqual(closeTickedBeats(whole).closed, [3, 4, 5, 6]);
+  assert.equal(statuses(closeTickedBeats(whole).arc).every((status) => status === "done"), true);
+  ok("a beat whose steps are all ticked closes by itself, [NOW] or ahead, several at once");
+}
+
+{
+  // What the GM is shown: the checklist of a beat ahead once play has
+  // ticked something on it, and a header that says a step counts whenever
+  // it happens.
+  const plain = renderArcForPrompt(harrowmere());
+  assert.match(plain, /completes by itself once every one is ticked/);
+  assert.match(plain, /a step counts whenever it happens, on a beat ahead too, and is never played twice/);
+  assert.equal((plain.match(/waypoints: /g) ?? []).length, 1, "only [NOW] shows its checklist while nothing ahead is ticked");
+  const credited = renderArcForPrompt(tickWaypoints(harrowmere(), 5, [1]));
+  assert.match(credited, /5\. \[ahead\] The party searches the flooded scriptorium[^\n]*\n {3}waypoints: 1\. \[ \] The flooded scriptorium[^|]*\| 2\. \[x\] Maerin's journal recovered/, "a step ticked ahead is shown as credited");
+
+  // A beat the refresh marks done has done its steps.
+  const refreshed = applyArcDelta(harrowmere(), { beatsDone: [3], beatsSkipped: [], beatAnnotations: [], activeBeat: null, subArcUpdates: [], newSubArcs: [], eventsFired: [], eventsDropped: [], newEvents: [], castUpdates: [], newCast: [], beatRewrites: [], sketchUpdates: [], worldArcUpdates: [] });
+  assert.deepEqual(ticks(refreshed, 3), [true, true, true]);
+  ok("the GM is shown what is already credited on a beat ahead, and a done beat has done its steps");
+}
+
+// ---- pure: the passages of an act a judge is handed -----------------------------------
+{
+  const record = [
+    { seq: 10, who: "GM", content: "The passage runs on under the lake, black water to the knee.\n\nIlvane's light is up, and the wet stone throws it back." },
+    { seq: 12, who: "Player", content: "Ilvane goes on ahead with her staff raised." },
+    { seq: 40, who: "GM", content: FOUND },
+    { seq: 44, who: "GM", content: READ },
+    { seq: 60, who: "GM", content: "Vesh takes the fish and sets it down beside the chalk circle." },
+  ].flatMap((message) => passagesOf(message, 360));
+  assert.equal(record.every((passage) => passage.text.length <= 720), true);
+  assert.equal(passagesOf({ seq: 40, who: "GM", content: FOUND }, 360).length > 1, true, "a long paragraph is handed over in runs of whole sentences");
+  const [letter, gate, journal] = passagesForSteps(
+    ["Ilvane finds Maerin's last letter hidden inside her own spellbook", "The drowned quarter's stone gate arch", "Maerin's journal recovered from the scriptorium's remains"],
+    record,
+    "english",
+  );
+  assert.deepEqual(letter.map((passage) => passage.seq).sort(), [40, 44], "the scene the letter was found in and the one it was read in, not every line that names Ilvane");
+  assert.match(letter.find((passage) => passage.seq === 40).text, /first page of her own spellbook/, "and of a long message, the paragraph that says it");
+  assert.deepEqual(gate, [], "a step nothing in the act speaks of is handed no passage");
+  assert.match(journal[0].text, /journal bound in oiled hide/);
+  assert.deepEqual(passagesForSteps([], record, "english"), []);
+  ok("each open step is handed the passages of the act that share its own words");
+}
+
 // ---- a scripted model -----------------------------------------------------------------
 // Answers by what the request's system prompt asks for, so a test never has
 // to count calls. `script` holds what each kind answers next.
@@ -188,6 +268,8 @@ const { listChapters, ensureOpenChapter } = await import("../src/lib/db/chapters
 const { createEncounter, endEncounter, insertEnemy } = await import("../src/lib/db/encounters.ts");
 const { openShortRestWindow } = await import("../src/lib/db/clock.ts");
 const { maybeCloseChapter } = await import("../src/lib/dm/chapter-close.ts");
+const { claimBeat } = await import("../src/lib/dm/arc.ts");
+const { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } = await import("../src/lib/dm/waypoint-tick.ts");
 
 const lead = createUser(`lead${randomBytes(3).toString("hex")}`, "x", { isAdmin: true });
 function say(campaignId, author, content, sheetId = null) {
@@ -210,7 +292,7 @@ function play(game, lines) {
     }
   }
 }
-function table(title, arc) {
+function table(title, arc, equipment = []) {
   const campaign = createCampaign(lead.id, { title, description: "A test of the arc.", theme: "a drowned town", maxPlayers: 4, startingLevel: 1, difficulty: "normal", gameSettings: { ttsEnabled: false } });
   updateStorySettings(campaign.id, { textProvider: "custom", customBaseUrl: baseUrl, customModel: "fake", imageGenerationEnabled: false, autoImages: false });
   setCampaignStatus(campaign.id, "active");
@@ -218,6 +300,7 @@ function table(title, arc) {
     name: "Ilvane", race: "human", class: "wizard", abilities: { str: 8, dex: 14, con: 12, int: 16, wis: 12, cha: 10 }, maxHp: 8, ac: 12,
     hitDice: { die: "d6", total: 1, spent: 0 },
     proficiencies: { saves: ["int", "wis"], skills: ["arcana"], languages: ["common"], tools: [], armor: [], weapons: [] },
+    equipment,
   }));
   if (arc) {
     setStoryArc(campaign.id, arc);
@@ -308,6 +391,111 @@ try {
     await maybeCloseChapter(asked.id, { beatCompleted: false });
     assert.equal(closed(asked.id), 1, "at the cap a question no longer holds the chapter");
     ok("a question and a rest hold a close the story earned, and give way at the cap");
+  }
+
+  // ---- #5: the calls that do a thing tick it on whichever beat lists it ----------------
+  {
+    const game = table("Ran ahead", harrowmere());
+    const call = (name, args) => ({ name, rawArguments: text(args) });
+    // Chapter 4 of the run, with the plan still on the row out to the gates.
+    const side = call("move_party", { name: "A dry side-chamber" });
+    const vesh = call("set_npc", { name: "Vesh", attitude: "indifferent" });
+    const scriptorium = call("move_party", { name: "The flooded scriptorium" });
+    const journal = call("grant_item", { characterId: game.sheetId, item: "Maerin's journal" });
+    const calls = [side, vesh, scriptorium, journal];
+    const ticked = await tickWaypointsFromCalls(game.id, calls, { accepted: new Set(calls) });
+    assert.deepEqual(ticked.sort(), ["A dry side-chamber off the flooded street junction", "Maerin's journal recovered from the scriptorium's remains", "The flooded scriptorium beneath the old quarter", "Vesh, Maerin's apprentice, rescued from the sealed chamber"]);
+    assert.deepEqual(ticks(game.arc(), 3), [false, false, false], "nothing of [NOW] was done");
+    assert.deepEqual(ticks(game.arc(), 4), [true, true]);
+    assert.deepEqual(ticks(game.arc(), 5), [true, true, false], "the letter is a thing told, and waits for the judge");
+
+    // A step a refused call named is open again, on a beat ahead as on [NOW].
+    const before = markActiveBeat(game.id);
+    const end = call("end_encounter", { outcome: "victory" });
+    await tickWaypointsFromCalls(game.id, [end], { enemyNames: ["The Wardenless"] });
+    assert.deepEqual(ticks(game.arc(), 6), [true]);
+    assert.deepEqual(settleEarlyTicks(game.id, before, [end], { enemyNames: ["The Wardenless"], accepted: new Set(), refused: new Set([end]) }), ["The Wardenless"]);
+    assert.deepEqual(ticks(game.arc(), 6), [false]);
+    await tickWaypointsFromCalls(game.id, [end], { enemyNames: ["The Wardenless"], accepted: new Set([end]) });
+
+    play(game, 6);
+    fresh();
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    assert.deepEqual(statuses(game.arc()), ["done", "done", "active", "done", "pending", "done"], "the beats play ran ahead of are done, and the plan still stands on [NOW]");
+    assert.equal(requests.length, 0, "with no model call");
+    ok("a place reached, a person met, a thing gained and a foe beaten tick the beat that lists them, [NOW] or ahead");
+
+    // ---- the judge reads the act, not the last eight messages -------------------------
+    say(game.id, "dm", FOUND);
+    say(game.id, "player", "The letter is mine. The journal is everyone's.", game.sheetId);
+    say(game.id, "dm", READ);
+    play(game, 12);
+    const stepNumbered = (user, words) => Number((user.match(new RegExp(`^(\\d+)\\. [^\\n]*${words}`, "m")) ?? [])[1]);
+    fresh({ steps: ({ user }) => `[${stepNumbered(user, "last letter")}]` });
+    const claimed = await claimBeat(game.id, text({ beat: 5 }), false);
+    const asked = sent("steps")[0];
+    assert.match(asked.system, /at any time in this act/);
+    assert.match(asked.user, /^Open steps:\nBeat 3 \(now\): Corl rows the party/m);
+    assert.match(asked.user, /^Beat 5 \(ahead\): The party searches the flooded scriptorium/m, "the steps of a beat ahead are asked about too");
+    assert.match(asked.user, /Passages of the act's play, picked for the steps:\n(?:.|\n)*\(for step 4\) GM: [^\n]*first page of her own spellbook/, "with the scene the letter was found in, twelve lines back");
+    assert.doesNotMatch(asked.user, /Maerin's journal recovered/, "a step already ticked is not asked again");
+    assert.equal(claimed.completed, true, "the claim is believed: the record bears it out");
+    assert.equal(claimed.result.completedBeat, 5);
+    assert.deepEqual(statuses(game.arc()), ["done", "done", "active", "done", "done", "done"]);
+    ok("complete_beat on a beat with a step open is checked against the whole act and believed when the record shows it");
+
+    // ---- a claim the record does not bear out -----------------------------------------
+    fresh({ steps: () => "[]" });
+    const refusedClaim = await claimBeat(game.id, "{}", false);
+    assert.equal(refusedClaim.completed, false);
+    assert.equal(refusedClaim.result.retry, true);
+    assert.match(refusedClaim.result.error, /Beat 3 is not done yet\. The record of this act does not show: Corl rows the party to the point above the chapel; The drowned quarter's stone gate arch; The bell's source confirmed beneath the lake floor\./);
+    assert.match(refusedClaim.result.error, /never send the party back to replay a scene/);
+    assert.doesNotMatch(refusedClaim.result.error, /[Ss]teer/, "the GM is never told to steer the party to the steps");
+    assert.equal(sent("steps").length, 1);
+    await claimBeat(game.id, "{}", false);
+    assert.equal(sent("steps").length, 1, "the same claim again, with nothing new said, is not read a second time");
+
+    // A person in the GM's seat is the record.
+    const believed = await claimBeat(game.id, "{}", false, { believed: true });
+    assert.equal(believed.completed, true);
+    assert.deepEqual(ticks(game.arc(), 3), [true, true, true]);
+    assert.equal(sent("steps").length, 1);
+    ok("a claim the record does not show names what is missing and never sends the party back; a human GM's word stands");
+  }
+
+  {
+    // What the server itself holds is told to the judge as fact.
+    const game = table("On the sheet", harrowmere(), [{ name: "Maerin's journal", quantity: 1 }, { name: "Rope, hempen (50 feet)", quantity: 1 }]);
+    play(game, 4);
+    fresh();
+    await claimBeat(game.id, text({ beat: 5 }), false);
+    assert.match(sent("steps")[0].user, /The server's own record:\nIlvane carries: Maerin's journal\./);
+    assert.doesNotMatch(sent("steps")[0].user, /Rope/, "gear no step names is not listed");
+    ok("a thing on a hero's sheet that a step names is handed to the judge as the server's own record");
+  }
+
+  // ---- #5: a beat with every step ticked closes by itself and counts for the chapter ----
+  {
+    // Beat 7 of the run stood [NOW] for 330 messages with its steps ticked,
+    // while a yes/no judge read the last eight messages and said NO.
+    const game = table("Ticked out", tickWaypoints(harrowmere(), 3, [0, 1, 2]));
+    play(game, 20);
+    fresh();
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    assert.deepEqual(statuses(game.arc()).slice(2, 4), ["done", "active"], "no complete_beat, no judge: the beat is done and [NOW] moves on");
+    assert.equal(sent("beat").length + sent("steps").length, 0);
+    assert.equal(closed(game.id), 1, "and it counts for the chapter the way a reported beat does");
+
+    // The refresh at the next close reads the act so far, not one chapter.
+    play(game, 20);
+    fresh();
+    await maybeCloseChapter(game.id, { beatCompleted: false, manual: true });
+    const refresh = sent("refresh")[0];
+    assert.match(refresh.user, /Earlier chapters of this act, already played \(what they hold is done, whatever the chapter that just closed says\):\nChapter 1, "The Word Spoken": The party went down under the lake\./);
+    assert.match(refresh.system, /An annotation says what the table DID, never what it has not done yet/);
+    assert.match(refresh.system, /a beat ahead of \[NOW\] counts when the party already did what it is about/);
+    ok("a beat ticked out closes by itself, and the refresh is given the act's earlier chapters");
   }
 
   console.log(`\n${passed} checks passed.`);

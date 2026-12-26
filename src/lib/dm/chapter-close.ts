@@ -56,15 +56,14 @@ import { captureBoundarySnapshot } from "@/lib/db/snapshots";
 import { indexChapter } from "@/lib/dm/memory-index";
 import { actRecapFor, actTitle, arcExhausted, currentAct, sagaIndexOf } from "@/lib/dm/arc-logic";
 import {
-  completeActiveBeat,
   fallenPlannedBosses,
   judgeBeatCompleted,
   planExhaustedArc,
   publishActEndCard,
   refreshStoryArc,
 } from "@/lib/dm/arc";
-import { activeBeat, beatGated } from "@/lib/dm/waypoint-logic";
-import { judgeWaypoints } from "@/lib/dm/waypoint-tick";
+import { activeBeat } from "@/lib/dm/waypoint-logic";
+import { closeBeatsTickedOut, judgeWaypoints } from "@/lib/dm/waypoint-tick";
 import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
 import { arcTextTimeoutMs, utilityContextTokens } from "@/lib/model-client";
 import { estimateTokens } from "@/lib/dm/context-budget";
@@ -327,8 +326,6 @@ export async function maybeCloseChapter(
     beatCompleted: boolean;
     // The completed beat carried waypoints: it counts as a whole chapter.
     beatGated?: boolean;
-    // The DM called complete_beat on a beat whose waypoints were open.
-    beatClaimed?: boolean;
     manual?: boolean;
   },
 ) {
@@ -356,6 +353,17 @@ export async function maybeCloseChapter(
   };
   if (signals.beatCompleted) {
     recordBeat(Boolean(signals.beatGated));
+  }
+  // A beat whose steps are all ticked is done, [NOW] or ahead, and several
+  // at once when play ran ahead of the plan (waypoint-logic.ts
+  // closeTickedBeats). It used to wait for the GM's complete_beat or for a
+  // yes/no judge that read the last eight messages: one beat stood [NOW] for
+  // 330 messages with every step ticked (arc run of 2026-12-26). Here, at the
+  // end of the turn, the reply's ticks have settled; and before the hold
+  // below, so the arc keeps up through a fight with no model call.
+  const landed = closeBeatsTickedOut(campaignId);
+  for (let count = 0; count < landed; count += 1) {
+    recordBeat(true);
   }
   // The party killed a boss the plan was saving for a later act, the saga's
   // villain perhaps. The [NOW] beat was not written for that and may never
@@ -426,32 +434,34 @@ export async function maybeCloseChapter(
       messagesSinceLastJudge: messageCount - pacing.lastJudgedAt,
       options: { ...limits, judgeEvery: JUDGE_EVERY, spacing: BEAT_SPACING },
     });
-    const current = campaign.storyArc ? activeBeat(campaign.storyArc) : null;
-    const gated = Boolean(current && beatGated(current.beat));
-    if (!due && !(gated && signals.beatClaimed)) {
+    // The arc as it stands after the beats closed above.
+    const arcNow = getCampaignById(campaignId)?.storyArc ?? null;
+    const current = arcNow ? activeBeat(arcNow) : null;
+    if (!due || !current) {
       return;
     }
     pacing.lastJudgedAt = messageCount;
-    // The judge reads only this chapter's play after the last beat, so the
-    // scene that landed the previous beat can never be credited twice.
-    const judgeFrom = Math.max(chapter.seqStart, (pacing.lastBeatSeq ?? 0) + 1);
-    if (gated) {
-      await judgeWaypoints(campaignId, judgeFrom);
-      // Only a claim the DM made closes the beat here; otherwise the DM
-      // calls complete_beat itself now that the checklist is clear.
-      if (!signals.beatClaimed) {
+    if (current.beat.waypoints?.length) {
+      // A beat written with steps: the judge reads the act's record for the
+      // open steps of [NOW] and of the beats ahead, and whatever that
+      // finishes closes by itself.
+      await judgeWaypoints(campaignId);
+      const judged = closeBeatsTickedOut(campaignId);
+      if (!judged) {
         return;
       }
-      const landed = completeActiveBeat(campaignId);
-      if (!landed.completed) {
-        return;
+      for (let count = 0; count < judged; count += 1) {
+        recordBeat(true);
       }
-      recordBeat(landed.gated);
     } else {
+      // A beat written without steps has only its sentence: the yes/no judge
+      // reads this chapter's play after the last beat, so the scene that
+      // landed the previous beat can never be credited twice.
+      const judgeFrom = Math.max(chapter.seqStart, (pacing.lastBeatSeq ?? 0) + 1);
       if (!(await judgeBeatCompleted(campaignId, judgeFrom))) {
         return;
       }
-      recordBeat(Boolean(current?.beat.waypoints?.length));
+      recordBeat(false);
     }
     // The judge advanced the arc, so recompute exhaustion before deciding.
     const refreshed = getCampaignById(campaignId);

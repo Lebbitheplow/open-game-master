@@ -70,6 +70,7 @@ const REGISTRY = {
   "speech-reread.ts:__odmSpeechBackfilled": { kind: PLUMBING, what: "campaigns whose transcript was read again this start: empty, the next table open reads it again, and a line already given keeps its speaker" },
   "session-recap.ts:__odmSessionRecaps": { kind: PLUMBING, what: "the recap jobs queued and running: each one's row is stored, and a restart takes up every recap left queued or half written (resumeSessionRecaps)" },
   "chapter-close.ts:__odmChapterPacing": { kind: PLUMBING, what: "chapter pacing counters, rebuilt from the transcript" },
+  "arc.ts:__odmBeatClaims": { kind: PLUMBING, what: "the last complete_beat claim the act's record answered at each table: empty, the same claim is read against the record once more" },
   "chronal-shift.ts:__odmArmedShifts": { kind: PLUMBING, what: "armed only while one call runs" },
   "claims.ts:__odmReaderReplies": { kind: PLUMBING, what: "a cache of reader replies" },
   "reader-call.ts:__odmReaderOpenings": { kind: PLUMBING, what: "which instructions a table's last read opened with, for the server's prompt cache" },

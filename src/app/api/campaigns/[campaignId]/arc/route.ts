@@ -3,6 +3,7 @@ import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { getCampaignById, setStoryArc } from "@/lib/db/campaigns";
 import { generateStoryArc } from "@/lib/dm/arc";
 import { enqueueDmJob } from "@/lib/dm/queue";
+import { maybeCloseChapter } from "@/lib/dm/chapter-close";
 import {
   MAX_BEAT_TEXT,
   applyBeatEdit,
@@ -173,6 +174,13 @@ export async function PATCH(
 
   if (isEditError(result)) {
     return Response.json({ error: result.error }, { status });
+  }
+  // A step ticked by hand can be the last one a beat was waiting for, and a
+  // beat with every step ticked closes by itself (waypoint-logic.ts
+  // closeTickedBeats): it does so now, counted for the chapter as any beat
+  // is, instead of standing [NOW] and finished until the next turn ends.
+  if (parsed.data.op === "waypoint" && parsed.data.done) {
+    enqueueDmJob(campaignId, () => maybeCloseChapter(campaignId, { beatCompleted: false }));
   }
   return Response.json({ arc: result.arc });
 }

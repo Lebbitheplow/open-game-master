@@ -126,7 +126,7 @@ import { storerHolding } from "@/lib/srd/spell-storing";
 import { castAsked } from "@/lib/dm/cast-asked";
 import { takeBackItemCast } from "@/lib/dm/item-use";
 import { drawStopsCast, intentAnswered, intentCorrection, isStoredCast, returnedCardNote, unresolvedCards } from "@/lib/dm/intent-logic";
-import { handleCompleteBeat } from "@/lib/dm/arc";
+import { claimBeat } from "@/lib/dm/arc";
 import { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } from "@/lib/dm/waypoint-tick";
 import { enforceEngineBoundary } from "@/lib/dm/narration-guard";
 import { noteUnstartedFight, settleFightTold } from "@/lib/dm/fight-told";
@@ -899,11 +899,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // advance() run, so a single reply can never burn several beats.
   let beatCompleted = false;
   // Whether the beat that completed carried waypoints (a whole chapter's
-  // worth of story, chapter-close.ts weighs it so), and whether the DM
-  // claimed a beat the checklist refused (chapter-close.ts checks the
-  // checklist against play right away instead of on its cadence).
+  // worth of story, chapter-close.ts weighs it so). A beat claimed with
+  // steps still open is checked against the act's record at the call
+  // (arc.ts claimBeat), so nothing of it is left for the turn's end.
   let beatGated = false;
-  let beatClaimed = false;
   // Whisper cap is per advance() run, not persisted: a resumed turn simply
   // gets a fresh allowance, which the bounded call loop keeps small.
   let whisperCount = 0;
@@ -1674,10 +1673,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       if (heldAfterRoll.has(beatCall)) {
         continue;
       }
-      const outcome = handleCompleteBeat(campaignId, beatCall.rawArguments, beatCompleted);
+      const outcome = await claimBeat(campaignId, beatCall.rawArguments, beatCompleted);
       beatCompleted = beatCompleted || outcome.completed;
       beatGated = beatGated || (outcome.completed && outcome.gated);
-      beatClaimed = beatClaimed || (!outcome.completed && outcome.gated);
       beatResults.set(beatCall.id ?? "complete_beat", outcome.result);
     }
     // Whispers deliver immediately (like events); recipients are notified
@@ -2770,7 +2768,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   if (!failed) {
     giveCardsBack(campaignId, unresolved, callsMade);
     setJobStage("closing_chapter");
-    await maybeCloseChapter(campaignId, { beatCompleted, beatGated, beatClaimed });
+    await maybeCloseChapter(campaignId, { beatCompleted, beatGated });
     if (isStageEnabled(context.campaign.gameSettings.stages, "compaction")) {
       compactHistoryInBackground(campaignId, undefined, Date.now(), { evicted: compactionEvicted(turn.contextTrace) });
     }

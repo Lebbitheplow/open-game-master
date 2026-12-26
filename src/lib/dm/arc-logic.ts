@@ -1917,6 +1917,11 @@ export function applyArcDelta(arc: StoryArc, delta: ArcDelta): StoryArc {
     const beat = next.beats[beatNumber - 1];
     if (beat) {
       beat.status = "done";
+      // A done beat has done its steps: the lead's panel read "[ ]" under a
+      // beat the refresh had closed.
+      for (const waypoint of beat.waypoints ?? []) {
+        waypoint.done = true;
+      }
     }
   }
   for (const beatNumber of delta.beatsSkipped) {
@@ -2891,7 +2896,7 @@ export function renderArcPrompt(
 ): { text: string; turning: string; trace: ArcTrace } {
   const trace: ArcTrace = { events: [], beats: { shown: 0, total: arc.beats.length }, chars: 0, budgetChars: 0 };
   const lines = [
-    "GM story arc (secret; steer scenes toward the [NOW] beat while improvising freely on the way there; never reveal, quote, or rush it). The plan follows the table, never the reverse: once play has settled, killed or left behind what a beat, event or act ahead is about, never steer back to it or stage it again; play on from what is true now, and the plan is rewritten at the chapter break. The final boss and the bosses of later acts are out of reach until their acts (the party finds their agents, traces and traps); one the party ends early all the same stays ended. When your narration actually accomplishes the [NOW] beat, call complete_beat in that same reply. A beat listed with waypoints cannot complete until every one is ticked, but they are a checklist, not a schedule: play reaches each in its own time. The server ticks them from your move_party, update_location, set_npc, npc_reaction, social_check, grant_item, purchase, tick_objective and end_encounter calls when the party reaches a place, meets a person, gains a thing, finishes an objective or wins a fight; pass the step's number as `waypoint` on that call, whatever you call the place, person or thing:",
+    "GM story arc (secret; steer scenes toward the [NOW] beat while improvising freely on the way there; never reveal, quote, or rush it). The plan follows the table, never the reverse: once play has settled, killed or left behind what a beat, event or act ahead is about, never steer back to it or stage it again; play on from what is true now, and the plan is rewritten at the chapter break. The final boss and the bosses of later acts are out of reach until their acts (the party finds their agents, traces and traps); one the party ends early all the same stays ended. When your narration actually accomplishes the [NOW] beat, call complete_beat in that same reply. A beat listed with waypoints completes by itself once every one is ticked; they are a checklist, not a schedule: a step counts whenever it happens, on a beat ahead too, and is never played twice. The server ticks them from your move_party, update_location, set_npc, npc_reaction, social_check, grant_item, purchase, tick_objective and end_encounter calls when the party reaches a place, meets a person, gains a thing, finishes an objective or wins a fight; pass a [NOW] step's number as `waypoint` on that call, whatever you call the place, person or thing:",
     `Premise: ${arc.premise}`,
   ];
   const turning = options.turningApart ? [ARC_TURNING_HEADING] : lines;
@@ -2982,8 +2987,11 @@ export function renderArcPrompt(
     const detail = beat.detail ? ` | table: ${beat.detail}` : "";
     turning.push(`${index + 1}. ${BEAT_MARKERS[beat.status]} ${beat.text}${detail}`);
     // Only the beat in play shows its checklist: the others' steps are
-    // tokens spent on a road the party is not on yet.
-    if (beat.status === "active" && beat.waypoints?.length) {
+    // tokens spent on a road the party is not on yet. A beat ahead shows its
+    // own once play has ticked something on it, so the GM reads what is
+    // already credited and does not stage it again.
+    const credited = beat.status === "pending" && beat.act === currentAct && Boolean(beat.waypoints?.some((waypoint) => waypoint.done));
+    if ((beat.status === "active" || credited) && beat.waypoints?.length) {
       turning.push(
         `   waypoints: ${beat.waypoints
           .map((waypoint, index) => `${index + 1}. [${waypoint.done ? "x" : " "}] ${waypoint.text} (${waypoint.kind})`)

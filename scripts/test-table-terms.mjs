@@ -141,7 +141,7 @@ const server = http.createServer((req, res) => {
       ["has finished the current act", "detail"],
       ["closing an act", "recap"],
       ["OFF-SCREEN side", "world"],
-      ["checking which steps of a D&D story beat", "judge"],
+      ["checking which steps of a D&D story", "judge"],
     ];
     const kind = kinds.find(([words]) => system.includes(words))?.[1] ?? "other";
     requests.push({ kind, system, user });
@@ -285,7 +285,7 @@ try {
     play(judged.id, judged.sheetId, 4, ["I tell Garrick the shop is open to all, and he grumbles and steps aside.", "Garrick shrugs and lets you pass."]);
     requests.length = 0;
     script.judge = "[2]";
-    const ticked = await judgeWaypoints(judged.id, 1);
+    const ticked = await judgeWaypoints(judged.id);
     const [judgeAsk] = sent("judge");
     assert.ok(judgeAsk, "the judge was asked");
     assert.match(judgeAsk.system, /has also happened when the party settled them without a fight/, "the judge may credit a foe talked down");

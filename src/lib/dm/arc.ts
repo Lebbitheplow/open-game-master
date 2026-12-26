@@ -60,6 +60,8 @@ import {
   parseActRecapJson,
   recordActRecap,
   romanNumeral,
+  currentAct,
+  sagaIndexOf,
   applyWaypointFill,
   needsWaypoints,
   parseWaypointFillJson,
@@ -69,7 +71,8 @@ import {
   type LengthProfile,
   type StoryArc,
 } from "@/lib/dm/arc-logic";
-import { activeBeat, beatGated, openWaypoints } from "@/lib/dm/waypoint-logic";
+import { beatGated, openWaypoints, tickWaypoints } from "@/lib/dm/waypoint-logic";
+import { judgeWaypoints } from "@/lib/dm/waypoint-tick";
 import { publishTitleCard } from "@/lib/dm/scene-state";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { publishEphemeral, publishWithSeq } from "@/lib/events";
@@ -558,15 +561,18 @@ export function handleCompleteBeat(
     };
   }
   // The checklist is the gate (issue #31): a beat whose steps are still
-  // open is refused with the steps named, so the DM keeps steering rather
-  // than closing a chapter on the party's arrival.
+  // open is not done, so a chapter cannot close on the party's arrival. The
+  // answer names what the act's record does not show and never says to go
+  // back for it: told "steer the party through them first" about a journal
+  // found two chapters earlier, a GM invented a second journal on the same
+  // desk (arc run of 2026-12-26). claimBeat below checks the record first.
   const target = arc.beats[beatNumber - 1];
   if (target && beatGated(target)) {
     return {
       result: {
-        error: `Beat ${beatNumber} still has open waypoints: ${openWaypoints(target)
+        error: `Beat ${beatNumber} is not done yet. The record of this act does not show: ${openWaypoints(target)
           .map((waypoint) => waypoint.text)
-          .join("; ")}. Steer the party through them first. They tick from your own tool calls (move_party, set_npc, grant_item, tick_objective, end_encounter) or from the server's check of play, and the beat completes once every one is done.`,
+          .join("; ")}. A step ticks when it happens, from the call that does it (move_party, set_npc, grant_item, tick_objective, end_encounter) or from the server's reading of play, and the beat then completes by itself. Play on from where the story stands: never send the party back to replay a scene they have already played.`,
         retry: true,
         openWaypoints: openWaypoints(target).map((waypoint) => waypoint.text),
       },
@@ -605,24 +611,56 @@ export function handleCompleteBeat(
   };
 }
 
-// The DM claimed the [NOW] beat while its waypoints were open, and the
-// server's own check has since ticked the last of them: the claim stands.
-// chapter-close.ts calls this instead of waiting for the next complete_beat.
-export function completeActiveBeat(campaignId: string): { completed: boolean; gated: boolean } {
-  const campaign = getCampaignById(campaignId);
-  if (!campaign?.storyArc) {
-    return { completed: false, gated: false };
+// The claims the record has already answered: a beat, the steps it had open
+// and the last line of play at the time. The same claim made again before
+// anything new was said gets the same answer without a second call.
+declare global {
+  var __odmBeatClaims: Map<string, string> | undefined;
+}
+const judgedClaims = (globalThis.__odmBeatClaims ??= new Map<string, string>());
+
+// complete_beat as the turn and the console reach it. A claim on a beat whose
+// steps are still open says "this already happened", and it is believed when
+// the record bears it out: the judge reads the whole act (waypoint-tick.ts)
+// before the answer is given, so the GM is told "done" or told what the
+// record does not show, in the same reply. Before this the claim was refused
+// first and checked at the end of the turn, against the last eight messages:
+// a letter found, read aloud and put on a sheet four hours earlier stayed
+// "still open" (arc run of 2026-12-26). `believed`: a person in the GM's seat
+// is the record, and their word ticks the steps.
+export async function claimBeat(
+  campaignId: string,
+  rawArguments: string,
+  alreadyCompleted: boolean,
+  options: { believed?: boolean } = {},
+): Promise<{ result: ToolResult; completed: boolean; gated: boolean }> {
+  const first = handleCompleteBeat(campaignId, rawArguments, alreadyCompleted);
+  if (first.completed || !first.gated) {
+    return first;
   }
-  const active = activeBeat(campaign.storyArc);
-  if (!active || beatGated(active.beat)) {
-    return { completed: false, gated: false };
+  const arc = getCampaignById(campaignId)?.storyArc;
+  const open = (first.result.openWaypoints as string[] | undefined) ?? [];
+  if (!arc || !open.length) {
+    return first;
   }
-  const advanced = completeBeat(campaign.storyArc, active.number);
-  if (!advanced) {
-    return { completed: false, gated: false };
+  if (options.believed) {
+    const target = arc.beats.findIndex((beat) => beatGated(beat) && openWaypoints(beat).every((waypoint) => open.includes(waypoint.text)));
+    if (target >= 0) {
+      storeArc(campaignId, tickWaypoints(arc, target + 1, (arc.beats[target].waypoints ?? []).map((_, index) => index)), arc);
+      return handleCompleteBeat(campaignId, rawArguments, alreadyCompleted);
+    }
+    return first;
   }
-  setStoryArc(campaignId, advanced.arc);
-  return { completed: true, gated: Boolean(active.beat.waypoints?.length) };
+  const key = `${open.join("|")}@${latestSeq(campaignId)}`;
+  if (judgedClaims.get(campaignId) === key) {
+    return first;
+  }
+  await judgeWaypoints(campaignId);
+  const second = handleCompleteBeat(campaignId, rawArguments, alreadyCompleted);
+  if (!second.completed) {
+    judgedClaims.set(campaignId, `${((second.result.openWaypoints as string[] | undefined) ?? []).join("|")}@${latestSeq(campaignId)}`);
+  }
+  return second;
 }
 
 const WAYPOINT_FILL_SYSTEM = `You are adding waypoints to the beats of an AI GM's secret story arc for a D&D 5e campaign already in progress. Keep it brief and answer quickly.
@@ -727,9 +765,9 @@ export async function judgeBeatCompleted(campaignId: string, sinceSeq: number): 
 const REFRESH_SYSTEM = `You maintain the AI GM's secret story arc between chapters of a D&D 5e campaign. Keep it brief and answer quickly. Compare the arc with what actually happened in the chapter that just closed and reply with ONLY a strict JSON object, no code fences, shaped exactly: {"beatsDone": int[], "beatsSkipped": int[], "beatAnnotations": [{"beat": int, "detail": string}], "beatRewrites": [{"beat": int, "text": string}], "activeBeat": int|null, "subArcUpdates": [{"id": string, "status": "active"|"resolved"|"abandoned", "resolution": string}], "newSubArcs": [{"name": string, "goal": string, "hook": string, "beats": string[]}], "eventsFired": string[], "eventsDropped": string[], "newEvents": [${EVENT_SHAPE}], "castUpdates": [{"id": string, "notes": string, "status": "active"|"gone"}], "newCast": [{"name": string, "role": string, "agenda": string, "notes": string}], "sketchUpdates": [{"act": int, "milestone": string, "boss": ${BOSS_SHAPE}|null, "allies": string[]}], "worldArcUpdates": [{"id": string, "stance": "unaware"|"ignoring"|"opposing"|"aiding"|"fleeing", "consequence": string}]}
 
 Be conservative. Empty arrays are a correct answer when little changed. ${GUESS_IS_NOT_EVENT}
-- beatsDone: mark a main beat done only if the chapter clearly accomplished it. Never renumber existing beats.
+- beatsDone: mark a main beat done only if the chapter, or an earlier chapter of this act, clearly accomplished it; a beat ahead of [NOW] counts when the party already did what it is about. Never renumber existing beats.
 - beatsSkipped: use only when the party's own choices made a beat genuinely moot and it will never happen. This is how a story that went its own way keeps moving instead of stalling on a beat nobody will reach.
-- beatAnnotations: at most 3. Attach what the table specifically did to the beat it touched, so later scenes can call back to it by name ("they let Marl go free and he owes them"). This is the normal way play changes the main beats; the beat's own text stays exactly as written.
+- beatAnnotations: at most 3. Attach what the table specifically did to the beat it touched, so later scenes can call back to it by name ("they let Marl go free and he owes them"). This is the normal way play changes the main beats; the beat's own text stays exactly as written. An annotation says what the table DID, never what it has not done yet: the GM reads it every turn, and \"has not yet found the letter\" sends a table back to a scene it played two chapters ago.
 - beatRewrites: at most 2, and ONLY when the players killed, exposed, or permanently altered the very thing a not-yet-played beat depends on, so the beat as written can no longer happen at all; rewrite it to the nearest beat that CAN happen. Prefer beatsSkipped plus a new sub-arc when the story merely went around a beat. Never rewrite a done or skipped beat, or a beat from a past act.
 - eventsFired: ids of planned events the chapter actually delivered. eventsDropped: ids the story has moved past or made impossible. Dropping an event that no longer fits is correct and expected, not a failure.
 - newEvents: at most 2, only for genuinely new special moments the players' own choices have set up.
@@ -1232,6 +1270,34 @@ export function fallenPlannedBosses(
   }
 }
 
+// What the act in play has already held, before the chapter that just
+// closed: its earlier chapters, each in a few lines. The refresh read one
+// chapter and judged a whole act by it: with the journal found in chapter 4
+// it wrote, at the close of chapter 5, that the journal was "not confirmed
+// as recovered" and the letter "not yet found", and the GM was shown that
+// every turn after (arc run of 2026-12-26).
+const ACT_SO_FAR_CHAPTER = 500;
+const ACT_SO_FAR_CHARS = 2_400;
+function actSoFar(campaignId: string, arc: StoryArc, closingIndex: number): string {
+  const act = currentAct(arc);
+  const saga = sagaIndexOf(arc);
+  const earlier = listChapters(campaignId).filter(
+    (chapter) => chapter.status === "closed" && chapter.index < closingIndex && chapter.act === act && (chapter.saga ?? 1) === saga,
+  );
+  const lines: string[] = [];
+  let spent = 0;
+  // The nearest chapters first when room runs short, then told in order.
+  for (const chapter of [...earlier].reverse()) {
+    const line = `Chapter ${chapter.index}, "${chapter.title}": ${(chapter.summary || chapter.highlights.join(" ")).slice(0, ACT_SO_FAR_CHAPTER)}`;
+    if (spent + line.length > ACT_SO_FAR_CHARS) {
+      break;
+    }
+    lines.unshift(line);
+    spent += line.length;
+  }
+  return lines.length ? `Earlier chapters of this act, already played (what they hold is done, whatever the chapter that just closed says):\n${lines.join("\n")}` : "";
+}
+
 // The chapter a refresh reads. The seq range is there on a chapter row and
 // lets the course check read how the chapter ended; without it the summary
 // stands alone.
@@ -1312,7 +1378,7 @@ export async function refreshStoryArc(
     const raw = await arcModelCall(
       campaignId,
       REFRESH_SYSTEM,
-      [`Current arc:\n${renderArcForPrompt(arc)}`, worldArcLines, chapterLines, fallenLine, tableTermsContext(campaignId)]
+      [`Current arc:\n${renderArcForPrompt(arc)}`, worldArcLines, actSoFar(campaignId, arc, closedChapter.index), chapterLines, fallenLine, tableTermsContext(campaignId)]
         .filter(Boolean)
         .join("\n\n"),
       "arc refresh",
