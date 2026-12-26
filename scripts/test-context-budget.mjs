@@ -472,6 +472,15 @@ check("a room too small for history still keeps the newest line and the newest G
   const gmFits = fitHistory([{ id: "older", text: filler(30), gm: true }, { id: "gm", text: filler(10), gm: true }, { id: "move", text: filler(10) }], 25);
   assert.deepEqual(gmFits.kept.map((entry) => entry.id), ["gm", "move"], "a GM line inside the allowance needs no older one");
   // Every line fits: nothing is added, nothing cut.
+  // A steady cut keeps its first line while lines are added, and leaves the
+  // turn's own calls their room in a window that is nearly full.
+  const lines = Array.from({ length: 60 }, (_, index) => ({ id: `s${index}`, text: filler(200), gm: index % 2 === 0 }));
+  const starts = Array.from({ length: 12 }, (_, more) => fitHistory(lines.slice(0, 40 + more), 4_096, { roomTokens: 20_000 }).kept[0].id);
+  assert.ok(new Set(starts).size <= 3, `the transcript began on ${new Set(starts).size} different lines in 12 turns`);
+  for (let count = 20; count <= lines.length; count += 1) {
+    const { tokens } = fitHistory(lines.slice(0, count), 4_096, { roomTokens: 6_500 });
+    assert.ok(6_500 - tokens >= 1_500, `${count} lines left ${6_500 - tokens} tokens for the turn's calls`);
+  }
   const all = fitHistory(entries.slice(3), 10_000);
   assert.deepEqual(all.kept.map((entry) => entry.id), ["p2", "move"]);
   assert.equal(all.dropped, 0);

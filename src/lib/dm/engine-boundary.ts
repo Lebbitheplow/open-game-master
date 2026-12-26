@@ -14,7 +14,7 @@
 
 import type { NarrationClaim } from "./claims-logic.ts";
 import type { MadeRoll } from "./rolls.ts";
-import { FIGHT_BEGUN_NOTE, THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_TURN_HEADING } from "../prompt-boundary.ts";
+import { FIGHT_BEGUN_NOTE, THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_ROUND_HEADING, THIS_TURN_HEADING } from "../prompt-boundary.ts";
 import { textKey, WORD_CHAR } from "../language/text-logic.ts";
 import { splitParts } from "./action-parts-logic.ts";
 import { isLanguageNote } from "./table-language-logic.ts";
@@ -1016,6 +1016,7 @@ export function unrolledFigure(
       typeof message.content !== "string" ||
       isLanguageNote(message) ||
       message.content.startsWith(THIS_MOMENT_HEADING) ||
+      message.content.startsWith(THIS_ROUND_HEADING) ||
       message.content.startsWith(THIS_TURN_HEADING) ||
       message.content.startsWith(THIS_FIGHT_HEADING) ||
       message.content.startsWith(FIGHT_BEGUN_NOTE)
