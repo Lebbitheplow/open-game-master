@@ -496,6 +496,10 @@ export const SERVER_FEATURES = {
   // on. An older host drops the fields unread on save and has no route, so
   // the editors and the sheet offer them only here.
   evolvingItems: true,
+  // Languages made in the workshop (issue #1609): the "language" entry kind
+  // and GET /api/content/languages. An older host refuses the kind and has no
+  // such list, so the shelf and the pickers offer them only here.
+  customLanguages: true,
   // The light on the viewer's own square in the board view
   // (`PlayerMapView.self.bright`, src/lib/battlemap/view-tactics.ts): the Hand
   // shuts a card that works only in dim light or darkness (Shadow Step, Cloak

@@ -16,6 +16,7 @@ import {
   listBackgrounds,
   listClasses,
   listConditions,
+  listHomebrewLanguages,
   listRaces,
   searchFeats,
   searchHomebrewHazards,
@@ -239,6 +240,10 @@ export async function GET(
         packInstalled,
         unadmitted: unadmittedNames(scope, user.id, kind, q, url.searchParams.get("class") ?? ""),
       });
+    case "languages":
+      // The languages made in the workshop; the published ones are bundled
+      // with the pickers (src/components/useTableLanguages.ts).
+      return Response.json({ results: listHomebrewLanguages(base), packInstalled, unadmitted: unadmittedNames(scope, user.id, kind, q) });
     case "features":
       // The class and subclass features the workshop's borrow box does not
       // carry in the browser: the settings' classes, the pack's own

@@ -15766,7 +15766,22 @@
     "Each goes after what its entry already says. Nothing written there is replaced.": "Cada nota va detrás de lo que su entrada ya dice. No se sustituye nada de lo escrito.",
     "Keep the note on {name}": "Conservar la nota sobre {name}",
     "Goes to its hidden truth": "Va a su verdad oculta",
-    "The note on {name}": "La nota sobre {name}"
+    "The note on {name}": "La nota sobre {name}",
+    "A language's name cannot hold a comma, a semicolon or a colon: a stat block lists its languages with them.": "El nombre de un idioma no puede llevar coma, punto y coma ni dos puntos: un bloque de estadísticas separa con ellos sus idiomas.",
+    "A language's name keeps {maximum} letters at most, and this one has {length}.": "El nombre de un idioma admite {maximum} letras como máximo, y este tiene {length}.",
+    "How it sounds": "Cómo suena",
+    "Languages of your own world: offered wherever a language is picked, and told to the GM in a line when one comes up at the table.": "Idiomas de tu propio mundo: se ofrecen dondequiera que se elige un idioma, y se le indican al GM en una línea cuando uno aparece en la mesa.",
+    "New language": "Nuevo idioma",
+    "Optional. A few words the GM can voice it with. The GM reads this only when the language comes up.": "Opcional. Unas palabras con las que el GM pueda darle voz. El GM solo lo lee cuando el idioma aparece.",
+    "River traders, ferry folk": "Mercaderes del río, barqueros",
+    "Shown beside the name where a language is picked.": "Se muestra junto al nombre donde se elige un idioma.",
+    "Soft and rolling: \"sela\" (water), \"oru\" (friend)": "Suave y cadencioso: «sela» (agua), «oru» (amigo)",
+    "The language": "El idioma",
+    "Who speaks it": "Quién lo habla",
+    "language": "idioma",
+    "spoken by {speakers}": "lo hablan: {speakers}",
+    "wherever a character or a creature takes a language": "dondequiera que un personaje o una criatura reciba un idioma",
+    "{name} is a published language, and it is offered everywhere already. Give yours a name of its own.": "{name} es un idioma publicado y ya se ofrece en todas partes. Dale al tuyo un nombre propio."
   },
   "contexts": {
     "Surface": {

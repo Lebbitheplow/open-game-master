@@ -204,7 +204,8 @@ export function bundleDependencies(bundle: WorkshopBundle): BundleDependency[] {
         names.archetype.some((entry) => brewed.has(`archetype:${textKey(entry.name)}`)) ||
         names.spell.some((name) => brewed.has(`spell:${textKey(name)}`)) ||
         names.feat.some((name) => brewed.has(`feat:${textKey(name)}`)) ||
-        names.item.some((name) => brewed.has(`item:${textKey(name)}`)),
+        names.item.some((name) => brewed.has(`item:${textKey(name)}`)) ||
+        names.language.some((name) => brewed.has(`language:${textKey(name)}`)),
     );
   }
   for (const npc of bundle.npcs) named("npcs", "monsters", monsterNames.has(textKey(npc.statBlock ?? "")));

@@ -23720,7 +23720,22 @@
     "Each goes after what its entry already says. Nothing written there is replaced.": "Каждая заметка добавляется после того, что уже есть в записи. Ничего из написанного не заменяется.",
     "Keep the note on {name}": "Сохранить заметку: {name}",
     "Goes to its hidden truth": "Попадёт в скрытую истину",
-    "The note on {name}": "Заметка: {name}"
+    "The note on {name}": "Заметка: {name}",
+    "A language's name cannot hold a comma, a semicolon or a colon: a stat block lists its languages with them.": "В названии языка не может быть запятой, точки с запятой или двоеточия: ими блок характеристик разделяет свои языки.",
+    "A language's name keeps {maximum} letters at most, and this one has {length}.": "В названии языка помещается не больше букв, чем {maximum}, а в этом их {length}.",
+    "How it sounds": "Как он звучит",
+    "Languages of your own world: offered wherever a language is picked, and told to the GM in a line when one comes up at the table.": "Языки вашего собственного мира: предлагаются везде, где выбирают язык, а мастер узнаёт о них одной строкой, когда язык встречается за столом.",
+    "New language": "Новый язык",
+    "Optional. A few words the GM can voice it with. The GM reads this only when the language comes up.": "Необязательно. Несколько слов, которыми мастер сможет его озвучить. Мастер читает это, только когда язык встречается.",
+    "River traders, ferry folk": "Речные торговцы, паромщики",
+    "Shown beside the name where a language is picked.": "Показывается рядом с названием там, где выбирают язык.",
+    "Soft and rolling: \"sela\" (water), \"oru\" (friend)": "Мягкий и певучий: «села» (вода), «ору» (друг)",
+    "The language": "Язык",
+    "Who speaks it": "Кто на нём говорит",
+    "language": "язык",
+    "spoken by {speakers}": "говорят: {speakers}",
+    "wherever a character or a creature takes a language": "везде, где персонаж или существо получает язык",
+    "{name} is a published language, and it is offered everywhere already. Give yours a name of its own.": "{name}: это опубликованный язык, он и так предлагается везде. Дайте своему собственное название."
   },
   "contexts": {
     "Home": {

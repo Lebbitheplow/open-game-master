@@ -6,7 +6,8 @@ import type { SqliteDatabase } from "@/lib/db/driver";
 // Widens homebrew_entries.kind to take 'hazard', then 'class' (a class
 // made in the workshop), then 'option_pool' (a list of options a class
 // teaches, src/lib/srd/workshop-pools.ts), then 'enhancement' (a rune or an
-// enchantment laid on an owned item, src/lib/homebrew/enhancement-data.ts).
+// enchantment laid on an owned item, src/lib/homebrew/enhancement-data.ts),
+// then 'language' (src/lib/homebrew/language-data.ts).
 // An older server reads a pool's
 // row as a kind it does not list and passes over it. The new table is the stored DDL with the kind list
 // widened, so every column the table has gained arrives as it is; detected
@@ -15,7 +16,7 @@ export function rebuildHomebrewKinds(db: SqliteDatabase) {
   const ddl = db
     .prepare(`SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'homebrew_entries'`)
     .get() as { sql: string } | undefined;
-  if (!ddl || ddl.sql.includes("'enhancement'")) {
+  if (!ddl || ddl.sql.includes("'language'")) {
     return;
   }
   const widened = ddl.sql
@@ -23,8 +24,9 @@ export function rebuildHomebrewKinds(db: SqliteDatabase) {
     .replace("'archetype','monster')", "'archetype','monster','hazard')")
     .replace("'monster','hazard')", "'monster','hazard','class')")
     .replace("'hazard','class')", "'hazard','class','option_pool')")
-    .replace("'class','option_pool')", "'class','option_pool','enhancement')");
-  if (!widened.includes("'enhancement'")) {
+    .replace("'class','option_pool')", "'class','option_pool','enhancement')")
+    .replace("'option_pool','enhancement')", "'option_pool','enhancement','language')");
+  if (!widened.includes("'language'")) {
     return;
   }
   db.pragma("foreign_keys = OFF");

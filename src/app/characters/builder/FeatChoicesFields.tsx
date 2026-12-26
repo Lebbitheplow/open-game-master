@@ -1,7 +1,8 @@
 "use client";
 
 import { Select } from "@/components/ui/Select";
-import { STANDARD_LANGUAGES } from "@/lib/content/mechanics";
+import { useTableLanguages } from "@/components/useTableLanguages";
+import { OwnLanguageNotes } from "@/components/OwnLanguageNotes";
 import { describeSkill } from "@/lib/help";
 import { SRD_SKILLS } from "@/lib/srd";
 import { KNOWN_TOOLS, anyPicksMade, pickSlots, type FeatGrantSpec, type FeatPicks, type PickKind } from "@/lib/srd/feat-grants";
@@ -74,6 +75,7 @@ export default function FeatChoicesFields({
   source?: "feat" | "subclass";
 }) {
   const t = useT();
+  const { languages: offeredLanguages, own: ownLanguage } = useTableLanguages();
   const locale = useLocale();
   // The feat's name as the reader reads it (the official maps) in the
   // sentences below; the data-* test attributes and the stored picks stay
@@ -269,14 +271,15 @@ export default function FeatChoicesFields({
               placeholder={t("Choose a language...", { context: "builder.feats.chooseLanguage" })}
               options={[
                 { value: "", label: t("Choose a language...", { context: "builder.feats.chooseLanguage" }) },
-                ...STANDARD_LANGUAGES.filter(
+                ...offeredLanguages.filter(
                   (language) =>
                     !heldLanguages.has(textKey(language)) &&
                     (mine.languages[index] === language || !mine.languages.includes(language)),
-                ).map((language) => ({ value: language as string, label: trainingLanguageLabel(language, locale) })),
+                ).map((language) => ({ value: language, label: trainingLanguageLabel(language, locale) })),
               ]}
             />
           ))}
+          <OwnLanguageNotes names={mine.languages} own={ownLanguage} />
         </div>
       ) : null}
       {slots("skills") > 0 ? (

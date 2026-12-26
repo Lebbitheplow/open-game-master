@@ -94,6 +94,7 @@ import { worldForPrompt } from "@/lib/dm/world-prompt";
 import { relationshipRosterForPrompt, romanceEnabled } from "@/lib/dm/relationship-tools";
 import { describeGround } from "@/lib/dm/gear-tool";
 import { sceneSecretsLine } from "@/lib/dm/board-secrets";
+import { languagesBlockFor } from "@/lib/dm/table-languages";
 import { betweenLinesBySheet } from "@/lib/dm/between-lines";
 import { shopsBlock } from "@/lib/dm/shop-tools";
 import { preparedFightsBlock } from "@/lib/dm/prepared-encounter-tool";
@@ -549,6 +550,13 @@ export async function openTurn(
       // their lines in the transcript ask for no call.
       engineCardIds: new Set(directCards(context).map((card) => card.messageId)),
   };
+  promptState.languagesBlock = languagesBlockFor(campaign, {
+    heroes: context.sheets.filter((sheet) => !sheet.isCompanion),
+    text: [campaign.scene ?? "", promptState.npcMomentText ?? ""].join("\n"),
+    npcs: promptState.npcs ?? [],
+    place: currentLocation?.name ?? "",
+    forTable: oocOnly,
+  });
   const conversation = buildDmMessages(promptState, history);
   if (oocOnly) {
     await answerOutOfCharacter(

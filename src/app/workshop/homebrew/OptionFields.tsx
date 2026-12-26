@@ -69,7 +69,7 @@ export function OptionFields({
   workshopClasses = [],
   pools = [],
 }: {
-  kind: Exclude<EditorKind, "item" | "spell" | "hazard" | "class" | "option_pool">;
+  kind: Exclude<EditorKind, "item" | "spell" | "hazard" | "class" | "option_pool" | "enhancement" | "language">;
   data: Data;
   onChange: (next: Data) => void;
   workshopClasses?: Array<{ id: string; name: string; subclassLevel?: number }>;

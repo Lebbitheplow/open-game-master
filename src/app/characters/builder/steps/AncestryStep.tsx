@@ -5,7 +5,8 @@ import { repeatedGrants } from "@/lib/srd/racial-grants";
 import { useMemo, useState, type ReactNode } from "react";
 import { InfoButton } from "@/components/ui/InfoDialog";
 import { Select } from "@/components/ui/Select";
-import { STANDARD_LANGUAGES } from "@/lib/content/mechanics";
+import { useTableLanguages } from "@/components/useTableLanguages";
+import { OwnLanguageNotes } from "@/components/OwnLanguageNotes";
 import { describeRace } from "@/lib/help";
 import type { Reskinned } from "@/lib/worlds/reskin-logic";
 import { LineageCarousel, type LineageSlide } from "../LineageCarousel";
@@ -87,6 +88,7 @@ export function AncestryStep({
   const [detailIndex, setDetailIndex] = useState<number | null>(null);
   const { gender } = state;
   const t = useT();
+  const { languages: offeredLanguages, own: ownLanguage } = useTableLanguages();
   const tp = useTp();
   const locale = useLocale();
 
@@ -200,16 +202,17 @@ export function AncestryStep({
                   // fills its first slots from that list only.
                   ...(race.languageChoice && index < race.languageChoice.count
                     ? race.languageChoice.from
-                    : STANDARD_LANGUAGES
+                    : offeredLanguages
                   ).filter(
                     (language) =>
                       !race.languages.includes(language) &&
                       !(background?.knownLanguages ?? []).includes(language) &&
                       (state.bonusLanguages[index] === language || !state.bonusLanguages.includes(language)),
-                  ).map((language) => ({ value: language as string, label: trainingLanguageLabel(language, locale) })),
+                  ).map((language) => ({ value: language, label: trainingLanguageLabel(language, locale) })),
                 ]}
               />
             ))}
+            <OwnLanguageNotes names={[...(race?.languages ?? []), ...state.bonusLanguages]} own={ownLanguage} />
           </div>
         </StepPanel>
       ) : null}

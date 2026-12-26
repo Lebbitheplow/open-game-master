@@ -15766,7 +15766,22 @@
     "Each goes after what its entry already says. Nothing written there is replaced.": "Her not, kaydında zaten yazanların ardına eklenir. Orada yazılı hiçbir şey değiştirilmez.",
     "Keep the note on {name}": "{name} notunu sakla",
     "Goes to its hidden truth": "Gizli gerçeğine eklenir",
-    "The note on {name}": "{name} notu"
+    "The note on {name}": "{name} notu",
+    "A language's name cannot hold a comma, a semicolon or a colon: a stat block lists its languages with them.": "Bir dilin adında virgül, noktalı virgül veya iki nokta olamaz: bir istatistik bloğu dillerini bunlarla ayırır.",
+    "A language's name keeps {maximum} letters at most, and this one has {length}.": "Bir dilin adı en fazla {maximum} harf alır, bunda {length} harf var.",
+    "How it sounds": "Nasıl duyulur",
+    "Languages of your own world: offered wherever a language is picked, and told to the GM in a line when one comes up at the table.": "Kendi dünyanın dilleri: dil seçilen her yerde sunulur ve masada biri geçtiğinde Oyun Yöneticisine tek satırla bildirilir.",
+    "New language": "Yeni dil",
+    "Optional. A few words the GM can voice it with. The GM reads this only when the language comes up.": "İsteğe bağlı. Oyun Yöneticisinin onu seslendirebileceği birkaç sözcük. Bunu yalnızca dil geçtiğinde okur.",
+    "River traders, ferry folk": "Nehir tüccarları, salcılar",
+    "Shown beside the name where a language is picked.": "Dil seçilen yerlerde adın yanında gösterilir.",
+    "Soft and rolling: \"sela\" (water), \"oru\" (friend)": "Yumuşak ve akıcı: “sela” (su), “oru” (dost)",
+    "The language": "Dil",
+    "Who speaks it": "Kimler konuşur",
+    "language": "dil",
+    "spoken by {speakers}": "konuşanlar: {speakers}",
+    "wherever a character or a creature takes a language": "bir karakterin veya yaratığın dil aldığı her yerde",
+    "{name} is a published language, and it is offered everywhere already. Give yours a name of its own.": "{name} yayımlanmış bir dildir ve zaten her yerde sunulur. Seninkine kendine ait bir ad ver."
   },
   "contexts": {
     "Surface": {

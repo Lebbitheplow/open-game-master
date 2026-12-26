@@ -613,6 +613,78 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// The table's own languages (issue 1609): the same busiest table with two
+// workshop languages at the longest they can be written. While neither is in
+// play the call carries nothing of them; with every enemy speaking both it
+// carries the one block, and no tool and no field.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
+  const { languagesBlockFor } = await import("../src/lib/dm/table-languages.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const LONGEST = ["Rivermouth", "Saltmarsh"].map((word) => ({
+    name: `${word} trade tongue of the old ferries`.slice(0, 40).trim(),
+    speakers: "Ferry crews, toll keepers and the reed cutters who live along the lower river",
+    sound: 'Soft and rolling, with long vowels: "sela" is water, "orrun" is a boat, "venn" is thank you and "tasca" is a toll.',
+  }));
+  const measure = async (spoken) => {
+    const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+    const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+    for (const { name, speakers, sound } of LONGEST) {
+      createHomebrew(tableWorld.owner.id, { kind: "language", name, data: { desc: "x".repeat(2_000), speakers, sound } });
+    }
+    model.pointAt(tableWorld);
+    await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+    if (spoken) {
+      getDatabase()
+        .prepare("UPDATE encounter_enemies SET stat_json = json_set(stat_json, '$.languages', ?) WHERE encounter_id = ?")
+        .run(LONGEST.map((language) => language.name).join(", "), tableWorld.encounter().id);
+    }
+    const block = languagesBlockFor(tableWorld.campaign(), { heroes: tableWorld.sheets(), text: "", npcs: [], place: "", forTable: false });
+    model.script([reply({ text: "The moment holds. What do you do?" })]);
+    await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+    const first = model.requests.find((body) => Array.isArray(body.tools));
+    const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+    const sent = first ? JSON.stringify(first.messages) : "";
+    const inJson = JSON.stringify(block).slice(1, -1);
+    const measured = {
+      profile: turn?.contextTrace?.profile?.name,
+      error: String(turn?.error ?? "").slice(0, 200),
+      need: first ? requestTokens(first.messages, first.tools) : null,
+      offered: first ? names(first.tools) : [],
+      block,
+      carries: Boolean(block) && sent.includes(inJson),
+      named: LONGEST.some((language) => sent.includes(language.name)),
+      stable: JSON.stringify(first?.messages[0] ?? null).includes("Languages in play"),
+      needWithout: first && block ? requestTokens(JSON.parse(sent.split(inJson).join("")), first.tools) : null,
+    };
+    tableWorld.close();
+    return measured;
+  };
+  const plain = await measure(false);
+  const spoken = await measure(true);
+  const added = spoken.need === null || spoken.needWithout === null ? null : spoken.need - spoken.needWithout;
+  const said = estimateTokens(spoken.block);
+  const spare = spoken.need === null ? null : window - REPLY_FLOOR - spoken.need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a fight where every enemy speaks two workshop languages at full length: call ${spoken.need} tokens (${plain.need} with neither in play, ${added} added; the words themselves are ${said}), ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:workshop-languages", () => {
+    assert.equal(plain.profile, "lean", `a ${window} window plays on the trimmed profile: ${plain.error}`);
+    assert.equal(spoken.profile, "lean", `a ${window} window plays on the trimmed profile: ${spoken.error}`);
+    assert.ok(plain.need !== null && spoken.need !== null, `a turn was refused for room: ${plain.error} ${spoken.error}`);
+    assert.equal(plain.block, "", "a language not in play writes a block");
+    assert.equal(plain.named, false, "a language not in play is named in the call");
+    assert.equal(spoken.carries, true, "the languages spoken here are in the first call of the turn");
+    assert.equal(spoken.stable, false, "the block stands with the rules a local model keeps cached");
+    assert.deepEqual(spoken.offered, plain.offered, "the languages cost the call a tool");
+    assert.ok(added <= said + 16, `the languages added ${added} tokens to the call; their words are ${said}`);
+    assert.ok(spare >= 1_500, `with two languages in play the call is ${spoken.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 model.close();
 process.env.OPENAI_COMPAT_CONTEXT = "16384";
 
