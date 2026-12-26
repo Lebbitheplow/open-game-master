@@ -9,7 +9,7 @@ import { suite } from "./lib/enforce-harness.mjs";
 import { aiEngine, fakeModel } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-enforce-look-only");
-const { onlyLooks } = await import("../src/lib/dm/player-word-logic.ts");
+const { onlyLooks, onlyLooksOver } = await import("../src/lib/dm/player-word-logic.ts");
 
 const lines = (...texts) => texts.map((content) => ({ content, card: null }));
 
@@ -17,7 +17,7 @@ await test("What only looks: a look at a thing, never one that goes on to do som
   for (const line of ["I look at the hole.", "I carefully examine the door.", "We peer into the hole.", "What is in the hole?"]) {
     assert.equal(onlyLooks(lines(line), true), true, line);
   }
-  for (const line of ["I look at the hole and tie the rope.", "I look, then climb down.", "I search the hole.", "Can I look inside?", "I take the rope."]) {
+  for (const line of ["I look for a rope in the pile.", "I look through the drawers.", "I look to buy a rope.", "I look at the hole and tie the rope.", "I look, then climb down.", "I search the hole.", "Can I look inside?", "I take the rope."]) {
     assert.equal(onlyLooks(lines(line), true), false, line);
   }
   assert.equal(onlyLooks([{ content: "I look at the hole.", card: "attack" }], true), false);
@@ -55,6 +55,58 @@ await test("After a look, nothing is given, taken, handled or paid for the chara
   }
   assert.equal(world.sheet(brom.id).equipment.find((item) => item.name.startsWith("Rope"))?.qty, 1, "the rope was touched for a look");
   world.close();
+});
+
+await test("A question may be answered with coin or loot, and a count of one's own purse may not.", async () => {
+  for (const line of ["What is the reward?", "Will you pay us now?", "What do we find on them?", "How much gold do we get?"]) {
+    assert.equal(onlyLooksOver(lines(line), true), false, line);
+  }
+  for (const line of ["How much gold do I have?", "How much coin have we got left?", "What's in my pack?", "I count my gold.", "I look at the hole."]) {
+    assert.equal(onlyLooksOver(lines(line), true), true, line);
+  }
+  assert.equal(onlyLooksOver(lines("Was bekommen wir dafür?"), false, true), false);
+  assert.equal(onlyLooksOver(lines("Ich zähle mein Gold."), false, true), true);
+  const { world, brom, asks, refusal } = await table();
+  const purse = world.sheet(brom.id).gold;
+  const paid = await asks("What is the reward?", "modify_gold", { characterId: brom.id, coins: "+50 gp", reason: "the mayor pays the bounty" });
+  assert.equal(refusal(paid), null, JSON.stringify(paid));
+  assert.equal(world.sheet(brom.id).gold, purse + 50);
+  const loot = await asks("What do we find on them?", "roll_treasure", { cr: 1, characterIds: [brom.id], reason: "the bandits" });
+  assert.equal(refusal(loot), null, JSON.stringify(loot));
+  world.close();
+});
+
+await test("A look costs nothing by itself, and a theft sent again with who took it stands.", async () => {
+  const { world, ai, brom, asks, refusal } = await table();
+  await world.invoke("modify_gold", { characterId: brom.id, coins: "+20 gp", reason: "purse" });
+  const purse = world.sheet(brom.id).gold;
+  const first = await asks("I look at the market.", "modify_gold", { characterId: brom.id, coins: "-5 gp", reason: "lost" });
+  assert.match(refusal(first) ?? "", /a theft, a seizure/, JSON.stringify(first));
+  assert.equal(world.sheet(brom.id).gold, purse);
+  const again = await ai.invoke("modify_gold", { characterId: brom.id, coins: "-5 gp", reason: "a cutpurse took it" });
+  assert.equal(refusal(again), null, JSON.stringify(again));
+  assert.equal(world.sheet(brom.id).gold, purse - 5);
+  // What a hero does with their own hands is never the world's.
+  const drop = { characterId: brom.id, item: "Rope, hempen (50 feet)", action: "drop" };
+  assert.match(refusal(await ai.invoke("handle_item", drop)) ?? "", /only looked or asked/);
+  assert.match(refusal(await ai.invoke("handle_item", drop)) ?? "", /only looked or asked/);
+  world.close();
+});
+
+await test("Coin the story says was found is not credited by the server after a count.", async () => {
+  const { settleItemClaims } = await import("../src/lib/dm/item-claims.ts");
+  for (const [line, credited] of [["I count my gold.", 0], ["I search the chest.", 1]]) {
+    const { world, ai, brom } = await table();
+    world.say("dm", "The chest stands open.");
+    world.say("player", line, brom);
+    const turn = ai.fresh();
+    const told = "Brom finds 15 gold pieces.";
+    const claims = [{ character: brom.id, name: "Brom", change: "gains", item: "15 gp", copper: 1500, quote: told, confirmed: true }];
+    const calls = [];
+    await settleItemClaims(world.campaign(), { turn, sheets: [world.sheet(brom.id)], claims, look: async (owed) => owed.map((claim) => ({ ...claim, confirmed: true })), run: async (call) => (calls.push(call), { ok: true }), unasked: true, told });
+    assert.equal(calls.length, credited, line);
+    world.close();
+  }
 });
 
 await test("The world may still hand a hero a thing after a look.", async () => {
@@ -95,6 +147,7 @@ await test("At a German table the utility model's reading decides: looks true re
   const deed = await ai.invoke("handle_item", rope);
   assert.equal(refusal(deed), null, JSON.stringify(deed));
   world.close();
+  model.close();
 });
 
 await test("Counting or checking what one already holds is a look: English lines read as looks, a deed in the same line does not.", () => {
@@ -132,6 +185,7 @@ await test("A count line pays nothing: roll_treasure is refused after it, at an 
   const zaehlt = await german.ai.invoke("roll_treasure", { cr: 4, characterIds: [german.brom.id], reason: "Beute" });
   assert.match(german.refusal(zaehlt) ?? "", /only looked at something or counted/, JSON.stringify(zaehlt));
   german.world.close();
+  model.close();
 });
 
 await finish();

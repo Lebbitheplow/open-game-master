@@ -9,7 +9,7 @@ import { suite } from "./lib/enforce-harness.mjs";
 import { aiEngine, fakeModel } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-enforce-move-needs-going");
-const { statesNoGoing } = await import("../src/lib/dm/player-word-logic.ts");
+const { namesPlace, statesNoGoing } = await import("../src/lib/dm/player-word-logic.ts");
 const lines = (...texts) => texts.map((content) => ({ content, card: null }));
 
 await test("English: a search, a look or a count states no going; a trip, a question about going or a mixed line does.", () => {
@@ -48,6 +48,28 @@ await test("English: move_party after a search line is refused; after a going li
   const moved = await ai.invoke("move_party", MOVE);
   assert.equal(refusal(moved), null, JSON.stringify(moved));
   world.close();
+  model.close();
+});
+
+await test("A place the players name is where they go, and a journey under way ends in arriving.", async () => {
+  assert.equal(namesPlace(lines("We search the forest."), "The Whispering Forest", "Bandit Camp"), true);
+  assert.equal(namesPlace(lines("I search the camp."), "Camp Cellar", "Bandit Camp"), false);
+  assert.equal(namesPlace(lines("I search the camp."), "The Old Mill", "Bandit Camp"), false);
+  const { setTravelPace } = await import("../src/lib/db/clock.ts");
+  const { world, ai, brom, refusal } = await table("english");
+  const camp = await world.invoke("move_party", { ...MOVE, name: "Bandit Camp" });
+  assert.equal(camp.ok, true, JSON.stringify(camp));
+  const asks = (line, name) => {
+    world.say("dm", "The camp lies empty.");
+    world.say("player", line, brom);
+    ai.fresh();
+    return ai.invoke("move_party", { ...MOVE, name });
+  };
+  assert.match(refusal(await asks("I search the camp.", "Whispering Forest")) ?? "", /move only when a player says they go/);
+  assert.equal(refusal(await asks("We search the forest.", "Whispering Forest")), null);
+  setTravelPace(world.campaignId, "normal");
+  assert.equal(refusal(await asks("I look at the hills.", "Old Mill")), null);
+  world.close();
 });
 
 await test("German: the reader's moves=false refuses, moves=true or no reading moves, and the lead's direction moves.", async () => {
@@ -71,6 +93,7 @@ await test("German: the reader's moves=false refuses, moves=true or no reading m
   model.words([{ acts: false, holds: false }]);
   assert.equal(refusal(await ai.invoke("move_party", MOVE)), null, "an unknown reading allows the move");
   world.close();
+  model.close();
 });
 
 await finish();

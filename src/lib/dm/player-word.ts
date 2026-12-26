@@ -28,8 +28,11 @@ import { resolveSheetRef } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { Campaign } from "@/lib/db/campaigns";
+import { getClock } from "@/lib/db/clock";
 import { listEnemies } from "@/lib/db/encounters";
-import { movedUnstatedRefusal, statesNoGoing, lookedOnlyRefusal, lookedLootRefusal, onlyLooks, askedDeedRefusal, askedSpendRefusal, askedSwayRefusal, deedCheck, heldOff, heldOffRefusal, heldRefusal, onlyAsked, onlyAskedAbout, onlySpoke, readPlayerWord, spokenDeedRefusal, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
+import { getCurrentLocation } from "@/lib/db/locations";
+import { ridingAboard } from "@/lib/dm/march-state";
+import { movedUnstatedRefusal, statesNoGoing, lookedOnlyRefusal, lookedLootRefusal, namesPlace, onlyLooks, onlyLooksOver, askedDeedRefusal, askedSpendRefusal, askedSwayRefusal, deedCheck, heldOff, heldOffRefusal, heldRefusal, onlyAsked, onlyAskedAbout, onlySpoke, readPlayerWord, spokenDeedRefusal, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
 import { keptWordReading, readWords } from "@/lib/dm/player-word-read";
 import { LEAD_NOTE_PREFIX } from "@/lib/campaign-types";
 import { englishEndsTurn } from "@/lib/dm/claims-logic";
@@ -200,11 +203,37 @@ export function spendUnasked(campaignId: string, actor: Pick<DmTurn, "actor"> | 
   return onlyAskedAbout(lines.map((line) => ({ content: line.content, card: line.intent?.card ?? null })), english) ? { error: askedSpendRefusal(full.name), retry: true } : null;
 }
 
+// The calls a look-only line may not make (lookedOnly). Not grant_item: the
+// world may hand a hero a thing whatever the player wrote.
+export const LOOK_GATED = new Set(["remove_item", "handle_item", "modify_gold", "move_token"]);
+
+// The losses refused once in a turn: the same one sent again is the world's
+// (lookedOnlyRefusal).
+const lossesHeld = new Map<string, Set<string>>();
+const LOSSES_KEPT = 50;
+
+function heldBefore(turnId: string, loss: string): boolean {
+  const held = lossesHeld.get(turnId) ?? new Set<string>();
+  if (held.has(loss)) {
+    return true;
+  }
+  held.add(loss);
+  lossesHeld.delete(turnId);
+  lossesHeld.set(turnId, held);
+  if (lossesHeld.size > LOSSES_KEPT) {
+    lossesHeld.delete([...lossesHeld.keys()][0]);
+  }
+  return false;
+}
+
 // A state change for a character whose player only looked or asked is
 // refused (Jan's hole case: "Ich schaue mir das Loch an" must only describe).
 // A refusal at call time, the tool list never changes, so the prompt cache
 // holds. Out of a fight only; in one characterCallUnasked holds the turn.
-export function lookedOnly(campaignId: string, actor: Pick<DmTurn, "actor"> | null, sheet: Pick<CharacterSheet, "id" | "name"> | null): ToolError | null {
+// `change` says which way coin or an item goes: a gain is held for a look or
+// a count and never for a question, which a payment may answer, and a loss
+// once a turn.
+export function lookedOnly(campaignId: string, actor: Pick<DmTurn, "actor" | "id"> | null, sheet: Pick<CharacterSheet, "id" | "name"> | null, change?: { gain?: boolean; loss?: string }): ToolError | null {
   if (actor?.actor !== "ai") {
     return null;
   }
@@ -222,10 +251,13 @@ export function lookedOnly(campaignId: string, actor: Pick<DmTurn, "actor"> | nu
   const said = lines.map((line) => ({ content: line.content, card: line.intent?.card ?? null }));
   const text = lines.map((line) => line.content).join("\n\n");
   const reading = english || said.some((line) => line.card) ? null : keptWordReading(campaign, text);
-  if (!onlyLooks(said, english, reading?.looks === true)) {
+  if (!(change?.gain ? onlyLooksOver : onlyLooks)(said, english, reading?.looks === true)) {
     return null;
   }
-  return { error: lookedOnlyRefusal(full.name), retry: true };
+  if (change?.loss && heldBefore(actor.id, `${sheet.id} ${change.loss}`)) {
+    return null;
+  }
+  return { error: lookedOnlyRefusal(full.name, Boolean(change?.loss)), retry: true };
 }
 
 // The refusal of a deed's check (a climb, a leap, a sneak: player-word-logic.ts
@@ -292,8 +324,10 @@ export function moveHeldOff(campaignId: string, actor: Pick<DmTurn, "actor"> | n
 // (statesNoGoing); another language only when the utility model's kept
 // reading says moves=false (prepareWordFor reads it first), an unknown
 // reading lets the move through. No line at all, a Hand card, the lead's
-// direction, a fight and a person at the console are not held.
-export function moveUnstated(campaignId: string, actor: Pick<DmTurn, "actor"> | null): ToolError | null {
+// direction, a fight and a person at the console are not held, nor is a place
+// the players' lines name, nor the end of a journey under way, where a look
+// at the land is all a player says before the party arrives.
+export function moveUnstated(campaignId: string, actor: Pick<DmTurn, "actor"> | null, place = ""): ToolError | null {
   if (actor?.actor !== "ai") {
     return null;
   }
@@ -308,6 +342,10 @@ export function moveUnstated(campaignId: string, actor: Pick<DmTurn, "actor"> | 
   }
   const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
   const said = lines.map((line) => ({ content: line.content, card: null }));
+  const clock = getClock(campaignId);
+  if (clock.travelPace || clock.journey || ridingAboard(clock) || namesPlace(said, place, getCurrentLocation(campaignId)?.name ?? "")) {
+    return null;
+  }
   const held = english ? statesNoGoing(said) : keptWordReading(campaign, lines.map((line) => line.content).join("\n\n"))?.moves === false;
   return held ? { error: movedUnstatedRefusal(), retry: true } : null;
 }
@@ -329,7 +367,7 @@ export function lootLookedOnly(campaignId: string, actor: Pick<DmTurn, "actor"> 
   const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
   const said = lines.map((line) => ({ content: line.content, card: line.intent?.card ?? null }));
   const reading = english || !said.length || said.some((line) => line.card) ? null : keptWordReading(campaign, lines.map((line) => line.content).join("\n\n"));
-  return said.length && onlyLooks(said, english, reading?.looks === true) ? { error: lookedLootRefusal(), retry: true } : null;
+  return said.length && onlyLooksOver(said, english, reading?.looks === true) ? { error: lookedLootRefusal(), retry: true } : null;
 }
 
 // The lead's direction since the DM last spoke: the party's choice, made.
@@ -364,10 +402,6 @@ function spokenOnly(campaign: Campaign, skill?: string): string | null {
 // only spoke has their words read in every language, English too, so
 // deedUnasked knows whether anyone chose the deed (PR 1264). One short read,
 // kept, and only on such a call.
-// The calls a look-only line may not make (lookedOnly). Not grant_item: the
-// world may hand a hero a thing whatever the player wrote.
-export const LOOK_GATED = new Set(["remove_item", "handle_item", "modify_gold", "move_token"]);
-
 export async function prepareWordFor(campaign: Campaign, actor: Pick<DmTurn, "actor"> | null, rawArguments: string, name?: string): Promise<void> {
   if (actor?.actor !== "ai") {
     return;

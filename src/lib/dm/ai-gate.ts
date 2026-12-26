@@ -131,7 +131,7 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
   // Words that only look or ask change nothing (player-word.ts lookedOnly).
   if (LOOK_GATED.has(name)) {
     const ref = String((typeof args.characterId === "string" ? args.characterId : args.token) ?? "");
-    const looked = ref ? lookedOnly(ctx.campaign.id, ctx.turn, resolveSheetRef(ref, [...ctx.sheetsById.values()], ctx.sheetsById) ?? null) : null;
+    const looked = ref ? lookedOnly(ctx.campaign.id, ctx.turn, resolveSheetRef(ref, [...ctx.sheetsById.values()], ctx.sheetsById) ?? null, changeOf(name, args)) : null;
     if (looked) {
       return { result: looked };
     }
@@ -208,7 +208,7 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     // moves when a player says it goes (player-word.ts).
     case "roll_treasure":
     case "move_party": {
-      const held = name === "roll_treasure" ? lootLookedOnly(ctx.campaign.id, ctx.turn) : moveUnstated(ctx.campaign.id, ctx.turn);
+      const held = name === "roll_treasure" ? lootLookedOnly(ctx.campaign.id, ctx.turn) : moveUnstated(ctx.campaign.id, ctx.turn, String(args.name ?? ""));
       return held ? { result: held } : { args: rawArguments };
     }
     // Coin a purse does not hold is not paid (coinShort below).
@@ -317,6 +317,16 @@ function fightXpTwice(ctx: GateContext, name: string, args: Record<string, unkno
     error: `${told} This award is the same amount again, so it was not made. If it is the fight's, leave it out and narrate. If it is for something else (a quest, a deed), send it again with a reason that says so in other words than these, and it will stand.${spoils}`,
     retry: true,
   };
+}
+
+// Which way a call that only answers a look moves coin or an item
+// (player-word.ts lookedOnly): coin in, or something out.
+function changeOf(name: string, args: Record<string, unknown>): { gain?: boolean; loss?: string } {
+  if (name === "remove_item") {
+    return { loss: `${name} ${String(args.item ?? "")}` };
+  }
+  const move = name === "modify_gold" ? coinMove(args.delta, args.coins) : null;
+  return !move || "problem" in move ? {} : move.copper < 0 ? { loss: name } : { gain: true };
 }
 
 // A spend the purse cannot cover is refused, with nothing taken: nobody at a

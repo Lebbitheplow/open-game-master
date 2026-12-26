@@ -11,6 +11,7 @@ import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { readerSystem } from "@/lib/dm/claims-logic";
 import { collectExchanges, type GuardMessage } from "@/lib/dm/engine-boundary";
 import { gearKindOf } from "@/lib/dm/gear-hands";
+import { lootLookedOnly } from "@/lib/dm/player-word";
 import { askReader, lastReaderOpening } from "@/lib/dm/reader-call";
 import { normalizeSubject } from "@/lib/dm/fact-logic";
 import {
@@ -428,11 +429,15 @@ export async function settleItemClaims(
   // is still in their purse: "Arin hands Bela ten gold" is read as Arin's
   // payment and Bela's gain, and crediting the gain alone made ten gold out
   // of nothing.
+  // Nor for words that only counted a purse or looked at something, which the
+  // narrator's own modify_gold is refused for (player-word.ts lookedOnly): a
+  // count told as coin found is a note for the GM and pays nothing.
+  const counted = input.turn !== null && lootLookedOnly(campaign.id, input.turn) !== null;
   const trade = tradeHalves(open.owed);
   const unpaid = (claim: ItemClaim) => [...looked, ...refused].some((other) => other.character !== claim.character && other.copper !== undefined && other.change !== "gains");
   const left: ItemClaim[] = [];
   for (const claim of looked) {
-    const sheet = input.unasked && input.run && input.told !== undefined && !trade.has(claim) && !unpaid(claim) ? getSheetById(claim.character) : null;
+    const sheet = input.unasked && input.run && input.told !== undefined && !counted && !trade.has(claim) && !unpaid(claim) ? getSheetById(claim.character) : null;
     const call = sheet ? foundCoin(claim, { told: input.told ?? "", language: campaign.gameSettings.tableLanguage, purse: purseCopper(sheet) }) : null;
     const result = call && input.run ? await input.run(call) : null;
     if (result && typeof result.error !== "string") {
