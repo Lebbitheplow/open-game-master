@@ -14,7 +14,8 @@ import { READER_PROMPT_START } from "./lib/claims-reader.mjs";
 const { test, finish } = suite("test-claims");
 const world = await openWorld({ gameSettings: { ttsEnabled: false } });
 
-const { checkClaims, claimKindsFor, englishEndsTurn, englishKeepsTurn, englishOwnTurn, namedSpeakers, parseReaderReply, quoteAsks, readerSystem, renderReaderInput, withoutAsides, withoutSentences } = await import(
+const { enoughLeft } = await import("../src/lib/dm/quote-logic.ts");
+const { checkClaims, claimKindsFor, cutKeepingEnough, englishEndsTurn, englishKeepsTurn, englishOwnTurn, namedSpeakers, parseReaderReply, quoteAsks, readerSystem, renderReaderInput, withoutAsides, withoutSentences } = await import(
   "../src/lib/dm/claims-logic.ts"
 );
 const { askedThisTurn, leveledSpellNames, readClaims, ruledFor } = await import("../src/lib/dm/claims.ts");
@@ -493,6 +494,26 @@ await test("A cantrip cast, an unknown skill or a save with no ability is droppe
 // Play test 2026-12-20 (G#20): at a German table Qwen3.6-35B as the reader
 // filed "Die Gruppe erhält je 25 Erfahrungspunkte" as 25 healing; no roll had
 // healed 25, the rewrite came back empty, and the sentence was cut.
+await test("a cut that would take the answer leaves it, or only the hand-off's last sentence", () => {
+  const answer = "Der Händler nennt dir den Weg zur Mühle, nicht weit hinter dem Fluss. Er warnt dich vor den Wölfen im Wald. Dann ist Bram an der Reihe.";
+  const all = answer.match(/[^.]+\./g).map((x) => x.trim()).join(" ");
+  // The claim quotes all three sentences: only the last one goes.
+  const last = cutKeepingEnough([answer], [all]);
+  assert.equal(last.how, "last");
+  assert.deepEqual(last.parts, ["Der Händler nennt dir den Weg zur Mühle, nicht weit hinter dem Fluss. Er warnt dich vor den Wölfen im Wald."]);
+  // A claim on one sentence cuts it as before.
+  assert.deepEqual(cutKeepingEnough([answer], ["Dann ist Bram an der Reihe."]).parts, ["Der Händler nennt dir den Weg zur Mühle, nicht weit hinter dem Fluss. Er warnt dich vor den Wölfen im Wald."]);
+  // Several sentences, all of them the claim, the last also too much: whole.
+  const two = "Der Händler nickt. Dann ist Bram an der Reihe.";
+  assert.equal(cutKeepingEnough([two], [two]).how, "last");
+  const lang = "Ja. Der Händler erklärt dir lange und breit den ganzen Weg, Schritt für Schritt.";
+  assert.deepEqual(cutKeepingEnough([lang], [lang]), { parts: [lang], how: "whole" });
+  // A reply that is the hand-off alone is cut, as it always was.
+  assert.deepEqual(cutKeepingEnough(["Bram ist dran."], ["Bram ist dran."]).parts, []);
+  assert.equal(cutKeepingEnough([answer], ["Gibt es nicht."]), null);
+  assert.ok(enoughLeft("x".repeat(300), "y".repeat(100)) && !enoughLeft("x".repeat(300), "y".repeat(99)));
+});
+
 await test("A figure the narration gives as experience points is no damage or healing, in any language.", () => {
   const lines = [
     ["Die Gruppe erhält je 25 Erfahrungspunkte.", "25"],

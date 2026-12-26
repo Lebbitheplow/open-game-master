@@ -194,3 +194,14 @@ export function tableSpelling(campaign: Campaign): { names: string[]; written: s
     ].filter(Boolean),
   };
 }
+
+// Every message of the GM's last stretch of the story, for the paragraph
+// check (narration-tidy-logic.ts withoutRepeatedParagraphs): a paragraph
+// pasted from a scene's early turns lies far beyond the newest eight.
+const PARAGRAPH_WINDOW = 40;
+export function recentGmMessages(campaignId: string): string[] {
+  return listRecentMessages(campaignId, PARAGRAPH_WINDOW * 4)
+    .filter((message) => message.authorType === "dm")
+    .slice(-PARAGRAPH_WINDOW)
+    .map((message) => message.content);
+}

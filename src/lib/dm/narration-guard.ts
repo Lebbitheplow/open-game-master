@@ -17,7 +17,8 @@ import {
   type Contradiction,
   type ResolvedOutcomes,
 } from "@/lib/dm/engine-boundary";
-import { claimKindsFor, englishOwnTurn, withoutSentences, type ClaimKind, type NarrationClaim, type PartRead, type RitualReadingHint } from "@/lib/dm/claims-logic";
+import { claimKindsFor, cutKeepingEnough, englishOwnTurn, withoutSentences, type ClaimKind, type NarrationClaim, type PartRead, type RitualReadingHint } from "@/lib/dm/claims-logic";
+import { enoughLeft } from "@/lib/dm/quote-logic";
 import { hasQuotedLine, spokenClaim, type SpokenLine } from "@/lib/dm/speech";
 import { castInWords } from "@/lib/dm/cast-words-logic";
 import { contentName } from "@/lib/content/names";
@@ -174,9 +175,18 @@ function cutHandOff(turn: DmTurn, quotes: readonly string[]): void {
   if (!quotes.length) {
     return;
   }
-  const parts = turn.narrationParts.map((part) => withoutSentences(part, quotes).trim()).filter(Boolean);
+  // A claim may quote the whole answer: the table still gets it, less the
+  // hand-off's own sentence, never an empty reply (claims-logic.ts
+  // cutKeepingEnough).
+  const cut = cutKeepingEnough(turn.narrationParts, quotes);
+  if (!cut) {
+    return;
+  }
+  if (cut.how !== "all") {
+    console.warn(`[engine-boundary] turn ${turn.id}: the hand-off claim quoted most of the answer; ${cut.how === "last" ? "cut only its last sentence" : "kept the narration whole"}`);
+  }
   turn.narrationParts.length = 0;
-  turn.narrationParts.push(...parts);
+  turn.narrationParts.push(...cut.parts);
 }
 
 // What the server did with a spell the prose cast for nothing (castSlotless):
@@ -221,7 +231,7 @@ function cutContradictions(turn: DmTurn, contradictions: readonly Contradiction[
   const before = turn.narrationParts.join("\n\n").trim();
   const parts = turn.narrationParts.map((part) => withoutSentences(part, quotes).trim()).filter(Boolean);
   const after = parts.join("\n\n");
-  if (after === before || after.length < Math.min(120, Math.floor(before.length / 3))) {
+  if (after === before || !enoughLeft(before, after)) {
     return;
   }
   turn.narrationParts.length = 0;

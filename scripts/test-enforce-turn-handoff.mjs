@@ -529,7 +529,7 @@ await test("In a running fight, words that tell the waiting character the turn i
   const text = "Avery shifts his grip and eyes the goblin. It is your turn, Avery. What do you do?";
   const message = await playerTurn("I size the goblin up.", [reply({ text })], [[{ kind: "turn_over", quote: "It is your turn, Avery." }]]);
   assert.equal(current(), avery.id, "the turn was ended by the words that gave it");
-  assert.match(message?.content ?? "", /It is your turn, Avery\./, "the words were cut from the story");
+  assert.match(message?.content ?? "", /It is your turn, Avery\./, `the words were cut from the story: ${message?.content}`);
 });
 
 await test("A card played while the DM turn was already running is not the word its narration answers", async () => {
@@ -757,7 +757,30 @@ await test("A declared action told with no call is not sent back for the tools w
   }
 });
 
+await test("A hand-off claim that quotes the whole answer leaves the table the answer, less its closing hand-off sentence", async () => {
+  const goblin = await stage();
+  world.patch(avery.id, { equipment: PAIR });
+  try {
+    world.dice(15, 4);
+    const whole = "Avery's scimitar bites deep into the goblin's side, and it staggers back. The goblin snarls and clutches the wound with both hands. Your turn ends.";
+    const message = await playerTurn(
+      "I attack the goblin with my Scimitar.",
+      [
+        reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Scimitar" })] }),
+        reply({ text: whole }),
+      ],
+      [[{ kind: "turn_over", quote: whole }], [{ kind: "turn_over", quote: whole }]],
+    );
+    assert.equal(current(), avery.id);
+    assert.match(message?.content ?? "", /scimitar bites deep/, `the whole answer was cut: ${message?.content}`);
+    assert.ok(!/Your turn ends/.test(message?.content ?? ""), "the hand-off stayed");
+  } finally {
+    world.patch(avery.id, { equipment: LONGSWORD });
+  }
+});
+
 await kit.endFight();
 model.close();
+
 world.close();
 finish();

@@ -19,6 +19,7 @@ import {
   withoutForeignScript,
   withoutEarlierPassages,
   withoutOrphanClosers,
+  withoutRepeatedParagraphs,
   withoutRepeatedSentences,
   withoutToolTalk,
   withoutTableSelfTalk,
@@ -697,6 +698,33 @@ check("a passage with a game in it keeps its gamblers, and a tale promised to th
   const spanish = "En la mesa de juego ruedan los dados. El jugador ha ganado tres rondas seguidas.";
   assert.equal(withoutTableSelfTalk(spanish, "spanish"), spanish);
   assert.equal(withoutTableSelfTalk("El jugador quiere correr. El goblin ríe.", "spanish"), "El goblin ríe.");
+});
+
+// Play run K4#14 and K4#21: a paragraph said again in one message, or one the
+// GM told many messages back.
+check("a paragraph repeated word for word is cut, whatever the window, and nothing short or spoken is", () => {
+  const nebel = "Der Nebel liegt schwer über dem Moor, und irgendwo in der Ferne heult ein Tier.";
+  const kurz = "Ein Rabe krächzt zweimal laut.";
+  const earlier = [`${nebel}\n\nDie Tür knarrt.`, ...Array.from({ length: 30 }, (_, i) => `Nachricht ${i} der Geschichte mit eigenen Worten.`)];
+  // Far back in the window, with other spacing and punctuation.
+  assert.deepEqual(withoutRepeatedParagraphs([`Neues geschieht am Tor, und die Wachen treten vor.\n\n${nebel.replace(",", " ,").toUpperCase()}`], earlier), ["Neues geschieht am Tor, und die Wachen treten vor."]);
+  // Twice in one message, across its parts, and short paragraphs of six words or more.
+  const rune = "Die Rune leuchtet blass auf dem Stein.";
+  assert.deepEqual(withoutRepeatedParagraphs([`${rune}\n\nDer Wind dreht.\n\n${rune}`, `${rune}\n\nEin neuer Gedanke kommt dir in den Sinn, Held.`], []), [`${rune}\n\nDer Wind dreht.`, "Ein neuer Gedanke kommt dir in den Sinn, Held."]);
+  // A one-liner under six words, a spoken refrain and a quoted line stay.
+  const refrain = "„Wir halten die Linie, bis der Morgen graut.“";
+  const text = `${kurz}\n\n${refrain}\n\nDer Hauptmann nickt.`;
+  assert.deepEqual(withoutRepeatedParagraphs([`${text}\n\nAndere Worte folgen hier, lang genug.`], [text]), [`${text}\n\nAndere Worte folgen hier, lang genug.`]);
+  // The question a round ends on is asked again every round.
+  const asks = "Kara, it is your turn. What do you do now?";
+  const round = `The ogre's club cracks the flagstones beside you.\n\n${asks}`;
+  assert.deepEqual(withoutRepeatedParagraphs([round], [`The goblin falls.\n\n${asks}`]), [round]);
+  // A notice a player asked to hear again is most of the reply, and stays.
+  const notice = "The notice by the gate reads that the bridge is shut until the river falls, by order of the reeve, and that travellers must take the ford at the old mill.";
+  const reread = `You lean in and look again.\n\n${notice}`;
+  assert.deepEqual(withoutRepeatedParagraphs([reread], [notice]), [reread]);
+  // A reply that is only old paragraphs is not emptied.
+  assert.deepEqual(withoutRepeatedParagraphs([nebel], [nebel]), [nebel]);
 });
 
 console.log(`narration tidy: ${passed} checks passed`);

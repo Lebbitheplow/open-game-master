@@ -206,3 +206,13 @@ export function withoutCutSentences(text: string, cuts: ReadonlyMap<number, Sent
 export function setPiece(paragraph: string): boolean {
   return ONE_QUOTATION.test(paragraph) || emphasisBlock(paragraph);
 }
+
+// How much of a narration must stand after a cut that removes sentences the
+// reader called wrong: a third of it, or 120 characters, whichever is less.
+// One rule for every such cut (narration-guard.ts), so the table is never left
+// an empty or one-line answer where the model wrote several sentences
+// (play run K3#24: a hand-off claim quoted all three sentences of an answer
+// and the table read "no answer").
+export function enoughLeft(before: string, after: string): boolean {
+  return after.trim().length >= Math.min(120, Math.floor(before.trim().length / 3));
+}
