@@ -160,6 +160,7 @@ import { handleReadCard } from "@/lib/dm/prep-card-tool";
 import { handleWriteCampaignNote } from "@/lib/dm/note-tools";
 import { compactionEvicted } from "@/lib/dm/context-budget";
 import { maybeCloseChapter } from "@/lib/dm/chapter-close";
+import { chapterSummaryOwed } from "@/lib/dm/chapter-upkeep";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { compactHistoryInBackground } from "@/lib/dm/compaction";
 import { createDeltaBatcher } from "@/lib/dm/delta-buffer";
@@ -2769,7 +2770,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     giveCardsBack(campaignId, unresolved, callsMade);
     setJobStage("closing_chapter");
     await maybeCloseChapter(campaignId, { beatCompleted, beatGated });
-    if (isStageEnabled(context.campaign.gameSettings.stages, "compaction")) {
+    // Not while a chapter just sealed still owes its summary: that summary
+    // takes the running one's place, and a compaction started now would
+    // write across it (chapter-upkeep.ts).
+    if (isStageEnabled(context.campaign.gameSettings.stages, "compaction") && !chapterSummaryOwed(campaignId)) {
       compactHistoryInBackground(campaignId, undefined, Date.now(), { evicted: compactionEvicted(turn.contextTrace) });
     }
     // The world-simulation heartbeat: pure dice, sparks land in the NEXT

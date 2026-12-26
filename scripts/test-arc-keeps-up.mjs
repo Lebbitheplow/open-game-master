@@ -14,7 +14,8 @@
 //    closes by itself; a refresh that reads the act so far; a finished saga
 //    that rests, the homecoming, and the lead asked once whether the story
 //    ends here or goes on; quests ticked when the story finishes them and a
-//    job written down when it is taken.
+//    job written down when it is taken; a chapter sealed at once, with what
+//    a model writes about it following behind play.
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
@@ -367,7 +368,18 @@ const { insertCampaignMessage, listMessagesPage } = await import("../src/lib/db/
 const { listChapters, ensureOpenChapter } = await import("../src/lib/db/chapters.ts");
 const { createEncounter, endEncounter, insertEnemy } = await import("../src/lib/db/encounters.ts");
 const { openShortRestWindow } = await import("../src/lib/db/clock.ts");
-const { maybeCloseChapter } = await import("../src/lib/dm/chapter-close.ts");
+const { maybeCloseChapter: sealChapter } = await import("../src/lib/dm/chapter-close.ts");
+const { chapterUpkeepSettled } = await import("../src/lib/dm/chapter-upkeep.ts");
+const { getChapterUpkeep, setChapterUpkeep } = await import("../src/lib/db/chapters.ts");
+const { getBoundarySnapshot } = await import("../src/lib/db/snapshots.ts");
+const { enqueueDmJob } = await import("../src/lib/dm/queue.ts");
+const { performRollback } = await import("../src/lib/dm/rollback.ts");
+// The close as a suite reads it: the chapter sealed, and what is written
+// behind play landed.
+async function maybeCloseChapter(campaignId, signals) {
+  await sealChapter(campaignId, signals);
+  await chapterUpkeepSettled(campaignId);
+}
 const { claimBeat } = await import("../src/lib/dm/arc.ts");
 const { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } = await import("../src/lib/dm/waypoint-tick.ts");
 
@@ -759,6 +771,84 @@ try {
     await maybeCloseChapter(human.id, { beatCompleted: false, manual: true });
     assert.equal(sent("quests").length, 0);
     ok("the saga's end is told to the quest check, and a human GM's log is left alone");
+  }
+
+  // ---- #69: the table does not wait on the chapter close -------------------------------
+  {
+    // An ordinary close of the run was 55 to 85 seconds inside the turn's
+    // job (summary, refresh, course check); an act's end up to 150.
+    const game = table("Sealed at once", harrowmere());
+    const chapters = () => listChapters(game.id);
+    play(game, 20);
+    fresh();
+    const order = [];
+    await sealChapter(game.id, { beatCompleted: false, manual: true });
+    // What the turn waited for: the seal, and nothing a model writes.
+    assert.equal(requests.length, 0, "the close returns before any model call");
+    assert.equal(chapters()[0].status, "closed");
+    assert.equal(chapters()[0].title, "Chapter 1", "sealed under its stand-in title");
+    assert.equal(chapters()[1].status, "open", "and the next chapter is open for the next post");
+    assert.match(notes(game.id).join("\n"), /^Chapter 1 comes to a close\.$/m);
+    assert.equal(getChapterUpkeep(chapters()[0].id), "summary", "the row says what is still owed");
+    assert.ok(getBoundarySnapshot(game.id, 2), "the rewind point is taken at the boundary");
+
+    // A turn posted now runs between the steps, not after the lot.
+    enqueueDmJob(game.id, async () => {
+      order.push(`turn after ${requests.map((request) => request.kind).join(",")}`);
+    });
+    await chapterUpkeepSettled(game.id);
+    assert.deepEqual(order, ["turn after chapter"], "the players' turn waited for the one step in flight, and ran before the arc's");
+    assert.deepEqual(requests.map((request) => request.kind), ["chapter", "refresh", "course", "world", "quests"], "each piece is its own step, in order");
+    assert.equal(chapters()[0].title, "The Word Spoken", "the chapter takes its name when the summary lands");
+    assert.equal(chapters()[0].summary, "The party went down under the lake.");
+    assert.match(notes(game.id).join("\n"), /^Chapter 1, "The Word Spoken", comes to a close\.$/m, "and so does the line the table read");
+    assert.equal(chapters()[1].act, 2, "the open chapter is stamped with its act");
+    assert.equal(getChapterUpkeep(chapters()[0].id), "", "nothing is owed, and the rewind point holds the work");
+    ok("a chapter is sealed at once and its summary, arc refresh and quest check follow as steps a turn can run between");
+  }
+
+  {
+    // The table plays on before the upkeep has finished: the rewind point
+    // taken at the boundary stands, and the row says so.
+    const game = table("Played on", harrowmere());
+    play(game, 20);
+    fresh({ refresh: () => ({ beatAnnotations: [{ beat: 3, detail: "they rowed out at dusk" }] }) });
+    await sealChapter(game.id, { beatCompleted: false, manual: true });
+    say(game.id, "player", "I light the lantern and go on.", game.sheetId);
+    await chapterUpkeepSettled(game.id);
+    const [first] = listChapters(game.id);
+    assert.equal(getChapterUpkeep(first.id), "kept");
+    assert.equal(game.arc().beats[2].detail, "they rowed out at dusk");
+    assert.equal(JSON.parse(getBoundarySnapshot(game.id, 2).payload.campaign.story_arc_json).beats[2].detail, undefined, "the point taken at the boundary is not written over with play in it");
+
+    // A rewind to that point owes the chapter's work again, and it is done.
+    say(game.id, "dm", "The lantern shows the gate arch ahead.");
+    fresh({ refresh: () => ({ beatAnnotations: [{ beat: 3, detail: "they rowed out at dusk" }] }) });
+    const rewound = await performRollback(game.id, 2, lead.id);
+    assert.equal(rewound.ok, true);
+    assert.equal(game.arc().beats[2].detail, undefined, "the restored arc is the boundary's");
+    await chapterUpkeepSettled(game.id);
+    assert.equal(game.arc().beats[2].detail, "they rowed out at dusk", "and the refresh it was taken without is written again");
+    assert.deepEqual(sent("chapter").length + sent("refresh").length, 2);
+    ok("a rewind point taken before the upkeep landed is kept as it was, and a rewind to it owes the work again");
+  }
+
+  {
+    // A restart: the row still says what is owed, and the next turn's end
+    // takes it up.
+    const game = table("After a restart", harrowmere());
+    play(game, 20);
+    fresh();
+    await maybeCloseChapter(game.id, { beatCompleted: false, manual: true });
+    const [first] = listChapters(game.id);
+    setChapterUpkeep(first.id, "arc");
+    play(game, 2);
+    fresh();
+    await sealChapter(game.id, { beatCompleted: false });
+    await chapterUpkeepSettled(game.id);
+    assert.deepEqual(requests.map((request) => request.kind), ["refresh", "course", "world", "quests"], "the arc's steps run again; the summary it already has is not rewritten");
+    assert.notEqual(getChapterUpkeep(first.id), "arc");
+    ok("work a restart left owed is taken up at the next turn's end");
   }
 
   console.log(`\n${passed} checks passed.`);

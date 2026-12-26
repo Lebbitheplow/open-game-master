@@ -46,6 +46,16 @@ const SCARE_PROMPT_START = "You read one passage a horror tabletop game's narrat
 // The read of a player's words for whether they cast a spell the story told
 // with nothing behind it (src/lib/dm/cast-asked-logic.ts
 // CAST_ASKED_PROMPT_START), spelled here as the others are.
+// What a chapter's upkeep asks beside its summary (src/lib/dm/arc.ts): the
+// saga's plan and its opening act at a table with no arc, the arc's refresh
+// and the course check. Spelled here as the others are.
+const CHAPTER_WORK_PROMPTS = [
+  "You plot the secret story saga",
+  "You are writing the opening act of the secret story saga",
+  "You maintain the AI GM's secret story arc",
+  "You are checking the secret story plan",
+  "You condense one part of a chapter",
+];
 // The quest check at a chapter close (src/lib/dm/quest-check.ts
 // QUEST_CHECK_SYSTEM), spelled here as the others are.
 const QUEST_CHECK_PROMPT_START = "You keep the quest log of a D&D campaign true to its story";
@@ -199,6 +209,9 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
   const scareRequests = [];
   let recapScript = [];
   const recapRequests = [];
+  // model.chapterWork(): see the request handler.
+  let chapterWork = null;
+  const chapterRequests = [];
   let translator = null;
   const translationRequests = [];
   let partingGate = null;
@@ -484,6 +497,33 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
         });
         return;
       }
+      // A chapter's upkeep (src/lib/dm/chapter-upkeep.ts), once a test has
+      // asked for it with model.chapterWork(): its summary, and the story
+      // plan a table with no arc is asked for, are answered apart from the
+      // script. They run as steps behind play, so where they fall among a
+      // test's turns is not the test's to count.
+      if (chapterWork) {
+        const system = String(body.messages?.[0]?.content ?? "");
+        const answer = system.startsWith("You are closing a chapter of an ongoing")
+          ? chapterWork.summary
+          : CHAPTER_WORK_PROMPTS.some((start) => system.startsWith(start))
+            ? "{}"
+            : null;
+        if (answer !== null) {
+          chapterRequests.push(body);
+          const send = () => {
+            if (body.stream) {
+              sse(res, reply({ text: answer }));
+              return;
+            }
+            res.writeHead(200, { "Content-Type": "application/json" });
+            res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: answer } }] }));
+          };
+          // The summary waits on a hold a test set, as a slow model would.
+          Promise.resolve(answer === chapterWork.summary ? chapterWork.gate : null).then(send);
+          return;
+        }
+      }
       requests.push(body);
       slotState.restarted = false;
       // llama-server reads each call of the history back as JSON before it
@@ -641,6 +681,23 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
       requests.length = 0;
       globalThis.__odmReaderReplies?.clear();
       globalThis.__odmItemReadings?.clear();
+    },
+    // From here on a chapter's upkeep is answered apart from the script:
+    // its summary with `summary` (an object, sent as JSON), and the story
+    // plan and the arc's own reads with "{}". `hold: true` keeps the summary
+    // waiting, as a slow model would, until the release() it returns is
+    // called. chapterRequests holds what was asked.
+    chapterRequests,
+    chapterWork: ({ summary = { title: "A Chapter", summary: "The party went on.", highlights: [], facts: [] }, hold = false } = {}) => {
+      let release = () => {};
+      const gate = hold
+        ? new Promise((resolve) => {
+            release = resolve;
+          })
+        : null;
+      chapterWork = { summary: JSON.stringify(summary), gate };
+      chapterRequests.length = 0;
+      return { release };
     },
     // The world's campaign talks to this server, with no pictures to draw.
     pointAt: (world) => {

@@ -1305,7 +1305,7 @@ function actSoFar(campaignId: string, arc: StoryArc, closingIndex: number): stri
 // The chapter a refresh reads. The seq range is there on a chapter row and
 // lets the course check read how the chapter ended; without it the summary
 // stands alone.
-type ClosedChapter = {
+export type ClosedChapter = {
   index: number;
   title: string;
   summary: string;
@@ -1314,103 +1314,156 @@ type ClosedChapter = {
   seqEnd?: number | null;
 };
 
-// Runs at chapter close, on the DM queue. Self-healing: a campaign that
-// never got an arc (earlier failure, pre-feature campaign) generates one
-// here instead, a pre-v2 arc gains its cast and event layers, a pre-v3 arc
-// gains its saga tier, a finished act gets the next sketch detailed, and a
-// finished saga chains into a sequel. The upgrade/detail/chain passes are
-// mutually exclusive per close. The course check (changeCourse) is one
-// small call more at each close, and a close that turns the plan spends
+// The arc's work at a chapter close, as the steps it is done in. Self-healing:
+// a campaign that never got an arc (earlier failure, pre-feature campaign)
+// generates one here instead, a pre-v2 arc gains its cast and event layers,
+// a pre-v3 arc gains its saga tier, a finished act gets the next sketch
+// detailed, and a finished saga rests. The course check (changeCourse) is
+// one small call more at each close, and a close that turns the plan spends
 // one planning call on it, at most once every few chapters.
-export async function refreshStoryArc(
+//
+// Each step is a job of its own on the storyteller's queue
+// (src/lib/dm/chapter-upkeep.ts): it reads the arc as stored when it starts
+// and stores what it made before it ends, so a player's turn that runs
+// between two steps is never overwritten, and never waits for more than the
+// step in flight. Before this the whole of it ran inside the turn that
+// closed the chapter, and the table waited one to two and a half minutes
+// for work none of its next turn needed (arc run of 2026-12-26).
+export function arcUpkeepSteps(
   campaignId: string,
   closedChapter: ClosedChapter,
   // chapter-close.ts already showed the "End of Act" card when the arc was
   // visibly exhausted at the close; the recap is still written here.
   // `since` is when the closed chapter opened, for the fights it held.
   options: { endAnnounced?: boolean; since?: string } = {},
-) {
-  try {
-    const campaign = getCampaignById(campaignId);
-    if (!campaign) {
+): Array<() => Promise<void>> {
+  // What the steps hand each other: the arc as it stood before any of them
+  // (what the table was last told of acts), the foes that fell, whether the
+  // refresh was read, and whether there is an arc of the engine's to keep.
+  const shared: { before: StoryArc | null; fallenLine: string; refreshed: boolean; skip: boolean } = {
+    before: null,
+    fallenLine: "",
+    refreshed: false,
+    skip: false,
+  };
+  const step = (label: string, body: (arc: StoryArc) => Promise<StoryArc>) => async () => {
+    if (shared.skip) {
       return;
     }
-    // Human-DM chapters close too (a beat or a typed narration gets them
-    // there), and this is the cascade that would otherwise quietly plan,
-    // enrich and rewrite an arc the DM never asked for. Their notes are not
-    // the model's to edit.
-    // That holds for an assisted table too: a person sits in the seat, and an
-    // arc is theirs to ask for (the Story panel's generate), never one the
-    // first chapter close plans behind their back.
-    if (!narratorIsAi(campaign.gameSettings.dmMode) || hasHumanDm(campaignSeats(campaign))) {
-      return;
+    try {
+      const arc = getCampaignById(campaignId)?.storyArc;
+      if (!arc) {
+        return;
+      }
+      setDmStatus(campaignId, "plotting_arc");
+      const next = await body(arc);
+      if (next !== arc) {
+        storeArc(campaignId, next, arc);
+      }
+    } catch (error) {
+      console.error(`[arc] campaign ${campaignId}: the story arc could not be refreshed (${label})`, error);
+    } finally {
+      setDmStatus(campaignId, "idle");
     }
-    if (!campaign.storyArc) {
-      await generateStoryArc(campaignId);
-      return;
-    }
-    setDmStatus(campaignId, "plotting_arc");
+  };
+  const refresh = async () => {
+    try {
+      const campaign = getCampaignById(campaignId);
+      // Human-DM chapters close too (a beat or a typed narration gets them
+      // there), and this is the cascade that would otherwise quietly plan,
+      // enrich and rewrite an arc the DM never asked for. Their notes are not
+      // the model's to edit.
+      // That holds for an assisted table too: a person sits in the seat, and an
+      // arc is theirs to ask for (the Story panel's generate), never one the
+      // first chapter close plans behind their back.
+      if (!campaign || !narratorIsAi(campaign.gameSettings.dmMode) || hasHumanDm(campaignSeats(campaign))) {
+        shared.skip = true;
+        return;
+      }
+      if (!campaign.storyArc) {
+        shared.skip = true;
+        await generateStoryArc(campaignId);
+        return;
+      }
+      setDmStatus(campaignId, "plotting_arc");
+      shared.before = campaign.storyArc;
 
-    let arc = campaign.storyArc;
-    if (needsEnrichment(arc)) {
-      arc = await enrichStoryArc(campaignId, arc);
-    }
-    if (needsSagaUpgrade(arc)) {
-      arc = await upgradeToSaga(campaignId, arc);
-    }
-    if (needsWaypoints(arc)) {
-      arc = await fillWaypoints(campaignId, arc);
-    }
+      let arc = campaign.storyArc;
+      if (needsEnrichment(arc)) {
+        arc = await enrichStoryArc(campaignId, arc);
+      }
+      if (needsSagaUpgrade(arc)) {
+        arc = await upgradeToSaga(campaignId, arc);
+      }
+      if (needsWaypoints(arc)) {
+        arc = await fillWaypoints(campaignId, arc);
+      }
 
-    const chapterLines = [
-      `Chapter ${closedChapter.index} just closed: "${closedChapter.title}"`,
-      closedChapter.summary ? `Summary: ${closedChapter.summary}` : "",
-      closedChapter.highlights.length
-        ? `Highlights:\n${closedChapter.highlights.map((line) => `- ${line}`).join("\n")}`
-        : "",
-    ]
-      .filter(Boolean)
-      .join("\n");
-
-    const worldArcLines = renderWorldArcsForPrompt(arc.worldArcs);
-    const fallen = options.since ? fallenPlannedBosses(campaignId, arc, options.since) : [];
-    const fallenLine = fallen.length
-      ? `Foes killed in a fight this chapter that share a name with a boss the plan is still saving: ${fallen
-          .map((boss) => `${boss.name} (${boss.act === null ? "the saga's final boss" : `act ${boss.act}'s boss`})`)
-          .join("; ")}. If that is who died, the plan ahead cannot use them as written.`
-      : "";
-    const raw = await arcModelCall(
-      campaignId,
-      REFRESH_SYSTEM,
-      [`Current arc:\n${renderArcForPrompt(arc)}`, worldArcLines, actSoFar(campaignId, arc, closedChapter.index), chapterLines, fallenLine, tableTermsContext(campaignId)]
+      const chapterLines = [
+        `Chapter ${closedChapter.index} just closed: "${closedChapter.title}"`,
+        closedChapter.summary ? `Summary: ${closedChapter.summary}` : "",
+        closedChapter.highlights.length
+          ? `Highlights:\n${closedChapter.highlights.map((line) => `- ${line}`).join("\n")}`
+          : "",
+      ]
         .filter(Boolean)
-        .join("\n\n"),
-      "arc refresh",
-    );
-    const delta = raw === null ? null : parseArcDeltaJson(raw);
-    if (raw !== null && !delta && process.env.DM_DEBUG) {
-      console.log("[dm-debug] arc refresh: unparseable reply:", raw.slice(0, 500));
+        .join("\n");
+
+      const worldArcLines = renderWorldArcsForPrompt(arc.worldArcs);
+      const fallen = options.since ? fallenPlannedBosses(campaignId, arc, options.since) : [];
+      shared.fallenLine = fallen.length
+        ? `Foes killed in a fight this chapter that share a name with a boss the plan is still saving: ${fallen
+            .map((boss) => `${boss.name} (${boss.act === null ? "the saga's final boss" : `act ${boss.act}'s boss`})`)
+            .join("; ")}. If that is who died, the plan ahead cannot use them as written.`
+        : "";
+      const raw = await arcModelCall(
+        campaignId,
+        REFRESH_SYSTEM,
+        [`Current arc:\n${renderArcForPrompt(arc)}`, worldArcLines, actSoFar(campaignId, arc, closedChapter.index), chapterLines, shared.fallenLine, tableTermsContext(campaignId)]
+          .filter(Boolean)
+          .join("\n\n"),
+        "arc refresh",
+      );
+      const delta = raw === null ? null : parseArcDeltaJson(raw);
+      if (raw !== null && !delta && process.env.DM_DEBUG) {
+        console.log("[dm-debug] arc refresh: unparseable reply:", raw.slice(0, 500));
+      }
+      shared.refreshed = Boolean(delta);
+      const next = delta ? applyArcDelta(arc, delta) : arc;
+      if (next !== campaign.storyArc) {
+        storeArc(campaignId, next, campaign.storyArc);
+      }
+    } catch (error) {
+      console.error(`[arc] campaign ${campaignId}: the story arc could not be refreshed`, error);
+    } finally {
+      setDmStatus(campaignId, "idle");
     }
-    let next = delta ? applyArcDelta(arc, delta) : arc;
-    // Whether the plan ahead still fits never waits on the delta either.
-    next = await changeCourse(campaignId, next, closedChapter, fallenLine);
-    // Planning the next act never waits on the refresh delta: an
+  };
+  return [
+    refresh,
+    // Whether the plan ahead still fits never waits on the delta.
+    step("course", (arc) => changeCourse(campaignId, arc, closedChapter, shared.fallenLine)),
+    // Planning the next act never waits on the refresh delta either: an
     // unparseable delta on a finished act used to leave the arc exhausted,
     // and every chapter after that closed at the floor as a retry.
-    next = await planNextAct(campaignId, next);
-    next = await announceActs(campaignId, campaign.storyArc, next, Boolean(options.endAnnounced));
-    if (delta) {
+    step("next act", (arc) => planNextAct(campaignId, arc)),
+    step("acts", async (arc) => {
+      const told = await announceActs(campaignId, shared.before ?? arc, arc, Boolean(options.endAnnounced));
       // Replenish the off-screen clocks only when none are live (so at most
       // once per act in practice); no-op while any world arc still ticks.
-      next = await ensureWorldArcs(campaignId, next);
-    }
-    if (next !== campaign.storyArc) {
-      storeArc(campaignId, next, campaign.storyArc);
-    }
-  } catch (error) {
-    console.error(`[arc] campaign ${campaignId}: the story arc could not be refreshed`, error);
-  } finally {
-    setDmStatus(campaignId, "idle");
+      return shared.refreshed ? ensureWorldArcs(campaignId, told) : told;
+    }),
+  ];
+}
+
+// The whole of it in one go, for a caller that waits (a suite, a script).
+export async function refreshStoryArc(
+  campaignId: string,
+  closedChapter: ClosedChapter,
+  options: { endAnnounced?: boolean; since?: string } = {},
+) {
+  for (const step of arcUpkeepSteps(campaignId, closedChapter, options)) {
+    await step();
   }
 }
 

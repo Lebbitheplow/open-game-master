@@ -155,6 +155,11 @@ export function addCampaignColumns(db: SqliteDatabase) {
     // before acts were tracked and on campaigns with no arc.
     ["act", `INTEGER`],
     ["saga", `INTEGER`],
+    // What a closed chapter still owes of the work written behind play
+    // (src/lib/dm/chapter-upkeep.ts): its summary and then the arc's
+    // refresh ('summary'), the refresh alone ('arc'), nothing with a rewind
+    // point taken before it landed ('kept'), or nothing ('').
+    ["upkeep", `TEXT NOT NULL DEFAULT ''`],
   ]);
 
   addColumns("users", [

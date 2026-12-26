@@ -63,11 +63,12 @@ const answerAfter = (world, text) => {
   return lines(world).find((message) => message.authorType === "dm" && message.seq > line.seq);
 };
 
-const SUMMARY = reply({ text: JSON.stringify({ title: "The Abbey Road", summary: "Kara walked to the abbey.", highlights: ["The gate stood open."], facts: [] }) });
-// The saga's plan as a model that plans nothing answers it. A plan that
-// cannot be read is asked for once more (src/lib/dm/arc.ts sagaFromPlan),
-// so a chapter close at a table with no arc spends two of these.
-const NO_PLAN = reply({ text: "{}" });
+// What the model answers a closed chapter's upkeep with, apart from a test's
+// script (enforce-narrator.mjs chapterWork): the chapter is sealed at the
+// end of the turn that closes it, and its summary and the story plan a
+// table with no arc is asked for follow as steps behind play
+// (src/lib/dm/chapter-upkeep.ts), wherever a test's own turns fall.
+const SUMMARY = { title: "The Abbey Road", summary: "Kara walked to the abbey.", highlights: ["The gate stood open."], facts: [] };
 const ANSWER = "Brother Lucan sets the scroll down and meets your eyes.";
 
 // An AI-run table one move short of closing its chapter.
@@ -77,6 +78,7 @@ async function table({ second = false, gameSettings = {} } = {}) {
   const bram = second ? world.addHero({ name: "Bram" }) : null;
   const model = await fakeModel();
   model.pointAt(world);
+  model.chapterWork({ summary: SUMMARY });
   world.say("dm", "The road bends toward the abbey.");
   world.say("player", "I walk on.", kara);
   world.say("dm", "Bells ring somewhere ahead.");
@@ -87,19 +89,19 @@ async function table({ second = false, gameSettings = {} } = {}) {
 // The move that closes the chapter, with the close's summary held: returns
 // once the GM is writing the chapter, and the release that lets it finish.
 async function closingChapter({ world, model, karaUser, bramUser }, after = [reply({ text: ANSWER })]) {
-  const summary = held(SUMMARY);
-  model.script([reply({ text: "The abbey gate stands open. What do you do?" }), summary.entry, NO_PLAN, NO_PLAN, ...after]);
+  const summary = model.chapterWork({ summary: SUMMARY, hold: true });
+  model.script([reply({ text: "The abbey gate stands open. What do you do?" }), ...after]);
   assert.equal((await act(world, karaUser, "I step through the gate.")).status, 202);
   if (bramUser) {
     assert.equal((await act(world, bramUser, "I follow Kara in.")).status, 202);
   }
-  await until("the chapter to start closing", () => model.requests.length === 2 && getDmStatus(world.campaignId) === "writing_chapter");
+  await until("the chapter to start closing", () => model.chapterRequests.length === 1 && getDmStatus(world.campaignId) === "writing_chapter");
   return summary.release;
 }
 
-// What closingChapter spends before anything answers a line: the closing
-// narration, the summary, and the plan asked for twice.
-const CLOSE_CALLS = 4;
+// What closingChapter spends of a test's script before anything answers a
+// line: the closing narration.
+const CLOSE_CALLS = 1;
 
 const LINE = "Brother Lucan, tell me what you found.";
 
@@ -114,7 +116,9 @@ await test("A line said while the chapter closes is answered once it has closed,
   assert.ok(answer, "the line got no GM turn after the chapter closed");
   assert.equal(answer.content, ANSWER);
   const divider = lines(world).find((message) => message.authorType === "system" && /comes to a close/.test(message.content));
-  assert.ok(lineOf(world, LINE).seq < divider.seq && divider.seq < answer.seq, "the close lands between the line and its answer");
+  // The chapter is sealed at the end of the turn that closes it, so its
+  // close already stands above a line said while its summary is written.
+  assert.ok(divider.seq < lineOf(world, LINE).seq && lineOf(world, LINE).seq < answer.seq, "the close stands above the line, and its answer below");
   assert.match(JSON.stringify(model.requests.at(-1).messages), /tell me what you found/, "the turn read the line");
   model.close();
 });
@@ -127,10 +131,10 @@ await test("The lead's own chapter close holds a line said meanwhile only until 
   for (const [author, text] of [["dm", "The road bends."], ["player", "I walk on."], ["dm", "Bells ring."], ["player", "I listen."], ["dm", "The abbey gate stands open."]]) {
     world.say(author, text, author === "player" ? kara : undefined);
   }
-  const summary = held(SUMMARY);
-  model.script([summary.entry, NO_PLAN, NO_PLAN, reply({ text: ANSWER })]);
+  const summary = model.chapterWork({ summary: SUMMARY, hold: true });
+  model.script([reply({ text: ANSWER })]);
   assert.equal((await call(world, world.owner, "campaigns/[campaignId]/chapters", "POST")).status, 202);
-  await until("the lead's close to start", () => model.requests.length === 1 && getDmStatus(world.campaignId) === "writing_chapter");
+  await until("the lead's close to start", () => model.chapterRequests.length === 1 && getDmStatus(world.campaignId) === "writing_chapter");
   assert.equal((await act(world, world.owner, LINE, "say")).status, 202);
   summary.release();
   await settleQueue(world.campaignId);
@@ -256,14 +260,14 @@ await test("At a table a person runs, a line said while the chapter closes stays
   for (const [author, text] of [["dm", "The road bends."], ["player", "I walk on."], ["dm", "Bells ring."], ["player", "I listen."], ["dm", "The abbey gate stands open."]]) {
     world.say(author, text, author === "player" ? mira : undefined);
   }
-  const summary = held(SUMMARY);
-  model.script([summary.entry]);
+  const summary = model.chapterWork({ summary: SUMMARY, hold: true });
+  model.script([]);
   assert.equal((await call(world, world.owner, "campaigns/[campaignId]/chapters", "POST")).status, 202);
-  await until("the close to start", () => model.requests.length === 1);
+  await until("the close to start", () => model.chapterRequests.length === 1);
   assert.equal((await act(world, { id: mira.userId }, LINE, "say")).status, 202);
   summary.release();
   await settleQueue(world.campaignId);
-  assert.equal(model.served(), 1, "an AI turn woke at a table a person runs");
+  assert.equal(model.served(), 0, "an AI turn woke at a table a person runs");
   assert.equal(answerAfter(world, LINE), undefined);
   model.close();
 });
@@ -291,7 +295,7 @@ for (const waitForTable of [true, false]) {
     // The move lands while the narration that closes chapter 1 is written,
     // so it is chapter 1's; its answer comes in chapter 2.
     const narration = held(reply({ text: "The abbey gate stands open. What do you do?" }));
-    model.script([narration.entry, SUMMARY, NO_PLAN, NO_PLAN, reply({ text: ANSWER }), reply({ text: "Lucan rolls the scroll shut. \"Again, then.\"" })]);
+    model.script([narration.entry, reply({ text: ANSWER }), reply({ text: "Lucan rolls the scroll shut. \"Again, then.\"" })]);
     assert.equal((await act(world, karaUser, "I step through the gate.")).status, 202);
     await until("the closing turn to reach the model", () => model.requests.length === 1);
     assert.equal((await act(world, karaUser, LINE, "say")).status, 202);

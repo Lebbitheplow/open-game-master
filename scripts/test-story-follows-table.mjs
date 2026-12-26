@@ -526,7 +526,14 @@ const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { insertCampaignMessage, listMessagesPage } = await import("../src/lib/db/messages.ts");
 const { listChapters, ensureOpenChapter } = await import("../src/lib/db/chapters.ts");
 const { createEncounter, endEncounter, insertEnemy, patchEnemyHp } = await import("../src/lib/db/encounters.ts");
-const { maybeCloseChapter } = await import("../src/lib/dm/chapter-close.ts");
+const { maybeCloseChapter: sealChapter } = await import("../src/lib/dm/chapter-close.ts");
+const { chapterUpkeepSettled } = await import("../src/lib/dm/chapter-upkeep.ts");
+// The close as these checks read it: the chapter sealed, and what is written
+// about it behind play (its summary, its facts, the arc's refresh) landed.
+const maybeCloseChapter = async (campaignId, signals) => {
+  await sealChapter(campaignId, signals);
+  await chapterUpkeepSettled(campaignId);
+};
 const { continueStory, generateStoryArc } = await import("../src/lib/dm/arc.ts");
 
 const lead = createUser(`lead${randomBytes(3).toString("hex")}`, "x", { isAdmin: true });

@@ -1,41 +1,16 @@
-import { withLanguage } from "@/lib/dm/table-language-logic";
-import { publishTitleCard } from "@/lib/dm/scene-state";
-import { listTranscriptSince } from "@/lib/db/voice-transcript";
-import { renderTranscript } from "@/lib/voice/transcript";
 import { describeInstant } from "@/lib/dm/calendar";
 import { listFactions } from "@/lib/db/factions";
 import { recordFactionReview } from "@/lib/dm/faction-attention";
 import { advanceFactionGoals } from "@/lib/dm/faction-logic";
 import { shiftFactionPower } from "@/lib/dm/faction-tools";
-import {
-  campaignSeats,
-  getCampaignById,
-  getCampaignSummaryState,
-  latestSeq,
-  setCampaignSummaryState,
-  allocateSeq,
-  type Campaign,
-} from "@/lib/db/campaigns";
-import {
-  closeChapterRow,
-  ensureOpenChapter,
-  listChapters,
-  setChapterAct,
-  type Chapter,
-} from "@/lib/db/chapters";
-import {
-  countMessagesUpToSeq,
-  insertCampaignMessage,
-  listMessagesInSeqRange,
-  listMessagesPage,
-  listRecentMessages,
-} from "@/lib/db/messages";
-import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
+import { campaignSeats, getCampaignById, latestSeq, allocateSeq, type Campaign } from "@/lib/db/campaigns";
+import { closeChapterRow, ensureOpenChapter, type Chapter } from "@/lib/db/chapters";
+import { insertCampaignMessage, listMessagesInSeqRange, listRecentMessages } from "@/lib/db/messages";
+import { publishPersisted, publishWithSeq } from "@/lib/events";
 import {
   beatCountsToward,
   closeHold,
   holdStands,
-  parseChapterJson,
   shouldCloseChapter,
   shouldJudgeBeat,
   type TableMoment,
@@ -45,49 +20,16 @@ import { listOpenPendingRolls } from "@/lib/db/dm-turns";
 import { getClock } from "@/lib/db/clock";
 import { sceneCutDue } from "@/lib/dm/party-split";
 import { askEndingWhenDue } from "@/lib/dm/story-ending";
-import { checkQuests } from "@/lib/dm/quest-check";
-import { recordExtractedFacts, retireFacts } from "@/lib/db/facts";
-import { listNpcs } from "@/lib/db/npcs";
-import { detectWitnesses } from "@/lib/dm/witness-logic";
-import type { FactCandidate } from "@/lib/dm/fact-logic";
-import { CONSOLIDATION_INSTRUCTIONS, consolidationRetirements } from "@/lib/dm/fact-consolidation-logic";
-import { factsOnFileFor } from "@/lib/dm/fact-consolidation";
 import { advanceNpcAgency } from "@/lib/dm/npc-agency";
 import { advanceRelationships } from "@/lib/dm/relationship-tick";
 import { captureBoundarySnapshot } from "@/lib/db/snapshots";
-import { indexChapter } from "@/lib/dm/memory-index";
 import { actRecapFor, actTitle, arcExhausted, currentAct, sagaComplete, sagaIndexOf } from "@/lib/dm/arc-logic";
-import {
-  fallenPlannedBosses,
-  judgeBeatCompleted,
-  planExhaustedArc,
-  publishActEndCard,
-  refreshStoryArc,
-} from "@/lib/dm/arc";
+import { fallenPlannedBosses, judgeBeatCompleted, planExhaustedArc, publishActEndCard } from "@/lib/dm/arc";
 import { activeBeat } from "@/lib/dm/waypoint-logic";
 import { closeBeatsTickedOut, judgeWaypoints } from "@/lib/dm/waypoint-tick";
 import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
-import { arcTextTimeoutMs, utilityContextTokens } from "@/lib/model-client";
-import { estimateTokens } from "@/lib/dm/context-budget";
-import {
-  CHAPTER_REPLY_TOKENS,
-  CHAPTER_SYSTEM,
-  chunkLines,
-  extractiveChapterSummary,
-  SPAN_REPLY_TOKENS,
-  SPAN_SYSTEM,
-  spanTokensFor,
-  transcriptBudgetTokens,
-} from "@/lib/dm/chapter-summary-logic";
-import { protectedMoments, stripMilestoneBlock } from "@/lib/dm/compaction";
-import { extractStoryText } from "@/lib/story-prompt";
-import { requestUtilityMessage } from "@/lib/dm/model";
-import { trackUtilityCall } from "@/lib/dm/call-tracker";
-import { isStageEnabled } from "@/lib/dm/stages";
-import { setDmStatus } from "@/lib/dm/status";
-import { listSheets, sheetNamesById } from "@/lib/db/sheets";
-import { transcriptLine } from "@/lib/dm/scene-logic";
-import { chapterDeedInstructions } from "@/lib/dm/deed-claims";
+import { chapterDivider, chapterPlay, publishChapterCard, startChapterUpkeep } from "@/lib/dm/chapter-upkeep";
+import { listSheets } from "@/lib/db/sheets";
 import { milestoneXp } from "@/lib/srd/encounter-math";
 import { XP_THRESHOLDS } from "@/lib/srd";
 import { applyDmMutation } from "@/lib/dm/mutations";
@@ -130,8 +72,9 @@ function awardChapterMilestoneXp(campaignId: string, chapterIndex: number) {
 
 // Chapter closing: when the DM reports a finished story-arc beat (the
 // complete_beat tool) past a small floor, or at a hard size cap, the open
-// chapter is sealed with an AI-written title, summary, and highlights, and
-// the next chapter opens. The rolling story_summary restarts at the
+// chapter is sealed and the next chapter opens; its AI-written title,
+// summary and highlights, and the arc's refresh, follow behind play
+// (chapter-upkeep.ts). The rolling story_summary restarts at the
 // boundary; closed history is owned by the chapter summaries injected into
 // GAME STATE. Pacing therefore follows the story: exploration, shopping,
 // and downtime can run as long as the table likes without spending a
@@ -214,101 +157,6 @@ function tableMoment(campaign: Campaign): TableMoment {
     restOpen: read(() => Boolean(getClock(campaignId).shortRest?.ids.length)),
   };
 }
-// The chapter's play, one line per message, with what was said aloud at a
-// transcribed table (docs/vtt-parity-implementation-plan.md 13.3), so a
-// chapter the DM narrated out loud still closes with a summary of what
-// happened.
-function chapterPlay(campaignId: string, chapter: Chapter, seqEnd: number, fromSeq = chapter.seqStart) {
-  const messages = listMessagesInSeqRange(campaignId, chapter.seqStart, seqEnd).filter(
-    (message) => message.authorType !== "system",
-  );
-  // Each line under the character it was written as (scene-logic.ts).
-  const names = sheetNamesById(campaignId);
-  const lines = messages
-    .filter((message) => message.seq >= fromSeq)
-    .map((message) => transcriptLine(message, names));
-  const openedAt = messages[0]?.createdAt ?? "";
-  const spoken = openedAt ? renderTranscript(listTranscriptSince(campaignId, openedAt, 400), 12_000) : "";
-  if (spoken) {
-    lines.push(`Said aloud at the table:\n${spoken}`);
-  }
-  return { messages, lines };
-}
-
-// The closing chapter's summary, written against the utility model's window
-// (chapter-summary-logic.ts): the running summary stands in for the play it
-// already covers, a chapter longer than one call can read is condensed span
-// by span first, and the closing call reads the condensed spans and the end
-// of the chapter whole. Null reply when the model gave nothing usable.
-async function writeChapterSummary(
-  campaign: NonNullable<ReturnType<typeof getCampaignById>>,
-  chapter: Chapter,
-  seqEnd: number,
-  previous: string,
-  onFile: { text: string; shown: unknown[] },
-): Promise<{ reply: string; parsed: ReturnType<typeof parseChapterJson> }> {
-  const campaignId = campaign.id;
-  const language = campaign.gameSettings.tableLanguage;
-  // A table whose outcome check is off reads no turn's prose for deeds, so
-  // the close lists them among its facts (issue 503).
-  const deeds = chapterDeedInstructions(campaign, listSheets(campaignId));
-  const system = withLanguage(
-    CHAPTER_SYSTEM + (onFile.shown.length ? ` ${CONSOLIDATION_INSTRUCTIONS}` : "") + (deeds ? ` ${deeds}` : ""),
-    language,
-  );
-  const { summary: runningRaw, coveredCount } = getCampaignSummaryState(campaignId);
-  const coveredSeq = coveredCount ? (listMessagesPage(campaignId, coveredCount - 1, 1)[0]?.seq ?? 0) : 0;
-  // The running summary covers this chapter's start only when its mark is
-  // inside the chapter; otherwise the whole chapter is read as play.
-  const running = runningRaw && coveredSeq >= chapter.seqStart ? runningRaw : "";
-  const play = chapterPlay(campaignId, chapter, seqEnd, running ? coveredSeq + 1 : chapter.seqStart);
-  const context = [
-    previous ? `Previous chapters for continuity:\n${previous}` : "",
-    onFile.text ? `Facts already on file:\n${onFile.text}` : "",
-    running ? `What came before in this chapter (the running summary):\n${running}` : "",
-  ]
-    .filter(Boolean)
-    .join("\n\n");
-  const window = await utilityContextTokens(campaign.settings);
-  const budget = transcriptBudgetTokens(window, estimateTokens(system) + estimateTokens(context) + 64, CHAPTER_REPLY_TOKENS);
-  const total = play.lines.reduce((sum, line) => sum + estimateTokens(line) + 1, 0);
-  const spans = chunkLines(play.lines, spanTokensFor(total, budget));
-  const earlier = spans.slice(0, -1);
-  const last = spans.at(-1) ?? [];
-  const condensed: string[] = [];
-  for (const [index, span] of earlier.entries()) {
-    const { message, error } = await requestUtilityMessage(
-      campaign.settings,
-      [
-        { role: "system", content: withLanguage(SPAN_SYSTEM, language) },
-        { role: "user", content: span.join("\n\n") },
-      ],
-      { timeoutMs: arcTextTimeoutMs(), thinking: false, maxOutputTokens: SPAN_REPLY_TOKENS, meta: { task: "chapter_span" } },
-    );
-    const text = error ? "" : extractStoryText(message?.content).trim();
-    condensed.push(text ? `${index + 1}. ${text}` : `${index + 1}. (This part could not be condensed.)`);
-  }
-  const { message, error } = await requestUtilityMessage(
-    campaign.settings,
-    [
-      { role: "system", content: system },
-      {
-        role: "user",
-        content: [
-          context,
-          condensed.length ? `Earlier in this chapter, condensed in order:\n${condensed.join("\n")}` : "",
-          `Transcript of ${condensed.length || running ? "the rest of " : ""}the closing chapter:\n${last.join("\n\n") || "(quiet chapter with no recorded scenes)"}`,
-        ]
-          .filter(Boolean)
-          .join("\n\n"),
-      },
-    ],
-    { timeoutMs: arcTextTimeoutMs(), meta: { task: "chapter_summary" } },
-  );
-  const reply = error ? "" : String(message?.content ?? "");
-  return { reply, parsed: reply ? parseChapterJson(reply, chapter.index) : { title: `Chapter ${chapter.index}`, summary: "", highlights: [], facts: [] } };
-}
-
 function countChapterMessages(campaignId: string, chapter: Chapter): number {
   return countPlayMessages(campaignId, chapter.seqStart);
 }
@@ -335,6 +183,9 @@ export async function maybeCloseChapter(
   if (!campaign) {
     return;
   }
+  // Work a closed chapter still owes (a restart or a rewind left it) is taken
+  // up again; a no-op while it is already running.
+  startChapterUpkeep(campaignId);
   const chapter = ensureOpenChapter(campaignId);
   const messageCount = countChapterMessages(campaignId, chapter);
   const pacing = pacingFor(campaignId);
@@ -478,11 +329,9 @@ export async function maybeCloseChapter(
   }
 
   const seqEnd = latestSeq(campaignId);
-  // The whole chapter's play, for the passes that read it for names (the
-  // witnesses, NPC agency, relationships); the summary is written from
-  // budgeted spans of it below.
+  // The whole chapter's play, for the passes that read it for names (NPC
+  // agency, the factions, relationships).
   const transcript = chapterPlay(campaignId, chapter, seqEnd).lines.join("\n\n");
-  const previous = previousChapterLines(campaignId, chapter.index);
   // The act this chapter belongs to, read before the refresh moves the arc
   // on; stamped on the row so the story tab and exports can group by act.
   const arcAtClose = getCampaignById(campaignId)?.storyArc ?? null;
@@ -500,140 +349,43 @@ export async function maybeCloseChapter(
       arcExhausted(arcAtClose) &&
       !actRecapFor(arcAtClose, actAtClose, sagaAtClose ?? undefined),
   );
-  setDmStatus(campaignId, "writing_chapter");
 
-  const summariesOn = isStageEnabled(campaign.gameSettings.stages, "chapterSummary");
-  // The facts already on file only sharpen the summary; a failure reading
-  // them closes the chapter without them rather than leaving the table on
-  // "writing the chapter" (issue #383).
-  const onFile = summariesOn
-    ? await factsOnFileFor(
-        campaignId,
-        listMessagesInSeqRange(campaignId, chapter.seqStart, seqEnd).filter((message) => message.authorType !== "system"),
-      ).catch((error: unknown) => {
-        console.error(`[chapter] campaign ${campaignId}: could not read the facts on file; the summary is written without them`, error);
-        return { text: "", shown: [] };
-      })
-    : { text: "", shown: [] };
-  let reply = "";
-  let parsed = {
+  // The chapter is sealed now, and that is all the table waits for. Its
+  // summary, its facts, the arc's refresh, the next act and the quest check
+  // are each written behind play, a step at a time on this same queue
+  // (chapter-upkeep.ts), so the players' next posts are answered between
+  // them instead of after the lot: one to two and a half minutes of "GM
+  // writing the chapter" before, in a full campaign (arc run of 2026-12-26).
+  // It closes under its stand-in title, which the summary's own replaces,
+  // and a chapter without a summary yet is one the next turn simply still
+  // reads the play of (context-budget.ts cutCoveredHistory).
+  const result = closeChapterRow(chapter.id, {
     title: `Chapter ${chapter.index}`,
     summary: "",
-    highlights: [] as string[],
-    facts: [] as FactCandidate[],
-  };
-  try {
-    // Skipped when the table turned chapter summaries off; the chapter still
-    // closes, it just carries no summary (src/lib/dm/stages.ts).
-    if (summariesOn) {
-      ({ reply, parsed } = await trackUtilityCall(campaign.id, "chapter", () =>
-        writeChapterSummary(campaign, chapter, seqEnd, previous, onFile),
-      ));
-    }
-  } catch {
-    // Model unavailable; close with the fallback title so the campaign
-    // never wedges on a chapter boundary.
-  }
-  // A summary is what lets the turn leave this chapter's transcript out
-  // (context-budget.ts cutCoveredHistory). Without one the chapter still
-  // closes, but the running summary and its mark stay as they are, so the
-  // next turn still reads the chapter's play (and the running summary of
-  // its start); a failed summary also keeps a bounded record of the chapter
-  // from what the server holds, never an empty one.
-  const summarized = Boolean(parsed.summary.trim());
-  if (!summarized && summariesOn) {
-    const { summary: running } = getCampaignSummaryState(campaignId);
-    const lastNarration =
-      [...listMessagesInSeqRange(campaignId, chapter.seqStart, seqEnd)].reverse().find((message) => message.authorType === "dm")?.content ?? "";
-    parsed = {
-      ...parsed,
-      summary: extractiveChapterSummary({
-        running: stripMilestoneBlock(running),
-        milestones: protectedMoments(campaignId, chapter.seqStart, seqEnd, 8).map((line) => line.replace(/^- /, "")),
-        lastNarration,
-      }),
-    };
-    console.warn(
-      `[chapter] campaign ${campaignId}: chapter ${chapter.index} closed without a model summary; it keeps a record from the server's own, and the running summary and its coverage are left in place`,
-    );
-  }
-
-  const result = closeChapterRow(chapter.id, {
-    title: parsed.title,
-    summary: parsed.summary,
-    highlights: parsed.highlights,
+    highlights: [],
     seqEnd,
     clockLabel: describeInstant(campaign.clock.calendar, campaign.clock.instant),
     act: actAtClose,
     saga: sagaAtClose,
+    upkeep: "summary",
   });
   if (!result) {
-    setDmStatus(campaignId, "idle");
     return;
   }
 
-  // Fold the chapter's durable facts into the world-state sheet (deduped;
-  // same-subject facts supersede what was on file). Never blocks a close.
-  if (parsed.facts.length) {
-    try {
-      // Stamp who was on screen during the chapter, so an NPC can later be
-      // held to what they could plausibly have witnessed. Chapter-level
-      // rather than per-fact: the extraction gives no per-fact provenance,
-      // and over-crediting a witness is the safe direction to err (the
-      // prompt treats witness data as evidence of knowledge, never as proof
-      // of ignorance).
-      const witnessedBy = detectWitnesses(
-        transcript,
-        listNpcs(campaignId).map((npc) => ({ name: npc.name, aliases: npc.aliases })),
-      );
-      const inserted = recordExtractedFacts(campaignId, parsed.facts, "chapter", {
-        sourceSeq: seqEnd,
-        witnessedBy,
-        shownIds: onFile.shown.map((fact) => fact.id),
-      });
-      if (inserted.length) {
-        publishEphemeral(campaignId, "facts_updated", {});
-      }
-    } catch (error) {
-      console.error("[facts] chapter extraction failed", error);
-    }
-  }
-
-  // The facts on file the summary call said this chapter repeats, updates or
-  // proved false. Never blocks a close.
-  try {
-    if (retireFacts(campaignId, consolidationRetirements(reply, onFile.shown))) {
-      publishEphemeral(campaignId, "facts_updated", {});
-    }
-  } catch (error) {
-    console.error("[facts] chapter consolidation failed", error);
-  }
-
   pacingByCampaign.delete(campaignId);
-
-  // The rolling summary now only covers the new open chapter, once the
-  // closed one has a summary that stands for it (see above).
-  if (summarized) {
-    setCampaignSummaryState(campaignId, "", countMessagesUpToSeq(campaignId, seqEnd));
-  }
 
   publishPersisted(campaignId, "chapter_closed", {
     chapter: result.closed,
     opened: result.opened,
   });
   // The new chapter's card on every screen (SceneTitle.tsx). At an act's
-  // end it waits for the refresh so the cards read End of Act, Act N,
-  // Chapter N rather than the chapter first.
-  const publishChapterCard = () =>
-    publishTitleCard(campaignId, {
-      title: result.opened.title || `Chapter ${result.opened.index}`,
-      subtitle: result.opened.title ? `Chapter ${result.opened.index}` : undefined,
-      tone: "gold",
-    });
+  // end the upkeep shows it once the act is told, so the cards read End of
+  // Act, Act N, Chapter N rather than the chapter first.
   if (endsAct && arcAtClose && actAtClose !== null) {
     publishActEndCard(campaignId, actAtClose, actTitle(arcAtClose, actAtClose));
   } else {
-    publishChapterCard();
+    publishChapterCard(campaignId, result.opened);
   }
   const seq = allocateSeq(campaignId);
   const divider = insertCampaignMessage({
@@ -641,7 +393,7 @@ export async function maybeCloseChapter(
     seq,
     authorType: "system",
     glyph: "cue-bell",
-    content: `Chapter ${result.closed.index}${result.closed.title ? `, "${result.closed.title}",` : ""} comes to a close.`,
+    content: chapterDivider(result.closed.index, ""),
   });
   publishWithSeq(campaignId, seq, "message_added", { message: divider });
 
@@ -654,25 +406,6 @@ export async function maybeCloseChapter(
   const closingCampaign = getCampaignById(campaignId);
   if (closingCampaign && !hasHumanDm(campaignSeats(closingCampaign))) {
     awardChapterMilestoneXp(campaignId, result.closed.index);
-  }
-
-  // Chapter boundaries are the arc's heartbeat: mark beats the chapter
-  // accomplished, settle or open sub-arcs. Never throws (arc.ts swallows).
-  await refreshStoryArc(campaignId, result.closed, { endAnnounced: endsAct, since: chapter.createdAt });
-  // The quest log follows the story: steps the chapter finished are ticked
-  // and a job the party took on is written down (quest-check.ts). Never
-  // throws.
-  await checkQuests(campaignId, result.closed);
-  // The opened chapter starts in whatever act the refreshed arc is in.
-  const arcAfter = getCampaignById(campaignId)?.storyArc ?? null;
-  if (arcAfter) {
-    const stamped = setChapterAct(result.opened.id, currentAct(arcAfter), sagaIndexOf(arcAfter));
-    if (stamped) {
-      publishPersisted(campaignId, "chapter_updated", { chapter: stamped });
-    }
-  }
-  if (endsAct) {
-    publishChapterCard();
   }
 
   // NPC lives move on between chapters: pressure counters, background goal
@@ -704,18 +437,17 @@ export async function maybeCloseChapter(
     console.error("[relationships] chapter pass failed", error);
   }
 
-  // Freeze the settled world as the new chapter's rewind point, after every
-  // close-time cascade (facts, XP, arc, NPC agency, relationships) has landed.
-  // Never blocks a close.
+  // Freeze the world as the new chapter's rewind point, here at the
+  // boundary: taken any later it would hold play of the chapter it opens.
+  // The upkeep takes it again once its work has landed, when nobody has
+  // played on meanwhile. Never blocks a close.
   try {
     captureBoundarySnapshot(campaignId, result.opened.index, seqEnd);
   } catch (error) {
     console.error("[rollback] boundary snapshot failed", error);
   }
 
-  // Fire-and-forget semantic indexing of the sealed chapter (CPU-only, so
-  // it can run alongside GPU turns without contention).
-  void indexChapter(campaignId, result.closed.id);
+  startChapterUpkeep(campaignId, { chapterId: result.closed.id, endsAct });
 }
 
 // Chapter rewind (src/lib/dm/rollback.ts) clears the in-memory pacing
@@ -723,15 +455,4 @@ export async function maybeCloseChapter(
 // timeline that no longer happened.
 export function resetChapterMemory(campaignId: string) {
   pacingByCampaign.delete(campaignId);
-}
-
-function previousChapterLines(campaignId: string, beforeIndex: number): string {
-  return listChapters(campaignId)
-    .filter((chapter) => chapter.status === "closed" && chapter.index < beforeIndex)
-    .slice(-8)
-    .map(
-      (chapter) =>
-        `${chapter.index}. "${chapter.title}"${chapter.highlights[0] ? ` - ${chapter.highlights[0]}` : ""}`,
-    )
-    .join("\n");
 }
