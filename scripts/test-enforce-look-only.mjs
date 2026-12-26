@@ -58,7 +58,7 @@ await test("After a look, nothing is given, taken, handled or paid for the chara
 });
 
 await test("A question may be answered with coin or loot, and a count of one's own purse may not.", async () => {
-  for (const line of ["What is the reward?", "Will you pay us now?", "What do we find on them?", "How much gold do we get?"]) {
+  for (const line of ["What is the reward?", "Will you pay us now?", "What do we find on them?", "How much gold do we get?", "I look under the bench.", "I look down.", "I look around."]) {
     assert.equal(onlyLooksOver(lines(line), true), false, line);
   }
   for (const line of ["How much gold do I have?", "How much coin have we got left?", "What's in my pack?", "I count my gold.", "I look at the hole."]) {

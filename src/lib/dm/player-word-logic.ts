@@ -569,6 +569,10 @@ export function onlyAskedAbout(lines: readonly Pick<WordLine, "content" | "card"
 const LOOK_LINE =
   /^(?:(?:ok|okay|so|now|then)[,\s]+)?(?:i|we)\s+(?:(?:also|just|carefully|closely|quickly|slowly|first)\s+)?(?:look|peer|peek|glance|gaze|stare|examine|inspect|study|observe|watch)(?:s|ed)?\b(?:(?!\b(?:for|through|and|then|before|after|while|so|but|to(?!\s+(?:see|the|my|our|his|her|its|their|a|an)\b))\b|[,;])[^.!?\n])*[.!]?$/i;
 
+// A look at the thing itself ("I look at the hole."), and not under, behind or
+// around something, where a character may find what lies there.
+const LOOK_AT = /\b(?:(?:look|peer|peek|glance|gaze|stare)(?:s|ed)?\s+(?:(?:closely|carefully|intently)\s+)?at|examine|inspect|study|observe|watch)/i;
+
 // Counting or checking what one already holds changes nothing ("I count my
 // gold.", "We check our purse."): a look at the character's own things, with
 // the same limit as LOOK_LINE: nothing after it that goes on to do more.
@@ -633,7 +637,7 @@ export function onlyLooks(lines: readonly Pick<WordLine, "content" | "card">[], 
 }
 
 // Whether every line only looks at something or counts what the character
-// already holds. A question is not this unless it asks for that count: "What
+// already holds, so it finds nothing. "I look under the bench." may. A question is not this unless it asks for that count: "What
 // is the reward?" may be answered with the purse, and "What do we find on
 // them?" asks for the loot.
 export function onlyLooksOver(lines: readonly Pick<WordLine, "content" | "card">[], english: boolean, readLooks = false): boolean {
@@ -641,7 +645,10 @@ export function onlyLooksOver(lines: readonly Pick<WordLine, "content" | "card">
     return false;
   }
   return english
-    ? lines.every((line) => [LOOK_LINE, COUNT_LINE, COUNT_QUESTION].some((reads) => reads.test(line.content.trim())))
+    ? lines.every(({ content }) => {
+        const text = content.trim();
+        return COUNT_LINE.test(text) || COUNT_QUESTION.test(text) || (LOOK_LINE.test(text) && LOOK_AT.test(text));
+      })
     : readLooks && !lines.some((line) => /[?？؟]/.test(line.content));
 }
 
