@@ -26,6 +26,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { Chapter } from "@/lib/db/chapters";
 import type { CharacterEvent } from "@/lib/db/character-events";
 import type { ClockTurn } from "@/lib/db/clock-moves";
+import type { CampaignClock } from "@/lib/dm/calendar";
 import type { TurnChangeView } from "@/lib/db/turn-changes";
 import { changesWindow } from "@/lib/sheet-audit-logic";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
@@ -1185,6 +1186,12 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
         // log offers the turn's revert while its time is out (issue #622).
         case "clock_changed": {
           const move = payload.move as ClockTurn | null | undefined;
+          // The header reads the time off the campaign (issue 1607), so it
+          // follows the clock without another snapshot.
+          const clock = payload.clock as CampaignClock | null | undefined;
+          if (state.campaign && clock?.calendar && typeof clock.instant === "number") {
+            next.campaign = { ...state.campaign, clock };
+          }
           if (move?.turnId) {
             next.clockTurns = upsertBy(state.clockTurns.slice(-50), move, (entry) => entry.turnId);
           }

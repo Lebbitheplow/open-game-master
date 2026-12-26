@@ -13114,6 +13114,8 @@
     "{model} runs without a negative prompt, so a table's boundary cannot keep anything out of its pictures.": "{model} работает без негативного промпта, поэтому ограничения игрового стола не смогут исключить нежелательное содержание из изображений.",
     "{model} · the server's model": "{model} · модель сервера",
     "{mode} speed in feet": "Скорость {mode} в футах",
+    "Day {day}, {time}": "День {day}, {time}",
+    "{month} {day}, {time}": "{day} {month}, {time}",
     "{month} {day}, year {year}{suffix} ({time})": "{month} {day}, год {year}{suffix} ({time})",
     "{mount} goes down and {rider} falls with it.": "{mount} падает, и {rider} падает вместе с ним.",
     "{mount} goes down; {rider} jumps clear and lands on its feet.": "{mount} падает; {rider} успевает спрыгнуть и приземлиться на ноги.",

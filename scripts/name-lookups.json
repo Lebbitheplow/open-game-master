@@ -258,7 +258,7 @@
     "lib/content/names.ts#whole": [["key",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."],["key",1,"a slug's other word order dropped when it is the same slug (a one-word or palindromic key): slugs compared as stored"]],
     "lib/dm/calendar-words.ts#partial": [["key",2,"Canonical calendar preset ids and exact saved field witnesses; fixed date syntax for read-only history, custom calendar names preserved."]],
     "lib/dm/calendar-words.ts#whole": [["key",6,"Canonical calendar preset ids and exact saved field witnesses; fixed date syntax for read-only history, custom calendar names preserved."]],
-    "lib/dm/calendar-words.ts#whole-single": [["key",2,"Canonical calendar preset ids and exact saved field witnesses; fixed date syntax for read-only history, custom calendar names preserved."]],
+    "lib/dm/calendar-words.ts#whole-single": [["key",3,"Canonical calendar preset ids and exact saved field witnesses; fixed date syntax for read-only history, custom calendar names preserved."]],
     "lib/homebrew/published-names.ts#keyed": [["key",1,"Diagnostic placeholder keys only; the same canonical text is retained while optional message metadata records key/vars for the UI."]],
     "lib/roll-labels.ts#whole": [["key",3,"Display-only closed legacy system roll templates after structured parts take priority; no outcome or mechanical fact inferred; unknown/authored detail remains literal."]],
     "lib/rulesets/finding-words.ts#partial": [["key",18,"Typed diagnostic keys and the closed output of featGrantWords; canonical diagnostics and author descriptions stay unchanged; translated parameters only."]],

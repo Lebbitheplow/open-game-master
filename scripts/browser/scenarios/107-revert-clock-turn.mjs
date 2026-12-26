@@ -44,9 +44,23 @@ export default {
     const before = await hero();
     check(before.currentHp === 0 && before.deathSaves && !before.deathSaves.stable && !before.deathSaves.dead, `the hero is not dying: ${JSON.stringify(before.deathSaves)}`);
     const startedAt = await clock();
+    // The time the header shows (issue 1607): the date and hour, or on a
+    // phone the part of the day alone.
+    const headerClock = page.locator(`${root}.session-heading [data-clock]`).locator("visible=true").first();
+    const headerReads = async () => ((await headerClock.textContent()) ?? "").trim();
+    const headerShows = async (label) => {
+      const { reads } = await clock();
+      // "Bloom 12, year 1 (14:30), afternoon, summer"
+      const [, day, time, part] = /^(.*), year .*?\((\d\d:\d\d)\), ([^,]+),/.exec(reads) ?? [];
+      const expected = viewport === "phone" ? part : `${day.split(", ").at(-1)}, ${time}`;
+      let shown = "";
+      await eventually(async () => (shown = await headerReads()) === expected, { label }).catch(() => undefined);
+      check(shown === expected, `${label}: the header reads "${shown}", the clock ${reads}`);
+    };
 
     await t.open(`/campaigns/${table.id}`);
     await eventually(() => page.locator(`${root}.cine-stage`).count(), { timeoutMs: 30_000, label: "the table's stage" });
+    await headerShows("the time in the header on arrival");
     await openPanelTab(t, "story");
     const logTab = page.locator(`${root}button.session-subtab`).filter({ hasText: /^\s*Log\s*$/ }).locator("visible=true").first();
     await eventually(() => logTab.count(), { timeoutMs: 30_000, label: "the Story panel's Log" });
@@ -125,6 +139,7 @@ export default {
     // No sheet changed, so the revert counts none.
     const quiet = page.locator(`${root}li button`).filter({ hasText: /^\s*Revert this turn\s*$/ }).locator("visible=true").first();
     await eventually(() => quiet.count(), { label: "the quiet turn's revert" });
+    await headerShows("the time in the header two hours on");
     await t.shot("clock-only");
     const done = reverted();
     done.catch(() => {});
@@ -135,6 +150,7 @@ export default {
     check(quietBody.reverted === 0 && quietBody.clock === "restored", `the quiet turn's revert said ${JSON.stringify(quietBody)}`);
     check((await page.getByRole("alertdialog").locator("visible=true").count()) === 0, "a revert with nothing to overwrite asked anyway");
     check((await clock()).instant === quietAt.instant, "the two hours stayed spent");
+    await headerShows("the time in the header once it is put back");
     check((await hero()).currentHp === before.maxHp, "putting the time back touched the hero's sheet");
     await eventually(async () => (await hours.count()) === 0, { label: "the two hours leaving the log" });
     await t.shot("clock-only-reverted");

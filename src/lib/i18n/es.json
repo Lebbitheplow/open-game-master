@@ -12172,6 +12172,8 @@
     "Twelve months": "Doce meses",
     "Just count the days": "Solo contar los días",
     "Day {day}, year {year}{suffix} ({time})": "Día {day}, año {year}{suffix} ({time})",
+    "Day {day}, {time}": "Día {day}, {time}",
+    "{month} {day}, {time}": "{day} de {month}, {time}",
     "{month} {day}, year {year}{suffix} ({time})": "{day} de {month}, año {year}{suffix} ({time})",
     "{weekday}, {date}": "{weekday}, {date}",
     "the day of {name}": "el día de {name}",
@@ -16754,37 +16756,37 @@
       "world.type": "Culture"
     },
     "autumn": {
-      "calendar.season": "autumn"
+      "calendar.season": "otoño"
     },
     "summer": {
-      "calendar.season": "summer"
+      "calendar.season": "verano"
     },
     "spring": {
-      "calendar.season": "spring"
+      "calendar.season": "primavera"
     },
     "winter": {
-      "calendar.season": "winter"
+      "calendar.season": "invierno"
     },
     "night": {
-      "calendar.dayPart": "night"
+      "calendar.dayPart": "noche"
     },
     "evening": {
-      "calendar.dayPart": "evening"
+      "calendar.dayPart": "atardecer"
     },
     "afternoon": {
-      "calendar.dayPart": "afternoon"
+      "calendar.dayPart": "tarde"
     },
     "midday": {
-      "calendar.dayPart": "midday"
+      "calendar.dayPart": "mediodía"
     },
     "morning": {
-      "calendar.dayPart": "morning"
+      "calendar.dayPart": "mañana"
     },
     "before dawn": {
-      "calendar.dayPart": "before dawn"
+      "calendar.dayPart": "antes del amanecer"
     },
     "deep night": {
-      "calendar.dayPart": "deep night"
+      "calendar.dayPart": "noche cerrada"
     },
     "Month": {
       "calendar.add": "Month"
