@@ -138,7 +138,7 @@ import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { recordDeclaredDeeds, settleStoryMoves } from "@/lib/dm/story-moves-settle";
 import { itemsReadable, openItems, readItemMoves, settleItemClaims, standingClaims } from "@/lib/dm/item-claims";
 import { coinBesidePurchases, handOffsBesideRolls, rollingBeat, unrecordedItemsPrompt } from "@/lib/dm/item-claims-logic";
-import { callsAfterRoll, heldForRoll, waitsForRoll } from "@/lib/dm/roll-order-logic";
+import { callsAfterRoll, decidingRolls, heldForRoll, rollPassed, waitsForRoll } from "@/lib/dm/roll-order-logic";
 import type { ItemClaim } from "@/lib/dm/item-read-logic";
 import { exchangeWords } from "@/lib/dm/story-moves";
 import { sendWhisperTool, fightRulesText } from "@/lib/dm/prompt";
@@ -1670,23 +1670,22 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       noteResults.set(noteCall.id ?? "write_campaign_note", result);
     }
     const eventResults = new Map<string, Record<string, unknown>>();
+    const runEventCall = (eventCall: (typeof toolCalls)[number]): ToolResult => {
+      const result = handleRecordEvent(campaign, eventCall.rawArguments, sheets, sheetsById);
+      eventResults.set(eventCall.id ?? "record_event", result);
+      return result;
+    };
     for (const eventCall of eventCalls) {
       if (heldAfterRoll.has(eventCall)) {
         continue;
       }
-      eventResults.set(
-        eventCall.id ?? "record_event",
-        handleRecordEvent(campaign, eventCall.rawArguments, sheets, sheetsById),
-      );
+      runEventCall(eventCall);
     }
     // set_npc is bookkeeping like record_event: it runs here, before the
     // follow-up decision, so a roster entry sent beside narration is never
     // dropped for want of a follow-up call.
     const setNpcResults = new Map<string, Record<string, unknown>>();
-    for (const npcCall of setNpcCalls) {
-      if (heldAfterRoll.has(npcCall)) {
-        continue;
-      }
+    const runSetNpcCall = (npcCall: (typeof toolCalls)[number]): ToolResult => {
       const result = handleSetNpc(campaign, npcCall.rawArguments);
       setNpcResults.set(npcCall.id ?? "set_npc", result);
       if (!("error" in result)) {
@@ -1697,12 +1696,16 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       } else {
         refused.add(npcCall);
       }
-    }
-    const npcStateResults = new Map<string, Record<string, unknown>>();
-    for (const stateCall of npcStateCalls) {
-      if (heldAfterRoll.has(stateCall)) {
+      return result;
+    };
+    for (const npcCall of setNpcCalls) {
+      if (heldAfterRoll.has(npcCall)) {
         continue;
       }
+      runSetNpcCall(npcCall);
+    }
+    const npcStateResults = new Map<string, Record<string, unknown>>();
+    const runNpcStateCall = (stateCall: (typeof toolCalls)[number]): ToolResult => {
       const result = handleNpcState(campaign, stateCall.rawArguments);
       npcStateResults.set(stateCall.id ?? "npc_state", result);
       if (!("error" in result)) {
@@ -1711,6 +1714,13 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       } else {
         refused.add(stateCall);
       }
+      return result;
+    };
+    for (const stateCall of npcStateCalls) {
+      if (heldAfterRoll.has(stateCall)) {
+        continue;
+      }
+      runNpcStateCall(stateCall);
     }
     // Waypoints tick before the beat is judged, so an arrival and the beat
     // it lands in the same reply resolve in order (issue #31). The location
@@ -1719,10 +1729,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     const beatBefore = markActiveBeat(campaignId);
     await tickWaypointsFromCalls(campaignId, toolCalls, { enemyNames: foesBefore, accepted, refused });
     const beatResults = new Map<string, Record<string, unknown>>();
-    for (const beatCall of beatCalls) {
-      if (heldAfterRoll.has(beatCall)) {
-        continue;
-      }
+    const runBeatCall = (beatCall: (typeof toolCalls)[number]): ToolResult => {
       const outcome = handleCompleteBeat(campaignId, beatCall.rawArguments, beatCompleted);
       if (outcome.completed) {
         forgetRefusals(turn);
@@ -1731,6 +1738,13 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       beatGated = beatGated || (outcome.completed && outcome.gated);
       beatClaimed = beatClaimed || (!outcome.completed && outcome.gated);
       beatResults.set(beatCall.id ?? "complete_beat", outcome.result);
+      return outcome.result;
+    };
+    for (const beatCall of beatCalls) {
+      if (heldAfterRoll.has(beatCall)) {
+        continue;
+      }
+      runBeatCall(beatCall);
     }
     // Whispers deliver immediately (like events); recipients are notified
     // via a contentless ephemeral, so narration never carries the secret.
@@ -2425,7 +2439,32 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       const merged = mergedCallText(toolCall.name, toolCall.rawArguments);
       return { name: merged.name, args: argsObject(merged.rawArguments) };
     });
-    const handOffsHeld = new Map([...coinBesidePurchases(replyCalls), ...handOffsBesideRolls(replyCalls)]);
+    const handOffsHeld = coinBesidePurchases(replyCalls);
+    const handOffsBesideRoll = handOffsBesideRolls(replyCalls);
+    // What waits for this reply's rolls is carried out by the server once
+    // they have all come back a success, in the order sent, and refused as it
+    // was when one did not (roll-order-logic.ts rollPassed): no call of the
+    // model is spent on sending it again.
+    const deciders = decidingRolls(replyCalls);
+    const decided = new Map<number, ToolResult>();
+    const waitingOnRolls: Array<{ at: number; toolCall: (typeof toolCalls)[number]; held: ToolError }> = [];
+    const runWaitingCall = async (toolCall: (typeof toolCalls)[number]): Promise<ToolResult> => {
+      switch (toolCall.name) {
+        case "move_party":
+        case "update_location":
+          return runLocationCall(toolCall);
+        case "record_event":
+          return runEventCall(toolCall);
+        case "set_npc":
+          return runSetNpcCall(toolCall);
+        case "npc_state":
+          return runNpcStateCall(toolCall);
+        case "complete_beat":
+          return runBeatCall(toolCall);
+        default:
+          return offersTool(catalogue, toolCall.name) ? await answerModelCall(context, turn, toolCall) : { error: `The engine has no action called "${toolCall.name}".`, retry: true };
+      }
+    };
     // The first call of this reply that waits on a player's own dice out of
     // a fight (audit 2026-12-06 E4): XP and a quest written as done stood on
     // screen while the die was still in the player's hand. What a roll's
@@ -2453,6 +2492,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       }
       const holder = turnHolder(campaignId);
       const cardKey = directCardKey(toolCall.id);
+      const waitsOnRoll = handOffsBesideRoll.get(at) ?? heldAfterRoll.get(toolCall);
+      if (waitsOnRoll && !(cardKey && castStopped.get(cardKey))) {
+        waitingOnRolls.push({ at, toolCall, held: waitsOnRoll });
+        continue;
+      }
       // What a look-up, an ask or a piece of bookkeeping already answered
       // above; null for a call the engine carries out here.
       const above = ranAbove(toolCall, inputInFight, false);
@@ -2495,6 +2539,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         parkedAny = true;
         ranCalls = at;
         break;
+      }
+      if (!outcome[PARKED] && deciders.includes(at)) {
+        decided.set(at, outcome);
       }
       if (outcome[PARKED]) {
         parkedAny = true;
@@ -2543,6 +2590,24 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       });
     }
 
+    // The calls that waited on this reply's rolls: carried out now when every
+    // one of those came back a success, answered "nothing changed" otherwise.
+    // A roll parked for a player's dice, or a stop for a watcher, is no result.
+    const rollsPassed = !parkedAny && deciders.length > 0 && deciders.every((at) => rollPassed(decided.get(at)));
+    for (const waiting of waitingOnRolls) {
+      const outcome: ToolResult = rollsPassed ? (handOffsHeld.get(waiting.at) ?? (await runWaitingCall(waiting.toolCall))) : waiting.held;
+      if (outcome[PARKED]) {
+        parkedAny = true;
+        continue;
+      }
+      if (!("error" in outcome)) {
+        refused.delete(waiting.toolCall);
+        accepted.add(waiting.toolCall);
+      } else {
+        refused.add(waiting.toolCall);
+      }
+      turn.conversation.push({ role: "tool", ...(waiting.toolCall.id ? { tool_call_id: waiting.toolCall.id } : {}), content: JSON.stringify(outcome) });
+    }
     // The NPC, item, objective and combat tools ran after the beat check:
     // their waypoints tick now, for the next reply's checklist, and before
     // a park so a resumed turn does not lose them.
