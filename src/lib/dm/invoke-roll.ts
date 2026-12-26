@@ -31,7 +31,7 @@ import { LUCK_SPEND } from "@/lib/dm/roll-riders";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { claimedAdvantage } from "@/lib/dm/pc-attack-options";
 import { giveHelp, rulingOnHelp } from "@/lib/dm/help-claim";
-import { checkTask, ruleDc, settleCheck, tellRaisedDc } from "@/lib/dm/check-memory";
+import { checkTask, ruleDc, settleCheck, takeOverruled, tellRaisedDc } from "@/lib/dm/check-memory";
 import { ladderReading, outcomeMeans } from "@/lib/dm/check-outcome-logic";
 import { heldHelp } from "@/lib/dm/help-logic";
 import { heldInspiration } from "@/lib/dm/roll-riders";
@@ -291,6 +291,27 @@ export function handleRequestRoll(
     args = { ...args, dc: dcRuling.dc };
     kept.dcNote = dcRuling.note;
   }
+  // The check of a ruling the table overruled, asked again: the roll the
+  // ruling kept answers it, with no new dice; where the ruling named no DC a
+  // new roll is made as the first was. Before, it was rolled afresh as a
+  // bare d20, and the advantage and Guidance of the first were gone (arc run
+  // 2026-12-26, F195).
+  const overruled = task && aiAsked && sheet ? takeOverruled(campaign, sheet.id, task) : null;
+  if (overruled && "stands" in overruled) {
+    return {
+      ok: true,
+      total: overruled.stands.total,
+      dc: overruled.stands.dc,
+      success: overruled.stands.success,
+      ...claimFields(),
+      // Its own field: the turn writes a roll answer's `note` itself.
+      stands: "This is the roll the table's ruling kept, judged at the DC the table chose. Nothing was rolled again: narrate from it.",
+    };
+  }
+  const redo = overruled && "redo" in overruled ? overruled.redo : null;
+  if (redo?.advantage) {
+    args = { ...args, advantage: mergeAdvantage([args.advantage ?? "none", "advantage"]) };
+  }
   // In combat a character's attack belongs to the attack engine, which
   // adjudicates against the enemy's AC and applies the damage itself.
   if (args.kind === "attack" && sheet && getActiveEncounter(campaignId)) {
@@ -473,6 +494,12 @@ export function handleRequestRoll(
   // helped.
   if (dcRuling) {
     tellRaisedDc(campaign, dcRuling);
+  }
+  // A roll made again after an overruled ruling carries what the first had.
+  if (redo && (redo.advantage || redo.dice.length)) {
+    const dice = redo.dice.filter((die) => !resolved.expression.includes(`+${die}`));
+    resolved.expression = `${resolved.expression}${dice.map((die) => `+${die}`).join("")}`;
+    resolved.conditionNotes = [`rolled as the overruled roll was: ${[redo.advantage ? "advantage" : "", ...redo.dice].filter(Boolean).join(", ")}`, ...(resolved.conditionNotes ?? [])];
   }
   if (helper && sheet) {
     giveHelp(campaign, helper, sheet, skillRow?.name ?? `${args.ability ? `${ABILITY_NAMES[args.ability] ?? args.ability} ` : ""}check`);

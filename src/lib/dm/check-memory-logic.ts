@@ -36,6 +36,12 @@ export type CheckMemo = {
   at: string;
   // The DC the task stood at before a raise the GM gave a reason for.
   raisedFrom?: number;
+  // The ruling this roll was made under was overruled by the table
+  // (dispute-settle.ts). `seq`: the transcript line that says so, which
+  // dates it. With `stands` the roll is kept at its total and judged at this
+  // memo's DC, so the same check asked again is answered with it; without,
+  // a new roll is made as that one was (`advantage`, `dice`).
+  overruled?: { seq: number; stands: boolean; advantage: boolean; dice: string[] };
 };
 
 export const CHECK_MEMORY_MAX = 24;
@@ -137,6 +143,25 @@ export function guardsBeat(task: readonly string[], beatTexts: readonly string[]
   });
 }
 
+function overruledOf(raw: unknown): CheckMemo["overruled"] | null {
+  const record = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : null;
+  if (!record || typeof record.seq !== "number") {
+    return null;
+  }
+  return {
+    seq: record.seq,
+    stands: record.stands === true,
+    advantage: record.advantage === true,
+    dice: Array.isArray(record.dice) ? record.dice.filter((die): die is string => typeof die === "string" && /^\d{1,2}d\d{1,3}$/.test(die)).slice(0, 4) : [],
+  };
+}
+
+// The overruled roll a check asked again answers to: the latest memo of this
+// character, check and task that the table's ruling marked, or null.
+export function overruledTry(memory: readonly CheckMemo[], characterId: string, check: string, task: readonly string[]): CheckMemo | null {
+  return memory.findLast((memo) => memo.overruled !== undefined && memo.characterId === characterId && memo.check === check && sameTask(memo.stems, task)) ?? null;
+}
+
 export function rememberCheck(memory: readonly CheckMemo[], memo: CheckMemo): CheckMemo[] {
   return [...memory, { ...memo, reason: memo.reason.slice(0, CHECK_REASON_MAX) }].slice(-CHECK_MEMORY_MAX);
 }
@@ -165,6 +190,7 @@ export function normalizeCheckMemory(raw: unknown): CheckMemo[] {
           turnId: String(record.turnId ?? ""),
           at: String(record.at ?? ""),
           ...(typeof record.raisedFrom === "number" && Number.isFinite(record.raisedFrom) ? { raisedFrom: record.raisedFrom } : {}),
+          ...(overruledOf(record.overruled) ? { overruled: overruledOf(record.overruled) as NonNullable<CheckMemo["overruled"]> } : {}),
         },
       ];
     })

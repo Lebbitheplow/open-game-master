@@ -6,7 +6,7 @@
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { getCheckMemory, setCheckMemory } from "@/lib/db/check-memory";
 import { getDmTurn, type PendingRoll } from "@/lib/db/dm-turns";
-import { insertCampaignMessage } from "@/lib/db/messages";
+import { insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
 import { getRoll, type StoredRoll } from "@/lib/db/rolls";
 import { listSheets } from "@/lib/db/sheets";
 import {
@@ -15,6 +15,7 @@ import {
   keptDc,
   keptDcNote,
   missesBefore,
+  overruledTry,
   priorTry,
   raisedDcLine,
   rememberCheck,
@@ -134,4 +135,38 @@ export function meansOfLanded(pending: Pick<PendingRoll, "campaignId" | "charact
   const own = memory.findLastIndex((memo) => memo.turnId === pending.turnId && memo.characterId === pending.characterId && memo.check === task.key);
   const before = own >= 0 ? [...memory.slice(0, own), ...memory.slice(own + 1)] : memory;
   return outcomeMeans({ check, success: false, missesBefore: missesBefore(before, task.key, task.stems), guardsBeat: standsInBeat(campaign, task.stems) });
+}
+
+// The check a ruling the table overruled was rolled for, asked again
+// (dispute-settle.ts marks it): the roll that stands, judged at the DC the
+// table's ruling put it at, or how a new roll is to be made so that what the
+// first one had is not lost. The mark is taken either way, and it holds only
+// until the GM has told the moment again: a check of the same task rolled
+// later in the story is a new one.
+export function takeOverruled(
+  campaign: Campaign,
+  characterId: string,
+  task: { key: string; stems: string[] },
+): { stands: { total: number; dc: number; success: boolean } } | { redo: { advantage: boolean; dice: string[] } } | null {
+  const memory = checkMemory(campaign.id);
+  const memo = overruledTry(memory, characterId, task.key, task.stems);
+  if (!memo?.overruled) {
+    return null;
+  }
+  const mark = memo.overruled;
+  setCheckMemory(
+    campaign.id,
+    memory.map((entry) => {
+      if (entry !== memo) {
+        return entry;
+      }
+      const { overruled: taken, ...rest } = entry;
+      void taken;
+      return rest;
+    }),
+  );
+  if (listRecentMessages(campaign.id, 40).some((message) => message.authorType === "dm" && message.seq > mark.seq)) {
+    return null;
+  }
+  return mark.stands && memo.total !== null ? { stands: { total: memo.total, dc: memo.dc, success: memo.total >= memo.dc } } : { redo: { advantage: mark.advantage, dice: mark.dice } };
 }
