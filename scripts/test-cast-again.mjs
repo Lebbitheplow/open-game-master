@@ -4,7 +4,8 @@
 // Arc run F112: Mage Armor went on Ilvane at 8:40 and again one turn later,
 // with nobody asking for it, and cast_buff took a second 1st-level slot
 // (2/3 to 1/3) for a spell with close to eight hours left. The cast is now
-// refused unspent with the time left, and `renew` casts it anyway.
+// refused unspent with the time left; the player asking for it, or the
+// console's "Cast it again", casts it anyway.
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
@@ -49,7 +50,7 @@ await test("Mage Armor cast twice on the same hero takes one slot, and says how 
   const second = await cast(ilvane, { spell: "Mage Armor", reason: "Ilvane wraps herself in the ward again" });
   assert.equal(second.ok, false);
   assert.match(second.error, /Mage Armor from Ilvane is still running on Ilvane \(about 8 hours left\)\. Nothing was cast or spent\./);
-  assert.match(second.error, /renew: true/);
+  assert.match(second.error, /It is cast again, its time started over, when the caster's player asks for it \(at the console: Cast it again\)\./);
   assert.equal(used(ilvane, 1), 1, "the second casting paid a slot");
 });
 

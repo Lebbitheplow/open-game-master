@@ -2,9 +2,12 @@
 // (arc run F112): Mage Armor went on Ilvane at 8:40 and again one turn later,
 // nobody having asked, and cast_buff took a second 1st-level slot for a
 // spell with close to eight hours left. A table would say "it is still up".
-// The cast is refused unspent with the time left; `renew` on the call casts
-// it anyway. A casting the caster's own player asked for this turn is never
-// refused (cast-buff.ts): the check is for a recast nobody asked for.
+// The cast is refused unspent with the time left. A casting the caster's own
+// player asked for this turn is never refused (cast-buff.ts): the check is
+// for a recast nobody asked for, and the player's word is how the AI GM
+// casts it again. `renew` is the console's "Cast it again" for a human GM;
+// it is not in the model's tool text, where every word is paid on every
+// turn and the 48K budget has none to spare.
 //
 // Pure: the conditions and their records come in.
 
@@ -63,5 +66,5 @@ export function castAgainProblem(input: {
     return null;
   }
   const lines = input.targets.map((target, index) => `${target.name} (${timeLeftWords(running[index]!.rounds)})`);
-  return `${input.spell} from ${input.caster.name} is still running on ${lines.join(", ")}. Nothing was cast or spent. Tell the table it is still up; to cast it again anyway and start its time over, send renew: true.`;
+  return `${input.spell} from ${input.caster.name} is still running on ${lines.join(", ")}. Nothing was cast or spent. Tell the table it is still up. It is cast again, its time started over, when the caster's player asks for it (at the console: Cast it again).`;
 }
