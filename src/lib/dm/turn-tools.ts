@@ -300,6 +300,16 @@ export function dmTurnToolTokens(campaign: Campaign): number {
   return toolSetTokens(campaign, tuning.toolProfile, countedOrEstimated(campaign), tuning.steadyTools);
 }
 
+// Whether that cost is the narrator's own count, not the estimate.
+export function turnToolsCounted(campaign: Campaign): boolean {
+  if (campaign.settings.textProvider !== "custom") {
+    return false;
+  }
+  const endpoint = storyToolEndpoint(campaign);
+  const tuning = dmTurnTuning(campaign);
+  return turnToolSets(campaign, tuning.toolProfile, tuning.steadyTools).every((tools) => measuredToolTokens(endpoint, tools) !== null);
+}
+
 const estimatedToolCost = (tools: readonly unknown[]) => estimateTokens(JSON.stringify(tools));
 
 function storyToolEndpoint(campaign: Campaign) {
