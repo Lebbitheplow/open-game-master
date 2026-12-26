@@ -429,6 +429,17 @@ await test("A bond's memory, which every seat reads, never quotes a line: a whol
   assert.deepEqual(cellsWith(/sold me and/).filter((cell) => !cell.startsWith("dm_turns.")), ["campaign_messages.spoken_json"]);
 });
 
+await test("A language named in another script keeps its label, and a pasted paragraph with a line in it is known again.", async () => {
+  const { recentGmMessages, tableSpelling } = await import("../src/lib/dm/turn-context.ts");
+  const { withoutForeignScript } = await import("../src/lib/dm/narration-tidy-logic.ts");
+  createHomebrew(world.owner.id, { kind: "language", name: "Речной", data: { desc: "", speakers: "", sound: "" } });
+  const spelling = tableSpelling(getCampaignById(world.campaignId));
+  const told = 'He nods. [Речной: "The lock is open."] He goes.';
+  const message = narrate(withoutForeignScript(told, "english", spelling.names, spelling.written));
+  assert.equal(message.content, 'He nods. *(Речной)* "..." He goes.');
+  assert.ok(recentGmMessages(world.campaignId).includes(told));
+});
+
 await test("A rewrite that tells a line in plain prose is not taken.", async () => {
   const { lostBrackets } = await import("../src/lib/language/spoken-words.ts");
   const told = 'Issa nods. [Reedspeech: "The gate is watched. Go home."] She goes.';
