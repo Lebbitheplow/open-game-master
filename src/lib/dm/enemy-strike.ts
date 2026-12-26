@@ -41,7 +41,7 @@ import { resolveRowOnHit } from "@/lib/dm/enemy-hit-rows";
 import { hitTraitDice } from "@/lib/dm/side-allies";
 import { chargeAfterHit, chargeForHit, enemyRunFeet, withChargeDice } from "@/lib/dm/enemy-charge";
 import { isConditionNamed } from "@/lib/srd/feature-names";
-import { enfeebledBlow, spendEnemyRiders } from "@/lib/dm/spell-retort";
+import { castAbility, enfeebledBlow, spendEnemyRiders } from "@/lib/dm/spell-retort";
 import { conditionRollRiders } from "@/lib/srd/condition-effects";
 import { landCreatureBlow } from "@/lib/dm/enemy-blow";
 import { approachTarget, reachesThisTurn, spendEnemyAction, standUpIfProne } from "@/lib/dm/enemy-approach";
@@ -156,7 +156,8 @@ export function enemyStrikesEnemy(
     notes.push(`${target.displayName} has ${cover === 2 ? "half" : "three-quarters"} cover: +${cover} AC`);
   }
   // A spell a character left on the creature (Bless's d4 on, Bane's off).
-  let riders = conditionRollRiders(enemy.conditions, "attack");
+  const castWith = castAbility(planned[0], enemy.stats);
+  let riders = conditionRollRiders(enemy.conditions, "attack", castWith);
   notes.push(...riders.notes);
   const board = getBattleMapForEncounter(encounter.id);
   // Martial Advantage is once a turn: this call is the creature's turn.
@@ -214,7 +215,7 @@ export function enemyStrikesEnemy(
     const toHit = rollExpression(`${d20Expression(attack.toHit + odds.attackBonus, advantage)}${riders.diceSuffix}`, undefined, {
       purpose: { roller: "enemy", kind: "attack", who: enemy.displayName },
     });
-    riders = spendEnemyRiders(enemy, riders);
+    riders = spendEnemyRiders(enemy, riders, castWith);
     const hitRoll = recordRoll({
       campaignId: campaign.id,
       characterId: null,

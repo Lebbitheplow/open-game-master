@@ -21,7 +21,7 @@ import { readiedHolder } from "@/lib/dm/readied-release";
 import { hitTraitDice } from "@/lib/dm/side-allies";
 import type { EncounterEnemy } from "@/lib/db/encounters";
 import { mirrorImageDecoy, sanctuaryRefusal } from "@/lib/dm/spell-defenses";
-import { enfeebledBlow, measureRetort, spellRetort, spendEnemyRiders } from "@/lib/dm/spell-retort";
+import { castAbility, enfeebledBlow, measureRetort, spellRetort, spendEnemyRiders } from "@/lib/dm/spell-retort";
 import { joinRetorts, riderMarkOf, type WaitingAnswer } from "@/lib/dm/retort-logic";
 import { z } from "zod";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -581,7 +581,8 @@ export function handleEnemyAttack(
   };
   // A spell a character left on the creature (Bane's d4 off, Bless's d4 on)
   // counts on every swing, as it would on a character's attack.
-  let riders = conditionRollRiders(standing.conditions, "attack");
+  const castWith = castAbility(planned[0], standing.stats);
+  let riders = conditionRollRiders(standing.conditions, "attack", castWith);
   const notes: string[] = [...(aim && "sighted" in aim ? [aim.sighted] : []), ...(riderTakes ? [riderTakes] : [])];
   if (stood) {
     notes.push(`${enemy.displayName} stands up (half its speed)`);
@@ -824,7 +825,7 @@ export function handleEnemyAttack(
       purpose: { roller: "enemy", kind: "attack", who: enemy.displayName },
     });
     // A one-shot rider (Vicious Mockery) is spent by the roll it rode (spell-retort.ts).
-    riders = spendEnemyRiders(standing, riders);
+    riders = spendEnemyRiders(standing, riders, castWith);
     const hitRoll = recordRoll({
       campaignId: campaign.id,
       characterId: target.id,

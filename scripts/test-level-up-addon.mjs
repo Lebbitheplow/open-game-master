@@ -177,6 +177,39 @@ await test("a deep fatigue halves the hit dice everywhere they are counted or sp
   clean(kara.id);
 });
 
+await test("strife 2 weighs on every save to keep concentration, not only a blow's", async () => {
+  const { rollCharacterSave, rollEnemySave } = await import("../src/lib/dm/forced-save.ts");
+  const { saveSaid } = await import("../src/lib/roll-parts.ts");
+  const withDice = (faces, roll) => {
+    world.clearDice();
+    world.dice(...faces);
+    const out = roll();
+    world.clearDice();
+    return out;
+  };
+  world.patch(mira.id, { conditions: ["strife 2"] });
+  const save = (claim, purpose) => withDice([18, 3], () => rollCharacterSave(world.campaign(), null, world.sheet(mira.id), "con", 10, saveSaid("keep", null, { named: true }), undefined, null, claim, false, purpose ? { purpose } : {}));
+  assert.equal(save(null, "concentration").success, false, "the lower die was not taken");
+  assert.equal(save(null).success, true, "a save against anything else is no worse");
+  assert.equal(save({ advantage: "advantage", reason: "War Caster" }, "concentration").success, true, "one of each is a single die");
+  clean(mira.id);
+  const [goblin] = world.enemies();
+  kit.setEnemy(goblin.id, { conditions: ["strife 2"] });
+  const foe = withDice([18, 1], () => rollEnemySave(world.campaignId, encounters.getEnemy(goblin.id), "con", 10, { record: { save: saveSaid("keep"), purpose: "concentration" } }));
+  assert.equal(foe.success, false);
+  kit.setEnemy(goblin.id, { conditions: [] });
+});
+
+await test("a creature's spell attack is the mind's, its blow the body's", async () => {
+  const { castAbility } = await import("../src/lib/dm/spell-retort.ts");
+  const { conditionRollRiders } = await import("../src/lib/srd/condition-effects.ts");
+  const worse = (conditions, attack) => conditionRollRiders(conditions, "attack", castAbility(attack, { spellcasting: { ability: "wis" } })).advantageSources.includes("disadvantage");
+  assert.equal(worse(["strife 4"], { spellAttack: true }), true);
+  assert.equal(worse(["fatigue 4"], { spellAttack: true }), false);
+  assert.equal(worse(["strife 4"], {}), false);
+  assert.equal(worse(["fatigue 4"], {}), true);
+});
+
 await test("the switch: levels vanish and stop applying, outlive a write, and come back as they were", async () => {
   clean(kara.id);
   world.patch(kara.id, { conditions: ["fatigue 3", RATTLED], conditionMeta: { [RATTLED]: { rounds: 7 } } });

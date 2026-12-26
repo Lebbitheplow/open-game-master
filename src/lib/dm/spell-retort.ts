@@ -22,7 +22,7 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy, patchEnemyConditions, patchEnemyHp, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
 import { spellSaveDcFor } from "@/lib/srd";
-import type { EnemyAttack } from "@/lib/bestiary/statblock";
+import type { EnemyAttack, EnemyStats, SaveAbility } from "@/lib/bestiary/statblock";
 import { conditionRollRiders, type ConditionRollRiders } from "@/lib/srd/condition-effects";
 import { instancesOf, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { lessenedRetort, retortBack, retortOf, type Retort, type RetortCreature, type WaitingAnswer } from "@/lib/dm/retort-logic";
@@ -36,16 +36,23 @@ import { castParts, foeTarget, saveSaid } from "@/lib/roll-parts";
 import { isConditionNamed, isNamed, nameChoice } from "@/lib/srd/feature-names";
 import { textKey } from "@/lib/language/text-logic";
 
+// The ability a creature's spell attack is made with, for a condition that
+// weighs on attacks by ability (strife 4, fatigue 4), and undefined for a
+// weapon's, whose printed line names none and is read as a blow.
+export function castAbility(attack: Pick<EnemyAttack, "spellAttack"> | undefined, stats: Pick<EnemyStats, "spellcasting">): SaveAbility | undefined {
+  return attack?.spellAttack ? (stats.spellcasting?.ability ?? "cha") : undefined;
+}
+
 // The riders of the attacker's next swing, with what this one spent taken
 // off the creature (the spent condition leaves its row).
-export function spendEnemyRiders(enemy: EncounterEnemy, riders: ConditionRollRiders): ConditionRollRiders {
+export function spendEnemyRiders(enemy: EncounterEnemy, riders: ConditionRollRiders, ability?: SaveAbility): ConditionRollRiders {
   if (!riders.spent.length) {
     return riders;
   }
   const live = getEnemy(enemy.id) ?? enemy;
   const cleared = removeConditions(live.conditions, live.conditionMeta, riders.spent);
   patchEnemyConditions(live.id, cleared.conditions, cleared.meta);
-  return conditionRollRiders(cleared.conditions, "attack");
+  return conditionRollRiders(cleared.conditions, "attack", ability);
 }
 
 // Ray of Enfeeblement's hit: enfeebled, a Constitution save at the end of
