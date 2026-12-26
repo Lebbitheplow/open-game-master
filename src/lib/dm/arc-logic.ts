@@ -394,7 +394,7 @@ const ACT_TITLE_CAP = 60;
 const ACT_RECAP_CAP = 1_200;
 const MAX_ACT_RECAPS = 40;
 const SUB_ARC_STATUSES: SubArc["status"][] = ["pending", "active", "resolved", "abandoned"];
-const EVENT_KINDS: ArcEventKind[] = [
+export const EVENT_KINDS: ArcEventKind[] = [
   "npc_encounter",
   "ally",
   "twist",
@@ -523,6 +523,32 @@ function unwrapBeat(entry: unknown): unknown {
   } catch {
     return entry;
   }
+}
+
+// A beats entry that is a waypoint: a waypoint's kind, and no steps of its
+// own. A model that left out the opening of two beats (`{"text": ...,
+// "waypoints": [`) and went straight on with their steps wrote six of
+// these into the beats list, and read as beats they made an act of "Ferryman
+// Corl, who rows the party back" and "Maerin's final letter", with no beat
+// that reached the villain (act 3 of a full campaign, 2026-12-26).
+function looseWaypoint(entry: unknown): boolean {
+  if (typeof entry !== "object" || entry === null) {
+    return false;
+  }
+  const fields = entry as Record<string, unknown>;
+  return (
+    typeof fields.kind === "string" &&
+    (WAYPOINT_KINDS as readonly string[]).includes(fields.kind.trim().toLowerCase()) &&
+    !("waypoints" in fields)
+  );
+}
+
+// Whether a list of beats as a planner wrote it holds such an entry: the
+// text of the beats those steps belonged to is gone, so no repair gives the
+// act back, and the reply is read as unreadable for its planner to be asked
+// again (arc.ts askPlanner).
+function reshapedBeats(value: unknown): boolean {
+  return Array.isArray(value) && value.some((entry) => looseWaypoint(unwrapBeat(entry)));
 }
 
 function beatPlans(value: unknown, max: number): BeatPlan[] {
@@ -1148,12 +1174,13 @@ function extractJsonObject(raw: string): unknown | null {
 // Generation returns acts as a nested array; flatten it into the indexed
 // beat list the delta machinery addresses. Falls back to a flat `beats`
 // array (a model that ignored the act shape) tagged as a single act.
-function beatsFromActs(record: Record<string, unknown>): unknown[] {
+function beatsFromActs(record: Record<string, unknown>): unknown[] | null {
   const acts = Array.isArray(record.acts) ? record.acts : null;
   if (!acts) {
-    return Array.isArray(record.beats) ? record.beats : [];
+    return reshapedBeats(record.beats) ? null : Array.isArray(record.beats) ? record.beats : [];
   }
   const flattened: unknown[] = [];
+  let reshaped = false;
   acts.slice(0, MAX_ACTS).forEach((entry, index) => {
     const actNumber = index + 1;
     const actBeats = Array.isArray(entry)
@@ -1161,6 +1188,7 @@ function beatsFromActs(record: Record<string, unknown>): unknown[] {
       : Array.isArray((entry as Record<string, unknown>)?.beats)
         ? ((entry as Record<string, unknown>).beats as unknown[])
         : [];
+    reshaped ||= reshapedBeats(actBeats);
     for (const beat of actBeats.slice(0, MAX_ACT_BEATS)) {
       flattened.push(
         typeof beat === "string"
@@ -1169,7 +1197,7 @@ function beatsFromActs(record: Record<string, unknown>): unknown[] {
       );
     }
   });
-  return flattened;
+  return reshaped ? null : flattened;
 }
 
 // Parses a freshly generated arc. Fresh sub-arcs open as active (they are
@@ -1179,7 +1207,8 @@ export function parseArcJson(raw: string): StoryArc | null {
   if (!record || typeof record !== "object") {
     return null;
   }
-  const arc = normalizeStoryArc({ ...record, beats: beatsFromActs(record) });
+  const written = beatsFromActs(record);
+  const arc = written ? normalizeStoryArc({ ...record, beats: written }) : null;
   if (!arc) {
     return null;
   }
@@ -1202,13 +1231,19 @@ export function parseSagaJson(raw: string, profile: LengthProfile): StoryArc | n
   if (!record || typeof record !== "object") {
     return null;
   }
+  if (reshapedBeats(record.act1Beats)) {
+    return null;
+  }
   const act1Beats = beatPlans(record.act1Beats, MAX_ACT_BEATS);
   // A model that ignored the saga shape and answered with the old nested
   // acts (or flat beats) still yields a working arc.
-  const beats: unknown[] =
+  const beats: unknown[] | null =
     act1Beats.length >= 2
       ? act1Beats.map((plan) => ({ text: plan.text, act: 1, waypoints: plan.waypoints }))
       : beatsFromActs(record);
+  if (!beats) {
+    return null;
+  }
   const plan = Array.isArray(record.actPlan)
     ? record.actPlan.slice(0, Math.min(profile.maxActs, MAX_ACTS))
     : [];
@@ -1657,6 +1692,9 @@ export function parseOpeningActJson(raw: string): OpeningAct | null {
   if (!record || typeof record !== "object") {
     return null;
   }
+  if (reshapedBeats(record.beats ?? record.act1Beats)) {
+    return null;
+  }
   const beats = beatPlans(record.beats ?? record.act1Beats, MAX_ACT_BEATS);
   if (beats.length < 2) {
     return null;
@@ -1731,6 +1769,9 @@ export function parseArcExtensionJson(raw: string): ArcExtension | null {
   if (!record || typeof record !== "object") {
     return null;
   }
+  if (reshapedBeats(record.beats)) {
+    return null;
+  }
   const plans = beatPlans(record.beats, MAX_ACT_BEATS);
   const beats = plans.map((plan) => plan.text);
   if (beats.length < 2) {
@@ -1777,6 +1818,9 @@ export function parseArcEnrichmentJson(raw: string): ArcEnrichment | null {
 export function parseActDetailJson(raw: string): ActDetail | null {
   const record = extractJsonObject(raw) as Record<string, unknown> | null;
   if (!record || typeof record !== "object") {
+    return null;
+  }
+  if (reshapedBeats(record.beats)) {
     return null;
   }
   const plans = beatPlans(record.beats, MAX_ACT_BEATS);

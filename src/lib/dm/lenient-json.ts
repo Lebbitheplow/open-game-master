@@ -13,6 +13,15 @@
 // reply reads exactly as it always did. What comes out is still checked
 // field by field by the caller's own parser.
 //
+// It reads the reply to its end. It used to stop where the first object
+// closed: a reply whose model left out the opening of two beats closed
+// early, and the last three steps, the act's title, its finale, its boss
+// and its events were dropped without a word, while what was read made an
+// act with no ending (act 3 of a full campaign, 2026-12-26). What is left
+// after the object closes is now either more of its own keys behind a
+// closing brace too many, which are read on, or structure nobody owns,
+// which makes the reply unreadable so that its caller asks again.
+//
 // Pure and alias-free, so the test scripts load it directly.
 
 class Unreadable extends Error {}
@@ -69,9 +78,9 @@ export function parseJsonLeniently(source: string): unknown | undefined {
     return JSON.parse(literal[0]);
   };
 
-  const readObject = (): Record<string, unknown> => {
-    at += 1;
-    const out: Record<string, unknown> = {};
+  // The members of the object whose opening brace has been read, into
+  // `out`, up to and past its closing brace.
+  const readMembers = (out: Record<string, unknown>): Record<string, unknown> => {
     for (;;) {
       skipSpace();
       if (at >= source.length) {
@@ -123,6 +132,11 @@ export function parseJsonLeniently(source: string): unknown | undefined {
     }
   };
 
+  const readObject = (): Record<string, unknown> => {
+    at += 1;
+    return readMembers({});
+  };
+
   const readArray = (): unknown[] => {
     at += 1;
     const out: unknown[] = [];
@@ -160,8 +174,47 @@ export function parseJsonLeniently(source: string): unknown | undefined {
     }
   };
 
+  // What follows the object once it has closed. Closing braces and
+  // brackets with nothing behind them lose nothing, and prose after the
+  // object is not the object's. A comma and a quoted key are the object's
+  // own next member: its brace closed one member early. Anything else that
+  // is JSON (an object, a list, a string) belongs to something the reply
+  // never opened, and what it held cannot be put back.
+  const readRest = (root: Record<string, unknown>) => {
+    for (;;) {
+      skipSpace();
+      const ch = source[at];
+      if (ch === undefined) {
+        return;
+      }
+      if (ch === "}" || ch === "]") {
+        at += 1;
+        continue;
+      }
+      if (ch === ",") {
+        const after = /^,\s*(.)/.exec(source.slice(at, at + 40))?.[1];
+        if (after === '"') {
+          at += 1;
+          readMembers(root);
+          continue;
+        }
+        if (after === undefined || after === "}" || after === "]" || after === ",") {
+          at += 1;
+          continue;
+        }
+        throw new Unreadable();
+      }
+      if (ch === "{" || ch === "[" || ch === '"') {
+        throw new Unreadable();
+      }
+      return;
+    }
+  };
+
   try {
-    return readObject();
+    const root = readObject();
+    readRest(root);
+    return root;
   } catch (error) {
     if (error instanceof Unreadable || error instanceof SyntaxError) {
       return undefined;

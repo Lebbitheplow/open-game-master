@@ -207,6 +207,16 @@ export type ChatRequestOptions = {
   // prompt (src/lib/dm/request-fit.ts), or what the task needs. The backend's
   // own cap still applies when it is smaller. Unset keeps that cap alone.
   maxOutputTokens?: number;
+  // The shape the reply must have, as a JSON Schema, for a call answered in
+  // JSON with no tools (the arc's planners, src/lib/dm/arc-schemas.ts). A
+  // planner's reply that was almost JSON made an act with no ending (full
+  // campaign run, 2026-12-26); a backend that takes a schema cannot write
+  // one. Sent the way each backend takes it: response_format on Chat
+  // Completions (llama.cpp turns it into a grammar), text.format on the
+  // Responses route, format on Ollama; an agent program gets none. A backend
+  // that refuses the field is asked again without it, and never sent it
+  // again while the server runs. `name`: letters, digits and underscores.
+  jsonSchema?: { name: string; schema: Record<string, unknown> };
   // What the call is for and where it sits, for the usage record
   // (src/lib/usage/model-calls.ts): "turn", "claims", "compaction"... Never
   // sent to the backend.
@@ -1438,6 +1448,17 @@ async function requestCustomMessageNow(
         ...(onDelta ? { stream: true, stream_options: { include_usage: true } } : {}),
       };
 
+  // The reply's shape, where the call gave one. Never beside tools: a call
+  // that may call a tool is not all JSON.
+  if (options.jsonSchema && !tools?.length) {
+    const { name, schema } = options.jsonSchema;
+    if (viaResponses) {
+      requestPayload.text = { format: { type: "json_schema", name, schema, strict: true } };
+    } else {
+      requestPayload.response_format = { type: "json_schema", json_schema: { name, schema, strict: true } };
+    }
+  }
+
   if (!viaResponses) {
     // The output cap, under whichever name this backend takes. Dropping
     // max_tokens promotes the request to max_completion_tokens rather than
@@ -1630,7 +1651,12 @@ async function requestCustomMessageNow(
     // host that refuses presence_penalty and chat_template_kwargs answered
     // before they were sent, and spending the last drops on them left it
     // refusing every turn after.
-    const offending = unsupportedParamFromError(text);
+    // A schema the backend would not take, said in its own words rather
+    // than by naming the field (llama.cpp: "JSON schema conversion failed",
+    // a grammar that will not parse): the same drop.
+    const schemaField = viaResponses ? "text" : "response_format";
+    const schemaRefused = requestPayload[schemaField] !== undefined && !dropped.has(schemaField) && /response_format|json[_ ]schema|grammar/i.test(text.slice(0, 4000));
+    const offending = unsupportedParamFromError(text) ?? (schemaRefused ? schemaField : null);
     const cappedDrops = [...dropped].filter((field) => !ATTRIBUTION_PARAMS.has(field)).length;
     if (offending && !dropped.has(offending) && (ATTRIBUTION_PARAMS.has(offending) || cappedDrops < 3)) {
       console.warn(
@@ -1949,6 +1975,9 @@ async function requestLocalMessageNow(
 
   if (tools?.length) {
     requestPayload.tools = tools;
+  } else if (options.jsonSchema) {
+    // Ollama's structured outputs: the schema itself is the format.
+    requestPayload.format = options.jsonSchema.schema;
   }
 
   const timeoutMs = resolveTextTimeoutMs(options.timeoutMs, "LOCAL_TEXT_TIMEOUT_MS", TEXT_TIMEOUT_MS.local);
@@ -1985,6 +2014,12 @@ async function requestLocalMessageNow(
     // Some local models lack a tool-call template; retry the turn without tools.
     if (tools?.length && /does not support tools/i.test(text)) {
       return requestLocalMessage(model, messages, { ...options, tools: undefined });
+    }
+
+    // An Ollama from before structured outputs takes only the word "json"
+    // there and refuses a schema: the call goes again as it always went.
+    if (requestPayload.format !== undefined && /format|schema/i.test(text.slice(0, 4000))) {
+      return requestLocalMessage(model, messages, { ...options, jsonSchema: undefined });
     }
 
     // A model with no thinking channel refuses the think field: asked again
