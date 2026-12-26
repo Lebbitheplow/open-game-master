@@ -2966,7 +2966,12 @@ export function renderArcPrompt(
 ): { text: string; turning: string; trace: ArcTrace } {
   const trace: ArcTrace = { events: [], beats: { shown: 0, total: arc.beats.length }, chars: 0, budgetChars: 0 };
   const lines = [
-    "GM story arc (secret; steer scenes toward the [NOW] beat while improvising freely on the way there; never reveal, quote, or rush it). The plan follows the table, never the reverse: once play has settled, killed or left behind what a beat, event or act ahead is about, never steer back to it or stage it again; play on from what is true now, and the plan is rewritten at the chapter break. The final boss and the bosses of later acts are out of reach until their acts (the party finds their agents, traces and traps); one the party ends early all the same stays ended. When your narration actually accomplishes the [NOW] beat, call complete_beat in that same reply. A beat listed with waypoints cannot complete until every one is ticked, but they are a checklist, not a schedule: play reaches each in its own time. The server ticks them from your move_party, update_location, set_npc, npc_reaction, social_check, grant_item, purchase, tick_objective and end_encounter calls when the party reaches a place, meets a person, gains a thing, finishes an objective or wins a fight; pass the step's number as `waypoint` on that call, whatever you call the place, person or thing:",
+    // What the plan holds as not yet known is said to be so where it stands
+    // (the cast's aims and the quests' hooks below): listed in the same voice
+    // as what the table knows, a narration told the party a quest's hook and
+    // a companion's hidden purpose as plain fact (full campaign run,
+    // 2026-12-26).
+    "GM story arc (secret; steer scenes toward the [NOW] beat while improvising freely on the way there; never reveal, quote, or rush it). A line marked SECRET is something the party does not know yet: no narration states it or takes it as known, until play reveals it (a check won, a clue found, someone telling). The plan follows the table, never the reverse: once play has settled, killed or left behind what a beat, event or act ahead is about, never steer back to it or stage it again; play on from what is true now, and the plan is rewritten at the chapter break. The final boss and the bosses of later acts are out of reach until their acts (the party finds their agents, traces and traps); one the party ends early all the same stays ended. When your narration actually accomplishes the [NOW] beat, call complete_beat in that same reply. A beat listed with waypoints cannot complete until every one is ticked, but they are a checklist, not a schedule: play reaches each in its own time. The server ticks them from your move_party, update_location, set_npc, npc_reaction, social_check, grant_item, purchase, tick_objective and end_encounter calls when the party reaches a place, meets a person, gains a thing, finishes an objective or wins a fight; pass the step's number as `waypoint` on that call, whatever you call the place, person or thing:",
     `Premise: ${arc.premise}`,
   ];
   const turning = options.turningApart ? [ARC_TURNING_HEADING] : lines;
@@ -3128,7 +3133,7 @@ export function renderArcPrompt(
     );
     for (const npc of cast) {
       lines.push(
-        `- ${npc.name}${npc.role ? `, ${npc.role}` : ""}${npc.agenda ? ` | wants: ${npc.agenda}` : ""}${npc.notes ? ` | so far: ${npc.notes}` : ""}`,
+        `- ${npc.name}${npc.role ? `, ${npc.role}` : ""}${npc.agenda ? ` | SECRET aim: ${npc.agenda}` : ""}${npc.notes ? ` | so far: ${npc.notes}` : ""}`,
       );
     }
   }
@@ -3182,7 +3187,7 @@ export function renderArcPrompt(
     lines.push("Active quests (quest-scale arcs; weave them toward the main beats):");
     for (const subArc of open) {
       const beats = subArc.beats.length ? ` | expected: ${subArc.beats.join(" -> ")}` : "";
-      lines.push(`- [${subArc.id}] ${subArc.name} | goal: ${subArc.goal}${subArc.hook ? ` | hook: ${subArc.hook}` : ""}${beats}`);
+      lines.push(`- [${subArc.id}] ${subArc.name} | goal: ${subArc.goal}${subArc.hook ? ` | SECRET: ${subArc.hook}` : ""}${beats}`);
     }
   }
   const settled = arc.subArcs.filter(

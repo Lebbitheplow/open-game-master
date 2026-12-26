@@ -31,6 +31,8 @@ const {
   parseOpeningActJson,
   parseSagaJson,
   parseSagaPlanJson,
+  renderArcForPrompt,
+  renderArcPrompt,
   sagaWithOpeningAct,
   lengthProfile,
 } = await import("../src/lib/dm/arc-logic.ts");
@@ -367,6 +369,28 @@ const facts = (more = {}) => ({ heroes: HEROES, gone: [], held: [], language: "e
   const middle = applyActDetail(playedThroughPure(1), parseActDetailJson(text({ ...thrallAct, bossEvent: null })));
   assert.equal(middle.beats.at(-1).waypoints.some((waypoint) => waypoint.kind === "fight"), false);
   ok("the saga's last act is given its final boss when its planner wrote none, and the plan keeps one name for both");
+}
+
+// ---- what the plan keeps is marked as not yet known (the run's two leaks) -----------------
+{
+  // "The kind the temple's sealed page describes the thrall using as an
+  // anchor" came from a quest's hook, and "she is the one whose own purpose
+  // sits on the other side of that door" from a cast member's aim: both
+  // stood in the GM's prompt in the voice of what the table knows.
+  const withSecrets = parseSagaPlanJson(text({
+    ...plan,
+    cast: [{ name: "Vesh", role: "Maerin's surviving apprentice", agenda: "Finish Maerin's ritual work and free the Tidefather" }],
+    subArcs: [{ name: "The Smuggler's Debt", goal: "Recover Pip's stolen pay", hook: "The vanished crew were taken by the Tidefather's thrall", beats: ["Follow the trail of the smuggler boat"] }],
+  }), lengthProfile("short"));
+  const arc = sagaWithOpeningAct(withSecrets, parseOpeningActJson(text(opening)), lengthProfile("short"));
+  const { text: stable, turning } = renderArcPrompt(arc, undefined, { turningApart: true });
+  assert.match(stable, /A line marked SECRET is something the party does not know yet: no narration states it or takes it as known, until play reveals it \(a check won, a clue found, someone telling\)\./);
+  assert.match(stable, /^- Vesh, Maerin's surviving apprentice \| SECRET aim: Finish Maerin's ritual work and free the Tidefather$/m);
+  assert.match(stable, /^- \[sa1\] The Smuggler's Debt \| goal: Recover Pip's stolen pay \| SECRET: The vanished crew were taken by the Tidefather's thrall \| expected: /m, "the goal the party reads stays plain, the tie it must find out is marked");
+  assert.doesNotMatch(stable, /\| wants: |\| hook: /);
+  assert.doesNotMatch(turning, /SECRET/, "the part read afresh every turn is as it was: marking secrets costs no turn its prompt");
+  assert.equal(renderArcForPrompt(arc).includes("SECRET aim: Finish Maerin's ritual work"), true, "a planner reads the same marks");
+  ok("a cast member's aim and a quest's hook are marked secret where they stand, and the GM is told what that means for the narration");
 }
 
 // ---- the reply schemas ------------------------------------------------------------------
