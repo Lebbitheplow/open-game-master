@@ -2849,7 +2849,7 @@
     "lib/dm/table-wait.ts#keyed": [["key",1,"a post's or pass's character named from the sheets by its id"]],
     "lib/dm/table-wait.ts#partial": [["key",1,"an answer's seat read by its player's or character's id (seatKey), never by a name (issue 1185)"]],
     "lib/dm/timeline-logic.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
-    "lib/dm/token-calibration.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
+    "lib/dm/token-calibration.ts#keyed": [["key",4,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/token-rules.ts#keyed": [["key",2,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/token-rules.ts#partial": [["authoring",1,"a teleport found at a trait line's start"]],
     "lib/dm/token-rules.ts#whole": [["identity",3,"an enemy, spell or ability by id or whole name"]],

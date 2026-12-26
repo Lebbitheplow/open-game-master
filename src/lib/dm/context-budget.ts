@@ -62,8 +62,10 @@ export function responseReserveTokens(contextWindowTokens: number): number {
 // already packed was refused for size that the packer could have left out
 // (play test K5#30: 67,646 estimated against a 65,536 window). The window is
 // divided by the ratio, so what is packed, scaled, still fits it. Under 1 is
-// never believed, as in the fit.
-export function promptWindowTokens(contextWindowTokens: number, toolTokens: number, calibration = 1): number {
+// never believed, as in the fit. Tools the server counted itself
+// (`toolsCounted`) are no estimate: they come off the window before it is
+// divided, as the fit adds them unscaled, and the transcript keeps that room.
+export function promptWindowTokens(contextWindowTokens: number, toolTokens: number, calibration = 1, toolsCounted = false): number {
   const window = Number.isFinite(contextWindowTokens) && contextWindowTokens > 0 ? contextWindowTokens : DEFAULT_CONTEXT_TOKENS;
   const tools = Number.isFinite(toolTokens) && toolTokens > 0 ? toolTokens : 0;
   const reserveAboveBase = responseReserveTokens(window) - RESPONSE_RESERVE_TOKENS;
@@ -73,7 +75,7 @@ export function promptWindowTokens(contextWindowTokens: number, toolTokens: numb
   // used to grant a nominal allowance the window did not have, so the trace
   // showed a limit larger than the window itself (the context audit's F01).
   const ratio = Number.isFinite(calibration) && calibration > 1 ? calibration : 1;
-  return Math.max(0, Math.floor(window / ratio) - tools - reserveAboveBase);
+  return Math.max(0, (toolsCounted ? Math.floor((window - tools) / ratio) : Math.floor(window / ratio) - tools) - reserveAboveBase);
 }
 
 // What a block is for. Drives both the packing order and how the inspector

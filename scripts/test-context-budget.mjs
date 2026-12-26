@@ -420,6 +420,11 @@ check("the packing window is cut by the ratio the request fit scales its estimat
   const request = Math.ceil((packed + tools) * ratio) + 64 + 4_096;
   assert.ok(request <= window, `a prompt packed to the limit, scaled, fits the window (${request} <= ${window})`);
   assert.ok(promptWindowTokens(window, tools, ratio) < promptWindowTokens(window, tools), "and room was taken for it");
+  // Tools the server counted are not scaled by the fit, so their share of the
+  // ratio is left to the transcript.
+  const counted = usableTokens(promptWindowTokens(window, tools, ratio, true));
+  assert.ok(counted > packed, `${counted} > ${packed}`);
+  assert.ok(Math.ceil(counted * ratio) + tools + 64 + 4_096 <= window, "and it still fits");
   assert.equal(promptWindowTokens(window, tools, 0.5), promptWindowTokens(window, tools), "a ratio under 1 is never believed");
   assert.equal(promptWindowTokens(window, tools, Number.NaN), promptWindowTokens(window, tools));
 });

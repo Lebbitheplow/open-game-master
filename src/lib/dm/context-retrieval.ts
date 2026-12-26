@@ -16,7 +16,8 @@ import { loreBudgetChars, type LoreMoment } from "@/lib/dm/lore-selection";
 import { buildKeyText, loreForTurn } from "@/lib/dm/lore-turn";
 import { CHARS_PER_TOKEN, computeBudgets, promptWindowTokens } from "@/lib/dm/context-budget";
 import { storyRouteKey } from "@/lib/dm/model";
-import { calibrationFor } from "@/lib/dm/token-calibration";
+import { turnToolsCounted } from "@/lib/dm/turn-tools";
+import { planningCalibration } from "@/lib/dm/token-calibration";
 import { selectRuleChunks } from "@/lib/dm/rules-activation-logic";
 import { isNarration } from "@/lib/dm/ooc-question";
 import { renderHouseRulesWithTrace, renderVariantRules } from "@/lib/dm/rules-logic";
@@ -182,7 +183,7 @@ export async function buildTurnRetrieval(
   // a default window, so the rules budget matches what the backend will
   // actually accept (the turn has asked already; this is the cached answer).
   await probeStoryWindow(campaign.settings);
-  const contextLimitTokens = promptWindowTokens(storyContextTokens(campaign.settings), toolTokens, calibrationFor(storyRouteKey(campaign.settings)));
+  const contextLimitTokens = promptWindowTokens(storyContextTokens(campaign.settings), toolTokens, planningCalibration(storyRouteKey(campaign.settings)), turnToolsCounted(campaign));
   const variantRulesBlock = renderVariantRules(campaign.gameSettings.variantRules);
   let houseRulesBlock = "";
   let loreBlock = "";
