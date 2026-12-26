@@ -13,7 +13,7 @@ falls through to the env var.
 |---|---|---|
 | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | Where Ollama is, for the "local" provider |
 | `DEFAULT_TEXT_PROVIDER` | `custom` | The provider a new campaign starts on: `custom`, `local`, `none` or `harness` |
-| `OPENAI_COMPAT_BASE_URL` | `http://127.0.0.1:8001/v1` | The "custom" provider's server for a new campaign |
+| `OPENAI_COMPAT_BASE_URL` | `http://127.0.0.1:8001/v1` | The "custom" provider's server. A campaign on the old one follows a change at the next start |
 | `OPENAI_COMPAT_MODEL` | (none) | That server's model, where it lists more than one |
 | `LOCAL_TEXT_MAX_TOKENS` | `4096` | The longest reply asked of Ollama, in tokens |
 | `LOCAL_TEXT_CONTEXT` | model's own, up to 64K (32K under 16B) | Context window asked of Ollama, up to the model's own |
