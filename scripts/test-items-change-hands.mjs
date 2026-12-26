@@ -754,15 +754,16 @@ await test("Issue 1317: a stall's goods bought in prose alone are one purchase, 
   const paid = { kind: "item", who: jason.id, change: "gives", item: "5 gp", said: true, quote: "Bea takes your five gold" };
   const wraps = { kind: "item", who: jason.id, change: "gains", item: "silverleaf wrap", qty: 2, quote: "folds both silverleaf wraps" };
   const buy = (entry) => call("purchase", { characterId: jason.id, action: "buy", items: [{ item: "Silverleaf wrap", qty: 2, price: 2.5, ...entry }] });
-  model.script([reply({ text: sold }), reply({ calls: [buy({})] }), reply({ calls: [buy({ tags: [] })] }), reply({ text: sold.replace("scrap", "square") })]);
-  model.items([[paid, wraps], [paid, wraps], [paid, wraps], [paid, wraps]]);
+  // The goods are on no list: their price is all the purchase needs, and it
+  // goes through on the first call (it was once asked for tags first).
+  model.script([reply({ text: sold }), reply({ calls: [buy({})] }), reply({ text: sold.replace("scrap", "square") })]);
+  model.items([[paid, wraps], [paid, wraps], [paid, wraps]]);
   await model.turn(world, "I buy both fresh silverleaf wraps from Bea for five gold in all, as agreed.", jason.id, jason.userId);
   const sentBack = asked().find((text) => /no tool moved this turn/.test(text)) ?? "";
   assert.match(sentBack, /Jason hands over 5 gp/, "the coin is the narrator's to settle, not paid by the engine alone");
   assert.match(sentBack, /purchase for a sale or a buy, the goods and the coin in one call/);
-  const refusal = model.requests.flatMap((request) => request.messages).filter((message) => message.role === "tool").map((message) => String(message.content)).find((text) => /No item the game knows has that name/.test(text)) ?? "";
-  assert.match(refusal, /tags naming what it is \(tags \[\] when none fits\) and price, the gold each agreed, in this same purchase/, refusal);
-  assert.doesNotMatch(refusal, /modify_gold/, "never sent to split the coin from the goods");
+  const answers = model.requests.flatMap((request) => request.messages).filter((message) => message.role === "tool").map((message) => String(message.content));
+  assert.ok(!answers.some((text) => /"error"/.test(text)), `the purchase was sent back: ${answers.join(" | ").slice(0, 300)}`);
   assert.equal(world.sheet(jason.id).gold, 7, "five gold paid, once");
   assert.equal(pack("Silverleaf wrap"), 2, "and both wraps in the pack");
   assert.equal(notes().length, 0);

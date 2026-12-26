@@ -1,11 +1,13 @@
-// What a granted item is, never lost to a field the model leaves out
-// (src/lib/dm/ai-gate.ts itemFacts): the engines read an item by its row or
-// its tags, never the words of its name, so a grant_item of a thing no table
-// knows by name that names neither the SRD item it is (srdName) nor its tags,
-// or of a spell scroll that names no spell, is asked for them before anything
-// is granted. The same at every table language; an SRD item by its English
-// name is never asked, and the console is never asked. What it is stays with
-// it: through the shared pack and in its price.
+// What a granted item is (src/lib/dm/ai-gate.ts itemFacts): the engines read
+// an item by its row or its tags, never the words of its name. A thing no
+// table knows by name, granted with nothing said of what it is, is a plain
+// story item on the first call, and the answer says so and names the call
+// that says more (reveal_item); asked for instead, a small model sent the
+// same grant back until the turn ran out, and the story's own papers reached
+// no pack (arc run 2026-12-26). What rules cannot do without is still asked:
+// a healing potion's kind, a scroll's spell, the price of goods no list
+// prices. The same at every table language; the console is never asked. What
+// an item is stays with it: through the shared pack and in its price.
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
@@ -30,13 +32,62 @@ async function ai(name, args, actor) {
 const hero = world.addHero({ class: "fighter", level: 3 });
 const carried = (name) => getSheetById(hero.id).equipment.find((item) => item.name === name);
 
-await test("A thing no table knows by name, sent with no tags, is asked what it is, at every table, and nothing is granted.", async () => {
-  for (const name of ["Pozione di guarigione", "Potion de soins", "Poción de curación", "Heiltrank", "Glowing vial"]) {
+await test("A thing no table knows by name, sent with no tags, is a plain story item on the first call, at every table; the answer says so, and reveal_item says later what it is.", async () => {
+  // The run's own lost items, and a potion in the table's own words.
+  for (const name of ["brass tide-anchor", "Maerin's journal", "a tarnished silver signet ring", "Potion de soins du marais", "Heiltrank", "Glowing vial"]) {
     const out = await ai("grant_item", { characterId: hero.id, item: name, reason: "the chest" }, hero);
-    assert.equal(out.retry, true, `${name}: granted without asking`);
-    assert.match(out.error, /send it again with srdName/);
-    assert.equal(carried(name), undefined);
+    assert.equal(out.ok, true, `${name}: ${out.error}`);
+    assert.match(out.as, /story item with no rules of its own/, name);
+    assert.match(out.as, /reveal_item/, name);
+    assert.equal(carried(name)?.tags, undefined, `${name} was given tags nobody sent`);
   }
+  // Said with the call, nothing is added to the answer.
+  const said = await ai("grant_item", { characterId: hero.id, item: "Lettera del capitano", tags: [], reason: "the courier" }, hero);
+  assert.equal(said.ok, true, said.error);
+  assert.equal(said.as, undefined);
+  // What it turns out to be, with the tool that says so of any carried thing.
+  const revealed = await ai("reveal_item", { characterId: hero.id, item: "Heiltrank", srdName: "Potion of Healing", reason: "Tobin knows the smell" }, hero);
+  assert.equal(revealed.ok, true, revealed.error);
+  assert.equal(carried("Heiltrank").srdName, "Potion of Healing");
+  // An item that already says what it is cannot be said again that way.
+  const again = await ai("reveal_item", { characterId: hero.id, item: "Heiltrank", srdName: "Potion of Greater Healing", reason: "a second guess" }, hero);
+  assert.equal(again.retry, true);
+  assert.match(again.error, /or a story item nothing was said of yet/);
+});
+
+await test("A tag that contradicts the thing its name says it is is left off, and the answer says so (the run's rope granted as a rod); a tag the lists bear out, or cannot speak to, stays.", async () => {
+  const { misfitTags } = await import("../src/lib/srd/item-tag-fit.ts");
+  assert.deepEqual(misfitTags(["Coil of tarred rope"], ["rod"]), ["rod"]);
+  assert.deepEqual(misfitTags(["Silver ring"], ["rod", "kept"]), ["rod"], "how it is used fits anything");
+  assert.deepEqual(misfitTags(["Suit of old armor"], ["arrows"]), ["arrows"]);
+  // Must not trip: the lists' own kinds, words no list knows, the tag's own
+  // word in the name, and another language.
+  assert.deepEqual(misfitTags(["Wand of sparks"], ["wand", "arcane_focus"]), []);
+  assert.deepEqual(misfitTags(["Pitch brand"], ["torch"]), []);
+  assert.deepEqual(misfitTags(["Fackel"], ["torch"]), []);
+  assert.deepEqual(misfitTags(["Ritual dagger (holy symbol)"], ["holy_symbol"]), []);
+  assert.deepEqual(misfitTags(["ward sigil-stones"], ["gem"]), []);
+  assert.deepEqual(misfitTags(["Waterskin"], ["water", "carried"]), []);
+  assert.deepEqual(misfitTags(["tide-relic"], ["kept"]), []);
+  const out = await ai("grant_item", { characterId: hero.id, item: "Coil of tarred rope", tags: ["rod"], reason: "the boat bay" }, hero);
+  assert.equal(out.ok, true, out.error);
+  assert.match(out.tags, /Stored without the tag "rod"/);
+  assert.deepEqual(carried("Coil of tarred rope").tags ?? [], []);
+  // A person at the console picked the tag on purpose.
+  const byHand = await world.invoke("grant_item", { characterId: hero.id, item: "Length of tarred rope", tags: ["rod"], reason: "the console" });
+  assert.equal(byHand.ok, true, byHand.error);
+  assert.deepEqual(carried("Length of tarred rope").tags, ["rod"]);
+});
+
+await test("Goods no list prices are bought with their price alone: no tags are asked for, and with no price only the price is.", async () => {
+  world.patch(hero.id, { gold: 10 });
+  const unpriced = await ai("purchase", { characterId: hero.id, action: "buy", item: "page of paper from the counter", reason: "a loose page" }, hero);
+  assert.equal(unpriced.retry, true);
+  assert.match(unpriced.error, /send it again with price/);
+  assert.ok(!/tags/.test(unpriced.error), unpriced.error);
+  const bought = await ai("purchase", { characterId: hero.id, action: "buy", item: "page of paper from the counter", price: 0.02, reason: "a loose page" }, hero);
+  assert.equal(bought.ok, true, bought.error);
+  assert.ok(carried("page of paper from the counter"));
 });
 
 await test("Told it heals, the potion is asked which healing potion it is, and granted once srdName names it; tags [] grants a thing that is none of them.", async () => {
@@ -53,7 +104,7 @@ await test("Told it heals, the potion is asked which healing potion it is, and g
 await test("A spell scroll that names no spell is asked for it, whatever it is called; named, it is granted.", async () => {
   const english = await ai("grant_item", { characterId: hero.id, item: "Spell Scroll of Cure Wounds", reason: "the chest" }, hero);
   assert.equal(english.retry, true, "the English scroll was granted without its spell");
-  assert.match(english.error, /names its spell in spell/);
+  assert.match(english.error, /send it again with the spell/);
   const tagged = await ai("grant_item", { characterId: hero.id, item: "Pergamena di Cura ferite", tags: ["consumable", "scroll"], reason: "the chest" }, hero);
   assert.equal(tagged.retry, true, "the tagged scroll was granted without its spell");
   assert.match(tagged.error, /send it again with the spell/);

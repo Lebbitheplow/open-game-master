@@ -86,12 +86,12 @@ await test("finding 1: the row's own name, its plural, the book's comma order an
   }
 });
 
-await test("finding 1: the gate asks what a lookalike is before it is granted, at every table; with srdName it is that row.", async () => {
+await test("finding 1: a lookalike granted with nothing said of it is a plain story item, never the row its name happens to spell, at every table; with srdName it is that row.", async () => {
   for (const name of ["Dinner plate", "Piatto da portata", "Assiette plate", "Plato de cobre", "Fischernetz"]) {
     const out = await ai("grant_item", { characterId: hero.id, item: name, reason: "the chest" }, hero);
-    assert.equal(out.retry, true, `${name}: granted without asking`);
-    assert.match(out.error, /srdName/);
-    assert.equal(carried(name), undefined);
+    assert.equal(out.ok, true, `${name}: ${out.error}`);
+    assert.match(out.as, /story item with no rules of its own/, name);
+    assert.equal(armorNamed(carried(name).name) ?? weaponNamed(carried(name).name) ?? itemRow(carried(name)), null, `${name} was read as a listed thing`);
   }
   const named = await ai("grant_item", { characterId: hero.id, item: "Spada lunga", srdName: "longsword", reason: "the chest" }, hero);
   assert.equal(named.ok, true, named.error);
@@ -235,11 +235,12 @@ await test("finding 10: tags add to the row's tags: Arrows sent with consumable 
   assert.deepEqual(carried("Spada lunga argentata").tags, ["silvered"]);
 });
 
-await test("finding 11: purchase is gated as grant_item is, and the bought line carries its row; a shelf line keeps the row its catalog pick named.", async () => {
+await test("finding 11: a purchase names its row as grant_item does, and the bought line carries it; goods no list prices are asked their price and nothing else; a shelf line keeps the row its catalog pick named.", async () => {
   world.patch(hero.id, { gold: 500 });
-  for (const item of ["Corda di canapa", "Corde de chanvre", "Cuerda de cáñamo", "Hanfseil"]) {
-    const asked = await ai("purchase", { characterId: hero.id, item, price: 1, action: "buy", reason: "the market" }, hero);
-    assert.equal(asked.retry, true, `${item}: bought without asking`);
+  for (const item of ["Corde de chanvre du port", "Cuerda de cáñamo", "Hanfseil"]) {
+    const asked = await ai("purchase", { characterId: hero.id, item, action: "buy", reason: "the market" }, hero);
+    assert.equal(asked.retry, true, `${item}: bought with no price`);
+    assert.match(asked.error, /send it again with price/);
     assert.match(asked.error, /srdName/);
     assert.equal(carried(item), undefined);
   }
@@ -280,17 +281,14 @@ await test("purchase carries srdName, described in its own field, which the comp
   // At a shop or not since buy_item and sell_item folded into it (issue #471).
   assert.equal(compact.function.description, "Resolve a character buying or selling items in one audited step.");
   world.patch(hero.id, { gold: 500 });
+  // Goods no list has are bought with their price alone, coin and goods
+  // together, on the first call: asked for tags first, a stall's wares cost
+  // the turn a call, and a small model sent the same purchase back.
   for (const item of ["Portafortuna", "Porte-bonheur", "Amuleto de la suerte", "Glücksbringer", "Lucky charm"]) {
-    const asked = await ai("purchase", { characterId: hero.id, item, price: 1, action: "buy", reason: "the market" }, hero);
-    assert.equal(asked.retry, true, `${item}: bought without asking`);
-    assert.match(asked.error, /for goods no list has, tags naming what it is \(tags \[\] when none fits\) and price, the gold each agreed, in this same purchase/);
-    assert.doesNotMatch(asked.error, /modify_gold/);
-    assert.equal(carried(item), undefined);
+    const charm = await ai("purchase", { characterId: hero.id, item, price: 1, action: "buy", reason: "the market" }, hero);
+    assert.equal(charm.ok, true, `${item}: ${charm.error}`);
+    assert.equal(carried(item)?.qty, 1);
   }
-  // Sent again with what it is, it is bought, coin and goods together.
-  const charm = await ai("purchase", { characterId: hero.id, item: "Glücksbringer", tags: [], price: 1, action: "buy", reason: "the market" }, hero);
-  assert.equal(charm.ok, true, charm.error);
-  assert.equal(carried("Glücksbringer")?.qty, 1);
   for (const item of ["Pergamena", "Parchemin", "Pergamino", "Schriftrolle", "Scroll"]) {
     const asked = await ai("purchase", { characterId: hero.id, item, srdName: "Spell Scroll", price: 50, action: "buy", reason: "the market" }, hero);
     assert.equal(asked.retry, true, `${item}: a scroll bought with no spell`);

@@ -405,19 +405,45 @@ function itemFacts(ctx: GateContext, name: string, args: Record<string, unknown>
   const spell = typeof args.spell === "string" ? args.spell : undefined;
   const tags = sentItemTags({ name: itemName, srdName }, Array.isArray(args.tags) ? listedItemTags(args.tags) : undefined, spell) ?? carried?.tags;
   const item = { name: itemName, ...(srdName ? { srdName } : {}), ...(tags ? { tags } : {}) };
-  // handle_item takes no spell: a scroll it cannot say, grant_item does. A
-  // purchase says all of it, so goods no list has are bought in one call:
+  // handle_item takes no spell: a scroll it cannot say, grant_item does.
+  const grants = name !== "handle_item";
+  // A name no list knows, sent with nothing said of what it is, is a plain
+  // story thing: it is taken as one on the first call, and the tool's answer
+  // says so (item-logic.ts PLAIN_ITEM_NOTE). Asked for instead, a small model
+  // sent the same call back until the turn ran out: a signet ring, two
+  // papers and the brass anchor an act turned on were each told as found and
+  // reached no pack (arc run 2026-12-26, F53, F114, F119, F170). Only a
+  // purchase is still asked, and only for what no default can say: the price
+  // of goods no list prices. Goods bought are sent whole in one purchase:
   // sent to grant_item and modify_gold, a stall's wares became two offers,
   // and the coin was taken with no goods (issue 1317).
-  const grants = name !== "handle_item";
-  if (!tags && !srdName && !itemRow(item) && !isTableGearName(ctx.campaign.id, itemName)) {
-    const loot = name === "purchase"
-      ? ", or, for goods no list has, tags naming what it is (tags [] when none fits) and price, the gold each agreed, in this same purchase"
-      : ", or, for loot no list has, tags naming what it is (tags [] when none fits)";
-    const scroll = grants ? "; a spell scroll names its spell in spell" : "; a spell scroll is granted with grant_item, its spell in spell";
+  const unknown = !tags && !srdName && !itemRow(item) && !isTableGearName(ctx.campaign.id, itemName);
+  if (unknown && name === "purchase" && !(Number(args.price) > 0)) {
     return {
       result: {
-        error: `${name}: send it again with srdName, the SRD or pack item "${itemName}" is by its English name${loot}${scroll}. No item the game knows has that name. Nothing changed yet.`,
+        error: `purchase: no list prices "${itemName}", so send it again with price, the gold each agreed (and srdName, when it is an SRD or pack item by another name). Nothing changed yet.`,
+        retry: true,
+      },
+    };
+  }
+  // What a foe lets fall is its own gear, a weapon or armor far more often
+  // than a keepsake, and a blade picked up as a plain thing cuts nothing: it
+  // is still asked what it is.
+  if (unknown && name === "handle_item") {
+    return {
+      result: {
+        error: `${name}: send it again with srdName, the SRD or pack item "${itemName}" is by its English name, or, for loot no list has, tags naming what it is (tags [] when none fits); a spell scroll is granted with grant_item, its spell in spell. No item the game knows has that name. Nothing changed yet.`,
+        retry: true,
+      },
+    };
+  }
+  // A thing that calls itself a scroll and names no spell is still asked for
+  // it: taken as a plain thing, a "Spell Scroll of Cure Wounds" would cast
+  // nothing when read. Its name is read only to ask, never to make it one.
+  if (unknown && !spell?.trim() && SCROLL_NAMED.test(itemName)) {
+    return {
+      result: {
+        error: `${name}: ${grants ? "send it again with" : "grant it with grant_item, naming"} the spell "${itemName}" holds in spell, as the spell lists name it; a scroll the party cannot read yet is granted unidentified. Nothing changed yet.`,
         retry: true,
       },
     };
@@ -448,6 +474,9 @@ function itemFacts(ctx: GateContext, name: string, args: Record<string, unknown>
   }
   return { args: rawArguments };
 }
+
+// A name that says it is a spell scroll, in the lists' own words for one.
+const SCROLL_NAMED = /(?<![\p{L}])(?:spell scroll|scroll of)(?![\p{L}])/iu;
 
 function heldSpell(entry: ReturnType<typeof tableItemEntry>): string | undefined {
   return entry ? gearFromHomebrewData(entry.name, entry.data)?.scrollSpell : undefined;
