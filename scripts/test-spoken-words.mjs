@@ -17,7 +17,9 @@ import { suite } from "./lib/enforce-harness.mjs";
 import { fakeModel, reply, settleQueue } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-spoken-words");
-const { asTold, hear, mayHoldSpoken, sealSpoken, sealedSpeakers, shownLine, spokenStream, withoutSpokenLabels, wordsOf } = await import("../src/lib/language/spoken-logic.ts");
+const { withoutSentences } = await import("../src/lib/dm/claims-logic.ts");
+const { withoutRepeatedSentences } = await import("../src/lib/dm/narration-tidy-logic.ts");
+const { asTold, hear, mayHoldSpoken, openQuote, sealSpoken, sealedSpeakers, shownLine, spokenStream, withoutSpokenLabels, wordsOf } = await import("../src/lib/language/spoken-logic.ts");
 
 // ---- the rules, on their own ----
 
@@ -95,6 +97,22 @@ await test("A line's speaker moves to what is shown of it, and no line is stored
   const two = sealed('[Reedspeech: "Wait."] [Reedspeech: "Go now."]');
   assert.deepEqual(sealedSpeakers([{ line: "Wait.", speaker: speaker("Issa") }, { line: "Go now.", speaker: speaker("Dovik") }], [two.text], two.spoken), []);
   assert.equal(withoutSpokenLabels('Issa: *(Reedspeech)* "Sela." *(quietly)* done'), 'Issa: "Sela." *(quietly)* done');
+});
+
+await test("A line is known by the colon a Chinese table's narrator writes, and is never mistaken for a note.", () => {
+  const out = sealed('Issa nods. [Reedspeech\uFF1A"Wait for dusk."] She goes. [Note\uFF1Alater]');
+  assert.equal(out.text, 'Issa nods. *(Reedspeech)* "..." She goes. [Note\uFF1Alater]');
+  assert.equal(wordsOf(out.spoken[0].mark), '"Wait for dusk."');
+});
+
+await test("Long text full of brackets is read at once.", () => {
+  const started = performance.now();
+  for (const text of ["[".repeat(20_000), "[Reedspeech: ".repeat(2_000), `[Reedspeech: "a${"\n ".repeat(6_000)}b`, `[Reedspeech: "a${" ".repeat(20_000)}b`, "*(Reedspeech)*   ".repeat(3_000)]) {
+    sealed(text);
+    withoutSpokenLabels(text);
+    withoutSentences(text, ["nothing of it"]);
+  }
+  assert.ok(performance.now() - started < 5_000, `${Math.round(performance.now() - started)} ms`);
 });
 
 // ---- at a table ----

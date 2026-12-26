@@ -34,11 +34,14 @@ export type HeardWords = { shown: string; words: string };
 export type LanguageOf = (label: string) => string | null;
 
 const LABEL_MAX = 60;
-const LABEL = new RegExp(`^\\[([^\\[\\]\\n:]{1,${LABEL_MAX}})(:?)`, "u");
+// The colon after the name, as a Chinese table's narrator writes it too.
+const COLON = "[:\uFF1A]";
+const LABEL_TEXT = `[^\\[\\]\\n:\uFF1A]{1,${LABEL_MAX}}`;
+const LABEL = new RegExp(`^\\[(${LABEL_TEXT})(${COLON}?)`, "u");
 
 // Whether a text can hold a line at all, asked before any shelf is read.
 export function mayHoldSpoken(text: string): boolean {
-  return new RegExp(`\\[(?!roll:)[^\\[\\]\\n:]{1,${LABEL_MAX}}:`, "u").test(text);
+  return new RegExp(`\\[(?!roll:)${LABEL_TEXT}${COLON}`, "u").test(text);
 }
 
 function labelAt(text: string, at: number, languageOf: LanguageOf): { language: string | null; after: number; whole: boolean } {
@@ -63,8 +66,9 @@ function lineAt(text: string, at: number, languageOf: LanguageOf, ended: boolean
     return whole || ended ? "text" : "more";
   }
   const paragraph = () => {
-    const stop = /\s*\n\s*\n/u.exec(text.slice(after));
-    return stop ? after + stop.index : text.length;
+    // Two steps, not one pattern: a run of blanks was read again from each.
+    const stop = /\n[^\S\n]*\n/u.exec(text.slice(after));
+    return stop ? after + text.slice(after, after + stop.index).trimEnd().length : text.length;
   };
   let depth = 1;
   for (let index = after; index < text.length; index += 1) {
@@ -104,7 +108,7 @@ const quotesIn = (text: string) => [...text.matchAll(QUOTE)].map(quotedText);
 // The words of a line, in quotation marks: the marks it was written with, or
 // the keyboard's.
 export function wordsOf(mark: string): string {
-  const said = mark.slice(mark.indexOf(":") + 1).replace(/\]$/u, "").trim();
+  const said = mark.slice(mark.search(/[:\uFF1A]/u) + 1).replace(/\]$/u, "").trim();
   return !said || quotesIn(said).length || /[“”"«»„]/u.test(said) ? said : `"${said}"`;
 }
 
@@ -284,7 +288,7 @@ export function withoutSpokenLabels(text: string): string {
 // A passage as a reader of who speaks takes it: the line stands where it is
 // said, with neither the GM's brackets nor the language's name before it, so
 // the words around it say whose it is as they do for any other line.
-const SPOKEN_BRACKET = new RegExp(`\\[[^\\[\\]\\n:]{1,${LABEL_MAX}}:\\s*(?=[“"«„»])([^\\[\\]]*)\\]`, "gu");
+const SPOKEN_BRACKET = new RegExp(`\\[${LABEL_TEXT}${COLON}\\s*(?=[“"«„»])([^\\[\\]]*)\\]`, "gu");
 
 export function withoutSpokenMarks(text: string): string {
   return withoutSpokenLabels(text).replace(SPOKEN_BRACKET, "$1");
