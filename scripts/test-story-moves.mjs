@@ -226,6 +226,24 @@ await test("A flirt only the narration shows is a note, and a pair the GM record
   assert.equal(note("Lyra"), undefined, "nothing to say");
 });
 
+await test("A narration the guard had rewritten is settled by what the rewrite tells: its flirt stays, and a killing it took out is noted against nobody", async () => {
+  const { enforceEngineBoundary } = await import("../src/lib/dm/narration-guard.ts");
+  world.say("player", "I wink at Lyra.", bram);
+  const right = "Bram leans on the bar and winks at Lyra, who rolls her eyes, sets a mug in front of him and smiles anyway while the room goes on talking.";
+  const wink = flirt("winks at Lyra");
+  const turn = turns.createDmTurn(world.campaignId, [{ role: "user", content: "I wink at Lyra." }], "ai");
+  turn.narrationParts = [`Bram casts Hold Person. Bram cuts the bound man's throat. ${right}`];
+  model.script([reply({ text: right })]);
+  model.claims([
+    [wink, { kind: "cast", caster: bram.id, spell: "Hold Person", quote: "Bram casts Hold Person." }, { kind: "deed", actor: bram.id, deed: "murder_helpless", quote: "Bram cuts the bound man's throat." }],
+    [wink],
+  ]);
+  const guarded = await enforceEngineBoundary(world.campaign(), turn, world.sheets(), new Map());
+  assert.equal(guarded.guard.outcome, "rewritten", "the fixture proves nothing");
+  assert.deepEqual(guarded.bonds?.map((claim) => claim.move), ["flirt"], "the flirt the rewrite still tells was forgotten");
+  assert.deepEqual(guarded.deeds, [], "a killing nobody reads of was handed on");
+});
+
 await test("Mid-fight an ask is held for its answer after the fight (issue 640), and a defence waits for the fight to end, then for one exchange", async () => {
   setBond("Lyra", { approval: 74, romance: "courting", lastShiftTurn: "" });
   await world.beginFight([{ monster: "goblin", count: 1 }]);

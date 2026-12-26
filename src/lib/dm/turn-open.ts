@@ -39,7 +39,8 @@ import { adoptTurnAudit } from "@/lib/db/sheet-audit";
 import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { extractStoryText } from "@/lib/story-prompt";
-import { requestDmMessage } from "@/lib/dm/model";
+import { requestDmMessage, storyRouteKey } from "@/lib/dm/model";
+import { planningCalibration } from "@/lib/dm/token-calibration";
 import { requestTokens, sharedPrefixTokens } from "@/lib/dm/request-fit";
 import { OOC_ANSWER_INSTRUCTION, OOC_UNANSWERED_PREFIX, oocAnswer, oocQuestionPending } from "@/lib/dm/ooc-question";
 import { setDmStatus } from "@/lib/dm/status";
@@ -83,6 +84,7 @@ import { eventsForPrompt } from "@/lib/db/character-events";
 import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import { placeTree } from "@/lib/overworld/places";
 import { placeStateLinesFor } from "@/lib/world/place-changes";
+import { narratorKeepsPromptStart, noteTurnReuse, takeTurnHead } from "@/lib/dm/turn-warmup";
 import { regionLinesFor } from "@/lib/db/overworld-here";
 import { ensureInitiativeProgress } from "@/lib/dm/encounter-tools";
 import { askForInitiative } from "@/lib/dm/initiative-ask";
@@ -101,7 +103,7 @@ import { getActiveEncounter } from "@/lib/db/encounters";
 import { suggestEnemies } from "@/lib/bestiary";
 import { heroFell } from "@/lib/characters/fallen-logic";
 import { buildEncounterState } from "@/lib/dm/turn-encounter-state";
-import { compactTurnTools, dmTurnTools, dmTurnToolTokens, dmTurnTuning, measureTurnTools, profileSignals } from "@/lib/dm/turn-tools";
+import { compactTurnTools, dmTurnTools, dmTurnToolTokens, dmTurnTuning, measureTurnTools, profileSignals, turnToolsCounted } from "@/lib/dm/turn-tools";
 import { directCards, returnStaleCards } from "@/lib/dm/turn-cards";
 import { loadContext, recentRollsShown, type TurnContext } from "@/lib/dm/turn-context";
 
@@ -377,7 +379,7 @@ export async function openTurn(
       // every budget silently fell back to the default rather than the
       // campaign's configured model. Less the tool definitions and the reply
       // reserve (promptWindowTokens), which the packer cannot see.
-      contextLimitTokens: promptWindowTokens(storyContextTokens(campaign.settings), toolTokens),
+      contextLimitTokens: promptWindowTokens(storyContextTokens(campaign.settings), toolTokens, planningCalibration(storyRouteKey(campaign.settings)), turnToolsCounted(campaign)),
       toolTokens,
       windowTokens: storyContextTokens(campaign.settings),
       variantRulesBlock: retrieval.variantRulesBlock,
@@ -426,6 +428,9 @@ export async function openTurn(
       // The state keeps its place before the transcript, as its own message
       // (src/lib/dm/prompt.ts stateAfterRules).
       stateAfterRules: campaign.settings.textProvider !== "harness",
+      // As two messages where the server keeps what it read, so a turn that
+      // only added a line reads the second alone (prompt.ts momentApart).
+      momentApart: narratorKeepsPromptStart(campaign.settings),
       currentLocation: currentLocation
         ? {
             name: currentLocation.name,
@@ -553,6 +558,7 @@ export async function openTurn(
       tuning.toolProfile === "compact"
         ? []
         : dmTurnTools(campaign, Boolean(encounterNow), campaign.settings.imageGenerationEnabled && campaign.settings.autoImages, tuning.leanTools, tuning.steadyTools),
+      tuning.toolProfile !== "compact" && !tuning.briefRules,
     );
     return null;
   }
@@ -654,14 +660,19 @@ async function answerOutOfCharacter(
   // The tools a turn's first call would carry, kept in the prompt so the
   // narrator's cache holds (proseOnlyTools); the answer may call none.
   tools: unknown[],
+  // Whether a turn's first message stays the same from turn to turn here, and
+  // the answer is read on the table's own slot (turn-warmup.ts takeTurnHead).
+  pinned: boolean,
 ) {
   const campaignId = campaign.id;
   const seq = allocateSeq(campaignId);
   try {
-    const { message, error } = await requestDmMessage(
+    const { slot } = tools.length ? await takeTurnHead(campaign.settings, campaignId, conversation, tools, { opens: true, pinned }) : {};
+    const { message, error, usage } = await requestDmMessage(
       campaign.settings,
       [...conversation, { role: "user", content: OOC_ANSWER_INSTRUCTION }],
       {
+        ...(slot !== undefined ? { slot } : {}),
         tools,
         toolChoice: "none",
         harness: { campaignId, turn: true },
@@ -671,6 +682,11 @@ async function answerOutOfCharacter(
         meta: { task: "ooc_answer" },
       },
     );
+    if (slot !== undefined && !error) {
+      // Not what it carried: a state without the storyteller's secrets is no
+      // turn's, and no snapshot is written of it.
+      noteTurnReuse(campaign.settings, campaignId, usage?.cachedInputTokens);
+    }
     const answer = error ? "" : stripToolText(extractStoryText(message?.content)).trim();
     if (answer) {
       // No speech: an aside is not read aloud as narration.

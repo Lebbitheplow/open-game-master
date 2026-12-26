@@ -143,6 +143,35 @@ export async function measureToolTokens(endpoint: ToolEndpoint, tools: readonly 
   return probe;
 }
 
+// What the server counts for a whole request (messages and tools as its
+// template renders them): two local calls, a render and a count. Null when it
+// cannot be asked, answers badly, or cannot render these messages (a
+// server that cannot is not asked again for a short while). Asked only
+// before a request would be refused or clipped for size, never for every
+// call (src/lib/dm/model.ts).
+export async function measureRequestTokens(endpoint: ToolEndpoint, messages: readonly unknown[], tools: readonly unknown[] | undefined): Promise<number | null> {
+  const server = countingServer(endpoint.baseUrl, endpoint.apiKey, endpoint.model);
+  if (!server) {
+    return null;
+  }
+  const missKey = `${server.id}|request`;
+  const miss = kept().get(missKey);
+  if (miss && Date.now() - miss.at < MISS_TTL_MS) {
+    return null;
+  }
+  try {
+    const counted = await count(server.root, server.key, endpoint.model, messages, tools?.length ? tools : null);
+    if (counted && counted.tokens > 0) {
+      kept().delete(missKey);
+      return counted.tokens;
+    }
+  } catch {
+    // Not a server that counts, too slow, or a reply that would not parse.
+  }
+  kept().set(missKey, { tokens: null, at: Date.now() });
+  return null;
+}
+
 // For a suite: what was asked and kept is forgotten.
 export function forgetToolCosts(): void {
   kept().clear();

@@ -149,6 +149,10 @@ again. llama-server's default checkpoint settings are enough; nothing needs sett
 | Qwen3.6-35B at Q2, AMD BC-250 | about 145 s | 14 to 33 s |
 | Qwen3.5 9B at Q4, AMD BC-250 | about 55 s | 13 to 26 s |
 
+In a fight a local narrator is told what every round changes (the order, hit
+points, places, slots and conditions) after the transcript, right before the
+players' newest lines, so a blow does not have the transcript read again.
+
 A fight has its own rules, which ride in a message of their own after the
 rules, so the rules at the prompt's start stay the same in and out of a fight.
 On a window of about 70K tokens or more the tool list does too: it holds the
@@ -179,6 +183,9 @@ A server that keeps what it has read does not read it again at all:
   the app also sends a table's turns to one slot and its helper calls to
   another, so a helper call never takes the turn's prompt (it did, about once a
   session, and that turn read everything again).
+  A server with two slots or more and no such flag is driven the same way, short
+  of the saving: each table that plays keeps a slot of its own and the helpers
+  the rest. With more tables than slots the server chooses.
 
 A hybrid model (Qwen3.5, 3.6 and 4) can only go back to a checkpoint made while the
 prompt was read, and llama-server throws a slot's oldest away first: the one at the

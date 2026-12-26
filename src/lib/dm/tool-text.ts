@@ -133,6 +133,9 @@ const SYSTEM_OPENINGS = [
   // reached the table whole (audit 2026-12-06, C14). Every "[System]" line in
   // src/ is held to this list by scripts/test-server-line-openings.mjs.
   "[^\\n]*? asked for a check, and nothing this turn rolled it",
+  // turn-end-words-logic.ts declaredTurnPrompt, which opens on the
+  // character's name.
+  "[^\\n]*?'s player declared what ",
 ];
 const SERVER_TAGS = [
   "Table note\\]",

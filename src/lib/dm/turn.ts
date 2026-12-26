@@ -1,10 +1,10 @@
-import { FIGHT_BEGUN_NOTE, THIS_FIGHT_HEADING } from "@/lib/prompt-boundary";
+import { FIGHT_BEGUN_NOTE } from "@/lib/prompt-boundary";
 import { dialogueAnswer, dialogueFallback, partyDialogueAnswers, type DirectQuestion } from "@/lib/dm/direct-npc-question";
 import { readWords } from "@/lib/dm/player-word-read";
 import { lineViolations } from "@/lib/dm/safety-lines-logic";
 import { tableT } from "@/lib/dm/lend-character";
 import { TABLE_LANGUAGE_NAMES } from "@/lib/schemas/game-settings-options";
-import { languageDirective, withLanguage } from "@/lib/dm/table-language-logic";
+import { languageNoteFor, withLanguage } from "@/lib/dm/table-language-logic";
 import { justRested } from "@/lib/db/clock";
 import { placeAcrossRealms } from "@/lib/realms/realm-here";
 import { hurtBy, moveBesideSpell, moveWithSpell } from "@/lib/dm/magic-arrival";
@@ -49,7 +49,8 @@ import { createStreamingArtifactFilter, extractReplyText, extractStoryText, stri
 import { salvageJsonToolCalls, salvageWrittenCalls } from "@/lib/dm/json-salvage";
 import { imagesAvailable } from "@/lib/capabilities";
 import { imageProducerReady } from "@/lib/image-generate";
-import { requestDmMessage, type DmCallResult } from "@/lib/dm/model";
+import { requestDmMessage, TOOLS_CLOSED_NOTE, type DmCallResult } from "@/lib/dm/model";
+import type { ChatMessage } from "@/lib/model-client";
 import { leftOut, leftOutPrompt } from "@/lib/dm/left-out-logic";
 import { stopWordsFor } from "@/lib/language/language";
 import { releaseHarnessConversation } from "@/lib/harness/bridge";
@@ -108,14 +109,14 @@ import { backstopTurn } from "@/lib/dm/backstop-calls";
 import { resumeBackstop } from "@/lib/dm/backstop-resume";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
 import { personRunsTable } from "@/lib/dm/enemies-due";
+import { playerEndsTurnInWords, playerOnlyEndsTurn, prepareWordFor } from "@/lib/dm/player-word";
+import { declaredTurnPrompt } from "@/lib/dm/turn-end-words-logic";
 import {
   narratorKeepsPromptStart,
-  noteTurnHead,
   noteTurnReuse,
-  readyTurnHead,
   scheduleNextTurnCheck,
-  settleTurnWarmup,
-  turnHeadKey,
+  takeTurnHead,
+  type TurnHead,
 } from "@/lib/dm/turn-warmup";
 import { askedCheckPrompt, askedCheckRolls, checksAskedUnrolled } from "@/lib/dm/asked-check-logic";
 import { castToolHint, storedCastHint, unpaidCastPrompt } from "@/lib/dm/slotless-cast-logic";
@@ -204,7 +205,7 @@ import { bindTurn, type CarriedTurn, haltOpeningTurn, type OpeningTurn, openTurn
 import { buildMapText } from "@/lib/dm/turn-encounter-state";
 import { cardReply, cardsPlayed, cardsToSettle, directCardKey, directCards, giveCardsBack } from "@/lib/dm/turn-cards";
 import { castFillsArea, castListed, castSlotlessFor, ritualReadingHint, runItemCall } from "@/lib/dm/turn-casts";
-import { compactToolsThatFit, dmTurnToolCatalogue, dmTurnTools, dmTurnTuning, handleMoreTools, keepsToolsThroughFightStart, modelCallArguments, offersTool } from "@/lib/dm/turn-tools";
+import { compactToolsThatFit, dmTurnToolCatalogue, dmTurnTools, dmTurnTuning, handleMoreTools, keepsToolsThroughFightEnd, keepsToolsThroughFightStart, modelCallArguments, offersTool } from "@/lib/dm/turn-tools";
 import { finalize, warmNextTurnFor } from "@/lib/dm/turn-finalize";
 import { handleLocationCall } from "@/lib/dm/turn-location";
 import { handleRecordEvent, parseSpotlightSheets, playerInputResult } from "@/lib/dm/turn-player-tools";
@@ -762,9 +763,15 @@ async function runDialogueQuestion(context: TurnContext, turn: DmTurn, question:
     !party && narratorKeepsPromptStart(campaign.settings) && tuning.toolProfile !== "compact"
       ? dmTurnTools(campaign, false, campaign.settings.imageGenerationEnabled && campaign.settings.autoImages, tuning.leanTools, tuning.steadyTools)
       : [];
+  // Read on the table's own slot, as the turn it is; advice carries none of
+  // the turn's prompt and goes beside it.
+  const { slot, opening }: TurnHead = heldTools.length ? await takeTurnHead(campaign.settings, campaign.id, turn.conversation, heldTools, { opens: true, pinned: !tuning.briefRules }) : {};
   const reply = await requestDmMessage(campaign.settings, [...(party ? [] : turn.conversation), {
     role: "user", content: prompt,
-  }], { ...turnCallOptions(campaign, turn, "turn"), tools: heldTools, toolChoice: "none", thinking: false });
+  }], { ...turnCallOptions(campaign, turn, "turn"), ...(slot !== undefined ? { slot } : {}), tools: heldTools, toolChoice: "none", thinking: false });
+  if (slot !== undefined && !reply.error) {
+    noteTurnReuse(campaign.settings, campaign.id, reply.usage?.cachedInputTokens, opening);
+  }
   noteTurnCall(turn, "turn", heldTools, reply);
   assertJobLive();
   turn.callIndex += 1;
@@ -944,6 +951,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // One shot at a reply that wrote a roll as text and called nothing
   // (writtenRollCorrection).
   let rollTextNudged = false;
+  // One shot at a fight turn the player declared and ended in words that
+  // the reply told with no call (declaredTurnPrompt).
+  let declaredNudged = false;
   // One shot at a reply that wrote the story arc's bookkeeping instead of
   // making the calls it stands for (arcBookkeepingPrompt, issue 941).
   let arcNudged = false;
@@ -984,15 +994,19 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // the prompt's first message, and a narrator that keeps the prompt's
     // start reads the whole prompt again when it changes (33K to 42K tokens,
     // 80 to 125 seconds each on a BC-250, 2026-11-14): so only a fight
-    // starting or ending in the turn builds it anew, and a fight's start
-    // not even then when keepsToolsThroughFightStart covers it.
+    // starting in the turn builds it anew, and not even then when
+    // keepsToolsThroughFightStart covers it; one ending in the turn keeps it
+    // unless the players already asked for what follows
+    // (keepsToolsThroughFightEnd).
     const encounterNow = getActiveEncounter(campaignId);
     const inEncounter = Boolean(encounterNow);
     const sentBefore = sentTools;
     const keptTools: unknown[] | null =
       !compact &&
       sentBefore &&
-      (sentBefore.noFight === !inEncounter || (sentBefore.noFight && encounterNow && keepsToolsThroughFightStart(encounterNow, sheets)))
+      (sentBefore.noFight === !inEncounter ||
+        (sentBefore.noFight && encounterNow && keepsToolsThroughFightStart(encounterNow, sheets)) ||
+        keepsToolsThroughFightEnd(sentBefore.noFight, inEncounter, playerLinesSinceDm(campaignId).map((line) => line.content)))
         ? sentBefore.tools
         : null;
     const fitted: { tools: unknown[]; fits: boolean } = keptTools
@@ -1035,10 +1049,6 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       narrationShown(campaignId, turn.id);
       publishEphemeral(campaignId, "dm_delta", { text });
     });
-    // The narrator may be reading this turn's first message ahead
-    // (src/lib/dm/turn-warmup.ts): the same one is waited for, another is
-    // stopped. Either way it is the one the narrator holds after this call.
-    const firstMessage = turn.conversation[0];
     // A fight begun after the turn's prompt was built has its rules said once,
     // at the end of the conversation (issue 1401): the rules and the tools at
     // the start of the prompt stay as the narrator read them, where they used
@@ -1061,39 +1071,35 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // a fight's trimmed list after the first fight, the table's own after another
     // table's turn or a restart. The compact set's first message follows the
     // players' words, so it is never the same twice and is left alone.
-    let slot: number | undefined;
-    let opening: { key: string; fight?: string } | undefined;
-    if (!resolvesCard && firstMessage?.role === "system" && typeof firstMessage.content === "string") {
-      const head = turnHeadKey(campaign.settings, firstMessage.content, tools);
-      await settleTurnWarmup(campaignId, head);
-      if (rulesFollowTools && !toolsClosed) {
-        // A card the engine resolved stood in for the first reply: the call
-        // after it is the turn's first to the narrator.
-        const opens = turn.callIndex === (direct.length > 0 ? 1 : 0);
-        slot = await readyTurnHead(campaign.settings, campaignId, head, opens);
-        const second = turn.conversation[1]?.content;
-        opening = opens ? { key: head, ...(typeof second === "string" && second.startsWith(THIS_FIGHT_HEADING) ? { fight: second } : {}) } : undefined;
-      }
-      noteTurnHead(campaignId, head);
-    }
+    // A card the engine resolved stood in for the first reply: the call after
+    // it is the turn's first to the narrator.
+    const { slot, opening }: TurnHead = resolvesCard
+      ? {}
+      : await takeTurnHead(campaign.settings, campaignId, turn.conversation, tools, {
+          opens: turn.callIndex === (direct.length > 0 ? 1 : 0),
+          pinned: rulesFollowTools && !toolsClosed,
+        });
     // The card's own tool call stands in for the first reply: the engine
     // resolves it below exactly as a call the model made, and the next call
     // narrates from the result (directCard).
     // After long tool exchanges the last instruction and tool outputs are
-    // often English. Repeat the table language on each actual narrator call,
-    // without saving duplicate instructions in the campaign conversation.
-    const proseLanguage = languageDirective(campaign.gameSettings.tableLanguage);
-    const narratorMessages = proseLanguage
-      ? [...turn.conversation, { role: "user" as const, content: proseLanguage }]
-      : turn.conversation;
-    const reply: DmCallResult = resolvesCard ? cardReply(direct) : await requestDmMessage(campaign.settings, narratorMessages, {
+    // often English, so every narrator call ends on the table's language. It
+    // stays in the turn's conversation where it was sent. Added to a copy for
+    // the one call, it was gone from the next, which then departed from what
+    // the narrator had read before that prompt's end; a hybrid model goes back
+    // only to a checkpoint, and read 55K tokens again (82 seconds) inside one
+    // turn. A call asked again finds it last and adds none.
+    const languageNote = resolvesCard ? "" : languageNoteFor(turn.conversation, campaign.gameSettings.tableLanguage);
+    if (languageNote) {
+      turn.conversation.push({ role: "user", content: languageNote });
+    }
+    const reply: DmCallResult = resolvesCard ? cardReply(direct) : await requestDmMessage(campaign.settings, turn.conversation, {
       tools,
       harness: {
         campaignId,
         catalogue: dmTurnToolCatalogue(campaign, imageEnabled, leanTools),
         turn: true,
-        // The reminder above is this call's alone; the program is kept
-        // under the turn's own conversation (issue 1308).
+        // The program is kept under the turn's own conversation (issue 1308).
         conversation: turn.conversation,
       },
       // Fitted again to the window before it goes: the prompt has grown by
@@ -1155,6 +1161,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     batcher.push(closers.push(filter.flush()) + closers.flush());
     batcher.flush();
     noteTurnCall(turn, callTask, tools, reply);
+    // An empty last reply was asked again with a note after the conversation:
+    // the narrator read it, so what the turn still sends goes on from it.
+    if (reply.toolsClosedRetried) {
+      turn.conversation.push({ role: "user", content: TOOLS_CLOSED_NOTE });
+    }
     setJobStage("resolving");
     if (process.env.DM_DEBUG) {
       console.log(
@@ -1834,6 +1845,31 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         turn.narrationParts.pop();
         turn.conversation.push({ role: "assistant", content: visibleText || "", ...carried });
         turn.conversation.push({ role: "user", content: REPEATED_NARRATION_PROMPT });
+        saveDmTurn(turn);
+        continue;
+      }
+      // The player declared their character's move and said the turn ends
+      // ("Ich laufe zum nächsten Goblin, greife an und beende meinen Zug"),
+      // and the reply only told it ("Sera eilt vorwärts ... kommt nur bis auf
+      // 25 Fuß heran"): no call moved them or ruled on anything, so nothing
+      // may end the turn (ruledFor) and the player's next line went to the
+      // same character. Qwen3.6-35B did so four turns in a row (play test
+      // 2026-12-20, J#11-14). Held back and sent once, while a call is left,
+      // to resolve what they declared with the tools.
+      const declaredBy =
+        !finalCall && toolsLeft && !declaredNudged && !toolCalls.length && keptProse() ? turnOverFor(campaignId, turn) : null;
+      const declarer = declaredBy ? sheets.find((sheet) => sheet.id === declaredBy) : undefined;
+      // Words that only end the turn hold nothing to resolve: the server ends
+      // it once this reply stands (playerOnlyEndsTurn, below). A table in a
+      // language with no list of phrasings has the words read once.
+      if (declarer && !ruledFor(turn.conversation, declarer) && !playerOnlyEndsTurn(campaign, declarer)) {
+        await prepareWordFor(campaign, turn, JSON.stringify({ characterId: declarer.id }), "end_turn");
+      }
+      if (declarer && !ruledFor(turn.conversation, declarer) && !playerOnlyEndsTurn(campaign, declarer) && playerEndsTurnInWords(campaign, declarer)) {
+        declaredNudged = true;
+        holdBack();
+        turn.conversation.push({ role: "assistant", content: visibleText || "", ...carried });
+        turn.conversation.push({ role: "user", content: declaredTurnPrompt(declarer.name) });
         saveDmTurn(turn);
         continue;
       }
@@ -2637,13 +2673,15 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     }
     // The player's own words ended it ("...then I end my turn"), or their
     // action, bonus action and movement are all spent (turn-spent.ts), and
-    // the DM ruled on what they did, but nothing ended it: it ends now. An
+    // the DM ruled on what they did, but nothing ended it: it ends now. Words
+    // that only end the turn leave nothing to rule on (playerOnlyEndsTurn). An
     // announcement written by the narrator cannot take the player's turn.
     const waiting = turnOverFor(campaignId, turn);
     const walker = waiting ? sheets.find((sheet) => sheet.id === waiting) : undefined;
-    if (waiting && walker && ruledFor(turn.conversation, walker)) {
+    const bareEnd = Boolean(walker && playerOnlyEndsTurn(campaign, walker));
+    if (waiting && walker && (bareEnd || ruledFor(turn.conversation, walker))) {
       const spent = turnAllSpent(campaignId, waiting);
-      if (spent || (await readTurnEndInWords(campaign, sheets, turn, waiting))) {
+      if (spent || bareEnd || playerEndsTurnInWords(campaign, walker) || (await readTurnEndInWords(campaign, sheets, turn, waiting))) {
         console.warn(`[dm-turn] turn ${turn.id}: ${spent ? "the turn's action, bonus action and movement are spent" : "the player ended the turn in words"} and nothing ended it; it ends after the narration.`);
         resolveTurnFromPlayerWords(turn, waiting);
       }
@@ -2715,7 +2753,7 @@ function planCorrection(toolsClosed: boolean): string {
 export const WRITTEN_ROLL_CORRECTION =
   "[System] That reply wrote a roll as text, which rolls nothing and was deleted. If the moment needs dice, call request_roll (or the check tool that fits) now and narrate from its result; if it needs none, narrate it.";
 
-async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated = false) {
+async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated = false, asked: ChatMessage[] = []) {
   const { campaign, sheets } = context;
   const campaignId = campaign.id;
   let filter = createStreamingArtifactFilter();
@@ -2727,8 +2765,13 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
     narrationShown(campaignId, turn.id);
     publishEphemeral(campaignId, "dm_delta", { text });
   });
+  // What this call and a first one before it (`asked`) added to the turn's
+  // conversation. It joins it once a narration came of it, so the guard's
+  // rewrite goes on from what the narrator read; a turn left to a retry,
+  // whose tools are open again, never holds it.
+  asked = [...asked, { role: "user", content: withLanguage(`${TOOLS_CLOSED_PROMPT}${repeated ? TOOLS_CLOSED_REPEAT_NOTE : ""}`, campaign.gameSettings.tableLanguage) }];
   const ask = (tools: unknown[]) =>
-    requestDmMessage(campaign.settings, [...turn.conversation, { role: "user", content: withLanguage(`${TOOLS_CLOSED_PROMPT}${repeated ? TOOLS_CLOSED_REPEAT_NOTE : ""}`, campaign.gameSettings.tableLanguage) }], {
+    requestDmMessage(campaign.settings, [...turn.conversation, ...asked], {
       tools,
       toolChoice: "none",
       harness: { campaignId, turn: true, conversation: turn.conversation },
@@ -2762,6 +2805,9 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
   batcher.flush();
   noteTurnCall(turn, "tools_closed_rescue", tools, rescue);
   turn.callIndex += 1;
+  if (rescue.toolsClosedRetried) {
+    asked.push({ role: "user", content: TOOLS_CLOSED_NOTE });
+  }
   if (process.env.DM_DEBUG) {
     console.log(
       `[dm-debug] tool-leak rescue: content=${JSON.stringify(String(message?.content ?? "").slice(0, 300))} error=${Boolean(error)}`,
@@ -2784,13 +2830,14 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
   }
   if (narration) {
     turn.narrationParts.push(narration);
+    turn.conversation.push(...asked);
   }
   saveDmTurn(turn);
   resetDraftIfWithheld(campaignId, turn, shown, shownFrom);
   // A copy of an earlier passage is asked for once more, told so; a second
   // copy stops the turn for a retry.
   if (again && !repeated) {
-    return narrateAfterToolLeak(context, turn, true);
+    return narrateAfterToolLeak(context, turn, true, asked);
   }
   if (again) {
     console.warn(`[dm-turn] the tools-closed narration repeated one of the last ${REPEAT_LOOKBACK} GM passages; the turn stops for a retry.`);

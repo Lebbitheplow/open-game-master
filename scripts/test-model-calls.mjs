@@ -32,7 +32,7 @@ delete process.env.OPENAI_COMPAT_CONTEXT;
 register("./lib/register-alias.mjs", import.meta.url);
 
 // ---- fake backends -------------------------------------------------------------
-const seen = { chat: [], ollama: [] };
+const seen = { chat: [], ollama: [], counted: [] };
 // Per model: "ok", "fail" (500), a window it refuses past ("n_ctx:4096"), or
 // a tokenizer that counts more than the app's estimate against its window
 // ("counts:1.25:16384", llama-server's refusal with its own count;
@@ -156,6 +156,22 @@ const server = http.createServer((req, res) => {
       res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ model_info: {} }));
       return;
     }
+    // A llama-server that counts its own prompts (src/lib/dm/tool-cost.ts):
+    // the render is the messages' text, a token is four characters.
+    if (req.url.startsWith("/props") && req.headers.authorization === "Bearer exact-key") {
+      res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ default_generation_settings: { n_ctx: 8_000 } }));
+      return;
+    }
+    if (req.url === "/apply-template") {
+      seen.counted.push("/apply-template");
+      res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ prompt: body.messages.map((message) => message.content).join("\n") }));
+      return;
+    }
+    if (req.url === "/tokenize") {
+      seen.counted.push("/tokenize");
+      res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ tokens: Array.from({ length: Math.ceil(body.content.length / 4) }, () => 1) }));
+      return;
+    }
     // A keyed llama-server router: /props answers only with the key.
     if (req.url.startsWith("/props")) {
       seen.props = [...(seen.props ?? []), req.headers.authorization ?? ""];
@@ -178,7 +194,7 @@ const { listTurnModelCalls, summarizeModelCalls } = await import("../src/lib/usa
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { learnContextWindow, forgetContextWindows, contextOverflowWindow, storyContextTokens, probeCustomContextWindow } = await import("../src/lib/model-client.ts");
 const { asInteractive } = await import("../src/lib/dm/inference-gate.ts");
-const { calibrationFor, resetCalibration } = await import("../src/lib/dm/token-calibration.ts");
+const { calibrationFor, noteRefusedInput, resetCalibration } = await import("../src/lib/dm/token-calibration.ts");
 const { requestTokens } = await import("../src/lib/dm/request-fit.ts");
 
 const words = (tokens) => "word ".repeat(Math.ceil((tokens * 4) / 5)).trim();
@@ -473,6 +489,35 @@ const lastCalls = (n) =>
   assert.equal(contextOverflowWindow('{"error":{"code":400,"message":"input (70123 tokens) is larger than the max context size (65536 tokens). skipping","type":"exceed_context_size_error","n_prompt_tokens":70123,"n_ctx":65536}}'), 65_536);
   assert.equal(contextOverflowWindow('{"error":{"code":503,"message":"Loading model","type":"unavailable_error"}}'), null);
   console.log("ok: a refusal that names the window already fitted to teaches the token estimate, and the call is fitted once more");
+}
+
+// ---- 4b2. a learned ratio that is too high does not refuse a request the server counts to fit ------
+{
+  delete process.env.OPENAI_COMPAT_CONTEXT;
+  forgetContextWindows();
+  resetCalibration();
+  const exactSettings = (model) => settings({ customModel: model, customApiKey: "exact-key" });
+  const key = `custom|${base}/v1|exact`;
+  assert.equal(await probeCustomContextWindow(`${base}/v1`, "exact-key", "exact"), 8_000, "the server reports its window");
+  const big = [{ role: "system", content: words(5_000) }, { role: "user", content: "I open the door." }];
+  // The ratio was pushed to the cap (a refusal, an odd call) and the real prompt is what was estimated.
+  noteRefusedInput(key, 10_000, 40_000);
+  assert.equal(calibrationFor(key), 1.6);
+  seen.chat.length = 0;
+  seen.counted.length = 0;
+  const result = await requestDmMessage(exactSettings("exact"), big, { meta: { task: "turn" } });
+  assert.ok(!result.error, `the request went out: ${result.error?.status}`);
+  assert.equal(seen.chat.length, 1);
+  assert.equal(seen.chat[0].messages[0].content, big[0].content, "nothing was cut for a ratio the server's count disproves");
+  assert.ok(seen.counted.filter((path) => path === "/apply-template").length <= 1, `one render for the request: ${seen.counted}`);
+  assert.ok(calibrationFor(key) < 1.1, `the exact count corrected the ratio (${calibrationFor(key)})`);
+  // A request clearly under budget is never counted.
+  seen.counted.length = 0;
+  resetCalibration();
+  const small = [{ role: "system", content: words(500) }, { role: "user", content: "I open the door." }];
+  assert.ok(!(await requestDmMessage(exactSettings("exact"), small, { meta: { task: "turn" } })).error);
+  assert.equal(seen.counted.length, 0, "no render, no count");
+  console.log("ok: the server's exact count beats a learned ratio before a request is cut or refused for size");
 }
 
 // ---- 4c. the lines a turn's earlier calls left out ride on its later calls -----------

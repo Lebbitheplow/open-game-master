@@ -17,7 +17,7 @@ import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { DEED_KINDS, type DeedKind } from "./companion-values-logic.ts";
 import { BOND_MOVES, bondClaim, bondKindLine, type BondClaim } from "./story-moves-logic.ts";
 import { ARC_MARKER } from "./tool-text.ts";
-import { speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
+import { enoughLeft, speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 
 export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "fight_end", "flees", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond", "settled", "arrived", "rested", "elapsed"] as const;
 
@@ -272,7 +272,7 @@ const KIND_LINES: Record<Exclude<ClaimKind, "bond">, string> = {
 // ("I'm done for", "that's all I've got" say something else): beside a
 // turned-down attack ("No more attacks, I'm done.") they were asked again
 // instead of ending it (issue 761).
-const ENGLISH_ENDS_TURN =
+export const ENGLISH_ENDS_TURN =
   /\b(?:end(?:s|ing)?|finish(?:es|ing)?) (?:(?:my|the|his|her|their) )?turn\b|\bthat['’]?s (?:it for )?my turn\b|\bmy turn is (?:over|done)\b|\b(?:i['’]?m|i am) (?:all )?(?:done|finished)(?: for (?:now|this turn|the turn))?(?=\s*(?:[.!;\n]|$))|\bthat(?:['’]?s| is) all(?: for (?:me|now|this turn))?(?=\s*(?:[.!;\n]|$))/gi;
 
 // Words before the phrase, in its own clause, that say the turn is not ending
@@ -650,6 +650,32 @@ export function experienceFigure(quote: string, value: number): boolean {
   return after.test(quote);
 }
 
+// Coin counted is a purse's, never a wound: "Es sind zehn Goldstücke" was
+// read as ten damage or healing, and the party left while the narrator was
+// sent back (play tests r18 D#7, r19 F#5, r22 J#4). A figure in digits is
+// coin when a word for coin follows it within a word ("12 Münzen", "20 pièces
+// d'or", "15 shiny coins"). One the prose spells out ("zehn") cannot be found
+// in the quote, so there the quote must name coin and hold no word of harm or
+// healing. A metal by itself counts only right after the figure, or closing
+// the phrase: a golden blade may well strike for ten.
+const COIN_NOUNS = [
+  "(?:gold|silver|copper|platinum|electrum)\\s+(?:pieces?|coins?)(?!\\p{L})|coins?(?!\\p{L})",
+  "(?:gold|silber|kupfer|platin|elektrum)?(?:stücke?n?(?!\\p{L})|münz)",
+  "pièces?(?!\\p{L})|monedas?(?!\\p{L})|monet[ae](?!\\p{L})|moedas?(?!\\p{L})|peças?(?!\\p{L})",
+  "(?:goud|zilver|koper)stuk|munt(?:en|stuk|je)|(?:guld|gull|sølv|silver|kobber|koppar)?(?:mønt|mynt|stykke)",
+  "kolik|raha|érmé|érme|koin|keping|bonn|монет|червон|sikke",
+].join("|");
+const COIN_METALS = "gold|silver|copper|silber|kupfer|or|oro|plata|cobre|argento|ouro|goud|guld|gull|kulta|kultaa|arany|emas|óir|золот\\p{L}*|altın|gp|sp|cp|pp|gm|sm|km|po|mo|gs";
+const HARM_STEMS =
+  "schaden|treffer|trifft|treffen|getroffen|verletz|verwund|heil|damage|hit|strike|struck|bite|wound|heal|dégât|degat|bless|soin|soign|touch|daño|dano|herid|hiere|golpe|cura|dann[oi]|ferit|colpi|ferid|schade|gewond|raakt|genez|skade|skada|såre|sårar|ramme|træff|träff|läk|vahin|osuu|osum|paran|sebz|sérül|gyógy|talál|kerusakan|luka|sembuh|damáiste|gortaí|урон|ран[аеиуы]|ранит|леч|исцел|удар|hasar|yara|iyileş|vur|hp|tp|pv|pf|lp";
+export function coinFigure(quote: string, value: number): boolean {
+  const word = (body: string) => `(?<!\\p{L})(?:${body})`;
+  if (new RegExp(`(?<!\\d)${value}(?!\\d)`, "u").test(quote)) {
+    return new RegExp(`(?<!\\d)${value}\\s*(?:\\p{L}+['’]?\\s+)?${word(`${COIN_NOUNS}|(?:${COIN_METALS})(?![\\p{L}-])`)}`, "iu").test(quote);
+  }
+  return new RegExp(`${word(COIN_NOUNS)}|${word(COIN_METALS)}(?=\\s*(?:[.,;:!?]|$))`, "iu").test(quote) && !new RegExp(word(HARM_STEMS), "iu").test(quote);
+}
+
 // The claims that may act: shaped as their kind, asked for, quoting the
 // narration word for word, and naming only refs, spells, skills and
 // abilities the engine knows. Anything else is dropped, so an invented
@@ -705,7 +731,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         }
         break;
       case "amount":
-        if (!experienceFigure(claim.quote, claim.value)) {
+        if (!experienceFigure(claim.quote, claim.value) && !coinFigure(claim.quote, claim.value)) {
           kept.push(claim);
         }
         break;
@@ -880,6 +906,37 @@ export function withoutSentences(text: string, quotes: readonly string[]): strin
     .replace(/[ \t]{2,}/g, " ")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
+}
+
+const sentenceCount = (text: string) => (text.match(/[^.!?\n]+[.!?]*/g) ?? []).filter((piece) => words(piece).length > 0).length;
+
+// The parts with the sentences the quotes name cut out, as far as enough of
+// the story is left (enoughLeft). A quote that runs over several sentences
+// names a hand-off only in its last one, so when cutting all of them takes
+// the answer, only each such quote's last sentence goes. When even that
+// leaves too little, the narration stays whole, unless it was a single
+// sentence to begin with: then it is the hand-off and nothing else. Null
+// when nothing is cut.
+export function cutKeepingEnough(parts: readonly string[], quotes: readonly string[]): { parts: string[]; how: "all" | "last" | "whole" } | null {
+  const wanted = quotes.filter((quote) => squash(quote));
+  if (!wanted.length) {
+    return null;
+  }
+  const before = parts.join("\n\n").trim();
+  const cutWith = (cuts: readonly string[]) => parts.map((part) => withoutSentences(part, cuts).trim()).filter(Boolean);
+  const all = cutWith(wanted);
+  if (all.join("\n\n") === before) {
+    return null;
+  }
+  if (enoughLeft(before, all.join("\n\n"))) {
+    return { parts: all, how: "all" };
+  }
+  const last = wanted.map((quote) => (quote.match(/[^.!?\n]+[.!?]*/g) ?? []).filter((piece) => squash(piece)).at(-1) ?? quote);
+  const trailing = cutWith(last);
+  if (trailing.join("\n\n") !== before && enoughLeft(before, trailing.join("\n\n"))) {
+    return { parts: trailing, how: "last" };
+  }
+  return sentenceCount(before) <= 1 ? { parts: all, how: "all" } : { parts: [...parts], how: "whole" };
 }
 
 // A reply's prose with the narrator's asides cut out, by the reader's aside

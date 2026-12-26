@@ -27,6 +27,8 @@ const model = await fakeModel();
 model.pointAt(world);
 const ai = await aiEngine(world);
 const { updateGameSettings } = await import("../src/lib/db/campaigns.ts");
+const { onlyEndsTurn } = await import("../src/lib/dm/turn-end-words-logic.ts");
+const { ENGLISH_ENDS_TURN } = await import("../src/lib/dm/claims-logic.ts");
 
 const hero = (name) =>
   world.addHero({
@@ -527,7 +529,7 @@ await test("In a running fight, words that tell the waiting character the turn i
   const text = "Avery shifts his grip and eyes the goblin. It is your turn, Avery. What do you do?";
   const message = await playerTurn("I size the goblin up.", [reply({ text })], [[{ kind: "turn_over", quote: "It is your turn, Avery." }]]);
   assert.equal(current(), avery.id, "the turn was ended by the words that gave it");
-  assert.match(message?.content ?? "", /It is your turn, Avery\./, "the words were cut from the story");
+  assert.match(message?.content ?? "", /It is your turn, Avery\./, `the words were cut from the story: ${message?.content}`);
 });
 
 await test("A card played while the DM turn was already running is not the word its narration answers", async () => {
@@ -668,7 +670,117 @@ await test("The walk that spends the last foot of a turn whose action and bonus 
   assert.equal(current(), kara.id, "the last foot of movement left the turn open");
 });
 
+// Play test 2026-12-20 (J#11-14): the player declared a walk and a blow and
+// ended the turn in words, and Qwen3.6-35B only told the walk falling short,
+// with no call, four turns in a row; nothing ruled, so the turn stayed open.
+await test("A fight turn the player declared and ended in words, told with no call, is sent back once to the tools", async () => {
+  const goblin = await stage();
+  updateGameSettings(world.campaignId, { tableLanguage: "german" });
+  try {
+    model.words([{ acts: true, holds: false, ends: true }]);
+    world.dice(15, 4);
+    const before = corrections().length;
+    await playerTurn("Ich laufe zum Goblin, greife ihn mit dem Langschwert an und beende dann meinen Zug.", [
+      reply({ text: "Avery eilt vorwärts, kommt aber nur bis auf 25 Fuß an den Goblin heran." }),
+      reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Longsword" })] }),
+      reply({ text: "Averys Klinge trifft den Goblin an der Schulter." }),
+    ]);
+    const sent = [...new Set(corrections().slice(before).map((message) => String(message.content)))];
+    assert.equal(sent.filter((text) => text.startsWith("[System] Avery's player declared")).length, 1, sent.join("\n"));
+    assert.equal(world.encounter().turnBudget?.attacksMade ?? 0, 0, "the turn moved on after the blow");
+    assert.equal(current(), kara.id, "the declared end ended the turn once the blow was ruled");
+  } finally {
+    model.words([]);
+    updateGameSettings(world.campaignId, { tableLanguage: "english" });
+  }
+});
+
+// "I end my turn." holds no deed for the tools: a reply that calls nothing
+// left the turn on the same character, and the next words went to them again.
+await test("A player who only ends the turn has it ended by the server, with no send-back", async () => {
+  for (const [language, line] of [["english", "Ok, I end my turn."], ["german", "Dann beende ich meinen Zug."]]) {
+    await stage();
+    updateGameSettings(world.campaignId, { tableLanguage: language });
+    try {
+      const before = corrections().length;
+      await playerTurn(line, [reply({ text: retold("Avery lowers the blade and waits.") })]);
+      assert.ok(!corrections().slice(before).some((message) => String(message.content).includes("declared what")), `${language}: sent back`);
+      assert.equal(current(), kara.id, `${language}: the turn stayed on Avery`);
+    } finally {
+      updateGameSettings(world.campaignId, { tableLanguage: "english" });
+    }
+  }
+});
+
+await test("Words that end the turn beside a deed, a question or a plan are no bare end", () => {
+  const bare = (text, language = "english") => onlyEndsTurn(text, language, ENGLISH_ENDS_TURN);
+  for (const line of ["I end my turn.", "Ok then, that's my turn.", "I'm done."]) assert.ok(bare(line), line);
+  assert.ok(bare("Et je termine mon tour.", "french"));
+  assert.ok(bare("Pues termino mi turno.", "spanish"));
+  for (const line of ["I hold my ground and end my turn.", "I attack, then I end my turn.", "Should I end my turn?", "I attack."]) assert.ok(!bare(line), line);
+});
+
+// A table in a language with no list of phrasings: the words are read once,
+// so the declared turn is sent back there too.
+await test("A declared and ended turn is sent back at a table whose language has no list of phrasings", async () => {
+  const goblin = await stage();
+  updateGameSettings(world.campaignId, { tableLanguage: "italian" });
+  try {
+    model.words([{ acts: true, holds: false, ends: true }]);
+    world.dice(15, 4);
+    const before = corrections().length;
+    await playerTurn("Corro dal goblin, lo attacco con la spada lunga e poi chiudo.", [
+      reply({ text: "Avery scatta in avanti ma si ferma a pochi passi dal goblin." }),
+      reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Longsword" })] }),
+      reply({ text: "La lama di Avery colpisce il goblin alla spalla." }),
+    ]);
+    assert.ok(corrections().slice(before).some((message) => String(message.content).startsWith("[System] Avery's player declared")), "not sent back");
+    assert.equal(current(), kara.id);
+  } finally {
+    model.words([]);
+    updateGameSettings(world.campaignId, { tableLanguage: "english" });
+  }
+});
+
+await test("A declared action told with no call is not sent back for the tools when the player did not end the turn", async () => {
+  await stage();
+  updateGameSettings(world.campaignId, { tableLanguage: "german" });
+  try {
+    model.words([{ acts: true, holds: false, ends: false }]);
+    const before = corrections().length;
+    await playerTurn("Ich schaue mich nach einer Lücke in der Deckung des Goblins um.", [reply({ text: "Avery mustert den Goblin, der sein Schild hoch hält." })]);
+    assert.ok(!corrections().slice(before).some((message) => String(message.content).includes("declared what")));
+    assert.equal(current(), avery.id);
+  } finally {
+    model.words([]);
+    updateGameSettings(world.campaignId, { tableLanguage: "english" });
+  }
+});
+
+await test("A hand-off claim that quotes the whole answer leaves the table the answer, less its closing hand-off sentence", async () => {
+  const goblin = await stage();
+  world.patch(avery.id, { equipment: PAIR });
+  try {
+    world.dice(15, 4);
+    const whole = "Avery's scimitar bites deep into the goblin's side, and it staggers back. The goblin snarls and clutches the wound with both hands. Your turn ends.";
+    const message = await playerTurn(
+      "I attack the goblin with my Scimitar.",
+      [
+        reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Scimitar" })] }),
+        reply({ text: whole }),
+      ],
+      [[{ kind: "turn_over", quote: whole }], [{ kind: "turn_over", quote: whole }]],
+    );
+    assert.equal(current(), avery.id);
+    assert.match(message?.content ?? "", /scimitar bites deep/, `the whole answer was cut: ${message?.content}`);
+    assert.ok(!/Your turn ends/.test(message?.content ?? ""), "the hand-off stayed");
+  } finally {
+    world.patch(avery.id, { equipment: LONGSWORD });
+  }
+});
+
 await kit.endFight();
 model.close();
+
 world.close();
 finish();

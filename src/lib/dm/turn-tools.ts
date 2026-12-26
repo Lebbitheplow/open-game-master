@@ -300,6 +300,16 @@ export function dmTurnToolTokens(campaign: Campaign): number {
   return toolSetTokens(campaign, tuning.toolProfile, countedOrEstimated(campaign), tuning.steadyTools);
 }
 
+// Whether that cost is the narrator's own count, not the estimate.
+export function turnToolsCounted(campaign: Campaign): boolean {
+  if (campaign.settings.textProvider !== "custom") {
+    return false;
+  }
+  const endpoint = storyToolEndpoint(campaign);
+  const tuning = dmTurnTuning(campaign);
+  return turnToolSets(campaign, tuning.toolProfile, tuning.steadyTools).every((tools) => measuredToolTokens(endpoint, tools) !== null);
+}
+
 const estimatedToolCost = (tools: readonly unknown[]) => estimateTokens(JSON.stringify(tools));
 
 function storyToolEndpoint(campaign: Campaign) {
@@ -474,6 +484,48 @@ export function keepsToolsThroughFightStart(encounter: Encounter, sheets: readon
   }
   const up = encounter.order[encounter.turnIndex];
   return up?.kind === "pc" && !sheets.find((sheet) => sheet.id === up.characterId)?.isCompanion;
+}
+
+// A fight that ends inside the turn, by end_encounter or any other path (the
+// last foe down, fled or yielded), leaves no active fight while the calls so
+// far were sent the fight's list. Swapping to the out-of-fight list there
+// throws away the whole cached prompt (the tools ride in its first message,
+// ~57K tokens and ~75 s on a 64K local Qwen), and the turn is about to end:
+// the model narrates the ending, at most with a grant_item, an XP award or a
+// record_event, which both lists offer. The list changes once instead, at the
+// next turn's start, where the warm-up (turn-warmup.ts) sends it ahead.
+// Not when the players' own words already ask for what follows the fight
+// ("I finish it off, then we make camp"): a rest, a journey, a trade or the
+// loot are only in the other list, and a model held to the tools it is sent
+// cannot call one by name, so it would tell a rest nobody took. That turn is
+// sent the other list, as before.
+export function keepsToolsThroughFightEnd(sentNoFight: boolean, inEncounter: boolean, playerWords: readonly string[]): boolean {
+  return !sentNoFight && !inEncounter && !playerWords.some(asksPastFight);
+}
+
+// Words for resting, camping, travelling, trading and looting in every table
+// language, by their stems. Read at any table: a false hit costs one reading
+// of the prompt, a miss leaves the deed to the next turn.
+const PAST_FIGHT_STEMS = [
+  "rest(?:s|ing)?(?!\\p{L}|\\s+of)|sleep|camp|travel|journey|loot|buy|sell",
+  "rast|raste|schlaf|lager|reise|reist|plünder|kauf|verkauf",
+  "repos|dorm|voyag|pill|achet|achèt|vend",
+  "descans|acamp|viaj|saque|compr",
+  "ripos|accamp|viagg|sacchegg",
+  "rusten|uitrust|slaap|slapen|kamp|reizen|plunder|koop|kopen",
+  "hvil|sover?(?!\\p{L})|lejr|leir|rejse|plyndr|køb|kjøp",
+  "vila|läger|resa|plundr|köp",
+  "lepo|lepä|levä|nuku|leiri|matkus|ryöst|osta",
+  "pihen|alsz|alud|tábor|utaz|fosztogat|vásárol|elad",
+  "istirahat|tidur|kemah|perjalanan|jarah|beli|jual",
+  "scíth|codladh|campa|taisteal|creach|ceannai",
+  "отдых|отдох|спать|лагер|привал|путеш|добыч|обыск|куп|прода",
+  "dinlen|uyu|yolcul|yağma|satın",
+].join("|");
+const PAST_FIGHT = new RegExp(`(?<!\\p{L})(?:${PAST_FIGHT_STEMS})`, "iu");
+
+export function asksPastFight(words: string): boolean {
+  return PAST_FIGHT.test(words);
 }
 
 export function compactToolsThatFit(

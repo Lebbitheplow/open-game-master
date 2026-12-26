@@ -26,6 +26,7 @@ import { turnRulesMessage } from "@/lib/dm/prompt";
 import { SNAPSHOT_ACTION_TIMEOUT_MS, keepPromptHead, keepsPromptSnapshots, notePromptReuse, promptHeadKey, readyPromptHead, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
 import { relationshipRosterForPrompt } from "@/lib/dm/relationship-tools";
 import { endpointKind } from "@/lib/dm/sampling-logic";
+import { THIS_FIGHT_HEADING } from "@/lib/prompt-boundary";
 import { hasHumanDm } from "@/lib/dm/viewer";
 import { knownCustomModel, resolveCustomModel } from "@/lib/model-client";
 import { serverEnv } from "@/lib/server-env";
@@ -105,6 +106,48 @@ export async function readyTurnHead(settings: StorySettings, campaignId: string,
     return undefined;
   }
   return onNarrator(SNAPSHOT_ACTION_TIMEOUT_MS + NARRATOR_ASKS_MS, () => readyPromptHead(narratorAddress(settings), campaignId, key, firstCall));
+}
+
+// What a call built on the turn's whole prompt is sent with: the slot it is
+// pinned to, and, for a turn's first call, what it carries at its start
+// (noteTurnReuse).
+export type TurnHead = { slot?: number; opening?: { key: string; fight?: string } };
+
+// Before such a call: a turn's reply, a companion's answer to a question, an
+// out-of-character answer. The narrator may be reading its first message
+// ahead: the same one is waited for, another is stopped, and either way it is
+// the one the narrator holds after this call. The last two went out without
+// it, on whatever slot was believed to hold their prompt: after the app or
+// the server had started, a fight had ended or the rules had changed there
+// was none, and the answer read the whole prompt on the helpers' slot, or
+// with no slot named, and the next turn read it again on its own.
+// `opens`: the turn's first call to the narrator. `pinned`: a first message
+// that is the same from turn to turn; the compact set's follows the players'
+// words, so it is left alone.
+export async function takeTurnHead(
+  settings: StorySettings,
+  campaignId: string,
+  conversation: ReadonlyArray<{ role: string; content?: unknown }>,
+  tools: readonly unknown[],
+  { opens, pinned }: { opens: boolean; pinned: boolean },
+): Promise<TurnHead> {
+  const first = conversation[0];
+  if (first?.role !== "system" || typeof first.content !== "string") {
+    return {};
+  }
+  const key = turnHeadKey(settings, first.content, tools);
+  const head: TurnHead = {};
+  await settleTurnWarmup(campaignId, key);
+  if (pinned) {
+    head.slot = await readyTurnHead(settings, campaignId, key, opens);
+    if (opens) {
+      // The fight's rules, right after the rules.
+      const second = conversation[1]?.content;
+      head.opening = { key, ...(typeof second === "string" && second.startsWith(THIS_FIGHT_HEADING) ? { fight: second } : {}) };
+    }
+  }
+  noteTurnHead(campaignId, key);
+  return head;
 }
 
 // After that call: how much of the prompt the narrator reused, and for a

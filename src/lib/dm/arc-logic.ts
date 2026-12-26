@@ -2863,6 +2863,8 @@ const EVENT_LABELS: Record<ArcEventKind, string> = {
   setpiece: "set piece",
 };
 
+export const ARC_TURNING_HEADING = "GM story arc, where it stands now (secret; steer toward the [NOW] beat, never reveal or quote any of it):";
+
 // Bounded GAME STATE render. The header carries the steering instruction:
 // aim scenes at the [NOW] beat, improvise the path, never dump the plot.
 export function renderArcForPrompt(arc: StoryArc, cues?: SceneCues): string {
@@ -2873,12 +2875,26 @@ export function renderArcForPrompt(arc: StoryArc, cues?: SceneCues): string {
 // planned events were shown or held back and why, and how many beats the
 // window around [NOW] carried. `cues` is the scene as the prompt knows it;
 // without them events order by act hint alone, as the refresh passes do.
-export function renderArcPrompt(arc: StoryArc, cues?: SceneCues): { text: string; trace: ArcTrace } {
+//
+// `turningApart`: the beats with their marks and waypoints, and the planned
+// events, come back as `turning` for the part of the prompt that is read
+// afresh every turn (prompt.ts momentApart). A ticked waypoint, a beat done
+// or an event fired is ordinary play, and in the arc's own text each one had
+// the premise, the canon and the sheets read again. What is left in `text`
+// (premise, saga, coming acts, finale, cast, quests) changes when the plan is
+// rewritten. `turning` opens on a line that says it is the GM's secret, which
+// the arc's heading said for it.
+export function renderArcPrompt(
+  arc: StoryArc,
+  cues?: SceneCues,
+  options: { turningApart?: boolean } = {},
+): { text: string; turning: string; trace: ArcTrace } {
   const trace: ArcTrace = { events: [], beats: { shown: 0, total: arc.beats.length }, chars: 0, budgetChars: 0 };
   const lines = [
     "GM story arc (secret; steer scenes toward the [NOW] beat while improvising freely on the way there; never reveal, quote, or rush it). The plan follows the table, never the reverse: once play has settled, killed or left behind what a beat, event or act ahead is about, never steer back to it or stage it again; play on from what is true now, and the plan is rewritten at the chapter break. The final boss and the bosses of later acts are out of reach until their acts (the party finds their agents, traces and traps); one the party ends early all the same stays ended. When your narration actually accomplishes the [NOW] beat, call complete_beat in that same reply. A beat listed with waypoints cannot complete until every one is ticked, but they are a checklist, not a schedule: play reaches each in its own time. The server ticks them from your move_party, update_location, set_npc, npc_reaction, social_check, grant_item, purchase, tick_objective and end_encounter calls when the party reaches a place, meets a person, gains a thing, finishes an objective or wins a fight; pass the step's number as `waypoint` on that call, whatever you call the place, person or thing:",
     `Premise: ${arc.premise}`,
   ];
+  const turning = options.turningApart ? [ARC_TURNING_HEADING] : lines;
   const saga = arc.saga;
   // A saga the table ended early has no stakes left to raise and no
   // antagonist left to play: naming them every turn is how a GM kept
@@ -2905,7 +2921,7 @@ export function renderArcPrompt(arc: StoryArc, cues?: SceneCues): { text: string
       lines.push(`Previously concluded: "${prior.title}" (${prior.resolution})`);
     }
   }
-  lines.push("Main beats:");
+  turning.push("Main beats:");
   let renderedAct = 0;
   // The window: a few beats behind [NOW], more ahead, and a count for the
   // rest of the act; an act already written but not yet reached shows its
@@ -2934,10 +2950,10 @@ export function renderArcPrompt(arc: StoryArc, cues?: SceneCues): { text: string
         renderedAct = beat.act;
         const milestone = saga?.sketches.find((entry) => entry.act === beat.act)?.milestone;
         if (milestone) {
-          lines.push(`Act ${beat.act} (finished): ${milestone}`);
+          turning.push(`Act ${beat.act} (finished): ${milestone}`);
         } else {
           const actBeats = arc.beats.filter((entry) => entry.act === beat.act);
-          lines.push(
+          turning.push(
             `Act ${beat.act} (finished): ${actBeats
               .map((entry) => `${entry.text}${entry.status === "skipped" ? " [skipped]" : ""}`)
               .join("; ")}`,
@@ -2948,34 +2964,34 @@ export function renderArcPrompt(arc: StoryArc, cues?: SceneCues): { text: string
     }
     if (beat.act !== renderedAct) {
       renderedAct = beat.act;
-      lines.push(`Act ${beat.act}:`);
+      turning.push(`Act ${beat.act}:`);
       const before = hiddenBefore.get(beat.act) ?? 0;
       if (before) {
-        lines.push(`   (${before} earlier beat${before === 1 ? "" : "s"} of this act already played)`);
+        turning.push(`   (${before} earlier beat${before === 1 ? "" : "s"} of this act already played)`);
       }
     }
     if (!visible(index, beat)) {
       const after = hiddenAfter.get(beat.act) ?? 0;
       if (after && lastShownAct !== beat.act) {
         lastShownAct = beat.act;
-        lines.push(`   (...and ${after} more beat${after === 1 ? "" : "s"} in this act, in order)`);
+        turning.push(`   (...and ${after} more beat${after === 1 ? "" : "s"} in this act, in order)`);
       }
       return;
     }
     trace.beats.shown += 1;
     const detail = beat.detail ? ` | table: ${beat.detail}` : "";
-    lines.push(`${index + 1}. ${BEAT_MARKERS[beat.status]} ${beat.text}${detail}`);
+    turning.push(`${index + 1}. ${BEAT_MARKERS[beat.status]} ${beat.text}${detail}`);
     // Only the beat in play shows its checklist: the others' steps are
     // tokens spent on a road the party is not on yet.
     if (beat.status === "active" && beat.waypoints?.length) {
-      lines.push(
+      turning.push(
         `   waypoints: ${beat.waypoints
           .map((waypoint, index) => `${index + 1}. [${waypoint.done ? "x" : " "}] ${waypoint.text} (${waypoint.kind})`)
           .join(" | ")}`,
       );
     }
     if (beat.status === "active" && beat.cardId) {
-      lines.push(`   (the card this beat was written from, in full: read_card ${index + 1})`);
+      turning.push(`   (the card this beat was written from, in full: read_card ${index + 1})`);
     }
   });
 
@@ -3016,15 +3032,15 @@ export function renderArcPrompt(arc: StoryArc, cues?: SceneCues): { text: string
   // contradict.
   if (arcExhausted(arc)) {
     if (nextSketchAct(arc)) {
-      lines.push(
+      turning.push(
         "The current act is complete; the next act will be planned at the chapter break. Play a breather or transition scene that follows from what just happened, and do not open a new major storyline yourself.",
       );
     } else if (endedEarly) {
-      lines.push(
+      turning.push(
         "This saga is over, sooner than planned; a sequel saga will be planned at the chapter break. Play the aftermath of what the party actually did and let them savor it. The [skipped] beats never happened: never steer toward them, and do not open a new major storyline yourself.",
       );
     } else if (saga) {
-      lines.push(
+      turning.push(
         "The saga has concluded; a sequel saga will be planned at the chapter break. Play the aftermath and let the party savor the outcome; do not open a new major storyline yourself.",
       );
     }
@@ -3044,7 +3060,7 @@ export function renderArcPrompt(arc: StoryArc, cues?: SceneCues): { text: string
 
   const pending = arc.events.filter((event) => event.status === "pending");
   if (pending.length) {
-    lines.push(
+    turning.push(
       "Planned events (opportunities, NOT a schedule; fire one only when the fiction naturally reaches its trigger, and if the table went elsewhere, hold it, adapt it, or let it go, never bend a scene to force one):",
     );
     // The scene's own events first, the rest by act hint, inside a
@@ -3072,7 +3088,7 @@ export function renderArcPrompt(arc: StoryArc, cues?: SceneCues): { text: string
     // table of 2026-12-12: 8,000 tokens, over twenty seconds a turn).
     const arcOrder = new Map(pending.map((event, index) => [event.id, index]));
     for (const event of [...selection.included].sort((a, b) => (arcOrder.get(a.id) ?? 0) - (arcOrder.get(b.id) ?? 0))) {
-      lines.push(eventLine(event));
+      turning.push(eventLine(event));
     }
     trace.events = selection.picks;
     trace.chars = selection.chars;
@@ -3080,7 +3096,7 @@ export function renderArcPrompt(arc: StoryArc, cues?: SceneCues): { text: string
     const held = selection.picks.filter((pick) => !pick.included);
     const carded = selection.included.some((event) => event.cardId);
     if (held.length || carded) {
-      lines.push(
+      turning.push(
         `   (${held.length ? `${held.length} more planned and held back for room: ${held.map((pick) => pick.id).join(", ")}. ` : ""}An event's full card, when it came from the storyboard: read_card with its id.)`,
       );
     }
@@ -3105,6 +3121,6 @@ export function renderArcPrompt(arc: StoryArc, cues?: SceneCues): { text: string
         .join("; ")}`,
     );
   }
-  return { text: lines.join("\n"), trace };
+  return { text: lines.join("\n"), turning: options.turningApart ? turning.join("\n") : "", trace };
 }
 
