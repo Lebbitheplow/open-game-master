@@ -33,6 +33,7 @@ import { claimedAdvantage } from "@/lib/dm/pc-attack-options";
 import { giveHelp, rulingOnHelp } from "@/lib/dm/help-claim";
 import { checkTask, ruleDc, settleCheck, takeOverruled, tellRaisedDc } from "@/lib/dm/check-memory";
 import { ladderReading, outcomeMeans } from "@/lib/dm/check-outcome-logic";
+import { countTowardGoal, GOAL_HINT } from "@/lib/dm/scene-goal";
 import { heldHelp } from "@/lib/dm/help-logic";
 import { heldInspiration } from "@/lib/dm/roll-riders";
 import { mergeAdvantage } from "@/lib/dm/condition-logic";
@@ -703,12 +704,21 @@ export function handleRequestRoll(
       recordRequestedSave(campaignId, sheet.id, args.ability, roll.total >= args.dc);
     }
     const means = args.dc !== undefined ? recordTry(roll.total >= args.dc, roll.total) : null;
+    // A goal that takes several successes is counted by the server
+    // (scene-goal.ts): this roll moves it, or opens the one its reason
+    // writes. A repeated try in a fight with no goal running is told how.
+    const goal = sheet && task && checked && typeof args.dc === "number"
+      ? countTowardGoal(campaign, sheet, sheets.map((entry) => entry.name), { reason: args.reason ?? "", stems: task.stems, check: checked.skill ?? checked.tool ?? checked.ability ?? "check", dc: args.dc, total: roll.total, success: roll.total >= args.dc })
+      : null;
+    const goalHint = !goal && aiAsked && dcRuling?.repeated && getActiveEncounter(campaignId) ? GOAL_HINT : null;
     return {
       ok: true,
       total: roll.total,
       dice: outcome.terms,
       ...(args.dc !== undefined ? { dc: args.dc, success: roll.total >= args.dc } : {}),
       ...(means ? { means } : {}),
+      ...(goal ? { goal: goal.goal, ...(goal.ended ? { goalEnded: goal.ended } : {}) } : {}),
+      ...(goalHint ? { goalHint } : {}),
       // A check sent with no difficulty cannot fail: the total is read
       // against the ladder, so the telling is held to what it beats.
       ...(aiAsked && checked && args.dc === undefined ? { ladder: ladderReading(roll.total, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard")) } : {}),

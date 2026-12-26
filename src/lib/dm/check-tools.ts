@@ -41,7 +41,7 @@ import { deedUnasked, swayUnasked } from "@/lib/dm/player-word";
 import { companionCheckRefusal } from "@/lib/dm/companion-question";
 import { deedCheck, swaySkill } from "@/lib/dm/player-word-logic";
 import { npcDeceiver, seeThroughActs } from "@/lib/dm/scheme-tools";
-import { checkTask, ruleDc, settleCheck, tellRaisedDc } from "@/lib/dm/check-memory";
+import { checkTask, ruleDc, settleCheck } from "@/lib/dm/check-memory";
 import { textKey } from "@/lib/language/text-logic";
 
 // Two exploration-pillar tools that were pure narration before: a group skill
@@ -100,7 +100,6 @@ export const checkTools: ToolDef[] = [
             description: "How hard the shared task is; the server sets the DC. Prefer this over dc.",
           },
           dc: { type: "integer", description: "An exact DC, only when a specific number is called for." },
-          harder: { type: "string", description: "Only when the same task is harder than at its last try: what changed." },
           reason: { type: "string", description: "Short note on what the group is attempting." },
           ...CHECK_KEY_PROPERTIES,
         },
@@ -218,7 +217,6 @@ const groupCheckSchema = z.object({
   characterIds: z.array(z.string()).optional(),
   difficulty: z.unknown().optional(),
   dc: z.unknown().optional(),
-  harder: z.string().max(300).optional(),
   reason: z.string().optional(),
 });
 
@@ -253,10 +251,14 @@ export function handleGroupCheck(
   }
   const kind = args.skill ? "skill_check" : "ability_check";
   // A repeated try at the same task keeps its DC, for a group as for one
-  // character (check-memory.ts); a person at the console rules freely.
+  // character (check-memory.ts); a person at the console rules freely. The
+  // tool carries no field for what made a task harder (request_roll's
+  // `harder`): its definition rides the trimmed prompt, which has no room
+  // for one, and a group's task that changed is told as a new task in its
+  // reason.
   const checked = { skill: args.skill ? (findSkill(textKey(args.skill).replace(/[\s-]+/g, "_"))?.id ?? args.skill) : null, ability: args.skill ? null : (args.ability ?? null) };
   const task = checkTask(campaign, sheets.map((sheet) => sheet.name), checked, args.reason);
-  const ruling = turn.actor === "ai" ? ruleDc(campaign, task, sent.dc, args.harder) : null;
+  const ruling = turn.actor === "ai" ? ruleDc(campaign, task, sent.dc, undefined) : null;
   const dc = ruling ? { dc: ruling.dc, label: difficultyOfDc(ruling.dc) } : sent;
   // A group's check is each participant's attempt, held to the words as
   // request_roll holds one character's (invoke-roll.ts): a question sways
@@ -359,11 +361,8 @@ export function handleGroupCheck(
 
   const successes = results.filter((entry) => entry.success).length;
   const passed = successes * 2 >= results.length;
-  if (ruling) {
-    tellRaisedDc(campaign, ruling);
-  }
   // What the miss means and costs, and the try put on record.
-  const means = settleCheck(campaign, turn.id, "", checked, task, { reason: args.reason ?? "", dc: dc.dc, success: passed, total: null, group: true, ...(ruling?.raised ? { raisedFrom: ruling.raised.from } : {}) });
+  const means = settleCheck(campaign, turn.id, "", checked, task, { reason: args.reason ?? "", dc: dc.dc, success: passed, total: null, group: true });
   return {
     ok: true,
     check: args.skill ?? args.ability,
@@ -373,7 +372,7 @@ export function handleGroupCheck(
     total: results.length,
     passed,
     results,
-    ...(ruling?.note ? { dcNote: ruling.note } : {}),
+    ...(ruling?.kept ? { dcNote: `rolled at DC ${ruling.dc}, not the ${ruling.kept.sent} sent: this is the same task as before ("${ruling.kept.prior.reason}"), and a repeated try keeps its DC. A task that has changed is told as the new task it is in reason.` } : {}),
     ...(means ? { means } : {}),
     note: passed
       ? `The group succeeds: ${successes} of ${results.length} made it, at least half. Narrate the shared success.`

@@ -215,7 +215,7 @@ await test("F57: a failed group check names a price, and its repeated try keeps 
   world.clearDice();
   const again = rollResult();
   assert.equal(again.dc, 15, "the group's repeated swim got harder");
-  assert.match(again.dcNote, /^rolled at DC 15, not the 25 sent/);
+  assert.match(again.dcNote, /^rolled at DC 15, not the 25 sent.*A task that has changed is told as the new task it is in reason\.$/);
   assert.equal(again.passed, true);
 });
 

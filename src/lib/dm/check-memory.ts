@@ -61,9 +61,10 @@ export function checkTask(campaign: Campaign, partyNames: readonly string[], che
 // The DC an AI GM's check is rolled at: a repeated try at the same task
 // keeps the DC it had, unless the call says what made it harder, and then
 // the table is told.
-export function ruleDc(campaign: Campaign, task: { key: string; stems: string[] }, sent: number, harder: string | undefined): DcRuling & { note: string | null } {
-  const ruling = keptDc(priorTry(checkMemory(campaign.id), task.key, task.stems), sent, harder);
-  return { ...ruling, note: keptDcNote(ruling) };
+export function ruleDc(campaign: Campaign, task: { key: string; stems: string[] }, sent: number, harder: string | undefined): DcRuling & { note: string | null; repeated: boolean } {
+  const prior = priorTry(checkMemory(campaign.id), task.key, task.stems);
+  const ruling = keptDc(prior, sent, harder);
+  return { ...ruling, note: keptDcNote(ruling), repeated: prior !== null };
 }
 
 // The line the table reads when a task got harder, posted as the roll is made.

@@ -836,7 +836,7 @@ const OMITTED_ON_PURPOSE = {
   // the roller stands in (src/lib/dm/place-light.ts rollerLight). Only the
   // model is held to naming the sense in the dark; a person at the console
   // rules the light as they see the scene, and sets the sense to match.
-  group_check: ["seenIn", "harder"],
+  group_check: ["seenIn"],
   // What a companion holds to is set by the class and alignment the form
   // does offer; the model alone may replace it, as a list of objects no form
   // field takes (issue 503). A hidden employer is a storyteller secret the

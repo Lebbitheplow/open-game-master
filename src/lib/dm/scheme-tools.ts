@@ -2,7 +2,7 @@ import { z } from "zod";
 import { campaignSeats, type Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getNpcByName } from "@/lib/db/npcs";
-import { getSheetById, listSheets } from "@/lib/db/sheets";
+import { listSheets } from "@/lib/db/sheets";
 import {
   getRelationship,
   listRelationships,
