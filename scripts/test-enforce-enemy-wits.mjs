@@ -351,6 +351,23 @@ await test("with no usable answer from the monster's model the engine plays the 
   assert.ok(monsterCall().messages[1].content.includes(`\n\nHow it fights: Likely target: Kara (id ${kara.id}).\n\n`), monsterCall().messages[1].content);
 });
 
+await test("the monsters' pass reads sides as the rest does: a creature on the party's side strikes the enemies, and an enemy may be sent at it", async () => {
+  const [goblin, ally] = await stage(2);
+  setEncounterSides(world.encounter().id, { ...world.encounter().sides, [ally.id]: "party" });
+  kit.place(ally.id, POST[0], POST[1] + 1);
+  kit.saveEncounter({ ...world.encounter(), legendary: { ...world.encounter().legendary, due: [goblin.id, ally.id] } });
+  model.script([failure(500), failure(500)]);
+  dice(2, 2);
+  const ran = await playMonsterTurns(world.campaign());
+  clearDice();
+  const said = ran.notes.join(" ");
+  assert.match(said, new RegExp(`${goblin.displayName} attacks ${ally.displayName}`), said);
+  assert.match(said, new RegExp(`${ally.displayName} attacks ${goblin.displayName}`), said);
+  assert.ok(!monsterCall().messages[1].content.includes("Kara"), "a creature on the party's side is not shown its friends to strike");
+});
+
+// ---- never a refusal (the ruling's last sentence) ----
+
 await test("the storyteller's own choice of target is never refused for wits: a wolf may go for the far hero, a goblin for the unhurt one", async () => {
   const ai = (turn, name, args) => {
     const sheets = listSheets(world.campaignId);
