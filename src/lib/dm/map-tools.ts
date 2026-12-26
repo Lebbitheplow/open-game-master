@@ -282,7 +282,7 @@ export function createBattleMapForEncounter(
   const featuresLine = dressed ? placedFeaturesLine(dressed.placed) : "";
   const positions = [...declaredAt].map(([name, spot]) => {
     const said = declared.find((entry) => entry.who === name);
-    return `${name} ${said?.relation === "behind" ? "behind" : said?.relation === "front" ? "in front of" : "at"} ${said?.person ? said.target : `the ${said?.target.toLowerCase()}`} (${spot.x},${spot.y})`;
+    return `${name} ${said?.relation === "behind" ? "behind" : said?.relation === "front" ? "in front of" : "at"} ${said?.person ? said.target : `the ${said?.target ?? "place they named"}`} (${spot.x},${spot.y})`;
   });
   return {
     map,

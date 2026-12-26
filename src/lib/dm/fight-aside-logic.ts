@@ -14,7 +14,8 @@
 // on the speaker's own turn, no card to resolve or give back, and nothing a
 // turn waits on.
 //
-// Pure, no "@/" imports.
+// Pure: the names helper and nothing else.
+import { isConditionNamed } from "@/lib/srd/feature-names";
 
 // Short enough to be a breath, long enough for a sentence or two.
 export const ASIDE_MAX_CHARS = 200;
@@ -37,7 +38,7 @@ export function asideProblem(input: { inFight: boolean; currentHp: number; condi
   if (input.currentHp <= 0) {
     return "down";
   }
-  if (input.conditions.some((entry) => SPEECHLESS.includes(entry.trim().toLowerCase()))) {
+  if (input.conditions.some((entry) => SPEECHLESS.some((name) => isConditionNamed(entry, name)))) {
     return "speechless";
   }
   return input.length > ASIDE_MAX_CHARS ? "long" : null;

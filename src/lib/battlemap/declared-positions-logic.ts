@@ -17,6 +17,7 @@
 //
 // Pure, for scripts/test-place-features.mjs.
 import { TERRAIN, tileIndex } from "@/lib/battlemap/types";
+import { namesPattern, words } from "@/lib/language/text-logic";
 
 type XY = { x: number; y: number };
 
@@ -51,10 +52,9 @@ const PLACING: Array<[RegExp, Relation]> = [
   [/\b(?:to the side of|beside|next to|at|by|in|on|against|under|near)\b/i, "at"],
 ];
 
-const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-// A name as a player writes it: whole, or its first word.
-const nameWords = (name: string) => [name, name.split(/\s+/)[0]].filter((entry, at, all) => entry && all.indexOf(entry) === at);
-const mentions = (sentence: string, name: string) => nameWords(name).some((word) => new RegExp(`(?<![\\p{L}\\p{N}])${escape(word)}(?![\\p{L}\\p{N}])`, "iu").test(sentence));
+// A name as a player writes it: whole, or its first word, at a word's edge
+// by Unicode and in either apostrophe (text-logic.ts namesPattern).
+const mentions = (sentence: string, name: string) => namesPattern([name, words(name)[0] ?? name], "iu").test(sentence);
 
 // `lines`: oldest first; `speaker` is the hero's name for a player's line and
 // null for the GM's narration. `names`: every combatant on the party's side.
