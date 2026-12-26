@@ -178,6 +178,52 @@ local server such as Speaches or openedai-speech. In **Admin > Speech**:
 Press **Test narration** before you save. Campaigns pick from the voices the server
 lists, or type a custom one.
 
+#### Phonon: no GPU, fifteen languages
+
+[Phonon](https://github.com/gradium-ai/xn-ptts) is a small speech engine that
+runs on the CPU and comes with an OpenAI-compatible server. It speaks languages
+Kokoro does not, German, Dutch, Polish, Swedish and Korean among them.
+
+1. **Start the service.** In English:
+
+   ```bash
+   docker run -d --name phonon -p 8880:8880 \
+     -e PTTS_LANG=en -e PTTS_QUANT=q8 -e PTTS_IGNORE_SPEED=true \
+     ghcr.io/gradium-ai/ptts-openai-server:latest
+   ```
+
+   One container speaks one language. For another, name the language and its
+   model, here Spanish:
+
+   ```bash
+   docker run -d --name phonon -p 8880:8880 \
+     -e PTTS_LANG=es -e PTTS_MODEL=hf://gradium/phonon-40m-es -e HF_TOKEN=<your token> \
+     -e PTTS_QUANT=q8 -e PTTS_IGNORE_SPEED=true \
+     ghcr.io/gradium-ai/ptts-openai-server:latest
+   ```
+
+   These models are for non-commercial use (CC BY-NC 4.0). Hugging Face hands
+   one out once you have accepted its terms on
+   [its page](https://huggingface.co/gradium/phonon-40m-es), which is what the
+   token is for. The English one above is Apache 2.0 and needs no token.
+
+   The first start downloads the model and its voices, and the server answers
+   once they are loaded. Kokoro-FastAPI uses port 8880 too: with both on one
+   machine, give this one another, such as `-p 8881:8880`.
+
+2. **Point the server at it**, as above: **OpenAI-compatible server**, the
+   base URL `http://127.0.0.1:8880/v1` (in Docker:
+   `http://host.docker.internal:8880/v1`), and no key. **Model** can stay
+   blank, since the server lists only one. Pick a **Default voice**, because
+   a campaign that still names a Kokoro voice is read in that one.
+
+Two things differ from Kokoro. The voices have one pace: `PTTS_IGNORE_SPEED`
+keeps a narrator or a character with another pace from being refused, and is
+read at the normal one. And whispers, shouts and moods are read in the ordinary
+voice, since the server ignores the request's `instructions`. For voices of your
+own, see the
+[server's guide](https://github.com/gradium-ai/xn-ptts/blob/main/ptts-openai-server/README.md).
+
 ### Whispers, shouts and other deliveries
 
 A line is said the way the story says it is. "Behind you," she whispers, is
