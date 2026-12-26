@@ -7,11 +7,11 @@
 //
 //   - Possible: in a fight only (out of one nothing is rationed, and a check
 //     is request_roll's). On the model's turn, the thing used must be in the
-//     narration of the place the party is in (improvise-logic.ts
-//     unshownWords), within reach on the battle map (distanceFt, read from
-//     the narration: nothing used is on the map), and beside the creature it
-//     reaches; and the character's check must be able to reach the DC.
-//     Each refusal spends nothing.
+//     narration of the place the party is in or on the character's own sheet
+//     (improvise-logic.ts readScene), within reach on the battle map
+//     (distanceFt, read from the narration: nothing used is on the map), and
+//     beside the creature it reaches; and the character's check must be able
+//     to reach the DC. Each refusal spends nothing.
 //   - The roll: the character's check against that DC; against a creature,
 //     also a contest (SRD 5.1, Contests: "ability checks appropriate to their
 //     efforts", as request_roll's contest rolls it, roll-gates.ts), which the
@@ -23,7 +23,7 @@
 
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
-import { getEnemy, type Encounter } from "@/lib/db/encounters";
+import { getEnemy, listEnemies, type Encounter } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, getTokenByRef, moveToken } from "@/lib/db/battle-maps";
 import { sceneSinceSeq } from "@/lib/db/campaigns";
 import { getCurrentLocation } from "@/lib/db/locations";
@@ -46,7 +46,8 @@ import {
   improvisedHold,
   improvisedLasts,
   improvisedMaxSize,
-  unshownWords,
+  readScene,
+  sceneRefusal,
   type ImprovisedCondition,
   type ImprovisedDamage,
 } from "@/lib/dm/improvise-logic";
@@ -95,6 +96,20 @@ export type SceneCheck = {
   // Off their turn, released with the reaction.
   released: boolean;
 };
+
+// Everyone the scene is known to hold, by name: the character, the party and
+// the fight's creatures. Their names are never asked of the narration, and
+// never stand for the thing used (improvise-logic.ts readScene).
+function presentNames(encounter: Encounter, sheets: readonly CharacterSheet[]): string[] {
+  return [...sheets.map((entry) => entry.name), ...encounter.order.map((entry) => entry.name), ...listEnemies(encounter.id).map((enemy) => enemy.displayName)];
+}
+
+// What the character's sheet holds that an improvised action may use with no
+// word of narration: their gear and the spells they know.
+function carriedNames(sheet: CharacterSheet): string[] {
+  const casting = sheet.spellcasting;
+  return [...sheet.equipment.map((item) => item.name), ...(casting ? [...casting.prepared, ...casting.known, ...casting.cantrips] : [])];
+}
 
 export type ImproviseArgs = {
   reason?: string;
@@ -204,37 +219,58 @@ export function improviseAction(
   // The thing's distance on the battle map, and the walk there.
   let thingFt: number | null = null;
   let pay = () => {};
+  const check: { skill: string } | { ability: SaveAbility } | null = args.skill ? { skill: args.skill } : args.ability ? { ability: args.ability } : null;
   if (scene) {
+    // What the action uses, in the model's words: `scene` when it sent one,
+    // and what the character attempts either way. The server reads the thing
+    // out of `reason` itself, so a call with no scene is not sent back for
+    // one (the model's first call for a thief's work at a bound foe was), and
+    // a scene that names the thing by a word of the model's own still stands
+    // when the attempt names it as the narration does.
+    const read = (quoted: string) =>
+      readScene(quoted, { narration: scene.narration, carried: carriedNames(sheet), present: presentNames(encounter, sheets), language: scene.language });
     const quoted = (scene.quoted ?? "").trim();
-    if (!quoted) {
-      return {
-        error: "An improvised action needs scene: the thing it uses, copied from the narration ('the chandelier'). Nothing was spent.",
-        retry: true,
-      };
-    }
-    const unshown = unshownWords(quoted, scene.narration, scene.language);
-    if (unshown.length > 0) {
-      return {
-        error: `The scene's narration never shows ${unshown.map((word) => `"${word}"`).join(", ")}. Nothing was spent. A thing the narration never shows is not there: tell the player what the scene holds instead, and never stand other words of the scene in for it. Call again only when scene held the deed or your own words for a thing the narration does show: then its words for that same thing.`,
-        retry: true,
-      };
+    const named = quoted ? read(quoted) : null;
+    const attempted = named?.holds ? null : read(what);
+    // Refused by what the model named, when it named something.
+    const reading = named?.holds ? named : attempted?.holds ? attempted : (named ?? read(what));
+    if (!reading.holds) {
+      return { error: sceneRefusal(reading), retry: true };
     }
     const walkTo = boardWalk(campaign.id, encounter, sheet, scene.released);
+    // A thing found on the character's own sheet and nowhere in the scene is
+    // in their hands: 0 feet, with no word from the model.
+    const distanceFt = scene.distanceFt ?? (reading.held.length > 0 && reading.shown.length === 0 ? 0 : undefined);
+    // Everything the call still lacks, asked at once: one at a time, a call
+    // short of a distance, a check and a difficulty was sent back three
+    // times, and the turn has four calls.
+    const lacks = [
+      ...(walkTo && distanceFt === undefined ? ["distanceFt (how far the thing used is from the character, as the narration places it: 0 when they hold it, 5 only when it is beside them, never a guess)"] : []),
+      ...(check ? [] : ["skill or ability (the character's check: athletics to topple, sleight_of_hand to untie unseen, deception to bluff)"]),
+      ...(!args.targetEnemyId && !args.difficulty && !args.condition && !args.damage ? ["difficulty (very_easy to nearly_impossible: it reaches no creature, so it is a check against a DC)"] : []),
+      ...(args.targetEnemyId && args.damage && !args.damageType?.trim() ? ["damageType (bludgeoning for a falling beam, acid for a vat of it)"] : []),
+    ];
+    if (lacks.length > 1) {
+      return {
+        error: `The scene holds what the action uses. An improvised action still needs: ${lacks.join("; ")}. Nothing was spent. Send it once more with all of them.`,
+        retry: true,
+      };
+    }
     if (walkTo) {
-      if (scene.distanceFt === undefined) {
+      if (distanceFt === undefined) {
         return {
           error: "An improvised action on the battle map needs distanceFt: how far the thing used is from the character, as the narration places it (0 when they hold it, 5 only when it is beside them, never a guess). Nothing was spent.",
           retry: true,
         };
       }
-      const walk = walkTo(scene.distanceFt);
+      const walk = walkTo(distanceFt);
       if (!walk.pay) {
         return {
-          error: `The thing is ${scene.distanceFt} ft from ${sheet.name}, who can reach ${walk.reachFt} ft ${scene.released ? "with the reaction, which moves no one" : "this turn (movement left plus 5 ft)"}. Nothing was spent. Tell the player it is out of reach, and what they can reach instead.`,
+          error: `The thing is ${distanceFt} ft from ${sheet.name}, who can reach ${walk.reachFt} ft ${scene.released ? "with the reaction, which moves no one" : "this turn (movement left plus 5 ft)"}. Nothing was spent. Tell the player it is out of reach, and what they can reach instead.`,
           refused: "rules",
         };
       }
-      thingFt = scene.distanceFt;
+      thingFt = distanceFt;
       pay = walk.pay;
     }
   }
@@ -243,7 +279,6 @@ export function improviseAction(
     spendAction();
     pay();
   };
-  const check: { skill: string } | { ability: SaveAbility } | null = args.skill ? { skill: args.skill } : args.ability ? { ability: args.ability } : null;
   if (!check) {
     return {
       error: "An improvised action names the character's check: skill (athletics to topple, sleight_of_hand to untie unseen, deception to bluff) or an ability. Nothing was spent.",
