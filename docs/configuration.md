@@ -523,9 +523,9 @@ Players and GMs who do not run the server have per-item exports instead:
   a reading copy; play state (messages, sheets, floor, clock) has no file
   export and moves only with the database.
 - The same dialog's Campaign data (`.json`) writes the party, places, people,
-  their portraits, quests, fights and the times the party split up as data
-  another program can read. No server imports it back. Its fields are listed in
-  `src/lib/export/campaign-data-logic.ts`.
+  their portraits, quests, fights, the times the party split up and the theme
+  the table wears as data another program can read. No server imports it back.
+  Its fields are listed in `src/lib/export/campaign-data-logic.ts`.
 
 ## Upgrading
 
