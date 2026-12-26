@@ -190,7 +190,10 @@ export function handleEnemyAttack(
   // Confusion's lash-out, a legendary strike) makes its first one instead of
   // being refused for want of a name (issue #666: a confused goblin with a
   // scimitar and a shortbow never lashed out).
-  engine: { anySide?: boolean; pickAttack?: boolean } = {},
+  // `stay`: it attacks from where it stands and never walks in (an ally
+  // nobody played, encounter-tools.ts allyTurnUnplayed): out of reach, the
+  // attack is refused with the stop a held ground gives.
+  engine: { anySide?: boolean; pickAttack?: boolean; stay?: boolean } = {},
 ): ToolResult {
   // An answer still waiting on the reaction to an earlier hit lands before
   // this attack: the attack is done after the hit, so a reaction's moment has
@@ -369,6 +372,7 @@ export function handleEnemyAttack(
       haste: hasteSwing,
       ...(swallowing ? { swallowing: { maxSize: swallowing.maxSize } } : {}),
       ...(args.charged ? { charged: true } : {}),
+      ...(engine.stay ? { stay: true } : {}),
       sheets,
       sheetsById,
     });
@@ -522,7 +526,7 @@ export function handleEnemyAttack(
   // refused when the target is still out of reach or range.
   // A decision point inside the enemy's turn (issue 264): while a
   // character holds a readied action, an enemy out of reach stays put.
-  const spatial = approachTarget(campaign, encounter.id, enemy, target.id, leadProfile(profiles), readiedHolder(campaign.id));
+  const spatial = approachTarget(campaign, encounter.id, enemy, target.id, leadProfile(profiles), engine.stay ? { holder: enemy.displayName, trigger: "staying where it stands" } : readiedHolder(campaign.id));
   if (spatial.blocked) {
     // Where the walk left it and what its walk drew: dropped here, the model
     // heard of neither though the token had moved (issue #666).
