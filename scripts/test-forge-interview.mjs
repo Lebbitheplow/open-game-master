@@ -218,6 +218,21 @@ await test("A model that fails is an error to show, never a crash, and writes no
   assert.equal(snapshot(), before);
 });
 
+await test("Every word of the interview screen is in the six catalogs, and the Russian one speaks to its reader politely throughout.", () => {
+  const read = (file) => fs.readFileSync(new URL(`../src/${file}`, import.meta.url), "utf8");
+  const said = [...read("app/workshop/world/ForgeInterview.tsx").matchAll(/\bt\(\s*("(?:[^"\\]|\\.)*")/g)].map((found) => JSON.parse(found[1]));
+  assert.ok(said.includes("Looks for the weak point in what you say"), "the scan reads the screen's words");
+  for (const language of ["de", "es", "fr", "ru", "tr", "zh"]) {
+    const { messages, plurals } = JSON.parse(read(`lib/i18n/${language}.json`));
+    assert.deepEqual(said.filter((text) => !messages[text] && !Object.keys(plurals).some((key) => key.split("\0").includes(text))), [], `${language}.json has them all`);
+  }
+  // The catalog says "вы": a line that says "ты", or orders like a friend,
+  // reads as another program's.
+  const familiar = /(?<!\p{L})(ты|тебя|тебе|тобой|тво(й|я|ё|и|их|им|его|ей|ему|ю)|сократи)(?!\p{L})/iu;
+  const { messages } = JSON.parse(read("lib/i18n/ru.json"));
+  assert.deepEqual(Object.values(messages).filter((text) => typeof text === "string" && familiar.test(text)), []);
+});
+
 server.close();
 db.prepare("SELECT 1").get();
 finish();

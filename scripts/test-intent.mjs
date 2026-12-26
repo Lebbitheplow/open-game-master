@@ -242,9 +242,11 @@ test("the badge names the mark its wits pick, with the attack that reaches it", 
     assert.equal(likelyIntent({ stats: wightStats, conditions: [], wits }, actor, [near, hurt]).targetTokenId, "t-near", String(wits));
   }
   // Too far to close on: it finishes them with the bow.
-  const shot = likelyIntent({ stats: wightStats, conditions: [], wits: "ordinary" }, actor, [near, { ...hurt, x: 20 }]);
+  const shot = likelyIntent({ stats: wightStats, conditions: [], wits: "ordinary" }, actor, [near, { ...hurt, x: 16 }]);
   assert.equal(shot.targetTokenId, "t-hurt");
   assert.equal(shot.verb, "Longbow");
+  // Past the bow as well (a block that prints no range shoots 60 feet).
+  assert.equal(likelyIntent({ stats: wightStats, conditions: [], wits: "ordinary" }, actor, [near, { ...hurt, x: 20 }]).targetTokenId, "t-near");
   // A hero its side has not found is passed over, hurt or not.
   assert.equal(likelyIntent({ stats: wightStats, conditions: [], wits: "ordinary" }, actor, [near, { ...hurt, hidden: true }]).targetTokenId, "t-near");
 });

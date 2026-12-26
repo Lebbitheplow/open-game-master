@@ -1,20 +1,17 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import { COWERING } from "@/lib/srd/genre-b-conditions";
-import { tokenSides } from "@/lib/dm/combatant";
 import { allyBeside } from "@/lib/dm/side-allies";
+import { enemyMoveTraits } from "@/lib/dm/enemy-move-traits";
 import { getEncounter, listEnemies, patchEnemyConditions, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, getTokenByRef, listTokens, moveToken, resetTurnBudgets } from "@/lib/db/battle-maps";
 import { findPath, reachableTiles, walkPathWithBudget } from "@/lib/battlemap/movement";
 import { hasLineOfSight } from "@/lib/battlemap/los";
 import { bestFiringPosition } from "@/lib/battlemap/tactics";
 import { occupiedTiles } from "@/lib/battlemap/view";
-import { climbsFrom, crawlingTraits, swimsFrom, type BattleToken, type MoveTraits } from "@/lib/battlemap/types";
+import { crawlingTraits, type MoveTraits } from "@/lib/battlemap/types";
 import { footprintDistance, enemyFootprint, nearestFootprintTile, type Footprint } from "@/lib/battlemap/footprint";
 import { tokenFootprint } from "@/lib/dm/board-reach";
 
-import { passableTiles } from "@/lib/battlemap/passage";
-import { getSheetById } from "@/lib/db/sheets";
-import { sheetSize } from "@/lib/srd";
 import { instancesOf, removeConditions, type ConditionMeta } from "@/lib/dm/condition-logic";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { resolvePcOpportunityWalk } from "@/lib/dm/opportunity";
@@ -25,7 +22,7 @@ import { endsOwedTurn, markEnemyActed } from "@/lib/dm/can-act";
 import { forgetEnemyTurns } from "@/lib/dm/enemy-turn-logic";
 import { FLEEING, TURNED, fearDistance } from "@/lib/dm/flee-logic";
 import { aggressiveSteps } from "@/lib/dm/enemy-aggressive";
-import { missileDeflection, zoneStepsFor } from "@/lib/dm/zone-rules";
+import { missileDeflection } from "@/lib/dm/zone-rules";
 import { zonesAfterMove } from "@/lib/dm/zone-triggers";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { AttackStop } from "@/lib/dm/turn-lines-logic";
@@ -38,6 +35,8 @@ import type { AttackStop } from "@/lib/dm/turn-lines-logic";
 // Disengage this turn). A model that never calls move_token still gets
 // spatially honest enemies. Must not import encounter-tools or map-tools
 // (they import this).
+
+export { enemyMoveTraits };
 
 type XY = { x: number; y: number };
 
@@ -381,38 +380,4 @@ export function reachesThisTurn(campaign: Campaign, encounterId: string, enemy: 
 export function enemyAllyNear(encounterId: string, enemyId: string, targetRef: string): boolean {
   // Its side's, not its kind's (side-allies.ts, issue 503).
   return allyBeside(encounterId, { kind: "enemy", id: enemyId }, targetRef);
-}
-
-// An enemy's walking traits on the board: a swimming or climbing speed from
-// its stat block, whose spaces it may pass through (its allies', a
-// character's two sizes apart, src/lib/battlemap/passage.ts), and, for a
-// creature larger than one square, squeezing where one size smaller fits.
-export function enemyMoveTraits(width: number, tokens: BattleToken[], mover: BattleToken, encounterId: string): MoveTraits {
-  const enemies = new Map(listEnemies(encounterId).map((entry) => [entry.id, entry]));
-  const sizeOf = (token: BattleToken): string | undefined => {
-    if (token.kind === "enemy") {
-      return enemies.get(token.refId)?.stats.size;
-    }
-    if (token.kind === "pc") {
-      const sheet = getSheetById(token.refId);
-      return sheet ? sheetSize(sheet) : undefined;
-    }
-    return undefined;
-  };
-  const footprintOf = (token: BattleToken) =>
-    token.kind === "enemy" ? enemyFootprint(enemies.get(token.refId)) : tokenFootprint(token);
-  // The creature walking. A rider's token is walked only by its mount, on
-  // the mount's legs (issue 1055, ruling 2), so a crocodile's swim speed is
-  // the pair's: read from the goblin on its back, the pair waded.
-  const standing = enemies.get(mover.refId);
-  const walker = standing?.ridesEnemyId ? (enemies.get(standing.ridesEnemyId) ?? standing) : standing;
-  const speed = walker?.stats.speed;
-  // And what the spell areas on the board make of each step (zone-rules.ts).
-  return zoneStepsFor({
-    swims: swimsFrom(speed),
-    climbs: climbsFrom(speed),
-    ...(mover.movement === "fly" ? { flies: true } : {}),
-    passable: passableTiles({ width, tokens, mover, footprintOf, sizeOf, sideOf: tokenSides(getEncounter(encounterId)) }),
-    squeeze: footprintOf(mover) > 1,
-  }, encounterId, "enemy", walker?.id ?? mover.refId);
 }

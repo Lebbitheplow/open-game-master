@@ -2522,7 +2522,9 @@ function playSkippedEnemyNow(
     ? foes
     : foes.flatMap((foe): Combatant[] => {
         if (foe.kind !== "sheet") {
-          return [foe];
+          // One the party has not been shown is not named by a creature
+          // fighting for the party: its badge does not mark it either.
+          return foe.side === "foe" && hidden.has(foe.id) ? [] : [foe];
         }
         const settled = settleFinding(campaign, live, enemy, foe.sheet);
         if (settled.note) {

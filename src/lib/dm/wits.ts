@@ -11,10 +11,13 @@ import type { BattleToken } from "@/lib/battlemap/types";
 import { listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { enemyActedThisRound } from "@/lib/dm/can-act";
 import { foeRows } from "@/lib/dm/combatant";
-import { incapacitatedBy } from "@/lib/dm/condition-logic";
+import { incapacitatedBy, instancesOf, type ConditionMetaMap } from "@/lib/dm/condition-logic";
+import { charmedBy } from "@/lib/dm/enemy-profile";
 import { enemyMoveBudget } from "@/lib/dm/enemy-speed";
-import { standingLeader, witsOf, type Wits } from "@/lib/dm/intent";
+import { standingLeader, witsOf, type AimHold, type Wits } from "@/lib/dm/intent";
 import { isDefeated } from "@/lib/dm/knockout";
+import { swallowerBetween, swallowerIn } from "@/lib/dm/swallow-logic";
+import { conditionUntargetable } from "@/lib/srd/condition-effect-queries";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 
 type Fight = Pick<Encounter, "id" | "sides">;
@@ -50,10 +53,37 @@ export function unseenAim(kind: "sheet" | "enemy", conditions: readonly string[]
   return conditions.some((entry) => isConditionNamed(entry, "invisible") || (kind === "enemy" && isConditionNamed(entry, "hidden")));
 }
 
+type Held = { id: string; conditions: string[]; conditionMeta?: unknown };
+
+// What keeps a creature from striking another, of what enemy_attack would
+// refuse whatever the dice say (enemy-attack.ts): it is charmed by them, a
+// spell has them off this plane, a swallower's wall is between the two. And
+// what it is frightened of, which it does not walk toward. Without this the
+// badge named a hero the blow could never land on: a swallowed one is always
+// the most hurt.
+export function aimHold(enemy: Held, foe: Held): AimHold {
+  const meta = (enemy.conditionMeta ?? {}) as ConditionMetaMap;
+  const frightened = enemy.conditions.find((entry) => isConditionNamed(entry, "frightened"));
+  return {
+    barred:
+      charmedBy(enemy.conditions, meta, foe.id) ||
+      conditionUntargetable(foe.conditions) !== null ||
+      swallowerBetween(swallowerIn(enemy.conditions, enemy.conditionMeta), swallowerIn(foe.conditions, foe.conditionMeta), foe.id),
+    feared: frightened !== undefined && instancesOf(meta[frightened]).some((instance) => instance.source === foe.id),
+  };
+}
+
 // The squares an enemy's next walk allows, from the count its walks use:
 // what is left of its turn while its action is still to come, its speed once
-// the action is spent and its next walk is next round's.
+// the action is spent and its next walk is next round's. Lying prone, it
+// stands up first for half its speed, or crawls at half pace with too little
+// left (enemy-approach.ts standUpCost).
 export function walkTiles(encounter: Encounter, enemy: EncounterEnemy, token: BattleToken): number {
   const budget = enemyMoveBudget(encounter, enemy, token);
-  return enemyActedThisRound(encounter, enemy.id) ? budget.speedTiles : budget.tilesLeft;
+  const tiles = enemyActedThisRound(encounter, enemy.id) ? budget.speedTiles : budget.tilesLeft;
+  if (!enemy.conditions.some((entry) => isConditionNamed(entry, "prone"))) {
+    return tiles;
+  }
+  const standing = Math.ceil(budget.speedTiles / 2);
+  return tiles >= standing ? tiles - standing : Math.floor(tiles / 2);
 }
