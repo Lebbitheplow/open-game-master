@@ -79,7 +79,8 @@ import { registerFightStarter } from "@/lib/dm/turncoat";
 import { askThoseTheOpeningLeft } from "@/lib/dm/fight-opening-ask";
 import { releaseGrapplesHeldByAny } from "@/lib/dm/grapple";
 import { hasHumanDm } from "@/lib/dm/viewer";
-import { decideAmbush, rollOpeningInitiative } from "@/lib/dm/encounter-open";
+import { carryHides, decideAmbush, readyForTheFight, rollOpeningInitiative } from "@/lib/dm/encounter-open";
+import { textKey } from "@/lib/language/text-logic";
 import { heldRollUserIds, seatHolds } from "@/lib/dice/held-rolls";
 import { healthState } from "@/lib/bestiary/health";
 import {
@@ -280,6 +281,9 @@ const startArgsSchema = z.object({
   // whole fight was refused.
   surprised: z.preprocess((value) => (value === "none" || value === "enemies" || value === "party" ? value : undefined), z.enum(["none", "enemies", "party"]).optional()),
   ambush: z.preprocess((value) => (value === "enemies" || value === "party" ? value : undefined), z.enum(["enemies", "party"]).optional()),
+  // Heroes who were ready before the fight began (encounter-open.ts
+  // readyForTheFight). Anything that is no list of names is none given.
+  readied: z.preprocess((value) => (Array.isArray(value) ? value.filter((entry) => typeof entry === "string").slice(0, 12) : undefined), z.array(z.string()).optional()),
   scene: z.string().max(40).optional(),
   // Feet between the party and the nearest enemy as the fight opens. A
   // value that is no distance (null, "", 0 from a weak tool caller) is the
@@ -598,6 +602,14 @@ function handleStartEncounter(
     args.building ? undefined : args.scene,
   );
 
+  // What the heroes did before the fight carries into it (encounter-open.ts):
+  // a hide that beats the foes' passive Perception, and a readied action,
+  // which is advantage on the initiative rolled below.
+  const startsHidden = carryHides(campaign, enemies.filter((enemy) => !isKnockedOut(enemy)), sheets, encounter.surprisedIds);
+  const readyRefs = new Set((args.readied ?? []).map((ref) => textKey(ref)));
+  // Named on the call (the console's field), or ready already by a Ready
+  // taken before the fight (object-actions.ts readyAction).
+  const ready = readyForTheFight(campaign, sheets.filter((sheet) => readyRefs.has(textKey(sheet.id)) || readyRefs.has(textKey(sheet.name))), encounter.surprisedIds, sheets);
   // The AI's fight rolls its initiative now, for every character whose dice
   // the server rolls, so the fight opens in this same call; a player who
   // holds their own dice is asked, as at the console.
@@ -661,6 +673,8 @@ function handleStartEncounter(
     ...(placed?.distance ? { distance: placed.distance } : {}),
     ...(placed?.building ? { building: placed.building } : {}),
     ...(ambushLines.length ? { ambush: ambushLines.join(" ") } : {}),
+    ...(startsHidden.length ? { startsHidden: startsHidden.join(" ") } : {}),
+    ...(ready.length ? { readied: `${ready.join(", ")} ${ready.length === 1 ? "was" : "were"} ready before the fight began: initiative with advantage, which the roll's card says.` } : {}),
     ...(awaySheets.length
       ? { absent: `${awaySheets.map((sheet) => sheet.name).join(", ")}: not at this fight, with no initiative and no token. When the story brings one here, ${actor === "ai" ? "call request_roll kind=initiative for them" : "ask for their initiative"} and they join the order and the board.` }
       : {}),

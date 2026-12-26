@@ -104,7 +104,9 @@ export type ConditionEffectRow = {
   paramResistance?: boolean;
   // Advantage / disadvantage on the holder's saves or checks, optionally
   // per-ability (haste: advantage on DEX saves; enlarged: advantage on STR).
-  advantageOn?: Array<{ kind: "save" | "check"; ability?: SaveAbilityId }>;
+  // "initiative": on the initiative roll alone, not on every Dexterity check
+  // (ready for the fight).
+  advantageOn?: Array<{ kind: "save" | "check" | "initiative"; ability?: SaveAbilityId }>;
   // An "attack" grant counts on an attack roll made with that ability.
   disadvantageOn?: Array<{ kind: "save" | "check" | "attack"; ability?: SaveAbilityId }>;
   // Attack rolls AGAINST the holder are made at disadvantage (blur,

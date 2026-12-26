@@ -95,6 +95,13 @@ export const COMBAT_ADJUDICATIONS: CatalogEntry[] = [
         host: { feature: "fightAbsent" },
       },
       {
+        name: "readied",
+        label: "Ready before it began",
+        kind: "characters",
+        help: "Heroes who had an action readied or a weapon aimed before the fight: they roll initiative with advantage, and their roll says why.",
+        host: { feature: "fightReadied" },
+      },
+      {
         name: "ambush",
         label: "Ambush",
         kind: "select",
@@ -364,7 +371,7 @@ export const COMBAT_ADJUDICATIONS: CatalogEntry[] = [
       { name: "mix", label: "Each target's form", kind: "summonMix", host: { feature: "summonPicker" }, help: "Animate Dead's bones or corpse, Animate Objects' sizes: how many of each, within the slot. Leaves Choice and How many unread." },
       { name: "ritual", label: "As a ritual", kind: "boolean", help: "A summoning ritual (Find Familiar, Unseen Servant, Phantom Steed): ten minutes longer and no slot spent, for a caster who casts rituals." },
       { name: "endSpell", label: "Dispel Magic ends", kind: "text", help: "The one spell to end when the target holds several; empty ends them all." },
-      { name: "renew", label: "Cast it again", kind: "boolean", help: "The spell still runs on the target from this caster: cast it anyway and start its time over." },
+      { name: "renew", label: "Cast it again", kind: "boolean", help: "The spell still runs on the target from this caster: cast it anyway and start its time over.", host: { feature: "castRenew" } },
       // Where Spiritual Weapon's weapon appears, as the AI GM can say it
       // (issue 659).
       ...WEAPON_SQUARE_FIELDS,

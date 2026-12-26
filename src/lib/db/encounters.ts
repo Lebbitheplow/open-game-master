@@ -480,6 +480,16 @@ export function getActiveEncounter(campaignId: string): Encounter | null {
   return row ? mapEncounter(row) : null;
 }
 
+// When the campaign's last fight ended, or null when it has had none: what
+// a roll is older or newer than (src/lib/dm/encounter-open.ts carryHides
+// reads a hide made since).
+export function getLastFightEndTime(campaignId: string): string | null {
+  const row = getDatabase()
+    .prepare(`SELECT updated_at FROM encounters WHERE campaign_id = ? AND status = 'ended' ORDER BY updated_at DESC LIMIT 1`)
+    .get(campaignId) as { updated_at?: string } | undefined;
+  return row?.updated_at ?? null;
+}
+
 // The fight that closed last, for a call that arrives after the server has
 // already closed it (src/lib/dm/encounter-tools.ts handleEndEncounter).
 export function getLatestEndedEncounter(campaignId: string): Encounter | null {

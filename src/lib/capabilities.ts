@@ -247,6 +247,11 @@ export const SERVER_FEATURES = {
   // older host strips the field unread and stages everyone the console's
   // "Not at this fight" named, so it stays hidden there.
   fightAbsent: true,
+  // Who was ready before a fight began (start_encounter's readied, arc run
+  // F141) and a buff cast again while it runs (cast_buff's renew, F112): an
+  // older host strips both unread, so the console's fields stay hidden there.
+  fightReadied: true,
+  castRenew: true,
   // A fight with the party inside a building (issue 743): the console's two
   // questions. An older host drops start_encounter's building unread and opens
   // the fight on open ground, so they stay hidden there.

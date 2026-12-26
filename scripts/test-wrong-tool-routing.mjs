@@ -321,7 +321,10 @@ await test("in a fight the GM's Stealth check on the character's own turn is sen
   sentTo(await asks(brom, "I duck behind the cart and hide.", "request_roll", { characterId: brom.id, kind: "skill_check", skill: "stealth", dc: 12, reason: "hiding behind the cart" }), "take_action", /action "hide"/);
   sentTo(await asks(brom, "I grab the goblin and hold it.", "request_roll", { characterId: brom.id, kind: "skill_check", skill: "athletics", againstEnemyId: goblin.id, reason: "grapple the goblin" }), "take_action", /action "grapple" or "shove".*targetEnemyId/);
   assert.equal(rolls(), before, "neither bare check was rolled");
-  assert.deepEqual(world.sheet(brom.id).conditions, []);
+  // Hidden from the creep before the fight, which beat the goblin's passive
+  // Perception and carries in (encounter-open.ts carryHides); the two bare
+  // checks sent on added nothing.
+  assert.deepEqual(world.sheet(brom.id).conditions, ["hidden"]);
 
   // What is not one of those actions still rolls: a climb during the fight,
   // a Stealth contest against one enemy, a check off the character's turn,

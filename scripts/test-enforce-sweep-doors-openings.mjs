@@ -177,6 +177,13 @@ const OPTIONS = {
     took: (t, encounter) => t.world.enemies().length > 0 && t.world.enemies().every((enemy) => encounter.surprisedIds.includes(enemy.id)),
     says: "both goblins are surprised (surprisedIds)",
   },
+  readied: {
+    // Arc run F141: who was ready before the fight began rolls initiative
+    // with advantage, by a condition laid as the fight opens.
+    value: (t) => [t.kara.id],
+    took: (t) => t.world.sheet(t.kara.id).conditions.includes("ready for the fight"),
+    says: "Kara is ready for the fight (the condition on her sheet)",
+  },
   scene: {
     value: () => "cave",
     took: (t, encounter) => maps.getBattleMapForEncounter(encounter.id).outdoors === false,
