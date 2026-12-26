@@ -4,7 +4,7 @@ import { readWords } from "@/lib/dm/player-word-read";
 import { lineViolations } from "@/lib/dm/safety-lines-logic";
 import { tableT } from "@/lib/dm/lend-character";
 import { TABLE_LANGUAGE_NAMES } from "@/lib/schemas/game-settings-options";
-import { languageDirective, withLanguage } from "@/lib/dm/table-language-logic";
+import { languageNoteFor, withLanguage } from "@/lib/dm/table-language-logic";
 import { justRested } from "@/lib/db/clock";
 import { placeAcrossRealms } from "@/lib/realms/realm-here";
 import { hurtBy, moveBesideSpell, moveWithSpell } from "@/lib/dm/magic-arrival";
@@ -1087,9 +1087,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // the narrator had read before that prompt's end; a hybrid model goes back
     // only to a checkpoint, and read 55K tokens again (82 seconds) inside one
     // turn. A call asked again finds it last and adds none.
-    const proseLanguage = languageDirective(campaign.gameSettings.tableLanguage);
-    if (proseLanguage && !resolvesCard && turn.conversation.at(-1)?.content !== proseLanguage) {
-      turn.conversation.push({ role: "user", content: proseLanguage });
+    const languageNote = resolvesCard ? "" : languageNoteFor(turn.conversation, campaign.gameSettings.tableLanguage);
+    if (languageNote) {
+      turn.conversation.push({ role: "user", content: languageNote });
     }
     const reply: DmCallResult = resolvesCard ? cardReply(direct) : await requestDmMessage(campaign.settings, turn.conversation, {
       tools,

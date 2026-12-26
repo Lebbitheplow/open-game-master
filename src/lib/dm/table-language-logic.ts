@@ -37,8 +37,24 @@ export function withLanguage(system: string, language: TableLanguage): string {
   return directive ? `${system}\n\n${directive}` : system;
 }
 
-// The directive as a message of a turn's conversation (turn.ts): each call of
-// the turn has it last.
+// What a turn's next call ends on, or nothing when it already does. The first
+// call has the directive whole; it stays in the conversation, so the calls
+// after it are only reminded: whole each time, it put about 230 tokens on the
+// prompt for every tool a turn called, and none of a turn's own messages can
+// be dropped to make room on a small window.
+export function languageNoteFor(conversation: readonly { role?: string; content?: unknown }[], language: TableLanguage): string {
+  const directive = languageDirective(language);
+  const last = conversation.at(-1);
+  if (!directive || (last && isLanguageNote(last))) {
+    return "";
+  }
+  return conversation.some((message) => isLanguageNote(message) && message.content === directive)
+    ? `${LANGUAGE_OPENING}Everything the players will read is in ${TABLE_LANGUAGE_NAMES[language].english}, as said above.`
+    : directive;
+}
+
+// The directive, or the reminder of it, as a message of a turn's conversation
+// (turn.ts): each call of the turn has one last.
 export function isLanguageNote(message: { role?: string; content?: unknown }): boolean {
   return message.role === "user" && typeof message.content === "string" && message.content.startsWith(LANGUAGE_OPENING);
 }

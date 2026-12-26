@@ -35,6 +35,8 @@ async function test(name, fn) {
 }
 
 const NOTE = languageDirective("german");
+// What every call after a turn's first ends on: the directive is above it.
+const REMINDER = "TABLE LANGUAGE: Everything the players will read is in German, as said above.";
 const world = await openWorld({ gameSettings: { tableLanguage: "german", narrationGuard: true, ttsEnabled: false } });
 const kit = await combatKit(world);
 const kara = world.addHero({ name: "Kara", class: "fighter", level: 3, abilities: { str: 16 }, proficiencies: TRAINED, equipment: [{ name: "Longsword", qty: 1, equipped: true }] });
@@ -101,7 +103,7 @@ await test("a tool call and its narration: the second call opens on the whole of
   const { requests, turn } = await send("Ich stemme das Tor auf.", [reply({ calls: [roll()] }), reply({ text: "Das Tor gibt knirschend nach, und kalte Luft strömt heraus." })]);
   assertAppends(requests, 2);
   requests.forEach((request, at) => {
-    assert.equal(text(request.messages.at(-1)), NOTE, `call ${at + 1} ends on the language`);
+    assert.equal(text(request.messages.at(-1)), at ? REMINDER : NOTE, `call ${at + 1} ends on the language`);
     assert.equal(notes(request.messages), at + 1, "said once for each call");
   });
   // The trace of the turn tells what happened, and the note is none of it.
@@ -121,7 +123,7 @@ await test("a call refused again and again: the last call is told what was not d
   assertAppends(requests, 4);
   const last = requests[3].messages.slice(-2).map(text);
   assert.match(last[0], /^\[System\] Not done this turn/);
-  assert.equal(last[1], NOTE);
+  assert.equal(last[1], REMINDER);
 });
 
 await test("the rescue of an empty turn and the guard's rewrite after it go on from what was read", async () => {
@@ -160,7 +162,7 @@ await test("a fight begun in the turn: the second call goes on from the first", 
   ]);
   assert.ok(world.encounter(), "the fight began");
   assertAppends(requests, 2);
-  assert.equal(text(requests[1].messages.at(-1)), NOTE);
+  assert.equal(text(requests[1].messages.at(-1)), REMINDER);
 });
 
 await test("the note's distances back no figure the prose made up", () => {
