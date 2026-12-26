@@ -130,13 +130,16 @@ export function shownConditions<M extends Meta>(conditions: string[], meta: M): 
 // A write at a table without the add-on, with what the row already held of
 // it carried along. The writer read a list without them and cannot have
 // meant to take them off. One the writer does name (an undo putting back a
-// list from before the switch) is the newer word and stands.
+// list from before the switch) is the newer word and stands, and so is one
+// the write it takes back had laid (`undone`, that write's own list): kept,
+// a level undone while the add-on was off came back with the switch.
 export function keptDormant<M extends Meta>(
   written: { conditions: string[]; meta: M },
   stored: { conditions: string[]; meta: Meta },
+  undone: readonly string[] = [],
 ): { conditions: string[]; meta: M } {
   const identity = (entry: string) => trackOf(entry)?.track ?? textKey(entry);
-  const named = new Set(written.conditions.filter(isLevelUpCondition).map(identity));
+  const named = new Set([...written.conditions, ...undone].filter(isLevelUpCondition).map(identity));
   const dormant = stored.conditions.filter((entry) => isLevelUpCondition(entry) && !named.has(identity(entry)));
   if (!dormant.length) {
     return written;

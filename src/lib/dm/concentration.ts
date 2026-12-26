@@ -33,7 +33,6 @@ import { rollCharacterSave } from "@/lib/dm/forced-save";
 import { saveSaid } from "@/lib/roll-parts";
 import { textKey } from "@/lib/language/text-logic";
 import { mindSharpenerSave } from "@/lib/dm/infusion-charges";
-import { conditionConcentrationDisadvantage } from "@/lib/srd/condition-effect-queries";
 
 // Server-tracked concentration: casting a concentration spell sets it (and
 // breaks the previous one), taking damage forces the CON save server-side,
@@ -428,17 +427,6 @@ export function withoutSpellInstances(
 // Called from apply_damage after HP lands. Rolls the CON save (DC 10 or
 // half the damage, whichever is higher) with a visible dice card; dropping
 // to 0 HP breaks concentration without a save.
-// What leans this one save: a feature's advantage, strife's disadvantage, or
-// neither when both would (SRD 5.1, Advantage and Disadvantage).
-function concentrationLean(feature: string | null | undefined | false, strain: string | null): { advantage: "advantage" | "disadvantage"; reason: string } | null {
-  if (Boolean(feature) === Boolean(strain)) {
-    return null;
-  }
-  return strain
-    ? { advantage: "disadvantage", reason: `${strain}: disadvantage to keep concentration` }
-    : { advantage: "advantage", reason: `${feature}: advantage to keep concentration` };
-}
-
 export function concentrationDamageHook(
   campaign: Campaign,
   turnId: string,
@@ -495,7 +483,7 @@ export function concentrationDamageHook(
     saveSaid("keep_on", spell),
     undefined,
     null,
-    concentrationLean(warCaster ? "War Caster" : focus || (redundant ? "Redundant Systems" : null), conditionConcentrationDisadvantage(fresh.conditions)),
+    warCaster || focus ? { advantage: "advantage", reason: `${warCaster ? "War Caster" : focus}: advantage to keep concentration` } : redundant ? { advantage: "advantage", reason: "Redundant Systems: advantage to keep concentration" } : null,
     false,
     { ...(added ? { die: added } : {}), ...(floor ? { floor } : {}), purpose: "concentration" },
   );

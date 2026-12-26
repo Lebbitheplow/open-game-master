@@ -112,7 +112,7 @@ export function strikePet(input: {
     // Read again each swing: the swing before spent a one-shot rider
     // (Vicious Mockery's disadvantage on "the next attack roll"), which
     // rode every swing of the routine when it was read once.
-    const own = enemyOpportunityRiders(campaign.id, getEnemy(enemy.id) ?? enemy);
+    const own = enemyOpportunityRiders(campaign.id, getEnemy(enemy.id) ?? enemy, attack);
     const effect = effectOutcome(campaign.id, { kind: "enemy", id: enemy.id }, "attack");
     const advantage = mergeAdvantage([
       ...context.sources,

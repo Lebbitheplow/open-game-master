@@ -77,6 +77,12 @@ export function cloneCampaign(
           gameSettings: source.gameSettings,
         });
 
+  // A new campaign in a Level Up world starts with the add-on on; a copy
+  // keeps what its source's table had chosen.
+  if (created.gameSettings.levelUp !== source.gameSettings.levelUp && source.kind !== "workshop") {
+    updateGameSettings(created.id, { levelUp: source.gameSettings.levelUp });
+  }
+
   // The story's spine lives in columns rather than rows, so the import never
   // sees it. A campaign clone carries it: a copy that lost the arc, the
   // outline and the quest log would be the same world with the plot cut out.

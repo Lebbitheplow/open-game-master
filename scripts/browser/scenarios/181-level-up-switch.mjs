@@ -5,6 +5,12 @@
 // brings them back as they were. Reachable by a finger on a phone, named for
 // a screen reader, legible in the night and day themes. The seed's Clock
 // Table, one per viewport, put back as it was for the scenarios after this.
+//
+// It says the same with a content pack and without one, which is how the
+// browser jobs run. With Level Up's books installed the switch stands there
+// from the start and is thrown by hand; without them a table that never had
+// the add-on is shown none, and one that had it (a world built on Level Up)
+// can still switch it back on.
 import { axeViolations, check, eventually, openPanelTab, untilStill } from "../lib.mjs";
 
 export default {
@@ -35,8 +41,26 @@ export default {
       await untilStill(page);
     };
 
+    // Whether this server's pack holds a Level Up book, read from the library
+    // and not from the answer the panel goes by.
+    const library = await api.get(`${base}/api/content/monsters?q=shadow%20dragon%20wyrmling&all=1`);
+    const books = library.ok() && /-a5e"/.test(await library.text());
+
     try {
-      await set(true);
+      await t.open(`/campaigns/${table.id}`);
+      await eventually(() => page.locator(`${root}.cine-stage`).count(), { timeoutMs: 30_000, label: "the table's stage" });
+      if (books) {
+        await openRules();
+        check(!(await checked()), "a table that never chose it starts with the add-on on");
+        await t.tap(toggle());
+        await eventually(checked, { label: "the switch on, by hand" });
+      } else {
+        await openPanelTab(t, "settings");
+        await eventually(() => visible(page.getByRole("switch", { name: "Flanking" })).count(), { timeoutMs: 30_000, label: "the variant rules" });
+        await untilStill(page);
+        check((await addOn().count()) === 0, "a server with none of Level Up's books shows its switch");
+        await set(true);
+      }
       for (const condition of ["fatigue", "fatigue", "strife"]) {
         await invoke("set_condition", { characterId: table.hero, condition, reason: "a long march" });
       }

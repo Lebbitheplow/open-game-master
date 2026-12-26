@@ -24,6 +24,8 @@
 // attack (opportunity-wards.ts), and a War Caster's spell cast in the
 // swing's place.
 
+import type { EnemyAttack } from "@/lib/bestiary/statblock";
+import { castAbility } from "@/lib/dm/spell-retort";
 import { holdsFeature } from "@/lib/srd/feature-names";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
@@ -531,8 +533,10 @@ function spendAttackCarriers(campaign: Campaign, sheet: CharacterSheet, enemy: E
 // on it (Bane's d4 off the roll, Bless's on), exhaustion 3 or more, and
 // Sunlight Sensitivity in direct sunlight. The reaction's swing read only
 // the conditions, so a Baned goblin's swing at a fleeing hero rolled whole.
-export function enemyOpportunityRiders(campaignId: string, enemy: EncounterEnemy) {
-  const riders = conditionRollRiders(enemy.conditions, "attack");
+// `attack` says whether the swing is a spell's, which strife 4 weighs on and
+// fatigue 4 does not (spell-retort.ts castAbility).
+export function enemyOpportunityRiders(campaignId: string, enemy: EncounterEnemy, attack: Pick<EnemyAttack, "spellAttack"> | undefined) {
+  const riders = conditionRollRiders(enemy.conditions, "attack", castAbility(attack, enemy.stats));
   const worn = enemyExhaustion(enemy.conditions) >= 3;
   const sunlit = hasTrait(enemy.stats, "sunlightSensitivity") && inDirectSunlight(campaignId);
   return {

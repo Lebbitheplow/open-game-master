@@ -127,6 +127,7 @@ import { ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
 import { PLACE_DIRECTIONS, PLACE_DISTANCES } from "@/lib/overworld/places";
 import { heroFell } from "@/lib/characters/fallen-logic";
 import { personaLine } from "@/lib/backgrounds/persona-logic";
+import { hitDiceLeft, hitDicePoolsLeft } from "@/lib/srd/hit-dice-left";
 
 // The rolls the moment shows have landed and been told (issue 931): under a
 // bare "Recent rolls" the model told last round's 6 damage on the hero again
@@ -818,11 +819,10 @@ function sheetLines(sheet: CharacterSheet, playedBy: string, options: DescribeSh
           )
           .join(" / ")} (level ${sheet.level})`
       : `${classWords(sheet.class)}${sheet.subclass ? ` [${sheet.subclass}]` : ""} ${sheet.level}`;
-  const hitDiceLabel = sheet.hitDicePools?.length
-    ? sheet.hitDicePools
-        .map((pool) => `${Math.max(0, pool.total - pool.spent)}/${pool.total} ${pool.die}`)
-        .join(" + ")
-    : `${Math.max(0, sheet.hitDice.total - sheet.hitDice.spent)}/${sheet.hitDice.total} ${sheet.hitDice.die}`;
+  const hitDiceLabel =
+    hitDicePoolsLeft(sheet)
+      ?.map((pool) => `${pool.left}/${pool.total} ${pool.die}`)
+      .join(" + ") ?? `${hitDiceLeft(sheet)}/${sheet.hitDice.total} ${sheet.hitDice.die}`;
   const load = options.encumbrance
     ? encumbranceFor({
         strength: sheet.abilities.str,

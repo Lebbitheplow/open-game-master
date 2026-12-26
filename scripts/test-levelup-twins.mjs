@@ -120,6 +120,13 @@ await test("The add-on's switch is shown where the pack has a Level Up book.", a
   assert.equal(levelUpInstalled(), true);
 });
 
+await test("One a hero holds already is read and priced by its own name, offered here or not.", async () => {
+  const { magicItemLine } = await import("../src/lib/dm/item-summary.ts");
+  const { packMagicValue } = await import("../src/lib/dm/trade-value.ts");
+  assert.match(magicItemLine({ name: "Dice of the Gambler", qty: 1 }) ?? "", /gambling checks/);
+  assert.equal(packMagicValue("Dice of the Gambler")?.rarity, "uncommon", "a shop takes it for ordinary gear");
+});
+
 await test("A ley line rider is labeled but still offered: the GM places the ley lines.", () => {
   const found = searchMonsters({ q: "ley wisp" });
   assert.deepEqual(names(found), ["tob2/ley-wisp"]);

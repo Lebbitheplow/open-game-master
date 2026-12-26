@@ -95,14 +95,17 @@ export function budgetFor(
     // before the count was kept was seeded with it if it carries the field.)
     const given = held.hasteGranted ?? (held.extraActions !== undefined ? extraActions : 0);
     const gained = Math.max(0, extraActions - given);
+    // Read afresh when the caller knows: strife that eased, or an add-on
+    // switched off, in the middle of a turn holds the rest of it no longer.
+    const { either: strained, ...kept } = held;
     return {
-      ...held,
+      ...kept,
       // attacksAllowed can change mid-turn (a level-up, a lead correction);
       // the higher of the two is the fair reading, unless Slow caps it.
       attacksAllowed: slowed ? 1 : Math.max(held.attacksAllowed, allowed),
       ...(gained ? { extraActions: (held.extraActions ?? 0) + gained, hasteGranted: extraActions } : {}),
       ...(slowed ? { slowed: true } : {}),
-      ...(either ? { either: true } : {}),
+      ...((typeof shape === "number" ? strained : either) ? { either: true } : {}),
     };
   }
   return freshBudget({ ownerId, round: encounter.round, attacksAllowed: allowed, extraActions, slowed, either, actionHeld });

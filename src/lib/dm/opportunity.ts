@@ -319,7 +319,7 @@ export function resolveOpportunityAttacks(
       targetAlert: holdsFeat(sheet, "Alert"),
     });
     const light = lightOnAttack(sight, { attacker: enemy.displayName, target: sheet.name });
-    const own = enemyOpportunityRiders(campaign.id, enemy);
+    const own = enemyOpportunityRiders(campaign.id, enemy, attack);
     // Pack Tactics, as on its own turn (enemy-swing-odds.ts): an ally of the
     // creature, up and able, within 5 feet of the leaver where it left the
     // reach (SRD 5.1). The reaction's swing never read it, so a wolf beside

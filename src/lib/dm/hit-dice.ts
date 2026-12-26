@@ -38,7 +38,7 @@ import type { ToolError } from "@/lib/dm/tool-errors";
 import { sanctuaryDieBonus } from "@/lib/dm/genie-vessel";
 import { WOUND_CLOSURE, wearsWorkingItem } from "@/lib/srd/magic-items";
 import { textKey } from "@/lib/language/text-logic";
-import { conditionHitDiceCap } from "@/lib/srd/condition-effect-queries";
+import { hitDiceLeft } from "@/lib/srd/hit-dice-left";
 
 // The day after a Potion of Vitality (src/lib/dm/consumables.ts): "For the
 // next 24 hours, you regain the maximum number of hit points for any Hit
@@ -59,10 +59,7 @@ export function hitDiceRoll(
   requested: number,
   extra: { songDie?: string | null; chefDie?: string | null },
 ): { count: number; conMod: number; expression: string } | null {
-  // Fatigue 5 halves the pool: the dice are still the sheet's, out of reach
-  // while it lasts.
-  const available = Math.max(0, conditionHitDiceCap(sheet.conditions, sheet.hitDice.total) - sheet.hitDice.spent);
-  const count = Math.min(requested, available);
+  const count = Math.min(requested, hitDiceLeft(sheet));
   if (count < 1) {
     return null;
   }

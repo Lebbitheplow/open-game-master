@@ -58,6 +58,7 @@ import { fearAsRolled } from "@/lib/dm/attack-light";
 import { coverFor, coverFromPoint } from "@/lib/dm/attack-spatial";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { spendResistance } from "@/lib/dm/legendary-logic";
+import { conditionConcentrationDisadvantage } from "@/lib/srd/condition-effect-queries";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { pcMoveBudget } from "@/lib/battlemap/view";
 import { speedToTiles } from "@/lib/battlemap/movement";
@@ -383,6 +384,18 @@ function coverNote(bonus: number): string[] {
 // A character's forced save, rolled, published as a dice card and recorded
 // on the turn (when there is one: a save the clock or a damage hook rolls has
 // none).
+// Strife 2 weighs on every save made to keep concentration, whatever forces
+// it: a blow, an area (Sleet Storm), ground that shakes. An advantage of the
+// same save cancels with it (SRD 5.1, Advantage and Disadvantage).
+type SaveLean = { advantage: "advantage" | "disadvantage"; reason: string };
+function strained(claim: SaveLean | null, conditions: string[]): SaveLean | null {
+  const strain = conditionConcentrationDisadvantage(conditions);
+  if (!strain) {
+    return claim;
+  }
+  return claim?.advantage === "advantage" ? null : { advantage: "disadvantage", reason: `${strain}: disadvantage to keep concentration` };
+}
+
 export function rollCharacterSave(
   campaign: Campaign,
   turn: DmTurn | null,
@@ -425,7 +438,8 @@ export function rollCharacterSave(
   // (its sites hand no `resists`).
   // Nemesis Study: a save the detective's nemesis forces (genre-b-mystery-dossier.ts).
   const stride = extra?.purpose === "concentration" ? null : landsStrideClaim(sheet, extra?.area ? { name: extra.area } : said.from);
-  const claimed = claim ?? horrorCultSave(sheet, resists, from) ?? (diehard ? { advantage: "advantage" as const, reason: "Diehard: advantage against exhaustion" } : null) ?? nemesisClaim(campaign.id, sheet, from) ?? stride;
+  const leaned = claim ?? horrorCultSave(sheet, resists, from) ?? (diehard ? { advantage: "advantage" as const, reason: "Diehard: advantage against exhaustion" } : null) ?? nemesisClaim(campaign.id, sheet, from) ?? stride;
+  const claimed = extra?.purpose === "concentration" ? strained(leaned, sheet.conditions) : leaned;
   const waits = heldDieWaits(sheet, dc);
   const resolved = resolveRollExpression(
     {
@@ -674,6 +688,7 @@ export function rollEnemySave(
     ...(sunWeak ? ["disadvantage" as const] : []),
     ...(options.advantage ? ["advantage" as const] : []),
     ...(options.disadvantage ? ["disadvantage" as const] : []),
+    ...(record?.purpose === "concentration" && conditionConcentrationDisadvantage(enemy.conditions) ? ["disadvantage" as const] : []),
     ...(named ? ["disadvantage" as const] : []),
     ...riders.advantageSources,
     ...authored.sources,
