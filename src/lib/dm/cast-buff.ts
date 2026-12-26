@@ -8,6 +8,7 @@
 // Split out of cast-tools.ts, which re-exports it. Imports mutations (for
 // the slot spend) and must never be imported by it.
 
+import { handlePcAttack } from "@/lib/dm/pc-attack";
 import { spellNamesAt } from "@/lib/dm/cast-asked";
 import { linesThisTurn } from "@/lib/dm/player-word";
 import { castDeclared } from "@/lib/dm/slotless-cast-logic";
@@ -307,7 +308,16 @@ export function handleCastBuff(
   // the caster's side (cast-buff-allies.ts); any other buff given an enemy
   // would land on the caster instead, so it is refused unspent.
   const marking = MARKS.has(resolvedMech.mech.buff?.condition ?? "");
-  const allies = allyRowsOf(campaign.id, sheet.id, marking ? [] : [...(args.targetCharacterIds ?? []), ...(args.targetEnemyId ? [args.targetEnemyId] : [])]);
+  // A spell that makes something which strikes as it is cast (Spiritual
+  // Weapon, Arcane Sword: `withActivation`) names the creature it strikes
+  // here, and the strike is made with the casting below. Arc run F189: the
+  // enemy was refused, the weapon was laid with no attack, and the table was
+  // told the strike would cost an action later.
+  const strikeWith = marking ? null : (conditionEffectsFor(resolvedMech.mech.buff?.condition ?? "")?.grantedAttack ?? null);
+  const strikes = strikeWith?.withActivation ? strikeWith : null;
+  const fightNow = strikes && args.targetEnemyId ? getActiveEncounter(campaign.id) : null;
+  const struck = fightNow && args.targetEnemyId ? resolveTargetFoe(campaign.id, fightNow, args.targetEnemyId) : null;
+  const allies = allyRowsOf(campaign.id, sheet.id, marking ? [] : [...(args.targetCharacterIds ?? []), ...(args.targetEnemyId && !struck ? [args.targetEnemyId] : [])]);
   const sheetRefs = (marking ? (args.targetCharacterIds ?? []) : allies.rest).filter((ref) => ref !== args.targetEnemyId);
   if (args.targetEnemyId && !marking && allies.rest.includes(args.targetEnemyId)) {
     return {
@@ -661,6 +671,21 @@ export function handleCastBuff(
     return { error: `${resolvedMech.name} landed on no valid target.`, retry: true };
   }
 
+  // The strike that comes with the casting, at the creature named: the
+  // attack the spell's later bonus action repeats, made now at no further
+  // cost (pc-attack-profile.ts grantedWithActivation). Made inside this call,
+  // it never waits on a player's dice (pc-attack.ts `mayWait`).
+  const firstStrike =
+    strikes && struck && applied.includes(sheet.name)
+      ? handlePcAttack(campaign, turn, JSON.stringify({ characterId: sheet.id, targetEnemyId: struck.id, weapon: strikes.name, reason: (args.reason ?? "").slice(0, 200) }), sheets, sheetsById, new Set(), null)
+      : null;
+  const later = strikes ? `on later turns the strike is ${strikes.bonusAction ? "a bonus action" : "an action"}, never more (pc_attack, weapon '${strikes.name}')` : "";
+  const strikeNote = !strikes
+    ? null
+    : firstStrike
+      ? `The first strike was made with the casting; ${later}.`
+      : `${strikes.name} may strike once as part of this casting, at no further cost: pc_attack with weapon '${strikes.name}' and the targetEnemyId, this turn; ${later}.`;
+
   // Share Spells: a spell the Beast Master cast on themselves lands on their
   // companion too (src/lib/dm/pet-command.ts shareSpell).
   const shared = targetSheets.some((target) => target.id === sheet.id) && !warded.has(sheet.id) ? shareSpell(campaign, sheet, condition) : null;
@@ -674,6 +699,8 @@ export function handleCastBuff(
     ...(noEffect ? { noEffect } : {}),
     ...(neutralized.length ? { poisonNeutralized: neutralized } : {}),
     ...(quarry ? { quarry: quarry.displayName } : {}),
+    ...(firstStrike ? { firstStrike } : {}),
+    ...(strikeNote ? { strike: strikeNote } : {}),
     ...(maxHpGain ? { hitPoints: `+${maxHpGain} to the maximum and current hit points of each` } : {}),
     ...(polymorphForm
       ? {
