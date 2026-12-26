@@ -711,6 +711,75 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
   html:not([data-text-size="large"]) .cine-chat:has(.hand) .session-banner[data-tone="blood"]:not(.test-fight-banner) { flex-wrap: nowrap; }
   html:not([data-text-size="large"]) .cine-chat:has(.hand) .session-banner[data-tone="blood"]:not(.test-fight-banner) .session-banner-actions { flex-wrap: nowrap; width: auto; }
 }
+@media (max-width: 639px) {
+  /* The Table tab's drawer: one strip, one line, the whole of it the fold
+     button, so the story above the box has the screen. */
+  :is(.session-desk:not([data-keyboard]), .board-hand-dock) .hand[data-folded] .hand-head {
+    position: relative;
+    flex-wrap: nowrap;
+    height: 2.75rem;
+    /* Room for the arrow once, not once per pip. */
+    padding: 0 2rem 0 0.75rem;
+    border: 1px solid rgba(107, 99, 148, 0.5);
+    border-radius: 0.75rem;
+    background: var(--hand-panel);
+  }
+  /* The phone's heading breaks after its words; folded it stays one line. */
+  :is(.session-desk:not([data-keyboard]), .board-hand-dock) .hand[data-folded] .hand-head::after { content: none; }
+  /* This hero's turn, as the aim bar's chosen target wears it. */
+  :is(.session-desk:not([data-keyboard]), .board-hand-dock) .hand[data-folded][data-mine] .hand-head {
+    border-color: rgba(212, 171, 58, 0.85);
+    box-shadow: 0 0 14px rgba(212, 171, 58, 0.28);
+  }
+  :is(.session-desk:not([data-keyboard]), .board-hand-dock) .hand[data-folded] .hand-fold {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding-inline: 0.75rem;
+    justify-content: flex-end;
+    border-radius: 0.75rem;
+  }
+  :is(.session-desk:not([data-keyboard]), .board-hand-dock) .hand[data-folded] .hand-fold:focus-visible {
+    outline: 2px solid var(--color-amber-400, #fbbf24);
+    /* Inside the strip: the Hand clips what lies past its edge on a phone. */
+    outline-offset: -3px;
+  }
+  /* Name and pips lie over the button and take no touch; the name is cut with
+     an ellipsis when it does not fit. */
+  :is(.session-desk:not([data-keyboard]), .board-hand-dock) .hand[data-folded] :is(.hand-label, .hand-head-side > .hand-pip) {
+    z-index: 2;
+    pointer-events: none;
+  }
+  :is(.session-desk:not([data-keyboard]), .board-hand-dock) .hand[data-folded] .hand-label {
+    flex: 1 1 auto;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  /* The pips keep the right end, 0.25rem apart (the heading's own gap), before
+     the arrow. */
+  :is(.session-desk:not([data-keyboard]), .board-hand-dock) .hand[data-folded] .hand-head-side > .hand-pip { flex: none; }
+  /* Help and Customize both open the hand, which the strip itself does. */
+  :is(.session-desk:not([data-keyboard]), .board-hand-dock) .hand[data-folded] :is(.hand-head-side > button:not(.hand-fold), .hand-pip[data-cost] > [aria-hidden="true"]) { display: none; }
+  :is(.session-desk:not([data-keyboard]), .board-hand-dock) .hand[data-folded] .hand-head > :is([data-suggest-ask], [data-suggest-first]) {
+    z-index: 3;
+    flex: none;
+    pointer-events: auto;
+  }
+  /* The strip keeps the pips' colour alone: their words return with the open
+     Hand, and beside the name they do not fit in every language. The screen
+     reader's words stay. */
+  :is(.session-desk:not([data-keyboard]), .board-hand-dock) .hand[data-folded] .hand-pip[data-cost] { padding-inline: 0.25rem; }
+  /* Folded, the Hand keeps the strip and any reaction under it whole; with the
+     keyboard up it stays as it was. */
+  .session-desk:not([data-keyboard]):has(.hand) > div > .session-compose-hand > .session-hand-host > .hand[data-folded],
+  .board-hand-dock > .session-hand-host > .hand[data-folded] {
+    flex-shrink: 0;
+    min-height: 2.75rem;
+  }
+}
 @keyframes hand-rail-in {
   from { opacity: 0; transform: translateX(28px); }
   to { opacity: 1; transform: none; }

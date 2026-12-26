@@ -26,7 +26,7 @@ import { HandSuggestContext } from "@/app/campaigns/[campaignId]/HandSuggestMark
 import { useHints } from "@/lib/hints-pref";
 import { useSuggest } from "@/app/campaigns/[campaignId]/useSuggest";
 import { deadAllyTargets, handTargets } from "@/app/campaigns/[campaignId]/handTargets";
-import { useHandCoversBoard } from "@/app/campaigns/[campaignId]/useDocked";
+import { useHandCoversBoard, usePhone } from "@/app/campaigns/[campaignId]/useDocked";
 import { holdPendingCards, useHandChoices, useHandPending } from "@/app/campaigns/[campaignId]/useHandChoices";
 import { deriveHand, waitingHand, type HandCard, type HandGearContext } from "@/lib/battlemap/hand";
 import { cardDisplayName } from "@/lib/battlemap/hand-display";
@@ -84,6 +84,10 @@ import { turnWords } from "@/lib/battlemap/turn-words";
 // the box is always there to type in instead.
 
 const COLLAPSED_KEY = "odm:hand-collapsed";
+// The phone desk's drawer keeps its own fold: a table opened on a phone has
+// the story above the box and the Hand in one strip, and opening it there
+// says nothing of the cards on the board's dock (Hand.tsx drawer).
+const TABLE_COLLAPSED_KEY = "odm:hand-collapsed-table";
 const STORE_EVENT = "odm-hand-store";
 // The committed card's beats, in step with hand.css and hand-motion.css: the
 // card has left the fan by LEFT_MS, and its face-up copy has played, waited
@@ -188,6 +192,7 @@ function HandInner({
   composerRef,
   trackAmmo,
   leaving,
+  inDesk = false,
   edges,
   feet,
   unseen,
@@ -221,6 +226,9 @@ function HandInner({
   trackAmmo?: boolean;
   // The fight is over and the mount is about to go: the fan folds away (FOLD_MS).
   leaving?: boolean;
+  // The Hand is drawn in the desk's row, not in a slot on the staged board or
+  // the board's dock (Composer.tsx): on a phone that is the Table tab's drawer.
+  inDesk?: boolean;
   // The board's verdict from this character to each enemy (cover, flanking),
   // keyed by enemy id; absent off the map.
   edges?: Record<string, TargetEdge>;
@@ -466,10 +474,25 @@ function HandInner({
   const notice = liveNotice(noticeEntry, noticeKey);
   const noticeRef = useRef<HTMLParagraphElement>(null);
 
+  // What the commit's beat reads when it ends, not the render that started
+  // it: a card raised again by then keeps the fan out.
+  const pickedIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    pickedIdRef.current = pickedId;
+  }, [pickedId]);
+  // A card's beat belongs to the page it played on: unmounting takes its timer.
+  useEffect(() => () => window.clearTimeout(playedTimer.current), []);
+
+  // The phone's Table tab is the drawer: the desk's Hand waits in one strip
+  // until the reader opens it, and folds itself after a card so the answer it
+  // drew can be read. The board's dock keeps its cards (inDesk is the desk).
+  const drawer = usePhone() && inDesk;
+  const foldKey = drawer ? TABLE_COLLAPSED_KEY : COLLAPSED_KEY;
   // Put away until the reader says otherwise where the open cards would leave
   // them no board; once they have shown or hidden the Hand, that choice holds.
+  // The drawer has its own key and, with no choice saved, starts put away.
   const covers = useHandCoversBoard();
-  const collapsed = useSyncExternalStore(subscribeStore, () => readFlag(COLLAPSED_KEY, covers), () => false);
+  const collapsed = useSyncExternalStore(subscribeStore, () => readFlag(foldKey, drawer ? true : covers), () => false);
   // Once per account, like the tours (issue #306): only a definite "not
   // finished" from the account shows it unasked.
   const tutorialFinished = useTourFinished(HAND_TUTORIAL_ID);
@@ -580,6 +603,23 @@ function HandInner({
     });
   }, [pickedId, clearAim]);
 
+  // The fan folds away once: the hand-fold button and the drawer after a card
+  // both play it, and the flag follows the animation so the cards leave before
+  // the strip takes their place. A reader who asked for less motion gets the
+  // fold at once, as the button always gave it.
+  const foldFan = useCallback(() => {
+    if (prefersReducedMotion()) {
+      writeFlag(foldKey, true);
+      return;
+    }
+    if (folding) return;
+    setFolding(true);
+    window.setTimeout(() => {
+      writeFlag(foldKey, true);
+      setFolding(false);
+    }, FOLD_MS);
+  }, [foldKey, folding]);
+
   // Escape lets an aimed card go even when the keyboard is in no element: the
   // pressed card can be redrawn under the pointer (a search's fan) after the
   // effect above has run, leaving the focus on the page, where the hand's own
@@ -680,10 +720,10 @@ function HandInner({
       say(t("Nothing in your hand can be played right now."));
       return;
     }
-    if (collapsed) writeFlag(COLLAPSED_KEY, false);
+    if (collapsed) writeFlag(foldKey, false);
     setNoticeEntry(null);
     void askCoach({ mode: "fight", characterId: sheet.id, moves });
-  }, [sheet, cards, pools, conditions, collapsed, askCoach, say, t, undeclared]);
+  }, [sheet, cards, pools, conditions, collapsed, foldKey, askCoach, say, t, undeclared]);
 
   const pick = useCallback(
     (card: HandCard, native = false) => {
@@ -855,14 +895,20 @@ function HandInner({
       }, LEFT_MS);
       // A second card played inside the first one's beat takes the stage over.
       window.clearTimeout(playedTimer.current);
-      playedTimer.current = window.setTimeout(() => setPlayed(null), PLAYED_MS);
+      playedTimer.current = window.setTimeout(() => {
+        setPlayed(null);
+        // The drawer waits again once the card just played has left, so the
+        // reply it drew has the story to itself. A card raised in the meantime
+        // keeps the fan out.
+        if (drawer && !pickedIdRef.current) foldFan();
+      }, PLAYED_MS);
     } catch {
       say(t("Could not reach the server.", { context: "table.unreachable" }));
     } finally {
       commitBusy.current = false;
       setSending(false);
     }
-  }, [picked, raised, sheet, sending, sentence, campaignId, aim, attachedRiders, choices, signature, setPending, onReactionSent, boardName, setInput, clearAim, say, toComposer, inputBlocked, blockedReason, boardNative, turnHeld, t, suggestAsking, clearSuggest, noticeKey]);
+  }, [picked, raised, sheet, sending, sentence, campaignId, aim, attachedRiders, choices, signature, setPending, onReactionSent, boardName, setInput, clearAim, say, toComposer, inputBlocked, blockedReason, boardNative, turnHeld, t, suggestAsking, clearSuggest, noticeKey, drawer, foldFan]);
 
   const nativePanel = useMemo<BoardPanel | null>(() => {
     if (!boardNative) return null;
@@ -979,7 +1025,7 @@ function HandInner({
       if (inputBlocked) { say(blockedReason); return; }
       setBoardNative(detail.nativeChoices === true);
       boardTarget.current = targets.some(target => target.id === detail.targetId) ? detail.targetId! : null;
-      writeFlag(COLLAPSED_KEY, false);
+      writeFlag(foldKey, false);
       setArranging(false);
       setNoticeEntry(null);
       if (detail.action === "attack" || detail.action === "cast") {
@@ -1003,7 +1049,7 @@ function HandInner({
     };
     window.addEventListener(HAND_BOARD_ACTION_EVENT, receive);
     return () => window.removeEventListener(HAND_BOARD_ACTION_EVENT, receive);
-  }, [campaignId, sending, inputBlocked, blockedReason, targets, cards, signature, resetChoices, say, sheet?.id, t, locale]);
+  }, [campaignId, sending, inputBlocked, blockedReason, targets, cards, signature, resetChoices, say, sheet?.id, t, locale, foldKey]);
 
   useEffect(() => {
     if (!boardCommit) return;
@@ -1022,7 +1068,7 @@ function HandInner({
   // the same handler a board action does (above).
   const chooseSuggested = (entry: SuggestedCard<HandTargetChip>, play: boolean) => {
     if (sending || commitBusy.current || boardRequest.current) { say(t("Please wait for the current action.")); return; }
-    if (collapsed) writeFlag(COLLAPSED_KEY, false);
+    if (collapsed) writeFlag(foldKey, false);
     setReadId(null);
     setNoticeEntry(null);
     setBoardNative(false);
@@ -1072,7 +1118,7 @@ function HandInner({
   // A group held only by the turn reads like a waiting card: at full strength.
   const groupWaiting = (group: HandGroup) => Boolean(group.disabled) && group.cards.every((card) => !card.disabled || isWaiting(card));
   const openGroupCard = (group: HandGroup) => {
-    if (collapsed) writeFlag(COLLAPSED_KEY, false);
+    if (collapsed) writeFlag(foldKey, false);
     clearAim();
     setNoticeEntry(null);
     setOpenGroupId(group.id);
@@ -1111,6 +1157,10 @@ function HandInner({
       className="hand"
       data-tour="battle-hand"
       data-tutorial={showTutorial ? "true" : undefined}
+      // The strip a phone folds the Hand to, and whether it is this hero's
+      // turn on it (hand.css).
+      data-folded={collapsed ? "true" : undefined}
+      data-mine={myTurn ? "true" : undefined}
       data-group-open={openGroup ? "true" : undefined}
       // The aim panel is up: on the board the Hand holds it to its share
       // and scrolls (world.css).
@@ -1172,7 +1222,7 @@ function HandInner({
             <button
               type="button"
               onClick={() => {
-                if (collapsed) writeFlag(COLLAPSED_KEY, false);
+                if (collapsed) writeFlag(foldKey, false);
                 setTutorialAsked(true);
               }}
               aria-label={t("How the hand works")}
@@ -1185,7 +1235,7 @@ function HandInner({
             <button
               type="button"
               onClick={() => {
-                if (collapsed) writeFlag(COLLAPSED_KEY, false);
+                if (collapsed) writeFlag(foldKey, false);
                 clearAim();
                 setArranging(true);
                 setMoreOpen(true);
@@ -1201,18 +1251,11 @@ function HandInner({
               type="button"
               onClick={() => {
                 clearAim();
-                const still = prefersReducedMotion();
-                if (collapsed || still) {
-                  writeFlag(COLLAPSED_KEY, !collapsed);
+                if (collapsed) {
+                  writeFlag(foldKey, false);
                   return;
                 }
-                if (folding) return;
-                // The fan folds away first; the flag follows once it has.
-                setFolding(true);
-                window.setTimeout(() => {
-                  writeFlag(COLLAPSED_KEY, true);
-                  setFolding(false);
-                }, FOLD_MS);
+                foldFan();
               }}
               aria-expanded={!collapsed}
               aria-label={collapsed ? t("Show your hand") : t("Hide your hand")}
@@ -1249,7 +1292,7 @@ function HandInner({
           onPick={(card) => {
             // The aim bar that sends it lives in the fan's space: a put-away
             // hand comes back out for it.
-            if (collapsed) writeFlag(COLLAPSED_KEY, false);
+            if (collapsed) writeFlag(foldKey, false);
             pick(card);
           }}
         />

@@ -512,6 +512,7 @@ function ComposerInner({
             meUserId={meUserId}
             encounter={hand.encounter}
             leaving={hand.leaving}
+            inDesk={!handSlot}
             floor={floor}
             inputBlocked={inputBlocked}
             blockedReason={placeholder}

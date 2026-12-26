@@ -197,6 +197,13 @@ export async function newContext(browser, viewport, { app, toursSeen = true }) {
   await context.addInitScript((keys) => {
     try {
       for (const key of keys) localStorage.setItem(key, "done");
+      // The phone's Table tab keeps its Hand in a drawer (Hand.tsx usePhone):
+      // one strip until the reader opens it, and a scenario that plays a card
+      // there would find it shut. "0" is a table someone already opened, the
+      // state every scenario but the drawer's own expects;
+      // 186-phone-hand-drawer removes the key to read what a first visit
+      // starts with.
+      localStorage.setItem("odm:hand-collapsed-table", "0");
     } catch {
       // A page with no storage shows its tour, and settle() closes it.
     }
@@ -559,6 +566,26 @@ export async function openPanelTab(t, tab, { timeoutMs = 30_000 } = {}) {
   await eventually(() => row.count(), { label: `${tab} under More` });
   await t.tap(row);
   return "more";
+}
+
+// The phone desk's Hand waits in a strip after a card; the name over its
+// left end takes no touch, so a tap there opens it. A desktop hand is open.
+export async function openHand(t) {
+  const { page, root } = t;
+  const hand = page
+    .locator(`${root}.session-compose-hand .hand[data-folded]`)
+    .locator("visible=true")
+    .first();
+  if (!(await hand.count())) return;
+  const box = await hand.locator(".hand-head").first().boundingBox();
+  if (!box) return;
+  const at = { x: box.x + 16, y: box.y + box.height / 2 };
+  if (t.touch) await page.touchscreen.tap(at.x, at.y);
+  else await page.mouse.click(at.x, at.y);
+  await eventually(
+    async () => (await page.locator(`${root}.session-compose-hand .hand[data-folded]`).count()) === 0,
+    { label: "the Hand open" },
+  );
 }
 
 // Opens one of the table settings' named groups (src/app/campaigns/
