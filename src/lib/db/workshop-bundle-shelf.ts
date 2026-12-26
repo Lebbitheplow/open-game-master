@@ -488,11 +488,11 @@ export function writeShelfArrivals(userId: string, workshopId: string, bundle: W
     copied += 1;
   }
 
-  // The new workshop's Cast, fights, roll tables and shelves point at the
-  // monsters and items as they are called here.
-  const prep = (kind: "monster" | "item") =>
+  // The new workshop's Cast, fights, roll tables, shelves and lore point at
+  // the monsters, items and languages as they are called here.
+  const prep = (kind: "monster" | "item" | "language") =>
     [...renames].filter(([key]) => key.startsWith(`${kind}:`)).map(([key, to]) => [key.slice(kind.length + 1), to] as const);
-  renamePrepRefs(workshopId, { monster: new Map(prep("monster")), item: new Map(prep("item")) });
+  renamePrepRefs(workshopId, { monster: new Map(prep("monster")), item: new Map(prep("item")), language: new Map(prep("language")) });
 
   return {
     copied,

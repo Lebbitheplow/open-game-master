@@ -635,6 +635,11 @@ for (const table of TABLES) {
     for (const { name, speakers, sound } of LONGEST) {
       createHomebrew(tableWorld.owner.id, { kind: "language", name, data: { desc: "x".repeat(2_000), speakers, sound } });
     }
+    // One of the four follows both, the case with the most to say: the block
+    // also tells the GM to whisper what matters.
+    getDatabase()
+      .prepare("UPDATE character_sheets SET proficiencies_json = json_set(proficiencies_json, '$.languages', json(?)) WHERE id = ?")
+      .run(JSON.stringify(LONGEST.map((language) => language.name)), heroes[0].id);
     model.pointAt(tableWorld);
     await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
     if (spoken) {
@@ -656,7 +661,7 @@ for (const table of TABLES) {
       offered: first ? names(first.tools) : [],
       block,
       carries: Boolean(block) && sent.includes(inJson),
-      named: LONGEST.some((language) => sent.includes(language.name)),
+      named: LONGEST.some((language) => sent.includes(language.speakers)),
       stable: JSON.stringify(first?.messages[0] ?? null).includes("Languages in play"),
       needWithout: first && block ? requestTokens(JSON.parse(sent.split(inJson).join("")), first.tools) : null,
     };
@@ -677,10 +682,12 @@ for (const table of TABLES) {
     assert.equal(spoken.profile, "lean", `a ${window} window plays on the trimmed profile: ${spoken.error}`);
     assert.ok(plain.need !== null && spoken.need !== null, `a turn was refused for room: ${plain.error} ${spoken.error}`);
     assert.equal(plain.block, "", "a language not in play writes a block");
-    assert.equal(plain.named, false, "a language not in play is named in the call");
+    assert.equal(plain.named, false, "a language not in play is described in the call");
     assert.equal(spoken.carries, true, "the languages spoken here are in the first call of the turn");
     assert.equal(spoken.stable, false, "the block stands with the rules a local model keeps cached");
     assert.deepEqual(spoken.offered, plain.offered, "the languages cost the call a tool");
+    assert.match(spoken.block, /only Hero 1 understands it\. .*send_whisper/);
+    assert.ok(spoken.offered.includes("send_whisper"), "the block names a tool the call does not offer");
     assert.ok(added <= said + 16, `the languages added ${added} tokens to the call; their words are ${said}`);
     assert.ok(spare >= 1_500, `with two languages in play the call is ${spoken.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });

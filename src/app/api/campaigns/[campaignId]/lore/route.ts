@@ -16,6 +16,7 @@ import {
   loreBodyOverflow,
   stripSecretBlocks,
 } from "@/lib/dm/world-lore-logic";
+import { loreReaderFor } from "@/lib/dm/lore-reader";
 import { loreEntryBodySchema } from "@/lib/schemas/lore-entry";
 import { isUploadedImagePath, isUploadedPdfPath } from "@/lib/uploads";
 import { publishEphemeral } from "@/lib/events";
@@ -63,7 +64,9 @@ export async function GET(
   }
   const entries = loreVisibleTo(listLoreEntries(campaignId), dm, context.user.id);
   const aliases = dm ? loreAliasesOf(campaignId) : new Map<string, string[]>();
-  // A secret passage never crosses the wire to a player's browser.
+  // A secret passage never crosses the wire to a player's browser, nor the
+  // words of one written in a language none of their heroes reads.
+  const reader = loreReaderFor(campaignId, context.user.id);
   return Response.json({
     entries: dm
       ? entries.map((entry) => ({
@@ -73,7 +76,7 @@ export async function GET(
           aliases: aliases.get(entry.id) ?? [],
           ...(table && hasInlineDice(entry.body) ? { rolled: keptInlineTotals(campaignId, loreSubject(entry.id), entry.body) } : {}),
         }))
-      : entries.map((entry) => ({ ...entry, body: stripSecretBlocks(asRolled(entry).body) })),
+      : entries.map((entry) => ({ ...entry, body: stripSecretBlocks(asRolled(entry).body, reader) })),
   });
 }
 

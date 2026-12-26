@@ -15,6 +15,10 @@ import { checkProseT } from "@/lib/workshop/prose-check";
 import { LoreImageField, VisibilitySelect } from "@/app/workshop/lore/LoreFields";
 import { LoreKeyFields } from "@/app/workshop/lore/LoreKeyFields";
 import { CATEGORY_LABELS, type LoreDraft } from "@/app/workshop/lore/types";
+import { useTableLanguages } from "@/components/useTableLanguages";
+import { trainingLanguageLabel } from "@/lib/content/names";
+import { fenceSelection } from "@/lib/dm/lore-fences-logic";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { searchNamed } from "@/lib/language/text-logic";
@@ -69,6 +73,9 @@ export function LoreEditorForm({
   const pdfRef = useRef<HTMLInputElement>(null);
   const t = useT();
   const locale = useLocale();
+  const { languages } = useTableLanguages();
+  // An older host would send the words to every player.
+  const sealable = hostOffers(useCapabilities(), "sealedWriting");
   const [rereading, setRereading] = useState(false);
   // A rules PDF read only by the server's old reader (glyph codes for most
   // published books) is read once more by pdf.js the first time its entry
@@ -115,6 +122,21 @@ export function LoreEditorForm({
     requestAnimationFrame(() => {
       field?.focus();
       field?.setSelectionRange(next.caret, next.caret);
+    });
+  }
+
+  // The words the author selected become a passage in the language, or an
+  // empty one opens where the caret stands, ready to be written in.
+  function writeIn(language: string) {
+    const field = bodyRef.current;
+    const caret = field?.selectionStart ?? draft.body.length;
+    const next = fenceSelection(draft.body, caret, field?.selectionEnd ?? caret, language);
+    onChange({ ...draft, body: next.text });
+    setComplete(null);
+    setPreview("write");
+    requestAnimationFrame(() => {
+      field?.focus();
+      field?.setSelectionRange(next.from, next.to);
     });
   }
 
@@ -291,6 +313,12 @@ export function LoreEditorForm({
         <div className="reveal flex flex-wrap items-center gap-1.5" data-tour="lore-link">
           <AddFromList prompt={t("Link another entry")} options={linkable} onPick={insertLink} />
           <span className="text-[11px] text-stone-500">{t("Or type [[ and the first letters.")}</span>
+        </div>
+      ) : null}
+      {sealable ? (
+        <div className="reveal flex flex-wrap items-center gap-1.5" data-testid="lore-language">
+          <AddFromList className="pr-7" prompt={t("Write in a language")} options={languages.map((language) => ({ value: language, label: trainingLanguageLabel(language, locale) }))} onPick={writeIn} />
+          <span className="text-[11px] text-stone-500">{t("Select the words first. Only players whose hero reads the language see them.")}</span>
         </div>
       ) : null}
       <SectionHead title={t("Who reads it")} glyph="tab-party" className="mb-0 pt-1" />

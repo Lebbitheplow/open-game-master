@@ -23735,7 +23735,12 @@
     "language": "язык",
     "spoken by {speakers}": "говорят: {speakers}",
     "wherever a character or a creature takes a language": "везде, где персонаж или существо получает язык",
-    "{name} is a published language, and it is offered everywhere already. Give yours a name of its own.": "{name}: это опубликованный язык, он и так предлагается везде. Дайте своему собственное название."
+    "{name} is a published language, and it is offered everywhere already. Give yours a name of its own.": "{name}: это опубликованный язык, он и так предлагается везде. Дайте своему собственное название.",
+    "Written in {language}": "Написано на языке: {language}",
+    "Written in an unknown language": "Написано на неизвестном языке",
+    "Only someone who reads it knows what it says.": "Что здесь сказано, знает лишь тот, кто читает на этом языке.",
+    "Write in a language": "Написать на языке",
+    "Select the words first. Only players whose hero reads the language see them.": "Сначала выделите слова. Их увидят только игроки, чей герой читает на этом языке."
   },
   "contexts": {
     "Home": {

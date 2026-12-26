@@ -15781,7 +15781,12 @@
     "language": "语言",
     "spoken by {speakers}": "使用者：{speakers}",
     "wherever a character or a creature takes a language": "凡是角色或生物获得语言的地方",
-    "{name} is a published language, and it is offered everywhere already. Give yours a name of its own.": "{name} 是已发布的语言，各处都已提供。请给你的语言取一个自己的名称。"
+    "{name} is a published language, and it is offered everywhere already. Give yours a name of its own.": "{name} 是已发布的语言，各处都已提供。请给你的语言取一个自己的名称。",
+    "Written in {language}": "以{language}写成",
+    "Written in an unknown language": "以未知的语言写成",
+    "Only someone who reads it knows what it says.": "只有读得懂的人才知道写了什么。",
+    "Write in a language": "用一种语言书写",
+    "Select the words first. Only players whose hero reads the language see them.": "先选中文字。只有角色能读懂该语言的玩家才看得到。"
   },
   "contexts": {
     "Surface": {

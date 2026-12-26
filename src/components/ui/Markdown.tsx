@@ -1,10 +1,13 @@
 "use client";
 
 import { inlineExpression } from "@/lib/dm/inline-dice-logic";
-import { Dices } from "lucide-react";
+import { Dices, Languages } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { trainingLanguageLabel } from "@/lib/content/names";
+import { loreParts } from "@/lib/dm/lore-fences-logic";
 import { splitLoreLinks, type LoreLinkTarget, type LoreStyle } from "@/lib/dm/world-lore-logic";
+import { useLocale, useT } from "@/lib/locale";
 
 // The small markdown a world bible needs, rendered to React and never to
 // HTML: headings, bold, italics, code, bullet and numbered lists, and the
@@ -17,14 +20,26 @@ type Block =
   | { kind: "paragraph"; text: string }
   // A :::secret fence (docs/vtt-parity-implementation-plan.md 5.1): kept
   // for the DM seat, dropped for everyone else before this runs.
-  | { kind: "secret"; blocks: Block[] };
+  | { kind: "secret"; blocks: Block[] }
+  // A passage in a language (issue #1609): its words where this seat reads
+  // it, nothing in it where the server kept them back.
+  | { kind: "language"; language: string; blocks: Block[] };
 
 function blocks(source: string): Block[] {
+  return loreParts(source).flatMap((part): Block[] =>
+    part.kind === "text"
+      ? textBlocks(part.text)
+      : part.kind === "secret"
+        ? [{ kind: "secret", blocks: blocks(part.text) }]
+        : [{ kind: "language", language: part.language, blocks: blocks(part.text) }],
+  );
+}
+
+function textBlocks(source: string): Block[] {
   const out: Block[] = [];
-  const lines = source.replace(/\r\n/g, "\n").split("\n");
+  const lines = source.split("\n");
   let paragraph: string[] = [];
   let list: { ordered: boolean; items: string[] } | null = null;
-  let secret: string[] | null = null;
   const flush = () => {
     if (paragraph.length) {
       out.push({ kind: "paragraph", text: paragraph.join(" ") });
@@ -37,20 +52,6 @@ function blocks(source: string): Block[] {
   };
   for (const raw of lines) {
     const line = raw.trimEnd();
-    if (secret !== null) {
-      if (/^\s*:::\s*$/.test(line)) {
-        out.push({ kind: "secret", blocks: blocks(secret.join("\n")) });
-        secret = null;
-      } else {
-        secret.push(raw);
-      }
-      continue;
-    }
-    if (/^\s*:::secret\s*$/.test(line)) {
-      flush();
-      secret = [];
-      continue;
-    }
     const heading = /^(#{1,3})\s+(.+)$/.exec(line);
     const bullet = /^\s*[-*]\s+(.+)$/.exec(line);
     const numbered = /^\s*\d+[.)]\s+(.+)$/.exec(line);
@@ -83,10 +84,6 @@ function blocks(source: string): Block[] {
     paragraph.push(line.trim());
   }
   flush();
-  if (secret !== null) {
-    // An unclosed fence is still a secret to the end of the body.
-    out.push({ kind: "secret", blocks: blocks(secret.join("\n")) });
-  }
   return out;
 }
 
@@ -225,6 +222,8 @@ export function Markdown({
   // The totals already kept for the text's dice at a table, by index.
   totals?: Record<number, number>;
 }) {
+  const t = useT();
+  const locale = useLocale();
   const rendered = blocks(source);
   const look = STYLE_CLASS[style];
   const options: InlineOptions = { onRoll, totals, dice: { next: 0 } };
@@ -239,6 +238,26 @@ export function Markdown({
           <div key={key} className="rounded-md border border-dashed border-violet-700/70 bg-violet-950/30 px-2 py-1.5">
             <p className="mb-1 text-[10px] uppercase tracking-wide text-violet-300">Only the GM reads this</p>
             <div className="space-y-1.5">{renderBlocks(block.blocks, `${key}-`)}</div>
+          </div>
+        );
+      }
+      if (block.kind === "language") {
+        const named = block.language ? t("Written in {language}", { language: trainingLanguageLabel(block.language, locale) }) : t("Written in an unknown language");
+        // Drawn in the page's own ink, so it reads on parchment and a
+        // notice as on the plain page. Keyed by whether it is open, so the
+        // words arrive with the reveal when a spell opens them.
+        const sealed = block.blocks.length === 0;
+        return (
+          <div key={`${key}-${sealed}`} className="reveal rounded-md border border-dashed border-current/40 px-2.5 py-1.5" data-testid={sealed ? "sealed-writing" : "language-writing"}>
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold opacity-85">
+              <Languages className="size-3.5 shrink-0" aria-hidden="true" />
+              {named}
+            </p>
+            {sealed ? (
+              dmView ? null : <p className="italic opacity-85">{t("Only someone who reads it knows what it says.")}</p>
+            ) : (
+              <div className="mt-1 space-y-1.5">{renderBlocks(block.blocks, `${key}-`)}</div>
+            )}
           </div>
         );
       }

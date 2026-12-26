@@ -15781,7 +15781,12 @@
     "language": "dil",
     "spoken by {speakers}": "konuşanlar: {speakers}",
     "wherever a character or a creature takes a language": "bir karakterin veya yaratığın dil aldığı her yerde",
-    "{name} is a published language, and it is offered everywhere already. Give yours a name of its own.": "{name} yayımlanmış bir dildir ve zaten her yerde sunulur. Seninkine kendine ait bir ad ver."
+    "{name} is a published language, and it is offered everywhere already. Give yours a name of its own.": "{name} yayımlanmış bir dildir ve zaten her yerde sunulur. Seninkine kendine ait bir ad ver.",
+    "Written in {language}": "Yazıldığı dil: {language}",
+    "Written in an unknown language": "Bilinmeyen bir dilde yazılmış",
+    "Only someone who reads it knows what it says.": "Ne dediğini yalnızca bu dili okuyan bilir.",
+    "Write in a language": "Bir dilde yaz",
+    "Select the words first. Only players whose hero reads the language see them.": "Önce sözcükleri seç. Onları yalnızca kahramanı bu dili okuyan oyuncular görür."
   },
   "contexts": {
     "Surface": {
