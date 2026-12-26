@@ -483,12 +483,39 @@ export function keepsToolsThroughFightStart(encounter: Encounter, sheets: readon
 // ~57K tokens and ~75 s on a 64K local Qwen), and the turn is about to end:
 // the model narrates the ending, at most with a grant_item, an XP award or a
 // record_event, which both lists offer. The list changes once instead, at the
-// next turn's start, where the warm-up (turn-warmup.ts) sends it ahead. What
-// only the out-of-fight list offers (roll_treasure, set_quest, travel, a
-// rest, start_encounter) is not lost: a call by name still runs, because the
-// turn's runnable filter reads the whole catalogue (offersTool).
-export function keepsToolsThroughFightEnd(sentNoFight: boolean, inEncounter: boolean): boolean {
-  return !sentNoFight && !inEncounter;
+// next turn's start, where the warm-up (turn-warmup.ts) sends it ahead.
+// Not when the players' own words already ask for what follows the fight
+// ("I finish it off, then we make camp"): a rest, a journey, a trade or the
+// loot are only in the other list, and a model held to the tools it is sent
+// cannot call one by name, so it would tell a rest nobody took. That turn is
+// sent the other list, as before.
+export function keepsToolsThroughFightEnd(sentNoFight: boolean, inEncounter: boolean, playerWords: readonly string[]): boolean {
+  return !sentNoFight && !inEncounter && !playerWords.some(asksPastFight);
+}
+
+// Words for resting, camping, travelling, trading and looting in every table
+// language, by their stems. Read at any table: a false hit costs one reading
+// of the prompt, a miss leaves the deed to the next turn.
+const PAST_FIGHT_STEMS = [
+  "rest(?:s|ing)?(?!\\p{L}|\\s+of)|sleep|camp|travel|journey|loot|buy|sell",
+  "rast|raste|schlaf|lager|reise|reist|plünder|kauf|verkauf",
+  "repos|dorm|voyag|pill|achet|achèt|vend",
+  "descans|acamp|viaj|saque|compr",
+  "ripos|accamp|viagg|sacchegg",
+  "rusten|uitrust|slaap|slapen|kamp|reizen|plunder|koop|kopen",
+  "hvil|sover?(?!\\p{L})|lejr|leir|rejse|plyndr|køb|kjøp",
+  "vila|läger|resa|plundr|köp",
+  "lepo|lepä|levä|nuku|leiri|matkus|ryöst|osta",
+  "pihen|alsz|alud|tábor|utaz|fosztogat|vásárol|elad",
+  "istirahat|tidur|kemah|perjalanan|jarah|beli|jual",
+  "scíth|codladh|campa|taisteal|creach|ceannai",
+  "отдых|отдох|спать|лагер|привал|путеш|добыч|обыск|куп|прода",
+  "dinlen|uyu|yolcul|yağma|satın",
+].join("|");
+const PAST_FIGHT = new RegExp(`(?<!\\p{L})(?:${PAST_FIGHT_STEMS})`, "iu");
+
+export function asksPastFight(words: string): boolean {
+  return PAST_FIGHT.test(words);
 }
 
 export function compactToolsThatFit(

@@ -183,9 +183,7 @@ await test("A fight begun mid-turn with the player up keeps the turn's tool list
 // The other edge: a turn that began in a fight and ends it (end_encounter, or
 // any path that leaves no active fight) keeps the list its calls were sent
 // for the rest of the turn, so the swap to the out-of-fight list happens once,
-// at the turn boundary the warm-up covers. A tool only the other list offers
-// still runs when called by name (the turn's runnable filter reads the whole
-// catalogue), so the narration and loot calls after the end lose nothing.
+// at the turn boundary the warm-up covers.
 await test("A fight that ends mid-turn keeps the fight's tool list for the rest of the turn.", async () => {
   await settleQueue(world.campaignId);
   await kit.endFight();
@@ -203,6 +201,34 @@ await test("A fight that ends mid-turn keeps the fight's tool list for the rest 
   assert.ok(names(model.requests[first]).includes("end_encounter"), "the turn did not begin with the fight's list");
   assert.deepEqual(names(model.requests[first + 1]), names(model.requests[first]), "the call after end_encounter was sent another tool list");
   assert.deepEqual(names(model.requests[first + 2]), names(model.requests[first]), "the narration after end_encounter was sent another tool list");
+});
+
+// A model held to the tools it is sent cannot rest with the fight's list, so
+// a player who asks for the rest in the same words gets the other list.
+await test("A fight that ends in a turn whose player also asks to rest sends the tools of no fight.", async () => {
+  await settleQueue(world.campaignId);
+  await kit.endFight();
+  await settleQueue(world.campaignId);
+  await kit.fight(1);
+  const names = (request) => (request.tools ?? []).map((tool) => tool.function?.name);
+  model.script([
+    reply({ calls: [call("end_encounter", { summary: "The goblin yields." })] }),
+    reply({ text: "The goblin lowers its blade and the barn falls quiet." }),
+  ]);
+  const from = model.requests.length;
+  await model.turn(world, "I take the goblin's surrender, then we take a short rest.", alden.id, alden.userId);
+  assert.ok(!names(model.requests[from]).includes("take_rest"), "the turn did not begin with the fight's list");
+  assert.ok(names(model.requests[from + 1]).includes("take_rest"), "the rest the player asked for could not be taken");
+});
+
+await test("Words that ask for what follows a fight are read in every table language, and a blow is not one.", async () => {
+  const { asksPastFight } = await import("../src/lib/dm/turn-tools.ts");
+  for (const line of ["We make camp.", "Wir rasten kurz.", "On se repose ici.", "Descansamos un rato.", "Riposiamo qui.", "We gaan rusten.", "Vi hviler her.", "Vi vilar.", "Me lepäämme.", "Pihenünk egyet.", "Kami istirahat.", "Отдыхаем здесь.", "Biraz dinlenelim.", "I loot the body."]) {
+    assert.ok(asksPastFight(line), line);
+  }
+  for (const line of ["I strike the goblin.", "I attack the rest of them.", "Ich greife den Goblin an.", "J'attaque le gobelin.", "Ataco al trasgo.", "Attacco il goblin.", "Я атакую гоблина.", "Jeg angriber goblinen."]) {
+    assert.ok(!asksPastFight(line), line);
+  }
 });
 
 // The turn after a fight begins starts with the fight's tools, on a window

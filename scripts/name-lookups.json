@@ -2912,7 +2912,7 @@
     "lib/dm/turn-resolve.ts#partial": [["parse",1,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]],
     "lib/dm/turn-tools.ts#first": [["key",1,"the one tool list a compact turn sends, the first and only of its sets (turnToolSets): a list picked by position, no name read"]],
     "lib/dm/turn-tools.ts#keyed": [["key",2,"tool names and field names"],["key",1,"field names: what a heal list's entry says beside the list's own fields (oneCastingCall, issue 902)"]],
-    "lib/dm/turn-tools.ts#partial": [["key",8,"tool names and ids"]],
+    "lib/dm/turn-tools.ts#partial": [["key",8,"tool names and ids"],["pattern",1,"stems for resting, camping, travelling, trading and looting in every table language, looked for in the players' lines of a turn whose fight just ended (keepsToolsThroughFightEnd): read at any table, a false hit reads the prompt once more and a miss leaves the deed to the next turn; no record is named by it"]],
     "lib/dm/turn-tools.ts#switch": [["key",1,"switches on tool names, event kinds, key names and kinds"]],
     "lib/dm/turn-tools.ts#whole": [["key",4,"tool names"],["key",1,"field names: a heal list's own key among a call's arguments (oneCastingCall, issue 902)"]],
     "lib/dm/underwater.ts#whole": [["key",2,"weapon row names (the line's base)"]],

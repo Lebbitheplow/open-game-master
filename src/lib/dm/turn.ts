@@ -986,6 +986,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // 80 to 125 seconds each on a BC-250, 2026-11-14): so only a fight
     // starting in the turn builds it anew, and not even then when
     // keepsToolsThroughFightStart covers it; one ending in the turn keeps it
+    // unless the players already asked for what follows
     // (keepsToolsThroughFightEnd).
     const encounterNow = getActiveEncounter(campaignId);
     const inEncounter = Boolean(encounterNow);
@@ -995,7 +996,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       sentBefore &&
       (sentBefore.noFight === !inEncounter ||
         (sentBefore.noFight && encounterNow && keepsToolsThroughFightStart(encounterNow, sheets)) ||
-        keepsToolsThroughFightEnd(sentBefore.noFight, inEncounter))
+        keepsToolsThroughFightEnd(sentBefore.noFight, inEncounter, playerLinesSinceDm(campaignId).map((line) => line.content)))
         ? sentBefore.tools
         : null;
     const fitted: { tools: unknown[]; fits: boolean } = keptTools
