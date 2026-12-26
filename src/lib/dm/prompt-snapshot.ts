@@ -43,6 +43,8 @@ import {
   slotActionsOffered,
   slotIsEmpty,
   snapshotServes,
+  tableTurnSlot,
+  type TableTurn,
   turnSlotFor,
   withEntry,
   withoutFile,
@@ -93,6 +95,9 @@ type Narrator = {
   helpers: Map<number, HelperHold>;
   // The tables, in the order they first called.
   tables: string[];
+  // On a server that saves no snapshots: the tables playing now, each with
+  // the slot its turns keep (tableTurnSlot).
+  playing: Map<string, TableTurn>;
   saving: Set<string>;
   // The file restored for the call a slot is about to take.
   restored: Map<number, string>;
@@ -193,6 +198,7 @@ async function probe(address: NarratorAddress): Promise<Narrator | null> {
     holds: new Map(),
     helpers: new Map(),
     tables: [],
+    playing: new Map(),
     saving: new Set(),
     restored: new Map(),
     expected: new Set(),
@@ -341,11 +347,16 @@ export async function readyPromptHead(address: NarratorAddress, campaignId: stri
   if (!narrator) {
     return undefined;
   }
-  const slot = tableSlot(narrator, campaignId);
   if (!narrator.actions) {
-    narrator.holds.set(slot, key);
-    return slot;
+    const own = tableTurnSlot(narrator.playing, campaignId, narrator.totalSlots, Date.now());
+    if (own === null) {
+      narrator.holds.clear();
+      return undefined;
+    }
+    narrator.holds.set(own, key);
+    return own;
   }
+  const slot = tableSlot(narrator, campaignId);
   await narrator.refreshing.get(slot);
   let held = narrator.holds.get(slot) ?? null;
   if (held === key && check && (await restartedSince(narrator, slot))) {
@@ -390,7 +401,7 @@ export function notePromptReuse(
   first?: { key: string; fight?: string },
 ): void {
   const narrator = knownNarrator(address);
-  if (!narrator) {
+  if (!narrator?.actions) {
     return;
   }
   const slot = tableSlot(narrator, campaignId);
@@ -401,12 +412,10 @@ export function notePromptReuse(
     console.warn(`[dm] a restored prompt snapshot (${file}) was not reused; it will be written again`);
     writeEntries(narrator, withoutFile(readEntries(narrator), file));
   }
-  // Only a snapshot helps a server that forgets, so one that saves none is
-  // not marked: started with --slot-save-path later, it is judged afresh.
-  if (narrator.expected.delete(slot) && reread && narrator.actions) {
+  if (narrator.expected.delete(slot) && reread) {
     noteForgets(narrator);
   }
-  if (first && narrator.actions && forgets(narrator)) {
+  if (first && forgets(narrator)) {
     const fight = first.fight ? createHash("sha1").update(first.fight).digest("hex").slice(0, 12) : undefined;
     if (!snapshotServes(readEntries(narrator).find((entry) => entry.key === first.key), fight)) {
       void writeSnapshot(narrator, slot, first.key, { clean: true, ...(fight ? { fight } : {}) });
@@ -509,7 +518,12 @@ export function slotForOtherCall(address: NarratorAddress, first: unknown, tools
     }
   }
   const long = typeof first === "string" ? { key: promptHeadKey(address, first, tools), chars: first.length } : undefined;
-  const helper = helperSlotFor(narrator.totalSlots, long, narrator.helpers);
+  const kept = [...narrator.playing.values()].flatMap((turn) => turn.slot ?? []);
+  if (!narrator.actions && narrator.playing.size && !kept.length) {
+    // More tables than slots: their turns are not pinned, nor is this.
+    return undefined;
+  }
+  const helper = helperSlotFor(narrator.totalSlots, long, narrator.helpers, narrator.actions ? undefined : Math.max(0, ...kept) + 1);
   if (helper === null) {
     narrator.holds.clear();
     narrator.fresh.clear();

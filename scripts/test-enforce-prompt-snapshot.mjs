@@ -28,7 +28,7 @@ import { call, fakeModel, held, reply, settleQueue } from "./lib/enforce-narrato
 process.env.DM_TURN_WARMUP = "1";
 
 const { test, finish } = suite("test-enforce-prompt-snapshot");
-const { fileToWrite, helperSlotFor, slotActionsOffered, slotIsEmpty, snapshotFileName, turnSlotFor, withEntry, withoutFile, SNAPSHOT_FILES } =
+const { fileToWrite, helperSlotFor, slotActionsOffered, slotIsEmpty, snapshotFileName, tableTurnSlot, turnSlotFor, TABLE_PLAYS_MS, withEntry, withoutFile, SNAPSHOT_FILES } =
   await import("../src/lib/dm/prompt-snapshot-logic.ts");
 
 // ---- the choices, on their own ----
@@ -324,6 +324,40 @@ await test("A server that forgets a first message it held has it saved after the
   await model.turn(world, "I look into the yard.", alden.id, alden.userId);
   await quiet();
   assert.deepEqual(actions(), ["restore:0:0", "restore:0:1"]);
+});
+
+await test("With no snapshots to put back, every table that plays keeps a slot of its own; with more tables than slots none is pinned.", () => {
+  const tables = new Map();
+  assert.equal(tableTurnSlot(tables, "a", 3, 0), 0);
+  assert.equal(tableTurnSlot(tables, "b", 3, 1_000), 1, "two tables were put on one slot");
+  assert.equal(tableTurnSlot(tables, "a", 3, 2_000), 0);
+  assert.equal(helperSlotFor(3, { key: "claims", chars: 9_000 }, new Map(), 2), 2, "a helper took a table's slot");
+  assert.equal(tableTurnSlot(tables, "c", 3, 3_000), null, "a third table on two turn slots");
+  assert.equal(tableTurnSlot(tables, "a", 3, 4_000), null, "a pinned table beside unpinned ones loses its prompt to them");
+  // The other two stopped playing: the slots are given out again.
+  assert.equal(tableTurnSlot(tables, "a", 3, 4_001 + TABLE_PLAYS_MS), 0);
+  assert.equal(tables.size, 1);
+  assert.equal(tableTurnSlot(new Map(), "a", 1, 0), null);
+});
+
+await test("Two tables on two slots and no --slot-save-path: neither is pinned to the other's slot, and the helpers are left to the server too.", async () => {
+  const twin = await fakeModel({ slots: 2, noSlotSave: true });
+  const slotsOf = async (name) => {
+    const own = await openWorld({ gameSettings: { ttsEnabled: false } });
+    twin.pointAt(own);
+    const hand = hero(own, name);
+    const read = twin.readerRequests.length;
+    twin.script([reply({ text: `The road runs on under ${name}'s feet.` })]);
+    await twin.turn(own, "I walk on.", hand.id, hand.userId);
+    await settleQueue(own.campaignId);
+    return { turn: twin.requests.map((request) => request.id_slot), helpers: twin.readerRequests.slice(read).map((request) => request.id_slot) };
+  };
+  const first = await slotsOf("Orla");
+  assert.ok(first.turn.length && first.turn.every((slot) => slot === 0), `the only table's turn went to ${first.turn}`);
+  const second = await slotsOf("Pell");
+  assert.ok(second.turn.length && second.turn.every((slot) => slot === undefined), `the second table's turn was pinned to ${second.turn}`);
+  assert.ok(second.helpers.length && second.helpers.every((slot) => slot === undefined), `a helper was pinned to ${second.helpers}`);
+  twin.close();
 });
 
 for (const slots of [2, 3]) {
