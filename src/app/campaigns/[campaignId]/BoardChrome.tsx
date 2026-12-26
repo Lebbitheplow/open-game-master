@@ -243,6 +243,9 @@ export function TurnHud({
   speedLeftFeet,
   ac,
   hp,
+  headed = true,
+  crowded = true,
+  timed = false,
 }: {
   actorName: string;
   mine: boolean;
@@ -252,6 +255,15 @@ export function TurnHud({
   speedLeftFeet?: number | null;
   ac?: number | null;
   hp?: { current: number; max: number } | null;
+  // False when the row above the board already names the turn: on a narrow
+  // board this heading would only say it again.
+  headed?: boolean;
+  // False when the order stands above the board rather than in its margin:
+  // on a narrow board the pips and the plate need not step down under it.
+  crowded?: boolean;
+  // The GM's timer stands at the board's top centre: on a narrow board the
+  // whole HUD starts below it.
+  timed?: boolean;
 }) {
   const t = useT();
   if (!actorName) {
@@ -263,12 +275,22 @@ export function TurnHud({
     hp ? `${hp.current}/${hp.max}` : null,
   ].filter(Boolean);
   return (
-    <div className="board-turn-hud pointer-events-none absolute right-2 top-2 z-10 flex max-w-[58%] flex-col items-end gap-1 @md:right-3.5 @md:top-3.5 @md:gap-[7px]">
-      <span className="board-eyebrow block max-w-full truncate text-right">{mine ? (commanded ? t("{name} · your orders", { name: actorName }) : t("{name} · your turn", { name: actorName })) : turnWords(t, actorName)}</span>
+    <div
+      className={cn(
+        "board-turn-hud pointer-events-none absolute right-2 z-10 flex flex-col items-end gap-1 @md:right-3.5 @md:top-3.5 @md:gap-[7px]",
+        // The timer is 36px tall from 8px down: below it the HUD keeps its
+        // heading and plate clear on a narrow board.
+        timed ? "top-12" : "top-2",
+        // Nothing else stands at the map's top edge, so the plate may use its
+        // whole width.
+        crowded ? "max-w-[58%]" : "max-w-[calc(100%-1rem)] @md:max-w-[58%]",
+      )}
+    >
+      <span className={cn("board-eyebrow block max-w-full truncate text-right", !headed && "@max-md:hidden")}>{mine ? (commanded ? t("{name} · your orders", { name: actorName }) : t("{name} · your turn", { name: actorName })) : turnWords(t, actorName)}</span>
       {mine && budget ? (
         // On a narrow board the pips and the stats sit under the rail's
         // plates instead of beside them, where there is no room.
-        <div className="turn-hud-pips mt-[42px] flex flex-wrap justify-end gap-1 @md:mt-0 @md:gap-1.5">
+        <div className={cn("turn-hud-pips flex flex-wrap justify-end gap-1 @md:mt-0 @md:gap-1.5", crowded && "mt-[42px]")}>
           {PIPS.map((pip) => {
             const left = budget[pip.key];
             return (
@@ -289,11 +311,28 @@ export function TurnHud({
         </div>
       ) : null}
       {mine && stats.length ? (
-        <div className={cn("board-glass rounded-lg px-[9px] py-1 font-mono text-[9px] @md:mt-0 @md:text-[10px]", !budget && "mt-[42px]")}>
+        <div
+          className={cn(
+            // On a narrow board the plate is one line, close to its words, so
+            // it leaves the map under it as much as it can. The name gives way
+            // to dots, the figures never do, so they keep their width.
+            "board-glass rounded-lg px-[7px] py-px font-mono text-(length:--text-caps) @md:px-[9px] @md:py-1 @md:text-[10px]",
+            "flex min-w-0 max-w-full items-center whitespace-nowrap @md:block @md:whitespace-normal",
+            !budget && crowded && "mt-[42px]",
+            "@md:mt-0",
+          )}
+        >
           {/* Where a short board hides the heading (world.css), the plate
               names the companion whose stats these are. */}
-          {commanded ? <span className="turn-hud-who hidden">{actorName} · </span> : null}
-          {stats.join(" · ")}
+          {commanded ? (
+            <span className={cn("turn-hud-who @max-md:min-w-0", headed ? "hidden" : "@max-md:flex @md:hidden")}>
+              <span className="@max-md:min-w-0 @max-md:truncate">{actorName}</span>
+              {/* Outside the name's ellipsis, with spaces that cannot break: a
+                  cut name must not eat the separator. */}
+              <span className="shrink-0">{`\u00a0·\u00a0`}</span>
+            </span>
+          ) : null}
+          <span className="shrink-0">{stats.join(" · ")}</span>
         </div>
       ) : null}
     </div>
