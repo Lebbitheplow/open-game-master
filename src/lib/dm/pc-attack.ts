@@ -1,3 +1,4 @@
+import { ridersInTheirFields } from "@/lib/dm/pc-attack-riders";
 import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { seatHolds } from "@/lib/dice/held-rolls";
 import { swearOath } from "@/lib/dm/oathbow";
@@ -365,7 +366,7 @@ export function handlePcAttack(
   if (!sheet) {
     return unknownSheetRef("characterId", parsed.data.characterId, sheets);
   }
-  const args: PcAttackArgs = pounceArgs(parsed.data, sheet, encounter);
+  const args: PcAttackArgs = ridersInTheirFields(pounceArgs(parsed.data, sheet, encounter));
   // Swallowed: from inside, only the creature that swallowed them
   // (src/lib/dm/swallow.ts).
   const inside = swallowCover({ kind: "sheet", id: sheet.id }, { kind: "enemy", id: resolveEnemyRef(encounter.id, args.targetEnemyId)?.id ?? args.targetEnemyId });
