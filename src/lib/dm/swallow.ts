@@ -38,7 +38,7 @@ import { enemyFootprint } from "@/lib/battlemap/footprint";
 import { blocksMove, chebyshev, inBounds, tileAt, tileIndex, type BattleToken } from "@/lib/battlemap/types";
 import { addConditionInstance, instancesOf, removeConditionInstances, type ConditionMeta, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { withoutGrapples } from "@/lib/dm/grapple-logic";
-import { swallowRuleOf, type SwallowRule } from "@/lib/dm/swallow-logic";
+import { swallowerIn, swallowRuleOf, type SwallowRule } from "@/lib/dm/swallow-logic";
 import { swallowMarkOf, type RiderMark } from "@/lib/dm/retort-logic";
 import { handleSetCondition } from "@/lib/dm/set-condition";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
@@ -66,8 +66,7 @@ const metaOf = (holder: Holder | Inside) => (("meta" in holder ? holder.meta : h
 
 // The creature a character or a creature is inside, or null.
 export function swallowerOf(holder: Holder | Inside): string | null {
-  const name = held(holder, SWALLOWED);
-  return name ? (metaOf(holder)[name]?.source ?? null) : null;
+  return swallowerIn(holder.conditions, metaOf(holder));
 }
 
 function read(party: Party): Inside | null {

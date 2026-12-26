@@ -18,7 +18,7 @@ import type { EnemyAttack, EnemyStats } from "@/lib/bestiary/statblock";
 import type { EncounterIntents } from "@/lib/db/encounter-intents";
 import type { IntentVerbKind, TokenIntent } from "@/lib/battlemap/intent";
 import { enemySpeedTiles } from "@/lib/dm/enemy-speed";
-import { chebyshev } from "@/lib/battlemap/types";
+import { footprintCentre, footprintDistance, type Footprint } from "@/lib/battlemap/footprint";
 import { averageDetail } from "@/lib/srd/odds";
 import { textKey } from "@/lib/language/text-logic";
 import { enemyAttackProfile } from "@/lib/dm/enemy-profile";
@@ -133,17 +133,26 @@ export const WITS_WORDS: Record<Wits, string> = {
 // whoever stands on the other.
 // `waits`: an NPC travelling with the party. Whether it strikes is the
 // narrator's to play and the server never swings for it, so nothing is
-// guessed for it.
+// guessed for it. So too for a creature that can make no attack now
+// (stunned, calmed).
+// `sentAt`: the token of the creature its master's Dominate sends it at.
+// `holds`: what keeps it from a mark, by the mark's token (Aim below).
+// `lands`: whether a blow reaches that mark this turn, walls and bodies
+// counted (rankAims).
 export type IntentActor = {
-  stats: Pick<EnemyStats, "attacks" | "speed">;
+  stats: Pick<EnemyStats, "attacks" | "speed"> & { traits?: string[] };
   conditions: string[];
   moveTiles?: number;
   broken?: boolean;
   wits?: Wits | null;
   side?: CombatSide;
   waits?: boolean;
+  sentAt?: string | null;
+  holds?: (tokenId: string) => AimHold;
+  lands?: (tokenId: string) => boolean;
 };
-export type IntentPosition = { id: string; x: number; y: number };
+// `footprint`: the squares it fills a side, one unless said.
+export type IntentPosition = { id: string; x: number; y: number; footprint?: Footprint };
 // A creature's token as the guess sees it. `down` is a PC at 0 HP: on the
 // board, but not something a monster spends its turn on. `side`: the side it
 // fights on, the party's unless said. `unseen`: its place is known but it is
@@ -154,8 +163,14 @@ export type IntentMark = IntentPosition & { hidden?: boolean; down?: boolean; si
 // One creature an enemy could go for. `at`: its square, or null with no
 // token on a board (a fight played without one). `ac`: its armour class,
 // which orders only creatures no square tells apart.
-export type Aim = { id: string; at: { x: number; y: number } | null; unseen?: boolean; hp?: number; maxHp?: number; ac?: number };
-export type RankedAim = { id: string; tiles: number | null };
+export type Aim = { id: string; at: AimSpot | null; unseen?: boolean; hp?: number; maxHp?: number; ac?: number } & AimHold;
+export type AimSpot = { x: number; y: number; footprint?: Footprint };
+// What keeps a creature from an aim (src/lib/dm/wits.ts aimHold). `barred`:
+// no attack of its can be made at them (it is charmed by them, they are in
+// another creature's belly). `feared`: it will not walk closer to them.
+export type AimHold = { barred?: boolean; feared?: boolean };
+// `barred`: it can strike none of these this turn.
+export type RankedAim = { id: string; tiles: number | null; barred?: true };
 
 type Weighed = { aim: Aim; index: number; tiles: number | null; crow: number };
 
@@ -185,6 +200,23 @@ function nearer(a: Weighed, b: Weighed): number {
   return ac || a.index - b.index;
 }
 
+const apart = (a: AimSpot, b: AimSpot) => footprintDistance(a, a.footprint ?? 1, b, b.footprint ?? 1);
+// The straight line between the middles of the two, squared.
+function crowLine(a: AimSpot, b: AimSpot): number {
+  const from = footprintCentre(a, a.footprint ?? 1);
+  const to = footprintCentre(b, b.footprint ?? 1);
+  return (from.x - to.x) ** 2 + (from.y - to.y) ** 2;
+}
+
+// How far its attacks reach from where it stands, in squares: the longest
+// reach or long range on its block, a step for a block that lists none.
+function longestReach(stats: IntentActor["stats"]): number {
+  return Math.max(1, ...(stats.attacks ?? []).map((attack) => {
+    const profile = enemyAttackProfile(attack, stats.traits ?? []);
+    return Math.max(profile.reachTiles, profile.ranged ? profile.longRangeTiles : 0);
+  }));
+}
+
 const hurt = (aim: Aim) => typeof aim.hp === "number" && typeof aim.maxHp === "number" && aim.hp > 0 && aim.hp < aim.maxHp;
 
 // Whom a creature goes for, best first: the one ranking behind the badge,
@@ -198,11 +230,15 @@ const hurt = (aim: Aim) => typeof aim.hp === "number" && typeof aim.maxHp === "n
 // standing beside it to do so (that walk is an opportunity attack taken for
 // nothing): with one beside it, it chooses among those beside it.
 //
-// "Can reach" is the board's own count, the one the badge always used: its
-// walk and a step, or anywhere when its block has an attack that reaches at
-// range. No path is traced, so a wall can still stand between them, as it
-// can before the nearest. With no board, there are no squares to keep
-// anyone out of reach.
+// "Can reach" is its walk and the longest reach or range on its block,
+// between the nearest squares of the two (an ogre fills four). `lands` then
+// says whether a blow gets there at all, walls and bodies in the way
+// counted: walking at a hurt wizard behind the fighter's shield wall spent
+// the turn on nothing. Asked only of the ones it would finish. With no
+// board, there are no squares to keep anyone out of reach.
+//
+// One it cannot strike (AimHold) comes last, and one it fears counts so
+// while they are out of its reach from where it stands.
 //
 // A creature it cannot see is ranked only when nobody it can see is left: it
 // would have to guess where they are (SRD 5.1). No dice and no clock: the
@@ -216,28 +252,37 @@ export function rankAims(
   actor: Pick<IntentActor, "stats" | "conditions" | "moveTiles" | "wits">,
   from: { x: number; y: number } | null,
   aims: readonly Aim[],
+  lands: (id: string) => boolean = () => true,
 ): RankedAim[] {
-  const seen = aims.filter((aim) => !aim.unseen);
-  const pool: Weighed[] = (seen.length ? seen : aims).map((aim, index) => ({
+  const reach = longestReach(actor.stats);
+  const weighed: Weighed[] = aims.map((aim, index) => ({
     aim,
     index,
-    tiles: from && aim.at ? chebyshev(from.x, from.y, aim.at.x, aim.at.y) : null,
-    crow: from && aim.at ? (from.x - aim.at.x) ** 2 + (from.y - aim.at.y) ** 2 : 0,
+    tiles: from && aim.at ? apart(from, aim.at) : null,
+    crow: from && aim.at ? crowLine(from, aim.at) : 0,
   }));
-  pool.sort(nearer);
+  const cannot = (entry: Weighed) => entry.aim.barred === true || (entry.aim.feared === true && entry.tiles !== null && entry.tiles > reach);
+  const open = weighed.filter((entry) => !cannot(entry));
+  const seen = open.filter((entry) => !entry.aim.unseen);
+  const pool = (seen.length ? seen : open).sort(nearer);
   if (actor.wits === "ordinary") {
-    const walk = (actor.moveTiles ?? enemySpeedTiles(actor)) + 1;
-    const shoots = (actor.stats.attacks ?? []).some((attack) => attackVerbKind(attack) !== "melee");
+    const walk = (actor.moveTiles ?? enemySpeedTiles(actor)) + reach;
     const beside = pool.filter((entry) => entry.tiles !== null && entry.tiles <= 1);
-    const within = beside.length ? beside : pool.filter((entry) => !from || (entry.tiles !== null && (shoots || entry.tiles <= walk)));
+    const within = beside.length ? beside : pool.filter((entry) => !from || (entry.tiles !== null && entry.tiles <= walk));
     // The fewest hit points; the nearer of two as hurt as each other.
-    const weakest = within.filter((entry) => hurt(entry.aim)).reduce<Weighed | null>((best, entry) => (!best || (entry.aim.hp ?? 0) < (best.aim.hp ?? 0) ? entry : best), null);
+    const weakest = within
+      .filter((entry) => hurt(entry.aim))
+      .sort((a, b) => (a.aim.hp ?? 0) - (b.aim.hp ?? 0))
+      .find((entry) => lands(entry.aim.id));
     if (weakest) {
       pool.splice(pool.indexOf(weakest), 1);
       pool.unshift(weakest);
     }
   }
-  return pool.map((entry) => ({ id: entry.aim.id, tiles: entry.tiles }));
+  return [
+    ...pool.map((entry) => ({ id: entry.aim.id, tiles: entry.tiles })),
+    ...weighed.filter(cannot).sort(nearer).map((entry) => ({ id: entry.aim.id, tiles: entry.tiles, barred: true as const })),
+  ];
 }
 
 // What a broken creature looks likely to do, in the words a seat with no
@@ -249,7 +294,7 @@ export const FLEE_VERB = "Flee";
 // its side has found. The primary attack is the first the block lists, unless
 // the mark is further than a move could close and the block has something
 // that reaches. Null when there is nothing to say: no attacks, or nobody
-// standing.
+// standing that it can strike.
 export function likelyIntent(
   enemy: IntentActor,
   enemyToken: IntentPosition,
@@ -271,16 +316,18 @@ export function likelyIntent(
     enemyToken,
     marks
       .filter((mark) => !mark.hidden && !mark.down && (mark.side ?? "party") !== mine)
-      .map((mark) => ({ id: mark.id, at: { x: mark.x, y: mark.y }, unseen: mark.unseen, hp: mark.hp, maxHp: mark.maxHp })),
+      .filter((mark, _at, standing) => mark.id === enemy.sentAt || !standing.some((other) => other.id === enemy.sentAt))
+      .map((mark) => ({ id: mark.id, at: mark, unseen: mark.unseen, hp: mark.hp, maxHp: mark.maxHp, ...enemy.holds?.(mark.id) })),
+    enemy.lands,
   );
-  if (!first) {
+  if (!first || first.barred) {
     return null;
   }
   const tiles = first.tiles ?? 0;
   let attack = attacks[0];
   // The walk's own count, so the board never shows a reach the walk would
   // refuse, nor a hawk's bow when its wings carry it in (issue #621).
-  const canClose = tiles <= (enemy.moveTiles ?? enemySpeedTiles(enemy)) + 1;
+  const canClose = tiles <= (enemy.moveTiles ?? enemySpeedTiles(enemy)) + Math.max(1, enemyAttackProfile(attack, enemy.stats.traits ?? []).reachTiles);
   if (!canClose && attackVerbKind(attack) === "melee") {
     attack = attacks.find((entry) => attackVerbKind(entry) !== "melee") ?? attack;
   }

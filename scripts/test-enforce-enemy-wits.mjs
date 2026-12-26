@@ -211,6 +211,82 @@ await test("a creature fighting for the party goes for the enemies, and the enem
   both(goblin, turned, "the goblin does not leave the creature beside it");
 });
 
+// ---- a target it cannot strike is no target to finish ----
+
+await test("a Large creature measures from every square it fills: it does not leave the hero beside its far side for a hurt one", async () => {
+  const [ogre] = await stage(1, { 0: witted(10, { size: "Large" }) });
+  // It fills 8 and 9 across, so a hero at 10 stands against it.
+  kit.place(kara.id, POST[0] + 2, POST[1]);
+  kit.place(vex.id, POST[0] + 5, POST[1]);
+  both(ogre, kara, "Kara stands beside its second square");
+});
+
+await test("a thrown weapon reaches as far as it is thrown, not across the board", async () => {
+  const dagger = { name: "Dagger", toHit: 4, damage: "1d4+2", type: "piercing", mode: "both", reach: 5, range: { normal: 10, long: 20 } };
+  const [thrower] = await stage(1, { 0: witted(10, { attacks: [dagger] }) });
+  kit.place(thrower.id, 2, 4);
+  kit.place(kara.id, 5, 4);
+  // Six squares of walk and four of throw: ten.
+  kit.place(vex.id, 14, 4);
+  both(thrower, kara, "Vex is twelve squares off, past its walk and its throw");
+  const [again] = await stage(1, { 0: witted(10, { attacks: [dagger] }) });
+  kit.place(again.id, 2, 4);
+  kit.place(kara.id, 5, 4);
+  kit.place(vex.id, 11, 4);
+  both(again, vex, "Vex is nine squares off, in its throw once it has walked");
+});
+
+await test("a creature charmed by the hurt hero, one that fears them, and one outside the belly they are in go for another", async () => {
+  const [charmed] = await stage();
+  kit.setEnemy(charmed.id, { conditions: ["charmed"], conditionMeta: { charmed: { source: vex.id } } });
+  both(charmed, kara, "it is charmed by Vex");
+  const [afraid] = await stage();
+  kit.setEnemy(afraid.id, { conditions: ["frightened"], conditionMeta: { frightened: { source: vex.id } } });
+  kit.place(vex.id, POST[0] - 4, POST[1]);
+  both(afraid, kara, "it will not walk closer to Vex");
+  const [nearestFeared] = await stage(1, { 0: witted(3) });
+  kit.setEnemy(nearestFeared.id, { conditions: ["frightened"], conditionMeta: { frightened: { source: kara.id } } });
+  kit.place(vex.id, POST[0], POST[1] + 3);
+  both(nearestFeared, vex, "its nearest is the one it fears, out of its reach");
+  const [outside, worm] = await stage(2);
+  world.patch(vex.id, { conditions: ["swallowed"], conditionMeta: { swallowed: { source: worm.id } } });
+  both(outside, kara, "Vex is inside another creature");
+  // Nobody else to strike: it says so, and the badge promises nothing.
+  const [alone] = await stage();
+  kit.setEnemy(alone.id, { conditions: ["charmed"], conditionMeta: { charmed: { source: kara.id, others: [{ source: vex.id }] } } });
+  assert.equal(badge(alone), null, "charmed by both");
+  assert.match(backstop(alone), /charmed|nobody|no one|no target/i);
+});
+
+await test("a hurt hero it cannot get to this turn is not worth the turn: behind a wall, behind a line of others, or past what a prone creature has left", async () => {
+  const [walled] = await stage();
+  const box = [];
+  for (let x = 11; x <= 13; x += 1) for (let y = 3; y <= 5; y += 1) if (x !== HURT[0] || y !== HURT[1]) box.push([x, y, "#"]);
+  kit.openField(box);
+  both(walled, kara, "walls all round Vex");
+  const [prone] = await stage();
+  kit.setEnemy(prone.id, { conditions: ["prone"], conditionMeta: {} });
+  kit.place(vex.id, POST[0] + 6, POST[1]);
+  both(prone, kara, "it stands up first, and three squares are left");
+});
+
+await test("the badge says what a creature that is held will do: a turned one runs, a stunned or calmed one strikes nobody, a dominated one goes where it was told", async () => {
+  const intentOf = (enemy) => buildPlayerMapView(world.campaignId, world.owner.id)?.intents?.find((entry) => entry.actorTokenId === kit.token(enemy.id).id) ?? null;
+  const [turned] = await stage();
+  kit.setEnemy(turned.id, { conditions: ["turned"], conditionMeta: { turned: { source: kara.id } } });
+  assert.equal(intentOf(turned)?.verb, "Flee");
+  for (const held of ["stunned", "calmed"]) {
+    const [enemy] = await stage();
+    kit.setEnemy(enemy.id, { conditions: [held], conditionMeta: {} });
+    assert.equal(intentOf(enemy), null, held);
+  }
+  const [ogre, near, far] = await stage(3);
+  kit.place(near.id, POST[0] + 1, POST[1]);
+  kit.place(far.id, POST[0], POST[1] + 3);
+  kit.setEnemy(ogre.id, { conditions: ["charmed"], conditionMeta: { charmed: { source: kara.id, spell: "Dominate Monster", order: far.id } } });
+  both(ogre, far, "its master sent it at the farther one");
+});
+
 // ---- the console's "run the monsters" (src/lib/dm/delegate.ts) ----
 
 const model = await fakeModel();
@@ -274,8 +350,6 @@ await test("with no usable answer from the monster's model the engine plays the 
   clearDice();
   assert.ok(monsterCall().messages[1].content.includes(`\n\nHow it fights: Likely target: Kara (id ${kara.id}).\n\n`), monsterCall().messages[1].content);
 });
-
-// ---- never a refusal (the ruling's last sentence) ----
 
 await test("the storyteller's own choice of target is never refused for wits: a wolf may go for the far hero, a goblin for the unhurt one", async () => {
   const ai = (turn, name, args) => {
