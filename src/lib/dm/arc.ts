@@ -90,6 +90,9 @@ import { pacingLine, tableTermsLines, TABLE_LIMITS_RULE } from "@/lib/dm/table-t
 import { PLAN_SCHEMAS, type PlanSchema } from "@/lib/dm/arc-schemas";
 import { actPlanProblems, repairPlannedBeats, soundSteps, stepProblems, type PlanFacts } from "@/lib/dm/arc-plan-check";
 import { listNpcs } from "@/lib/db/npcs";
+import { storySoFar, storySoFarBlock } from "@/lib/dm/arc-story";
+import { heroLine, sequelProblems, strangersProblems } from "@/lib/dm/arc-story-logic";
+import type { SagaPlan } from "@/lib/dm/arc-logic";
 
 // Story-arc generation and upkeep. The arc is the DM's secret spine: a saga
 // sized by the lead's campaign-length setting is generated once at campaign
@@ -115,7 +118,9 @@ function worldContext(campaignId: string): string {
   const party = listSheets(campaignId)
     .map(
       (sheet) =>
-        `- ${sheet.name}: level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}, background ${backgroundWords(sheet) || "unknown"}, ${sheet.spellcasting ? "casts spells" : "casts nothing at all"}${sheet.backstory ? `\n  backstory: ${sheet.backstory}` : ""}${sheet.hopes ? `\n  their player hopes the story holds: ${sheet.hopes}` : ""}`,
+        // With their pronouns: a plan called a hero "her" whose sheet says
+        // he is a man, and the GM read the plan every turn.
+        `- ${heroLine({ name: sheet.name, gender: sheet.gender ?? "" })}: level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}, background ${backgroundWords(sheet) || "unknown"}, ${sheet.spellcasting ? "casts spells" : "casts nothing at all"}${sheet.backstory ? `\n  backstory: ${sheet.backstory}` : ""}${sheet.hopes ? `\n  their player hopes the story holds: ${sheet.hopes}` : ""}`,
     )
     .join("\n");
   return [
@@ -255,7 +260,7 @@ export function partyCompositionContext(campaignId: string): string {
 function partyCapabilityContext(campaignId: string): string {
   const lines = listSheets(campaignId).map(
     (sheet) =>
-      `- ${sheet.name}: level ${sheet.level} ${buildWords(sheet)}${sheet.isCompanion ? " (AI companion)" : ""}, ${sheet.spellcasting ? "casts spells" : "casts nothing at all"}.`,
+      `- ${heroLine({ name: sheet.name, gender: sheet.gender ?? "" })}: level ${sheet.level} ${buildWords(sheet)}${sheet.isCompanion ? " (AI companion)" : ""}, ${sheet.spellcasting ? "casts spells" : "casts nothing at all"}.`,
   );
   if (!lines.length) {
     return "";
@@ -401,6 +406,10 @@ async function sagaFromPlan(
   planRaw: string,
   opening = "",
   schema: PlanSchema = PLAN_SCHEMAS.saga,
+  // What else is wrong with a plan, read against the story so far: a
+  // regenerated plan that knows nobody the table has met, a sequel that
+  // undoes its saga's ending (arc-story-logic.ts).
+  against: (plan: SagaPlan) => string[] = () => [],
 ): Promise<{ arc: StoryArc; raw: string } | null> {
   let raw = planRaw;
   let plan = parseSagaPlanJson(raw, profile);
@@ -429,14 +438,15 @@ async function sagaFromPlan(
     }
     raw = again;
   }
-  const planProblems = sagaPlanProblems(plan);
+  const problemsOf = (written: SagaPlan) => [...sagaPlanProblems(written), ...against(written)];
+  const planProblems = problemsOf(plan);
   if (planProblems.length) {
     if (process.env.DM_DEBUG) {
       console.log(`[dm-debug] saga plan: plotting again (${planProblems.join(" | ")})`);
     }
     const again = await arcModelCall(campaignId, planSystem, `${context}\n\n${problemFeedback(planProblems, "plan")}`, "saga replan", schema);
     const second = again === null ? null : parseSagaPlanJson(again, profile);
-    if (again !== null && second && sagaPlanProblems(second).length < planProblems.length) {
+    if (again !== null && second && problemsOf(second).length < planProblems.length) {
       plan = second;
       raw = again;
     }
@@ -482,13 +492,22 @@ export async function generateStoryArc(
     }
     setDmStatus(campaignId, "plotting_arc");
     const profile = lengthProfile(campaign.gameSettings.campaignLength);
+    // A plan asked for once play has begun (the lead's regenerate, or a
+    // campaign whose first plan failed) is written from what was told, not
+    // from the premise alone: the regenerated plan of a full campaign gave
+    // the ferryman of the opening scene a new name and a daughter for his
+    // niece, and gated its first beat on them (2026-12-26).
+    const played = Boolean(getLatestDmMessage(campaignId));
+    const story = played ? storySoFar(campaignId) : null;
     const context = [
       worldContext(campaignId),
       partyCompositionContext(campaignId),
       campaign.dmOutline
-        ? `The GM's existing secret outline; keep the arc consistent with it:\n${campaign.dmOutline}`
+        ? `The GM's existing secret outline; keep the arc consistent with it${story ? ", and where it differs from the story so far, the story so far is what happened" : ""}:\n${campaign.dmOutline}`
         : "",
-      campaign.description && !getLatestDmMessage(campaignId) ? OPENING_JOB_RULE : "",
+      campaign.description && !played ? OPENING_JOB_RULE : "",
+      story ? storySoFarBlock(campaignId, story) : "",
+      story ? "The adventure is already under way: act 1 goes on from where the story stands now, with the people already met." : "",
     ]
       .filter(Boolean)
       .join("\n\n");
@@ -510,7 +529,9 @@ export async function generateStoryArc(
       return;
     }
     const raw = typeof message?.content === "string" ? message.content : "";
-    const plotted = await sagaFromPlan(campaignId, sagaGenerateSystem(profile), context, profile, raw);
+    const plotted = await sagaFromPlan(campaignId, sagaGenerateSystem(profile), context, profile, raw, "", PLAN_SCHEMAS.saga, (plan) =>
+      story ? strangersProblems(JSON.stringify(plan.record), story.people) : [],
+    );
     if (!plotted) {
       console.warn(`[arc] campaign ${campaignId}: the story arc was not planned; the model's reply was not a readable plan`);
       if (process.env.DM_DEBUG) {
@@ -664,7 +685,7 @@ async function fillWaypoints(campaignId: string, arc: StoryArc): Promise<StoryAr
   const facts = planFacts(campaignId);
   const filled = await askPlanner(campaignId, {
     system: WAYPOINT_FILL_SYSTEM,
-    user: [`Current arc:\n${renderArcForPrompt(arc)}`, tableTermsContext(campaignId), partyCapabilityContext(campaignId)]
+    user: [`Current arc:\n${renderArcForPrompt(arc)}`, storySoFarBlock(campaignId), tableTermsContext(campaignId), partyCapabilityContext(campaignId)]
       .filter(Boolean)
       .join("\n\n"),
     label: "waypoint fill",
@@ -818,7 +839,7 @@ ${SOLVABLE_RULE}
 
 ${TABLE_LIMITS_RULE}
 
-Sequel rules: give the sequel a title of its own, never the concluded saga's, and grow the new premise and stakes out of the concluded saga's consequences (a power vacuum, a surviving lieutenant, a debt come due, something the party's own victory unleashed). Never recycle a dead antagonist as the villain again. Reuse surviving cast members the party cares about in cast, and let act 1 open in the aftermath of the finale the party just played. ${SAGA_STYLE_RULES}`;
+Sequel rules: give the sequel a title of its own, never the concluded saga's, and grow the new premise and stakes out of the concluded saga's consequences (a power vacuum, a surviving lieutenant, a debt come due, something the party's own victory unleashed). An antagonist the party killed, bound, drove off or won over stays so and is never the villain again, and nobody who ended the saga at the party's side turns on it. Reuse surviving cast members the party cares about in cast, and let act 1 open in the aftermath of the finale the party just played. ${SAGA_STYLE_RULES}`;
 }
 
 // Asked at every chapter close the plan may turn at. Each answer is a fact
@@ -1018,13 +1039,12 @@ async function enrichStoryArc(campaignId: string, arc: StoryArc): Promise<StoryA
 // The party outlasted the plot: append a whole new act rather than leaving
 // the arc with no [NOW] beat to steer by.
 async function extendStoryArc(campaignId: string, arc: StoryArc): Promise<StoryArc> {
-  const chapters = recentChapterLines(campaignId);
   const facts = planFacts(campaignId);
   const extension = await askPlanner(campaignId, {
     system: EXTEND_SYSTEM,
     user: [
       `Completed arc:\n${renderArcForPrompt(arc)}`,
-      chapters ? `Chapters the party actually played:\n${chapters}` : "",
+      storySoFarBlock(campaignId),
       tableTermsContext(campaignId),
       partyCapabilityContext(campaignId),
     ]
@@ -1056,12 +1076,11 @@ async function upgradeToSaga(campaignId: string, arc: StoryArc): Promise<StoryAr
   const profile = lengthProfile(campaign.gameSettings.campaignLength);
   const minFuture = Math.max(1, profile.minActs - arc.acts);
   const maxFuture = Math.max(minFuture, profile.maxActs - arc.acts);
-  const chapters = recentChapterLines(campaignId);
   const upgrade = await askPlanner(campaignId, {
     system: UPGRADE_SYSTEM,
     user: [
       `Current arc:\n${renderArcForPrompt(arc)}`,
-      chapters ? `Chapters the party actually played:\n${chapters}` : "",
+      storySoFarBlock(campaignId),
       tableTermsContext(campaignId),
       partyCapabilityContext(campaignId),
       partyCompositionContext(campaignId),
@@ -1095,7 +1114,6 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
   ]
     .filter(Boolean)
     .join("\n");
-  const chapters = recentChapterLines(campaignId);
   const facts = planFacts(campaignId);
   // The saga's last act has to reach its villain (arc-logic.ts
   // applyActDetail writes the fight when the planner will not).
@@ -1105,7 +1123,7 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
     user: [
       `Current arc:\n${renderArcForPrompt(arc)}`,
       `The next act's sketch:\n${sketchLines}`,
-      chapters ? `Chapters the party actually played:\n${chapters}` : "",
+      storySoFarBlock(campaignId),
       tableTermsContext(campaignId),
       partyCapabilityContext(campaignId),
       partyCompositionContext(campaignId),
@@ -1135,7 +1153,7 @@ async function chainSaga(campaignId: string, arc: StoryArc): Promise<StoryArc> {
     return arc;
   }
   const profile = lengthProfile(campaign.gameSettings.campaignLength);
-  const chapters = recentChapterLines(campaignId);
+  const story = storySoFar(campaignId);
   const system = sagaChainSystem(profile);
   const user = [
     `The concluded saga:\n${renderArcForPrompt(arc)}`,
@@ -1144,7 +1162,10 @@ async function chainSaga(campaignId: string, arc: StoryArc): Promise<StoryArc> {
     arc.saga?.concluded
       ? `The party ended this saga before its planned finale: ${arc.saga.concluded} Beats marked [skipped] and the acts that were still ahead never happened; build the sequel only on what did.`
       : "",
-    chapters ? `Chapters the party actually played:\n${chapters}` : "",
+    // How the saga ended is the sequel's ground. Without it the sequel of a
+    // full campaign made its villain of the friend the party had just won
+    // over and let loose what the finale had bound (2026-12-26).
+    storySoFarBlock(campaignId, story),
     tableTermsContext(campaignId),
     partyCapabilityContext(campaignId),
     partyCompositionContext(campaignId),
@@ -1163,6 +1184,7 @@ async function chainSaga(campaignId: string, arc: StoryArc): Promise<StoryArc> {
     raw,
     "This is a sequel saga: act 1 opens in the aftermath of what the party just played.",
     PLAN_SCHEMAS.sequel,
+    (plan) => sequelProblems(plan, arc, story),
   );
   if (!sequel) {
     if (process.env.DM_DEBUG) {
@@ -1190,10 +1212,9 @@ async function replotSaga(
   // The saga keeps the length it was planned at; a party that overtook the
   // plan in its last act gets one more.
   const acts = Math.max(1, arc.saga.plannedActs - arc.acts);
-  const chapters = recentChapterLines(campaignId);
   const user = [
       `The saga so far:\n${renderPlanForReplot(arc, verdict.acts)}`,
-      chapters ? `Chapters the party actually played, oldest first:\n${chapters}` : "",
+      storySoFarBlock(campaignId),
       // What happened is the plan's raw material: without the chapter itself
       // the new plan was written from the old one.
       `The chapter that just closed, "${chapter.title}":\n${chapter.summary || chapter.highlights.join(" ")}`,

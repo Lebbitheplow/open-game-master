@@ -15,6 +15,7 @@ import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { requestDmMessage } from "@/lib/dm/model";
 import { partyStoryOf, partyStorySetupLines } from "@/lib/dm/party-story";
 import { backgroundWords, callingWords, raceWords } from "@/lib/sheet-words";
+import { heroLine } from "@/lib/dm/arc-story-logic";
 import { defaultClock } from "@/lib/dm/calendar";
 import { getClock, setClockInstant } from "@/lib/db/clock";
 import { getCurrentLocation, upsertCurrentLocation } from "@/lib/db/locations";
@@ -42,7 +43,10 @@ export async function runStorySetup(campaignId: string) {
   const preset = presetFor(settingHere(campaign));
   const sheets = listSheets(campaignId);
   const party = sheets
-    .map((sheet) => `- ${sheet.name}: level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}, background ${backgroundWords(sheet) || "unknown"}${sheet.hopes ? `; their player hopes the story holds: ${sheet.hopes}` : ""}`)
+    // With their pronouns and their backstory: given neither, the seed of a
+    // full campaign made a woman of the colleague a hero's backstory calls
+    // "he", and every plan after it kept her (2026-12-26).
+    .map((sheet) => `- ${heroLine({ name: sheet.name, gender: sheet.gender ?? "" })}: level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}, background ${backgroundWords(sheet) || "unknown"}${sheet.backstory ? `; backstory, to be kept as written: ${sheet.backstory.replace(/\s+/g, " ").trim().slice(0, 400)}` : ""}${sheet.hopes ? `; their player hopes the story holds: ${sheet.hopes}` : ""}`)
     .join("\n");
 
   const worldHints = [

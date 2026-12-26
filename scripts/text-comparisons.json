@@ -39,6 +39,7 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/dm/arc-story-logic.ts#str-eq": [["key",3,"the stored gender ids (Female, Male, Nonbinary: engine vocabulary), and fixed patterns over a name as written (its capitalised words, a number closing a foe's name)"]],
     "lib/dm/level-up-tracks.ts#toLowerCase": [["english-source", 1, "a stat block's printed line of condition immunities"]],
     "lib/dm/save-strain.ts#\\b": [["english-source", 4, "the words of a stat block's failed save that lays Level Up's fatigue, strife or rattled (pack text, English by source)"]],
     "lib/dm/save-strain.ts#toLowerCase": [["english-source", 4, "the words of a stat block's failed save that lays Level Up's fatigue, strife or rattled (pack text, English by source)"]],

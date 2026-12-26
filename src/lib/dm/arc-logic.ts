@@ -2652,7 +2652,7 @@ export function fallenBosses(arc: StoryArc, slain: string[]): Array<{ name: stri
 // any language. An opening too long to be a name ("A drowned priestess who
 // seeks to silence all worship") names nobody here, and the final boss,
 // usually the same person, is still checked.
-function antagonistName(antagonist: string): string {
+export function antagonistName(antagonist: string): string {
   const opening = antagonist.split(/[,;:(\u2013\u2014]|\s-\s/)[0].trim();
   return opening.split(/\s+/).length <= 4 ? opening : "";
 }
@@ -2681,7 +2681,7 @@ const TITLE_WORDS = new Set(["lord", "lady", "captain", "elder", "master", "mist
 
 // The words one name is known by: the name whole, and each capitalised word
 // of it a line might use alone ("Malin" for "Malin Thorne").
-function nameTerms(name: string): string[] {
+export function nameTerms(name: string): string[] {
   const whole = name.trim().replace(ARTICLE, "");
   const key = textKey(whole);
   if (key.length < 4) {
