@@ -219,6 +219,13 @@ await test("The list of languages every picker reads carries neither the diction
   const row = out.json.results.find((entry) => entry.name === "Reedspeech");
   assert.equal(row.data.speakers, "Ferry folk");
   assert.ok(!JSON.stringify(out.json).includes("SEH-lah") && !JSON.stringify(out.json).includes(GUIDE));
+  // Nor does one entry asked for by its id, under any kind.
+  const entryRoute = await world.route("content/[kind]/[slug]");
+  for (const kind of ["languages", "classes", "conditions", "items"]) {
+    const one = await call(entryRoute, "GET", undefined, { kind, slug: `homebrew:${tongue.id}` }, `http://test/?campaign=${world.campaignId}`);
+    assert.equal(one.status, 404, kind);
+    assert.ok(!JSON.stringify(one.json).includes("SEH-lah"), kind);
+  }
 });
 
 await test("Not one word of a dictionary reaches a prompt.", async () => {
