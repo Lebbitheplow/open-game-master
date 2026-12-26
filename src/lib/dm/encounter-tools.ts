@@ -666,6 +666,10 @@ function handleStartEncounter(
     ...(placed ? { formation: placed.formation } : {}),
     ...(placed?.distance ? { distance: placed.distance } : {}),
     ...(placed?.building ? { building: placed.building } : {}),
+    // The place's own features on the board, and who opened where they said
+    // (battlemap/place-features-logic.ts, declared-positions-logic.ts).
+    ...(placed?.features ? { boardFeatures: placed.features } : {}),
+    ...(placed?.positions ? { positions: placed.positions } : {}),
     ...(ambushLines.length ? { ambush: ambushLines.join(" ") } : {}),
     ...(awaySheets.length
       ? { absent: `${awaySheets.map((sheet) => sheet.name).join(", ")}: not at this fight, with no initiative and no token. When the story brings one here, ${actor === "ai" ? "call request_roll kind=initiative for them" : "ask for their initiative"} and they join the order and the board.` }

@@ -109,6 +109,10 @@ import { moveMind } from "@/lib/dm/scribe-mind";
 import { findNamed, textKey } from "@/lib/language/text-logic";
 import { pushedOnto } from "@/lib/battlemap/drop-logic";
 import { settleDrops } from "@/lib/dm/drops";
+import { dressBoard, placedFeaturesLine, readPlaceFeatures } from "@/lib/battlemap/place-features-logic";
+import { placeDeclared, readDeclaredPositions } from "@/lib/battlemap/declared-positions-logic";
+import { listRecentMessages } from "@/lib/db/messages";
+import { isNarration } from "@/lib/dm/ooc-question";
 import { landPush } from "@/lib/dm/push-landing";
 
 export { landTheFlightless } from "@/lib/dm/token-state";
@@ -162,7 +166,7 @@ export function createBattleMapForEncounter(
   // Enemies whose tokens go down hidden from the players, written with the
   // board so no seat is shown them first (start_encounter's hidden).
   hiddenIds: ReadonlySet<string> = new Set(),
-): { map: BattleMap; formation: string; distance?: string; building?: string } | null {
+): { map: BattleMap; formation: string; distance?: string; building?: string; features?: string; positions?: string } | null {
   const location = getCurrentLocation(campaign.id);
   const askedTiles = distanceFeet ? Math.max(1, Math.round(distanceFeet / TILE_FEET)) : undefined;
   const ground = scene ?? location?.ambience?.bed ?? null;
@@ -185,7 +189,13 @@ export function createBattleMapForEncounter(
         enemyDistanceTiles: askedTiles,
       })
     : null;
-  const generated = house ?? drawn;
+  const base = house ?? drawn;
+  // What the place's own layout names goes on the board (battlemap/
+  // place-features-logic.ts): the place's own ground only, never a scene the
+  // GM named instead of it nor a building drawn around the party.
+  const features = !scene && !house ? readPlaceFeatures(location?.layoutDescription ?? "", location?.name ?? "") : [];
+  const dressed = features.length ? dressBoard(base, features, fnv1a(encounter.id)) : null;
+  const generated = dressed ? { ...base, terrain: dressed.terrain } : base;
   // Every token's tile is settled before anything is written, and the map and
   // its tokens are written together: a failure leaves no board without its
   // tokens (issue 741).
@@ -204,6 +214,23 @@ export function createBattleMapForEncounter(
   }
   const beside = spotsBesideParty(generated, [...formation.spots.values()], allies.map((ally) => enemyFootprint(ally)), taken);
   const allySpots = beside.length ? beside : leftOver;
+  // Where each said they stand, on a board that now holds the thing they
+  // named (battlemap/declared-positions-logic.ts): "behind the desk".
+  const stood = new Map<string, { x: number; y: number }>();
+  for (const sheet of sheets) {
+    const spot = formation.spots.get(sheet.id) ?? partySpots[0];
+    if (spot) {
+      stood.set(sheet.name, spot);
+    }
+  }
+  allies.forEach((ally, index) => {
+    const spot = allySpots[index] ?? partySpots[partySpots.length - 1];
+    if (spot) {
+      stood.set(ally.displayName, spot);
+    }
+  });
+  const declared = dressed ? declaredOpening(campaign.id, sheets, [...stood.keys()], dressed.placed.map((feature) => feature.label)) : [];
+  const declaredAt = dressed && declared.length ? placeDeclared(declared, generated, dressed.placed, stood, enemySpots) : new Map<string, { x: number; y: number }>();
   const map = getDatabase().transaction(() => {
     const created = createBattleMap({
       encounterId: encounter.id,
@@ -216,13 +243,14 @@ export function createBattleMapForEncounter(
       lights: generated.lights,
       seed: fnv1a(encounter.id),
       skin: house ? buildingSkin(campaign.gameSettings.genre, generated.theme) : undefined,
+      ...(dressed?.labels.length ? { scene: { labels: dressed.labels.map((label) => ({ ...label, dmOnly: false })) } } : {}),
     });
     placeTokens(created.id, campaign.id, [
       ...sheets.map((sheet) => ({
         kind: "pc" as const,
         refId: sheet.id,
         name: sheet.name,
-        spot: formation.spots.get(sheet.id) ?? partySpots[0],
+        spot: declaredAt.get(sheet.name) ?? formation.spots.get(sheet.id) ?? partySpots[0],
         ...carriedLightFields(campaign.id, sheet, created),
       })),
       ...enemies.map((enemy, index) => ({
@@ -233,7 +261,7 @@ export function createBattleMapForEncounter(
         ...(hiddenIds.has(enemy.id) ? { hidden: true } : {}),
       })),
       ...allies.flatMap((ally, index) => {
-        const spot = allySpots[index] ?? partySpots[partySpots.length - 1];
+        const spot = declaredAt.get(ally.displayName) ?? allySpots[index] ?? partySpots[partySpots.length - 1];
         return spot ? [{ kind: "enemy" as const, refId: ally.id, name: ally.displayName, spot }] : [];
       }),
     ]);
@@ -251,7 +279,36 @@ export function createBattleMapForEncounter(
     : house && askedTiles && apart !== undefined && apart > askedTiles
       ? `The building's wall stands between them, so the nearest enemy stands ${apart * TILE_FEET} feet from the party, not ${distanceFeet}. Range and movement go by the board, so narrate them that far off.`
       : undefined;
-  return { map, formation: formation.line, ...(distance ? { distance } : {}), ...(house ? { building: house.building.line } : {}) };
+  const featuresLine = dressed ? placedFeaturesLine(dressed.placed) : "";
+  const positions = [...declaredAt].map(([name, spot]) => {
+    const said = declared.find((entry) => entry.who === name);
+    return `${name} ${said?.relation === "behind" ? "behind" : said?.relation === "front" ? "in front of" : "at"} ${said?.person ? said.target : `the ${said?.target.toLowerCase()}`} (${spot.x},${spot.y})`;
+  });
+  return {
+    map,
+    formation: formation.line,
+    ...(distance ? { distance } : {}),
+    ...(house ? { building: house.building.line } : {}),
+    ...(featuresLine ? { features: featuresLine } : {}),
+    ...(positions.length ? { positions: `Standing where they said: ${positions.join("; ")}.` } : {}),
+  };
+}
+
+// What was said of where anyone stands, since the GM last narrated and in
+// that narration (declared-positions-logic.ts): the players' lines by their
+// hero's name, the narration with no speaker.
+function declaredOpening(campaignId: string, sheets: CharacterSheet[], names: string[], labels: string[]) {
+  const recent = listRecentMessages(campaignId, 30);
+  const last = recent.findLastIndex((message) => isNarration(message));
+  const byId = new Map(sheets.map((sheet) => [sheet.id, sheet.name]));
+  const lines = recent.slice(Math.max(0, last)).flatMap((message): Array<{ speaker: string | null; text: string }> => {
+    if (message.authorType === "dm") {
+      return isNarration(message) ? [{ speaker: null, text: message.content }] : [];
+    }
+    const speaker = message.authorType === "player" && message.characterId ? byId.get(message.characterId) : undefined;
+    return speaker && !message.content.startsWith("(ooc)") ? [{ speaker, text: message.content }] : [];
+  });
+  return readDeclaredPositions(lines, names, labels);
 }
 
 // ---- teleports and set_movement ----

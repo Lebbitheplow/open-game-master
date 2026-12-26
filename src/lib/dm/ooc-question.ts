@@ -36,7 +36,9 @@ export function saidAloud(content: string): boolean {
 }
 
 // `intent.aside`: a line said out of turn in a fight (fight-aside-logic.ts).
-type Line = { authorType: string; content: string; intent?: { aside?: boolean } | null };
+type Line = { authorType: string; content: string; intent?: unknown };
+
+const saidAside = (line: Line) => Boolean((line.intent as { aside?: unknown } | null | undefined)?.aside);
 
 // The table note left when the answer could not be had. It is not a move,
 // so asking again is still only a question.
@@ -80,7 +82,7 @@ export function lineAwaitsGm(history: readonly Line[]): boolean {
   for (let index = history.length - 1; index >= 0; index -= 1) {
     const line = history[index];
     // A line said out of turn waits on nobody, as a table note does.
-    if (line.authorType !== "system" && !line.intent?.aside) {
+    if (line.authorType !== "system" && !saidAside(line)) {
       return line.authorType === "player" && (!line.content.startsWith(OOC_PREFIX) || addressesDm(line.content));
     }
   }
