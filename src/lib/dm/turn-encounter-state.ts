@@ -23,7 +23,12 @@ import { getActiveEncounter, listEnemies, type Encounter, type EncounterEnemy } 
 import { atTheFight } from "@/lib/dm/fight-away-logic";
 import { takesOwnTurn } from "@/lib/dm/mount-link";
 import { enemyMoveBudget, enemyMovementNote } from "@/lib/dm/enemy-speed";
-import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds, listStandings, type BattleMap } from "@/lib/db/battle-maps";
+import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds, listStandings, listTokens, type BattleMap } from "@/lib/db/battle-maps";
+import { TERRAIN, blocksMove, tileAt } from "@/lib/battlemap/types";
+import { downInWaterLine, nearestDrySquare } from "@/lib/dm/drowning-logic";
+import { breathOf } from "@/lib/srd/mt-species-traits";
+import { suffocationRounds } from "@/lib/srd/hazards";
+import { computeSheetDerived } from "@/lib/srd";
 import { pcMoveBudget } from "@/lib/battlemap/view";
 import { serializeMapForPrompt } from "@/lib/battlemap/serialize";
 import { extraBlockLines } from "@/lib/bestiary/block-sections";
@@ -144,6 +149,7 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
     })),
     ...(everyFoeBroken(encounter) ? { allBroken: true as const } : {}),
     ...sidesForState(encounter, allies),
+    ...downInWaterForState(encounter, sheets, board),
     map: buildMapText(encounter.id, sheets, allies),
   };
 }
@@ -217,6 +223,38 @@ function enemyMoving(encounter: Encounter, enemy: EncounterEnemy, board: BattleM
   const token = board && enemy.status === "alive" ? getTokenByRef(board.id, enemy.id) : null;
   const note = token ? enemyMovementNote(enemyMoveBudget(encounter, enemy, token)) : null;
   return note ? { moving: note } : {};
+}
+
+// The heroes lying at 0 HP on a water square of the board (drowning-logic.ts):
+// what the rules make of it, for the GM to apply to this water. One who
+// breathes water is never listed.
+function downInWaterForState(encounter: Encounter, sheets: CharacterSheet[], board: BattleMap | null) {
+  if (!board) {
+    return {};
+  }
+  const taken = new Set(listTokens(board.id).map((token) => `${token.x},${token.y}`));
+  const water = (x: number, y: number) => tileAt(board.terrain, board.width, x, y) === TERRAIN.water;
+  const blocked = (x: number, y: number) => blocksMove(tileAt(board.terrain, board.width, x, y)) || taken.has(`${x},${y}`);
+  const lines = sheets.flatMap((sheet) => {
+    if (sheet.currentHp > 0 || sheet.deathSaves?.dead || encounter.awayIds.includes(sheet.id) || breathOf(sheet).water) {
+      return [];
+    }
+    const token = getTokenByRef(board.id, sheet.id);
+    if (!token || token.movement === "fly" || !water(token.x, token.y)) {
+      return [];
+    }
+    const at = { x: token.x, y: token.y };
+    return [
+      downInWaterLine({
+        name: sheet.name,
+        characterId: sheet.id,
+        at,
+        rounds: suffocationRounds(computeSheetDerived(sheet).abilityMods.con),
+        dry: nearestDrySquare(at, board.width, board.height, water, blocked),
+      }),
+    ];
+  });
+  return lines.length ? { downInWater: lines } : {};
 }
 
 // The combatants fighting on the side their kind does not (issue 503,

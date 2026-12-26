@@ -280,6 +280,9 @@ export type DmEncounterState = {
   // `ally`: an enemy row with the party of its own will (an NPC who travels
   // with it), not one a Dominate spell holds.
   sides?: Array<{ id: string; name: string; kind: "sheet" | "enemy"; side: "party" | "foe"; ally?: true }>;
+  // A hero lying at 0 HP on a water square: what the rules make of it
+  // (src/lib/dm/drowning-logic.ts). Absent when nobody is.
+  downInWater?: string[];
   // Serialized tactical grid with every token's position; null when the
   // encounter has no battle map.
   map: string | null;
@@ -1571,6 +1574,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     }
     if (encounter.map) {
       lines.push(encounter.map);
+    }
+    if (encounter.downInWater?.length) {
+      lines.push(...encounter.downInWater);
     }
     if (state.foesAbout) {
       lines.push(state.foesAbout);
