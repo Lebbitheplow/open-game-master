@@ -426,7 +426,8 @@ export async function enforceEngineBoundary(
   // A rewrite is only an improvement if it actually removes contradictions. A
   // model that swapped one wrong claim for another keeps its original text,
   // which at least the table already saw streaming.
-  const { contradictions: remaining, lines: respoken, keptQuotes: rekept, fight: refight } = await readNarration(campaign, turn, sheets, [corrected], new Map());
+  const retold = await readNarration(campaign, turn, sheets, [corrected], new Map());
+  const { contradictions: remaining, lines: respoken, keptQuotes: rekept, fight: refight } = retold;
   const stillCrossed = lineViolations(corrected, lines, campaign.gameSettings.tableLanguage);
   if (remaining.length + stillCrossed.length >= contradictions.length + crossed.length) {
     console.warn(
@@ -436,6 +437,10 @@ export async function enforceEngineBoundary(
     cutCrossed(turn, lines, campaign.gameSettings.tableLanguage);
     return kept("kept_unresolved");
   }
+  // What the story that stands shows of deeds, romantic moves and kindnesses:
+  // a killing the rewrite took out is noted against nobody, and a kindness it
+  // still tells is recorded. A reading that failed leaves the first one's.
+  const told = retold.unread ? { deeds, bonds } : { deeds: retold.deeds, bonds: retold.bonds };
   // finalize() renders the turn's dice cards between the last narration part
   // and the ones before it, so a multi-part turn keeps that shape: the rewrite
   // splits back at its final paragraph break rather than collapsing to one
@@ -449,9 +454,9 @@ export async function enforceEngineBoundary(
       paragraphs[paragraphs.length - 1],
     );
     cutHandOff(turn, rekept);
-    return { spoken: respoken, deeds, fight: refight, guard: { outcome: "rewritten", kinds: found } };
+    return { spoken: respoken, ...told, fight: refight, guard: { outcome: "rewritten", kinds: found } };
   }
   turn.narrationParts.push(corrected);
   cutHandOff(turn, rekept);
-  return { spoken: respoken, deeds, fight: refight, guard: { outcome: "rewritten", kinds: found } };
+  return { spoken: respoken, ...told, fight: refight, guard: { outcome: "rewritten", kinds: found } };
 }
