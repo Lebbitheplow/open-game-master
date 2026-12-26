@@ -319,6 +319,15 @@ export function settleTableWait(campaignId: string, now = Date.now(), holdUntilD
   return false;
 }
 
+// Whether the table is still gathering its answers, whatever the GM is doing
+// right now: the moves already in are held for the one turn that reads them
+// all. An out-of-character question asked meanwhile is answered on its own
+// and leaves them held (src/lib/dm/ooc-question.ts oocQuestionKind).
+export function tableGathering(campaignId: string): boolean {
+  const decision = decisionFor(campaignId, Date.now());
+  return Boolean(decision?.gathering && !decision.fire);
+}
+
 // Whether a held beat has anything for the DM to answer yet: the lead's
 // "go on now" (the floor route's release) wakes the DM only then.
 export function tableWaitHasAnswers(campaignId: string): boolean {

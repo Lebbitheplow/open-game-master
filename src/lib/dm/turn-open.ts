@@ -10,13 +10,11 @@ import { hostilesNotInBlock } from "@/lib/dm/cast-foes-scene";
 import { coordinationForPrompt } from "@/lib/dm/coordination";
 import { clipKeepingEnds } from "@/lib/dm/ask-logic";
 import {
-  allocateSeq,
   getCampaignSummaryState,
-  getFloor,
   listMembers,
   type Campaign,
 } from "@/lib/db/campaigns";
-import { spotlightWaiting as spotlightStillWaits } from "@/lib/dm/spotlight-logic";
+
 import {
   createDmTurn,
   getDmTurn,
@@ -27,24 +25,24 @@ import {
 import { haltDmTurn, haltUnbuiltTurn } from "@/lib/dm/turn-halt";
 import { assertJobLive, bindJobTurn, DmJobStopped, jobAbandoned, setJobStage } from "@/lib/dm/job-control";
 import { describeStage, unbuiltReason, type DmJobStage } from "@/lib/dm/job-stage-logic";
-import { turnCallFit, turnMinOutputTokens } from "@/lib/dm/turn-fit";
+
 import { autoGroups, TOOL_GROUPS, type ToolGroupId } from "@/lib/dm/tool-profiles";
 import { ruleContextFor } from "@/lib/dm/rule-context";
 import type { RuleContext } from "@/lib/dm/prompt-rules";
 import { peakImportanceByChapter } from "@/lib/db/scene-chunks";
-import { insertCampaignMessage, listMessagesPage, listRecentMessages, toldMessages, type CampaignMessage } from "@/lib/db/messages";
+import { listMessagesPage, listRecentMessages, toldMessages, type CampaignMessage } from "@/lib/db/messages";
 import { narrationShown, takeNarrationSeq } from "@/lib/dm/narration-slot";
 import { getSheetById } from "@/lib/db/sheets";
 import { adoptTurnAudit } from "@/lib/db/sheet-audit";
 import { heldRollUserIds } from "@/lib/dice/held-rolls";
-import { publishPersisted, publishWithSeq } from "@/lib/events";
-import { extractStoryText } from "@/lib/story-prompt";
-import { requestDmMessage, storyRouteKey } from "@/lib/dm/model";
+import { publishPersisted } from "@/lib/events";
+
+import { storyRouteKey } from "@/lib/dm/model";
 import { planningCalibration } from "@/lib/dm/token-calibration";
 import { requestTokens, sharedPrefixTokens } from "@/lib/dm/request-fit";
-import { OOC_ANSWER_INSTRUCTION, OOC_UNANSWERED_PREFIX, oocAnswer, oocQuestionPending } from "@/lib/dm/ooc-question";
+import { answerOutOfCharacter } from "@/lib/dm/ooc-turn";
 import { setDmStatus } from "@/lib/dm/status";
-import { stripToolText } from "@/lib/dm/tool-text";
+
 import { romanceSceneNotes } from "@/lib/dm/romance-scenes";
 import type { Speaker } from "@/lib/dm/speech";
 import { fightNoteAnswered } from "@/lib/dm/fight-told";
@@ -84,7 +82,7 @@ import { eventsForPrompt } from "@/lib/db/character-events";
 import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import { placeTree } from "@/lib/overworld/places";
 import { placeStateLinesFor } from "@/lib/world/place-changes";
-import { narratorKeepsPromptStart, noteTurnReuse, takeTurnHead } from "@/lib/dm/turn-warmup";
+import { narratorKeepsPromptStart } from "@/lib/dm/turn-warmup";
 import { regionLinesFor } from "@/lib/db/overworld-here";
 import { ensureInitiativeProgress } from "@/lib/dm/encounter-tools";
 import { askForInitiative } from "@/lib/dm/initiative-ask";
@@ -132,6 +130,10 @@ export async function openTurn(
   pendingWhispers: ReturnType<typeof listPendingPlayerWhispers>,
   opening: OpeningTurn,
   carried: CarriedTurn = {},
+  // The turn is only an out-of-character answer (ooc-question.ts
+  // oocQuestionKind): decided by the caller, before the table's window for
+  // its next answers is moved.
+  oocOnly = false,
 ): Promise<{ context: TurnContext; turn: DmTurn } | null> {
   const campaignId = campaign.id;
   // The window decides the tool profile and every budget below, so the
@@ -180,17 +182,6 @@ export async function openTurn(
   opening.stage = "setting_scene";
   setJobStage("setting_scene");
   history = sceneHistory(campaign, listRecentMessages(campaignId, 400));
-  // Table talk put to the DM and nothing else since it last spoke: the turn
-  // is an out-of-character answer, which spends nothing a real turn would
-  // (src/lib/dm/ooc-question.ts).
-  //
-  // A spotlight still waiting on other players holds the moves already in
-  // for the turn its last answer wakes, so a question asked meanwhile is
-  // still only a question.
-  const floor = getFloor(campaignId);
-  const spotlightWaiting = floor.mode === "spotlight" && spotlightStillWaits(floor);
-  const oocOnly = !pendingWhispers.length && oocQuestionPending(history, { heldMoves: spotlightWaiting });
-
   // A companion's leaving (issue 503): decided and acted on before the
   // context is read, so the prompt sees the party as it now stands.
   const leavingNotes = oocOnly ? [] : settleCompanionLeaving(campaign);
@@ -505,7 +496,9 @@ export async function openTurn(
       conversation: talk,
       // A party split up (issue 951): who the scene is with, and who is not
       // in it.
-      splitBlock: oocOnly ? "" : splitBlockFor(campaign, context.sheets, currentLocation?.name ?? "", history),
+      // Who is where is no secret, and a question is often about it ("we are
+      // all in the Bell Chamber, please put us back together").
+      splitBlock: splitBlockFor(campaign, context.sheets, currentLocation?.name ?? "", history),
       elsewhere: elsewhereBySheet(campaignId, context.sheets),
       // The storyteller's section: who is open to advances, an NPC ready to
       // make a move (issue 501, said while its window is open), an NPC's act,
@@ -563,12 +556,13 @@ export async function openTurn(
   if (oocOnly) {
     await answerOutOfCharacter(
       campaign,
+      context,
       conversation,
       promptState.contextTrace,
       tuning.toolProfile === "compact"
         ? []
         : dmTurnTools(campaign, Boolean(encounterNow), campaign.settings.imageGenerationEnabled && campaign.settings.autoImages, tuning.leanTools, tuning.steadyTools),
-      tuning.toolProfile !== "compact" && !tuning.briefRules,
+      { pinned: tuning.toolProfile !== "compact" && !tuning.briefRules, thinking: tuning.thinking, bind: (turnId) => bindTurn(campaignId, turnId) },
     );
     return null;
   }
@@ -655,67 +649,4 @@ export function haltOpeningTurn(campaignId: string, opening: OpeningTurn, error:
     return;
   }
   haltUnbuiltTurn(campaignId, reason);
-}
-
-// The out-of-character answer to table talk put to the DM: one call with
-// the turn's whole prompt and no tools, written as table talk. It is not a
-// turn (no dm_turns row, nothing to reroll or retry) and runs none of a
-// turn's after-effects. Its place is taken before the call, so a move posted
-// while the DM is answering lands after the answer and is still the newest
-// line for the turn it wakes.
-async function answerOutOfCharacter(
-  campaign: Campaign,
-  conversation: DmTurn["conversation"],
-  trace: DmTurn["contextTrace"] | undefined,
-  // The tools a turn's first call would carry, kept in the prompt so the
-  // narrator's cache holds (proseOnlyTools); the answer may call none.
-  tools: unknown[],
-  // Whether a turn's first message stays the same from turn to turn here, and
-  // the answer is read on the table's own slot (turn-warmup.ts takeTurnHead).
-  pinned: boolean,
-) {
-  const campaignId = campaign.id;
-  const seq = allocateSeq(campaignId);
-  try {
-    const { slot } = tools.length ? await takeTurnHead(campaign.settings, campaignId, conversation, tools, { opens: true, pinned }) : {};
-    const { message, error, usage } = await requestDmMessage(
-      campaign.settings,
-      [...conversation, { role: "user", content: OOC_ANSWER_INSTRUCTION }],
-      {
-        ...(slot !== undefined ? { slot } : {}),
-        tools,
-        toolChoice: "none",
-        harness: { campaignId, turn: true },
-        thinking: false,
-        fit: turnCallFit({ contextTrace: trace ?? null }),
-        minOutputTokens: turnMinOutputTokens(campaign),
-        meta: { task: "ooc_answer" },
-      },
-    );
-    if (slot !== undefined && !error) {
-      // Not what it carried: a state without the storyteller's secrets is no
-      // turn's, and no snapshot is written of it.
-      noteTurnReuse(campaign.settings, campaignId, usage?.cachedInputTokens);
-    }
-    const answer = error ? "" : stripToolText(extractStoryText(message?.content)).trim();
-    if (answer) {
-      // No speech: an aside is not read aloud as narration.
-      const inserted = insertCampaignMessage({ campaignId, seq, authorType: "dm", content: oocAnswer(answer).slice(0, 4_000), speech: [] });
-      publishWithSeq(campaignId, allocateSeq(campaignId), "message_added", { message: inserted });
-      return;
-    }
-    // A question that got no answer says so, rather than leaving the player
-    // waiting on one that never comes.
-    const failure = error ? ((await error.json().catch(() => null)) as { error?: string } | null)?.error : "";
-    const notice = insertCampaignMessage({
-      campaignId,
-      seq,
-      authorType: "system",
-      glyph: "cue-bell",
-      content: `${OOC_UNANSWERED_PREFIX}${failure ? ` (${failure.slice(0, 300)})` : ""}. Ask again, or carry on.`,
-    });
-    publishWithSeq(campaignId, allocateSeq(campaignId), "message_added", { message: notice });
-  } finally {
-    setDmStatus(campaignId, "idle");
-  }
 }

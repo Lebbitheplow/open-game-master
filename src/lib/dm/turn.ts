@@ -13,7 +13,10 @@ import { armsWatchRow } from "@/lib/dm/after-roll-table";
 import { noteToolCallHealth } from "@/lib/tool-call-health";
 import { spellMechanicsFor } from "@/lib/content";
 import { getCampaignById, getFloor, listMembers, setFloor, type Campaign, type Floor } from "@/lib/db/campaigns";
-import { spotlightOn } from "@/lib/dm/spotlight-logic";
+import { spotlightOn, spotlightWaiting as spotlightStillWaits } from "@/lib/dm/spotlight-logic";
+import { isOocAnswer, moveAwaitsTurn, oocQuestionKind, type OocKind } from "@/lib/dm/ooc-question";
+import { fightOwesTurn } from "@/lib/dm/quiet-handoff";
+import { tableGathering } from "@/lib/dm/table-wait";
 import {
   failStaleRunningTurns,
   getAwaitingTurn,
@@ -374,6 +377,27 @@ const TOLD_FROM_RESULT = new Set(["purchase", "take_rest", "travel", "pass_time"
 const UNSEEN_REPLY_NOTE =
   "The table has seen nothing you wrote beside this call: tell the moment again, from what this result says really happened.";
 
+// What table talk put to the GM asks of the turn about to run
+// (ooc-question.ts oocQuestionKind), read from the table as it stands: the
+// moves a spotlight or the table's wait still holds, a whisper waiting, a
+// fight that owes the GM a turn.
+function oocTurnKind(campaign: Campaign): OocKind {
+  const history = sceneHistory(campaign, listRecentMessages(campaign.id, 400));
+  const floor = getFloor(campaign.id);
+  return oocQuestionKind(history, {
+    heldMoves: (floor.mode === "spotlight" && spotlightStillWaits(floor)) || tableGathering(campaign.id),
+    turnOwed: listPendingPlayerWhispers(campaign.id).length > 0 || fightOwesTurn(campaign.id),
+  });
+}
+
+// Whether the turn about to run only answers table talk: the table's window
+// for its next answers then stays where it is (src/lib/dm/loop.ts). Moved,
+// it forgot the moves already in, and the round ended on one hero's line.
+export function answersTableTalkOnly(campaignId: string): boolean {
+  const campaign = getCampaignById(campaignId);
+  return Boolean(campaign && campaign.status === "active" && oocTurnKind(campaign) === "answer");
+}
+
 export async function startDmTurn(campaignId: string, carried: CarriedTurn = {}) {
   let campaign = getCampaignById(campaignId);
   if (!campaign || campaign.status !== "active") {
@@ -385,6 +409,27 @@ export async function startDmTurn(campaignId: string, carried: CarriedTurn = {})
     return;
   }
   failStaleRunningTurns(campaignId);
+
+  // A question put to the GM out of character is answered on its own, first,
+  // whenever it comes (arc run 2026-12-26, #13 and #64): before any scene is
+  // cut or parting read, with nobody's move spent on it. When a turn is owed
+  // as well, it runs afterwards as it would have, the answer in front of it.
+  const asked = oocTurnKind(campaign);
+  if (asked !== "none") {
+    setDmStatus(campaignId, "thinking");
+    const answering: OpeningTurn = { stage: "setting_scene", turn: null };
+    setJobStage("setting_scene");
+    try {
+      await openTurn(campaign, sceneHistory(campaign, listRecentMessages(campaignId, 400)), [], answering, {}, true);
+    } catch (error) {
+      haltOpeningTurn(campaignId, answering, error);
+      return;
+    }
+    if (asked === "answer") {
+      return;
+    }
+    campaign = getCampaignById(campaignId) ?? campaign;
+  }
 
   // 400 recent messages always over-covers the prompt builder's 100k-char
   // budget; the full transcript stays in the DB for compaction and chapters.
@@ -410,11 +455,10 @@ export async function startDmTurn(campaignId: string, carried: CarriedTurn = {})
   // message history, so without this check a whisper-triggered turn would
   // wrongly skip itself.
   const pendingWhispers = listPendingPlayerWhispers(campaignId);
-  if (
-    history.length &&
-    history[history.length - 1].authorType === "dm" &&
-    !pendingWhispers.length
-  ) {
+  // An out-of-character answer is the GM's line too, but no reply to a move
+  // posted before it: that move is still owed its turn.
+  const newest = history[history.length - 1];
+  if (history.length && newest.authorType === "dm" && !pendingWhispers.length && !(isOocAnswer(newest.content) && moveAwaitsTurn(history))) {
     setDmStatus(campaignId, "idle");
     return;
   }
