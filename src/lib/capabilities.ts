@@ -626,6 +626,10 @@ export const SERVER_FEATURES = {
   // /api/campaigns/[id]/party/stash. An older host answers it with a 404, and
   // its shared pack loses a wand's charges, so the row is not drawn there.
   partyStash: true,
+  // A split party put back together by whoever steers the story (arc run
+  // 2026-12-26): POST /api/campaigns/[id]/party/gather. An older host
+  // answers it with a 404, so the banner that offers it is not drawn there.
+  partyGather: true,
   // The creators' tools: Adjust on an item or a spell (its data's `adjust`
   // and `adjustBase`, which an older host's save drops unread, so the picks
   // could not be taken off again), an entry's earlier versions

@@ -15,7 +15,7 @@ import { useSoftKeyboard } from "@/app/campaigns/[campaignId]/useSoftKeyboard";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { FloorBanners } from "@/app/campaigns/[campaignId]/FloorBanners";
 import { SideNotice } from "@/app/campaigns/[campaignId]/SideBadge";
-import { ElsewhereNotice } from "@/app/campaigns/[campaignId]/ElsewhereBadge";
+import { ElsewhereNotice, SplitPartyBanner } from "@/app/campaigns/[campaignId]/ElsewhereBadge";
 import type { PartyState } from "@/lib/dm/party-logic";
 import { TableWaitBanner } from "@/app/campaigns/[campaignId]/TableWaitBanner";
 import { Hand as CombatHand } from "@/app/campaigns/[campaignId]/Hand";
@@ -451,6 +451,7 @@ function ComposerInner({
         />
         <SideNotice encounter={encounter ?? null} sheets={sheets} meUserId={meUserId} />
         <ElsewhereNotice party={party} sheets={sheets} meUserId={meUserId} />
+        <SplitPartyBanner campaignId={campaignId} party={party} sheets={sheets} steersStory={steersStory} />
         {floor.mode === "open" && dmStatus === "idle" ? (
           <TableWaitBanner
             campaignId={campaignId}

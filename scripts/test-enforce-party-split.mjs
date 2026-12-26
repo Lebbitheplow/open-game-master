@@ -402,6 +402,57 @@ await test("move_party with characterIds [\"everyone\"] puts the whole party tog
   assert.equal(whole.lines("system").some((message) => /splits up|together again/.test(message.content)), false);
 });
 
+// The ruling: a split made by mistake is cheap to undo, and the place it made
+// leaves the map. The run's "Through the door" stayed on the map, in every
+// later prompt and in the export.
+await test("a split taken back takes the place it made off the map; a party that walks back together keeps it", async () => {
+  const places = (world) => listLocations(world.campaignId).map((location) => location.name).sort();
+  // The mill was made by the move that split the party. The story is with
+  // the two at the docks when the split is taken back there.
+  const { world, bram, tovin, move, away, here, lines } = await table();
+  await move({ name: "The Docks", characterIds: [bram.id, tovin.id] });
+  assert.deepEqual(places(world), ["The Docks", "The Old Mill"]);
+  assert.equal(getParty(world.campaignId).made.length, 1, "the record knows which place the split made");
+  const undone = await world.invoke("move_party", { name: "The Docks", characterIds: ["everyone"], visionClear: false });
+  assert.equal(undone.ok, true, undone.error);
+  assert.deepEqual(away(), []);
+  assert.equal(here(), "The Docks");
+  assert.deepEqual(places(world), ["The Docks"], "the mill was only ever a place of that split");
+  assert.match(undone.result.note, /The party is back together at The Docks: everyone is in this scene again\. The Old Mill was only ever a place of that split, and is off the map\./);
+  assert.equal(lines("system").at(-1).content, "The party is together again at The Docks.");
+  assert.deepEqual(getParty(world.campaignId).made, []);
+  assert.ok(!getCurrentLocation(world.campaignId).connections.includes("The Old Mill"), "and no place still leads to it");
+  // Taken back where the split-off two stand, their place is where everyone is: kept.
+  const there = await table();
+  const kept = await there.world.invoke("move_party", { name: "The Old Mill", characterIds: ["everyone"], visionClear: false });
+  assert.equal(kept.ok, true, kept.error);
+  assert.deepEqual(places(there.world), ["The Docks", "The Old Mill"]);
+  assert.doesNotMatch(kept.result.note, /off the map/);
+  // A party that walks back together was really apart: the mill stays.
+  const walked = await table();
+  await walked.move({ name: "The Docks" });
+  assert.deepEqual(walked.away(), []);
+  assert.deepEqual(places(walked.world), ["The Docks", "The Old Mill"]);
+  assert.deepEqual(getParty(walked.world.campaignId).made, [], "and the record forgets what the split made");
+  // Somebody the story has put there keeps the place on the map.
+  const peopled = await table();
+  upsertNpc({ campaignId: peopled.world.campaignId, name: "The Miller", location: "The Old Mill" });
+  await peopled.move({ name: "The Docks", characterIds: [peopled.bram.id, peopled.tovin.id] });
+  await peopled.world.invoke("move_party", { name: "The Docks", characterIds: ["everyone"], visionClear: false });
+  assert.deepEqual(peopled.away(), []);
+  assert.deepEqual(places(peopled.world), ["The Docks", "The Old Mill"]);
+  // And a place the story had before the split is never the split's.
+  const known = await table({ split: false });
+  await known.move({ name: "The Old Mill" });
+  await known.move({ name: "The Docks" });
+  await known.move({ name: "The Old Mill", characterIds: [known.kael.id] });
+  await known.move({ name: "The Docks", characterIds: [known.mira.id, known.bram.id, known.tovin.id] });
+  await known.world.invoke("move_party", { name: "The Docks", characterIds: ["everyone"], visionClear: false });
+  assert.deepEqual(known.away(), []);
+  assert.deepEqual(places(known.world), ["The Docks", "The Old Mill"]);
+  void tovin;
+});
+
 await test("a call reaches only who is in the scene, whoever sends it", async () => {
   const { world, kael, bram, tovin } = await table();
   const ai = await aiEngine(world);

@@ -4,7 +4,11 @@ import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { getClock } from "@/lib/db/clock";
 import { getDmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter } from "@/lib/db/encounters";
-import { getCurrentLocation, listLocations } from "@/lib/db/locations";
+import { getCurrentLocation, getLocation, listLocations, unlinkLocation } from "@/lib/db/locations";
+import { deleteWorldEntity } from "@/lib/db/world-forge";
+import { refOf } from "@/lib/worldforge/model";
+import { listNpcs } from "@/lib/db/npcs";
+import { listShops } from "@/lib/db/shops";
 import { insertCampaignMessage, listRecentMessages, type CampaignMessage } from "@/lib/db/messages";
 import { getParty, updateParty } from "@/lib/db/party";
 import { listSheets } from "@/lib/db/sheets";
@@ -20,6 +24,7 @@ import {
   inScene,
   moveGroups,
   moveNote,
+  nameList,
   parseParting,
   partingBlock,
   partingReading,
@@ -121,7 +126,9 @@ function heardSeqs(campaignId: string, byPerson: boolean): { heard: number; hear
   return { heard, heardHere: turn ? (recent.filter((message) => message.createdAt <= turn.createdAt).at(-1)?.seq ?? heard) : heard };
 }
 
-export type PartyMove = { outcome: MoveOutcome; to: string; from: string; byPerson: boolean };
+// `undo`: the move names everyone and the place the scene already stands at,
+// so nobody walks anywhere: the split is taken back, as a mistake.
+export type PartyMove = { outcome: MoveOutcome; to: string; from: string; byPerson: boolean; undo?: boolean };
 
 // Where the scene's own walked here from, while that walk is still the
 // latest thing told: at most one reply has followed it.
@@ -273,7 +280,33 @@ export function planPartyMove(campaign: Campaign, refs: unknown, to: string, fro
     // arrives with the scene (party-rejoin-logic.ts).
     coming: away.length ? comingTo(away, listRecentMessages(campaign.id, 60), to) : [],
   });
-  return outcome.wasSplit || outcome.split ? { outcome, to, from: outcome.stayedAt, byPerson } : null;
+  return outcome.wasSplit || outcome.split ? { outcome, to, from: outcome.stayedAt, byPerson, undo: all && samePlaceName(to, from) } : null;
+}
+
+// A place a mistaken split made, taken off the map: nothing of the story
+// stands on it (no part of it is a place, nobody is recorded there, no shop
+// is kept there) and the party is not at it. A run's false "Through the
+// door" stayed on the map, in every later prompt and in the export.
+function unmakePlaces(campaign: Campaign, ids: readonly string[]): string[] {
+  const gone: string[] = [];
+  for (const id of ids) {
+    const place = getLocation(id);
+    if (!place || place.campaignId !== campaign.id || place.isCurrent) {
+      continue;
+    }
+    const key = textKey(place.name);
+    const held =
+      listLocations(campaign.id).some((other) => other.id !== id && textKey(other.parentName ?? "") === key) ||
+      listNpcs(campaign.id).some((npc) => textKey(npc.location) === key) ||
+      listShops(campaign.id).some((shop) => shop.locationId === id);
+    // Deleted the way the World tab deletes a place, so nothing the table's
+    // world document keeps about it is left pointing at nothing.
+    if (!held && unlinkLocation(campaign.id, id) && deleteWorldEntity(campaign.id, refOf("location", id))) {
+      publishPersisted(campaign.id, "location_removed", { locationId: id });
+      gone.push(place.name);
+    }
+  }
+  return gone;
 }
 
 // Who travels with the party on this move (src/lib/db/locations.ts): everyone
@@ -298,7 +331,7 @@ function waitingLines(campaignId: string, arrived: Record<string, number>, roste
 // The move, kept: who is away now, the table's line about it, and what the
 // storyteller is told. After the place has changed, so the line reads below
 // anything the move itself said.
-export function settlePartyMove(campaign: Campaign, move: PartyMove): string {
+export function settlePartyMove(campaign: Campaign, move: PartyMove, madeId: string | null = null): string {
   const { outcome, to, from } = move;
   const roster = listSheets(campaign.id);
   const gone = new Set(outcome.away.flatMap((group) => group.ids));
@@ -318,18 +351,26 @@ export function settlePartyMove(campaign: Campaign, move: PartyMove): string {
   const handed = !move.byPerson && Boolean(currentTurnId());
   const waiting = came && handed ? waitingLines(campaign.id, outcome.arrived, roster) : [];
   const clock = getClock(campaign.id).instant;
+  const madeBefore = getParty(campaign.id).made;
   const party = updateParty(campaign.id, (current) => ({
     ...current,
     // Whatever the players' words asked of this turn is recorded now.
     parting: null,
     away: outcome.away,
     cut: came && at ? { at, from: handed ? {} : outcome.arrived, behind: outcome.behind, clock } : current.cut,
+    // A place this move made while the party is apart is one only some of
+    // them went to; once they are together it is a place like any other.
+    made: outcome.split ? [...new Set([...current.made, ...(madeId ? [madeId] : [])])] : [],
   }));
   publishParty(campaign.id, party);
+  // The split taken back as a mistake: the places it made were never the
+  // story's.
+  const unmade = move.undo && !outcome.split ? unmakePlaces(campaign, madeBefore) : [];
   // Some of the party went and the rest stayed (issue 563): a moment a
   // companion holding a plan to slip away takes. Not a cut: nobody parted.
   const slipped = outcome.stayed.length && !came ? departureOpenings(campaign, "split").map(departureNote).filter(Boolean) : [];
-  return [moveNote(outcome, to, here, roster, waiting), ...slipped].filter(Boolean).join(" ");
+  const offMap = unmade.length ? `${nameList(unmade)} ${unmade.length === 1 ? "was" : "were"} only ever a place of that split, and ${unmade.length === 1 ? "is" : "are"} off the map.` : "";
+  return [moveNote(outcome, to, here, roster, waiting), offMap, ...slipped].filter(Boolean).join(" ");
 }
 
 // Someone away has come to the scene with no move_party saying so: their
