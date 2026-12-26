@@ -1,10 +1,11 @@
 import { resolveMonster } from "@/lib/bestiary";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, listEnemies } from "@/lib/db/encounters";
-import { listHomebrew, tableAuthors } from "@/lib/db/homebrew";
+import { tableAuthors } from "@/lib/db/homebrew";
 import { languagesBlock, languagesInPlay } from "@/lib/dm/table-languages-logic";
 import { monsterStatsLanguages } from "@/lib/homebrew/data-refs";
 import { readLanguage } from "@/lib/homebrew/language-data";
+import { languagesOnShelves } from "@/lib/language/table-dictionaries";
 import { textKey } from "@/lib/language/text-logic";
 import type { Listener } from "@/lib/language/understands-logic";
 
@@ -24,11 +25,7 @@ export function languagesBlockFor(
   },
 ): string {
   const authors = tableAuthors(campaign.id);
-  const seen = new Set<string>();
-  const languages = authors
-    .flatMap((author) => listHomebrew(author, "language"))
-    .filter((entry) => !seen.has(textKey(entry.name)) && Boolean(seen.add(textKey(entry.name))))
-    .map((entry) => ({ name: entry.name, ...readLanguage(entry.data) }));
+  const languages = languagesOnShelves(authors).map((entry) => ({ name: entry.name, ...readLanguage(entry.data) }));
   if (!languages.length) {
     return "";
   }

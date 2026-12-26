@@ -98,7 +98,8 @@ These hold without a setting; a new kind of share keeps them too.
    spec from what their screen has: a player's battle map is the terrain
    they were sent (blanked outside what they explored), a handout is shared
    only when the whole party can read it, a passage written in a language
-   (`:::language Elvish`) says only that, and `:::secret` blocks, whispers,
+   (`:::language Elvish`) says only that, or shows the made-up writing its
+   dictionary gives it, never the words, and `:::secret` blocks, whispers,
    secret rolls, GM notes and private sheet fields (notes, hopes) never
    reach a spec.
 2. **Characters by their names, never players by theirs.** Any character

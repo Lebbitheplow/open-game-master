@@ -207,7 +207,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
         case "tables":
           return `/api/campaigns/${id}/dm/roll-tables`;
         case "lore":
-          return `/api/campaigns/${id}/lore`;
+          return `/api/campaigns/${id}/lore?for=model`;
         case "world":
           return `/api/campaigns/${id}/world`;
         default:

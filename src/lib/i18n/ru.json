@@ -23740,7 +23740,24 @@
     "Written in an unknown language": "Написано на неизвестном языке",
     "Only someone who reads it knows what it says.": "Что здесь сказано, знает лишь тот, кто читает на этом языке.",
     "Write in a language": "Написать на языке",
-    "Select the words first. Only players whose hero reads the language see them.": "Сначала выделите слова. Их увидят только игроки, чей герой читает на этом языке."
+    "Select the words first. Only players whose hero reads the language see them.": "Сначала выделите слова. Их увидят только игроки, чей герой читает на этом языке.",
+    "Dictionary": "Словарь",
+    "Open the dictionary": "Открыть словарь",
+    "Look it up in the dictionary": "Найти в словаре",
+    "Pronunciation and grammar": "Произношение и грамматика",
+    "Search the dictionary": "Поиск по словарю",
+    "A word, or what it means": "Слово или его значение",
+    "No word like that is in it.": "Такого слова в нём нет.",
+    "The first {shown} of {count}. Search for the rest.": "Показаны первые {shown} из {count}. Остальные найдёт поиск.",
+    "No hero of yours reads this language now.": "Сейчас никто из твоих героев не читает на этом языке.",
+    "As it is written": "Как написано",
+    "No meaning yet: {lines}": "Пока без значения: {lines}",
+    "Optional. One word to a line: the word, what it means, how it is said. Pages written in the language are put into it from this list, and players whose hero knows the language can look words up. An AI GM never reads it.": "Необязательно. По одному слову в строке: слово, что оно значит, как произносится. Страницы на этом языке пишутся по этому списку, а игроки, чей герой знает язык, могут искать в нём слова. ИИ-ведущий его никогда не читает.",
+    "The first syllable is always the strong one. The verb comes last.": "Ударение всегда на первом слоге. Глагол стоит в конце.",
+    "Optional. Shown above the dictionary.": "Необязательно. Показывается над словарём.",
+    "The dictionary runs to {count} characters, and a language keeps {maximum} at most. Shorten it.": "В словаре {count} символов, а язык хранит не больше {maximum}. Сократи его.",
+    "The notes on speaking it run to {count} characters, and a language keeps {maximum} at most. Shorten them.": "В заметках о произношении {count} символов, а язык хранит не больше {maximum}. Сократи их.",
+    "sela = water, river (SEH-lah)\noru = friend (OH-roo)": "sela = вода, река (SEH-lah)\noru = друг (OH-roo)"
   },
   "contexts": {
     "Home": {
@@ -36302,6 +36319,12 @@
       "few": "Вместе с ней появилось {count} королевства.",
       "many": "Вместе с ней появилось {count} королевств.",
       "other": "Вместе с ней появилось {count} королевства."
+    },
+    "{count} word\u0000{count} words": {
+      "one": "{count} слово",
+      "few": "{count} слова",
+      "many": "{count} слов",
+      "other": "{count} слова"
     }
   }
 }

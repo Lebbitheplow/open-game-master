@@ -1,13 +1,13 @@
 "use client";
 
 import { inlineExpression } from "@/lib/dm/inline-dice-logic";
-import { Dices, Languages } from "lucide-react";
+import { Dices } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { LanguagePassage } from "@/components/LanguagePassage";
+import { LanguageText } from "@/components/language-books";
 import { cn } from "@/lib/cn";
-import { trainingLanguageLabel } from "@/lib/content/names";
-import { loreParts } from "@/lib/dm/lore-fences-logic";
+import { loreParts, readings } from "@/lib/dm/lore-fences-logic";
 import { splitLoreLinks, type LoreLinkTarget, type LoreStyle } from "@/lib/dm/world-lore-logic";
-import { useLocale, useT } from "@/lib/locale";
 
 // The small markdown a world bible needs, rendered to React and never to
 // HTML: headings, bold, italics, code, bullet and numbered lists, and the
@@ -22,17 +22,20 @@ type Block =
   // for the DM seat, dropped for everyone else before this runs.
   | { kind: "secret"; blocks: Block[] }
   // A passage in a language (issue #1609): its words where this seat reads
-  // it, nothing in it where the server kept them back.
-  | { kind: "language"; language: string; blocks: Block[] };
+  // it, none where the server kept them back, and the original, how it looks
+  // on the page, where the language has a dictionary to write it with.
+  | { kind: "language"; language: string; blocks: Block[]; original: Block[] };
 
 function blocks(source: string): Block[] {
-  return loreParts(source).flatMap((part): Block[] =>
-    part.kind === "text"
-      ? textBlocks(part.text)
-      : part.kind === "secret"
-        ? [{ kind: "secret", blocks: blocks(part.text) }]
-        : [{ kind: "language", language: part.language, blocks: blocks(part.text) }],
-  );
+  return loreParts(source).flatMap((part): Block[] => {
+    if (part.kind === "secret") return [{ kind: "secret", blocks: blocks(part.text) }];
+    if (part.kind === "language") {
+      const passage = readings(part.text);
+      return [{ kind: "language", language: part.language, blocks: blocks(passage.words), original: blocks(passage.original) }];
+    }
+    // An original outside any passage is only text.
+    return part.kind === "original" ? blocks(part.text) : textBlocks(part.text);
+  });
 }
 
 function textBlocks(source: string): Block[] {
@@ -176,13 +179,13 @@ function inline(
       }
       const key = `t-${index}-${at}`;
       if (piece.startsWith("**") && piece.endsWith("**")) {
-        nodes.push(<strong key={key} className="text-stone-100">{piece.slice(2, -2)}</strong>);
+        nodes.push(<strong key={key} className="text-stone-100"><LanguageText text={piece.slice(2, -2)} /></strong>);
       } else if (piece.startsWith("*") && piece.endsWith("*")) {
-        nodes.push(<em key={key}>{piece.slice(1, -1)}</em>);
+        nodes.push(<em key={key}><LanguageText text={piece.slice(1, -1)} /></em>);
       } else if (piece.startsWith("`") && piece.endsWith("`")) {
         nodes.push(<code key={key} className="rounded bg-stone-900 px-1 text-[0.9em] text-amber-100">{piece.slice(1, -1)}</code>);
       } else {
-        nodes.push(piece);
+        nodes.push(<LanguageText key={key} text={piece} />);
       }
     });
   });
@@ -222,8 +225,6 @@ export function Markdown({
   // The totals already kept for the text's dice at a table, by index.
   totals?: Record<number, number>;
 }) {
-  const t = useT();
-  const locale = useLocale();
   const rendered = blocks(source);
   const look = STYLE_CLASS[style];
   const options: InlineOptions = { onRoll, totals, dice: { next: 0 } };
@@ -242,24 +243,11 @@ export function Markdown({
         );
       }
       if (block.kind === "language") {
-        const named = block.language ? t("Written in {language}", { language: trainingLanguageLabel(block.language, locale) }) : t("Written in an unknown language");
-        // Drawn in the page's own ink, so it reads on parchment and a
-        // notice as on the plain page. Keyed by whether it is open, so the
-        // words arrive with the reveal when a spell opens them.
-        const sealed = block.blocks.length === 0;
-        return (
-          <div key={`${key}-${sealed}`} className="reveal rounded-md border border-dashed border-current/40 px-2.5 py-1.5" data-testid={sealed ? "sealed-writing" : "language-writing"}>
-            <p className="flex items-center gap-1.5 text-[11px] font-semibold opacity-85">
-              <Languages className="size-3.5 shrink-0" aria-hidden="true" />
-              {named}
-            </p>
-            {sealed ? (
-              dmView ? null : <p className="italic opacity-85">{t("Only someone who reads it knows what it says.")}</p>
-            ) : (
-              <div className="mt-1 space-y-1.5">{renderBlocks(block.blocks, `${key}-`)}</div>
-            )}
-          </div>
-        );
+        const inside = (list: Block[], part: string) => (list.length ? renderBlocks(list, `${key}-${part}`) : null);
+        const words = inside(block.blocks, "");
+        // Keyed by whether it is open, so the words arrive with the reveal
+        // when a spell opens them.
+        return <LanguagePassage key={`${key}-${words === null}`} language={block.language} words={words} original={inside(block.original, "as-")} dmView={dmView} />;
       }
       if (block.kind === "heading") {
         const size = block.level === 1 ? "text-base" : block.level === 2 ? "text-sm" : "text-[13px]";

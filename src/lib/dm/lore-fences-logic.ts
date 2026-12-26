@@ -8,23 +8,29 @@
 //
 //   :::language Elvish
 //   Speak the name of the moon.
+//   :::original
+//   Vora sel om.
+//   :::
 //   :::
 //
 // A secret is the GM's alone. A passage in a language (issue #1609) opens to
 // the players whose hero reads it and says only what it is written in to the
-// rest. One fence may stand inside another, and a fence left open runs to the
+// rest. The original is how the page itself looks, in the language: the server
+// writes it from the language's dictionary (src/lib/language/table-dictionaries.ts)
+// and an author who has their own wording for it writes it there by hand. One
+// fence may stand inside another, and a fence left open runs to the
 // end of the body, so a slip of the author's hides too much, never too
 // little. Pure and free of "@/" imports, as world-lore-logic.ts is.
 
-export type LorePart = { kind: "text"; text: string } | { kind: "secret"; text: string } | { kind: "language"; language: string; text: string };
+export type LorePart = { kind: "text"; text: string } | { kind: "secret" | "original"; text: string } | { kind: "language"; language: string; text: string };
 
-const OPENS = /^[ \t]*:::(?:(secret)|language(?:[ \t]+(\S.*?))?)[ \t]*$/;
+const OPENS = /^[ \t]*:::(?:(secret|original)|language(?:[ \t]+(\S.*?))?)[ \t]*$/;
 const CLOSES = /^[ \t]*:::[ \t]*$/;
 
 export function loreParts(body: string): LorePart[] {
   const parts: LorePart[] = [];
   let lines: string[] = [];
-  let fence: { kind: "secret" } | { kind: "language"; language: string } | null = null;
+  let fence: { kind: "secret" | "original" } | { kind: "language"; language: string } | null = null;
   let depth = 0;
   const flush = () => {
     if (fence) {
@@ -39,7 +45,7 @@ export function loreParts(body: string): LorePart[] {
     if (!fence) {
       if (opens) {
         flush();
-        fence = opens[1] ? { kind: "secret" } : { kind: "language", language: opens[2] ?? "" };
+        fence = opens[1] ? { kind: opens[1] as "secret" | "original" } : { kind: "language", language: opens[2] ?? "" };
       } else {
         lines.push(line);
       }
@@ -65,20 +71,41 @@ export function languageFence(language: string, text: string): string {
   return `:::language ${language}\n${text ? `${text}\n` : ""}:::`;
 }
 
+export function originalFence(text: string): string {
+  return `:::original\n${text}\n:::`;
+}
+
+// A passage in a language as its two readings: what it says, and how it
+// looks on the page ("" when nobody wrote that down).
+export function readings(passage: string): { words: string; original: string } {
+  return {
+    words: withFences(passage, { secret: (text) => `:::secret\n${text}\n:::`, language: languageFence, original: () => "" }).trim(),
+    original: loreParts(passage).flatMap((part) => (part.kind === "original" ? [part.text] : [])).join("\n").trim(),
+  };
+}
+
 // The body with each fenced passage answered by the caller: what stands in
 // its place, or "" for nothing at all.
-export function withFences(body: string, answer: { secret: (text: string) => string; language: (language: string, text: string) => string }): string {
+export function withFences(
+  body: string,
+  answer: { secret: (text: string) => string; original: (text: string) => string; language: (language: string, text: string) => string },
+): string {
   return loreParts(body)
-    .flatMap((part) => (part.kind === "text" ? [part.text] : [part.kind === "secret" ? answer.secret(part.text) : answer.language(part.language, part.text)].filter(Boolean)))
+    .flatMap((part) => (part.kind === "text" ? [part.text] : [part.kind === "language" ? answer.language(part.language, part.text) : answer[part.kind](part.text)].filter(Boolean)))
     .join("\n");
 }
 
 // A body for paper and for a card, which draw no boxes: each passage says
-// what it is on its own first line. A sealed one is that line alone.
+// what it is on its own first line, then its words, or its original where the
+// words are kept back. A sealed one with neither is that line alone.
 export function labelFences(body: string, t: (text: string, values?: Record<string, string>) => string): string {
   return withFences(body, {
     secret: (text) => `[${t("Secret")}] ${labelFences(text, t).trim()}\n`,
-    language: (language, text) => `[${language ? t("Written in {language}", { language }) : t("Written in an unknown language")}] ${labelFences(text, t).trim()}`.trimEnd() + "\n",
+    original: (text) => labelFences(text, t),
+    language: (language, text) => {
+      const { words, original } = readings(text);
+      return `[${language ? t("Written in {language}", { language }) : t("Written in an unknown language")}] ${labelFences(words || original, t).trim()}`.trimEnd() + "\n";
+    },
   });
 }
 

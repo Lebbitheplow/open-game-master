@@ -641,9 +641,12 @@ export function searchHomebrewHazards(options: SearchOptions = {}): ContentEntry
 }
 
 // A table's own languages, by name (src/lib/homebrew/language-data.ts): every
-// one of them, since a picker lists them beside the published ones.
+// one of them, since a picker lists them beside the published ones. Without
+// the dictionary and the notes: every player at the table reads this list, and
+// those are for the ones whose hero knows the language (the campaign's
+// languages route).
 export function listHomebrewLanguages(options: SearchOptions = {}): ContentEntry[] {
-  return homebrewEntries(options, "language", options.q);
+  return homebrewEntries(options, "language", options.q).map((entry) => ({ ...entry, data: { ...entry.data, dictionary: undefined, guide: undefined } }));
 }
 
 export function listConditions(options: SearchOptions = {}): ContentEntry[] {

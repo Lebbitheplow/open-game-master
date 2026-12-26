@@ -15786,7 +15786,24 @@
     "Written in an unknown language": "Bilinmeyen bir dilde yazılmış",
     "Only someone who reads it knows what it says.": "Ne dediğini yalnızca bu dili okuyan bilir.",
     "Write in a language": "Bir dilde yaz",
-    "Select the words first. Only players whose hero reads the language see them.": "Önce sözcükleri seç. Onları yalnızca kahramanı bu dili okuyan oyuncular görür."
+    "Select the words first. Only players whose hero reads the language see them.": "Önce sözcükleri seç. Onları yalnızca kahramanı bu dili okuyan oyuncular görür.",
+    "Dictionary": "Sözlük",
+    "Open the dictionary": "Sözlüğü aç",
+    "Look it up in the dictionary": "Sözlükte ara",
+    "Pronunciation and grammar": "Telaffuz ve dil bilgisi",
+    "Search the dictionary": "Sözlükte arama yap",
+    "A word, or what it means": "Bir sözcük ya da anlamı",
+    "No word like that is in it.": "İçinde böyle bir sözcük yok.",
+    "The first {shown} of {count}. Search for the rest.": "{count} sözcükten ilk {shown} tanesi. Gerisi için arama yap.",
+    "No hero of yours reads this language now.": "Şu anda hiçbir kahramanın bu dili okuyamıyor.",
+    "As it is written": "Yazıldığı gibi",
+    "No meaning yet: {lines}": "Henüz anlamı yok: {lines}",
+    "Optional. One word to a line: the word, what it means, how it is said. Pages written in the language are put into it from this list, and players whose hero knows the language can look words up. An AI GM never reads it.": "İsteğe bağlı. Her satıra bir sözcük: sözcük, anlamı, nasıl söylendiği. Bu dilde yazılan sayfalar bu listeyle yazılır ve kahramanı dili bilen oyuncular sözcüklere bakabilir. Yapay zekâ OY bunu asla okumaz.",
+    "The first syllable is always the strong one. The verb comes last.": "Vurgu her zaman ilk hecededir. Fiil sona gelir.",
+    "Optional. Shown above the dictionary.": "İsteğe bağlı. Sözlüğün üstünde gösterilir.",
+    "The dictionary runs to {count} characters, and a language keeps {maximum} at most. Shorten it.": "Sözlük {count} karakter, bir dil en çok {maximum} karakter tutar. Kısalt.",
+    "The notes on speaking it run to {count} characters, and a language keeps {maximum} at most. Shorten them.": "Konuşma notları {count} karakter, bir dil en çok {maximum} karakter tutar. Kısalt.",
+    "sela = water, river (SEH-lah)\noru = friend (OH-roo)": "sela = su, ırmak (SEH-lah)\noru = dost (OH-roo)"
   },
   "contexts": {
     "Surface": {
@@ -19777,6 +19794,10 @@
     "{count} kingdom came with it.\u0000{count} kingdoms came with it.": [
       "Onunla birlikte {count} krallık geldi.",
       "Onunla birlikte {count} krallık geldi."
+    ],
+    "{count} word\u0000{count} words": [
+      "{count} sözcük",
+      "{count} sözcük"
     ]
   }
 }

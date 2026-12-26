@@ -505,6 +505,11 @@ export const SERVER_FEATURES = {
   // older host sends the words to everybody, so the editor offers the fence
   // only here.
   sealedWriting: true,
+  // A language's dictionary and the notes on speaking it (issue #1609): two
+  // fields of the "language" entry and GET /api/campaigns/<id>/languages. An
+  // older host drops the fields and has no such route, so the form shows them
+  // and a page asks for them only here.
+  languageDictionary: true,
   // The light on the viewer's own square in the board view
   // (`PlayerMapView.self.bright`, src/lib/battlemap/view-tactics.ts): the Hand
   // shuts a card that works only in dim light or darkness (Shadow Step, Cloak

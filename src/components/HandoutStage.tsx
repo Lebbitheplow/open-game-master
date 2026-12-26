@@ -79,7 +79,8 @@ export function HandoutStage({
       return;
     }
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      // One a dialog over the page closed on (the dictionary) is not the page's.
+      if (event.key === "Escape" && !event.defaultPrevented) {
         setFolded(handout.id);
       }
     };
@@ -92,7 +93,7 @@ export function HandoutStage({
   }
   const style = handout.style;
   const image = handout.imagePath ?? entry?.imagePath ?? "";
-  const body = [handout.body, loreId ? entry?.body : ""].filter(Boolean).join("\n\n");
+  const body = [handout.body, loreId ? (entry?.writtenBody ?? entry?.body) : ""].filter(Boolean).join("\n\n");
   const roll = async (expression: string) => {
     const response = await fetch(`/api/campaigns/${campaignId}/rolls`, {
       method: "POST",
