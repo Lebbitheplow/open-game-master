@@ -20,7 +20,8 @@ import { TRAINED } from "./lib/enforce-combat.mjs";
 
 const { test, finish } = suite("test-enforce-refused-again");
 const world = await openWorld({ gameSettings: { ttsEnabled: false, narrationGuard: true } });
-const { callKey, sameCallAnswer, undoneLine } = await import("../src/lib/dm/refused-calls-logic.ts");
+const { callKey, refusedLastTurnNote, sameCallAnswer, undoneLine } = await import("../src/lib/dm/refused-calls-logic.ts");
+const { listActiveFacts } = await import("../src/lib/db/facts.ts");
 
 const bram = world.addHero({
   name: "Bram",
@@ -87,6 +88,55 @@ await test("What the last call is told: each tool whose latest answer for a char
   assert.equal(undoneLine([{ ...wind, result: { healed: 9 } }, { name: "request_roll", args: { characterId: "pc-1" }, result: null }], known), null);
 });
 
+// The arc run of 2026-12-26: eighteen such lines, three of them for a thing
+// that had been done, four for a beat the table never reads.
+await test("A refusal made good another way is not told as undone: the tool the refusal named then ran, the call named nobody and was sent again right, or the turn had already done the thing.", () => {
+  const known = [{ id: "pip", name: "Pip Tansy" }, { id: "ilvane", name: "Ilvane Merrow" }];
+  // Turn c12669: a hide out of a fight, refused with the roll to make, and the roll made.
+  const hide = { name: "take_action", args: { characterId: "pip", action: "hide" }, result: { error: "There is no fight, so Pip Tansy hides with a Stealth check against whoever is watching: call request_roll kind=skill_check skill=stealth with againstMonster naming the watchers' stat block and no dc.", retry: true } };
+  const stealth = (characterId) => ({ name: "request_roll", args: { characterId, kind: "skill_check", skill: "stealth" }, result: { ok: true, total: 17 } });
+  assert.equal(undoneLine([hide, stealth("pip")], known), null);
+  assert.ok(undoneLine([hide], known)?.includes("take_action for Pip Tansy"), "a redirect nobody took is still undone");
+  assert.ok(undoneLine([hide, stealth("ilvane")], known)?.includes("take_action for Pip Tansy"), "another character's roll made it good");
+  assert.ok(undoneLine([hide, { name: "handle_item", args: { characterId: "pip" }, result: { ok: true } }], known)?.includes("take_action for Pip Tansy"), "a tool the refusal never named made it good");
+  // Turn 51d515: an id spliced from two, then the right one.
+  const grant = (characterId, result) => ({ name: "grant_item", args: { characterId, items: [{ item: "Maerin's journal" }] }, result });
+  assert.equal(undoneLine([grant("a976d746-05cc-452c-b555-38945ea19c49", { error: 'Unknown characterId "a976d746-05cc-452c-b555-38945ea19c49".', retry: true }), grant("pip", { ok: true, granted: "Maerin's journal" })], known), null);
+  // Turn e016a9: the rest used the feature; the call for it came after.
+  const rest = { name: "take_rest", args: { kind: "short" }, result: { ok: true, kind: "short", recovered: ["Ilvane Merrow: Arcane Recovery, one level 1 slot"] } };
+  const recovery = { name: "use_resource", args: { characterId: "ilvane", resource: "Arcane Recovery" }, result: { error: "Ilvane Merrow has 0/1 Arcane Recovery left; they cannot spend 1. The feature is not available; narrate accordingly.", refused: "rules" } };
+  assert.equal(undoneLine([rest, recovery], known), null);
+  assert.ok(undoneLine([{ ...rest, result: { ok: true, kind: "short" } }, recovery], known)?.includes("use_resource for Ilvane Merrow"), "a rest that says nothing of the feature made it good");
+});
+
+await test("A refused beat or milestone is not listed, and a long reason is cut at a word and said to be cut.", () => {
+  const known = [{ id: "pip", name: "Pip Tansy" }];
+  const beat = { name: "complete_beat", args: {}, result: { error: "Beat 4 still has open waypoints: The corpses dissolve back to bodies once the thrall is severed. Steer the party through them first.", retry: true } };
+  assert.equal(undoneLine([beat, { name: "record_event", args: { characterId: "pip" }, result: { error: "record_event needs a one-sentence summary.", retry: true } }], known), null);
+  const grant = {
+    name: "grant_item",
+    args: { characterId: "pip", items: [{ item: "a tarnished silver signet ring" }] },
+    result: { error: 'grant_item: send it again with srdName, the SRD or pack item "a tarnished silver signet ring" is by its English name, or, for loot no list has, tags naming what it is (tags [] when none fits); a spell scroll names its spell in spell. No item the game knows has that name. Nothing changed yet.', retry: true },
+  };
+  const line = undoneLine([beat, grant], known);
+  assert.ok(line?.includes("grant_item for Pip Tansy (") && !line.includes("complete_beat"), String(line));
+  const reason = /grant_item for Pip Tansy \((.*?)\)\. Do not narrate/.exec(line)?.[1] ?? "";
+  assert.ok(reason.endsWith("..."), `the cut is not said: ${reason}`);
+  assert.ok(reason.length <= 200, reason);
+  assert.ok(grant.result.error.startsWith(reason.slice(0, -3)) && /\s/.test(grant.result.error[reason.length - 3]), `the reason was cut inside a word: ${reason}`);
+});
+
+await test("What was refused and left undone is one note for the next turn, whole within a fact's length.", () => {
+  const known = [{ id: "pc-1", name: "Tobin Brackenhelm" }, { id: "pc-2", name: "Pip Tansy" }];
+  const guidance = { name: "cast_buff", args: { casterId: "pc-1", spell: "Guidance" }, result: { error: "Guidance needs a free hand for its gestures, and both of Tobin Brackenhelm's hands are full. They must put a weapon away or lower the shield first (unequip it on the sheet).", refused: "rules" } };
+  const note = refusedLastTurnNote([guidance], known, 300);
+  assert.ok(note.startsWith("Last turn the engine refused, and nothing came of: cast_buff for Tobin Brackenhelm (Guidance needs a free hand"), note);
+  assert.ok(note.length <= 300, String(note.length));
+  const crowded = refusedLastTurnNote([guidance, { name: "request_roll", args: { characterId: "pc-2" }, result: { error: `No stat block for "The Wardenless"; name a monster the bestiary knows (an SRD creature, or an NPC stat block such as guard, noble or spy). ${"x".repeat(300)}`, retry: true } }], known, 300);
+  assert.ok(crowded.length <= 300 && crowded.includes("request_roll for Pip Tansy") && crowded.endsWith("do not tell them as done."), crowded);
+  assert.equal(refusedLastTurnNote([{ ...guidance, result: { ok: true } }], known, 300), null);
+});
+
 // ---- the turn loop ----
 
 await test("Second Wind with no use left, sent three times: the second and third copies are answered as the same call, with the first refusal.", async () => {
@@ -112,6 +162,18 @@ await test("Second Wind with no use left, sent three times: the second and third
   assert.match(told.content, /^\[System\] Not done this turn/);
   assert.ok(told.content.includes("use_resource for Bram") && told.content.includes("0/1 Second Wind"), told.content);
   assert.equal(last.messages.filter((message) => typeof message.content === "string" && message.content.startsWith("[System] Not done this turn")).length, 1);
+});
+
+await test("The next turn is told what the last one was refused, and the note is gone once a turn is refused nothing.", async () => {
+  const noted = () => listActiveFacts(world.campaignId).filter((fact) => fact.fact.startsWith("Last turn the engine refused"));
+  assert.equal(noted().length, 1, "the turn that was refused Second Wind left no note");
+  assert.ok(noted()[0].fact.includes("use_resource for Bram") && noted()[0].knownBy === "dm", JSON.stringify(noted()[0]));
+  model.script([reply({ text: "Bram leans on the wall and gets his wind back the slow way." })]);
+  model.claims([]);
+  await model.turn(world, "Why could I not use Second Wind? I lean on the wall.", bram.id, bram.userId);
+  const prompt = model.requests[0].messages.map((message) => (typeof message.content === "string" ? message.content : "")).join("\n");
+  assert.ok(prompt.includes("Last turn the engine refused, and nothing came of: use_resource for Bram"), "the next turn's prompt holds no word of the refusal");
+  assert.equal(noted().length, 0, "the note outlived the turn it was written for");
 });
 
 await test("A purchase the purse cannot cover, sent again once the purse can: it runs, since another call changed the game in between.", async () => {

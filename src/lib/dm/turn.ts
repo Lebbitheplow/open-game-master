@@ -106,6 +106,7 @@ import { draftSpeech } from "@/lib/dm/draft-speech";
 import { pcLineCuts, unsaidPlayerLines, writtenInEnglish } from "@/lib/dm/pc-speech-logic";
 import type { ToolError, ToolResult } from "@/lib/dm/tool-errors";
 import { undoneLine } from "@/lib/dm/refused-calls-logic";
+import { noteRefusedCalls } from "@/lib/dm/refused-calls";
 import { clearWatchAnswered, markWatchAnswered } from "@/lib/dm/held-call";
 import { backstopTurn } from "@/lib/dm/backstop-calls";
 import { resumeBackstop } from "@/lib/dm/backstop-resume";
@@ -2819,6 +2820,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // A fight it started that no call was left to start: a note for the GM's
     // next turn (play-test 2026-12-19, src/lib/dm/fight-told.ts).
     noteUnstartedFight(campaign, turn, guarded.fight ?? []);
+    // And what the engine refused this turn and nothing made good, for the
+    // next turn and for a question about it (src/lib/dm/refused-calls.ts).
+    const fightNow = getActiveEncounter(campaignId);
+    noteRefusedCalls(campaign, turn, callsMade, [...sheets, ...(fightNow ? listEnemies(fightNow.id).map((enemy) => ({ id: enemy.id, name: enemy.displayName })) : [])]);
     // A thing or money the narration that stands moved and no call recorded
     // (issue 1097, src/lib/dm/item-claims.ts): what a player's own words
     // declared is carried out now, through the turn's own rails, and the rest
