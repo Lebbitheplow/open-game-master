@@ -28,7 +28,8 @@
 // No model is asked and nothing is sent back: the table waits no longer for
 // it. Pure, for the test suite; turn.ts sets the drafts aside and asks.
 
-const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
+import { textKey } from "@/lib/language/text-logic";
+
 // A sentence with its closing marks, as narration-tidy-logic.ts reads one.
 const SENTENCE = /[^.!?…\n]+(?:[.!?…]+(?:["'”’“«»)\]*_])*)?\s*/gu;
 const PARAGRAPH = /\n[ \t]*\n+/;
@@ -88,11 +89,11 @@ export type SetAsideDraft = {
   from?: number;
 };
 
-const wordsOf = (text: string) => text.toLowerCase().match(WORD) ?? [];
-// A name as a telling writes it, without the mark of whose ("Pip's" is Pip).
-const bare = (word: string) => word.replace(/['’]s?$/u, "");
-const meaningOf = (text: string) => wordsOf(text).map(bare).filter((word) => word.length >= MEANING_CHARS);
-const keyOf = (text: string) => wordsOf(text).join(" ");
+// A text's words as its key has them (text-logic.ts textKey): case folded
+// by Unicode, and a name apart from the mark of whose ("Pip's" is Pip).
+const keyOf = (text: string) => textKey(text);
+const wordsOf = (text: string) => keyOf(text).split(" ").filter(Boolean);
+const meaningOf = (text: string) => wordsOf(text).filter((word) => word.length >= MEANING_CHARS);
 
 // A paragraph that ends on a colon leads into the next one (a line of speech
 // set on its own): the two are judged, kept and dropped as one.
@@ -146,13 +147,13 @@ function madeUpDice(text: string, rolled: ReadonlySet<number>): boolean {
 // name ("Pip" of Pip Tansy), anyone else by the longest ("Undertow" of The
 // Undertow, "thrall" of The thrall in Orsk's face), which is never an article.
 export function calledBy(name: string, hero: boolean): string {
-  const words = wordsOf(name).map(bare).filter(Boolean);
+  const words = wordsOf(name);
   return (hero ? words[0] : [...words].sort((a, b) => b.length - a.length)[0]) ?? "";
 }
 
 function names(paragraph: string, calledBys: readonly string[]): boolean {
-  const said = new Set(wordsOf(paragraph).map(bare));
-  return calledBys.some((word) => word.length >= 2 && said.has(word.toLowerCase()));
+  const said = new Set(wordsOf(paragraph));
+  return calledBys.some((word) => word.length >= 2 && said.has(keyOf(word)));
 }
 
 // The draft without what a guard quoted. Where what follows rests on the

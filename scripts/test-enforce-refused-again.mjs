@@ -121,9 +121,10 @@ await test("A refused beat or milestone is not listed, and a long reason is cut 
   const line = undoneLine([beat, grant], known);
   assert.ok(line?.includes("grant_item for Pip Tansy (") && !line.includes("complete_beat"), String(line));
   const reason = /grant_item for Pip Tansy \((.*?)\)\. Do not narrate/.exec(line)?.[1] ?? "";
-  assert.ok(reason.endsWith("..."), `the cut is not said: ${reason}`);
+  assert.ok(reason.endsWith("…"), `the cut is not said: ${reason}`);
   assert.ok(reason.length <= 200, reason);
-  assert.ok(grant.result.error.startsWith(reason.slice(0, -3)) && /\s/.test(grant.result.error[reason.length - 3]), `the reason was cut inside a word: ${reason}`);
+  const kept = reason.slice(0, -1);
+  assert.ok(grant.result.error.startsWith(kept) && /[\s,;:]/.test(grant.result.error[kept.length]), `the reason was cut inside a word: ${reason}`);
 });
 
 await test("What was refused and left undone is one note for the next turn, whole within a fact's length.", () => {

@@ -3,6 +3,7 @@
 // that is refused once and sends the same call back spends the turn on it
 // (issue 1226's Stealth check, three times over). Pure, for the test suite.
 
+import { clipText, containsPhrase, textKey } from "../language/text-logic.ts";
 import { toolError, type ToolError } from "./tool-errors.ts";
 
 type Named = { id: string; name: string };
@@ -88,27 +89,21 @@ const THING_KEYS = ["resource", "feature", "spell"] as const;
 const thingOf = (args: Record<string, unknown>) => {
   for (const key of THING_KEYS) {
     if (typeof args[key] === "string" && args[key]) {
-      return String(args[key]).replace(/_/g, " ").toLowerCase();
+      return textKey(String(args[key]));
     }
   }
   return "";
 };
 
-// A tool's name as a word of the refusal ("call request_roll kind=...").
-const namesTool = (error: string, tool: string) => /^\w+$/.test(tool) && new RegExp(`\\b${tool}\\b`).test(error);
+// A tool's name as words of the refusal ("call request_roll kind=...").
+const namesTool = (error: string, tool: string) => containsPhrase(error, tool);
 
 // The reason is the refusal's first sentence: the rest tells the model how to
 // mend a call it can no longer make. Cut at a word, and said to be cut: a
 // reason that stopped in the middle of one ("... or, for loot ") read as the
 // engine's own words (arc run 2026-12-26, turn e016a9).
 function reasonOf(error: string): string {
-  const first = (/^.*?[.!?](?=\s|$)/.exec(error)?.[0] ?? error).replace(/[.!?]$/, "");
-  if (first.length <= REASON_CHARS) {
-    return first;
-  }
-  const cut = first.slice(0, REASON_CHARS - 3);
-  const space = cut.lastIndexOf(" ");
-  return `${(space > REASON_CHARS / 2 ? cut.slice(0, space) : cut).replace(/[\s,;:(]+$/, "")}...`;
+  return clipText((/^.*?[.!?](?=\s|$)/.exec(error)?.[0] ?? error).replace(/[.!?]$/, ""), REASON_CHARS);
 }
 
 export type UndoneCall = { name: string; who: string; whoName: string; reason: string };
@@ -160,8 +155,8 @@ export function undoneCalls(calls: readonly AnsweredCall[], known: readonly Name
         if (!done(call) || call.name === entry.name) {
           return false;
         }
-        const answer = JSON.stringify(call.result).replace(/_/g, " ").toLowerCase();
-        return answer.includes(thing) && (answer.includes(whoName.toLowerCase()) || answer.includes(entry.who.toLowerCase()));
+        const answer = textKey(JSON.stringify(call.result));
+        return answer.includes(thing) && (answer.includes(textKey(whoName)) || answer.includes(textKey(entry.who)));
       });
     if (!sentElsewhere && !namedNobody && !alreadyDone) {
       undone.push({ name: entry.name, who: entry.who, whoName, reason: reasonOf(error) });
@@ -200,6 +195,6 @@ export function refusedLastTurnNote(calls: readonly AnsweredCall[], known: reado
   const frame = (told: string) => `Last turn the engine refused, and nothing came of: ${told}. If a player asks why, this is why; do not tell ${undone.length > 1 ? "them" : "it"} as done.`;
   const bare = frame(undone.map((entry) => toldAs(entry, "")).join("; ")).length;
   const each = Math.max(0, Math.floor((room - bare) / undone.length));
-  const clip = (reason: string) => (reason.length <= each ? reason : each > 12 ? `${reason.slice(0, each - 3).replace(/\s+\S*$/, "")}...` : "refused");
+  const clip = (reason: string) => (reason.length <= each ? reason : each > 12 ? clipText(reason, each) : "refused");
   return frame(undone.map((entry) => toldAs(entry, clip(entry.reason))).join("; ")).slice(0, room);
 }
