@@ -195,10 +195,12 @@ test("every magic item no word of its name places is read from its text, each on
   }
   console.log(`read from their text: ${group.length}, kept ${kept}, used up ${usedUp.length}:\n  ${usedUp.join("\n  ")}`);
   // 282: the two Iron Bands of Binding rows joined the magic item table with
-  // their once-a-dawn use (test-audit1115-rests R12).
-  assert.equal(group.length, 282);
+  // their once-a-dawn use (test-audit1115-rests R12). 279: the Glazed Blade,
+  // the Scrimshaw Parrot and the Vestments of the Bleak Shinobi joined it with
+  // their advantage on a check (issue #1416), all three kept.
+  assert.equal(group.length, 279);
   assert.equal(usedUp.length, 44);
-  assert.equal(kept, 238);
+  assert.equal(kept, 235);
 });
 
 console.log(`test-item-tags: ${passed} tests passed`);
