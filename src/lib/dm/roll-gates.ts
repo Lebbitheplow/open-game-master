@@ -32,6 +32,7 @@ import { getActiveEncounter, type EncounterEnemy } from "@/lib/db/encounters";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { d20Expression, rollExpression } from "@/lib/dice";
 import { resolveMonster } from "@/lib/bestiary";
+import { plannedOpponent } from "@/lib/dm/planned-foes";
 import type { EnemyStats, SaveAbility } from "@/lib/bestiary/statblock";
 import { mergeAdvantage, rollDerivation } from "@/lib/dm/condition-logic";
 import { unknownEnemyRef } from "@/lib/dm/enemy-damage";
@@ -149,6 +150,11 @@ export function contestOpponent(
   }
   const monster = resolveMonster(ref.monster ?? "", campaign.gameSettings, { userIds: spellAuthorsFor(campaign) });
   if (!monster) {
+    // A foe the story's plan names answers as the creature made for it.
+    const planned = plannedOpponent(campaign, ref.monster ?? "");
+    if (planned) {
+      return { name: planned.name, stats: planned.stats, conditions: [] };
+    }
     return { error: `No stat block for "${ref.monster ?? ""}"; name a monster the bestiary knows (an SRD creature, or an NPC stat block such as guard, noble or spy).`, retry: true };
   }
   return { name: monster.reskinName ?? monster.baseName, stats: monster.stats, conditions: [] };

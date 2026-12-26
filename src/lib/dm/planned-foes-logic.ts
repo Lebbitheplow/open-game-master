@@ -1,0 +1,96 @@
+import { fnv1a, mulberry32 } from "@/lib/battlemap/generate";
+import { assembleCreature, ideaType, rollPicks, type DraftInput } from "@/lib/bestiary/creature-draft-logic";
+import type { CreatureType } from "@/lib/bestiary/creature-type";
+import type { EnemyStats } from "@/lib/bestiary/statblock";
+import { nameTerms, type StoryArc } from "@/lib/dm/arc-logic";
+import { lexicalMatch } from "@/lib/dm/waypoint-logic";
+import { containsPhrase, textKey } from "@/lib/language/text-logic";
+import type { TableLanguage } from "@/lib/schemas/game-settings-options";
+
+// The foes a story's plan names, as creatures a fight can field (the full
+// campaign run of 2026-12-26). The plan named "The Wardenless", "The
+// Tide-Spawn" and the saga's villain, "The Tidefather", and nothing gave any
+// of them a stat block: a scouting contest against the Wardenless was refused
+// ("No stat block"), the villain was sent at challenge 11 and then 9, refused
+// as too deadly both times, and ended the saga as a renamed water elemental.
+//
+// A name the plan gave a foe (an act's boss, the final boss, an open fight
+// step) now resolves to a creature made for it: the bestiary's own drafter
+// (creature-draft-logic.ts) picks its attack, defences and senses from what
+// kind of creature it is, and every number comes from the challenge it is
+// fitted at, which the fight works out from the party as it stands
+// (cast-foes-logic.ts standInCr, as for a person of the Cast with no block).
+// Bosses are made as bosses. The same name always makes the same creature.
+// Pure: planned-foes.ts reads the campaign.
+
+export type PlannedFoe = {
+  // As the plan names it.
+  name: string;
+  // What the plan says of it: the boss's detail, or the fight step's words.
+  detail: string;
+  boss: boolean;
+  // The planner's pick, when it made one (arc-logic.ts PlannedBoss).
+  kind?: CreatureType;
+};
+
+// Every foe the plan still names: the bosses of acts not yet played out, the
+// final boss, and the fight steps still open on the act in play.
+export function plannedFoes(arc: StoryArc): PlannedFoe[] {
+  const foes: PlannedFoe[] = [];
+  const add = (foe: PlannedFoe) => {
+    if (textKey(foe.name) && !foes.some((known) => textKey(known.name) === textKey(foe.name))) {
+      foes.push(foe);
+    }
+  };
+  const saga = arc.saga;
+  if (saga && !saga.concluded) {
+    for (const sketch of saga.sketches) {
+      if (sketch.boss && sketch.status !== "done") {
+        add({ name: sketch.boss.name, detail: sketch.boss.detail, boss: true, ...(sketch.boss.kind ? { kind: sketch.boss.kind } : {}) });
+      }
+    }
+    if (saga.finaleBoss) {
+      add({ name: saga.finaleBoss.name, detail: saga.finaleBoss.detail, boss: true, ...(saga.finaleBoss.kind ? { kind: saga.finaleBoss.kind } : {}) });
+    }
+  }
+  const now = arc.beats.find((beat) => beat.status === "active")?.act;
+  for (const beat of arc.beats) {
+    if (beat.act !== now || beat.status === "done" || beat.status === "skipped") {
+      continue;
+    }
+    for (const waypoint of beat.waypoints ?? []) {
+      if (waypoint.kind === "fight" && !waypoint.done) {
+        add({ name: waypoint.text, detail: waypoint.text, boss: false });
+      }
+    }
+  }
+  return foes;
+}
+
+// The planned foe a name means, or null. A boss answers to its name whole,
+// to a longer name that holds it, and to the word it is known by ("the
+// Tidefather", "Tidefather Risen", "Tidefather"); a fight step to a name it
+// would be ticked by when the fight is won (waypoint-logic.ts lexicalMatch).
+export function plannedFoeNamed(arc: StoryArc, ref: string, language: TableLanguage): PlannedFoe | null {
+  const asked = nameTerms(ref)[0];
+  if (!asked) {
+    return null;
+  }
+  const foes = plannedFoes(arc);
+  return (
+    foes.find((foe) => foe.boss && (nameTerms(foe.name).includes(asked) || containsPhrase(ref, foe.name))) ??
+    foes.find((foe) => !foe.boss && lexicalMatch(foe.name, ref, language)) ??
+    null
+  );
+}
+
+// The creature made for a planned foe at a challenge. `seed`: the campaign,
+// so two tables' Wardenless are not one creature. With no pick from the
+// planner its kind is read from the plan's own words for it, and one that
+// says nothing is a monstrosity, the kind that promises least.
+export function plannedFoeStats(foe: PlannedFoe, cr: number, seed: string): EnemyStats {
+  const idea = `${foe.name}. ${foe.detail}`.replace(/\s+/g, " ").trim().slice(0, 300);
+  const input: DraftInput = { idea, cr, role: foe.boss ? "boss" : "standard", environment: "any", type: foe.kind ?? ideaType(idea) ?? "monstrosity" };
+  const rng = mulberry32(fnv1a(`${seed}|${textKey(foe.name)}|${input.type}`));
+  return assembleCreature(rollPicks(input, rng), input).draft.stats;
+}

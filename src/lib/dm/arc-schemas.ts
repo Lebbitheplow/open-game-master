@@ -1,3 +1,4 @@
+import { CREATURE_TYPES } from "../bestiary/creature-type.ts";
 import { EVENT_KINDS, WAYPOINT_KINDS } from "./arc-logic.ts";
 
 // The shape of each planner's reply, as a JSON Schema (arc.ts sends it with
@@ -28,7 +29,7 @@ const orNull = (schema: Schema): Schema => ({ anyOf: [schema, { type: "null" }] 
 const waypoint = object({ kind: { type: "string", enum: [...WAYPOINT_KINDS] }, text });
 const beat = object({ text, waypoints: list(waypoint) });
 const event = object({ kind: { type: "string", enum: [...EVENT_KINDS] }, name: text, detail: text, trigger: text, actHint: orNull(whole) });
-const boss = object({ name: text, detail: text });
+const boss = object({ name: text, detail: text, kind: { type: "string", enum: [...CREATURE_TYPES] } });
 const sketch = object({ title: text, place: text, milestone: text, boss: orNull(boss), allies: texts, hooks: texts });
 const castMember = object({ name: text, role: text, agenda: text });
 const subArc = object({ name: text, goal: text, hook: text, beats: texts });

@@ -8,6 +8,7 @@ import {
 import { RENDER_EVENT_CHARS, selectPendingEvents, type ArcTrace, type SceneCues } from "./arc-relevance.ts";
 import { containsPhrase, textKey } from "../language/text-logic.ts";
 import { parseJsonLeniently } from "./lenient-json.ts";
+import { normalizeCreatureType, type CreatureType } from "../bestiary/creature-type.ts";
 
 // Pure story-arc logic, kept free of alias imports so node test scripts
 // (scripts/test-arc.mjs) can load it directly. The arc is the DM's secret
@@ -149,6 +150,12 @@ export function lengthProfile(length: CampaignLength): LengthProfile {
   }
 }
 
+// A boss as a plan names it. `kind` is what sort of creature it is, one of
+// the engine's creature types (bestiary/creature-type.ts), picked by the
+// planner: with it the plan's foe is made as that kind of creature when the
+// fight comes (planned-foes-logic.ts). Absent on plans written before it.
+export type PlannedBoss = { name: string; detail: string; kind?: CreatureType };
+
 // One act of the saga plan. Only the current and past acts have real beats;
 // a future act lives as this sketch until the party reaches it, when the
 // act-detail pass turns it into beats using what actually happened. That is
@@ -167,7 +174,7 @@ export type ActSketch = {
   // Optional: sketches written before it have none.
   place?: string;
   // The major set-piece fight the act builds toward.
-  boss: { name: string; detail: string } | null;
+  boss: PlannedBoss | null;
   // 0-2 planned companion/ally encounters for the act.
   allies: string[];
   // 0-2 ways the act touches a party member's abilities, pets, or backstory.
@@ -184,7 +191,7 @@ export type Saga = {
   // One per act, including detailed/done acts (their milestone keeps the
   // finished-act render to one line).
   sketches: ActSketch[];
-  finaleBoss: { name: string; detail: string } | null;
+  finaleBoss: PlannedBoss | null;
   // 1 = the campaign's first saga, 2+ = sequels.
   sagaIndex: number;
   priorSagas: Array<{ title: string; resolution: string }>;
@@ -277,7 +284,7 @@ export type ArcDelta = {
   sketchUpdates: Array<{
     act: number;
     milestone?: string;
-    boss?: { name: string; detail: string } | null;
+    boss?: PlannedBoss | null;
     allies?: string[];
   }>;
   // Chapter-close stance judgments for the off-screen world arcs; ignoring
@@ -294,7 +301,7 @@ export type ArcReplot = {
   stakes?: string;
   antagonist?: string;
   finale?: string;
-  finaleBoss: { name: string; detail: string } | null;
+  finaleBoss: PlannedBoss | null;
   // Ids of still-pending planned events the new plan keeps; the old plan's
   // other moments go with it.
   keepEvents: string[];
@@ -315,7 +322,7 @@ export type SagaPlan = {
   antagonist: string;
   finale: string;
   sketches: ActSketch[];
-  finaleBoss: { name: string; detail: string } | null;
+  finaleBoss: PlannedBoss | null;
 };
 
 // Act 1 as its own reply: the beats, and the saga's planned moments.
@@ -362,7 +369,7 @@ export type SagaUpgrade = {
   title: string;
   plannedActs: number;
   sketches: Array<Pick<ActSketch, "act" | "milestone" | "title" | "place" | "boss" | "allies" | "hooks">>;
-  finaleBoss: { name: string; detail: string } | null;
+  finaleBoss: PlannedBoss | null;
 };
 
 // Storage caps. A storyboard holds up to 120 cards (src/lib/workshop/
@@ -698,7 +705,7 @@ function normalizeNpc(raw: unknown, fallbackId: string): ArcNpc | null {
   return npc;
 }
 
-function normalizeBoss(raw: unknown): { name: string; detail: string } | null {
+function normalizeBoss(raw: unknown): PlannedBoss | null {
   const record = raw as Record<string, unknown> | null;
   if (!record || typeof record !== "object") {
     return null;
@@ -707,7 +714,8 @@ function normalizeBoss(raw: unknown): { name: string; detail: string } | null {
   if (!name) {
     return null;
   }
-  return { name, detail: str(record.detail, FIELD_CAP) };
+  const kind = normalizeCreatureType(record.kind);
+  return { name, detail: str(record.detail, FIELD_CAP), ...(kind ? { kind } : {}) };
 }
 
 const SKETCH_STATUSES: ActSketch["status"][] = ["sketch", "detailed", "done"];
@@ -2350,7 +2358,8 @@ export function applyActDetail(arc: StoryArc, detail: ActDetail): StoryArc {
       // The last act's boss stays the saga's final boss: a set piece on the
       // way to it does not take its place.
       if (detail.bossEvent && !(finalBoss && !sameName(detail.bossEvent.name, finalBoss))) {
-        target.boss = { name: detail.bossEvent.name, detail: detail.bossEvent.detail };
+        const kind = target.boss && sameName(target.boss.name, detail.bossEvent.name) ? target.boss.kind : undefined;
+        target.boss = { name: detail.bossEvent.name, detail: detail.bossEvent.detail, ...(kind ? { kind } : {}) };
       }
     }
     next.saga.sketches.sort((a, b) => a.act - b.act);

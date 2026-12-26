@@ -227,9 +227,9 @@ try {
     const [planAsk] = sent("plan");
     assert.ok(planAsk, "the saga was plotted");
     assert.ok(planAsk.system.includes(TABLE_LIMITS_RULE), "the planner is told the premise bounds the plan");
-    assert.match(planAsk.system, /"boss": \{"name": string, "detail": string\}\|null/, "an act's boss may be null");
+    assert.match(planAsk.system, /"boss": \{"name": string, "detail": string, "kind": string\}\|null/, "an act's boss may be null");
     assert.match(planAsk.system, /or is null when the act builds to something other than a fight/);
-    assert.match(planAsk.system, /"finaleBoss": \{"name": string, "detail": string\}\|null/);
+    assert.match(planAsk.system, /"finaleBoss": \{"name": string, "detail": string, "kind": string\}\|null/);
     assert.match(planAsk.user, /^Premise: At Mera's herbalist shop/m);
     assert.match(planAsk.user, /give an act a boss only when its story turns on a fight/, "and the table's pace reaches it");
     const [openingAsk] = sent("opening");

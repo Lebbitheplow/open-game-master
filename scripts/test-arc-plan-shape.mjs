@@ -107,7 +107,7 @@ const BROKEN_ACT_3 =
   ok("a beats entry with a waypoint's kind and no steps of its own makes the plan unreadable, in every parser that reads beats");
 }
 
-const boss = (name) => ({ name, detail: "x" });
+const boss = (name) => ({ name, detail: "x", kind: "undead" });
 const actPlan = [
   { title: "Water Walkers", place: "Harrowmere and the black lake", milestone: "The party finds the undercroft", boss: boss("The Tide-Spawn"), allies: [], hooks: [] },
   { title: "The Flooded Quarter", place: "The drowned old quarter", milestone: "The party learns the rite", boss: boss("The Wardenless"), allies: [], hooks: [] },
@@ -336,7 +336,7 @@ const facts = (more = {}) => ({ heroes: HEROES, gone: [], held: [], language: "e
   const nobody = parseSagaPlanJson(text({ ...plan, actPlan: actPlan.map((act, index) => (index === 2 ? { ...act, boss: null } : act)), finaleBoss: vaelthorn }), lengthProfile("short"));
   assert.deepEqual(nobody.sketches[2].boss, vaelthorn, "the last act faces the final boss the plan named");
   const unnamed = parseSagaPlanJson(text({ ...plan, finaleBoss: null }), lengthProfile("short"));
-  assert.deepEqual(unnamed.finaleBoss, { name: "The Tidefather", detail: "x" }, "and a last act's boss is the final boss when none was repeated");
+  assert.deepEqual(unnamed.finaleBoss, { name: "The Tidefather", detail: "x", kind: "undead" }, "and a last act's boss is the final boss when none was repeated");
   const neither = parseSagaPlanJson(text({ ...plan, actPlan: actPlan.map((act, index) => (index === 2 ? { ...act, boss: null } : act)), finaleBoss: null }), lengthProfile("short"));
   assert.equal(neither.finaleBoss, null, "a saga that ends on no fight is left to");
   assert.equal(neither.sketches[2].boss, null);

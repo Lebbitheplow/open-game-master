@@ -91,6 +91,7 @@ import { PLAN_SCHEMAS, type PlanSchema } from "@/lib/dm/arc-schemas";
 import { actPlanProblems, repairPlannedBeats, soundSteps, stepProblems, type PlanFacts } from "@/lib/dm/arc-plan-check";
 import { listNpcs } from "@/lib/db/npcs";
 import { storySoFar, storySoFarBlock } from "@/lib/dm/arc-story";
+import { CREATURE_TYPES } from "@/lib/bestiary/creature-type";
 import { heroLine, sequelProblems, strangersProblems } from "@/lib/dm/arc-story-logic";
 import type { SagaPlan } from "@/lib/dm/arc-logic";
 
@@ -293,7 +294,11 @@ const EVENT_SHAPE =
 // the DM already has in front of it.
 const EVENT_RULES = `Two rules for every event you write. trigger is something that HAPPENS IN THE STORY and that the GM can recognise at the table ("the first time the party sleeps outside the walls", "when they open the reliquary"); it may never be a beat, act, chapter, or turn number, and never the word "beat" followed by a number. A twist or betrayal must reveal something that is NOT already stated in the premise, the stakes, the antagonist line, or any beat; if the GM already knows it, it reveals nothing and is not a twist.`;
 
-const BOSS_SHAPE = '{"name": string, "detail": string}';
+const BOSS_SHAPE = '{"name": string, "detail": string, "kind": string}';
+// A boss's kind is one of the engine's creature types: the server makes the
+// plan's foe as that kind of creature when the fight comes
+// (planned-foes-logic.ts), so the saga's villain has a block of its own.
+const BOSS_KIND_RULE = `A boss's kind is what sort of creature it is, exactly one of: ${CREATURE_TYPES.join(", ")}.`;
 
 // Chapter pacing credits one beat per stretch of play (chapter-close.ts),
 // so beats that are really one scene ("reach the village", then "speak to
@@ -313,7 +318,7 @@ const WAYPOINT_RULE = `Each beat carries 2 to 4 waypoints: concrete steps the pa
 // One act as a planner sketches it. `place` is asked for so that every act
 // is somewhere of its own.
 const ACT_SKETCH_FIELDS = `"title": string, "place": string, "milestone": string, "boss": ${BOSS_SHAPE}|null, "allies": string[], "hooks": string[]`;
-const ACT_SKETCH_RULES = `place is where the act is set, a named place or region that no other act is set in; milestone is one sentence saying what the act accomplishes; boss names the major set-piece fight the act builds toward, with one sentence of detail, or is null when the act builds to something other than a fight (a deal, a truth told, a rescue, a contest won); allies is 0 to 2 planned companion or temporary-ally encounters for the act; hooks is 0 to 2 ways the act touches a specific party member's abilities, pets, or backstory.`;
+const ACT_SKETCH_RULES = `place is where the act is set, a named place or region that no other act is set in; milestone is one sentence saying what the act accomplishes; boss names the major set-piece fight the act builds toward, with one sentence of detail, or is null when the act builds to something other than a fight (a deal, a truth told, a rescue, a contest won). ${BOSS_KIND_RULE} allies is 0 to 2 planned companion or temporary-ally encounters for the act; hooks is 0 to 2 ways the act touches a specific party member's abilities, pets, or backstory.`;
 
 // The saga's plan: its acts as sketches, and no beats. Act 1's beats are a
 // second reply (OPENING_ACT_SYSTEM below), written from this plan. Asked
