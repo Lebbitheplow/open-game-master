@@ -210,6 +210,19 @@ await test("a creature's spell attack is the mind's, its blow the body's", async
   assert.equal(worse(["fatigue 4"], {}), true);
 });
 
+await test("strife holds a turn to one act only while it stands", async () => {
+  const { budgetFor, currentCombatantId } = await import("../src/lib/dm/turn-budget.ts");
+  const { conditionTurnShape } = await import("../src/lib/srd/condition-effects.ts");
+  const fight = { ...world.encounter(), orderReady: true };
+  const place = fight.order.findIndex((_, turnIndex) => currentCombatantId({ ...fight, turnIndex }) === kara.id);
+  const encounter = { ...fight, order: [fight.order[place]], turnIndex: 0, turnBudget: null };
+  const strained = budgetFor(encounter, kara.id, 2, conditionTurnShape(["strife 3"]));
+  assert.equal(strained.either, true);
+  const later = { ...encounter, turnBudget: strained };
+  assert.equal(budgetFor(later, kara.id, 2, conditionTurnShape([])).either, undefined, "the rest of the turn is still held");
+  assert.equal(budgetFor(later, kara.id, 2).either, true, "a caller that read no conditions loses it");
+});
+
 await test("the switch: levels vanish and stop applying, outlive a write, and come back as they were", async () => {
   clean(kara.id);
   world.patch(kara.id, { conditions: ["fatigue 3", RATTLED], conditionMeta: { [RATTLED]: { rounds: 7 } } });
