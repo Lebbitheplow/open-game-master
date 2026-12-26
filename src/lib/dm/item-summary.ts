@@ -60,7 +60,8 @@ function effectWords(effect: MagicItemEffect): string {
 function itemSentence(name: string): string | null {
   const wanted = textKey(name);
   const row =
-    searchItems({ q: name.trim(), kind: "magic_item", limit: 5 }).find((item) => textKey(item.name) === wanted) ??
+    // By its own name, whatever it needs: the hero holds it already.
+    searchItems({ q: name.trim(), kind: "magic_item", limit: 5, unoffered: true }).find((item) => textKey(item.name) === wanted) ??
     bundledItemRows(name.trim()).find((item) => textKey(item.name) === wanted);
   const desc = String(row?.data?.desc ?? "")
     .replace(/(\*+|_+)(?=\S)([^*_]+?)(?<=\S)\1/g, "$2")
