@@ -851,6 +851,7 @@
     "app/characters/[characterId]/SheetSections.tsx#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/[characterId]/UseInCampaignDialog.tsx#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/[characterId]/page.tsx#toUpperCase": [["display",1,"an id shown title-cased"]],
+    "app/characters/builder/AbilityText.tsx#str-eq": [["english-source",1,"the fixed All label on a builder card, translated only for Chinese"]],
     "app/characters/builder/AbilityText.tsx#re-word": [["display",1,"the six ability codes a card prints (STR to CHA), each wrapped so a screen reader hears its name"]],
     "app/characters/builder/AbilityText.tsx#toLowerCase": [["key",1,"an ability code as its key, for its name"]],
     "app/characters/builder/AbilityEditor.tsx#toUpperCase": [["display",2,"ability abbreviation shown"]],
@@ -1126,7 +1127,7 @@
     "app/workshop/world/WorldForgePanel.tsx#str-list": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/world/WorldForgePanel.tsx#str-startsWith": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/AppearancePicker.tsx#str-key": [["key",1,"a campaign genre id (a fixed choice) read to the words the shortlist sentence says"]],
-    "components/AboutDialog.tsx#re-affix": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "components/AboutDialog.tsx#re-affix": [["key",1,"strip the leading v once when comparing a release tag with the build version"]],
     "components/AboutDialog.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/CommandPalette.tsx#str-eq": [["key",5,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/CommandPalette.tsx#toLowerCase": [["key",1,"keyboard key"]],
@@ -4157,7 +4158,7 @@
         "SRD card text English comparisons"
       ]
     ],
-    "app/characters/builder/CardText.tsx#re-word": [["english-source",8,"SRD card text patterns"],["english-source",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
+    "app/characters/builder/CardText.tsx#re-word": [["english-source",8,"SRD card text patterns"],["english-source",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."],["english-source",1,"the fixed Choose label for repeated signed bonuses on a Chinese builder card"]],
     "app/characters/builder/steps/CallingSetup.tsx#re-word": [
       [
         "english-source",
