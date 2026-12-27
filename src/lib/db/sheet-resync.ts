@@ -15,7 +15,7 @@ import { keyedFeatChoices } from "@/lib/schemas/sheet";
 import { populateResources } from "@/lib/srd/class-resources";
 import { featsAsRun, registerTableFeatReader } from "@/lib/srd/feat-effects";
 import { readFeatureActions } from "@/lib/srd/feature-actions-check";
-import { populateFeatures, populateFeaturesForClasses } from "@/lib/srd/features";
+import { canonicalSubclassName, populateFeatures, populateFeaturesForClasses } from "@/lib/srd/features";
 import type { WornMagicItem } from "@/lib/srd/magic-items";
 import { proficiencyBonusOf } from "@/lib/srd/proficiency";
 import { extraSubclassOf, mergeExtras, type SubclassExtras } from "@/lib/srd/subclass-tables";
@@ -212,7 +212,7 @@ export function resyncSheets(db: SqliteDatabase) {
     }
     const library = resyncLibraryTraining(db);
     if (library > 0) {
-      console.log(`[db] added subclass training to ${library} library characters`);
+      console.log(`[db] repaired the subclass name or training of ${library} library characters`);
     }
   } finally {
     resyncingDb = null;
@@ -250,19 +250,21 @@ function resyncSheetResources(db: SqliteDatabase): { checked: number; changed: n
     return { checked: 0, changed: 0, failed: 0, firstFailure: "" };
   }
   const update = db.prepare(
-    `UPDATE character_sheets SET features_json = ?, resources_json = ?, proficiencies_json = ? WHERE id = ?`,
+    `UPDATE character_sheets SET features_json = ?, resources_json = ?, proficiencies_json = ?, subclass = ?, classes_json = ? WHERE id = ?`,
   );
   const extrasByCampaign = new Map<string, SubclassExtras>();
-  const pending: Array<[string, string, string, string]> = [];
+  type Pending = [string, string, string, string | null, string | null, string];
+  const pending: Pending[] = [];
   let changed = 0;
   let failed = 0;
   let firstFailure = "";
-  const flush = db.transaction((rows: Array<[string, string, string, string]>) => {
-    for (const [features, resources, proficiencies, id] of rows) {
-      update.run(features, resources, proficiencies, id);
+  const flush = db.transaction((rows: Pending[]) => {
+    for (const row of rows) {
+      update.run(...row);
     }
   });
   for (const row of sheets) {
+    const storedSubclass = row.subclass;
     try {
       const existingFeatures = JSON.parse(row.features_json ?? "[]") as Parameters<
         typeof populateFeatures
@@ -280,12 +282,25 @@ function resyncSheetResources(db: SqliteDatabase): { checked: number; changed: n
       // A multiclassed sheet is regranted per class at each class's own
       // level, as every write regrants it: read from the class and level
       // columns alone it would lose its second class's features on a restart.
-      const classes = row.classes_json
+      const storedClasses = row.classes_json
         ? (JSON.parse(row.classes_json) as Array<{ id: string; subclass: string; level: number }>)
         : [];
-      const multiclass = Array.isArray(classes) && classes.length > 1;
       const rowFeats = row.feats_json ? (JSON.parse(row.feats_json) as string[]) : [];
       const extras = bootSubclassExtras(db, row.campaign_id, extrasByCampaign);
+      // The subclass under the table's own name (features.ts
+      // canonicalSubclassName): a sheet saved as "life" before the doors
+      // wrote that name is read by the full name wherever a rule asks for
+      // the Life Domain, and gains the training below with it.
+      const tabled = canonicalSubclassName(row.class, row.subclass ?? "", extras);
+      const subclassNow = tabled === (row.subclass ?? "").trim() ? row.subclass : tabled;
+      const classes = Array.isArray(storedClasses)
+        ? storedClasses.map((entry) => ({ ...entry, subclass: canonicalSubclassName(entry.id, entry.subclass ?? "", extras) }))
+        : storedClasses;
+      // Rewritten only when a subclass in it changed, so an untouched row
+      // keeps the bytes it has.
+      const classesNow = row.classes_json && JSON.stringify(classes) !== JSON.stringify(storedClasses) ? JSON.stringify(classes) : row.classes_json;
+      row.subclass = subclassNow;
+      const multiclass = Array.isArray(classes) && classes.length > 1;
       const features = multiclass
         ? populateFeaturesForClasses(existingFeatures, classes, row.race, featsAsRun(rowFeats, row.campaign_id), extras)
         : populateFeatures(existingFeatures, row.class, row.subclass ?? "", row.race, row.level, featsAsRun(rowFeats, row.campaign_id), extras);
@@ -320,8 +335,14 @@ function resyncSheetResources(db: SqliteDatabase): { checked: number; changed: n
         extras,
       );
       const nextProficiencies = training ? JSON.stringify(training) : row.proficiencies_json;
-      if (nextFeatures !== row.features_json || nextResources !== row.resources_json || nextProficiencies !== row.proficiencies_json) {
-        pending.push([nextFeatures, nextResources, nextProficiencies, row.id]);
+      if (
+        nextFeatures !== row.features_json ||
+        nextResources !== row.resources_json ||
+        nextProficiencies !== row.proficiencies_json ||
+        subclassNow !== storedSubclass ||
+        classesNow !== row.classes_json
+      ) {
+        pending.push([nextFeatures, nextResources, nextProficiencies, subclassNow, classesNow, row.id]);
         changed += 1;
         if (pending.length >= RESYNC_BATCH) {
           flush(pending.splice(0));
@@ -349,7 +370,7 @@ export function resyncLibraryTraining(db: SqliteDatabase): number {
   const rows = db
     .prepare(`SELECT id, user_id, class, subclass, level, sheet_json FROM library_characters WHERE subclass != '' OR sheet_json LIKE '%"classes"%'`)
     .all() as Array<{ id: string; user_id: string; class: string; subclass: string; level: number; sheet_json: string }>;
-  const update = db.prepare(`UPDATE library_characters SET sheet_json = ? WHERE id = ?`);
+  const update = db.prepare(`UPDATE library_characters SET sheet_json = ?, subclass = ? WHERE id = ?`);
   const extrasByUser = new Map<string, SubclassExtras>();
   let changed = 0;
   for (const row of rows) {
@@ -359,6 +380,7 @@ export function resyncLibraryTraining(db: SqliteDatabase): number {
         abilities?: Record<string, number>;
         featChoices?: Parameters<typeof repairedTraining>[0]["featChoices"];
         classes?: Array<{ id: string; level: number; subclass?: string }>;
+        subclass?: string;
       };
       if (!sheet.proficiencies) {
         continue;
@@ -368,17 +390,33 @@ export function resyncLibraryTraining(db: SqliteDatabase): number {
         extras = bootExtrasFor(db, [row.user_id]);
         extrasByUser.set(row.user_id, extras);
       }
-      const classes =
-        Array.isArray(sheet.classes) && sheet.classes.length > 1
-          ? sheet.classes
-          : [{ id: row.class, level: row.level, subclass: row.subclass }];
+      // The table's own name for each subclass, as on a campaign's sheets
+      // above, so the character comes to its next table under it.
+      const subclass = canonicalSubclassName(row.class, row.subclass ?? "", extras);
+      const listed = Array.isArray(sheet.classes)
+        ? sheet.classes.map((entry) => ({ ...entry, ...(entry.subclass ? { subclass: canonicalSubclassName(entry.id, entry.subclass, extras) } : {}) }))
+        : undefined;
+      const renamed =
+        subclass !== (row.subclass ?? "").trim() ||
+        (sheet.subclass !== undefined && sheet.subclass !== subclass) ||
+        (listed !== undefined && JSON.stringify(listed) !== JSON.stringify(sheet.classes));
+      const classes = listed && listed.length > 1 ? listed : [{ id: row.class, level: row.level, subclass }];
       const training = repairedTraining(
         { proficiencies: sheet.proficiencies, abilities: sheet.abilities, featChoices: keyedFeatChoices(sheet.featChoices) },
         classes,
         extras,
       );
-      if (training) {
-        update.run(JSON.stringify({ ...sheet, proficiencies: training }), row.id);
+      if (training || renamed) {
+        update.run(
+          JSON.stringify({
+            ...sheet,
+            ...(renamed && sheet.subclass !== undefined ? { subclass } : {}),
+            ...(renamed && listed ? { classes: listed } : {}),
+            ...(training ? { proficiencies: training } : {}),
+          }),
+          renamed ? subclass : row.subclass,
+          row.id,
+        );
         changed += 1;
       }
     } catch {

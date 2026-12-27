@@ -29,7 +29,7 @@ import { earnedAsiCountFor } from "@/lib/srd/asi";
 import { legacyAsiTaken, readAsiLedger, withAsiLedger } from "@/lib/srd/asi-ledger";
 import { backgroundFeatureFor } from "@/lib/backgrounds";
 import { attunementSlotsFor, matchArmor } from "@/lib/srd/armor";
-import { racialTraitsFor, subclassLevelFor } from "@/lib/srd/features";
+import { canonicalSubclassName, racialTraitsFor, subclassLevelFor } from "@/lib/srd/features";
 import { chosenFightingStyles, fightingStyleChoices, fightingStyleSlots, newStyleFits } from "@/lib/srd/feature-effects";
 import { styleSlotFeatures } from "@/lib/srd/style-slots";
 import {
@@ -208,21 +208,26 @@ function subclassesOf(
   problems: string[],
 ): ClassEntry[] {
   return classes.map((entry) => {
-    const name = (entry.subclass ?? "").trim();
+    // Stored under the table's own name, whatever spelling the request used
+    // (features.ts canonicalSubclassName): every door a character comes
+    // through passes here.
+    // And each class of a split under its table's id, as the first is.
+    const id = context.classOf(entry.id)?.id ?? entry.id;
+    const name = canonicalSubclassName(id, entry.subclass ?? "", context.subclassExtras);
     if (!name) {
-      return { ...entry, subclass: "" };
+      return { ...entry, id, subclass: "" };
     }
-    const pickLevel = subclassLevelFor(entry.id);
+    const pickLevel = subclassLevelFor(id);
     if (pickLevel !== null && entry.level < pickLevel) {
       // Not yet theirs to choose: the name comes off, as the builder drops it.
-      return { ...entry, subclass: "" };
+      return { ...entry, id, subclass: "" };
     }
-    if (!context.subclassOffered(entry.id, name)) {
+    if (!context.subclassOffered(id, name)) {
       problems.push(
-        `${name} is not a subclass of the ${context.classOf(entry.id)?.name ?? entry.id}; pick one from that class's list.`,
+        `${name} is not a subclass of the ${context.classOf(id)?.name ?? id}; pick one from that class's list.`,
       );
     }
-    return { ...entry, subclass: name };
+    return { ...entry, id, subclass: name };
   });
 }
 
@@ -327,6 +332,13 @@ export function legalizeSheet(input: CreateSheetInput, context: LegalityContext)
   }
   if (!klass || !baseRace) {
     return { problems, sheet: input };
+  }
+  // The class under its table's own id. The door finds a class whatever the
+  // case it is written in, and the feature tables are keyed by the id: a
+  // hero posted as "Fighter" was admitted and stored with no class feature
+  // at all (the fault of F17's "life", one field over).
+  if (input.class !== klass.id) {
+    input = { ...input, class: klass.id };
   }
   const held = policy.trustsHeld ? input : (context.baseline?.sheet ?? null);
   // A builder older than a species' own picks had no field for them

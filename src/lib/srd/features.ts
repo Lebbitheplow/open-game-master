@@ -348,6 +348,23 @@ export function bundledSubclassName(classId: string, subclass: string): string |
   return found?.name ?? null;
 }
 
+// The one name a subclass is stored and looked up by: the table's own, for
+// any text the feature grants above accept (the name, an alias, the name
+// without its title), then a workshop's or the pack's own; text that names
+// none of them comes back as it is. A cleric posted as "life" was granted the
+// Life Domain's features, which read the name loosely, and none of its
+// training, which read the stored text against the full name (arc run,
+// F17). Every door that writes a subclass stores this, and the training
+// table is read through it, so the two can no longer part.
+export function canonicalSubclassName(classId: string, stored: string, extras?: SubclassExtras): string {
+  const text = stored.trim();
+  if (!text) {
+    return "";
+  }
+  const table = featureTableOf(classId);
+  return (table ? findSubclass(table, text)?.name : undefined) ?? extraSubclassNamed(classId, text, extras)?.name ?? text;
+}
+
 // Every feature name the bundled tables grant, at any level: base classes,
 // their subclasses and the lineages' traits, plus the option picks. A name
 // here is one the rules know, whoever holds it.
