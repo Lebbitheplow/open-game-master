@@ -548,8 +548,7 @@ export function handleEnemyAttack(
   // turn that names none makes the one its charge rides once the run is
   // long enough: a lion bounding at its prey claws, it does not bite.
   const ranFeet = enemyRunFeet(encounter.id, enemy.id, target.id, args.charged === true);
-  // Not over the attack its fight's notes prefer: the author's word stands.
-  const charging = !args.attack && !preferred && !single && !found.stats.routines?.length && planned.length === 1 ? chargeAttackOf(found.stats, actionAttacks, ranFeet) : null;
+  const charging = !args.attack && !single && !found.stats.routines?.length && planned.length === 1 ? chargeAttackOf(found.stats, actionAttacks, ranFeet) : null;
   if (charging && !planned.includes(charging)) {
     // The routine's one swing, swapped where it stands.
     planned.splice(0, 1, charging);
