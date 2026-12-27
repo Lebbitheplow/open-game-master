@@ -86,6 +86,7 @@ function ComposerInner({
   error,
   inputBlocked,
   placeholder,
+  maxChars: lineLimit,
   dmStatus,
   dmJob,
   pendingRolls,
@@ -156,6 +157,9 @@ function ComposerInner({
   error: string;
   inputBlocked: boolean;
   placeholder: string;
+  // A limit shorter than the mode's own: a line said out of turn in a fight
+  // (SessionView's lineLimit). Absent, the mode's limit stands.
+  maxChars?: number;
   dmStatus: CampaignState["dmStatus"];
   dmJob: CampaignState["dmJob"];
   pendingRolls: CampaignState["pendingRolls"];
@@ -349,7 +353,7 @@ function ComposerInner({
   // a draft nears it, and a draft over it is held here, marked, rather than
   // refused after the send or cut short on the server (issue 207).
   const noteId = useId();
-  const maxChars = composerLimit(kind, leadPrivate);
+  const maxChars = lineLimit ?? composerLimit(kind, leadPrivate);
   const length = textLength(input);
   const tooLong = length > maxChars;
   // Typing @ offers the table's names (issue 650): the party, the people
