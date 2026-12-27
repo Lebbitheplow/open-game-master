@@ -181,6 +181,10 @@
       "count": 1,
       "why": "turnRunning asks turnStart and the pass itself"
     },
+    "lib/dm/turn-call.ts": {
+      "count": 1,
+      "why": "names whose turn the pointer rests on as a narration is stored, so the narration's own turn calls are held to it: the pointer's own mechanics (only end_turn moves it), never a question of whether someone may act"
+    },
     "lib/dm/turn-budget.ts": {
       "count": 1,
       "why": "currentCombatantId: the budget's owner, the pointer's own mechanics: advancing it, splicing the order, the turn's key"

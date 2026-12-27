@@ -134,32 +134,3 @@ export function withoutEchoedLines(parts: readonly string[], posts: readonly str
   const after = kept.join("\n\n");
   return after !== before && kept.length && enoughLeft(before, after) ? kept : [...parts];
 }
-
-// A quoted line the stored reading gives to a hero a player plays, held
-// against what that player has written lately. The prompt forbids the GM a
-// player character's words; nothing enforced it, and the narrator gave heroes
-// lines nobody typed turn after turn ("That thing knew what we finished. What
-// was it waiting for, exactly?", for a player who had written nothing like
-// it). A line counts as the player's own when most of its longer words are
-// theirs: the GM may set what they declared in quotation marks. A cry of a
-// few words is anybody's.
-// Such a line is never cut: of the thirteen that run held, nine carried what
-// a check had just revealed (an inscription read aloud, a wound examined), and
-// a cut would have taken the finding with the voice. The guard has the
-// narration told again with the finding kept and the voice gone
-// (narration-guard.ts heroVoices).
-const MIN_LINE_WORDS = 4;
-const THEIRS = 0.6;
-
-export function inventedLine(line: string, posts: readonly string[]): boolean {
-  const words = textKey(line).match(WORD) ?? [];
-  if (words.length < MIN_LINE_WORDS) {
-    return false;
-  }
-  const stems = stemsOf(line);
-  if (stems.length < 2) {
-    return false;
-  }
-  const theirs = new Set(posts.flatMap(stemsOf));
-  return stems.filter((word) => theirs.has(word)).length / stems.length < THEIRS;
-}

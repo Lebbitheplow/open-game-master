@@ -1,12 +1,15 @@
-// The GM speaking for a player's hero (src/lib/dm/narration-guard.ts
-// heroVoices, retold-logic.ts). The prompt forbids it; nothing held the
-// narrator to it, and in a four-hero campaign heroes were given lines nobody
-// typed turn after turn (2026-12-26). With the outcome check on:
-//   - a quoted line the reader gives to a player's hero, tied to them by the
-//     words around it, that their player wrote nothing like, sends the
-//     narration back once to be told with the finding kept and the voice gone;
-//   - what the player declared, set in quotation marks, is theirs and stands;
-//   - a player's own line quoted back word for word is cut when the turn is
+// The GM speaking for a player's hero (src/lib/dm/pc-speech-logic.ts), and a
+// player's own line quoted back (retold-logic.ts).
+//
+// A line the narration gives a player's character that their player never
+// wrote was already cut where the prose's own tag makes it theirs, but it was
+// held to what the whole table wrote: with four players posting in a beat
+// nearly every invented line shared a word with somebody's post, and in a
+// four-hero campaign heroes were given lines nobody typed turn after turn
+// (2026-12-26). It is now held to its own hero's player:
+//   - a line that shares words only with another player's post is cut;
+//   - what the hero's own player declared, set in quotation marks, stands;
+//   - a player's own line quoted back word for word is cut as the turn is
 //     stored, with no model call.
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
@@ -15,38 +18,48 @@ import { fakeModel, reply } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-enforce-hero-voice");
 const world = await openWorld({ gameSettings: { ttsEnabled: false, narrationGuard: true } });
+const { unsaidPlayerLines } = await import("../src/lib/dm/pc-speech-logic.ts");
+const { stopWordsFor } = await import("../src/lib/language/language.ts");
 const tobin = world.addHero({ name: "Tobin", class: "cleric", level: 2 });
+const ilvane = world.addHero({ name: "Ilvane", class: "wizard", level: 2 });
 const model = await fakeModel();
 model.pointAt(world);
 
-const corrections = () => model.requests.map((request) => String(request.messages.at(-1)?.content ?? "")).filter((text) => text.startsWith("[System]"));
 const says = (quote) => ({ kind: "speaker", ref: tobin.id, quote, how: "plain" });
 
-await test("Words given to a hero whose player wrote nothing like them: the narration is told again, with what the hero found kept and nothing in their mouth.", async () => {
-  const line = "I have read this before, in the temple's own books";
-  const told = `Tobin steps up to the bronze, and the carved band gives itself up line by line under his thick finger. "${line}," Tobin says quietly. The door stays shut, and the sigil-work around it does not so much as flicker.`;
-  const again = "Tobin steps up to the bronze, and the carved band gives itself up line by line under his thick finger: the order of the calls is the order of the binding, as the temple's own books have it. The door stays shut, and the sigil-work around it does not so much as flicker.";
-  model.script([reply({ text: told }), reply({ text: again })]);
-  const read = { for: "temple's own books,", claims: [says(line)] };
-  model.claims([read, read, read]);
-  const dm = await model.turn(world, "I study the carved band on the door.", tobin.id, tobin.userId);
-  const [sent] = corrections();
-  assert.ok(sent, "the narration was not sent back");
-  assert.match(sent, /Tobin is a player's character, and their player wrote nothing like "I have read this before, in the temple's own books"/);
-  assert.match(sent, /Keep everything the scene shows \(what Tobin finds, reads or learns\), told as narration, with no words in their mouth/);
-  assert.equal(model.served(), 2);
-  assert.ok(dm?.content.includes("the order of the calls is the order of the binding"), `the table read: ${dm?.content}`);
-  assert.ok(!dm?.content.includes("Tobin says quietly"), `the table read: ${dm?.content}`);
+await test("A line held to the whole table passes on one shared word; held to its own hero's player it does not.", () => {
+  const spoken = [{ line: "I have read this before, in the temple's own books.", speaker: { kind: "pc", id: tobin.id, name: "Tobin" } }];
+  const players = new Set([tobin.id, ilvane.id]);
+  const stops = stopWordsFor("english");
+  const posts = { [tobin.id]: ["Tobin studies the carved band on the door."], [ilvane.id]: ["Ilvane opens her books and looks for the temple's seal."] };
+  assert.deepEqual(unsaidPlayerLines(spoken, players, Object.values(posts).flat(), stops), [], "the table's words: Ilvane's books and temple make it Tobin's");
+  assert.deepEqual(unsaidPlayerLines(spoken, players, Object.values(posts).flat(), stops, (id) => posts[id] ?? []), spoken);
+  const own = [{ line: "The band is carved in the temple's hand.", speaker: { kind: "pc", id: tobin.id, name: "Tobin" } }];
+  assert.deepEqual(unsaidPlayerLines(own, players, [], stops, (id) => posts[id] ?? []), [], "what his own player wrote, put into speech");
 });
 
-await test("What the player declared, set in quotation marks, is the hero's own: nothing is sent back.", async () => {
+await test("At the table: a line another player's post shares a word with is cut from the hero's mouth, tag and all, and the scene around it stays.", async () => {
+  const line = "I have read this before, in the temple's own books";
+  model.script([reply({ text: "Ilvane sets her books down on the dry flagstones and opens the oldest of them." })]);
+  model.claims([]);
+  await model.turn(world, "Ilvane opens her books and looks for the temple's seal.", ilvane.id, ilvane.userId);
+  const told = `Tobin steps up to the bronze, and the carved band gives itself up line by line under his thick finger. "${line}," Tobin says. The door stays shut, and the sigil-work around it does not so much as flicker.`;
+  model.script([reply({ text: told }), reply({ text: "This reply must never be asked for." })]);
+  const read = { for: "temple's own books,", claims: [says(line)] };
+  model.claims([read, read, read]);
+  const dm = await model.turn(world, "Tobin studies the carved band on the door.", tobin.id, tobin.userId);
+  assert.equal(model.served(), 1, "no model call is spent on it");
+  assert.ok(!dm?.content.includes("I have read this before"), `the table read: ${dm?.content}`);
+  assert.ok(dm?.content.includes("under his thick finger.") && dm.content.includes("The door stays shut"), `the table read: ${dm?.content}`);
+});
+
+await test("What the hero's own player declared, set in quotation marks, stands.", async () => {
   const line = "We are here on the Alderman's business, and we mean to see the ledger";
   const told = `The clerk looks up from his ink. "${line}," Tobin says, and the man's pen stops over the page. Somewhere behind the counter a drawer slides shut.`;
   model.script([reply({ text: told }), reply({ text: "This reply must never be asked for." })]);
   const read = { for: "Alderman's business,", claims: [says(line)] };
   model.claims([read, read, read]);
   const dm = await model.turn(world, "I tell the clerk we are here on the Alderman's business and that we mean to see the ledger.", tobin.id, tobin.userId);
-  assert.deepEqual(corrections(), []);
   assert.equal(model.served(), 1);
   assert.ok(dm?.content.includes(line), `the table read: ${dm?.content}`);
 });

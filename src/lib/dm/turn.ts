@@ -2637,6 +2637,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           new Set(sheets.filter((sheet) => !sheet.isCompanion && !aiPlaysSheet(campaign, sheet)).map((sheet) => sheet.id)),
           playerWords,
           stopWordsFor(tableLanguage),
+          // Held to its own character's player, not to the table
+          // (pc-speech-logic.ts).
+          (characterId) => playerLinesSinceDm(campaign.id).filter((line) => line.characterId === characterId && Date.parse(line.createdAt) <= began).map((line) => line.content),
         );
     // Only where the prose itself makes the line theirs: the reader's
     // speaker alone gave a companion's answers to the player's character.

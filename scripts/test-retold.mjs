@@ -1,12 +1,12 @@
-// A paragraph told again in another tense, the players' own lines quoted
-// back, and a hero given words nobody typed (src/lib/dm/retold-logic.ts).
+// A paragraph told again in another tense, and the players' own lines quoted
+// back (src/lib/dm/retold-logic.ts).
 // The passages are a narrator's own, from a four-hero campaign played start
 // to end on a local model (2026-12-26).
 import assert from "node:assert/strict";
 import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
-const { echoedLines, inventedLine, stemsOf, withoutEchoedLines, withoutRetoldParagraphs } = await import("../src/lib/dm/retold-logic.ts");
+const { echoedLines, stemsOf, withoutEchoedLines, withoutRetoldParagraphs } = await import("../src/lib/dm/retold-logic.ts");
 
 let passed = 0;
 const check = (name, fn) => {
@@ -71,15 +71,6 @@ check("a cry taken up, a line retold in other words and somebody else's line are
   ]) {
     assert.deepEqual(withoutEchoedLines([reply], POSTS), [reply], reply);
   }
-});
-
-check("a line most of whose words are the player's own is theirs; one nobody typed is invented; a cry is anybody's", () => {
-  const pip = ["Pip keeps his voice small through the crack. Who's there, he wants to know, and whether it has a name.", "Pip wedges the spikes under the door and watches it."];
-  assert.equal(inventedLine("That thing knew what we finished. What was it waiting for, exactly?", pip), true);
-  assert.equal(inventedLine("Whatever it was — it didn't break in and it didn't give up. It just... left.", pip), true);
-  assert.equal(inventedLine("Who's there? If you have a name, say it.", pip), false, "their own words, set in quotation marks");
-  assert.equal(inventedLine("It's gone.", pip), false, "a cry of a few words");
-  assert.equal(inventedLine("—bound by the hand of Osseth the Unbending, and the bell that rings in his name, and the water that knows no light.", []), true, "a player who wrote nothing this beat");
 });
 
 console.log(`retold: ${passed} tests passed`);
