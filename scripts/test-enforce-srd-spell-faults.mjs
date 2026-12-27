@@ -14,6 +14,7 @@ const { optionFeatureName } = await import("../src/lib/srd/options.ts");
 const { breakConcentration } = await import("../src/lib/dm/concentration.ts");
 const { moveToSide } = await import("../src/lib/dm/combat-sides.ts");
 const { getClock } = await import("../src/lib/db/clock.ts");
+const { setEnemyConcentration } = await import("../src/lib/db/encounters.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { setMemberRealDice } = await import("../src/lib/db/campaigns.ts");
 const { getPendingRoll, listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
@@ -422,6 +423,112 @@ await test("A wizard copies a spell of their own into a spare book, for 10 gp an
   assert.match(ok(await copy("Magic Missile")).note, /spellbook again, for 10 gp and 1 hour of/);
   assert.ok(sheetOf(wizard).spellcasting.spellbook.includes("Magic Missile"));
   assert.match((await copy("Fly")).error, /no book of/);
+});
+
+// ---- Spells ----
+
+// The initiative comes round to a character, by the end of the turn before it.
+async function turnBegins(who, ...dice) {
+  const { order } = world.encounter();
+  const before = order[order.findIndex((entry) => entry.characterId === who.id) - 1];
+  assert.ok(before?.characterId, "a character acts before them");
+  await call({ id: before.characterId }, "end_turn", { characterId: before.characterId }, ...dice);
+}
+
+// A creature that casts: what its block prints, with a list of its own.
+const foeCasts = (foe, spells, extra = {}) => kit.setEnemy(foe.id, { stats: { spellcasting: { ability: "wis", dc: 15, attack: 7, casterLevel: 11, slots: {}, spells: spells.map(([name, level]) => ({ name, level, perDay: 9 })), ...extra } } });
+
+// "While cursed, the target must make a Wisdom saving throw at the start of
+// each of its turns. If it fails, it wastes its action that turn doing nothing."
+await test("Bestow Curse's lost turn is played on a character: a Wisdom save as each turn starts, the action gone on a failure", async () => {
+  const [foe] = await stage();
+  foeCasts(foe, [["Bestow Curse", 3]]);
+  kit.place(foe.id, 4, 5);
+  const curse = async (condition) => {
+    restore(friend);
+    kit.freshRound();
+    kit.enemyTurn(foe.id);
+    world.dice(2);
+    const out = ok(await world.invoke("cast_at_player", { characterId: friend.id, casterEnemyId: foe.id, spell: "Bestow Curse", ...(condition ? { condition } : {}) }));
+    world.clearDice();
+    return out;
+  };
+  assert.equal((await curse("will")).conditionApplied, "cursed (will)");
+  const swing = { characterId: friend.id, attacks: [{ targetEnemyId: foe.id, weapon: "Longsword" }] };
+  await turnBegins(friend, 2);
+  assert.ok(sheetOf(friend).conditions.includes("dazed"), JSON.stringify(sheetOf(friend).conditions));
+  assert.match(JSON.stringify(await sameTurn("pc_attack", swing, 15, 4)), /dazed|Dazed/);
+  await sameTurn("end_turn", { characterId: friend.id });
+  assert.ok(!sheetOf(friend).conditions.includes("dazed"), "that turn alone");
+  await turnBegins(friend, 19);
+  assert.ok(!sheetOf(friend).conditions.includes("dazed"), "this save is made");
+  ok(await sameTurn("pc_attack", swing, 15, 4));
+  // The other curses a creature may name: its caster is harder to hit, and
+  // hits for 1d8 necrotic more.
+  assert.equal((await curse("cursed (attacks)")).conditionApplied, "cursed (attacks)");
+  assert.match(JSON.stringify(ok(await call(friend, "pc_attack", swing, 15, 2, 4))), /cursed by .*disadvantage/);
+  assert.equal((await curse()).conditionApplied, "cursed (str)", "its first when none is named");
+  assert.equal((await curse("necrotic")).conditionApplied, "cursed (necrotic)");
+  kit.freshRound();
+  kit.enemyTurn(foe.id);
+  assert.match(JSON.stringify(ok(await sameTurn("enemy_attack", { enemyId: foe.id, targetCharacterId: friend.id }, 18, 4, 5))), /necrotic/);
+});
+
+// "If the creature attempts to cast a spell with a casting time of 1 action,
+// roll a d20. On an 11 or higher, the spell doesn't take effect until the
+// creature's next turn, and the creature must use its action on that turn to
+// complete the spell. If it can't, the spell is wasted."
+await test("Slow's d20 is rolled for a creature that casts, and the spell it holds back is completed on its next turn", async () => {
+  const [foe] = await stage();
+  kit.place(foe.id, 4, 5);
+  const spells = [["Hold Person", 2], ["Fireball", 3], ["Guiding Bolt", 1], ["Sleep", 1]];
+  foeCasts(foe, spells);
+  const dazedBySlow = () => kit.setEnemy(foe.id, { conditions: ["slowed"], conditionMeta: {} });
+  const casts = {
+    cast_at_player: { characterId: friend.id, casterEnemyId: foe.id, spell: "Hold Person" },
+    aoe_damage: { casterEnemyId: foe.id, characterIds: [friend.id], spell: "Fireball" },
+    enemy_attack: { enemyId: foe.id, targetCharacterId: friend.id, spell: "Guiding Bolt" },
+  };
+  const act = async (name, args, ...dice) => {
+    kit.freshRound();
+    kit.enemyTurn(foe.id);
+    world.dice(...dice);
+    const out = ok(await world.invoke(name, args));
+    world.clearDice();
+    return out;
+  };
+  const uses = (spell) => world.encounter().legendary.abilities?.[foe.id]?.spells?.[spell.toLowerCase()] ?? world.encounter().legendary.abilities?.[foe.id];
+  for (const [name, args] of Object.entries(casts)) {
+    restore(friend);
+    dazedBySlow();
+    const hp = sheetOf(friend).currentHp;
+    const out = await act(name, args, 11);
+    assert.match(out.heldBySlow ?? JSON.stringify(out), /came up 11/, name);
+    assert.equal(sheetOf(friend).currentHp, hp, name);
+    assert.ok(kit.enemy(foe.id).conditions.includes("slowed casting"), name);
+  }
+  assert.match((await act("aoe_damage", { casterEnemyId: foe.id, characterIds: [friend.id], spell: "Sleep" }, 20)).heldBySlow, /came up 20/);
+  // A 10: it takes effect at once.
+  restore(friend);
+  dazedBySlow();
+  await act("cast_at_player", casts.cast_at_player, 10, 2);
+  assert.ok(sheetOf(friend).conditions.includes("paralyzed"));
+  // Held, and completed on the next turn with no die and no second use.
+  restore(friend);
+  dazedBySlow();
+  setEnemyConcentration(foe.id, null);
+  await act("cast_at_player", casts.cast_at_player, 15);
+  const spent = JSON.stringify(uses("Hold Person"));
+  assert.equal(kit.enemy(foe.id).concentration ?? null, null, "nothing holds yet");
+  for (const { characterId } of world.encounter().order.filter((entry) => entry.characterId)) {
+    await call({ id: characterId }, "end_turn", { characterId });
+  }
+  assert.ok(!sheetOf(friend).conditions.includes("paralyzed"));
+  const done = await act("cast_at_player", casts.cast_at_player, 2);
+  assert.equal(done.heldBySlow, undefined);
+  assert.ok(sheetOf(friend).conditions.includes("paralyzed"), JSON.stringify(done));
+  assert.ok(!kit.enemy(foe.id).conditions.includes("slowed casting"));
+  assert.equal(JSON.stringify(uses("Hold Person")), spent);
 });
 
 await finish();

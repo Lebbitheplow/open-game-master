@@ -362,13 +362,13 @@ export function spellRetort(
 
 // Whether the creature attacks under Bestow Curse's attack curse laid by
 // this character: disadvantage against them, and only them.
-export function cursedAgainst(enemy: EncounterEnemy, targetId: string): boolean {
+export function cursedAgainst(enemy: Pick<EncounterEnemy, "conditions" | "conditionMeta">, targetId: string): boolean {
   const meta = enemy.conditionMeta as ConditionMetaMap;
   return enemy.conditions.includes("cursed (attacks)") && meta["cursed (attacks)"]?.source === targetId;
 }
 
 // The necrotic curse's die on a hit by the one who laid it, or null.
-export function curseRider(enemy: EncounterEnemy, attackerId: string): { dice: string; type: string } | null {
+export function curseRider(enemy: Pick<EncounterEnemy, "conditions" | "conditionMeta">, attackerId: string): { dice: string; type: string } | null {
   const meta = enemy.conditionMeta as ConditionMetaMap;
   return enemy.conditions.includes("cursed (necrotic)") && meta["cursed (necrotic)"]?.source === attackerId
     ? { dice: "1d8", type: "necrotic" }

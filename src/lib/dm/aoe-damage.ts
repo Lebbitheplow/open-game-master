@@ -542,7 +542,10 @@ export function handleAoeDamage(
       const pooled = enemySpellPool(campaign, turn, prepared, { sheets: pcTargets, enemies: enemyTargets });
       return corrections.length && !("error" in pooled) ? { ...pooled, corrected: corrections } : pooled;
     }
-    prepared.commit();
+    const waits = prepared.commit();
+    if (waits) {
+      return waits;
+    }
   }
   // Every branch above has set the save and the DC by now, or caught nobody
   // who would roll against them (an enemy's Darkness laid on empty ground).

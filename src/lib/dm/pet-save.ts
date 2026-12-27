@@ -227,7 +227,10 @@ export function castAtPet(campaign: Campaign, turn: DmTurn, args: CastAtPetArgs,
   if (damage && !isValidExpression(damage)) {
     return { error: `Invalid damage expression "${damage}".`, retry: true };
   }
-  use?.commit();
+  const waits = use?.commit();
+  if (waits) {
+    return waits;
+  }
   const source = (args.source ?? (use ? `${use.enemy.displayName}'s ${use.name}` : "the effect")).trim() || "the effect";
   const target = `${pet.name} (${owner.name}'s ${pet.kind === "beast_companion" ? "companion" : pet.kind === "other" ? "pet" : pet.kind})`;
   if (ward) {

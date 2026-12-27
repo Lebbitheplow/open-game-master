@@ -20,7 +20,7 @@ import { getActiveEncounter } from "@/lib/db/encounters";
 import { copyCost } from "@/lib/dm/learn-rules";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { COPPER_PER_GOLD, formatPurse, fromCopper, purseCopper } from "@/lib/srd/currency";
-import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
+import type { CharacterSheet, EquipmentItem, FullPatchSheetInput } from "@/lib/schemas/sheet";
 import { casterViewsOf, spellbookOf, withCasterViews } from "@/lib/srd/spell-prep";
 import type { SpellFacts } from "@/lib/srd/spell-facts";
 import { textKey } from "@/lib/language/text-logic";
@@ -50,7 +50,7 @@ export function copyFromOwnBook(
   sheet: CharacterSheet,
   spell: string,
   table: { facts: SpellFacts | null; school: string | null },
-  write: (patch: Partial<CharacterSheet>, detail: Record<string, unknown>) => void,
+  write: (patch: FullPatchSheetInput, detail: Record<string, unknown>) => void,
 ): Record<string, unknown> | ToolError {
   const casting = sheet.spellcasting;
   const views = casterViewsOf(sheet);

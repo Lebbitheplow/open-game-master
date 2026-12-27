@@ -21,7 +21,7 @@ import { readiedHolder } from "@/lib/dm/readied-release";
 import { hitTraitDice } from "@/lib/dm/side-allies";
 import type { EncounterEnemy } from "@/lib/db/encounters";
 import { mirrorImageDecoy, sanctuaryRefusal } from "@/lib/dm/spell-defenses";
-import { castAbility, enfeebledBlow, measureRetort, spellRetort, spendEnemyRiders } from "@/lib/dm/spell-retort";
+import { castAbility, curseRider, enfeebledBlow, measureRetort, spellRetort, spendEnemyRiders } from "@/lib/dm/spell-retort";
 import { joinRetorts, riderMarkOf, type WaitingAnswer } from "@/lib/dm/retort-logic";
 import { z } from "zod";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -596,8 +596,9 @@ export function handleEnemyAttack(
   // to the target may have spent a character's reaction on this same row.
   // A spell's casting pays as a casting does (its slot, its action or the
   // legendary action that bought it), before the row is read.
-  if (cast) {
-    cast.use.commit();
+  const waits = cast?.use.commit();
+  if (waits) {
+    return waits;
   }
   const live = getActiveEncounter(campaign.id) ?? encounter;
   // An attack a legendary action bought is not a turn of the creature's,
@@ -925,6 +926,11 @@ export function handleEnemyAttack(
     const charge = chargeForHit(getActiveEncounter(campaign.id), standing, attack, ranFeet);
     if (charge) {
       attack = withChargeDice(attack, charge);
+    }
+    // Bestow Curse's necrotic on the creature that laid it (spell-retort.ts).
+    const cursedDie = curseRider(getSheetById(target.id) ?? target, standing.id);
+    if (cursedDie) {
+      attack = withChargeDice(attack, { extra: cursedDie });
     }
     // Enlarge/Reduce on the creature: its weapons grew or shrank with it
     // (enemy-hit.ts sizedAttack).

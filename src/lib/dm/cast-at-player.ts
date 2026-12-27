@@ -37,6 +37,7 @@ import { applyDmMutation, canonicalCondition } from "@/lib/dm/mutations";
 import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { saveDamageTaken } from "@/lib/srd/trait-rules";
 import { handleSetCondition } from "@/lib/dm/set-condition";
+import { chosenCondition } from "@/lib/dm/spell-riders";
 import { spellConditionMeta } from "@/lib/dm/spell-effects";
 import { sanctuaryRefusal } from "@/lib/dm/spell-defenses";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
@@ -303,7 +304,10 @@ function autoSpellAtPlayer(
   if (!cast.damage || !isValidExpression(cast.damage)) {
     return { error: `${spell} hits without a save: send its damage dice, or cast it from a creature whose block lists it. Nothing was spent.`, retry: true };
   }
-  use?.commit();
+  const waits = use?.commit();
+  if (waits) {
+    return waits;
+  }
   // A creature's spell at a character is a trigger (Counterspell and the
   // features that answer a casting: src/lib/dm/last-save.ts).
   if (use?.spell) recordTrigger(campaign.id, { kind: "cast", characterId: sheet.id, forcer: { id: use.enemy.id, name: use.enemy.displayName }, spell: use.spell });
@@ -401,7 +405,7 @@ function castAtPlayer(
   // Throws), where the GM once chose the damage on apply_damage.
   if (args.petName) {
     const atPet = castAtPet(campaign, turn, { ...args, petName: args.petName, saveAbility: args.saveAbility as SaveAbility | undefined }, sheet);
-    const tracked = "error" in atPet ? null : trackEnemyConcentration(campaign, args.casterEnemyId, args.spell);
+    const tracked = "error" in atPet || "heldBySlow" in atPet ? null : trackEnemyConcentration(campaign, args.casterEnemyId, args.spell);
     return tracked ? { ...atPet, enemyConcentration: tracked } : atPet;
   }
   // casterEnemyId naming a character on the other side: their own cast,
@@ -500,8 +504,7 @@ function castAtPlayer(
   // one character, no save (src/lib/dm/enemy-spell-pool.ts).
   if (use?.hitPointPool) {
     if (ward) {
-      use.commit();
-      return { ok: true, target: sheet.name, source: use.name, ...castToNoEffect(ward) };
+      return use.commit() ?? { ok: true, target: sheet.name, source: use.name, ...castToNoEffect(ward) };
     }
     return enemySpellPool(campaign, turn, use, { sheets: [getSheetById(sheet.id) ?? sheet], enemies: [] });
   }
@@ -524,7 +527,10 @@ function castAtPlayer(
   const damage = byBlock ? use?.damage : args.damage;
   const damageType = (byBlock ? use?.damageType : undefined) ?? args.damageType;
   const halfOnSave = byBlock ? Boolean(use?.halfOnSave) : Boolean(args.halfOnSave);
-  const conditionName = byBlock ? use?.condition : args.condition;
+  // A creature's spell of several conditions lays the one the storyteller
+  // named for it (Bestow Curse's nine, Eyebite's three), its first otherwise.
+  const picked = byBlock && use?.spellCondition?.variants?.length ? chosenCondition(use.spellCondition, args.condition ?? null) : null;
+  const conditionName = byBlock ? (picked && !("error" in picked) ? picked.name : use?.condition) : args.condition;
   const rounds = byBlock ? use?.rounds : args.rounds;
   const saveEnds = byBlock ? Boolean(use?.saveEnds) : !args.rounds;
   if (!damage && !conditionName && !(byBlock && use?.strain && tracksPlayed(campaign))) {
@@ -538,7 +544,10 @@ function castAtPlayer(
   if (damage && !isValidExpression(damage)) {
     return { error: `Invalid damage expression "${damage}".`, retry: true };
   }
-  use?.commit();
+  const waits = use?.commit();
+  if (waits) {
+    return waits;
+  }
   // A creature's spell at a character is a trigger (Counterspell and the
   // features that answer a casting: src/lib/dm/last-save.ts).
   if (use && (use.spell ?? args.spell)) recordTrigger(campaign.id, { kind: "cast", characterId: sheet.id, forcer: { id: use.enemy.id, name: use.enemy.displayName }, spell: use.spell ?? args.spell });
