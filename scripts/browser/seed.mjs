@@ -5451,6 +5451,70 @@ const auditFields = {};
   }
 }
 
+// The fight rules pass's line at the table (184-console-fight-rules), one
+// table per viewport: a cleric with hammer and shield in hand leads off a
+// fight with a goblin and casts Guidance, so the hammer goes away with the
+// free object interaction and the chat says so. The scenario only reads it.
+const fightRules = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const { dice, clearDice } = await import("../lib/enforce-world.mjs");
+  const { cleric } = await import("../lib/enforce-spells.mjs");
+  const { TRAINED } = await import("../lib/enforce-combat.mjs");
+  const messages = await import("../../src/lib/db/messages.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Fight Rules Table (${viewport})`,
+      description: "A cleric with full hands and a goblin on the stair.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    // Seated in the lobby: a table in play turns a newcomer away.
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the fight rules table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const hero = sheets.createSheet(
+      table.id,
+      player.id,
+      3,
+      heroInput(
+        cleric(3, {
+          name: "Tobin",
+          maxHp: 24,
+          proficiencies: TRAINED,
+          equipment: [
+            { name: "Warhammer", qty: 1, equipped: true },
+            { name: "Shield", qty: 1, equipped: true },
+            { name: "Chain Mail", qty: 1, equipped: true },
+          ],
+        }),
+      ),
+    );
+    const run = async (name, args) => {
+      const result = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, { name, args });
+      if (!result.ok) {
+        throw new Error(`the fight rules table's ${name} failed: ${result.error}`);
+      }
+    };
+    // The goblin's initiative, then the cleric's: he leads off.
+    clearDice();
+    dice(1, 20);
+    await run("start_encounter", { enemies: [{ monster: "goblin", count: 1 }] });
+    clearDice();
+    await run("cast_buff", { characterId: hero.id, spell: "Guidance", targetCharacterIds: [hero.id] });
+    const line = `${hero.name} puts Warhammer away to cast Guidance.`;
+    if (!messages.listAllMessages(table.id).some((message) => message.authorType === "system" && message.content === line)) {
+      throw new Error(`the fight rules table's chat lacks "${line}"`);
+    }
+    fightRules[viewport] = { id: table.id, hero: hero.id, heroName: hero.name, line };
+  }
+}
+
 // The 2026-11-16 rules audit's new controls (142-audit-1116-controls), two
 // tables per viewport.
 // The Lantern Table, which the player runs and the lead plays: her paladin on
@@ -6784,6 +6848,7 @@ const ids = {
   leaveTables,
   clockTables,
   auditFields,
+  fightRules,
   audit1116,
   resolveTables,
   ringTables,
@@ -6977,6 +7042,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(leaveTables).flatMap(([viewport, table]) => [[table.id, `${LEAVE_TITLE} (${viewport})`], [table.guest.id, `${LEAVE_GUEST_TITLE} (${viewport})`]])),
     ...Object.fromEntries(Object.entries(clockTables).map(([viewport, table]) => [table.id, `Clock Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(auditFields).map(([viewport, table]) => [table.id, `Audit Fields Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(fightRules).map(([viewport, table]) => [table.id, `Fight Rules Table (${viewport})`])),
     ...audit1116Titles,
     ...Object.fromEntries(Object.entries(resolveTables).map(([viewport, table]) => [table.id, `${RESOLVE_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(ringTables).flatMap(([viewport, table]) => [[table.id, `Ring Table (${viewport})`], [table.study, `Ring Study (${viewport})`]])),
