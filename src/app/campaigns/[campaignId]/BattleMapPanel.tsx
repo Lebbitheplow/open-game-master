@@ -1860,8 +1860,8 @@ export function BattleMapPanel({
           >
             <span className="block font-display text-xs font-semibold uppercase tracking-[0.12em]">{turnHeld ? t("Ending turn…") : t("End turn")}</span>
           </button>
-          {turnHeld ? <TurnHoldNote held={turnHeld} mine className="max-w-56 rounded bg-black/60 px-2 py-1" /> : null}
-          {turnAnswering && !turnHeld ? <TurnAnsweringNote className="max-w-56 rounded bg-black/60 px-2 py-1" /> : null}
+          {turnHeld ? <TurnHoldNote held={turnHeld} mine className="board-endturn-note max-w-56 rounded px-2 py-1" /> : null}
+          {turnAnswering && !turnHeld ? <TurnAnsweringNote className="board-endturn-note max-w-56 rounded px-2 py-1" /> : null}
         </div>
       ) : null}
       {/* Camera controls: corner buttons for everyone, the DM's pull and
