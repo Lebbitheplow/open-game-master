@@ -270,10 +270,8 @@ export const gameSettingsSchema = z.object({
       powerfulCritical: z.boolean().default(false),
       criticalDamageMods: z.boolean().default(false),
       // Ammunition tracking: arrows, bolts and bullets are spent on a shot
-      // and half are recovered after the fight. The campaign creator turns it
-      // on for a new table (src/app/create-campaign/draft.ts); the default
-      // here stays off, for the campaigns made before that and those made
-      // through the API with no word of it, whose heroes may carry no quiver.
+      // and recovered after the fight. Off by default because most tables
+      // assume quivers are full; on, the server counts them.
       ammunition: z.boolean().default(false),
       // Food and water (SRD 5.1): each dawn a character eats a ration and
       // drinks, and going without costs exhaustion. Off by default, as

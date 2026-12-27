@@ -1,9 +1,11 @@
 // Ammunition spent and gathered, and a party ally's thrown weapon
-// (ammo-tally.ts, ally-thrown.ts, the campaign creator's default).
+// (ammo-tally.ts, ally-thrown.ts).
 //
 // Arc run F107, F210: Pip shot seven arrows over the campaign and carried
-// "Arrows x20" on every sheet update. Nothing was ever spent: counting
-// ammunition was a rule the table had to switch on, off at every new table.
+// "Arrows x20" on every sheet update. That table had not switched the
+// Ammunition rule on, so nothing was spent: counting is the table's choice
+// and a new table starts without it. With the rule on, a shot spends a piece,
+// half comes back after the fight, and the table is told.
 // F114: Vesh, an ally on a guard's stat block, threw her spear 35 feet and
 // kept stabbing with it.
 import assert from "node:assert/strict";
@@ -17,8 +19,8 @@ const { listAllMessages } = await import("../src/lib/db/messages.ts");
 const { thrownAway } = await import("../src/lib/dm/ally-thrown.ts");
 const { setEncounterSides } = await import("../src/lib/db/encounters.ts");
 
-await test("a new table made in the creator counts ammunition", () => {
-  assert.equal(DEFAULT_DRAFT.variantRules.ammunition, true);
+await test("counting ammunition is the table's choice: a new table starts without it", () => {
+  assert.equal(DEFAULT_DRAFT.variantRules.ammunition, false);
 });
 
 const world = await openWorld({ gameSettings: { variantRules: { ammunition: true } } });
