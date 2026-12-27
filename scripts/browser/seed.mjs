@@ -7084,9 +7084,112 @@ const flowTables = {};
   }
 }
 
+// The world behind the party (193-town-word-and-shops, PR 1648): a shop
+// opened on a town's market row, a walk down into its cellars, a piece of
+// news written meanwhile, and the party back up at the town's wharf. The
+// arrival tells the news in the chat, and the shop is at hand from the
+// wharf, another part of the same town. One table a viewport, so each reads
+// a chat of its own.
+const townWordTables = {};
+{
+  const { handleLocationCall } = await import("../../src/lib/dm/turn-location.ts");
+  const { handleOpenShop } = await import("../../src/lib/dm/shop-tools.ts");
+  const { insertFact } = await import("../../src/lib/db/facts.ts");
+  const { getCurrentLocation } = await import("../../src/lib/db/locations.ts");
+  const { listShops, listShopsAt } = await import("../../src/lib/db/shops.ts");
+  const TOWN = "Saltmere";
+  const SHOP = "The Tarred Knot";
+  const NEWS = "Three fishing boats fail to return.";
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Harbour Word (${viewport})`,
+      description: "A harbour town where word travels faster than boats.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Wren Hale", class: "fighter", level: 3 }));
+    const move = (args) => {
+      const out = handleLocationCall(campaigns.getCampaignById(table.id), "move_party", JSON.stringify(args), false);
+      if (out.error) throw new Error(`the party of ${table.title} could not move: ${out.error}`);
+    };
+    const tell = (content) => messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content });
+    move({ name: `${TOWN} market row`, scene: "market", partOf: TOWN, layoutDescription: "Stalls under tarred awnings, nets on every fence." });
+    tell("The market row smells of tar and smoked eel. A chandler's door stands open under a sign of knotted rope.");
+    const opened = handleOpenShop(campaigns.getCampaignById(table.id), JSON.stringify({ name: SHOP, kind: "general", size: "town" }));
+    if (!opened.ok) throw new Error(`could not open ${SHOP}: ${JSON.stringify(opened)}`);
+    move({ name: "The Salt Cellars", scene: "dungeon", partOf: `${TOWN} market row`, layoutDescription: "Low vaults of grey brick, stacked with salt barrels." });
+    insertFact({ campaignId: table.id, category: "world", subject: "The Grey Fleet", fact: `Off-screen, "The Grey Fleet" advanced: ${NEWS.replace(/\.$/, "")}`, knownBy: "dm", source: "simulation", news: true });
+    move({ name: `${TOWN} wharf`, scene: "harbour", partOf: TOWN, layoutDescription: "Tarred planks over black water, gulls on every post." });
+    tell("Up in the daylight again, the wharf is loud with gulls, and a knot of fishwives talks low by the nets.");
+    // What the scenario stands on: the shop on the market row, the party at
+    // the wharf, the shop at hand from there, and the news told in the chat.
+    const here = getCurrentLocation(table.id);
+    const shop = listShops(table.id).find((entry) => entry.name === SHOP);
+    if (!here || here.name !== `${TOWN} wharf` || !shop || shop.locationId === here.id) {
+      throw new Error(`${table.title}: the party is at ${here?.name} and the shop at ${shop?.locationId}`);
+    }
+    if (!listShopsAt(table.id, here.id, here.name).some((entry) => entry.id === shop.id)) {
+      throw new Error(`${table.title}: ${SHOP} is not at hand from ${here.name}`);
+    }
+    const word = messages.listRecentMessages(table.id, 30).filter((message) => message.content.startsWith(`Word reaches you in ${TOWN}`));
+    if (word.length !== 1 || !word[0].content.includes(NEWS)) {
+      throw new Error(`${table.title}: the arrival's line is ${JSON.stringify(word.map((message) => message.content))}`);
+    }
+    townWordTables[viewport] = { id: table.id, town: TOWN, shop: SHOP, news: NEWS };
+  }
+}
+
+// The arc card's long heading (194-arc-card-heading): a story plan with
+// planned events, whose heading "Planned events (may never fire)" is wider
+// than the narrow desktop panel. One table a viewport.
+const arcCardTables = {};
+{
+  const arcLogic = await import("../../src/lib/dm/arc-logic.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Arc Card (${viewport})`,
+      description: "A drowned bell rings under the lake.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Ilvane", class: "wizard", level: 3 }));
+    const arc = arcLogic.normalizeStoryArc({
+      premise: "A drowned bell rings beneath the lake, and each night it rings somebody walks into the water.",
+      stakes: "When the ward breaks, the lake takes the shore.",
+      antagonist: "The thing bound under the bell.",
+      finale: "In the drowned chapel the party must choose.",
+      beats: [
+        { text: "The party arrives on the evening ferry.", status: "done", act: 1 },
+        { text: "The residue on the lake points above the old chapel.", status: "active", act: 1 },
+        { text: "Three drowned corpses drag swimmers under.", status: "pending", act: 1 },
+      ],
+      events: [
+        { id: "ev1", kind: "ally", name: "Ferryman Corl", detail: "He rows the party out over the old quarter", trigger: "the first time the party asks for a boat", actHint: 1, status: "pending" },
+        { id: "ev2", kind: "twist", name: "The bell answers", detail: "The bell rings back when its name is spoken", trigger: "someone says the name aloud near the water", actHint: 1, status: "pending" },
+      ],
+    });
+    if (!arc || arc.events.filter((event) => event.status === "pending").length !== 2) {
+      throw new Error(`the arc of ${table.title} holds no planned events: ${JSON.stringify(arc?.events)}`);
+    }
+    campaigns.setStoryArc(table.id, arc);
+    messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content: "The ferry noses in against the pier, and the lake behind it is very still." });
+    arcCardTables[viewport] = { id: table.id };
+  }
+}
+
 const ids = {
   storyEndTables,
   flowTables,
+  townWordTables,
+  arcCardTables,
   intentTables,
   canyonTables,
   partsTables,
