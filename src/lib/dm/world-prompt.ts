@@ -4,6 +4,7 @@ import { canonAdmits, canonLegend, canonTag, eventLine, pickEvents } from "@/lib
 import { fieldLines } from "@/lib/worldforge/time";
 import { accountOf } from "@/lib/worldforge/account";
 import { phraseOffsets, textKey } from "@/lib/language/text-logic";
+import type { BlockParts } from "@/lib/dm/block-parts-logic";
 
 // What the AI DM is told from the table's WorldForge (src/lib/worldforge/
 // model.ts), kept small: the prompt window is shared with everything else
@@ -83,10 +84,12 @@ function realmAway(byRef: ReadonlyMap<string, WorldEntity>, realm: WorldPromptCo
   };
 }
 
-export function worldForPrompt(campaignId: string, context: WorldPromptContext = {}): { npcNotes: Map<string, string>; block: string } {
+// `parts`: the block as its sections and entries (block-parts-logic.ts), so
+// a line of it is never told away from the heading that says whose it is.
+export function worldForPrompt(campaignId: string, context: WorldPromptContext = {}): { npcNotes: Map<string, string>; block: string; parts: BlockParts | null } {
   const npcNotes = new Map<string, string>();
   if (!hasWorldDoc(campaignId)) {
-    return { npcNotes, block: "" };
+    return { npcNotes, block: "", parts: null };
   }
   const { doc, entities: all } = worldView(campaignId);
   // A retired entry is history the world no longer holds to.
@@ -188,7 +191,7 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
       return `- Learned: ${secret.title}${about}${secret.notes ? `: ${cut(secret.notes, 140)}` : ""}`;
     });
   if (!inPlay.length && !lines.length && !known.length) {
-    return { npcNotes, block: "" };
+    return { npcNotes, block: "", parts: null };
   }
   let block = "";
   const add = (line: string) => {
@@ -196,19 +199,22 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
     block = block ? `${block}\n${line}` : line;
     return true;
   };
+  const parts: BlockParts = { sections: [] };
+  const section = (heading: string, entries: string[]) => {
+    if (!entries.length) return;
+    // A heading that no longer fits is left out and its lines still try, as
+    // they always did.
+    const shown: string[] = [];
+    parts.sections.push({ heading: add(heading) ? heading : "", entries: shown });
+    for (const line of entries) {
+      if (!add(line)) break;
+      shown.push(line);
+    }
+  };
   const legend = canonLegend(tagged);
-  if (legend) add(legend);
-  if (inPlay.length) {
-    add("From the world's WorldForge, about who and what is in play now (the article is what the world knows and may surface as the party learns it; anything marked secretly is the GM's):");
-    for (const line of inPlay) if (!add(line)) break;
-  }
-  if (lines.length) {
-    add("From the world's WorldForge (GM-only; the party has not learned these, so let them surface through play and never state them outright):");
-    for (const line of lines) if (!add(line)) break;
-  }
-  if (known.length) {
-    add("From the world's WorldForge, secrets the party has learned (established for them now: keep to them, and the characters may speak of them):");
-    for (const line of known) if (!add(line)) break;
-  }
-  return { npcNotes, block };
+  if (legend && add(legend)) parts.lead = legend;
+  section("From the world's WorldForge, about who and what is in play now (the article is what the world knows and may surface as the party learns it; anything marked secretly is the GM's):", inPlay);
+  section("From the world's WorldForge (GM-only; the party has not learned these, so let them surface through play and never state them outright):", lines);
+  section("From the world's WorldForge, secrets the party has learned (established for them now: keep to them, and the characters may speak of them):", known);
+  return { npcNotes, block, parts };
 }

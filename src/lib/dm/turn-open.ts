@@ -1,20 +1,8 @@
 // A turn's beginning: the prompt built from the table as it stands, and the
 // turn's row made.
-import { skyOverParty } from "@/lib/dm/place-light";
 import { directQuestion } from "@/lib/dm/direct-npc-question";
 import { fightingParty } from "@/lib/dm/party-budget";
-import { placeRealms, realmScope, settingHere } from "@/lib/realms/realm-here";
-import { inRealm } from "@/lib/realms/realm-scope-logic";
-import { awayFrom, realmLineFor } from "@/lib/realms/realm-prompt";
-import { foesAboutBlock, lastFightBlock } from "@/lib/dm/foe-return";
-import { hostilesNotInBlock } from "@/lib/dm/cast-foes-scene";
-import { coordinationForPrompt } from "@/lib/dm/coordination";
-import { clipKeepingEnds } from "@/lib/dm/ask-logic";
-import {
-  getCampaignSummaryState,
-  listMembers,
-  type Campaign,
-} from "@/lib/db/campaigns";
+import { listMembers, type Campaign } from "@/lib/db/campaigns";
 
 import {
   createDmTurn,
@@ -30,83 +18,51 @@ import { describeStage, unbuiltReason, type DmJobStage } from "@/lib/dm/job-stag
 import { autoGroups, TOOL_GROUPS, type ToolGroupId } from "@/lib/dm/tool-profiles";
 import { ruleContextFor } from "@/lib/dm/rule-context";
 import type { RuleContext } from "@/lib/dm/prompt-rules";
-import { peakImportanceByChapter } from "@/lib/db/scene-chunks";
-import { listMessagesPage, listRecentMessages, toldMessages, type CampaignMessage } from "@/lib/db/messages";
+import { listRecentMessages, toldMessages, type CampaignMessage } from "@/lib/db/messages";
 import { narrationShown, takeNarrationSeq } from "@/lib/dm/narration-slot";
 import { getSheetById } from "@/lib/db/sheets";
 import { adoptTurnAudit } from "@/lib/db/sheet-audit";
 import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import { publishPersisted } from "@/lib/events";
 
-import { storyRouteKey } from "@/lib/dm/model";
-import { planningCalibration } from "@/lib/dm/token-calibration";
 import { requestTokens, sharedPrefixTokens } from "@/lib/dm/request-fit";
 import { answerOutOfCharacter } from "@/lib/dm/ooc-turn";
 import { setDmStatus } from "@/lib/dm/status";
 
 import { romanceSceneNotes } from "@/lib/dm/romance-scenes";
 import type { Speaker } from "@/lib/dm/speech";
-import { fightNoteAnswered } from "@/lib/dm/fight-told";
-import { arrivalNoteAnswered } from "@/lib/dm/arrival-told";
-import { textKey } from "@/lib/language/text-logic";
-import { conscienceSecretLines, souredLeaving } from "@/lib/dm/conscience";
-import { companionMomentBlock, settleCompanionLeaving } from "@/lib/dm/departure-turn";
-import { intentLinesForPrompt } from "@/lib/dm/departure";
-import { elsewhereBySheet, sceneHistory, splitBlockFor } from "@/lib/dm/party-split";
-import { agendaLinesForPrompt } from "@/lib/dm/companion-agenda";
-import { pactLinesForPrompt } from "@/lib/dm/pacts";
+import { settleCompanionLeaving } from "@/lib/dm/departure-turn";
+import { elsewhereBySheet, sceneHistory } from "@/lib/dm/party-split";
 import { returnDirectorNotes } from "@/lib/dm/companion-revenge";
 import { buildDmMessages, type DmGameState } from "@/lib/dm/prompt";
-import { listPendingPlayerWhispers, listRecentWhispersForPrompt } from "@/lib/db/dm-whispers";
-import { listChapters } from "@/lib/db/chapters";
-import { listDmPrepNotes, listPublicCampaignNotes } from "@/lib/db/notes";
+import { listPendingPlayerWhispers } from "@/lib/db/dm-whispers";
 import { listActiveFacts } from "@/lib/db/facts";
 import { factQuestionCue, matchFactQuestion } from "@/lib/dm/fact-question";
 import { consumePendingSparks } from "@/lib/dm/world-tick";
 import { conversationInFlight } from "@/lib/dm/conversation-logic";
-import { advanceDirectorNotes } from "@/lib/dm/advance-tick";
 import { heldStepNotes } from "@/lib/dm/romance-held";
-import { exclusiveLinesForPrompt } from "@/lib/dm/romance-exclusive";
-import { storytellerLinesForPrompt } from "@/lib/dm/scheme-tools";
-import { isStorytellerFact } from "@/lib/dm/fact-logic";
 import { buildDirectorBlock } from "@/lib/dm/director-logic";
 import { takeDirectorArm } from "@/lib/db/director-arms";
-import { listPins } from "@/lib/db/pins";
 import { isStageEnabled } from "@/lib/dm/stages";
 import { renderVariantRules } from "@/lib/dm/rules-logic";
 import { storyContextTokens, storyEndpointUnreachable, storyWindowAssumed } from "@/lib/model-client";
 import { restoreMentionedNpcs } from "@/lib/dm/npc-archive";
 import { settleRegionalMarks } from "@/lib/dm/regional-marks";
 import { buildTurnRetrieval, probeStoryWindow } from "@/lib/dm/context-retrieval";
-import { promptWindowTokens, type ContextTrace } from "@/lib/dm/context-budget";
-import { offerLinesForPrompt } from "@/lib/dm/proposal-intercept";
-import { eventsForPrompt } from "@/lib/db/character-events";
-import { getCurrentLocation, listLocations } from "@/lib/db/locations";
-import { placeTree } from "@/lib/overworld/places";
-import { placeStateLinesFor } from "@/lib/world/place-changes";
-import { narratorKeepsPromptStart } from "@/lib/dm/turn-warmup";
-import { regionLinesFor } from "@/lib/db/overworld-here";
+import { type ContextTrace } from "@/lib/dm/context-budget";
 import { ensureInitiativeProgress } from "@/lib/dm/encounter-tools";
 import { askForInitiative } from "@/lib/dm/initiative-ask";
-import { npcRosterForPrompt } from "@/lib/dm/social-tools";
 import { listNpcs } from "@/lib/db/npcs";
-import { worldForPrompt } from "@/lib/dm/world-prompt";
-import { relationshipRosterForPrompt, romanceEnabled } from "@/lib/dm/relationship-tools";
-import { describeGround } from "@/lib/dm/gear-tool";
-import { sceneSecretsLine } from "@/lib/dm/board-secrets";
-import { languagesBlockFor } from "@/lib/dm/table-languages";
-import { betweenLinesBySheet } from "@/lib/dm/between-lines";
-import { shopsBlock } from "@/lib/dm/shop-tools";
-import { preparedFightsBlock } from "@/lib/dm/prepared-encounter-tool";
 import { fireFightEvents } from "@/lib/dm/fight-events";
-import { factionsBlockFor } from "@/lib/dm/faction-attention";
 import { getActiveEncounter } from "@/lib/db/encounters";
-import { suggestEnemies } from "@/lib/bestiary";
 import { heroFell } from "@/lib/characters/fallen-logic";
 import { buildEncounterState } from "@/lib/dm/turn-encounter-state";
-import { compactTurnTools, dmTurnTools, dmTurnToolTokens, dmTurnTuning, measureTurnTools, profileSignals, turnToolsCounted } from "@/lib/dm/turn-tools";
-import { directCards, returnStaleCards } from "@/lib/dm/turn-cards";
-import { loadContext, recentRollsShown, type TurnContext } from "@/lib/dm/turn-context";
+import { compactTurnTools, dmTurnTools, dmTurnToolTokens, dmTurnTuning, measureTurnTools, profileSignals } from "@/lib/dm/turn-tools";
+import { returnStaleCards } from "@/lib/dm/turn-cards";
+import { loadContext, type TurnContext } from "@/lib/dm/turn-context";
+import { noteTurnOpens, rememberTurnPrompt } from "@/lib/dm/turn-ahead";
+import { turnPromptState } from "@/lib/dm/turn-state";
+import { askNarratorSlots, narratorKeepsTableSlot } from "@/lib/dm/turn-warmup";
 
 // What a turn started over by Retry carries from the prompt it replaces
 // (src/lib/dm/retry-turn.ts): the director's one-turn steer, which that
@@ -144,6 +100,10 @@ export async function openTurn(
   // Asked before anything of the turn is spent (a companion's leaving, the
   // initiative stragglers), since a narrator that is not up stops it here.
   await probeStoryWindow(campaign.settings);
+  // And whether its server keeps a slot for the table, which decides the
+  // order the prompt is told in (turn-warmup.ts narratorKeepsTableSlot):
+  // asked here, so the first prompt of a process is built knowing it.
+  await askNarratorSlots(campaign.settings);
   // Issue #925: the app's own llama-server was still starting, the prompt
   // was packed against the 16K stand-in on a 64K server, and the GM told a
   // scene an hour old. Nothing listening and no window ever reported: the
@@ -181,6 +141,13 @@ export async function openTurn(
   const retrieval = isStageEnabled(stages, "retrieval")
     ? await buildTurnRetrieval(campaign, history, toolTokens)
     : { variantRulesBlock: renderVariantRules(campaign.gameSettings.variantRules, campaign.gameSettings.levelUp), houseRulesBlock: "", loreBlock: "" };
+  // And, for a narrator that is read ahead, what rides whatever is said (the
+  // pinned lore, the house rules that are always on): it stands before the
+  // transcript, where the prompt sent ahead of this turn put it, and what
+  // the lines picked follows the transcript (prompt.ts nowLast). No search:
+  // it waits on no embedder.
+  const standingRetrieval =
+    isStageEnabled(stages, "retrieval") && narratorKeepsTableSlot(campaign.settings) ? await buildTurnRetrieval(campaign, [], toolTokens, { standing: true }) : retrieval;
   opening.stage = "setting_scene";
   setJobStage("setting_scene");
   history = sceneHistory(campaign, listRecentMessages(campaignId, 400));
@@ -203,24 +170,10 @@ export async function openTurn(
     // prompt reads the fight (fight-events.ts).
     fireFightEvents(campaign);
   }
-  const { summary, coveredCount } = getCampaignSummaryState(campaignId);
-  const currentLocation = getCurrentLocation(campaignId);
   // A Cast creature's regional effects, settled on the clock and the party's
   // place (regional-marks.ts): the facts of a region the party is not in
   // stay out of this prompt.
   const regionalAway = settleRegionalMarks(campaign);
-  const knownPlaces = listLocations(campaignId);
-  // The bigger place the party's area is part of, said or read from its
-  // name, so the model files the next room of the same vault under the
-  // same name (issue 548).
-  const knownTree = placeTree(knownPlaces);
-  const currentParentId = currentLocation ? knownTree.parentOf.get(currentLocation.id) : null;
-  const currentPartOf = currentParentId ? (knownPlaces.find((place) => place.id === currentParentId)?.name ?? "") : "";
-  // The party's realm on a table of several, null on a table of one (issue
-  // 1352): memory of other realms stays out of the prompt, and the realm's
-  // own setting and ways onward come in. Null changes nothing below.
-  const scope = realmScope(campaignId);
-  const realmOfPlaceKey = scope === null ? null : placeRealms(campaignId);
   // Naming an archived NPC brings them back before the prompt is built, so
   // the DM sees them on the very turn the party asks after them rather than
   // one turn late.
@@ -297,23 +250,6 @@ export async function openTurn(
       absoluteCommand: "",
     });
   }
-  // The table's WorldForge: what it says of who and what the newest messages
-  // and the scene put in play, then hidden truths, ties and secrets.
-  const world = worldForPrompt(campaignId, {
-    ...(realmOfPlaceKey && scope !== null ? { realm: { party: scope, ofPlace: (name: string) => realmOfPlaceKey.get(textKey(name)) } } : {}),
-    // The newest message whole (to a bound) and the end of each older one:
-    // what a passage ends on is what is in play now, and the first 600
-    // characters of each left out a figure the narration introduced last
-    // (the same cut issue 250 found in Ask).
-    text: [
-      campaign.scene,
-      ...history.slice(-6).map((entry, index, recent) =>
-        clipKeepingEnds(entry.content, index === recent.length - 1 ? 2_400 : 600, 150, () => "..."),
-      ),
-    ]
-      .filter(Boolean)
-      .join("\n"),
-  });
   // The tools this turn's calls are offered, and for the compact profile the
   // groups open from the start: the ones the table's state calls for and the
   // ones the players' newest words name (src/lib/dm/tool-profiles.ts). The
@@ -363,200 +299,41 @@ export async function openTurn(
       brief: true,
     });
   }
-  const chapterImportance = peakImportanceByChapter(campaignId);
-  const promptState: DmGameState = {
-      campaign,
-      factCue,
-      ruleContext,
-      steadyRules: tuning.steadyTools,
-      // The window the prompt is actually being built against; without this
-      // every budget silently fell back to the default rather than the
-      // campaign's configured model. Less the tool definitions and the reply
-      // reserve (promptWindowTokens), which the packer cannot see.
-      contextLimitTokens: promptWindowTokens(storyContextTokens(campaign.settings), toolTokens, planningCalibration(storyRouteKey(campaign.settings)), turnToolsCounted(campaign)),
-      toolTokens,
-      windowTokens: storyContextTokens(campaign.settings),
-      variantRulesBlock: retrieval.variantRulesBlock,
-      houseRulesBlock: retrieval.houseRulesBlock,
-      loreBlock: retrieval.loreBlock,
-      loreTrace: retrieval.loreTrace,
-      rulesTrace: retrieval.rulesTrace,
-      factionsBlock: factionsBlockFor(campaign.id, { forTable: oocOnly }),
-      worldBlock: world.block,
-      shopsBlock: shopsBlock(campaign),
-      preparedFightsBlock: preparedFightsBlock(campaign),
-      members: listMembers(campaignId),
-      sheets: context.sheets,
-      encounter: encounterNow,
-      enemySuggestions: suggestEnemies(
-        campaign.gameSettings,
-        context.sheets.map((sheet) => sheet.level),
-        10,
-      ),
-      // Who the last fight left about, so the next fight brings them back as
-      // they were rather than fresh (issue #667).
-      // And who fell in it, so the aftermath counts no one twice (issue #1094).
-      // And who is hostile and here but in no fight of it (issue 1567).
-      foesAbout: [lastFightBlock(campaign, Boolean(encounterNow)), foesAboutBlock(campaign, Boolean(encounterNow)), hostilesNotInBlock(campaign)].filter(Boolean).join("\n"),
-      boardSecrets: encounterNow ? "" : sceneSecretsLine(campaignId),
-      // A storyteller-secret roll (a pact's, issue 503) stays out of the
-      // part of the prompt the lead of an AI table reads in the Context tab.
-      recentRolls: recentRollsShown(campaignId),
-      storySummary: summary,
-      // The newest message the summaries cover, by the compaction watermark's
-      // own offset semantics. A watermark past the transcript (a hand-edited
-      // or imported database) covers everything there is, and a turn is
-      // never lost to it.
-      summaryCoveredSeq: coveredCount
-        ? (listMessagesPage(campaignId, coveredCount - 1, 1)[0]?.seq ?? history.at(-1)?.seq ?? null)
-        : null,
-      // Off unless asked: with the turn-to-turn state after the history, the
-      // default local model (Qwen3.6-35B, llama-server) skipped the roll on an
-      // explicit search in five of six scripted runs, narrating what was found
-      // with no dice; with the state in the system message it rolled in three
-      // of three, and on main in three of four. DM_MOMENT_AFTER_HISTORY=1
-      // sends it after the history, so a server that caches the prompt's
-      // start reuses the whole history from one turn to the next; an agent
-      // program moves it itself (src/lib/harness/render.ts).
-      momentAfterHistory: campaign.settings.textProvider !== "harness" && process.env.DM_MOMENT_AFTER_HISTORY === "1",
-      // The state keeps its place before the transcript, as its own message
-      // (src/lib/dm/prompt.ts stateAfterRules).
-      stateAfterRules: campaign.settings.textProvider !== "harness",
-      // As two messages where the server keeps what it read, so a turn that
-      // only added a line reads the second alone (prompt.ts momentApart).
-      momentApart: narratorKeepsPromptStart(campaign.settings),
-      currentLocation: currentLocation
-        ? {
-            name: currentLocation.name,
-            layoutDescription: currentLocation.layoutDescription,
-            connections: currentLocation.connections,
-            partOf: currentPartOf,
-            ...(scope !== null ? { realmLine: realmLineFor(campaignId, scope) } : {}),
-            regionLines: regionLinesFor(campaignId),
-            // What has happened here and where the routes lead (the living
-            // world): only places that have a state, so most tables send none.
-            placeLines: placeStateLinesFor(campaignId),
-            // Under ground or under a roof, for the sky line (place-light.ts).
-            skyOver: skyOverParty(campaignId),
-          }
-        : null,
-      ...(scope !== null ? { setting: settingHere(campaign) } : {}),
-      recentPlayerLine: [...history].reverse().find((message) => message.authorType === "player")?.content.slice(0, 400) ?? "",
-      npcMomentText: history.slice(-6).map((entry) => clipKeepingEnds(entry.content, 600, 150, () => " ")).join("\n"),
-      // Only this realm's places on a table of several: the GM is not
-      // reminded of a harbour an ocean away as somewhere to walk to.
-      visitedLocationNames: knownPlaces
-        .filter((location) => location.visited && (scope === null || realmOfPlaceKey?.get(textKey(location.name)) === scope))
-        .map((location) => location.name)
-        .slice(0, 15),
-      // This table's recent events per hero, topped up with its earlier
-      // deeds from the campaigns before (a sequel's heroes, issue 1352).
-      recentEventsByCharacter: eventsForPrompt(campaignId, context.sheets, 3),
-      // Afflictions, lifestyle and downtime (src/lib/dm/between-lines.ts).
-      betweenBySheet: betweenLinesBySheet(campaignId, context.sheets),
-      pins: listPins(campaignId).map((pin) => ({ text: pin.text })),
-      chapters: listChapters(campaignId)
-        .filter((chapter) => chapter.status === "closed")
-        .map((chapter) => ({
-          id: chapter.id,
-          index: chapter.index,
-          title: chapter.title,
-          oneLiner: chapter.highlights[0] ?? "",
-          // The full sealed summary; the LOD renderer decides per chapter
-          // whether the prompt gets all of it or just its first sentence.
-          summary: chapter.summary || chapter.highlights[0] || "",
-          // Its scenes' peak importance, which keeps an eventful chapter in
-          // full longer (src/lib/dm/chapter-lod.ts effectiveAge).
-          importance: chapterImportance.get(chapter.id),
-        })),
-      publicNotes: listPublicCampaignNotes(campaignId, 10).map((note) => ({
-        pinned: note.pinned,
-        title: note.title,
-        body: note.body,
-      })),
-      dmPrepNotes: listDmPrepNotes(campaignId, 8).map((note) => ({ title: note.title, body: note.body })),
-      groundItems: describeGround(campaignId),
-      // An out-of-character answer goes to the whole table, so its prompt
-      // carries none of the storyteller's own secrets (src/lib/dm/viewer.ts).
-      facts: listActiveFacts(campaignId)
-        .filter((fact) => (!oocOnly || (!isStorytellerFact(fact.knownBy) && !Array.isArray(fact.knownBy))) && inRealm(fact.realmId, scope) && !fightNoteAnswered(campaignId, fact.subject) && !arrivalNoteAnswered(campaignId, fact.subject) && !regionalAway.has(fact.id))
-        .map((fact) => ({
-          category: fact.category,
-          subject: fact.subject,
-          fact: fact.fact,
-          pinned: fact.pinned,
-          knownBy: fact.knownBy,
-        })),
-      // The world's sparks, a departed companion's return once it is cued
-      // (issue 503), and a scene a romance's other side starts (issue 643);
-      // all wait out a conversation. A romantic step asked in a fight that
-      // just ended (issue 640) is conversation itself, so it does not wait.
-      directorNotes: oocOnly
-        ? []
-        : [
-            ...(talk ? [] : [...consumePendingSparks(campaignId).map((spark) => spark.text), ...returnDirectorNotes(campaign), ...romanceSceneNotes(campaign)]),
-            ...heldStepNotes(campaign),
-          ],
-      conversation: talk,
-      // A party split up (issue 951): who the scene is with, and who is not
-      // in it.
-      // Who is where is no secret, and a question is often about it ("we are
-      // all in the Bell Chamber, please put us back together").
-      splitBlock: splitBlockFor(campaign, context.sheets, currentLocation?.name ?? "", history),
-      elsewhere: elsewhereBySheet(campaignId, context.sheets),
-      // The storyteller's section: who is open to advances, an NPC ready to
-      // make a move (issue 501, said while its window is open), an NPC's act,
-      // and a companion's plan to leave (issue 503).
-      storytellerLines: oocOnly
-        ? []
-        : [
-            ...storytellerLinesForPrompt(campaign, context.sheets, advanceDirectorNotes(campaign)),
-            ...intentLinesForPrompt(campaign, context.sheets),
-            ...agendaLinesForPrompt(context.sheets),
-            ...pactLinesForPrompt(campaign, context.sheets),
-            ...conscienceSecretLines(campaign, context.sheets),
-          ],
-      withholdStorytellerSecrets: oocOnly,
-      directorBlock,
-      npcs: npcRosterForPrompt(campaignId, { romance: romanceEnabled(campaign) }).map((npc) => ({
-        ...npc,
-        world: world.npcNotes.get(npc.name),
-        ...(realmOfPlaceKey && scope !== null && awayFrom(scope, realmOfPlaceKey, npc.location) ? { away: true } : {}),
-      })),
-      relationships:
-        campaign.gameSettings.relationships === "off"
-          ? []
-          : [
-              ...relationshipRosterForPrompt(campaignId, { storyteller: !oocOnly, leaving: souredLeaving(campaign) }),
-              // Who is spoken for, and exclusive (issue 642): only while anyone is.
-              ...(romanceEnabled(campaign) ? exclusiveLinesForPrompt(campaignId) : []),
-            ],
-      recentWhispers: oocOnly ? [] : listRecentWhispersForPrompt(campaignId, 10),
-      pendingPlayerWhispers: pendingWhispers.map((whisper) => ({
-        from: whisper.characterName,
-        content: whisper.content,
-      })),
-      // What waits on a player's answer and what was settled lately
-      // (issue 239), so an accepted offer is never asked about again.
-      offers: offerLinesForPrompt(campaignId, context.sheetsById),
-      coordinationBlock: coordinationForPrompt(campaignId),
-      // Each lasting companion's values and conscience, who has left and
-      // what the server just had them do (issue 503).
-      conscienceBlock: companionMomentBlock(campaign, context.sheets, leavingNotes),
-      // The cards the engine will resolve before the first model call, so
-      // their lines in the transcript ask for no call.
-      engineCardIds: new Set(directCards(context).map((card) => card.messageId)),
-  };
-  promptState.languagesBlock = languagesBlockFor(campaign, {
-    heroes: context.sheets.filter((sheet) => !sheet.isCompanion),
-    text: [campaign.scene ?? "", promptState.npcMomentText ?? ""].join("\n"),
-    npcs: promptState.npcs ?? [],
-    place: currentLocation?.name ?? "",
-    forTable: oocOnly,
+  // The state as the table stands (src/lib/dm/turn-state.ts), with what only
+  // this turn has.
+  const promptState: DmGameState = turnPromptState(campaign, history, context, {
+    oocOnly,
+    toolTokens,
+    retrieval,
+    standingRetrieval,
+    encounter: encounterNow,
+    ruleContext,
+    steadyRules: tuning.steadyTools,
+    regionalAway,
+    factCue,
+    conversation: talk,
+    directorBlock,
+    // The world's sparks, a departed companion's return once it is cued
+    // (issue 503), and a scene a romance's other side starts (issue 643);
+    // all wait out a conversation. A romantic step asked in a fight that
+    // just ended (issue 640) is conversation itself, so it does not wait.
+    directorNotes: oocOnly
+      ? []
+      : [
+          ...(talk ? [] : [...consumePendingSparks(campaignId).map((spark) => spark.text), ...returnDirectorNotes(campaign), ...romanceSceneNotes(campaign)]),
+          ...heldStepNotes(campaign),
+        ],
+    pendingPlayerWhispers: pendingWhispers.map((whisper) => ({
+      from: whisper.characterName,
+      content: whisper.content,
+    })),
+    leavingNotes,
   });
   // The GM reads its own passages as it told them, the words of a line in
   // another language among them.
   const conversation = buildDmMessages(promptState, toldMessages(history));
+  // Whether it opens on what was sent ahead of it (src/lib/dm/turn-ahead.ts).
+  noteTurnOpens(campaignId, conversation);
   if (oocOnly) {
     await answerOutOfCharacter(
       campaign,
@@ -610,6 +387,9 @@ export async function openTurn(
   // marks them answered only when the turn succeeds.
   turn.playerWhisperIds = pendingWhispers.map((whisper) => whisper.id);
   saveDmTurn(turn);
+  // The next turn's prompt is sent ahead once this one ends, for a table
+  // whose turn was built this way (src/lib/dm/turn-ahead.ts).
+  rememberTurnPrompt(campaignId, promptState);
   // A fight still collecting initiative that no call of the model opened (a
   // companion turning on the party, issue 503) or whose opening asked nobody:
   // the players who roll their own dice get their cards now, and the model

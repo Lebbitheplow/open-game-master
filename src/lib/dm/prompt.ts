@@ -51,7 +51,7 @@ import type { LoreTrace } from "@/lib/dm/world-lore-logic";
 import { renderWorldArcsForPrompt } from "@/lib/dm/world-arc-logic";
 import { renderFactsForPrompt, sceneFacts, type FactLike } from "@/lib/dm/fact-logic";
 import { companionCapabilityCue } from "@/lib/dm/companion-question";
-import { FIGHT_STATE_CUE, MOMENT_INSTRUCTION, splitAtMoment, splitAtRound, THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_ROUND_HEADING, THIS_TURN_HEADING } from "@/lib/prompt-boundary";
+import { FIGHT_STATE_CUE, MOMENT_INSTRUCTION, RIGHT_NOW_HEADING, splitAtMoment, splitAtNow, splitAtRound, THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_ROUND_HEADING, THIS_TURN_HEADING } from "@/lib/prompt-boundary";
 import { closingVarietyNote, repeatedClosing, repeatedSpeech, speechVarietyNote, withoutLineLabels } from "@/lib/dm/narration-tidy-logic";
 import { isNarration, isOocAnswer, saidAloud } from "@/lib/dm/ooc-question";
 import { companionMode } from "@/lib/dm/companion-tools";
@@ -92,6 +92,7 @@ import {
   cutCoveredHistory,
   estimateTokens,
   fitHistory,
+  fitHistoryAhead,
   historyAllowanceTokens,
   historyGapNote,
   responseReserveTokens,
@@ -335,11 +336,46 @@ export type DmGameState = {
   // byte for byte the same from turn to turn; the second opens on
   // THIS_MOMENT_HEADING and holds the rest. As one message, a new line of
   // chat or a step into the next room had the whole state read again with the
-  // transcript, thousands of tokens a turn. What the newest lines pick, a move, a tool call of
+  // transcript, thousands of tokens a turn. What a move, a tool call of
   // ordinary play or a fight's every blow changes moves to the second message
   // (buildGameStateBlock `turning`).
-  // In a fight it is three: see fightStateLast.
+  // After the transcript, right before the lines the turn answers, a short
+  // third: in a fight the round (fightStateLast), out of one, for a narrator
+  // that is read ahead, the date and what the newest lines bring up (nowLast).
   momentApart?: boolean;
+  // The narrator's server has shown that it keeps a slot for the table's
+  // turns (src/lib/dm/turn-warmup.ts narratorKeepsTableSlot), so the prompt
+  // of the next turn is sent ahead when a turn ends
+  // (src/lib/dm/turn-ahead.ts). Only then is the prompt told in the order
+  // that makes that worth doing: everything a turn's end knows before the
+  // transcript, what it cannot know after it (nowLast), and the transcript
+  // cut where the prompt sent ahead cut it. Every other narrator, any other
+  // custom address among them, reads the prompt as it always did.
+  readAhead?: boolean;
+  // The blocks the table's last lines pick from, as they are whatever is
+  // said (src/lib/dm/turn-state.ts): the pinned lore, the house rules that
+  // always ride, what the world says of where the party stands, the languages
+  // spoken here. Out of a fight these stand before the transcript, so that
+  // part of the prompt follows the table alone, is known when a turn ends and
+  // can be read ahead (src/lib/dm/turn-ahead.ts); what the lines pick beyond
+  // them is said after the transcript (nowLast). Unset, the blocks stand as
+  // given.
+  standing?: {
+    houseRulesBlock: string;
+    loreBlock: string;
+    worldBlock: string;
+    languagesBlock: string;
+  };
+  // And what the table's lines picked of each beyond that: whole entries,
+  // under the heading of their part of the block (block-parts-logic.ts).
+  // Unset, nothing is said of a block after the transcript unless none of it
+  // stands.
+  picked?: {
+    houseRulesBlock: string;
+    loreBlock: string;
+    worldBlock: string;
+    languagesBlock: string;
+  };
   currentLocation?: {
     name: string;
     layoutDescription: string;
@@ -397,6 +433,9 @@ export type DmGameState = {
   // A party split up (src/lib/dm/party-split.ts): the lines that say who the
   // scene is with, and where each character who is not in it is, by id.
   splitBlock?: string;
+  // The parting the players' newest words bring this turn (party-split.ts
+  // splitBlocksFor), said with the split.
+  partingBlock?: string;
   elsewhere?: Map<string, string>;
   // Tracked NPCs and how they currently feel about the party, plus a
   // bounded agency fragment (personality leans, bonds, goals, pressure).
@@ -1155,6 +1194,43 @@ function fightStateLast(state: DmGameState): boolean {
   return Boolean(state.stateAfterRules && state.momentApart && state.encounter && !state.momentAfterHistory);
 }
 
+// Out of a fight, for the same narrator: the state stands before the
+// transcript, whole, and only a few lines follow it, right before the lines
+// the turn answers (RIGHT_NOW_HEADING): the date and time, which the turn's
+// own minutes move every turn; what is said once (the world's sparks, a
+// private message, a conversation in flight); and what the table's newest
+// lines add to the blocks they choose from. Everything before those lines is
+// then read from the table alone, whatever was last said: it is known when
+// the turn before ends, and is sent ahead while the table reads
+// (src/lib/dm/turn-ahead.ts), so a turn's first call reads these lines and
+// the new ones. A line of talk changes none of it.
+//
+// Tried the other way first (the whole moment after the transcript, arc run
+// of 2026-12-26): the reading fell as planned, and the default local model
+// wrote about twice as much before it answered a plain question, and called
+// tools on lines that only asked (live test of 2026-12-27, 12 calls an
+// arrangement on the same captured turns: 735 tokens written with the state
+// last, 322 with it first; 425, 249 and 332 for this shape on a second
+// capture). Not for a call packed for a small window: its tools and rules
+// follow the players' words, so its prompt is read from the start anyway, and
+// the heading and cue would cost it a tool group.
+// Only for a narrator that is read ahead (DmGameState readAhead): any other
+// custom address is a service the app knows nothing of, and reads the prompt
+// in the order it always had.
+function nowLast(state: DmGameState): boolean {
+  return Boolean(state.readAhead && state.stateAfterRules && state.momentApart && !state.encounter && !state.momentAfterHistory && !state.ruleContext);
+}
+
+// The share of the window kept for what follows the transcript out of a
+// fight, on a narrator that is read ahead (buildDmMessages): the lines of
+// right now, a director's steer, what a companion can cast, and the players'
+// new lines. The transcript's cut is decided with this share whatever those
+// really take, so the prompt sent ahead of a turn, which has none of them,
+// and the turn's own begin the transcript on the same line. 60 to 400 tokens
+// on an ordinary turn; a table with much lore, a busy WorldForge, a
+// conversation and a private message at once reaches 1,500.
+const AFTER_TRANSCRIPT_SHARE_TOKENS = 2_048;
+
 export function buildGameStateBlock(state: DmGameState, playerText = ""): string {
   const { campaign, members, sheets, recentRolls, storySummary } = state;
   const usernamesById = new Map(members.map((member) => [member.userId, member.username]));
@@ -1204,6 +1280,30 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   const outlasting: string[] = [];
   const turning = fightLast ? outlasting : state.momentApart ? moment : sections;
   const passing = fightLast ? moment : turning;
+  // Out of a fight, what is told after the transcript (nowLast): what nobody
+  // could know when the last turn ended. Everything else stands before it.
+  const nowApart = nowLast(state);
+  const now: string[] = [];
+  const once = nowApart ? now : moment;
+  // A block the table's lines pick from. What of it rides whatever is said
+  // stands, and the lines after the transcript say what the lines picked
+  // beyond that, in whole entries (DmGameState picked); with nothing
+  // standing, the block itself is said there.
+  const chosen = (block: string | undefined, stood: string | undefined, picked: string | undefined) => {
+    if (!nowApart || stood === undefined) {
+      if (block) {
+        moment.push(block);
+      }
+      return;
+    }
+    if (stood) {
+      moment.push(stood);
+    }
+    const added = stood ? (picked ?? "") : (block ?? "");
+    if (added) {
+      now.push(added);
+    }
+  };
   // Whose dice wait for their player, and how (held-dice-logic.ts): a
   // player's own choice, flipped at any moment from the Dice menu, so it
   // rides here and never in the cached rules (issue 1239). First in the
@@ -1241,7 +1341,10 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   const sun = sunLight(skyMomentOf(clock));
   // Under ground or under a roof the line says so (notice-logic.ts skyWords).
   state.skyLine = `Date and time: ${describeInstant(clock.calendar, clock.instant)}. ${skyWords(state.currentLocation?.skyOver, sun, clock.weather ? describeWeather(clock.weather) : "")}`;
-  passing.push(state.skyLine);
+  // The turn's own minutes move the clock every story turn (scene-time.ts):
+  // before the transcript it had the state and the whole transcript read
+  // again by every turn's first call, 4,100 to 5,600 tokens of a short scene.
+  (nowApart ? now : passing).push(state.skyLine);
   // The selected world's own nouns, and the alias table that lets the DM
   // narrate "Curaga" while still calling use_spell_slot with "Cure Wounds".
   const worldPrimer = renderWorldPrimer(packFor(state.setting ?? campaign.gameSettings));
@@ -1277,6 +1380,15 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       const added = arc.turning.split("\n").filter((line) => line.startsWith("- [") && !known.has(line));
       if (added.length) {
         moment.push([ARC_TURNING_HEADING, "More planned events, which the table's newest lines may touch:", ...added].join("\n"));
+      }
+    } else if (nowApart) {
+      // The same out of a fight, with the lines after the transcript: by
+      // whole entry, since an event's text may run over lines.
+      const plan = renderArcPrompt(campaign.storyArc, { ...cues, recent: "" }, { turningApart: true });
+      moment.push(plan.turning);
+      const added = arc.events.filter((event) => !plan.events.includes(event));
+      if (added.length) {
+        now.push([ARC_TURNING_HEADING, "More planned events, which the table's newest lines may touch:", ...added].join("\n"));
       }
     } else if (arc.turning) {
       moment.push(arc.turning);
@@ -1352,17 +1464,23 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     passing.push(`Mounted:\n${mountLines.join("\n")}`);
   }
   if (state.directorNotes?.length) {
-    moment.push(
+    once.push(
       `DIRECTOR NOTES (the world moved; weave each into this turn's scene naturally, without announcing it as an event):\n${state.directorNotes
         .map((note) => `- ${note}`)
         .join("\n")}`,
     );
   }
   if (state.conversation) {
-    moment.push(conversationNote(state.conversation));
+    once.push(conversationNote(state.conversation));
   }
-  if (state.splitBlock) {
-    moment.push(state.splitBlock);
+  // The split as it stands, and the parting the newest words bring: one
+  // paragraph, but for the lines after the transcript, which take the second.
+  const split = nowApart ? (state.splitBlock ?? "") : [state.splitBlock, state.partingBlock].filter(Boolean).join(" ");
+  if (split) {
+    moment.push(split);
+  }
+  if (nowApart && state.partingBlock) {
+    now.push(state.partingBlock);
   }
   if (campaign.scene) {
     passing.push(`Current scene: ${campaign.scene}`);
@@ -1615,8 +1733,19 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     if (questBlock) {
       turning.push(questBlock);
     }
-    if (settledQuests) {
-      passing.push(settledQuests);
+    // Which finished quests are named follows the players' newest words: the
+    // newest few stand, and the ones just named are said after the transcript.
+    const stoodQuests = nowApart ? renderSettledQuestsForPrompt(quests, "") : settledQuests;
+    if (stoodQuests) {
+      passing.push(stoodQuests);
+    }
+    // A status line is one line by its make (quest-logic.ts collapses a
+    // title's white space), so the two lists are told apart line by line.
+    const [statusHeading, ...statusLines] = settledQuests.split("\n");
+    const stoodLines = new Set(stoodQuests.split("\n"));
+    const namedQuests = nowApart && settledQuests !== stoodQuests ? statusLines.filter((statusLine) => !stoodLines.has(statusLine)) : [];
+    if (namedQuests.length) {
+      now.push([statusHeading, ...namedQuests].join("\n"));
     }
   } else if (!quests.length && campaign.questLog.length && !campaign.storyArc) {
     // The one-line log on the campaign row, for a campaign from before the
@@ -1629,21 +1758,15 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   if (state.variantRulesBlock) {
     sections.push(state.variantRulesBlock);
   }
-  if (state.houseRulesBlock) {
-    moment.push(state.houseRulesBlock);
-  }
+  chosen(state.houseRulesBlock, state.standing?.houseRulesBlock, state.picked?.houseRulesBlock);
   // In the moment: a drop or a pick-up changes it from one turn to the next.
   if (state.groundItems?.length) {
     moment.push(
       `On the ground (dropped, not lost; anyone within 5 ft takes it with handle_item pick_up, by name or [id]):\n${state.groundItems.map((line) => `- ${line}`).join("\n")}`,
     );
   }
-  if (state.loreBlock) {
-    moment.push(state.loreBlock);
-  }
-  if (state.languagesBlock) {
-    moment.push(state.languagesBlock);
-  }
+  chosen(state.loreBlock, state.standing?.loreBlock, state.picked?.loreBlock);
+  chosen(state.languagesBlock, state.standing?.languagesBlock, state.picked?.languagesBlock);
   const compact = Boolean(state.ruleContext);
   if (state.publicNotes?.length) {
     const notes = state.publicNotes.slice(0, 10);
@@ -1680,9 +1803,16 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     // Who and what this moment names, when the sheet above left them out
     // (fact-logic.ts sceneFacts): with the moment, so the part of the prompt
     // a narrator keeps between turns is not reordered by who is speaking.
-    const about = sceneFacts(state.facts, rendered.party, [state.currentLocation?.name ?? "", state.npcMomentText ?? ""].join("\n"));
-    if (about.length) {
-      moment.push(`On file about who and what this moment names (canon; keep to it):\n${about.join("\n")}`);
+    const named = (text: string) => sceneFacts(state.facts ?? [], rendered.party, [state.currentLocation?.name ?? "", text].join("\n"));
+    const about = named(state.npcMomentText ?? "");
+    // The place stands; who and what the last lines name follows them.
+    const stoodAbout = nowApart ? named("") : about;
+    if (stoodAbout.length) {
+      moment.push(`On file about who and what this moment names (canon; keep to it):\n${stoodAbout.join("\n")}`);
+    }
+    const aboutNew = about.filter((line) => !stoodAbout.includes(line));
+    if (aboutNew.length) {
+      now.push(`On file about who and what the table's last lines name (canon; keep to it):\n${aboutNew.join("\n")}`);
     }
   }
   if (state.npcs?.length) {
@@ -1702,14 +1832,15 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       // her line, and a turn that changed nothing else would read the moment
       // and the transcript again for it (the same trouble the arc's planned
       // events had, arc-logic.ts).
-      const chosen = new Set(shown);
+      const picked = new Set(shown);
       const standing = rankNpcsForPrompt(state.npcs, { location: state.currentLocation?.name ?? "", text: "" });
-      shown = fightLast ? standing.slice(0, NPC_PROMPT_MAX) : standing.filter((npc) => chosen.has(npc));
-      // The ones only the newest lines bring up go with the round.
-      named = fightLast ? [...chosen].filter((npc) => !shown.includes(npc)) : [];
+      shown = fightLast || nowApart ? standing.slice(0, NPC_PROMPT_MAX) : standing.filter((npc) => picked.has(npc));
+      // The ones only the newest lines bring up go with the round, or out of
+      // a fight with the lines after the transcript.
+      named = fightLast || nowApart ? [...picked].filter((npc) => !shown.includes(npc)) : [];
     }
     if (named.length) {
-      moment.push(`More tracked NPCs, just named:\n${named.map(npcLine).join("\n")}`);
+      (nowApart ? now : moment).push(`More tracked NPCs, just named:\n${named.map(npcLine).join("\n")}`);
     }
     // Someone met, or a change of heart, is ordinary play.
     turning.push(
@@ -1726,9 +1857,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   if (state.factionsBlock) {
     sections.push(state.factionsBlock);
   }
-  if (state.worldBlock) {
-    moment.push(state.worldBlock);
-  }
+  chosen(state.worldBlock, state.standing?.worldBlock, state.picked?.worldBlock);
   if (state.relationships?.length) {
     turning.push(
       `Standing, per character (server-authoritative; it moves ONLY through relationship_beat, social_check, romance_advance, and relationship_end, and persists across sessions even while the person is away). Play each of these people true to how they feel about that specific character:\n${state.relationships
@@ -1750,14 +1879,17 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     );
   }
   if (state.pendingPlayerWhispers?.length) {
-    moment.push(
+    once.push(
       `Private messages from players, sent only to you; nobody else at the table saw them. Handle each one this turn per the private-message rules:\n${state.pendingPlayerWhispers
         .map((whisper) => `- [${whisper.from}, privately] ${whisper.content}`)
         .join("\n")}`,
     );
   }
+  // A plan the players settled since the GM last spoke, said until it is
+  // narrated: no turn's end knows it, so it follows the transcript where the
+  // prompt is sent ahead.
   if (state.coordinationBlock) {
-    moment.push(state.coordinationBlock);
+    once.push(state.coordinationBlock);
   }
   // In the moment too: a companion's rung and ultimatum move turn by turn.
   if (state.conscienceBlock) {
@@ -1765,9 +1897,13 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   }
   // In the moment, not the cached prefix: offers come and go turn by turn,
   // and a block that changes there would cost the whole prefix its cache.
+  // Where the prompt is sent ahead they follow the transcript: a settled
+  // offer is told with its age in real minutes and leaves the list by the
+  // clock on the wall, so the block reads otherwise a minute later, and
+  // before the transcript it parted every turn from what was sent ahead.
   const offersBlock = renderOffersBlock(state.offers ?? []);
   if (offersBlock) {
-    moment.push(offersBlock);
+    once.push(offersBlock);
   }
   // Only when somebody at the table fields several characters: the usual
   // one-each table pays no window for it (issue 120). Each line names the
@@ -1899,6 +2035,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     ...(fightLast ? [...outlasting, THIS_ROUND_HEADING] : []),
     ...moment,
     "=== END GAME STATE ===",
+    ...(nowApart ? [RIGHT_NOW_HEADING, ...now] : []),
   ].join("\n\n");
 }
 
@@ -2460,14 +2597,37 @@ export function buildDmMessages(
   // a question put to one NPC (src/lib/dm/fact-question.ts): both said after
   // the transcript, beside the question they answer.
   const capability = state.encounter ? "" : [companionCapabilityCue(state.campaign, state.sheets, history), state.factCue ?? ""].filter(Boolean).join("\n\n");
-  const fixedTokens =
-    estimateTokens(systemParts.join("\n\n")) + estimateTokens(state.directorBlock ?? "") + estimateTokens(capability);
-  const historyAllowance = historyAllowanceTokens(state.contextLimitTokens, fixedTokens);
+  const roundLast = fightStateLast(state);
+  const nowApart = nowLast(state);
+  const onceTokens = estimateTokens(state.directorBlock ?? "") + estimateTokens(capability);
+  const fixedTokens = estimateTokens(systemParts.join("\n\n")) + onceTokens;
   // With the fight told last the transcript is kept from turn to turn, as
   // long as it begins on the same line: a transcript at its allowance lost
   // its oldest line every turn and was read again whole for it.
-  const roundLast = fightStateLast(state);
-  const fitted = fitHistory(uncovered.kept, historyAllowance, roundLast ? { roomTokens: usableTokens(state.contextLimitTokens) - fixedTokens } : undefined);
+  let fitted: ReturnType<typeof fitHistory>;
+  if (state.readAhead && (roundLast || nowApart)) {
+    // A narrator that is read ahead: the cut must fall where the prompt sent
+    // ahead of this turn put it, and that prompt had neither the players'
+    // new lines nor what only this turn says. So the cut is taken on the
+    // lines up to the GM's last reply, and out of a fight what follows the
+    // transcript counts as a fixed share of the window whatever it really
+    // takes (in a fight the round, which a turn's end already knows but for
+    // what the newest lines add). Only when what follows would not fit does
+    // the turn drop a step more than the prompt sent ahead did.
+    const said = nowApart ? splitAtNow(gameStateBlock) : null;
+    const usable = usableTokens(state.contextLimitTokens);
+    const before = said ? estimateTokens([dmSystem, fightRules, said.standing].filter(Boolean).join("\n\n")) : 0;
+    const cutFixed = said ? before + AFTER_TRANSCRIPT_SHARE_TOKENS : fixedTokens;
+    const fitFixed = said ? before + estimateTokens([whisperRules, said.now].filter(Boolean).join("\n\n")) + onceTokens : fixedTokens;
+    fitted = fitHistoryAhead(uncovered.kept, historyAllowanceTokens(state.contextLimitTokens, cutFixed), {
+      cutTokens: usable - cutFixed,
+      fitTokens: usable - fitFixed,
+      settled: uncovered.kept.findLastIndex((entry) => entry.gm) + 1,
+    });
+  } else {
+    const historyAllowance = historyAllowanceTokens(state.contextLimitTokens, fixedTokens);
+    fitted = fitHistory(uncovered.kept, historyAllowance, roundLast ? { roomTokens: usableTokens(state.contextLimitTokens) - fixedTokens } : undefined);
+  }
   const keptText = new Map(fitted.kept.map((entry) => [entry.id, entry.text]));
   // Lines no summary covers that were left out: said at the head of the
   // transcript, ahead of the lines the per-call fit may drop, so the gap
@@ -2651,7 +2811,8 @@ export function buildDmMessages(
     table = [dmSystem.slice(turnAt), whisperRules, gameStateBlock].filter(Boolean).join("\n\n");
   }
   let moment = "";
-  // The fight as it stands this round, told after the transcript.
+  // The fight as it stands this round, or out of one the few lines of right
+  // now, told after the transcript (fightStateLast, nowLast).
   let round = "";
   const apart = Boolean(table && state.momentApart);
   if (apart) {
@@ -2666,6 +2827,10 @@ export function buildDmMessages(
       const inFight = splitAtRound(split.moment);
       moment = inFight.standing;
       round = [inFight.round, ...turnOnly].filter(Boolean).join("\n\n");
+    } else if (nowApart) {
+      const after = splitAtNow(split.moment);
+      moment = after.standing;
+      round = [after.now, ...turnOnly].filter(Boolean).join("\n\n");
     } else {
       moment = [split.moment, ...turnOnly].filter(Boolean).join("\n\n");
     }
@@ -2701,8 +2866,10 @@ export function buildDmMessages(
   // GM's reply and the new round follow.
   const answersAt = historyMessages.findLastIndex((message) => message.role === "assistant") + 1;
   const answersNothing = answersAt === historyMessages.length;
+  // A fight's round says the variety notes; out of one they keep their place
+  // after the newest lines.
   const roundMessage: ChatMessage[] = round
-    ? [{ role: "user", content: [round, variety, answersNothing ? MOMENT_INSTRUCTION : FIGHT_STATE_CUE].filter(Boolean).join("\n\n") }]
+    ? [{ role: "user", content: [round, roundLast ? variety : "", answersNothing ? MOMENT_INSTRUCTION : FIGHT_STATE_CUE].filter(Boolean).join("\n\n") }]
     : [];
   const messages: ChatMessage[] = [
     { role: "system", content: rules },
@@ -2715,8 +2882,10 @@ export function buildDmMessages(
     // line is still what the model resolves (src/lib/prompt-boundary.ts).
     ...(momentAfter
       ? [{ role: "user" as const, content: [momentAfter, variety, capability, MOMENT_INSTRUCTION].filter(Boolean).join("\n\n") }]
-      : !round && (variety || capability)
-        ? [{ role: "user" as const, content: [variety, capability].filter(Boolean).join("\n\n") }]
+      : // A fight's round has said the variety notes; what a companion can
+        // cast and the records a question asks after still come last.
+        (roundLast ? capability : variety || capability)
+        ? [{ role: "user" as const, content: [roundLast ? "" : variety, capability].filter(Boolean).join("\n\n") }]
         : []),
     // Last, after the newest player line, so the model reads it closest to
     // the point of generation. Omitted entirely when nothing is armed.

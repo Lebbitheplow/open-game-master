@@ -124,6 +124,7 @@ import { declaredTurnPrompt } from "@/lib/dm/turn-end-words-logic";
 import {
   narratorKeepsPromptStart,
   noteTurnReuse,
+  holdTurnWarmup,
   scheduleNextTurnCheck,
   takeTurnHead,
   type TurnHead,
@@ -447,18 +448,27 @@ export async function startDmTurn(campaignId: string, carried: CarriedTurn = {})
   // it: a move by someone elsewhere waits for the scene to come to them.
   // Before any cut: those whose own words put them back with the others are
   // with them again (party-rejoin.ts), so one reply answers them all.
-  if (await rejoinIfSaid(campaign, history)) {
-    campaign = getCampaignById(campaignId) ?? campaign;
-    history = listRecentMessages(campaignId, 400);
+  // These reads call the table's own narrator. A prompt being read ahead for
+  // this turn must not give way to them as it does to another table's turn:
+  // the turn waits for it a moment later, and stopped here it read the state
+  // and the transcript itself (turn-warmup.ts holdTurnWarmup).
+  const letGo = holdTurnWarmup(campaignId);
+  try {
+    if (await rejoinIfSaid(campaign, history)) {
+      campaign = getCampaignById(campaignId) ?? campaign;
+      history = listRecentMessages(campaignId, 400);
+    }
+    if (cutSceneIfDue(campaign, history)) {
+      campaign = getCampaignById(campaignId) ?? campaign;
+      history = listRecentMessages(campaignId, 400);
+    }
+    history = sceneHistory(campaign, history);
+    // And the players' own words are read for whether they part the party
+    // this turn: a small narrator moves "the party" when one slips off alone.
+    await readParting(campaign, history);
+  } finally {
+    letGo();
   }
-  if (cutSceneIfDue(campaign, history)) {
-    campaign = getCampaignById(campaignId) ?? campaign;
-    history = listRecentMessages(campaignId, 400);
-  }
-  history = sceneHistory(campaign, history);
-  // And the players' own words are read for whether they part the party
-  // this turn: a small narrator moves "the party" when one slips off alone.
-  await readParting(campaign, history);
   // Read again: the parting read is a call to the model, and a line posted
   // while it was out is this turn's to answer (issue 1103, openTurn).
   history = sceneHistory(campaign, listRecentMessages(campaignId, 400));

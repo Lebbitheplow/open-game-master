@@ -3026,8 +3026,11 @@ export function renderArcPrompt(
   arc: StoryArc,
   cues?: SceneCues,
   options: { turningApart?: boolean } = {},
-): { text: string; turning: string; trace: ArcTrace } {
+): { text: string; turning: string; trace: ArcTrace; events: string[] } {
   const trace: ArcTrace = { events: [], beats: { shown: 0, total: arc.beats.length }, chars: 0, budgetChars: 0 };
+  // The planned events shown, one whole entry each (its text may run over
+  // lines): prompt.ts tells apart the ones the newest line added.
+  const events: string[] = [];
   const lines = [
     // What the plan holds as not yet known is said to be so where it stands
     // (the cast's aims and the quests' hooks below): listed in the same voice
@@ -3231,6 +3234,7 @@ export function renderArcPrompt(
     const arcOrder = new Map(pending.map((event, index) => [event.id, index]));
     for (const event of [...selection.included].sort((a, b) => (arcOrder.get(a.id) ?? 0) - (arcOrder.get(b.id) ?? 0))) {
       turning.push(eventLine(event));
+      events.push(eventLine(event));
     }
     trace.events = selection.picks;
     trace.chars = selection.chars;
@@ -3263,6 +3267,6 @@ export function renderArcPrompt(
         .join("; ")}`,
     );
   }
-  return { text: lines.join("\n"), turning: options.turningApart ? turning.join("\n") : "", trace };
+  return { text: lines.join("\n"), turning: options.turningApart ? turning.join("\n") : "", trace, events };
 }
 
