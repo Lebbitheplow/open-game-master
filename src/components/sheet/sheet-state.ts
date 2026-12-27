@@ -262,7 +262,7 @@ export function itemStatus(t: Translator, sheet: CharacterSheet, item: Equipment
   // table row's: read by the table alone, a cursed homebrew ring had no badge.
   const cursed = Boolean(item.attuned && gearDefOfRow(item)?.cursed);
   const refusal = attunementRefusal(sheet, { [item.name]: { attuned: !(item.attuned || item.attuning) } });
-  const stored = isSpellStorer(item) ? storedSpellsSummary(item) : null;
+  const stored = isSpellStorer(item) ? storedSpellsSummary(item) : item.copiedSpells?.length ? t("Copies of {spells}", { spells: item.copiedSpells.join(", ") }) : null;
   return { charges, stored, attuning: Boolean(item.attuning), cursed, attuneRefusal: refusal };
 }
 

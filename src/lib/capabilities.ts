@@ -281,6 +281,9 @@ export const SERVER_FEATURES = {
   // from a scroll rolls the Arcana check and uses the scroll up. An older
   // host strips it unread and copies with no check, so it stays hidden there.
   scrollCopy: true,
+  // learn_spell's `from` "own": a wizard's own spell copied into a spare book
+  // they carry. An older host refuses the value, so it stays hidden there.
+  spareBook: true,
   // cast_at_player's `petName` (the console's "Their pet"): the pet makes the
   // save. An older host strips it unread and forces the save on the owner,
   // so it stays hidden there.

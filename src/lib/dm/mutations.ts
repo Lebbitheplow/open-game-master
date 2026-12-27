@@ -90,6 +90,7 @@ import { attacksAllowedFor, budgetFor, storeBudget } from "@/lib/dm/turn-budget"
 import { conditionTurnShape } from "@/lib/srd/condition-effects";
 import { payToStand } from "@/lib/dm/stand-up";
 import { copyCost, learnProblem, scrollCopyDc, scrollHolding, withoutOneScroll } from "@/lib/dm/learn-rules";
+import { copyFromOwnBook } from "@/lib/dm/spare-book";
 import { rollScrollCopy } from "@/lib/dm/scroll-copy";
 import { getAuditPreImage, listAuditForTurn, listAuditSince } from "@/lib/db/sheet-audit";
 import { autoLevelCompanion } from "@/lib/dm/companion-tools";
@@ -403,7 +404,7 @@ export const mutationTools: ToolDef[] = [
     {
       action: { type: "string", enum: ["add", "remove"] },
       spell: { type: "string", description: "Exact spell name." },
-      from: { type: "string", enum: ["scroll", "book"], description: "A wizard's copy: scroll (one they carry; the server rolls the check) or book (or a teacher)." },
+      from: { type: "string", enum: ["scroll", "book", "own"], description: "A wizard's copy: scroll (one they carry; the server rolls the check), book (another's, or a teacher) or own (their own spell into a spare book they carry)." },
     },
     ["action", "spell"],
   ),
@@ -596,7 +597,7 @@ const argsSchema = z.object({
   // learn_spell: add|remove; purchase: buy|sell.
   action: z.enum(["add", "remove", "buy", "sell"]).optional(),
   // learn_spell: where a wizard copies the spell from (scroll-copy.ts).
-  from: z.enum(["scroll", "book"]).optional(),
+  from: z.enum(["scroll", "book", "own"]).optional(),
   reason: z.string().optional(),
 });
 
@@ -2113,6 +2114,16 @@ function dmMutation(
       const book = sheet.spellcasting.spellbook ?? [];
       const pending = sheet.spellcasting.pending ?? [];
       const matches = (entry: string) => textKey(entry) === textKey(spell);
+      if (action === "add" && args.from === "own") {
+        const authors = spellAuthorsFor(campaign);
+        return {
+          result: copyFromOwnBook(campaign, sheet, spell, { facts: spellFactsFor(spell, authors), school: spellSchoolFor(spell, authors) }, (patch, detail) => {
+            patchSheet(sheet.id, patch);
+            audit(campaign, turnId, sheet, "learn_spell", { action, spell, ...detail }, reason, patch);
+            publishSheet(campaign, sheet.id);
+          }),
+        };
+      }
       if (action === "add") {
         if (known.some(matches) || prepared.some(matches) || cantrips.some(matches) || book.some(matches) || pending.some(matches)) {
           return { result: { ok: true, note: `${sheet.name} already knows ${spell}.` } };

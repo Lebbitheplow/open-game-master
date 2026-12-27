@@ -172,7 +172,7 @@ export function handedOverRow<Row extends EquipmentRow>(row: Row, qty: number, m
 // infusion laid in it, the spells a ring holds, whose pact or attunement it
 // is, how far it has grown. Joined by name alone, an infused longsword handed
 // to someone carrying a plain one became two plain longswords (issue #1593).
-const OWN_MARKS = ["infusion", "storedSpells", "conjured", "pact", "attuned", "attunedBy", "transmuted", "enhancements", "growth", "beadsSpent", "powerCharges"] as const;
+const OWN_MARKS = ["infusion", "storedSpells", "copiedSpells", "conjured", "pact", "attuned", "attunedBy", "transmuted", "enhancements", "growth", "beadsSpent", "powerCharges"] as const;
 
 function sameMarks(a: EquipmentRow, b: EquipmentRow): boolean {
   const mark = (row: EquipmentRow, field: string) => JSON.stringify((row as Record<string, unknown>)[field] || null);

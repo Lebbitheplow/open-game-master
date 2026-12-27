@@ -13,11 +13,14 @@ const kit = await combatKit(world);
 const { optionFeatureName } = await import("../src/lib/srd/options.ts");
 const { breakConcentration } = await import("../src/lib/dm/concentration.ts");
 const { moveToSide } = await import("../src/lib/dm/combat-sides.ts");
+const { getClock } = await import("../src/lib/db/clock.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { setMemberRealDice } = await import("../src/lib/db/campaigns.ts");
 const { getPendingRoll, listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
 const afterRollRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]/after-roll");
 const pendingRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
+const { summonDoorRows } = await import("../src/lib/battlemap/hand-summon.ts");
+const { bundledSpellFacts } = await import("../src/lib/srd/spell-facts.ts");
 const { deriveHand } = await import("../src/lib/battlemap/hand.ts");
 
 const BODY = { str: 16, dex: 12, con: 14, int: 10, wis: 10, cha: 10 };
@@ -352,6 +355,73 @@ await test("Transmuted Spell changes what a spell deals: an area, and every ray 
   const ray = { targetEnemyId: foe.id, spell: "Scorching Ray", level: 2, damageType: "acid" };
   const rays = [await sameTurn("pc_attack", { characterId: sorcerer.id, attacks: [ray] }, 15, 3, 3), await sameTurn("pc_attack", { characterId: sorcerer.id, attacks: [{ ...ray, damageType: undefined }] }, 15, 3, 3)];
   assert.deepEqual(rays.map((entry) => ok(entry).attacks?.[0]?.damageType ?? entry.result.damageType), ["acid", "acid"], JSON.stringify(rays));
+});
+
+// ---- The Hand ----
+
+// "When you reach 20th level, you gain mastery over two powerful spells ...
+// you can cast each of them once at 3rd level without expending a spell slot.
+// When you do so, you can't do so again until you finish a short or long rest."
+await test("The Hand shows a Signature Spell's free casting, and the cast spends it as the card says", async () => {
+  const [foe] = await stage();
+  const { features, spellcasting, resources } = sheetOf(wizard);
+  world.patch(wizard.id, {
+    features: [...features, { name: "Signature Spells: Fireball", source: "class" }, { name: "Signature Spells: Phantom Steed", source: "class" }],
+    resources: { ...resources, signature_spell_1: { max: 1, used: 0 }, signature_spell_2: { max: 1, used: 0 } },
+    spellcasting: { ...spellcasting, slots: Object.fromEntries(Object.entries(spellcasting.slots).map(([level, slot]) => [level, { ...slot, used: slot.max }])) },
+  });
+  const card = cardOf(wizard, "Fireball");
+  assert.deepEqual([card.disabled, card.resource, card.intent.slotLevel, card.damage], [null, "Free 1/1", null, "8d6"]);
+  ok(await call(wizard, "aoe_damage", { casterCharacterId: wizard.id, spell: "Fireball", enemyIds: [foe.id] }, 3, 3, 3, 3, 3, 3, 3, 3, 2));
+  assert.equal(sheetOf(wizard).resources.signature_spell_1.used, 1);
+  assert.match(cardOf(wizard, "Fireball").disabled, /slot/, "spent until a short rest");
+  // The summoning door knows the other one, with no slot left.
+  const catalogue = { "phantom steed": { forms: [{ name: "Phantom Steed", counts: { 3: 1 } }], long: true, ritual: true } };
+  const [row] = summonDoorRows(sheetOf(wizard), ["Phantom Steed"], catalogue, true);
+  assert.deepEqual([row.disabled, row.slotLevel], [null, null]);
+});
+
+await test("The Hand asks no costly material of a casting its feature makes without one", async () => {
+  await stage();
+  const { features, resources } = sheetOf(hero);
+  world.patch(hero.id, { gold: 0, features: [...features, { name: "Fey Reinforcements", source: "subclass" }], resources: { ...resources, sub_fey_reinforcements: { max: 1, used: 0 } } });
+  const priced = { ...bundledSpellFacts("Clairvoyance"), name: "Summon Fey", castingTime: "action", materialCostGp: 300, material: true };
+  const spells = { "summon fey": { level: 3, school: "Conjuration", castingTime: "1 action", range: "90 feet", concentration: true, desc: "", higherLevel: "", facts: priced } };
+  const free = deriveHand(sheetOf(hero), undefined, { spells }).find((entry) => entry.name === "Summon Fey");
+  assert.equal(free?.disabled, null, JSON.stringify(free));
+});
+
+// ---- The wizard's book ----
+
+// "You can copy a spell from your own spellbook into another book ... You need
+// spend only 1 hour and 10 gp for each level of the copied spell. If you lose
+// your spellbook, you can use the same procedure to transcribe the spells that
+// you have prepared into a new spellbook."
+await test("A wizard copies a spell of their own into a spare book, for 10 gp and an hour a level", async () => {
+  await stage();
+  await kit.endFight();
+  const { spellcasting, equipment } = sheetOf(wizard);
+  const mine = { ...spellcasting, spellbook: ["Fireball", "Magic Missile"], prepared: ["Fireball", "Magic Missile", "Scorching Ray"] };
+  world.patch(wizard.id, { spellcasting: mine, gold: 100, equipment: [...equipment.filter((item) => !/spellbook/i.test(item.name)), { name: "Spellbook", qty: 1 }] });
+  const copy = (spell) => world.invoke("learn_spell", { characterId: wizard.id, action: "add", spell, from: "own" });
+  assert.match((await copy("Fireball")).error, /second Spellbook/);
+  world.patch(wizard.id, { equipment: sheetOf(wizard).equipment.map((item) => (item.name === "Spellbook" ? { ...item, qty: 2 } : item)) });
+  const before = getClock(world.campaignId).instant;
+  const out = ok(await copy("Fireball"));
+  assert.match(out.note, /30 gp and 3 hours/);
+  const books = () => sheetOf(wizard).equipment.filter((item) => item.name === "Spellbook").map((item) => [item.qty, item.copiedSpells ?? []]);
+  assert.deepEqual(books(), [[1, []], [1, ["Fireball"]]]);
+  assert.equal(sheetOf(wizard).gold, 70);
+  assert.equal(getClock(world.campaignId).instant - before, 180);
+  ok(await copy("Magic Missile"));
+  assert.deepEqual(books()[1], [1, ["Fireball", "Magic Missile"]]);
+  assert.match(ok(await copy("Fireball")).note, /already holds/);
+  assert.equal(sheetOf(wizard).gold, 60);
+  // Gone from the wizard's own book: written there again out of the spare.
+  ok(await world.invoke("learn_spell", { characterId: wizard.id, action: "remove", spell: "Magic Missile" }));
+  assert.match(ok(await copy("Magic Missile")).note, /spellbook again, for 10 gp and 1 hour of/);
+  assert.ok(sheetOf(wizard).spellcasting.spellbook.includes("Magic Missile"));
+  assert.match((await copy("Fly")).error, /no book of/);
 });
 
 await finish();
