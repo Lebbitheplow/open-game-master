@@ -5,7 +5,8 @@
 // refusal names ("Ask the party lead to adjust other stats"). The lead who
 // sent that request for another hero was told "That is not one of your
 // characters" (arc run, F19), so the only door the message pointed at was
-// shut to the one person it sent there.
+// shut to the one person it sent there. A request with no characterId stays
+// a player's own, held to a player's rules, whoever sends it.
 //
 // Same clamps as every sheet write, and an audit row, so the table sees who
 // changed what and why.

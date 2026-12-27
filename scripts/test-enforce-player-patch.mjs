@@ -620,7 +620,13 @@ await test("at a table the AI narrates the party lead makes the same correction,
   assert.equal(table.sheet(other.id).gold, 12);
   assert.equal(table.sheet(other.id).subclass, "Life Domain");
   assert.ok(table.sheet(other.id).proficiencies.armor.includes("heavy"), table.sheet(other.id).proficiencies.armor.join(", "));
-  const own = await call(route.sheet, "PATCH", { gold: 31 }, at);
+  // Their own hero with no characterId is a player's request, held to a
+  // player's rules; named, it is the correction the refusal describes.
+  const plain = await call(route.sheet, "PATCH", { gold: 31 }, at);
+  assert.equal(plain.status, 403, JSON.stringify(plain.json));
+  assert.ok(plain.json.error.includes(`"characterId": "${leadHero.id}"`), plain.json.error);
+  assert.equal(table.sheet(leadHero.id).gold, 0);
+  const own = await call(route.sheet, "PATCH", { characterId: leadHero.id, gold: 31 }, at);
   assert.equal(own.status, 200, JSON.stringify(own.json));
   assert.equal(table.sheet(leadHero.id).gold, 31);
   assert.equal(listRecentAudit(table.campaignId, 1)[0].kind, "lead_edit", "the lead's own numbers are audited like anyone's");

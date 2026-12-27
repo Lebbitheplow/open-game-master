@@ -655,9 +655,11 @@ export async function PATCH(
     );
   }
   if (!levelingUp && patchedKeys.some((key) => !cosmeticKeys.has(key))) {
-    // Whoever runs the story corrects their own hero's numbers as they
-    // correct anyone's, audited the same way.
-    if (steersStory(context) && !companionPortrait) {
+    // Whoever runs the story corrects their own hero as they correct
+    // anyone's, by naming it: the request the refusal below describes. With
+    // no characterId the request is a player's own and held to a player's
+    // rules, so a lead's stray field is still refused and never written.
+    if (typeof body.characterId === "string" && steersStory(context) && !companionPortrait) {
       return correctSheet(context, sheet, body, t);
     }
     // Says who adjusts the rest at THIS table and where: the message named
