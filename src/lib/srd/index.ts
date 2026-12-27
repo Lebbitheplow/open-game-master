@@ -237,14 +237,18 @@ export function acBreakdownFor(source: AcSource): AcBreakdown {
   });
   let chosenInput = input;
   let resolved = computeArmorClass(input);
-  // An alternative unarmored base from a condition (Mage Armor 13 + DEX)
-  // wins only when it actually beats what the sheet already computes.
-  if (conditionAc.base && conditionAc.baseSource && resolved.armorName === null) {
+  // An alternative unarmored base from a condition (Mage Armor 13 + DEX) or a
+  // worn item (Robe of the Archmagi 15 + DEX) wins only when it actually beats
+  // what the sheet already computes. Each is a base, so none adds to another.
+  const bases = resolved.armorName !== null
+    ? []
+    : [...(conditionAc.base && conditionAc.baseSource ? [{ base: conditionAc.base, source: conditionAc.baseSource }] : []), ...magic.acBases];
+  for (const other of bases) {
     const altInput = {
       ...input,
       unarmored: {
-        source: conditionAc.baseSource,
-        base: conditionAc.base,
+        source: other.source,
+        base: other.base,
         ability: null,
         allowsShield: true,
       },

@@ -42,6 +42,7 @@ const abilityEnum = z.enum(["str", "dex", "con", "int", "wis", "cha"]);
 export const magicItemEffectSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("ac_bonus"), amount: z.number() }),
   z.object({ kind: z.literal("ac_unarmored"), amount: z.number() }),
+  z.object({ kind: z.literal("ac_base"), base: z.number() }),
   z.object({ kind: z.literal("save_bonus"), amount: z.number() }),
   z.object({ kind: z.literal("set_ability"), ability: abilityEnum, score: z.number() }),
   z.object({ kind: z.literal("resistance"), types: z.array(z.string()) }),

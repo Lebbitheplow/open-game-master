@@ -48,6 +48,7 @@ export const ABILITIES = ["str", "dex", "con", "int", "wis", "cha"] as const;
 export const EFFECT_KINDS = [
   "ac_bonus",
   "ac_unarmored",
+  "ac_base",
   "save_bonus",
   "set_ability",
   "increase_ability",
@@ -285,6 +286,9 @@ export function normalizeEffects(raw: unknown): MagicItemEffect[] {
         }
         break;
       }
+      case "ac_base":
+        out.push({ kind: "ac_base", base: clamp(source.base, GEAR_LIMITS.acMin, GEAR_LIMITS.acMax, 13) });
+        break;
       case "set_ability": {
         const ability = oneOf(source.ability, ABILITIES, "str");
         out.push({ kind: "set_ability", ability, score: clamp(source.score, 3, 30, 19) });

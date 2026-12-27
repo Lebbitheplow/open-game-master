@@ -25,6 +25,8 @@ function effectWords(effect: MagicItemEffect): string {
       return `+${effect.amount} AC`;
     case "ac_unarmored":
       return `+${effect.amount} AC without armor`;
+    case "ac_base":
+      return `AC ${effect.base} + DEX without armor`;
     case "save_bonus":
       return `+${effect.amount} saves`;
     case "set_ability":

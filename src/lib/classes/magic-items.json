@@ -4258,7 +4258,12 @@
         "garments-of-winters-knight"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [
+        {
+          "kind": "ac_base",
+          "base": 15
+        }
+      ]
     },
     {
       "name": "Gauntlet of Dominion",
@@ -4442,6 +4447,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 5,
         "regain": "1d4+1"
@@ -4777,6 +4789,10 @@
       ],
       "requiresAttunement": true,
       "effects": [
+        {
+          "kind": "ac_base",
+          "base": 13
+        },
         {
           "kind": "resistance",
           "types": [
@@ -5775,6 +5791,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 3
+      },
       "charges": {
         "max": 10,
         "regain": "1d8+4"
@@ -5890,6 +5913,13 @@
           ]
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Javelin"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 0
       }
@@ -6081,7 +6111,19 @@
               "undead"
             ]
           }
-        ]
+        ],
+        "finish": {
+          "vs": [
+            "fiend",
+            "undead"
+          ],
+          "hpAtMost": 25,
+          "save": {
+            "ability": "wis",
+            "dc": 15
+          },
+          "frightens": true
+        }
       }
     },
     {
@@ -6117,7 +6159,14 @@
               "construct"
             ]
           }
-        ]
+        ],
+        "finish": {
+          "vs": [
+            "construct"
+          ],
+          "hpAtMost": 25,
+          "onNatural20": true
+        }
       }
     },
     {
@@ -8320,6 +8369,10 @@
       },
       "effects": [
         {
+          "kind": "ac_base",
+          "base": 15
+        },
+        {
           "kind": "spell_save_advantage"
         },
         {
@@ -8392,7 +8445,14 @@
         "rod-of-blade-bending"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Mace"
+      },
+      "weapon": {
+        "bonus": 1
+      }
     },
     {
       "name": "Rod of Bubbles",
@@ -8439,7 +8499,14 @@
         "rod-of-ghastly-might"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Mace"
+      },
+      "weapon": {
+        "bonus": 2
+      }
     },
     {
       "name": "Rod of Hellish Grounding",
@@ -8481,6 +8548,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Mace"
+      },
+      "weapon": {
+        "bonus": 3
+      },
       "powers": {
         "Drain Life": {
           "max": 1,
@@ -8594,7 +8668,12 @@
         "rod-of-the-disciplinarian"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Mace"
+      },
+      "weapon": {}
     },
     {
       "name": "Rod of the Infernal Realms",
@@ -8640,7 +8719,14 @@
         "rod-of-the-wastes"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Mace"
+      },
+      "weapon": {
+        "bonus": 2
+      }
     },
     {
       "name": "Rod of Thorns",
@@ -8650,10 +8736,31 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Mace"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 5,
         "regain": "1d4+1"
       }
+    },
+    {
+      "name": "Root of the World Tree",
+      "match": "root of the world tree",
+      "slugs": [
+        "root-of-the-world-tree"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Mace"
+      },
+      "weapon": {}
     },
     {
       "name": "Rose of the Enchantress",
@@ -8677,6 +8784,13 @@
           "kind": "spell_save_advantage"
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 10,
         "lastChargeBecomes": "Quarterstaff"
@@ -9025,6 +9139,11 @@
           ]
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {},
       "charges": {
         "max": 10,
         "regain": "1d6+4"
@@ -9555,6 +9674,13 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 3,
         "regain": "1d3"
@@ -9714,6 +9840,20 @@
       }
     },
     {
+      "name": "Splinter Staff",
+      "match": "splinter staff",
+      "slugs": [
+        "splinter-staff"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {}
+    },
+    {
       "name": "Staff of Binding",
       "match": "staff of binding",
       "slugs": [
@@ -9773,6 +9913,11 @@
         ]
       },
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {},
       "charges": {
         "max": 10,
         "regain": "1d8+2",
@@ -9795,6 +9940,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 10,
         "regain": "1d6+4",
@@ -9987,6 +10139,13 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 12,
         "regain": "1d6",
@@ -10033,6 +10192,13 @@
           "amount": 2
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 20,
         "lastChargeRegain": "1d8+2"
@@ -10082,6 +10248,13 @@
           "amount": 2
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 20,
         "regain": "2d8+4",
@@ -10134,10 +10307,18 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 3
+      },
       "charges": {
         "max": 10,
         "regain": "1d6+4",
-        "lastChargeBecomes": "Quarterstaff"
+        "lastChargeBecomes": "Quarterstaff",
+        "activation": "free"
       }
     },
     {
@@ -10174,6 +10355,13 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 10,
         "regain": "1d8+2",
@@ -10188,6 +10376,13 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 10,
         "regain": "1d6+4",
@@ -10251,6 +10446,13 @@
           "kind": "spell_save_advantage"
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 50,
         "regain": "4d6+2",
@@ -10270,6 +10472,13 @@
           "amount": 2
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 10,
         "regain": "1d6+4",
@@ -10330,7 +10539,14 @@
             "necrotic"
           ]
         }
-      ]
+      ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
+      }
     },
     {
       "name": "Staff of the Unhatched",
@@ -10340,6 +10556,11 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {},
       "charges": {
         "max": 5,
         "lastChargeD20": true
@@ -10390,6 +10611,13 @@
           "amount": 2
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 10,
         "regain": "1d6+4",
@@ -10404,6 +10632,13 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 10,
         "regain": "1d6+4",
@@ -10419,6 +10654,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "powers": {
         "Lightning": {
           "max": 1,
@@ -10457,6 +10699,11 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {},
       "charges": {
         "max": 10,
         "regain": "1d6+4",
@@ -10501,9 +10748,15 @@
         ]
       },
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {},
       "charges": {
         "max": 3,
-        "regain": "1d3"
+        "regain": "1d3",
+        "activation": "free"
       }
     },
     {
@@ -10649,6 +10902,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 10,
         "regain": "1d6+4"
@@ -10671,6 +10931,11 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {},
       "charges": {
         "max": 10,
         "regain": "1d6+4",
@@ -11534,6 +11799,11 @@
           ]
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {},
       "charges": {
         "max": 10,
         "regain": "1d6+4"

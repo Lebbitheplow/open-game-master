@@ -116,6 +116,10 @@ export function readItem(data: Data, name = "", actionBaselines?: SpellBaselines
       case "ac_unarmored":
         acBonus += num(effect.amount);
         break;
+      // Read against 13, what a leather suit's wearer or a Mage Armor has.
+      case "ac_base":
+        acBonus += Math.max(0, num(effect.base) - 13);
+        break;
       case "save_bonus":
         saveBonus += num(effect.amount);
         break;
