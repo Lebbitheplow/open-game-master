@@ -221,7 +221,9 @@ export type TickResult = {
 export function tickWorld(
   state: WorldTickState,
   worldArcs: WorldArc[],
-  options: { inEncounter: boolean; moved?: boolean; peaked?: boolean },
+  // `holds`: whether a world arc stands at the brink (world-arc-logic.ts
+  // standsAtBrink) and does not roll for its last rung.
+  options: { inEncounter: boolean; moved?: boolean; peaked?: boolean; holds?: (arc: WorldArc) => boolean },
   rng: Rng,
   config: TickConfig = DEFAULT_TICK_CONFIG,
 ): TickResult {
@@ -268,6 +270,10 @@ export function tickWorld(
       return arc;
     }
     const waited = (next.arcWaits[arc.id] ?? 0) + 1;
+    if (options.holds?.(arc)) {
+      next.arcWaits[arc.id] = waited;
+      return arc;
+    }
     if (roll() < worldArcChance(arc, waited, config)) {
       const result = advanceWorldArc(arc);
       next.arcWaits[arc.id] = 0;
@@ -297,12 +303,13 @@ export function tickWorldQuietly(
   ticks: number,
   rng: Rng,
   config: TickConfig = DEFAULT_TICK_CONFIG,
+  holds?: (arc: WorldArc) => boolean,
 ): TickResult {
   let current: TickResult = { state, worldArcs, reachedRungs: [] };
   const all: Array<{ arc: WorldArc; rung: string }> = [];
   for (let index = 0; index < Math.max(1, Math.min(ticks, 12)); index += 1) {
     const before = current.state.sparks;
-    current = tickWorld(current.state, current.worldArcs, { inEncounter: true }, rng, config);
+    current = tickWorld(current.state, current.worldArcs, { inEncounter: true, holds }, rng, config);
     // inEncounter suppresses the encounter engine; drop any surprise spark
     // the quiet tick generated and keep only world sparks.
     current.state.sparks = [

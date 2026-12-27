@@ -143,6 +143,36 @@ test("a rung's place effect is kept from the generation JSON", () => {
   ]);
 });
 
+// The run of 2026-12-26: "Pip hears rumours of a boat crew that vanished on a
+// calm night with his pay" and "Tobin's old temple bells crack" as rungs of
+// what the WORLD does.
+test("a rung that names a player's hero is dropped, and place effects move with their rungs", () => {
+  const [arc] = arcs.normalizeWorldArcs([
+    {
+      name: "The Smuggler's Wake",
+      rungs: [
+        "Pip hears rumours of a boat crew that vanished on a calm night with his pay.",
+        "The cove is nearly dry; a smuggling vessel rests above the waterline.",
+        "Town folk avoid the cove route.",
+        "The cove dries completely.",
+      ],
+      places: [{ rung: 0, place: "Dried Cove", state: null, reveal: true }, { rung: 3, place: "Dried Cove", state: "abandoned" }],
+    },
+  ]);
+  const [kept] = arcs.withoutHeroRungs([arc], ["Pip Tansy", "Tobin Brackenhelm"]);
+  assert.equal(kept.rungs.length, 3);
+  assert.ok(kept.rungs.every((rung) => !/Pip/.test(rung)));
+  assert.deepEqual(kept.places.map((effect) => [effect.rung, effect.state]), [[2, "abandoned"]]);
+  // Nobody named: the arc as it was.
+  assert.deepEqual(arcs.withoutHeroRungs([arc], ["Grusha Ashtusk"]), [arc]);
+  // A name is a name as written: a hero called Rose does not take "the lake rose".
+  const [lake] = arcs.normalizeWorldArcs([{ name: "The Thinning Ward", rungs: ["The lake rose three inches overnight.", "Fish prices double.", "Three households leave."] }]);
+  assert.deepEqual(arcs.withoutHeroRungs([lake], ["Rose Thorn"]), [lake]);
+  // Too few rungs left to climb: no arc.
+  const [short] = arcs.normalizeWorldArcs([{ name: "The Cracked Bells", rungs: ["Tobin's old temple bells crack.", "The order sends a lay-priest.", "The shore is sealed."] }]);
+  assert.deepEqual(arcs.withoutHeroRungs([short], ["Tobin Brackenhelm"]), []);
+});
+
 test("an arc with no places still parses, with none", () => {
   const [arc] = arcs.normalizeWorldArcs([{ name: "Quiet", rungs: RUNGS }]);
   assert.deepEqual(arc.places, []);
