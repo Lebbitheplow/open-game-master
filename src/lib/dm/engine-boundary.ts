@@ -689,8 +689,11 @@ export function resolveOutcomes(
 export type Contradiction = {
   // "card": a card from the Hand no call carried out (issue 570), which goes
   // back to its player; nothing in the prose is quoted for it.
-  // "hold": a grapple the prose breaks while the board keeps it.
-  kind: "hit" | "miss" | "death" | "number" | "spell" | "card" | "hold";
+  // "hold": a grapple the prose breaks while the board keeps it. "voice":
+  // words the prose gives a player's character that their player never wrote
+  // (narration-guard.ts heroVoices); nothing is quoted for a cut, since the
+  // line often carries what a check revealed.
+  kind: "hit" | "miss" | "death" | "number" | "spell" | "card" | "hold" | "voice";
   detail: string;
   clause: string;
   // A spell's: who the prose has casting it, so the one their player asked

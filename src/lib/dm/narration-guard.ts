@@ -31,6 +31,10 @@ import { guardGate, liveStateFor, readClaims, readMissedDeeds, turnOverFor } fro
 import { exchangeWords } from "@/lib/dm/story-moves";
 import { lostBrackets } from "@/lib/language/spoken-words";
 import { noteUnmovedArrival } from "@/lib/dm/arrival-told";
+import { modelTextLines } from "@/lib/dm/speech-lines";
+import { echoedLines, inventedLine } from "@/lib/dm/retold-logic";
+import { aiPlaysSheet } from "@/lib/dm/companion-command";
+import { listRecentMessages } from "@/lib/db/messages";
 import { elsewhereBySheet, partingOwed } from "@/lib/dm/party-split";
 import { getCurrentLocation } from "@/lib/db/locations";
 import type { GuardKind, GuardOutcome, GuardReport } from "@/lib/narrator-quality";
@@ -172,6 +176,8 @@ async function readNarration(
       // A grapple the prose breaks while the board holds it: read from the
       // words, since the reader has no claim for it.
       ...(campaign.gameSettings.narrationGuard ? brokenGrapples(parts.join("\n\n"), liveStateFor(campaign.id), campaign.gameSettings.tableLanguage) : []),
+      // And words given to a player's character that their player never wrote.
+      ...(campaign.gameSettings.narrationGuard ? heroVoices(campaign, sheets, parts.join("\n\n"), claims.flatMap((claim) => (claim.kind === "speaker" ? [spokenClaim(claim)] : []))) : []),
     ],
     lines: claims.flatMap((claim) => (claim.kind === "speaker" ? [spokenClaim(claim)] : [])),
     keptQuotes: waiting ? claims.flatMap((claim) => (claim.kind === "turn_over" ? [claim.quote] : [])) : [],
@@ -184,6 +190,44 @@ async function readNarration(
     arrival: here ? unmovedArrival(arrivals) : null,
     unread: failedRead && kinds.length > 0,
   };
+}
+
+// The GM speaking for a player's hero. The prompt forbids it and nothing held
+// it to that: a narrator gave heroes lines nobody typed in turn after turn of
+// one campaign ("I have read this before, in the temple's own books", before
+// the hero's player had posted at all; full arc run 2026-12-26). A quoted
+// line counts when the reader gives it to a hero a player plays AND the words
+// around it say so too (speech-lines.ts modelTextLines, which stores no line
+// for a player's hero otherwise), and few of its words are that player's own
+// of late (retold-logic.ts inventedLine: what they declared may be set in
+// quotation marks, and a cry is anybody's). A line the player wrote word for
+// word is an echo, cut when the turn is stored.
+//
+// Told again, never cut: the line is often what a check just revealed, in
+// the hero's mouth. One contradiction a hero, quoting two lines at most.
+function heroVoices(campaign: Campaign, sheets: readonly CharacterSheet[], text: string, spoken: readonly SpokenLine[]): Contradiction[] {
+  const lines = spoken.length ? modelTextLines(campaign, text, spoken).filter((entry) => entry.speaker.kind === "pc") : [];
+  if (!lines.length) {
+    return [];
+  }
+  const recent = listRecentMessages(campaign.id, 40).filter((message) => message.authorType === "player");
+  const found: Contradiction[] = [];
+  for (const sheet of sheets) {
+    if (sheet.isCompanion || sheet.summon || aiPlaysSheet(campaign, sheet)) {
+      continue;
+    }
+    const posts = recent.filter((message) => message.characterId === sheet.id).map((message) => message.content);
+    const theirs = lines.filter((entry) => entry.speaker.id === sheet.id).map((entry) => entry.line);
+    const invented = theirs.filter((line) => !echoedLines(`"${line}"`, posts).length && inventedLine(line, posts));
+    if (invented.length) {
+      found.push({
+        kind: "voice",
+        detail: `${sheet.name} is a player's character, and their player wrote nothing like ${invented.slice(0, 2).map((line) => line.replace(/[,\s]+$/, "")).map((line) => `"${line.length > 120 ? `${line.slice(0, 117)}...` : line}"`).join(" or ")}: a player's character says and decides only what their player wrote. Keep everything the scene shows (what ${sheet.name} finds, reads or learns), told as narration, with no words in their mouth`,
+        clause: "",
+      });
+    }
+  }
+  return found;
 }
 
 // Whether a cast the reader filed is told in no word of casting, nor of the
@@ -353,6 +397,8 @@ export async function enforceEngineBoundary(
   let owesTelling = false;
   const contradictions: Contradiction[] = [];
   for (const entry of read.contradictions) {
+    // A hero's invented line is told again, never cut.
+    owesTelling ||= entry.kind === "voice";
     const cast = entry.kind === "spell" && entry.cast && castSlotless ? await castSlotless(entry.cast) : null;
     // A passage with no word of casting casts nothing the player did not ask
     // for, whatever the reader filed for it (cast-words-logic.ts): rewritten
