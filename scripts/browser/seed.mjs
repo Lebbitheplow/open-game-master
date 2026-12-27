@@ -5508,7 +5508,7 @@ const auditFields = {};
   }
 }
 
-// The fight rules pass's line at the table (184-console-fight-rules), one
+// The fight rules pass's line at the table (187-console-fight-rules), one
 // table per viewport: a cleric with hammer and shield in hand leads off a
 // fight with a goblin and casts Guidance, so the hammer goes away with the
 // free object interaction and the chat says so. The scenario only reads it.
@@ -6970,17 +6970,17 @@ const storyEndTables = {};
 // lead's Wren Hale, the player's Corin Vale and a goblin that outlasts the
 // scenario, on an open board:
 //   wait   the AI's table on Wren's turn: End turn waits while the GM answers
-//          her own move (184-end-turn-waits, which holds the reply open);
+//          her own move (188-end-turn-waits, which holds the reply open);
 //   word   the AI's table on Wren's turn: her player's "I end my turn" ends
 //          it once the narration is in, and the table reads why;
 //   spent  a person's table on Wren's turn with her action and bonus action
 //          used and one square of movement left: the walk that spends it ends
-//          the turn, and the table reads why (184-turn-end-reason);
+//          the turn, and the table reads why (191-turn-end-reason);
 //   aside  the AI's table on Corin's turn: Wren can still say a short line;
 //   down   the same with Wren at 0 hit points, who says nothing
-//          (184-say-out-of-turn);
+//          (189-say-out-of-turn);
 //   board  a person's table whose place has a layout: the fight's board holds
-//          what it names, each with its label (184-place-board).
+//          what it names, each with its label (192-place-board).
 const FLOW_TITLE = "Fight Flow";
 const FLOW_LAYOUT =
   "A long reading room of black brick. A heavy desk stands in the middle of the floor, and the door they came through is at the near end. A pool of still water has gathered in the east corner, and shelves line the far wall.";
