@@ -3,6 +3,7 @@ import { typeFor, type Canon, type WorldDoc } from "@/lib/worldforge/model";
 import { canonAdmits, canonLegend, canonTag, eventLine, pickEvents } from "@/lib/worldforge/canon";
 import { fieldLines } from "@/lib/worldforge/time";
 import { accountOf } from "@/lib/worldforge/account";
+import { entryLinks } from "@/lib/worldforge/web";
 import { phraseOffsets, textKey } from "@/lib/language/text-logic";
 
 // What the AI DM is told from the table's WorldForge (src/lib/worldforge/
@@ -102,13 +103,20 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
   for (const entity of entities.filter((entry) => entry.shelf === "npc")) {
     const parts: string[] = [];
     if (entity.entry.hiddenTruth) parts.push(`secretly: ${cut(entity.entry.hiddenTruth, 140)}`);
-    // A tie to a retired entry is left out with the entry.
-    const ties = doc.links
-      .filter((link) => (link.from === entity.ref && byRef.has(link.to)) || (link.to === entity.ref && !link.oneway && byRef.has(link.from)))
+    // A tie to a retired entry is left out with the entry. The ties are read
+    // as the entry's page reads them (web.ts entryLinks): its own, then the
+    // ones written from the other end, turned round where the words have a
+    // mirror (Irene "parent of" Ashley is Ashley's "child of Irene") and
+    // otherwise said whole, ending on this entry ("Mira loves Ivo"). Those
+    // used to read "Mira is loves them", and a tie written from both ends
+    // was said twice.
+    const { rows, told } = entryLinks(entity.ref, doc.links, (ref) => byRef.has(ref));
+    const ties = [
+      ...rows.flatMap((row) => row.links.map(({ link, other }) => ({ link, words: `${row.label} ${nameOf(other)}` }))),
+      ...told.map((link) => ({ link, words: `${nameOf(link.from)} ${link.label} ${entity.name}` })),
+    ]
       .slice(0, 4)
-      .map((link) => {
-        const other = nameOf(link.from === entity.ref ? link.to : link.from);
-        const words = link.from === entity.ref ? `${link.label} ${other}` : `${other} is ${link.label} them`;
+      .map(({ link, words }) => {
         const ranked = link.rank ? `${words} (${link.rank})` : words;
         return link.veracity === "hidden" ? `${ranked} (hidden)` : link.veracity === "believed" ? `${ranked} (believed, untrue)` : ranked;
       });
