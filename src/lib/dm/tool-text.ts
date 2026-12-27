@@ -126,6 +126,8 @@ const SYSTEM_OPENINGS = [
   "You have not yet privately answered",
   "Your last attempt at this turn",
   "Your narration ",
+  // model-tuning-logic.ts DECIDE_NOW_NOTE.
+  "Your thinking ran too long",
   // intent-logic.ts intentCorrection, INTENT_CORRECTION_MARK.
   "[^\\n]*?, and nothing resolved it",
   // asked-check-logic.ts askedCheckPrompt, which opens on the players' names:
