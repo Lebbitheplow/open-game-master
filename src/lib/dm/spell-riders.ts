@@ -323,8 +323,8 @@ export function afterEnemySave(input: SaveAftermath): string[] {
   if (riders.hpTiers) {
     const tier = [...riders.hpTiers].sort((a, b) => a.atMost - b.atMost).find((entry) => standing.currentHp <= entry.atMost);
     if (tier?.dies) {
-      applyEnemyDamage(input.campaign, input.turn, encounter, standing, standing.currentHp, input.sheets, input.sheetsById, undefined, { death: true });
-      lines.push(`${standing.displayName} has ${standing.currentHp} hit points or fewer and is slain by ${input.spell}.`);
+      const slain = applyEnemyDamage(input.campaign, input.turn, encounter, standing, standing.currentHp, input.sheets, input.sheetsById, undefined, { death: true });
+      lines.push(slain.deathWard ? String(slain.note) : `${standing.displayName} has ${standing.currentHp} hit points or fewer and is slain by ${input.spell}.`);
     } else if (tier) {
       const meta: ConditionMeta = { spell: input.spell, source: input.caster.id, ...(tier.rounds ? { rounds: tier.rounds } : {}) };
       const landed = layOnEnemy(standing.id, tier.conditions.map((name) => [name, meta]));

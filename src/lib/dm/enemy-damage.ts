@@ -76,6 +76,7 @@ import { hostilesNotIn, outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes
 import { neverFoughtLine, partyPrevailed } from "@/lib/dm/cast-foes-logic";
 import { idWithBlockDropped } from "@/lib/dm/id-copy-logic";
 import { moraleAfterBlow } from "@/lib/dm/morale";
+import { endOrders } from "@/lib/dm/undead-command";
 
 // The single server-side path for damage landing on an enemy. Used by the
 // damage_enemy tool AND by damage rolls carrying targetEnemyId, which the
@@ -306,6 +307,8 @@ export function settleFightState(campaign: Campaign, encounterId: string): { ite
   endFoeEffects(campaign.id, listEnemies(encounterId).map((enemy) => enemy.id));
   // What waited on a turn of this fight ends with it (condition-tick.ts).
   endTurnBoundAtFightEnd(campaign);
+  // The orders the undead were given for it too (undead-command.ts).
+  endOrders(campaign);
   // A frenzy outliving its rage costs its level of exhaustion (frenzy.ts).
   settleFrenzies(campaign);
   // Full Throttle that ended with the fight burns its knight (genre-b-steampunk-ends.ts).

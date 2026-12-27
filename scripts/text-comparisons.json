@@ -2155,7 +2155,7 @@
     "lib/dm/hazard-tools.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/hazard-tools.ts#str-list": [["key",4,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/hazard-tools.ts#toLowerCase": [["key",1,"condition label (engine vocabulary)"]],
-    "lib/dm/heal-cures.ts#str-eq": [["key",1,"condition labels (engine vocabulary): a spell row's cure word \"disease\""]],
+    "lib/dm/heal-cures.ts#str-eq": [["key",2,"condition labels (engine vocabulary): a spell row's cure word \"disease\", on a sheet and on a pet"]],
     "lib/dm/heal-spell.ts#re-word": [["table-language",1,"meaning reader: a spell's description read for whether it heals (pack rows, and a homebrew spell's free text; follow-up F)"]],
     "lib/dm/heal-spell.ts#str-eq": [["key",4,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/heal-spell.ts#toLowerCase": [["key",1,"condition label (engine vocabulary)"]],

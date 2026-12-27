@@ -10609,7 +10609,7 @@
    "anchor": null,
    "heading": "Wish",
    "status": "narrated",
-   "evidence": "Partly the GM's: Duplicating a spell of 8th level or lower casts that spell; any other effect, and the stress (2d10 necrotic per spell until a long rest, STR 3 for 2d4 days, a 33 percent chance of never casting Wish again), are the GM's. facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level,",
+   "evidence": "Partly the GM's: Duplicating a spell of 8th level or lower casts that spell; any other effect, and the stress (1d10 necrotic a level of each spell cast until a long rest, STR 3 for 2d4 days, a 33 percent chance of never casting Wish again), are the GM's. facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level,",
    "finding": null
   },
   {

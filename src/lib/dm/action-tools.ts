@@ -516,7 +516,9 @@ export function handleTakeAction(
       spend();
       // Until their next turn, attacks against them have disadvantage and
       // they have advantage on DEX saves.
-      addSheetCondition(campaign, sheet, DODGING, { untilTurnOf: sheet.id });
+      // On the sheet as `spend` left it: written from the one read before the
+      // action, the Dodge gave back the invisibility the action had just ended.
+      addSheetCondition(campaign, getSheetById(sheet.id) ?? sheet, DODGING, { untilTurnOf: sheet.id });
       // Dwarven Fortitude (a dwarf's feat): a Dodge in a fight may spend one
       // hit die to heal. Spent whenever the dwarf is hurt and has a die
       // left, since a hurt dwarf who dodges is the case the feat is for.

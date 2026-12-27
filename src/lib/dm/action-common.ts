@@ -29,7 +29,8 @@ export function addSheetCondition(
   campaign: Campaign,
   sheet: CharacterSheet,
   condition: string,
-  lasts: { rounds: number } | { untilTurnOf: string } | { untilTurnEndOf: string },
+  // Null: until something takes it off (an order to the undead, undead-command.ts).
+  lasts: { rounds: number } | { untilTurnOf: string } | { untilTurnEndOf: string } | null,
   source?: string,
   // The Stealth total a Hide was made with (src/lib/dm/enemy-search.ts).
   stealth?: number,

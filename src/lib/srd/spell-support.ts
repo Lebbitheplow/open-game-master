@@ -47,7 +47,7 @@ const ROWS: Record<string, SpellSupport> = {
   telekinesis: PARTIAL("The contested STR check against the caster's ability modifier and the moving of a creature or object are the GM's."),
   teleport: PARTIAL("The server rolls the familiarity table when move_party names the destination, deals a mishap's 3d10 force and lands the party; an associated object's six months, a false destination and how far off target lands are the GM's."),
   "time stop": NARRATED("The 1d4 + 1 turns in a row, and the spell ending when an action affects another creature, are the GM's."),
-  wish: PARTIAL("Duplicating a spell of 8th level or lower casts that spell; any other effect, and the stress (2d10 necrotic per spell until a long rest, STR 3 for 2d4 days, a 33 percent chance of never casting Wish again), are the GM's."),
+  wish: PARTIAL("Duplicating a spell of 8th level or lower casts that spell; any other effect, and the stress (1d10 necrotic a level of each spell cast until a long rest, STR 3 for 2d4 days, a 33 percent chance of never casting Wish again), are the GM's."),
   "zone of truth": PARTIAL("The CHA save on entering or starting a turn there, and each creature's awareness of it, are the GM's."),
 };
 

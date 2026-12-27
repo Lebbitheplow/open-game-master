@@ -501,6 +501,17 @@ await test("U10: an animated skeleton attacks only in self-defence until its cas
   const bidden = await shoot(far.id);
   assert.equal(bidden.ok, true, bidden.error);
 
+  // "Once given an order, the creature continues to follow it until its task is
+  // complete": the caster's next turns come and go, with no command repeated.
+  const { startTurnConditions } = await import("../src/lib/dm/condition-tick.ts");
+  for (let round = 0; round < 2; round += 1) {
+    kit.freshRound();
+    startTurnConditions(world.campaign(), world.encounter(), [necro.id]);
+    kit.giveTurn(bones.characterId);
+    const later = await shoot(far.id);
+    assert.equal(later.ok, true, `the order was forgotten as the caster's turn came round: ${later.error}`);
+  }
+
   // Too far to hear the command: refused, nothing spent.
   world.patch(bones.characterId, { conditions: [], conditionMeta: {} });
   kit.place(necro.id, 1, 1);
@@ -518,7 +529,16 @@ await test("U10: an animated skeleton attacks only in self-defence until its cas
   kit.giveTurn(bones.characterId);
   const answered = await shoot(far.id);
   assert.equal(answered.ok, true, answered.error);
+
+  // The order was for that fight: the next one asks for its own.
+  kit.giveTurn(necro.id);
+  kit.freshTurn();
+  kit.place(necro.id, 3, 3);
+  const last = await world.invoke("cast_buff", { characterId: necro.id, spell: "Animate Dead", variant: "command" });
+  assert.equal(last.ok, true, last.error);
+  assert.ok(world.sheet(bones.characterId).conditions.includes("under its caster's orders"));
   await kit.endFight();
+  assert.deepEqual(world.sheet(bones.characterId).conditions, []);
 });
 
 // U11. SRD 5.1, Find Familiar: "1st-level conjuration (ritual)", casting
