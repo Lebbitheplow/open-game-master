@@ -93,6 +93,8 @@ test("a timeline event that involves an entry outside its lifespan", () => {
     ["Aldith", "The founding", "before", 12],
     ["Aldith", "The wake", "after", 12],
   ]);
+  // Each row carries its event's own id, so the row can open that event.
+  assert.deepEqual(found.map((finding) => finding.event.id), ["e1", "e3"]);
   assert.equal(health.counts.contradictions, 2);
 });
 

@@ -6,8 +6,9 @@
 // nothing filled in than one page of the list shows. The World's rail offers
 // "World health" with the number of contradictions on it. The view lists
 // each problem under its kind with the entry as a button, tags the draft,
-// shows the long kind a step at a time, opens Secrets from a secret's row
-// and an entry from its own. A date put right takes its row off the list,
+// shows the long kind a step at a time, opens Secrets from a secret's row,
+// an entry from its own, and from an event's row that one event on the
+// Timeline, ready to edit. A date put right takes its row off the list,
 // and an empty world reads as clean. The list passes axe in the night and
 // day themes, and on a phone it does not scroll sideways and its entry
 // buttons are a finger tall.
@@ -55,7 +56,10 @@ export default {
       const patched = await api.patch(`${campaign}/world`, {
         data: {
           links: [{ id: "l_parent", from: maren.ref, to: kit.ref, label: "parent of", veracity: "known", oneway: false, rank: "" }],
-          events: [{ id: "ev_founding", title: "The founding", body: "", era: "", when: year(60), refs: [kit.ref], canon: "canon" }],
+          events: [
+            { id: "ev_founding", title: "The founding", body: "", era: "", when: year(60), refs: [kit.ref], canon: "canon" },
+            { id: "ev_fair", title: "The harvest fair", body: "", era: "", when: year(100), refs: [kit.ref], canon: "canon" },
+          ],
           secrets: [{ id: "sec_codes", title: "The warden sold the codes", subject: "", notes: "", knownBy: [], partyKnows: false }],
         },
       });
@@ -143,6 +147,32 @@ export default {
       await view.waitFor({ timeout: 30_000 });
       await kind("unkept-secret").getByRole("button", { name: "Open Secrets" }).click();
       await eventually(async () => (await t.url()).searchParams.get("view") === "secrets", { label: "Secrets opening from a secret's row" });
+
+      // An event's row opens that event on the Timeline, its form open in
+      // its place on the line; the other event stays a row.
+      await t.open(`/workshop/${id}?system=world&view=health`);
+      await view.waitFor({ timeout: 30_000 });
+      const openEvent = kind("event-outside-life").getByRole("button", { name: "Open The founding", exact: true });
+      if (t.viewport === "phone") {
+        const box = await openEvent.boundingBox();
+        check(box && box.height >= 40, `an event's "Open" is ${box?.height}px tall on a phone`);
+      }
+      await openEvent.focus();
+      await page.keyboard.press("Enter");
+      await eventually(async () => (await t.url()).searchParams.get("view") === "timeline", { label: "the Timeline opening from an event's row" });
+      const what = page.locator(`${root}input[aria-label="What happened"]`).locator("visible=true");
+      await what.waitFor({ timeout: 30_000 });
+      check((await what.count()) === 1 && (await what.inputValue()) === "The founding", `the event's own form is open: ${await what.inputValue()}`);
+      check(await what.evaluate((element) => element === document.activeElement), "the keyboard is in the opened event's form");
+      const line = page.locator(`${root}ol[aria-label="Timeline"]`).locator("visible=true");
+      check((await line.getByText("The harvest fair", { exact: true }).count()) === 1, "the other event is still a row on the line");
+      await t.shot("event-opened");
+      // The ask is spent: leaving the Timeline and coming back opens nothing.
+      await page.locator(`${root}[data-tour="world-view-health"]`).locator("visible=true").click();
+      await view.waitFor({ timeout: 30_000 });
+      await page.locator(`${root}[data-tour="world-view-timeline"]`).locator("visible=true").click();
+      await line.waitFor({ timeout: 30_000 });
+      check((await page.locator(`${root}input[aria-label="What happened"]`).locator("visible=true").count()) === 0, "coming back to the Timeline opens no form");
 
       // The date put right: the row is gone, and the rail counts one fewer.
       const fixed = await api.patch(`${campaign}/world/entities/${encodeURIComponent(maren.ref)}`, { data: { fields: { f_born: year(40), f_died: year(90) } } });

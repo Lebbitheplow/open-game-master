@@ -53,7 +53,8 @@ export type HealthFinding = {
   // falls on.
   years?: number;
   side?: "before" | "after";
-  event?: { title: string; canon: Canon };
+  // `id` is the event's own, so its row can open that one event.
+  event?: { id: string; title: string; canon: Canon };
   parent?: HealthSubject;
   secret?: { id: string; title: string };
   // The names of the type's fields, all of them empty.
@@ -125,7 +126,7 @@ export function worldHealth(doc: Pick<WorldDoc, "types" | "links" | "calendars" 
         entry: subject(live.get(ref)!),
         years: before ? span.birth! - at : at - span.death!,
         side: before ? "before" : "after",
-        event: { title: event.title, canon: event.canon },
+        event: { id: event.id, title: event.title, canon: event.canon },
       });
     }
   }

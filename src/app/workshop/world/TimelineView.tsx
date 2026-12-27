@@ -1,7 +1,7 @@
 "use client";
 
 import { CalendarPlus, Check, Pencil, Plus, Trash2, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { Select } from "@/components/ui/Select";
@@ -20,11 +20,18 @@ import { useT, useTp } from "@/lib/locale";
 
 const blankEvent = (calendarId: string): WorldEvent => ({ id: "", title: "", body: "", era: "", when: { calendarId, yearNum: null, year: "" }, refs: [], canon: "canon" });
 
-export function TimelineView({ api, world, onOpen }: { api: WorldApi; world: WorldState; onOpen: (ref: string) => void }) {
+// `openEvent` is an event another view asked for by its id (a World Health
+// row): its form opens in its place on the line, and `onOpenedEvent` tells
+// the panel the ask was taken, so coming back to the Timeline later opens
+// nothing.
+export function TimelineView({ api, world, onOpen, openEvent, onOpenedEvent }: { api: WorldApi; world: WorldState; onOpen: (ref: string) => void; openEvent?: string | null; onOpenedEvent?: () => void }) {
   const t = useT();
   const tp = useTp();
   const { doc, entities } = world;
-  const [editing, setEditing] = useState<WorldEvent | null>(null);
+  const [editing, setEditing] = useState<WorldEvent | null>(() => (openEvent ? world.doc.events.find((event) => event.id === openEvent) ?? null : null));
+  useEffect(() => {
+    if (openEvent) onOpenedEvent?.();
+  }, [openEvent, onOpenedEvent]);
   const [calendar, setCalendar] = useState<Calendar | null>(null);
   const byRef = useMemo(() => new Map(entities.map((entity) => [entity.ref, entity])), [entities]);
   const events = sortEvents(doc.events, doc.calendars);
