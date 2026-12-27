@@ -10,6 +10,7 @@ import { requestDmMessage } from "@/lib/dm/model";
 import { extractStoryText } from "@/lib/story-prompt";
 import { stripToolText } from "@/lib/dm/tool-text";
 import {
+  brokenGrapples,
   buildCorrectionPrompt,
   fightStartOwed,
   guardOutcomes,
@@ -144,10 +145,15 @@ async function readNarration(
   // The actual end-turn tools/control and the player's own words are handled
   // by the engine; narration is only checked and corrected here.
   return {
-    contradictions: ruleClaims(
-      claims.filter((claim) => kinds.includes(claim.kind) && claim.kind !== "deed"),
-      outcomes,
-    ),
+    contradictions: [
+      ...ruleClaims(
+        claims.filter((claim) => kinds.includes(claim.kind) && claim.kind !== "deed"),
+        outcomes,
+      ),
+      // A grapple the prose breaks while the board holds it: read from the
+      // words, since the reader has no claim for it.
+      ...(campaign.gameSettings.narrationGuard ? brokenGrapples(parts.join("\n\n"), liveStateFor(campaign.id), campaign.gameSettings.tableLanguage) : []),
+    ],
     lines: claims.flatMap((claim) => (claim.kind === "speaker" ? [spokenClaim(claim)] : [])),
     keptQuotes: waiting ? claims.flatMap((claim) => (claim.kind === "turn_over" ? [claim.quote] : [])) : [],
     // A deed is no contradiction: the turn notes the ones nothing recorded
