@@ -8,7 +8,7 @@ import { publicEncounter } from "@/lib/db/encounter-view";
 import { listEndedFights, listEnemies, type Encounter } from "@/lib/db/encounters";
 import { listLocations, type CampaignLocation } from "@/lib/db/locations";
 import { listAllMessages, type CampaignMessage } from "@/lib/db/messages";
-import { listCastNpcs, listNpcs } from "@/lib/db/npcs";
+import { listCastNpcs, listNpcs, type Npc } from "@/lib/db/npcs";
 import { overworldView } from "@/lib/db/overworld";
 import { getParty } from "@/lib/db/party";
 import { listQuests } from "@/lib/db/quests";
@@ -19,12 +19,14 @@ import { travellingPicture, type PictureBudget } from "@/lib/db/species-picture-
 import { defaultSkinFor } from "@/lib/battlemap/skins";
 import { shownTerrain } from "@/lib/battlemap/unseen";
 import { readCodexBook } from "@/lib/codex/codex";
+import { isKnockedOut } from "@/lib/dm/knockout";
 import { readTableLine } from "@/lib/dm/party-split-logic";
 import { questsVisibleTo } from "@/lib/dm/quest-logic";
 import type { ExportReader } from "@/lib/export/export-collect";
 import {
   CAMPAIGN_DATA_FORMAT,
   CAMPAIGN_DATA_VERSION,
+  foeEnd,
   lastSaid,
   seenTerrain,
   splitsFrom,
@@ -241,10 +243,12 @@ function fightOf(
   gm: boolean,
   ever: ReadonlyMap<string, { id: string; name: string }>,
   people: ReadonlyMap<string, string>,
+  cast: ReadonlyMap<string, Npc>,
   place: PlaceRefData | null,
 ): FightData {
   const map = getBattleMapForEncounter(fight.id);
   const enemies = listEnemies(fight.id);
+  const rows = new Map(enemies.map((enemy) => [enemy.id, enemy]));
   const persons = new Map(enemies.map((enemy) => [enemy.id, enemy.npcId ?? ""]));
   const view = publicEncounter(fight, enemies, { enemyNumbers: gm, hiddenRefIds: map ? listHiddenRefIds(map.id) : [] });
   // The initiative order holds everyone who fought; a fight that ended before
@@ -263,9 +267,24 @@ function fightOf(
       const person = persons.get(enemy.id) ?? "";
       // A cast person under another name is a secret the players' copy keeps.
       const named = people.has(person) && (gm || people.get(person) === enemy.name);
+      const row = rows.get(enemy.id);
+      // The side the fight kept for the row (combat-sides-logic.ts), not a
+      // spell's hold: a creature the party dominated was fought and turned.
+      const ally = fight.sides[enemy.id] === "party";
+      const state = named ? cast.get(person)?.state : undefined;
+      const end = foeEnd({
+        status: enemy.status,
+        knockedOut: Boolean(row && isKnockedOut(row)),
+        ally,
+        outcome: fight.outcome,
+        routed: Boolean(row?.broken),
+        held: state?.custody === "captive" && state.condition !== "dead" ? (state.restraint === "none" ? "captured" : "bound") : null,
+      });
       return {
         name: enemy.name,
+        side: ally ? ("ally" as const) : ("foe" as const),
         status: enemy.status,
+        ...(end ? { end } : {}),
         type: enemy.type,
         cr: enemy.cr,
         ...(enemy.slug ? { creature: enemy.slug } : {}),
@@ -273,6 +292,7 @@ function fightOf(
         ...(gm ? { maxHp: enemy.maxHp, ac: enemy.ac, ...(enemy.hidden ? { hidden: true as const } : {}) } : {}),
       };
     }),
+    ending: fight.endReason,
     board: boardOf(campaign, map, gm),
   };
 }
@@ -304,6 +324,7 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
   const people = peopleOf(campaign, reader, messages, shown, gm, portraits);
   const names = new Map(people.map((person) => [person.id, person.name]));
   const ever = partyEver(campaignId, sheets);
+  const cast = new Map(listCastNpcs(campaignId).map((npc) => [npc.id, npc]));
   const moves = messages.filter((message) => message.locationId);
   const fights = listEndedFights(campaignId).map((fight) =>
     fightOf(
@@ -312,6 +333,7 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
       gm,
       ever,
       names,
+      cast,
       // A fight from before its place was kept: the last place a passage had
       // moved the party to by the time it was over.
       placeById(fight.locationId ?? moves.filter((message) => message.createdAt <= fight.updatedAt).at(-1)?.locationId),

@@ -26,6 +26,11 @@ export function addPlayColumns(db: SqliteDatabase) {
     // back to a later fight has had the time since to come to and to rest
     // (issue #667, src/lib/dm/foe-return.ts). NULL while it runs.
     ["ended_instant", `INTEGER`],
+    // How the fight ended in the story's words, as end_encounter's reason
+    // gave it ("the rite sealed it beneath the chapel"). The call took the
+    // words and kept none of them, so a foe left alive at a victory read as
+    // nothing at all in the record (arc run 2026-12-26, F209).
+    ["end_reason", `TEXT NOT NULL DEFAULT ''`],
     // Where the party stood as the board was laid (locations.id), so a fight
     // can still be told by its place once the party has moved on. NULL on a
     // row from before it was kept, and at a table with no place on record.

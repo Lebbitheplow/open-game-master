@@ -136,9 +136,27 @@ export type BoardData = {
   lights: Array<{ x: number; y: number; bright: number; dim: number }>;
 };
 
+// How a fight left one of its combatants, as the record has it:
+//   killed       dead
+//   knocked_out  left lying at 0 hit points, alive
+//   fled         got away, or ran when its nerve broke
+//   yielded      alive when the fight was called off (a truce)
+//   captured     a person the record holds as somebody's prisoner
+//   bound        the same, tied, chained or locked up
+//   overcome     alive, and beaten some other way, at a fight the party won:
+//                `ending` on the fight says how (sealed, banished, talked down)
+//   unbeaten     alive at a fight the party fled or lost
+//   stood        an ally still on their feet at the end
+// Absent where the record cannot say (a fight the lead cut short).
+export type FoeEnd = "killed" | "knocked_out" | "fled" | "yielded" | "captured" | "bound" | "overcome" | "unbeaten" | "stood";
+
 export type FoeData = {
   name: string;
+  // "ally": it fought beside the party (somebody travelling with it, or one
+  // the story brought over). "foe": everything else in the list.
+  side: "foe" | "ally";
   status: string;
+  end?: FoeEnd;
   type: string;
   cr: number;
   // The stat block it fights with, where the table has seen what it is.
@@ -160,7 +178,12 @@ export type FightData = {
   // Everyone of the party who fought in it. An id that is not in `party` is
   // somebody who has left since.
   heroes: Array<{ id: string; name: string }>;
+  // Every creature of the fight that was not of the party itself, friend
+  // (`side`) or foe.
   foes: FoeData[];
+  // How it ended in the story's words, as whoever ran the fight gave them;
+  // "" when they gave none.
+  ending: string;
   board: BoardData | null;
 };
 
@@ -272,6 +295,45 @@ export function splitsFrom(
     }
   }
   return out;
+}
+
+// How a fight left one combatant (FoeEnd). `held`: what the record holds of
+// the person it was, if they are somebody's prisoner now. `routed`: its nerve
+// broke and it ran (morale), which is flight whatever the fight's outcome.
+export function foeEnd(input: {
+  status: string;
+  knockedOut: boolean;
+  ally: boolean;
+  outcome: string;
+  routed: boolean;
+  held: "captured" | "bound" | null;
+}): FoeEnd | undefined {
+  if (input.status === "dead") {
+    return "killed";
+  }
+  if (input.knockedOut) {
+    return "knocked_out";
+  }
+  if (input.ally) {
+    return input.status === "fled" ? "fled" : "stood";
+  }
+  const lost = input.outcome === "party_fled" || input.outcome === "party_defeated";
+  if (input.status === "fled") {
+    // A fight called off, fled from or lost marks its survivors gone from
+    // the board, which is the same mark as flight (enemy-damage.ts
+    // finishEncounter): the outcome says which it was.
+    return input.routed ? "fled" : input.outcome === "truce" ? "yielded" : lost ? "unbeaten" : "fled";
+  }
+  if (input.held) {
+    return input.held;
+  }
+  if (input.outcome === "truce") {
+    return "yielded";
+  }
+  if (lost) {
+    return "unbeaten";
+  }
+  return input.outcome === "victory" || input.outcome === "enemies_fled" ? "overcome" : undefined;
 }
 
 // A player's board: a square nobody of the party ever saw is blank.

@@ -12,7 +12,8 @@ import { suite } from "./lib/enforce-harness.mjs";
 
 const { test, finish } = suite("test-campaign-data");
 
-const { splitsFrom, lastSaid, seenTerrain } = await import("../src/lib/export/campaign-data-logic.ts");
+const { splitsFrom, lastSaid, seenTerrain, foeEnd } = await import("../src/lib/export/campaign-data-logic.ts");
+const { handleNpcState } = await import("../src/lib/dm/npc-state-tools.ts");
 const { collectCampaignData } = await import("../src/lib/export/campaign-data.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const encounters = await import("../src/lib/db/encounters.ts");
@@ -54,6 +55,23 @@ await test("a split is told by who stood where, after which fight, and where the
 await test("what somebody said is kept once, latest last, and an unseen square is blank", () => {
   assert.deepEqual(lastSaid(["One.", "Two.", " One. ", "", "Three."], 2), ["One.", "Three."]);
   assert.equal(seenTerrain(".#~.", new Set([0, 2])), ". ~ ");
+});
+
+await test("how a fight left a combatant is read from its row, the fight's outcome and its side", () => {
+  const end = (over) => foeEnd({ status: "alive", knockedOut: false, ally: false, outcome: "victory", routed: false, held: null, ...over });
+  assert.equal(end({ status: "dead" }), "killed");
+  assert.equal(end({ knockedOut: true }), "knocked_out");
+  assert.equal(end({}), "overcome", "alive at a fight the party won: bound, sealed, talked down");
+  assert.equal(end({ held: "bound" }), "bound");
+  assert.equal(end({ status: "fled" }), "fled");
+  // A truce marks its survivors gone from the board, the same mark as flight.
+  assert.equal(end({ status: "fled", outcome: "truce" }), "yielded");
+  assert.equal(end({ status: "fled", outcome: "truce", routed: true }), "fled", "one whose nerve broke ran");
+  assert.equal(end({ status: "fled", outcome: "party_fled" }), "unbeaten");
+  assert.equal(end({ outcome: "party_defeated" }), "unbeaten");
+  assert.equal(end({ outcome: "aborted" }), undefined, "a fight the lead cut short says nothing");
+  assert.equal(end({ ally: true }), "stood");
+  assert.equal(end({ ally: true, status: "dead" }), "killed");
 });
 
 // ---- a table that split up, fought apart and met again ----
@@ -315,6 +333,38 @@ await test("past the file's room the party's portraits come first", () => {
   assert.equal(data.portraitsLeftOut, 2);
   for (const hero of heroes) wears(hero, null);
   for (const one of crowd) npcs.setNpcPortrait(one, "");
+});
+
+// ---- who fought on which side, and how the fight left each of them ----
+
+await test("an ally is told from a foe, and a foe left alive says how the fight ended for it", async () => {
+  // The run's last fight: the party's friend on the board beside it, and a
+  // villain sealed by a rite, alive at a victory (arc run 2026-12-26).
+  npcs.upsertNpc({ campaignId: id, name: "Vesh", trait: "a young scholar" });
+  const travels = handleNpcState(world.campaign(), JSON.stringify({ name: "Vesh", withParty: true }));
+  assert.ok(travels.ok, travels.error);
+  const started = await world.invoke("start_encounter", { enemies: [{ monster: "ogre", name: "The Tidefather" }, { monster: "goblin", name: "The Thrall" }] });
+  assert.ok(started.ok, started.error);
+  const fightId = world.encounter().id;
+  const rows = world.enemies();
+  assert.ok(rows.some((row) => row.displayName === "Vesh"), "the friend took the field");
+  encounters.patchEnemyHp(rows.find((row) => row.displayName === "The Thrall").id, 0, "dead");
+  const reason = "Ilvane's completed binding rite sealed the Tidefather beneath the chapel again.";
+  const ended = await world.invoke("end_encounter", { outcome: "victory", reason });
+  assert.ok(ended.ok, ended.error);
+  assert.equal(encounters.getEncounter(fightId).endReason, reason, "the reason is kept with the fight");
+  for (const data of [players(), gms()]) {
+    const last = data.fights.at(-1);
+    assert.equal(last.id, fightId);
+    assert.equal(last.ending, reason);
+    const by = Object.fromEntries(last.foes.map((foe) => [foe.name, [foe.side, foe.status, foe.end]]));
+    assert.deepEqual(by, { Vesh: ["ally", "alive", "stood"], "The Tidefather": ["foe", "alive", "overcome"], "The Thrall": ["foe", "dead", "killed"] }, data.copy);
+    assert.ok(!last.heroes.some((hero) => hero.name === "Vesh"), "an ally is no hero of the party");
+    for (const earlier of data.fights.slice(0, -1)) {
+      assert.equal(earlier.ending, "");
+      assert.ok(earlier.foes.every((foe) => foe.side === "foe" && foe.end === "overcome"), "a fight with no friend in it");
+    }
+  }
 });
 
 // ---- the door ----
