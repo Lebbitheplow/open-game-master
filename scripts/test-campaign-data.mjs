@@ -573,9 +573,16 @@ await test("the GM's copy holds the story plan and its villain; a player's holds
   ]);
   assert.equal(whole.story.acts[0].recap, "RECAP-ONE the party went under.");
   assert.deepEqual(whole.story.cast.map((entry) => [entry.name, entry.person]), [["Vesh", vesh.id], ["Osseth the Unbending", null]], "a planned person is the person of the file once the story has brought them on");
+  // A link a row keeps from an earlier saga names somebody else's entry in
+  // this one (the run's Vesh held the id that became her dead mentor's):
+  // the person is found by name, and nobody is dead by a stale link.
+  getDatabase().prepare(`UPDATE npcs SET arc_cast_id = 'np2' WHERE id = ?`).run(vesh.id);
+  getDatabase().prepare(`UPDATE npcs SET arc_cast_id = 'np1' WHERE id = ?`).run(tamsin.id);
+  assert.deepEqual(gms().story.cast.map((entry) => [entry.name, entry.person]), [["Vesh", vesh.id], ["Osseth the Unbending", null]]);
+  assert.equal(whole.story.saga, 1);
 
   const mine = players();
-  assert.deepEqual(mine.story, { acts: [{ number: 1, saga: 1, title: "The Ferry House", recap: "RECAP-ONE the party went under." }, { number: 2, saga: 1, title: "The Drowned Quarter", recap: "" }] }, "the acts played, by the names on their cards");
+  assert.deepEqual(mine.story, { saga: 1, acts: [{ number: 1, saga: 1, title: "The Ferry House", recap: "RECAP-ONE the party went under." }, { number: 2, saga: 1, title: "The Drowned Quarter", recap: "" }] }, "the acts played, by the names on their cards");
   const text = JSON.stringify(mine);
   for (const secret of ["STAKES-WORDS", "FINALE-WORDS", "BEAT-ONE", "BEAT-TWO", "MILESTONE-ONE", "ACT-THREE-TITLE", "AGENDA-WORDS", "SAGA-TITLE", "Wardenless", "Tidefather, a thing"]) {
     assert.ok(!text.includes(secret), `the players' copy holds ${secret}`);

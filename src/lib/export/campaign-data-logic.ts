@@ -250,6 +250,11 @@ export type StoryCastData = {
 // The story as it was planned and told. A player's copy holds what the table
 // was told (the acts); the GM's copy holds the plan behind it.
 export type StoryData = {
+  // The saga the story is in, counted from 1: a sequel is 2. `acts` holds
+  // the acts of every saga; the plan below is this saga's alone, so on a
+  // campaign whose sequel is already planned it is the plan of what comes
+  // next, and what was played is in `earlier`.
+  saga: number;
   acts: StoryActData[];
   // GM's copy only.
   title?: string;
@@ -262,8 +267,9 @@ export type StoryData = {
   finaleBoss?: { name: string; detail: string } | null;
   // How the table ended the saga's conflict before its planned last act.
   concluded?: string;
-  // The sagas played before this one, oldest first.
-  earlier?: Array<{ title: string; resolution: string }>;
+  // The sagas played before this one, oldest first, each by its number, its
+  // title and how it ended.
+  earlier?: Array<{ saga: number; title: string; resolution: string }>;
   cast?: StoryCastData[];
 };
 
@@ -413,7 +419,7 @@ export function storyFrom(
   arc: StoryArc | null,
   played: ReadonlyArray<{ act: number | null; saga: number | null }>,
   gm: boolean,
-  personOf: (cast: { id: string; name: string }) => string | null,
+  personOf: (cast: { id: string; name: string; role: string }) => string | null,
 ): StoryData | null {
   if (!arc) {
     return null;
@@ -464,9 +470,10 @@ export function storyFrom(
   }
   const listed = [...acts.values()].sort((a, b) => a.saga - b.saga || a.number - b.number);
   if (!gm) {
-    return { acts: listed };
+    return { saga: now, acts: listed };
   }
   return {
+    saga: now,
     acts: listed,
     title: arc.saga?.title ?? "",
     premise: arc.premise,
@@ -475,7 +482,7 @@ export function storyFrom(
     finale: arc.finale,
     finaleBoss: arc.saga?.finaleBoss ?? null,
     ...(arc.saga?.concluded ? { concluded: arc.saga.concluded } : {}),
-    earlier: (arc.saga?.priorSagas ?? []).map((saga) => ({ title: saga.title, resolution: saga.resolution })),
+    earlier: (arc.saga?.priorSagas ?? []).map((saga, index) => ({ saga: index + 1, title: saga.title, resolution: saga.resolution })),
     cast: arc.cast.map((entry) => {
       const planned = withoutDeadNote(entry.name);
       return { name: planned.name, role: entry.role, agenda: entry.agenda, notes: entry.notes ?? "", status: entry.status, person: personOf(entry), ...(planned.dead ? { dead: true as const } : {}) };

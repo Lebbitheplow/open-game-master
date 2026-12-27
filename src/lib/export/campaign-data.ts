@@ -8,7 +8,7 @@ import { publicEncounter } from "@/lib/db/encounter-view";
 import { listEndedFights, listEnemies, type Encounter } from "@/lib/db/encounters";
 import { listLocations, type CampaignLocation } from "@/lib/db/locations";
 import { listAllMessages, type CampaignMessage } from "@/lib/db/messages";
-import { listCastNpcs, listNpcs, sameTitledNpc, type Npc } from "@/lib/db/npcs";
+import { listCastNpcs, listNpcs, npcNamedIn, sameTitledNpc, type Npc } from "@/lib/db/npcs";
 import { overworldView } from "@/lib/db/overworld";
 import { getParty } from "@/lib/db/party";
 import { listQuests } from "@/lib/db/quests";
@@ -200,7 +200,9 @@ function peopleOf(
 ): { people: PersonData[]; toldAs: Map<string, string> } {
   const book = readCodexBook(campaign, { userId: reader.userId, steersStory: gm, storyteller: gm && reader.storytellerSecrets });
   const rows = new Map(listCastNpcs(campaign.id).map((npc) => [npc.id, npc]));
-  const plannedDead = new Set((campaign.storyArc?.cast ?? []).filter((entry) => withoutDeadNote(entry.name).dead).map((entry) => entry.id));
+  // The people the plan names as dead from the start, by name: the link a
+  // row keeps to the plan's cast is by an id a sequel hands to someone else.
+  const plannedDead = new Set((campaign.storyArc?.cast ?? []).map((entry) => withoutDeadNote(entry.name)).filter((planned) => planned.dead).map((planned) => textKey(planned.name)));
   const listed = book.entries.flatMap((entry) => {
     const npc = entry.kind === "person" ? rows.get(entry.id) : undefined;
     return npc ? [{ entry, npc }] : [];
@@ -244,7 +246,11 @@ function peopleOf(
       // What the record says is the GM's to know, unless the table saw it:
       // a death in a fight, or a name (theirs, or the plan's for them) that
       // said so from the start.
-      const dead = records.some((one) => withoutDeadNote(one.npc.name).dead || plannedDead.has(one.npc.arcCastId) || (one.npc.state.condition === "dead" && (gm || fallen.has(one.npc.id))));
+      const dead = records.some(
+        (one) =>
+          [one.npc.name, ...one.npc.aliases].some((name) => withoutDeadNote(name).dead || plannedDead.has(textKey(withoutDeadNote(name).name))) ||
+          (one.npc.state.condition === "dead" && (gm || fallen.has(one.npc.id))),
+      );
       return {
         id: npc.id,
         name: told.name,
@@ -455,8 +461,10 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
     chapters: chapters.map((chapter) => ({ number: chapter.index, title: chapter.title, summary: chapter.summary, closed: chapter.status === "closed", act: chapter.act, saga: chapter.act ? (chapter.saga ?? 1) : null })),
     // The act under way counts as played before its chapter has a name.
     story: storyFrom(campaign.storyArc, everyChapter, gm, (entry) => {
-      const planned = textKey(withoutDeadNote(entry.name).name);
-      const row = castRows.find((npc) => npc.arcCastId === entry.id) ?? castRows.find((npc) => [npc.name, ...npc.aliases].some((name) => textKey(withoutDeadNote(name).name) === planned));
+      // By name, a name they answer to, or their name with a title beside
+      // it: never by the id a row keeps of the plan's cast, which a sequel
+      // hands to someone else.
+      const row = npcNamedIn(castRows, withoutDeadNote(entry.name).name, entry.role);
       return row && names.has(personId(row.id)) ? personId(row.id) : null;
     }),
     portraitsLeftOut: portraits.skipped,

@@ -211,12 +211,15 @@ function bootstrapAgency(
   // A planned name's note that they are dead is no part of the name
   // (entity-logic.ts withoutDeadNote); linked, it is their condition.
   const answersTo = new Set([npc.name, ...npc.aliases].map((name) => textKey(withoutDeadNote(name).name)));
-  const cast = !npc.arcCastId
-    ? campaign.storyArc?.cast?.find((entry) => {
-        const planned = withoutDeadNote(entry.name).name;
-        return entry.status !== "gone" && (answersTo.has(textKey(planned)) || sameUnderTitle({ name: planned, described: entry.role }, { name: npc.name, described: describedAs(npc) }));
-      })
-    : undefined;
+  // Found by name every time, not only for a row with no link yet: a sequel
+  // numbers its cast from one again, so a link made under the last saga
+  // names somebody else's entry in this one (the run's Vesh was linked to
+  // the entry that had become her dead mentor's, arc run 2026-12-26).
+  const named = campaign.storyArc?.cast?.find((entry) => {
+    const planned = withoutDeadNote(entry.name).name;
+    return entry.status !== "gone" && (answersTo.has(textKey(planned)) || sameUnderTitle({ name: planned, described: entry.role }, { name: npc.name, described: describedAs(npc) }));
+  });
+  const cast = named && named.id !== npc.arcCastId ? named : undefined;
   if (cast) {
     patch.arcCastId = cast.id;
     const planned = withoutDeadNote(cast.name);
