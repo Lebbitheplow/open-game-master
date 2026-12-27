@@ -21,7 +21,10 @@
 //     is restored when there is one;
 //   - after a turn or a warm-up, a first message with no snapshot is saved;
 //   - a server that keeps the slot and still cannot go back to the first
-//     message (below) has it put back after each turn, while the table reads.
+//     message (below) has it put back after each turn, while the table reads;
+//   - after a turn the next one's prompt is read ahead as far as it is known
+//     (src/lib/dm/turn-ahead.ts), and for such a server the slot is saved
+//     again when that took much reading, so the file follows the story.
 //
 // A model with a recurrent state (Qwen4, and hybrids like it) cannot drop the
 // end of a prompt: llama-server goes back only to a checkpoint it made on the
@@ -31,6 +34,13 @@
 // 65K tokens again, 122 to 148 seconds on a BC-250 (2026-12-22). A snapshot
 // written at a turn's end has lost that checkpoint too, so for such a server
 // it is written right after a turn's first call.
+// That one file was then put back after every turn of a recorded campaign
+// (2026-12-26: 3 saves, 178 restores), and it held the first turn's prompt:
+// its only checkpoint the next turn could use was the one at the end of the
+// rules, so each turn read 7,500 to 24,000 tokens again. It is now written
+// again after a read-ahead that had much to read (keepPromptAhead), with the
+// checkpoint that request left at the end of the standing state and the
+// transcript.
 // A server that does not offer it is asked once and left alone, but for its
 // slots: with two or more, a table's turns and the helper calls still keep
 // apart (Narrator.actions).
@@ -69,6 +79,12 @@ const STORE_SETTING = "promptSnapshots";
 // A call that reused less than this of a restored prompt restored the wrong
 // one: the file is forgotten and written again.
 const REUSED_AT_LEAST_TOKENS = 1_000;
+// A read-ahead that read more than this past its snapshot has the slot saved
+// again. A save writes more than a gigabyte (1.2 to 1.4 GB for a 60K-token
+// prompt, two seconds), and a turn adds about a thousand tokens of
+// transcript, so this is one save in four or five turns, and one after each
+// change of the standing state.
+const RESAVE_AFTER_TOKENS = 4_000;
 
 type Narrator = {
   id: string;
@@ -452,6 +468,36 @@ export async function keepPromptHead(address: NarratorAddress, campaignId: strin
     return Boolean(entry?.clean);
   }
   return entry ? true : writeSnapshot(narrator, slot, key, { clean });
+}
+
+// After a read-ahead on the table's slot (turn-warmup.ts): the slot holds
+// the next turn's prompt up to the moment, with the server's checkpoint at
+// its end. Saved when no snapshot serves, and for a server that forgets when
+// the request had much to read; then marked as put back, so the turn's first
+// call goes on from it instead of restoring the file. Never throws.
+export async function keepPromptAhead(
+  address: NarratorAddress,
+  campaignId: string,
+  key: string,
+  read: { readTokens?: number; fight?: string },
+): Promise<void> {
+  const narrator = knownNarrator(address);
+  if (!narrator?.actions) {
+    return;
+  }
+  const slot = tableSlot(narrator, campaignId);
+  if (narrator.holds.get(slot) !== key) {
+    return;
+  }
+  const fight = read.fight ? createHash("sha1").update(read.fight).digest("hex").slice(0, 12) : undefined;
+  const entry = readEntries(narrator).find((candidate) => candidate.key === key);
+  const stale = forgets(narrator) ? !snapshotServes(entry, fight) || (read.readTokens ?? 0) > RESAVE_AFTER_TOKENS : !entry;
+  if (stale) {
+    await writeSnapshot(narrator, slot, key, { clean: true, ...(fight ? { fight } : {}) });
+  }
+  if (narrator.holds.get(slot) === key) {
+    narrator.fresh.add(slot);
+  }
 }
 
 // Puts a slot back to its first message while the table reads, once until

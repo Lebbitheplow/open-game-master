@@ -259,7 +259,10 @@ await test("After a turn that starts a fight, the next turn's first message and 
     assert.equal(model.requests.length, 3, "no warm-up, or more than one");
     const warm = model.requests[2];
     assert.ok(warm.max_tokens <= 16, `the warm-up asked for ${warm.max_tokens} tokens; it needs none`);
-    assert.equal(warm.messages.length, 2);
+    // The next turn's prompt up to the round (src/lib/dm/turn-ahead.ts):
+    // the rules, the fight's rules, the standing state and the transcript.
+    assert.match(String(warm.messages.at(-1).content), /The table is reading/);
+    assert.match(String(warm.messages[1].content), /^=== THIS FIGHT ===/, "the fight's rules were not read ahead after the rules");
     assert.equal(warm.messages[0].content, model.requests[0].messages[0].content, "the rules changed with the fight's start (issue 1401)");
     assert.ok(warm.tools.some((tool) => tool.function.name === "enemy_attack"), "the warm-up was not the fight's tool list");
 
@@ -268,9 +271,15 @@ await test("After a turn that starts a fight, the next turn's first message and 
     assert.equal(model.requests[0].messages[0].content, warm.messages[0].content, "the next turn's first message is not the one sent ahead");
     assert.deepEqual(model.requests[0].tools, warm.tools, "the next turn's tools are not the ones sent ahead");
     assert.match(String(model.requests[0].messages[1].content), /^=== THIS FIGHT ===\nCombat rules \(an encounter is active\):/, "the fight's rules are not the message after the rules");
-    // Nothing changed this turn: nothing more is sent ahead.
-    await new Promise((resolve) => setTimeout(resolve, 100));
-    assert.equal(model.requests.length, 1, "a warm-up went out with nothing to read ahead");
+    // The rules and the tools did not change this turn: what goes ahead is
+    // the transcript the turn added, never the rules alone.
+    const until2 = Date.now() + 5_000;
+    while ((model.requests.length < 2 || globalThis.__odmTurnWarmups?.size) && Date.now() < until2) {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    }
+    assert.equal(model.requests.length, 2, "the next turn was not read ahead once");
+    assert.ok(model.requests[1].messages.length > model.requests[0].messages.length - 2, "only the rules were read ahead");
+    assert.deepEqual(model.requests[1].messages.slice(0, 3), model.requests[0].messages.slice(0, 3), "what was read ahead does not open as the turn did");
   } finally {
     process.env.DM_TURN_WARMUP = "0";
     await kit.endFight();
@@ -294,7 +303,11 @@ await test("A fight that begins with an enemy up, or ends, mid-turn changes the 
   await settleQueue(world.campaignId);
   const names = (request) => (request.tools ?? []).map((tool) => tool.function?.name);
   const head = (request) => request.messages[0].content;
-  const sentAhead = () => model.requests.filter((request) => request.messages.length === 2 && /The table is reading/.test(String(request.messages[1].content)));
+  // After a turn the next one's prompt is read ahead up to the moment
+  // (src/lib/dm/turn-ahead.ts); what must never go is the rules alone, read
+  // again under a first message the narrator holds.
+  const readAhead = () => model.requests.filter((request) => /The table is reading/.test(String(request.messages.at(-1).content)));
+  const sentAhead = () => readAhead().filter((request) => request.messages.length === 2);
   // Past the turn's own end and the check the table's events schedule a
   // moment later (scheduleNextTurnCheck), which would send ahead too.
   const quiet = async () => {
@@ -340,6 +353,8 @@ await test("A fight that begins with an enemy up, or ends, mid-turn changes the 
     assert.equal(fightBegan(played), 1, "the call that plays the goblin was not told the fight's rules");
     assert.equal(fightBegan(told), 1, "the fight's rules were said more than once");
     assert.deepEqual(sentAhead(), [], "the fight's first message was read again after the turn that sent it");
+    assert.ok(readAhead().every((request) => head(request) === head(played) && fightRulesAhead(request)), "what was read ahead is not the fight's rules after the rules");
+    assert.deepEqual(readAhead().at(-1)?.tools, played.tools, "the next turn was read ahead behind another tool list");
     const exploring = head(opening);
     const fighting = head(played);
     const fightTools = played.tools;
@@ -377,9 +392,10 @@ await test("A fight that begins with an enemy up, or ends, mid-turn changes the 
     assert.equal(head(after), fighting, "the call after the fight's end changed the first message");
     // The swap happens once, at the turn's end: the warm-up sends the calm
     // list and first message ahead, and the next turn starts with them.
-    assert.equal(sentAhead().length, 1, "the list of no fight was not sent ahead after the turn that ended the fight");
-    const calmTools = sentAhead()[0].tools;
-    assert.ok(!names(sentAhead()[0]).includes("enemy_attack") && names(sentAhead()[0]).includes("start_encounter"), "what was sent ahead was not the list of no fight");
+    assert.equal(readAhead().length, 1, "the list of no fight was not sent ahead after the turn that ended the fight");
+    const calmTools = readAhead()[0].tools;
+    assert.ok(!names(readAhead()[0]).includes("enemy_attack") && names(readAhead()[0]).includes("start_encounter"), "what was sent ahead was not the list of no fight");
+    assert.ok(!fightRulesAhead(readAhead()[0]), "the fight's rules were read ahead after its end");
 
     model.script([reply({ text: "Dust settles in the loft." })]);
     await model.turn(world, "I catch my breath.", alden.id, alden.userId);

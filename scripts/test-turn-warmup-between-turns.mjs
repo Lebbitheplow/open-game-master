@@ -55,7 +55,9 @@ const sse = (res, deltas) => {
   res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: "stop" }] })}\n\n`);
   res.end("data: [DONE]\n\n");
 };
-const isWarmup = (body) => body.messages?.length === 2 && /The table is reading/.test(String(body.messages[1].content));
+// Sent ahead: the rules alone, or after a turn the next turn's prompt up to
+// the moment (src/lib/dm/turn-ahead.ts), closed by the same short message.
+const isWarmup = (body) => /The table is reading/.test(String(body.messages?.at(-1)?.content));
 const server = http.createServer((req, res) => {
   const chunks = [];
   req.on("data", (chunk) => chunks.push(chunk));
@@ -189,8 +191,11 @@ await check("someone sitting down at a table the narrator holds nothing of (a re
   say(campaign, "I search the body.");
   await startDmTurn(campaign.id);
   await sleep(2_000);
-  // What a restart forgets: what the narrator was last sent.
+  // What a restart forgets: what the narrator was last sent, what was read
+  // ahead after the turn, and the state the turn built its prompt from.
   globalThis.__odmTurnHeads?.clear();
+  globalThis.__odmTurnsRead?.clear();
+  globalThis.__odmTurnPrompts?.clear();
   const mark = log.length;
   const leave = subscribe(campaign.id, () => {}, lead.id);
   const warmed = await warmupsAfter(mark);

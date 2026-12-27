@@ -85,6 +85,7 @@ import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import { placeTree } from "@/lib/overworld/places";
 import { placeStateLinesFor } from "@/lib/world/place-changes";
 import { narratorKeepsPromptStart, noteTurnReuse, takeTurnHead } from "@/lib/dm/turn-warmup";
+import { rememberTurnPrompt } from "@/lib/dm/turn-ahead";
 import { regionLinesFor } from "@/lib/db/overworld-here";
 import { ensureInitiativeProgress } from "@/lib/dm/encounter-tools";
 import { askForInitiative } from "@/lib/dm/initiative-ask";
@@ -612,6 +613,8 @@ export async function openTurn(
   // marks them answered only when the turn succeeds.
   turn.playerWhisperIds = pendingWhispers.map((whisper) => whisper.id);
   saveDmTurn(turn);
+  // What the next turn's prompt is read ahead from (src/lib/dm/turn-ahead.ts).
+  rememberTurnPrompt(campaignId, promptState, conversation);
   // A fight still collecting initiative that no call of the model opened (a
   // companion turning on the party, issue 503) or whose opening asked nobody:
   // the players who roll their own dice get their cards now, and the model
