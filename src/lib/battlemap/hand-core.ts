@@ -15,6 +15,7 @@ import type { OrderEntry } from "@/lib/db/encounters";
 import type { IconRef } from "@/lib/icons";
 import type { SpellGlyph } from "@/lib/battlemap/spell-glyph-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { standingForReroll } from "@/lib/dm/save-reroll-logic";
 import { conditionBlocksReactions } from "@/lib/srd/condition-effects";
 import { combatRiders } from "@/lib/srd/feature-effects";
 import type { HandGearAction, HandIntentExtras } from "@/lib/battlemap/hand-intent";
@@ -178,6 +179,10 @@ export type HandCard = {
   // Memories' "charmed"): the aim bar leaves out the chips of the others
   // (hand-play.ts aimLacks).
   aimHolds?: string;
+  // The only creatures the card reaches, by id, when the turn's own record
+  // names them (the creature an unarmed strike just hit): the aim bar offers
+  // these and no others.
+  aimAmong?: string[];
   // The class options this attack may carry, each already judged by the
   // engine's checkAttackOptions (Reckless Attack, Stunning Strike, knock out).
   options?: HandAttackOption[];
@@ -246,6 +251,9 @@ export type HandCard = {
   // other than the attacker (Misdirection): no aim is fixed by the hit
   // (reactionPicks).
   pickWithin?: number;
+  // A reaction aimed at any enemy this near the holder, the attacker too (a
+  // caught missile thrown back): the player's pick, not the hit's attacker.
+  pickAny?: number;
 };
 
 // `min`: how many the card must name before it can go (Infectious Fury's
@@ -368,6 +376,9 @@ export type HandTurn = {
   // (PublicEncounter.lastSaves): never out of a fight, where nothing is
   // recorded. Undefined from a caller that does not read the record.
   failedSave?: boolean;
+  // A creature of the fight carries a Quivering Palm's vibrations: the card
+  // that ends them is dealt while one does.
+  vibrating?: boolean;
 };
 
 // What canAct needs to know about the fight, off the public encounter.
@@ -555,6 +566,12 @@ export function actingEncounter(turn: HandTurn, kind: ActKind): ActingEncounter 
 export function standingGate(sheet: CharacterSheet, turn: HandTurn, kind: ActKind = "action", t: T = enT): Gate {
   const verdict = canAct({ sheet, encounter: actingEncounter(turn, kind), kind });
   return verdict.ok ? null : { reason: standingReason(sheet, turn, kind, verdict, t), spent: false };
+}
+
+// The same for a reroll of a save they failed (src/lib/dm/save-reroll-logic.ts):
+// open on anyone's turn, and to a hero the failure paralyzed.
+export function rerollGate(sheet: CharacterSheet, turn: HandTurn, t: T = enT): Gate {
+  return standingGate(standingForReroll(sheet), { ...turn, myTurn: true, table: null }, "free", t);
 }
 
 // canAct's own words for each kind of act (src/lib/dm/can-act.ts

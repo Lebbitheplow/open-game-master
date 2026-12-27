@@ -9,7 +9,8 @@
 import { hasMessage, type Locale } from "@/lib/i18n/translate";
 import { holdsDeathOrGlory } from "@/lib/dm/genre-death-or-glory";
 import { racialNaturalWeapon } from "@/lib/srd/racial-weapons";
-import { spendAttack } from "@/lib/dm/action-budget";
+import { spendAttack, UNARMED_HIT } from "@/lib/dm/action-budget";
+import { QUIVERING, QUIVERING_KI } from "@/lib/dm/quivering-logic";
 import { translate } from "@/lib/messages-logic";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
@@ -33,8 +34,10 @@ import type { SrdWeapon } from "@/lib/srd/weapons";
 import {
   budgetOf,
   costGate,
+  failedSaveGate,
   gated,
   handsRulingReason,
+  rerollGate,
   standingGate,
   type Gate,
   type HandAttackOption,
@@ -472,5 +475,96 @@ export function kiCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT): Hand
       costGate("bonus", turn, sheet, "Flurry of Blows", t),
       afterAttack,
     ),
+    ...kiFeatureCards(sheet, turn, card, { left, max: ki.max }, t),
   ];
+}
+
+// The monk's features that spend ki through use_resource with nothing else on
+// the Hand for them: Diamond Soul's reroll, Empty Body, and Quivering Palm's
+// two moments (the ki on the hit, and the action that ends the vibrations).
+// Each is shut by what its spend refuses (feature-spends.ts, srd-feature-spends.ts).
+function kiFeatureCards(sheet: CharacterSheet, turn: HandTurn, like: HandCard, ki: { left: number; max: number }, t: T): HandCard[] {
+  const make = (name: string, id: string, price: number, parts: Partial<HandCard>): HandCard => ({
+    ...like,
+    id: `feature:ki:${id}`,
+    name: t(name),
+    engineName: name,
+    range: t("Self", { context: "table.hand.range.self" }),
+    dice: "",
+    roll: t("no roll", { context: "table.hand.roll.none" }),
+    resource: price ? t("Ki {left}/{max} · {price} ki", { ...ki, price }) : "",
+    icon: { kind: "feature", key: name, family: "class-monk" },
+    melee: false,
+    intent: { card: "feature", resourceId: "ki", variant: textKey(name) },
+    ...parts,
+  });
+  const kiGate = (name: string, price: number): Gate =>
+    ki.left >= price ? null : { reason: t("{feature} takes {price} ki and {name} has {left}. Ki comes back after a rest.", { feature: t(name), price, name: sheet.name, left: ki.left }), spent: true };
+  const cards: HandCard[] = [];
+  if (holdsFeature(sheet, "diamond soul")) {
+    cards.push(
+      gated(
+        make("Diamond Soul", "diamond-soul", 1, { cost: "free", rules: t("Reroll a saving throw you just failed and take the second result.") }),
+        rerollGate(sheet, turn, t),
+        kiGate("Diamond Soul", 1),
+        failedSaveGate("Diamond Soul", turn),
+      ),
+    );
+  }
+  if (holdsFeature(sheet, "empty body")) {
+    cards.push(
+      gated(
+        make("Empty Body", "empty-body", 4, { type: "ward", cost: "action", target: "self", condition: "invisible", rules: t("Invisible for 1 minute, with resistance to all damage but force.") }),
+        standingGate(sheet, turn, "action", t),
+        kiGate("Empty Body", 4),
+        costGate("action", turn, sheet, "Empty Body", t),
+      ),
+    );
+  }
+  if (holdsFeature(sheet, "quivering palm")) {
+    const palm = "Quivering Palm";
+    const hit = (turn.marks ?? []).filter((mark) => mark.startsWith(UNARMED_HIT)).map((mark) => mark.slice(UNARMED_HIT.length));
+    cards.push(
+      gated(
+        make(palm, "quivering-palm", QUIVERING_KI, {
+          cost: "free",
+          range: "",
+          target: "enemy",
+          aimAmong: hit,
+          rules: t("On a creature your unarmed strike just hit: set lethal vibrations in its body, which wait until you end them."),
+          intent: { card: "feature", resourceId: palm },
+        }),
+        standingGate(sheet, turn, "free", t),
+        kiGate(palm, QUIVERING_KI),
+        hit.length ? null : { reason: t("Quivering Palm rides an unarmed strike that hits: land one this turn first."), spent: false },
+      ),
+    );
+    if (turn.vibrating) {
+      const derived = computeSheetDerived(sheet);
+      const dc = 8 + derived.proficiencyBonus + derived.abilityMods.wis;
+      cards.push(
+        gated(
+          make(palm, "quivering-palm:end", 0, {
+            name: t("Quivering Palm: end the vibrations"),
+            engineName: "Quivering Palm: end the vibrations",
+            type: "spell",
+            cost: "action",
+            range: "",
+            target: "enemy",
+            aimHolds: QUIVERING,
+            dice: t("{dice}, {ability} save", { dice: "10d10 necrotic", ability: "CON" }),
+            roll: t("no attack"),
+            damage: "10d10",
+            damageType: "necrotic",
+            save: { ability: "CON", dc },
+            rules: t("It drops to 0 hit points on a failed save, or takes 10d10 necrotic damage on a success."),
+            intent: { card: "feature", resourceId: palm },
+          }),
+          standingGate(sheet, turn, "action", t),
+          costGate("action", turn, sheet, palm, t),
+        ),
+      );
+    }
+  }
+  return cards;
 }

@@ -14,6 +14,7 @@
 import { heldSituational, SITUATIONAL_AC } from "@/lib/srd/situational-bonus";
 import { zoneFeetKey } from "@/lib/battlemap/zone-feet";
 import { casterStateProblem, componentProblem, focusProblem } from "@/lib/dm/cast-rules";
+import { catchProblem } from "@/lib/dm/mt-srd-monk";
 import { beforeFailedSave, deflectionCastProblem } from "@/lib/dm/ar-ws-deflection-mark";
 import type { PublicLastHit, PublicSave } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -363,17 +364,18 @@ export function reactionCards(
     prompt: string,
     rules: string,
     target: HandTarget = "none",
-    more: { icon?: HandCard["icon"]; fallen?: boolean; gate?: Gate; range?: string; pickWithin?: number; choice?: HandCard["choice"] } = {},
+    // `as`: a second card of the same reaction, under its own id and name.
+    more: { icon?: HandCard["icon"]; fallen?: boolean; gate?: Gate; range?: string; pickWithin?: number; pickAny?: number; choice?: HandCard["choice"]; as?: { id: string; name: string; engineName: string } } = {},
   ) => {
     if (answered(hit, name)) return;
     const card = base(
       t,
-      `${textKey(name).replace(/\s+/g, "-")}:${hit.characterId}${tail(hit)}`,
-      name,
+      `${more.as?.id ?? textKey(name).replace(/\s+/g, "-")}:${hit.characterId}${tail(hit)}`,
+      more.as?.name ?? name,
       prompt,
       target,
       aimedIntent({ card: "reaction", feature: name }, hit),
-      { rules, ...(more.icon ? { icon: more.icon } : {}), ...(more.range ? { range: more.range } : {}), ...(more.pickWithin ? { pickWithin: more.pickWithin } : {}), ...(more.choice ? { choice: more.choice } : {}), ...answering(hit) },
+      { rules, ...(more.icon ? { icon: more.icon } : {}), ...(more.range ? { range: more.range } : {}), ...(more.pickWithin ? { pickWithin: more.pickWithin } : {}), ...(more.pickAny ? { pickAny: more.pickAny } : {}), ...(more.as ? { engineName: more.as.engineName, icon: { kind: "feature" as const, key: name, family: null } } : {}), ...(more.choice ? { choice: more.choice } : {}), ...answering(hit) },
     );
     const fallen = more.fallen ?? (droppedByThisHit(sheet, hit) && reactionTimingOf(name) === "answers");
     cards.push(
@@ -446,6 +448,18 @@ export function reactionCards(
       // A spell's ranged attack throws no missile (reaction-tools.ts deflectMissiles).
       if (hit.ranged && !hit.spell && holdsFeature(sheet, "deflect missiles")) {
         feature(hit, "Deflect Missiles", prompt, t("Take 1d10 + DEX + monk level off a ranged weapon hit."));
+        // "you can spend 1 ki point to make a ranged attack with the weapon or
+        // piece of ammunition you just caught, as part of the same reaction":
+        // the same reaction aimed at a creature, which use_reaction throws the
+        // missile back at when the damage came to 0 (reaction-tools.ts
+        // throwBack) and keeps the ki when it did not.
+        if (counterLeft("ki") && catchProblem(sheet, hit.attack) === null) {
+          feature(hit, "Deflect Missiles", prompt, t("Take 1d10 + DEX + monk level off a ranged weapon hit. If nothing is left of it, throw the missile at a creature for 1 ki: DEX to hit, your Martial Arts die."), "enemy", {
+            range: t("{range}/{long} ft", { range: 20, long: 60 }),
+            as: { id: "deflect-missiles-throw", name: t("Deflect Missiles: throw it back"), engineName: "Deflect Missiles: throw it back" },
+            pickAny: 60,
+          });
+        }
       }
       // Lucky (src/lib/dm/feat-reactions.ts lucky): a luck point and no
       // reaction, so the card stays open once the reaction is spent.
@@ -921,6 +935,9 @@ function markedBy(sheet: CharacterSheet, mark: string, attackerId: string | null
 // for is offered, and the engine judges it, as inReach does; so does whether it
 // stands between the attacker and the holder, which the Hand cannot see.
 export function reactionPicks<T extends { id: string }>(card: HandCard, foes: T[], feet?: Record<string, number>): T[] {
+  if (card.pickAny !== undefined) {
+    return foes.filter((foe) => !((feet?.[foe.id] ?? 0) > card.pickAny!));
+  }
   return card.pickWithin === undefined ? foes : pickableFoes(foes, card.pickWithin, card.answers, feet);
 }
 
@@ -941,7 +958,7 @@ export function reactionAim(
   // The card's own id, without the hero another character's card names
   // (offTurnReactionCards); that hero is `sheetId` here.
   const id = card.id.split("@")[0];
-  if (card.pickWithin !== undefined) {
+  if (card.pickWithin !== undefined || card.pickAny !== undefined) {
     return null;
   }
   // Commander's Strike's target is the player's pick, and so is the creature a

@@ -74,6 +74,7 @@ import {
   type HandTurn,
   type SpellFact,
   failedSaveGate,
+  rerollGate,
 } from "@/lib/battlemap/hand-core";
 import { splitDamageExpression } from "@/lib/dm/aoe-parts";
 import { spellDamageRiders, type SpellDamageRiders } from "@/lib/srd/spell-damage-riders";
@@ -902,7 +903,7 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
         card,
         // A use that replaces one attack is open while a swing of the Attack
         // action is (class-resources.ts replacesAttack).
-        standingGate(sheet, turn, cost === "reaction" ? "reaction" : cost === "bonus" ? "bonus" : cost === "free" ? "free" : def.replacesAttack ? "attack" : "action", t),
+        id === "indomitable" ? rerollGate(sheet, turn, t) : standingGate(sheet, turn, cost === "reaction" ? "reaction" : cost === "bonus" ? "bonus" : cost === "free" ? "free" : def.replacesAttack ? "attack" : "action", t),
         // With no use left, the other price its text names still pays
         // (counter-rules.ts otherPrice): sorcery points, or a spell slot.
         left > 0 || otherPrice(def, sheet) ? null : { reason: t("{name} is spent until a {recharge} rest.", { name, recharge: t(rechargeOf(def, sheet) === "long" ? "long" : "short") }), spent: true },

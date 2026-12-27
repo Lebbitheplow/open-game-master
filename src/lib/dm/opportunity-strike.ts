@@ -30,6 +30,7 @@ import { holdsFeature } from "@/lib/srd/feature-names";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { openLastHit } from "@/lib/dm/last-hit";
+import { noteUnarmedHit } from "@/lib/dm/unarmed-hit";
 import { hasSentinel } from "@/lib/srd/feat-combat";
 import { attackerUnseen, tryParry } from "@/lib/dm/enemy-reactions";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -335,6 +336,7 @@ export function pcOpportunitySwing(input: {
   // Relentless Avenger answers the hit (src/lib/dm/authored-reactions-more.ts).
   if (adjudicated.hit) {
     markOpportunityHit(campaign, sheet);
+    noteUnarmedHit(campaign.id, sheet.id, enemy.id, profile.weapon);
     // Sentinel: the creature's speed is 0 for the rest of the turn.
     if (hasSentinel(sheet)) {
       const fresh = getFoe(enemy.id);

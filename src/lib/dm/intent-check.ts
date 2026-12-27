@@ -18,6 +18,7 @@ import { fightNow, getActiveEncounter } from "@/lib/db/encounters";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { actingCombatantId, canAct, type ActKind } from "@/lib/dm/can-act";
 import { ownTurnOf } from "@/lib/dm/held-turn";
+import { rerollsFailedSave, standingForReroll } from "@/lib/dm/save-reroll-logic";
 import { listOpenPendingRolls } from "@/lib/db/dm-turns";
 import { attackCardWaitsLine, attackRollWithPlayer } from "@/lib/dm/open-roll-logic";
 import { reactionRefusal } from "@/lib/dm/reaction-gate";
@@ -290,7 +291,9 @@ export function intentRefusal(
       return refused.error;
     }
   } else {
-    const able = canAct({ sheet, encounter, kind: kindOf(intent) });
+    // A reroll of a failed save answers it on anyone's turn, held or not.
+    const reroll = intent.card === "feature" && rerollsFailedSave(sheet, intent.resourceId, intent.variant);
+    const able = reroll ? canAct({ sheet: standingForReroll(sheet), encounter: null, kind: "free" }) : canAct({ sheet, encounter, kind: kindOf(intent) });
     if (!able.ok) {
       return able.error;
     }

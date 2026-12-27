@@ -102,6 +102,9 @@ export const CASTING_HELD = "casting:held";
 // The creatures a character's weapon hit on their own turn, one budget key each,
 // for the spend that rides such a hit (Arcane Jolt).
 export const WEAPON_HIT = "weapon-hit:";
+// The creatures an unarmed strike of theirs hit, for what an unarmed strike
+// alone opens (Quivering Palm, src/lib/dm/unarmed-hit.ts).
+export const UNARMED_HIT = "unarmed-hit:";
 // The creature a hit carrying the turn's Sneak Attack struck: what answers a
 // Sneak Attack (Wails from the Grave) reads it, since any other weapon hit
 // leaves only WEAPON_HIT.

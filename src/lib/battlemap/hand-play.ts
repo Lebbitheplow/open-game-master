@@ -129,15 +129,18 @@ export function aimUnseen(card: HandCard, aim: Pick<HandAim, "kind" | "sight"> |
 
 // The chips a raised card offers among those given: a sight-bound card leaves
 // out the creatures its holder cannot see (aimUnseen).
-export function seenChips<T extends Pick<HandAim, "kind" | "sight" | "conditions">>(card: HandCard, chips: T[]): T[] {
-  return card.sight || card.aimHolds ? chips.filter((chip) => !aimUnseen(card, chip) && !aimLacks(card, chip)) : chips;
+export function seenChips<T extends Pick<HandAim, "id" | "kind" | "sight" | "conditions">>(card: HandCard, chips: T[]): T[] {
+  return card.sight || card.aimHolds || card.aimAmong ? chips.filter((chip) => !aimUnseen(card, chip) && !aimLacks(card, chip)) : chips;
 }
 
 // Why a card that reaches only a creature holding a condition (HandCard.
 // aimHolds: Alter Memories' charmed creature) cannot be aimed at this one,
 // or null. The engine judges whose charm it is; the aim bar offers only the
 // creatures the board shows holding the condition at all.
-export function aimLacks(card: HandCard, aim: Pick<HandAim, "kind" | "conditions"> | null): string | null {
+export function aimLacks(card: HandCard, aim: Pick<HandAim, "id" | "kind" | "conditions"> | null): string | null {
+  if (card.aimAmong && aim?.kind === "enemy" && !card.aimAmong.includes(aim.id)) {
+    return `${card.name} does not reach that creature now.`;
+  }
   if (!card.aimHolds || aim?.kind !== "enemy") return null;
   return (aim.conditions ?? []).some((entry) => isConditionNamed(entry, card.aimHolds!)) ? null : `${card.name} reaches only a creature that is ${card.aimHolds}.`;
 }
