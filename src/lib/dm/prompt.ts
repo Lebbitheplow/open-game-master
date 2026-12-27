@@ -1957,7 +1957,7 @@ export const requestRollTool = {
         },
         harder: {
           type: "string",
-          description: "What made a repeated task harder; else its DC is kept.",
+          description: "What made a repeated task harder.",
         },
         expression: {
           type: "string",
@@ -1973,7 +1973,7 @@ export const requestRollTool = {
           type: "string",
           enum: ["none", "advantage", "disadvantage"],
           description:
-            "An ally's help ('help', the ally named in advantageReason) or a circumstance the server cannot see ('other'). It already applies conditions, exhaustion, untrained armor, spells, items and the sheet's traits; Inspiration is useInspiration.",
+            "Only an ally's help ('help') or what the server cannot see ('other'), named in advantageReason. It already applies conditions, exhaustion, untrained armor, spells, items and the sheet's traits; Inspiration is useInspiration.",
         },
         advantageSource: {
           type: "string",
@@ -2034,7 +2034,7 @@ export const requestRollTool = {
         againstMonster: {
           type: "string",
           description:
-            "Out of a fight: who opposes, a tracked person or bestiary creature by name (a guard, a goblin). Rolled as for againstEnemyId.",
+            "Out of a fight: the opposing NPC or creature by name (a guard, a goblin). Rolled as for againstEnemyId.",
         },
         contestSkill: {
           type: "string",
