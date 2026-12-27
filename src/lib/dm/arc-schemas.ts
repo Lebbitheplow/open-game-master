@@ -34,6 +34,17 @@ const sketch = object({ title: text, place: text, milestone: text, boss: orNull(
 const castMember = object({ name: text, role: text, agenda: text });
 const subArc = object({ name: text, goal: text, hook: text, beats: texts });
 
+const oneOf = (...words: string[]): Schema => ({ type: "string", enum: words });
+const castWithNotes = object({ name: text, role: text, agenda: text, notes: text });
+
+// A strict schema makes every field of an entry required, so "leave it as
+// planned" has to be something a reply can write. The refresh's parser
+// (arc-logic.ts parseArcDeltaJson) already reads a boss that is no object,
+// allies that are no list and a status it does not know as "say nothing":
+// these are the words for it. Without them a reply that only revised an
+// act's milestone had to write boss null, which clears the planned boss.
+export const AS_PLANNED = "unchanged";
+
 const sagaFields: Record<string, Schema> = {
   title: text,
   premise: text,
@@ -63,4 +74,34 @@ export const PLAN_SCHEMAS = {
   },
   upgrade: { name: "saga_upgrade", schema: object({ title: text, plannedActs: whole, sketches: list(sketch), finaleBoss: orNull(boss) }) },
   waypointFill: { name: "beat_waypoints", schema: object({ beats: list(object({ beat: whole, waypoints: list(waypoint) })) }) },
+  // The two reads of a chapter's close (arc.ts REFRESH_SYSTEM, COURSE_SYSTEM),
+  // field for field as their prompts shape them.
+  refresh: {
+    name: "arc_refresh",
+    schema: object({
+      beatsDone: list(whole),
+      beatsSkipped: list(whole),
+      beatAnnotations: list(object({ beat: whole, detail: text })),
+      beatRewrites: list(object({ beat: whole, text })),
+      activeBeat: orNull(whole),
+      subArcUpdates: list(object({ id: text, status: oneOf("active", "resolved", "abandoned"), resolution: text })),
+      newSubArcs: list(subArc),
+      eventsFired: texts,
+      eventsDropped: texts,
+      newEvents: list(event),
+      castUpdates: list(object({ id: text, notes: text, status: oneOf("active", "gone", AS_PLANNED) })),
+      newCast: list(castWithNotes),
+      sketchUpdates: list(object({ act: whole, milestone: text, boss: { anyOf: [boss, { type: "null" }, oneOf(AS_PLANNED)] }, allies: orNull(texts) })),
+      worldArcUpdates: list(object({ id: text, stance: oneOf("unaware", "ignoring", "opposing", "aiding", "fleeing"), consequence: text })),
+    }),
+  },
+  courseCheck: {
+    name: "arc_course_check",
+    schema: object({
+      antagonist: oneOf("at large", "defeated"),
+      stakes: oneOf("open", "settled"),
+      acts: list(object({ act: whole, state: oneOf("ahead", "done", "moot") })),
+      note: text,
+    }),
+  },
 } as const satisfies Record<string, PlanSchema>;

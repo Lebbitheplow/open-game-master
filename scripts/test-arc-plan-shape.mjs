@@ -26,6 +26,7 @@ const {
   applyActDetail,
   completeBeat,
   parseActDetailJson,
+  parseArcDeltaJson,
   parseArcExtensionJson,
   parseArcJson,
   parseOpeningActJson,
@@ -445,6 +446,27 @@ function strict(schema, where) {
   assert.equal(fits(PLAN_SCHEMAS.replot.schema, { stakes: "s", antagonist: "a", actPlan, finale: "f", finaleBoss: null, keepEvents: ["ev1"], newCast: [] }), "");
   assert.equal(fits(PLAN_SCHEMAS.upgrade.schema, { title: "t", plannedActs: 3, sketches: actPlan, finaleBoss: boss("The Tidefather") }), "");
   assert.equal(fits(PLAN_SCHEMAS.waypointFill.schema, { beats: [{ beat: 10, waypoints: act3.beats[0].waypoints }] }), "");
+  // The two reads of a chapter's close. A strict reply writes every field,
+  // so "as planned" is something it can write: the boss and the allies of an
+  // act whose milestone alone changed are left alone.
+  const delta = {
+    beatsDone: [1], beatsSkipped: [], beatAnnotations: [{ beat: 2, detail: "they paid Corl in silver for the crossing" }], beatRewrites: [], activeBeat: null,
+    subArcUpdates: [{ id: "sa1", status: "resolved", resolution: "The contract was paid." }], newSubArcs: [],
+    eventsFired: ["ev1"], eventsDropped: [], newEvents: [],
+    castUpdates: [{ id: "np1", notes: "Corl rowed them out and waits at the wharf.", status: "unchanged" }], newCast: [],
+    sketchUpdates: [{ act: 3, milestone: "The party binds what rang the bell.", boss: "unchanged", allies: null }],
+    worldArcUpdates: [{ id: "wa1", stance: "opposing", consequence: "" }],
+  };
+  assert.equal(fits(PLAN_SCHEMAS.refresh.schema, delta), "");
+  const read = parseArcDeltaJson(text(delta));
+  assert.deepEqual(read.sketchUpdates, [{ act: 3, milestone: "The party binds what rang the bell." }], "the boss and the allies are left as planned");
+  assert.deepEqual(read.castUpdates, [{ id: "np1", notes: "Corl rowed them out and waits at the wharf." }], "and so is where the person stands");
+  assert.deepEqual(read.eventsFired, ["ev1"]);
+  assert.deepEqual(parseArcDeltaJson(text({ ...delta, sketchUpdates: [{ act: 3, milestone: "", boss: null, allies: [] }] })).sketchUpdates, [{ act: 3, boss: null, allies: [] }], "null still says the planned boss is gone");
+  assert.match(fits(PLAN_SCHEMAS.refresh.schema, { ...delta, sketchUpdates: [{ act: 3, milestone: "m" }] }), /sketchUpdates\[0\]: no boss/);
+  assert.match(fits(PLAN_SCHEMAS.refresh.schema, { ...delta, castUpdates: [{ id: "np1", notes: "", status: "dead" }] }), /"dead" is not one of active, gone, unchanged/);
+  assert.equal(fits(PLAN_SCHEMAS.courseCheck.schema, { antagonist: "at large", stakes: "open", acts: [{ act: 3, state: "ahead" }], note: "" }), "");
+  assert.match(fits(PLAN_SCHEMAS.courseCheck.schema, { antagonist: "weakened", stakes: "open", acts: [], note: "" }), /"weakened" is not one of at large, defeated/);
   // The run's reply, as a backend holding the schema would have refused to write it.
   const loose = { ...act3, beats: [act3.beats[0], step("npc", "Ferryman Corl, who rows the party back")] };
   assert.match(fits(PLAN_SCHEMAS.actDetail.schema, loose), /beats\[1\]: no waypoints/);
@@ -463,7 +485,7 @@ function strict(schema, where) {
 
 // ---- with a database and a scripted model -------------------------------------------------
 const requests = [];
-const script = { details: [], fills: [], plans: [], refuseSchema: false, silentWithSchema: false, down: false };
+const script = { details: [], fills: [], plans: [], refreshes: [], refuseSchema: false, silentWithSchema: false, down: false };
 const server = http.createServer((req, res) => {
   const chunks = [];
   req.on("data", (chunk) => chunks.push(chunk));
@@ -481,6 +503,8 @@ const server = http.createServer((req, res) => {
       ["closing an act", "recap"],
       ["You plot the secret story saga", "plan"],
       ["writing the opening act", "opening"],
+      ["You maintain the AI GM's secret story arc", "refresh"],
+      ["checking the secret story plan", "course"],
     ];
     const kind = kinds.find(([words]) => system.includes(words))?.[1] ?? "other";
     requests.push({ kind, system, user, format: body.response_format ?? null });
@@ -502,6 +526,8 @@ const server = http.createServer((req, res) => {
       recap: () => ({ title: "The Flooded Quarter", recap: "You learned the rite." }),
       plan: () => script.plans.shift() ?? plan,
       opening: () => opening,
+      refresh: () => script.refreshes.shift() ?? "{}",
+      course: () => "{}",
       other: () => "{}",
     };
     const content = replies[kind]();
@@ -614,6 +640,30 @@ try {
     assert.equal(sent("opening")[0].format.json_schema.name, "opening_act");
     assert.equal(fresh.arc().beats.length, 3);
     ok("each planner call carries the schema of its own reply");
+  }
+
+  // ---- a chapter's close: its two reads carry their schemas too, and an event play --------
+  // ---- delivered is credited whenever it was delivered ------------------------------------
+  {
+    const openingArc = sagaWithOpeningAct(parseSagaPlanJson(text(plan), lengthProfile("short")), parseOpeningActJson(text(opening)), lengthProfile("short"));
+    const game = table("Close reads", openingArc);
+    const corl = game.arc().events.find((event) => event.name === "Ferryman Corl");
+    assert.equal(corl.status, "pending", "the ferryman's crossing is still planned");
+    requests.length = 0;
+    script.refreshes = [{ eventsFired: [corl.id] }];
+    await refreshStoryArc(game.id, { index: 2, title: "The Old Quarter", summary: "The party searched the drowned quarter from Corl's boat.", highlights: [] });
+    const refresh = sent("refresh")[0];
+    assert.equal(refresh.format.json_schema.name, "arc_refresh");
+    assert.equal(refresh.format.json_schema.strict, true);
+    assert.deepEqual(refresh.format.json_schema.schema, PLAN_SCHEMAS.refresh.schema);
+    // The run's "Corl rows the party out" was delivered a chapter before the
+    // close that could have fired it, and stayed planned (cap 0391).
+    assert.match(refresh.system, /eventsFired: ids of planned events the chapter, or an earlier chapter of this act, actually delivered: an event that has happened is fired whenever it happened/);
+    assert.match(refresh.system, /"boss": \{[^}]*\}\|null\|"unchanged", "allies": string\[\]\|null/, "the shape the prompt asks for is the shape the schema takes");
+    assert.equal(game.arc().events.find((event) => event.id === corl.id).status, "fired");
+    assert.equal(sent("course")[0].format.json_schema.name, "arc_course_check");
+    assert.deepEqual(sent("course")[0].format.json_schema.schema, PLAN_SCHEMAS.courseCheck.schema);
+    ok("the chapter refresh and the course check carry their schemas, and the refresh may fire an event delivered in an earlier chapter");
   }
 
   // ---- a backend that will not take a schema is asked without one, from then on ----------
