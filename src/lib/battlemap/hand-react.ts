@@ -441,6 +441,11 @@ export function reactionCards(
   }
   for (const hit of mine) {
     const prompt = what(t, hit, self);
+    // The words answer a roll against the bard as one against a friend: "a
+    // creature that you can see within 60 feet of you".
+    if (cutsWithWords(sheet, hit, unseenMap)) {
+      feature(hit, "Cutting Words", prompt, cuttingRules(hit, t), "none", { range: reachLabel(60, t) });
+    }
     if (hit.source === "attack") {
       if (holdsFeature(sheet, "uncanny dodge") && !hidden(unseenMap, hit.attackerId)) {
         feature(hit, "Uncanny Dodge", prompt, t("Halve the damage of the attack that hit you."));
@@ -693,20 +698,31 @@ function stoodGate(sheet: CharacterSheet, turn: HandTurn, hit: PublicLastHit, t:
 }
 
 
+// Cutting Words with a die left, against a hit or a creature's damage roll
+// with no attack before it, whose maker the bard can see (reaction-tools.ts
+// cuttingWords).
+function cutsWithWords(sheet: CharacterSheet, hit: PublicLastHit, unseen?: Unseen): boolean {
+  const bardic = sheet.resources.bardic_inspiration;
+  const maker = hit.source === "attack" ? hit.attackerId : hit.dealer?.id;
+  return holdsFeature(sheet, "cutting words") && (bardic?.max ?? 0) > (bardic?.used ?? 0) && Boolean(maker) && !hidden(unseen, maker ?? null);
+}
+
+const cuttingRules = (hit: PublicLastHit, t: Translator) =>
+  hit.source === "attack" ? t("Spend a Bardic Inspiration die off the roll or the damage.") : t("Spend a Bardic Inspiration die off the damage.");
+
 // The reactions the character holds that answer a hit on an ally: Cutting
 // Words with a die left, Protection, and the subclass reactions for an ally.
 // The cards above offer these, and the actions route takes words typed as a
 // reaction for an ally's hit only when one of them covers it (that call reads
 // the length alone, so its translator rides last, English by default).
 export function allyReactions(sheet: CharacterSheet, hit: PublicLastHit, feet?: Record<string, number>, unseen?: Unseen, t: Translator = enT): Array<{ name: string; rules: string; range: string }> {
-  if (hit.characterId === sheet.id || !hit.hit || hit.source !== "attack") return [];
-  // Cutting Words and Protection: "a creature (that) you can see" attacks.
+  if (hit.characterId === sheet.id || !hit.hit) return [];
+  const words = cutsWithWords(sheet, hit, unseen) ? [{ name: "Cutting Words", rules: cuttingRules(hit, t), range: reachLabel(60, t) }] : [];
+  if (hit.source !== "attack") return words;
+  // Protection: "a creature you can see" attacks.
   const attackerSeen = !hidden(unseen, hit.attackerId);
-  const bardic = sheet.resources.bardic_inspiration;
   return [
-    ...(holdsFeature(sheet, "cutting words") && attackerSeen && (bardic?.max ?? 0) > (bardic?.used ?? 0)
-      ? [{ name: "Cutting Words", rules: t("Spend a Bardic Inspiration die off the roll or the damage."), range: reachLabel(60, t) }]
-      : []),
+    ...words,
     // Protection: "a target other than you that is within 5 feet of you".
     ...(holdsFeature(sheet, "protection") && attackerSeen && inReach(feet, hit.characterId, 5) ? [{ name: "Protection", rules: t("Impose disadvantage on the attack: it is rolled again."), range: reachLabel(5, t) }] : []),
     ...subclassReactions(t, sheet, hit, "ally", feet, unseen).map((held) => ({ name: held.name, rules: held.rules, range: held.range })),

@@ -292,6 +292,9 @@ export type PublicLastHit = {
   type: string;
   ranged: boolean;
   source: "attack" | "fall" | "missile" | "effect";
+  // The creature that rolled an effect's damage (its spell, its breath), when
+  // the player may know it: what Cutting Words answers with no attack made.
+  dealer?: { id: string; name: string };
   // The hit named above was a spell's attack (ICE Pick answers no other).
   spell?: boolean;
   // Whether any swing hit, and how many did.
@@ -399,6 +402,7 @@ function lastHitView(record: LastHit, hidden: Set<string>, showNumbers: boolean)
     ranged: answered?.ranged ?? record.ranged,
     ...(answered?.flags?.spell ? { spell: true } : {}),
     source: record.source,
+    ...(record.dealer && (showNumbers || !hidden.has(record.dealer.id)) ? { dealer: { id: record.dealer.id, name: record.dealer.name } } : {}),
     hit: record.source === "fall" || record.source === "effect" || record.swings.some((swing) => swing.hit),
     hits: record.swings.filter((swing) => swing.hit).length,
     damage: answered?.raw ?? 0,

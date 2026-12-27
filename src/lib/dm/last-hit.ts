@@ -252,6 +252,13 @@ export type LastHit = {
   // it (openEffect). Only a reader that asks for it by source, or for any
   // damage, takes one: it is nobody's attack.
   source: "attack" | "fall" | "missile" | "effect";
+  // An effect's damage a creature rolled (its spell, its breath): the
+  // creature, what the dice came to before anybody's save, and the throw,
+  // which every creature the same dice hurt shares. Cutting Words answers "a
+  // damage roll" a creature makes, attack or none, and takes its die off the
+  // whole of it. Absent where no creature rolled it, and on an attack, whose
+  // attacker says so.
+  dealer?: { id: string; name: string; rolled: number; throwId: string };
   swings: SwingRecord[];
   before: VitalsSnapshot;
   // Where the hit left them. `track` and `ward` are absent on records
@@ -1024,7 +1031,8 @@ export function recordFall(
 // Absorb Elements, Bastion of Law): one "swing" that always hits for the
 // damage as dealt, of its type, made by nobody. Opened before the damage
 // lands and closed after, by the door that deals it: apply_damage called on
-// its own (mutations.ts) and a spell's save damage (cast-at-player.ts). A
+// its own (mutations.ts), a spell's save damage (cast-at-player.ts) and an
+// area's (aoe-characters.ts). A
 // door inside an attack's own record must not open one: the attack keeps it.
 export function openEffect(campaignId: string, characterId: string) {
   const sheet = getSheetById(characterId);
@@ -1034,7 +1042,7 @@ export function openEffect(campaignId: string, characterId: string) {
   return {
     // `by` is the source of the damage, built by the door that deals it
     // (src/lib/roll-sources.ts): the one its own roll names, where it rolled.
-    close(what: { raw: number; type: string; by: RollSource }) {
+    close(what: { raw: number; type: string; by: RollSource; dealer?: LastHit["dealer"] }) {
       const now = getSheetById(characterId);
       if (!before || !now || what.raw <= 0) {
         return;
@@ -1052,6 +1060,7 @@ export function openEffect(campaignId: string, characterId: string) {
         type: what.type,
         ranged: false,
         source: "effect",
+        ...(what.dealer ? { dealer: what.dealer } : {}),
         swings: [{ total: 0, faces: [], natural: null, advantage: "none", vsAc: 0, hit: true, crit: false, raw: what.raw, type: what.type }],
         before,
         after: afterOf(now),

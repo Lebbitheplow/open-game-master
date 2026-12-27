@@ -229,4 +229,66 @@ await test("A companion whose player throws real dice spends it by the same rule
   }
 });
 
+const bard = (t, extra = {}) => t.hero({ class: "bard", subclass: "College of Lore", level: 5, abilities: { cha: 16, dex: 10, con: 10 }, spells: ["Healing Word"], ...extra });
+
+await test("Cutting Words answers a hit on the bard: the card, and the die off the roll", async () => {
+  const t = await rig.table();
+  const who = bard(t, { ac: 15 });
+  const [foe] = await t.fight([who]);
+  t.foesTurn(foe);
+  await t.strike(foe, who, [12, 4]);
+  assert.equal(t.sheet(who).currentHp, 74, "the staging: 16 to hit against 15 for 6");
+  const out = await hand.play(t, who, `reaction:cutting-words:${who.id}`, {}, [2]);
+  assert.equal(out.ok, true, out.error);
+  assert.equal(t.sheet(who).currentHp, 80, "16 less 2 misses");
+  assert.equal(t.used(who, "bardic_inspiration"), 1);
+});
+
+await test("Cutting Words answers damage no attack came before: a creature's spell through a save", async () => {
+  for (const [what, save, taken, back] of [["failed", 2, 12, 5], ["made, for half", 18, 6, 3]]) {
+    const t = await rig.table();
+    const who = bard(t);
+    const friend = t.hero({ class: "fighter", level: 5, abilities: { dex: 10 } });
+    const [foe] = await t.fight([who, friend]);
+    t.foesTurn(foe);
+    for (const victim of [who, friend]) {
+      t.kit.freshRound();
+      const cast = await t.invoke("cast_at_player", { characterId: victim.id, casterEnemyId: foe.id, saveAbility: "dex", dc: 14, damage: "3d6", damageType: "fire", halfOnSave: true }, [save, 6, 4, 2]);
+      assert.equal(cast.ok, true, cast.error);
+      assert.equal(t.sheet(victim).currentHp, 80 - taken, what);
+    }
+    const out = await hand.play(t, who, hand.deal(t, who).cards.find((card) => card.name === "Cutting Words" && card.answers?.characterId === friend.id), { aim: undefined }, [5]);
+    assert.equal(out.ok, true, out.error);
+    assert.equal(t.sheet(friend).currentHp, 80 - taken + back, `${what}: 12 less 5`);
+    assert.equal(t.sheet(who).currentHp, 80 - taken, "another casting's dice were cut");
+    const again = await t.invoke("use_reaction", { characterId: who.id, feature: "Cutting Words", targetCharacterId: friend.id });
+    assert.equal(again.ok, false);
+  }
+});
+
+await test("Cutting Words off an area's one damage roll helps everybody it caught, each by their share", async () => {
+  const t = await rig.table();
+  const who = bard(t);
+  const friend = t.hero({ class: "fighter", level: 5, abilities: { dex: 10 } });
+  const [foe] = await t.fight([who, friend]);
+  t.foesTurn(foe);
+  const blast = await t.invoke("aoe_damage", { casterEnemyId: foe.id, targets: `${who.id}, ${friend.id}`, damage: "3d6", type: "fire", saveAbility: "dex", dc: 14, halfOnSave: true, reason: "breath" }, [6, 5, 4, 2, 18]);
+  assert.equal(blast.ok, true, blast.error);
+  assert.deepEqual([t.sheet(who).currentHp, t.sheet(friend).currentHp].sort(), [65, 73], JSON.stringify(blast.rolled));
+  const out = await t.invoke("use_reaction", { characterId: who.id, feature: "Cutting Words" }, [6]);
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual([t.sheet(who).currentHp, t.sheet(friend).currentHp].sort(), [71, 76]);
+});
+
+await test("Cutting Words has nothing to cut in harm no creature rolled", async () => {
+  const t = await rig.table();
+  const who = bard(t);
+  await t.fight([who]);
+  await t.damage(who, 10, "fire", { reason: "a burning beam" });
+  assert.equal(hand.deal(t, who).cards.some((card) => card.name === "Cutting Words"), false);
+  const out = await t.invoke("use_reaction", { characterId: who.id, feature: "Cutting Words" });
+  assert.equal(out.ok, false);
+  assert.equal(t.used(who, "bardic_inspiration"), 0);
+});
+
 await finish();

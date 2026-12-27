@@ -149,10 +149,11 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
   // wait for nobody (invoke-roll.ts `settles`): a companion whose player
   // throws their own dice.
   const roller = isCheckOrSave(pending.kind) && pending.characterId && !pending.thrown ? getSheetById(pending.characterId) : null;
+  const waits: boolean = rollsCanWait(roller);
   const outcome =
     attacker && pending.attack && !decides
       ? settleAttackDie(campaignId, attacker, thrown, parkedTargetAc(campaignId, pending.attack))
-      : roller && pending.dc !== null && !rollsCanWait(roller) && heldDieWaits(roller, pending.dc)
+      : roller && pending.dc !== null && !waits && heldDieWaits(roller, pending.dc)
         ? settleHeldDie(campaignId, roller.id, thrown, pending.dc)
         : thrown;
   if (outcome !== thrown) {
