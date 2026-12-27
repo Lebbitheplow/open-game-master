@@ -326,10 +326,13 @@ export const LIMITS = {
 } as const;
 
 // Link words WorldForge offers. The family four and the chain-of-command four
-// build the family tree and the chart; "member of" carries a rank.
+// build the family tree and the chart; "member of" carries a rank. Who
+// heads a thing is said from either end: a person "leads" a faction or
+// "rules" a realm, and the faction's or the realm's own page says "led by"
+// or "ruled by".
 export const LINK_LABELS = [
   "allied with", "enemy of", "friend of", "rival of", "loves", "fears", "serves", "mentor of",
-  "member of", "rules", "lives in", "located in", "worships", "guards", "seeks", "created", "destroyed",
+  "member of", "leads", "led by", "rules", "ruled by", "lives in", "located in", "worships", "guards", "seeks", "created", "destroyed",
   "parent of", "child of", "spouse of", "sibling of", "descended from",
   "superior of", "reports to", "liege of", "vassal of",
 ] as const;
@@ -347,6 +350,10 @@ export const LINK_MIRRORS: Readonly<Record<string, string>> = {
   "reports to": "superior of",
   "liege of": "vassal of",
   "vassal of": "liege of",
+  leads: "led by",
+  "led by": "leads",
+  rules: "ruled by",
+  "ruled by": "rules",
   "allied with": "allied with",
   "enemy of": "enemy of",
   "friend of": "friend of",
