@@ -55,7 +55,14 @@ const grusha = world.addHero({ user: player, name: "Grusha", class: "barbarian",
 const ilvane = world.addHero(wizard(3, { name: "Ilvane" }));
 const tobin = world.addHero(cleric(3, { name: "Tobin" }));
 // Grusha's player is at the table: their events stream is open.
-const leave = subscribe(world.campaignId, () => {}, player.id);
+// And every title card the table is shown.
+const cards = [];
+const leave = subscribe(world.campaignId, (chunk) => {
+  const title = /title_card/.test(chunk) ? /"title":"([^"]+)"/.exec(chunk)?.[1] : null;
+  if (title) {
+    cards.push(title);
+  }
+}, player.id);
 const now = () => getClock(world.campaignId).instant;
 const hourOf = (instant) => {
   const date = breakDown(getClock(world.campaignId).calendar, instant);
@@ -92,9 +99,11 @@ await test("pass_time waits until a clock time, the sum done by the server", asy
 
 let longRestFrom = "";
 await test("a long rest too soon after the last counts as a short rest, and says from when a long one will count", async () => {
+  cards.length = 0;
   const first = await world.invoke("take_rest", { kind: "long" });
   assert.equal(first.ok, true, first.error);
   assert.equal(first.result.rested.length, 3);
+  assert.equal(cards.length, 1, `a long rest shows its card: ${JSON.stringify(cards)}`);
   // A morning's work: slots and features spent, a wound taken.
   await world.invoke("pass_time", { amount: 2, unit: "hours" });
   spendSlots(ilvane.id);
@@ -122,6 +131,8 @@ await test("a long rest too soon after the last counts as a short rest, and says
   assert.match(out.longRestFrom ?? "", new RegExp(`A long rest begun at ${hourOf(countsFrom)} or later will count for them`));
   assert.match(out.longRestFrom ?? "", new RegExp(`pass_time \\{"until":"${hourOf(countsFrom)}"\\}, then take_rest long`));
   longRestFrom = hourOf(countsFrom);
+  // No "Dawn" card over a rest that was no new day for anyone.
+  assert.equal(cards.length, 1, `a rest too soon showed a card: ${JSON.stringify(cards)}`);
   const told = systemLines().find((line) => /Too soon for another long rest/.test(line)) ?? "";
   assert.match(told, /Too soon for another long rest for Grusha, Ilvane, Tobin \(one in 24 hours\): the hours count as a short rest for them\. A long rest begun at \d\d:\d\d or later will count\./);
   assert.doesNotMatch(told, /No benefit from it for/);
@@ -135,6 +146,24 @@ await test("waiting until the hour named, the long rest counts", async () => {
   assert.equal(rested.result.rested.length, 3, JSON.stringify(rested.result).slice(0, 300));
   assert.equal(rested.result.shortRestInstead, undefined);
   assert.equal(world.sheet(grusha.id).currentHp, 32);
+});
+
+await test("the card a long rest ends on names the hour it ended in", async () => {
+  // Eight in the morning of a day far enough on (set by the GM's own hand,
+  // which rests nobody), then eight hours of sleep.
+  const { setClockInstant } = await import("../src/lib/db/clock.ts");
+  const dayOn = (days, hour) => setClockInstant(world.campaignId, (Math.floor(now() / 1440) + days) * 1440 + hour * 60);
+  dayOn(3, 8);
+  cards.length = 0;
+  const rested = await world.invoke("take_rest", { kind: "long" });
+  assert.equal(rested.ok, true, rested.error);
+  assert.equal(hourOf(now()), "16:00");
+  assert.deepEqual(cards, ["Afternoon"], "a rest that ended at four in the afternoon is told as dawn");
+  dayOn(3, 22);
+  cards.length = 0;
+  await world.invoke("take_rest", { kind: "long" });
+  assert.equal(hourOf(now()), "06:00");
+  assert.deepEqual(cards, ["Dawn"]);
 });
 
 await test("the dead and the fallen are still told apart from those it was only too soon for", async () => {

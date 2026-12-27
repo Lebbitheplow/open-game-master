@@ -33,6 +33,7 @@ import { chargeLifestyle } from "@/lib/dm/lifestyle";
 import { dawnsBetween } from "@/lib/dm/item-charges";
 import { refreshSky } from "@/lib/dm/sky";
 import { publishTitleCard } from "@/lib/dm/scene-state";
+import type { DayPart } from "@/lib/scene/state";
 import { describeDuration, describeInstant, restMinutes } from "@/lib/dm/calendar";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { authoredRestTempHp } from "@/lib/dm/authored-turns";
@@ -86,6 +87,16 @@ export const takeRestTool: ToolDef = {
 };
 
 export const restTools: ToolDef[] = [takeRestTool];
+
+// The card a long rest ends on, by the part of the day it ended in.
+const REST_CARD_TITLE: Record<DayPart, string> = {
+  dawn: "Dawn",
+  morning: "Dawn",
+  day: "Afternoon",
+  dusk: "Dusk",
+  evening: "Evening",
+  night: "Night",
+};
 
 const restArgsSchema = z.object({
   kind: z.enum(["short", "long"]),
@@ -408,12 +419,17 @@ export function handleTakeRest(
     const disturbed = meanwhile ? null : tickWorldTimeskip(campaign.id, 3, "rest");
     if (!meanwhile) {
       // A new day: the sky rolls again and the dawn card wipes the screen.
-      refreshSky(campaign.id, { minutes: "error" in clockAfter ? 0 : clockAfter.minutes });
-      publishTitleCard(campaign.id, {
-        title: "Dawn",
-        ...(nowReads ? { subtitle: nowReads } : {}),
-        tone: "dawn",
-      });
+      const sky = refreshSky(campaign.id, { minutes: "error" in clockAfter ? 0 : clockAfter.minutes });
+      // For a rest somebody gained from, and named for the hour it ended in:
+      // the card read "Dawn" over a rest that ended at four in the afternoon,
+      // and over one that had restored nobody (arc run 2026-12-26, F94, F203).
+      if (rested.length) {
+        publishTitleCard(campaign.id, {
+          title: REST_CARD_TITLE[sky?.dayPart ?? "dawn"],
+          ...(nowReads ? { subtitle: nowReads } : {}),
+          tone: "dawn",
+        });
+      }
     }
     return {
       ok: true,
