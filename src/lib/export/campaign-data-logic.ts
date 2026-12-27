@@ -7,6 +7,7 @@
 // A field is only ever added within a version; one that changes meaning or
 // goes away takes the next number.
 import type { AppearanceTheme } from "@/lib/appearance-themes";
+import type { StoryArc } from "@/lib/dm/arc-logic";
 import type { SplitLine } from "@/lib/dm/party-split-logic";
 import type { AbilityScores } from "@/lib/schemas/sheet";
 
@@ -197,7 +198,62 @@ export type SplitData = {
   metAt: PlaceRefData | null;
 };
 
-export type ChapterData = { number: number; title: string; summary: string; closed: boolean };
+// `act` and `saga` name the act of `story.acts` the chapter was played in;
+// null on a campaign with no story plan, and on chapters from before acts
+// were kept.
+export type ChapterData = { number: number; title: string; summary: string; closed: boolean; act: number | null; saga: number | null };
+
+export type StoryActData = {
+  // Acts count from 1 again in each saga (a sequel is saga 2).
+  number: number;
+  saga: number;
+  // The name on the act's card, and what the table was told when it ended;
+  // "" where there is none yet.
+  title: string;
+  recap: string;
+  // GM's copy only, and only for the saga in play: the plan.
+  status?: "sketch" | "detailed" | "done";
+  // What the act is for, where it is set and the fight it builds toward.
+  milestone?: string;
+  place?: string;
+  boss?: { name: string; detail: string } | null;
+  // Its beats in order: "done", "active" (where the story stands),
+  // "pending" or "skipped".
+  beats?: Array<{ text: string; status: string; detail: string }>;
+};
+
+export type StoryCastData = {
+  name: string;
+  role: string;
+  // What they want.
+  agenda: string;
+  notes: string;
+  // "gone": written out of the story.
+  status: "active" | "gone";
+  // The person of `people` they are, by id; null while the story has not
+  // brought them on.
+  person: string | null;
+};
+
+// The story as it was planned and told. A player's copy holds what the table
+// was told (the acts); the GM's copy holds the plan behind it.
+export type StoryData = {
+  acts: StoryActData[];
+  // GM's copy only.
+  title?: string;
+  premise?: string;
+  stakes?: string;
+  // Who or what the story is against, in the plan's words.
+  antagonist?: string;
+  finale?: string;
+  // The fight the whole saga builds toward.
+  finaleBoss?: { name: string; detail: string } | null;
+  // How the table ended the saga's conflict before its planned last act.
+  concluded?: string;
+  // The sagas played before this one, oldest first.
+  earlier?: Array<{ title: string; resolution: string }>;
+  cast?: StoryCastData[];
+};
 
 export type CampaignData = {
   format: typeof CAMPAIGN_DATA_FORMAT;
@@ -230,6 +286,8 @@ export type CampaignData = {
   fights: FightData[];
   splits: SplitData[];
   chapters: ChapterData[];
+  // Null on a campaign played with no story plan.
+  story: StoryData | null;
   // How many portraits there are that this file had no room for.
   portraitsLeftOut: number;
 };
@@ -334,6 +392,87 @@ export function foeEnd(input: {
     return "unbeaten";
   }
   return input.outcome === "victory" || input.outcome === "enemies_fled" ? "overcome" : undefined;
+}
+
+// The story section. `played`: the act and saga each chapter was played in,
+// so an act the table has reached is listed before it has a recap. `personOf`
+// finds the person of the file a planned cast member is.
+export function storyFrom(
+  arc: StoryArc | null,
+  played: ReadonlyArray<{ act: number | null; saga: number | null }>,
+  gm: boolean,
+  personOf: (cast: { id: string; name: string }) => string | null,
+): StoryData | null {
+  if (!arc) {
+    return null;
+  }
+  const now = arc.saga?.sagaIndex ?? 1;
+  const acts = new Map<string, StoryActData>();
+  const act = (number: number, saga: number): StoryActData => {
+    const key = `${saga}:${number}`;
+    const known = acts.get(key);
+    if (known) {
+      return known;
+    }
+    const made: StoryActData = { number, saga, title: "", recap: "" };
+    acts.set(key, made);
+    return made;
+  };
+  for (const chapter of played) {
+    if (chapter.act) {
+      act(chapter.act, chapter.saga ?? 1);
+    }
+  }
+  for (const recap of arc.actRecaps) {
+    Object.assign(act(recap.act, recap.sagaIndex), { title: recap.title, recap: recap.recap });
+  }
+  for (const sketch of arc.saga?.sketches ?? []) {
+    // An act still ahead is the plan's: only the GM's copy lists it.
+    if (!gm && !acts.has(`${now}:${sketch.act}`)) {
+      continue;
+    }
+    const entry = act(sketch.act, now);
+    entry.title ||= sketch.title ?? "";
+    if (gm) {
+      Object.assign(entry, {
+        status: sketch.status,
+        milestone: sketch.milestone,
+        place: sketch.place ?? "",
+        boss: sketch.boss,
+        beats: arc.beats.filter((beat) => beat.act === sketch.act).map((beat) => ({ text: beat.text, status: beat.status, detail: beat.detail ?? "" })),
+      });
+    }
+  }
+  if (gm && !arc.saga) {
+    // A plan from before sagas: its beats by act, with nothing sketched.
+    for (const beat of arc.beats) {
+      const entry = act(beat.act, now);
+      entry.beats = [...(entry.beats ?? []), { text: beat.text, status: beat.status, detail: beat.detail ?? "" }];
+    }
+  }
+  const listed = [...acts.values()].sort((a, b) => a.saga - b.saga || a.number - b.number);
+  if (!gm) {
+    return { acts: listed };
+  }
+  return {
+    acts: listed,
+    title: arc.saga?.title ?? "",
+    premise: arc.premise,
+    stakes: arc.stakes,
+    antagonist: arc.antagonist,
+    finale: arc.finale,
+    finaleBoss: arc.saga?.finaleBoss ?? null,
+    ...(arc.saga?.concluded ? { concluded: arc.saga.concluded } : {}),
+    earlier: (arc.saga?.priorSagas ?? []).map((saga) => ({ title: saga.title, resolution: saga.resolution })),
+    cast: arc.cast.map((entry) => ({ name: entry.name, role: entry.role, agenda: entry.agenda, notes: entry.notes ?? "", status: entry.status, person: personOf(entry) })),
+  };
+}
+
+// A chapter the story has not filled in: still open, with no name and no
+// summary. The file told a reader of it as a chapter of the story, the last
+// one, with nothing in it (arc run 2026-12-26, F209).
+export function emptyOpenChapter(chapter: { status: string; title: string; summary: string }): boolean {
+  return chapter.status === "open" && !chapter.title.trim() && !chapter.summary.trim();
 }
 
 // A player's board: a square nobody of the party ever saw is blank.

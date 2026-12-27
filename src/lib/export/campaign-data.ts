@@ -26,10 +26,12 @@ import type { ExportReader } from "@/lib/export/export-collect";
 import {
   CAMPAIGN_DATA_FORMAT,
   CAMPAIGN_DATA_VERSION,
+  emptyOpenChapter,
   foeEnd,
   lastSaid,
   seenTerrain,
   splitsFrom,
+  storyFrom,
   type BoardData,
   type CampaignData,
   type FightData,
@@ -346,6 +348,9 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
   });
   const party = getParty(campaignId);
   const settings = campaign.gameSettings;
+  const everyChapter = listChapters(campaignId);
+  const chapters = everyChapter.filter((chapter) => !emptyOpenChapter(chapter));
+  const castRows = [...cast.values()];
   return {
     format: CAMPAIGN_DATA_FORMAT,
     version: CAMPAIGN_DATA_VERSION,
@@ -378,7 +383,12 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
     })),
     fights,
     splits: splitsFrom(lines, fights, placeNamed),
-    chapters: listChapters(campaignId).map((chapter) => ({ number: chapter.index, title: chapter.title, summary: chapter.summary, closed: chapter.status === "closed" })),
+    chapters: chapters.map((chapter) => ({ number: chapter.index, title: chapter.title, summary: chapter.summary, closed: chapter.status === "closed", act: chapter.act, saga: chapter.act ? (chapter.saga ?? 1) : null })),
+    // The act under way counts as played before its chapter has a name.
+    story: storyFrom(campaign.storyArc, everyChapter, gm, (entry) => {
+      const row = castRows.find((npc) => npc.arcCastId === entry.id) ?? castRows.find((npc) => [npc.name, ...npc.aliases].some((name) => textKey(name) === textKey(entry.name)));
+      return row && names.has(row.id) ? row.id : null;
+    }),
     portraitsLeftOut: portraits.skipped,
   };
 }

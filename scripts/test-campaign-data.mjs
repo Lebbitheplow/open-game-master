@@ -14,6 +14,10 @@ const { test, finish } = suite("test-campaign-data");
 
 const { splitsFrom, lastSaid, seenTerrain, foeEnd } = await import("../src/lib/export/campaign-data-logic.ts");
 const { handleNpcState } = await import("../src/lib/dm/npc-state-tools.ts");
+const { normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
+const { setStoryArc } = await import("../src/lib/db/campaigns.ts");
+const chapters = await import("../src/lib/db/chapters.ts");
+const { buildChapters, storySection } = await import("../src/lib/export/story-document.ts");
 const { collectCampaignData } = await import("../src/lib/export/campaign-data.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const encounters = await import("../src/lib/db/encounters.ts");
@@ -365,6 +369,86 @@ await test("an ally is told from a foe, and a foe left alive says how the fight 
       assert.ok(earlier.foes.every((foe) => foe.side === "foe" && foe.end === "overcome"), "a fight with no friend in it");
     }
   }
+});
+
+// ---- the story: what was planned, what the table was told ----
+
+await test("the GM's copy holds the story plan and its villain; a player's holds the acts the table was told", () => {
+  const vesh = npcs.getNpcByName(id, "Vesh");
+  npcs.markNpcMet(vesh.id);
+  setStoryArc(
+    id,
+    normalizeStoryArc({
+      version: 3,
+      premise: "A drowned bell rings again.",
+      stakes: "STAKES-WORDS: the town walks into the lake.",
+      antagonist: "The Tidefather, a thing bound beneath the chapel",
+      finale: "FINALE-WORDS at the altar.",
+      beats: [
+        { text: "BEAT-ONE reach the undercroft", status: "done", act: 1 },
+        { text: "BEAT-TWO read the ward", status: "active", act: 2, detail: "the gap is cut from inside" },
+        { text: "BEAT-THREE the binding", status: "pending", act: 3 },
+      ],
+      saga: {
+        title: "SAGA-TITLE",
+        plannedActs: 3,
+        sagaIndex: 1,
+        sketches: [
+          { act: 1, milestone: "MILESTONE-ONE", title: "The Ferry House", place: "Harrowmere", boss: null, status: "done" },
+          { act: 2, milestone: "MILESTONE-TWO", title: "The Drowned Quarter", boss: { name: "The Wardenless", detail: "a skeletal automaton" }, status: "detailed" },
+          { act: 3, milestone: "MILESTONE-THREE", title: "ACT-THREE-TITLE", boss: { name: "The Tidefather", detail: "risen" }, status: "sketch" },
+        ],
+        finaleBoss: { name: "The Tidefather", detail: "risen" },
+        priorSagas: [],
+      },
+      cast: [
+        { id: "np1", name: "Vesh", role: "Maerin's apprentice", agenda: "AGENDA-WORDS free the Tidefather", status: "active" },
+        { id: "np2", name: "Osseth the Unbending", role: "a century-dead paladin's shade", agenda: "see the binding through", status: "active" },
+      ],
+      actRecaps: [{ act: 1, sagaIndex: 1, title: "The Ferry House", recap: "RECAP-ONE the party went under." }],
+    }),
+  );
+  const open = chapters.ensureOpenChapter(id);
+  const { opened } = chapters.closeChapterRow(open.id, { title: "The Tallyman's Ledger", summary: "They went under.", highlights: [], seqEnd: 5, act: 1, saga: 1 });
+  chapters.setChapterAct(opened.id, 2, 1);
+
+  const whole = gms();
+  assert.deepEqual(
+    [whole.story.title, whole.story.antagonist, whole.story.finaleBoss.name, whole.story.premise],
+    ["SAGA-TITLE", "The Tidefather, a thing bound beneath the chapel", "The Tidefather", "A drowned bell rings again."],
+  );
+  assert.deepEqual(whole.story.acts.map((act) => [act.number, act.saga, act.title, act.status, act.boss?.name ?? null, act.beats.map((beat) => beat.status)]), [
+    [1, 1, "The Ferry House", "done", null, ["done"]],
+    [2, 1, "The Drowned Quarter", "detailed", "The Wardenless", ["active"]],
+    [3, 1, "ACT-THREE-TITLE", "sketch", "The Tidefather", ["pending"]],
+  ]);
+  assert.equal(whole.story.acts[0].recap, "RECAP-ONE the party went under.");
+  assert.deepEqual(whole.story.cast.map((entry) => [entry.name, entry.person]), [["Vesh", vesh.id], ["Osseth the Unbending", null]], "a planned person is the person of the file once the story has brought them on");
+
+  const mine = players();
+  assert.deepEqual(mine.story, { acts: [{ number: 1, saga: 1, title: "The Ferry House", recap: "RECAP-ONE the party went under." }, { number: 2, saga: 1, title: "The Drowned Quarter", recap: "" }] }, "the acts played, by the names on their cards");
+  const text = JSON.stringify(mine);
+  for (const secret of ["STAKES-WORDS", "FINALE-WORDS", "BEAT-ONE", "BEAT-TWO", "MILESTONE-ONE", "ACT-THREE-TITLE", "AGENDA-WORDS", "SAGA-TITLE", "Wardenless", "Tidefather, a thing"]) {
+    assert.ok(!text.includes(secret), `the players' copy holds ${secret}`);
+  }
+});
+
+await test("each chapter says its act, and the open chapter nobody has filled in is left out", () => {
+  for (const data of [players(), gms()]) {
+    assert.deepEqual(data.chapters, [{ number: 1, title: "The Tallyman's Ledger", summary: "They went under.", closed: true, act: 1, saga: 1 }], data.copy);
+  }
+  // The reading copies: no heading over nothing, and no act heading for it.
+  const t = (key, vars) => key.replace(/\{(\w+)\}/g, (_, name) => String(vars?.[name] ?? ""));
+  const summaries = storySection(buildChapters(id, { withLines: false, t }), { id: "story", title: "The story", summaries: true, transcriptHeading: "" });
+  assert.deepEqual(summaries.items.map((item) => item.heading), ["Act I: The Ferry House", "Chapter 1: The Tallyman's Ledger"]);
+  // With every line asked for, the open chapter has its lines to show.
+  const lines = storySection(buildChapters(id, { withLines: true, t }), { id: "story", title: "The full story", summaries: false, transcriptHeading: "" });
+  assert.deepEqual(lines.items.map((item) => item.heading), ["Act I: The Ferry House", "Chapter 1: The Tallyman's Ledger", "Act II: The Drowned Quarter", "Chapter 2 (in progress)"]);
+  // Named, it is a chapter under way and is told.
+  const open = chapters.getOpenChapter(id);
+  chapters.updateChapter(open.id, { title: "What the Water Draws" });
+  assert.deepEqual(players().chapters.map((chapter) => [chapter.number, chapter.closed, chapter.act]), [[1, true, 1], [2, false, 2]]);
+  chapters.updateChapter(open.id, { title: "" });
 });
 
 // ---- the door ----
