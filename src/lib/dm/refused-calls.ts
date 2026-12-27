@@ -4,7 +4,6 @@
 // refusal: asked out of character why Guidance had been refused, the narrator
 // concluded it had invented the refusal (arc run 2026-12-26, cap 0077).
 import type { Campaign } from "@/lib/db/campaigns";
-import type { DmTurn } from "@/lib/db/dm-turns";
 import { insertFact, listActiveFacts, setFactStatus } from "@/lib/db/facts";
 import { FACT_MAX_CHARS, normalizeSubject } from "@/lib/dm/fact-logic";
 import { refusedLastTurnNote } from "@/lib/dm/refused-calls-logic";
@@ -26,7 +25,7 @@ export function refusedNoteFor(campaignId: string): string | null {
 // A note lasts the one exchange it was written for, as the note of a thing
 // the story moved does (item-claims.ts): each finished turn takes the last
 // one away and leaves its own, if it was refused anything it never made good.
-export function noteRefusedCalls(campaign: Campaign, turn: Pick<DmTurn, "id">, calls: readonly TurnCall[], known: ReadonlyArray<{ id: string; name: string }>): boolean {
+export function noteRefusedCalls(campaign: Campaign, calls: readonly TurnCall[], known: ReadonlyArray<{ id: string; name: string }>): boolean {
   let changed = false;
   for (const fact of listActiveFacts(campaign.id).filter((entry) => isRefusedNote(entry.subject))) {
     setFactStatus(fact.id, "retired");
