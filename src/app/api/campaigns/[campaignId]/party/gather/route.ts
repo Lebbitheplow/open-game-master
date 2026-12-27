@@ -3,6 +3,7 @@ import { getCurrentLocation } from "@/lib/db/locations";
 import { getParty } from "@/lib/db/party";
 import { EVERYONE } from "@/lib/dm/party-split-logic";
 import { handleLocationCall } from "@/lib/dm/turn-location";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -22,9 +23,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   if (isErrorResponse(context)) {
     return context;
   }
+  const t = requestT(request);
   const here = getCurrentLocation(campaignId);
   if (!getParty(campaignId).away.length || !here) {
-    return Response.json({ error: "The party is not split up." }, { status: 409 });
+    return Response.json({ error: t("The party is not split up.") }, { status: 409 });
   }
   const moved = handleLocationCall(context.campaign, "move_party", JSON.stringify({ name: here.name, characterIds: [EVERYONE] }), false, true);
   if ("error" in moved) {
