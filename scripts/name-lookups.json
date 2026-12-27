@@ -3757,7 +3757,7 @@
     "lib/worldforge/outline.ts#number": [["authoring",1,"WorldForge records, types, stubs and links"]],
     "lib/worldforge/outline.ts#partial": [["authoring",2,"WorldForge records, types, stubs and links"]],
     "lib/worldforge/outline.ts#whole": [["authoring",4,"WorldForge records, types, stubs and links"]],
-    "lib/worldforge/play-fields.ts#whole": [["authoring",4,"WorldForge records, types, stubs and links; every site read"]],
+    "lib/worldforge/play-fields.ts#whole": [["authoring",6,"WorldForge records, types, stubs and links; every site read"]],
     "lib/worldforge/scenes.ts#keyed": [["authoring",1,"WorldForge scenes by id (workshop and WorldForge authoring)"]],
     "lib/worldforge/scenes.ts#partial": [["authoring",1,"WorldForge scenes by id (workshop and WorldForge authoring)"]],
     "lib/worldforge/scenes.ts#whole": [["authoring",1,"WorldForge scenes by id (workshop and WorldForge authoring)"]],
