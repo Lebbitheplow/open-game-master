@@ -953,7 +953,6 @@
       "A level-up names the next level, {…}.",
       "No character passes level 20.",
       "Only a companion's portrait can be changed from here.",
-      "Only portrait, notes, backstory, personality, and hopes for the story can be changed here outside of a level-up. Ask the party lead to adjust other stats.",
       "{…} is already level {…}. {…}"
     ],
     "app/api/campaigns/[campaignId]/sheet/spells/route.ts": [

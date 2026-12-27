@@ -664,10 +664,12 @@ export async function PATCH(
     }
     // Says who adjusts the rest at THIS table and where: the message named
     // the party lead at a table a person runs too, and no door at all.
-    const who = context.campaign.dmUserId ? "the Game Master" : "the party lead";
+    // Each a whole sentence, so a table in another language reads it whole.
     return Response.json(
       {
-        error: `Only portrait, notes, backstory, personality, and hopes for the story can be changed here outside of a level-up. Ask ${who} to adjust other stats: they can from this hero's sheet, or by sending this same request with "characterId": "${sheet.id}".`,
+        error: context.campaign.dmUserId
+          ? t('Only portrait, notes, backstory, personality, and hopes for the story can be changed here outside of a level-up. Ask the Game Master to adjust other stats: they can from this hero\'s sheet, or by sending this same request with "characterId": "{id}".', { id: sheet.id })
+          : t('Only portrait, notes, backstory, personality, and hopes for the story can be changed here outside of a level-up. Ask the party lead to adjust other stats: they can from this hero\'s sheet, or by sending this same request with "characterId": "{id}".', { id: sheet.id }),
       },
       { status: 403 },
     );
