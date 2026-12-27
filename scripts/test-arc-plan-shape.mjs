@@ -518,7 +518,14 @@ const { ensureOpenChapter } = await import("../src/lib/db/chapters.ts");
 const { generateStoryArc, planExhaustedArc } = await import("../src/lib/dm/arc.ts");
 
 const { createEncounter, endEncounter, insertEnemy, patchEnemyHp } = await import("../src/lib/db/encounters.ts");
-const { refreshStoryArc } = await import("../src/lib/dm/arc.ts");
+const { arcUpkeepSteps } = await import("../src/lib/dm/arc.ts");
+// A chapter's close keeps the arc in steps behind play (chapter-upkeep.ts);
+// run here one after the other, as the queue runs them.
+async function refreshStoryArc(campaignId, closed) {
+  for (const step of arcUpkeepSteps(campaignId, closed)) {
+    await step();
+  }
+}
 const { planningFailure } = await import("../src/lib/dm/arc-planning.ts");
 const { planningFailureNotice } = await import("../src/lib/dm/arc-planning-logic.ts");
 const { listNotifications } = await import("../src/lib/db/notifications.ts");
