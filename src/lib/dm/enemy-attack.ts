@@ -55,7 +55,7 @@ import { enemyTurnEntry, rangedBackstop, recordEnemyTurn, routineAttacksLeft } f
 import { attackHold, spellAttackHold } from "@/lib/dm/spell-planes";
 import { reachThroughProblem } from "@/lib/dm/zone-rules";
 import { critDamageExpression, ordinaryOfCritical } from "@/lib/dm/encounter-logic";
-import { wornArmorTurnsCrits } from "@/lib/srd/armor";
+import { rangedAcBonus, wornArmorTurnsCrits } from "@/lib/srd/armor";
 import { resolveEnemyRef, unknownEnemyRef } from "@/lib/dm/enemy-damage";
 import { approachTarget, reachesThisTurn, spendEnemyAction, standUpIfProne } from "@/lib/dm/enemy-approach";
 import { blowByType, resolveOnHit, scaledParts, sizedAttack } from "@/lib/dm/enemy-hit";
@@ -571,13 +571,15 @@ export function handleEnemyAttack(
   // Bulwark Advance: a ranged swing at an ally behind the knight meets
   // three-quarters cover (genre-b-steampunk-cover.ts), set for each swing.
   let bulwark = 0;
+  // An Arrow-Catching Shield's, against a ranged swing only (armor.ts).
+  let caught = 0;
   // Multiattack Defense (a Hunter's Defensive Tactics): once this creature
   // hits, +4 AC against its later attacks this turn.
   const multiattackDefense = hasFeatureNamed(target, /multiattack defense/i);
   let defended = 0;
   const targetAc = () => {
     const fresh = getSheetById(target.id) ?? target;
-    return acWithEffects(campaign.id, fresh, enemy) + cover + bulwark + defended;
+    return acWithEffects(campaign.id, fresh, enemy) + cover + bulwark + caught + defended;
   };
   // A spell a character left on the creature (Bane's d4 off, Bless's d4 on)
   // counts on every swing, as it would on a character's attack.
@@ -758,6 +760,7 @@ export function handleEnemyAttack(
     shots += mode.ranged ? 1 : 0;
     const ranged = mode.ranged;
     bulwark = ranged ? bulwarkCoverRaise(encounter.id, enemy.id, target.id, cover) : 0;
+    caught = ranged ? rangedAcBonus((getSheetById(target.id) ?? target).equipment ?? []) : 0;
     // What the block deals instead at half its hit points or at range (a
     // swarm's weaker bite, a spear thrown), from here on the swing's blow.
     attack = alternativeBlow(plannedAttack, { ranged, bloodied: standing.currentHp <= standing.maxHp / 2 });

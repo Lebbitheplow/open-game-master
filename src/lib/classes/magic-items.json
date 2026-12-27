@@ -674,7 +674,9 @@
         "kind": "armor",
         "name": "Shield"
       },
-      "armor": {}
+      "armor": {
+        "rangedAc": 2
+      }
     },
     {
       "name": "Ashwood Wand",
@@ -1579,7 +1581,8 @@
         "max": 1,
         "regain": "all",
         "daily": "the conjure elemental spell"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Box of Bees",
@@ -1734,7 +1737,8 @@
         "max": 1,
         "regain": "all",
         "daily": "the conjure elemental spell"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Breaker Lance",
@@ -2038,7 +2042,8 @@
         "max": 1,
         "regain": "all",
         "daily": "the conjure elemental spell"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Centaur Wrist-Wraps",
@@ -3195,7 +3200,8 @@
         "name": "Plate"
       },
       "armor": {
-        "bonus": 1
+        "bonus": 1,
+        "cannotDoff": true
       },
       "cursed": true
     },
@@ -3843,7 +3849,8 @@
         "max": 1,
         "regainDays": 5
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Ebony Fly)",
@@ -3859,7 +3866,8 @@
         "max": 1,
         "regainDays": 2
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Goat of Terror)",
@@ -3875,7 +3883,8 @@
         "max": 1,
         "regainDays": 15
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Goat of Travail)",
@@ -3891,7 +3900,8 @@
         "max": 1,
         "regainDays": 30
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Goat of Traveling)",
@@ -3907,7 +3917,8 @@
         "max": 24,
         "regainDays": 7
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Golden Lion)",
@@ -3923,7 +3934,8 @@
         "max": 1,
         "regainDays": 7
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Marble Elephant)",
@@ -3939,7 +3951,8 @@
         "max": 1,
         "regainDays": 7
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Obsidian Steed)",
@@ -3955,7 +3968,8 @@
         "max": 1,
         "regainDays": 5
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Onyx Dog)",
@@ -3971,7 +3985,8 @@
         "max": 1,
         "regainDays": 7
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Serpentine Owl)",
@@ -3987,7 +4002,8 @@
         "max": 1,
         "regainDays": 2
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Silver Raven)",
@@ -4003,7 +4019,8 @@
         "max": 1,
         "regainDays": 2
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Flame Tongue",
@@ -4020,6 +4037,7 @@
         "any": "any sword"
       },
       "weapon": {
+        "kindles": true,
         "extra": [
           {
             "dice": "2d6",
@@ -4311,7 +4329,8 @@
       "effects": [],
       "charges": {
         "max": 50
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Gem of Seeing",
@@ -4326,7 +4345,8 @@
       "charges": {
         "max": 3,
         "regain": "1d3"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Ghost Metal Axe",
@@ -5618,7 +5638,8 @@
         "max": 1,
         "regain": "all",
         "daily": "a ranged attack (Dexterity modifier + proficiency bonus) that restrains a Huge or smaller creature within 60 feet"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Iron Foe Mace",
@@ -5693,7 +5714,8 @@
         "max": 1,
         "regain": "all",
         "daily": "a 5-foot-wide line to a target within 120 feet: each other creature in it makes a DC 13 Dexterity save, 4d6 lightning or half on a success; then a ranged attack, and a hit adds 4d6 lightning"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Javelin of Teleportation",
@@ -7058,7 +7080,8 @@
         "max": 1,
         "regain": "all",
         "daily": "regain one expended spell slot of 3rd level or lower"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Perdita Ravenwing’s True Name",
@@ -7283,7 +7306,8 @@
         "max": 1,
         "regain": "all",
         "daily": "the etherealness spell for 10 minutes"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Plumb of the Elements",
@@ -7658,7 +7682,8 @@
         "max": 1,
         "regainHours": 24,
         "unit": "use"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Ring of Dragon's Discernment",
@@ -8285,7 +8310,8 @@
           "ability": "con",
           "dc": 15
         }
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Riverine Blade",
@@ -10871,7 +10897,8 @@
         "max": 1,
         "regain": "all",
         "daily": "the conjure elemental spell"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Stone of Good Luck (Luckstone)",
@@ -12138,7 +12165,8 @@
         "max": 7,
         "regain": "1d6+1",
         "lastChargeD20": true
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Wand of Erudition",

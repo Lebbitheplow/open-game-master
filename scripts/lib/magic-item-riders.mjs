@@ -23,6 +23,8 @@
 //   onHit        a save the creature hit makes or takes a condition: { vs
 //                (creature types), save (ability), dc, condition }
 //   wounds       a hit wounds the creature once per turn (Sword of Wounding)
+//   kindles      its extra dice ride only while it is lit, a bonus action and
+//                its command word (src/lib/dm/kindle-item.ts)
 //   oath         the Oathbow's sworn enemy (src/lib/dm/oathbow.ts)
 //   finish       destroys a creature of these types the hit leaves at so many
 //                hit points or fewer (src/lib/dm/gear-finish.ts): { vs,
@@ -36,6 +38,13 @@
 //   proficientAnyway  worn as if trained (Elven Chain)
 //   critProof         a critical hit against the wearer is a normal hit
 //                     (Adamantine Armor)
+//   rangedAc          more AC against ranged attacks (Arrow-Catching Shield)
+//   cannotDoff        once worn it stays on until remove curse (Demon Armor)
+
+// Items whose text holds a command word for something other than what use_item
+// spends on them: the orb's spells need none once it is controlled ("speak its
+// command word" is how it is mastered), and the staff speaks to a tree.
+export const SPEAKS_FOR_LESS = new Set(["orb of dragonkind", "staff of the woodlands"]);
 
 const d = (dice, type, extra = {}) => ({ dice, type, ...extra });
 
@@ -55,7 +64,7 @@ export const GEAR_RIDERS = {
       extra: [d("1d8", "weapon", { ranged: true }), d("1d8", "weapon", { ranged: true, vs: ["giant"] })],
     },
   },
-  "flame tongue": { weapon: { extra: [d("2d6", "fire")] } },
+  "flame tongue": { weapon: { kindles: true, extra: [d("2d6", "fire")] } },
   "frost brand": { weapon: { extra: [d("1d6", "cold")] } },
   // "When you hit a giant with it, the giant takes an extra 2d6 damage of
   // the weapon's type and must succeed on a DC 15 Strength saving throw or
@@ -113,8 +122,8 @@ export const GEAR_RIDERS = {
   "armor of invulnerability": { armor: {} },
   "armor of resistance": { armor: {} },
   "armor of vulnerability": { armor: {}, cursed: true },
-  "arrow-catching shield": { armor: {} },
-  "demon armor": { armor: { bonus: 1 }, cursed: true },
+  "arrow-catching shield": { armor: { rangedAc: 2 } },
+  "demon armor": { armor: { bonus: 1, cannotDoff: true }, cursed: true },
   "dragon scale mail": { armor: {} },
   "dwarven plate": { armor: { bonus: 2 } },
   "elven chain": { armor: { bonus: 1, proficientAnyway: true } },

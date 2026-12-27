@@ -127,17 +127,17 @@ export function castCure(
   // (src/lib/srd/cursed-items.ts).
   const word = (input.variant ?? "").trim();
   const curse = cures.conditions.includes("cursed") && (cures.all || (!plan.conditions.length && !plan.exhaustion && (!word || isCurse(word))));
-  const unbound = curse ? breakCursedAttunements(fresh.equipment) : { equipment: fresh.equipment, broken: [] as string[] };
+  const unbound = curse ? breakCursedAttunements(fresh.equipment) : { equipment: fresh.equipment, broken: [] as string[], freed: [] as string[] };
   const tracks = plan.conditions.flatMap((name) => trackOf(name) ?? []);
   const outright = plan.conditions.filter((name) => !trackOf(name));
-  const ended = [...outright, ...tracks.map(({ track }) => `one level of ${track}`), ...(plan.exhaustion ? ["one level of exhaustion"] : []), ...unbound.broken.map((name) => `the attunement to ${name} (its curse stays with the item)`)];
+  const ended = [...outright, ...tracks.map(({ track }) => `one level of ${track}`), ...(plan.exhaustion ? ["one level of exhaustion"] : []), ...unbound.broken.map((name) => `the attunement to ${name} (its curse stays with the item)`), ...unbound.freed.map((name) => `the hold of ${name}, which can be taken off now`)];
   if (ended.length) {
     const cleared = removeConditions(fresh.conditions, fresh.conditionMeta, outright);
     const patch: FullPatchSheetInput = {
       conditions: tracks.reduce((held, { track, level }) => withTrackLevel(held, track, level - 1), cleared.conditions),
       conditionMeta: cleared.meta,
       ...(plan.exhaustion ? exhaustionPatch(fresh, (fresh.exhaustion ?? 0) - 1) : {}),
-      ...(unbound.broken.length ? { equipment: unbound.equipment } : {}),
+      ...(unbound.broken.length || unbound.freed.length ? { equipment: unbound.equipment } : {}),
     };
     const updated = patchSheet(fresh.id, patch);
     const entry = insertSheetAudit({

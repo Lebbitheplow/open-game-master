@@ -11,6 +11,7 @@
 import type { AttackProfile } from "@/lib/dm/attack-logic";
 import type { TypedRider } from "@/lib/dm/damage-parts";
 import {
+  burningRiders,
   gearDefNamed,
   gearDefOfRow,
   gearRidersActive,
@@ -56,7 +57,7 @@ export function magicWeaponOfRow(
     return { srd: named, gear: null };
   }
   const base = hasOwn ? own! : weaponNamed(def.base?.name ?? "");
-  const riders = gearRidersActive(def, item) ? (def.weapon ?? {}) : {};
+  const riders = gearRidersActive(def, item) ? burningRiders(def.weapon ?? {}, item.ablaze) : {};
   return { srd: base ? withGear(base, riders) : null, gear: { def, riders } };
 }
 

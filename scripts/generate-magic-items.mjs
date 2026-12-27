@@ -27,7 +27,7 @@ import { fileURLToPath } from "node:url";
 import Database from "better-sqlite3-multiple-ciphers";
 import { ADDED, ALIASES, CHECKS_DROPPED, DROPPED, EXTRA, REPLACED, UNCHARGED } from "./lib/magic-item-corrections.mjs";
 import { parseCheckRiders } from "./lib/magic-item-checks.mjs";
-import { categoryBase, COUNTED_USES, DAILY_POWERS, GEAR_RIDERS, LAST_CHARGE_BECOMES, POWERS, SPENT_ON_A_HIT } from "./lib/magic-item-riders.mjs";
+import { categoryBase, COUNTED_USES, DAILY_POWERS, GEAR_RIDERS, LAST_CHARGE_BECOMES, POWERS, SPEAKS_FOR_LESS, SPENT_ON_A_HIT } from "./lib/magic-item-riders.mjs";
 import { nameBase } from "./lib/name-base.mjs";
 import { PLAYED_DOCUMENTS_SQL } from "../src/lib/content/edition.ts";
 
@@ -499,6 +499,11 @@ function gearOf(row, desc, match, rawDesc) {
   } else if (dailyCast) {
     out.charges = { max: 1, regain: "all", daily: dailyCast };
   }
+  // "use an action to speak the bowl's command word": no use without a voice
+  // (src/lib/dm/command-word.ts).
+  if (srd && out.charges && /\bcommand words?\b/i.test(desc) && !SPEAKS_FOR_LESS.has(match)) {
+    out.spoken = true;
+  }
   if (srd && POWERS[match]) {
     out.powers = POWERS[match];
   }
@@ -609,6 +614,7 @@ function collect() {
       ...(added.base ? { base: added.base } : {}),
       ...(added.charges ? { charges: added.charges } : {}),
       ...(added.noWear ? { noWear: true } : {}),
+      ...(added.spoken ? { spoken: true } : {}),
     });
   }
   return {

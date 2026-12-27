@@ -149,15 +149,21 @@ export function handedOverRow<Row extends EquipmentRow>(row: Row, qty: number, m
     attuned,
     attuning: _attuning,
     attunedBy,
+    curseLifted: _lifted,
+    ablaze: _ablaze,
     layered: _layered,
     gear: _gear,
     ...kept
-  } = row as Row & { equipped?: boolean; attuned?: boolean; attuning?: boolean; attunedBy?: string; layered?: boolean; gear?: unknown };
+  } = row as Row & { equipped?: boolean; attuned?: boolean; attuning?: boolean; attunedBy?: string; curseLifted?: true; ablaze?: true; layered?: boolean; gear?: unknown };
+  void _lifted;
+  void _ablaze;
   void _equipped;
   void _attuning;
   void _layered;
   void _gear;
-  const lender = attuned ? move.from : attunedBy;
+  // A row that names its own holder is one whose attunement their death ended
+  // (src/lib/srd/death-attunement.ts): it leaves them as nobody's.
+  const lender = attuned ? move.from : attunedBy === move.from ? undefined : attunedBy;
   const bond = lender && lender === move.to ? { attuned: true } : lender ? { attunedBy: lender } : {};
   // A stacked row's charges are the one in use's, the rest whole
   // (stabilize.ts kitAfterUse, item-charges.ts): some of a stack handed on

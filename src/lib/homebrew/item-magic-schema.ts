@@ -85,6 +85,7 @@ export const weaponRidersSchema = z.object({
   // of Disruption and Smiting destroy, which only a copy of the published item
   // carries; the form has no control for them.
   wounds: flag,
+  kindles: flag,
   oath: flag,
   finish: z.object({
     vs: words(),
@@ -101,6 +102,8 @@ export const armorRidersSchema = z.object({
   noStealthPenalty: flag,
   proficientAnyway: flag,
   critProof: flag,
+  cannotDoff: flag,
+  rangedAc: int(1, 3).optional(),
 });
 
 export const chargeRuleSchema = z.object({

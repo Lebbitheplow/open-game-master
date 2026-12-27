@@ -249,6 +249,370 @@ await test("A bonus written in brackets counts as one written in front: Longswor
   assert.equal(rowName({ name: "Rations (+1 day)" }), "Rations (+1 day)");
   assert.equal(rowName({ name: "Weapon, +1, +2, or +3" }), "Weapon, +1, +2, or +3");
 });
-//@@MORE@@
+// ---- Attunement ----
+// "Attuning to an item requires a creature to spend a short rest focused on
+// only that item while being in physical contact with it"; it "ends if ... the
+// creature dies".
+
+const attunedNames = (who = hero) => sheet(who).equipment.filter((item) => item.attuned).map((item) => item.name);
+const gearAsk = (gear, who = hero) => {
+  world.signIn({ id: sheet(who).userId });
+  return call(usageRoute, "POST", { gear }, { campaignId: world.campaignId });
+};
+const shortRest = async () => {
+  const rested = await world.invoke("take_rest", { kind: "short" });
+  assert.equal(rested.ok, true, rested.error);
+  return rested.result;
+};
+
+await test("One short rest attunes one item; the others wait for a rest of their own, and one that may not be attuned costs no rest.", async () => {
+  await kit.endFight();
+  const names = ["Ring of Protection", "Cloak of Protection", "Robe of Stars"];
+  carry(names.map((name) => ({ name, qty: 1, equipped: true })));
+  assert.equal((await gearAsk(Object.fromEntries(names.map((name) => [name, { attuned: true }])))).status, 200);
+  const pack = sheet().equipment;
+  assert.match(magicItemLine(pack[0], pack), /attuning at the next rest/);
+  assert.match(magicItemLine(pack[1], pack), /waiting for a short rest of its own/);
+  assert.deepEqual((await shortRest()).attuned, ["Kara: Ring of Protection"]);
+  assert.deepEqual(attunedNames(), names.slice(0, 1));
+  await shortRest();
+  assert.deepEqual(attunedNames(), names.slice(0, 2));
+  await shortRest();
+  assert.deepEqual(attunedNames(), names);
+  // A wizard's staff that waits on a fighter stops waiting and takes no rest.
+  carry([{ name: "Staff of Power", qty: 1, equipped: true, attuning: true }, { name: "Ring of Protection", qty: 1, equipped: true, attuning: true }]);
+  await shortRest();
+  assert.deepEqual(attunedNames(), ["Ring of Protection"]);
+});
+
+const ABOARD = [{ name: "Ring of Protection", qty: 1, equipped: true, attuned: true }, { name: "Berserker Axe", qty: 1, equipped: true, attuned: true }];
+const kill = async (who = hero) => {
+  world.dice(20);
+  const struck = await world.invoke("apply_damage", { characterId: who.id, amount: 400, damageType: "slashing", reason: "the fall of the tower" });
+  world.clearDice();
+  assert.equal(struck.ok, true, struck.error);
+  assert.equal(sheet(who).deathSaves?.dead, true);
+};
+
+await test("Death ends every attunement: the dead hold none, a cursed axe can be taken from the body, and handed over it is nobody's.", async () => {
+  await kit.endFight();
+  carry(ABOARD);
+  world.patch(ally.id, { equipment: [] });
+  await kill();
+  assert.deepEqual(attunedNames(), []);
+  const { computeTrade } = await import("../src/lib/dm/trade-logic.ts");
+  const looted = computeTrade(sheet(), sheet(ally), { give: [{ name: "Berserker Axe", qty: 1 }], want: [], giveCp: 0, wantCp: 0 });
+  assert.equal(looted.error, undefined);
+  assert.deepEqual(looted.to.equipment.map((item) => [item.name, Boolean(item.attuned)]), [["Berserker Axe", false]]);
+  const back = computeTrade({ ...sheet(ally), ...looted.to }, { ...sheet(), ...looted.from }, { give: [{ name: "Berserker Axe", qty: 1 }], want: [], giveCp: 0, wantCp: 0 });
+  assert.equal(back.error, undefined);
+  world.patch(hero.id, { equipment: back.to.equipment });
+  assert.ok(!rowOf("Berserker Axe").attuned && !rowOf("Berserker Axe").attunedBy, "the dead were attuned again");
+});
+
+await test("Raised from the dead, a hero is attuned to nothing; a death that is undone never ended anything.", async () => {
+  await kit.endFight();
+  carry(ABOARD);
+  await kill();
+  const { listRecentAudit } = await import("../src/lib/db/sheet-audit.ts");
+  const { revertAuditEntry } = await import("../src/lib/sheet-undo.ts");
+  const death = listRecentAudit(world.campaignId).find((entry) => entry.characterId === hero.id && entry.kind === "death_state");
+  assert.equal(revertAuditEntry(world.campaign(), death).ok, true);
+  assert.deepEqual(attunedNames(), ABOARD.map((item) => item.name), "a death undone ended the attunement");
+  carry(ABOARD);
+  await kill();
+  world.patch(ally.id, {
+    class: "cleric", equipment: [{ name: "Diamond", qty: 1, worth: 300 }, { name: "Component pouch", qty: 1 }],
+    spellcasting: { ability: "wis", slots: { 3: { max: 2, used: 0 } }, prepared: ["Revivify"], known: [], cantrips: [] },
+  });
+  const raised = await world.invoke("heal", { characterId: hero.id, casterId: ally.id, spell: "Revivify", level: 3 });
+  assert.equal(raised.ok, true, raised.error);
+  assert.equal(sheet().deathSaves, null);
+  assert.ok(sheet().equipment.every((item) => !item.attuned && !item.attunedBy), JSON.stringify(sheet().equipment));
+});
+
+// ---- Demon Armor ----
+// "Once you don this cursed armor, you can't doff it unless you are targeted
+// by the remove curse spell or similar magic."
+
+await test("Demon Armor: once worn it does not come off, by the sheet or the GM, attuned or not, until remove curse; put on again it holds again.", async () => {
+  await kit.endFight();
+  for (const attuned of [true, false]) {
+    carry([{ name: "Demon Armor", qty: 1, equipped: false, attuned }]);
+    assert.equal((await gearAsk({ "Demon Armor": { equipped: true } })).status, 200);
+    const off = await gearAsk({ "Demon Armor": { equipped: false } });
+    assert.equal(off.status, 409);
+    assert.match(off.json.error, /cannot take it off until remove curse/);
+    for (const action of ["unequip", "drop"]) {
+      const out = await world.invoke("handle_item", { characterId: hero.id, action, item: "Demon Armor" });
+      assert.equal(out.refused, "rules", `${action}: ${JSON.stringify(out)}`);
+    }
+    assert.equal(rowOf("Demon Armor").equipped, true);
+    world.patch(ally.id, {
+      class: "cleric", equipment: [{ name: "Component pouch", qty: 1 }],
+      spellcasting: { ability: "wis", slots: { 3: { max: 4, used: 0 } }, prepared: ["Remove Curse"], known: [], cantrips: [] },
+    });
+    const cured = await world.invoke("cast_buff", { characterId: ally.id, targetCharacterIds: [hero.id], spell: "Remove Curse", level: 3 });
+    assert.equal(cured.ok, true, cured.error);
+    assert.match(JSON.stringify(cured), /can be taken off now/);
+    assert.equal(rowOf("Demon Armor").equipped, true, "the spell undressed them");
+    assert.equal((await gearAsk({ "Demon Armor": { equipped: false } })).status, 200);
+    assert.equal(rowOf("Demon Armor").equipped, false);
+    assert.equal((await gearAsk({ "Demon Armor": { equipped: true } })).status, 200);
+    assert.equal((await gearAsk({ "Demon Armor": { equipped: false } })).status, 409, "put on again it came off");
+  }
+});
+
+// ---- Arrow-Catching Shield ----
+// "You gain a +2 bonus to AC against ranged attacks while you wield this
+// shield. This bonus is in addition to the shield's normal bonus to AC."
+
+await test("Arrow-Catching Shield: an arrow meets 2 more AC than a blade does, for one attuned to it.", async () => {
+  const bow = { name: "Shortbow", toHit: 4, damage: "1d6+2", type: "piercing", range: "80/320 ft." };
+  const claw = { name: "Claw", toHit: 4, damage: "1d6+2", type: "slashing" };
+  for (const [attack, attuned, hits] of [[bow, true, false], [claw, true, true], [bow, false, true]]) {
+    const enemy = await stage([{ name: "Arrow-Catching Shield", qty: 1, equipped: true, attuned }], {}, { attacks: [attack] });
+    if (attack === bow) kit.place(enemy.id, 10, 5);
+    kit.enemyTurn(enemy.id);
+    const ac = sheet().ac;
+    assert.equal(ac, 10 + 2 + 2);
+    world.dice(ac + 1 - 4, 3);
+    const shot = await world.invoke("enemy_attack", { enemyId: enemy.id, targetCharacterId: hero.id });
+    world.clearDice();
+    assert.equal(shot.ok, true, shot.error);
+    assert.equal(sheet().currentHp < 60, hits, `${attack.name}, ${attuned ? "attuned" : "not attuned"}: ${JSON.stringify(shot.result).slice(0, 400)}`);
+  }
+  assert.match(magicItemLine({ name: "Arrow-Catching Shield", qty: 1, equipped: true, attuned: true }), /\+2 AC against ranged attacks/);
+});
+
+// ---- a kind nobody named ----
+// "There are six varieties of this belt, corresponding with and having rarity
+// according to the six kinds of true giants."
+
+const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
+const { listSheets } = await import("../src/lib/db/sheets.ts");
+const { dispatchAdjudication } = await import("../src/lib/dm/invoke-dispatch.ts");
+const { matchMagicItem } = await import("../src/lib/srd/magic-items.ts");
+const { itemRow } = await import("../src/lib/srd/item-tags.ts");
+const { unsaidKinds } = await import("../src/lib/srd/item-families.ts");
+// The GM model's own call, through the turn loop's dispatch.
+async function ai(name, args) {
+  world.say("player", "I take it.", hero);
+  const turn = createDmTurn(world.campaignId, []);
+  const sheets = listSheets(world.campaignId);
+  return dispatchAdjudication(name, JSON.stringify(args), { campaign: world.campaign(), turn, sheets, sheetsById: new Map(sheets.map((entry) => [entry.id, entry])), realDiceUserIds: new Set() });
+}
+
+await test("A Belt of Giant Strength, a Ring of Resistance or an Ioun Stone granted by its family's name is asked which it is; named, it is granted and works.", async () => {
+  await kit.endFight();
+  carry([]);
+  for (const name of ["Belt of Giant Strength", "Potion of Giant Strength", "Ring of Resistance", "Armor of Resistance", "Dragon Scale Mail", "Ioun Stone", "Figurine of Wondrous Power", "Wand of the War Mage"]) {
+    const asked = await ai("grant_item", { characterId: hero.id, item: name, reason: "the giant's hoard" });
+    assert.equal(asked.retry, true, `${name}: ${JSON.stringify(asked).slice(0, 300)}`);
+    assert.equal(rowOf(name), undefined, name);
+    for (const kind of unsaidKinds({ name })) {
+      assert.ok(itemRow({ name: kind }) || matchMagicItem({ name: kind }), `${kind} is asked for and is in no table`);
+      assert.equal(unsaidKinds({ name: kind }), null, kind);
+    }
+  }
+  const asked = await ai("grant_item", { characterId: hero.id, item: "Belt of Giant Strength", reason: "the giant's hoard" });
+  assert.match(asked.error, /Belt of Hill Giant Strength/);
+  const granted = await ai("grant_item", { characterId: hero.id, item: "Belt of Hill Giant Strength", reason: "the giant's hoard" });
+  assert.equal(granted.ok, true, granted.error);
+  assert.ok(rowOf("Belt of Hill Giant Strength"));
+  const own = await ai("grant_item", { characterId: hero.id, item: "Gorm's Girdle", srdName: "Belt of Fire Giant Strength", reason: "the giant's hoard" });
+  assert.equal(own.ok, true, own.error);
+  assert.match(magicItemLine({ name: "Belt of Giant Strength", qty: 1, equipped: true }), /gives nothing until its kind is said/);
+});
+
+// ---- a user with no spellcasting ability, or several ----
+// "If you have more than one spellcasting ability, you choose which one to use
+// with the item. If you don't have a spellcasting ability ... your spellcasting
+// ability modifier is +0 for the item, and your proficiency bonus does apply."
+
+const { deriveHand } = await import("../src/lib/battlemap/hand.ts");
+const { activePublicEncounter } = await import("../src/lib/db/encounter-view.ts");
+const { turnFromEncounter } = await import("../src/lib/battlemap/hand-table.ts");
+const { userSpellNumbers } = await import("../src/lib/srd/item-user-numbers.ts");
+const cards = (options = {}) => deriveHand(sheet(), turnFromEncounter(activePublicEncounter(world.campaignId), sheet(), { myTurn: true }), options);
+const use = (item, more = {}) => world.invoke("use_item", { characterId: hero.id, item, ...more });
+const PLAIN = { class: "fighter", classes: undefined, features: [], spellcasting: null, wildShape: null };
+
+await test("A fighter's Ring of Shooting Stars saves against 8 + proficiency, on the board and on the card.", async () => {
+  const enemy = await stage([inHand("Ring of Shooting Stars")]);
+  world.patch(hero.id, { spellcasting: null });
+  assert.equal(cards().find((card) => card.name === "Ring of Shooting Stars: Faerie Fire")?.save?.dc, 8 + PB);
+  const used = await use("Ring of Shooting Stars", { spell: "Faerie Fire" });
+  assert.equal(used.ok, true, used.error);
+  assert.equal(used.result.saveDc, 8 + PB);
+  world.dice(8 + PB - 1);
+  const lit = await world.invoke("aoe_damage", { casterId: hero.id, spell: "Faerie Fire", enemyIds: [enemy.id] });
+  world.clearDice();
+  assert.equal(lit.ok, true, lit.error);
+  assert.match(JSON.stringify(lit), new RegExp(`"(dc|saveDc)":${8 + PB}\\b`));
+});
+
+await test("A thief's Staff of Fire throws its Fireball at 8 + proficiency, and attacks with the proficiency bonus alone.", async () => {
+  const enemy = await stage([]);
+  world.patch(hero.id, { spellcasting: null, features: [{ name: "Use Magic Device", source: "class", level: 13 }] });
+  carry([inHand("Staff of Fire")]);
+  const used = await use("Staff of Fire", { spell: "Fireball" });
+  assert.equal(used.ok, true, used.error);
+  world.dice(...Array(8).fill(2), 8 + PB - 1);
+  const burnt = await world.invoke("aoe_damage", { casterId: hero.id, spell: "Fireball", enemyIds: [enemy.id] });
+  assert.equal(world.clearDice(), 0);
+  assert.equal(burnt.ok, true, burnt.error);
+  assert.equal(foe(enemy).currentHp, 200 - 16, "one under the DC saved");
+  assert.deepEqual(userSpellNumbers(sheet()), { saveDc: 8 + PB, attackBonus: PB, abilityMod: 0 });
+  world.patch(hero.id, { features: [] });
+});
+
+await test("One who casts with several abilities uses the best of them with an item; one who has a single one keeps its own numbers.", () => {
+  const own = { slots: {}, known: [], prepared: [], cantrips: [], spellbook: [] };
+  const both = {
+    ...sheet(), class: "cleric", classes: [{ id: "cleric", level: 3 }, { id: "wizard", level: 2 }],
+    abilities: { str: 10, dex: 10, con: 10, int: 18, wis: 12, cha: 10 }, equipment: [], features: [],
+    spellcasting: { ...own, ability: "wis", casters: [{ classId: "cleric", ability: "wis" }, { classId: "wizard", ability: "int" }] },
+  };
+  assert.deepEqual(userSpellNumbers(both), { saveDc: 8 + PB + 4, attackBonus: PB + 4, abilityMod: 4 });
+  assert.equal(userSpellNumbers({ ...both, spellcasting: { ...own, ability: "wis" } }), null);
+});
+
+// ---- command words ----
+// "A magic item that requires a command word can't be activated in an area
+// where sound is prevented, as in the area of the silence spell."
+
+const { silenceAround } = await import("../src/lib/dm/zone-rules.ts");
+const { board, zonesOf } = await import("./lib/enforce-zones.mjs");
+const GEM = [{ name: "Gem of Brightness", qty: 1, charges: 50 }];
+
+await test("A command word is not spoken by the silenced or by a beast's mouth, nothing is spent, and an item without one still works.", async () => {
+  await kit.endFight();
+  for (const mute of [{ conditions: ["silenced"] }, { wildShape: { form: "Wolf", hp: 11, maxHp: 11, ac: 13 } }]) {
+    carry(GEM);
+    world.patch(hero.id, mute);
+    const out = await use("Gem of Brightness", { charges: 1 });
+    assert.equal(out.refused, "rules", JSON.stringify(out));
+    assert.match(out.error, /command word/);
+    assert.equal(rowOf("Gem of Brightness").charges, 50);
+    world.patch(hero.id, PLAIN);
+  }
+  carry([...GEM, { name: "Wand of Magic Missiles", qty: 1, charges: 7 }]);
+  assert.equal((await use("Gem of Brightness", { charges: 1 })).ok, true, "nothing keeps them from speaking");
+  world.patch(hero.id, { conditions: ["silenced"] });
+  const wand = await use("Wand of Magic Missiles", { charges: 1 });
+  assert.equal(wand.ok, true, `the wand's text asks for no word: ${wand.error}`);
+});
+
+await test("Inside a Silence spell no command word sounds; outside it, it does.", async () => {
+  const cleric = {
+    name: "Mira", class: "cleric", level: 5, abilities: { wis: 18 }, equipment: [{ name: "Component pouch", qty: 1 }],
+    spellcasting: { ability: "wis", slots: { 2: { max: 3, used: 0 } }, prepared: ["Silence"], known: [], cantrips: [] },
+  };
+  const { world: table, sheets: [caster, fighter] } = await board([cleric, { class: "fighter", level: 5, equipment: GEM }], { 0: { x: 2, y: 8 }, 1: { x: 11, y: 4 }, e0: { x: 22, y: 1 } });
+  const flash = () => table.invoke("use_item", { characterId: fighter.id, item: "Gem of Brightness", charges: 1 });
+  const cast = await table.invoke("use_spell_slot", { characterId: caster.id, spell: "Silence", level: 2, atX: 12, atY: 4 });
+  assert.equal(cast.ok, true, cast.error);
+  assert.ok(zonesOf(table).length, "no zone was laid");
+  assert.notEqual(silenceAround(table.campaignId, fighter.id), null);
+  const hushed = await flash();
+  assert.equal(hushed.refused, "rules", JSON.stringify(hushed));
+  assert.match(hushed.error, /stands inside .*Silence/);
+});
+
+// ---- Flame Tongue ----
+// "You can use a bonus action to speak this magic sword's command word,
+// causing flames to erupt from the blade ... The flames last until you use a
+// bonus action to speak the command word again or until you drop or sheathe
+// the sword."
+
+const TONGUE = [inHand("Flame Tongue"), { name: "Dagger", qty: 1, equipped: false }];
+const kindleCard = (options) => cards(options).find((card) => card.id.startsWith("gear:kindle:"));
+
+await test("Flame Tongue: a plain longsword until its command word is spoken as a bonus action, then 2d6 fire on every hit until it is spoken again.", async () => {
+  const enemy = await stage(TONGUE);
+  let out = await swing(enemy, [12, 5, 6, 6], "Flame Tongue");
+  assert.equal(out.unused, 2, "it burned unlit");
+  assert.equal(foe(enemy).currentHp, 200 - (5 + 3));
+  assert.match(magicItemLine(rowOf("Flame Tongue"), sheet().equipment), /not lit/);
+  const lit = await use("Flame Tongue");
+  assert.equal(lit.ok, true, lit.error);
+  assert.match(magicItemLine(rowOf("Flame Tongue"), sheet().equipment), /ablaze/);
+  const again = await use("Flame Tongue");
+  assert.equal(again.ok, false, "two bonus actions in a turn");
+  kit.giveTurn(hero.id);
+  out = await swing(enemy, [12, 5, 3, 4], "Flame Tongue");
+  assert.equal(out.unused, 0);
+  assert.equal(foe(enemy).currentHp, 200 - 8 - (5 + 3 + 3 + 4));
+  assert.equal((await use("Flame Tongue")).result.ablaze, false);
+  assert.equal(rowOf("Flame Tongue").ablaze, undefined);
+});
+
+await test("Flame Tongue: on the player's own dice and on an opportunity attack it burns only when lit.", async () => {
+  for (const ablaze of [undefined, true]) {
+    const fire = ablaze ? 7 : 0;
+    let enemy = await stage([inHand("Flame Tongue", { ablaze })]);
+    await withRealDice(async (enter) => {
+      const asked = await world.invoke("pc_attack", { characterId: hero.id, targetEnemyId: enemy.id, weapon: "Flame Tongue" });
+      assert.equal(asked.ok, true, asked.error);
+      await enter([12]);
+      await enter(ablaze ? [5, 3, 4] : [5]);
+    });
+    assert.equal(foe(enemy).currentHp, 200 - 8 - fire, "the player's own dice");
+    enemy = await stage([inHand("Flame Tongue", { ablaze })]);
+    kit.enemyTurn(enemy.id);
+    world.dice(15, 5, 3, 4);
+    const fled = await world.invoke("enemy_flees", { enemyId: enemy.id, reason: "its nerve breaks" });
+    world.clearDice();
+    assert.equal(fled.ok, true, fled.error);
+    assert.equal(foe(enemy).currentHp, 200 - 8 - fire, "the opportunity attack");
+  }
+});
+
+await test("Flame Tongue: put away, handed over or its bearer silenced, it does not burn and is not lit.", async () => {
+  await kit.endFight();
+  const burning = [inHand("Flame Tongue", { ablaze: true }), { name: "Dagger", qty: 1, equipped: false }];
+  carry(burning);
+  assert.equal(rowOf("Flame Tongue").ablaze, true);
+  const away = await world.invoke("handle_item", { characterId: hero.id, action: "unequip", item: "Flame Tongue" });
+  assert.equal(away.ok, true, away.error);
+  assert.equal(rowOf("Flame Tongue").ablaze, undefined, "it burns in its sheath");
+  assert.equal((await use("Flame Tongue")).refused, "rules", "lit in its sheath");
+  carry(burning);
+  world.patch(ally.id, { equipment: [] });
+  const handed = await world.invoke("handle_item", { characterId: hero.id, action: "hand", item: "Flame Tongue", toCharacterId: ally.id });
+  assert.equal(handed.ok, true, handed.error);
+  assert.equal(rowOf("Flame Tongue", ally).ablaze, undefined);
+  carry(TONGUE);
+  world.patch(hero.id, { conditions: ["silenced"] });
+  assert.equal((await use("Flame Tongue")).refused, "rules");
+  carry([{ name: "Flame Tongue", qty: 1, equipped: true }]);
+  assert.equal((await use("Flame Tongue")).refused, "rules", "lit by one not attuned");
+});
+
+await test("Flame Tongue: the Hand deals its command word as a bonus action, shuts it in Silence, and playing it lights the blade.", async () => {
+  const { composeSentence, intentBody } = await import("../src/lib/battlemap/hand-play.ts");
+  const { intentRefusal } = await import("../src/lib/dm/intent-check.ts");
+  const { directContextFor } = await import("../src/lib/dm/direct-context.ts");
+  const { directCardCalls, parseMessageIntent } = await import("../src/lib/dm/intent-logic.ts");
+  await stage(TONGUE);
+  const card = kindleCard();
+  assert.equal(card?.name, "Light Flame Tongue");
+  assert.equal(card.cost, "bonus");
+  assert.equal(card.disabled, null, card.disabled);
+  assert.match(kindleCard({ board: { silence: { by: "Mira" } } }).disabled, /stands inside Mira's Silence/);
+  const choice = { [card.choice?.label ?? "Item"]: "Flame Tongue" };
+  assert.match(composeSentence(card, null, [], choice), /^I speak the command word of my /);
+  const intent = parseMessageIntent(intentBody(card, null, [], choice));
+  assert.equal(intentRefusal(world.campaign(), sheet(), intent), null);
+  const calls = directCardCalls(intent, hero.id, directContextFor(world.campaignId, intent, [], hero.id));
+  for (const step of calls ?? [{ name: "use_item", args: { characterId: hero.id, item: "Flame Tongue" } }]) {
+    const done = await world.invoke(step.name, step.args);
+    assert.equal(done.ok, true, done.error);
+  }
+  assert.equal(rowOf("Flame Tongue").ablaze, true);
+  assert.equal(kindleCard().name, "Put out Flame Tongue");
+  assert.ok(kindleCard().disabled, "a second bonus action");
+});
 
 finish();

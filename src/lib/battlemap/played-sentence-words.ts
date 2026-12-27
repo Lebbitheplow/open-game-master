@@ -206,6 +206,8 @@ function gearSentence(t: T, locale: Locale, raw: string, intent: MessageIntent):
   if (intent.action !== "use") return null;
   const poured = who ? between(`I give ${who} my `, " to drink.") : null;
   if (poured) return t("I give {who} my {item} to drink.", { who, item: item(poured) });
+  const spoken = between("I speak the command word of my ", ".");
+  if (spoken) return t("I speak the command word of my {item}.", { item: item(spoken) });
   const drunk = between("I drink my ", ".");
   if (drunk) return t("I drink my {item}.", { item: item(drunk) });
   const usedOn = who ? between("I use my ", ` on ${who}.`) : null;

@@ -39,6 +39,11 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/dm/gear-finish.ts#toUpperCase": [["display", 1, "ability abbreviation shown"]],
+    "lib/srd/item-families.ts#\\w": [["english-source", 4, "the giants, damage types and dragons in the item table's own English names (magic-items.json), never what a person wrote"]],
+    "lib/srd/item-families.ts#re-word": [["english-source", 6, "the item table's own English names sorted into the families the SRD prints them under"]],
+    "lib/srd/item-families.ts#str-replace": [["english-source", 2, "a potion's kind worded from its belt's or ring's own table name, to be shown"]],
+    "lib/srd/item-families.ts#str-key": [["english-source", 1, "the SRD's family names, against a row's name or the srdName a line in any language carries"]],
     "lib/dm/level-up-tracks.ts#toLowerCase": [["english-source", 1, "a stat block's printed line of condition immunities"]],
     "lib/dm/save-strain.ts#\\b": [["english-source", 4, "the words of a stat block's failed save that lays Level Up's fatigue, strife or rattled (pack text, English by source)"]],
     "lib/dm/save-strain.ts#toLowerCase": [["english-source", 4, "the words of a stat block's failed save that lays Level Up's fatigue, strife or rattled (pack text, English by source)"]],

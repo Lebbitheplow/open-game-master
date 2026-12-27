@@ -346,7 +346,7 @@ export function casterStateProblem(sheet: Caster): ToolError | null {
 
 // ---- components ----
 
-const MUTE = ["silenced", "gagged", "muted"];
+export const MUTE = ["silenced", "gagged", "muted"];
 
 // How many of the caster's two hands are busy. A hand is busy when it holds
 // the shield the character wears or a weapon marked as equipped on the sheet.
