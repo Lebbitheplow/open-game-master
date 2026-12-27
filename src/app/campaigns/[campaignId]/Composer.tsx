@@ -657,7 +657,9 @@ function ComposerInner({
             placeholder={placeholder}
             aria-describedby={noteId}
             aria-invalid={tooLong || undefined}
-            className="flex-1 resize-none bg-transparent px-2 py-1.5 text-sm text-stone-200 outline-none disabled:opacity-50"
+            // The box dims and lights with a movement when a mode opens or
+            // shuts it (Say off the turn in a fight, OOC under a held floor).
+            className="flex-1 resize-none bg-transparent px-2 py-1.5 text-sm text-stone-200 outline-none transition-opacity duration-150 disabled:opacity-50"
           />
           {onXCard ? (
             <Tooltip content={t("X-card: pause the table without saying why. Nobody is told who pressed it.")}>
