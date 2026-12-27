@@ -482,7 +482,7 @@ export function handleCastAtEnemy(
   // within 5 feet of it or a later bonus action rams it (SRD 5.1, issue
   // 659). It rolled a save at its target as it was cast.
   if (zoneRow?.moves?.rams && !held) {
-    const laid = placeSpellZone(campaign, { spell: spellName, runsAs: resolvedMech?.runsAs ?? facts?.runsAs, caster: { kind: "pc", id: sheet.id, name: sheet.name }, slotLevel: slotLevel ?? null, dc, beside: enemy.id });
+    const laid = placeSpellZone(campaign, { spell: spellName, runsAs: resolvedMech?.runsAs ?? facts?.runsAs, caster: { kind: "pc", id: sheet.id, name: sheet.name }, slotLevel: slotLevel ?? null, dc, beside: enemy.id, paidBy: sheet });
     return {
       ok: true,
       ...base,
@@ -740,7 +740,7 @@ export function handleCastAtEnemy(
   // A held area that moves goes where the call took it, keeping its rounds
   // (src/lib/dm/zone-move.ts); one that does not stays where it is.
   const moved = zoneMove && "move" in zoneMove ? commitZoneMove(encounter, sheet, zoneMove.move) : null;
-  const zone = cast.continuing || zoneMove ? null : placeSpellZone(campaign, { spell: spellName, runsAs: resolvedMech?.runsAs ?? facts?.runsAs, caster: { kind: "pc", id: sheet.id, name: sheet.name }, slotLevel: slotLevel ?? null, dc, caught: [enemy.id], repeat: held, ...zonePlacement(args) });
+  const zone = cast.continuing || zoneMove ? null : placeSpellZone(campaign, { spell: spellName, runsAs: resolvedMech?.runsAs ?? facts?.runsAs, caster: { kind: "pc", id: sheet.id, name: sheet.name }, slotLevel: slotLevel ?? null, dc, caught: [enemy.id], repeat: held, ...(held ? {} : { paidBy: sheet }), ...zonePlacement(args) });
   // What the next call of this casting must agree with: who the area has
   // caught and its one roll; a recurring area's strike for this turn.
   recordAreaShare(campaign.id, sheet.id, spellName, enemy.id, landed?.rolled ?? null, landed?.rolledSecond ?? null);

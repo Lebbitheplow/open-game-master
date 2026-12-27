@@ -26,7 +26,7 @@
 // mutations.ts (which imports it).
 
 import { READING_THOUGHTS, isSuggestion, readsThoughts } from "@/lib/dm/read-thoughts";
-import { clearCastMarks, factsAsCast, settleTwin } from "@/lib/dm/mt-srd-metamagic";
+import { clearCastMarks, factsAsCast, metamagicPaid, settleTwin } from "@/lib/dm/mt-srd-metamagic";
 import { boonAtCast } from "@/lib/dm/ar-ws-lunar-boons";
 import { surgeChanceAfter } from "@/lib/dm/ar-ws-wild-surge";
 import { castRefills } from "@/lib/dm/ar-ws-transposition";
@@ -1058,7 +1058,7 @@ export function castSpell(
   if (concentrates) {
     // The first spell ends, and with it every effect it held in place: an
     // earlier casting of this same spell too.
-    const { displaced, failedCasting } = setConcentration(campaign, turnId, sheet.id, name, slotLevel);
+    const { displaced, failedCasting } = setConcentration(campaign, turnId, sheet.id, name, slotLevel, true);
     result.concentration = true;
     if (displaced) {
       result.droppedConcentration = failedCasting ? failLine(sheet.name, failedCasting, `${name} took the concentration`) : droppedLine(displaced, name);
@@ -1096,7 +1096,7 @@ export function castSpell(
     Object.assign(result, eruptOnCast(campaign, turnId, sheet, { spell: name, level: facts?.level ?? slotLevel ?? 0, types: [mech?.damageType, mech?.secondType] }));
   }
   // Its area on the board; aoe_damage and cast_at_enemy lay theirs after the saves.
-  const zone =!input.storing && (via === "slot" || via === "buff") ? placeSpellZone(campaign, { spell: name, runsAs: facts?.runsAs, caster: { kind: "pc", id: sheet.id, name: sheet.name }, slotLevel, dc: spellSaveDcFor(sheet, name), at: input.at, toward: input.toward, named: Boolean(input.at), ...(pointsPaid?.seesThrough ? { seenThroughBy: sheet.id } : {}) }) : null;
+  const zone =!input.storing && (via === "slot" || via === "buff") ? placeSpellZone(campaign, { spell: name, runsAs: facts?.runsAs, caster: { kind: "pc", id: sheet.id, name: sheet.name }, slotLevel, dc: spellSaveDcFor(sheet, name), at: input.at, toward: input.toward, named: Boolean(input.at), heightened: metamagicPaid(sheet).heightened, paidBy: sheet, ...(pointsPaid?.seesThrough ? { seenThroughBy: sheet.id } : {}) }) : null;
   return zone ? { ...result, area: zone } : result;
 }
 

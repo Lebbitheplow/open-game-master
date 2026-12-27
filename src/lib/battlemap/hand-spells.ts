@@ -478,7 +478,6 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   const byPoints = stored || beam ? null : pointsForCard(sheet, engine, facts, slotLevel, { components: Boolean(components.problem) || hushed || "error" in material, slot: Boolean(slotRefusal && "error" in slotRefusal) });
   const bare = Boolean(byPoints?.bare);
   const melee = mech.resolution === "attack" && isMeleeSpellAttack(engine, spellReach.kind, fact.mech?.attack, spellReach.kind === "feet" ? spellReach.feet : undefined);
-  if (melee) notes.unshift(t("Melee spell attack: a creature beside you."));
   const metamagic = stored
     ? null
     : cardMetamagic(sheet, facts, {
@@ -486,8 +485,10 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
         slotLevel: slotLevel ?? null,
         rolls: Boolean(damage) && !heals,
         saves: Boolean(save) && Boolean(mech.area || mech.areaFeet),
+        forcesSave: Boolean(save),
         rounds: () => mech.buff?.rounds ?? mech.condition?.rounds ?? bakedSpellDuration(name),
       });
+  if (melee && !metamagic?.range) notes.unshift(t("Melee spell attack: a creature beside you."));
   if (metamagic?.notes.length) notes.unshift(...metamagic.notes);
   if (stored) {
     notes.unshift(stored.item?.note ?? (stored.holds ? t("Out of {ring}, with no slot. It takes turns to cast: this begins it and holds your action each turn.", { ring: stored.ring }) : t("Out of {ring}, with no slot.", { ring: stored.ring })));
@@ -534,7 +535,8 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     save,
     // A touch spell is a melee spell attack with touch reach (the engine's
     // isMeleeSpellAttack): it previews and aims like a swing.
-    melee,
+    // Distant Spell paid for it: aimed as far as it now reaches.
+    melee: melee && !metamagic?.range,
     ...(melee && !metamagic?.range ? { range: t("Touch") } : {}),
     disabled: null,
     spent: false,

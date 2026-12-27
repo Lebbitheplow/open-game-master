@@ -31,6 +31,7 @@ import { castFromElsewhere } from "@/lib/dm/cast-origin";
 import { hasLineOfSight } from "@/lib/battlemap/los";
 import type { SpellFacts } from "@/lib/srd/spell-facts";
 import type { ToolError } from "@/lib/dm/tool-errors";
+import { extendedRounds } from "@/lib/dm/mt-srd-metamagic-logic";
 import { quakeShake } from "@/lib/dm/zone-quake";
 import { breakConcentration, clearSpellConditionsByName, concentrationRoundsFor } from "@/lib/dm/concentration";
 import { casterHolds, liveZones, publishZones, saveZones } from "@/lib/dm/zone-store";
@@ -62,6 +63,12 @@ export type ZoneCast = {
   beside?: string;
   // The creature that sees through the area (SpellZone.seenThroughBy).
   seenThroughBy?: string;
+  // The sorcerer as they stood before the cast, what they paid for it still on
+  // them: Extended Spell doubles how long the area lasts (mt-srd-metamagic.ts).
+  paidBy?: { conditions: readonly string[] };
+  // Heightened Spell still waiting for the spell's first save
+  // (SpellZone.heightened).
+  heightened?: boolean;
 };
 
 function middleOf(points: XY[]): XY | null {
@@ -208,6 +215,7 @@ export function placeSpellZone(campaign: Campaign, cast: ZoneCast): string | nul
     return null;
   }
   const layout = layZone(row, { origin, toward, caster: casterAt, slotLevel: cast.slotLevel ?? null }, map);
+  const rounds = cast.paidBy ? extendedRounds(cast.paidBy, row.rounds) : row.rounds;
   const probe: SpellZone = {
     id: crypto.randomUUID().slice(0, 12),
     ...spellNamed,
@@ -220,11 +228,12 @@ export function placeSpellZone(campaign: Campaign, cast: ZoneCast): string | nul
     ...(layout.hot ? { hot: layout.hot } : {}),
     concentration: row.concentration,
     castRound: encounter.round,
-    untilRound: row.rounds === null ? null : encounter.round + row.rounds - 1,
+    untilRound: rounds === null ? null : encounter.round + rounds - 1,
     slotLevel: cast.slotLevel ?? null,
     dc: cast.dc ?? null,
     ...(cast.named && named ? { named: true } : {}),
     ...(cast.seenThroughBy ? { seenThroughBy: cast.seenThroughBy } : {}),
+    ...(cast.heightened && row.trigger?.save ? { heightened: true } : {}),
   };
   // A concentration spell the server cannot see held (a homebrew caster, a
   // row the checklist lacks) runs for its duration instead of vanishing.

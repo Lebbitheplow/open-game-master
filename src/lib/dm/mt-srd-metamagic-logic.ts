@@ -172,6 +172,19 @@ export function carefulIds(caster: Caster, caught: string[], named: string[] | u
   return (named ?? caught).filter((id) => caught.includes(id) && id !== caster.id).slice(0, charismaCount(caster));
 }
 
+// ---- Heightened Spell ----
+
+export const HEIGHTENED_LINE = "Heightened Spell: disadvantage on this save.";
+
+// The one creature of an area that saves at disadvantage: the first the call
+// names, or, where the board caught them, the hardiest of the caster's foes
+// (a player who wants another names it first). `foes` are the creatures that
+// roll a save, in the call's order.
+export function heightenedOne(foes: Array<{ id: string; maxHp: number }>, named: boolean): string | null {
+  const one = named ? foes[0] : [...foes].sort((a, b) => b.maxHp - a.maxHp)[0];
+  return one?.id ?? null;
+}
+
 // ---- Empowered Spell ----
 
 // What the result says of a roll Empowered Spell rode.
@@ -237,9 +250,11 @@ export function secondTargetProblem(open: { caught?: string[] } | null, ownShare
 export function cardMetamagic(
   sheet: Caster,
   facts: SpellFacts | null,
+  // `saves`: an area's save, which Careful Spell spares allies; `forcesSave`:
+  // any save the spell asks (Heightened Spell).
   // `rounds`: how long what the spell lays lasts, asked only when Extended
   // Spell is paid (it reads the spell's row).
-  spell: { shares: number; slotLevel: number | null; rolls: boolean; saves: boolean; rounds: () => number | null },
+  spell: { shares: number; slotLevel: number | null; rolls: boolean; saves: boolean; forcesSave: boolean; rounds: () => number | null },
 ): { range: SpellRange | null; notes: string[] } {
   const on = metamagicPaid(sheet);
   const notes: string[] = [];
@@ -251,6 +266,9 @@ export function cardMetamagic(
   if (on.twinned) {
     const plan = twinPlan(sheet, { facts, shares: spell.shares, slotLevel: spell.slotLevel });
     notes.push(plan?.problem ? `Twinned Spell does not take it: ${plan.problem}. Its points come back.` : `Twinned Spell: a second creature, for ${plan?.price ?? 1} sorcery point${(plan?.price ?? 1) === 1 ? "" : "s"} in all.`);
+  }
+  if (on.heightened && spell.forcesSave) {
+    notes.push("Heightened Spell: one creature has disadvantage on its first save against it.");
   }
   if (on.careful && spell.saves) {
     const count = charismaCount(sheet);
