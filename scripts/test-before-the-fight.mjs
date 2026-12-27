@@ -14,6 +14,7 @@ import { combatKit, TRAINED } from "./lib/enforce-combat.mjs";
 const { test, finish } = suite("test-before-the-fight");
 const world = await openWorld();
 const kit = await combatKit(world);
+const { passivePerceptionFor } = await import("../src/lib/bestiary/statblock.ts");
 
 const pip = world.addHero({
   name: "Pip", class: "rogue", level: 3, maxHp: 24, proficiencies: { ...TRAINED, skills: ["stealth"] },
@@ -50,7 +51,9 @@ await test("a hide that beats the foes' passive Perception carries in as hidden,
   const started = await world.invoke("start_encounter", { enemies: [{ monster: "goblin" }], summary: "It comes through the door." });
   assert.equal(started.ok, true, started.error);
   const [goblin] = world.enemies();
-  assert.ok(total >= goblin.stats.senses.passivePerception, `Stealth ${total}`);
+  // A block that prints no passive Perception has the one its Wisdom gives
+  // (the built-in goblin, with no content pack installed).
+  assert.ok(total >= passivePerceptionFor(goblin.stats), `Stealth ${total}`);
   assert.equal(hidden(pip), true, JSON.stringify(started.result.startsHidden));
   assert.equal(hidden(grusha), false);
   assert.match(started.result.startsHidden, new RegExp(`Pip starts the fight hidden: their Stealth of ${total} from before it beats the foes' passive Perception`));
