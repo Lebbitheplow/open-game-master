@@ -54,6 +54,7 @@ import { listPendingPlayerWhispers, markPlayerWhispersAnswered } from "@/lib/db/
 import { getCurrentLocation } from "@/lib/db/locations";
 import { advanceAfterTurn } from "@/lib/dm/encounter-tools";
 import { turnCallHolder } from "@/lib/dm/turn-call";
+import { withoutEchoedLines, withoutRetoldParagraphs } from "@/lib/dm/retold-logic";
 import { withoutWrongTurnCalls } from "@/lib/dm/turn-call-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { fightNames, getActiveEncounter } from "@/lib/db/encounters";
@@ -158,7 +159,9 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   // calls are held to the fight's pointer (turn-call-logic.ts).
   const fighters = getActiveEncounter(campaignId) ? fightNames(campaignId, turn.createdAt) : [];
   const heldTurn = { names: fighters, holder: turnCallHolder(context.campaign, turn), language: campaignLanguage(campaignId) };
-  const narrationParts = withoutRepeatedParagraphs(withoutEarlierPassages(
+  // Nor a paragraph told again in another tense, nor a player's own line
+  // quoted back inside the reply (retold-logic.ts).
+  const narrationParts = withoutRetoldParagraphs(withoutEchoedLines(withoutRepeatedParagraphs(withoutEarlierPassages(
     withoutPlayerEchoes(
       tableNarrationParts(
         turn.narrationParts,
@@ -170,7 +173,7 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
       playerLinesSinceDm(campaignId).map((line) => line.content),
     ),
     recentGmNarrations(campaignId),
-  ), recentGmMessages(campaignId));
+  ), recentGmMessages(campaignId)), playerLinesSinceDm(campaignId).map((line) => line.content)), recentGmNarrations(campaignId));
   let content = narrationParts.join("\n\n").trim();
   if (!content) {
     // A refused player action says why instead of the bare fallback line.
