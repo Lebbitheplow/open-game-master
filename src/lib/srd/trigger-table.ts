@@ -79,6 +79,9 @@ export type TriggerEvent = {
   killerId?: string | null;
   advantage?: string;
   petName?: string;
+  // The pet fell from under its owner, whose reaction went on landing on
+  // their feet: the reaction that spares the pet takes its place.
+  landed?: boolean;
   amount?: number;
   type?: string;
   enemy?: boolean;
@@ -104,6 +107,7 @@ export type TriggerRecordView = {
   against?: string;
   damage?: { amount: number; type: string; spell?: boolean };
   petName?: string;
+  landed?: boolean;
   creatureType?: string;
   killerId?: string | null;
   spell?: string;
@@ -132,6 +136,7 @@ export function eventOfRecord(record: TriggerRecordView): TriggerEvent {
     ...(record.creatureType !== undefined ? { creatureType: record.creatureType } : {}),
     ...(record.killerId !== undefined ? { killerId: record.killerId } : {}),
     ...(record.petName ? { petName: record.petName } : {}),
+    ...(record.landed ? { landed: true } : {}),
     ...(record.damage ? { amount: record.damage.amount, type: record.damage.type } : {}),
     ...(record.enemy !== undefined ? { enemy: record.enemy } : {}),
     ...(record.level !== undefined ? { level: record.level } : {}),

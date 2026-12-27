@@ -37,6 +37,7 @@ import { getActiveBoard, getActiveEncounter, getEnemy, patchEnemyConditions, set
 import { getSheetById } from "@/lib/db/sheets";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
 import { spellSaveDcFor } from "@/lib/srd";
+import { conditionUntargetable } from "@/lib/srd/condition-effect-queries";
 import { addDice } from "@/lib/srd/spell-scaling";
 import { chebyshev, type BattleToken, type XY } from "@/lib/battlemap/types";
 import { hostileTo, layZone, type SpellZone } from "@/lib/battlemap/zones";
@@ -463,6 +464,12 @@ function afterFailOnCharacter(campaign: Campaign, turn: DmTurn, map: BattleMap, 
 // The zone's creature filter: hostile-only areas spare the caster's side,
 // and nobody suffers their own aura.
 function touches(zone: SpellZone, trigger: ZoneTrigger, victim: Victim): boolean {
+  // Not in the area at all, though its token keeps its square: hurled through
+  // hell, banished, blinked away, or sealed in a sphere nothing passes.
+  const caught = victim.kind === "enemy" ? getEnemy(victim.id) : getSheetById(victim.id);
+  if (conditionUntargetable(caught?.conditions ?? [])) {
+    return false;
+  }
   if (victim.id === zone.casterId && (zoneRowFor(zone)?.shape === "aura" || trigger.others)) {
     return false;
   }

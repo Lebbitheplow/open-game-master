@@ -9,6 +9,8 @@
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { HandTurn } from "@/lib/battlemap/hand-core";
+import { QUIVERING } from "@/lib/dm/quivering-logic";
+import { isConditionNamed } from "@/lib/srd/feature-names";
 
 export type FloorView = { myTurn: boolean; currentName?: string };
 
@@ -16,7 +18,7 @@ export function turnFromEncounter(
   encounter: Pick<
     PublicEncounter,
     "round" | "orderReady" | "turn" | "acting" | "surprised" | "reactionsUsed"
-  > & Partial<Pick<PublicEncounter, "lastSaves">> | null,
+  > & Partial<Pick<PublicEncounter, "lastSaves" | "enemies">> | null,
   sheet: Pick<CharacterSheet, "id">,
   floor: FloorView,
 ): HandTurn {
@@ -60,6 +62,7 @@ export function turnFromEncounter(
     // (hand-core.ts failedSaveGate). Out of a fight nothing is recorded, and
     // the card is shut: the reroll is said in words as the save fails.
     failedSave: (encounter?.lastSaves ?? []).some((save) => (save.kind ?? "save") === "save" && save.success === false && save.characterId === sheet.id),
+    ...((encounter?.enemies ?? []).some((enemy) => enemy.conditions?.some((entry) => isConditionNamed(entry, QUIVERING))) ? { vibrating: true } : {}),
     table,
   };
 }

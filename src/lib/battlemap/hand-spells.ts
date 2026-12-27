@@ -19,7 +19,7 @@ import { spellAttackLines } from "@/lib/battlemap/hand-attack-lines";
 import { freeCastResourceId, freeCastRestOf, heldFreeCastId, isFreeCastResource } from "@/lib/srd/feat-spells";
 import { RACIAL_COUNTER_PREFIX } from "@/lib/srd/racial-grants";
 import { breathChoices } from "@/lib/battlemap/mt-mr-hand";
-import { grantUses } from "@/lib/srd/granted-casts";
+import { grantUses, INVOCATION_COUNTER_PREFIX } from "@/lib/srd/granted-casts";
 import { computeSheetDerived, spellAttackFor, spellSaveDcFor } from "@/lib/srd";
 import { formulaMods } from "@/lib/srd/proficiency";
 import { counterSpendCards, pickOption, playedAsSpendCard } from "@/lib/battlemap/hand-subclass";
@@ -74,6 +74,7 @@ import {
   type HandTurn,
   type SpellFact,
   failedSaveGate,
+  rerollGate,
 } from "@/lib/battlemap/hand-core";
 import { splitDamageExpression } from "@/lib/dm/aoe-parts";
 import { spellDamageRiders, type SpellDamageRiders } from "@/lib/srd/spell-damage-riders";
@@ -357,7 +358,11 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // A grant cast on its holder alone (Armor of Shadows, a duergar's
   // Enlarge/Reduce and Invisibility) offers no other target: cast_buff
   // refuses one (cast-buff.ts selfOnly).
-  const selfOnly = grantedCastOf(sheet, name, facts)?.selfOnly === true;
+  const grant = stored ? null : grantedCastOf(sheet, name, facts);
+  const selfOnly = grant?.selfOnly === true;
+  // An invocation's spell cast from a warlock slot once a long rest (Thief of
+  // Five Fates' bane): the slot pays, and the card says the one use as well.
+  const once = grant?.slot === "slot" ? grantUses(sheet.resources, grant) : null;
   const target: HandTarget =
     mech.resolution === "heal"
       ? "ally"
@@ -514,7 +519,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     roll,
     rules: notes.slice(0, 2).join(" "),
     description: [fact.desc, fact.higherLevel ? t("At higher levels: {text}", { text: fact.higherLevel }) : "", ...notes.map((note) => (note === BEST_EFFORT_SHORT ? t(BEST_EFFORT_NOTE) : note))].filter(Boolean).join("\n\n"),
-    resource: beam ? t("No slot") : (stored?.item?.resource ?? (stored ? t("Level {level}", { level: stored.entry.level }) : fact.level === 0 ? t("Cantrip", { context: "table.hand.spell.cantrip" }) : free?.free ? free.line : byPoints ? t("Sorcery points {points}", { points: byPoints.points }) : slot ? slotLine(slot, t) : t("Level {level} · no slots", { level: fact.level }))),
+    resource: beam ? t("No slot") : (stored?.item?.resource ?? (stored ? t("Level {level}", { level: stored.entry.level }) : fact.level === 0 ? t("Cantrip", { context: "table.hand.spell.cantrip" }) : free?.free ? free.line : byPoints ? t("Sorcery points {points}", { points: byPoints.points }) : slot ? [slotLine(slot, t), ...(once ? [t("Uses {left}/{max}", { left: once.left, max: once.max })] : [])].join(" · ") : t("Level {level} · no slots", { level: fact.level }))),
     ...(stored ? { fromItem: stored.fromItem } : {}),
     condition: beam ? "" : mech.condition?.name ?? (fact.concentration ? t("Concentration") : ""),
     icon: { kind: "spell", key: name, family: fact.school ? `spell-${fact.school.toLowerCase()}` : null },
@@ -620,6 +625,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     // A reaction spell needs a reaction to spend (slowed takes it away).
     cost === "reaction" ? costGate("reaction", turn, sheet, name, t) : null,
     !bare && "error" in material ? { reason: material.error, spent: false } : null,
+    once && once.left <= 0 ? { reason: t("{name} is spent until a {recharge} rest.", { name, recharge: t(grant?.rest === "short" ? "short" : "long") }), spent: true } : null,
     !byPoints && slotRefusal && "error" in slotRefusal ? { reason: slotRefusal.error, spent: true } : null,
     chargeGate,
     // Last: what else would shut it says more (slowed, no slot).
@@ -737,9 +743,9 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
   for (const [id, state] of [...Object.entries(sheet.resources), ...heldAtWill(sheet)]) {
     // A workshop feature's counter under the feature's own name.
     const def = sheetResourceDef(id, sheet);
-    // A spell's free uses (a race's, a feat's free cast) ride the spell's
-    // own card, which spends them (spellCard).
-    if (id.startsWith(RACIAL_COUNTER_PREFIX) || isFreeCastResource(id) || spentByActions.has(id)) continue;
+    // A spell's own uses (a race's, a feat's free cast, an invocation's once a
+    // rest) ride the spell's card, which spends them (spellCard).
+    if (id.startsWith(RACIAL_COUNTER_PREFIX) || id.startsWith(INVOCATION_COUNTER_PREFIX) || isFreeCastResource(id) || spentByActions.has(id)) continue;
     // Superiority dice ride attacks (riderCards); recoveries belong to a rest.
     // Ki is spent through its techniques, each a card of its own (hand-class.ts
     // Flurry of Blows, and the bonus-action moves in hand.ts).
@@ -902,7 +908,7 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
         card,
         // A use that replaces one attack is open while a swing of the Attack
         // action is (class-resources.ts replacesAttack).
-        standingGate(sheet, turn, cost === "reaction" ? "reaction" : cost === "bonus" ? "bonus" : cost === "free" ? "free" : def.replacesAttack ? "attack" : "action", t),
+        id === "indomitable" ? rerollGate(sheet, turn, t) : standingGate(sheet, turn, cost === "reaction" ? "reaction" : cost === "bonus" ? "bonus" : cost === "free" ? "free" : def.replacesAttack ? "attack" : "action", t),
         // With no use left, the other price its text names still pays
         // (counter-rules.ts otherPrice): sorcery points, or a spell slot.
         left > 0 || otherPrice(def, sheet) ? null : { reason: t("{name} is spent until a {recharge} rest.", { name, recharge: t(rechargeOf(def, sheet) === "long" ? "long" : "short") }), spent: true },

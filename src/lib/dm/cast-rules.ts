@@ -201,6 +201,14 @@ export function grantedCastOf(sheet: Caster, spell: string, facts: SpellFacts | 
   // the free use never was). The class's slots cast it once the use is gone.
   const grant = grantedCastFor(grantSheet(sheet), names);
   const uses = grant ? grantUses(sheet.resources, grant) : null;
+  if (grant?.slot === "free" && !uses && !grant.ritualOnly && !grant.note && (facts?.level ?? 0) > 0) {
+    // "at will, without expending a spell slot": an invocation's spell the
+    // warlock has on a list as well (a multiclass wizard's mage armor) cost
+    // them a slot every time. "On yourself" holds the free casting alone: the
+    // slot still casts it on anyone.
+    const { selfOnly, ...free } = grant;
+    return { ...free, slotsToo: true, ...(selfOnly ? { freeLimit: { selfOnly: true, words: "on themselves" } } : {}) };
+  }
   return grant?.slot === "free" && uses && uses.left > 0 ? { ...grant, slotsToo: true } : null;
 }
 

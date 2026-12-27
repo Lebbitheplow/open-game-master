@@ -18,6 +18,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, recordEncounterTarget, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import type { RollResult } from "@/lib/dice";
+import { noteUnarmedHit } from "@/lib/dm/unarmed-hit";
 import { budgetApplies, SNEAK_HIT, WEAPON_HIT, type TurnBudget } from "@/lib/dm/action-budget";
 import { adjudicateHit } from "@/lib/dm/attack-logic";
 import { FOE_SLAYER, rescueMiss, STROKE_OF_LUCK, totalAReactionMeets } from "@/lib/dm/attack-features";
@@ -213,6 +214,7 @@ export function judgeSwing(scene: SwingScene, record: AttackRecord, toHit: RollR
     // first creature, and that one landed at all.
     // A natural weapon's hit is kept as one, for what rides it (Infectious Fury).
     // An arrow from a shortbow or longbow, for an Arcane Shot to ride.
+    noteUnarmedHit(campaign.id, record.attackerId ?? "", record.targetEnemyId, record.weapon, (key) => markAttackTurn(campaign.id, record, key));
     if (isBow(record.weapon)) {
       markAttackTurn(campaign.id, record, `${BOW_HIT}${record.targetEnemyId}`);
     }

@@ -9,7 +9,6 @@ import { actionStrike } from "@/lib/srd/feature-actions";
 import { heldActionNumbers } from "@/lib/srd";
 import { hookReachTiles } from "@/lib/dm/genre-gb-hook";
 import { activeAuthored } from "@/lib/srd/authored-effects";
-import { isPactWeapon } from "@/lib/srd/pact-weapon";
 import { namedAmmo } from "@/lib/srd/ammunition";
 import { genreStrike } from "@/lib/srd/genre-b-combat";
 import { sheetSpellAuthors } from "@/lib/dm/spell-authors";
@@ -36,7 +35,7 @@ import { handsRuling, otherHandArmed, thrownAtRange } from "@/lib/dm/attack-rule
 import { martialArtsApplies } from "@/lib/dm/pc-attack-options";
 import { kenseiStance } from "@/lib/srd/mt-mr-kensei";
 import { unarmedForm } from "@/lib/srd/mt-mr-unarmed";
-import { shillelaghSwing, hexWarriorSwing } from "@/lib/dm/attack-features";
+import { swingBasis } from "@/lib/dm/attack-features";
 import { combatRiders, type CombatRiders } from "@/lib/srd/feature-effects";
 import { grantedAttackConditions, grantedAttackDice, grantedAttackFor } from "@/lib/srd/granted-attacks";
 import { authoredNaturalWeapon, authoredReachBonus, naturalWeaponGated } from "@/lib/srd/authored-effects-more";
@@ -503,17 +502,13 @@ export function buildAttackProfile(
       void _ok;
       return refusal;
     }
-    // Shillelagh: a club or quarterstaff swings with the spellcasting
-    // ability and a d8, and is magical (src/lib/dm/attack-features.ts).
-    const shillelagh = shillelaghSwing(sheet, used, derived);
-    // Hex Warrior: the bound weapon swings with Charisma (attack-features.ts).
-    const hexed = shillelagh ? null : hexWarriorSwing(sheet, used, derived);
+    // Shillelagh's d8 and spellcasting ability, Hex Warrior's Charisma and the
+    // pact weapon's proficiency (attack-features.ts swingBasis).
+    const basis = swingBasis(sheet, used, derived);
+    const { shillelagh, hexed } = basis;
     const material = weaponMaterial(sheet.equipment.find((item) => item.name === used.displayName));
-    // SRD 5.1, Pact of the Blade: "You are proficient with it while you
-    // wield it" (src/lib/srd/pact-weapon.ts).
-    const pactForm = used.srd && isPactWeapon(sheet, used.displayName, used.srd.kind === "melee") ? [used.srd.name.toLowerCase()] : [];
     const swing = (twoHanded: boolean, weapon = used) => ({
-      ...weaponAttackProfile(shillelagh?.derived ?? hexed?.derived ?? derived, [...sheet.proficiencies.weapons, ...pactForm], shillelagh?.resolved ?? weapon, {
+      ...weaponAttackProfile(basis.derived, basis.weapons, shillelagh?.resolved ?? weapon, {
         riders,
         martialArts: martialArtsApplies(sheet),
         kensei: kenseiStance(sheet),

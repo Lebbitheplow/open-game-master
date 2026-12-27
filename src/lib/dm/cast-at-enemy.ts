@@ -37,12 +37,12 @@ import { isValidExpression } from "@/lib/dice";
 import { spellSaveDcFor, castsSpells } from "@/lib/srd";
 import { spellDamageFor, spellFactsFor, spellMechanicsFor } from "@/lib/content";
 import { castRedirect } from "@/lib/dm/cast-redirect";
+import { CAST_ON_THEMSELF, selfSpellRefusal } from "@/lib/dm/self-spell";
 import { castInStorm } from "@/lib/dm/cast-storm";
 import { beamHeld, beamProblem, noteBeamAction } from "@/lib/dm/witch-bolt";
 
 export { castRedirect };
 import { conditionEffectsFor } from "@/lib/srd/condition-effects";
-import { conditionUntargetable } from "@/lib/srd/condition-effect-queries";
 import type { SaveAbility } from "@/lib/bestiary/statblock";
 import { applyDmMutation, canonicalCondition, castBarred } from "@/lib/dm/mutations";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
@@ -194,13 +194,6 @@ export function handleCastAtEnemy(
   if (away) {
     return away;
   }
-  const sealed = conditionUntargetable(enemy.conditions);
-  if (sealed) {
-    return { error: `${enemy.displayName} is ${sealed} and nothing from outside reaches it until the spell ends. Nothing was spent; pick another target.`, refused: "rules" };
-  }
-  if (enemy.conditions.includes("banished")) {
-    return { error: `${enemy.displayName} is banished to another plane and cannot be targeted until the spell ends. Nothing was spent; pick another target.`, refused: "rules" };
-  }
   // The content pack decides how a known spell resolves; the model's
   // arguments are corrected rather than trusted. Unknown spells resolve only
   // when the table's own homebrew defines them (src/lib/dm/spell-authors.ts).
@@ -253,6 +246,12 @@ export function handleCastAtEnemy(
   const unheld = !mech && !facts ? spellHeldProblem(sheet, args.spell, null) : null;
   if (unheld) {
     return { ...unheld, error: `${unheld.error} Nothing was spent.` };
+  }
+  // A Self spell with no rules of the engine's (Misty Step) took the save and
+  // the damage the call sent and struck the target with them.
+  const alone = selfSpellRefusal(sheet.name, facts?.name ?? args.spell, authors, CAST_ON_THEMSELF);
+  if (alone) {
+    return alone;
   }
   if (!mech?.save && !args.saveAbility && mech?.resolution !== "auto") {
     return { error: "cast_at_enemy needs saveAbility for a spell the server does not know.", retry: true };

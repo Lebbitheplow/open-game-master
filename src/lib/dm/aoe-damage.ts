@@ -477,11 +477,13 @@ export function handleAoeDamage(
   // caller's numbers.
   let enemyUse: EnemyUse | null = null;
   if (args.casterEnemyId) {
+    const casterRow = resolveEnemyRef(encounter.id, args.casterEnemyId);
     const prepared = prepareEnemyUse(campaign, {
       casterEnemyId: args.casterEnemyId,
       enemyAbility: args.enemyAbility,
       spell: args.spell,
       targetIds: pcTargets.map((sheet) => sheet.id),
+      atOthers: enemyTargets.some((target) => target.id !== casterRow?.id),
       sent: { save: args.saveAbility, dc: args.dc, damage: typeof args.damage === "string" ? args.damage : undefined },
       turn,
     });

@@ -20,7 +20,7 @@ import { petHelp } from "@/lib/dm/pet-help";
 import { findPet, noPet } from "@/lib/dm/pet-tools";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { attacksAllowedFor, budgetFor, storeBudget } from "@/lib/dm/turn-budget";
-import { textKey } from "@/lib/language/text-logic";
+import { familiarActionKey } from "@/lib/dm/pet-attack-cost";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { conditionTurnShape } from "@/lib/srd/condition-effects";
 
@@ -55,7 +55,7 @@ export function familiarAction(
   if (fight && !budget) {
     return { error: `${pet.name} acts on ${owner.name}'s turn, standing with them, and it is not their turn. Nothing was spent.`, refused: "rules" };
   }
-  const claimed = budget ? claimOncePerTurn(budget, `familiar-action:${textKey(pet.name)}`) : null;
+  const claimed = budget ? claimOncePerTurn(budget, familiarActionKey(pet.name)) : null;
   if (budget && !claimed) {
     return { error: `${pet.name} has already taken its action this turn. Nothing was spent.`, refused: "limit" };
   }

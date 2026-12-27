@@ -35,6 +35,9 @@ export type FightTraces = {
   // It was still owed its turn before the player the pointer rests on: who
   // was owed theirs after it, nearest first.
   due?: string[];
+  // The pointer had walked past it to that player: who it walked past after
+  // it, and what the creature still saves against as the pointer moves on.
+  walked?: { after: string[]; holds: string[] };
   lostSaid?: true;
   // The round it lost its turn in, with the line that says so still owed.
   lost?: number;
@@ -119,6 +122,9 @@ export function tracesOf(fight: Fight, id: string): FightTraces {
     ...(legendary.bonus?.ids.includes(id) ? { bonus: legendary.bonus.round } : {}),
     ...(legendary.turns && turn ? { turn: { round: legendary.turns.round, entry: turn } } : {}),
     ...(legendary.due?.includes(id) ? { due: legendary.due.slice(legendary.due.indexOf(id) + 1) } : {}),
+    ...(legendary.walked?.includes(id)
+      ? { walked: { after: legendary.walked.slice(legendary.walked.indexOf(id) + 1), holds: (legendary.walkedHolds ?? []).filter((key) => names(key, id)) } }
+      : {}),
     ...(legendary.lostSaid?.includes(id) ? { lostSaid: true as const } : {}),
     ...(legendary.lost?.includes(id) ? { lost: fight.round } : {}),
     ...(intent ? { intent: { round: fight.intents.round, intent } } : {}),
@@ -211,6 +217,10 @@ export function seatBack<T extends Fight>(fight: T, id: string, traces: FightTra
   }
   if (traces.turn?.round === fight.round) {
     legendary.turns = { round: fight.round, byId: { ...(now.turns?.round === fight.round ? now.turns.byId : {}), [id]: traces.turn.entry } };
+  }
+  if (traces.walked) {
+    legendary.walked = owedInTurn(now.walked ?? [], id, traces.walked.after);
+    legendary.walkedHolds = [...(now.walkedHolds ?? []), ...traces.walked.holds];
   }
   if (traces.lostSaid) {
     legendary.lostSaid = [...(now.lostSaid ?? []), id];

@@ -494,7 +494,6 @@
     "lib/srd/trigger-table.ts#str-eq": [["key",1,"trigger kinds and ids (engine vocabulary)"]],
     "lib/dm/deploy-opening-logic.ts#str-list": [["key",1,"start_encounter's own field names (tool argument names)"]],
     "lib/dm/deploy-opening-logic.ts#str-eq": [["key",1,"start_encounter's own field name distanceFeet (a tool argument name)"]],
-    "lib/dm/last-save.ts#str-list": [["key",1,"the six save ability codes a requested save is read as (str to cha)"]],
     "lib/srd/trigger-table.ts#str-list": [["key",1,"trigger kinds (engine vocabulary)"]],
     "lib/content/subclass-choices.ts#[a-z]": [["key",3,"ODM's own pick ids (choice/option) and a choice id made from its label"]],
     "lib/content/subclass-choices.ts#toLowerCase": [["key",1,"a choice id made from its label"]],
@@ -1448,7 +1447,7 @@
         "ability abbreviation shown in a reaction card's prompt"
       ]
     ],
-    "lib/battlemap/hand-spells.ts#str-eq": [["key",1,"condition ids (engine vocabulary)"],["key",2,"curse ids, feature ids and costs (the reroll card's counter id)"],["key",1,"ODM's own ids and words (engine vocabulary)"]],
+    "lib/battlemap/hand-spells.ts#str-eq": [["key",1,"condition ids (engine vocabulary)"],["key",3,"curse ids, feature ids and costs (the reroll card's counter id)"],["key",1,"ODM's own ids and words (engine vocabulary)"]],
     "lib/battlemap/hand-spells.ts#str-includes": [["english-source",1,"ODM's own tool error line"]],
     "lib/battlemap/hand-spells.ts#str-key": [["key",2,"curse ids, feature ids and costs"]],
     "lib/battlemap/hand-spells.ts#toLowerCase": [["key",1,"school icon key"]],
@@ -1814,6 +1813,7 @@
     "lib/dm/attack-choice-rules.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/attack-features.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/attack-features.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/attack-features.ts#toLowerCase": [["key",1,"a pact weapon's SRD weapon name as a proficiency key"]],
     "lib/dm/attack-logic.ts#re-affix": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/attack-logic.ts#str-eq": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["english-source",1,"reference: an SRD weapon name compared whole"]],
     "lib/dm/opportunity-weapon.ts#str-includes": [["key",2,"a weapon row's own property names, versatile and two-handed (engine vocabulary)"]],
@@ -1885,7 +1885,6 @@
     "lib/dm/turn-trace-logic.ts#str-eq": [["key",13,"a stored message's role, the engine's refusal kind, a turn's actor and status, and the turn row's own marks: the protocol's tokens"]],
     "lib/dm/cast-at-enemy.ts#re-word": [["english-source",1,"the value the cast tool's description lists (\"armor\" for Heat Metal on worn armour)"]],
     "lib/dm/cast-at-enemy.ts#str-eq": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
-    "lib/dm/cast-at-enemy.ts#str-includes": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/cast-at-enemy.ts#toLowerCase": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/cast-at-enemy.ts#toUpperCase": [["display",3,"ability abbreviation shown in a note"]],
     "lib/dm/cast-at-player.ts#str-eq": [["key",1,"condition labels (engine vocabulary)"]],
@@ -2293,7 +2292,6 @@
     "lib/dm/pc-attack-approach.ts#str-eq": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/pc-attack-damage.ts#str-startsWith": [["english-source",1,"the note line the engine writes"]],
     "lib/dm/pc-attack-damage.ts#toLowerCase": [["key",1,"SRD feature names as once-per-turn keys"]],
-    "lib/dm/pc-attack-gate.ts#str-includes": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/pc-attack-options.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/pc-attack-options.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/pc-attack-options.ts#toLowerCase": [["key",1,"condition labels (engine vocabulary)"]],
@@ -2301,7 +2299,7 @@
     "lib/dm/pc-attack-plan.ts#str-includes": [["key",4,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary); SRD weapon property id (thrown)"]],
     "lib/dm/pc-attack-plan.ts#toLowerCase": [["key",1,"condition label (engine vocabulary)"]],
     "lib/dm/pc-attack-profile.ts#str-includes": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
-    "lib/dm/pc-attack-profile.ts#toLowerCase": [["key",4,"damage type; SRD weapon names as proficiency keys"],["key",2,"ODM's own lineage weapon line kept to a form (\"Fangs (while shifted, ...)\"), by the racial weapon's name"],["display",1,"a weapon's name in a sentence"]],
+    "lib/dm/pc-attack-profile.ts#toLowerCase": [["key",3,"damage type; SRD weapon names as proficiency keys"],["key",2,"ODM's own lineage weapon line kept to a form (\"Fangs (while shifted, ...)\"), by the racial weapon's name"],["display",1,"a weapon's name in a sentence"]],
     "lib/dm/attack-blow.ts#str-eq": [["key",4,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/improvise.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/attack-blow.ts#toUpperCase": [["display",1,"ability abbreviation shown"]],
@@ -4842,7 +4840,11 @@
     "lib/dm/fight-removal-logic.ts#str-list": [["key",1,"creature ids and table names looked up in the fight's own lists; never a person's words"]],
     "lib/dm/cast-asked-logic.ts#re-word": [["key",1,"the reader's own reply: the word null or none sent as text for no name"]],
     "lib/dm/cast-asked-logic.ts#str-eq": [["key",1,"the reader's own protocol word for the caster (self)"]],
+    "lib/dm/requested-save.ts#str-list": [["key",1,"the six save ability codes a requested save is read as (str to cha)"]],
+    "lib/dm/save-reroll-logic.ts#str-eq": [["key",2,"ODM's own resource ids (indomitable, ki)"]],
+    "lib/dm/self-spell.ts#re-word": [["english-source",1,"the SRD's \"saving throw\" in a spell's own English text: a spell of range Self that asks others for one turns on them"]],
     "lib/dm/turned-down-logic.ts#RegExp i": [["english-extra",2,"refusing and joining words of the fifteen table languages beside English (withoutRefused), read over a player's own words beside the utility model's reading of them that serves every language (cast-asked.ts, and the item reader's said): a miss leaves the request to that reading"]],
+    "lib/dm/unarmed-hit.ts#str-eq": [["key",1,"ODM's own weapon name of an unarmed strike"]],
     "lib/dm/turned-down-logic.ts#str-alt": [["english-extra",21,"refusing and joining words of the fifteen table languages beside English (withoutRefused), read over a player's own words beside the utility model's reading of them that serves every language (cast-asked.ts, and the item reader's said): a miss leaves the request to that reading"]]
   }
 }

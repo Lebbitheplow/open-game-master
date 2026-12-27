@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { actionUsed, effectUsed, foeTarget, namedUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { canAct } from "@/lib/dm/can-act";
 import { sheetIntelligence, sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
@@ -717,9 +718,9 @@ function castAtPlayer(
             sheetsById,
           ).result);
       // The record is handed the source its roll names. A creature's spell
-      // is on record as that spell's effect, as it always was: the record of
-      // a save's damage names no creature.
-      effect.close({ raw: dealt, type: typedParts ? "" : (damageType ?? ""), by: caster.kind === "hazard" ? caster : effectSource(source) });
+      // is on record as that spell's effect, as it always was; the creature
+      // is its dealer, for a reaction to its damage roll (Cutting Words).
+      effect.close({ raw: dealt, type: typedParts ? "" : (damageType ?? ""), by: caster.kind === "hazard" ? caster : effectSource(source), ...(use?.enemy ? { dealer: { id: use.enemy.id, name: use.enemy.displayName, rolled: outcome.total, throwId: randomUUID() } } : {}) });
       // Thought Shield: the psychic damage a warlock took goes back to the caster.
       const back = thoughtShieldBack(campaign, turn, sheet, use?.enemy.id, { amount: dealt, type: typedParts ? undefined : damageType, parts: typedParts ?? undefined, flags: { magical: use?.magical === true, spell: Boolean(use?.spell ?? args.spell) } }, sheets, sheetsById);
       Object.assign(base, { damage: dealt, ...applied, ...back });

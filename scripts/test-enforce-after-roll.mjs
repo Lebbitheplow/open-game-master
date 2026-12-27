@@ -217,19 +217,21 @@ await test("Dark One's Own Luck: a check or a save, from a Fiend warlock's own u
   assert.equal(world.sheet(warlock.id).resources.dark_ones_own_luck.used, 1);
 });
 
-await test("A seat an agent plays rolls as it always did: it has no card to press.", async () => {
+await test("A seat an agent plays has no card to press: its held die is spent only on a roll it can carry.", async () => {
   const { createConnectionGrant } = await import("../src/lib/agents/grants.ts");
   const agent = world.addUser("agent");
   const seat = world.addHero({ user: agent, class: "fighter", level: 5, proficiencies: TRAINED });
   world.patch(seat.id, { conditions: ["bardic inspiration (d8)"] });
   const made = createConnectionGrant({ userId: agent.id, name: "seat", scopes: ["play"], campaignId: world.campaignId });
   assert.ok(!("error" in made), made.error);
-  world.dice(3, 6);
-  const out = await check({ characterId: seat.id });
-  world.clearDice();
-  assert.equal(out.ok, true, out.error);
-  assert.equal(open().length, 0);
-  assert.ok(!world.sheet(seat.id).conditions.includes("bardic inspiration (d8)"), "the die rides the roll, as it did");
+  for (const [faces, kept] of [[[3], true], [[19], true], [[12, 6], false]]) {
+    world.dice(...faces);
+    const out = await check({ characterId: seat.id });
+    world.clearDice();
+    assert.equal(out.ok, true, out.error);
+    assert.equal(open().length, 0);
+    assert.equal(world.sheet(seat.id).conditions.includes("bardic inspiration (d8)"), kept, `a d20 of ${faces[0]}`);
+  }
 });
 
 await test("A grant that cannot play is no agent in the seat: its person still gets the pause.", async () => {

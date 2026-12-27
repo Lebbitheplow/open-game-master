@@ -82,7 +82,7 @@
       "why": "reads the entry and asks ownTurnOf of it for the pact's own turn"
     },
     "lib/dm/encounter-tools.ts": {
-      "count": 28,
+      "count": 27,
       "why": "the pointer machinery itself (advancePointer, end_turn and the move it holds for a watcher's stop, the order, death saves at a turn's start); end_turn handles the held turn itself"
     },
     "lib/dm/enemy-actions-view.ts": {
@@ -196,6 +196,10 @@
     "lib/dm/turn-tools.ts": {
       "count": 1,
       "why": "the AI turn's prompt and its pointer step: the pointer's own mechanics: advancing it, splicing the order, the turn's key"
+    },
+    "lib/dm/requested-save.ts": {
+      "count": 1,
+      "why": "finds the foe whose turn it is, on the pointer or in the pass before a held turn, which it asks of legendary.turnStart and passEnemies itself; it never says a character's turn is their own"
     }
   }
 }

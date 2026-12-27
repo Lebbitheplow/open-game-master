@@ -5,6 +5,7 @@
 // pets beside each character make their own saves. Split from
 // aoe-damage.ts, which rolls the blast once and calls this with it.
 
+import { randomUUID } from "node:crypto";
 import { actionUsed, effectUsed, namedUsed, saveSaid } from "@/lib/roll-parts";
 import { maskKeepsOut } from "@/lib/dm/genre-cc-a-drones";
 import { zoneRowFor } from "@/lib/battlemap/zones-spells";
@@ -18,7 +19,10 @@ import type { AoeSpellPlan } from "@/lib/dm/aoe-spell";
 import { partsTaken, partsTotal, type DamagePart } from "@/lib/dm/aoe-parts";
 import type { EnemyUse } from "@/lib/dm/enemy-casting";
 import { rollCharacterSave } from "@/lib/dm/forced-save";
+import { asPartOfAHit } from "@/lib/dm/acting-party";
+import { openEffect } from "@/lib/dm/last-hit";
 import { recordDamage } from "@/lib/dm/last-save";
+import { harmSource, UNNAMED_HARM } from "@/lib/roll-sources";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { handleSetCondition } from "@/lib/dm/set-condition";
@@ -63,6 +67,8 @@ export function aoeOnCharacters(input: {
 }): Array<Record<string, unknown>> {
   const { campaign, turn, pcTargets, plan, enemyUse, conditionMeta, ability, halfOnSave, blast, sheets, sheetsById } = input;
   const results: Array<Record<string, unknown>> = [];
+  // The one throw of the area's damage, shared by everybody it catches.
+  const throwId = randomUUID();
   for (const sheet of pcTargets) {
     // Sculpt Spells: the evoker's chosen allies succeed and take nothing.
     if (plan?.sculpted.includes(sheet.id)) {
@@ -161,7 +167,11 @@ export function aoeOnCharacters(input: {
     // at a time, the second was a hit at 0 hit points: a death-save failure no
     // blow earned, no massive damage where the whole would kill, and a second
     // concentration save for the one spell.
-    const blows: Array<Record<string, unknown>> =
+    // On record as one effect with the creature that rolled it, for the
+    // reactions to damage taken and to a creature's damage roll
+    // (last-hit.ts openEffect), so apply_damage keeps none of its own.
+    const effect = landing.length ? openEffect(campaign.id, sheet.id) : null;
+    const blows: Array<Record<string, unknown>> = asPartOfAHit(() =>
       landing.length > 1
         ? [
             applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, {
@@ -188,7 +198,14 @@ export function aoeOnCharacters(input: {
               sheets,
               sheetsById,
             ).result,
-          );
+          ),
+    );
+    effect?.close({
+      raw: damageTaken,
+      type: landing.length > 1 ? "" : (landing[0]?.type ?? ""),
+      by: harmSource(input.spell, reason, UNNAMED_HARM),
+      ...(enemyUse?.enemy ? { dealer: { id: enemyUse.enemy.id, name: enemyUse.enemy.displayName, rolled: input.total, throwId } } : {}),
+    });
     for (const applied of blows) {
       if (typeof applied.hp === "string") {
         row.hp = applied.hp;

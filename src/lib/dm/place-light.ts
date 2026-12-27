@@ -6,18 +6,14 @@
 // rolled as in daylight. On a board the light is the board's, read on the
 // character's own square (boardLightFor).
 import { getActiveBattleMap, sheetDarkvisionTiles } from "@/lib/battlemap/view";
-import { getTokenByRef, listTokens } from "@/lib/db/battle-maps";
-import { effectiveAmbient } from "@/lib/battlemap/daylight";
-import { hasLineOfSight } from "@/lib/battlemap/los";
-import { ambientAt, magicalDarknessAt } from "@/lib/battlemap/scene";
-import { carriedDimRadius, chebyshev } from "@/lib/battlemap/types";
+import { getTokenByRef } from "@/lib/db/battle-maps";
 import { characterSenses } from "@/lib/dm/attack-light";
-import { lightSourcesWithZones, lightsWithZones } from "@/lib/dm/zone-rules";
+import { squareLight } from "@/lib/dm/square-light";
 import { campaignLanguage } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { getPreparedMap } from "@/lib/db/prepared-maps";
-import { skyMomentAt, skyMomentOf } from "@/lib/dm/sun-logic";
+import { skyMomentAt } from "@/lib/dm/sun-logic";
 import { shedLight } from "@/lib/dm/light-timers";
 import { lightSeenBy, offBoardLight, placeKindOf, type Light, type PlaceRead } from "@/lib/dm/notice-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -66,9 +62,21 @@ export function offBoardAmbient(campaignId: string, named: Light | null = null, 
   });
 }
 
+// Whether the dark is no dark to them: Devil's Sight sees "normally in
+// darkness, both magical and nonmagical", and truesight sees "in normal and
+// magical darkness" (SRD 5.1).
+function seesInDarkness(sheet: CharacterSheet): boolean {
+  const senses = characterSenses(sheet);
+  return senses.devilsSight > 0 || senses.truesight > 0;
+}
+
 // What one character sees by in that light: their own lit torch or lantern
-// (one still in the pack lights nothing), then darkvision on top.
+// (one still in the pack lights nothing), then darkvision on top. Darkness
+// is no darkness to one who sees in it.
 export function lightForSheet(ambient: Light, sheet: CharacterSheet): Light {
+  if (ambient === "dark" && seesInDarkness(sheet)) {
+    return "bright";
+  }
   return lightSeenBy(ambient, shedLight(sheet).radius > 0, sheetDarkvisionTiles(sheet) > 0);
 }
 
@@ -77,7 +85,7 @@ export function lightForSheet(ambient: Light, sheet: CharacterSheet): Light {
 // sky's by the hour outdoors), raised by any lamp or carried light reaching
 // the square (bright inside its bright radius, dim out to its dim one), then
 // darkvision lifting it a step (darkness to dim, dim to bright) and Devil's
-// Sight seeing the dark plainly; magical darkness stays dark but to
+// Sight and truesight seeing the dark plainly; magical darkness stays dark but to
 // truesight and Devil's Sight. Null with no board or no token. Before, a
 // board gave no light at all to a check by sight: a human's Perception in
 // an unlit cave rolled as in daylight, and check_notice let them spot what
@@ -89,28 +97,12 @@ export function boardLightFor(campaignId: string, sheet: CharacterSheet): Light 
     return null;
   }
   const senses = characterSenses(sheet);
-  const zones = lightsWithZones(map);
-  if (zones.length && magicalDarknessAt(zones, at.x, at.y)) {
-    return senses.truesight > 0 || senses.devilsSight > 0 ? "bright" : "dark";
-  }
-  const clock = getClock(campaignId);
-  const base = effectiveAmbient(map.ambient, map.outdoors, skyMomentOf(clock), clock.weather);
-  let light: Light = zones.length ? ambientAt(zones, at.x, at.y, base) : base;
-  const sources = [
-    ...lightSourcesWithZones(map),
-    ...listTokens(map.id)
-      .filter((token) => token.lightRadius > 0)
-      .map((token) => ({ x: token.x, y: token.y, brightRadius: token.lightRadius, dimRadius: carriedDimRadius(token) })),
-  ];
-  for (const source of sources) {
-    const apart = chebyshev(source.x, source.y, at.x, at.y);
-    if (light === "bright" || apart > source.dimRadius || (apart > 0 && !hasLineOfSight(map.terrain, map.width, source.x, source.y, at.x, at.y))) {
-      continue;
-    }
-    light = apart <= source.brightRadius ? "bright" : "dim";
-  }
-  if (light === "dark" && senses.devilsSight > 0) {
+  const light = squareLight(map, at);
+  if ((light === "dark" || light === "magical_dark") && seesInDarkness(sheet)) {
     return "bright";
+  }
+  if (light === "magical_dark") {
+    return "dark";
   }
   return senses.darkvision > 0 ? (light === "dark" ? "dim" : "bright") : light;
 }
@@ -129,7 +121,7 @@ export function boardLightFor(campaignId: string, sheet: CharacterSheet): Light 
 export function rollerLight(campaignId: string, sheet: CharacterSheet, seenIn?: Light): Light | null {
   if (seenIn) {
     const senses = characterSenses(sheet);
-    return seenIn === "dark" && (senses.devilsSight > 0 || senses.truesight > 0) ? "bright" : lightSeenBy(seenIn, false, senses.darkvision > 0);
+    return seenIn === "dark" && seesInDarkness(sheet) ? "bright" : lightSeenBy(seenIn, false, senses.darkvision > 0);
   }
   const ambient = offBoardAmbient(campaignId);
   return ambient ? lightForSheet(ambient, sheet) : boardLightFor(campaignId, sheet);
