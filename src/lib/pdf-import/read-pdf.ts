@@ -14,7 +14,8 @@ import {
   type ReadingHead,
   type ReadPage,
 } from "@/lib/pdf-import/reading";
-import { averageHash, detectGrid, mapPagesOf, pixelSpread, type GridGuess } from "@/lib/pdf-import/picture-logic";
+import { detectGrid, type GridGuess } from "@/lib/pdf-import/grid-find-logic";
+import { averageHash, mapPagesOf, pixelSpread } from "@/lib/pdf-import/picture-logic";
 import { readPageFrom, type TextItem } from "@/lib/pdf-import/page-read-logic";
 import { codedBook, type ShapeDrawer } from "@/lib/pdf-import/coded-text-logic";
 import { drawInk, KNOWN_FACES, knownLetters, PAD_HEIGHT, PAD_WIDTH } from "@/lib/pdf-import/glyph-ink";
@@ -491,6 +492,10 @@ async function canvasDataUrl(canvas: HTMLCanvasElement): Promise<{ dataUrl: stri
   return null;
 }
 
+// A part of a page is drawn at no more than this many pixels a point: the
+// tiles of a small map hold no more than that.
+const MOST_DRAWN_SCALE = 6;
+
 // The grid on a picture, looked for at no more than 1,024 pixels a side (a
 // grid line survives that) and given back in the picture's own pixels.
 function gridOf(canvas: HTMLCanvasElement): GridGuess | null {
@@ -534,12 +539,12 @@ async function encodeOnePicture(
       canvas.height = size.height;
       canvas.getContext("2d")?.drawImage(whole, sx, sy, sw, sh, 0, 0, size.width, size.height);
     } else if (picture.drawn) {
-      const base = page.getViewport({ scale: 1 });
-      const scale = IMPORT_IMAGE_MAX_EDGE / Math.max(base.width, base.height);
-      const viewport = page.getViewport({ scale });
+      // The whole page, or the part of it the picture's tiles fill.
+      const scale = Math.min(IMPORT_IMAGE_MAX_EDGE / Math.max(picture.w, picture.h), MOST_DRAWN_SCALE);
+      const viewport = page.getViewport({ scale, offsetX: -picture.x * scale, offsetY: -picture.y * scale });
       canvas = document.createElement("canvas");
-      canvas.width = Math.round(viewport.width);
-      canvas.height = Math.round(viewport.height);
+      canvas.width = Math.round(picture.w * scale);
+      canvas.height = Math.round(picture.h * scale);
       const context = canvas.getContext("2d");
       if (!context) return null;
       await page.render({ canvasContext: context, canvas, viewport, annotationMode: lib.AnnotationMode.DISABLE }).promise;

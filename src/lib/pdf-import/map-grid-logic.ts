@@ -5,7 +5,7 @@ import type { Picture, ReadPage, Run } from "./reading.ts";
 // "12 x 12 grid". A player's one-shot had all three, and its five battle
 // maps came in as illustrations called "A B C D E F G H I J K L". Read from
 // the page, so it is exact where a guess from the pixels
-// (picture-logic.ts detectGrid) is not. Pure.
+// (grid-find-logic.ts detectGrid) is not. Pure.
 
 type Rect = Pick<Picture, "x" | "y" | "w" | "h">;
 // The side of a square and where the first line falls, in page points from

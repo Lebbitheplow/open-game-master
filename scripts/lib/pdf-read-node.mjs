@@ -19,7 +19,20 @@ export async function readPdfInNode(fileOrBytes, { fileName = "book.pdf", maxPag
   const { fontStyle } = await import("../../src/lib/pdf-import/reading.ts");
   const { averageHash, mapPagesOf } = await import("../../src/lib/pdf-import/picture-logic.ts");
   const data = typeof fileOrBytes === "string" ? new Uint8Array(readFileSync(fileOrBytes)) : new Uint8Array(fileOrBytes);
-  const task = getDocument({ data, fontExtraProperties: true, isEvalSupported: false, verbosity: 0, useSystemFonts: false });
+  // The data files the page has from public/pdfjs: without its decoder a
+  // JPEG 2000 picture comes back as nothing.
+  const files = (folder) => new URL(`../../node_modules/pdfjs-dist/${folder}/`, import.meta.url).pathname;
+  const task = getDocument({
+    data,
+    fontExtraProperties: true,
+    isEvalSupported: false,
+    verbosity: 0,
+    useSystemFonts: false,
+    wasmUrl: files("wasm"),
+    standardFontDataUrl: files("standard_fonts"),
+    cMapUrl: files("cmaps"),
+    cMapPacked: true,
+  });
   const doc = await task.promise;
   const fonts = [];
   const fontIndex = new Map();

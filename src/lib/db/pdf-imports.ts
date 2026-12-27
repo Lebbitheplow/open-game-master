@@ -4,7 +4,7 @@ import { gunzipSync, gzipSync } from "node:zlib";
 import { getDatabase, nowIso } from "@/lib/db/core";
 import { diskRefusal } from "@/lib/upload-budget";
 import type { Draft } from "@/lib/pdf-import/draft-logic";
-import type { PictureUpload } from "@/lib/pdf-import/picture-logic";
+import type { PictureUpload } from "@/lib/pdf-import/picture-kind-logic";
 import type { OutlineItem, ReadFont, ReadPage } from "@/lib/pdf-import/reading";
 import type { DocumentPart } from "@/lib/doc-import/document-logic";
 

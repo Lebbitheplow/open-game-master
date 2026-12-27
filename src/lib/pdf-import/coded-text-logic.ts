@@ -1,5 +1,6 @@
 import { GAP, readCodes, runningText, type Ink, type KnownLetter } from "./coded-font-logic.ts";
 import { multiply, placeRuns, type RunFrame, type TextItem } from "./page-read-logic.ts";
+import { oddCodes, oddLetters } from "./odd-letter-logic.ts";
 import type { ReadPage } from "./reading.ts";
 
 // A page's text as the shapes drawn, for the fonts whose letters pdf.js
@@ -153,8 +154,9 @@ export function codedRuns(ops: { fnArray: ArrayLike<number>; argsArray: ArrayLik
 }
 
 // What a font came to: its letters found, its text left as pdf.js gave it,
+// its one or two misnamed letters put right (odd-letter-logic.ts),
 // or lost (codes no shape explains, which are worse than nothing).
-export type Verdict = { kind: "read"; letters: Map<number, string> } | { kind: "kept" } | { kind: "lost" };
+export type Verdict = { kind: "read"; letters: Map<number, string> } | { kind: "kept" } | { kind: "mended"; letters: Map<number, string> } | { kind: "lost" };
 
 // How far from any letter the app knows a face may be and still be believed.
 const MOST_DOUBT = 0.24;
@@ -215,6 +217,13 @@ export function codedBook() {
     const sample = samples.get(font) ?? "";
     return sample.replace(/\s/g, "").length >= ENOUGH && runningText(sample);
   };
+  // Whether a run draws a letter its font may name wrongly.
+  const odd = (run: CodedRun) => {
+    const font = fonts.get(run.font);
+    if (!font) return false;
+    const codes = oddCodes(font);
+    return codes.length > 0 && run.codes.some((code) => codes.includes(code));
+  };
   return {
     // Takes a page as it is read. True when it is held back.
     take(page: ReadPage, items: TextItem[], ops: { fnArray: ArrayLike<number>; argsArray: ArrayLike<unknown> }, codes: TextOps, frame: RunFrame): boolean {
@@ -225,8 +234,9 @@ export function codedBook() {
         const sample = samples.get(item.fontName) ?? "";
         if (sample.length < SAMPLE) samples.set(item.fontName, `${sample} ${item.str}`);
       }
-      if ([...used].every(clear)) return false;
-      held.set(page.n, { page, items, runs: codedRuns(ops, codes, fonts), frame });
+      const runs = codedRuns(ops, codes, fonts);
+      if ([...used].every(clear) && !runs.some((run) => odd(run))) return false;
+      held.set(page.n, { page, items, runs, frame });
       return true;
     },
     // The pages held back, in order, with the words their shapes spell.
@@ -243,10 +253,17 @@ export function codedBook() {
       const verdicts = new Map<string, Verdict>();
       for (const [id, runs] of runsOf) {
         const font = fonts.get(id);
-        if (!font || namesItsLetters(runs, font)) continue;
+        const clean = font ? namesItsLetters(runs, font) : true;
+        if (!font || (clean && !oddCodes(font).length)) continue;
         if (!known) {
           await drawer.ready();
           known = drawer.known();
+        }
+        if (clean) {
+          const letters = known.length && drawer.canDraw(id) ? oddLetters(runs, font, (shape) => drawer.ink(id, shape), known) : new Map<number, string>();
+          if (letters.size) verdicts.set(id, { kind: "mended", letters: new Map([...font.named].map(([code, name]) => [code, letters.get(code) ?? (/^\s*$/.test(name) ? " " : name)])) });
+          await pause();
+          continue;
         }
         verdicts.set(id, known.length && drawer.canDraw(id) ? judgeFont(runs, font, (shape) => drawer.ink(id, shape), known) : { kind: "lost" });
         await pause();
@@ -254,15 +271,15 @@ export function codedBook() {
       const kindOf = (font: string) => verdicts.get(font)?.kind ?? "kept";
       const out = [...held.values()].map(({ page, items, runs, frame }): ReadPage => {
         const kinds = new Set(runs.map((run) => kindOf(run.font)));
-        if (!kinds.has("read") && !kinds.has("lost")) return page;
+        if (!kinds.has("read") && !kinds.has("lost") && !kinds.has("mended")) return page;
         const spelled = runs.flatMap((run) => {
           const verdict = verdicts.get(run.font);
-          return verdict?.kind === "read" ? [itemOf(run, verdict.letters)] : [];
+          return verdict?.kind === "read" || verdict?.kind === "mended" ? [itemOf(run, verdict.letters)] : [];
         });
         return {
           ...page,
           runs: placeRuns([...items.filter((item) => kindOf(item.fontName) === "kept"), ...spelled], frame),
-          lettering: kinds.has("lost") ? "lost" : "shapes",
+          ...(kinds.has("lost") ? { lettering: "lost" as const } : kinds.has("read") ? { lettering: "shapes" as const } : {}),
         };
       });
       held.clear();

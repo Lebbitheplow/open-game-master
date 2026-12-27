@@ -1,6 +1,6 @@
 import { MAX_BOXES_PER_PAGE, MAX_IMAGES_PER_PAGE, MAX_RUN_CHARS, MAX_RUNS_PER_PAGE, type Box, type Picture, type ReadPage, type Run } from "./reading.ts";
 import { ruledGrid, rulesOfPath, type Rule } from "./map-grid-logic.ts";
-import { emptyRegions, isDrawnPage, isScanPicture } from "./picture-logic.ts";
+import { emptyRegions, isDrawnPage, isScanPicture, joinTiles } from "./picture-logic.ts";
 
 // One page of pdf.js output turned into reading.ts's page: the text runs in
 // top-left page points, the tinted panels, and the pictures with where they
@@ -27,7 +27,13 @@ export type OpCodes = {
   eoFillStroke: number;
   closeFillStroke: number;
   closeEOFillStroke: number;
+  showText: number;
+  setTextRenderingMode: number;
 };
+
+// The ways to set text that put nothing on the page: hidden, and a shape to
+// clip by. A scan's words are set so, over the picture they were read from.
+const UNSEEN_TEXT = new Set([3, 7]);
 
 export type TextItem = { str: string; transform: number[]; width: number; fontName: string };
 export type ImageInfo = { width: number; height: number };
@@ -77,6 +83,10 @@ function apply(m: Matrix, x: number, y: number): [number, number] {
   return [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
 }
 
+// Every picture a page paints is looked at, up to this many: a map a print
+// driver cut into tiles is one of the page's pictures, not sixty.
+const MAX_PAINTED = 600;
+
 const round = (value: number) => Math.round(value * 10) / 10;
 
 const isMatrix = (value: unknown): value is Matrix =>
@@ -117,19 +127,28 @@ export function readPageFrom(source: PageSource): ReadPage {
     return { x: round(left), y: round(top), w: round(Math.max(...xs) - left), h: round(Math.max(...ys) - top) };
   };
   const fillOps = new Set([codes.fill, codes.eoFill, codes.fillStroke, codes.eoFillStroke, codes.closeFillStroke, codes.closeEOFillStroke]);
-  const stack: Array<{ ctm: Matrix; fill: string }> = [];
+  const stack: Array<{ ctm: Matrix; fill: string; unseen: boolean; mask: boolean }> = [];
   let ctm: Matrix = IDENTITY;
   let fill = "#000000";
+  let unseen = false;
+  // Inside the shape another picture is faded by: drawn, never seen.
+  let mask = false;
+  // Letters on the page, and those of them that can be seen, as they are set.
+  let letters = 0;
+  let seen = 0;
+  const seenUnder = new Map<string, number>();
   let paths = 0;
   const boxes: Box[] = [];
   const rules: Rule[] = [];
-  const pictures: Picture[] = [];
+  const painted: Picture[] = [];
   const placed = new Set<string>();
-  const push = () => stack.push({ ctm, fill });
+  const push = () => stack.push({ ctm, fill, unseen, mask });
   const pop = () => {
     const top = stack.pop();
     ctm = top?.ctm ?? IDENTITY;
     fill = top?.fill ?? fill;
+    unseen = top?.unseen ?? unseen;
+    mask = top?.mask ?? mask;
   };
 
   const { fnArray, argsArray } = source.ops;
@@ -143,11 +162,18 @@ export function readPageFrom(source: PageSource): ReadPage {
       if (isMatrix(args)) ctm = multiply(ctm, Array.from(args as ArrayLike<number>) as Matrix);
     } else if (fn === codes.paintFormXObjectBegin || fn === codes.beginGroup) {
       push();
-      const matrix = fn === codes.beginGroup ? (args[0] as { matrix?: unknown } | undefined)?.matrix : args[0];
+      const group = fn === codes.beginGroup ? (args[0] as { matrix?: unknown; smask?: unknown } | undefined) : undefined;
+      if (group?.smask) mask = true;
+      const matrix = fn === codes.beginGroup ? group?.matrix : args[0];
       if (isMatrix(matrix)) ctm = multiply(ctm, Array.from(matrix as ArrayLike<number>) as Matrix);
     } else if (fn === codes.paintFormXObjectEnd || fn === codes.endGroup) pop();
     else if (fn === codes.setFillRGBColor) {
       if (typeof args[0] === "string") fill = args[0];
+    } else if (fn === codes.setTextRenderingMode) unseen = UNSEEN_TEXT.has(Number(args[0]));
+    else if (fn === codes.showText) {
+      const count = Array.isArray(args[0]) ? args[0].filter((glyph) => typeof glyph === "object" && glyph !== null).length : 0;
+      letters += count;
+      if (!unseen) seen += count;
     } else if (fn === codes.constructPath) {
       paths += 1;
       const minMax = args[2] as ArrayLike<number> | null | undefined;
@@ -161,7 +187,7 @@ export function readPageFrom(source: PageSource): ReadPage {
       if (drawn && ArrayBuffer.isView(drawn)) rulesOfPath(drawn, (x, y) => toPage(...apply(ctm, x, y)), rules);
     } else if (fn === codes.paintImageXObject || fn === codes.paintInlineImageXObject) {
       if (fn === codes.paintImageXObject) paints += 1;
-      if (pictures.length >= MAX_IMAGES_PER_PAGE) continue;
+      if (mask || painted.length >= MAX_PAINTED) continue;
       const inline = fn === codes.paintInlineImageXObject;
       const objId = inline ? "" : String(args[0]);
       const info = inline ? source.inlineImage(args[0]) : source.image(objId);
@@ -169,6 +195,10 @@ export function readPageFrom(source: PageSource): ReadPage {
       const rect = rectOf(ctm, 0, 0, 1, 1);
       // Specks, rules and dingbats.
       if (info.width < 48 || info.height < 48 || rect.w < 24 || rect.h < 24) continue;
+      // One left lying off the page, or cut to a sliver of itself by its edge.
+      const across = Math.min(rect.x + rect.w, source.width) - Math.max(rect.x, 0);
+      const down = Math.min(rect.y + rect.h, source.height) - Math.max(rect.y, 0);
+      if (across <= 0 || down <= 0 || across * down < rect.w * rect.h * 0.1) continue;
       // The same picture drawn twice in one place (a clipped tile) is one.
       const key = `${objId}:${rect.x}:${rect.y}`;
       if (objId && placed.has(key)) continue;
@@ -176,23 +206,27 @@ export function readPageFrom(source: PageSource): ReadPage {
       // An inline picture has no object to draw again later, so only
       // painted ones are offered for upload.
       if (inline) continue;
-      const id = `p${source.pageNumber}i${pictures.length}`;
-      pictures.push({ id, ...rect, pw: info.width, ph: info.height, hash: source.hash(objId, args[0]), drawn: false, scan: false });
+      const id = `p${source.pageNumber}i${painted.length}`;
+      painted.push({ id, ...rect, pw: info.width, ph: info.height, hash: source.hash(objId, args[0]), drawn: false, scan: false });
+      seenUnder.set(id, seen);
       source.remember(id, objId, paints);
     }
   }
 
   const runs = placeRuns(source.textItems, source);
 
+  const pictures = joinTiles(painted, source.pageNumber).slice(0, MAX_IMAGES_PER_PAGE);
   for (const picture of pictures) {
     const grid = ruledGrid(picture, rules);
     if (grid) picture.grid = grid;
   }
 
   // A scanned page: its one picture is the page. Its art and maps are the
-  // parts with no words on them, cut out of that picture when uploaded.
+  // parts with no words on them, cut out of that picture when uploaded. A
+  // page-sized picture with the words printed on top of it is only what they
+  // are printed on (parchment, a full-page painting).
   const page = { n: source.pageNumber, w: round(source.width), h: round(source.height), runs, boxes, pictures };
-  const scan = pictures.find((picture) => isScanPicture(page, picture));
+  const scan = pictures.find((picture) => isScanPicture(page, picture) && (seen - (seenUnder.get(picture.id) ?? 0) < letters * 0.5 || !letters));
   if (scan) {
     scan.scan = true;
     if (runs.length >= 30) {

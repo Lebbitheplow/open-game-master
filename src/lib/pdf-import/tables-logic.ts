@@ -92,22 +92,58 @@ export type FoundArea = {
   page: number;
 };
 
-// "1. Entrance", "A3. Guard Post", "12a. Pool": the keyed areas of a site.
-const AREA_TITLE = /^([A-Z]{0,2}\d{1,3}[a-z]?)\.\s+(.{2,80}?)\.?$/;
-const AREA_LEAD = /^\*\*([A-Z]{0,2}\d{1,3}[a-z]?)\.\s+([^*]{2,80}?)\.?\*\*/;
+// "1. Entrance", "A3. Guard Post", "K1: Main Bar", "5- Office", "Area 8A:
+// Plunder", "Sala 3. La cripta": the keyed areas of a site.
+const PLACE = "area|room|location|chamber|zone|site|\\u00e1rea|sala|habitaci\\u00f3n|zona|salle|pi\\u00e8ce|lieu|raum|bereich|ort|stanza|\\u043a\\u043e\\u043c\\u043d\\u0430\\u0442\\u0430|\\u0437\\u043e\\u043d\\u0430|\\u043b\\u043e\\u043a\\u0430\\u0446\\u0438\\u044f|oda|b\\u00f6lge|\\u533a\\u57df|\\u623f\\u95f4";
+const KEY = "[A-Z]{0,2}\\d{1,3}[a-zA-Z]?";
+const PLACED = new RegExp(`^(?:\\p{L}+ )?(?:${PLACE}) (${KEY})\\s*(?:[.:)]|\\s?[-\\u2013\\u2014])?\\s+(.{2,80}?)[.:]?$`, "iu");
+const AREA_TITLE = new RegExp(`^\\(?(${KEY})(?:[.:)]|\\s?[-\\u2013\\u2014])\\s+(.{2,80}?)[.:]?$`);
+const AREA_LEAD = new RegExp(`^\\*\\*(${KEY})[.:]\\s+([^*]{2,80}?)[.:]?\\*\\*`);
 // "(1) Outdoors. Grass and shrubs.": the key in brackets, the room's name
 // its first sentence.
-const AREA_BRACKET = /^\*{0,2}\(([A-Z]{0,2}\d{1,3}[a-z]?)\)\*{0,2}\s+([^.]{2,60})\./;
+const AREA_BRACKET = new RegExp(`^\\*{0,2}\\((${KEY})\\)\\*{0,2}\\s+([^.]{2,60})\\.`);
+// "3. Pool Room - This room is lit by a dim red glow": a room's name at the
+// head of its own words, with nothing but capitals to tell it by. The first
+// words of a sentence are not a name ("2. The players choose. Then...").
+const AREA_RUN = new RegExp(`^(${KEY})[.:]\\s+(\\p{Lu}[\\p{L}'\\u2019]*(?: (?:of|the|and|to|in|de|la|\\p{Lu}[\\p{L}'\\u2019]*)){0,4})\\s*(?:[:.]|\\s[-\\u2013\\u2014])\\s*(?=\\p{Lu})`, "u");
 
-export function areaTitle(block: Block): { key: string; name: string } | null {
+// A site's rooms are lettered too ("A. Guard post", "B. The cave"), but a
+// letter alone keys a room only beside others: findAreas asks for a run.
+const LETTERED = /^([A-Z])(?:[.)]|\s[-\u2013\u2014])\s+(\p{Lu}.{2,70}?)[.:]?$/u;
+
+export type AreaTitle = { key: string; name: string; placed?: boolean };
+
+// A title as a keyed area's, wherever it was read from. `placed` says the
+// book calls it an area or a room in so many words.
+export function areaOf(title: string): AreaTitle | null {
+  const text = plain(title);
+  // A scan's specks read as signs: a name is mostly letters.
+  if ((text.match(/[\p{L}\s]/gu) ?? []).length < text.length * 0.7) return null;
+  const placed = PLACED.exec(text);
+  if (placed) return { key: placed[1], name: placed[2].trim(), placed: true };
+  const match = AREA_TITLE.exec(text);
+  return match && /\p{L}{2}/u.test(match[2]) ? { key: match[1], name: match[2].trim() } : null;
+}
+
+export function areaTitle(block: Block): AreaTitle | null {
   if (block.kind === "heading") {
-    const match = AREA_TITLE.exec(plain(block.text));
-    return match ? { key: match[1], name: match[2].trim() } : null;
+    const lettered = LETTERED.exec(plain(block.text));
+    return areaOf(block.text) ?? (lettered ? { key: lettered[1], name: lettered[2].trim() } : null);
   }
-  const lead = AREA_LEAD.exec(block.text.trim());
-  if (lead) return { key: lead[1], name: lead[2].trim() };
-  const bracket = AREA_BRACKET.exec(block.text.trim());
-  return bracket ? { key: bracket[1], name: bracket[2].trim() } : null;
+  if (block.kind === "table") return null;
+  const text = block.text.trim();
+  const lead = AREA_LEAD.exec(text) ?? AREA_BRACKET.exec(text) ?? AREA_RUN.exec(plain(text));
+  return lead ? { key: lead[1], name: lead[2].trim() } : null;
+}
+
+// How a room is listed: "8A. Plunder", however the book sets its key.
+export const areaLabel = (area: { key: string; name: string }, name = area.name): string => `${area.key}. ${name}`.slice(0, 120);
+
+// Lettered titles are rooms when they run in order from the first.
+export function inRun<T extends { key: string }>(areas: T[]): T[] {
+  const letters = areas.filter((area) => /^[A-Z]$/.test(area.key));
+  const runs = letters.length >= 2 && letters.every((area, index) => area.key.charCodeAt(0) === 65 + index);
+  return runs ? areas : areas.filter((area) => !/^[A-Z]$/.test(area.key));
 }
 
 // The keyed areas in a run of blocks: each from its title to the next.
@@ -125,5 +161,6 @@ export function findAreas(blocks: Block[]): FoundArea[] {
     if (current && block.kind === "heading" && block.level <= 3) current = null;
     else if (current) current.blocks.push(block);
   }
-  return out.length >= 2 ? out : [];
+  const kept = inRun(out);
+  return kept.length >= 2 ? kept : [];
 }

@@ -1,6 +1,10 @@
-import { textKey } from "../language/text-logic.ts";
 import { matchKey } from "./ai-logic.ts";
-import { slug, titleCase, type Draft, type DraftRecord } from "./draft-logic.ts";
+import { titleCase } from "./book-title-logic.ts";
+import { slug, type Draft, type DraftRecord } from "./draft-logic.ts";
+import { startsList } from "./runs-logic.ts";
+import { foldScenes, type ToldScene } from "./scene-merge-logic.ts";
+import { areaLabel, areaOf } from "./tables-logic.ts";
+import { ABOUT, APPENDIX, BACKSTORY, CLOSING, fold, HOOKS, LISTING, NUMBERED, OPENING, OVERVIEW, THE_STORY } from "./title-words-logic.ts";
 
 // The story of an imported adventure: what happened before it, what the
 // players may be told, and the scenes it plays through. The layout pass
@@ -26,35 +30,6 @@ const SCENE_MIN = 80;
 const PREMISE_MAX = 480;
 
 const plain = (text: string) => text.replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
-const fold = (text: string) =>
-  textKey(plain(text))
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/['\u2019]/g, "")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-
-// ---- what a section is, by its title ----
-//
-// The words adventures use, in the languages the menus have a Latin
-// alphabet for. A title these miss is caught by the fallbacks below.
-
-const OWNER = "(?:(?:the|a|adventure|campaign|story|scenario|module|quest|plot|general|gm|dm|gms|dms|game master|dungeon master|keeper|referee)s? )*";
-const BACKSTORY = new RegExp(
-  `^${OWNER}(?:background|back ?story|history|prehistory|origins?)(?: (?:and|of|for|to|story|information|info|notes)\\b.*)?$|^the story so far\\b|^story so far\\b|^what (?:has |had |really )*(?:happened|came before|has gone before|went before)\\b|^before the (?:adventure|story)\\b|^(?:contexte|historique|arriere plan|trasfondo|antecedentes|historia previa|hintergrund|hintergrundgeschichte|vorgeschichte)\\b`,
-);
-const OVERVIEW = new RegExp(
-  `^${OWNER}(?:synopsis|summary|overview|premise|primer|introduction|outline|in brief)(?: (?:and|of|for|to)\\b.*)?$|^(?:resume|resumen|sinopsis|introduccion|zusammenfassung|einleitung|uberblick)\\b`,
-);
-const THE_STORY = /^the (?:story|adventure|plot)$/;
-const HOOKS = /\bhooks?\b|^(?:getting|involving) the (?:characters|party|players|heroes|pcs)\b|^character (?:motivations?|involvement)\b|^rumou?rs?\b|^(?:accroches?|ganchos?|aufhanger|abenteueraufhanger)\b/;
-// About the book or how to run it, never a scene of it.
-const ABOUT =
-  /^(?:credits?|contents|table of contents|foreword|preface|index|legal|licen[cs]e|copyright|acknowledg|design notes|about the|about this|open game|ogl|appendi|maps?$|handouts?|glossary|how to use|using th|using the rules|running (?:the|this|an?) (?:adventure|game|module)|preparing|adjusting|scaling|determining|(?:character |party )?advancement|(?:character |dungeon master |dm |player )?rewards?$|treasure$|magic items?$|gold$|experience|dramatis personae|(?:important )?(?:npcs|characters|cast)$|monsters?$|creatures?$|bestiary|stat ?blocks?|statistics|roleplaying|tips|safety|content warning|materials|the (?:basics|rules|tools|experience)$|welcome to|character (?:sheets?|name|actions|creation)|random encounters?$|playtest|special thanks|also available|further adventures|thank)/;
-const OPENING = /^(?:prologue|starting the adventure|beginning the adventure|the adventure begins|adventure start|opening|part|the beginning)\b/;
-const CLOSING = /^(?:epilogue|conclusion|ending|endings|finale|the finale|climax|aftermath)\b/;
-const NUMBERED = /^(?:chapter|part|act|scene|encounter|episode|event|stage|day|kapitel|teil|szene|chapitre|partie|acte|scene|rencontre|capitulo|parte|acto|escena|encuentro) (?:\d+|[ivx]+|one|two|three|four|five|six|seven|eight|nine|ten)\b/;
-const AREA = /^(?:area |room )?[a-z]{0,2}\d{1,3}[a-z]?[.:)]\s/i;
 // "Medium humanoid (elf), neutral": a stat block's second line, or a
 // section that is nothing but one.
 const STAT_LINE = /^(?:tiny|small|medium|large|huge|gargantuan)\b[^.\n]{0,60},\s*(?:any|unaligned|lawful|neutral|chaotic|typically)/i;
@@ -122,7 +97,12 @@ export function storySections(draft: Pick<Draft, "sections">): StorySection[] {
 }
 
 const under = (section: StorySection, test: (title: string) => boolean) => section.path.some((title) => test(fold(title)));
-const inAppendix = (section: StorySection) => under(section, (title) => /^(?:appendi|credits?|legal|open game|anhang|annexe|apendice)/.test(title));
+// ("Mission 2" printed after the stat blocks of the first is the story
+// again, whatever the bookmarks hang it under.)
+const inAppendix = (section: StorySection) => {
+  const from = section.path.findLastIndex((title) => NUMBERED.test(fold(title)));
+  return section.path.slice(Math.max(0, from)).some((title) => APPENDIX.test(fold(title)));
+};
 
 // A section's words and those of the sections set under it.
 function wholeText(sections: StorySection[], at: number): string {
@@ -156,7 +136,7 @@ export function findBackstory(draft: Pick<Draft, "sections">): FoundBackstory | 
     sections
       .map((section, at) => ({ section, at }))
       .filter(({ section }) => section.id !== 0 || section.runIn)
-      .filter(({ section }) => test.test(fold(section.title)) && !inAppendix(section) && !AREA.test(section.title) && (last < 5 || section.pageStart <= last * TOLD_BY));
+      .filter(({ section }) => test.test(fold(section.title)) && !inAppendix(section) && !areaOf(section.title) && (last < 5 || section.pageStart <= last * TOLD_BY));
   const taken = (entries: Array<{ section: StorySection; at: number }>, sure: boolean): FoundBackstory | null => {
     const out: Array<{ section: StorySection; text: string }> = [];
     for (const { section, at } of entries) {
@@ -180,11 +160,13 @@ export function findBackstory(draft: Pick<Draft, "sections">): FoundBackstory | 
   const named = taken(found(BACKSTORY), true) ?? taken(found(OVERVIEW), false) ?? taken(found(THE_STORY), false);
   if (named) return named;
   const opening = sections.find(
-    (section) => !ABOUT.test(fold(section.title)) && !HOOKS.test(fold(section.title)) && !inAppendix(section) && !AREA.test(section.title) && !isStat(section) && letters(readable(section.text)) >= 200 && !looksLikeCredits(section.text),
+    (section) => !ABOUT.test(fold(section.title)) && !HOOKS.test(fold(section.title)) && !inAppendix(section) && !areaOf(section.title) && !isStat(section) && letters(readable(section.text)) >= 200 && !looksLikeCredits(section.text),
   );
   return opening ? { title: GUESSED, text: readable(opening.text), pages: [opening.pageStart], sections: [opening.id], sure: false } : null;
 }
 
+// A page that asks for a subscription is no scene.
+const looksLikeAdvert = (text: string) => text.length < 900 && /\b(?:newsletter|subscribe|subscription|patreon|kickstarter|follow us|mailing list)\b/i.test(text);
 const looksLikeCredits = (text: string) => (text.slice(0, 1_500).match(/\b(?:designers?|editors?|editing|layout|art director|cartograph(?:y|er)|illustrat(?:ors?|ions?)|playtesters?|copyright|all rights reserved|trademarks?|isbn|published by|written by)\b|\u00a9/gi) ?? []).length >= 3;
 
 // Words written to the GM, which a sidebar in a tinted box is full of.
@@ -195,12 +177,12 @@ const TO_THE_GM = /\b(?:characters?|players?|dungeon master|game master|dm|gm|th
 export function firstReadAloud(draft: Pick<Draft, "sections">, firstScene?: StorySection): string {
   for (const section of storySections(draft)) {
     if (firstScene && section.id > firstScene.id && !firstScene.path.every((title, depth) => section.path[depth] === title)) break;
-    if (under(section, (title) => ABOUT.test(title)) || inAppendix(section) || AREA.test(section.title) || isStat(section)) continue;
+    if (under(section, (title) => ABOUT.test(title)) || inAppendix(section) || areaOf(section.title) || isStat(section)) continue;
     for (const paragraph of section.text.split(/\n{2,}/)) {
       if (!paragraph.startsWith(">")) continue;
       const words = plain(paragraph.replace(/^> ?/gm, ""));
       // A tinted stat block or sidebar has labels in it.
-      if (words.length >= 80 && !paragraph.includes("**") && !TO_THE_GM.test(words) && !/:$/.test(words)) return words;
+      if (words.length >= 80 && !/^\p{Ll}/u.test(words) && !paragraph.includes("**") && !TO_THE_GM.test(words) && !/:$/.test(words)) return words;
     }
   }
   return "";
@@ -208,21 +190,63 @@ export function firstReadAloud(draft: Pick<Draft, "sections">, firstScene?: Stor
 
 // ---- the scenes ----
 
-type Scene = { section: StorySection; body: string; place: string };
+// A scan's specks, and a line of a creature's numbers set in bold.
+const readsAsTitle = (title: string) => {
+  const letters = (title.match(/[\p{L}\s]/gu) ?? []).length;
+  return letters >= title.length * 0.6 && !/armou?r class|hit points|\bto hit\b|^challenge \d|https?:|\bSTR\b/i.test(title);
+};
 
-function sceneBody(sections: StorySection[], at: number, rooms: string[]): string {
+// `whole` is every word of it, where `body` is what its card has room for.
+type Scene = { section: StorySection; body: string; whole: string; place: string };
+
+// A tinted box is what the GM reads out, unless it speaks to the GM: a
+// sidebar on running the scene is tinted too.
+function boxWords(paragraph: string): string {
+  const words = plain(paragraph.replace(/^> ?/gm, ""));
+  if (paragraph.replace(/^> ?/, "").startsWith("**") || startsList(words) || /^sidebar\b/i.test(words)) return words;
+  return TO_THE_GM.test(words) || words.length < 40 ? words : `Read aloud: ${words}`;
+}
+
+// A small title and the words under it are one paragraph of the card.
+function joinTitles(paragraphs: Array<{ title: boolean; words: string }>): string[] {
+  const out: string[] = [];
+  let title = "";
+  for (const paragraph of paragraphs) {
+    if (paragraph.title) {
+      if (title) out.push(title);
+      title = titleCase(paragraph.words);
+      continue;
+    }
+    if (title && !paragraph.words.startsWith("Read aloud:")) out.push(`${title.replace(/[.:]$/, "")}: ${paragraph.words.replace(/^\u2022 /, "")}`);
+    else out.push(...(title ? [title] : []), paragraph.words);
+    title = "";
+  }
+  return title ? [...out, title] : out;
+}
+
+// A section's words with those under its own small titles ("Setup",
+// "Appeal to Reward"), each title kept.
+function titledText(sections: StorySection[], at: number): string {
+  const parts = [sections[at].text];
+  for (let next = at + 1; !sections[at].runIn && sections[next]?.runIn && sections[next].id === sections[at].id; next += 1) parts.push(`**${sections[next].title}**\n\n${sections[next].text}`);
+  return readable(parts.filter((part) => part.trim()).join("\n\n"));
+}
+
+function sceneBody(sections: StorySection[], at: number, rooms: string[], spanned?: string): string {
   const own = readable(sections[at].text);
   // Rooms set under it are its places already: name them, as the book lists
   // them, after its own words.
-  const text = rooms.length ? [own, `Its places: ${rooms.slice(0, 16).join(", ")}${rooms.length > 16 ? ` and ${rooms.length - 16} more` : ""}.`].filter(Boolean).join("\n\n") : letters(own) >= SCENE_MIN ? own : wholeText(sections, at);
-  const paragraphs = text
-    .split(/\n{2,}/)
-    .map((paragraph) => (paragraph.startsWith(">") ? `Read aloud: ${plain(paragraph.replace(/^> ?/gm, ""))}` : plain(paragraph)))
-    .filter(Boolean);
+  const text = rooms.length ? [own, `Its places: ${rooms.slice(0, 16).join(", ")}${rooms.length > 16 ? ` and ${rooms.length - 16} more` : ""}.`].filter(Boolean).join("\n\n") : letters(own) >= SCENE_MIN ? titledText(sections, at) : spanned ? readable(spanned) : wholeText(sections, at);
+  const paragraphs = joinTitles(
+    text
+      .split(/\n{2,}/)
+      .map((paragraph) => ({ title: /^\*\*[^*]{2,70}\*\*$/.test(paragraph.trim()), words: paragraph.startsWith(">") ? boxWords(paragraph) : plain(paragraph) }))
+      .filter((paragraph) => paragraph.words),
+  );
   // The arc's line of a scene is its first paragraph: what happens there
   // before what is read aloud of it, when the book says both.
   const first = paragraphs.findIndex((paragraph) => !paragraph.startsWith("Read aloud:") && paragraph.length >= 40);
-  if (first > 0) paragraphs.unshift(...paragraphs.splice(first, 1));
+  if (first > 0 && paragraphs[0].startsWith("Read aloud:")) paragraphs.unshift(...paragraphs.splice(first, 1));
   return clipProse(paragraphs.join("\n\n"), SCENE_MAX);
 }
 
@@ -236,24 +260,63 @@ function partsOf(sections: StorySection[], at: number): string {
 // The scenes the book's own headings make. A book that numbers them
 // ("Encounter 1", "Chapter 2") says so itself; one that does not is read at
 // the shallowest depth where two or more headings hold a scene's words.
-export function findScenes(draft: Pick<Draft, "sections" | "records">, backstory: FoundBackstory | null): Scene[] {
+export function findScenes(draft: Pick<Draft, "sections" | "records"> & { title?: string }, backstory: FoundBackstory | null): Scene[] {
   const sections = storySections(draft);
   const placeNames = new Set(draft.records.filter((record) => record.kind === "location" && record.data.areaKey).map((record) => matchKey(record.name)));
+  const bookName = fold(draft.title ?? "");
+  const unled = (title: string) => title.replace(/^(?:the|an?) /, "");
+  // A creature's or a person's own heading is about them, not a scene.
+  const entries = new Set(draft.records.filter((record) => record.kind === "monster" || record.kind === "npc").map((record) => matchKey(record.name)));
   const places = new Set(draft.records.filter((record) => record.kind === "location").map((record) => matchKey(record.name)));
   const roomsOf = (title: string) => draft.records.filter((record) => record.kind === "location" && record.data.areaKey && matchKey(String(record.data.partOf)) === matchKey(title)).map((record) => record.name.replace(/^\S+\.\s+/, ""));
   const storyTitle = (section: StorySection) => {
     const title = fold(section.title);
-    return !BACKSTORY.test(title) && !OVERVIEW.test(title) && !THE_STORY.test(title) && !HOOKS.test(title) && !ABOUT.test(title) && !AREA.test(section.title) && !placeNames.has(matchKey(section.title));
+    // A numbered title is a room when the book's rooms were read, and a
+    // step of the story ("2. The River") when they were not.
+    const area = areaOf(section.title);
+    if (area && placeNames.has(matchKey(areaLabel(area)))) return false;
+    if (unled(title) === unled(bookName) || (section.pageStart <= 2 && /\b(?:adventure|one shot|module|scenario|by)\b/.test(title) && /^(?:an?|by|the .* adventure$)\b/.test(title))) return false;
+    return !BACKSTORY.test(title) && !OVERVIEW.test(title) && !THE_STORY.test(title) && !HOOKS.test(title) && !ABOUT.test(title) && !placeNames.has(matchKey(section.title)) && !startsList(section.title);
   };
   // A heading whose words all stand under small titles of its own ("Setup",
   // "Choice") is the scene, and they its parts.
   const parted = (section: StorySection, at: number) => !section.runIn && sections[at + 1]?.runIn === true && sections[at + 1].id === section.id && letters(partsOf(sections, at)) >= SCENE_MIN;
+  // "Encounter 1" as a bare title over sections set as large as itself: they
+  // are its words, up to the next.
+  const span = (at: number): string => {
+    const parts: string[] = [];
+    for (let next = at + 1; next < sections.length && next <= at + 30; next += 1) {
+      const section = sections[next];
+      if (section.level < sections[at].level || NUMBERED.test(fold(section.title)) || APPENDIX.test(fold(section.title))) break;
+      if (!isStat(section)) parts.push(`**${section.title}**\n\n${section.text}`);
+    }
+    return parts.join("\n\n");
+  };
+  const spanned = new Map<number, string>();
+  sections.forEach((section, at) => {
+    if (!section.runIn && NUMBERED.test(fold(section.title)) && letters(wholeText(sections, at)) < SCENE_MIN) spanned.set(at, span(at));
+  });
+  // Set over smaller headings that hold its words, a chapter is a scene
+  // though it has none of its own.
+  const parent = (section: StorySection, at: number) => !section.runIn && (sections[at + 1]?.level ?? 0) > section.level && letters(wholeText(sections, at)) >= 200;
+  // The back of a book whose appendices are headings like any other: what
+  // follows one is in it, until the story numbers its next part.
+  const last = Math.max(1, ...sections.map((section) => section.pageEnd));
+  const behind = new Set<number>();
+  let back = false;
+  for (const section of sections) {
+    const title = fold(section.title);
+    if (NUMBERED.test(title)) back = false;
+    else if (/^(?:appendi|anhang|annexe|apendice|anexo)/.test(title) && section.pageStart > last * 0.4) back = true;
+    if (back) behind.add(section.id);
+  }
   const candidates = sections
     .map((section, at) => ({ section, at, title: fold(section.title), rooms: roomsOf(section.title) }))
     .filter(({ section }) => (section.id !== 0 || section.runIn) && !(backstory && !backstory.sure && backstory.sections.includes(section.id) && !section.runIn))
-    .filter(({ section }) => storyTitle(section) && !inAppendix(section) && !isStat(section) && !looksLikeCredits(section.text))
-    .filter(({ section }) => !section.path.slice(0, -1).some((title) => BACKSTORY.test(fold(title)) || HOOKS.test(fold(title))))
-    .filter(({ section, at, title, rooms }) => letters(readable(section.text)) >= SCENE_MIN || rooms.length > 0 || parted(section, at) || (NUMBERED.test(title) && letters(wholeText(sections, at)) >= SCENE_MIN));
+    .filter(({ section }) => storyTitle(section) && !inAppendix(section) && !isStat(section) && !looksLikeCredits(section.text) && !looksLikeAdvert(section.text))
+    .filter(({ section }) => !section.path.slice(0, -1).some((title) => BACKSTORY.test(fold(title)) || HOOKS.test(fold(title)) || LISTING.test(fold(title))))
+    .filter(({ section }) => !entries.has(matchKey(section.title)) && !behind.has(section.id) && readsAsTitle(section.title))
+    .filter(({ section, at, title, rooms }) => letters(readable(section.text)) >= SCENE_MIN || rooms.length > 0 || parted(section, at) || parent(section, at) || (NUMBERED.test(title) && (letters(wholeText(sections, at)) >= SCENE_MIN || letters(spanned.get(at) ?? "") >= SCENE_MIN)));
 
   let chosen: typeof candidates = [];
   const numbered = candidates.filter(({ title }) => NUMBERED.test(title));
@@ -273,7 +336,7 @@ export function findScenes(draft: Pick<Draft, "sections" | "records">, backstory
       break;
     }
   }
-  return chosen.slice(0, MAX_SCENES).map(({ section, at, rooms }) => ({ section, body: sceneBody(sections, at, rooms), place: rooms.length || places.has(matchKey(section.title)) ? titleCase(section.title) : "" }));
+  return chosen.slice(0, MAX_SCENES).map(({ section, at, rooms }) => ({ section, body: sceneBody(sections, at, rooms, spanned.get(at)), whole: spanned.get(at) || wholeText(sections, at), place: rooms.length || places.has(matchKey(section.title)) ? titleCase(section.title) : "" }));
 }
 
 // ---- laying it into the draft ----
@@ -327,27 +390,26 @@ export function withStory(draft: Draft): Draft {
     }
   }
 
+  // The book's headings are the story wherever they make one; what a model
+  // tells of the same scenes is added to them.
   const scenes = notes ? [] : findScenes(draft, backstory);
-  if (beats().filter((record) => HAPPENS.has(String(record.data.beatKind))).length < 2) {
-    if (scenes.length >= 2) {
-      const made = new Set<string>();
-      for (const [index, scene] of scenes.entries()) {
-        const name = titleCase(scene.section.title).slice(0, 120);
-        const data = { beatKind: "event", body: scene.body, place: scene.place, npc: "", order: scene.section.pageStart * 1_000 + index };
-        const same = beats().find((record) => !made.has(record.key) && record.data.beatKind !== "backstory" && matchKey(record.name) === matchKey(name));
-        if (same) {
-          same.data = { ...same.data, ...data };
-          made.add(same.key);
-          continue;
-        }
-        const key = keyFor(`beat:${slug(name)}`);
-        made.add(key);
-        records.push({ key, kind: "beat", name, pages: [scene.section.pageStart], source: scene.section.text.slice(0, 1_200), check: [], include: true, from: "book", data });
-      }
-      // The layout's chapter cards stood for the story until it had scenes;
-      // the ones left are stat blocks and notes with a big heading.
-      out.records = records.filter((record) => record.kind !== "beat" || record.from !== "book" || record.data.beatKind !== "setting" || made.has(record.key));
+  if (scenes.length >= 2) {
+    const made = new Set<string>();
+    const told: ToldScene[] = [];
+    for (const [index, scene] of scenes.entries()) {
+      const name = titleCase(scene.section.title).slice(0, 120);
+      const same = beats().find((record) => record.from === "book" && !made.has(record.key) && record.data.beatKind !== "backstory" && matchKey(record.name) === matchKey(name));
+      const was = same?.data ?? {};
+      const data = { beatKind: HAPPENS.has(String(was.beatKind)) ? was.beatKind : "event", body: scene.body, place: scene.place || was.place || "", npc: was.npc ?? "", order: scene.section.pageStart * 1_000 + index };
+      const record: DraftRecord = same ?? { key: keyFor(`beat:${slug(name)}`), kind: "beat", name, pages: [scene.section.pageStart], source: scene.section.text.slice(0, 1_200), check: [], include: true, from: "book", data };
+      record.data = same ? { ...same.data, ...data } : data;
+      if (!same) records.push(record);
+      made.add(record.key);
+      told.push({ record, text: scene.whole });
     }
+    // The layout's chapter cards stood for the story until it had scenes;
+    // the ones left are stat blocks and notes with a big heading.
+    out.records = foldScenes(records, told, backstory?.sure ? backstory.text : "").filter((record) => record.kind !== "beat" || record.from !== "book" || record.data.beatKind !== "setting" || made.has(record.key));
   }
   // A creature's name set as large as a chapter's is no card of the story,
   // whoever found the scenes.

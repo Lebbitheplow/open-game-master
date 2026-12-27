@@ -82,6 +82,10 @@ export default {
     await gridded.locator("button", { hasText: "Make the workshop" }).click();
     const made = await eventually(async () => ((await (await api.get(`${base}/api/workshops`)).json()).workshops ?? []).find((workshop) => workshop.title === stamp) ?? null, { label: "the imported workshop exists", timeoutMs: 30_000 });
     try {
+      // The app goes to the new workshop by itself; a jump before it has
+      // arrived is cancelled by its own.
+      await page.locator("h1", { hasText: stamp }).first().waitFor({ state: "visible", timeout: 30_000 });
+      await page.waitForLoadState("load");
       await t.open(`/workshop/${made.id}?system=maps`);
       const tile = page.getByText(`Map: ${PRINTED_MAPS[0].title}`).locator("visible=true").first();
       await tile.waitFor({ state: "visible", timeout: 20_000 });

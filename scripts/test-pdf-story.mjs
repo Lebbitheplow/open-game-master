@@ -41,8 +41,9 @@ process.env.OPENAI_COMPAT_BASE_URL = `http://127.0.0.1:${server.address().port}/
 process.env.OPENAI_COMPAT_MODEL = "stand-in";
 
 const world = await openWorld({ status: "lobby" });
-const { withoutShadows } = await import("../src/lib/pdf-import/layout-logic.ts");
-const { buildDraft, partyOf } = await import("../src/lib/pdf-import/draft-logic.ts");
+const { withoutShadows } = await import("../src/lib/pdf-import/runs-logic.ts");
+const { buildDraft } = await import("../src/lib/pdf-import/draft-logic.ts");
+const { partyOf } = await import("../src/lib/pdf-import/party-logic.ts");
 const { letteringOf, withStory, wordlessPages } = await import("../src/lib/pdf-import/story-logic.ts");
 const { runningText } = await import("../src/lib/pdf-import/coded-font-logic.ts");
 const { judgeFont } = await import("../src/lib/pdf-import/coded-text-logic.ts");

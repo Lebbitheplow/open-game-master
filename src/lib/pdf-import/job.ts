@@ -23,9 +23,10 @@ import { runInUsageScope } from "@/lib/usage/scope";
 import { settleItemsAndSpells, settleMonsters } from "@/lib/pdf-import/equivalents";
 import { letteringOf, withStory, wordlessPages } from "@/lib/pdf-import/story-logic";
 import { settleNames } from "@/lib/pdf-import/matches";
-import { buildDraftFromBlocksSliced, buildDraftSliced, withoutExtension, type Draft } from "@/lib/pdf-import/draft-logic";
+import { withoutExtension } from "@/lib/pdf-import/book-title-logic";
+import { buildDraftFromBlocksSliced, buildDraftSliced, type Draft } from "@/lib/pdf-import/draft-logic";
 import { DOCUMENT_LORE_FLOOR, documentBlocks, documentFormatOf, notesAsChapters } from "@/lib/doc-import/document-logic";
-import { describePictures } from "@/lib/pdf-import/picture-logic";
+import { describePictures } from "@/lib/pdf-import/picture-kind-logic";
 import {
   chunkChars,
   chunkMessages,

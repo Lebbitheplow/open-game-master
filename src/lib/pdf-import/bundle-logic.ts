@@ -2,7 +2,7 @@ import { matchKey } from "./ai-logic.ts";
 import { importedProvenance } from "../provenance/provenance-logic.ts";
 import { DOCUMENT_FORMAT_LABELS } from "../doc-import/document-logic.ts";
 import type { Draft, DraftRecord } from "./draft-logic.ts";
-import { gridFit, type GridGuess } from "./picture-logic.ts";
+import { gridFit, type GridGuess } from "./grid-find-logic.ts";
 
 // A reviewed draft as a workshop bundle (src/lib/workshop/bundle-schema.ts),
 // so an import goes through the very checks a bundle file does and lands
