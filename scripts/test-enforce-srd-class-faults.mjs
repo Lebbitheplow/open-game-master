@@ -15,7 +15,6 @@ const hand = await classFaultsHand();
 const worn = (...names) => names.map((name) => ({ name, qty: 1, equipped: true }));
 const UNARMED = { weapon: "unarmed strike" };
 const BOW = { name: "Shortbow", toHit: 4, damage: "1d6+2", type: "piercing", mode: "ranged", range: { normal: 80, long: 320 } };
-const last = (list) => list[list.length - 1];
 const said = (roll) => JSON.stringify([roll?.detail, roll?.words, roll?.label, roll?.reason]);
 
 const monk = (t, level, extra = {}) => t.hero({ class: "monk", level, ...extra, abilities: { str: 10, dex: 16, wis: 16, ...(extra.abilities ?? {}) } });
@@ -187,6 +186,47 @@ await test("A save on the character's own turn still names nobody", async () => 
   await t.fight([who]);
   await t.roll(who, { kind: "saving_throw", ability: "wis", dc: 5 }, [15]);
   assert.deepEqual(recorded(t), []);
+});
+
+// ---- Bard ----
+
+const DIE = "bardic inspiration (d8)";
+const inspired = (t, who) => t.patch(who, { conditions: [DIE] });
+const heldRolls = [
+  ["a pass", 14, [], true],
+  ["a roll the die cannot carry", 2, [], true],
+  ["a roll the die carries", 9, [6], false],
+];
+
+await test("A companion spends the Bardic Inspiration die only on a roll it can carry", async () => {
+  for (const kind of [{ kind: "saving_throw", ability: "int" }, { kind: "skill_check", skill: "arcana" }]) {
+    for (const [what, face, more, kept] of heldRolls) {
+      const t = await rig.table();
+      const who = t.hero({ class: "fighter", level: 5, abilities: { int: 10 }, proficiencies: { saves: [], skills: [], expertise: [], languages: [], tools: [], armor: [], weapons: [] } });
+      hand.companion(t, who);
+      inspired(t, who);
+      const rolled = await t.roll(who, { ...kind, dc: 12 }, [face, ...more]);
+      assert.equal(rolled.ok, true, rolled.error);
+      assert.equal(rolled.total, face + (more[0] ?? 0), `${what} (${kind.kind})`);
+      assert.equal(t.has(who, DIE), kept, `${what}: the die is ${kept ? "spent" : "kept"}`);
+    }
+  }
+});
+
+await test("A companion whose player throws real dice spends it by the same rule as the roll lands", async () => {
+  for (const [what, face, more, kept] of heldRolls) {
+    const t = await rig.table({ gameSettings: { dicePolicy: "real_allowed" } });
+    const who = t.hero({ class: "fighter", level: 5, abilities: { int: 10 } });
+    hand.companion(t, who);
+    hand.ownDice(t, who);
+    inspired(t, who);
+    const asked = await t.invoke("request_roll", { characterId: who.id, kind: "saving_throw", ability: "int", dc: 12, reason: "test" });
+    assert.equal(asked.result.parked, true);
+    hand.land(t, [face, ...more]);
+    const [roll] = t.lastRolls(1);
+    assert.equal(roll.total, face + (more[0] ?? 0), what);
+    assert.equal(t.has(who, DIE), kept, `${what}: the die is ${kept ? "spent" : "kept"}`);
+  }
 });
 
 await finish();

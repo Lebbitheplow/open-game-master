@@ -23,6 +23,7 @@ export async function classFaultsHand() {
   const { directContextFor } = await src("lib/dm/direct-context.ts");
   const { invokeEngine } = await src("lib/dm/invoke.ts");
   const { tableAuthors } = await src("lib/db/homebrew.ts");
+  const { getDatabase } = await src("lib/db/core.ts");
   const { setMemberRealDice } = await src("lib/db/campaigns.ts");
   const { listOpenPendingRolls } = await src("lib/db/dm-turns.ts");
   const { landPendingRoll } = await src("lib/dm/pending-roll-land.ts");
@@ -93,5 +94,8 @@ export async function classFaultsHand() {
     return t.world.clearDice();
   }
 
-  return { deal, play, ownDice, land };
+  // The hero as a companion no player answers for.
+  const companion = (t, who) => getDatabase().prepare("UPDATE character_sheets SET is_companion = 1 WHERE id = ?").run(who.id);
+
+  return { deal, play, ownDice, land, companion };
 }
