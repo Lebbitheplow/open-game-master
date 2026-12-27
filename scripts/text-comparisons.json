@@ -3608,7 +3608,7 @@
     "lib/pdf-import/reading.ts#[a-z]": [["key",3,"a colour's hex and an id's shape"]],
     "lib/pdf-import/sections-logic.ts#toLowerCase": [["english-source",1,"a published adventure's printed English read by the import's layout pass (stat-block labels and lines, headings, room keys, captions, read-aloud cues); a book in another language still lands as the GM's lore, with fewer records"]],
     "lib/pdf-import/sections-logic.ts#[a-z]": [["english-source",1,"a published adventure's printed English read by the import's layout pass (stat-block labels and lines, headings, room keys, captions, read-aloud cues); a book in another language still lands as the GM's lore, with fewer records"]],
-    "lib/pdf-import/story-logic.ts#str-eq": [["key",4,"record and card kinds"]],
+    "lib/pdf-import/story-logic.ts#str-eq": [["key",6,"record and card kinds"]],
     "lib/pdf-import/story-logic.ts#str-list": [["key",1,"the storyboard's card kinds that happen in play"]],
     "lib/pdf-import/story-logic.ts#re-word": [["english-source",18,"a published adventure's own headings (Background, Synopsis, Conclusion, a numbered scene) in the languages one is printed in, and its printed credits and GM notes; a heading these miss falls to the book's summary or opening, which the GM checks in the review"]],
     "lib/pdf-import/story-logic.ts#\\b": [["english-source",29,"a published adventure's own headings (Background, Synopsis, Conclusion, a numbered scene) in the languages one is printed in, and its printed credits and GM notes; a heading these miss falls to the book's summary or opening, which the GM checks in the review"]],

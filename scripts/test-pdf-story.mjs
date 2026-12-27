@@ -227,6 +227,7 @@ await test("A scan with no words says so instead of failing or looking like a bo
   for (const useModel of [false, true]) {
     const item = await imported(scan, useModel);
     assert.deepEqual(reviewView(pdfImports.readDraft(item.id)).wordless, { pages: 3, of: 3 });
+    assert.equal(pdfImports.readDraft(item.id).premise, "");
   }
   assert.deepEqual(wordlessPages([{ runs: [] }, { runs: [{ s: "A page with its words on it." }] }]), { pages: 1, of: 2 });
   // A cover and a map are any book's.

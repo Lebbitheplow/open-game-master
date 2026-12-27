@@ -369,6 +369,8 @@ function premiseOf(draft: Draft, firstScene?: StorySection): string {
   if (pitch) return clipProse(pitch, PREMISE_MAX);
   const aloud = firstReadAloud(draft, firstScene);
   if (aloud) return clipProse(aloud, PREMISE_MAX);
+  // A scan has no story to name.
+  if (!draft.sections.some((section) => section.text.trim()) && !draft.records.length) return "";
   const party = draft.party ? ` for characters of level ${draft.party.level}${draft.party.levelTo ? ` to ${draft.party.levelTo}` : ""}` : "";
   return `${draft.title}, an adventure${party}.`.slice(0, PREMISE_MAX);
 }

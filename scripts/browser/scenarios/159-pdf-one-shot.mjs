@@ -26,7 +26,12 @@ export default {
   name: "pdf-one-shot",
   viewports: ["desktop", "phone"],
   async run(t) {
-    const { page } = t;
+    const { page, base, api } = t;
+    // An account holds three imports at once, and later scenarios want room.
+    const discard = async () => {
+      const { imports = [] } = await (await api.get(`${base}/api/pdf-imports`)).json();
+      for (const item of imports) await api.delete(`${base}/api/pdf-imports/${item.id}`);
+    };
     const read = async (file) => {
       await t.open("/workshop");
       const importer = page.locator('[data-testid="pdf-import"]').first();
@@ -48,10 +53,12 @@ export default {
     check(!(await review.innerText()).includes("pictures with no words"), "a book with its words says nothing of a scan");
     await untilStill(page);
     await t.shot("pdf-one-shot-review");
+    await discard();
 
     const empty = await read(await fileOf("scan.pdf", await scan()));
     const note = empty.locator("p", { hasText: "3 of this book's 3 pages are pictures with no words" });
     check((await note.count()) === 1, "a scan with no words says so");
     await t.shot("pdf-one-shot-scan");
+    await discard();
   },
 };
