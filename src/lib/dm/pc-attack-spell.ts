@@ -113,7 +113,7 @@ export function castAttackSpell(plan: AttackPlan): ToolError | null {
     sheets,
     sheetsById,
   ).result;
-  for (const line of [cast.slot, cast.cost, cast.shares, cast.continuing, cast.droppedConcentration, cast.metamagic, cast.awakenedSpellbook]) {
+  for (const line of [cast.slot, cast.cost, cast.shares, cast.continuing, cast.droppedConcentration, cast.counterspell, cast.metamagic, cast.awakenedSpellbook]) {
     if (typeof line === "string") {
       plan.context.notes.push(line);
     }

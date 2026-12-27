@@ -81,6 +81,8 @@ export type AoeSpellPlan = {
   slotLevel: number | null;
   noSave: boolean;
   corrections: string[];
+  // A creature's Counterspell that failed to stop the casting.
+  counterspell?: string;
   // Characters an evoker's Sculpt Spells spares (src/lib/dm/caster-features.ts).
   sculpted: string[];
   // Characters a sorcerer's Careful Spell protects: they succeed on the save
@@ -404,6 +406,7 @@ export function planAoeSpell(
     slotLevel,
     noSave: mech?.resolution === "auto" || Boolean(condition?.noInitialSave),
     corrections,
+    ...(typeof cast.counterspell === "string" ? { counterspell: cast.counterspell } : {}),
     sculpted: sculptedIds(
       caster,
       spellSchoolFor(input.spell, authors),

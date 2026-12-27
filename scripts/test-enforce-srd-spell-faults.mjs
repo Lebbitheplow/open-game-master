@@ -18,6 +18,7 @@ const { setEnemyConcentration } = await import("../src/lib/db/encounters.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { setMemberRealDice } = await import("../src/lib/db/campaigns.ts");
 const { getPendingRoll, listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
+const { getRoll } = await import("../src/lib/db/rolls.ts");
 const afterRollRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]/after-roll");
 const pendingRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
 const { summonDoorRows } = await import("../src/lib/battlemap/hand-summon.ts");
@@ -772,6 +773,70 @@ await test("A creature's Harm lowers a character's maximum and leaves 1 hit poin
   assert.equal((await cast("Power Word Kill", { petName: "Ash" })).dead, true);
   assert.equal(pet()?.hp ?? 0, 0);
   world.patch(friend.id, { pets: [] });
+});
+
+// "Until the spell ends, when you make a Charisma check, you can replace the
+// number you roll with a 15."
+await test("Glibness counts a low d20 as 15 on every Charisma check, on both dice paths, and on nothing else", async () => {
+  await stage();
+  await kit.endFight();
+  prepare(wizard, "Glibness");
+  ok(await world.invoke("cast_buff", { characterId: wizard.id, spell: "Glibness" }));
+  assert.ok(sheetOf(wizard).conditions.includes("glib"));
+  assert.equal(sheetOf(wizard).conditionMeta.glib.rounds, 600);
+  const check = async (args, die) => {
+    world.dice(die);
+    const out = ok(await world.invoke("request_roll", { characterId: wizard.id, reason: "a test", ...args }));
+    world.clearDice();
+    return out;
+  };
+  const lie = { kind: "skill_check", skill: "deception" };
+  const bare = async (args) => {
+    const { conditions, conditionMeta } = sheetOf(wizard);
+    world.patch(wizard.id, { conditions: [], conditionMeta: {} });
+    const { total } = await check(args, 10);
+    world.patch(wizard.id, { conditions, conditionMeta });
+    return total - 10;
+  };
+  for (const args of [lie, { kind: "ability_check", ability: "cha" }, { kind: "skill_check", skill: "athletics", ability: "cha" }]) {
+    const plain = await bare(args);
+    assert.equal((await check(args, 2)).total, 15 + plain, JSON.stringify(args));
+    assert.equal((await check(args, 18)).total, 18 + plain, "a better roll stands");
+  }
+  for (const args of [{ kind: "skill_check", skill: "insight" }, { kind: "ability_check", ability: "wis" }, { kind: "saving_throw", ability: "cha" }]) {
+    const plain = await bare(args);
+    assert.equal((await check(args, 2)).total, 2 + plain, JSON.stringify(args));
+  }
+  const plain = await bare(lie);
+  await onRealDice(wizard, async ({ waiting, enter }) => {
+    await world.invoke("request_roll", { characterId: wizard.id, reason: "a test", ...lie });
+    const [asked] = listOpenPendingRolls(world.campaignId);
+    const settled = await enter(asked, 3);
+    assert.equal(getRoll(settled.rollId).total, 15 + plain);
+  });
+});
+
+// "If it is casting a spell of 4th level or higher, make an ability check using
+// your spellcasting ability. The DC equals 10 + the spell's level. On a
+// success, the creature's spell fails and has no effect."
+await test("A creature's Counterspell that fails is told to the Game Master, whichever door the spell went through", async () => {
+  const [foe, reader] = await stage(2);
+  const doors = [
+    ["cast_at_enemy", { characterId: wizard.id, enemyId: foe.id, spell: "Hold Person", level: 4 }, [10, 1], (out) => out.counterspell],
+    ["aoe_damage", { casterCharacterId: wizard.id, enemyIds: [foe.id], spell: "Fireball", level: 4 }, [10, ...Array(9).fill(1), 1], (out) => out.counterspell],
+    ["pc_attack", { characterId: wizard.id, attacks: [{ targetEnemyId: foe.id, spell: "Scorching Ray", level: 4 }] }, [10, 15, 1, 1], (out) => JSON.stringify(out)],
+  ];
+  for (const [tool, args, dice, said] of doors) {
+    restore(wizard);
+    prepare(wizard, "Hold Person");
+    breakConcentration(world.campaign(), null, wizard.id, "let go");
+    kit.freshRound();
+    kit.setEnemy(reader.id, { stats: { spells: ["Counterspell"], spellcasting: { ability: "int", dc: 15, casterLevel: 9, slots: { 3: 3 }, spells: [{ name: "Counterspell", level: 3 }] } } });
+    const live = world.encounter();
+    kit.saveEncounter({ ...live, reactionsUsed: [], legendary: { ...live.legendary, abilities: {} } });
+    const out = ok(await call(wizard, tool, args, ...dice));
+    assert.match(String(said(out)), /casts Counterspell \(its reaction, a level-3 slot\) \(INT check \d+ against DC 14\) and fails/, tool);
+  }
 });
 
 await finish();

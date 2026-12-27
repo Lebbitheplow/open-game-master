@@ -477,6 +477,8 @@ export function handleCastAtEnemy(
     ...(cast.cost ? { cost: cast.cost } : {}),
     ...(cast.slot ? { slot: cast.slot } : {}),
     ...(cast.repeat ? { repeat: cast.repeat } : {}),
+    // A creature's Counterspell that failed to stop it.
+    ...(cast.counterspell ? { counterspell: cast.counterspell } : {}),
     ...(cast.droppedConcentration ? { droppedConcentration: cast.droppedConcentration } : {}),
     ...(cast.shares ? { shares: cast.shares } : {}),
     ...(cast.continuing ? { continuing: cast.continuing } : {}),

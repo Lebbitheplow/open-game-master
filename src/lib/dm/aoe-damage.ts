@@ -1053,6 +1053,7 @@ export function handleAoeDamage(
   return {
     ok: true,
     ...(plan ? { spell: plan.spell, caster: plan.caster.name } : {}),
+    ...(plan?.counterspell ? { counterspell: plan.counterspell } : {}),
     ...(wrathNote ? { destructiveWrath: wrathNote } : {}),
     ...(empoweredNote ? { empowered: empoweredNote } : {}),
     ...(bombardNote ? { spellBombardment: bombardNote } : {}),
