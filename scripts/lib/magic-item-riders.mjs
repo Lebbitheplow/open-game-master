@@ -24,6 +24,9 @@
 //                (creature types), save (ability), dc, condition }
 //   wounds       a hit wounds the creature once per turn (Sword of Wounding)
 //   oath         the Oathbow's sworn enemy (src/lib/dm/oathbow.ts)
+//   finish       destroys a creature of these types the hit leaves at so many
+//                hit points or fewer (src/lib/dm/gear-finish.ts): { vs,
+//                hpAtMost, onNatural20, save: { ability, dc }, frightens }
 // cursed: attuning curses the wearer, and the attunement cannot be ended
 //   (nor the item set aside) until remove curse or similar magic.
 // armor:
@@ -62,12 +65,23 @@ export const GEAR_RIDERS = {
   "holy avenger": { weapon: { bonus: 3, extra: [d("2d10", "radiant", { vs: ["fiend", "undead"] })] } },
   "javelin of lightning": { weapon: {} },
   "luck blade": { weapon: { bonus: 1 } },
-  "mace of disruption": { weapon: { extra: [d("2d6", "radiant", { vs: ["fiend", "undead"] })] } },
+  // "If the target has 25 hit points or fewer after taking this damage, it
+  // must succeed on a DC 15 Wisdom saving throw or be destroyed. On a
+  // successful save, the creature becomes frightened of you".
+  "mace of disruption": {
+    weapon: {
+      extra: [d("2d6", "radiant", { vs: ["fiend", "undead"] })],
+      finish: { vs: ["fiend", "undead"], hpAtMost: 25, save: { ability: "wis", dc: 15 }, frightens: true },
+    },
+  },
   "mace of smiting": {
     weapon: {
       bonus: 1,
       bonusVs: { types: ["construct"], bonus: 3 },
       critExtra: [d("2d6", "bludgeoning"), d("2d6", "bludgeoning", { vs: ["construct"] })],
+      // "If a construct has 25 hit points or fewer after taking this damage,
+      // it is destroyed."
+      finish: { vs: ["construct"], hpAtMost: 25, onNatural20: true },
     },
   },
   "mace of terror": { weapon: {} },
@@ -249,6 +263,12 @@ const ARMOR_DEFAULTS = {
   shield: "Shield",
 };
 const titled = (text) => text.replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
+
+// Charges spent as part of a hit, which take no action of their own: "When you
+// hit with a melee attack using it, you can expend up to 3 of its charges"
+// (Staff of Striking), "On a hit ... you can expend 1 charge" (Staff of
+// Withering).
+export const SPENT_ON_A_HIT = new Set(["staff of striking", "staff of withering"]);
 
 export function categoryBase(category) {
   const match = /^(weapon|armor)\s*\((.+)\)\s*$/i.exec(String(category ?? "").trim());

@@ -43,6 +43,7 @@ import { partyChargeAfterHit } from "@/lib/dm/party-charge";
 import { landBlow } from "@/lib/dm/pc-attack-damage";
 import { withActor, withMeleeBlow, withStriker, type Striker } from "@/lib/dm/acting-party";
 import { heldFeatureActions } from "@/lib/srd/workshop-actions";
+import { finishWeakened } from "@/lib/dm/gear-finish";
 import { applyRiderCondition, gainTempHp, riderBarred, stunningStrikeSave } from "@/lib/dm/pc-attack-riders";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { markSpellDamage } from "@/lib/dm/spell-damage-mark";
@@ -151,7 +152,7 @@ function landSwing(
   emitAttackFx(campaign.id, attackStage(campaign.id, sheet, enemy), { hit: true, crit, ranged: record.ranged === true, damage: dealt, damageType: record.damageType ?? "", visibility });
   // Death Strike: a surprised creature's failed save doubles the blow.
   const doubled = deathStrikeDoubles({ campaignId: campaign.id, turn: scene.turn, encounter, sheet, enemy, notes });
-  const applied = land(dealt, ask.riders, crit, critExtraDice, doubled);
+  let applied = land(dealt, ask.riders, crit, critExtraDice, doubled);
   // A magic arrow that hits is magic no more (ammo-tally.ts).
   if (record.magicAmmo) {
     tallyHit(campaign.id, sheet.id, record.magicAmmo);
@@ -181,6 +182,16 @@ function landSwing(
   }
   if ("error" in applied) {
     return applied;
+  }
+  // Before anything asks whether the blow killed: what a mace destroys is
+  // slain by it (gear-finish.ts).
+  const finish = record.extras?.finish;
+  const finished = finish && !applied.dead && !applied.encounterOver
+    ? finishWeakened(campaign, { turn: scene.turn, encounter: getActiveEncounter(campaign.id) ?? encounter, sheet, weapon: record.weapon, used: swingUsed(record), enemyId: enemy.id, finish, natural20: ask.critGear === true, sheets: scene.sheets, sheetsById: scene.sheetsById })
+    : null;
+  if (finished) {
+    notes.push(finished.line);
+    applied = { ...applied, ...finished.applied, ...(applied.damageApplied !== undefined ? { damageApplied: applied.damageApplied } : {}) };
   }
   const dead = Boolean(applied.dead);
   // Reduced to 0 hit points, dead or not: what the feats that say so answer.

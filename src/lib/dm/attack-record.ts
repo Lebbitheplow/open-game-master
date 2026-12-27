@@ -28,6 +28,7 @@ import type { TypedRider } from "@/lib/dm/damage-parts";
 import type { CreatureOnHit } from "@/lib/srd/creature-attacks";
 import type { ChargeTrait } from "@/lib/dm/charge-logic";
 import type { GearWeapon } from "@/lib/srd/gear-weapons";
+import type { GearFinish } from "@/lib/srd/magic-gear";
 import { damageTypeFeat, poisonerIgnoresResistance, type DamageTypeFeat } from "@/lib/srd/feat-combat";
 import { hasElvenAccuracy } from "@/lib/srd/feature-effects";
 import { heldActionNamed } from "@/lib/srd/workshop-actions";
@@ -165,6 +166,8 @@ export type AttackRecord = PendingAttack & {
     creature?: CreatureOnHit;
     // A Sword of Wounding's wound (sword-wounding.ts).
     wounds?: boolean;
+    // A mace that destroys what it has worn down (gear-finish.ts).
+    finish?: GearFinish;
     // A form's or a summoned creature's charge this hit rides (party-charge.ts).
     charge?: ChargeTrait;
   };
@@ -209,6 +212,7 @@ export function attackRecord(plan: AttackPlan, strike: { critExtraDice: number; 
     ...(extras.tempHp ? { tempHp: extras.tempHp } : {}),
     ...(profile.creatureOnHit ? { creature: profile.creatureOnHit } : {}),
     ...(profile.gearWounds ? { wounds: true } : {}),
+    ...(profile.gearFinish ? { finish: profile.gearFinish } : {}),
     ...(extras.charge ? { charge: extras.charge } : {}),
   };
   return {

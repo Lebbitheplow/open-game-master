@@ -48,7 +48,14 @@ export type WeaponRiders = {
   wounds?: boolean;
   // Oathbow: its sworn enemy (src/lib/dm/oathbow.ts).
   oath?: boolean;
+  // A creature of these types a hit leaves at this many hit points or fewer
+  // is destroyed (src/lib/dm/gear-finish.ts).
+  finish?: GearFinish;
 };
+
+// SRD 5.1's two maces: on a natural 20 only (Smiting), or on a failed save,
+// a success leaving the creature frightened (Disruption).
+export type GearFinish = { vs: string[]; hpAtMost: number; onNatural20?: boolean; save?: { ability: Ability; dc: number }; frightens?: boolean };
 
 export type GearOnHit = { vs?: string[]; save: Ability; dc: number; condition: string };
 
