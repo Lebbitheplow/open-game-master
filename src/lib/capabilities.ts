@@ -147,6 +147,11 @@ export const SERVER_FEATURES = {
   // the "Last session" card, `sessionRecap` on the home list, and `href` on
   // a bell row. An older host shows none of them.
   sessionRecaps: true,
+  // The story can end (src/lib/dm/story-ending.ts): `storyEnding` in the
+  // table's snapshot and the `story_ending` event, POST
+  // /api/campaigns/[id]/arc/ending for the lead's answer, and `rest` on the
+  // arc's saga. An older host plans a sequel by itself and asks nobody.
+  storyEnding: true,
   // "Bring in a new hero" for a player whose heroes have all fallen: the
   // seat doors let them in at a table that plays one character each, and
   // GET /sheet answers the level the replacement joins at

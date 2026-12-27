@@ -289,7 +289,8 @@ const CLASSIFIED = {
   "src/lib/dm/beats.ts": { prose: 1, machine: 0 },
   // The chapter summary, and the span accounts a long chapter is condensed
   // into first (in the table's language, since the summary is built on them).
-  "src/lib/dm/chapter-close.ts": { prose: 2, machine: 0 },
+  // Written behind play since the chapter is sealed at once.
+  "src/lib/dm/chapter-upkeep.ts": { prose: 2, machine: 0 },
   "src/lib/dm/compaction.ts": { prose: 2, machine: 0 },
   "src/lib/dm/lore-check.ts": { prose: 1, machine: 0 },
   "src/lib/dm/npc-suggest.ts": { prose: 1, machine: 0 },
@@ -318,6 +319,9 @@ const CLASSIFIED = {
   "src/lib/dm/world-ai.ts": { prose: 1, machine: 0 },
   // The waypoint judge: a list of step numbers.
   "src/lib/dm/waypoint-tick.ts": { prose: 0, machine: 1 },
+  // The quest check at a chapter close: the numbers it answers are read by
+  // code, and the job it writes down is read on the party's quest log.
+  "src/lib/dm/quest-check.ts": { prose: 1, machine: 0 },
   // The image rewrite: English for an image model, never the table's language.
   "src/lib/image-english.ts": { prose: 0, machine: 1 },
   // A story message put into one player's language, or a player's line put

@@ -2199,7 +2199,7 @@ export const completeBeatTool = {
   function: {
     name: "complete_beat",
     description:
-      "Report that the party just accomplished the [NOW] beat of the story arc; resting leaves it open. A beat with open waypoints is refused until they are ticked (the server also ticks them from play). Once per reply.",
+      "Report that the party just accomplished the [NOW] beat of the story arc; resting leaves it open. With waypoints still open, the server checks the act's record: a step that already happened counts. Once per reply.",
     parameters: {
       type: "object",
       additionalProperties: false,

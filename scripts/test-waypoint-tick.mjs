@@ -20,7 +20,7 @@ const { createCampaign, getCampaignById, setStoryArc } = await import("../src/li
 const { insertQuest } = await import("../src/lib/db/quests.ts");
 const { normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
 const { tickWaypointsFromCalls } = await import("../src/lib/dm/waypoint-tick.ts");
-const { completeActiveBeat, handleCompleteBeat } = await import("../src/lib/dm/arc.ts");
+const { handleCompleteBeat } = await import("../src/lib/dm/arc.ts");
 const { activeBeat, openWaypoints } = await import("../src/lib/dm/waypoint-logic.ts");
 
 let passed = 0;
@@ -74,7 +74,7 @@ try {
     const outcome = handleCompleteBeat(campaign.id, "{}", false);
     assert.equal(outcome.completed, false);
     assert.equal(outcome.gated, true);
-    assert.match(String(outcome.result.error), /open waypoints: Speak with Brisca Hale/);
+    assert.match(String(outcome.result.error), /does not show: Speak with Brisca Hale/);
     assert.equal(outcome.result.openWaypoints.length, 4);
   });
 
@@ -125,7 +125,7 @@ try {
     assert.equal(outcome.gated, true);
     assert.equal(getCampaignById(campaign.id).storyArc.beats[1].status, "done");
     // The next beat has no checklist: it gates nothing and counts as one.
-    assert.equal(completeActiveBeat(campaign.id).gated, false);
+    assert.equal(handleCompleteBeat(campaign.id, "{}", false).gated, false);
   });
 
   // A name worded differently from its step ticks only by the DM's tag, and

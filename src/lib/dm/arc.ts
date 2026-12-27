@@ -1,7 +1,7 @@
 import { GUESS_IS_NOT_EVENT } from "@/lib/dm/fact-logic";
 import { withLanguage } from "@/lib/dm/table-language-logic";
 import { campaignSeats, getCampaignById, latestSeq, setStoryArc } from "@/lib/db/campaigns";
-import { listChapters } from "@/lib/db/chapters";
+import { getOpenChapter, listChapters, setChapterAct } from "@/lib/db/chapters";
 import { slainFoeNames } from "@/lib/db/encounters";
 import { awardActMilestone } from "@/lib/dm/story-xp";
 import { retireArcQuests } from "@/lib/db/quests";
@@ -57,10 +57,14 @@ import {
   parseSagaUpgradeJson,
   renderArcForPrompt,
   sagaComplete,
+  restSaga,
+  storyRests,
   actTransition,
   parseActRecapJson,
   recordActRecap,
   romanNumeral,
+  currentAct,
+  sagaIndexOf,
   applyWaypointFill,
   needsWaypoints,
   parseWaypointFillJson,
@@ -71,10 +75,11 @@ import {
   type StoryArc,
   type Waypoint,
 } from "@/lib/dm/arc-logic";
-import { activeBeat, beatGated, openWaypoints } from "@/lib/dm/waypoint-logic";
+import { beatGated, openWaypoints, tickWaypoints } from "@/lib/dm/waypoint-logic";
+import { judgeWaypoints } from "@/lib/dm/waypoint-tick";
 import { publishTitleCard } from "@/lib/dm/scene-state";
 import { insertCampaignMessage } from "@/lib/db/messages";
-import { publishEphemeral, publishWithSeq } from "@/lib/events";
+import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
 import { requestUtilityMessage } from "@/lib/dm/model";
 import { trackUtilityCall } from "@/lib/dm/call-tracker";
 import { isStageEnabled } from "@/lib/dm/stages";
@@ -622,15 +627,18 @@ export function handleCompleteBeat(
     };
   }
   // The checklist is the gate (issue #31): a beat whose steps are still
-  // open is refused with the steps named, so the DM keeps steering rather
-  // than closing a chapter on the party's arrival.
+  // open is not done, so a chapter cannot close on the party's arrival. The
+  // answer names what the act's record does not show and never says to go
+  // back for it: told "steer the party through them first" about a journal
+  // found two chapters earlier, a GM invented a second journal on the same
+  // desk (arc run of 2026-12-26). claimBeat below checks the record first.
   const target = arc.beats[beatNumber - 1];
   if (target && beatGated(target)) {
     return {
       result: {
-        error: `Beat ${beatNumber} still has open waypoints: ${openWaypoints(target)
+        error: `Beat ${beatNumber} is not done yet. The record of this act does not show: ${openWaypoints(target)
           .map((waypoint) => waypoint.text)
-          .join("; ")}. Steer the party through them first. They tick from your own tool calls (move_party, set_npc, grant_item, tick_objective, end_encounter) or from the server's check of play, and the beat completes once every one is done.`,
+          .join("; ")}. A step ticks when it happens, from the call that does it (move_party, set_npc, grant_item, tick_objective, end_encounter) or from the server's reading of play, and the beat then completes by itself. Play on from where the story stands: never send the party back to replay a scene they have already played.`,
         retry: true,
         openWaypoints: openWaypoints(target).map((waypoint) => waypoint.text),
       },
@@ -660,7 +668,7 @@ export function handleCompleteBeat(
         ? {
             note: nextSketchAct(advanced.arc)
               ? "That act is complete; the next act will be planned at the chapter break. Play a breather or transition scene until then."
-              : "That was the saga's last beat; what comes next will be plotted at the chapter break. Play the aftermath.",
+              : "That was the saga's last beat. Play the homecoming and open no new hook: nothing new is planned unless the party lead asks for it.",
           }
         : { nextBeat: advanced.arc.beats[nextActive - 1].text }),
     },
@@ -669,24 +677,56 @@ export function handleCompleteBeat(
   };
 }
 
-// The DM claimed the [NOW] beat while its waypoints were open, and the
-// server's own check has since ticked the last of them: the claim stands.
-// chapter-close.ts calls this instead of waiting for the next complete_beat.
-export function completeActiveBeat(campaignId: string): { completed: boolean; gated: boolean } {
-  const campaign = getCampaignById(campaignId);
-  if (!campaign?.storyArc) {
-    return { completed: false, gated: false };
+// The claims the record has already answered: a beat, the steps it had open
+// and the last line of play at the time. The same claim made again before
+// anything new was said gets the same answer without a second call.
+declare global {
+  var __odmBeatClaims: Map<string, string> | undefined;
+}
+const judgedClaims = (globalThis.__odmBeatClaims ??= new Map<string, string>());
+
+// complete_beat as the turn and the console reach it. A claim on a beat whose
+// steps are still open says "this already happened", and it is believed when
+// the record bears it out: the judge reads the whole act (waypoint-tick.ts)
+// before the answer is given, so the GM is told "done" or told what the
+// record does not show, in the same reply. Before this the claim was refused
+// first and checked at the end of the turn, against the last eight messages:
+// a letter found, read aloud and put on a sheet four hours earlier stayed
+// "still open" (arc run of 2026-12-26). `believed`: a person in the GM's seat
+// is the record, and their word ticks the steps.
+export async function claimBeat(
+  campaignId: string,
+  rawArguments: string,
+  alreadyCompleted: boolean,
+  options: { believed?: boolean } = {},
+): Promise<{ result: ToolResult; completed: boolean; gated: boolean }> {
+  const first = handleCompleteBeat(campaignId, rawArguments, alreadyCompleted);
+  if (first.completed || !first.gated) {
+    return first;
   }
-  const active = activeBeat(campaign.storyArc);
-  if (!active || beatGated(active.beat)) {
-    return { completed: false, gated: false };
+  const arc = getCampaignById(campaignId)?.storyArc;
+  const open = (first.result.openWaypoints as string[] | undefined) ?? [];
+  if (!arc || !open.length) {
+    return first;
   }
-  const advanced = completeBeat(campaign.storyArc, active.number);
-  if (!advanced) {
-    return { completed: false, gated: false };
+  if (options.believed) {
+    const target = arc.beats.findIndex((beat) => beatGated(beat) && openWaypoints(beat).every((waypoint) => open.includes(waypoint.text)));
+    if (target >= 0) {
+      storeArc(campaignId, tickWaypoints(arc, target + 1, (arc.beats[target].waypoints ?? []).map((_, index) => index)), arc);
+      return handleCompleteBeat(campaignId, rawArguments, alreadyCompleted);
+    }
+    return first;
   }
-  setStoryArc(campaignId, advanced.arc);
-  return { completed: true, gated: Boolean(active.beat.waypoints?.length) };
+  const key = `${open.join("|")}@${latestSeq(campaignId)}`;
+  if (judgedClaims.get(campaignId) === key) {
+    return first;
+  }
+  await judgeWaypoints(campaignId);
+  const second = handleCompleteBeat(campaignId, rawArguments, alreadyCompleted);
+  if (!second.completed) {
+    judgedClaims.set(campaignId, `${((second.result.openWaypoints as string[] | undefined) ?? []).join("|")}@${latestSeq(campaignId)}`);
+  }
+  return second;
 }
 
 const WAYPOINT_FILL_SYSTEM = `You are adding waypoints to the beats of an AI GM's secret story arc for a D&D 5e campaign already in progress. Keep it brief and answer quickly.
@@ -795,9 +835,9 @@ export async function judgeBeatCompleted(campaignId: string, sinceSeq: number): 
 const REFRESH_SYSTEM = `You maintain the AI GM's secret story arc between chapters of a D&D 5e campaign. Keep it brief and answer quickly. Compare the arc with what actually happened in the chapter that just closed and reply with ONLY a strict JSON object, no code fences, shaped exactly: {"beatsDone": int[], "beatsSkipped": int[], "beatAnnotations": [{"beat": int, "detail": string}], "beatRewrites": [{"beat": int, "text": string}], "activeBeat": int|null, "subArcUpdates": [{"id": string, "status": "active"|"resolved"|"abandoned", "resolution": string}], "newSubArcs": [{"name": string, "goal": string, "hook": string, "beats": string[]}], "eventsFired": string[], "eventsDropped": string[], "newEvents": [${EVENT_SHAPE}], "castUpdates": [{"id": string, "notes": string, "status": "active"|"gone"}], "newCast": [{"name": string, "role": string, "agenda": string, "notes": string}], "sketchUpdates": [{"act": int, "milestone": string, "boss": ${BOSS_SHAPE}|null, "allies": string[]}], "worldArcUpdates": [{"id": string, "stance": "unaware"|"ignoring"|"opposing"|"aiding"|"fleeing", "consequence": string}]}
 
 Be conservative. Empty arrays are a correct answer when little changed. ${GUESS_IS_NOT_EVENT}
-- beatsDone: mark a main beat done only if the chapter clearly accomplished it. Never renumber existing beats.
+- beatsDone: mark a main beat done only if the chapter, or an earlier chapter of this act, clearly accomplished it; a beat ahead of [NOW] counts when the party already did what it is about. Never renumber existing beats.
 - beatsSkipped: use only when the party's own choices made a beat genuinely moot and it will never happen. This is how a story that went its own way keeps moving instead of stalling on a beat nobody will reach.
-- beatAnnotations: at most 3. Attach what the table specifically did to the beat it touched, so later scenes can call back to it by name ("they let Marl go free and he owes them"). This is the normal way play changes the main beats; the beat's own text stays exactly as written.
+- beatAnnotations: at most 3. Attach what the table specifically did to the beat it touched, so later scenes can call back to it by name ("they let Marl go free and he owes them"). This is the normal way play changes the main beats; the beat's own text stays exactly as written. An annotation says what the table DID, never what it has not done yet: the GM reads it every turn, and \"has not yet found the letter\" sends a table back to a scene it played two chapters ago.
 - beatRewrites: at most 2, and ONLY when the players killed, exposed, or permanently altered the very thing a not-yet-played beat depends on, so the beat as written can no longer happen at all; rewrite it to the nearest beat that CAN happen. Prefer beatsSkipped plus a new sub-arc when the story merely went around a beat. Never rewrite a done or skipped beat, or a beat from a past act.
 - eventsFired: ids of planned events the chapter actually delivered. eventsDropped: ids the story has moved past or made impossible. Dropping an event that no longer fits is correct and expected, not a failure.
 - newEvents: at most 2, only for genuinely new special moments the players' own choices have set up.
@@ -1345,7 +1385,9 @@ async function changeCourse(
   chapter: ClosedChapter,
   fallenLine: string,
 ): Promise<StoryArc> {
-  if (arc.saga?.concluded || !courseMayChange(arc, chapter.index)) {
+  // A saga played to its end has no plan ahead to check: the check used to
+  // be asked at every close of a story that was already over.
+  if (arc.saga?.concluded || sagaComplete(arc) || !courseMayChange(arc, chapter.index)) {
     return arc;
   }
   const verdict = await checkCourse(campaignId, arc, chapter, fallenLine);
@@ -1379,10 +1421,38 @@ export function fallenPlannedBosses(
   }
 }
 
+// What the act in play has already held, before the chapter that just
+// closed: its earlier chapters, each in a few lines. The refresh read one
+// chapter and judged a whole act by it: with the journal found in chapter 4
+// it wrote, at the close of chapter 5, that the journal was "not confirmed
+// as recovered" and the letter "not yet found", and the GM was shown that
+// every turn after (arc run of 2026-12-26).
+const ACT_SO_FAR_CHAPTER = 500;
+const ACT_SO_FAR_CHARS = 2_400;
+function actSoFar(campaignId: string, arc: StoryArc, closingIndex: number): string {
+  const act = currentAct(arc);
+  const saga = sagaIndexOf(arc);
+  const earlier = listChapters(campaignId).filter(
+    (chapter) => chapter.status === "closed" && chapter.index < closingIndex && chapter.act === act && (chapter.saga ?? 1) === saga,
+  );
+  const lines: string[] = [];
+  let spent = 0;
+  // The nearest chapters first when room runs short, then told in order.
+  for (const chapter of [...earlier].reverse()) {
+    const line = `Chapter ${chapter.index}, "${chapter.title}": ${(chapter.summary || chapter.highlights.join(" ")).slice(0, ACT_SO_FAR_CHAPTER)}`;
+    if (spent + line.length > ACT_SO_FAR_CHARS) {
+      break;
+    }
+    lines.unshift(line);
+    spent += line.length;
+  }
+  return lines.length ? `Earlier chapters of this act, already played (what they hold is done, whatever the chapter that just closed says):\n${lines.join("\n")}` : "";
+}
+
 // The chapter a refresh reads. The seq range is there on a chapter row and
 // lets the course check read how the chapter ended; without it the summary
 // stands alone.
-type ClosedChapter = {
+export type ClosedChapter = {
   index: number;
   title: string;
   summary: string;
@@ -1391,116 +1461,160 @@ type ClosedChapter = {
   seqEnd?: number | null;
 };
 
-// Runs at chapter close, on the DM queue. Self-healing: a campaign that
-// never got an arc (earlier failure, pre-feature campaign) generates one
-// here instead, a pre-v2 arc gains its cast and event layers, a pre-v3 arc
-// gains its saga tier, a finished act gets the next sketch detailed, and a
-// finished saga chains into a sequel. The upgrade/detail/chain passes are
-// mutually exclusive per close. The course check (changeCourse) is one
-// small call more at each close, and a close that turns the plan spends
+// The arc's work at a chapter close, as the steps it is done in. Self-healing:
+// a campaign that never got an arc (earlier failure, pre-feature campaign)
+// generates one here instead, a pre-v2 arc gains its cast and event layers,
+// a pre-v3 arc gains its saga tier, a finished act gets the next sketch
+// detailed, and a finished saga rests. The course check (changeCourse) is
+// one small call more at each close, and a close that turns the plan spends
 // one planning call on it, at most once every few chapters.
-export async function refreshStoryArc(
+//
+// Each step is a job of its own on the storyteller's queue
+// (src/lib/dm/chapter-upkeep.ts): it reads the arc as stored when it starts
+// and stores what it made before it ends, so a player's turn that runs
+// between two steps is never overwritten, and never waits for more than the
+// step in flight. Before this the whole of it ran inside the turn that
+// closed the chapter, and the table waited one to two and a half minutes
+// for work none of its next turn needed (arc run of 2026-12-26).
+export function arcUpkeepSteps(
   campaignId: string,
   closedChapter: ClosedChapter,
   // chapter-close.ts already showed the "End of Act" card when the arc was
   // visibly exhausted at the close; the recap is still written here.
   // `since` is when the closed chapter opened, for the fights it held.
   options: { endAnnounced?: boolean; since?: string } = {},
-) {
-  try {
-    const campaign = getCampaignById(campaignId);
-    if (!campaign) {
+): Array<() => Promise<void>> {
+  // What the steps hand each other: the arc as it stood before any of them
+  // (what the table was last told of acts), the foes that fell, whether the
+  // refresh was read, and whether there is an arc of the engine's to keep.
+  const shared: { before: StoryArc | null; fallenLine: string; refreshed: boolean; skip: boolean } = {
+    before: null,
+    fallenLine: "",
+    refreshed: false,
+    skip: false,
+  };
+  const step = (label: string, body: (arc: StoryArc) => Promise<StoryArc>) => async () => {
+    if (shared.skip) {
       return;
     }
-    // Human-DM chapters close too (a beat or a typed narration gets them
-    // there), and this is the cascade that would otherwise quietly plan,
-    // enrich and rewrite an arc the DM never asked for. Their notes are not
-    // the model's to edit.
-    // That holds for an assisted table too: a person sits in the seat, and an
-    // arc is theirs to ask for (the Story panel's generate), never one the
-    // first chapter close plans behind their back.
-    if (!narratorIsAi(campaign.gameSettings.dmMode) || hasHumanDm(campaignSeats(campaign))) {
-      return;
+    try {
+      const arc = getCampaignById(campaignId)?.storyArc;
+      if (!arc) {
+        return;
+      }
+      setDmStatus(campaignId, "plotting_arc");
+      const next = await body(arc);
+      if (next !== arc) {
+        storeArc(campaignId, next, arc);
+      }
+    } catch (error) {
+      console.error(`[arc] campaign ${campaignId}: the story arc could not be refreshed (${label})`, error);
+    } finally {
+      setDmStatus(campaignId, "idle");
     }
-    if (!campaign.storyArc) {
-      await generateStoryArc(campaignId);
-      return;
-    }
-    setDmStatus(campaignId, "plotting_arc");
+  };
+  const refresh = async () => {
+    try {
+      const campaign = getCampaignById(campaignId);
+      // Human-DM chapters close too (a beat or a typed narration gets them
+      // there), and this is the cascade that would otherwise quietly plan,
+      // enrich and rewrite an arc the DM never asked for. Their notes are not
+      // the model's to edit.
+      // That holds for an assisted table too: a person sits in the seat, and an
+      // arc is theirs to ask for (the Story panel's generate), never one the
+      // first chapter close plans behind their back.
+      if (!campaign || !narratorIsAi(campaign.gameSettings.dmMode) || hasHumanDm(campaignSeats(campaign))) {
+        shared.skip = true;
+        return;
+      }
+      if (!campaign.storyArc) {
+        shared.skip = true;
+        await generateStoryArc(campaignId);
+        return;
+      }
+      setDmStatus(campaignId, "plotting_arc");
+      shared.before = campaign.storyArc;
 
-    let arc = campaign.storyArc;
-    if (needsEnrichment(arc)) {
-      arc = await enrichStoryArc(campaignId, arc);
-    }
-    if (needsSagaUpgrade(arc)) {
-      arc = await upgradeToSaga(campaignId, arc);
-    }
-    if (needsWaypoints(arc)) {
-      arc = await fillWaypoints(campaignId, arc);
-    }
+      let arc = campaign.storyArc;
+      if (needsEnrichment(arc)) {
+        arc = await enrichStoryArc(campaignId, arc);
+      }
+      if (needsSagaUpgrade(arc)) {
+        arc = await upgradeToSaga(campaignId, arc);
+      }
+      if (needsWaypoints(arc)) {
+        arc = await fillWaypoints(campaignId, arc);
+      }
 
-    const chapterLines = [
-      `Chapter ${closedChapter.index} just closed: "${closedChapter.title}"`,
-      closedChapter.summary ? `Summary: ${closedChapter.summary}` : "",
-      closedChapter.highlights.length
-        ? `Highlights:\n${closedChapter.highlights.map((line) => `- ${line}`).join("\n")}`
-        : "",
-    ]
-      .filter(Boolean)
-      .join("\n");
-
-    const worldArcLines = renderWorldArcsForPrompt(arc.worldArcs);
-    const fallen = options.since ? fallenPlannedBosses(campaignId, arc, options.since) : [];
-    const fallenLine = fallen.length
-      ? `Foes killed in a fight this chapter that share a name with a boss the plan is still saving: ${fallen
-          .map((boss) => `${boss.name} (${boss.act === null ? "the saga's final boss" : `act ${boss.act}'s boss`})`)
-          .join("; ")}. If that is who died, the plan ahead cannot use them as written.`
-      : "";
-    const raw = await arcModelCall(
-      campaignId,
-      REFRESH_SYSTEM,
-      [`Current arc:\n${renderArcForPrompt(arc)}`, worldArcLines, chapterLines, fallenLine, tableTermsContext(campaignId)]
+      const chapterLines = [
+        `Chapter ${closedChapter.index} just closed: "${closedChapter.title}"`,
+        closedChapter.summary ? `Summary: ${closedChapter.summary}` : "",
+        closedChapter.highlights.length
+          ? `Highlights:\n${closedChapter.highlights.map((line) => `- ${line}`).join("\n")}`
+          : "",
+      ]
         .filter(Boolean)
-        .join("\n\n"),
-      "arc refresh",
-    );
-    const delta = raw === null ? null : parseArcDeltaJson(raw);
-    if (raw !== null && !delta && process.env.DM_DEBUG) {
-      console.log("[dm-debug] arc refresh: unparseable reply:", raw.slice(0, 500));
+        .join("\n");
+
+      const worldArcLines = renderWorldArcsForPrompt(arc.worldArcs);
+      const fallen = options.since ? fallenPlannedBosses(campaignId, arc, options.since) : [];
+      shared.fallenLine = fallen.length
+        ? `Foes killed in a fight this chapter that share a name with a boss the plan is still saving: ${fallen
+            .map((boss) => `${boss.name} (${boss.act === null ? "the saga's final boss" : `act ${boss.act}'s boss`})`)
+            .join("; ")}. If that is who died, the plan ahead cannot use them as written.`
+        : "";
+      const raw = await arcModelCall(
+        campaignId,
+        REFRESH_SYSTEM,
+        [`Current arc:\n${renderArcForPrompt(arc)}`, worldArcLines, actSoFar(campaignId, arc, closedChapter.index), chapterLines, shared.fallenLine, tableTermsContext(campaignId)]
+          .filter(Boolean)
+          .join("\n\n"),
+        "arc refresh",
+      );
+      const delta = raw === null ? null : parseArcDeltaJson(raw);
+      if (raw !== null && !delta && process.env.DM_DEBUG) {
+        console.log("[dm-debug] arc refresh: unparseable reply:", raw.slice(0, 500));
+      }
+      shared.refreshed = Boolean(delta);
+      const next = delta ? applyArcDelta(arc, delta) : arc;
+      if (next !== campaign.storyArc) {
+        storeArc(campaignId, next, campaign.storyArc);
+      }
+    } catch (error) {
+      console.error(`[arc] campaign ${campaignId}: the story arc could not be refreshed`, error);
+    } finally {
+      setDmStatus(campaignId, "idle");
     }
-    let next = delta ? applyArcDelta(arc, delta) : arc;
-    // Whether the plan ahead still fits never waits on the delta either.
-    next = await changeCourse(campaignId, next, closedChapter, fallenLine);
-    // Planning the next act never waits on the refresh delta: an
+  };
+  return [
+    refresh,
+    // Whether the plan ahead still fits never waits on the delta.
+    step("course", (arc) => changeCourse(campaignId, arc, closedChapter, shared.fallenLine)),
+    // Planning the next act never waits on the refresh delta either: an
     // unparseable delta on a finished act used to leave the arc exhausted,
     // and every chapter after that closed at the floor as a retry.
-    next = await planNextAct(campaignId, next);
-    next = await announceActs(campaignId, campaign.storyArc, next, Boolean(options.endAnnounced));
-    if (delta) {
+    step("next act", (arc) => planNextAct(campaignId, arc)),
+    step("acts", async (arc) => {
+      const told = await announceActs(campaignId, shared.before ?? arc, arc, Boolean(options.endAnnounced));
       // Replenish the off-screen clocks only when none are live (so at most
       // once per act in practice); no-op while any world arc still ticks.
-      next = await ensureWorldArcs(campaignId, next);
-    }
-    if (next !== campaign.storyArc) {
-      storeArc(campaignId, next, campaign.storyArc);
-    }
-  } catch (error) {
-    console.error(`[arc] campaign ${campaignId}: the story arc could not be refreshed`, error);
-  } finally {
-    setDmStatus(campaignId, "idle");
-  }
+      return shared.refreshed ? ensureWorldArcs(campaignId, told) : told;
+    }),
+  ];
 }
 
-// An exhausted arc gets its next stretch of plot: the sequel saga when the
-// whole saga is played out, the next sketched act when one is waiting, or
-// a whole-act extension for a saga-less arc whose upgrade has not landed.
-// Returns the arc unchanged when it still has open beats or planning fails.
+// An exhausted arc gets its next stretch of plot: the next sketched act when
+// one is waiting, or a whole-act extension for a saga-less arc whose upgrade
+// has not landed. A saga played out gets none: it rests (arc-logic.ts
+// restSaga) until the party lead says the story goes on, and its sequel is
+// plotted then (continueStory below). Returns the arc unchanged when it
+// still has open beats or planning fails.
 async function planNextAct(campaignId: string, arc: StoryArc): Promise<StoryArc> {
   if (!arcExhausted(arc)) {
     return arc;
   }
   if (sagaComplete(arc)) {
-    return chainSaga(campaignId, arc);
+    return restSaga(arc, latestSeq(campaignId));
   }
   if (nextSketchAct(arc)) {
     return detailNextAct(campaignId, arc);
@@ -1511,9 +1625,49 @@ async function planNextAct(campaignId: string, arc: StoryArc): Promise<StoryArc>
   return arc;
 }
 
+// The party lead said the story goes on (src/lib/dm/story-ending.ts): the
+// sequel saga is plotted from the finished one and announced. Runs on the
+// campaign's DM queue. True when a new saga stands; false when the story was
+// not at rest or the plan could not be written, in which case it rests on
+// and the lead can ask again.
+export async function continueStory(campaignId: string): Promise<boolean> {
+  try {
+    const campaign = getCampaignById(campaignId);
+    if (!campaign?.storyArc || !storyRests(campaign.storyArc)) {
+      return false;
+    }
+    setDmStatus(campaignId, "plotting_arc");
+    let next = await chainSaga(campaignId, campaign.storyArc);
+    if (next === campaign.storyArc || arcExhausted(next)) {
+      console.warn(`[arc] campaign ${campaignId}: the next saga was not planned; the story rests on`);
+      return false;
+    }
+    next = await announceActs(campaignId, campaign.storyArc, next, true);
+    storeArc(campaignId, next, campaign.storyArc);
+    // The lead's arc card reads the new saga as it lands.
+    publishEphemeral(campaignId, "arc_updated", {});
+    // The chapter in play belongs to the new saga's first act from here on.
+    const open = getOpenChapter(campaignId);
+    const stamped = open ? setChapterAct(open.id, currentAct(next), sagaIndexOf(next)) : null;
+    if (stamped) {
+      publishPersisted(campaignId, "chapter_updated", { chapter: stamped });
+    }
+    const withWorld = await ensureWorldArcs(campaignId, next);
+    if (withWorld !== next) {
+      storeArc(campaignId, withWorld, next);
+    }
+    return true;
+  } catch (error) {
+    console.error(`[arc] campaign ${campaignId}: the next saga could not be planned`, error);
+    return false;
+  } finally {
+    setDmStatus(campaignId, "idle");
+  }
+}
+
 // Mid-chapter retry of the planning that failed at the last chapter close
 // (chapter-close.ts). A chapter that opens on an exhausted arc plans in
-// place rather than closing again to reach refreshStoryArc, so a flaky arc
+// place rather than closing again to reach the arc's upkeep, so a flaky arc
 // model no longer produces a run of stub chapters. Returns true when the
 // arc has a [NOW] beat again.
 export async function planExhaustedArc(campaignId: string): Promise<boolean> {

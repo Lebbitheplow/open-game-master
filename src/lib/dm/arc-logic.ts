@@ -203,6 +203,11 @@ export type Saga = {
   // The chapter at whose close the plan last changed course (a re-plot or
   // an early conclusion); courseMayChange spaces the next one from it.
   turnedAt?: number;
+  // The saga is played out and the story rests: nothing new is planned
+  // until the party lead says the story goes on (restSaga). `since` is the
+  // last line of play when the saga was found finished, which is where the
+  // homecoming begins and what the lead's question is timed from.
+  rest?: { since: number };
 };
 
 // Whether the plan AHEAD still fits the story: it holds; the table already
@@ -807,6 +812,7 @@ function normalizeSaga(raw: unknown): Saga | null {
   // or played is a record, and a re-plot may have ended the saga elsewhere.
   const lastWaits = sketches[sketches.length - 1].status === "sketch";
   const finaleBoss = lastWaits ? agreeOnFinalBoss(sketches, normalizeBoss(record.finaleBoss)) : normalizeBoss(record.finaleBoss);
+  const restSince = Number((record.rest as Record<string, unknown> | null | undefined)?.since);
   return {
     title,
     plannedActs: Math.min(Math.max(posInt(record.plannedActs) ?? highestAct, highestAct), MAX_ACTS),
@@ -816,6 +822,7 @@ function normalizeSaga(raw: unknown): Saga | null {
     priorSagas,
     ...(concluded ? { concluded } : {}),
     ...(turnedAt !== null ? { turnedAt } : {}),
+    ...(Number.isInteger(restSince) && restSince >= 0 ? { rest: { since: restSince } } : {}),
   };
 }
 
@@ -1045,13 +1052,16 @@ export function actTransition(before: StoryArc, after: StoryArc): ActTransition 
       };
     }
   } else if (actFinished(after, act) && !actRecapFor(after, act, afterSaga)) {
+    // The saga's last act: the table hears the saga close with it, though
+    // no sequel follows (a finished saga rests).
+    const sagaEnded = sagaComplete(after);
     ended = {
       act,
       sagaIndex: afterSaga,
       title: actTitle(after, act),
-      sagaEnded: false,
+      sagaEnded,
       sagaTitle: after.saga?.title ?? "",
-      resolution: "",
+      resolution: sagaEnded ? (after.saga?.concluded ?? "") : "",
     };
   }
   let began: ActTransition["began"] = null;
@@ -1184,7 +1194,7 @@ export function publicActs(arc: StoryArc): PublicAct[] {
   return out;
 }
 
-// True for an arc that predates the v2 layers, so refreshStoryArc knows to
+// True for an arc that predates the v2 layers, so arcUpkeepSteps knows to
 // run the one-time enrichment pass. Version alone is not enough: a stored v1
 // row normalizes to version 2 on read.
 export function needsEnrichment(arc: StoryArc): boolean {
@@ -1192,7 +1202,7 @@ export function needsEnrichment(arc: StoryArc): boolean {
 }
 
 // True for an arc that predates the saga tier (v2 or earlier), so
-// refreshStoryArc knows to run the one-time upgrade pass that wraps the
+// arcUpkeepSteps knows to run the one-time upgrade pass that wraps the
 // existing acts into a saga and sketches the acts still ahead.
 export function needsSagaUpgrade(arc: StoryArc): boolean {
   return !arc.saga;
@@ -1970,6 +1980,7 @@ function cloneSaga(saga: Saga | null): Saga | null {
     })),
     finaleBoss: saga.finaleBoss ? { ...saga.finaleBoss } : null,
     priorSagas: saga.priorSagas.map((entry) => ({ ...entry })),
+    ...(saga.rest ? { rest: { ...saga.rest } } : {}),
   };
 }
 
@@ -2008,6 +2019,11 @@ export function applyArcDelta(arc: StoryArc, delta: ArcDelta): StoryArc {
     const beat = next.beats[beatNumber - 1];
     if (beat) {
       beat.status = "done";
+      // A done beat has done its steps: the lead's panel read "[ ]" under a
+      // beat the refresh had closed.
+      for (const waypoint of beat.waypoints ?? []) {
+        waypoint.done = true;
+      }
     }
   }
   for (const beatNumber of delta.beatsSkipped) {
@@ -2302,10 +2318,39 @@ export function lastSketchAct(arc: StoryArc, sketch: ActSketch): boolean {
 }
 
 // The saga is finished: every written beat is settled and no act sketch
-// remains to detail. The chapter-close orchestration then plans a sequel
-// saga rather than another act.
+// remains to detail. The story then rests (restSaga) until the party lead
+// says whether it ends here or goes on.
 export function sagaComplete(arc: StoryArc): boolean {
   return Boolean(arc.saga) && arcExhausted(arc) && nextSketchAct(arc) === null;
+}
+
+// ---- the story can end ----
+//
+// A table bound its saga's villain at the altar, and the line after "comes
+// to a close, and with it the saga" was "Act I begins: the saga of ...":
+// the sequel was plotted and announced inside the close that ended the
+// finale, while the heroes still stood in the nave, with nobody asked and no
+// homecoming (arc run of 2026-12-26). A finished saga now rests. Nothing is
+// planned or announced; the GM is told to play the homecoming and to open no
+// new hook (renderArcPrompt); and the party lead is asked once whether the
+// story ends here or goes on (src/lib/dm/story-ending.ts). With no answer it
+// stays at rest.
+
+// Marks a finished saga as resting from `since` on. The arc is returned as
+// it was when the saga is not finished or already rests.
+export function restSaga(arc: StoryArc, since: number): StoryArc {
+  if (!arc.saga || !sagaComplete(arc) || arc.saga.rest) {
+    return arc;
+  }
+  const next = cloneArc(arc);
+  next.saga!.rest = { since: Math.max(0, Math.floor(since)) };
+  next.updatedAt = new Date().toISOString();
+  return next;
+}
+
+// Whether the story is at rest: its saga played out and marked so.
+export function storyRests(arc: StoryArc | null | undefined): boolean {
+  return Boolean(arc?.saga?.rest) && sagaComplete(arc as StoryArc);
 }
 
 // Turns the next act sketch into real beats when the party reaches it: the
@@ -2938,6 +2983,13 @@ const EVENT_LABELS: Record<ArcEventKind, string> = {
   setpiece: "set piece",
 };
 
+// What the GM is told while a finished saga rests. Told that "a sequel saga
+// will be planned at the chapter break", a narrator asked for a last quiet
+// scene ended it on "footsteps in the shallows": a hook for the story it
+// had been promised.
+const STORY_AT_REST =
+  "The story rests here: nothing new is planned unless the party lead asks for it. Open no new hook: no new threat, no stranger with a job, no ominous last line. If the players start something of their own, follow it at their pace.";
+
 export const ARC_TURNING_HEADING = "GM story arc, where it stands now (secret; steer toward the [NOW] beat, never reveal or quote any of it):";
 
 // Bounded GAME STATE render. The header carries the steering instruction:
@@ -2971,7 +3023,7 @@ export function renderArcPrompt(
     // as what the table knows, a narration told the party a quest's hook and
     // a companion's hidden purpose as plain fact (full campaign run,
     // 2026-12-26).
-    "GM story arc (secret; steer scenes toward the [NOW] beat while improvising freely on the way there; never reveal, quote, or rush it). A line marked SECRET is something the party does not know yet: no narration states it or takes it as known, until play reveals it (a check won, a clue found, someone telling). The plan follows the table, never the reverse: once play has settled, killed or left behind what a beat, event or act ahead is about, never steer back to it or stage it again; play on from what is true now, and the plan is rewritten at the chapter break. The final boss and the bosses of later acts are out of reach until their acts (the party finds their agents, traces and traps); one the party ends early all the same stays ended. When your narration actually accomplishes the [NOW] beat, call complete_beat in that same reply. A beat listed with waypoints cannot complete until every one is ticked, but they are a checklist, not a schedule: play reaches each in its own time. The server ticks them from your move_party, update_location, set_npc, npc_reaction, social_check, grant_item, purchase, tick_objective and end_encounter calls when the party reaches a place, meets a person, gains a thing, finishes an objective or wins a fight; pass the step's number as `waypoint` on that call, whatever you call the place, person or thing:",
+    "GM story arc (secret; steer scenes toward the [NOW] beat while improvising freely on the way there; never reveal, quote, or rush it). A line marked SECRET is something the party does not know yet: no narration states it or takes it as known, until play reveals it (a check won, a clue found, someone telling). The plan follows the table, never the reverse: once play has settled, killed or left behind what a beat, event or act ahead is about, never steer back to it or stage it again; play on from what is true now, and the plan is rewritten at the chapter break. The final boss and the bosses of later acts are out of reach until their acts (the party finds their agents, traces and traps); one the party ends early all the same stays ended. When your narration actually accomplishes the [NOW] beat, call complete_beat in that same reply. A beat listed with waypoints completes by itself once every one is ticked; they are a checklist, not a schedule: a step counts whenever it happens, on a beat ahead too, and is never played twice. The server ticks them from your move_party, update_location, set_npc, npc_reaction, social_check, grant_item, purchase, tick_objective and end_encounter calls when the party reaches a place, meets a person, gains a thing, finishes an objective or wins a fight; pass a [NOW] step's number as `waypoint` on that call, whatever you call the place, person or thing:",
     `Premise: ${arc.premise}`,
   ];
   const turning = options.turningApart ? [ARC_TURNING_HEADING] : lines;
@@ -3062,8 +3114,11 @@ export function renderArcPrompt(
     const detail = beat.detail ? ` | table: ${beat.detail}` : "";
     turning.push(`${index + 1}. ${BEAT_MARKERS[beat.status]} ${beat.text}${detail}`);
     // Only the beat in play shows its checklist: the others' steps are
-    // tokens spent on a road the party is not on yet.
-    if (beat.status === "active" && beat.waypoints?.length) {
+    // tokens spent on a road the party is not on yet. A beat ahead shows its
+    // own once play has ticked something on it, so the GM reads what is
+    // already credited and does not stage it again.
+    const credited = beat.status === "pending" && beat.act === currentAct && Boolean(beat.waypoints?.some((waypoint) => waypoint.done));
+    if ((beat.status === "active" || credited) && beat.waypoints?.length) {
       turning.push(
         `   waypoints: ${beat.waypoints
           .map((waypoint, index) => `${index + 1}. [${waypoint.done ? "x" : " "}] ${waypoint.text} (${waypoint.kind})`)
@@ -3116,13 +3171,9 @@ export function renderArcPrompt(
         "The current act is complete; the next act will be planned at the chapter break. Play a breather or transition scene that follows from what just happened, and do not open a new major storyline yourself.",
       );
     } else if (endedEarly) {
-      turning.push(
-        "This saga is over, sooner than planned; a sequel saga will be planned at the chapter break. Play the aftermath of what the party actually did and let them savor it. The [skipped] beats never happened: never steer toward them, and do not open a new major storyline yourself.",
-      );
+      turning.push(`This saga is over, sooner than planned. Play the aftermath of what the party actually did and let them savor it. The [skipped] beats never happened: never steer toward them. ${STORY_AT_REST}`);
     } else if (saga) {
-      turning.push(
-        "The saga has concluded; a sequel saga will be planned at the chapter break. Play the aftermath and let the party savor the outcome; do not open a new major storyline yourself.",
-      );
+      turning.push(`The saga has reached its end. Play the homecoming and let the party savor the outcome: the way back, the people they saved, what it cost. ${STORY_AT_REST}`);
     }
   }
 

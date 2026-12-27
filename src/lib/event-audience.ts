@@ -73,6 +73,10 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // Which other languages the table's players read, for the host's switch
   // (Table settings, Language): their menus' language is nobody else's news.
   story_languages: { kind: "dm", right: "secretStory" },
+  // The story has reached its end and its lead is asked whether it stops
+  // here or goes on (src/lib/dm/story-ending.ts): the question is the
+  // lead's, the seat that holds the story's secrets at a table the AI runs.
+  story_ending: { kind: "dm", right: "secretStory" },
 
   // ---- the whole table ----
   // Narration and the transcript.

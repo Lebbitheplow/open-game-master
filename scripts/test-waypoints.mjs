@@ -297,7 +297,7 @@ test("only the beat in play shows its checklist to the DM", () => {
   const rendered = renderArcForPrompt(arc);
   assert.ok(rendered.includes("waypoints: 1. [ ] Speak with Brisca Hale about the safe path (npc) | 2. [x] Reach the Drowned Cathedral of Vael (place)"));
   assert.equal((rendered.match(/waypoints:/g) ?? []).length, 1);
-  assert.ok(rendered.includes("cannot complete until every one is ticked"));
+  assert.ok(rendered.includes("completes by itself once every one is ticked"));
 });
 
 test("a legacy arc needs the fill pass until its act in play has a checklist", () => {
