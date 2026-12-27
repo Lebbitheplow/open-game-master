@@ -8,7 +8,7 @@ import { GUESS_IS_NOT_EVENT } from "@/lib/dm/fact-logic";
 import { tableT } from "@/lib/dm/lend-character";
 import { withLanguage } from "@/lib/dm/table-language-logic";
 import { requestDmMessage } from "@/lib/dm/model";
-import { tickObjective } from "@/lib/dm/quest-logic";
+import { normalizeObjectives, tickObjective } from "@/lib/dm/quest-logic";
 import { jobAlreadyLogged, parseQuestCheck, questSteps, renderQuestSteps } from "@/lib/dm/quest-check-logic";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
@@ -152,7 +152,7 @@ export async function checkQuests(campaignId: string, chapter: ClosedChapter): P
     const job = check.taken;
     const all = listQuests(campaignId);
     if (job && !jobAlreadyLogged(job, all, campaign.gameSettings.tableLanguage) && all.filter((quest) => quest.status === "active").length < QUEST_LIMIT) {
-      insertQuest({ campaignId, title: job.title, objectives: [{ id: "o1", text: job.goal, done: false }], source: "dm", visibility: "party" });
+      insertQuest({ campaignId, title: job.title, objectives: normalizeObjectives([job.goal]), source: "dm", visibility: "party" });
       added = job.title;
       noteAtTable(campaignId, t("New quest: {title}.", { title: job.title }));
     }
