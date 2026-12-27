@@ -143,7 +143,7 @@ export function planAoeSpell(
   if (mech && mech.resolution !== "save" && mech.resolution !== "auto") {
     return { error: `${castRedirect(resolved, "save")?.error ?? `${name} is not resolved with aoe_damage.`} Nothing was spent.`, retry: true };
   }
-  const barred = castBarred(campaign, turn.id, { characterId: caster.id, spell: input.spell, ...(input.level ? { level: input.level } : {}), via: "aoe" }, sheets, sheetsById);
+  const barred = castBarred(campaign, turn.id, { characterId: caster.id, spell: input.spell, ...(input.level ? { level: input.level } : {}), ...(input.type ? { swapType: input.type } : {}), via: "aoe" }, sheets, sheetsById);
   if (barred) {
     return barred;
   }

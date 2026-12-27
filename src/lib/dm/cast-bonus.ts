@@ -13,6 +13,7 @@
 import { getActiveEncounter, type Encounter } from "@/lib/db/encounters";
 import { budgetApplies, type TurnBudget } from "@/lib/dm/action-budget";
 import { openCastOf } from "@/lib/dm/cast-rules";
+import { transmutedType } from "@/lib/dm/mt-srd-metamagic-logic";
 import { storeBudget } from "@/lib/dm/turn-budget";
 import { textKey } from "@/lib/language/text-logic";
 
@@ -42,6 +43,17 @@ export function markCast(campaignId: string, casterId: string, spell: string, ma
   if (turn && !turn.budget.oncePerTurn.includes(keyOf(mark, spell))) {
     storeBudget(turn.encounter, { ...turn.budget, oncePerTurn: [...turn.budget.oncePerTurn, keyOf(mark, spell)] });
   }
+}
+
+// The damage type an attack of this casting deals: the one the casting was given
+// in place of the spell's own (Transmuted Spell), or is about to be.
+export function castTypeNow(campaignId: string, sheet: { id: string; conditions: string[] }, cast: { spell: string; asked?: string; own?: string }): string | undefined {
+  const open = openCastOf(turnOf(campaignId, sheet.id)?.budget ?? null, cast.spell);
+  if (open) {
+    return open.damageType ?? cast.own;
+  }
+  const given = transmutedType(sheet, cast);
+  return given && "type" in given ? given.type : cast.own;
 }
 
 // The turn as a new casting of the spell begins on it.

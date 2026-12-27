@@ -656,7 +656,7 @@ export function castBarred(
   // `ritual` as the cast itself will be asked: a ritual needs no slot and a
   // wizard reads it from the book, so a preflight without it refused a legal
   // Find Familiar for a spent slot or an unprepared spell.
-  cast: { characterId: string; spell: string; level?: number; via: string; units?: number; ritual?: boolean },
+  cast: { characterId: string; spell: string; level?: number; via: string; units?: number; ritual?: boolean; swapType?: string },
   sheets: CharacterSheet[],
   sheetsById: Map<string, CharacterSheet>,
 ): ToolError | null {

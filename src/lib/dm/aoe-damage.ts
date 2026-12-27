@@ -206,7 +206,7 @@ export function handleAoeDamage(
     // What bars the cast itself (no slot, not their turn) is said before a
     // question about where it lands (src/lib/dm/tool-errors.ts).
     const barred = caught && ("error" in caught || !(caught.enemyIds.length + caught.characterIds.length))
-      ? castBarred(campaign, turn.id, { characterId: blastCaster.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), via: "aoe" }, sheets, sheetsById)
+      ? castBarred(campaign, turn.id, { characterId: blastCaster.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), ...(args.type ? { swapType: args.type } : {}), via: "aoe" }, sheets, sheetsById)
       : null;
     if (barred) {
       return barred;
@@ -399,7 +399,7 @@ export function handleAoeDamage(
       : null;
     const beyond = laid ?? named;
     if (beyond) {
-      return castBarred(campaign, turn.id, { characterId: charmedCaster.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), via: "aoe" }, sheets, sheetsById) ?? beyond;
+      return castBarred(campaign, turn.id, { characterId: charmedCaster.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), ...(args.type ? { swapType: args.type } : {}), via: "aoe" }, sheets, sheetsById) ?? beyond;
     }
   }
   // A named player spell is cast and paid for, and its own numbers apply

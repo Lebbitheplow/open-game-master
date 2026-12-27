@@ -1,4 +1,5 @@
 import { breathAugment } from "@/lib/dm/mt-mr-dragon";
+import { rollsCanWait } from "@/lib/dm/after-roll";
 import { genreCounterHeal, genreStimTemp } from "@/lib/dm/genre-a-heals";
 import { healDiceFloor } from "@/lib/dm/genre-a-cyberpunk-programs";
 import { recoverSlotLevels, regainedLine } from "@/lib/dm/genre-a-slots";
@@ -533,6 +534,10 @@ export function computeUseResource(
         return priced;
       }
       metamagicPoints = priced.points;
+      // Chosen on the roll that missed, where the player's rolls can wait for it.
+      if (textKey(option.n) === "seeking spell" && rollsCanWait(sheet)) {
+        return { error: `Seeking Spell is spent once a spell attack has missed: the roll offers it to ${sheet.name}'s player then. Cast the spell. Nothing was spent.`, retry: true };
+      }
       // One option a spell (mt-srd-metamagic.ts).
       const second = secondOptionProblem(sheet, option.n);
       if (second) {

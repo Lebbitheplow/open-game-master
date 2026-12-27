@@ -4,7 +4,7 @@
 // module describes. Nothing is spent here and nothing is rolled: every
 // return is either a refusal or a profile.
 
-import { openCastMarked } from "@/lib/dm/cast-bonus";
+import { castTypeNow, openCastMarked } from "@/lib/dm/cast-bonus";
 import { heldActionNamed } from "@/lib/srd/workshop-actions";
 import { actionStrike } from "@/lib/srd/feature-actions";
 import { heldActionNumbers } from "@/lib/srd";
@@ -304,7 +304,7 @@ export function buildAttackProfile(
     const [firstDice, secondDice] = splitDamageExpression(damageArg, secondType) ?? [];
     // One damage roll of a casting takes them: a later ray goes without.
     const bonusOf = facts?.name ?? spellName;
-    const allRiders = spellDamageRiders(sheet, { school: spellSchoolFor(spellName, sheetSpellAuthors(sheet)), damageType: mechDamageType || args.damageType, secondType, level: facts?.level ?? 0, classes: facts?.classes });
+    const allRiders = spellDamageRiders(sheet, { school: spellSchoolFor(spellName, sheetSpellAuthors(sheet)), damageType: castTypeNow(campaignId, sheet, { spell: bonusOf, asked: args.damageType, own: mechDamageType || args.damageType }), secondType, level: facts?.level ?? 0, classes: facts?.classes });
     const spellRiders = openCastMarked(campaignId, sheet.id, bonusOf, "bonus") ? withoutBonus(allRiders) : allRiders;
     // A rider's die is written beside the dice of the type that earned it:
     // the first type's after the first dice, the second's after the second,

@@ -489,6 +489,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
         rolls: Boolean(damage) && !heals,
         saves: Boolean(save) && Boolean(mech.area || mech.areaFeet),
         forcesSave: Boolean(save),
+        type: mech.damageType,
         rounds: () => mech.buff?.rounds ?? mech.condition?.rounds ?? bakedSpellDuration(name),
       });
   if (onOneRay) notes.unshift(t("The first ray that hits deals +{bonus} damage.", { bonus: onOneRay }));

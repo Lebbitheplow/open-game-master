@@ -27,7 +27,7 @@
 
 import { withNewCast } from "@/lib/dm/cast-bonus";
 import { READING_THOUGHTS, isSuggestion, readsThoughts } from "@/lib/dm/read-thoughts";
-import { clearCastMarks, factsAsCast, metamagicPaid, settleTwin } from "@/lib/dm/mt-srd-metamagic";
+import { clearCastMarks, factsAsCast, metamagicPaid, settleTwin, transmutedType } from "@/lib/dm/mt-srd-metamagic";
 import { boonAtCast } from "@/lib/dm/ar-ws-lunar-boons";
 import { surgeChanceAfter } from "@/lib/dm/ar-ws-wild-surge";
 import { castRefills } from "@/lib/dm/ar-ws-transposition";
@@ -191,7 +191,7 @@ function inRunningFight(encounter: Encounter | null): encounter is Encounter {
 // nothing more.
 function continueOpenCast(encounter: Encounter, budget: TurnBudget, open: OpenCast, name: string, input: CastInput): CastResult {
   if (input.dryRun) {
-    return { ok: true, dryRun: true, spell: name, slotLevel: open.slotLevel, continuing: true };
+    return { ok: true, dryRun: true, spell: name, slotLevel: open.slotLevel, continuing: true, ...(open.damageType ? { damageType: open.damageType } : {}) };
   }
   const uses = Math.max(1, Math.min(open.left, Math.floor(input.uses ?? 1)));
   storeBudget(encounter, withOpenCast(budget, { ...open, left: open.left - uses }));
@@ -203,6 +203,7 @@ function continueOpenCast(encounter: Encounter, budget: TurnBudget, open: OpenCa
     sharesLeft: open.left - uses,
     continuing: `${name}: more of the same casting (${open.left - uses} left); nothing more is spent.`,
     ...(open.item ? { fromItem: open.item } : {}),
+    ...(open.damageType ? { damageType: open.damageType } : {}),
   };
 }
 
@@ -794,8 +795,14 @@ export function castSpell(
       return noRoom;
     }
   }
+  // Transmuted Spell's new damage type, paid for with sorcery points
+  // (mt-srd-metamagic.ts); a spell that deals no damage by this path has none.
+  const transmuted = input.storing || (via !== "enemy" && via !== "aoe" && via !== "attack") ? null : transmutedType(sheet, { spell: name, asked: input.swapType, own: mech?.damageType });
+  if (transmuted && "error" in transmuted) {
+    return transmuted;
+  }
   // Awakened Spellbook: the damage type asked for, when the book allows it.
-  const swapped = awakenedDamageType(sheet, { spell: name, asked: input.swapType, own: mech?.damageType, second: mech?.secondType, level: facts?.level ?? null, slotLevel, slotPaid: slot.kind !== "none", authors });
+  const swapped = transmuted ?? awakenedDamageType(sheet, { spell: name, asked: input.swapType, own: mech?.damageType, second: mech?.secondType, level: facts?.level ?? null, slotLevel, slotPaid: slot.kind !== "none", authors });
   if (swapped && "error" in swapped) {
     return swapped;
   }
@@ -816,7 +823,7 @@ export function castSpell(
   const result: CastResult = { ok: true, spell: name, slotLevel, slot: slotLine(slot) };
   if (swapped) {
     result.damageType = swapped.type;
-    result.awakenedSpellbook = `${name} deals ${swapped.type} damage in place of ${mech?.damageType}: the type of ${swapped.from}, a spell of the slot's level in the book.`;
+    if ("from" in swapped) result.awakenedSpellbook = `${name} deals ${swapped.type} damage in place of ${mech?.damageType}: the type of ${swapped.from}, a spell of the slot's level in the book.`;
   }
   // What the server leaves to the DM of this spell (src/lib/srd/spell-support.ts).
   const manual = input.storing ? null : spellSupportLine(name);
@@ -961,6 +968,8 @@ export function castSpell(
   const twin = input.storing ? null : settleTwin(campaign, sheet.id, name, { facts, shares: via === "aoe" ? Math.max(2, ownShares) : ownShares, slotLevel });
   if (twin) {
     result.metamagic = twin.note;
+  } else if (transmuted) {
+    result.metamagic = `Transmuted Spell: ${name} deals ${transmuted.type} damage in place of ${mech?.damageType}.`;
   }
   if (turn.kind === "budget" && encounter) {
     let budget = withNewCast(turn.budget, name);
@@ -971,7 +980,7 @@ export function castSpell(
     const uses = Math.max(1, Math.min(shares, Math.floor(input.uses ?? 1)));
     const left = via === "slot" ? shares : shares - uses;
     if (left > 0) {
-      budget = withOpenCast(budget, { spell: name, slotLevel, left });
+      budget = withOpenCast(budget, { spell: name, slotLevel, left, ...(swapped ? { damageType: swapped.type } : {}) });
     }
     result.sharesLeft = left;
     result.uses = uses;

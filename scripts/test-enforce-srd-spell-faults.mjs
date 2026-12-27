@@ -13,13 +13,15 @@ const kit = await combatKit(world);
 const { optionFeatureName } = await import("../src/lib/srd/options.ts");
 const { breakConcentration } = await import("../src/lib/dm/concentration.ts");
 const { moveToSide } = await import("../src/lib/dm/combat-sides.ts");
+const { getDatabase } = await import("../src/lib/db/core.ts");
 const { setMemberRealDice } = await import("../src/lib/db/campaigns.ts");
 const { getPendingRoll, listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
+const afterRollRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]/after-roll");
 const pendingRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
 const { deriveHand } = await import("../src/lib/battlemap/hand.ts");
 
 const BODY = { str: 16, dex: 12, con: 14, int: 10, wis: 10, cha: 10 };
-const METAMAGIC = ["Careful Spell", "Distant Spell", "Empowered Spell", "Extended Spell", "Heightened Spell", "Twinned Spell"];
+const METAMAGIC = ["Careful Spell", "Distant Spell", "Empowered Spell", "Extended Spell", "Heightened Spell", "Transmuted Spell", "Twinned Spell"];
 const metamagic = METAMAGIC.map((name) => ({ name: optionFeatureName("metamagic", name), source: "class" }));
 const fighter = (name) => world.addHero({ name, class: "fighter", level: 5, abilities: BODY, proficiencies: TRAINED, maxHp: 60, ac: 12, acOverride: true, equipment: [{ name: "Longsword", qty: 1 }] });
 const hero = fighter("Mira");
@@ -287,6 +289,69 @@ await test("Overchannel takes a spell with an attack roll: every ray at its maxi
   // Not a cantrip, and not without the feature.
   const cantrip = await call(wizard, "pc_attack", { characterId: wizard.id, attacks: [{ targetEnemyId: foe.id, spell: "Fire Bolt", overchannel: true }] }, 15, 5, 5, 5, 5);
   assert.match(JSON.stringify(cantrip), /1st through 5th level/);
+});
+
+// Its missed attack rolls wait for the choice, so only the scenes about it have it.
+const seeker = () => world.patch(sorcerer.id, { features: [...sheetOf(sorcerer).features, { name: optionFeatureName("metamagic", "Seeking Spell"), source: "class" }] });
+// The options list's own words: "Spend 2 sorcery points to reroll a missed
+// attack roll for a spell", and "Spend 1 sorcery point to change a spell's
+// damage type among acid, cold, fire, lightning, poison and thunder."
+await test("Seeking Spell is offered on a spell attack that missed, and rolls it again for 2 points", async () => {
+  const [foe] = await stage();
+  seeker();
+  const early = await call(sorcerer, "use_resource", { characterId: sorcerer.id, resource: "sorcery_points", variant: "Seeking Spell" });
+  assert.match(JSON.stringify(early), /once a spell attack has missed/);
+  assert.equal(pointsUsed(), 0);
+  const bolt = { characterId: sorcerer.id, attacks: [{ targetEnemyId: foe.id, spell: "Fire Bolt" }] };
+  await call(sorcerer, "pc_attack", bolt, 15, 5, 5);
+  assert.equal(listOpenPendingRolls(world.campaignId).length, 0, "a hit has nothing to reroll");
+  await call(sorcerer, "pc_attack", bolt, 2);
+  const [pending] = listOpenPendingRolls(world.campaignId);
+  assert.deepEqual(pending?.thrown?.options.map((option) => option.id), ["seeking_spell"]);
+  const before = kit.enemy(foe.id).currentHp;
+  world.signIn({ id: sheetOf(sorcerer).userId });
+  world.dice(15, 5, 5);
+  const out = await callRoute(afterRollRoute, "POST", { use: "seeking_spell" }, { campaignId: world.campaignId, pendingRollId: pending.id });
+  world.clearDice();
+  assert.equal(out.status, 200, JSON.stringify(out.json));
+  assert.deepEqual([before - kit.enemy(foe.id).currentHp, pointsUsed()], [10, 2]);
+  // One point left buys nothing, and a sword is no spell.
+  world.patch(sorcerer.id, { resources: { ...sheetOf(sorcerer).resources, sorcery_points: { max: 9, used: 8 } } });
+  await call(sorcerer, "pc_attack", bolt, 2);
+  assert.equal(listOpenPendingRolls(world.campaignId).length, 0);
+});
+
+await test("Seeking Spell paid by a companion rolls the spell's first miss again", async () => {
+  const [foe] = await stage();
+  seeker();
+  const companion = (on) => getDatabase().prepare("UPDATE character_sheets SET is_companion = ? WHERE id = ?").run(on, sorcerer.id);
+  companion(1);
+  try {
+    await pay("Seeking Spell");
+    const out = ok(await sameTurn("pc_attack", { characterId: sorcerer.id, attacks: [{ targetEnemyId: foe.id, spell: "Fire Bolt" }] }, 2, 15, 5, 5));
+    assert.match(JSON.stringify(out), /Seeking Spell: the miss/);
+    assert.equal(200 - kit.enemy(foe.id).currentHp, 10);
+    assert.ok(!sheetOf(sorcerer).conditions.some((entry) => entry.startsWith("metamagic")));
+  } finally {
+    companion(0);
+  }
+});
+
+await test("Transmuted Spell changes what a spell deals: an area, and every ray of one casting", async () => {
+  const [foe] = await stage();
+  await pay("Transmuted Spell");
+  assert.match(cardOf(sorcerer, "Fireball").description, /Transmuted Spell/);
+  const blast = { casterCharacterId: sorcerer.id, spell: "Fireball", level: 3, enemyIds: [foe.id] };
+  const unasked = await sameTurn("aoe_damage", blast);
+  assert.match(JSON.stringify(unasked), /name its new type/);
+  assert.match(JSON.stringify(await sameTurn("aoe_damage", { ...blast, type: "radiant" })), /name its new type/);
+  const out = ok(await sameTurn("aoe_damage", { ...blast, type: "cold" }, 3, 3, 3, 3, 3, 3, 3, 3, 2));
+  assert.match(JSON.stringify(out), /deals cold damage in place of fire/);
+  assert.equal(kit.enemy(foe.id).currentHp, 176);
+  await pay("Transmuted Spell");
+  const ray = { targetEnemyId: foe.id, spell: "Scorching Ray", level: 2, damageType: "acid" };
+  const rays = [await sameTurn("pc_attack", { characterId: sorcerer.id, attacks: [ray] }, 15, 3, 3), await sameTurn("pc_attack", { characterId: sorcerer.id, attacks: [{ ...ray, damageType: undefined }] }, 15, 3, 3)];
+  assert.deepEqual(rays.map((entry) => ok(entry).attacks?.[0]?.damageType ?? entry.result.damageType), ["acid", "acid"], JSON.stringify(rays));
 });
 
 await finish();
