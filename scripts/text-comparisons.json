@@ -2960,7 +2960,7 @@
     "lib/setup-code.ts#[a-z]": [["key",1,"setup code"]],
     "lib/setup-code.ts#toUpperCase": [["key",1,"setup code"]],
     "lib/setup/discovery-logic.ts#[a-z]": [["key",5,"URLs, model ids, key prefixes"]],
-    "lib/setup/discovery-logic.ts#re-affix": [["key",1,"endpoint paths, model ids, server owner names, key prefixes"]],
+    "lib/setup/discovery-logic.ts#re-affix": [["key",2,"endpoint paths, model ids, server owner names, key prefixes"]],
     "lib/setup/discovery-logic.ts#re-word": [["key",8,"endpoint paths, model ids, server owner names, key prefixes, the localhost host name"]],
     "lib/setup/discovery-logic.ts#str-eq": [["key",2,"endpoint paths, model ids, server owner names, key prefixes"]],
     "lib/setup/discovery-logic.ts#str-includes": [["key",9,"endpoint paths, model ids, server owner names, key prefixes"]],

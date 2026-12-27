@@ -593,15 +593,17 @@ too (no backend is asked, no key is involved).
 The default llama-server setup above uses this provider. Switch a story's
 provider to **Connect a server** in the Text Model panel to point it at any
 OpenAI-compatible backend: llama.cpp, LM Studio, vLLM, TabbyAPI, KoboldCpp, a
-remote Ollama, or **OpenRouter**. Enter:
+remote Ollama, **OpenRouter** or **TrustedRouter**. Enter:
 
 - **Backend URL**: the server's address, as a bare host
   (`http://127.0.0.1:8080`), a versioned base (`.../v1`) or the whole
   `.../chat/completions` endpoint.
 - **Model**: the name the server knows its model by. For OpenRouter, an id
-  from [openrouter.ai/models](https://openrouter.ai/models).
+  from [openrouter.ai/models](https://openrouter.ai/models). For TrustedRouter
+  (`https://api.trustedrouter.com/v1`), an id from
+  [its model list](https://api.trustedrouter.com/v1/models).
 - **API key**: only where the server asks for one. Most local servers do not;
-  OpenRouter does.
+  OpenRouter and TrustedRouter do.
 
 ### OpenAI and other strict vendor APIs
 
@@ -612,7 +614,7 @@ fields that make the local Qwen preset behave are the ones OpenAI rejects.
 The backend URL decides which body gets sent
 (`describeEndpoint` in `src/lib/dm/sampling-logic.ts`):
 
-| | local server | OpenRouter | OpenAI |
+| | local server | OpenRouter, TrustedRouter | OpenAI |
 |---|---|---|---|
 | `top_k`, `min_p`, `repeat_penalty` | sent | stripped | stripped |
 | `chat_template_kwargs` (thinking mode) | sent | sent | not sent |
