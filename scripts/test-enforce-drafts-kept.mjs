@@ -1,5 +1,5 @@
 // A correction round no longer loses what the turn had told (arc run
-// 2026-12-26, #8), through whole DM turns against the scripted model. The
+// 2026-12-26, #8), through whole GM turns against the scripted model. The
 // rule itself is held by scripts/test-draft-keep.mjs; here the turn loop sets
 // the drafts aside and puts them back.
 //   - turn 51bb8b: the item guard sends a reply back for a page handed over,

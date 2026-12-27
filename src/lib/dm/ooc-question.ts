@@ -8,7 +8,7 @@
 // story moving, no dice (answerOutOfCharacter in src/lib/dm/ooc-turn.ts). It
 // may put the record right with the tools that only change the record
 // (OOC_RECORD_TOOLS). The question and the answer stay in the transcript, so
-// the ruling is in front of the DM on every later turn and is not
+// the ruling is in front of the GM on every later turn and is not
 // contradicted.
 //
 // Pure, no "@/" imports, so a test loads it directly.
