@@ -15,6 +15,9 @@ export type LoreEntryView = {
   visibility: LoreVisibility;
   imagePath: string;
   audience?: string[] | null;
+  // The characters it is kept to, for a WorldForge secret told to some of
+  // the party (src/lib/dm/world-lore-logic.ts WorldLoreEntry).
+  toldTo?: string[];
   attachmentPath?: string;
   style?: LoreStyle;
   // The story's seat only (src/lib/dm/lore-keys-logic.ts).
@@ -41,6 +44,8 @@ export type LoreDraft = {
   visibility: LoreVisibility;
   imagePath: string;
   audience: string[] | null;
+  // Kept to some characters by its secret: who reads it is not this form's.
+  told?: boolean;
   attachmentPath: string;
   style: LoreStyle;
   aliases: string[];
@@ -59,7 +64,8 @@ export function draftFromEntry(entry: LoreEntryView): LoreDraft {
     tags: entry.tags.join(", "),
     visibility: entry.visibility,
     imagePath: entry.imagePath,
-    audience: entry.audience ?? null,
+    audience: entry.toldTo ? null : (entry.audience ?? null),
+    ...(entry.toldTo ? { told: true } : {}),
     attachmentPath: entry.attachmentPath ?? "",
     style: entry.style ?? "plain",
     aliases: entry.aliases ?? [],

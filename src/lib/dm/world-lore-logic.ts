@@ -51,7 +51,14 @@ export type WorldLoreEntry = {
   imagePath: string;
   // Who may read a party entry: null for the whole table, or the user ids
   // it was written for (section 5.1). Ignored when visibility is "dm".
+  // For an entry kept to some characters (`toldTo`) these are whoever plays
+  // them now, worked out on each read (src/lib/db/lore.ts), and may be
+  // nobody: an empty list, which is not the whole table.
   audience: string[] | null;
+  // The player characters (sheet ids) the entry is kept to: a WorldForge
+  // secret told to some of the party (src/lib/worldforge/secret-reach.ts).
+  // Absent for every other entry.
+  toldTo?: string[];
   // A PDF that travels with the entry (section 5.3), as an /uploads/ path.
   attachmentPath: string;
   // Held back from players because its WorldForge entry is not canon yet
@@ -418,7 +425,9 @@ function entryLine(entry: WorldLoreEntry, excerpt: string): string {
       ? " (SECRET: the party does not know this)"
       : entry.unpublished
         ? " (NOT CANON YET: the party does not know this; use it only if it fits)"
-        : "";
+        : entry.toldTo
+          ? " (PRIVATE: only some characters know this, not the whole party)"
+          : "";
   return `- [${entry.category}] ${entry.title}${secret}: ${excerpt}`;
 }
 

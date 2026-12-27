@@ -16,7 +16,8 @@ import { WikiView } from "./WikiView";
 import { WebView } from "./WebView";
 import { TimelineView } from "./TimelineView";
 import { AtlasView } from "./AtlasView";
-import { SecretsView } from "./SecretsView";
+import { SecretsView, type SecretHero } from "./SecretsView";
+import { secretReach } from "@/lib/worldforge/secret-reach";
 import { StubsView } from "./StubsView";
 import { HealthView } from "./HealthView";
 import { worldHealth } from "@/lib/worldforge/health";
@@ -128,6 +129,7 @@ export function WorldForgePanel({
   campaignId,
   at = "workshop",
   canShowHandouts = false,
+  heroes,
   onOpenSystem,
   onCreate,
   refreshKey = 0,
@@ -143,6 +145,9 @@ export function WorldForgePanel({
   // The DM seat at the table, who may put a revealed secret on every screen
   // as a handout ("Show this now" is theirs alone).
   canShowHandouts?: boolean;
+  // The party's own characters at the table, whom a secret can be told to
+  // one by one (SecretsView).
+  heroes?: SecretHero[];
   // A record's own workshop tool. The table has none to open.
   onOpenSystem?: OpenSystem;
   // The workshop's Create chooser, offered while the world is empty.
@@ -298,7 +303,7 @@ export function WorldForgePanel({
         web: world.doc.links.length,
         timeline: world.doc.events.length,
         atlas: world.doc.maps.length,
-        secrets: world.doc.secrets.filter((secret) => !secret.partyKnows).length,
+        secrets: world.doc.secrets.filter((secret) => secretReach(secret) !== "party").length,
         stubs: world.doc.stubs.filter((stub) => stub.status === "open").length,
         // Contradictions only: a loose end is not a mistake, and a new
         // world would wear a number that never goes away.
@@ -431,7 +436,7 @@ export function WorldForgePanel({
             {view === "web" ? <WebView world={world} focus={focus} onOpen={open} /> : null}
             {view === "timeline" ? <TimelineView api={api} world={world} onOpen={open} /> : null}
             {view === "atlas" ? <AtlasView campaignId={campaignId} api={api} world={world} onOpen={open} onOpenPrep={openPrep} atTable={atTable} /> : null}
-            {view === "secrets" ? <SecretsView campaignId={campaignId} api={api} world={world} onOpen={open} atTable={atTable} canShowHandouts={canShowHandouts} /> : null}
+            {view === "secrets" ? <SecretsView campaignId={campaignId} api={api} world={world} onOpen={open} atTable={atTable} canShowHandouts={canShowHandouts} heroes={heroes} /> : null}
             {view === "stubs" ? <StubsView api={api} world={world} onOpen={open} /> : null}
             {view === "health" && health ? <HealthView health={health} world={world} onOpen={open} onOpenSecrets={() => setView("secrets")} /> : null}
             {view === "types" ? <TypesView api={api} world={world} /> : null}

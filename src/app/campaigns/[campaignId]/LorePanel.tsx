@@ -305,9 +305,11 @@ export function LorePanel({
             title,
             body: entry.body,
             tags: entry.tags,
-            visibility: entry.visibility,
+            // A copy of what some characters were told has no secret saying
+            // who reads it, so it starts as the GM's own.
+            visibility: entry.toldTo ? "dm" : entry.visibility,
             imagePath: entry.imagePath,
-            audience: entry.audience ?? null,
+            audience: entry.toldTo ? null : (entry.audience ?? null),
             attachmentPath: entry.attachmentPath ?? "",
             style: entry.style ?? "plain",
           }),

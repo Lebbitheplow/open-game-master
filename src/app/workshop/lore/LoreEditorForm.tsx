@@ -323,7 +323,11 @@ export function LoreEditorForm({
       ) : null}
       <SectionHead title={t("Who reads it")} glyph="tab-party" className="mb-0 pt-1" />
       <VisibilitySelect value={draft.visibility} onChange={(visibility) => onChange({ ...draft, visibility })} />
-      {draft.visibility === "party" && members?.length ? (
+      {draft.visibility === "party" && draft.told ? (
+        <p className="text-[11px] text-sky-200" data-testid="lore-told-to">
+          {t("A secret told to some characters: whoever plays them reads this. Tell more of them, or the rest of the party, from the world's Secrets.")}
+        </p>
+      ) : draft.visibility === "party" && members?.length ? (
         <AudienceSelect
           audience={draft.audience}
           members={members}

@@ -191,6 +191,13 @@ export type Secret = {
   // came along (remapDoc), and a file never carries them.
   revealedAt?: string;
   revealedAs?: string;
+  // The player characters (sheet ids) the reveal was told to, while the rest
+  // of the party has not learned it: the entry in `revealedAs` is then read
+  // only by whoever plays them (src/lib/worldforge/secret-reach.ts). Absent
+  // for a secret told to nobody, or to the whole party. A copy keeps it only
+  // while that entry and those characters came along, and a file never
+  // carries it.
+  toldTo?: string[];
 };
 export type Stub = { id: string; name: string; note: string; source: "scan" | "manual" | "import"; status: "open" | "dismissed" };
 export type XY = { x: number; y: number };
@@ -317,6 +324,9 @@ export const LIMITS = {
   regions: 100,
   points: 200,
   refs: 40,
+  // The characters one secret is told to: a lore entry's own cap on named
+  // readers (src/lib/dm/world-lore-logic.ts LORE_AUDIENCE_MAX).
+  toldTo: 12,
   name: 120,
   // The article holds what a lore entry's own body does
   // (src/lib/dm/world-lore-logic.ts LORE_BODY_MAX), so a long entry makes
@@ -489,6 +499,7 @@ const oneOf = <T extends string>(value: unknown, options: readonly T[], fallback
 const idOf = (value: unknown) => str(value, 80).replace(/[^\w:.-]/g, "");
 const ref = (value: unknown) => (parseRef(value) ? (value as string) : "");
 const readRevealedAt = (value: unknown) => (typeof value === "string" && value.length <= 40 && Number.isFinite(Date.parse(value)) ? value : "");
+const readToldTo = (value: unknown) => [...new Set(list(value, LIMITS.toldTo).map(idOf).filter(Boolean))];
 const color = (value: unknown, fallback = "#7a6e54") => (typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value) ? value : fallback);
 const uniqueById = <T extends { id: string }>(rows: T[]): T[] => {
   const seen = new Set<string>();
@@ -644,6 +655,9 @@ const readers: { [K in Exclude<Slice, "entries" | "types">]: (value: unknown) =>
           // neither field, so its row reads as it always has.
           ...(readRevealedAt(raw.revealedAt) ? { revealedAt: readRevealedAt(raw.revealedAt) } : {}),
           ...(ref(raw.revealedAs) ? { revealedAs: ref(raw.revealedAs) } : {}),
+          // Told to some characters only where there is an entry they read
+          // it in; without one nobody was told anything.
+          ...(ref(raw.revealedAs) && readToldTo(raw.toldTo).length ? { toldTo: readToldTo(raw.toldTo) } : {}),
         }
       : null;
   },
@@ -840,7 +854,11 @@ export function factionTypeFor(doc: Pick<WorldDoc, "types">, entry: Pick<Entry, 
 // Every ref in the document rewritten through `map`; a ref that maps to
 // nothing is dropped along with whatever only it held up (a link, a pin's
 // binding, a knower). For copies into a campaign and bundles out of one.
-export function remapDoc(doc: WorldDoc, map: (ref: string) => string | null): WorldDoc {
+// `character` does the same for the player characters a secret was told to
+// (Secret.toldTo). They are a table's own, so a copy that names none drops
+// them, and with them the record of that telling: at another table nobody
+// has been told yet.
+export function remapDoc(doc: WorldDoc, map: (ref: string) => string | null, character: (id: string) => string | null = () => null): WorldDoc {
   const one = (value: string) => (value ? map(value) ?? "" : "");
   const many = (values: string[]) => [...new Set(values.map(one).filter(Boolean))];
   const entries: Record<string, Entry> = {};
@@ -858,9 +876,15 @@ export function remapDoc(doc: WorldDoc, map: (ref: string) => string | null): Wo
     }),
     events: doc.events.map((event) => ({ ...event, refs: many(event.refs) })),
     secrets: doc.secrets.map((secret) => {
-      const { revealedAs, ...rest } = secret;
+      const { revealedAs, revealedAt, toldTo, ...rest } = secret;
       const told = revealedAs ? one(revealedAs) : "";
-      return { ...rest, subject: one(secret.subject), knownBy: many(secret.knownBy), ...(told ? { revealedAs: told } : {}) };
+      const moved = { ...rest, subject: one(secret.subject), knownBy: many(secret.knownBy) };
+      // A secret the whole party knows has no list to keep.
+      if (!toldTo?.length || secret.partyKnows) {
+        return { ...moved, ...(revealedAt ? { revealedAt } : {}), ...(told ? { revealedAs: told } : {}) };
+      }
+      const characters = told ? [...new Set(toldTo.map(character).filter((id): id is string => Boolean(id)))] : [];
+      return characters.length ? { ...moved, ...(revealedAt ? { revealedAt } : {}), revealedAs: told, toldTo: characters } : moved;
     }),
     maps: doc.maps.map((atlas) => ({ ...atlas, regions: atlas.regions.map((region) => ({ ...region, ref: one(region.ref) })) })),
     pins: doc.pins.map((pin) => {
@@ -875,5 +899,5 @@ export function remapDoc(doc: WorldDoc, map: (ref: string) => string | null): Wo
 // links on either side, a pin's binding. Records deleted in the Cast or the
 // Lore panel leave their WorldForge half behind until the next save.
 export function pruneDoc(doc: WorldDoc, live: Set<string>): WorldDoc {
-  return remapDoc(doc, (value) => (live.has(value) ? value : null));
+  return remapDoc(doc, (value) => (live.has(value) ? value : null), (id) => id);
 }

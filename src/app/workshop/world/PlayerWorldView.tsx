@@ -93,6 +93,7 @@ export function PlayerWorldView({ campaignId, refreshKey }: { campaignId: string
         ) : (
           <Empty text={t("The party has learned none of the world's secrets yet.")} />
         )}
+        {left(world.toldSecrets, tp("{n} secret is known to some characters only.", "{n} secrets are known to some characters only.", { count: world.toldSecrets, n: world.toldSecrets }))}
         {left(world.openSecrets, tp("{n} secret is still hidden from them.", "{n} secrets are still hidden from them.", { count: world.openSecrets, n: world.openSecrets }))}
       </Section>
 

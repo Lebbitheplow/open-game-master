@@ -2,6 +2,7 @@ import { typeFor, type Canon, type Entry, type Shelf, type WorldDoc } from "./mo
 import { absoluteYear, hasFieldValue, lifespan, lifespanIssue, sortEvents } from "./time.ts";
 import { family, linkInView } from "./web.ts";
 import { PLAY_WORDS } from "./play-fields.ts";
+import { secretReach } from "./secret-reach.ts";
 import { compareNames, textKey } from "../language/text-logic.ts";
 
 // World Health, after WorldForge's continuity audit (by Smoebo): what code
@@ -188,11 +189,12 @@ export function worldHealth(doc: Pick<WorldDoc, "types" | "links" | "calendars" 
     }
   }
 
-  // A secret the party has learned is known to someone. One about a retired
-  // entry is about something no longer true, and is left alone with it.
+  // A secret the party has learned is known to someone, and so is one told
+  // to some of its characters. One about a retired entry is about something
+  // no longer true, and is left alone with it.
   const unkeptSecret: HealthFinding[] = [];
   for (const secret of doc.secrets) {
-    if (secret.partyKnows || retired.has(secret.subject) || secret.knownBy.some((ref) => live.has(ref))) continue;
+    if (secretReach(secret) !== "none" || retired.has(secret.subject) || secret.knownBy.some((ref) => live.has(ref))) continue;
     const about = secret.subject ? live.get(secret.subject) : undefined;
     unkeptSecret.push({ id: `secret:${secret.id}`, kind: "unkept-secret", entry: about ? subject(about) : null, secret: { id: secret.id, title: secret.title } });
   }

@@ -3270,6 +3270,17 @@
     "Reveal to the party": "Gruba açıkla",
     "Kept by": "Tutan",
     "Told to the party {date}": "{date} tarihinde gruba söylendi",
+    "Told to {names} only, {date}": "Yalnızca {names} öğrendi, {date}",
+    "a character who has left": "ayrılmış bir karakter",
+    "The same lore entry opens to every player, and the secret is the party's": "Aynı kayıt bütün oyunculara açılır ve sır grubun olur",
+    "Tell the rest of the party": "Grubun geri kalanına söyle",
+    "Tell {name} too": "{name} karakterine de söyle",
+    "Only {names} can read \"{title}\" in their lore now.": "Artık \"{title}\" kaydını dünya bilgisinde yalnızca {names} okuyabilir.",
+    "Who learns it": "Kim öğreniyor",
+    "The whole party": "Bütün grup",
+    "Only whoever plays {names} will read this in their lore, and the GM keeps it out of what the whole table reads. You can tell the rest later.": "Bunu dünya bilgisinde yalnızca {names} karakterini oynayanlar okuyacak ve OY bunu bütün masanın okuduğu anlatımın dışında tutar. Geri kalanına daha sonra söyleyebilirsiniz.",
+    "Tell {names}": "{names}: söyle",
+    "A secret told to some characters: whoever plays them reads this. Tell more of them, or the rest of the party, from the world's Secrets.": "Bazı karakterlere söylenmiş bir sır: bunu o karakterleri oynayanlar okur. Dünyanın Sırlar bölümünden başka karakterlere ya da grubun geri kalanına söyleyin.",
     "The lore entry the players read": "Oyuncuların okuduğu dünya bilgisi kaydı",
     "(its lore entry is gone)": "(dünya bilgisi kaydı gitti)",
     "The party can read \"{title}\" in their lore now{onScreens}.": "Grup artık \"{title}\" kaydını dünya bilgisinde okuyabilir{onScreens}.",
@@ -15683,6 +15694,8 @@
     "Your version is already in use.": "Sizin sürümünüz zaten kullanılıyor.",
     "No such secret in this world.": "Bu dünyada böyle bir sır yok.",
     "The party has already been told this one.": "Grup bunu zaten öğrendi.",
+    "Pick characters of this party.": "Bu grubun karakterlerini seçin.",
+    "Nobody has been told this one yet. Reveal it first.": "Bunu henüz kimse öğrenmedi. Önce açıklayın.",
     "That request is not one WorldForge knows.": "WorldForge bu isteği tanımıyor.",
     "Only a person or a place in the Codex is painted from it.": "Codex’ten yalnızca bir kişi ya da yer çizilir.",
     "Expected the new entry's fields.": "Yeni kaydın alanları eksik.",
@@ -19736,6 +19749,10 @@
     "{n} secret is still hidden from them.\u0000{n} secrets are still hidden from them.": [
       "{n} sır onlardan hâlâ gizli.",
       "{n} sır onlardan hâlâ gizli."
+    ],
+    "{n} secret is known to some characters only.\u0000{n} secrets are known to some characters only.": [
+      "{n} sırrı yalnızca bazı karakterler biliyor.",
+      "{n} sırrı yalnızca bazı karakterler biliyor."
     ],
     "{n} place is hidden until the party gets there.\u0000{n} places are hidden until the party gets there.": [
       "Grup oraya varana kadar {n} yer gizli.",

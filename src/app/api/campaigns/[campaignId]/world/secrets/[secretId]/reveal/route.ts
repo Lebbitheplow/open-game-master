@@ -1,6 +1,7 @@
 import { isDm, isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
-import { revealSecret, worldAnswerFor } from "@/lib/db/world-forge";
-import { loreBodyOverflow, normalizeLoreInput } from "@/lib/dm/world-lore-logic";
+import { revealSecret, tellSecret, worldAnswerFor } from "@/lib/db/world-forge";
+import { loreBodyOverflow, normalizeLoreInput, type WorldLoreEntry } from "@/lib/dm/world-lore-logic";
+import { LIMITS, type Secret } from "@/lib/worldforge/model";
 import { publishHandout } from "@/lib/dm/scene-state";
 import { publishEphemeral } from "@/lib/events";
 import { z } from "zod";
@@ -12,7 +13,10 @@ import { requestT } from "@/lib/request-locale";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const revealSchema = loreEntryBodySchema.pick({ category: true, title: true, body: true }).extend({ show: z.boolean().optional() });
+const characterIds = z.array(z.string().min(1).max(80)).max(LIMITS.toldTo);
+const revealSchema = loreEntryBodySchema.pick({ category: true, title: true, body: true }).extend({ show: z.boolean().optional(), characters: characterIds.optional() });
+// A secret some characters were told, told to more of them or to the rest.
+const tellSchema = z.object({ tell: z.union([z.literal("party"), characterIds.min(1)]) });
 
 // "Reveal to the party" (audit WF-10): a secret of this campaign's world,
 // told to the table on purpose. The words are the story authority's own,
@@ -20,6 +24,11 @@ const revealSchema = loreEntryBodySchema.pick({ category: true, title: true, bod
 // every player reads; the secret is marked learned with the record of the
 // telling (src/lib/db/world-forge.ts revealSecret). The secret's notes, its
 // keepers and the rest of the world stay behind requireStoryAuthority.
+//
+// `characters` tells it to those player characters only: the same entry,
+// read by whoever plays them, and the party as a whole does not know yet.
+// `tell` (with no words: they are written already) then tells more of them,
+// or "party" for the rest, which opens that entry to the table.
 //
 // A workshop has no party to tell, and its secrets reach a campaign as a
 // copy, so a reveal is a campaign's alone: the workshop it came from keeps
@@ -34,7 +43,16 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   if (context.campaign.kind === "workshop") {
     return Response.json({ error: t("A workshop has no party to tell. Reveal it from a campaign's World tab.") }, { status: 400 });
   }
-  const parsed = revealSchema.safeParse(await request.json().catch(() => ({})));
+  const sent: unknown = await request.json().catch(() => ({}));
+  const more = tellSchema.safeParse(sent);
+  if (more.success) {
+    const outcome = tellSecret(campaignId, secretId, Array.isArray(more.data.tell) ? more.data.tell : null);
+    if ("error" in outcome) {
+      return Response.json({ error: engineLine(outcome.error, t) }, { status: outcome.status ?? 400 });
+    }
+    return answer(request, campaignId, outcome);
+  }
+  const parsed = revealSchema.safeParse(sent);
   if (!parsed.success) {
     return Response.json({ error: t("Write what the party learns: a title and the words they will read.") }, { status: 400 });
   }
@@ -53,19 +71,25 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   if (show && !isDm(context)) {
     return Response.json({ error: t("Only the Game Master can put a handout on every screen.") }, { status: 403 });
   }
-  const outcome = revealSecret(campaignId, secretId, told);
+  const outcome = revealSecret(campaignId, secretId, told, raw.characters ?? []);
   if ("error" in outcome) {
     return Response.json({ error: engineLine(outcome.error, t) }, { status: outcome.status ?? 400 });
   }
   const { entry } = outcome;
   if (show) {
-    publishHandout(campaignId, { loreId: entry.id, title: entry.title, style: "parchment", audience: null });
+    // The entry's own readers: the table, or whoever plays the characters
+    // told (src/lib/db/lore.ts).
+    publishHandout(campaignId, { loreId: entry.id, title: entry.title, style: "parchment", audience: entry.audience });
   }
-  // Players' lore lists read themselves again (a contentless ping to the
-  // whole table: each seat's GET /lore answers for that seat); the world's
-  // editors read the world again.
+  return answer(request, campaignId, outcome);
+}
+
+// Players' lore lists read themselves again (a contentless ping to the
+// whole table: each seat's GET /lore answers for that seat); the world's
+// editors read the world again.
+function answer(request: Request, campaignId: string, outcome: { secret: Secret; entry: WorldLoreEntry }) {
   publishEphemeral(campaignId, "lore_updated", { at: Date.now() });
   publishEphemeral(campaignId, "world_updated", { at: Date.now() });
   recordsChanged(campaignId, "lore", "world");
-  return Response.json({ secret: outcome.secret, entry, ...worldAnswerFor(request, campaignId) });
+  return Response.json({ secret: outcome.secret, entry: outcome.entry, ...worldAnswerFor(request, campaignId) });
 }

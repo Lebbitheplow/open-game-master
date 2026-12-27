@@ -10,10 +10,10 @@ import {
   type WorldLoreEntry,
 } from "@/lib/dm/world-lore-logic";
 import { isUploadedImagePath, isUploadedPdfPath } from "@/lib/uploads";
-import { heldBackLore } from "@/lib/db/world-publication";
-import type { Canon } from "@/lib/worldforge/model";
+import { loreStanding, type LoreStanding } from "@/lib/db/world-publication";
 import { priorityFromColumn, priorityToColumn, type LorePriority } from "@/lib/dm/lore-keys-logic";
 import { forgetRecordVersions, keepRecordVersion } from "@/lib/db/record-versions";
+import { toldReaders, type ToldCharacter } from "@/lib/worldforge/secret-reach";
 
 // World lore builder storage (lore_entries): lead-authored world bible
 // entries the DM prompt samples from and search_lore queries. Embeddings
@@ -41,6 +41,19 @@ type LoreRow = {
 const LORE_COLUMNS =
   "id, campaign_id, category, title, body, tags_json, pinned, visibility, image_path, audience_json, attachment_path, style, realm_id, priority, created_at, updated_at";
 
+// The table's characters as far as reading goes, read once for a list of
+// entries and only when one of them is kept to some.
+type Cast = () => ToldCharacter[];
+function castOf(campaignId: string): Cast {
+  let cast: ToldCharacter[] | null = null;
+  return () =>
+    (cast ??= (
+      getDatabase()
+        .prepare(`SELECT id, user_id, played_by, is_companion FROM character_sheets WHERE campaign_id = ?`)
+        .all(campaignId) as Array<{ id: string; user_id: string; played_by: string | null; is_companion: number | null }>
+    ).map((sheet) => ({ id: sheet.id, userId: sheet.user_id, playedBy: sheet.played_by, isCompanion: sheet.is_companion === 1 })));
+}
+
 function mapEntry(row: LoreRow): WorldLoreEntry {
   const image = row.image_path ?? "";
   return {
@@ -65,12 +78,19 @@ function mapEntry(row: LoreRow): WorldLoreEntry {
   };
 }
 
-// An entry WorldForge holds back (src/lib/db/world-publication.ts), marked
-// unpublished for the readers and with the canon state that holds it back for
-// the model paths.
-function withCanon(entry: WorldLoreEntry, held: Map<string, Exclude<Canon, "canon">>): WorldLoreEntry {
-  const canon = held.get(entry.id);
-  return canon ? { ...entry, unpublished: true, canon } : entry;
+// An entry as its world's WorldForge has it stand
+// (src/lib/db/world-publication.ts): one it holds back is marked unpublished
+// for the readers, with the canon state that holds it back for the model
+// paths; one a secret was told in to some characters is kept to whoever
+// plays them now. That is worked out on every read, so a character that
+// changes hands takes what it knows along, and it is nobody at all (an empty
+// list, not the table) when none of them is at the table.
+function withWorld(entry: WorldLoreEntry, world: LoreStanding, cast: Cast): WorldLoreEntry {
+  const canon = world.held.get(entry.id);
+  const toldTo = world.told.get(entry.id);
+  return canon || toldTo
+    ? { ...entry, ...(canon ? { unpublished: true, canon } : {}), ...(toldTo ? { toldTo, audience: toldReaders(toldTo, cast()) } : {}) }
+    : entry;
 }
 
 export function listLoreEntries(campaignId: string): WorldLoreEntry[] {
@@ -80,8 +100,9 @@ export function listLoreEntries(campaignId: string): WorldLoreEntry[] {
        WHERE campaign_id = ? ORDER BY category ASC, created_at ASC`,
     )
     .all(campaignId) as LoreRow[];
-  const held = heldBackLore(campaignId);
-  return rows.map((row) => withCanon(mapEntry(row), held));
+  const world = loreStanding(campaignId);
+  const cast = castOf(campaignId);
+  return rows.map((row) => withWorld(mapEntry(row), world, cast));
 }
 
 // Every entry carrying a PDF, across campaigns; the startup re-read in
@@ -104,7 +125,7 @@ export function getLoreEntry(entryId: string): WorldLoreEntry | null {
   if (!row) {
     return null;
   }
-  return withCanon(mapEntry(row), heldBackLore(row.campaign_id));
+  return withWorld(mapEntry(row), loreStanding(row.campaign_id), castOf(row.campaign_id));
 }
 
 export function insertLoreEntry(input: {
@@ -182,7 +203,9 @@ export function updateLoreEntry(
       : patch.imagePath && isUploadedImagePath(patch.imagePath)
         ? patch.imagePath
         : "";
-  const audience = patch.audience === undefined ? entry.audience : normalizeLoreAudience(patch.audience);
+  // An entry kept to some characters has no list of people of its own: who
+  // reads it is its secret's to say, so nothing is stored.
+  const audience = entry.toldTo ? null : patch.audience === undefined ? entry.audience : normalizeLoreAudience(patch.audience);
   const attachmentPath =
     patch.attachmentPath === undefined
       ? entry.attachmentPath
@@ -197,7 +220,7 @@ export function updateLoreEntry(
     tags: patch.tags ?? entry.tags,
     visibility: patch.visibility ?? entry.visibility,
     imagePath,
-    audience,
+    audience: entry.toldTo ? entry.audience : audience,
     attachmentPath,
     style: normalizeLoreStyle(patch.style ?? entry.style),
     priority: patch.priority ?? entry.priority ?? "normal",
@@ -250,7 +273,9 @@ export function loreVersionData(entry: WorldLoreEntry): Record<string, unknown> 
     body: entry.body,
     tags: entry.tags,
     visibility: entry.visibility,
-    audience: entry.audience,
+    // The people an entry kept to some characters is read by are worked out,
+    // never the editor's to restore.
+    audience: entry.toldTo ? null : entry.audience,
     style: entry.style,
     priority: entry.priority ?? "normal",
     imagePath: entry.imagePath,
@@ -267,8 +292,9 @@ export function listLoreWithEmbeddings(
   const rows = getDatabase()
     .prepare(`SELECT ${LORE_COLUMNS}, embedding FROM lore_entries WHERE campaign_id = ?`)
     .all(campaignId) as Array<LoreRow & { embedding: Buffer | null }>;
-  const held = heldBackLore(campaignId);
-  return rows.map((row) => ({ entry: withCanon(mapEntry(row), held), embedding: row.embedding }));
+  const world = loreStanding(campaignId);
+  const cast = castOf(campaignId);
+  return rows.map((row) => ({ entry: withWorld(mapEntry(row), world, cast), embedding: row.embedding }));
 }
 
 // Background pass over every entry in a campaign that still has no vector.

@@ -2255,6 +2255,17 @@
     "Reveal to the party": "Révéler au groupe",
     "Kept by": "Gardé par",
     "Told to the party {date}": "Révélé au groupe le {date}",
+    "Told to {names} only, {date}": "Révélé à {names} seulement, le {date}",
+    "a character who has left": "un personnage qui est parti",
+    "The same lore entry opens to every player, and the secret is the party's": "La même entrée de lore s’ouvre à tous les joueurs, et le secret devient celui du groupe",
+    "Tell the rest of the party": "Le dire au reste du groupe",
+    "Tell {name} too": "Le dire aussi à {name}",
+    "Only {names} can read \"{title}\" in their lore now.": "Seuls {names} peuvent désormais consulter « {title} » dans leur lore.",
+    "Who learns it": "Qui l’apprend",
+    "The whole party": "Tout le groupe",
+    "Only whoever plays {names} will read this in their lore, and the GM keeps it out of what the whole table reads. You can tell the rest later.": "Seuls ceux qui jouent {names} liront ceci dans leur lore, et le MJ le garde hors de ce que toute la table lit. Tu pourras le dire aux autres plus tard.",
+    "Tell {names}": "Le dire à {names}",
+    "A secret told to some characters: whoever plays them reads this. Tell more of them, or the rest of the party, from the world's Secrets.": "Un secret révélé à certains personnages : ceux qui les jouent lisent ceci. Dis-le à d’autres, ou au reste du groupe, depuis les Secrets du monde.",
     "The lore entry the players read": "La fiche de lore que les joueurs lisent",
     "(its lore entry is gone)": "(sa fiche de lore a disparu)",
     "The party can read \"{title}\" in their lore now{onScreens}.": "Le groupe peut désormais consulter « {title} » dans son lore{onScreens}.",
@@ -15683,6 +15694,8 @@
     "Your version is already in use.": "Ta version est déjà utilisée.",
     "No such secret in this world.": "Ce secret n’existe pas dans ce monde.",
     "The party has already been told this one.": "Le groupe l’a déjà appris.",
+    "Pick characters of this party.": "Choisis des personnages de ce groupe.",
+    "Nobody has been told this one yet. Reveal it first.": "Personne ne l’a encore appris. Révèle-le d’abord.",
     "That request is not one WorldForge knows.": "WorldForge ne connaît pas cette demande.",
     "Only a person or a place in the Codex is painted from it.": "Seuls une personne ou un lieu du Codex se peignent à partir de celui-ci.",
     "Expected the new entry's fields.": "Les champs de la nouvelle entrée manquent.",
@@ -19737,6 +19750,10 @@
     "{n} secret is still hidden from them.\u0000{n} secrets are still hidden from them.": [
       "{n} secret leur est encore caché.",
       "{n} secrets leur sont encore cachés."
+    ],
+    "{n} secret is known to some characters only.\u0000{n} secrets are known to some characters only.": [
+      "{n} secret n’est connu que de certains personnages.",
+      "{n} secrets ne sont connus que de certains personnages."
     ],
     "{n} place is hidden until the party gets there.\u0000{n} places are hidden until the party gets there.": [
       "{n} lieu est caché jusqu’à ce que le groupe s’y rende.",
