@@ -20,7 +20,14 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-amber-300);
-  white-space: nowrap;
+  /* One line where it fits. A title wider than its panel ("Planned events
+     (may never fire)" on the arc card of the narrow desktop panel) used to
+     drop under its icon and run past the card's edge, because it could
+     neither shrink nor break: it now breaks onto a second line and stays
+     beside the icon (2.05rem: the icon and the gap after it). */
+  min-width: 0;
+  max-width: calc(100% - 2.05rem);
+  overflow-wrap: anywhere;
 }
 .section-head-rule { flex: 1; min-width: 1rem; height: 1px; background: linear-gradient(90deg, rgba(212, 171, 58, 0.5), transparent); transform-origin: left center; }
 .section-head-aside { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; color: var(--color-stone-400); white-space: nowrap; }
