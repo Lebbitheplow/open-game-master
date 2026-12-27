@@ -84,6 +84,8 @@ export type AttackRecord = PendingAttack & {
   // Destructive Wrath, chosen on the hit (after-roll.ts): its lightning and
   // thunder dice are dealt at their maximum.
   destructiveWrath?: boolean;
+  // The spell whose one bonus this hit's damage takes (cast-bonus.ts).
+  castBonus?: string;
   unarmed?: boolean;
   improvised?: boolean;
   // The weapon's catalog name, for Curving Shot's arrows.
@@ -258,6 +260,7 @@ export function attackRecord(plan: AttackPlan, strike: { critExtraDice: number; 
       ? { maneuver: { name: plan.maneuver.name, ...rider, dc: 8 + plan.derived.proficiencyBonus + Math.max(plan.derived.abilityMods.str, plan.derived.abilityMods.dex) } }
       : {}),
     ...(typeFeat ? { typeFeat } : {}),
+    ...(profile.castBonus ? { castBonus: profile.castBonus } : {}),
     ...(plan.budget ? { round: plan.budget.round } : {}),
     ...(context.notes.length ? { notes: [...context.notes] } : {}),
     ...(mote ? { mote } : {}),

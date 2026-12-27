@@ -599,8 +599,9 @@ export function handleCastAtEnemy(
   const openShare = cast.continuing ? openAreaCast(getActiveEncounter(campaign.id) ?? encounter, sheet.id, spellName) : null;
   // A spell whose dice follow its target (Toll the Dead twinned at a wounded
   // creature and a whole one) rolls each creature its own: the first one's
-  // roll may be of another die, or hold dice this one does not take.
-  const ownDice = Boolean(scaled?.wounded || scaled?.bonus);
+  // roll may be of another die, or hold dice this one does not take. So do
+  // darts: two sent after one dealt that one's roll.
+  const ownDice = Boolean(scaled?.wounded || scaled?.bonus || mech?.darts);
   const sharedRoll = ownDice ? undefined : openShare?.roll;
   const sharedSecond = ownDice ? undefined : openShare?.rollSecond;
   const landed = damageExpression

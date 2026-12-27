@@ -1,17 +1,21 @@
 // Faults of SRD 5.1 play in the sorcerer's and the wizard's features and in
 // single spells, each played through the table's own tools.
 import assert from "node:assert/strict";
+import { call as callRoute } from "./lib/enforce-campaign.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { combatKit, TRAINED } from "./lib/enforce-combat.mjs";
 import { caster } from "./lib/enforce-spell-kit.mjs";
 
 const { test, finish } = suite("test-enforce-srd-spell-faults");
-const world = await openWorld();
+const world = await openWorld({ gameSettings: { dicePolicy: "real_allowed" } });
 const kit = await combatKit(world);
 const { optionFeatureName } = await import("../src/lib/srd/options.ts");
 const { breakConcentration } = await import("../src/lib/dm/concentration.ts");
 const { moveToSide } = await import("../src/lib/dm/combat-sides.ts");
+const { setMemberRealDice } = await import("../src/lib/db/campaigns.ts");
+const { getPendingRoll, listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
+const pendingRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
 const { deriveHand } = await import("../src/lib/battlemap/hand.ts");
 
 const BODY = { str: 16, dex: 12, con: 14, int: 10, wis: 10, cha: 10 };
@@ -68,6 +72,26 @@ const ok = (out) => {
 const pay = async (option, amount) => ok(await call(sorcerer, "use_resource", { characterId: sorcerer.id, resource: "sorcery_points", variant: option, ...(amount ? { amount } : {}) }));
 const pointsUsed = () => sheetOf(sorcerer).resources.sorcery_points.used;
 const cardOf = (who, spell) => deriveHand(sheetOf(who)).find((entry) => entry.name === spell);
+
+// A player who rolls their own dice at the table: `enter` types the faces of
+// one waiting roll and answers what it asked for.
+async function onRealDice(who, run) {
+  const { userId } = sheetOf(who);
+  setMemberRealDice(world.campaignId, userId, true);
+  world.signIn({ id: userId });
+  try {
+    await run({
+      waiting: (kind) => listOpenPendingRolls(world.campaignId).filter((entry) => entry.kind === kind),
+      enter: async (pending, ...dice) => {
+        const out = await callRoute(pendingRoute, "POST", { dice }, { campaignId: world.campaignId, pendingRollId: pending.id });
+        assert.equal(out.status, 200, JSON.stringify(out.json));
+        return getPendingRoll(pending.id);
+      },
+    });
+  } finally {
+    setMemberRealDice(world.campaignId, userId, false);
+  }
+}
 
 // ---- Metamagic ----
 
@@ -162,6 +186,57 @@ await test("Distant Spell carries a touch attack spell to 30 feet and no farther
   await pay("Distant Spell");
   kit.place(foe.id, 17, 4);
   assert.notEqual((await grasp(15, 4, 4)).ok, true, "35 feet is too far");
+});
+
+// "you can add your Charisma modifier to one damage roll of that spell"
+// (Elemental Affinity), "you can add your Intelligence modifier to one damage
+// roll of any wizard evocation spell you cast" (Empowered Evocation).
+await test("Elemental Affinity and Empowered Evocation ride one damage roll of a casting: one ray of Scorching Ray, one call of Magic Missile", async () => {
+  const [foe] = await stage();
+  const charisma = Math.floor((sheetOf(sorcerer).abilities.cha - 10) / 2);
+  const intellect = Math.floor((sheetOf(wizard).abilities.int - 10) / 2);
+  world.patch(sorcerer.id, { features: [...sheetOf(sorcerer).features, { name: "Dragon Ancestor: Red", source: "choice" }, { name: "Elemental Affinity", source: "subclass" }] });
+  world.patch(wizard.id, { features: [...sheetOf(wizard).features, { name: "Empowered Evocation", source: "subclass" }] });
+  const hpOf = () => kit.enemy(foe.id).currentHp;
+  const taken = async (run) => {
+    const before = hpOf();
+    const out = await run();
+    return [before - hpOf(), JSON.stringify(out.result)];
+  };
+  const ray = { characterId: sorcerer.id, attacks: [{ targetEnemyId: foe.id, spell: "Scorching Ray", level: 2 }] };
+  // The first ray misses, so the second is the damage roll that takes it.
+  assert.equal((await taken(() => call(sorcerer, "pc_attack", ray, 2)))[0], 0);
+  assert.equal((await taken(() => sameTurn("pc_attack", ray, 15, 3, 3)))[0], 6 + charisma);
+  const third = await taken(() => sameTurn("pc_attack", ray, 15, 3, 3));
+  assert.equal(third[0], 6, third[1]);
+  assert.doesNotMatch(third[1], /Elemental Affinity: \+/);
+  // Three rays of a new casting in one call.
+  const volley = await taken(() => call(sorcerer, "pc_attack", { characterId: sorcerer.id, attacks: [0, 1, 2].map(() => ray.attacks[0]) }, 15, 3, 3, 15, 3, 3, 15, 3, 3));
+  assert.equal(volley[0], 18 + charisma, volley[1]);
+  // Three darts, a call each: three d4 + 1, and the Intelligence once.
+  const dart = { characterId: wizard.id, targetEnemyId: foe.id, spell: "Magic Missile", level: 1, darts: 1 };
+  const darts = [await taken(() => call(wizard, "cast_at_enemy", dart, 2)), await taken(() => sameTurn("cast_at_enemy", dart, 4)), await taken(() => sameTurn("cast_at_enemy", dart, 3))];
+  assert.deepEqual(darts.map(([dealt]) => dealt), [3 + intellect, 5, 4], JSON.stringify(darts));
+  assert.equal((await taken(() => call(wizard, "cast_at_enemy", dart, 2)))[0], 3 + intellect, "a new casting has its own");
+  // The card counts it once: a ray's own dice, and the bonus said beside them.
+  assert.equal(cardOf(sorcerer, "Scorching Ray").damage, "2d6");
+  assert.match(cardOf(sorcerer, "Scorching Ray").description, new RegExp(`first ray that hits deals \\+${charisma} damage`));
+});
+
+await test("On real dice a casting's second ray to hit goes without the bonus the first took", async () => {
+  const [foe] = await stage();
+  world.patch(sorcerer.id, { features: [...sheetOf(sorcerer).features, { name: "Dragon Ancestor: Red", source: "choice" }, { name: "Elemental Affinity", source: "subclass" }] });
+  const charisma = Math.floor((sheetOf(sorcerer).abilities.cha - 10) / 2);
+  await onRealDice(sorcerer, async ({ waiting, enter }) => {
+    const ray = { targetEnemyId: foe.id, spell: "Scorching Ray", level: 2 };
+    await call(sorcerer, "pc_attack", { characterId: sorcerer.id, attacks: [ray] });
+    for (const d20 of [2, 15, 15]) {
+      if (d20 !== 2) await sameTurn("pc_attack", { characterId: sorcerer.id, attacks: [ray] });
+      await enter(waiting("attack")[0], d20);
+      for (const damage of waiting("damage")) await enter(damage, 3, 3);
+    }
+  });
+  assert.equal(200 - kit.enemy(foe.id).currentHp, 12 + charisma);
 });
 
 await finish();

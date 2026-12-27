@@ -25,6 +25,7 @@
 // module reads the live state and writes the spend. It must not import
 // mutations.ts (which imports it).
 
+import { withCastBonus } from "@/lib/dm/cast-bonus";
 import { READING_THOUGHTS, isSuggestion, readsThoughts } from "@/lib/dm/read-thoughts";
 import { clearCastMarks, factsAsCast, metamagicPaid, settleTwin } from "@/lib/dm/mt-srd-metamagic";
 import { boonAtCast } from "@/lib/dm/ar-ws-lunar-boons";
@@ -225,7 +226,7 @@ function openItemShares(encounter: Encounter, sheet: CharacterSheet, name: strin
   if (!budget) {
     return {};
   }
-  storeBudget(encounter, withOpenCast(budget, { spell: name, slotLevel: cast.level, left, item: cast.item }));
+  storeBudget(encounter, withOpenCast(withCastBonus(budget, name), { spell: name, slotLevel: cast.level, left, item: cast.item }));
   const list = mech?.attacks ? "pc_attack's attacks" : mech?.resolution === "heal" ? "heal's targets" : "cast_at_enemy's targets";
   return {
     uses,
@@ -962,7 +963,7 @@ export function castSpell(
     result.metamagic = twin.note;
   }
   if (turn.kind === "budget" && encounter) {
-    let budget = turn.budget;
+    let budget = withCastBonus(turn.budget, name);
     // aoe_damage resolves every creature in the area in its one call, so
     // nothing of the casting is left open for a second call to reuse.
     const shares = via === "aoe" ? 1 : ownShares + (twin?.extra ?? 0);

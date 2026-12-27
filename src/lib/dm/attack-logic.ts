@@ -120,6 +120,9 @@ export type AttackProfile = {
   // The weapon's own properties (light, loading, two-handed...), for the
   // rules about hands and turns (src/lib/dm/attack-rules.ts).
   properties?: string[];
+  // The spell whose one bonus to a damage roll (cast-bonus.ts) is in
+  // damageExpression: the hit that rolls it uses it.
+  castBonus?: string;
   // Human-readable notes for the tool result ("Archery: +2 to hit").
   riderNotes: string[];
   // Thrown, it comes back to the hand: never spent from the sheet (Elemental

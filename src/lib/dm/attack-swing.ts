@@ -4,6 +4,7 @@
 // roll it asks for. pc-attack-resolve.ts calls it with the server's d20,
 // pc-attack-parked.ts with the player's; attack-blow.ts lands the damage.
 
+import { takeCastBonus } from "@/lib/dm/cast-bonus";
 import { markDefenderCommanded } from "@/lib/dm/defender-dodge";
 import { empoweredRoll } from "@/lib/dm/mt-srd-metamagic";
 import { SPELL_HIT } from "@/lib/dm/genre-a-cyberpunk-spends";
@@ -314,6 +315,11 @@ export function hitSwing(scene: SwingScene, record: AttackRecord, judged: Judged
   }
   let expression = record.damageExpression;
   const riders = [...(record.riders ?? [])];
+  // This is the damage roll that takes the casting's bonus: a later ray is
+  // planned without it (pc-attack-profile.ts).
+  if (record.castBonus) {
+    takeCastBonus(campaign.id, sheet.id, record.castBonus);
+  }
   let stunDc: number | undefined;
   let maneuverPaid = record.maneuver !== undefined && !record.onHit?.maneuver;
   if (record.onHit) {

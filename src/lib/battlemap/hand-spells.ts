@@ -372,8 +372,11 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   const bonus = damage && !heals && !beam && mech.damageType
     ? spellDamageRiders(sheet, { school: fact.school || bundledSpellSchool(name), damageType: mech.damageType, secondType: mech.secondType, level: fact.level, classes: facts?.classes?.map((entry) => textKey(entry)) })
     : null;
-  const typed = damage ? typedDice(damage, mech, bonus, t, locale) : "";
-  if (damage && bonus) {
+  // Rays each roll their own damage, and the bonus is one roll's
+  // (cast-bonus.ts): the card shows a ray's dice and says the bonus beside them.
+  const onOneRay = bonus && mech.attacks ? addFlat([...bonus.dice, ...bonus.diceSecond].join("+"), bonus.flat + bonus.flatSecond).replace(/^\+/, "") : "";
+  const typed = damage ? typedDice(damage, mech, onOneRay ? null : bonus, t, locale) : "";
+  if (damage && bonus && !onOneRay) {
     damage = addFlat([damage, ...bonus.dice, ...bonus.diceSecond].join("+"), bonus.flat + bonus.flatSecond);
   }
   // A spell attack carries what pc_attack adds to any attack its caster
@@ -488,6 +491,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
         forcesSave: Boolean(save),
         rounds: () => mech.buff?.rounds ?? mech.condition?.rounds ?? bakedSpellDuration(name),
       });
+  if (onOneRay) notes.unshift(t("The first ray that hits deals +{bonus} damage.", { bonus: onOneRay }));
   if (melee && !metamagic?.range) notes.unshift(t("Melee spell attack: a creature beside you."));
   if (metamagic?.notes.length) notes.unshift(...metamagic.notes);
   if (stored) {
