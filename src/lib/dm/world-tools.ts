@@ -1,3 +1,4 @@
+import { clockTimeOf, minutesUntil } from "@/lib/dm/scene-time-logic";
 import { turnLedger, writeTurnLedger } from "@/lib/dm/turn-marks";
 import { authoredPaceFactor } from "@/lib/srd/authored-effects";
 import { z } from "zod";
@@ -233,7 +234,7 @@ export const worldTools: ToolDef[] = [
     function: {
       name: "pass_time",
       description:
-        "Move the in-world clock forward when nothing else accounts for the time (waiting out a storm, a long conversation); a night's sleep is take_rest. Pass all the time the story tells. Travel, rests and downtime already advance the clock themselves, so do not call it alongside them. Time only moves forward.",
+        "Move the in-world clock forward (waiting until an hour, hours of talk or work); a night's sleep is take_rest. Travel, rests and downtime move the clock themselves. Time only moves forward.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -244,11 +245,12 @@ export const worldTools: ToolDef[] = [
             enum: ["minutes", "hours", "days", "weeks"],
             description: "Unit of the amount. Default: 'hours'.",
           },
+          until: { type: "string", description: "Or the clock time to wait until: '23:00'." },
           water: WATER_PROPERTY,
           meal: MEAL_PROPERTY,
           reason: { type: "string", description: "Short note on what filled the time." },
         },
-        required: ["amount"],
+        required: [],
       },
     },
   },
@@ -575,8 +577,10 @@ function tableNote(campaign: Campaign, content: string) {
 }
 
 const passTimeSchema = z.object({
-  amount: z.coerce.number().int().min(1).max(10000),
+  amount: z.coerce.number().int().min(1).max(10000).optional(),
   unit: z.enum(ADVANCE_UNITS).default("hours"),
+  // A clock time to wait until, in place of an amount ("23:00").
+  until: fittedText(20).optional(),
   water: z.enum(["plenty", "half", "none"]).optional(),
   meal: mealArg.optional(),
   reason: fittedText(200).optional(),
@@ -607,10 +611,20 @@ export function handlePassTime(
   try {
     args = passTimeSchema.parse(JSON.parse(rawArguments || "{}"));
   } catch (error) {
-    const refused = badArguments(`Invalid arguments: pass_time needs an amount and a unit.`, error, rawArguments);
+    const refused = badArguments(`Invalid arguments: pass_time needs an amount and a unit, or until with a clock time.`, error, rawArguments);
     return { ...refused, error: `${refused.error}${mealRefused(rawArguments) ? ` ${MEAL_REFUSAL}` : ""}` };
   }
-  const span = advance(0, args.amount, args.unit);
+  // "Wait until 11 at night" is a clock time, and the sum to it is the
+  // server's: asked for hours, a storyteller told to wait until evening slept
+  // the party at once instead (arc run 2026-12-26, #27).
+  const untilMinute = args.until?.trim() ? clockTimeOf(args.until) : null;
+  if (args.until?.trim() && untilMinute === null) {
+    return { error: `pass_time's until is a clock time such as "23:00" or "6am"; "${args.until.trim()}" is not one. Send it again, or an amount and a unit. Nothing moved: the clock is as it was.`, retry: true };
+  }
+  if (untilMinute === null && args.amount === undefined) {
+    return { error: `pass_time needs an amount (with a unit), or until with a clock time such as "23:00". Nothing moved: the clock is as it was.`, retry: true };
+  }
+  const span = untilMinute !== null ? advance(0, minutesUntil(getClock(campaign.id).instant, untilMinute), "minutes") : advance(0, args.amount ?? 1, args.unit);
   if ("error" in span) {
     return span;
   }
