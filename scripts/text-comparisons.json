@@ -39,6 +39,7 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/dm/arc-story-logic.ts#str-eq": [["key",3,"the stored gender ids (Female, Male, Nonbinary: engine vocabulary), and fixed patterns over a name as written (its capitalised words, a number closing a foe's name)"]],
     "lib/dm/level-up-tracks.ts#toLowerCase": [["english-source", 1, "a stat block's printed line of condition immunities"]],
     "lib/dm/save-strain.ts#\\b": [["english-source", 4, "the words of a stat block's failed save that lays Level Up's fatigue, strife or rattled (pack text, English by source)"]],
     "lib/dm/save-strain.ts#toLowerCase": [["english-source", 4, "the words of a stat block's failed save that lays Level Up's fatigue, strife or rattled (pack text, English by source)"]],
@@ -1795,7 +1796,7 @@
     "lib/dm/arc-logic.ts#re-word": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["english-extra",1,"ARTICLE: a name's leading article in the table languages, cut before a plan's kept name is keyed; an article it does not know stays in the key, and the thread is then held for the name's own words alone"]],
     "lib/dm/arc-logic.ts#str-eq": [["key",13,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",4,"the course check's listed answers (reply enum)"]],
     "lib/dm/arc-logic.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["english-extra",1,"TITLE_WORDS: English titles a name opens with (lord, captain, elder), left out of the words a held thread is known by; a title in another language is only one more word the thread is held for, and the first narration that says it opens the thread"]],
-    "lib/dm/arc-logic.ts#toLowerCase": [["key",1,"event kind (tool-argument enum)"],["key",1,"the course check's listed answers (reply enum)"]],
+    "lib/dm/arc-logic.ts#toLowerCase": [["key",1,"event kind (tool-argument enum)"],["key",1,"the course check's listed answers (reply enum)"],["key",1,"waypoint kind (reply enum)"]],
     "lib/dm/arc-relevance.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/arc.ts#re-word": [["key",1,"the YES/NO answer ODM's own prompt asks the utility model for (protocol)"]],
     "lib/dm/arc.ts#str-key": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
@@ -2774,7 +2775,7 @@
     "lib/media-access.ts#str-eq": [["key",7,"upload paths, table names, SQLite column types, media kinds"]],
     "lib/media-queue.ts#str-eq": [["key",1,"queue lane id"]],
     "lib/model-client.ts#str-list": [["key",1,"the two fields of a streamed tool call's function, name and arguments (protocol)"]],
-    "lib/model-client.ts#re-word": [["key",6,"provider ids and endpoint paths"],["english-source",4,"the model server's own English error message, read to name the failure"],["english-source",4,"the model server's own English error message, read for the window it names and its count of the request"]],
+    "lib/model-client.ts#re-word": [["key",6,"provider ids and endpoint paths"],["english-source",6,"the model server's own English error message, read to name the failure"],["english-source",4,"the model server's own English error message, read for the window it names and its count of the request"]],
     "lib/model-client.ts#str-eq": [["key",14,"provider ids and endpoint paths"]],
     "lib/model-registry/catalog-logic.ts#[a-z]": [["key",3,"hostnames, model and provider ids, release dates"]],
     "lib/model-registry/catalog-logic.ts#localeCompare": [["key",2,"model and provider ids"]],

@@ -41,6 +41,8 @@ import { argumentsRefusal, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { fieldSheetFoes, sheetFoesByName, type SheetFoe, type SheetFoeEntry } from "@/lib/dm/sheet-foes";
 import { castMemberNamed, fieldsByName, fitStandIns, fittedLine, unknownMonsterRefusal } from "@/lib/dm/cast-foes";
+import { plannedEntry } from "@/lib/dm/planned-foes";
+import type { PlannedFoe } from "@/lib/dm/planned-foes-logic";
 import { fightingParty, keepThePeople, MAX_COMBATANTS, partyLevelsFor } from "@/lib/dm/party-budget";
 import { atTheFight } from "@/lib/dm/fight-away-logic";
 import { arrivalsFor, returningRow, survivorNamed, unknownReturning } from "@/lib/dm/foe-return";
@@ -132,6 +134,10 @@ export type ResolvedEnemyRequest = {
   // A Cast NPC with no stat block, at a challenge fitted to the party
   // (cast-foes.ts fitStandIns).
   fitted?: true;
+  // A foe the story's plan names (planned-foes.ts), fitted the same way and
+  // made as the creature the plan describes. `asked`: the challenge the GM
+  // sent for it, which it never fights above.
+  planned?: { foe: PlannedFoe; seed: string; asked?: number };
 };
 
 // The rider whose initiative each row takes, by index: a controlled mount
@@ -289,11 +295,32 @@ export function resolveEnemyRequests(
     if (!match && request.cr === undefined) {
       const standIn = campaignId ? castStandIn(campaignId, everyone, request) : null;
       if (!standIn) {
-        return { unknownMonster: request.monster };
+        // A foe the story's plan names fights as the creature made for it
+        // (planned-foes.ts): "The Wardenless" was an unknown monster, and
+        // the plan's own villain could not be fielded by its name.
+        const planned = campaignId ? plannedEntry(campaignId, request) : null;
+        if (!planned) {
+          return { unknownMonster: request.monster };
+        }
+        for (let index = 0; index < count; index += 1) {
+          field({ ...planned, group, ...toldLook(request) }, request, group);
+        }
+        continue;
       }
       // One person, whatever the count, as below.
       if (!resolved.some((entry) => entry.npcId === standIn.npcId)) {
         field(standIn, request, group);
+      }
+      continue;
+    }
+    // The plan's foe sent with a challenge of the GM's own guessing: the
+    // saga's villain went in at 11, then 9, was refused as too deadly both
+    // times, and fought as a renamed elemental. It is made for this party
+    // instead, never above the challenge asked.
+    const guessed = !match && !npc && campaignId ? plannedEntry(campaignId, request) : null;
+    if (guessed) {
+      for (let index = 0; index < count; index += 1) {
+        field({ ...guessed, group, ...toldLook(request) }, request, group);
       }
       continue;
     }
@@ -377,7 +404,9 @@ function castStandIn(campaignId: string, cast: readonly Npc[], request: EnemyReq
   if (!campaign) {
     return null;
   }
-  const entry: ResolvedEnemyRequest = { slug: "custom", name: request.name?.trim() || npc.name, stats: synthesizeStats(0), npcId: npc.id, fitted: true };
+  // One the plan names as a foe is made as the plan describes them.
+  const planned = plannedEntry(campaignId, { monster: npc.name })?.planned;
+  const entry: ResolvedEnemyRequest = { slug: "custom", name: request.name?.trim() || npc.name, stats: synthesizeStats(0), npcId: npc.id, fitted: true, ...(planned ? { planned } : {}) };
   fitStandIns(campaign, partyLevelsFor(campaign), [entry]);
   return entry;
 }

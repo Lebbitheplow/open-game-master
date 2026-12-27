@@ -108,6 +108,11 @@ The app handles this per request, so you do not configure it on the server:
   asks for no thinking in so many words. A model that thinks by default (Qwen3.5 on a
   stock llama-server) otherwise spent the whole 4,096-token reply of the setup call
   thinking and wrote nothing.
+- The calls that plan the story arc also carry a JSON schema of the reply they
+  expect (`response_format` with a `json_schema`; `format` on Ollama), which
+  llama.cpp turns into a grammar, so a plan cannot come back as broken JSON. A
+  server that refuses the field is asked again without it and is not sent it
+  again until Open Game Master restarts; nothing needs setting up either way.
 - A model the catalog says does not reason is not asked to think (it would only sample
   cooler for nothing). The Context panel's "Fitted to this model" lines say when that
   happened.

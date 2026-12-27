@@ -603,6 +603,60 @@ const nameTables = {};
 // Kara beside the player's Brann. The arc has a played beat, the beat in
 // play and two still ahead, for a proposal to reword, to skip and to be
 // refused on.
+// Two tables per viewport for a story plan that could not be written (the
+// arc-run fixes): one with no plan at all, and one whose first act is played
+// out with the next still a sketch. An AI narrates both and the lead steers
+// them; the scenario points them at a stand-in storyteller that answers with
+// no plan, and then with one.
+const arcPlanTables = {};
+{
+  const { normalizeStoryArc } = await import("../../src/lib/dm/arc-logic.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const make = (title) => {
+      const table = campaigns.createCampaign(world.owner.id, {
+        title,
+        description: "A fishing town on a cold black lake, and a bell that rings under it.",
+        theme: "high-fantasy",
+        maxPlayers: 6,
+        startingLevel: 3,
+        difficulty: "normal",
+        gameSettings: { ttsEnabled: false, campaignLength: "short" },
+      });
+      campaigns.setCampaignStatus(table.id, "active");
+      sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Grusha Ashtusk", class: "barbarian", level: 3 }));
+      return table;
+    };
+    const bare = make(`No Plan Table (${viewport})`);
+    const waiting = make(`Next Act Table (${viewport})`);
+    campaigns.setStoryArc(
+      waiting.id,
+      normalizeStoryArc({
+        premise: "A bell that should be silent has begun to ring beneath the black lake.",
+        antagonist: "The Tidefather, bound beneath the drowned chapel.",
+        acts: 1,
+        beats: [
+          { text: "The party arrives on the evening ferry.", status: "done", act: 1 },
+          { text: "The drowned undercroft is found beneath the ferry house.", status: "done", act: 1 },
+        ],
+        cast: [{ id: "np1", name: "Ferryman Corl", role: "old ferryman", agenda: "row one last passenger across", status: "active" }],
+        events: [{ id: "ev1", kind: "ally", name: "Corl rows them out", detail: "He knows the drowned streets", trigger: "the party asks", actHint: 1, status: "pending" }],
+        saga: {
+          title: "The Drowned Bell",
+          plannedActs: 2,
+          sketches: [
+            { act: 1, milestone: "The undercroft is found", title: "Water Walkers", status: "detailed" },
+            { act: 2, milestone: "The drowned quarter is crossed", title: "The Flooded Quarter", place: "The drowned old quarter", boss: { name: "The Wardenless", detail: "A skeletal automaton" }, status: "sketch" },
+          ],
+          finaleBoss: { name: "The Wardenless", detail: "A skeletal automaton" },
+          sagaIndex: 1,
+          priorSagas: [],
+        },
+      }),
+    );
+    arcPlanTables[viewport] = { bare: bare.id, waiting: waiting.id };
+  }
+}
+
 const planTables = {};
 {
   const { normalizeStoryArc } = await import("../../src/lib/dm/arc-logic.ts");
@@ -6952,6 +7006,7 @@ const ids = {
   dictionaryTables,
   nameTables,
   planTables,
+  arcPlanTables,
   pacts: pactTables,
   pip: pip.id,
   // Issue 548's made-up world, one table per viewport.
@@ -7056,6 +7111,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(romanceTables).map(([viewport, table]) => [table.id, `Romance Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(nameTables).map(([key, id]) => [id, key.endsWith("Gm") ? `Names GM Table (${key.slice(0, -2)})` : `Names Table (${key})`])),
     ...Object.fromEntries(Object.entries(planTables).map(([viewport, id]) => [id, `Plan Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(arcPlanTables).flatMap(([viewport, tables]) => [[tables.bare, `No Plan Table (${viewport})`], [tables.waiting, `Next Act Table (${viewport})`]])),
     ...Object.fromEntries(Object.entries(stopTables).map(([viewport, id]) => [id, `Stop Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(questTables).map(([viewport, table]) => [table.id, `Quest Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(wardrobe).map(([viewport, id]) => [id, `Wardrobe (${viewport})`])),

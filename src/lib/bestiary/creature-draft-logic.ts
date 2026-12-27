@@ -51,7 +51,10 @@ export type Sense = (typeof SENSES)[number];
 
 export const IDEA_MAX = 300;
 
-export type DraftInput = { idea: string; cr: number; role: DraftRole; environment: Environment };
+// `type`: the kind of creature, when whoever asks already knows it (a foe a
+// story's plan named, src/lib/dm/planned-foes-logic.ts); a rolled draft
+// otherwise reads it from the idea or draws it from the place.
+export type DraftInput = { idea: string; cr: number; role: DraftRole; environment: Environment; type?: CreatureType };
 
 export type DraftPicks = {
   name: string;
@@ -312,7 +315,7 @@ export function ideaType(idea: string): CreatureType | null {
 }
 
 export function rollPicks(input: DraftInput, rng: Rng): DraftPicks {
-  const type = ideaType(input.idea) ?? from(rng, ENV_TYPES[input.environment]);
+  const type = input.type ?? ideaType(input.idea) ?? from(rng, ENV_TYPES[input.environment]);
   const sizeRank = Math.max(0, Math.min(SIZES.length - 1, Math.round(1 + Math.min(4, input.cr / 5) + (rng() - 0.5))));
   const humanoid = type === "humanoid";
   const classId = humanoid ? from(rng, CLASS_KIT_OPTIONS.filter((klass) => DRAFT_CLASSES.includes(klass.id) && klass.hitDie >= 8)).id : null;
