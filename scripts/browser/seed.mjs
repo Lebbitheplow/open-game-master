@@ -6418,6 +6418,14 @@ const bench2Titles = {};
     if (!peek.ok || !(peek.result?.autoFailed ?? peek.autoFailed)) {
       throw new Error(`Wren's look in the dark did not fail outright: ${JSON.stringify(peek).slice(0, 300)}`);
     }
+    // The storyteller's failure for the dark, with no light named for what is
+    // looked at, waits for the end of its turn (invoke-roll.ts holdAutoFail):
+    // the same check may come again and roll. This turn ends here, standing
+    // by it, and the line is told as a turn's end tells it.
+    const { postHeldAutoFails } = await import("../../src/lib/dm/invoke-roll.ts");
+    if (postHeldAutoFails(turn.id) !== 1) {
+      throw new Error("Wren's failure in the dark was not told as her turn ended");
+    }
     bench2.autofail[viewport] = { id: table.id, name: wren.name };
   }
   // act-milestone-line (190): an act has just ended at a table the AI
