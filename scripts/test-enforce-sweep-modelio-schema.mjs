@@ -613,6 +613,51 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// Where the leader stands (issue 1501, step 5): the same busiest table with a
+// captain over the enemies, so the board stood a leader behind its own as the
+// fight opened. That is a trade of squares on the board and nothing else: the
+// storyteller's call has no tool and no field for it, and the board it is
+// sent is the one it was always sent.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { leaderOf } = await import("../src/lib/dm/morale-logic.ts");
+  const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/battle-maps.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight([...busiest.fight, { monster: "bandit-captain", count: 1 }], { heroFaces: { [heroes[0].id]: 20 } });
+  const fielded = listEnemies(tableWorld.encounter().id);
+  const leaderId = leaderOf(fielded.map((enemy) => ({ id: enemy.id, cr: enemy.cr })));
+  const tokens = listTokens(getBattleMapForEncounter(tableWorld.encounter().id).id);
+  const party = tokens.filter((token) => token.kind === "pc");
+  const tiles = (id) => {
+    const token = tokens.find((entry) => entry.refId === id);
+    return Math.min(...party.map((hero) => Math.max(Math.abs(hero.x - token.x), Math.abs(hero.y - token.y))));
+  };
+  const behind = leaderId !== null && fielded.every((enemy) => tiles(enemy.id) <= tiles(leaderId));
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /leader|stands/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a fight whose ${fielded.length} enemies opened with their captain stood behind them: call ${need} tokens, 0 of them for where it stands, ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:leader-stands", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(behind, "the board stood the captain behind the ones it leads, so the rule ran on this table");
+    assert.deepEqual(fields, [], "where a leader stands is no tool and no field of one");
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 // The table's own languages (issue 1609): the same busiest table with two
 // workshop languages at the longest they can be written. While neither is in
 // play the call carries nothing of them; with every enemy speaking both it
