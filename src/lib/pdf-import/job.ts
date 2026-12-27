@@ -22,6 +22,10 @@ import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { runInUsageScope } from "@/lib/usage/scope";
 import { settleItemsAndSpells, settleMonsters } from "@/lib/pdf-import/equivalents";
 import { letteringOf, withStory, wordlessPages } from "@/lib/pdf-import/story-logic";
+import { isScanned, mendScans } from "@/lib/pdf-import/scan-words-logic";
+import { matchCreature } from "@/lib/pdf-import/srd-match";
+import { withoutCreatures } from "@/lib/pdf-import/creature-people-logic";
+import { vocabulary } from "@/lib/pdf-import/vocabulary";
 import { settleNames } from "@/lib/pdf-import/matches";
 import { withoutExtension } from "@/lib/pdf-import/book-title-logic";
 import { buildDraftFromBlocksSliced, buildDraftSliced, type Draft } from "@/lib/pdf-import/draft-logic";
@@ -124,7 +128,9 @@ async function runImport(id: string): Promise<void> {
       if (draft.system === "unknown") draft.system = "5e";
     } else {
       setImportState(id, { step: "Reading the book's layout", done: 0, total: 0 });
-      const pages = readPages(id);
+      const read = readPages(id);
+      // A scan's words, put right where its reader misread them.
+      const pages = read.some(isScanned) ? mendScans(read, vocabulary()) : read;
       if (!pages.length) {
         setImportState(id, { state: "failed", reason: "No pages arrived from this book. Pick the PDF again." });
         return;
@@ -214,9 +220,12 @@ async function readWithModel(item: PdfImport, draft: Draft): Promise<Draft | nul
   }
   const read = chunks.filter(answered).map((chunk) => ({ chunk, found: answers[keyOf(chunk)] as ChunkFindings }));
   const failed = chunks.length - read.length;
+  // A creature the model listed as a person is only a creature, by the book's
+  // own blocks or the rules'.
   const merged = mergeFindings(draft, read.length ? read : [{ chunk: chunks[0], found: NO_FINDINGS }]);
   return {
     ...merged,
+    records: withoutCreatures(merged.records, merged.sections, (name) => matchCreature(name)?.via === "exact"),
     model: {
       used: true,
       chunks: chunks.length,

@@ -80,12 +80,13 @@ export const pictureSchema = z.object({
   pw: z.number().int().min(0).max(100_000),
   ph: z.number().int().min(0).max(100_000),
   hash: z.string().regex(/^[0-9a-f]{0,32}$/),
-  // A page drawn as lines rather than pasted in as a picture (a vector
-  // map): the page itself was rendered to make it.
+  // Rendered from the page where it stands: a page drawn as lines rather
+  // than pasted in as a picture (a vector map), a map stored in tiles, or a
+  // scan stored in layers.
   drawn: z.boolean().default(false),
   // A scanned page: one picture of the whole page, the words a hidden text
   // layer over it. `of` names that page picture when this one is a part of
-  // it cut out where no words are (the art and maps a scan holds).
+  // it where no words are (the art and maps a scan holds).
   scan: z.boolean().default(false),
   of: z.string().regex(/^[a-z0-9_-]{1,40}$/i).optional(),
   // Squares ruled over the picture in lines of the page's own, in page

@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { PDFDocument, setGraphicsState, StandardFonts } from "pdf-lib";
 import { suite } from "./lib/enforce-harness.mjs";
 import { gridMap, png } from "./lib/pdf-fixture.mjs";
+import { book, FONTS, page, picture, title, upload } from "./lib/pdf-pages.mjs";
 import { readPdfInNode } from "./lib/pdf-read-node.mjs";
 import { layoutBlocks } from "../src/lib/pdf-import/layout-logic.ts";
 import { buildDraft } from "../src/lib/pdf-import/draft-logic.ts";
@@ -23,35 +24,6 @@ import { areaOf } from "../src/lib/pdf-import/tables-logic.ts";
 
 const { test, finish } = suite("test-pdf-books");
 
-// ---- a page set by hand ----
-
-const FONTS = [{ name: "Serif", bold: false, italic: false }, { name: "Serif-Bold", bold: true, italic: false }];
-const WIDE = 0.5;
-// Lines of words top down: a string is a paragraph of the book's own size,
-// ["words", { z, bold, x, y, gap }] anything else.
-function page(n, lines, more = {}) {
-  const runs = [];
-  let y = 80;
-  for (const line of lines) {
-    const [text, { z = 10, bold = false, x = 60, gap = z * 0.9, y: at } = {}] = Array.isArray(line) ? line : [line];
-    y = at ?? y + gap;
-    const fits = Math.floor((552 - x) / (z * WIDE));
-    let row = "";
-    const put = () => {
-      runs.push({ s: row, x, y, w: row.length * z * WIDE, z, f: bold ? 1 : 0 });
-      y += z * 1.25;
-      row = "";
-    };
-    for (const word of text.split(" ")) {
-      if (row && row.length + 1 + word.length > fits) put();
-      row = row ? `${row} ${word}` : word;
-    }
-    put();
-  }
-  return { n, w: 612, h: 792, runs, boxes: [], pictures: [], ...more };
-}
-const title = (text, z = 20) => [text, { z, bold: true, gap: z * 1.4 }];
-const book = (pages, more = {}) => ({ fileName: "book.pdf", title: "The Test", pageCount: pages.length, outline: [], fonts: FONTS, pages, ...more });
 const blocksOf = (...pages) => layoutBlocks(pages, FONTS);
 const headings = (blocks) => blocks.filter((block) => block.kind === "heading").map((block) => block.text);
 const read = (pages, more, pictures = []) => withStory(buildDraft(book(pages, more), pictures));
@@ -286,8 +258,6 @@ await test("A person or a room the model names in other words is the one the boo
 
 // ---- maps and pictures ----
 
-const picture = (id, more = {}) => ({ id, x: 80, y: 160, w: 450, h: 450, pw: 900, ph: 900, hash: "", drawn: false, scan: false, ...more });
-const upload = (number, one) => ({ picture: one, page: number, width: 900, height: 900, grid: null });
 const kinds = (pages, uploads) => describePictures(pages, uploads).map((each) => [each.id, each.kind, each.title ?? ""]);
 
 await test("Maps gathered at the back are maps by the page that says so, each with its place's name; a contents page starts none.", () => {

@@ -1,3 +1,4 @@
+import { pictureRecords } from "./picture-records-logic.ts";
 import type { MatchAsk } from "./match-logic.ts";
 import type { Block } from "./layout-logic.ts";
 import { layoutWork } from "./layout-logic.ts";
@@ -59,6 +60,9 @@ export type KeptPicture = {
   // which is no name for it, and the heading it stands under.
   squares?: boolean;
   title?: string;
+  // The title is the map's own (its caption, its page's heading, its
+  // bookmark), not the chapter's it is printed in.
+  named?: boolean;
 };
 
 export type Draft = {
@@ -97,7 +101,7 @@ export type Draft = {
 };
 
 export const LORE_MAX = 20_000;
-const SOURCE_MAX = 1_200;
+export const SOURCE_MAX = 1_200;
 const LORE_LIMIT = 480;
 
 const plain = (text: string) => text.replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
@@ -124,7 +128,7 @@ export function loreCategory(title: string): string {
   return "other";
 }
 
-function clip(text: string, max: number): string {
+export function clip(text: string, max: number): string {
   if (text.length <= max) return text;
   const cut = text.lastIndexOf("\n\n", max);
   return (cut > max * 0.6 ? text.slice(0, cut) : text.slice(0, max)).trim();
@@ -145,8 +149,6 @@ export function parts(text: string, max: number): string[] {
   return out;
 }
 
-// A section's title, or the last line of one that runs over two.
-const isTitled = (title: string, line: string) => textKey(plain(title)) === textKey(plain(line)) || textKey(plain(title)).endsWith(` ${textKey(plain(line))}`);
 const pagesOf = (blocks: Block[]) => [...new Set(blocks.map((block) => block.page))].sort((a, b) => a - b);
 
 function monsterRecord(found: FoundStatBlock, used: Set<string>): DraftRecord {
@@ -355,74 +357,7 @@ export function* draftFromBlocksWork(printed: Block[], reading: DraftHead, pictu
   }
   records.push(...(yield* mergeLore(loreCandidates, LORE_LIMIT)));
 
-  // Pictures: maps become battle maps (with their grid when one was found),
-  // the rest art, each under the section it was printed in.
-  const sectionAt = (page: number): Section | undefined =>
-    [...sections].reverse().find((section) => section.id !== 0 && section.pageStart <= page && section.pageEnd >= page) ?? sections.find((section) => section.pageStart <= page);
-  const placeNamed = (title: string): string | undefined => {
-    const wanted = textKey(plain(title));
-    const places = records.filter((record) => record.kind === "location").map((record) => ({ key: record.key, name: textKey(plain(record.name)) }));
-    return (places.find((place) => place.name === wanted) ?? places.find((place) => place.name.length >= 6 && (wanted.includes(place.name) || place.name.includes(wanted))))?.key;
-  };
-  for (const picture of pictures) {
-    yield;
-    if (picture.kind === "backdrop") continue;
-    const section = sectionAt(picture.page);
-    const near = plain(picture.near).slice(0, 100);
-    if (picture.kind === "map") {
-      const caption = plain(picture.near).slice(0, 1_000);
-      const own = picture.title ? sections.find((entry) => isTitled(entry.title, picture.title!) && entry.pageStart <= picture.page && entry.pageEnd >= picture.page) : undefined;
-      const name = titleCase((picture.squares ? own?.title : undefined) ?? picture.title ?? "").slice(0, 110) || ((picture.squares || near.length > 60 ? "" : near) || (section?.id ? section.title : title)).slice(0, 110);
-      const check: string[] = [];
-      if (!picture.grid) check.push("No grid was found on this picture; set the map's scale in the map editor.");
-      else if (picture.grid.confidence < 0.4) check.push("The grid size is a guess; check the map's scale in the map editor.");
-      const at = own ?? section;
-      let site = at ? (siteOfSection.get(at.id) ?? siteOfSection.get(at.parent ?? -1)) : undefined;
-      // A map at the back of the book is of the place it is named for.
-      if (!site && picture.title) site = placeNamed(picture.title);
-      // A battle map under a heading of its own is that place, though the
-      // book keys no rooms on it.
-      if (!site && own && picture.squares) {
-        site = uniqueKey(`location:${slug(own.title)}`);
-        siteOfSection.set(own.id, site);
-        const words = sectionText(own, lifted);
-        records.push({
-          key: site,
-          kind: "location",
-          name: titleCase(own.title).slice(0, 120),
-          pages: [own.pageStart, own.pageEnd].filter((page, index, all) => all.indexOf(page) === index),
-          source: clip(words, SOURCE_MAX),
-          check: [],
-          include: true,
-          from: "book",
-          data: { layoutDescription: clip(words, 8_000), partOf: "", connections: [] },
-        });
-      }
-      records.push({
-        key: uniqueKey(`map:${slug(name)}`),
-        kind: "map",
-        name: /map/i.test(name) ? name : `Map: ${name}`.slice(0, 120),
-        pages: [picture.page],
-        source: picture.squares ? caption : near,
-        check,
-        include: true,
-        from: "book",
-        data: { picture: picture.id, grid: picture.grid, keys: picture.keys, width: picture.width, height: picture.height, site: site ?? "", ...(picture.squares ? { caption } : {}) },
-      });
-    } else {
-      records.push({
-        key: uniqueKey(`art:${picture.id}`),
-        kind: "art",
-        name: (near || `Illustration, page ${picture.page}`).slice(0, 120),
-        pages: [picture.page],
-        source: near,
-        check: [],
-        include: true,
-        from: "book",
-        data: { picture: picture.id, section: section?.id ?? 0 },
-      });
-    }
-  }
+  yield* pictureRecords(pictures, { title, sections, records, siteOfSection, lifted, uniqueKey });
 
   // One storyboard card per chapter, in book order, each opening on the
   // chapter's first words and its first read-aloud text.

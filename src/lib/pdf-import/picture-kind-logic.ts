@@ -1,11 +1,12 @@
 import type { KeptPicture } from "./draft-logic.ts";
 import type { GridGuess } from "./grid-find-logic.ts";
 import { bodySize } from "./layout-logic.ts";
+import { captionLines, headingsOver, mapName, nameIn, pageTitles, readable } from "./map-name-logic.ts";
+import { evidentMap } from "./map-evidence-logic.ts";
 import { boardSquares, captionGrid, edgeCoordinates, placesIn, saysSquares, type Coordinates } from "./map-grid-logic.ts";
-import { bookPages, FEW, isSheet, isTitleLine, mapPagesIn, mapTitle, onePageMaps, saysMap, type BookPage } from "./map-page-logic.ts";
+import { bookPages, isSheet, mapPagesIn, mapTitle, onePageMaps, saysMap, type BookPage } from "./map-page-logic.ts";
 import { isScanPicture } from "./picture-logic.ts";
 import type { Picture, ReadPage } from "./reading.ts";
-import { readsAsProse, type PrintedLine } from "./runs-logic.ts";
 
 // What each picture kept from a book is (a map, art, or what the page is
 // printed on) and what it is called, from where it sits and the words
@@ -13,7 +14,9 @@ import { readsAsProse, type PrintedLine } from "./runs-logic.ts";
 // page's reader has the pixels. Pure.
 
 export type PictureKind = "map" | "art" | "backdrop";
-export type PictureUpload = { picture: Picture; page: number; width: number; height: number; grid: GridGuess | null };
+// `look` is how much its pixels look like a map (map-look-logic.ts), from a
+// page that measured it; an older app sends none.
+export type PictureUpload = { picture: Picture; page: number; width: number; height: number; grid: GridGuess | null; look?: number | null };
 
 type Rect = Pick<Picture, "x" | "y" | "w" | "h">;
 const inside = (rect: Rect, x: number, y: number) => x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h;
@@ -38,78 +41,18 @@ export function mapKeys(page: Pick<ReadPage, "runs">, picture: Rect): Array<{ ke
   return out;
 }
 
-// ---- the words that name it ----
-
-const near = (line: PrintedLine, picture: Rect) => line.right >= picture.x - 10 && line.x <= picture.x + picture.w + 10;
-
-// A line in the middle of a paragraph: two more follow it, away from the
-// picture, at a paragraph's distance. A caption stands alone.
-function inProse(lines: PrintedLine[], line: PrintedLine, away: 1 | -1): boolean {
-  let last = line;
-  for (let more = 0; more < 2; more += 1) {
-    const next = lines
-      .filter((other) => (other.y - last.y) * away > 1 && (other.y - last.y) * away <= last.size * 1.7 && Math.abs(other.size - last.size) < 1 && other.right > last.x && other.x < last.right)
-      .sort((a, b) => (a.y - b.y) * away)[0];
-    if (!next) return false;
-    last = next;
-  }
-  return true;
-}
-
-function captionOf(page: BookPage, picture: Picture, ofMap: (words: string) => boolean): string {
-  const bottom = picture.y + picture.h;
-  const others = page.page.pictures;
-  return page.lines
-    .filter((line) => {
-      const under = line.y >= bottom && line.y <= bottom + 30;
-      const over = line.y <= picture.y && line.y >= picture.y - 24;
-      if (!under && !over) return false;
-      const squares = ofMap(line.text);
-      // A map's scale is often set from the page's edge, under a narrower map.
-      if (!near(line, picture)) return squares && !others.some((other) => near(line, other));
-      return squares || !inProse(page.lines, line, under ? 1 : -1);
-    })
-    .map((line) => line.text)
-    .join(" ")
-    .trim();
-}
-
-// The heading a picture stands under: the nearest line over it set larger
-// than the book's words.
-function headingOver(page: BookPage, picture: Picture, body: number): string {
-  // Where a page is all picture, the few words on it are its titles.
-  // A picture of the whole page has its title on it.
-  const from = picture.h >= page.page.h * 0.9 ? page.page.h * 0.25 : picture.y + 2;
-  const over = page.lines.filter((line) => line.y <= from && /\p{L}{3}/u.test(line.text) && (isTitleLine(line, body) || (page.letters < FEW && line.text.length <= 60 && !readsAsProse(line.text)))).sort((a, b) => b.y - a.y);
-  const line = over.find((entry) => near(entry, picture)) ?? over[0];
-  return line?.text.slice(0, 140) ?? "";
-}
+// ---- the words by it ----
 
 // The words printed beside a picture: a caption just under or over it, or
 // failing that the heading it stands under, or the page's biggest words.
-function wordsBy(page: BookPage, picture: Picture, body: number, ofMap: (words: string) => boolean): { near: string; captioned: boolean } {
-  const caption = captionOf(page, picture, ofMap);
-  if (caption && (caption.length <= 140 || ofMap(caption))) return { near: caption, captioned: true };
+type Words = { near: string; captioned: boolean; lines: string[] };
+function wordsBy(page: BookPage, picture: Picture, headings: string[], ofMap: (words: string) => boolean): Words {
+  const lines = captionLines(page, picture, ofMap);
+  const caption = lines.join(" ").trim();
+  if (caption && (caption.length <= 140 || ofMap(caption))) return { near: caption, captioned: true, lines };
   const biggest = [...page.lines].filter((line) => /\p{L}{3}/u.test(line.text)).sort((a, b) => b.size - a.size)[0];
-  return { near: headingOver(page, picture, body) || (biggest?.text.slice(0, 140) ?? ""), captioned: false };
+  return { near: headings[0] || (biggest?.text.slice(0, 140) ?? ""), captioned: false, lines: [] };
 }
-
-// "Appendix B: Map of the mill" is the map of the mill, and "Annexe 5 :
-// Cuisine" the kitchen's; "Appendix A: Maps" names no map at all.
-const APPENDIX = /^(?:appendix|annexe?|ap[e\u00e9]ndice|anexo|anhang|appendice|ek|\u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435)\s*(?:[A-Z]|\d{1,2}|[IVX]{1,4})?\s*[:.\u2013\u2014-]\s*/iu;
-const ONLY_MAPS = /^(?:maps?|cartes?|mapas?|karten?|mappe|haritalar|\u043a\u0430\u0440\u0442\u044b|\u5730\u56fe)[.:]?$/iu;
-export function mapName(title: string): string {
-  const own = title.replace(APPENDIX, "").trim();
-  // "Mapa. Sendero en el bosque": the word, and then the name.
-  const named = own.replace(/^(?:maps?|cartes?|mapas?|karten?)\s*[.:]\s+(?=\p{L})/iu, "").trim();
-  return ONLY_MAPS.test(named) || /^(?:appendix|annexe?|ap[e\u00e9]ndice|anhang)\b/iu.test(named) ? "" : named;
-}
-
-// Words, not what a scan's text layer makes of a drawing.
-const readable = (title: string) => (title.match(/\p{L}/gu)?.length ?? 0) >= Math.max(3, title.replace(/\s/g, "").length * 0.6);
-
-// The biggest words on a page: what a one-page adventure is called.
-const pageTitle = (page: BookPage) => [...page.lines].filter((line) => /\p{L}{3}/u.test(line.text) && line.text.length <= 60 && !/[.,;]$/.test(line.text)).sort((a, b) => b.size - a.size)[0]?.text ?? "";
 
 // ---- what it is ----
 
@@ -157,7 +100,7 @@ const lapped = (page: ReadPage, picture: Picture) =>
 type Told = {
   page: BookPage;
   upload: PictureUpload;
-  words: { near: string; captioned: boolean };
+  words: Words;
   title: string;
   // The page is one of the book's maps, or the picture a one-page
   // adventure's.
@@ -177,7 +120,7 @@ function kindOf({ page, upload, words, title, mapPage, onePage, leaflet }: Told)
   const lettersOver = over.reduce((sum, run) => sum + run.s.replace(/\s/g, "").length, 0);
   // A page drawn in lines is its map, unless it is a sheet to fill in or a
   // page of words with rules round them.
-  if (picture.drawn && share >= 0.9) return isSheet(page) || (lettersOver >= PAPER * 2 && !onePage) ? "backdrop" : "map";
+  if (picture.drawn && !picture.scan && share >= 0.9) return isSheet(page) || (lettersOver >= PAPER * 2 && !onePage) ? "backdrop" : "map";
   if (share >= 0.8 && !picture.of && (lettersOver >= PAPER || under(sheet, picture))) return "backdrop";
   if (onePage) return "map";
   if (share < 0.05 || aspect > 4) return "art";
@@ -188,7 +131,8 @@ function kindOf({ page, upload, words, title, mapPage, onePage, leaflet }: Told)
   if (lettersOver < PAPER && roomNumbers(over).size >= 3) return "map";
   // Words set all over it: a wash of colour or a torn sheet they stand on.
   const inked = over.reduce((sum, run) => sum + run.w * run.z, 0);
-  return lettersOver >= 80 && inked >= picture.w * picture.h * 0.25 ? "backdrop" : "art";
+  if (lettersOver >= 80 && inked >= picture.w * picture.h * 0.25) return "backdrop";
+  return !lapped(sheet, picture) && evidentMap(page, upload, sheet.n === 1 && !leaflet) ? "map" : "art";
 }
 
 // What the server knows of each uploaded picture once the pages are in:
@@ -214,29 +158,35 @@ export function describePictures(pages: ReadPage[], uploads: PictureUpload[], ou
     const page = coordinates ? bookPages([{ ...whole.page, runs: whole.page.runs.filter((run) => !coordinates.runs.includes(run)) }])[0] : whole;
     // A caption about the squares, or of what stands on which.
     const ofSquares = (caption: string) => saysSquares(caption) || Boolean(coordinates && placesIn(caption, coordinates).length);
-    const words = marked ? { near: marked, captioned: true } : wordsBy(page, picture, body, ofSquares);
-    const heading = headingOver(page, picture, body);
+    const headings = headingsOver(page, picture, body);
+    const heading = headings[0] ?? "";
+    const words: Words = marked ? { near: marked, captioned: true, lines: [marked] } : wordsBy(page, picture, headings, ofSquares);
     const onePage = onePagers.has(picture.id);
     const printed = printedGrid(upload, words.near, coordinates);
     const large = picture.w * picture.h >= page.page.w * page.page.h * 0.25;
     const kind = (mark && large) || printed ? "map" : kindOf({ page, upload, words, title: heading, mapPage: mapPages.has(upload.page), onePage, leaflet: pages.length <= 2 });
     const squares = kind === "map" && ofSquares(words.near);
-    const caption = words.captioned && words.near.length <= 60 ? words.near : "";
+    const captions = words.near.length <= 60 ? [words.near, ...words.lines] : words.lines;
     // On a page of maps the heading is the map's; elsewhere it is the
     // chapter's, and the caption nearer.
-    const names = onePage ? [pageTitle(page)] : mapPages.has(upload.page) && !mapTitle(caption) ? [heading, caption] : [caption, heading];
-    const title = kind !== "map" || marked ? "" : squares ? heading : (names.map(mapName).find(readable) ?? "");
+    const ofMaps = mapPages.has(upload.page);
+    const own = [words.captioned ? captions : [], ofMaps ? headings : []];
+    if (ofMaps && !mapTitle(words.near)) own.reverse();
+    const first = (lines: string[]) => lines.map(nameIn).find(Boolean) ?? "";
+    const itsOwn = onePage ? "" : first(own.flat());
+    const title = kind !== "map" ? "" : marked ? mapName(marked) : squares ? heading : itsOwn || first([...(onePage ? [] : headings), ...pageTitles(page)]);
     out.push({
       id: picture.id,
       page: upload.page,
       kind,
       width: upload.width,
       height: upload.height,
-      grid: kind === "map" ? (printed ?? upload.grid) : null,
-      keys: kind === "map" ? [...mapKeys(page.page, picture), ...(coordinates ? placesIn(words.near, coordinates) : [])] : [],
+      grid: printed ?? upload.grid,
+      keys: [...mapKeys(page.page, picture), ...(coordinates ? placesIn(words.near, coordinates) : [])],
       near: readable(words.near) || marked ? words.near : "",
       ...(squares ? { squares } : {}),
       ...(title || squares ? { title } : {}),
+      ...(marked || (title && title === itsOwn) ? { named: true } : {}),
     });
   }
   return out;

@@ -11,10 +11,10 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // One picture the page kept from the book: where it sat (reading.ts), its
-// pixel size, the grid the page found on it, and the picture itself. Kept
-// in the import's own folder under data/ (never served to anyone but its
-// importer) until the import lands, when the bundle import writes the ones
-// kept into uploads like any other picture.
+// pixel size, the grid the page found on it, how much it looks like a map,
+// and the picture itself. Kept in the import's own folder under data/ (never
+// served to anyone but its importer) until the import lands, when the bundle
+// import writes the ones kept into uploads like any other picture.
 
 const bodySchema = z.object({
   picture: pictureSchema,
@@ -25,6 +25,8 @@ const bodySchema = z.object({
     .object({ cell: z.number().min(4).max(2_000), offsetX: z.number().min(0).max(2_000), offsetY: z.number().min(0).max(2_000), confidence: z.number().min(0).max(1) })
     .nullable()
     .default(null),
+  // How much its pixels look like a map; an older app sends none.
+  look: z.number().min(-9).max(9).nullable().default(null),
   dataUrl: z.string().max(Math.ceil((MAX_IMPORT_IMAGE_BYTES * 4) / 3) + 64),
 });
 

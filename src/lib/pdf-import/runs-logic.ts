@@ -102,7 +102,10 @@ export function textOf(runs: Run[], apart = setApart(runs)): string {
 
 // Whether words set as large as a heading are a sentence all the same: a
 // box of text to read out, an advertisement, a cover's blurb.
+// An address on the web or a licence is no title either.
+const ADDRESS = /https?\s?:|\bwww\.|\b[\w.-]+@[\w-]+\.\w|\.(?:com|org|net)\b|\b(?:released|licen[sc]ed|issued) under\b|\bcreative commons?\b/i;
 export function readsAsProse(text: string): boolean {
+  if (ADDRESS.test(text)) return true;
   const count = text.split(/\s+/).filter((word) => /\p{L}/u.test(word)).length;
   if (count > 16) return true;
   if (count >= 4 && /^["\u201c]?\p{Ll}/u.test(text)) return true;

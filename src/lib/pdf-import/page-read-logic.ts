@@ -20,6 +20,7 @@ export type OpCodes = {
   constructPath: number;
   endPath: number;
   paintImageXObject: number;
+  paintImageMaskXObject: number;
   paintInlineImageXObject: number;
   fill: number;
   eoFill: number;
@@ -137,6 +138,8 @@ export function readPageFrom(source: PageSource): ReadPage {
   let letters = 0;
   let seen = 0;
   const seenUnder = new Map<string, number>();
+  // A page-wide stencil: a scan's ink, laid over its paper.
+  let inked = false;
   let paths = 0;
   const boxes: Box[] = [];
   const rules: Rule[] = [];
@@ -185,6 +188,8 @@ export function readPageFrom(source: PageSource): ReadPage {
       // A path that only clips is not drawn.
       const drawn = args[0] !== codes.endPath ? (args[1] as ArrayLike<ArrayLike<number> | null> | null | undefined)?.[0] : null;
       if (drawn && ArrayBuffer.isView(drawn)) rulesOfPath(drawn, (x, y) => toPage(...apply(ctm, x, y)), rules);
+    } else if (fn === codes.paintImageMaskXObject) {
+      if (!mask && isScanPicture({ w: source.width, h: source.height }, rectOf(ctm, 0, 0, 1, 1))) inked = true;
     } else if (fn === codes.paintImageXObject || fn === codes.paintInlineImageXObject) {
       if (fn === codes.paintImageXObject) paints += 1;
       if (mask || painted.length >= MAX_PAINTED) continue;
@@ -222,18 +227,25 @@ export function readPageFrom(source: PageSource): ReadPage {
   }
 
   // A scanned page: its one picture is the page. Its art and maps are the
-  // parts with no words on them, cut out of that picture when uploaded. A
+  // parts with no words on them, drawn from the page when uploaded. A
   // page-sized picture with the words printed on top of it is only what they
   // are printed on (parchment, a full-page painting).
   const page = { n: source.pageNumber, w: round(source.width), h: round(source.height), runs, boxes, pictures };
   const scan = pictures.find((picture) => isScanPicture(page, picture) && (seen - (seenUnder.get(picture.id) ?? 0) < letters * 0.5 || !letters));
   if (scan) {
     scan.scan = true;
+    // A scanning program stores a page in layers, the paper in one and the
+    // ink in another: only the page has the whole picture.
+    const layers = pictures.filter((picture) => picture !== scan && isScanPicture(page, picture));
+    if (layers.length || inked) {
+      scan.drawn = true;
+      for (const layer of layers) pictures.splice(pictures.indexOf(layer), 1);
+    }
     if (runs.length >= 30) {
       const regions = source.mapPage ? emptyRegions(page, 1, 25) : emptyRegions(page);
       regions.forEach((region, index) => {
         if (pictures.length >= MAX_IMAGES_PER_PAGE) return;
-        pictures.push({ id: `p${source.pageNumber}r${index}`, x: round(region.x), y: round(region.y), w: round(region.w), h: round(region.h), pw: 0, ph: 0, hash: "", drawn: false, scan: true, of: scan.id });
+        pictures.push({ id: `p${source.pageNumber}r${index}`, x: round(region.x), y: round(region.y), w: round(region.w), h: round(region.h), pw: 0, ph: 0, hash: "", drawn: true, scan: true, of: scan.id });
       });
     }
   }

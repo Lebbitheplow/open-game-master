@@ -294,7 +294,9 @@ function headingLevels(lines: Array<Line & { page: number }>, body: number): Map
   const out = new Map<number, number>();
   // A run of many big sizes collapses into three levels.
   ranked.forEach((size, index) => out.set(size, Math.min(3, index + 1)));
-  for (const size of cover) out.set(size, 1);
+  // A dungeon that opens the book has its rooms' titles there alone too: one
+  // smaller than a chapter's stands under it.
+  for (const size of cover) out.set(size, Math.min(3, 1 + ranked.filter((other) => other > size).length));
   return out;
 }
 

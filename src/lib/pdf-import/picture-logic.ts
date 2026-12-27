@@ -89,7 +89,7 @@ export function furnitureIds(pages: ReadPage[], mapPages: Set<number> = new Set(
       pagesByHash.set(picture.hash, seen);
     }
   }
-  const wholePage = (picture: Picture) => picture.drawn && !picture.hash;
+  const wholePage = (picture: Picture) => picture.drawn && !picture.hash && !picture.of;
   const drawnPages = pages.filter((page) => page.pictures.some(wholePage)).length;
   const tooManyDrawn = drawnPages > Math.max(6, pages.length * 0.2);
   const out = new Set<string>();

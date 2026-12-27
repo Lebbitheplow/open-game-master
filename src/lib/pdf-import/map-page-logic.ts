@@ -20,7 +20,7 @@ const ENDS = "(?=$|[^\\p{L}])";
 // in Spanish, and "plan" is what the heroes make.)
 const MAP_WORD = new RegExp(`${NOT_A_LETTER}(?:(?:battle ?)?maps?|floor ?plans?|cartes?|plans? d(?:e|u|es)|mapas?|planos?|(?:land|lage|gel\u00e4nde)?karten?|(?:lage|gebäude)pl[a\u00e4]ne?|grundrisse?|mapp[ae]|mapy|harita(?:s\u0131|lar|lar\u0131)?|\u043a\u0430\u0440\u0442\u0430|\u043a\u0430\u0440\u0442\u044b)${ENDS}|\u5730\u56fe|\u5730\u5716`, "iu");
 // Under a map's heading or not, these are something else to hand round.
-const OTHER = new RegExp(`${NOT_A_LETTER}(?:handouts?|letters?|messages?|notes?|posters?|cards?|sheets?|tokens?|portraits?|credits?|contents|statist?i?cs?|stats?|monsters?|creatures?|npcs?|spells?|items?|lettres?|aides? de jeu|cr\u00e9atures?|monstres?|fiches?|cartas?|mensajes?|monstruos?|criaturas?|fichas?|briefe?|nachricht(?:en)?|monster|zauber|\u043f\u0438\u0441\u044c\u043c[\u043e\u0430]|\u043c\u043e\u043d\u0441\u0442\u0440\u044b)${ENDS}`, "iu");
+export const OTHER = new RegExp(`${NOT_A_LETTER}(?:handouts?|letters?|messages?|notes?|posters?|cards?|sheets?|tokens?|portraits?|credits?|contents|statist?i?cs?|stats?|monsters?|creatures?|npcs?|spells?|items?|lettres?|aides? de jeu|cr\u00e9atures?|monstres?|fiches?|cartas?|mensajes?|monstruos?|criaturas?|fichas?|briefe?|nachricht(?:en)?|monster|zauber|\u043f\u0438\u0441\u044c\u043c[\u043e\u0430]|\u043c\u043e\u043d\u0441\u0442\u0440\u044b)${ENDS}`, "iu");
 
 export const saysMap = (words: string): boolean => MAP_WORD.test(words);
 
@@ -88,7 +88,7 @@ export function mapPagesIn(book: BookPage[], body: number): Set<number> {
 
 // "1. Entrance", "(3) The well", "B: Kitchen": a paragraph that opens on a
 // room's key.
-const KEYED = /^(?:(?:area|room)\s+)?\(?([A-Z]?\d{1,2}[a-z]?|[A-Z])(?:\)|\s?[.:\u2013-])\s*\p{L}/iu;
+export const KEYED = /^(?:(?:area|room)\s+)?\(?([A-Z]?\d{1,2}[a-z]?|[A-Z])(?:\)|\s?[.:\u2013-])\s*\p{L}/iu;
 
 // An adventure of a page or two, its rooms keyed to a drawing on it: the
 // largest picture there is the map, and others of about its size.

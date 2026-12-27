@@ -128,15 +128,14 @@ export async function sendBook(
       // its grid is looked for while the pixels are at hand. Which ones are
       // maps the server decides from the words around them.
       const big = true;
-      const of = picture.of ? page.pictures.find((candidate) => candidate.id === picture.of) : undefined;
-      const encoded = await book.encodePicture(page.n, picture, big, of);
+      const encoded = await book.encodePicture(page.n, picture, big);
       sent += 1;
       if (!encoded) continue;
       try {
         await withRetries(() =>
           call(t, `/api/pdf-imports/${id}/pictures`, {
             method: "POST",
-            body: JSON.stringify({ picture, page: page.n, width: encoded.width, height: encoded.height, grid: encoded.grid, dataUrl: encoded.dataUrl }),
+            body: JSON.stringify({ picture, page: page.n, width: encoded.width, height: encoded.height, grid: encoded.grid, look: encoded.look, dataUrl: encoded.dataUrl }),
           }),
         );
       } catch (error) {

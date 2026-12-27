@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { PDFDocument } from "pdf-lib";
 import { oneShotPdf, ownFaces, PRINTED_MAPS, printedGridPdf, withoutLetters } from "../../lib/pdf-fixture.mjs";
-import { check, eventually, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, untilStill } from "../lib.mjs";
 
 async function fileOf(name, bytes) {
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "odm-pdf-one-shot-")), name);
@@ -77,6 +77,44 @@ export default {
     check((await maps.count()) === PRINTED_MAPS.length && PRINTED_MAPS.every((map) => listed.includes(`Map: ${map.title}`)), `every battle map is one, under its place's name (${await maps.count()})`);
     await untilStill(page);
     await t.shot("pdf-one-shot-maps");
+
+    // The GM's word over the import's: an illustration made a map, and a map
+    // made an illustration again, each saying where it went.
+    const said = gridded.getByRole("status");
+    await gridded.locator("#pdf-group-art").click();
+    const sketch = gridded.locator('[data-record^="art:"]').first();
+    await sketch.waitFor({ state: "visible", timeout: 10_000 });
+    const key = await sketch.getAttribute("data-record");
+    const row = gridded.locator(`[data-record="${key}"]`);
+    await sketch.locator("button[aria-expanded]").click();
+    const isMap = row.getByRole("button", { name: "This is a map", exact: true });
+    await isMap.waitFor({ state: "visible", timeout: 10_000 });
+    await untilStill(page);
+    const box = await isMap.boundingBox();
+    check(t.viewport !== "phone" || box.height >= 40, `a finger can press it (${box.height}px)`);
+    const night = await page.evaluate(() => document.documentElement.dataset.theme ?? "");
+    for (const theme of ["light", night]) {
+      await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
+      await untilStill(page);
+      const faults = await axeViolations(page, '[data-testid="pdf-review"]');
+      check(faults.length === 0, `the review passes axe in the ${theme || "night"} theme: ${JSON.stringify(faults).slice(0, 400)}`);
+      await isMap.scrollIntoViewIfNeeded();
+      if (theme === "light") await t.shot("pdf-one-shot-is-a-map-day");
+    }
+    await isMap.scrollIntoViewIfNeeded();
+    await t.shot("pdf-one-shot-is-a-map");
+    await isMap.click();
+    await eventually(async () => /is now under/.test(await said.innerText()), { label: "the review says where the picture went", timeoutMs: 10_000 });
+    await eventually(async () => (await page.evaluate(() => document.activeElement?.id)) === "pdf-group-map", { label: "the keyboard lands on the maps", timeoutMs: 10_000 });
+    await page.keyboard.press("Enter");
+    await row.waitFor({ state: "visible", timeout: 10_000 });
+    check((await gridded.locator("#pdf-group-map").getAttribute("aria-expanded")) === "true" && (await maps.count()) === PRINTED_MAPS.length, "the picture is among the maps");
+    await untilStill(page);
+    await t.shot("pdf-one-shot-now-a-map");
+    await row.locator("button[aria-expanded]").click();
+    await row.getByRole("button", { name: "This is an illustration, not a map" }).click();
+    await eventually(async () => (await page.evaluate(() => document.activeElement?.id)) === "pdf-group-art", { label: "and back among the illustrations", timeoutMs: 10_000 });
+
     const stamp = `Bell ${t.viewport[0]}${t.app ? "a" : "w"}${Date.now().toString(36).slice(-4)}`;
     await gridded.locator("input").first().fill(stamp);
     await gridded.locator("button", { hasText: "Make the workshop" }).click();
