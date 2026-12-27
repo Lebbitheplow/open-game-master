@@ -25,7 +25,7 @@ import { settleAttackDie } from "@/lib/dm/forced-save";
 import { rollsCanWait } from "@/lib/dm/after-roll";
 import { afterToHitLanded, runQueuedParts } from "@/lib/dm/pc-attack-parts";
 import { moteAfterRoll } from "@/lib/dm/authored-mote";
-import { recordRequestedSave } from "@/lib/dm/last-save";
+import { recordRequestedSave } from "@/lib/dm/requested-save";
 import { rollExpression, type RollResult } from "@/lib/dice";
 import { heroRollTag } from "@/lib/dice-script-logic";
 import { throwDamage } from "@/lib/dm/attack-damage-dice";
@@ -280,7 +280,7 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
     // whose turn it is, as the server's throw puts it (invoke-roll.ts):
     // Vigilant Rebuke and the other answers to a save read it.
     if (pending.kind === "saving_throw" && pending.characterId && pending.dc !== null && pending.carry?.requestedSave) {
-      recordRequestedSave(campaignId, pending.characterId, pending.carry.requestedSave, roll.total >= pending.dc);
+      recordRequestedSave(campaignId, pending.characterId, pending.carry.requestedSave, roll.total >= pending.dc, pending.dc);
     }
 
     // A combatant who left the fight during the call takes no turn with them.

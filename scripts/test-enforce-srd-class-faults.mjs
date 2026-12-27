@@ -1,0 +1,192 @@
+// Faults of SRD 5.1 class play, each staged through the tools the GM and the
+// Hand call: the monk's palm, reroll and thrown-back missile, the bard's
+// dice, the warlock's sight, pact and invocations, and what starts a turn.
+//
+// Every die that decides an assertion is fed: `t` from the clause rig feeds
+// them in order, and the Hand's cards are dealt as the page deals them.
+import "./lib/enforce-world.mjs";
+import { suite } from "./lib/enforce-harness.mjs";
+import { assert, clauseRig } from "./lib/sweep-clauses-srd-rig.mjs";
+import { classFaultsHand } from "./lib/srd-class-faults-hand.mjs";
+
+const { test, finish } = suite("test-enforce-srd-class-faults");
+const rig = await clauseRig();
+const hand = await classFaultsHand();
+const worn = (...names) => names.map((name) => ({ name, qty: 1, equipped: true }));
+const UNARMED = { weapon: "unarmed strike" };
+const BOW = { name: "Shortbow", toHit: 4, damage: "1d6+2", type: "piercing", mode: "ranged", range: { normal: 80, long: 320 } };
+const last = (list) => list[list.length - 1];
+const said = (roll) => JSON.stringify([roll?.detail, roll?.words, roll?.label, roll?.reason]);
+
+const monk = (t, level, extra = {}) => t.hero({ class: "monk", level, ...extra, abilities: { str: 10, dex: 16, wis: 16, ...(extra.abilities ?? {}) } });
+const openHand = (t, level, extra = {}) => monk(t, level, { subclass: "Way of the Open Hand", ...extra });
+
+// ---- Monk ----
+
+await test("Quivering Palm asks for an unarmed strike that hit this turn", async () => {
+  for (const [what, faces, args, opens] of [
+    ["an unarmed strike that missed", [2], UNARMED, false],
+    ["a shortsword that hit", [15, 3], { weapon: "Shortsword" }, false],
+    ["an unarmed strike that hit", [15, 3], UNARMED, true],
+  ]) {
+    const t = await rig.table();
+    const who = openHand(t, 17, { equipment: worn("Shortsword") });
+    const [foe] = await t.fight([who]);
+    const swing = await t.swing(who, foe, faces, args);
+    assert.equal(swing.ok, true, swing.error);
+    const card = hand.deal(t, who).card("feature:ki:quivering-palm");
+    assert.ok(card, "no Quivering Palm card");
+    assert.equal(card.disabled === null, opens, `after ${what} the card says ${card.disabled}`);
+    const palm = await t.use(who, "Quivering Palm", { targetEnemyId: foe.id });
+    assert.equal(palm.ok, opens, `after ${what}: ${JSON.stringify(palm.error ?? palm.applied)}`);
+    assert.equal(t.used(who, "ki"), opens ? 3 : 0);
+    assert.equal(t.foeHas(foe, "quivering palm"), opens);
+  }
+});
+
+await test("An unarmed strike of the last turn opens no Quivering Palm, and one creature's hit does not open another's", async () => {
+  const t = await rig.table();
+  const who = openHand(t, 17);
+  const [foe, other] = await t.fight([who], { foes: 2 });
+  await t.swing(who, foe, [15, 3], UNARMED);
+  const wrong = await t.use(who, "Quivering Palm", { targetEnemyId: other.id });
+  assert.equal(wrong.ok, false, "vibrations in a creature nobody hit");
+  t.kit.nextRound?.();
+  t.freshTurn();
+  const late = await t.use(who, "Quivering Palm", { targetEnemyId: foe.id });
+  assert.equal(late.ok, false, "vibrations a turn after the hit");
+});
+
+await test("An opportunity attack's unarmed hit opens Quivering Palm in that turn", async () => {
+  const t = await rig.table();
+  const who = openHand(t, 17);
+  const [foe] = await t.fight([who]);
+  t.foesTurn(foe);
+  const walk = await t.invoke("move_token", { token: foe.id, x: 12, y: 5 }, [15, 3]);
+  assert.equal(walk.ok, true, walk.error);
+  assert.ok(t.enemy(foe).currentHp < 300, "the walk drew no opportunity attack that hit");
+  const palm = await t.use(who, "Quivering Palm", { targetEnemyId: foe.id });
+  assert.equal(palm.ok, true, palm.error);
+});
+
+await test("The Hand ends the vibrations: the action, a Constitution save, 0 hit points", async () => {
+  const t = await rig.table();
+  const who = openHand(t, 17);
+  const [foe] = await t.fight([who]);
+  assert.equal(hand.deal(t, who).card("feature:ki:quivering-palm:end"), null, "a card to end vibrations nobody has set");
+  await t.swing(who, foe, [15, 3], UNARMED);
+  const set = await hand.play(t, who, "feature:ki:quivering-palm", { aim: foe.id });
+  assert.equal(set.ok, true, set.error);
+  t.freshTurn();
+  const dealt = hand.deal(t, who);
+  const end = dealt.card("feature:ki:quivering-palm:end");
+  assert.equal(end.disabled, null);
+  assert.deepEqual(end.save, { ability: "CON", dc: 17 });
+  const done = await hand.play(t, who, "feature:ki:quivering-palm:end", { aim: foe.id }, [3]);
+  assert.equal(done.ok, true, done.error);
+  assert.equal(t.enemy(foe).currentHp, 0);
+});
+
+await test("Diamond Soul rerolls a failed save under its own name, on a creature's turn", async () => {
+  const t = await rig.table();
+  const who = monk(t, 14);
+  const [foe] = await t.fight([who]);
+  t.foesTurn(foe);
+  const failed = await t.roll(who, { kind: "saving_throw", ability: "wis", dc: 30 }, [3]);
+  assert.equal(failed.ok, true, failed.error);
+  assert.ok(hand.deal(t, who).card("feature:ki:diamond-soul"), "no Diamond Soul card");
+  const out = await hand.play(t, who, "feature:ki:diamond-soul", {}, [12]);
+  assert.equal(out.ok, true, out.error);
+  assert.equal(t.used(who, "ki"), 1);
+  const [reroll] = t.lastRolls(1);
+  assert.match(said(reroll), /Diamond Soul/);
+  assert.doesNotMatch(said(reroll) + JSON.stringify(out.result), /Indomitable|indomitable/);
+});
+
+await test("Empty Body is a card of the Hand: the action and 4 ki, invisible", async () => {
+  const t = await rig.table();
+  const who = monk(t, 18);
+  await t.fight([who]);
+  const out = await hand.play(t, who, "feature:ki:empty-body", {});
+  assert.equal(out.ok, true, out.error);
+  assert.equal(t.used(who, "ki"), 4);
+  assert.ok(t.has(who, "invisible"));
+  assert.equal(hand.deal(t, who).card("feature:ki:empty-body").spent, true, "the action is spent and the card stands open");
+});
+
+await test("The Hand throws a caught missile back for 1 ki", async () => {
+  const t = await rig.table();
+  const who = monk(t, 5);
+  const [foe] = await t.fight([who]);
+  t.kit.setEnemy(foe.id, { stats: { attacks: [BOW] } });
+  t.kit.place(foe.id, 9, 5);
+  t.foesTurn(foe);
+  const shot = await t.strike(foe, who, [15, 1]);
+  assert.equal(shot.ok, true, shot.error);
+  const dealt = hand.deal(t, who);
+  assert.ok(dealt.card(`reaction:deflect-missiles:${who.id}`), "no plain Deflect Missiles card");
+  const out = await hand.play(t, who, `reaction:deflect-missiles-throw:${who.id}`, { aim: foe.id }, [10, 15, 4]);
+  assert.equal(out.ok, true, out.error);
+  assert.equal(out.result.throwBack?.hit, true, JSON.stringify(out.result));
+  assert.equal(t.used(who, "ki"), 1);
+  assert.equal(t.enemy(foe).currentHp, 300 - 7);
+});
+
+// ---- A save asked for while the enemies take their turns ----
+
+// The player ends their turn: the pointer walks past the enemies to the next
+// hero, whose turn is held while the enemies take theirs.
+const enemiesDue = (t, who) => t.kit.endTurn(t.sheet(who).userId);
+const { openSaves } = await import("../src/lib/dm/last-save.ts");
+const recorded = (t) => openSaves(t.world.campaignId);
+const watcher = (t) => t.hero({ class: "paladin", subclass: "Oath of the Watchers", level: 15, abilities: { cha: 16 } });
+
+await test("A save asked for in the enemies' turns is put to the enemy whose turn it is, and Vigilant Rebuke answers it", async () => {
+  const t = await rig.table();
+  const who = watcher(t);
+  const [foe, second] = await t.fight([who], { foes: 2 });
+  enemiesDue(t, who);
+  const first = t.world.encounter().order.find((entry) => [foe.id, second.id].includes(entry.enemyId)).enemyId;
+  const made = await t.roll(who, { kind: "saving_throw", ability: "wis", dc: 5 }, [15]);
+  assert.equal(made.ok, true, made.error);
+  assert.deepEqual(recorded(t).map((save) => [save.forcer.id, save.success, save.ability]), [[first, true, "wis"]]);
+  const out = await t.invoke("use_reaction", { characterId: who.id, feature: "Vigilant Rebuke" }, [4, 5]);
+  assert.equal(out.ok, true, out.error);
+  assert.equal(t.kit.enemy(first).currentHp, 300 - 12);
+});
+
+await test("Once the first enemy of the pass has acted, the save is the next one's", async () => {
+  const t = await rig.table();
+  const who = watcher(t);
+  const foes = await t.fight([who], { foes: 2 });
+  enemiesDue(t, who);
+  const [first, next] = t.world.encounter().order.flatMap((entry) => foes.filter((foe) => foe.id === entry.enemyId));
+  t.kit.place(first.id, 6, 5);
+  const blow = await t.invoke("enemy_attack", { enemyId: first.id, targetCharacterId: who.id }, [2]);
+  assert.equal(blow.ok, true, blow.error);
+  await t.roll(who, { kind: "saving_throw", ability: "wis", dc: 5 }, [15]);
+  assert.deepEqual(recorded(t).map((save) => save.forcer.id), [next.id]);
+});
+
+await test("With the player's own dice the save is recorded as it lands", async () => {
+  const t = await rig.table({ gameSettings: { dicePolicy: "real_allowed" } });
+  const who = watcher(t);
+  const [foe] = await t.fight([who]);
+  enemiesDue(t, who);
+  hand.ownDice(t, who);
+  const asked = await t.invoke("request_roll", { characterId: who.id, kind: "saving_throw", ability: "wis", dc: 5, reason: "test" });
+  assert.equal(asked.ok, true, asked.error);
+  assert.deepEqual(recorded(t), [], "recorded before the die is thrown");
+  hand.land(t, [15]);
+  assert.deepEqual(recorded(t).map((save) => [save.forcer.id, save.success, save.dc]), [[foe.id, true, 5]]);
+});
+
+await test("A save on the character's own turn still names nobody", async () => {
+  const t = await rig.table();
+  const who = watcher(t);
+  await t.fight([who]);
+  await t.roll(who, { kind: "saving_throw", ability: "wis", dc: 5 }, [15]);
+  assert.deepEqual(recorded(t), []);
+});
+
+await finish();

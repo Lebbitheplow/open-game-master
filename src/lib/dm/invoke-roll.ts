@@ -21,7 +21,7 @@ import { recordRoll } from "@/lib/dm/roll-record";
 import { cardRoller } from "@/lib/dm/roll-card";
 import { kindAndRoller } from "@/lib/db/rolls";
 import { beforeRollWords, ownBeforeRollChoices } from "@/lib/dm/before-roll-logic";
-import { recordRequestedSave } from "@/lib/dm/last-save";
+import { recordRequestedSave } from "@/lib/dm/requested-save";
 import { afterRollOptions, canWaitOnRoll } from "@/lib/dm/after-roll-logic";
 import { allyChoicesFor, reactionFreeFor, rollsCanWait } from "@/lib/dm/after-roll";
 import { noteShift, takeShift } from "@/lib/dm/chronal-shift";
@@ -591,9 +591,9 @@ export function handleRequestRoll(
           )
         : null;
     // A save asked of a player in a fight goes on record with the foe whose
-    // turn it is (last-save.ts): Vigilant Rebuke answers it as it does a forced save.
+    // turn it is (requested-save.ts): Vigilant Rebuke answers it as it does a forced save.
     if (args.kind === "saving_throw" && sheet && args.dc !== undefined) {
-      recordRequestedSave(campaignId, sheet.id, args.ability, roll.total >= args.dc);
+      recordRequestedSave(campaignId, sheet.id, args.ability, roll.total >= args.dc, args.dc);
     }
     return {
       ok: true,

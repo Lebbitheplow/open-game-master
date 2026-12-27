@@ -579,7 +579,7 @@ export type PendingCarry = {
   tool?: string;
   // The ability of a save request_roll asked with a DC: the roll that lands
   // from the card goes on record with the foe whose turn it is
-  // (last-save.ts recordRequestedSave), as the server's throw does.
+  // (requested-save.ts), as the server's throw does.
   requestedSave?: string;
   // An AI GM's own request_roll dealt this card (src/lib/dm/invoke-roll.ts):
   // the roll it lands is marked as asked for (roll-record.ts `asked`), so

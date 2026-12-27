@@ -19,13 +19,12 @@
 // held) holds the events of the fight; one is open in the turn it happened, and
 // a turn's end stays open into the next turn until its creature does anything.
 // A save a player rolled at the GM's request is put to the foe whose turn it
-// is (recordRequestedSave); on a character's own turn it has no forcer.
+// is (requested-save.ts); on a character's own turn it has no forcer.
 import { randomUUID } from "node:crypto";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { getActiveEncounter, listEnemies, orderEntryId, turnKey, type Encounter, type OrderEntry } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { getSheetById } from "@/lib/db/sheets";
-import { textKey } from "@/lib/language/text-logic";
 
 const db = () => getDatabase();
 
@@ -217,26 +216,6 @@ export function recordSave(campaignId: string, characterId: string, ability: Sav
     return;
   }
   append(campaignId, { kind: "save", characterId, ability, forcer, success, ...(against ? { against } : {}), ...(dc !== undefined ? { dc } : {}) });
-}
-
-// A save the GM asked a player to roll (request_roll, invoke-roll.ts), made
-// or failed: request_roll names no creature, so in a fight the save is put to
-// the creature whose turn it is when that is a foe's (its spell or its
-// ability forced it). On a character's own turn there is no forcer to name,
-// and the save is kept by nobody, as one with no forcer always was.
-export function recordRequestedSave(campaignId: string, characterId: string, ability: string | undefined, success: boolean) {
-  const encounter = getActiveEncounter(campaignId);
-  const current = encounter && (encounter.kind ?? "fight") === "fight" ? upNow(encounter) : null;
-  const key = textKey(ability ?? "").slice(0, 3) as SaveAbility;
-  if (!encounter || !current || current.kind === "pc" || !["str", "dex", "con", "int", "wis", "cha"].includes(key)) {
-    return;
-  }
-  const id = orderEntryId(current);
-  const enemy = listEnemies(encounter.id).find((entry) => entry.id === id);
-  if (!enemy) {
-    return;
-  }
-  recordSave(campaignId, characterId, key, { id: enemy.id, name: enemy.displayName }, success);
 }
 
 // The damage the creature that forced a save dealt through it (cast-at-player.ts),
