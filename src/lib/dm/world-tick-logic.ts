@@ -365,3 +365,13 @@ function ordinal(value: number): string {
 export function drainSparks(state: WorldTickState): WorldTickState {
   return { ...state, sparks: [] };
 }
+
+// What a turn's prompt takes from the queue. Word of the off-screen world
+// needs someone to bring it: while the party stands where no word reaches (a
+// flooded tunnel, the deep wood; src/lib/world/news-logic.ts wordReaches) a
+// world spark waits in the queue instead of asking the GM to "let word of it
+// reach the party" there. The other sparks are the scene's own and go at once.
+export function takeSparks(state: WorldTickState, wordReaches: boolean): { sparks: Spark[]; state: WorldTickState } {
+  const waiting = wordReaches ? [] : state.sparks.filter((spark) => spark.kind === "world");
+  return { sparks: state.sparks.filter((spark) => !waiting.includes(spark)), state: { ...drainSparks(state), sparks: waiting } };
+}

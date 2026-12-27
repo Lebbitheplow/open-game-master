@@ -15,12 +15,13 @@ import { shiftFactionPower } from "@/lib/dm/faction-tools";
 import { dangerHere } from "@/lib/realms/realm-here";
 import { rungPlaceEffects } from "@/lib/dm/world-arc-logic";
 import { changePlace, revealPlace } from "@/lib/world/place-changes";
+import { wordReachesParty } from "@/lib/world/news";
 import {
   DEFAULT_TICK_CONFIG,
   dangerTickConfig,
-  drainSparks,
   pacedTickConfig,
   parseTickState,
+  takeSparks,
   tickWorld,
   tickWorldQuietly,
   timeskipDisturbance,
@@ -192,8 +193,11 @@ export function consumePendingSparks(campaignId: string): Spark[] {
     if (!state.sparks.length) {
       return [];
     }
-    setWorldTickJson(campaignId, JSON.stringify(drainSparks(state)));
-    return state.sparks;
+    const taken = takeSparks(state, wordReachesParty(campaignId));
+    if (taken.sparks.length) {
+      setWorldTickJson(campaignId, JSON.stringify(taken.state));
+    }
+    return taken.sparks;
   } catch {
     return [];
   }

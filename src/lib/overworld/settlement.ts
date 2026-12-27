@@ -95,6 +95,17 @@ const VILLAGE_TERRAIN: Readonly<Record<string, SettlementTerrain>> = {
   desert: "desert",
 };
 
+// The kinds where people come and go, so word from elsewhere arrives with
+// them (src/lib/world/news-logic.ts): a settlement's streets and its common
+// rooms. A temple, a keep or a library may stand in a town or alone under a
+// lake, so those say nothing by themselves. The run of 2026-12-26 heard the
+// fishing fleet's news in a drowned chapel filed as a temple.
+export const GATHERING_SCENES: readonly string[] = ["town", "city", "market", "crowd", "harbour", "tavern", "tavern_quiet"];
+
+// The kinds that are one building: a settlement may hold it, and it is never
+// a settlement by itself (settlementSeat below).
+export const BUILDING_SCENES: readonly string[] = ["tavern", "tavern_quiet", "temple", "keep", "castle_hall", "library", "forge", "prison", "arcane"];
+
 export function villageTerrainOf(scene: string | null | undefined): SettlementTerrain | null {
   return (scene && VILLAGE_TERRAIN[scene]) || null;
 }

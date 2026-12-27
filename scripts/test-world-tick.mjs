@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import {
   DEFAULT_TICK_CONFIG,
   drainSparks,
+  takeSparks,
   emptyTickState,
   encounterChance,
   pacedTickConfig,
@@ -200,6 +201,15 @@ test("sparks replace per kind and the queue stays bounded", () => {
   assert.ok(state.sparks.length <= 3);
   assert.equal(state.sparks.filter((spark) => spark.kind === "surprise").length, 1);
   assert.deepEqual(drainSparks(state).sparks, []);
+  // Word of the off-screen world waits where nobody could bring it; the
+  // scene's own sparks do not.
+  const queued = { ...state, sparks: [{ kind: "world", text: "w" }, { kind: "surprise", text: "s" }] };
+  const held = takeSparks(queued, false);
+  assert.deepEqual(held.sparks.map((spark) => spark.kind), ["surprise"]);
+  assert.deepEqual(held.state.sparks.map((spark) => spark.kind), ["world"]);
+  const told = takeSparks(queued, true);
+  assert.deepEqual(told.sparks.map((spark) => spark.kind), ["world", "surprise"]);
+  assert.deepEqual(told.state.sparks, []);
 });
 
 test("statistical expected intervals land in sane ranges", () => {
