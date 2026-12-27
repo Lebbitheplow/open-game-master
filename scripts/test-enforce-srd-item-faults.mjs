@@ -467,15 +467,24 @@ await test("A thief's Staff of Fire throws its Fireball at 8 + proficiency, and 
   world.patch(hero.id, { features: [] });
 });
 
-await test("One who casts with several abilities uses the best of them with an item; one who has a single one keeps its own numbers.", () => {
+await test("One who casts with several abilities uses the best of them with an item; one who has a single one keeps its own numbers.", async () => {
   const own = { slots: {}, known: [], prepared: [], cantrips: [], spellbook: [] };
   const both = {
-    ...sheet(), class: "cleric", classes: [{ id: "cleric", level: 3 }, { id: "wizard", level: 2 }],
+    ...sheet(), class: "cleric", classes: [{ id: "cleric", level: 3, subclass: "" }, { id: "wizard", level: 2, subclass: "" }],
     abilities: { str: 10, dex: 10, con: 10, int: 18, wis: 12, cha: 10 }, equipment: [], features: [],
     spellcasting: { ...own, ability: "wis", casters: [{ classId: "cleric", ability: "wis" }, { classId: "wizard", ability: "int" }] },
   };
   assert.deepEqual(userSpellNumbers(both), { saveDc: 8 + PB + 4, attackBonus: PB + 4, abilityMod: 4 });
   assert.equal(userSpellNumbers({ ...both, spellcasting: { ...own, ability: "wis" } }), null);
+  await stage([]);
+  const before = sheet();
+  world.patch(hero.id, { class: both.class, classes: both.classes, abilities: both.abilities, spellcasting: both.spellcasting });
+  carry([inHand("Ring of Shooting Stars")]);
+  assert.equal(cards().find((card) => card.name === "Ring of Shooting Stars: Faerie Fire")?.save?.dc, 8 + PB + 4);
+  const used = await use("Ring of Shooting Stars", { spell: "Faerie Fire" });
+  assert.equal(used.ok, true, used.error);
+  assert.equal(used.result.saveDc, 8 + PB + 4);
+  world.patch(hero.id, { class: before.class, classes: before.classes, abilities: before.abilities, spellcasting: before.spellcasting });
 });
 
 // ---- command words ----
