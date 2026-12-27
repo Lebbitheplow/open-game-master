@@ -85,7 +85,6 @@ import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import { placeTree } from "@/lib/overworld/places";
 import { placeStateLinesFor } from "@/lib/world/place-changes";
 import { narratorKeepsPromptStart, noteTurnReuse, takeTurnHead } from "@/lib/dm/turn-warmup";
-import { rememberTurnPrompt } from "@/lib/dm/turn-ahead";
 import { regionLinesFor } from "@/lib/db/overworld-here";
 import { ensureInitiativeProgress } from "@/lib/dm/encounter-tools";
 import { askForInitiative } from "@/lib/dm/initiative-ask";
@@ -108,6 +107,7 @@ import { buildEncounterState } from "@/lib/dm/turn-encounter-state";
 import { compactTurnTools, dmTurnTools, dmTurnToolTokens, dmTurnTuning, measureTurnTools, profileSignals, turnToolsCounted } from "@/lib/dm/turn-tools";
 import { directCards, returnStaleCards } from "@/lib/dm/turn-cards";
 import { loadContext, recentRollsShown, type TurnContext } from "@/lib/dm/turn-context";
+import { rememberTurnPrompt } from "@/lib/dm/turn-ahead";
 
 // What a turn started over by Retry carries from the prompt it replaces
 // (src/lib/dm/retry-turn.ts): the director's one-turn steer, which that
