@@ -291,4 +291,63 @@ await test("Cutting Words has nothing to cut in harm no creature rolled", async 
   assert.equal(t.used(who, "bardic_inspiration"), 0);
 });
 
+// ---- Sight and light ----
+
+const { getDatabase } = await import("../src/lib/db/core.ts");
+const { upsertCurrentLocation, setLocationLinks } = await import("../src/lib/db/locations.ts");
+const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
+// A pick is recorded after the sheet is made, as the builder does.
+const picks = (t, who, ...names) => t.patch(who, { features: [...t.sheet(who).features, ...names.map((name) => ({ name, description: "" }))] });
+const darkMap = (t, lights = []) => getDatabase().prepare("UPDATE battle_maps SET ambient = 'dark', outdoors = 0, lights_json = ? WHERE id = ?").run(JSON.stringify(lights), t.kit.map().id);
+const bySight = { kind: "skill_check", skill: "perception", by: "sight", dc: 10 };
+const seers = [["Devil's Sight", ["Invocation: Devil's Sight"], []], ["True Seeing", [], ["true seeing"]]];
+
+await test("Off the board, one who sees in darkness makes a check by sight in a dark place", async () => {
+  for (const [what, features, conditions] of [["plain eyes", [], []], ...seers]) {
+    const t = await rig.table();
+    const who = t.hero({ class: "warlock", level: 5 });
+    picks(t, who, ...features);
+    if (conditions.length) t.patch(who, { conditions });
+    setLocationLinks(upsertCurrentLocation({ campaignId: t.world.campaignId, name: "The Crypt" }).id, { ambience: { bed: "crypt", music: "" } });
+    const look = await t.roll(who, bySight, [12]);
+    assert.equal(look.ok, true, look.error);
+    assert.deepEqual(look.faces, what === "plain eyes" ? [] : [12], what);
+  }
+});
+
+await test("On the board they see in ordinary darkness, for a check and through the fog of war", async () => {
+  for (const [what, features, conditions] of [["plain eyes", [], []], ...seers]) {
+    const t = await rig.table();
+    const who = t.hero({ class: "warlock", level: 5 });
+    picks(t, who, ...features);
+    await t.fight([who]);
+    if (conditions.length) t.patch(who, { conditions });
+    darkMap(t);
+    const look = await t.roll(who, bySight, [12]);
+    assert.equal(look.ok, true, look.error);
+    assert.deepEqual(look.faces, what === "plain eyes" ? [] : [12], what);
+    const view = buildPlayerMapView(t.world.campaignId, t.sheet(who).userId);
+    const far = 5 * t.kit.map().width + 15;
+    assert.equal(view.visible.includes(far), what !== "plain eyes", `${what}: the square 50 feet off`);
+  }
+});
+
+await test("One with Shadows works in the dim ring of a lamp and not in its bright light", async () => {
+  // A torch at (12,5): bright to 20 feet, dim to 40.
+  for (const [x, opens] of [[5, true], [9, false]]) {
+    const t = await rig.table();
+    const who = t.hero({ class: "warlock", level: 5 });
+    picks(t, who, "Invocation: One with Shadows");
+    await t.fight([who]);
+    t.kit.place(who.id, x, 5);
+    darkMap(t, [{ id: "lamp", x: 12, y: 5, brightRadius: 4, dimRadius: 8 }]);
+    const card = hand.deal(t, who).named("One with Shadows")[0];
+    assert.ok(card, "no card");
+    assert.equal(card.disabled === null, opens, `at (${x},5) the card says ${card.disabled}`);
+    const out = await t.use(who, "One with Shadows");
+    assert.equal(out.ok, opens, out.error);
+    assert.equal(t.has(who, "invisible"), opens);
+  }
+});
+
 await finish();
