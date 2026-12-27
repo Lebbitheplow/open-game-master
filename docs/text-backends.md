@@ -117,7 +117,16 @@ The app handles this per request, so you do not configure it on the server:
 ### Reasoning budget and latency
 
 Left uncapped, a reasoning-enabled decision call can occasionally spiral for minutes
-on a hard turn. Cap the reasoning budget on the server to roughly 1024-2048 tokens
+on a hard turn: one call of a recorded campaign thought all 16,384 tokens of its
+reply and said nothing, six minutes. Open Game Master caps every thinking call at
+4,096 tokens (`DM_THINKING_BUDGET`; `0` for none), where only a runaway meets it. A
+llama-server whose model has a thinking switch (Qwen, Gemma) is sent that budget
+with each call, with the words that end the thought, and goes on to its answer in
+the same call; the request's budget replaces the server's own for that call, so set
+`DM_THINKING_BUDGET` to the smaller number if you want one. On any local server a
+thought that streams past the budget is stopped and the call asked once more without
+thinking, told to decide. A model that thinks by effort (gpt-oss) keeps its server's
+own budget: cap it there at roughly 1024-2048 tokens
 (llama-server's `--reasoning-budget`, or the equivalent key in the preset INI).
 Expect the tradeoff: before 0.30.2, tool-decision calls ran about 50-100s and a full
 turn about 1.5-3 minutes on a single local GPU, combat and multi-tool turns at the
@@ -196,6 +205,18 @@ from then on puts the rules back from a snapshot after each turn, so such a serv
 wants `--slot-save-path` too. What held on the BC-250 with Qwen4 35B at IQ2_XXS is
 [the 16 GB command](#the-16-gb-tier-qwen4-35b-a3b); more slots or more checkpoints
 ran it out of memory.
+
+After each turn the app also reads ahead: while the table reads, the narrator is
+sent what the next turn's prompt opens with, as far as it is known (the rules, a
+fight's rules, the standing state and the transcript up to the GM's last reply),
+asking for one token. The server's checkpoint then stands where the turn's own first
+call goes on from, so that call reads the turn-to-turn state and the new lines: about
+3,000 tokens where it read 7,500 to 24,000 on a recorded campaign. For a server that
+loses checkpoints the snapshot is put back before the read-ahead and written again
+after one that had more than 4,000 tokens to read (about every fourth turn, and after
+a chapter's close or a fight's start and end), so the file follows the story. A
+table still in its lobby has its rules read once a hero sits at it.
+`DM_TURN_WARMUP=0` turns the read-ahead off.
 
 `DM_PROMPT_SNAPSHOTS=0` leaves the flag unused.
 

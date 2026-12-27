@@ -130,6 +130,7 @@ const REGISTRY = {
   "turn-warmup.ts:__odmTurnHeads": { kind: PLUMBING, what: "prompt warm-ups" },
   "turn-warmup.ts:__odmTurnWarmups": { kind: PLUMBING, what: "prompt warm-ups" },
   "turn-warmup.ts:__odmTurnHeadChecks": { kind: PLUMBING, what: "prompt warm-ups: the check waiting after a change between turns" },
+  "turn-warmup.ts:__odmTurnsTaken": { kind: PLUMBING, what: "prompt warm-ups: when each table last took a turn, so a table still gathering is read ahead only while no other plays; empty, it is read ahead" },
   "turn-warmup.ts:__odmTurnsRead": { kind: PLUMBING, what: "prompt warm-ups: what was read ahead after each table's last turn; empty, it is read ahead once more" },
   "turn-ahead.ts:__odmTurnPrompts": { kind: PLUMBING, what: "prompt warm-ups: the state each table's last turn built its prompt from; empty, only the rules are read ahead until a turn has run" },
   "turn-ahead.ts:__odmTurnsAhead": { kind: PLUMBING, what: "prompt warm-ups: what was last sent ahead, for the debug line that compares it with the turn's prompt" },

@@ -72,6 +72,16 @@ function readAhead() {
   return (globalThis.__odmTurnsRead ??= new Map<string, string>());
 }
 
+// When each table's narrator last took a turn's call, for a table still
+// gathering: it is read ahead only while no other table plays.
+declare global {
+  var __odmTurnsTaken: Map<string, number> | undefined;
+}
+function turnsTaken() {
+  return (globalThis.__odmTurnsTaken ??= new Map<string, number>());
+}
+const OTHERS_PLAY_MS = 30 * 60_000;
+
 // Closes a request sent ahead: the server's checkpoint stands where this
 // message starts, which is where the turn's moment will.
 const WAITING_NOTE = "(The table is reading. Wait for the players.)";
@@ -187,6 +197,7 @@ export function noteTurnReuse(
 export function noteTurnHead(campaignId: string, key: string): void {
   heads().set(campaignId, key);
   readAhead().delete(campaignId);
+  turnsTaken().set(campaignId, Date.now());
 }
 
 // Called by a turn before its first call. A warm-up of the same first
@@ -295,8 +306,22 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
   const sendsNothing = serverEnv("DM_TURN_WARMUP") === "0";
   try {
     const campaign = getCampaignById(campaignId);
-    if (!campaign || campaign.status !== "active" || hasHumanDm(campaignSeats(campaign))) {
+    if (!campaign || campaign.status === "ended" || hasHumanDm(campaignSeats(campaign))) {
       return;
+    }
+    // A table still gathering (arc run, 2026-12-26: the opening turn's first
+    // call read 50,504 tokens of rules and tools, 109 seconds of the four
+    // minutes before the first line). The rules are known once the table
+    // has its settings, so they are read while the players choose heroes:
+    // once someone has one, and only while no other table plays, whose slot
+    // this would take. The story's planners cannot run beside it: one card
+    // reads or writes.
+    if (campaign.status === "lobby") {
+      const now = Date.now();
+      const othersPlay = [...turnsTaken()].some(([table, at]) => table !== campaignId && now - at < OTHERS_PLAY_MS);
+      if (sendsNothing || othersPlay || !listSheets(campaignId).length) {
+        return;
+      }
     }
     if (sendsNothing && !keepsPromptSnapshots(narratorAddress(campaign.settings))) {
       return;
