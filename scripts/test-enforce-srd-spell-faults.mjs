@@ -709,4 +709,69 @@ await test("Eyebite is not turned again on a creature that saved against this ca
   assert.ok(sheetOf(friend).conditions.some((name) => /eyebite/i.test(name)), "the same casting, still held");
 });
 
+// Harm: "The damage can't reduce the target's hit points below 1. If the
+// target fails the saving throw, its hit point maximum is reduced for 1 hour
+// by an amount equal to the necrotic damage it took." Power Word Stun: "If the
+// target has 150 hit points or fewer, it is stunned. Otherwise, the spell has
+// no effect." Power Word Kill: "If the creature you choose has 100 hit points
+// or fewer, it dies. Otherwise, the spell has no effect."
+await test("A creature's Harm lowers a character's maximum and leaves 1 hit point, and its words of power read their hit points", async () => {
+  const [foe] = await stage();
+  foeCasts(foe, [["Harm", 6], ["Power Word Stun", 8], ["Power Word Kill", 9]]);
+  const wolf = { name: "Ash", kind: "beast_companion", form: "Wolf", hp: 40, maxHp: 40, ac: 13, speed: 40 };
+  const cast = async (spell, extra, ...dice) => {
+    kit.freshRound();
+    kit.enemyTurn(foe.id);
+    world.dice(...dice);
+    const out = ok(await world.invoke("cast_at_player", { characterId: friend.id, casterEnemyId: foe.id, spell, ...extra }));
+    world.clearDice();
+    return out;
+  };
+  const dice = (face) => Array(14).fill(face);
+  restore(friend);
+  const hurt = await cast("Harm", {}, 2, ...dice(2));
+  assert.match(String(hurt.effects), /maximum drops by 28 to 32 for an hour/);
+  assert.deepEqual([sheetOf(friend).currentHp, sheetOf(friend).maxHp], [32, 32]);
+  // What removes a disease gives the maximum back.
+  prepare(priest, "Lesser Restoration");
+  kit.place(priest.id, 4, 3);
+  ok(await call(priest, "cast_buff", { characterId: priest.id, spell: "Lesser Restoration", targetCharacterIds: [friend.id] }));
+  assert.deepEqual([sheetOf(friend).currentHp, sheetOf(friend).maxHp], [32, 60]);
+  await cast("Harm", {}, 2, ...dice(6));
+  assert.equal(sheetOf(friend).currentHp, 1, "never below 1");
+  world.patch(friend.id, { conditions: [], conditionMeta: {} });
+  restore(friend);
+  await cast("Harm", {}, 20, ...dice(2));
+  assert.deepEqual([sheetOf(friend).currentHp, sheetOf(friend).maxHp], [46, 60], "a save halves it and keeps the maximum");
+
+  const stunned = () => sheetOf(friend).conditions.includes("stunned");
+  world.patch(friend.id, { maxHp: 200, currentHp: 151 });
+  assert.match((await cast("Power Word Stun", {}, 2)).note, /more than 150 hit points/);
+  assert.equal(stunned(), false);
+  world.patch(friend.id, { currentHp: 150 });
+  const word = await cast("Power Word Stun", {}, 20);
+  assert.deepEqual([word.conditionApplied, word.save, stunned()], ["stunned", undefined, true], "no first save");
+
+  world.patch(friend.id, { currentHp: 101, conditions: [], conditionMeta: {} });
+  assert.match((await cast("Power Word Kill")).note, /more than 100 hit points/);
+  assert.equal(sheetOf(friend).currentHp, 101);
+  world.patch(friend.id, { currentHp: 100, conditions: ["death ward"], conditionMeta: {} });
+  assert.equal((await cast("Power Word Kill")).deathWard, true);
+  assert.deepEqual([sheetOf(friend).currentHp, sheetOf(friend).conditions], [100, []]);
+  assert.equal((await cast("Power Word Kill")).dead, true);
+  assert.equal(sheetOf(friend).deathSaves.dead, true);
+
+  // At a companion, the same.
+  restore(friend);
+  world.patch(friend.id, { pets: [wolf] });
+  const pet = () => sheetOf(friend).pets[0];
+  assert.match(String((await cast("Harm", { petName: "Ash" }, 2, ...dice(6))).effects), /maximum drops by 39 to 1/);
+  assert.equal(pet().hp, 1);
+  world.patch(friend.id, { pets: [wolf] });
+  assert.equal((await cast("Power Word Stun", { petName: "Ash" }, 20)).conditionApplied, "stunned");
+  assert.equal((await cast("Power Word Kill", { petName: "Ash" })).dead, true);
+  assert.equal(pet()?.hp ?? 0, 0);
+  world.patch(friend.id, { pets: [] });
+});
+
 await finish();

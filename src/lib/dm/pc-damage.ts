@@ -98,6 +98,9 @@ export type PcDamageInput = {
   knocksProne?: boolean;
   // Disintegrate: dropping to 0 is death, not dying.
   disintegrate?: boolean;
+  // Harm: the blow "can't reduce the target's hit points below 1". The hit
+  // points it leaves at the least, in whichever body takes it.
+  floor?: number;
   // The caster's share of a Warding Bond (never shared again).
   bond?: boolean;
   // A blow of several types (a bite's piercing and its poison), raw: each
@@ -296,6 +299,9 @@ export function applyPcDamage(
   // (Sage Advice Compendium; arcane-ward.ts).
   const arcaneWard = absorbByWard(campaign, sheet, amount);
   const { met, ...adjusted } = meetDefenses(blowDefenses(campaign.id, sheet, input), amount, input.type, input.parts, arcaneWard?.absorbed ?? 0);
+  if (input.floor !== undefined) {
+    adjusted.amount = Math.min(adjusted.amount, Math.max(0, (sheet.wildShape?.beastHp ?? sheet.currentHp) + sheet.tempHp - input.floor));
+  }
   const byType = met ? { damageByType: met.map((part) => `${part.amount} ${part.type}${part.note ? ` (${part.note})` : ""}`) } : {};
   // What landed when the defenses (or a ward) changed the amount: a result
   // with only the note and the hit points left an area's row saying the 20 a

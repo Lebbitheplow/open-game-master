@@ -1,4 +1,5 @@
 import { actionUsed, effectUsed, foeTarget, namedUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
+import { hitPointsNow, shrinkMaximum, speakDeath, unmovedByWord, wordOfDeath } from "@/lib/dm/creature-word";
 import { withstoodMark, withstoodProblem } from "@/lib/dm/spell-withstood";
 import { canAct } from "@/lib/dm/can-act";
 import { sheetIntelligence, sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
@@ -37,7 +38,7 @@ import { publishFx, tokenPosition } from "@/lib/dm/fx";
 import { applyDmMutation, canonicalCondition } from "@/lib/dm/mutations";
 import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { saveDamageTaken } from "@/lib/srd/trait-rules";
-import { handleSetCondition } from "@/lib/dm/set-condition";
+import { conditionImmunity, handleSetCondition } from "@/lib/dm/set-condition";
 import { chosenCondition } from "@/lib/dm/spell-riders";
 import { spellConditionMeta } from "@/lib/dm/spell-effects";
 import { sanctuaryRefusal } from "@/lib/dm/spell-defenses";
@@ -520,6 +521,18 @@ function castAtPlayer(
     return enemySpellPool(campaign, turn, use, { sheets: [getSheetById(sheet.id) ?? sheet], enemies: [] });
   }
   const castName = use?.name || args.spell;
+  const castMech = castName ? spellMechanicsFor({ spell: castName, userIds: spellAuthorsFor(campaign) })?.mech : undefined;
+  // Power Word Kill: no save and no dice, their hit points decide it
+  // (creature-word.ts).
+  const kills = wordOfDeath(castMech);
+  if (castName && kills !== null) {
+    const waits = use?.commit();
+    if (waits) {
+      return waits;
+    }
+    if (use) recordTrigger(campaign.id, { kind: "cast", characterId: sheet.id, forcer: { id: use.enemy.id, name: use.enemy.displayName }, spell: castName });
+    return { ok: true, target: sheet.name, source: use ? `${use.enemy.displayName}'s ${castName}` : castName, ...(ward ? castToNoEffect(ward) : speakDeath(campaign, turn, sheet, castName, kills)) };
+  }
   const unsaved = castName && !use?.save && !args.saveAbility ? spellMechanicsFor({ spell: castName, userIds: spellAuthorsFor(campaign) }) : null;
   if (castName && unsaved?.mech.resolution === "auto") {
     return autoSpellAtPlayer(campaign, turn, sheet, use, castName, { damage: (use?.fromBlock ? use.damage : undefined) ?? args.damage, damageType: (use?.fromBlock ? use.damageType : undefined) ?? args.damageType ?? unsaved.mech.damageType, secondType: use?.secondType ?? unsaved.mech.secondType, source: args.source, trap: args.hazard === "trap", ward }, sheets, sheetsById);
@@ -567,6 +580,25 @@ function castAtPlayer(
   }
 
   const source = (args.source ?? (use ? `${use.enemy.displayName}'s ${use.name}` : "the effect")).trim() || "the effect";
+  // Power Word Stun: "If the target has 150 hit points or fewer, it is
+  // stunned. Otherwise, the spell has no effect." No first save: the one it
+  // prints comes at the end of each of their turns.
+  const atMost = use?.spellCondition?.hpAtMost;
+  if (use && conditionName && atMost !== undefined) {
+    const now = getSheetById(sheet.id) ?? sheet;
+    const unmoved = hitPointsNow(now) > atMost ? unmovedByWord(now.name, use.name, atMost) : null;
+    const spared = castMech?.immuneIfImmuneTo ? conditionImmunity(campaign, now, castMech.immuneIfImmuneTo, true, use.enemy.id) : null;
+    const laid = unmoved || spared ? null : layEnemyCondition(campaign, turn, now, use, canonicalCondition(conditionName), { ability, dc }, { rounds, saveEnds }, source, sheets, sheetsById);
+    return {
+      ok: true,
+      target: now.name,
+      source,
+      ...(laid && !("error" in laid) ? { conditionApplied: canonicalCondition(conditionName), duration: `until they succeed on a ${ability.toUpperCase()} save (DC ${dc}) at the end of one of their turns` } : {}),
+      ...(laid && "error" in laid ? { conditionRefused: String(laid.error) } : {}),
+      ...(unmoved || spared ? { note: unmoved ?? `${now.name} is unaffected by ${use.name}: ${spared}.` } : {}),
+      ...(use.corrections.length ? { corrected: use.corrections } : {}),
+    };
+  }
   // The same source in fields, for the save's own words: the GM's words as
   // written, a creature's use as that creature's, else the engine's own name
   // for what nobody named.
@@ -700,6 +732,8 @@ function castAtPlayer(
     }
     // Disintegrate: a character it drops to 0 is dust, not dying.
     const disintegrates = Boolean((use?.spell ?? args.spell) && spellMechanicsFor({ spell: use?.spell ?? args.spell ?? "", userIds: spellAuthorsFor(campaign) })?.mech.riders?.disintegrates);
+    // Harm "can't reduce the target's hit points below 1".
+    const floor = castMech?.riders?.hpFloor;
     if (dealt > 0) {
       // Damage the caster dealt through the save, for what answers being damaged
       // by a creature (Hellish Rebuke: src/lib/dm/last-save.ts).
@@ -717,6 +751,8 @@ function castAtPlayer(
       const effect = openEffect(campaign.id, sheet.id);
       const applied = disintegrates
         ? applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { amount: dealt, type: damageType, magical: true, disintegrate: true, reason })
+        : floor
+        ? applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { amount: dealt, type: damageType, magical: true, spell: true, floor, reason })
         : typedParts
           ? applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, {
               amount: dealt,
@@ -747,6 +783,10 @@ function castAtPlayer(
       // Thought Shield: the psychic damage a warlock took goes back to the caster.
       const back = thoughtShieldBack(campaign, turn, sheet, use?.enemy.id, { amount: dealt, type: typedParts ? undefined : damageType, parts: typedParts ?? undefined, flags: { magical: use?.magical === true, spell: Boolean(use?.spell ?? args.spell) } }, sheets, sheetsById);
       Object.assign(base, { damage: dealt, ...applied, ...back });
+      const shrunk = use && !saved && castMech?.riders?.shrinksMaxHp ? shrinkMaximum(campaign, turn, sheet, { spell: use.name, casterId: use.enemy.id }, typeof base.damageApplied === "number" ? base.damageApplied : dealt) : null;
+      if (shrunk) {
+        base.effects = [shrunk];
+      }
     } else {
       base.damage = 0;
     }

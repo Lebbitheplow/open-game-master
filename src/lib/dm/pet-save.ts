@@ -19,6 +19,7 @@
 // failed save's condition is laid on the pet as on a character
 // (pet-condition-lay.ts) and ends on the pet's clock (pet-conditions.ts).
 
+import { shrinkPetMaximum, speakDeathAtPet, unmovedByWord, wordOfDeath } from "@/lib/dm/creature-word";
 import { withstoodMark, withstoodProblem } from "@/lib/dm/spell-withstood";
 import { actionUsed, effectUsed, foeTarget, keptTarget, namedUsed, saveSaid, type SaveSaid } from "@/lib/roll-parts";
 import { sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
@@ -204,6 +205,13 @@ export function castAtPet(campaign: Campaign, turn: DmTurn, args: CastAtPetArgs,
   if (use?.hitPointPool) {
     return { error: `${castName} counts hit points across the creatures it reaches, with no save to make; resolve it with aoe_damage. Nothing was spent.`, retry: true };
   }
+  const mech = castName ? spellMechanicsFor({ spell: castName, userIds: authors })?.mech : undefined;
+  const target = `${pet.name} (${owner.name}'s ${pet.kind === "beast_companion" ? "companion" : pet.kind === "other" ? "pet" : pet.kind})`;
+  // Power Word Kill: no save and no dice, the pet's hit points decide it.
+  const kills = wordOfDeath(mech);
+  if (castName && kills !== null) {
+    return use?.commit() ?? { ok: true, target, source: use ? `${use.enemy.displayName}'s ${castName}` : castName, ...(ward ? castToNoEffect(ward) : speakDeathAtPet(campaign, owner, pet, castName, kills)) };
+  }
   const unsaved = castName && !use?.save && !args.saveAbility ? spellMechanicsFor({ spell: castName, userIds: authors }) : null;
   if (castName && unsaved?.mech.resolution === "auto") {
     return { error: `${castName} hits without a save; at a pet it is apply_damage with petName and its dice. Nothing was spent.`, retry: true };
@@ -237,11 +245,23 @@ export function castAtPet(campaign: Campaign, turn: DmTurn, args: CastAtPetArgs,
     return waits;
   }
   const source = (args.source ?? (use ? `${use.enemy.displayName}'s ${use.name}` : "the effect")).trim() || "the effect";
-  const target = `${pet.name} (${owner.name}'s ${pet.kind === "beast_companion" ? "companion" : pet.kind === "other" ? "pet" : pet.kind})`;
   if (ward) {
     return { ok: true, target, source, ...castToNoEffect(ward) };
   }
   const magical = Boolean(use?.magical) || Boolean(args.spell);
+  // Power Word Stun: no first save, and nothing above its hit points.
+  const atMost = use?.spellCondition?.hpAtMost;
+  if (use && conditionName && atMost !== undefined) {
+    const laid = pet.hp > atMost ? null : layPetFailedSave(campaign, owner, pet, { use, condition: conditionName, save: { ability, dc, total: null }, timing: { rounds: use.rounds, saveEnds: Boolean(use.saveEnds) }, magical });
+    return {
+      ok: true,
+      target,
+      source,
+      ...(laid?.laid.length ? { conditionApplied: laid.laid.join(", ") } : {}),
+      ...(laid?.refused.length ? { conditionRefused: laid.refused.join(" ") } : {}),
+      ...(laid ? {} : { note: unmovedByWord(pet.name, use.name, atMost) }),
+    };
+  }
   // The save's words, as a character's are in the same tool
   // (cast-at-player.ts): a GM's own name for the source, the creature's use
   // as its own, or the engine's name for what nobody named.
@@ -279,10 +299,14 @@ export function castAtPet(campaign: Campaign, turn: DmTurn, args: CastAtPetArgs,
       base.evasion = save.success ? "no damage" : "half damage";
     }
     if (parts.length) {
-      const { ok: _ok, pet: _name, ...landed } = hurtPet(campaign, owner, pet, { parts, magical });
+      const { ok: _ok, pet: _name, ...landed } = hurtPet(campaign, owner, pet, { parts, magical, ...(mech?.riders?.hpFloor ? { floor: mech.riders.hpFloor } : {}) });
       void _ok;
       void _name;
       Object.assign(base, landed);
+      const shrunk = use && !save.success && mech?.riders?.shrinksMaxHp ? shrinkPetMaximum(campaign, owner, pet, { spell: use.name, casterId: use.enemy.id }, Number(landed.damage) || 0) : null;
+      if (shrunk) {
+        base.effects = [shrunk];
+      }
     } else {
       base.damage = 0;
     }
