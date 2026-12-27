@@ -22,6 +22,7 @@ import { call, failure, fakeModel, reply, settleQueue } from "./lib/enforce-narr
 
 const { languageDirective, isLanguageNote } = await import("../src/lib/dm/table-language-logic.ts");
 const { TOOLS_CLOSED_NOTE } = await import("../src/lib/dm/model.ts");
+const { DECIDE_NOW_NOTE } = await import("../src/lib/dm/model-tuning-logic.ts");
 const { unrolledFigure } = await import("../src/lib/dm/engine-boundary.ts");
 const { traceTurn } = await import("../src/lib/dm/turn-trace-logic.ts");
 const { getDmTurn, getLatestDmTurnId } = await import("../src/lib/db/dm-turns.ts");
@@ -177,6 +178,25 @@ await test("an English table is sent no note, and its calls append as well", asy
   const { requests } = await send("I force the gate.", [reply({ calls: [roll()] }), reply({ text: "The gate grinds open and cold air spills out." })]);
   assertAppends(requests, 2);
   assert.equal(notes(requests.at(-1).messages), 0);
+});
+
+// The arc run of 2026-12-26: one reply thought all 16,384 tokens of its cap
+// and said nothing (362 seconds), and the same call was asked again as it
+// was. The second ask does not think, and is told to decide.
+await test("a reply cut at the output cap mid-thought is asked again at once, without thinking and told to decide; the turn goes on from the note", async () => {
+  const { requests } = await send("I listen at the gate.", [
+    // Varied, so the loop guard leaves it be: this thought ran out of room.
+    reply({ thinking: ["gate", "hinge", "rust", "draft", "drip", "stone", "moss", "key"].map((word, index) => `Thought ${index}: the ${word} matters ${index * 7} ways, and do I narrate before the tool's result or after it?`).join(" "), finish: "length" }),
+    reply({ text: "Beyond the gate, water drips in the dark." }),
+  ]);
+  assertAppends(requests, 2);
+  assert.equal(text(requests[1].messages.at(-1)), DECIDE_NOW_NOTE, "the second ask was not told to decide");
+  assert.equal(requests[1].messages.filter((message) => text(message) === DECIDE_NOW_NOTE).length, 1);
+  assert.ok(requests[1].chat_template_kwargs?.enable_thinking !== true || requests[1].reasoning_budget_tokens === 0, "the second ask thought again");
+  assert.ok(!requests[0].messages.some((message) => text(message) === DECIDE_NOW_NOTE));
+  // An empty reply that chose to say nothing is asked again as it was.
+  const plain = await send("I wait.", [reply({ text: "" }), reply({ text: "Nothing stirs." })]);
+  assert.ok(!plain.requests.some((request) => request.messages.some((message) => text(message) === DECIDE_NOW_NOTE)), "a reply that was not cut was told its thinking ran long");
 });
 
 model.close();

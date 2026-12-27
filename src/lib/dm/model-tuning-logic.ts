@@ -68,6 +68,39 @@ export const SMALL_MODEL_PARAMS = 16e9;
 // nothing; its useful thoughts ran 1,000 to 2,500.
 export const SMALL_MODEL_REASONING_CHARS = 6_000;
 
+// The most any call may think, in tokens (DM_THINKING_BUDGET; 0 for no cap).
+// A recorded campaign's narrator (397 calls, 2026-12-26) thought 200 tokens
+// at the median, 1,250 at the 90th percentile and 2,100 at the 95th; 7 calls
+// went past 4,000 and took 97 to 362 seconds each, the longest all 16,384
+// tokens of its reply with nothing said or called, arguing with itself over
+// whether to narrate before the tool's result. A tighter budget cost the same
+// narrator right tool calls (7 of 12 against 10 of 12 at 1,024, 2026-12-22),
+// so the cap stands where only a runaway meets it.
+export const THINKING_BUDGET_TOKENS = 4_096;
+// A thought streamed past this many characters is one the server did not
+// stop: about five to a token, a fifth over the budget, so a server that
+// takes the budget always acts first.
+const THINKING_CHARS_PER_TOKEN = 5;
+
+export function thinkingBudgetTokens(value: string | undefined): number {
+  const raw = (value ?? "").trim();
+  const asked = raw ? Number(raw) : Number.NaN;
+  return Number.isFinite(asked) && asked >= 0 ? Math.floor(asked) : THINKING_BUDGET_TOKENS;
+}
+
+export function thinkingBudgetChars(value: string | undefined): number {
+  return thinkingBudgetTokens(value) * THINKING_CHARS_PER_TOKEN;
+}
+
+// What a server that takes a thinking budget writes at the end of a thought
+// it cuts (llama-server's reasoning_budget_message): the model's own words,
+// so the answer follows from them in the same call.
+export const DECIDE_NOW_MESSAGE = "\nI have thought about this long enough. I decide now and act on it.";
+// What a call is told when its thought was cut by this app, or ran to the
+// end of the reply, and it is asked once more without thinking.
+export const DECIDE_NOW_NOTE =
+  "[System] Your thinking ran too long and was stopped; nothing of it was said or done. Decide now: make the tool calls the table's newest lines need, then narrate. Do not deliberate again.";
+
 function envSwitch(value: string | undefined): boolean | null {
   const raw = (value ?? "").trim();
   if (raw === "1") return true;

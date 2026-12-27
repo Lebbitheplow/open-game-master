@@ -31,7 +31,7 @@ import { haltDmTurn } from "@/lib/dm/turn-halt";
 import { assertJobLive, DmJobStopped, jobAbandoned, runInTurnScope, setJobStage } from "@/lib/dm/job-control";
 import { noteTurnCall, turnCallOptions } from "@/lib/dm/turn-fit";
 import { MORE_TOOLS } from "@/lib/dm/tool-profiles";
-import { SMALL_MODEL_REASONING_CHARS } from "@/lib/dm/model-tuning-logic";
+import { DECIDE_NOW_NOTE, SMALL_MODEL_REASONING_CHARS } from "@/lib/dm/model-tuning-logic";
 import { doneParts } from "@/lib/dm/action-parts-logic";
 import { listRecentMessages, type CampaignMessage } from "@/lib/db/messages";
 import { narrationShown, takeNarrationSeq } from "@/lib/dm/narration-slot";
@@ -1001,6 +1001,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // that ended the loop came back empty (see narrateAfterToolLeak).
   let emptyRetried = false;
   let lastReplyEmpty = false;
+  // A reply that ran to the output cap with nothing said or called thought
+  // all the way there (479 seconds for one turn, 2026-12-26): the ask that
+  // follows does not think, and is told to decide.
+  let decidesNow = false;
   // One shot at a reply that was only the model's plan, not narration (the
   // reader's aside claims: src/lib/dm/claims-logic.ts).
   let planNudged = false;
@@ -1170,7 +1174,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // final call skips it to keep turns snappy. DM_THINKING=0 disables.
       // A turn that is only a question to a companion answers without
       // thinking on its first call (src/lib/dm/dialogue-turn-logic.ts).
-      thinking: !finalCall && tuning.thinking && !(turn.callIndex === 0 && !inEncounter && companionQuestionTurn(context, turn)),
+      thinking: !finalCall && !decidesNow && tuning.thinking && !(turn.callIndex === 0 && !inEncounter && companionQuestionTurn(context, turn)),
       // A small model's thought is cut and the call asked again without it
       // when it runs long, on a server that sets no budget of its own.
       ...(tuning.briefRules ? { reasoningBudgetChars: SMALL_MODEL_REASONING_CHARS } : {}),
@@ -1222,6 +1226,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     if (reply.toolsClosedRetried) {
       turn.conversation.push({ role: "user", content: TOOLS_CLOSED_NOTE });
     }
+    // So was a reply decided on the second ask, its thought cut.
+    if (reply.decidedNow) {
+      turn.conversation.push({ role: "user", content: DECIDE_NOW_NOTE });
+    }
+    decidesNow = false;
     setJobStage("resolving");
     if (process.env.DM_DEBUG) {
       console.log(
@@ -1262,6 +1271,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     }
     if (lastReplyEmpty && !finalCall && !emptyRetried) {
       emptyRetried = true;
+      // Cut at the cap mid-thought: asked again at once, without thinking,
+      // the note last so what the narrator read still stands before it.
+      if (finishReason === "length") {
+        decidesNow = true;
+        turn.conversation.push({ role: "user", content: DECIDE_NOW_NOTE });
+      }
       continue;
     }
     turn.callIndex += 1;
@@ -2874,6 +2889,9 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
   turn.callIndex += 1;
   if (rescue.toolsClosedRetried) {
     asked.push({ role: "user", content: TOOLS_CLOSED_NOTE });
+  }
+  if (rescue.decidedNow) {
+    asked.push({ role: "user", content: DECIDE_NOW_NOTE });
   }
   if (process.env.DM_DEBUG) {
     console.log(
