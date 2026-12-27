@@ -29,7 +29,7 @@ import { interactiveInFlight } from "@/lib/dm/inference-gate";
 import { requestDmMessage, storyRouteKey } from "@/lib/dm/model";
 import { turnRulesMessage } from "@/lib/dm/prompt";
 import { createHash } from "node:crypto";
-import { SNAPSHOT_ACTION_TIMEOUT_MS, keepPromptAhead, keepPromptHead, keepsPromptSnapshots, notePromptReuse, promptHeadKey, readyPromptHead, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
+import { SNAPSHOT_ACTION_TIMEOUT_MS, keepPromptAhead, keepPromptHead, keepsPromptSnapshots, notePromptReuse, promptHeadKey, readyPromptHead, storySnapshotKey, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
 import { fightRulesOf, nextTurnPrefix, noteSentAhead } from "@/lib/dm/turn-ahead";
 import { relationshipRosterForPrompt } from "@/lib/dm/relationship-tools";
 import { endpointKind } from "@/lib/dm/sampling-logic";
@@ -81,6 +81,27 @@ function turnsTaken() {
   return (globalThis.__odmTurnsTaken ??= new Map<string, number>());
 }
 const OTHERS_PLAY_MS = 30 * 60_000;
+
+// What each table's story snapshot holds (prompt-snapshot.ts
+// keepPromptAhead): the messages read ahead when it was written. A
+// read-ahead that goes on from them has that file put back; any other the
+// rules', whose checkpoint at the end of the rules is the one it needs.
+type AheadMessages = { key: string; messages: ReadonlyArray<{ role: string; content: unknown }> };
+declare global {
+  var __odmStoriesSaved: Map<string, AheadMessages> | undefined;
+  var __odmSlotsAhead: Map<string, AheadMessages> | undefined;
+}
+function storiesSaved() {
+  return (globalThis.__odmStoriesSaved ??= new Map<string, AheadMessages>());
+}
+// And what each table's slot was last read ahead with, until a turn's call
+// takes it: a read-ahead that goes on from that needs nothing put back.
+function slotsAhead() {
+  return (globalThis.__odmSlotsAhead ??= new Map<string, AheadMessages>());
+}
+function goesOnFrom(prefix: ReadonlyArray<{ role: string; content: unknown }>, saved: ReadonlyArray<{ role: string; content: unknown }>): boolean {
+  return saved.length <= prefix.length && saved.every((message, index) => message.role === prefix[index].role && message.content === prefix[index].content);
+}
 
 // Closes a request sent ahead: the server's checkpoint stands where this
 // message starts, which is where the turn's moment will.
@@ -197,6 +218,7 @@ export function noteTurnReuse(
 export function noteTurnHead(campaignId: string, key: string): void {
   heads().set(campaignId, key);
   readAhead().delete(campaignId);
+  slotsAhead().delete(campaignId);
   turnsTaken().set(campaignId, Date.now());
 }
 
@@ -370,7 +392,15 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
       // slot is asked for as a turn's first call asks: a server that lost
       // its checkpoints in the turn has its snapshot put back first, and
       // what this request reuses says whether it lost them.
-      const slot = await readyPromptHead(address, campaignId, key, Boolean(prefix) && held);
+      const story = storiesSaved().get(campaignId);
+      const onStory = Boolean(prefix && story && story.key === key && goesOnFrom(prefix, story.messages));
+      const onSlot = slotsAhead().get(campaignId);
+      const parted = Boolean(prefix) && !(onSlot && onSlot.key === key && goesOnFrom(prefix ?? [], onSlot.messages));
+      slotsAhead().delete(campaignId);
+      const slot = await readyPromptHead(address, campaignId, key, Boolean(prefix) && held, {
+        ...(onStory ? { story: storySnapshotKey(key, campaignId) } : {}),
+        parted,
+      });
       const messages = [...(prefix ?? [{ role: "system" as const, content: rules }]), { role: "user" as const, content: WAITING_NOTE }];
       if (prefix) {
         noteSentAhead(campaignId, prefix);
@@ -399,10 +429,13 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
           heads().set(campaignId, key);
           if (prefix) {
             readAhead().set(campaignId, mark);
+            slotsAhead().set(campaignId, { key, messages: prefix });
             const cached = result.usage?.cachedInputTokens;
             notePromptReuse(address, campaignId, cached);
             const read = result.usage?.inputTokens === undefined || cached === undefined ? undefined : result.usage.inputTokens - cached;
-            await keepPromptAhead(address, campaignId, key, { readTokens: read, fight: fightRulesOf(prefix) });
+            if ((await keepPromptAhead(address, campaignId, key, { readTokens: read, fight: fightRulesOf(prefix) })) === "story") {
+              storiesSaved().set(campaignId, { key, messages: prefix });
+            }
           } else {
             // Kept before the turn's own call adds to the slot.
             await keepPromptHead(address, campaignId, key, true);

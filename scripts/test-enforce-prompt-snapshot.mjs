@@ -323,7 +323,10 @@ await test("A server that forgets what a turn left in its slot has the slot save
   model.slots.cached = 0;
   await quiet();
   assert.deepEqual(actions(), ["save:0:2"], "the slot was not saved after the read-ahead that found it forgotten");
+  // To a file of the story's own: the rules' keeps the checkpoint at their
+  // end, which each read-ahead's new ones would push out of this one.
   const file = model.slotLog[0].file;
+  assert.ok(file !== calmFile && file !== fightFile, "the story was saved over a snapshot of the rules");
   const ahead = model.requests.filter(sentAhead);
   assert.equal(ahead.length, 1, "the next turn was not read ahead once");
 
@@ -357,7 +360,25 @@ await test("A server that forgets what a turn left in its slot has the slot save
   await model.turn(world, "I look into the yard.", alden.id, alden.userId);
   await quiet();
   assert.deepEqual(actions(), ["restore:0:0", "restore:0:1"]);
+  // The turn knows nothing of the story's file and has the rules' put back;
+  // the read-ahead after it goes on from the story's.
+  assert.notEqual(model.slotLog[0].file, file, "a restarted server was given the story's snapshot for a turn that may not go on from it");
+  assert.equal(model.slotLog[1].file, file);
+
+  // The standing state changes (a note the party writes down): what is read
+  // ahead no longer goes on from the story's file, so the rules' is put back
+  // for its checkpoint at their end, and the story is saved again.
+  fresh();
   model.slots.cached = 20_000;
+  const { insertNote } = await import("../src/lib/db/notes.ts");
+  const { publishEphemeral } = await import("../src/lib/events.ts");
+  insertNote({ campaignId: world.campaignId, characterId: null, authorUserId: alden.userId, visibility: "public", status: "active", title: "The yard", body: "The yard gate sticks.", seq: 1 });
+  publishEphemeral(world.campaignId, "notes_changed", {});
+  await new Promise((resolve) => setTimeout(resolve, 1_800));
+  await quiet();
+  assert.deepEqual(model.slotLog.map((entry) => entry.action), ["restore", "save"], "a changed standing state was not read ahead from the rules and saved");
+  assert.notEqual(model.slotLog[0].file, file, "the story's snapshot was put back for a prompt that does not go on from it");
+  assert.equal(model.slotLog[1].file, file, "the story's snapshot was not written again");
 });
 
 await test("What is read ahead after a turn is what the next turn's first call opens on, message for message, behind the same tools and on the table's slot.", async () => {
