@@ -24,6 +24,38 @@ const cast = [
   { kind: "npc", id: "n2", name: "Old Pike" },
 ];
 
+test("a line its tag splits is one thing said, and a line loses the comma of its tag", () => {
+  // The run's own passages (arc run 2026-12-26, F211).
+  const marla = { kind: "npc", id: "n1", name: "Marla Ashcombe" };
+  const corl = { kind: "npc", id: "n2", name: "Corl" };
+  const shop =
+    '"Two vials of healing draught," she says again, "and tinctures for the water in your bones. The smith across the row has iron for a healer\'s kit." Her eyes go to the rear door. "Whatever you are planning, plan it in the day."';
+  const stored = [
+    { line: "Two vials of healing draught,", speaker: marla },
+    { line: "and tinctures for the water in your bones. The smith across the row has iron for a healer's kit.", speaker: marla },
+    { line: "Whatever you are planning, plan it in the day.", speaker: marla },
+  ];
+  assert.deepEqual(speech.utterancesOf(shop, stored).map((entry) => entry.line), [
+    "Two vials of healing draught, and tinctures for the water in your bones. The smith across the row has iron for a healer's kit.",
+    "Whatever you are planning, plan it in the day.",
+  ]);
+  const boat = 'Corl ships his oars. "I\'m holding," he says. Ilvane nods. "It\'s done, then," Corl says, and spits. "So. Who speaks for the dead, then?"';
+  const lines = [
+    { line: "I'm holding,", speaker: corl },
+    { line: "It's done, then,", speaker: corl },
+    { line: "So. Who speaks for the dead, then?", speaker: corl },
+  ];
+  assert.deepEqual(speech.utterancesOf(boat, lines).map((entry) => entry.line), ["I'm holding", "It's done, then", "So. Who speaks for the dead, then?"], "a tag that ends its sentence joins nothing");
+  // Two people either side of a tag, a line nobody speaks between two halves,
+  // and a line of another take are each left as they are.
+  const two = '"We ride at dawn," says Marla, "or not at all," Corl answers.';
+  assert.deepEqual(
+    speech.utterancesOf(two, [{ line: "We ride at dawn,", speaker: marla }, { line: "or not at all,", speaker: corl }]).map((entry) => `${entry.speaker.name}: ${entry.line}`),
+    ["Marla Ashcombe: We ride at dawn", "Corl: or not at all"],
+  );
+  assert.deepEqual(speech.utterancesOf('"Sit," she says.', [{ line: "Sit,", speaker: marla }, { line: "A line of an earlier take.", speaker: marla }]).map((entry) => entry.line), ["Sit"]);
+});
+
 test("a name before or after a quote attributes it, within eight words", () => {
   const segments = attributeSpeech('Marla looks up. "You came back," she says. The fire pops. "Sit," says Old Pike.', cast);
   assert.deepEqual(

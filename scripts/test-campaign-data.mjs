@@ -17,6 +17,8 @@ const { handleNpcState } = await import("../src/lib/dm/npc-state-tools.ts");
 const { normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
 const { setStoryArc } = await import("../src/lib/db/campaigns.ts");
 const chapters = await import("../src/lib/db/chapters.ts");
+const messages = await import("../src/lib/db/messages.ts");
+const { allocateSeq } = await import("../src/lib/db/campaigns.ts");
 const { buildChapters, storySection } = await import("../src/lib/export/story-document.ts");
 const { collectCampaignData } = await import("../src/lib/export/campaign-data.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
@@ -368,6 +370,27 @@ await test("an ally is told from a foe, and a foe left alive says how the fight 
       assert.equal(earlier.ending, "");
       assert.ok(earlier.foes.every((foe) => foe.side === "foe" && foe.end === "overcome"), "a fight with no friend in it");
     }
+  }
+});
+
+// ---- what somebody said ----
+
+await test("what a person said is told a whole line at a time, not cut where the tag stands", () => {
+  const speaker = { kind: "npc", id: tamsin.id, name: "Old Tamsin" };
+  messages.insertCampaignMessage({
+    campaignId: id,
+    seq: allocateSeq(id),
+    authorType: "dm",
+    content: 'Old Tamsin wipes the counter. "Rope, oil, pitons," she says, "and nothing else that moves on water." She looks at the door. "It\'s done," she says.',
+    speech: [
+      { line: "Rope, oil, pitons,", speaker },
+      { line: "and nothing else that moves on water.", speaker },
+      { line: "It's done,", speaker },
+      { line: "A line from a take the table never read.", speaker },
+    ],
+  });
+  for (const data of [players(), gms()]) {
+    assert.deepEqual(data.people.find((person) => person.id === tamsin.id).said, ["Rope, oil, pitons, and nothing else that moves on water.", "It's done"], data.copy);
   }
 });
 

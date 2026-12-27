@@ -72,6 +72,14 @@ export type SpokenLine = { line: string; speaker: Speaker; how?: Delivery };
 // How far a tag may run between the two halves of one split line.
 export const SPEECH_WINDOW_WORDS = 8;
 
+// Whether the words between two quoted lines are a tag the sentence runs on
+// through: they end on a comma, are a few words, and stay in one paragraph
+// ("We ride at dawn," said Marla, "and not a moment later."). The two quotes
+// are then one line said by one person.
+export function tagCarriesOn(between: string): boolean {
+  return /,\s*$/.test(between) && wordCount(between) <= SPEECH_WINDOW_WORDS && !between.includes("\n");
+}
+
 // A sentence that hands the floor straight to the line after it: a known
 // name, a word or two, and the comma or colon before the line ("Pike
 // watches as Marla says,", "Vorian grida:").
@@ -311,8 +319,7 @@ export function attributeSpeech(
     // ("...," says Marla, "..." Pike spits). After a full stop the prose
     // around the line decides (whoSaid), the paragraph's voices with it.
     const between = text.slice(boundary, start);
-    const carriesOn: boolean =
-      previous !== null && /,\s*$/.test(between) && wordCount(between) <= SPEECH_WINDOW_WORDS && !between.includes("\n");
+    const carriesOn: boolean = previous !== null && tagCarriesOn(between);
     const found: Speaker | null = carriesOn ? previous : whoSaid(text, { start, end, words }, boundary, previous, context, oneVoice);
     boundary = end;
     previous = found;
@@ -461,6 +468,36 @@ export function quotedLines(text: string, lines: readonly SpokenLine[]): Array<{
     const words = quotedText(match);
     return { start: match.index, end: match.index + match[0].length, words, spoken: byWords.get(words) ?? bySound.get(spokenKey(words)) };
   });
+}
+
+// What each person said in a passage, a whole line at a time, in order. The
+// stored lines keep every quote where it stands, which is what the faces and
+// the voices read by; read as things said they were torn in two wherever a
+// tag splits a sentence, and a reader of the export had a townsman say "It's
+// done," and "I'm holding," as whole lines (arc run 2026-12-26, F211). Here
+// the two halves of a line its tag splits are one, and a line that ends on
+// the comma of its tag ("It's done," Corl says.) loses that comma.
+export function utterancesOf(text: string, lines: readonly SpokenLine[]): Array<{ line: string; speaker: Speaker }> {
+  const out: Array<{ line: string; speaker: Speaker }> = [];
+  let open: { line: string; speaker: Speaker; end: number } | null = null;
+  const close = () => {
+    if (open) {
+      out.push({ line: open.line.replace(/[,，]\s*$/u, "").trim(), speaker: open.speaker });
+      open = null;
+    }
+  };
+  for (const { start, end, words, spoken } of quotedLines(text, lines)) {
+    if (open && spoken && keyOf(spoken.speaker) === keyOf(open.speaker) && tagCarriesOn(text.slice(open.end, start))) {
+      open = { line: `${open.line.trimEnd()} ${words.trimStart()}`, speaker: open.speaker, end };
+      continue;
+    }
+    close();
+    if (spoken) {
+      open = { line: words, speaker: spoken.speaker, end };
+    }
+  }
+  close();
+  return out.filter((entry) => entry.line);
 }
 
 // The lines a message keeps after a rewrite: every earlier line, so an

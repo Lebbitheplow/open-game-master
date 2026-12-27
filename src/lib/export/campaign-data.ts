@@ -21,6 +21,7 @@ import { shownTerrain } from "@/lib/battlemap/unseen";
 import { readCodexBook } from "@/lib/codex/codex";
 import { isKnockedOut } from "@/lib/dm/knockout";
 import { readTableLine } from "@/lib/dm/party-split-logic";
+import { utterancesOf } from "@/lib/dm/speech";
 import { questsVisibleTo } from "@/lib/dm/quest-logic";
 import type { ExportReader } from "@/lib/export/export-collect";
 import {
@@ -184,10 +185,13 @@ function peopleOf(campaign: Campaign, reader: ExportReader, messages: readonly C
   const rows = new Map(listCastNpcs(campaign.id).map((npc) => [npc.id, npc]));
   const said = new Map<string, string[]>();
   for (const message of messages) {
-    for (const { line, speaker } of message.speech ?? []) {
-      // The record keeps the lines of every take of a passage; only the take
-      // that stands was read at the table.
-      if (speaker.kind === "npc" && message.content.includes(line)) {
+    if (!message.speech?.length) {
+      continue;
+    }
+    // The record keeps the lines of every take of a passage; only the take
+    // that stands was read at the table, and only its quotes are read here.
+    for (const { line, speaker } of utterancesOf(message.content, message.speech)) {
+      if (speaker.kind === "npc") {
         said.set(speaker.id, [...(said.get(speaker.id) ?? []), line]);
       }
     }
