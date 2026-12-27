@@ -183,7 +183,11 @@ await test("the closed groups and the review say what is set, from the draft", (
   );
   assert.equal(summaries.customRules(en, draft), null);
   assert.equal(summaries.customRules(en, { ...draft, houseRules: "x", variantRules: { ...draft.variantRules, flanking: true } }), "1 variant rule · house rules");
-  assert.equal(summaries.variantSummary(en, draft), "None on · standard rests");
+  // A new table counts its ammunition, which is no rule of the table's own;
+  // supplied quivers are.
+  assert.equal(summaries.customRules(en, { ...draft, variantRules: { ...draft.variantRules, ammunition: false } }), "1 variant rule");
+  assert.equal(summaries.variantSummary(en, draft), "1 on · standard rests");
+  assert.equal(summaries.variantSummary(en, { ...draft, variantRules: { ...draft.variantRules, ammunition: false } }), "None on · standard rests");
   assert.equal(summaries.playersSummary(en, draft, { ...allGates, solo: true }), "one character each · changes apply at once");
   assert.equal(summaries.voiceChatSummary(en, { ...draft, voiceChat: { ...draft.voiceChat, enabled: false } }), "Off");
   assert.match(summaries.prepSummary(en, { ...draft, contentImport: { ...draft.contentImport, sourceId: "w", select: ["npcs"] } }, "Harbor Prep"), /prep from Harbor Prep/);

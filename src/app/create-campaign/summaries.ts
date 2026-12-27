@@ -1,5 +1,5 @@
 import { TABLE_LANGUAGE_LABELS } from "@/lib/schemas/game-settings-options";
-import type { CampaignDraft, WizardGates } from "@/app/create-campaign/draft";
+import { DEFAULT_DRAFT, type CampaignDraft, type WizardGates } from "@/app/create-campaign/draft";
 import { bringsSomething } from "@/app/workshop/ContentImportPicker";
 import { pluralOf } from "@/lib/messages-logic";
 
@@ -138,12 +138,15 @@ export function voiceSummary(t: Translate, voice: CampaignDraft["voiceChat"]): s
     .join(" · ");
 }
 
-// Whether the table has rules beyond the book: any variant rule, a rest
-// variant, or house rules typed here.
+// Whether the table has rules of its own: any variant rule set otherwise than
+// a new table starts with, a rest variant, or house rules typed here. A rule
+// that starts on (counted ammunition) is the usual game, so only switching it
+// off is the table's own choice.
 export function customRules(t: Translate, draft: CampaignDraft): string | null {
   const tp = pluralOf(t);
   const { restVariant, ...toggles } = draft.variantRules;
-  const on = Object.values(toggles).filter(Boolean).length;
+  const usual: Record<string, boolean | string> = DEFAULT_DRAFT.variantRules;
+  const on = Object.entries(toggles).filter(([rule, set]) => set !== usual[rule]).length;
   const parts = [
     on ? tp("{count} variant rule", "{count} variant rules", { count: on }) : null,
     restVariant !== "standard" ? ({ "standard": t("standard rests"), "gritty": t("gritty rests"), "heroic": t("heroic rests") } as Record<string, string>)[restVariant] ?? String(restVariant) : null,
