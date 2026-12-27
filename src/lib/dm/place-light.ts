@@ -19,7 +19,11 @@ import { getCurrentLocation } from "@/lib/db/locations";
 import { getPreparedMap } from "@/lib/db/prepared-maps";
 import { skyMomentAt, skyMomentOf } from "@/lib/dm/sun-logic";
 import { shedLight } from "@/lib/dm/light-timers";
-import { lightSeenBy, offBoardLight, placeKindOf, type Light, type PlaceRead } from "@/lib/dm/notice-logic";
+import { lightSeenBy, offBoardLight, placeKindOf, skyOverPlace, type Light, type PlaceRead, type SkyOver } from "@/lib/dm/notice-logic";
+import { burningSource } from "@/lib/dm/carried-light-logic";
+import { elsewhereBySheet } from "@/lib/dm/party-split";
+import { listSheets } from "@/lib/db/sheets";
+import { textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 // Where the party is, as the light and the weather read it.
@@ -66,10 +70,56 @@ export function offBoardAmbient(campaignId: string, named: Light | null = null, 
   });
 }
 
-// What one character sees by in that light: their own lit torch or lantern
-// (one still in the pack lights nothing), then darkvision on top.
-export function lightForSheet(ambient: Light, sheet: CharacterSheet): Light {
-  return lightSeenBy(ambient, shedLight(sheet).radius > 0, sheetDarkvisionTiles(sheet) > 0);
+// What stands over the party, for the storyteller's sky line: the board's
+// own word, else the place's kind, or under the sea (notice-logic.ts).
+export function skyOverParty(campaignId: string): SkyOver | null {
+  const map = getActiveBattleMap(campaignId);
+  const place = currentPlace(campaignId);
+  if (map) {
+    return map.outdoors ? "outdoors" : (skyOverPlace(place ? { ...place, outdoors: false } : { scene: null, outdoors: false }, campaignLanguage(campaignId)) ?? "indoors");
+  }
+  return skyOverPlace(place, campaignLanguage(campaignId));
+}
+
+// The living of the party who stand with this character off the board: all
+// of them, or on a table that has split up, those of the same group.
+function standingWith(campaignId: string, sheet: CharacterSheet): CharacterSheet[] {
+  const party = listSheets(campaignId).filter((other) => !other.deathSaves?.dead);
+  const elsewhere = elsewhereBySheet(campaignId, party);
+  const where = elsewhere.get(sheet.id) ?? "";
+  return party.filter((other) => other.id !== sheet.id && (elsewhere.get(other.id) ?? "") === where);
+}
+
+// What one character sees by in that light: a lit torch, lantern or Light
+// spell of their own (one still in the pack lights nothing) or of anyone
+// standing with them, then darkvision on top. Off the board nobody has a
+// square, so a party together shares its light: before, a hero saw by their
+// own light alone, and a rogue searching beside the barbarian's torch stood
+// "in darkness" (arc run 2026-12-26, #18).
+export function lightForSheet(ambient: Light, sheet: CharacterSheet, campaignId?: string): Light {
+  const lit = shedLight(sheet).radius > 0 || (campaignId ? standingWith(campaignId, sheet).some((other) => shedLight(other).radius > 0) : false);
+  return lightSeenBy(ambient, lit, sheetDarkvisionTiles(sheet) > 0);
+}
+
+// Who could end the dark this character stands in, and the one call that does
+// it, for the refusal of a check by sight: a torch or lantern carried unlit,
+// a Light cantrip known. Players light things in a line of their post and the
+// storyteller narrates it; the call is what the engine sees. "" when nobody
+// here can.
+export function lightOffers(campaignId: string, sheet: CharacterSheet): string {
+  const here = [sheet, ...standingWith(campaignId, sheet)];
+  const offers: string[] = [];
+  for (const other of here) {
+    const found = burningSource(other.equipment);
+    if (found && found.source.minutes > 0 && found.lamp.litAt === undefined) {
+      offers.push(`${other.name} carries ${found.lamp.name}, not lit: use_item {"characterId":"${other.id}","item":"${found.lamp.name}"} lights it`);
+    }
+    const spells = [...(other.spellcasting?.cantrips ?? []), ...(other.spellcasting?.known ?? []), ...(other.spellcasting?.prepared ?? [])];
+    if (spells.some((spell) => textKey(spell) === "light")) {
+      offers.push(`${other.name} knows Light: use_spell_slot {"characterId":"${other.id}","spell":"Light"} casts it`);
+    }
+  }
+  return offers.length ? ` If the story has a light burning, the engine has none: ${offers.slice(0, 3).join("; ")}. Send that first, and the dark lifts for everyone with them.` : "";
 }
 
 // The light on a character's own square of the battle map as they see by
@@ -132,5 +182,5 @@ export function rollerLight(campaignId: string, sheet: CharacterSheet, seenIn?: 
     return seenIn === "dark" && (senses.devilsSight > 0 || senses.truesight > 0) ? "bright" : lightSeenBy(seenIn, false, senses.darkvision > 0);
   }
   const ambient = offBoardAmbient(campaignId);
-  return ambient ? lightForSheet(ambient, sheet) : boardLightFor(campaignId, sheet);
+  return ambient ? lightForSheet(ambient, sheet, campaignId) : boardLightFor(campaignId, sheet);
 }

@@ -171,6 +171,7 @@ import {
 } from "@/lib/dm/encounter-tools";
 import { askForInitiative } from "@/lib/dm/initiative-ask";
 import { withInitiativeCards } from "@/lib/dm/initiative-cards-logic";
+import { postHeldAutoFails } from "@/lib/dm/invoke-roll";
 import { spendHitDiceInWords } from "@/lib/dm/rest-tools";
 import { CHECK_TOOL_NAMES } from "@/lib/dm/check-tools";
 import { HAZARD_TOOL_NAMES } from "@/lib/dm/hazard-tools";
@@ -2766,6 +2767,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   if (jobAbandoned()) {
     throw new DmJobStopped("the turn was abandoned.");
   }
+  // A check that failed for the dark and was not sent again is told now
+  // (invoke-roll.ts postHeldAutoFails).
+  postHeldAutoFails(turn.id);
   finalize(context, turn, failed, spoken);
   if (!failed) {
     giveCardsBack(campaignId, unresolved, callsMade);

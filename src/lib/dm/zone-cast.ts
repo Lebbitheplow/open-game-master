@@ -34,6 +34,9 @@ import type { ToolError } from "@/lib/dm/tool-errors";
 import { quakeShake } from "@/lib/dm/zone-quake";
 import { breakConcentration, clearSpellConditionsByName, concentrationRoundsFor } from "@/lib/dm/concentration";
 import { casterHolds, liveZones, publishZones, saveZones } from "@/lib/dm/zone-store";
+import { patchSheetAudited } from "@/lib/dm/audited-patch";
+import { removeConditions, ROUNDS_PER_MINUTE } from "@/lib/dm/condition-logic";
+import { SPELL_LIGHT } from "@/lib/dm/spell-light-logic";
 
 export type ZoneCast = {
   spell: string;
@@ -419,8 +422,23 @@ function lightTheCaster(campaign: Campaign, cast: ZoneCast, light: { radiusTiles
   const encounter = getActiveBoard(campaign.id);
   const map = encounter ? getBattleMapForEncounter(encounter.id) : null;
   const token = map ? getTokenByRef(map.id, cast.caster.id) : null;
+  // Kept on the caster's sheet for its hour, on a board or off one
+  // (spell-light-logic.ts): off the board nothing else records it, and the
+  // board's token goes with the fight.
+  const sheet = cast.caster.kind === "pc" ? getSheetById(cast.caster.id) : null;
+  if (sheet) {
+    const held = removeConditions(sheet.conditions, sheet.conditionMeta, [SPELL_LIGHT]);
+    patchSheetAudited(campaign.id, sheet.id, {
+      conditions: [...held.conditions, SPELL_LIGHT],
+      conditionMeta: { ...held.meta, [SPELL_LIGHT]: { ...(light.minutes ? { rounds: light.minutes * ROUNDS_PER_MINUTE } : {}), spell: cast.spell, source: sheet.id } },
+    }, {
+      kind: "set_condition",
+      reason: `${cast.spell} cast`,
+      delta: { condition: SPELL_LIGHT },
+    });
+  }
   if (!token) {
-    return null;
+    return sheet ? `${cast.caster.name}'s ${cast.spell} sheds bright light 20 feet and dim light 20 feet more${light.minutes ? " for an hour" : ""}: checks by sight read it for ${cast.caster.name} and whoever is with them.` : null;
   }
   const instant = getClock(campaign.id).instant;
   setTokenLight(token.id, light.radiusTiles, light.minutes ? instant + light.minutes : 0, light.minutes, light.dimTiles);

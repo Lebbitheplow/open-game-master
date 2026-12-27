@@ -32,7 +32,7 @@ import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { claimedAdvantage } from "@/lib/dm/pc-attack-options";
 import { askedFields, unnamedTraitFields } from "@/lib/dm/roll-feature-riders";
 import { lightHangsOnSense } from "@/lib/dm/notice-logic";
-import { rollerLight } from "@/lib/dm/place-light";
+import { lightOffers, rollerLight } from "@/lib/dm/place-light";
 import { dimLightSpares } from "@/lib/dm/dim-sight";
 import { CHECK_SENSES } from "@/lib/dm/roll-about";
 import { findSkill } from "@/lib/srd";
@@ -80,6 +80,35 @@ import { rollAbility, rollSkill } from "@/lib/roll-parts";
 
 // A roll the model names as a hit die (#932).
 const HIT_DIE = /\bhit[\s-]*di(?:e|ce)\b/i;
+
+// Automatic failures whose line waits for the end of the turn that made
+// them, by turn: who failed what, and the posting of its line. In memory
+// only: a turn that never ends posts nothing, and its narration says what
+// happened either way.
+const heldAutoFails = new Map<string, Array<{ characterId: string; what: string; post: () => void }>>();
+
+function holdAutoFail(turnId: string, characterId: string, what: string, post: () => void) {
+  const held = (heldAutoFails.get(turnId) ?? []).filter((entry) => entry.characterId !== characterId || entry.what !== what);
+  heldAutoFails.set(turnId, [...held, { characterId, what, post }]);
+}
+
+function dropHeldAutoFail(turnId: string, characterId: string, what: string) {
+  const held = heldAutoFails.get(turnId);
+  if (held) {
+    heldAutoFails.set(turnId, held.filter((entry) => entry.characterId !== characterId || entry.what !== what));
+  }
+}
+
+// The turn is ending: the failures it still stands by are told to the table
+// (src/lib/dm/turn.ts).
+export function postHeldAutoFails(turnId: string): number {
+  const held = heldAutoFails.get(turnId) ?? [];
+  heldAutoFails.delete(turnId);
+  for (const entry of held) {
+    entry.post();
+  }
+  return held.length;
+}
 
 // The line a check that fails with no dice leaves at the table, where a
 // roll's card would have been: "Avery's Perception check fails
@@ -374,7 +403,7 @@ export function handleRequestRoll(
     const light = "light" in extras ? extras.light : null;
     if (args.kind === "skill_check" && args.by === undefined && lightHangsOnSense(light, skillRow?.id, Boolean(dimLightSpares(sheet)))) {
       return {
-        error: `${sheet.name} stands in ${light === "dark" ? "darkness" : "dim light"}, which a check by sight reads. Name ${askedFields([{ field: "by", values: [...CHECK_SENSES] }])}, as the fiction is, and seenIn if what they look at lies in other light (a lit room seen from the dark), and send the roll again. Nothing was rolled.`,
+        error: `${sheet.name} stands in ${light === "dark" ? "darkness" : "dim light"}, which a check by sight reads. Name ${askedFields([{ field: "by", values: [...CHECK_SENSES] }])}, as the fiction is, and seenIn if what they look at lies in other light (a lit room seen from the dark), and send the roll again. Nothing was rolled.${light === "dark" ? lightOffers(campaignId, sheet) : ""}`,
         retry: true,
       };
     }
@@ -395,7 +424,17 @@ export function handleRequestRoll(
     // the dark read the silence as the GM refusing to roll (a player's
     // report, 2026-11-28). A roll behind the screen shows nothing.
     if (sheet && (model || (args.visibility ?? "public") === "public")) {
-      postAutoFailLine(campaignId, sheet.name, args, skillRow?.name ?? null, resolved.notes);
+      const post = () => postAutoFailLine(campaignId, sheet.name, args, skillRow?.name ?? null, resolved.notes);
+      // The storyteller's failure for the dark, with no light named for what
+      // is looked at, is the one it often takes back: the same check comes
+      // again with seenIn and rolls. Posted at once, the table read a failure
+      // and then a success for one search (arc run 2026-12-26, #18). It waits
+      // for the turn's end, and is dropped when that check rolls after all.
+      if (unlitSight) {
+        holdAutoFail(turn.id, sheet.id, skillRow?.id ?? args.ability ?? args.kind, post);
+      } else {
+        post();
+      }
     }
     return {
       ok: true,
@@ -403,8 +442,12 @@ export function handleRequestRoll(
       autoFailed: true,
       note: `${sheet?.name ?? "The character"} automatically fails: ${resolved.notes.join("; ")}.${
         model ? " No dice are rolled; the table is shown the failure and its reason. Narrate it." : ""
-      }${unlitSight ? " If what they look at is lit, send it again with seenIn." : ""}`,
+      }${unlitSight ? ` If what they look at is lit, send it again with seenIn: the table is not told of this failure until your turn ends, and not at all if the check then rolls.${lightOffers(campaignId, sheet!)}` : ""}`,
     };
+  }
+  // The same check, rolling after all: a failure held for it is not told.
+  if (sheet) {
+    dropHeldAutoFail(turn.id, sheet.id, skillRow?.id ?? args.ability ?? args.kind);
   }
   // Every refusal is behind us, so the creature's side of a contest is thrown
   // now, once, and the character's roll is set against it (issue 1028). A

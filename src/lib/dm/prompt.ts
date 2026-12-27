@@ -63,6 +63,7 @@ import { DEED_KINDS } from "@/lib/dm/companion-values-logic";
 import { commanderOf } from "@/lib/dm/companion-command";
 import { describeInstant, normalizeClock } from "@/lib/dm/calendar";
 import { skyMomentOf, sunLight } from "@/lib/dm/sun-logic";
+import { skyWords, type SkyOver } from "@/lib/dm/notice-logic";
 import { describeWeather } from "@/lib/srd/weather";
 import { describeParty, normalizeParty } from "@/lib/dm/party-logic";
 import { heldDiceBlock } from "@/lib/dm/held-dice-logic";
@@ -347,6 +348,8 @@ export type DmGameState = {
     // What has happened to this place and the places its routes lead to
     // (src/lib/world/place-changes.ts placeStateLinesFor); none on most tables.
     placeLines?: string[];
+    // What stands over the party there, for the sky line: unsaid, the open sky.
+    skyOver?: SkyOver | null;
   } | null;
   // The setting the party plays in now, when a realm of several gives it one
   // of its own (src/lib/realms/realm-here.ts settingHere); else the
@@ -1229,13 +1232,8 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   // hour is said as the dim light it is checked in.
   const clock = normalizeClock(campaign.clock);
   const sun = sunLight(skyMomentOf(clock));
-  state.skyLine = `Date and time: ${describeInstant(clock.calendar, clock.instant)}. ${
-    sun === "dark"
-      ? "It is dark; light sources, darkvision and stealth apply."
-      : sun === "dim"
-        ? "It is twilight: dim light under the open sky."
-        : "It is daylight."
-  }${clock.weather ? ` ${describeWeather(clock.weather)} The server enforces it: Perception, sight, ranged attacks and travel already account for the sky; narrate it, never restate the numbers.` : ""}`;
+  // Under ground or under a roof the line says so (notice-logic.ts skyWords).
+  state.skyLine = `Date and time: ${describeInstant(clock.calendar, clock.instant)}. ${skyWords(state.currentLocation?.skyOver, sun, clock.weather ? describeWeather(clock.weather) : "")}`;
   passing.push(state.skyLine);
   // The selected world's own nouns, and the alias table that lets the DM
   // narrate "Curaga" while still calling use_spell_slot with "Cure Wounds".

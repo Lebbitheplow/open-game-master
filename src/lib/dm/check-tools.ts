@@ -28,7 +28,7 @@ import { getActiveBattleMap } from "@/lib/battlemap/view";
 import { normalizeClock } from "@/lib/dm/calendar";
 import { getClock } from "@/lib/db/clock";
 import { lightHangsOnSense, sightPassiveShift, unawareReason } from "@/lib/dm/notice-logic";
-import { boardLightFor, lightForSheet, offBoardAmbient, rollerLight } from "@/lib/dm/place-light";
+import { boardLightFor, lightForSheet, lightOffers, offBoardAmbient, rollerLight } from "@/lib/dm/place-light";
 import { unlitLightNote } from "@/lib/dm/light-timers";
 import { dimLightSpares } from "@/lib/dm/dim-sight";
 import { contestOpponent, marchStealthProblem, rollContest } from "@/lib/dm/roll-gates";
@@ -280,7 +280,7 @@ export function handleGroupCheck(
     const unlit = args.by === undefined ? targets.filter((sheet) => lightHangsOnSense(rollerLight(campaign.id, getSheetById(sheet.id) ?? sheet, args.seenIn), args.skill, Boolean(dimLightSpares(sheet)))) : [];
     if (unlit.length) {
       return {
-        error: `${unlit.map((sheet) => sheet.name).join(" and ")} ${unlit.length > 1 ? "stand" : "stands"} in dim light or darkness, which a check by sight reads. Name ${askedFields([{ field: "by", values: [...CHECK_SENSES] }])}, as the fiction is, and seenIn if what they look at lies in other light (a lit room seen from the dark), and send the check again. Nothing was rolled.`,
+        error: `${unlit.map((sheet) => sheet.name).join(" and ")} ${unlit.length > 1 ? "stand" : "stands"} in dim light or darkness, which a check by sight reads. Name ${askedFields([{ field: "by", values: [...CHECK_SENSES] }])}, as the fiction is, and seenIn if what they look at lies in other light (a lit room seen from the dark), and send the check again. Nothing was rolled.${lightOffers(campaign.id, unlit[0])}`,
         retry: true,
       };
     }
@@ -537,7 +537,7 @@ export function handleCheckNotice(
       countedOut += 1;
       continue;
     }
-    const seenBy = ambient ? lightForSheet(ambient, fresh) : boardLightFor(campaign.id, fresh);
+    const seenBy = ambient ? lightForSheet(ambient, fresh, campaign.id) : boardLightFor(campaign.id, fresh);
     const sight =
       sense === "perception"
         ? sightPassiveShift({
