@@ -142,8 +142,10 @@ export function FloorBanners({
                 <>{t("{name}'s turn", { name: floor.currentName })}</>
               )}
           </span>
-          {held ? <TurnHoldNote held={held} mine={myInitiativeTurn} className="mt-0.5" /> : null}
-          {answering && !held ? <TurnAnsweringNote className="mt-0.5" /> : null}
+          {/* On their own turn with the board's End turn beside the Hand, the
+              board says why it waits: the banner would say it a second time. */}
+          {held && !(boardEndsTurn && myInitiativeTurn) ? <TurnHoldNote held={held} mine={myInitiativeTurn} className="mt-0.5" /> : null}
+          {answering && !held && !boardEndsTurn ? <TurnAnsweringNote className="mt-0.5" /> : null}
           {refusal ? (
             <span key={refusal} role="alert" className="mt-0.5 block animate-fade-up text-xs text-amber-200">
               {refusal}
