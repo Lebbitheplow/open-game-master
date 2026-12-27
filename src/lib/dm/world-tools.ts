@@ -35,7 +35,7 @@ import { publishTitleCard } from "@/lib/dm/scene-state";
 import { handleApplyHazard } from "@/lib/dm/hazard-tools";
 import { describeWeather, weatherExposure, weatherTravelFactor } from "@/lib/srd/weather";
 import type { Weather } from "@/lib/scene/state";
-import { advance, ADVANCE_UNITS, describeDuration, describeInstant, restMinutes } from "@/lib/dm/calendar";
+import { advance, ADVANCE_UNITS, describeDuration, describeInstant, restMinutes, toldInstant } from "@/lib/dm/calendar";
 import { passRestingDays, restingDaysLine, restingDaysResult } from "@/lib/dm/rest-benefits";
 import { handleTakeRest } from "@/lib/dm/rest-tools";
 import { insertCampaignMessage } from "@/lib/db/messages";
@@ -883,10 +883,12 @@ function unaskedForcedMarch(
     return null;
   }
   const asked = marchesAsked.get(campaignId);
-  if (asked && asked.instant === before.instant && asked.turnId !== turn.id) {
+  // By told time (calendar.ts toldInstant): the minutes of the scene in
+  // which the players answered are not the clock having moved on.
+  if (asked && asked.instant === toldInstant(before) && asked.turnId !== turn.id) {
     return null;
   }
-  marchesAsked.set(campaignId, { instant: before.instant, turnId: turn.id });
+  marchesAsked.set(campaignId, { instant: toldInstant(before), turnId: turn.id });
   const left = Math.max(0, legHours - past);
   // With the day's 8 hours already marched there is no shorter leg to offer
   // ("stop after no more marching"). Naming a destination is not the choice,

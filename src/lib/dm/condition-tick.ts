@@ -90,6 +90,12 @@ function forcerOf(key: string) {
   return enemy && enemy.status === "alive" ? enemy : null;
 }
 
+// What a passing of time leaves uncounted: the conditions (by sheet, lower-
+// cased names) and the concentration (by caster) laid in the turn whose own
+// automatic minutes these are, and the active effects made since it began
+// (src/lib/dm/scene-time.ts). Time the story names counts everything.
+export type ClockSpare = { conditions: ReadonlyMap<string, ReadonlySet<string>>; casters: ReadonlySet<string>; since: string };
+
 export function tickEncounterConditions(campaign: Campaign, encounter: Encounter) {
   const lines: string[] = [];
 
@@ -152,7 +158,8 @@ export function tickEncounterConditions(campaign: Campaign, encounter: Encounter
 // Returns the death saves the stretch rolled, already shown to the table.
 // `startedAt` is the in-world instant the stretch began (the clock has
 // already moved to its end), which dates a death those saves bring.
-export function tickClockConditions(campaign: Campaign, minutes: number, startedAt?: number): string[] {
+// `spare`: what this stretch does not count down (ClockSpare).
+export function tickClockConditions(campaign: Campaign, minutes: number, startedAt?: number, spare?: ClockSpare): string[] {
   const rounds = Math.floor(Math.max(0, minutes) * ROUNDS_PER_MINUTE);
   if (rounds <= 0) {
     return [];
@@ -168,14 +175,15 @@ export function tickClockConditions(campaign: Campaign, minutes: number, started
   // How long each creature lies senseless into the stretch, read before the
   // stretch runs: one that wakes on its last round has had no time to get up.
   const downFor = new Map(listSheets(campaign.id).map((sheet) => [sheet.id, roundsSenseless(sheet)]));
-  lines.push(...settleRunningOut(campaign, rounds, () => true));
-  tickSheetConditions(campaign, rounds, lines, { endTurnBound: true });
+  const counted = (casterId: string) => !spare?.casters.has(casterId);
+  lines.push(...settleRunningOut(campaign, rounds, counted));
+  tickSheetConditions(campaign, rounds, lines, { endTurnBound: true, spared: spare ? (sheetId) => spare.conditions.get(sheetId) : undefined });
   // Full Throttle that the stretch ended burns its knight (genre-b-steampunk-ends.ts).
   lines.push(...settleFullThrottle(campaign));
   rollEffectSaves(campaign, null, () => true, lines);
   // A concentration spell lasts no longer than its duration on the road
   // either (src/lib/dm/concentration-clock.ts).
-  lines.push(...tickConcentrationClocks(campaign, rounds, () => true));
+  lines.push(...tickConcentrationClocks(campaign, rounds, counted));
   // A creature stabilized before the wait was kept on the sheet has no
   // timer to run out. Four hours in one stretch is the longest 1d4 asks for,
   // so that much time wakes it.
@@ -707,20 +715,26 @@ function tickSheetConditions(
   by: number,
   lines: string[],
   // `encounter` is the fight being ticked; the clock path has none.
-  options?: { endTurnBound?: boolean; encounter?: Encounter } & HolderTick,
+  // `spared`: the conditions of a sheet, by lower-cased name, this tick
+  // leaves as they are (ClockSpare).
+  options?: { endTurnBound?: boolean; encounter?: Encounter; spared?: (sheetId: string) => ReadonlySet<string> | undefined } & HolderTick,
 ) {
   for (const stale of listSheets(campaign.id)) {
     const sheet = getSheetById(stale.id) ?? stale;
     if (!sheet.conditions.length || !Object.keys(sheet.conditionMeta).length || (options?.only && !options.only.has(sheet.id))) {
       continue;
     }
-    const tick = tickConditions(sheet.conditions, sheet.conditionMeta, by, {
+    const spared = options?.spared?.(sheet.id);
+    const left = spared?.size ? sheet.conditions.filter((name) => spared.has(name.toLowerCase())) : [];
+    const tick = tickConditions(left.length ? sheet.conditions.filter((name) => !left.includes(name)) : sheet.conditions, sheet.conditionMeta, by, {
       endTurnBound: options?.endTurnBound,
       counts: options?.counts,
       saves: options?.saves ? options.saves(sheet.id) : true,
     });
-    let conditions = tick.conditions;
-    let meta = tick.meta;
+    let conditions = left.length ? [...tick.conditions, ...left] : tick.conditions;
+    let meta = left.length
+      ? { ...tick.meta, ...Object.fromEntries(left.flatMap((name) => ((sheet.conditionMeta as ConditionMetaMap)[name] ? [[name, (sheet.conditionMeta as ConditionMetaMap)[name]]] : []))) }
+      : tick.meta;
     // SRD 5.1, Haste: when the spell ends, however it ends, the target cannot
     // move or take actions until after its next turn. A broken concentration
     // applies it in concentration.ts; running out applies it here. Time that

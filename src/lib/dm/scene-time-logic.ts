@@ -15,6 +15,7 @@
 import { breakDown, MINUTES_PER_DAY, type CalendarDefinition, type Instant } from "@/lib/dm/calendar";
 import type { PlaceDistance } from "@/lib/overworld/places";
 import type { PlaceKind } from "@/lib/dm/notice-logic";
+import { textKey } from "@/lib/language/text-logic";
 
 // The minutes a walk to a place takes when the call says how far it lies. A
 // journey of days is the travel tool's (its camps, its forced marches, its
@@ -40,7 +41,8 @@ export type MoveRead = {
   to: { name: string; partOf: string; kind: PlaceKind | null };
 };
 
-const key = (name: string) => name.trim().toLowerCase();
+// Place names as the engine keys them everywhere.
+const key = (name: string) => textKey(name);
 
 // The minutes a move between two places takes.
 export function moveMinutes(move: MoveRead): number {

@@ -1,5 +1,6 @@
 // The party moved or the place it stands in described: update_location and
 // move_party.
+import { noteMove } from "@/lib/dm/scene-time";
 import { getClock, setArrival, setTravelPace } from "@/lib/db/clock";
 import { HOME_REALM } from "@/lib/realms/realm-logic";
 import { discoverRealm, getRealmByName } from "@/lib/db/realms";
@@ -268,6 +269,11 @@ export function handleLocationCall(
     split = move ? settlePartyMove(campaign, { ...move, to: location.name }) : "";
     if (movedToNewLocation && previous && !cutTo) {
       noteWalk(campaign.id, previous.name);
+      // The walk takes its time (scene-time.ts): not a step below decks of a
+      // vessel under way, whose hours are the journey's.
+      if (args.aboard !== true) {
+        noteMove(campaign, { from: previous, to: location, partOf, distance, byPerson });
+      }
     }
   } else {
     previousLayout = getCurrentLocation(campaign.id)?.layoutDescription ?? "";

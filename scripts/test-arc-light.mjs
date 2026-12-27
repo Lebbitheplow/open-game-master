@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
-import { cleric, fightDummies, packAnswers, wizard } from "./lib/enforce-spells.mjs";
+import { fightDummies, packAnswers, wizard } from "./lib/enforce-spells.mjs";
 
 const { offBoardLight, placeKindOf, skyOverPlace, skyWords } = await import("../src/lib/dm/notice-logic.ts");
 const { lightOffers, rollerLight, skyOverParty } = await import("../src/lib/dm/place-light.ts");
@@ -68,7 +68,10 @@ await test("the sky line says where the party is: no daylight or weather under g
 const world = await openWorld();
 const model = await fakeModel();
 await model.pointAt(world);
-const grusha = world.addHero({ name: "Grusha", class: "barbarian", equipment: [{ name: "Torch", qty: 2 }] });
+// A half-orc, as in the run: with darkvision she lights no torch for herself
+// as time passes in the dark (carried-light-clock.ts), so hers is lit only
+// when the story lights it.
+const grusha = world.addHero({ name: "Grusha", class: "barbarian", race: "half-orc", equipment: [{ name: "Torch", qty: 2 }] });
 const pip = world.addHero({ name: "Pip", class: "rogue" });
 const ilvane = world.addHero(wizard(1, { name: "Ilvane" }));
 const systemLines = () => listRecentMessages(world.campaignId, 60).filter((entry) => entry.authorType === "system").map((entry) => entry.content);
@@ -117,6 +120,28 @@ await test("a Light cantrip cast out of a fight is kept for its hour and lights 
   assert.equal(world.sheet(ilvane.id).conditions.includes("shedding light"), false);
   assert.equal(light(pip), "dark");
   assert.ok(systemLines().some((line) => /Ilvane is no longer shedding light/.test(line)));
+});
+
+// W9's hand-over: the board shows a hero's light only when the engine holds
+// it, and in the run it held neither the torch nor the Light spell.
+await test("a Light cantrip cast before a fight is on the caster's token when the board is laid", async () => {
+  if (!world.hasPack) {
+    return;
+  }
+  const cast = await world.invoke("use_spell_slot", { characterId: ilvane.id, spell: "Light" });
+  assert.equal(cast.ok, true, cast.error);
+  await fightDummies(world, 1);
+  const { getActiveBattleMap } = await import("../src/lib/battlemap/view.ts");
+  const { getTokenByRef } = await import("../src/lib/db/battle-maps.ts");
+  const map = getActiveBattleMap(world.campaignId);
+  if (map) {
+    const token = getTokenByRef(map.id, ilvane.id);
+    assert.ok(token, "the caster stands on the board");
+    assert.equal(token.lightRadius, 4, "the board does not show the Light spell: 20 feet of bright light");
+    assert.equal(token.lightDimRadius, 8);
+  }
+  await world.invoke("end_encounter", { outcome: "victory" });
+  advanceClock(world.campaignId, 61, "minutes");
 });
 
 await test("a Light cantrip cast in a fight outlasts the board", async () => {

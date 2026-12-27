@@ -171,6 +171,7 @@ import {
 } from "@/lib/dm/encounter-tools";
 import { askForInitiative } from "@/lib/dm/initiative-ask";
 import { withInitiativeCards } from "@/lib/dm/initiative-cards-logic";
+import { forgetSceneTime, passSceneTime } from "@/lib/dm/scene-time";
 import { postHeldAutoFails } from "@/lib/dm/invoke-roll";
 import { spendHitDiceInWords } from "@/lib/dm/rest-tools";
 import { CHECK_TOOL_NAMES } from "@/lib/dm/check-tools";
@@ -2766,6 +2767,13 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // is already in the transcript (src/lib/dm/turn-halt.ts).
   if (jobAbandoned()) {
     throw new DmJobStopped("the turn was abandoned.");
+  }
+  // The minutes the turn's moves and its scene took pass now, unless the
+  // storyteller set the time itself (scene-time.ts).
+  if (!failed && turn.actor === "ai") {
+    passSceneTime(campaign, turn, callsMade);
+  } else {
+    forgetSceneTime(turn.id);
   }
   // A check that failed for the dark and was not sent again is told now
   // (invoke-roll.ts postHeldAutoFails).
