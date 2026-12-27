@@ -21,12 +21,13 @@ import { copyCost } from "@/lib/dm/learn-rules";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { COPPER_PER_GOLD, formatPurse, fromCopper, purseCopper } from "@/lib/srd/currency";
 import type { CharacterSheet, EquipmentItem, FullPatchSheetInput } from "@/lib/schemas/sheet";
+import { linesNamed } from "@/lib/srd/item-row";
 import { casterViewsOf, spellbookOf, withCasterViews } from "@/lib/srd/spell-prep";
 import type { SpellFacts } from "@/lib/srd/spell-facts";
 import { textKey } from "@/lib/language/text-logic";
 
 const written = (list: readonly string[], spell: string) => list.find((entry) => textKey(entry) === textKey(spell));
-const isSpellbook = (item: EquipmentItem) => textKey(item.srdName || item.name).includes("spellbook");
+const isSpellbook = (item: EquipmentItem) => linesNamed([item], "Spellbook").length > 0;
 
 // The spare that takes the copy: one already begun, else a second book beside
 // the one the wizard prepares from.
