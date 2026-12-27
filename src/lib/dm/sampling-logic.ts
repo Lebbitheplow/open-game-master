@@ -202,6 +202,11 @@ const DROPPABLE_PARAMS = new Set([
   "max_completion_tokens",
   "max_output_tokens",
   "chat_template_kwargs",
+  // The cap on a call's thinking and the words that end it
+  // (src/lib/model-client.ts): a server that knows neither ignores them,
+  // one that validates its body names them.
+  "reasoning_budget_tokens",
+  "reasoning_budget_message",
   "stream_options",
   // Sent as "none" on the GPT-6 models whose tools need it; a model the
   // table is wrong about names it in its 400 and loses it here.

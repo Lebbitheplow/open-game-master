@@ -2619,7 +2619,7 @@
     "lib/dm/turn-end.ts#toLowerCase": [["key",2,"condition labels (engine vocabulary)"]],
     "lib/dm/turn-warmup.ts#str-eq": [["key",1,"a conversation message's role or the engine's own heading (engine vocabulary), never text a person wrote"]],
     "lib/dm/table-language-logic.ts#str-eq": [["key",1,"a conversation message's role (engine vocabulary), to find the engine's own table-language note"]],
-    "lib/dm/turn.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",2,"a transcript row's author type, a tool's own name and the engine's own statuses: the server's vocabulary, the same at every table (arc run 2026-12-26, the turn loop)"]],
+    "lib/dm/turn.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",2,"a transcript row's author type, a tool's own name and the engine's own statuses: the server's vocabulary, the same at every table (arc run 2026-12-26, the turn loop)"],["key",1,"a backend's finish_reason (\"length\": the reply was cut at its cap), the protocol's own token"]],
     "lib/dm/turn.ts#str-list": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/turn-casts.ts#str-list": [["key",1,"supported locale codes for exact spell-name matches in explicit ritual orders"]],
     "lib/dm/turn-encounter-state.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],

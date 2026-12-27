@@ -122,7 +122,16 @@ The app handles this per request, so you do not configure it on the server:
 ### Reasoning budget and latency
 
 Left uncapped, a reasoning-enabled decision call can occasionally spiral for minutes
-on a hard turn. Cap the reasoning budget on the server to roughly 1024-2048 tokens
+on a hard turn: one call of a recorded campaign thought all 16,384 tokens of its
+reply and said nothing, six minutes. Open Game Master caps every thinking call at
+4,096 tokens (`DM_THINKING_BUDGET`; `0` for none), where only a runaway meets it. A
+llama-server whose model has a thinking switch (Qwen, Gemma) is sent that budget
+with each call, with the words that end the thought, and goes on to its answer in
+the same call; the request's budget replaces the server's own for that call, so set
+`DM_THINKING_BUDGET` to the smaller number if you want one. On any local server a
+thought that streams past the budget is stopped and the call asked once more without
+thinking, told to decide. A model that thinks by effort (gpt-oss) keeps its server's
+own budget: cap it there at roughly 1024-2048 tokens
 (llama-server's `--reasoning-budget`, or the equivalent key in the preset INI).
 Expect the tradeoff: before 0.30.2, tool-decision calls ran about 50-100s and a full
 turn about 1.5-3 minutes on a single local GPU, combat and multi-tool turns at the

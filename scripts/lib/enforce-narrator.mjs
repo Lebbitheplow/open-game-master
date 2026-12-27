@@ -119,8 +119,10 @@ export function rawCall(name, raw) {
 }
 
 // One model reply: prose, tool calls, or both.
-export function reply({ text = "", calls = [] } = {}) {
-  return { text, calls };
+// `thinking` streams ahead of the text as the model's reasoning, and
+// `finish` is the reason the reply ended on ("length": cut at the output cap).
+export function reply({ text = "", calls = [], thinking = "", finish = "stop" } = {}) {
+  return { text, calls, ...(thinking ? { thinking } : {}), ...(finish !== "stop" ? { finish } : {}) };
 }
 
 // A call the backend fails instead of answering, as a server that falls over
@@ -232,6 +234,9 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
     }
     res.writeHead(200, { "Content-Type": "text/event-stream" });
     const deltas = [];
+    if (entry.thinking) {
+      deltas.push({ reasoning_content: entry.thinking });
+    }
     if (entry.text) {
       deltas.push({ content: entry.text });
     }
@@ -248,7 +253,7 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
     for (const delta of deltas) {
       res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta, finish_reason: null }] })}\n\n`);
     }
-    res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: "stop" }] })}\n\n`);
+    res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: entry.finish ?? "stop" }] })}\n\n`);
     if (slots) {
       // What a llama-server says it reused of the prompt.
       const usage = { prompt_tokens: 30_000, completion_tokens: 20, prompt_tokens_details: { cached_tokens: slotState.cached } };

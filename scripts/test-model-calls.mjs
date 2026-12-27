@@ -196,6 +196,7 @@ const { learnContextWindow, forgetContextWindows, contextOverflowWindow, storyCo
 const { asInteractive } = await import("../src/lib/dm/inference-gate.ts");
 const { calibrationFor, noteRefusedInput, resetCalibration } = await import("../src/lib/dm/token-calibration.ts");
 const { requestTokens } = await import("../src/lib/dm/request-fit.ts");
+const { DECIDE_NOW_NOTE, THINKING_BUDGET_TOKENS } = await import("../src/lib/dm/model-tuning-logic.ts");
 
 const words = (tokens) => "word ".repeat(Math.ceil((tokens * 4) / 5)).trim();
 const settings = (over = {}) => ({
@@ -635,6 +636,30 @@ const lastCalls = (n) =>
   });
   assert.deepEqual(seen.ollama.map((body) => body.think), [true, false], "cut, then asked again without thinking");
   assert.equal(budgeted.message?.content, "A short reply.");
+  // The second ask is told to decide, the note last, and the reply says it
+  // was the second: a turn keeps the note where the server read it.
+  assert.equal(seen.ollama[1].messages.at(-1).content, DECIDE_NOW_NOTE);
+  assert.ok(!seen.ollama[0].messages.some((message) => message.content === DECIDE_NOW_NOTE));
+  assert.equal(budgeted.decidedNow, true);
+  // Every call on the table's own hardware has a cap (arc run, 2026-12-26:
+  // 67,000 characters of thought, 362 seconds, nothing said). This thought
+  // of 9,000 characters is under it, and over one set to 600 tokens.
+  const think = () =>
+    requestDmMessage(local, [{ role: "system", content: "Rules." }, { role: "user", content: "Think at length." }], { tools, toolChoice: "auto", thinking: true, onDelta: () => {}, meta: { task: "turn" } });
+  seen.ollama.length = 0;
+  const under = await think();
+  assert.deepEqual(seen.ollama.map((body) => body.think), [true], "a thought under the cap was cut");
+  assert.equal(under.decidedNow, undefined);
+  seen.ollama.length = 0;
+  process.env.DM_THINKING_BUDGET = "600";
+  const over = await think();
+  assert.deepEqual(seen.ollama.map((body) => body.think), [true, false], "a thought past the cap ran on");
+  assert.equal(over.decidedNow, true);
+  seen.ollama.length = 0;
+  process.env.DM_THINKING_BUDGET = "0";
+  await think();
+  assert.deepEqual(seen.ollama.map((body) => body.think), [true], "no cap was asked for, and the thought was cut");
+  delete process.env.DM_THINKING_BUDGET;
   delete process.env.LOCAL_TEXT_CONTEXT;
   console.log("ok: Ollama gets the thinking request, closed tools, the fitted cap, and reports length");
 }
@@ -808,6 +833,8 @@ const lastCalls = (n) =>
       const send = (value) => res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify(value));
       const body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString("utf8")) : {};
       const leads = req.url.includes("/leads/");
+      // A template that thinks by effort and has no switch (gpt-oss's).
+      if (req.url.includes("/effort/") && req.url.includes("/props")) return send({ n_ctx: 65_536, chat_template: "<|start|>system Reasoning: {{ reasoning_effort }}" });
       if (req.url.includes("/props")) return send({ n_ctx: 65_536, chat_template: "{% if enable_thinking %}...{% endif %}<tool_call>" });
       if (req.url.endsWith("/apply-template")) {
         const on = body.chat_template_kwargs?.enable_thinking;
@@ -831,11 +858,27 @@ const lastCalls = (n) =>
     return bodies.at(-1);
   };
   forgetContextWindows();
-  for (const kind of ["leads", "tail"]) await probeCustomContextWindow(at(kind), "", `narrator-${kind}`);
+  for (const kind of ["leads", "tail", "effort"]) await probeCustomContextWindow(at(kind), "", `narrator-${kind}`);
 
   const thinks = await ask("leads", { tools, toolChoice: "auto", thinking: true });
   assert.equal(thinks.chat_template_kwargs.enable_thinking, true);
-  assert.equal(thinks.reasoning_budget_tokens, undefined, "a call that thinks has no budget put on it");
+  // A call that thinks is given the budget every call has, and the words the
+  // server ends the thought with, so it answers in the same call.
+  assert.equal(thinks.reasoning_budget_tokens, THINKING_BUDGET_TOKENS, "a call that thinks was given no budget");
+  assert.match(thinks.reasoning_budget_message, /decide now/i);
+  const tailThinks = await ask("tail", { tools, toolChoice: "auto", thinking: true });
+  assert.equal(tailThinks.reasoning_budget_tokens, THINKING_BUDGET_TOKENS, "the budget goes with any template that has a thinking switch");
+  process.env.DM_THINKING_BUDGET = "1024";
+  assert.equal((await ask("leads", { tools, toolChoice: "auto", thinking: true })).reasoning_budget_tokens, 1024, "the server's owner asked for another budget");
+  process.env.DM_THINKING_BUDGET = "0";
+  const free = await ask("leads", { tools, toolChoice: "auto", thinking: true });
+  assert.equal(free.reasoning_budget_tokens, undefined, "no cap was asked for");
+  assert.equal(free.reasoning_budget_message, undefined);
+  delete process.env.DM_THINKING_BUDGET;
+  // A template that thinks by effort is held by its effort: the budget its
+  // server was started with is not replaced.
+  const byEffort = await ask("effort", { tools, toolChoice: "auto", thinking: true });
+  assert.equal(byEffort.reasoning_budget_tokens, undefined, "a server's own budget was replaced on a template with no switch");
   assert.equal(thinks.logit_bias, undefined, "a call that may use a tool is not kept from one");
   const tells = await ask("leads", { tools, toolChoice: "none", thinking: false });
   assert.equal(tells.chat_template_kwargs.enable_thinking, true, "the prompt opens as the turn's other calls had it");
