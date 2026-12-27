@@ -37,7 +37,7 @@ process.env.DM_TURN_WARMUP = "1";
 
 const { RIGHT_NOW_HEADING, THIS_MOMENT_HEADING, THIS_ROUND_HEADING } = await import("../src/lib/prompt-boundary.ts");
 const { test, finish } = suite("test-enforce-prompt-snapshot");
-const { fileToWrite, helperSlotFor, slotActionsOffered, slotIsEmpty, snapshotFileName, tableTurnSlot, turnSlotFor, TABLE_PLAYS_MS, withEntry, withoutFile, SNAPSHOT_FILES } =
+const { fileToWrite, helperSlotFor, slotActionsOffered, slotIsEmpty, snapshotFileName, storyFileName, tableTurnSlot, turnSlotFor, TABLE_PLAYS_MS, withEntry, withoutFile, SNAPSHOT_FILES, STORY_FILES } =
   await import("../src/lib/dm/prompt-snapshot-logic.ts");
 
 // ---- the choices, on their own ----
@@ -81,6 +81,24 @@ await test("A first message is saved to the file that holds it, else an unused n
   assert.equal(withoutFile(next, name(2)).length, SNAPSHOT_FILES - 1);
 });
 
+await test("A story is saved among the stories' own files, one a table at play, and never takes a first message's file: six files of rules and two of stories a narrator.", () => {
+  assert.equal(SNAPSHOT_FILES, 6);
+  assert.equal(STORY_FILES, 2);
+  const rules = Array.from({ length: SNAPSHOT_FILES }, (_, index) => ({ file: snapshotFileName("ogm-ab", index), key: `k${index}`, at: 10 + index }));
+  const first = fileToWrite(rules, "story-a", "ogm-ab", undefined, true);
+  assert.equal(first, storyFileName("ogm-ab", 0), "a story took a first message's file");
+  const withOne = [...rules, { file: first, key: "story-a", at: 50, story: true }];
+  assert.equal(fileToWrite(withOne, "story-a", "ogm-ab", undefined, true), first, "a table's story was not written over itself");
+  const second = fileToWrite(withOne, "story-b", "ogm-ab", undefined, true);
+  assert.equal(second, storyFileName("ogm-ab", 1));
+  const full = [...withOne, { file: second, key: "story-b", at: 60, story: true }];
+  // A third table at play takes the story used longest ago, never a rules file.
+  assert.equal(fileToWrite(full, "story-c", "ogm-ab", undefined, true), first);
+  // And a first message is written over the first message used longest ago,
+  // however old the stories are.
+  assert.equal(fileToWrite([...full.map((entry) => (entry.story ? { ...entry, at: 1 } : entry))], "new-rules", "ogm-ab"), snapshotFileName("ogm-ab", 0));
+});
+
 await test("A server says it saves slots by refusing an unknown action by name; a slot that has read nothing means the server restarted.", () => {
   assert.equal(slotActionsOffered(400, '{"error":{"code":400,"message":"Invalid action"}}'), true);
   assert.equal(slotActionsOffered(501, '{"error":{"message":"This server does not support slots action. Start it with `--slot-save-path`"}}'), false);
@@ -95,16 +113,37 @@ await test("A server says it saves slots by refusing an unknown action by name; 
 const hero = (world, name) =>
   world.addHero({ name, class: "fighter", level: 1, maxHp: 10, abilities: { str: 16 }, proficiencies: TRAINED, equipment: [{ name: "Longsword", qty: 1 }] });
 
-await test("A server that offers no slot actions is called as it always was: no slot named, nothing saved.", async () => {
+// Any custom address may be a hosted service that bills each request and
+// keeps nothing between them (review, 2026-12-27): "local" by its address
+// said nothing. Only a server that answers the slot questions is read ahead.
+await test("A server that offers no slot actions is called as it always was: no slot named, nothing saved, the prompt in the order it had, and nothing but the rules ever sent ahead.", async () => {
   const world = await openWorld({ gameSettings: { ttsEnabled: false } });
   const plain = await fakeModel();
   plain.pointAt(world);
   const brom = hero(world, "Brom");
-  plain.script([reply({ text: "The road runs on under a grey sky." })]);
-  await plain.turn(world, "I walk on.", brom.id, brom.userId);
-  await settleQueue(world.campaignId);
-  assert.ok(plain.requests.length >= 1);
-  assert.ok(plain.requests.every((request) => request.id_slot === undefined), "a server that never offered slots was sent id_slot");
+  const sent = [];
+  for (const line of ["I walk on.", "I walk further.", "I rest by the road."]) {
+    plain.script([reply({ text: `The road runs on under a grey sky. ${line}` })]);
+    await plain.turn(world, line, brom.id, brom.userId);
+    await settleQueue(world.campaignId);
+    // Past the check the turn's end schedules, and any request it sends.
+    await new Promise((resolve) => setTimeout(resolve, 1_900));
+    sent.push(...plain.requests);
+  }
+  assert.ok(sent.length >= 3);
+  assert.ok(sent.every((request) => request.id_slot === undefined), "a server that never offered slots was sent id_slot");
+  const turns = sent.filter((request) => !/The table is reading/.test(String(request.messages.at(-1).content)));
+  assert.equal(turns.length, 3, "a turn made more calls than its one reply");
+  for (const request of turns) {
+    assert.ok(!request.messages.some((message) => String(message.content).startsWith(RIGHT_NOW_HEADING)), "a server that never showed it keeps a slot was given the new order");
+    const moment = request.messages.find((message) => String(message.content).startsWith(THIS_MOMENT_HEADING));
+    assert.ok(moment && String(moment.content).includes("Date and time: "), "the date left the moment of a narrator that is not read ahead");
+  }
+  // What goes ahead of a turn, if anything: the rules alone (two messages),
+  // as before. Never the state and the transcript.
+  const ahead = sent.filter((request) => /The table is reading/.test(String(request.messages.at(-1).content)));
+  assert.ok(ahead.every((request) => request.messages.length === 2), `the next turn's prompt was sent ahead to a server that keeps no slot: ${ahead.map((request) => request.messages.length)}`);
+  assert.equal(globalThis.__odmLastAhead?.has(world.campaignId) ?? false, false);
   plain.close();
 });
 
@@ -324,29 +363,42 @@ await test("A snapshot the server lost, or one a call did not reuse, is written 
 // rules again. A state that has just changed is not saved: with the state
 // before the transcript that is most turns of ordinary play, a gigabyte
 // written each time for a file the next change makes stale.
-await test("A server that forgets what a turn left in its slot has the slot saved after the read-ahead that showed it, put back before each one from then on, and saved again when the story has moved on while the state stood.", async () => {
+await test("A server that forgets what a turn left in its slot has its rules saved clean by the read-ahead that showed it, a story of its own saved once the state has stood a turn, and either put back before each read-ahead and each turn that needs it.", async () => {
   fresh();
   model.script([reply({ text: "The lane is quiet again." })]);
   await model.turn(world, "I wait a while longer.", alden.id, alden.userId);
   // The read-ahead after the turn reuses nothing: the turn's calls pushed
-  // the checkpoints out.
+  // the checkpoints out. It read from the first token, so its slot holds
+  // the checkpoint at the end of the rules for certain, and that is what is
+  // saved: the file written earlier came from a slot that went on from a
+  // turn, and is not trusted to hold it.
   model.slots.cached = 0;
   await quiet();
   assert.deepEqual(actions(), ["save:0:2"], "the slot was not saved after the read-ahead that found it forgotten");
-  // To a file of the story's own: the rules' keeps the checkpoint at their
-  // end, which each read-ahead's new ones would push out of this one.
-  const file = model.slotLog[0].file;
+  assert.equal(model.slotLog[0].file, calmFile, "the rules were not saved again, clean, to their own file");
+  assert.equal(model.requests.filter(sentAhead).length, 1, "the next turn was not read ahead once");
+
+  // The state stood for a turn, and the read-ahead after it had 10,000
+  // tokens to read behind the rules it was given back: the story is saved,
+  // to a file of the stories' own. A story never takes a table's rules file.
+  fresh();
+  model.slots.cached = 20_000;
+  model.script([reply({ text: "A dog barks, far off." })]);
+  await model.turn(world, "I listen for the dog.", alden.id, alden.userId);
+  await quiet();
+  assert.deepEqual(actions(), ["restore:0:1", "save:0:2"], "the rules were not put back before the read-ahead, or the story was not saved after it");
+  assert.equal(model.slotLog[0].file, calmFile);
+  const file = model.slotLog[1].file;
+  assert.match(file, /-story-\d\.bin$/, "the story was not saved to a story's file");
   assert.ok(file !== calmFile && file !== fightFile, "the story was saved over a snapshot of the rules");
-  const ahead = model.requests.filter(sentAhead);
-  assert.equal(ahead.length, 1, "the next turn was not read ahead once");
 
   // Read ahead already: the next turn's first call waits on nothing and
-  // restores nothing. After it the file is put back, and the read-ahead has
+  // restores nothing. After it the story is put back, and the read-ahead has
   // little to read (29,000 of 30,000 reused), so nothing is written.
   fresh();
   model.slots.cached = 29_000;
-  model.script([reply({ text: "A dog barks, far off." })]);
-  await model.turn(world, "I listen for the dog.", alden.id, alden.userId);
+  model.script([reply({ text: "The dog falls silent." })]);
+  await model.turn(world, "I wait for it to bark again.", alden.id, alden.userId);
   await quiet();
   assert.deepEqual(actions(), ["restore:0:1"], "the turn restored over what was read ahead, or its end did not put the slot back");
   assert.equal(model.slotLog[0].file, file);
@@ -356,13 +408,16 @@ await test("A server that forgets what a turn left in its slot has the slot save
   // is written again, after the request, with its checkpoint.
   fresh();
   model.slots.cached = 20_000;
-  model.script([reply({ text: "The dog falls silent." })]);
-  await model.turn(world, "I wait for it to bark again.", alden.id, alden.userId);
+  model.script([reply({ text: "Only the wind now." })]);
+  await model.turn(world, "I keep listening.", alden.id, alden.userId);
   await quiet();
   assert.deepEqual(actions(), ["restore:0:1", "save:0:2"], "a read-ahead with much to read did not have the slot saved again");
   assert.deepEqual(model.slotLog.map((entry) => entry.file), [file, file], "the story's snapshot took a second file");
 
-  // Restarted while the table read: put back before the first call.
+  // Restarted while the table read: the turn's own prompt goes on from the
+  // story's file, so that is what is put back before its first call, and it
+  // reads only what follows. (With the rules put back it read the state and
+  // the whole transcript again, and the read-ahead had bought nothing.)
   fresh();
   model.slots.cached = 29_000;
   model.slots.restart();
@@ -370,9 +425,7 @@ await test("A server that forgets what a turn left in its slot has the slot save
   await model.turn(world, "I look into the yard.", alden.id, alden.userId);
   await quiet();
   assert.deepEqual(actions(), ["restore:0:0", "restore:0:1"]);
-  // The turn knows nothing of the story's file and has the rules' put back;
-  // the read-ahead after it goes on from the story's.
-  assert.notEqual(model.slotLog[0].file, file, "a restarted server was given the story's snapshot for a turn that may not go on from it");
+  assert.equal(model.slotLog[0].file, file, "a restarted server was given the rules where the turn went on from the story");
   assert.equal(model.slotLog[1].file, file);
 
   // The state changes (a note the party writes down): what is read ahead no
@@ -387,7 +440,7 @@ await test("A server that forgets what a turn left in its slot has the slot save
   await new Promise((resolve) => setTimeout(resolve, 1_800));
   await quiet();
   assert.deepEqual(model.slotLog.map((entry) => entry.action), ["restore"], "a changed state was not read ahead from the rules, or was saved at once");
-  assert.notEqual(model.slotLog[0].file, file, "the story's snapshot was put back for a prompt that does not go on from it");
+  assert.equal(model.slotLog[0].file, calmFile, "the story's snapshot was put back for a prompt that does not go on from it");
 
   // It stands for a turn of talk: the read-ahead after it goes on from the
   // one before, still has the state and the transcript to read behind the
@@ -397,7 +450,7 @@ await test("A server that forgets what a turn left in its slot has the slot save
   await model.turn(world, "I try the yard gate.", alden.id, alden.userId);
   await quiet();
   assert.deepEqual(actions(), ["restore:0:1", "save:0:2"], "a state that stood for a turn was not saved after its read-ahead");
-  assert.notEqual(model.slotLog[0].file, file, "the story's stale snapshot was put back");
+  assert.equal(model.slotLog[0].file, calmFile, "the story's stale snapshot was put back");
   assert.equal(model.slotLog[1].file, file, "the story's snapshot was not written again");
   fresh();
   model.slots.cached = 29_000;
@@ -532,6 +585,226 @@ await test("Between turns nothing is read ahead twice, and a change to what stan
   const again = model.requests.filter(sentAhead);
   assert.equal(again.length, sent + 1, "a change to the standing state was not read ahead");
   assert.ok(again.at(-1).messages.some((message) => String(message.content).includes("The well's rope is new.")));
+});
+
+// The read-ahead builds the next turn's prompt from the table as it stands.
+// It ran the upkeep a turn's opening runs, so someone a person had archived
+// came back between turns because the GM's last reply named them, with no
+// turn played (review, 2026-12-27). The turn's opening still does it, once.
+await test("Reading ahead changes nothing a person set: someone archived stays archived until a turn's own opening brings them back.", async () => {
+  const { listNpcs, setNpcArchived, upsertNpc } = await import("../src/lib/db/npcs.ts");
+  upsertNpc({ campaignId: world.campaignId, name: "Old Marta" });
+  const marta = () => listNpcs(world.campaignId).find((npc) => npc.name === "Old Marta");
+  setNpcArchived(marta().id, true);
+  // (script() empties the list of requests, so every read-ahead counted
+  // below followed this turn.)
+  model.script([reply({ text: "Old Marta waves from the gate and goes back to her hens." })]);
+  await model.turn(world, "I look toward the gate.", alden.id, alden.userId);
+  await quiet();
+  const ahead = model.requests.filter(sentAhead);
+  assert.ok(ahead.length >= 1 && ahead.at(-1).messages.some((message) => String(message.content).includes("Old Marta waves")), "the turn that named her was not read ahead with its transcript");
+  assert.equal(marta().archived, true, "the read-ahead brought back someone a person had archived");
+  model.script([reply({ text: "The gate stands open." })]);
+  await model.turn(world, "I walk to the gate.", alden.id, alden.userId);
+  await quiet();
+  assert.equal(marta().archived, false, "the turn's opening no longer brings back someone the story has just named");
+});
+
+// A player who answers while the read-ahead is still reading: the turn's own
+// first helper call (the read of the players' words for a parting) is a call
+// on the same narrator, and the read-ahead gave way to it as to another
+// table's turn. The turn then read the state and the transcript itself
+// (review, 2026-12-27).
+await test("A turn that starts while its own read-ahead is in flight does not stop it with its opening's helper calls: it waits for it and goes on from it.", async () => {
+  const two = await fakeModel({ slots: 2 });
+  const table = await openWorld({ gameSettings: { ttsEnabled: false } });
+  two.pointAt(table);
+  const brom = hero(table, "Brom Ash");
+  hero(table, "Cael Ash");
+  const settle = async () => {
+    await settleQueue(table.campaignId);
+    for (let seen = -1; seen !== two.requests.length || globalThis.__odmTurnHeadChecks?.size || globalThis.__odmTurnWarmups?.size; ) {
+      seen = two.requests.length;
+      await new Promise((resolve) => setTimeout(resolve, 150));
+    }
+  };
+  two.script([reply({ text: "The ford runs high." })]);
+  await two.turn(table, "I walk down to the ford.", brom.id, brom.userId);
+  await settle();
+  // The next turn ends, and the read-ahead after it is still being read.
+  const reading = held(reply());
+  two.script([reply({ text: "The water is cold and fast." }), reading.entry]);
+  await two.turn(table, "I test the water with my boot.", brom.id, brom.userId);
+  const until = Date.now() + 8_000;
+  while (!two.requests.some(sentAhead) && Date.now() < until) {
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
+  const ahead = two.requests.find(sentAhead);
+  assert.ok(ahead && ahead.messages.length > 3, "no prefix was being read ahead: the fixture proves nothing");
+  const warming = globalThis.__odmTurnWarmups.get(table.campaignId);
+  assert.ok(warming, "the read-ahead is not in flight");
+  // The player answers. The parting reader is asked first, and held long
+  // enough for the read-ahead's watch to have looked several times.
+  const parting = two.holdParting();
+  two.parting([]);
+  two.script([reply({ text: "Brom wades in to the knee." })]);
+  const turn = two.turn(table, "I wade in, slowly.", brom.id, brom.userId);
+  await parting.reached;
+  await new Promise((resolve) => setTimeout(resolve, 900));
+  assert.equal(warming.control.controller.signal.aborted, false, "the turn's own parting read stopped its read-ahead");
+  parting.release();
+  // The turn now waits on the read-ahead; it is let finish.
+  await new Promise((resolve) => setTimeout(resolve, 400));
+  assert.equal(two.requests.filter((request) => !sentAhead(request)).length, 0, "the turn did not wait for its read-ahead");
+  reading.release();
+  await turn;
+  const first = two.requests.find((request) => !sentAhead(request));
+  const prefix = ahead.messages.slice(0, -1);
+  assert.deepEqual(first.messages.slice(0, prefix.length), prefix, "the turn did not open on what was read ahead");
+  assert.ok(String(first.messages[prefix.length].content).startsWith(RIGHT_NOW_HEADING));
+  await settle();
+  two.close();
+});
+
+// A read-ahead that has not begun to read because another table's call is
+// before it on the narrator: the turn waited up to three minutes on a request
+// that was itself waiting (review, 2026-12-27).
+await test("A turn does not wait on a read-ahead that has read nothing because another table's call is before it: the read-ahead is stopped and the turn goes.", async () => {
+  const { asInteractive } = await import("../src/lib/dm/inference-gate.ts");
+  const { storyRouteKey } = await import("../src/lib/dm/model.ts");
+  const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
+  model.script([reply({ text: "The bucket swings on its rope." })]);
+  await model.turn(world, "I set the bucket down.", alden.id, alden.userId);
+  await quiet();
+  // The read-ahead after the next turn is held up putting its snapshot back
+  // (this server forgets), and before it can read, another table's turn is
+  // on the narrator.
+  model.slots.restoreAfter(1_500);
+  let release = () => {};
+  const other = new Promise((resolve) => (release = resolve));
+  try {
+    model.script([reply({ text: "Water slops over the rim." })]);
+    await model.turn(world, "I fill it again.", alden.id, alden.userId);
+    const until = Date.now() + 6_000;
+    while (!globalThis.__odmTurnWarmups?.get(world.campaignId) && Date.now() < until) {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    }
+    const warming = globalThis.__odmTurnWarmups.get(world.campaignId);
+    assert.ok(warming && warming.prefix && !warming.reading, "no read-ahead was waiting to read: the fixture proves nothing");
+    // The player answers at once: the turn comes to wait on its read-ahead.
+    fresh();
+    model.script([reply({ text: "Alden drinks from his cupped hands." })]);
+    const began = Date.now();
+    const turn = model.turn(world, "I drink.", alden.id, alden.userId);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const held = asInteractive(storyRouteKey(getCampaignById(world.campaignId).settings), () => other);
+    await turn;
+    assert.ok(Date.now() - began < 20_000, `the turn waited ${Date.now() - began} ms on a read-ahead that was not reading`);
+    assert.equal(warming.control.controller.signal.aborted, true, "the read-ahead that had read nothing was not stopped");
+    assert.equal(model.requests.filter(sentAhead).length, 0, "the read-ahead was sent while another table's call was on the narrator");
+    release();
+    await held;
+  } finally {
+    release();
+    model.slots.restoreAfter(0);
+  }
+  await quiet();
+});
+
+// What is noted of a prompt sent ahead: a digest a message, never its words
+// (the state it would hold is the GM's alone), and nothing once the table no
+// longer plays.
+await test("What is noted of the prompts sent ahead holds no word of them, and goes when the table ends, is deleted or returns to its lobby.", async () => {
+  const { setCampaignStatus, deleteCampaign } = await import("../src/lib/db/campaigns.ts");
+  const stores = () => ["__odmTurnsAheadable", "__odmTurnsAhead", "__odmTurnsParted", "__odmTurnsRead", "__odmStoriesSaved", "__odmSlotsAhead", "__odmLastAhead"].filter((name) => globalThis[name]?.has(world.campaignId));
+  model.script([reply({ text: "The yard is still." })]);
+  await model.turn(world, "I stand in the yard.", alden.id, alden.userId);
+  await quiet();
+  assert.ok(stores().includes("__odmLastAhead") && stores().includes("__odmTurnsAheadable"), `nothing was noted of the read-ahead: ${stores()}`);
+  const noted = JSON.stringify(["__odmTurnsAhead", "__odmStoriesSaved", "__odmSlotsAhead", "__odmLastAhead"].map((name) => globalThis[name]?.get(world.campaignId) ?? null));
+  assert.ok(!/GAME STATE|Alden|yard/i.test(noted), "a note of what was sent ahead holds words of the prompt");
+  setCampaignStatus(world.campaignId, "lobby");
+  assert.deepEqual(stores(), [], "a table back in its lobby is still noted");
+  // Back at play, a turn notes it again; ended, it goes; and deleted.
+  setCampaignStatus(world.campaignId, "active");
+  model.script([reply({ text: "A swallow crosses the yard." })]);
+  await model.turn(world, "I watch the sky.", alden.id, alden.userId);
+  await quiet();
+  assert.ok(stores().length > 0);
+  setCampaignStatus(world.campaignId, "ended");
+  assert.deepEqual(stores(), []);
+  setCampaignStatus(world.campaignId, "active");
+  const gone = await openWorld({ gameSettings: { ttsEnabled: false } });
+  model.pointAt(gone);
+  const cole = hero(gone, "Cole Veyr");
+  model.script([reply({ text: "The lane is empty." })]);
+  await model.turn(gone, "I look down the lane.", cole.id, cole.userId);
+  await quiet(model, gone);
+  assert.ok(globalThis.__odmLastAhead.has(gone.campaignId));
+  deleteCampaign(gone.campaignId);
+  assert.equal(["__odmTurnsAheadable", "__odmTurnsAhead", "__odmTurnsRead", "__odmStoriesSaved", "__odmSlotsAhead", "__odmLastAhead"].some((name) => globalThis[name]?.has(gone.campaignId)), false, "a deleted table is still noted");
+});
+
+// A table still gathering has its rules read while its players choose
+// heroes: once, the rules alone, only on a server that puts prompts back, and
+// never while another table plays on the narrator.
+await test("A lobby is read ahead once, the rules alone and never a table's state, not while another table plays, and a table back in its lobby after play is not read ahead again.", async () => {
+  const { setCampaignStatus } = await import("../src/lib/db/campaigns.ts");
+  const { publishEphemeral } = await import("../src/lib/events.ts");
+  const lobby = await fakeModel({ slots: 2 });
+  const aheadOn = (narrator) => narrator.requests.filter(sentAhead);
+  const heard = async (table, narrator) => {
+    publishEphemeral(table.campaignId, "typing", {});
+    await new Promise((resolve) => setTimeout(resolve, 1_900));
+    for (let seen = -1; seen !== narrator.requests.length || globalThis.__odmTurnWarmups?.size || globalThis.__odmAheadPreparing?.size; ) {
+      seen = narrator.requests.length;
+      await new Promise((resolve) => setTimeout(resolve, 150));
+    }
+  };
+  const gathering = await openWorld({ status: "lobby", gameSettings: { ttsEnabled: false } });
+  lobby.pointAt(gathering);
+  lobby.script([]);
+  // Nobody has a hero yet: nothing is read.
+  await heard(gathering, lobby);
+  assert.equal(aheadOn(lobby).length, 0, "a lobby with no hero was read ahead");
+  hero(gathering, "Dara Finch");
+  await heard(gathering, lobby);
+  assert.equal(aheadOn(lobby).length, 1, "the rules were not read while the table gathered");
+  assert.equal(aheadOn(lobby)[0].messages.length, 2, "more than the rules was sent for a table with no turn yet");
+  // Whatever else the lobby hears changes nothing the narrator holds:
+  // nothing more is sent. (A second hero changes the rules and the tools of
+  // this table, and those are read, once, as any change of them is.)
+  await heard(gathering, lobby);
+  await heard(gathering, lobby);
+  assert.equal(aheadOn(lobby).length, 1, "the lobby was read again with nothing changed");
+
+  // Another table plays on the same narrator. What the app remembers of that
+  // is gone after a restart; the turns themselves say it.
+  const playing = await openWorld({ gameSettings: { ttsEnabled: false } });
+  lobby.pointAt(playing);
+  const fenn = hero(playing, "Fenn Ash");
+  lobby.script([reply({ text: "The road runs north." })]);
+  await lobby.turn(playing, "I walk north.", fenn.id, fenn.userId);
+  await settleQueue(playing.campaignId);
+  await heard(playing, lobby);
+  const second = await openWorld({ status: "lobby", gameSettings: { ttsEnabled: false, narrationLength: "short" } });
+  lobby.pointAt(second);
+  hero(second, "Gale Finch");
+  for (const name of ["__odmTurnHeads", "__odmTurnsRead", "__odmSlotsAhead", "__odmLastAhead"]) {
+    globalThis[name]?.clear();
+  }
+  // (A new script empties the list of requests.)
+  lobby.script([]);
+  await heard(second, lobby);
+  assert.deepEqual(lobby.requests.map((request) => request.messages.length), [], "a table still gathering took the narrator from one that plays");
+
+  // The table that played goes back to its lobby: a hero edited there sends
+  // nothing of its state ahead (and the rules are held already).
+  setCampaignStatus(playing.campaignId, "lobby");
+  const after = lobby.requests.length;
+  await heard(playing, lobby);
+  assert.ok(lobby.requests.slice(after).every((request) => request.messages.length === 2), "a table back in its lobby had its state sent ahead");
+  lobby.close();
 });
 
 await test("With no snapshots to put back, every table that plays keeps a slot of its own; with more tables than slots none is pinned.", () => {

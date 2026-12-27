@@ -51,14 +51,15 @@ import { eventsForPrompt } from "@/lib/db/character-events";
 import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import { placeTree } from "@/lib/overworld/places";
 import { placeStateLinesFor } from "@/lib/world/place-changes";
-import { narratorKeepsPromptStart } from "@/lib/dm/turn-warmup";
+import { narratorKeepsPromptStart, narratorKeepsTableSlot } from "@/lib/dm/turn-warmup";
 import { regionLinesFor } from "@/lib/db/overworld-here";
 import { npcRosterForPrompt } from "@/lib/dm/social-tools";
 import { worldForPrompt } from "@/lib/dm/world-prompt";
 import { relationshipRosterForPrompt, romanceEnabled } from "@/lib/dm/relationship-tools";
 import { describeGround } from "@/lib/dm/gear-tool";
 import { sceneSecretsLine } from "@/lib/dm/board-secrets";
-import { languagesBlockFor } from "@/lib/dm/table-languages";
+import { languagesPartsFor } from "@/lib/dm/table-languages";
+import { blockText, pickedBeyond } from "@/lib/dm/block-parts-logic";
 import { betweenLinesBySheet } from "@/lib/dm/between-lines";
 import { shopsBlock } from "@/lib/dm/shop-tools";
 import { preparedFightsBlock } from "@/lib/dm/prepared-encounter-tool";
@@ -70,8 +71,7 @@ import { loadContext, recentRollsShown, type TurnContext } from "@/lib/dm/turn-c
 import { buildEncounterState } from "@/lib/dm/turn-encounter-state";
 import { isStageEnabled } from "@/lib/dm/stages";
 import { renderVariantRules } from "@/lib/dm/rules-logic";
-import { restoreMentionedNpcs } from "@/lib/dm/npc-archive";
-import { settleRegionalMarks } from "@/lib/dm/regional-marks";
+import { regionalFactsAway } from "@/lib/dm/regional-marks";
 import { turnCanBeSentAhead } from "@/lib/dm/turn-ahead";
 import { RIGHT_NOW_HEADING, THIS_ROUND_HEADING } from "@/lib/prompt-boundary";
 import type { ChatMessage } from "@/lib/model-client";
@@ -100,12 +100,6 @@ export type TurnSaid = {
   // What the server just had a companion do on leaving (departure-turn.ts).
   leavingNotes: readonly string[];
 };
-
-// The transcript up to the GM's last reply: what stood when the turn before
-// ended. The lines after it are the ones the next turn answers.
-function settledHistory<T extends { authorType: string }>(history: readonly T[]): T[] {
-  return history.slice(0, history.findLastIndex((message) => message.authorType === "dm") + 1);
-}
 
 export function turnPromptState(campaign: Campaign, history: CampaignMessage[], context: TurnContext, said: TurnSaid): DmGameState {
   const campaignId = campaign.id;
@@ -150,15 +144,26 @@ export function turnPromptState(campaign: Campaign, history: CampaignMessage[], 
     world: world.npcNotes.get(npc.name),
     ...(realmOfPlaceKey && scope !== null && awayFrom(scope, realmOfPlaceKey, npc.location) ? { away: true } : {}),
   }));
-  const languagesFor = (text: string) =>
-    languagesBlockFor(campaign, {
+  const languagesFor = (text: string) => {
+    const parts = languagesPartsFor(campaign, {
       heroes: context.sheets.filter((sheet) => !sheet.isCompanion),
       text: [campaign.scene ?? "", text].join("\n"),
       npcs,
       place: currentLocation?.name ?? "",
       forTable: oocOnly,
     });
-  const languagesBlock = languagesFor(npcMomentText);
+    return { text: parts ? blockText(parts) : "", parts };
+  };
+  const languages = languagesFor(npcMomentText);
+  // A server that keeps a slot for the table (turn-warmup.ts
+  // narratorKeepsTableSlot) is read ahead, and for it the blocks the table's
+  // lines pick from stand as they are whatever is said (the scene label and
+  // who is here, no line of the transcript), with what the lines picked
+  // beyond that told after the transcript (prompt.ts nowLast). Every other
+  // narrator reads each block whole, where it always stood.
+  const readAhead = narratorKeepsTableSlot(campaign.settings);
+  const standingWorld = readAhead ? worldOf([]) : null;
+  const standingLanguages = readAhead ? languagesFor("") : null;
   const split = splitBlocksFor(campaign, context.sheets, currentLocation?.name ?? "", history);
   return {
     campaign,
@@ -179,16 +184,26 @@ export function turnPromptState(campaign: Campaign, history: CampaignMessage[], 
     rulesTrace: retrieval.rulesTrace,
     factionsBlock: factionsBlockFor(campaign.id, { forTable: oocOnly }),
     worldBlock: world.block,
-    languagesBlock,
-    // The same blocks as they are whatever is said (the scene label and who
-    // is here, no line of the transcript): these stand before the transcript
-    // out of a fight (prompt.ts nowLast).
-    standing: {
-      houseRulesBlock: said.standingRetrieval.houseRulesBlock,
-      loreBlock: said.standingRetrieval.loreBlock,
-      worldBlock: worldOf([]).block,
-      languagesBlock: languagesFor(""),
-    },
+    languagesBlock: languages.text,
+    readAhead,
+    ...(standingWorld && standingLanguages
+      ? {
+          standing: {
+            houseRulesBlock: said.standingRetrieval.houseRulesBlock,
+            loreBlock: said.standingRetrieval.loreBlock,
+            worldBlock: standingWorld.block,
+            languagesBlock: standingLanguages.text,
+          },
+          // Whole entries, each under the heading of its part of the block
+          // (block-parts-logic.ts).
+          picked: {
+            houseRulesBlock: pickedBeyond({ text: retrieval.houseRulesBlock, parts: retrieval.rulesParts }, { text: said.standingRetrieval.houseRulesBlock, parts: said.standingRetrieval.rulesParts }),
+            loreBlock: pickedBeyond({ text: retrieval.loreBlock, parts: retrieval.loreParts }, { text: said.standingRetrieval.loreBlock, parts: said.standingRetrieval.loreParts }),
+            worldBlock: pickedBeyond({ text: world.block, parts: world.parts }, { text: standingWorld.block, parts: standingWorld.parts }),
+            languagesBlock: pickedBeyond(languages, standingLanguages),
+          },
+        }
+      : {}),
     shopsBlock: shopsBlock(campaign),
     preparedFightsBlock: preparedFightsBlock(campaign),
     members: listMembers(campaignId),
@@ -346,12 +361,14 @@ export function turnPromptState(campaign: Campaign, history: CampaignMessage[], 
 // table's rules follow the players' words (a small window), or its rules are
 // no longer `rules`.
 //
-// The upkeep a turn's opening does that only reads the table as it stands is
-// done here too, so the two see the same: the regional facts settled on the
-// clock and the place, and anyone archived whom the last lines name brought
-// back. What a turn's opening decides or spends (a companion's leaving, the
-// initiative of a fight, the world's sparks, a director's steer) is left to
-// the turn.
+// It reads the table and changes nothing a person or a turn set: the upkeep
+// a turn's opening does (regional marks settled on the clock and the place,
+// an archived NPC the last lines name brought back, a companion's leaving,
+// a fight's initiative, the world's sparks, a director's steer) is the
+// turn's, done once, there. When that upkeep changes what stands (rare: the
+// party walked into a Cast creature's region, the last narration named
+// someone archived), the turn's prompt leaves this one and the turn reads
+// the state itself.
 export async function nextTurnPrefix(campaignId: string, rules: string): Promise<ChatMessage[] | null> {
   const asked = getCampaignById(campaignId);
   if (!asked || !turnCanBeSentAhead(campaignId)) {
@@ -374,8 +391,7 @@ export async function nextTurnPrefix(campaignId: string, rules: string): Promise
     return null;
   }
   const history = sceneHistory(campaign, listRecentMessages(campaignId, 400));
-  const regionalAway = settleRegionalMarks(campaign);
-  restoreMentionedNpcs(campaignId, settledHistory(history).slice(-4).map((entry) => entry.content).join("\n"));
+  const regionalAway = regionalFactsAway(campaign);
   const context = loadContext(campaign);
   const state = turnPromptState(campaign, history, context, {
     oocOnly: false,

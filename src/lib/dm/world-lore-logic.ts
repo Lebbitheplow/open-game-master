@@ -9,6 +9,7 @@ import type { Canon } from "../worldforge/model.ts";
 import { textKey } from "../language/text-logic.ts";
 import { languageFence, loreParts, originalFence, readings, withFences } from "./lore-fences-logic.ts";
 import type { LorePriority } from "./lore-keys-logic.ts";
+import type { BlockParts } from "./block-parts-logic.ts";
 
 export const WORLD_LORE_CATEGORIES = [
   "geography",
@@ -444,7 +445,7 @@ export function renderLoreBlock(input: {
   // The excerpt of a body at most `max` characters long; the head of the
   // body when not given.
   excerpt?: (entry: WorldLoreEntry, max: number) => string;
-}): { text: string; trace: LoreTrace } {
+}): { text: string; trace: LoreTrace; parts: BlockParts | null } {
   const budget = Math.max(0, Math.floor(input.budget));
   const makeExcerpt = input.excerpt ?? ((entry: WorldLoreEntry, max: number) => loreExcerpt(entry, max));
   // The fit below asks for the same excerpt more than once.
@@ -541,16 +542,20 @@ export function renderLoreBlock(input: {
 
   const blockTrace: LoreTrace = { picks: traces, chars: laid.used + closing.length, budgetChars: budget };
   if (!laid.lines.length && !closing) {
-    return { text: "", trace: blockTrace };
+    return { text: "", trace: blockTrace, parts: null };
   }
   // Retrieval keeps only close matches (lore-selection.ts), but close is
   // still relative, so the DM is told what it got.
   const pickedNote = laid.shown
     ? ". The entries picked for this moment are the nearest matches, nearest first; use only those that bear on it"
     : "";
+  // An entry is its excerpt with the body's own line breaks: one entry each
+  // (block-parts-logic.ts).
+  const heading = `WORLD LORE (established by the party lead; treat as canon${pickedNote}):`;
   return {
-    text: `WORLD LORE (established by the party lead; treat as canon${pickedNote}):\n${[...laid.lines, ...(closing ? [closing] : [])].join("\n")}`,
+    text: `${heading}\n${[...laid.lines, ...(closing ? [closing] : [])].join("\n")}`,
     trace: blockTrace,
+    parts: { sections: [{ heading, entries: laid.lines }], ...(closing ? { closing } : {}) },
   };
 }
 

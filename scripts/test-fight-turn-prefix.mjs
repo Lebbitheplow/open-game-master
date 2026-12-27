@@ -32,7 +32,7 @@ const boundary = await import("../src/lib/prompt-boundary.ts");
 const { FIGHT_STATE_CUE, MOMENT_INSTRUCTION, RIGHT_NOW_HEADING, THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_ROUND_HEADING, THIS_TURN_HEADING } = boundary;
 const { buildDmMessages } = await import("../src/lib/dm/prompt.ts");
 const { traceTurn } = await import("../src/lib/dm/turn-trace-logic.ts");
-const { fitHistory, HISTORY_CUT_STEP_TOKENS } = await import("../src/lib/dm/context-budget.ts");
+const { fitHistory, fitHistoryAhead, HISTORY_CUT_STEP_TOKENS } = await import("../src/lib/dm/context-budget.ts");
 const { allocateSeq, getCampaignById, listMembers, setStoryArc } = await import("../src/lib/db/campaigns.ts");
 const { endOwnTurn } = await import("../src/lib/dm/encounter-tools.ts");
 const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
@@ -250,17 +250,22 @@ await test("a transcript over its allowance begins on the same line for many tur
   assert.deepEqual(fitHistory(entries.slice(0, 5), 8_192, { roomTokens: 20_000 }), fitHistory(entries.slice(0, 5), 8_192));
 });
 
-await test("for every other narrator nothing moves, and out of a fight the state keeps its place with a few lines where the round stands", () => {
+await test("for every other narrator nothing moves, and out of a fight a narrator that is read ahead has a few lines where the round stands", () => {
   for (const extra of [{ momentApart: false }, { momentApart: false, stateAfterRules: false }, { momentAfterHistory: true }]) {
     const messages = buildDmMessages(state(extra), history);
     assert.equal(at(messages, THIS_ROUND_HEADING), -1);
     assert.equal(at(messages, RIGHT_NOW_HEADING), -1);
     assert.ok(!messages.some((message) => textOf(message).includes(FIGHT_STATE_CUE)));
   }
-  // Out of a fight (prompt.ts nowLast): the moment before the transcript, as
-  // it stood for this narrator before the round moved, and after the
-  // transcript the date and what the newest lines bring up.
-  const quiet = buildDmMessages(state({ encounter: null }), history);
+  // Out of a fight, a custom address whose server did not show that it keeps
+  // a slot reads the moment whole before the transcript, as it always did.
+  const other = buildDmMessages(state({ encounter: null }), history);
+  assert.equal(at(other, RIGHT_NOW_HEADING), -1, "a narrator that is not read ahead was given the new order");
+  assert.equal(at(other, THIS_MOMENT_HEADING), other.length - history.length - 1);
+  assert.ok(textOf(other[at(other, THIS_MOMENT_HEADING)]).includes("Date and time: "), "the date left the moment of a narrator that is not read ahead");
+  // One that is read ahead (prompt.ts nowLast): the moment before the
+  // transcript, and after it the date and what the newest lines bring up.
+  const quiet = buildDmMessages(state({ encounter: null, readAhead: true }), history);
   assert.equal(at(quiet, THIS_ROUND_HEADING), -1);
   const moment = at(quiet, THIS_MOMENT_HEADING);
   assert.ok(textOf(quiet[moment]).includes("Party, as they stand now:"), "the heroes' numbers ride in the moment");
@@ -273,18 +278,32 @@ await test("for every other narrator nothing moves, and out of a fight the state
   assert.ok(!textOf(quiet[now]).includes("Party, as they stand now:"), "the heroes' numbers follow the transcript");
 });
 
-await test("the transcript's cut is taken on the lines up to the GM's last reply, so a turn's new lines never move it", () => {
+await test("for a narrator that is read ahead the cut is taken on the lines up to the GM's last reply, whatever follows them", () => {
   const entry = (index, gm, size) => ({ id: `e${index}`, seq: index, text: "x".repeat(size * 4), gm });
   // Twelve thousand tokens stood when the GM last spoke: at the edge of what
   // is kept. A long new line would have tipped the cut a step further.
   const stood = Array.from({ length: 24 }, (_, index) => entry(index, index % 2 === 1, 500));
   const asked = [...stood, entry(24, false, 900)];
-  const before = fitHistory(stood, 8_192, { roomTokens: 40_000, settled: stood.length });
-  const after = fitHistory(asked, 8_192, { roomTokens: 40_000, settled: stood.length });
+  const room = { cutTokens: 40_000, fitTokens: 40_000, settled: stood.length };
+  const before = fitHistoryAhead(stood, 8_192, room);
+  const after = fitHistoryAhead(asked, 8_192, room);
   assert.equal(before.dropped, after.dropped, "the new line moved the cut");
   assert.deepEqual(after.kept.slice(0, before.kept.length), before.kept, "the turn's transcript does not begin as the one sent ahead");
   assert.equal(after.kept.at(-1), asked.at(-1), "the new line was dropped");
   assert.ok(fitHistory(asked, 8_192, { roomTokens: 40_000 }).dropped > after.dropped, "counted whole, the same lines cut no further: the fixture proves nothing");
+  // What really follows the transcript does not move the cut while it fits:
+  // the turn's room is smaller than the one sent ahead by all that the turn
+  // says, and the two begin on the same line.
+  const tight = { cutTokens: 9_000, settled: stood.length };
+  const sent = fitHistoryAhead(stood, 8_192, { ...tight, fitTokens: 11_000 });
+  const opened = fitHistoryAhead(asked, 8_192, { ...tight, fitTokens: 9_900 });
+  assert.ok(sent.dropped > 0, "nothing was cut: the fixture proves nothing");
+  assert.equal(opened.dropped, sent.dropped, "what follows the transcript moved the cut");
+  // Only a prompt that would not fit gives a step more, and never a line the
+  // turn answers.
+  const over = fitHistoryAhead(asked, 8_192, { ...tight, fitTokens: 7_000 });
+  assert.ok(over.dropped > sent.dropped && over.tokens <= 7_000, `the lines kept are ${over.tokens} tokens of the 7,000 there are`);
+  assert.equal(over.kept.at(-1), asked.at(-1));
 });
 
 console.log(`PASS: ${passed} checks: a fight turn reads the round and the new lines, not the evening.`);

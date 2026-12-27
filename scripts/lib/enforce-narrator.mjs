@@ -256,7 +256,7 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
     res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: entry.finish ?? "stop" }] })}\n\n`);
     if (slots) {
       // What a llama-server says it reused of the prompt.
-      const usage = { prompt_tokens: 30_000, completion_tokens: 20, prompt_tokens_details: { cached_tokens: slotState.cached } };
+      const usage = { prompt_tokens: slotState.prompt ?? 30_000, completion_tokens: 20, prompt_tokens_details: { cached_tokens: slotState.cached } };
       res.write(`data: ${JSON.stringify({ choices: [], usage })}\n\n`);
     }
     res.end("data: [DONE]\n\n");
@@ -692,6 +692,12 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
       files: () => [...slotState.files],
       set cached(tokens) {
         slotState.cached = tokens;
+      },
+      // The prompt's size as the server reports it. A table's estimate is
+      // scaled to this figure (src/lib/dm/token-calibration.ts), so a test of
+      // a small window sets one a prompt of that window can have.
+      set prompt(tokens) {
+        slotState.prompt = tokens;
       },
     },
     // What the claims reader answers, one list of claims per reader call,

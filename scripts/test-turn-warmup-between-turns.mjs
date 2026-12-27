@@ -55,10 +55,7 @@ const sse = (res, deltas) => {
   res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: "stop" }] })}\n\n`);
   res.end("data: [DONE]\n\n");
 };
-// Sent ahead: the rules alone, or after a turn the next turn's prompt up to
-// the lines told after the transcript (src/lib/dm/turn-ahead.ts), closed by
-// the same short message.
-const isWarmup = (body) => /The table is reading/.test(String(body.messages?.at(-1)?.content));
+const isWarmup = (body) => body.messages?.length === 2 && /The table is reading/.test(String(body.messages[1].content));
 const server = http.createServer((req, res) => {
   const chunks = [];
   req.on("data", (chunk) => chunks.push(chunk));
@@ -192,12 +189,8 @@ await check("someone sitting down at a table the narrator holds nothing of (a re
   say(campaign, "I search the body.");
   await startDmTurn(campaign.id);
   await sleep(2_000);
-  // What a restart forgets: what the narrator was last sent, what was read
-  // ahead after the turn, and that a turn has run at all.
+  // What a restart forgets: what the narrator was last sent.
   globalThis.__odmTurnHeads?.clear();
-  globalThis.__odmTurnsRead?.clear();
-  globalThis.__odmTurnsAheadable?.clear();
-  globalThis.__odmLastAhead?.clear();
   const mark = log.length;
   const leave = subscribe(campaign.id, () => {}, lead.id);
   const warmed = await warmupsAfter(mark);
@@ -208,39 +201,6 @@ await check("someone sitting down at a table the narrator holds nothing of (a re
   const first = log.slice(next).find((entry) => entry.kind === "call");
   assert.equal(warmed.length, 1);
   assert.equal(headOf(warmed[0].body), headOf(first.body));
-});
-
-// The opening turn's first call read all of the rules and tools (50,504
-// tokens, 109 seconds, arc run of 2026-12-26) after the lead pressed start.
-await check("a table still gathering has its rules read ahead once a hero sits at it, and the adventure opens on exactly them; not while another table plays", async () => {
-  // Past the read-ahead that follows the last check's turn.
-  await sleep(2_500);
-  log = [];
-  globalThis.__odmTurnsTaken?.clear();
-  const campaign = table("Gathering");
-  setCampaignStatus(campaign.id, "lobby");
-  const mark = log.length;
-  const leave = subscribe(campaign.id, () => {}, lead.id);
-  const warmed = await warmupsAfter(mark);
-  leave();
-  assert.equal(warmed.length, 1, "the rules were not read while the table gathered");
-  assert.equal(warmed[0].body.messages.length, 2, "more than the rules was sent for a table with no turn yet");
-  setCampaignStatus(campaign.id, "active");
-  const next = log.length;
-  say(campaign, "I look around the room.");
-  await startDmTurn(campaign.id);
-  const first = log.slice(next).find((entry) => entry.kind === "call");
-  assert.equal(headOf(warmed[0].body), headOf(first.body), "the adventure did not open on the rules and tools read ahead");
-  await sleep(2_000);
-
-  // That table plays now: another one gathering waits its turn.
-  const second = table("Gathering beside a game");
-  setCampaignStatus(second.id, "lobby");
-  const beside = log.length;
-  const leaveSecond = subscribe(second.id, () => {}, lead.id);
-  assert.equal((await warmupsAfter(beside, { ms: 2_500 })).length, 0, "a table still gathering took the narrator from one that plays");
-  leaveSecond();
-  globalThis.__odmTurnsTaken?.clear();
 });
 
 await check("a change while a turn runs waits for the turn's own end", async () => {

@@ -510,10 +510,6 @@ export function clipLine(text: string, maxChars: number): string {
 // on the same line for many turns. A step is a quarter to a half of the
 // allowance (HISTORY_CUT_STEP_TOKENS at most), and up to a step is kept over
 // the allowance where `roomTokens`, what the window leaves, has place for it.
-// `settled`: how many of the entries stood when the GM last spoke. The cut is
-// taken on those alone, so the prompt sent ahead when a turn ends
-// (src/lib/dm/turn-ahead.ts) and the turn's own, which holds the players' new
-// lines too, begin the transcript on the same line.
 export const HISTORY_CUT_STEP_TOKENS = 4_096;
 // What the lines kept over the allowance leave free for the turn's own calls
 // and results. A window filled to its last token by the first call had the
@@ -521,18 +517,17 @@ export const HISTORY_CUT_STEP_TOKENS = 4_096;
 // whole within the same turn.
 const STEADY_TURN_TOKENS = 1_536;
 
-function steadyStart(entries: readonly HistoryEntry[], allowanceTokens: number, roomTokens: number, settled = entries.length): { start: number; tokens: number } | null {
+function steadyStart(entries: readonly HistoryEntry[], allowanceTokens: number, roomTokens: number): { start: number; tokens: number } | null {
   if (allowanceTokens < 1_024) {
     return null;
   }
   const costs = entries.map((entry) => estimateTokens(entry.text));
   const total = costs.reduce((sum, cost) => sum + cost, 0);
-  const stood = costs.slice(0, settled).reduce((sum, cost) => sum + cost, 0);
   const step = Math.min(HISTORY_CUT_STEP_TOKENS, 2 ** Math.floor(Math.log2(allowanceTokens / 2)));
   // In whole blocks, since the room moves a little with the state's length
   // from turn to turn and the cut must not move with it.
   const most = Math.max(allowanceTokens, Math.floor(Math.min(roomTokens - STEADY_TURN_TOKENS, allowanceTokens + step) / 512) * 512);
-  const cut = Math.ceil(Math.max(0, stood - most) / step) * step;
+  const cut = Math.ceil(Math.max(0, total - most) / step) * step;
   let start = 0;
   let gone = 0;
   while (start < entries.length && gone < cut) {
@@ -542,8 +537,8 @@ function steadyStart(entries: readonly HistoryEntry[], allowanceTokens: number, 
   return total - gone <= roomTokens && entries.slice(start).some((entry) => entry.gm) ? { start, tokens: total - gone } : null;
 }
 
-export function fitHistory(entries: HistoryEntry[], allowanceTokens: number, steady?: { roomTokens: number; settled?: number }): HistoryFit & { clipped: boolean } {
-  const cut = steady ? steadyStart(entries, allowanceTokens, steady.roomTokens, steady.settled) : null;
+export function fitHistory(entries: HistoryEntry[], allowanceTokens: number, steady?: { roomTokens: number }): HistoryFit & { clipped: boolean } {
+  const cut = steady ? steadyStart(entries, allowanceTokens, steady.roomTokens) : null;
   if (cut) {
     return { kept: entries.slice(cut.start), dropped: cut.start, tokens: cut.tokens, clipped: false };
   }
@@ -591,6 +586,62 @@ export function fitHistory(entries: HistoryEntry[], allowanceTokens: number, ste
     }
   }
   return { kept, dropped: entries.length - kept.length, tokens, clipped };
+}
+
+// The steady cut for a narrator whose next prompt is sent ahead when a turn
+// ends (src/lib/dm/turn-ahead.ts). That prompt holds the transcript up to the
+// GM's last reply and nothing after it; the turn's own holds the players' new
+// lines and what only the turn says as well. For the two to begin the
+// transcript on the same line, the cut is decided on what both know:
+// - `settled`: how many of the entries stood when the GM last spoke. The cut
+//   is taken on those alone, and never reaches into the lines after them.
+// - `cutTokens`: the room the cut is decided in, which the caller works out
+//   with a fixed share for what follows the transcript, whatever it really
+//   takes.
+// - `fitTokens`: the room there really is, with what really follows.
+// While what follows and the new lines stay within the share, the lines kept
+// fit beside them with the room the turn's own calls need still free. Past
+// the share they take that room first; only when the lines kept, the new
+// lines and what follows no longer fit the window at all is a step more
+// dropped, and another, until they do: the prompt must fit, so there the
+// turn's transcript begins later than the one sent ahead and the turn reads
+// it itself. With nothing left to drop, the plain cut from the newest line
+// takes over.
+export function fitHistoryAhead(
+  entries: HistoryEntry[],
+  allowanceTokens: number,
+  room: { cutTokens: number; fitTokens: number; settled: number },
+): HistoryFit & { clipped: boolean } {
+  const plain = () => fitHistory(entries, Math.max(0, Math.min(allowanceTokens, room.fitTokens)));
+  if (allowanceTokens < 1_024) {
+    return plain();
+  }
+  const costs = entries.map((entry) => estimateTokens(entry.text));
+  const total = costs.reduce((sum, cost) => sum + cost, 0);
+  const settled = Math.max(0, Math.min(entries.length, room.settled));
+  const stood = costs.slice(0, settled).reduce((sum, cost) => sum + cost, 0);
+  const step = Math.min(HISTORY_CUT_STEP_TOKENS, 2 ** Math.floor(Math.log2(allowanceTokens / 2)));
+  const most = Math.max(allowanceTokens, Math.floor(Math.min(room.cutTokens - STEADY_TURN_TOKENS, allowanceTokens + step) / 512) * 512);
+  const startFor = (cut: number) => {
+    let start = 0;
+    let gone = 0;
+    while (start < settled && gone < cut) {
+      gone += costs[start];
+      start += 1;
+    }
+    return { start, gone };
+  };
+  let cut = Math.ceil(Math.max(0, stood - most) / step) * step;
+  let at = startFor(cut);
+  while (total - at.gone > room.fitTokens && at.start < settled) {
+    cut += step;
+    at = startFor(cut);
+  }
+  const kept = entries.slice(at.start);
+  if (total - at.gone > room.fitTokens || !kept.some((entry) => entry.gm)) {
+    return plain();
+  }
+  return { kept, dropped: at.start, tokens: total - at.gone, clipped: false };
 }
 
 // The note at the head of a transcript that had lines left out for room, so

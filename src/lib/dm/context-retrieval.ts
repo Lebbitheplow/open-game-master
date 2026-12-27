@@ -1,3 +1,4 @@
+import type { BlockParts } from "@/lib/dm/block-parts-logic";
 import { loreAsRolled } from "@/lib/db/inline-rolls";
 import type { TableLanguage } from "@/lib/schemas/game-settings";
 import { realmScope } from "@/lib/realms/realm-here";
@@ -56,6 +57,9 @@ export type TurnRetrieval = {
   // The house-rule sections the block shows, and the always-on ones it left
   // out for room; absent when the table has no house rules.
   rulesTrace?: { shown: string[]; omitted: string[] };
+  // The two blocks as their entries (block-parts-logic.ts).
+  rulesParts?: BlockParts | null;
+  loreParts?: BlockParts | null;
 };
 
 // The moment to retrieve against: the newest player messages this turn is
@@ -195,6 +199,8 @@ export async function buildTurnRetrieval(
   let loreBlock = "";
   let loreTrace: LoreTrace | undefined;
   let rulesTrace: TurnRetrieval["rulesTrace"];
+  let rulesParts: BlockParts | null = null;
+  let loreParts: BlockParts | null = null;
   try {
     const rules = listRuleChunksWithEmbeddings(campaign.id).filter(
       (entry) => entry.chunk.enabled,
@@ -263,6 +269,7 @@ export async function buildTurnRetrieval(
       // Rendered against the same share the selector judged it by.
       const house = renderHouseRulesWithTrace(pinnedRules, retrievedRules, retrievalTokens * CHARS_PER_TOKEN);
       houseRulesBlock = house.text;
+      rulesParts = house.parts;
       rulesTrace = { shown: house.shown, omitted: house.omitted };
 
       if (lore.length) {
@@ -285,11 +292,12 @@ export async function buildTurnRetrieval(
           pinnedOnly: options.standing,
         });
         loreBlock = rendered.text;
+        loreParts = rendered.parts;
         loreTrace = rendered.trace;
       }
     }
   } catch (error) {
     console.error("[context-retrieval] failed", error);
   }
-  return { variantRulesBlock, houseRulesBlock, loreBlock, ...(loreTrace ? { loreTrace } : {}), ...(rulesTrace ? { rulesTrace } : {}) };
+  return { variantRulesBlock, houseRulesBlock, loreBlock, rulesParts, loreParts, ...(loreTrace ? { loreTrace } : {}), ...(rulesTrace ? { rulesTrace } : {}) };
 }

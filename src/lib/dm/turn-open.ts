@@ -62,6 +62,7 @@ import { returnStaleCards } from "@/lib/dm/turn-cards";
 import { loadContext, type TurnContext } from "@/lib/dm/turn-context";
 import { noteTurnOpens, rememberTurnPrompt } from "@/lib/dm/turn-ahead";
 import { turnPromptState } from "@/lib/dm/turn-state";
+import { askNarratorSlots, narratorKeepsTableSlot } from "@/lib/dm/turn-warmup";
 
 // What a turn started over by Retry carries from the prompt it replaces
 // (src/lib/dm/retry-turn.ts): the director's one-turn steer, which that
@@ -99,6 +100,10 @@ export async function openTurn(
   // Asked before anything of the turn is spent (a companion's leaving, the
   // initiative stragglers), since a narrator that is not up stops it here.
   await probeStoryWindow(campaign.settings);
+  // And whether its server keeps a slot for the table, which decides the
+  // order the prompt is told in (turn-warmup.ts narratorKeepsTableSlot):
+  // asked here, so the first prompt of a process is built knowing it.
+  await askNarratorSlots(campaign.settings);
   // Issue #925: the app's own llama-server was still starting, the prompt
   // was packed against the 16K stand-in on a 64K server, and the GM told a
   // scene an hour old. Nothing listening and no window ever reported: the
@@ -136,11 +141,13 @@ export async function openTurn(
   const retrieval = isStageEnabled(stages, "retrieval")
     ? await buildTurnRetrieval(campaign, history, toolTokens)
     : { variantRulesBlock: renderVariantRules(campaign.gameSettings.variantRules, campaign.gameSettings.levelUp), houseRulesBlock: "", loreBlock: "" };
-  // And what rides whatever is said (the pinned lore, the house rules that
-  // are always on): it stands before the transcript, where the prompt sent
-  // ahead of this turn put it, and what the lines picked follows the
-  // transcript (prompt.ts nowLast). No search: it waits on no embedder.
-  const standingRetrieval = isStageEnabled(stages, "retrieval") ? await buildTurnRetrieval(campaign, [], toolTokens, { standing: true }) : retrieval;
+  // And, for a narrator that is read ahead, what rides whatever is said (the
+  // pinned lore, the house rules that are always on): it stands before the
+  // transcript, where the prompt sent ahead of this turn put it, and what
+  // the lines picked follows the transcript (prompt.ts nowLast). No search:
+  // it waits on no embedder.
+  const standingRetrieval =
+    isStageEnabled(stages, "retrieval") && narratorKeepsTableSlot(campaign.settings) ? await buildTurnRetrieval(campaign, [], toolTokens, { standing: true }) : retrieval;
   opening.stage = "setting_scene";
   setJobStage("setting_scene");
   history = sceneHistory(campaign, listRecentMessages(campaignId, 400));

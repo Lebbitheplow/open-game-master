@@ -5,7 +5,7 @@ import { similarityOf } from "@/lib/embeddings";
 import { canonAdmits } from "@/lib/worldforge/canon";
 import { activateLore, orderPinned, planLorePicks, type KeyText, type WorldLinkEnds, type WorldName } from "@/lib/dm/lore-keys-logic";
 import { selectLore, type LoreMoment } from "@/lib/dm/lore-selection";
-import { loreExcerpt, renderLoreBlock, type LoreTrace, type WorldLoreEntry } from "@/lib/dm/world-lore-logic";
+import { loreExcerpt, renderLoreBlock, type WorldLoreEntry } from "@/lib/dm/world-lore-logic";
 import { computeIdf, lexicalScore } from "@/lib/dm/fusion-logic";
 import { clipKeepingEnds } from "@/lib/dm/ask-logic";
 import type { TableLanguage } from "@/lib/schemas/game-settings";
@@ -73,7 +73,7 @@ export function loreForTurn(input: {
   show?: (entry: WorldLoreEntry) => WorldLoreEntry;
   // Only what rides whatever is said: the pinned entries, nothing picked.
   pinnedOnly?: boolean;
-}): { text: string; trace: LoreTrace } {
+}): ReturnType<typeof renderLoreBlock> {
   const { lore, moment, language } = input;
   if (input.pinnedOnly) {
     return renderLoreBlock({

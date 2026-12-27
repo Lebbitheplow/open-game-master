@@ -476,6 +476,17 @@ function newestAiTurn(campaignId: string) {
     .get(campaignId) as { id: string; status: DmTurnStatus; created_at: string; first_role: string | null } | undefined;
 }
 
+// The tables whose storyteller took a turn since `sinceIso`
+// (src/lib/dm/turn-warmup.ts: a table still gathering is read ahead only
+// while no other plays, and what the app remembered of that is gone after a
+// restart).
+export function campaignsWithTurnsSince(sinceIso: string): string[] {
+  const rows = getDatabase()
+    .prepare(`SELECT DISTINCT campaign_id FROM dm_turns WHERE actor = 'ai' AND created_at >= ?`)
+    .all(sinceIso) as Array<{ campaign_id: string }>;
+  return rows.map((row) => row.campaign_id);
+}
+
 // The AI turns a process was running when it stopped. After a restart no
 // process owns them (src/lib/dm/restart-recovery.ts).
 export function listRunningAiTurns(): DmTurn[] {

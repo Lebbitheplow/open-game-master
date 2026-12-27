@@ -47,6 +47,11 @@ import { call, fakeModel, reply, settleQueue } from "./lib/enforce-narrator.mjs"
 
 const { FIGHT_STATE_CUE, MOMENT_INSTRUCTION, RIGHT_NOW_HEADING, THIS_TURN_HEADING, THIS_MOMENT_HEADING } = await import("../src/lib/prompt-boundary.ts");
 const { nextTurnPrefix } = await import("../src/lib/dm/turn-state.ts");
+const { pickedBeyond } = await import("../src/lib/dm/block-parts-logic.ts");
+const { renderHouseRulesWithTrace } = await import("../src/lib/dm/rules-logic.ts");
+const { renderLoreBlock } = await import("../src/lib/dm/world-lore-logic.ts");
+const { usableTokens } = await import("../src/lib/dm/context-budget.ts");
+const { requestTokens } = await import("../src/lib/dm/request-fit.ts");
 const { buildDmMessages, PLAYER_WHISPER_RULES } = await import("../src/lib/dm/prompt.ts");
 const { ARC_TURNING_HEADING, completeBeat, normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
 const { getCampaignById, listMembers, setCampaignScene, setStoryArc } = await import("../src/lib/db/campaigns.ts");
@@ -123,7 +128,7 @@ const asOne = (messages) => {
 };
 
 await test("two real turns a line of chat apart send the standing state byte for byte the same", async () => {
-  const model = await fakeModel();
+  const model = await fakeModel({ slots: 2 });
   await model.pointAt(world);
   const send = async (line, answer) => {
     model.script([reply({ text: answer })]);
@@ -164,7 +169,7 @@ await test("two real turns a line of chat apart send the standing state byte for
 });
 
 await test("a real turn that pays a hero, hands over an item, records an event or loses one of them leaves the standing state as it was", async () => {
-  const model = await fakeModel();
+  const model = await fakeModel({ slots: 2 });
   await model.pointAt(world);
   const send = async (line, calls = []) => {
     model.script([...(calls.length ? [reply({ calls })] : []), reply({ text: `The room takes note. ${line}` })]);
@@ -211,6 +216,9 @@ const state = (extra = {}) => ({
   npcs: PEOPLE.map((name) => npc(name)),
   stateAfterRules: true,
   momentApart: true,
+  // The narrator's server keeps a slot for the table (turn-warmup.ts
+  // narratorKeepsTableSlot): the table whose order this suite is about.
+  readAhead: true,
   ...extra,
 });
 // The same with the sheets' lines cut into their figures: a sheet in two parts
@@ -258,35 +266,174 @@ await test("nothing that comes and goes with talk is in the standing state", () 
   assert.ok(!standingOf(busy).includes("Keep them at the inn."));
 });
 
+// A block as the retrieval hands it over: its text and its parts.
+const told = (rendered) => ({ text: rendered.text, parts: rendered.parts });
+const blocks = (full, stood) => ({ block: full.text, standing: stood.text, picked: pickedBeyond(full, stood) });
+
 await test("what rides whatever is said stands before the transcript, and what the table's lines pick beyond it follows under its own heading", () => {
-  const pinned = "WORLD LORE (established by the party lead; treat as canon):";
-  const picked = "WORLD LORE (established by the party lead; treat as canon. The entries picked for this moment are the nearest matches):";
-  const entry = (title) => `- [history] ${title}: as the table wrote it.`;
-  const left = "Also bearing on this moment, left out for room (search_lore reads them): The Ford.";
-  const rules = "HOUSE RULES (set by the party lead):\n- Potions: a bonus action.";
-  const standing = { loreBlock: [pinned, entry("The Watch")].join("\n"), houseRulesBlock: "", worldBlock: "", languagesBlock: "" };
-  const built = buildDmMessages(state({ loreBlock: [picked, entry("The Watch"), entry("The Chapel"), left].join("\n"), houseRulesBlock: rules, standing }), history);
-  assert.ok(momentOf(built).includes(standing.loreBlock), "the pinned lore does not stand");
-  assert.ok(!momentOf(built).includes("The Chapel"), "what the lines picked stands before the transcript");
-  // Under the block's own heading, which says how to use it, with the line
-  // that names what was left out.
-  assert.ok(nowOf(built).includes([picked, entry("The Chapel"), left].join("\n")), "what the lines picked is not told as the block tells it");
-  assert.ok(!nowOf(built).includes("The Watch"), "an entry is said twice");
+  const chunk = (heading, text) => ({ heading, text });
+  const rules = [chunk("Critical hits", "A critical hit doubles the dice, never the modifier.")];
+  const picks = [chunk("Potions", "Drinking a potion is a bonus action.")];
+  const house = blocks(told(renderHouseRulesWithTrace(rules, picks, 4_000)), told(renderHouseRulesWithTrace(rules, [], 4_000)));
+  const empty = { houseRulesBlock: "", loreBlock: "", worldBlock: "", languagesBlock: "" };
+  const built = buildDmMessages(state({ houseRulesBlock: house.block, standing: { ...empty, houseRulesBlock: house.standing }, picked: { ...empty, houseRulesBlock: house.picked } }), history);
+  assert.ok(momentOf(built).includes(house.standing), "the rule that is always on does not stand");
+  assert.ok(!momentOf(built).includes("Potions"), "what the lines picked stands before the transcript");
+  assert.ok(nowOf(built).includes("- Potions: Drinking a potion is a bonus action."));
+  assert.ok(nowOf(built).includes("HOUSE RULES (set by the party lead; they override the standard rules. The sections picked for this moment"), "what the lines picked is not told under the block's own heading");
+  assert.ok(!nowOf(built).includes("Critical hits"), "an entry is said twice");
   // With nothing standing, the block itself is said.
-  assert.ok(nowOf(built).includes(rules) && !momentOf(built).includes("HOUSE RULES"));
+  const alone = buildDmMessages(state({ houseRulesBlock: house.block, standing: empty, picked: empty }), history);
+  assert.ok(nowOf(alone).includes(house.block) && !momentOf(alone).includes("HOUSE RULES"));
   // The lines picked nothing more: nothing of it follows.
-  const same = buildDmMessages(state({ loreBlock: standing.loreBlock, standing }), history);
+  const same = buildDmMessages(state({ houseRulesBlock: house.standing, standing: { ...empty, houseRulesBlock: house.standing }, picked: empty }), history);
   assert.equal(momentOf(same), momentOf(built));
-  assert.ok(!nowOf(same).includes("WORLD LORE"));
-  // A block of several parts: each added line keeps the heading of its part,
+  assert.ok(!nowOf(same).includes("HOUSE RULES"));
+  // A block of several parts: each added entry keeps the heading of its part,
   // so one that is the GM's alone is never told under another's.
   const inPlay = "From the world's WorldForge, about who and what is in play now:";
   const secret = "From the world's WorldForge (GM-only; never state them outright):";
-  const stood = [inPlay, "- The Eel Pot: a low inn.", secret, "- Secret: the cellar door"].join("\n");
-  const named = [inPlay, "- The Eel Pot: a low inn.", "- Osric: the ferryman's brother.", secret, "- Secret: the cellar door", "- The Mill: the wheel is fed."].join("\n");
-  const told = buildDmMessages(state({ worldBlock: named, standing: { ...standing, loreBlock: "", worldBlock: stood } }), history);
-  assert.ok(momentOf(told).includes(stood));
-  assert.ok(nowOf(told).includes([inPlay, "- Osric: the ferryman's brother.", secret, "- The Mill: the wheel is fed."].join("\n")), "an added line lost the heading of its part");
+  const stood = { sections: [{ heading: inPlay, entries: ["- The Eel Pot: a low inn."] }, { heading: secret, entries: ["- Secret: the cellar door"] }] };
+  const named = { sections: [{ heading: inPlay, entries: ["- The Eel Pot: a low inn.", "- Osric: the ferryman's brother."] }, { heading: secret, entries: ["- Secret: the cellar door", "- The Mill: the wheel is fed."] }] };
+  assert.equal(
+    pickedBeyond({ text: "named", parts: named }, { text: "stood", parts: stood }),
+    [inPlay, "- Osric: the ferryman's brother.", secret, "- The Mill: the wheel is fed."].join("\n"),
+    "an added entry lost the heading of its part",
+  );
+  // A block whose parts are not known is said whole: nothing can be left out
+  // of it safely.
+  assert.equal(pickedBeyond({ text: "A\n- one\n- two" }, { text: "A\n- one" }), "A\n- one\n- two");
+});
+
+// The review's two cases (2026-12-27). Told apart line by line, a section of
+// three lines kept its first and last and lost the middle, and a pinned
+// secret's second line was said again, with no mark, where the lore's heading
+// should have stood.
+await test("an entry of more than one line follows the transcript whole or not at all, with every mark it had", () => {
+  const empty = { houseRulesBlock: "", loreBlock: "", worldBlock: "", languagesBlock: "" };
+  const flanking = "Two allies on opposite sides of a foe flank it.\nA flanker has +2 to hit, never advantage.\nLarge creatures need three flankers.";
+  const potions = "Drinking a potion is a bonus action.\nFeeding one to another takes an action.";
+  const pinnedRules = [{ heading: "Critical hits", text: "A critical hit doubles the dice.\nNever the modifier." }];
+  const pickedRules = [{ heading: "Flanking", text: flanking }, { heading: "Potions", text: potions }];
+  const house = blocks(told(renderHouseRulesWithTrace(pinnedRules, pickedRules, 4_000)), told(renderHouseRulesWithTrace(pinnedRules, [], 4_000)));
+
+  const lore = (id, title, body, extra = {}) => ({ id, title, body, category: "history", tags: [], visibility: "party", pinned: false, ...extra });
+  const reeve = lore("l1", "The Reeve", "The reeve keeps the tide tables.\nHe has sold three villages to the water already.", { visibility: "dm", pinned: true });
+  const bell = lore("l2", "The Drowned Bell", "The bell was cast from a drowned saint's chains.\nIt rings when the wheel stops.");
+  const ford = lore("l3", "The Ford", "The ford is safe only while the mill wheel turns.");
+  const world = blocks(
+    told(renderLoreBlock({ pinned: [reeve], picked: [{ entry: bell, reason: "named" }, { entry: ford, reason: "close" }], budget: 4_000 })),
+    told(renderLoreBlock({ pinned: [reeve], picked: [], budget: 4_000 })),
+  );
+  const built = buildDmMessages(
+    state({
+      houseRulesBlock: house.block,
+      loreBlock: world.block,
+      standing: { ...empty, houseRulesBlock: house.standing, loreBlock: world.standing },
+      picked: { ...empty, houseRulesBlock: house.picked, loreBlock: world.picked },
+    }),
+    history,
+  );
+  const now = nowOf(built);
+  // Every line of each picked section, in order, under the block's heading.
+  assert.ok(now.includes(`- Flanking: ${flanking}\n- Potions: ${potions}`), "a picked section of several lines was cut up");
+  assert.ok(now.includes("A flanker has +2 to hit, never advantage."), "the middle line of a picked section is nowhere in the prompt");
+  assert.ok(/HOUSE RULES \([^\n]*\):\n- Flanking: /.test(now), "the picked sections are not under the block's heading");
+  assert.ok(!now.includes("Critical hits") && !now.includes("Never the modifier."), "a line of the pinned section is said again");
+  // The pinned secret stands once, whole, with its mark; no line of it is
+  // said after the transcript, and the picks open on the lore's own heading.
+  const secret = "- [history] The Reeve (SECRET: the party does not know this): The reeve keeps the tide tables.\nHe has sold three villages to the water already.";
+  assert.ok(momentOf(built).includes(secret), "the pinned secret does not stand whole with its mark");
+  assert.ok(!now.includes("He has sold three villages to the water already."), "the secret's second line is said after the transcript, without its mark");
+  assert.ok(/WORLD LORE \([^\n]*\):\n- \[history\] The Drowned Bell: The bell was cast from a drowned saint's chains\.\nIt rings when the wheel stops\.\n- \[history\] The Ford: /.test(now), `the picked lore is not whole under its heading: ${now}`);
+  // Nothing of either block is lost: every line of the whole blocks is before
+  // or after the transcript.
+  const said = `${momentOf(built)}\n${now}`;
+  for (const part of [...house.block.split("\n").slice(1), ...world.block.split("\n").slice(1)]) {
+    assert.ok(said.includes(part), `"${part.slice(0, 50)}" is nowhere in the prompt`);
+  }
+});
+
+// An offer settled lately is told with its age in real minutes, and a plan
+// the players settled is told until it is narrated (review, 2026-12-27):
+// before the transcript they parted the turn from the prompt sent ahead of it
+// on every turn of a table that uses approvals.
+await test("nothing that reads the clock on the wall, or that the players settled since the last reply, stands before the transcript", () => {
+  const offer = (minutesAgo) => ({ summary: "5 gp to Iris", characterName: "Iris", status: "approved", outcome: "", minutesAgo });
+  const sent = buildDmMessages(state({ offers: [offer(0)] }), history);
+  const opened = buildDmMessages(state({ offers: [offer(3)], coordinationBlock: "THE PARTY'S PLAN: Kara holds the door." }), history);
+  assert.equal(firstChange(sent, opened), nowAt(sent), "three minutes changed what stands before the transcript");
+  assert.ok(nowOf(opened).includes("ACCEPTED 3 min ago") && !momentOf(opened).includes("ACCEPTED"));
+  assert.ok(nowOf(opened).includes("THE PARTY'S PLAN") && !momentOf(opened).includes("THE PARTY'S PLAN"));
+  // Every other narrator reads them where they stood.
+  const other = buildDmMessages(state({ readAhead: false, offers: [offer(3)], coordinationBlock: "THE PARTY'S PLAN: Kara holds the door." }), history);
+  assert.ok(momentOf(other).includes("ACCEPTED 3 min ago") && momentOf(other).includes("THE PARTY'S PLAN"));
+});
+
+// The review's probe (2026-12-27): with 1,200 tokens picked after the
+// transcript the turn began its transcript a step later than the prompt sent
+// ahead on 48 to 60 of 121 turns at a tight window.
+await test("the transcript begins on the same line in the prompt sent ahead and in the turn's, whatever follows it, and the prompt fits its window", () => {
+  const long = (words) => Array.from({ length: words }, (_, i) => `word${i}`).join(" ");
+  const evening = [];
+  for (let turn = 0; turn < 121; turn += 1) {
+    evening.push(line(evening.length + 1, "player", `I ask about night ${turn}. ${long(40)}`));
+    evening.push(line(evening.length + 1, "dm", `The answer of night ${turn}. ${long(120)}`));
+  }
+  const empty = { houseRulesBlock: "", loreBlock: "", worldBlock: "", languagesBlock: "" };
+  // What follows the transcript in the turn: picked lore of `tokens` tokens,
+  // a private message with its rules, a conversation in flight.
+  const after = (tokens) => ({
+    standing: empty,
+    picked: { ...empty, loreBlock: `WORLD LORE (picked):\n- [history] The Bell: ${"x".repeat(tokens * 4)}` },
+    pendingPlayerWhispers: [{ from: "Avery", content: "I pocket the key." }],
+    conversation: { with: "Osric", answering: ["Kara"] },
+  });
+  // A window that leaves `room` tokens behind the rules and the state, as
+  // the review measured it: 6,000, 12,000 and 20,000.
+  const loose = buildDmMessages(state({ standing: empty, picked: empty }), evening.slice(0, 2));
+  const before = requestTokens(loose.slice(0, loose.findIndex((message) => String(message.content).startsWith(THIS_MOMENT_HEADING)) + 1));
+  const windowFor = (room) => {
+    let limit = before + room;
+    while (usableTokens(limit) < before + room) {
+      limit += 64;
+    }
+    return limit;
+  };
+  for (const contextLimitTokens of [windowFor(6_000), windowFor(12_000), windowFor(20_000), 131_072]) {
+    for (const picked of [400, 1_200]) {
+      let parted = 0;
+      for (let turn = 2; turn <= 121; turn += 1) {
+        const settled = evening.slice(0, turn * 2);
+        const ahead = buildDmMessages(state({ contextLimitTokens, standing: empty, picked: empty }), settled);
+        const asked = [...settled, line(settled.length + 1, "player", "And then?")];
+        const turnState = state({ contextLimitTokens, ...after(picked) });
+        const opened = buildDmMessages(turnState, asked);
+        const prefix = ahead.slice(0, nowAt(ahead));
+        if (firstChange(prefix, opened) < prefix.length) {
+          parted += 1;
+        }
+        assert.ok(requestTokens(opened) <= usableTokens(contextLimitTokens), `${contextLimitTokens}: the turn's prompt is ${requestTokens(opened)} tokens of ${usableTokens(contextLimitTokens)}`);
+      }
+      assert.equal(parted, 0, `window ${contextLimitTokens}, ${picked} tokens picked: the turn left the prompt sent ahead on ${parted} of 120 turns`);
+    }
+  }
+  // Past its share (2,048 tokens with the new lines) what follows takes the
+  // room kept for the turn's own calls, and the cut gives a step only when
+  // the prompt would not fit its window: it always fits.
+  let parted = 0;
+  for (let turn = 2; turn <= 121; turn += 1) {
+    const settled = evening.slice(0, turn * 2);
+    const tight = windowFor(12_000);
+    const ahead = buildDmMessages(state({ contextLimitTokens: tight, standing: empty, picked: empty }), settled);
+    const asked = [...settled, ...Array.from({ length: 5 }, (_, i) => line(settled.length + 1 + i, "player", long(225)))];
+    const opened = buildDmMessages(state({ contextLimitTokens: tight, ...after(2_400) }), asked);
+    const prefix = ahead.slice(0, nowAt(ahead));
+    parted += firstChange(prefix, opened) < prefix.length ? 1 : 0;
+    assert.ok(requestTokens(opened) <= usableTokens(tight), `the turn's prompt is ${requestTokens(opened)} tokens of ${usableTokens(tight)}`);
+    assert.equal(opened.at(-1).content.includes("word224"), true, "the newest line was dropped");
+  }
+  console.log(`  five lines of 450 tokens and 2,400 tokens picked with 12,000 tokens of room: the prompt fits on all 120 turns, and left the one sent ahead on ${parted}`);
 });
 
 await test("the clock, a note from the director, a private message and a conversation in flight change nothing before the transcript", () => {
@@ -510,7 +657,7 @@ await test("asked to follow the transcript, the moment still does", () => {
 // moves by itself, a step of the plan a move ticks, what the last turn was
 // refused (told to the next as a fact), the party split.
 await test("what a turn's end knows is what the next turn opens on, message for message, whatever the turn did", async () => {
-  const model = await fakeModel();
+  const model = await fakeModel({ slots: 2 });
   await model.pointAt(world);
   const iris = listSheets(world.campaignId).find((sheet) => sheet.name === "Iris");
   // An earlier case left Kara dead and the plan played on; she is up again,
@@ -572,6 +719,71 @@ await test("what a turn's end knows is what the next turn opens on, message for 
   sizes.sort((a, b) => a - b);
   console.log(`  the lines of right now over ${sizes.length} turns (chars/3.6): ${sizes[0]} to ${sizes.at(-1)} tokens, median ${sizes[Math.floor(sizes.length / 2)]}`);
   model.close();
+});
+
+// The worst a turn brings at the two windows the docs promise: a transcript
+// past its allowance, five long lines from the players, lore picked for
+// them, a private message. On 48K (full rules, trimmed tools) the table is
+// read ahead and packed by the new cut; on 16K it plays on the compact
+// profile, which is not read ahead and is packed as it always was.
+await test("with a long evening behind it, five long lines, picked lore and a private message, a turn's prompt fits a 48K window and a 16K one", async () => {
+  const { getDmTurn, getLatestDmTurnId } = await import("../src/lib/db/dm-turns.ts");
+  const { requestTokens } = await import("../src/lib/dm/request-fit.ts");
+  const { insertPlayerWhisper } = await import("../src/lib/db/dm-whispers.ts");
+  const was = process.env.OPENAI_COMPAT_CONTEXT;
+  const long = (words, tag) => Array.from({ length: words }, (_, i) => `${tag}${i}`).join(" ");
+  try {
+    for (const window of [48_000, 16_384]) {
+      process.env.OPENAI_COMPAT_CONTEXT = String(window);
+      const table = await openWorld({ gameSettings: { ttsEnabled: false } });
+      const model = await fakeModel({ slots: 2 });
+      // The server counts a prompt that its window can hold: the table's
+      // own estimate is scaled to what the server reports.
+      model.slots.prompt = Math.round(window * 0.7);
+      await model.pointAt(table);
+      const kara = table.addHero({ name: "Kara", class: "fighter", level: 3 });
+      const iris = table.addHero({ name: "Iris", class: "cleric", level: 3, spellcasting: { ability: "wis", slots: { 1: { max: 4, used: 0 } }, known: [], prepared: ["Bless"], cantrips: [] } });
+      for (const [title, body] of [["The Drowned Bell", "The bell was cast from a drowned saint's chains.\nIt rings when the wheel stops."], ["The Ford", "The ford is safe only while the mill wheel turns."], ["The Chapel", "The chapel has no door on its seaward side."]]) {
+        insertLoreEntry({ campaignId: table.campaignId, category: "history", title, body, tags: [], visibility: "party" });
+      }
+      // An evening of some 14,000 tokens.
+      for (let turn = 0; turn < 40; turn += 1) {
+        table.say("player", `I ask about night ${turn}. ${long(40, "ask")}`, table.sheet(kara.id));
+        table.say("dm", `The answer of night ${turn}. ${long(180, "told")}`);
+      }
+      // A turn first, so the next one is the kind that is read ahead.
+      model.script([reply({ text: "The evening goes on." })]);
+      await model.turn(table, "I wait.", kara.id, kara.userId);
+      await settleQueue(table.campaignId);
+      // Five lines of about 450 tokens each on 48K; on 16K, where the
+      // rules and the tools leave some 3,000 tokens for everything else,
+      // five of about 80.
+      const words = window === 48_000 ? 330 : 60;
+      for (let i = 0; i < 4; i += 1) {
+        table.say("player", `What of the bell, the ford and the chapel? ${long(words, `line${i}x`)}`, table.sheet(i % 2 ? iris.id : kara.id));
+      }
+      insertPlayerWhisper(table.campaignId, iris.userId, iris.id, "I pocket the key while nobody looks.");
+      model.script([reply({ text: "The bell does not ring." })]);
+      await model.turn(table, `And the wheel? ${long(words, "lastx")} lastword`, kara.id, kara.userId);
+      await settleQueue(table.campaignId);
+      assert.ok(model.requests.length >= 1, `${window}: the turn made no call (${table.messages?.().at(-1)?.content ?? "no notice read"})`);
+      const sent = model.requests[0];
+      const first = sent.messages;
+      const trace = getDmTurn(getLatestDmTurnId(table.campaignId)).contextTrace;
+      // The request as it left: messages, the tools offered and the room
+      // kept for the reply.
+      const size = requestTokens(sent.messages, sent.tools);
+      assert.ok(size + (sent.max_tokens ?? 0) <= window, `${window}: the request is ${size} tokens and keeps ${sent.max_tokens} for the reply`);
+      assert.ok(first.some((message) => String(message.content).includes("lastword")), `${window}: the end of the newest line is not in the prompt`);
+      const readAhead = first.some((message) => String(message.content).startsWith(RIGHT_NOW_HEADING));
+      assert.equal(readAhead, window === 48_000, `${window}: ${readAhead ? "a small window was given the order of a table that is read ahead" : "a 48K table on a server that keeps slots was not read ahead"}`);
+      console.log(`  ${window}: ${size} tokens sent, ${sent.max_tokens} kept for the reply (${trace.profile?.name ?? "full"} profile, ${first.length} messages${readAhead ? `, right now ${tokens([first[nowAt(first)]])}` : ""})`);
+      model.close();
+    }
+  } finally {
+    if (was === undefined) delete process.env.OPENAI_COMPAT_CONTEXT;
+    else process.env.OPENAI_COMPAT_CONTEXT = was;
+  }
 });
 
 console.log(`PASS: ${passed} checks: a local narrator reads the standing state once, not every turn.`);
