@@ -37,7 +37,7 @@ const VESH_NAMES_THE_WAY = [
   "Ilvane writes the finished rite out whole, the missing word in its place, in a clean page of her spellbook, and one copy for Tobin.",
 ].join("\n\n");
 const AFTER_THE_GRANT =
-  "Ilvane writes the finished rite out whole — the calls in order, the name Osseth used, the word that was missing — on a clean page, and tears it from her book to hand across to Tobin. He tucks it into his alms box at his belt beside the potion.\n\nThe rope is still round five waists. And the stair that goes down from this chamber — the one Vesh has just named — is the way they all stand looking at.";
+  "Ilvane writes the finished rite out whole, the calls in order, the name Osseth used, the word that was missing, on a clean page, and tears it from her book to hand across to Tobin. He tucks it into his alms box at his belt beside the potion.\n\nThe rope is still round five waists. And the stair that goes down from this chamber, the one Vesh has just named, is the way they all stand looking at.";
 
 test("A reply that goes on from a draft taken back for one thing: everything else the draft told comes back in front of it.", () => {
   const taken = draft(VESH_NAMES_THE_WAY, { quotes: ["and one copy for Tobin"], mended: true });
@@ -74,13 +74,13 @@ test("A draft the final narration tells again, in other words, comes back in no 
 
 const BESIDE_THE_LOCK = "Pip's ear goes to the door, and the hinges are oiled but the lock is a good one. He drops to one knee with the thieves' tools out and works it, slow and quiet, while Grusha plants herself between the door and the gate arch.";
 const BESIDE_THE_REACTION = [
-  "The lock gives — the bolt slides back with a soft click, and the door swings inward on oiled hinges into warm, dry air.",
+  "The lock gives, the bolt slides back with a soft click, and the door swings inward on oiled hinges into warm, dry air.",
   "The chamber beyond is a pocket of the drowned quarter that has stayed dry: a raised stone floor, a bedroll, a lamp still burning on a shelf, a desk piled with dried-out pages. And standing between the fire and the door, a candle raised, is a young scholar in a robe gone grey with dust. Her voice comes out steady though it shakes at the edges:",
-  '"Whoever you are — you\'re the first faces I\'ve seen in a hundred and eleven days. Talk slowly. Is that a bell outside?"',
+  '"Whoever you are, you\'re the first faces I\'ve seen in a hundred and eleven days. Talk slowly. Is that a bell outside?"',
   "Since this is their first meeting and how she takes them is genuinely uncertain, the dice decide:",
 ].join("\n\n");
 const AFTER_THE_REACTION =
-  'Vesh takes in the torchlight, the half-orc with her axe, the dwarf in chain and shield — and her shoulders come down a fraction. Friendly, and relieved.\n\n"The bell," she says, and her voice steadies. "Yes — it\'s been tolling for two days. My name is Vesh. I was Maerin\'s apprentice."\n\nHow does the party answer her?';
+  'Vesh takes in the torchlight, the half-orc with her axe, the dwarf in chain and shield, and her shoulders come down a fraction. Friendly, and relieved.\n\n"The bell," she says, and her voice steadies. "Yes, it\'s been tolling for two days. My name is Vesh. I was Maerin\'s apprentice."\n\nHow does the party answer her?';
 
 test("Text beside a later check is the telling of the roll before it: it comes back but for the lead-in to the new call. Text beside the turn's first dice is set-up or a guess, and does not.", () => {
   const drafts = [draft(BESIDE_THE_LOCK, { beside: "first", ruledFor: [calledBy("Pip Tansy", true)] }), draft(BESIDE_THE_REACTION, { beside: "later", ruledFor: [calledBy("Vesh", false)] })];
