@@ -159,7 +159,7 @@ export function draftToBundle(draft: Draft, fileName: string, picture: PictureLo
     }
     return {
       name: cut(record.name, 120),
-      notes: cut(`From page ${record.pages.join(", ")} of ${fileName}.`, 4_000),
+      notes: cut([`From page ${record.pages.join(", ")} of ${fileName}.`, str(record.data.caption)].filter(Boolean).join("\n\n"), 4_000),
       tags: ["imported"],
       width: fit.width,
       height: fit.height,

@@ -1,4 +1,5 @@
 import { MAX_BOXES_PER_PAGE, MAX_IMAGES_PER_PAGE, MAX_RUN_CHARS, MAX_RUNS_PER_PAGE, type Box, type Picture, type ReadPage, type Run } from "./reading.ts";
+import { ruledGrid, rulesOfPath, type Rule } from "./map-grid-logic.ts";
 import { emptyRegions, isDrawnPage, isScanPicture } from "./picture-logic.ts";
 
 // One page of pdf.js output turned into reading.ts's page: the text runs in
@@ -17,6 +18,7 @@ export type OpCodes = {
   endGroup: number;
   setFillRGBColor: number;
   constructPath: number;
+  endPath: number;
   paintImageXObject: number;
   paintInlineImageXObject: number;
   fill: number;
@@ -120,6 +122,7 @@ export function readPageFrom(source: PageSource): ReadPage {
   let fill = "#000000";
   let paths = 0;
   const boxes: Box[] = [];
+  const rules: Rule[] = [];
   const pictures: Picture[] = [];
   const placed = new Set<string>();
   const push = () => stack.push({ ctm, fill });
@@ -153,6 +156,9 @@ export function readPageFrom(source: PageSource): ReadPage {
         // A hairline or a dot is a rule or a bullet, not a panel.
         if (rect.w >= 20 && rect.h >= 12) boxes.push({ ...rect, c: fill.toLowerCase() });
       }
+      // A path that only clips is not drawn.
+      const drawn = args[0] !== codes.endPath ? (args[1] as ArrayLike<ArrayLike<number> | null> | null | undefined)?.[0] : null;
+      if (drawn && ArrayBuffer.isView(drawn)) rulesOfPath(drawn, (x, y) => toPage(...apply(ctm, x, y)), rules);
     } else if (fn === codes.paintImageXObject || fn === codes.paintInlineImageXObject) {
       if (fn === codes.paintImageXObject) paints += 1;
       if (pictures.length >= MAX_IMAGES_PER_PAGE) continue;
@@ -177,6 +183,11 @@ export function readPageFrom(source: PageSource): ReadPage {
   }
 
   const runs = placeRuns(source.textItems, source);
+
+  for (const picture of pictures) {
+    const grid = ruledGrid(picture, rules);
+    if (grid) picture.grid = grid;
+  }
 
   // A scanned page: its one picture is the page. Its art and maps are the
   // parts with no words on them, cut out of that picture when uploaded.

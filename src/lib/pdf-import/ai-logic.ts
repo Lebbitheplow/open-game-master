@@ -141,16 +141,19 @@ export type ChunkFindings = {
 
 export const NO_FINDINGS: ChunkFindings = { npcs: [], places: [], factions: [], items: [], encounters: [], scenes: [], secrets: [], links: [] };
 
-const NAME_WORDS = /^(a|an|the|some|several|two|three|four|five|many)\s/i;
+// "a guard", "the villagers": somebody, not a name. "The Whisperer" is one,
+// and so is a place headed "The mountain trail".
+const NAME_WORDS = /^(?:a|an|some|several|two|three|four|five|many)\s/i;
+const nameless = (name: string, place: boolean) => NAME_WORDS.test(name) || /^the\s/.test(name) || (!place && /^the\s/i.test(name) && !/^\S+\s\p{Lu}/u.test(name));
 
 // One answer, coerced to what a workshop could hold. Null when the answer
 // is not JSON at all (asked again, once, by the job).
 export function readChunkReply(raw: string): ChunkFindings | null {
   const parsed = replyJson(raw) as Record<string, unknown> | null;
   if (!parsed) return null;
-  const named = (item: Record<string, unknown>) => {
+  const named = (item: Record<string, unknown>, place = false) => {
     const name = nameOf(item.name ?? item.title, 120);
-    return name && !NAME_WORDS.test(name) ? name : "";
+    return name && !nameless(name, place) ? name : "";
   };
   return {
     npcs: list(parsed.npcs)
@@ -170,7 +173,7 @@ export function readChunkReply(raw: string): ChunkFindings | null {
       }))
       .filter((item) => item.name),
     places: list(parsed.places)
-      .map((item) => ({ name: named(item), description: str(item.description, 4_000), partOf: str(item.partOf, 120), connections: names(item.connections, 20) }))
+      .map((item) => ({ name: named(item, true), description: str(item.description, 4_000), partOf: str(item.partOf, 120), connections: names(item.connections, 20) }))
       .filter((item) => item.name),
     factions: list(parsed.factions)
       .map((item) => ({

@@ -88,6 +88,9 @@ export const pictureSchema = z.object({
   // it cut out where no words are (the art and maps a scan holds).
   scan: z.boolean().default(false),
   of: z.string().regex(/^[a-z0-9_-]{1,40}$/i).optional(),
+  // Squares ruled over the picture in lines of the page's own, in page
+  // points from the picture's corner (map-grid-logic.ts ruledGrid).
+  grid: z.object({ cell: size.min(1), x: size, y: size }).optional(),
 });
 export type Picture = z.infer<typeof pictureSchema>;
 

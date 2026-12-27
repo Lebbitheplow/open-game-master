@@ -1,5 +1,6 @@
 import type { Picture, ReadPage } from "./reading.ts";
 import type { KeptPicture } from "./draft-logic.ts";
+import { boardSquares, captionGrid, edgeCoordinates, placesIn, saysSquares, type Coordinates } from "./map-grid-logic.ts";
 
 // The pictures of a book: which are worth keeping, which are maps, and the
 // grid a map is drawn on. Pure: the page runs the keeping and the grid (it
@@ -91,7 +92,8 @@ const MAP_TITLE = /\bmap\b|\bmap\s+\d|\bfloor\s*plan\b|\blevel\s+\d/i;
 // is a drawn page; a picture under the whole page's text is the page's
 // backdrop; the rest is art (portraits, scenes, items).
 export function pictureKind(page: ReadPage, picture: Picture, nearText: string): PictureKind {
-  if (picture.drawn) return "map";
+  // Squares printed for it are a battle map's, whatever it is called.
+  if (picture.drawn || picture.grid || saysSquares(nearText)) return "map";
   const area = Math.max(1, page.w * page.h);
   const share = (picture.w * picture.h) / area;
   const covered = page.runs.filter((run) => run.x >= picture.x && run.x <= picture.x + picture.w && run.y >= picture.y && run.y <= picture.y + picture.h).length;
@@ -109,7 +111,7 @@ export function pictureKind(page: ReadPage, picture: Picture, nearText: string):
 // Room keys printed as text over a map picture, where they sit as a share
 // of the picture (0..1 each way). A map whose numbers are part of its
 // painting yields none; those are read by a model that can see, if any.
-export function mapKeys(page: ReadPage, picture: Picture): Array<{ key: string; fx: number; fy: number }> {
+export function mapKeys(page: Pick<ReadPage, "runs">, picture: Picture): Array<{ key: string; fx: number; fy: number }> {
   const out: Array<{ key: string; fx: number; fy: number }> = [];
   if (picture.w <= 0 || picture.h <= 0) return out;
   for (const run of page.runs) {
@@ -252,28 +254,48 @@ export function gridFit(width: number, height: number, grid: GridGuess | null): 
     const start = (squares - squares * scale) / 2 + phase / grid.cell;
     let offset = -(start - Math.floor(start));
     if (offset < -0.5) offset += 1;
-    return Math.round(offset * 100) / 100;
+    // Never a minus nought.
+    return Math.round(offset * 100) / 100 + 0;
   };
   return { width: cols, height: rows, scale: Math.round(scale * 1000) / 1000, offsetX: shift(cols, grid.offsetX), offsetY: shift(rows, grid.offsetY) };
 }
 
 // The words printed beside a picture: a caption just under or over it, or
 // failing that the biggest words on its page (the page's heading).
-export function nearText(page: ReadPage, picture: Picture): string {
-  const inColumn = (x: number) => x >= picture.x - 10 && x <= picture.x + picture.w + 10;
+export function nearText(page: ReadPage, picture: Picture, ofMap = saysSquares): string {
+  const caption = captionOf(page, picture, ofMap);
+  if (caption && (caption.length <= 140 || ofMap(caption))) return caption;
+  const biggest = [...page.runs].sort((a, b) => b.z - a.z)[0];
+  return biggest ? lineOf(page, biggest) : "";
+}
+
+function captionOf(page: ReadPage, picture: Picture, ofMap: (words: string) => boolean): string {
+  const under = (run: ReadPage["runs"][number], over: Picture) => run.x >= over.x - 10 && run.x <= over.x + over.w + 10;
+  // A map's scale is often set from the page's edge, under a narrower map.
+  const inColumn = (run: ReadPage["runs"][number]) => under(run, picture) || (ofMap(run.s) && !page.pictures.some((other) => under(run, other)));
   const bottom = picture.y + picture.h;
-  const caption = page.runs
-    .filter((run) => inColumn(run.x) && ((run.y >= bottom && run.y <= bottom + 30) || (run.y <= picture.y && run.y >= picture.y - 24)))
+  return page.runs
+    .filter((run) => inColumn(run) && ((run.y >= bottom && run.y <= bottom + 30) || (run.y <= picture.y && run.y >= picture.y - 24)))
     .sort((a, b) => a.y - b.y || a.x - b.x)
     .map((run) => run.s)
     .join(" ")
     .replace(/\s+/g, " ")
     .trim();
-  if (caption && caption.length <= 140) return caption;
-  const biggest = [...page.runs].sort((a, b) => b.z - a.z)[0];
-  if (!biggest) return "";
+}
+
+// The heading a picture stands under: the nearest line above it set clearly
+// larger than the page's words.
+function headingOver(page: ReadPage, picture: Picture): string {
+  const sizes = page.runs.map((run) => run.z).sort((a, b) => a - b);
+  const usual = sizes[Math.floor(sizes.length / 2)] ?? 0;
+  const over = page.runs.filter((run) => run.y <= picture.y && run.z >= usual * 1.25 && /\p{L}{2}/u.test(run.s)).sort((a, b) => b.y - a.y)[0];
+  return over ? lineOf(page, over) : "";
+}
+
+// The whole line a piece of text is on, in its size.
+function lineOf(page: ReadPage, piece: ReadPage["runs"][number]): string {
   return page.runs
-    .filter((run) => Math.abs(run.y - biggest.y) < 2 && Math.abs(run.z - biggest.z) < 0.6)
+    .filter((run) => Math.abs(run.y - piece.y) < 2 && Math.abs(run.z - piece.z) < 0.6)
     .map((run) => run.s)
     .join(" ")
     .replace(/\s+/g, " ")
@@ -297,20 +319,40 @@ export function describePictures(pages: ReadPage[], uploads: PictureUpload[], ou
     const page = byNumber.get(upload.page);
     if (!page) continue;
     const marked = mapTitles.get(upload.page);
-    const near = marked ?? nearText(page, upload.picture);
-    const kind = marked && (upload.picture.w * upload.picture.h >= page.w * page.h * 0.25) ? "map" : pictureKind(page, upload.picture, near);
+    const coordinates = edgeCoordinates(page, upload.picture);
+    const words = coordinates ? { ...page, runs: page.runs.filter((run) => !coordinates.runs.includes(run)) } : page;
+    // A caption about the squares, or of what stands on which.
+    const ofSquares = (caption: string) => saysSquares(caption) || Boolean(coordinates && placesIn(caption, coordinates).length);
+    const near = marked ?? nearText(words, upload.picture, ofSquares);
+    const printed = printedGrid(upload, near, coordinates);
+    const kind = marked && (upload.picture.w * upload.picture.h >= page.w * page.h * 0.25) || printed ? "map" : pictureKind(words, upload.picture, near);
+    const squares = kind === "map" && ofSquares(near);
     out.push({
       id: upload.picture.id,
       page: upload.page,
       kind,
       width: upload.width,
       height: upload.height,
-      grid: kind === "map" ? upload.grid : null,
-      keys: kind === "map" ? mapKeys(page, upload.picture) : [],
+      grid: kind === "map" ? (printed ?? upload.grid) : null,
+      keys: kind === "map" ? [...mapKeys(words, upload.picture), ...(coordinates ? placesIn(near, coordinates) : [])] : [],
       near,
+      ...(squares ? { squares, title: headingOver(words, upload.picture) } : {}),
     });
   }
   return out;
+}
+
+// The grid the page prints for a map, in the uploaded picture's pixels and
+// the board's squares: the lines ruled over it, else its coordinates, else
+// the size its caption gives.
+function printedGrid(upload: PictureUpload, near: string, coordinates: Coordinates | null): GridGuess | null {
+  const { picture } = upload;
+  const grid = picture.grid ?? coordinates?.grid ?? captionGrid(near, picture);
+  if (!grid || picture.w <= 0 || picture.h <= 0) return null;
+  const pixels = (upload.width / picture.w + upload.height / picture.h) / 2;
+  const cell = (grid.cell * pixels) / boardSquares(near);
+  const phase = (at: number) => Math.round(((at * pixels) % cell) * 100) / 100;
+  return { cell: Math.round(cell * 1_000) / 1_000, offsetX: phase(grid.x), offsetY: phase(grid.y), confidence: 1 };
 }
 
 // ---- scanned pages ----

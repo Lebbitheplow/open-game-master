@@ -348,6 +348,87 @@ export async function oneShotPdf({ faces } = {}) {
   return doc.save();
 }
 
+// A one-shot whose battle maps carry their squares on the page and not in the
+// picture: lines ruled over it, letters and numbers along its edges, a
+// caption with the size, or one of the three alone. Small titles inside each
+// place, and at the end a numbered list beside a picture that is no map.
+// Original content.
+export const PRINTED_MAPS = [
+  { title: "The Ferry Landing", squares: 12, ruled: true, lettered: true, caption: "12 \u00d7 12 grid | 5 ft. per square | North is up. Entry F12; ferryman D7; bell rope F3-F4; way out A1/B1. Crates give half cover." },
+  { title: "The Bell House", squares: 12, lettered: true, caption: "Entry A12; the bell L1" },
+  { title: "The Long Pier", squares: 8, ruled: true, caption: "Each square is 10 feet." },
+  { title: "The Ice Cave", squares: 14, caption: "14 x 14 squares" },
+];
+export async function printedGridPdf() {
+  const doc = await PDFDocument.create();
+  doc.setTitle("The Bell Under the Ice");
+  const serif = await doc.embedFont(StandardFonts.TimesRoman);
+  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  // Ground with nothing regular in it: noise from the place, never a line.
+  const ground = (seed) => png(240, 240, (x, y) => {
+    const n = Math.sin((x >> 3) * 12.9898 + (y >> 3) * 78.233 + seed) * 43758.5453;
+    const v = Math.floor((n - Math.floor(n)) * 50);
+    return Math.hypot(x - 120, y - 110) < 60 ? [70 + v, 90 + v, 120 + v] : [130 + v, 120 + v, 100 + v];
+  });
+  let page;
+  let y;
+  const prose = (text, size = 10) => {
+    let line = "";
+    for (const word of [...text.split(/\s+/), null]) {
+      const next = word === null ? "" : line ? `${line} ${word}` : word;
+      if (word === null || serif.widthOfTextAtSize(next, size) > 500) {
+        page.drawText(line, { x: 42, y, size, font: serif });
+        y -= size * 1.3;
+        line = word ?? "";
+      } else line = next;
+    }
+    y -= 8;
+  };
+  const open = (title) => {
+    page = doc.addPage([W, H]);
+    page.drawText(title, { x: 42, y: 717, size: 26, font: bold });
+    y = 690;
+  };
+  open("The Bell Under the Ice");
+  prose("A one-hour adventure for one character of 1st level. The river has frozen in midsummer, and a bell is ringing somewhere beneath it. The ferryman's daughter followed the sound yesterday and has not come home, and nobody in the village will say why the old bell was sunk.");
+  for (const [index, map] of PRINTED_MAPS.entries()) {
+    open(map.title);
+    prose("Frost climbs the posts while the player watches, and something under the ice keeps time with the bell.");
+    const side = 336;
+    const [left, base] = [138, 278];
+    const cell = side / map.squares;
+    page.drawImage(await doc.embedPng(ground(index)), { x: left, y: base, width: side, height: side });
+    if (map.ruled) {
+      for (let at = 0; at <= map.squares; at += 1) {
+        page.drawLine({ start: { x: left + at * cell, y: base }, end: { x: left + at * cell, y: base + side }, thickness: 0.5 });
+        page.drawLine({ start: { x: left, y: base + at * cell }, end: { x: left + side, y: base + at * cell }, thickness: 0.5 });
+      }
+    }
+    if (map.lettered) {
+      for (let at = 0; at < map.squares; at += 1) {
+        const letter = String.fromCharCode(65 + at);
+        const number = String(at + 1);
+        page.drawText(letter, { x: left + (at + 0.5) * cell - serif.widthOfTextAtSize(letter, 8) / 2, y: base + side + 5, size: 8, font: serif });
+        page.drawText(number, { x: left - 6 - serif.widthOfTextAtSize(number, 8), y: base + side - (at + 0.5) * cell - 3, size: 8, font: serif });
+      }
+    }
+    page.drawText(map.caption, { x: 42, y: 254, size: 9.8, font: serif });
+    y = 230;
+    page.drawText("SETUP", { x: 42, y, size: 9, font: bold });
+    y -= 16;
+    prose("The player comes in from the south. Anyone who listens hears the bell a moment before it rings.");
+    page.drawText("CHOICE", { x: 42, y, size: 9, font: bold });
+    y -= 16;
+    prose("Cross the ice quickly and be heard, or go round by the bank and arrive after dark.");
+  }
+  open("What the River Keeps");
+  prose("The ferryman tells the truth in six pieces, one for every hour that he is kept from sleeping, and never in the same order twice.");
+  page.drawImage(await doc.embedPng(ground(9)), { x: 138, y: 470, width: 140, height: 160 });
+  for (let at = 0; at < 6; at += 1) page.drawText(String(at + 1), { x: 124, y: 614 - at * 26, size: 9, font: serif });
+  page.drawText("The ferryman", { x: 180, y: 455, size: 9, font: serif });
+  return Buffer.from(await doc.save());
+}
+
 // Two typefaces at hand that the PDF reader does not compare letters with
 // (glyph-ink.ts KNOWN_FACES).
 export const ownFaces = () => ({

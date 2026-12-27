@@ -226,23 +226,34 @@ function sceneBody(sections: StorySection[], at: number, rooms: string[]): strin
   return clipProse(paragraphs.join("\n\n"), SCENE_MAX);
 }
 
+// The words under a section's own small titles.
+function partsOf(sections: StorySection[], at: number): string {
+  let next = at + 1;
+  while (sections[next]?.runIn && sections[next].id === sections[at].id) next += 1;
+  return sections.slice(at, next).map((section) => readable(section.text)).join("\n\n");
+}
+
 // The scenes the book's own headings make. A book that numbers them
 // ("Encounter 1", "Chapter 2") says so itself; one that does not is read at
 // the shallowest depth where two or more headings hold a scene's words.
 export function findScenes(draft: Pick<Draft, "sections" | "records">, backstory: FoundBackstory | null): Scene[] {
   const sections = storySections(draft);
   const placeNames = new Set(draft.records.filter((record) => record.kind === "location" && record.data.areaKey).map((record) => matchKey(record.name)));
+  const places = new Set(draft.records.filter((record) => record.kind === "location").map((record) => matchKey(record.name)));
   const roomsOf = (title: string) => draft.records.filter((record) => record.kind === "location" && record.data.areaKey && matchKey(String(record.data.partOf)) === matchKey(title)).map((record) => record.name.replace(/^\S+\.\s+/, ""));
   const storyTitle = (section: StorySection) => {
     const title = fold(section.title);
     return !BACKSTORY.test(title) && !OVERVIEW.test(title) && !THE_STORY.test(title) && !HOOKS.test(title) && !ABOUT.test(title) && !AREA.test(section.title) && !placeNames.has(matchKey(section.title));
   };
+  // A heading whose words all stand under small titles of its own ("Setup",
+  // "Choice") is the scene, and they its parts.
+  const parted = (section: StorySection, at: number) => !section.runIn && sections[at + 1]?.runIn === true && sections[at + 1].id === section.id && letters(partsOf(sections, at)) >= SCENE_MIN;
   const candidates = sections
     .map((section, at) => ({ section, at, title: fold(section.title), rooms: roomsOf(section.title) }))
     .filter(({ section }) => (section.id !== 0 || section.runIn) && !(backstory && !backstory.sure && backstory.sections.includes(section.id) && !section.runIn))
     .filter(({ section }) => storyTitle(section) && !inAppendix(section) && !isStat(section) && !looksLikeCredits(section.text))
     .filter(({ section }) => !section.path.slice(0, -1).some((title) => BACKSTORY.test(fold(title)) || HOOKS.test(fold(title))))
-    .filter(({ section, at, title, rooms }) => letters(readable(section.text)) >= SCENE_MIN || rooms.length > 0 || (NUMBERED.test(title) && letters(wholeText(sections, at)) >= SCENE_MIN));
+    .filter(({ section, at, title, rooms }) => letters(readable(section.text)) >= SCENE_MIN || rooms.length > 0 || parted(section, at) || (NUMBERED.test(title) && letters(wholeText(sections, at)) >= SCENE_MIN));
 
   let chosen: typeof candidates = [];
   const numbered = candidates.filter(({ title }) => NUMBERED.test(title));
@@ -262,7 +273,7 @@ export function findScenes(draft: Pick<Draft, "sections" | "records">, backstory
       break;
     }
   }
-  return chosen.slice(0, MAX_SCENES).map(({ section, at, rooms }) => ({ section, body: sceneBody(sections, at, rooms), place: rooms.length ? titleCase(section.title) : "" }));
+  return chosen.slice(0, MAX_SCENES).map(({ section, at, rooms }) => ({ section, body: sceneBody(sections, at, rooms), place: rooms.length || places.has(matchKey(section.title)) ? titleCase(section.title) : "" }));
 }
 
 // ---- laying it into the draft ----

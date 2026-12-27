@@ -1,6 +1,8 @@
 import type { MatchAsk } from "./match-logic.ts";
 import type { Block } from "./layout-logic.ts";
 import { layoutWork } from "./layout-logic.ts";
+import { textKey } from "../language/text-logic.ts";
+import { withoutCoordinates } from "./map-grid-logic.ts";
 import { finish, finishSliced } from "./slices-logic.ts";
 import type { Reading } from "./reading.ts";
 import type { Licence } from "../provenance/provenance-logic.ts";
@@ -46,6 +48,10 @@ export type KeptPicture = {
   keys: Array<{ key: string; fx: number; fy: number }>;
   // Words printed near it (a caption, the heading above), for naming it.
   near: string;
+  // A map whose caption is about its squares ("12 x 12 grid. Entry F12"),
+  // which is no name for it, and the heading it stands under.
+  squares?: boolean;
+  title?: string;
 };
 
 export type Draft = {
@@ -171,6 +177,8 @@ function looksLikeSite(texts: string[], pictures: KeptPicture[], section: Sectio
   return roomy >= Math.max(2, Math.ceil(texts.length / 2));
 }
 
+// A section's title, or the last line of one that runs over two.
+const isTitled = (title: string, line: string) => textKey(plain(title)) === textKey(plain(line)) || textKey(plain(title)).endsWith(` ${textKey(plain(line))}`);
 const pagesOf = (blocks: Block[]) => [...new Set(blocks.map((block) => block.page))].sort((a, b) => a - b);
 
 function monsterRecord(found: FoundStatBlock, used: Set<string>): DraftRecord {
@@ -215,7 +223,7 @@ export function isNamedPerson(monster: PrintedMonster, printed = ""): boolean {
 }
 
 export function* draftWork(reading: Reading, pictures: KeptPicture[]): Generator<void, Draft> {
-  const blocks = yield* layoutWork(reading.pages, reading.fonts);
+  const blocks = yield* layoutWork(reading.pages.map(withoutCoordinates), reading.fonts);
   return yield* draftFromBlocksWork(blocks, reading, pictures);
 }
 
@@ -397,21 +405,42 @@ export function* draftFromBlocksWork(blocks: Block[], reading: DraftHead, pictur
     const section = sectionAt(picture.page);
     const near = plain(picture.near).slice(0, 100);
     if (picture.kind === "map") {
-      const name = (near || `${section?.title ?? "Map"}`).slice(0, 110);
+      const caption = plain(picture.near).slice(0, 1_000);
+      const own = picture.title ? sections.find((entry) => isTitled(entry.title, picture.title!) && entry.pageStart <= picture.page && entry.pageEnd >= picture.page) : undefined;
+      const name = titleCase(own?.title ?? picture.title ?? "").slice(0, 110) || ((picture.squares ? "" : near) || `${section?.title ?? "Map"}`).slice(0, 110);
       const check: string[] = [];
       if (!picture.grid) check.push("No grid was found on this picture; set the map's scale in the map editor.");
       else if (picture.grid.confidence < 0.4) check.push("The grid size is a guess; check the map's scale in the map editor.");
-      const site = section ? (siteOfSection.get(section.id) ?? siteOfSection.get(section.parent ?? -1)) : undefined;
+      const at = own ?? section;
+      let site = at ? (siteOfSection.get(at.id) ?? siteOfSection.get(at.parent ?? -1)) : undefined;
+      // A battle map under a heading of its own is that place, though the
+      // book keys no rooms on it.
+      if (!site && own) {
+        site = uniqueKey(`location:${slug(own.title)}`);
+        siteOfSection.set(own.id, site);
+        const words = sectionText(own, lifted);
+        records.push({
+          key: site,
+          kind: "location",
+          name: titleCase(own.title).slice(0, 120),
+          pages: [own.pageStart, own.pageEnd].filter((page, index, all) => all.indexOf(page) === index),
+          source: clip(words, SOURCE_MAX),
+          check: [],
+          include: true,
+          from: "book",
+          data: { layoutDescription: clip(words, 8_000), partOf: "", connections: [] },
+        });
+      }
       records.push({
         key: uniqueKey(`map:${slug(name)}`),
         kind: "map",
         name: /map/i.test(name) ? name : `Map: ${name}`.slice(0, 120),
         pages: [picture.page],
-        source: near,
+        source: picture.squares ? caption : near,
         check,
         include: true,
         from: "book",
-        data: { picture: picture.id, grid: picture.grid, keys: picture.keys, width: picture.width, height: picture.height, site: site ?? "" },
+        data: { picture: picture.id, grid: picture.grid, keys: picture.keys, width: picture.width, height: picture.height, site: site ?? "", ...(picture.squares ? { caption } : {}) },
       });
     } else {
       records.push({

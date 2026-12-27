@@ -7,8 +7,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { PDFDocument } from "pdf-lib";
-import { oneShotPdf, ownFaces, withoutLetters } from "../../lib/pdf-fixture.mjs";
-import { check, untilStill } from "../lib.mjs";
+import { oneShotPdf, ownFaces, PRINTED_MAPS, printedGridPdf, withoutLetters } from "../../lib/pdf-fixture.mjs";
+import { check, eventually, untilStill } from "../lib.mjs";
 
 async function fileOf(name, bytes) {
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "odm-pdf-one-shot-")), name);
@@ -65,6 +65,34 @@ export default {
     check((await coded.locator("p", { hasText: "6 of its 6 pages were read by how the letters look" }).count()) === 1, "and the review says to check it");
     await untilStill(page);
     await t.shot("pdf-one-shot-lettering");
+    await discard();
+
+    // Maps whose squares the page prints over them, or only letters along
+    // their edges or a caption: a player's five came in as illustrations.
+    const gridded = await read(await fileOf("bell-under-the-ice.pdf", await printedGridPdf()));
+    await gridded.locator("section button", { hasText: "Maps" }).first().click();
+    const maps = gridded.locator('[data-record^="map:"]');
+    await maps.first().waitFor({ state: "visible", timeout: 10_000 });
+    const listed = (await maps.allInnerTexts()).join(" ");
+    check((await maps.count()) === PRINTED_MAPS.length && PRINTED_MAPS.every((map) => listed.includes(`Map: ${map.title}`)), `every battle map is one, under its place's name (${await maps.count()})`);
+    await untilStill(page);
+    await t.shot("pdf-one-shot-maps");
+    const stamp = `Bell ${t.viewport[0]}${t.app ? "a" : "w"}${Date.now().toString(36).slice(-4)}`;
+    await gridded.locator("input").first().fill(stamp);
+    await gridded.locator("button", { hasText: "Make the workshop" }).click();
+    const made = await eventually(async () => ((await (await api.get(`${base}/api/workshops`)).json()).workshops ?? []).find((workshop) => workshop.title === stamp) ?? null, { label: "the imported workshop exists", timeoutMs: 30_000 });
+    try {
+      await t.open(`/workshop/${made.id}?system=maps`);
+      const tile = page.getByText(`Map: ${PRINTED_MAPS[0].title}`).locator("visible=true").first();
+      await tile.waitFor({ state: "visible", timeout: 20_000 });
+      await tile.click();
+      await page.getByRole("button", { name: "More for this map" }).locator("visible=true").first().waitFor({ state: "visible", timeout: 20_000 });
+      await untilStill(page);
+      check(/12\s*[x\u00d7]\s*12/.test(await page.locator("body").innerText()), "the map's board is the size the page prints, 12 by 12");
+      await t.shot("pdf-one-shot-map-editor");
+    } finally {
+      await api.delete(`${base}/api/workshops/${made.id}`);
+    }
     await discard();
 
     const empty = await read(await fileOf("scan.pdf", await scan()));
