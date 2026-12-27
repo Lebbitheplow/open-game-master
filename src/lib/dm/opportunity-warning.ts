@@ -26,7 +26,11 @@ import { MOBILE_ATTACKED } from "@/lib/srd/feat-combat";
 
 type XY = { x: number; y: number };
 
-export function opportunityThreats(campaign: Campaign, characterId: string, from: XY, path: readonly XY[]): Array<{ id: string; name: string; attack: string }> {
+// `carried`: the creatures the walk drags along (drag-move.ts). They are set
+// down beside the walker before anyone swings, so the walk leaves no reach
+// of theirs: asked about, a hero dragging a grappled goblin was refused for
+// the goblin they were holding.
+export function opportunityThreats(campaign: Campaign, characterId: string, from: XY, path: readonly XY[], carried: ReadonlySet<string> = new Set()): Array<{ id: string; name: string; attack: string }> {
   const encounter = getActiveEncounter(campaign.id);
   const map = encounter ? getBattleMapForEncounter(encounter.id) : null;
   const sheet = getSheetById(characterId);
@@ -41,6 +45,7 @@ export function opportunityThreats(campaign: Campaign, characterId: string, from
     if (
       enemy.status !== "alive" ||
       enemy.ledBy ||
+      carried.has(enemy.id) ||
       sideOf(encounter, "enemy", enemy.id, enemy) === moverSide ||
       nerveBroken(encounter, enemy) ||
       !canEnemyAct({ enemy, encounter, kind: "reaction" }).ok ||

@@ -324,7 +324,7 @@ export function walkCharacter(
   const origin = { x: token.x, y: token.y };
   const walkedSquares = steps.slice(0, steps.findIndex((step) => step.x === walk.at?.x && step.y === walk.at?.y) + 1);
   if (options.askFirst && !readied && !(budgetApplies(encounter.turnBudget, sheet.id, encounter.round) && encounter.turnBudget?.disengaged)) {
-    const threats = opportunityThreats(campaign, sheet.id, origin, walkedSquares);
+    const threats = opportunityThreats(campaign, sheet.id, origin, walkedSquares, new Set((drag?.held ?? []).map((held) => held.refId)));
     if (threats.length && firstAsk(options.askFirst, sheet.id, destination)) {
       return { error: provokingMoveRefusal(sheet.name, threats, destination), refused: "rules", provokes: threats.map((threat) => threat.name) };
     }
