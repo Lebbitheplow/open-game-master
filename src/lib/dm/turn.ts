@@ -60,6 +60,7 @@ import {
   type ParsedToolCall,
   madeRollsLine,
   rollAsksFromClaims,
+  resolveSheetRef,
   rollsMade,
   rollsRecorded,
   salvageTextualToolCalls,
@@ -1362,7 +1363,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // rolled (issue 1219), counting the calls this reply sends that have not
     // run yet (`sent`). A check's call the engine sent back as a mistake
     // answers no ask (asked-check-logic.ts).
-    const askedUnrolled = (sent: readonly string[]) =>
+    // Each ask is held to its own character (asked-check-logic.ts): a call
+    // answers for whoever its characterId or characterIds name, and for the
+    // whole party when it names nobody.
+    const askedUnrolled = (sent: readonly ParsedToolCall[]) =>
       checksAskedUnrolled(
         sheets
           .filter((sheet) => !aiPlaysSheet(campaign, sheet))
@@ -1371,8 +1375,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
             name: sheet.name,
             lines: linesOf(context, turn, sheet.id).filter((line) => !line.intent?.card).map((line) => line.content),
           })),
-        [...turnCalls(turn.conversation, []), ...sent.map((name) => ({ name, result: null }))],
-        turn.rollIds.length,
+        turnCalls(turn.conversation, sent).map((made) => {
+          const refs = [made.args.characterId, ...(Array.isArray(made.args.characterIds) ? made.args.characterIds : [])].filter((ref): ref is string => typeof ref === "string" && ref.trim() !== "");
+          const ids = refs.flatMap((ref) => resolveSheetRef(ref, sheets, sheetsById)?.id ?? []);
+          return { name: made.name, result: made.result, rolledFor: ids.length ? ids : null };
+        }),
+        rollsRecorded(turnRolls(turn), sheets).map((roll) => roll.characterId),
       );
     // On the last reply whose calls still run, a check asked for that is
     // still unrolled can no longer be sent back to the model: the order would
@@ -1384,7 +1392,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // for the pet's check, which only the model can tell apart.
     const askedRolls: ParsedToolCall[] =
       !finalCall && !toolsLeft && !askedCheckNudged && !structuredCalls.some((sent) => sent.name === MORE_TOOLS)
-        ? askedCheckRolls(askedUnrolled([...structuredCalls, ...proseRolls.calls].map((sent) => sent.name)))
+        ? askedCheckRolls(askedUnrolled([...structuredCalls, ...proseRolls.calls]))
             .filter((roll) => !sheetsById.get(roll.characterId)?.pets?.length)
             .map((roll, at) => ({ id: `asked-roll-${at}`, name: "request_roll", rawArguments: JSON.stringify({ kind: "skill_check", ...roll }) }))
         : [];
@@ -1852,7 +1860,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // answered it, with the dice or the engine's refusal; a character the AI
     // plays asks nothing of it. Sent back only while a call is left to roll
     // it in.
-    const checksUnrolled = (sent: readonly string[]) => (!finalCall && toolsLeft && !askedCheckNudged && keptProse() ? askedUnrolled(sent) : []);
+    const checksUnrolled = (sent: readonly ParsedToolCall[]) => (!finalCall && toolsLeft && !askedCheckNudged && keptProse() ? askedUnrolled(sent) : []);
     // The party told arriving somewhere with nothing moving them: the map
     // kept them at the signpost while the story stood them at the pasture's
     // blue bench (issue 1315). Read only when the turn could still move them.
@@ -2180,7 +2188,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // made: the reply told what the wolf noticed and moved the party on,
       // with no dice (issue 1219). Held back, and the model is sent once to
       // roll it and narrate from the result.
-      const checksOwed = checksUnrolled(toolCalls.map((toolCall) => toolCall.name));
+      const checksOwed = checksUnrolled(toolCalls);
       if (checksOwed.length) {
         askedCheckNudged = true;
         holdBack();

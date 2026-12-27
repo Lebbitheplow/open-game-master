@@ -68,7 +68,7 @@ import { describeParty, normalizeParty } from "@/lib/dm/party-logic";
 import { heldDiceBlock } from "@/lib/dm/held-dice-logic";
 import { partyStoryOf, partyStoryPromptLines } from "@/lib/dm/party-story";
 import { formationPartyIds } from "@/lib/dm/roster";
-import { getSceneTracker } from "@/lib/db/scene-tracker";
+import { liveSceneTracker } from "@/lib/dm/scene-goal";
 import { trackerPromptBlock } from "@/lib/dm/scene-tracker-logic";
 import { getAmbience } from "@/lib/db/ambience";
 import { describeAmbience } from "@/lib/ambience/logic";
@@ -1306,7 +1306,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   // A structured non-combat scene, if one is running: the clock, the stakes
   // and what has been tried (src/lib/dm/scene-tracker-logic.ts). Empty when
   // there is no scene, so an ordinary turn's prompt is unchanged.
-  const sceneBlock = trackerPromptBlock(getSceneTracker(campaign.id));
+  const sceneBlock = trackerPromptBlock(liveSceneTracker(campaign.id));
   if (sceneBlock) {
     moment.push(sceneBlock);
   }
@@ -1955,6 +1955,10 @@ export const requestRollTool = {
           description:
             "An exact DC, only when a specific number is called for.",
         },
+        harder: {
+          type: "string",
+          description: "What made a repeated task harder.",
+        },
         expression: {
           type: "string",
           description:
@@ -1969,18 +1973,18 @@ export const requestRollTool = {
           type: "string",
           enum: ["none", "advantage", "disadvantage"],
           description:
-            "Only for a circumstance the server cannot see: advantageSource 'other', named in advantageReason. It already applies conditions, exhaustion, untrained armor, Help, spells, items and the sheet's traits; Inspiration is useInspiration.",
+            "Only an ally's help ('help') or what the server cannot see ('other'), named in advantageReason. It already applies conditions, exhaustion, untrained armor, spells, items and the sheet's traits; Inspiration is useInspiration.",
         },
         advantageSource: {
           type: "string",
           enum: [...ADVANTAGE_SOURCES],
           description:
-            "Where the advantage or disadvantage comes from; only 'other' counts.",
+            "Only 'help' and 'other' count.",
         },
         advantageReason: {
           type: "string",
           description:
-            "The circumstance, in a few words; without one the server sets the claim aside.",
+            "The circumstance or who helps; required.",
         },
         targetEnemyId: {
           type: "string",
@@ -2030,7 +2034,7 @@ export const requestRollTool = {
         againstMonster: {
           type: "string",
           description:
-            "Out of a fight: the opposing creature's stat block by name (a guard, a goblin). Rolled as for againstEnemyId.",
+            "Out of a fight: the opposing NPC or creature by name (a guard, a goblin). Rolled as for againstEnemyId.",
         },
         contestSkill: {
           type: "string",

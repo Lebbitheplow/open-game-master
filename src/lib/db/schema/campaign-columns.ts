@@ -110,6 +110,10 @@ export function addCampaignColumns(db: SqliteDatabase) {
     // (src/lib/dm/scene-tracker-logic.ts). One at a time, like the active
     // encounter, so a column rather than a table.
     ["scene_tracker_json", `TEXT NOT NULL DEFAULT ''`],
+    // The last checks the table asked for, each with its task, DC and
+    // outcome (src/lib/dm/check-memory-logic.ts): what lets a repeated try
+    // keep its DC. '' reads as nothing remembered.
+    ["check_memory_json", `TEXT NOT NULL DEFAULT ''`],
     // What is playing: the ambience bed and music cue the table last set
     // (src/lib/ambience/logic.ts). '' reads as silence, which is what every
     // campaign that predates the sound library has.

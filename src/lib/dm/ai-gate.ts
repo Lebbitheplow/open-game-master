@@ -537,7 +537,7 @@ function claimSource(args: Record<string, unknown>, rawArguments: string): GateO
   if ((args.advantage === "advantage" || args.advantage === "disadvantage") && reason && args.advantageSource === undefined) {
     return {
       result: {
-        error: `The ${args.advantage} claimed for "${reason.slice(0, 80)}" names no advantageSource. Send advantageSource 'other' if it is a circumstance of the fiction the server cannot see, or leave the ${args.advantage} out: the server applies conditions, cover, light, range, Help, flanking, spells, Inspiration and features itself. Nothing was rolled.`,
+        error: `The ${args.advantage} claimed for "${reason.slice(0, 80)}" names no advantageSource. Send advantageSource 'help' if an ally helps with a check (named in advantageReason), 'other' if it is a circumstance of the fiction the server cannot see, or leave the ${args.advantage} out: the server applies conditions, cover, light, range, flanking, spells, Inspiration and features itself. Nothing was rolled.`,
         retry: true,
       },
     };

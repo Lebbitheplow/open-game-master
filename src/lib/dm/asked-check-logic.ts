@@ -96,6 +96,29 @@ const NAMED_CHECK = new RegExp(
   "iu",
 );
 
+// A check marked the way a player writes it beside what their character
+// does: the skill alone in brackets, with or without what rides it. A full
+// campaign's players wrote "Is she keeping something from me? (Insight)",
+// "(Stealth, with Guidance)", "(Athletics, Tobin helping)", "(Persuasion or
+// Intimidation, to move the crowd)", "(thieves' tools and Perception)" and
+// "Arcana, to finish the rite and bind the Tidefather." about a dozen times,
+// and each was told with no roll (arc run 2026-12-26, F10, F13, F132, F154):
+// NAMED_CHECK wants the word "check" and DICE_WORD a request to roll. The
+// name must open the bracket (or follow "or" / "and" inside it) and be
+// followed by its end, a comma, or what a check is made for, on or with:
+// "(history of the bell)", "(the Persuasion can wait)" and "(perception is
+// everything)" mark nothing. Out of a bracket the name must open the
+// sentence and be all of it, or be followed by a comma and its purpose.
+const AFTER_MARK = String.raw`(?:\s*[)\]},;:/]|\s+(?:checks?|rolls?|or|and|to|on|by|with|vs\.?|against|dc)(?!\p{L}))`;
+const MARKED_CHECK = new RegExp(
+  [
+    String.raw`[(\[]\s*(?:(?:an?|my|the)\s+)?(?:${ANY_NAME})(?!\p{L})${AFTER_MARK}`,
+    String.raw`[(\[][^()\[\]]{0,40}?(?<!\p{L})(?:or|and)\s+(?:${ANY_NAME})(?!\p{L})${AFTER_MARK}`,
+    String.raw`^[^\p{L}\p{N}]{0,3}(?:${ANY_NAME})(?!\p{L})\s*(?:[,:]\s*(?:to|for|with|on|by|vs\.?|against|dc)(?!\p{L})|[.!]?\s*$)`,
+  ].join("|"),
+  "iu",
+);
+
 // A dice word, which asks for dice only in a sentence that asks to roll.
 // English: "roll" with what is rolled or why after it ("roll for it", "roll
 // to climb", "roll Stealth", "roll a d20"; "I roll under the table" and "I
@@ -216,8 +239,27 @@ export function namesRoll(quote: string, language: string): boolean {
 
 // Whether a line asks for dice outright: a sentence of it names a check as
 // one, or asks to roll with a dice word in it.
+const asksInSentence = (sentence: string) => NAMED_CHECK.test(sentence) || MARKED_CHECK.test(sentence) || (ASKS_TO.test(sentence) && DICE_WORD.test(sentence));
+
 export function asksForDice(text: string): boolean {
-  return requestSentences(text).some((sentence) => NAMED_CHECK.test(sentence) || (ASKS_TO.test(sentence) && DICE_WORD.test(sentence)));
+  return requestSentences(text).some(asksInSentence);
+}
+
+// The part of a line that asks, for the note that quotes it: the whole line
+// where it is short, else from the sentence before the one that asks. A
+// player marks the check at the end of what their character does ("...Is
+// she keeping something from me? (Insight)"), so the head of a long line
+// held everything but the ask.
+const QUOTE_MAX = 160;
+function askingPart(line: string): string {
+  const whole = line.trim();
+  if (whole.length <= QUOTE_MAX) {
+    return whole;
+  }
+  const sentences = whole.split(/(?<=[.!?。！？؟\n])\s*/).map((part) => part.trim()).filter(Boolean);
+  const at = sentences.findIndex((sentence) => !RULES_QUESTION.test(sentence) && asksInSentence(sentence));
+  const from = sentences.slice(Math.max(0, at - 1)).join(" ");
+  return (from.length <= QUOTE_MAX ? from : sentences.slice(Math.max(0, at)).join(" ")).slice(0, QUOTE_MAX);
 }
 
 // Whether a line asks for the check a call would roll: it names that check's
@@ -245,22 +287,38 @@ export const CHECK_TOOLS: ReadonlySet<string> = new Set(["request_roll", "group_
 
 export type AskedCheck = { characterId: string; name: string; quote: string };
 
-// The checks the players asked for that nothing this turn rolled: none when
-// the turn rolled any die, or called a check's tool that the engine ran or
-// ruled against. `asked`: each player's character with their own lines since
-// the GM last spoke. `calls`: the turn's calls with the engine's answers,
-// null for a call of the reply being read, which has not run yet.
+// A call of the turn as the asks are held against it. `rolledFor`: the party
+// characters it rolls for, by id; null for a call that names nobody, which
+// is made for the whole party (group_check and check_notice with no
+// characterIds) or for nobody in particular (npc_reaction).
+export type CheckCall = { name: string; result: Record<string, unknown> | null; rolledFor?: readonly string[] | null };
+
+// The checks the players asked for that nothing this turn rolled. Each ask
+// is held to its own character: it is answered by a check roll the turn
+// recorded for them (`rolledFor`, by character id), or by a check's tool
+// called for them that the engine ran or ruled against. `asked`: each
+// player's character with their own lines since the GM last spoke. `calls`:
+// the turn's calls with the engine's answers, null for a call of the reply
+// being read, which has not run yet.
+//
+// Before, any die the turn rolled and any check's tool called for anyone
+// answered every ask at the table. Four players posted, Pip's Stealth was
+// rolled, and Tobin's "(Insight)" and Ilvane's "(Arcana)" were told with no
+// dice in the same reply (arc run 2026-12-26, F13).
 export function checksAskedUnrolled(
   asked: readonly { characterId: string; name: string; lines: readonly string[] }[],
-  calls: readonly { name: string; result: Record<string, unknown> | null }[],
-  rolled: number,
+  calls: readonly CheckCall[],
+  rolledFor: readonly string[],
 ): AskedCheck[] {
-  if (rolled > 0 || calls.some((call) => CHECK_TOOLS.has(call.name) && call.result?.retry !== true)) {
-    return [];
-  }
+  const answered = (characterId: string) =>
+    rolledFor.includes(characterId) ||
+    calls.some((call) => CHECK_TOOLS.has(call.name) && call.result?.retry !== true && (!call.rolledFor || call.rolledFor.includes(characterId)));
   return asked.flatMap((entry) => {
+    if (answered(entry.characterId)) {
+      return [];
+    }
     const line = entry.lines.find(asksForDice);
-    return line ? [{ characterId: entry.characterId, name: entry.name, quote: line.trim().slice(0, 160) }] : [];
+    return line ? [{ characterId: entry.characterId, name: entry.name, quote: askingPart(line) }] : [];
   });
 }
 

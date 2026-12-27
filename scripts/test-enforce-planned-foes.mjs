@@ -144,7 +144,7 @@ await test("F66: a contest against a planned foe before any fight finds its crea
   assert.equal(out.error, undefined, `refused in the run: 'No stat block for "The Wardenless"' (${out.error})`);
   // A monster nobody knows and the plan does not name is still refused.
   const stranger = await world.invoke("request_roll", { characterId: heroes[3].id, kind: "skill_check", skill: "stealth", againstMonster: "The Gloomwright", reason: "x" });
-  assert.match(stranger.error, /No stat block for "The Gloomwright"/);
+  assert.match(stranger.error, /"The Gloomwright" is neither a creature the bestiary knows nor anyone tracked here/);
 });
 
 await test("F181, F182: the saga's villain is fielded by its name, whatever challenge the GM guessed for it", () => {

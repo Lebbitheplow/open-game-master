@@ -25,6 +25,7 @@
 // module reads the live state and writes the spend. It must not import
 // mutations.ts (which imports it).
 
+import { findingAnswer } from "@/lib/dm/finding-spells";
 import { READING_THOUGHTS, isSuggestion, readsThoughts } from "@/lib/dm/read-thoughts";
 import { clearCastMarks, factsAsCast, settleTwin } from "@/lib/dm/mt-srd-metamagic";
 import { boonAtCast } from "@/lib/dm/ar-ws-lunar-boons";
@@ -1069,6 +1070,11 @@ export function castSpell(
   }
   // Contact Other Plane's toll on its caster (spell-self.ts).
   Object.assign(result, casterCost(campaign, sheet, engine, name));
+  // What a spell of finding tells its caster, and what the narration owes
+  // them for it: Detect Magic's schools (finding-spells.ts).
+  if (!input.storing) {
+    Object.assign(result, findingAnswer(campaign, engine, (spell) => spellSchoolFor(spell, authors)));
+  }
   // A travel spell leaves its passage for the next move_party, a ward or a
   // sanctuary (src/lib/dm/magic-passage.ts).
   if (!input.storing && (via === "slot" || via === "buff")) {

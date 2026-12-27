@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { type Campaign } from "@/lib/db/campaigns";
-import { getSceneTracker, setSceneTracker } from "@/lib/db/scene-tracker";
+import { setSceneTracker } from "@/lib/db/scene-tracker";
+import { liveSceneTracker } from "@/lib/dm/scene-goal";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
@@ -16,6 +17,7 @@ import {
   checkSceneAttempt,
   checkTracker,
   describeTracker,
+  progressLine,
   recordCheck,
   TRACKER_KINDS,
   type SceneTracker,
@@ -150,17 +152,23 @@ export function handleStartScene(
   } catch (error) {
     return badArguments("Invalid arguments: start_scene needs a kind and a title.", error, rawArguments);
   }
-  // A chase or a challenge's clock and a fight's initiative are two answers
-  // to the same question, so a fight's own list leaves this tool out; a
-  // model that called it there by name, or a table offered one list for both
-  // sides of a fight (issue 1401), ran the two side by side.
-  if (getActiveEncounter(campaign.id)) {
+  // Inside a fight this is a goal, not a second clock: a count of successes
+  // whose rounds are the fight's own, with no failure limit unless one is
+  // given, and it ends with the fight (scene-goal.ts). A fight's own tool
+  // list leaves this tool out to save its prompt; a model that calls it
+  // there by name is answered. Before, the call was refused, and a rite
+  // spoken through a fight had no count at all (arc run 2026-12-26, F187).
+  const encounter = getActiveEncounter(campaign.id);
+  // A chase, a negotiation or a crossing is still another answer to the
+  // question a fight asks, with rounds of its own, and stays refused beside
+  // initiative (issue 1401): only a task counts inside one.
+  if (encounter && args.kind !== "ritual") {
     return {
-      error: "A scene's clock does not run beside a fight's initiative: resolve this inside the fight (take_action, request_roll), or start the scene once end_encounter has closed the fight.",
+      error: "A scene's clock does not run beside a fight's initiative: resolve this inside the fight (take_action, request_roll), or start the scene once end_encounter has closed the fight. A task that takes several successes while the fight goes on is kind ritual: a goal the server counts.",
       refused: "rules",
     };
   }
-  const running = getSceneTracker(campaign.id);
+  const running = liveSceneTracker(campaign.id);
   if (running && running.status === "running") {
     return {
       error: `"${running.title}" is already running. End it before starting another.`,
@@ -177,7 +185,7 @@ export function handleStartScene(
     }
     participants.push(sheet.id);
   }
-  const checked = checkTracker({ ...args, characterIds: participants });
+  const checked = checkTracker({ ...args, characterIds: participants, ...(encounter ? { encounterId: encounter.id } : {}) });
   if ("error" in checked) {
     return checked;
   }
@@ -186,6 +194,7 @@ export function handleStartScene(
     campaignId: campaign.id,
     createdAt: new Date().toISOString(),
     ...checked.tracker,
+    ...(encounter ? { round: encounter.round } : {}),
   };
   setSceneTracker(campaign.id, tracker);
   publish(campaign.id, tracker);
@@ -193,7 +202,8 @@ export function handleStartScene(
   return {
     ok: true,
     scene: tracker.title,
-    needs: `${tracker.successesNeeded} successes before ${tracker.failuresAllowed} failures`,
+    needs: tracker.failuresAllowed > 0 ? `${tracker.successesNeeded} successes before ${tracker.failuresAllowed} failures` : `${tracker.successesNeeded} successes`,
+    ...(encounter ? { note: "A goal in this fight: each successful check at it (request_roll or scene_check) is counted by the server, and the table is told the count. It ends with the fight." } : {}),
   };
 }
 
@@ -209,10 +219,13 @@ export function handleSceneCheck(
   } catch (error) {
     return badArguments("Invalid arguments: scene_check needs a characterId.", error, rawArguments);
   }
-  const tracker = getSceneTracker(campaign.id);
-  if (!tracker || tracker.status !== "running") {
+  const stored = liveSceneTracker(campaign.id);
+  if (!stored || stored.status !== "running") {
     return { error: "No structured scene is running; start_scene first.", retry: true };
   }
+  // A fight's goal counts its rounds as the fight does.
+  const fight = stored.encounterId ? getActiveEncounter(campaign.id) : null;
+  const tracker = fight ? { ...stored, round: fight.round } : stored;
   const sheet = resolveSheetRef(args.characterId, sheets, sheetsById);
   if (!sheet) {
     return unknownSheetRef("characterId", args.characterId, sheets);
@@ -257,16 +270,16 @@ export function handleSceneCheck(
   const next = args.endRound ? advanceRound(advanced.tracker) : advanced.tracker;
   setSceneTracker(campaign.id, next);
   publish(campaign.id, next);
-  if (advanced.resolved) {
-    tableNote(campaign, describeTracker(next));
-  }
+  // The count, told to the table at every check: it read a line when the
+  // scene began and when it ended, and nothing in between.
+  tableNote(campaign, progressLine(next));
   return {
     ok: true,
     rolled: outcome.total,
     dc,
     success,
     successes: `${next.successes}/${next.successesNeeded}`,
-    failures: `${next.failures}/${next.failuresAllowed}`,
+    ...(next.failuresAllowed > 0 ? { failures: `${next.failures}/${next.failuresAllowed}` } : {}),
     ...(advanced.resolved
       ? {
           resolved: advanced.outcome,
@@ -283,7 +296,7 @@ export function handleEndScene(
   campaign: Campaign,
   rawArguments: string,
 ): ToolResult {
-  const tracker = getSceneTracker(campaign.id);
+  const tracker = liveSceneTracker(campaign.id);
   if (!tracker || tracker.status !== "running") {
     return { error: "No structured scene is running.", retry: true };
   }

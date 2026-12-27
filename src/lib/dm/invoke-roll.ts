@@ -30,6 +30,13 @@ import { takeLineage } from "@/lib/dm/lineage-watch";
 import { LUCK_SPEND } from "@/lib/dm/roll-riders";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { claimedAdvantage } from "@/lib/dm/pc-attack-options";
+import { giveHelp, rulingOnHelp } from "@/lib/dm/help-claim";
+import { checkTask, ruleDc, settleCheck, takeOverruled, tellRaisedDc } from "@/lib/dm/check-memory";
+import { ladderReading, outcomeMeans } from "@/lib/dm/check-outcome-logic";
+import { countTowardGoal, GOAL_HINT } from "@/lib/dm/scene-goal";
+import { heldHelp } from "@/lib/dm/help-logic";
+import { heldInspiration } from "@/lib/dm/roll-riders";
+import { mergeAdvantage } from "@/lib/dm/condition-logic";
 import { askedFields, unnamedTraitFields } from "@/lib/dm/roll-feature-riders";
 import { lightHangsOnSense } from "@/lib/dm/notice-logic";
 import { rollerLight } from "@/lib/dm/place-light";
@@ -152,12 +159,6 @@ export function handleRequestRoll(
     dc: rollDcFor(args, raw, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard")),
   };
 
-  // The AI's advantage stands only on a circumstance the server cannot see
-  // (the same rule as pc_attack's); the DM console rules freely.
-  if (turn.actor === "ai" && args.advantage && args.advantage !== "none") {
-    const claim = claimedAdvantage({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: true });
-    args = { ...args, advantage: claim.requested };
-  }
   // The character as stored, not the turn's copy: `sheets` is the party as
   // the turn opened, so what an earlier call of the same turn did to the
   // roller was not in it. A level of exhaustion from the forced march just
@@ -165,6 +166,44 @@ export function handleRequestRoll(
   // lit left a check by sight in the dark (play-test 2026-12-19).
   const opened = resolveSheetRef(args.characterId, sheets, sheetsById);
   const sheet = opened ? (getSheetById(opened.id) ?? opened) : opened;
+  // The AI's advantage stands only on a circumstance the server cannot see
+  // (the same rule as pc_attack's); the DM console rules freely. A claim set
+  // aside is said back with what the server reads it from (`claimNote`):
+  // dropped in silence, a helped check rolled one d20 and nobody was told
+  // (arc run 2026-12-26, F30).
+  let claimNote: string | null = null;
+  const claimsHelp = turn.actor === "ai" && args.advantage === "advantage" && args.advantageSource === "help";
+  if (turn.actor === "ai" && args.advantage && args.advantage !== "none") {
+    if (claimsHelp && (args.kind === "skill_check" || args.kind === "ability_check")) {
+      // Ruled on below, from who is there to help.
+      args = { ...args, advantage: "none" };
+    } else if (args.advantage === "advantage" && args.advantageSource === "inspiration" && sheet && heldInspiration(sheet)) {
+      // The claim says what useInspiration says, and they hold it: spent as
+      // that field spends it.
+      args = { ...args, advantage: "none", useInspiration: true };
+    } else {
+      const claim = claimedAdvantage({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: true, on: "check" });
+      args = { ...args, advantage: claim.requested };
+      claimNote = claim.requested === "none" ? claim.note : null;
+    }
+  }
+  // An ally's help with a check (SRD 5.1, Working Together), claimed on the
+  // call or written by the players beside the check (help-claim.ts). A Help
+  // already held from take_action is spent by the resolver itself.
+  const help =
+    turn.actor === "ai" && sheet && !args.petName && (args.kind === "skill_check" || args.kind === "ability_check") && !heldHelp(sheet, { check: true })
+      ? rulingOnHelp(campaign, sheet, sheets, { claimed: claimsHelp, claimReason: args.advantageReason, reason: args.reason, tool: args.tool })
+      : null;
+  const helper = help?.granted ? help.helper : null;
+  if (helper) {
+    args = { ...args, advantage: mergeAdvantage([args.advantage ?? "none", "advantage"]) };
+  } else if (help && !help.granted) {
+    claimNote = help.note;
+  }
+  // What the answer says of a claim or a DC the server set aside, whichever
+  // way the roll goes on (thrown here, or dealt to its player).
+  const kept: { dcNote: string | null } = { dcNote: null };
+  const claimFields = () => ({ ...(claimNote ? { advantageNote: claimNote } : {}), ...(kept.dcNote ? { dcNote: kept.dcNote } : {}) });
   // The dead roll nothing: not a check, not a save, not initiative. A pet's
   // check is the pet's roll, its owner only named in characterId.
   if (sheet && !args.petName) {
@@ -238,6 +277,42 @@ export function handleRequestRoll(
     return toolError(gated);
   }
   args = gated.args;
+  // A repeated try at the same task keeps the DC it had, unless the call
+  // says what made it harder (check-memory.ts): a rite was DC 20 three times
+  // and DC 25 on the fourth, once the party had brought what was asked for
+  // (arc run 2026-12-26, F194). A contest's DC is the creature's own roll,
+  // and a person at the console rules freely.
+  const checked =
+    sheet && !args.petName && (args.kind === "skill_check" || args.kind === "ability_check")
+      ? { skill: args.kind === "skill_check" ? (findSkill(textKey(args.skill ?? "").replace(/[\s-]+/g, "_"))?.id ?? null) : null, ability: args.ability ?? null, tool: args.tool ?? null }
+      : null;
+  const task = checked && !gated.opponent ? checkTask(campaign, sheets.map((entry) => entry.name), checked, args.reason) : null;
+  const dcRuling = task && aiAsked && typeof args.dc === "number" ? ruleDc(campaign, task, args.dc, args.harder) : null;
+  if (dcRuling) {
+    args = { ...args, dc: dcRuling.dc };
+    kept.dcNote = dcRuling.note;
+  }
+  // The check of a ruling the table overruled, asked again: the roll the
+  // ruling kept answers it, with no new dice; where the ruling named no DC a
+  // new roll is made as the first was. Before, it was rolled afresh as a
+  // bare d20, and the advantage and Guidance of the first were gone (arc run
+  // 2026-12-26, F195).
+  const overruled = task && aiAsked && sheet ? takeOverruled(campaign, sheet.id, task) : null;
+  if (overruled && "stands" in overruled) {
+    return {
+      ok: true,
+      total: overruled.stands.total,
+      dc: overruled.stands.dc,
+      success: overruled.stands.success,
+      ...claimFields(),
+      // Its own field: the turn writes a roll answer's `note` itself.
+      stands: "This is the roll the table's ruling kept, judged at the DC the table chose. Nothing was rolled again: narrate from it.",
+    };
+  }
+  const redo = overruled && "redo" in overruled ? overruled.redo : null;
+  if (redo?.advantage) {
+    args = { ...args, advantage: mergeAdvantage([args.advantage ?? "none", "advantage"]) };
+  }
   // In combat a character's attack belongs to the attack engine, which
   // adjudicates against the enemy's AC and applies the damage itself.
   if (args.kind === "attack" && sheet && getActiveEncounter(campaignId)) {
@@ -401,6 +476,7 @@ export function handleRequestRoll(
       ok: true,
       success: false,
       autoFailed: true,
+      ...claimFields(),
       note: `${sheet?.name ?? "The character"} automatically fails: ${resolved.notes.join("; ")}.${
         model ? " No dice are rolled; the table is shown the failure and its reason. Narrate it." : ""
       }${unlitSight ? " If what they look at is lit, send it again with seenIn." : ""}`,
@@ -414,6 +490,22 @@ export function handleRequestRoll(
   if (contest) {
     args = contest.args;
   }
+  // The help is given now that the roll is sure to be made: an allied
+  // creature of the fight spends its action on it, and the table reads who
+  // helped.
+  if (dcRuling) {
+    tellRaisedDc(campaign, dcRuling);
+  }
+  // A roll made again after an overruled ruling carries what the first had.
+  if (redo && (redo.advantage || redo.dice.length)) {
+    const dice = redo.dice.filter((die) => !resolved.expression.includes(`+${die}`));
+    resolved.expression = `${resolved.expression}${dice.map((die) => `+${die}`).join("")}`;
+    resolved.conditionNotes = [`rolled as the overruled roll was: ${[redo.advantage ? "advantage" : "", ...redo.dice].filter(Boolean).join(", ")}`, ...(resolved.conditionNotes ?? [])];
+  }
+  if (helper && sheet) {
+    giveHelp(campaign, helper, sheet, skillRow?.name ?? `${args.ability ? `${ABILITY_NAMES[args.ability] ?? args.ability} ` : ""}check`);
+    resolved.conditionNotes = [`with ${helper.name}'s help: advantage (Working Together)`, ...(resolved.conditionNotes ?? [])];
+  }
 
   // The inspiration die and a held Help are already baked into the
   // expression, so they are spent either way.
@@ -423,6 +515,18 @@ export function handleRequestRoll(
     spendRollCarriers(campaignId, sheet.id, resolved.spendInspiration);
   }
 
+  // The try put on record (check-memory.ts), with what a miss means once its
+  // result is known: null while the dice are still with their player.
+  const recordTry = (success: boolean | null, total: number | null): string | null => {
+    if (!sheet || !checked || typeof args.dc !== "number") {
+      return null;
+    }
+    if (!task) {
+      // A contest: no task to remember, and a miss means what any miss does.
+      return success === false ? outcomeMeans({ check: checked, success: false, missesBefore: 0, guardsBeat: false }) : null;
+    }
+    return settleCheck(campaign, turn.id, sheet.id, checked, task, { reason: args.reason ?? "", dc: args.dc, success, total, ...(dcRuling?.raised ? { raisedFrom: dcRuling.raised.from } : {}) });
+  };
   const contestLine = contest ? `${contest.contest.name} rolled ${contest.contest.skill} ${contest.contest.total}; ${contest.contest.answering ? "a tie goes to the character" : "the character must beat it"}.` : null;
   // Portent replaces the d20 before it is thrown, so a wizard holding a number
   // decides here: the roll waits unthrown, and the model waits with it. So
@@ -473,9 +577,11 @@ export function handleRequestRoll(
       setPendingCombatNote(pending.id, told);
     }
     publishPersisted(campaignId, "roll_pending", { pendingRoll: publicPendingRoll(pending) });
+    recordTry(null, null);
     return {
       ok: true,
       parked: true,
+      ...claimFields(),
       note: foretelling ? `Waiting on ${sheet.name} to roll or to use ${beforeRollWords(fresh, beforeOwn)}.` : `Waiting on ${sheet.name} to enter ${resolved.expression}.`,
     };
   }
@@ -538,9 +644,11 @@ export function handleRequestRoll(
       }
       publishPersisted(campaignId, "roll_pending", { pendingRoll: publicPendingRoll(pending) });
       armAfterRollKeep(pending.id, pending.thrown?.deadline);
+      recordTry(null, null);
       return {
         ok: true,
         parked: true,
+        ...claimFields(),
         note: `Waiting on ${sheet.name} to decide what to do with their roll.`,
       };
     }
@@ -595,14 +703,29 @@ export function handleRequestRoll(
     if (args.kind === "saving_throw" && sheet && args.dc !== undefined) {
       recordRequestedSave(campaignId, sheet.id, args.ability, roll.total >= args.dc);
     }
+    const means = args.dc !== undefined ? recordTry(roll.total >= args.dc, roll.total) : null;
+    // A goal that takes several successes is counted by the server
+    // (scene-goal.ts): this roll moves it, or opens the one its reason
+    // writes. A repeated try in a fight with no goal running is told how.
+    const goal = sheet && task && checked && typeof args.dc === "number"
+      ? countTowardGoal(campaign, sheet, sheets.map((entry) => entry.name), { reason: args.reason ?? "", stems: task.stems, check: checked.skill ?? checked.tool ?? checked.ability ?? "check", dc: args.dc, total: roll.total, success: roll.total >= args.dc })
+      : null;
+    const goalHint = !goal && aiAsked && dcRuling?.repeated && getActiveEncounter(campaignId) ? GOAL_HINT : null;
     return {
       ok: true,
       total: roll.total,
       dice: outcome.terms,
       ...(args.dc !== undefined ? { dc: args.dc, success: roll.total >= args.dc } : {}),
+      ...(means ? { means } : {}),
+      ...(goal ? { goal: goal.goal, ...(goal.ended ? { goalEnded: goal.ended } : {}) } : {}),
+      ...(goalHint ? { goalHint } : {}),
+      // A check sent with no difficulty cannot fail: the total is read
+      // against the ladder, so the telling is held to what it beats.
+      ...(aiAsked && checked && args.dc === undefined ? { ladder: ladderReading(roll.total, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard")) } : {}),
       ...(contestLine ? { contest: contestLine } : {}),
       ...(outcome.crit ? { crit: outcome.crit } : {}),
       ...(resolved.conditionNotes ? { conditionEffects: resolved.conditionNotes } : {}),
+      ...claimFields(),
       ...(combatNote ? { combat: combatNote } : {}),
       ...(refilled.length ? { refilled } : {}),
       ...(moteLine ? { mote: moteLine } : {}),
