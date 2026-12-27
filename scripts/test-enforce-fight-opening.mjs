@@ -260,7 +260,8 @@ await test("After a turn that starts a fight, the next turn's first message and 
     const warm = model.requests[2];
     assert.ok(warm.max_tokens <= 16, `the warm-up asked for ${warm.max_tokens} tokens; it needs none`);
     // The next turn's prompt up to the round (src/lib/dm/turn-ahead.ts):
-    // the rules, the fight's rules, the standing state and the transcript.
+    // the rules, the fight's rules, the state that outlasts a round and the
+    // transcript.
     assert.match(String(warm.messages.at(-1).content), /The table is reading/);
     assert.match(String(warm.messages[1].content), /^=== THIS FIGHT ===/, "the fight's rules were not read ahead after the rules");
     assert.equal(warm.messages[0].content, model.requests[0].messages[0].content, "the rules changed with the fight's start (issue 1401)");
@@ -303,7 +304,7 @@ await test("A fight that begins with an enemy up, or ends, mid-turn changes the 
   await settleQueue(world.campaignId);
   const names = (request) => (request.tools ?? []).map((tool) => tool.function?.name);
   const head = (request) => request.messages[0].content;
-  // After a turn the next one's prompt is read ahead up to the moment
+  // After a turn the next one's prompt is read ahead up to the round
   // (src/lib/dm/turn-ahead.ts); what must never go is the rules alone, read
   // again under a first message the narrator holds.
   const readAhead = () => model.requests.filter((request) => /The table is reading/.test(String(request.messages.at(-1).content)));

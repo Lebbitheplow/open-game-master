@@ -153,8 +153,8 @@ export type ContextTrace = {
   // again, and the turn's own calls and results start at promptMessages
   // (src/lib/dm/request-fit.ts). Absent on turns taken before it was kept.
   // answersEnd: for a narrator that keeps what it read, the round's state
-  // (out of a fight, the moment) stands at historyEnd and the lines the turn
-  // answers follow it, up to here; no fit drops either.
+  // (out of a fight, the few lines of right now) stands at historyEnd and the
+  // lines the turn answers follow it, up to here; no fit drops either.
   shape?: { historyStart: number; historyEnd: number; answersEnd?: number; promptMessages: number };
   // Which tools the turn's calls were offered (src/lib/dm/tool-profiles.ts):
   // for the compact profile, the groups the players' words opened when the
@@ -510,6 +510,10 @@ export function clipLine(text: string, maxChars: number): string {
 // on the same line for many turns. A step is a quarter to a half of the
 // allowance (HISTORY_CUT_STEP_TOKENS at most), and up to a step is kept over
 // the allowance where `roomTokens`, what the window leaves, has place for it.
+// `settled`: how many of the entries stood when the GM last spoke. The cut is
+// taken on those alone, so the prompt sent ahead when a turn ends
+// (src/lib/dm/turn-ahead.ts) and the turn's own, which holds the players' new
+// lines too, begin the transcript on the same line.
 export const HISTORY_CUT_STEP_TOKENS = 4_096;
 // What the lines kept over the allowance leave free for the turn's own calls
 // and results. A window filled to its last token by the first call had the
@@ -517,17 +521,18 @@ export const HISTORY_CUT_STEP_TOKENS = 4_096;
 // whole within the same turn.
 const STEADY_TURN_TOKENS = 1_536;
 
-function steadyStart(entries: readonly HistoryEntry[], allowanceTokens: number, roomTokens: number): { start: number; tokens: number } | null {
+function steadyStart(entries: readonly HistoryEntry[], allowanceTokens: number, roomTokens: number, settled = entries.length): { start: number; tokens: number } | null {
   if (allowanceTokens < 1_024) {
     return null;
   }
   const costs = entries.map((entry) => estimateTokens(entry.text));
   const total = costs.reduce((sum, cost) => sum + cost, 0);
+  const stood = costs.slice(0, settled).reduce((sum, cost) => sum + cost, 0);
   const step = Math.min(HISTORY_CUT_STEP_TOKENS, 2 ** Math.floor(Math.log2(allowanceTokens / 2)));
   // In whole blocks, since the room moves a little with the state's length
   // from turn to turn and the cut must not move with it.
   const most = Math.max(allowanceTokens, Math.floor(Math.min(roomTokens - STEADY_TURN_TOKENS, allowanceTokens + step) / 512) * 512);
-  const cut = Math.ceil(Math.max(0, total - most) / step) * step;
+  const cut = Math.ceil(Math.max(0, stood - most) / step) * step;
   let start = 0;
   let gone = 0;
   while (start < entries.length && gone < cut) {
@@ -537,8 +542,8 @@ function steadyStart(entries: readonly HistoryEntry[], allowanceTokens: number, 
   return total - gone <= roomTokens && entries.slice(start).some((entry) => entry.gm) ? { start, tokens: total - gone } : null;
 }
 
-export function fitHistory(entries: HistoryEntry[], allowanceTokens: number, steady?: { roomTokens: number }): HistoryFit & { clipped: boolean } {
-  const cut = steady ? steadyStart(entries, allowanceTokens, steady.roomTokens) : null;
+export function fitHistory(entries: HistoryEntry[], allowanceTokens: number, steady?: { roomTokens: number; settled?: number }): HistoryFit & { clipped: boolean } {
+  const cut = steady ? steadyStart(entries, allowanceTokens, steady.roomTokens, steady.settled) : null;
   if (cut) {
     return { kept: entries.slice(cut.start), dropped: cut.start, tokens: cut.tokens, clipped: false };
   }

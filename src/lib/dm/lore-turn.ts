@@ -71,8 +71,17 @@ export function loreForTurn(input: {
   // The entry as the block shows it, for the ones it shows whole (pinned and
   // picked): the turn rolls their [[dice]] (src/lib/db/inline-rolls.ts).
   show?: (entry: WorldLoreEntry) => WorldLoreEntry;
+  // Only what rides whatever is said: the pinned entries, nothing picked.
+  pinnedOnly?: boolean;
 }): { text: string; trace: LoreTrace } {
   const { lore, moment, language } = input;
+  if (input.pinnedOnly) {
+    return renderLoreBlock({
+      pinned: orderPinned(lore.map(({ entry }) => entry).filter((entry) => entry.pinned)).map(input.show ?? ((entry: WorldLoreEntry) => entry)),
+      picked: [],
+      budget: input.budget,
+    });
+  }
   const world = worldKeys(input.campaignId);
   const entries = lore.map(({ entry }) => entry);
   const byId = new Map(entries.map((entry) => [entry.id, entry]));

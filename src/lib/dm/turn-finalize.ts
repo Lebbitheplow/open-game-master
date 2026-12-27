@@ -47,6 +47,7 @@ import { readRomanceScene } from "@/lib/dm/romance-scenes";
 import type { SpokenLine } from "@/lib/dm/speech";
 import { backstopWaiting } from "@/lib/dm/backstop-calls";
 import { narratorKeepsPromptStart, warmNextTurn } from "@/lib/dm/turn-warmup";
+import { nextTurnPrefix } from "@/lib/dm/turn-state";
 import { separateQuestLogTail } from "@/lib/language/text-logic";
 import { releaseHeldThreads } from "@/lib/dm/held-threads";
 import { clearParting, elsewhereBySheet, partingOwed, sceneCutDue } from "@/lib/dm/party-split";
@@ -381,6 +382,7 @@ export function warmNextTurnFor(campaignId: string) {
       thinking: tuning.thinking,
       wordsDecide: tuning.toolProfile === "compact" || tuning.briefRules,
       steadyRules: tuning.steadyTools,
+      prefix: (rules) => nextTurnPrefix(campaignId, rules),
     });
   }
 }

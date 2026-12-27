@@ -24,7 +24,8 @@
 //     message (below) has it put back after each turn, while the table reads;
 //   - after a turn the next one's prompt is read ahead as far as it is known
 //     (src/lib/dm/turn-ahead.ts), and for such a server the slot is saved
-//     again when that took much reading, so the file follows the story.
+//     again when that took much reading while the state stood as it did a
+//     turn before, so the file follows the story.
 //
 // A model with a recurrent state (Qwen4, and hybrids like it) cannot drop the
 // end of a prompt: llama-server goes back only to a checkpoint it made on the
@@ -37,14 +38,16 @@
 // That one file was then put back after every turn of a recorded campaign
 // (2026-12-26: 3 saves, 178 restores), and it held the first turn's prompt:
 // its only checkpoint the next turn could use was the one at the end of the
-// rules, so each turn read 7,500 to 24,000 tokens again. It is now written
+// rules, so each turn read 7,500 to 24,000 tokens again.
 // A second file follows the story (keepPromptAhead): written after a
-// read-ahead that had much to read, with the checkpoint that request left at
-// the end of the standing state and the transcript. Never over the first:
-// each read-ahead adds checkpoints, the oldest goes when a slot is full, and
-// the one at the end of the rules is what a changed standing state, a fight's
-// start or a transcript cut short goes back to. Without it the server reads
-// everything from the first token.
+// read-ahead that had much to read (RESAVE_AFTER_TOKENS says when), with the
+// checkpoint that request left at the end of the state and the transcript.
+// Never over the first: each read-ahead adds checkpoints, the oldest goes
+// when a slot is full, and the one at the end of the rules is what a changed
+// state, a fight's start or a transcript cut short goes back to. Without it
+// the server reads everything from the first token, which is also why a turn
+// whose prompt left what was sent ahead has the rules' file put back before
+// its first call (readyPromptHead `parted`).
 // A server that does not offer it is asked once and left alone, but for its
 // slots: with two or more, a table's turns and the helper calls still keep
 // apart (Narrator.actions).
@@ -83,11 +86,17 @@ const STORE_SETTING = "promptSnapshots";
 // A call that reused less than this of a restored prompt restored the wrong
 // one: the file is forgotten and written again.
 const REUSED_AT_LEAST_TOKENS = 1_000;
-// A read-ahead that read more than this past its snapshot has the slot saved
-// again. A save writes more than a gigabyte (1.2 to 1.4 GB for a 60K-token
-// prompt, two seconds), and a turn adds about a thousand tokens of
-// transcript, so this is one save in four or five turns, and one after each
-// change of the standing state.
+// A read-ahead that read more than this past its snapshot, with the state
+// standing as it stood a turn before, has the slot saved again. A save
+// writes more than a gigabyte (1.2 to 1.4 GB for a 60K-token prompt, two
+// seconds). With the state before the transcript, a read-ahead after a turn
+// that changed it reads the state and the whole transcript, which is past
+// this on most turns of ordinary play: saved each time, the file would be
+// written on two turns of three and serve none, since the next change makes
+// it stale. So it is written when the state has stood still for a turn (a
+// talk, a run of questions): the turns that follow go on from it and read
+// only their own lines. About one turn in five, and one in four or five
+// while the state keeps standing, as the transcript grows.
 const RESAVE_AFTER_TOKENS = 4_000;
 
 type Narrator = {
@@ -508,13 +517,14 @@ export function storySnapshotKey(key: string, campaignId: string): string {
 // its end, and is marked as put back, so the turn's first call goes on from
 // it instead of restoring a file. What is saved: the rules' snapshot when
 // none serves (the request then read from the rules on, or all of it); for a
-// server that forgets, the story's when there is none or the request had
-// much to read. Says which. Never throws.
+// server that forgets, the story's when the request had much to read and
+// went on from the read-ahead before it (`steady`, see RESAVE_AFTER_TOKENS).
+// Says which. Never throws.
 export async function keepPromptAhead(
   address: NarratorAddress,
   campaignId: string,
   key: string,
-  read: { readTokens?: number; fight?: string },
+  read: { readTokens?: number; fight?: string; steady?: boolean },
 ): Promise<"rules" | "story" | null> {
   const narrator = knownNarrator(address);
   if (!narrator?.actions) {
@@ -526,8 +536,7 @@ export async function keepPromptAhead(
   }
   const fight = read.fight ? createHash("sha1").update(read.fight).digest("hex").slice(0, 12) : undefined;
   const made = { clean: true, ...(fight ? { fight } : {}) };
-  const entries = readEntries(narrator);
-  const rules = entries.find((candidate) => candidate.key === key);
+  const rules = readEntries(narrator).find((candidate) => candidate.key === key);
   const story = storySnapshotKey(key, campaignId);
   let saved: "rules" | "story" | null = null;
   // The rules' snapshot serves a fight too here: the fight's rules are read
@@ -536,7 +545,7 @@ export async function keepPromptAhead(
   // end of the rules to a long transcript's.
   if (forgets(narrator) ? !snapshotServes(rules, undefined) : !rules) {
     saved = (await writeSnapshot(narrator, slot, key, made)) ? "rules" : null;
-  } else if (forgets(narrator) && (!entries.some((candidate) => candidate.key === story) || (read.readTokens ?? 0) > RESAVE_AFTER_TOKENS)) {
+  } else if (forgets(narrator) && read.steady && (read.readTokens ?? 0) > RESAVE_AFTER_TOKENS) {
     saved = (await writeSnapshot(narrator, slot, story, made, key)) ? "story" : null;
   }
   if (narrator.holds.get(slot) === key) {

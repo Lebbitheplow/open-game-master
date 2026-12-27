@@ -1,7 +1,7 @@
 // The next turn's prompt as far as it is known when a turn ends: the rules,
-// a fight's rules, the standing state and the transcript up to the GM's last
-// reply. Everything before the moment (src/lib/dm/prompt.ts
-// stateBeforeAnswers).
+// a fight's rules, the game state as it stands and the transcript up to the
+// GM's last reply. Everything before the lines told after the transcript
+// (src/lib/dm/prompt.ts nowLast, in a fight fightStateLast).
 //
 // A local narrator's server reads only what follows the part of the prompt it
 // still holds, and a model that cannot drop the end of what it read (Qwen's
@@ -10,43 +10,36 @@
 // thrown away first. Measured on a recorded campaign (arc run, 2026-12-26):
 // the only checkpoint that outlived a turn was the one at the end of the
 // rules, so the first call of each of 178 turns read 7,500 to 24,000 tokens
-// again, 18 to 58 seconds of each wait, where the prompt itself had changed
-// in 2,300 to 5,600.
+// again, 18 to 58 seconds of each wait.
 //
 // So this part is sent ahead while the table reads (turn-warmup.ts
 // warmNextTurn), closed by one short user message: the server's checkpoint
-// then stands where the turn's own first call goes on from.
+// then stands where the turn's own first call goes on from, and that call
+// reads the date, what the newest lines bring up and the lines themselves.
 //
-// It is built by the builder the turn uses, from the state the last turn
-// used with what a turn can change read again from the database. What is
-// said once (a director's steer, a whisper, the world's sparks) rides in the
-// moment and is left out. If the two ever differ the turn loses nothing but
-// the head start: its own call sends its own prompt, and openTurn says where
-// they parted (DM_DEBUG).
-import { getCampaignById, getCampaignSummaryState, listMembers } from "@/lib/db/campaigns";
-import { listChapters } from "@/lib/db/chapters";
-import { listMessagesPage, listRecentMessages, toldMessages } from "@/lib/db/messages";
-import { listDmPrepNotes, listPublicCampaignNotes } from "@/lib/db/notes";
-import { listPins } from "@/lib/db/pins";
-import { peakImportanceByChapter } from "@/lib/db/scene-chunks";
-import { listSheets } from "@/lib/db/sheets";
-import { factionsBlockFor } from "@/lib/dm/faction-attention";
-import { sceneHistory } from "@/lib/dm/party-split";
-import { buildDmMessages, type DmGameState } from "@/lib/dm/prompt";
-import { relationshipRosterForPrompt } from "@/lib/dm/relationship-tools";
-import { buildEncounterState } from "@/lib/dm/turn-encounter-state";
-import { THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_ROUND_HEADING } from "@/lib/prompt-boundary";
-import { settingHere } from "@/lib/realms/realm-here";
+// It is built by the builder the turn uses, from the table as it stands once
+// the turn has ended (src/lib/dm/turn-state.ts nextTurnPrefix): the turn's
+// own minutes, hit points, items, ticked steps, people and place are written
+// by then. What nobody can know yet rides after the transcript and is left
+// out. If the two ever differ (a player changed a sheet between turns, the
+// lead a setting) the turn loses nothing but the head start: its own call
+// sends its own prompt, a server that cannot go back has its rules put back
+// first (turnParted), and DM_DEBUG says at which message they parted.
+//
+// This module only keeps the notes; it imports nothing of the turn.
+import { THIS_FIGHT_HEADING } from "@/lib/prompt-boundary";
 import { serverEnv } from "@/lib/server-env";
 import type { ChatMessage } from "@/lib/model-client";
 
 declare global {
-  var __odmTurnPrompts: Map<string, DmGameState> | undefined;
+  var __odmTurnsAheadable: Map<string, boolean> | undefined;
   var __odmTurnsAhead: Map<string, ChatMessage[]> | undefined;
+  var __odmTurnsParted: Map<string, number> | undefined;
 }
 
-function prompts() {
-  return (globalThis.__odmTurnPrompts ??= new Map<string, DmGameState>());
+// Whether each table's last turn was built in a way that can be sent ahead.
+function aheadable() {
+  return (globalThis.__odmTurnsAheadable ??= new Map<string, boolean>());
 }
 
 // What was last sent ahead for each table, until its turn has been compared
@@ -55,85 +48,64 @@ function sentAhead() {
   return (globalThis.__odmTurnsAhead ??= new Map<string, ChatMessage[]>());
 }
 
-const textOf = (message: ChatMessage | undefined) => (typeof message?.content === "string" ? message.content : "");
-
-// A turn built its prompt from this state (src/lib/dm/turn-open.ts).
-export function rememberTurnPrompt(campaignId: string, state: DmGameState, conversation: readonly ChatMessage[]): void {
-  prompts().set(campaignId, state);
-  const ahead = sentAhead().get(campaignId);
-  sentAhead().delete(campaignId);
-  if (ahead && serverEnv("DM_DEBUG") === "1") {
-    const parted = ahead.findIndex((message, index) => message.role !== conversation[index]?.role || textOf(message) !== textOf(conversation[index]));
-    console.log(
-      parted < 0
-        ? `[dm-debug] read-ahead: the turn's prompt opens on all ${ahead.length} messages sent ahead`
-        : `[dm-debug] read-ahead: the turn's prompt parts from what was sent ahead at message ${parted} of ${ahead.length} ("${textOf(ahead[parted]).slice(0, 60)}")`,
-    );
-  }
+// The message at which each table's opening turn left what was sent ahead of
+// it, until its first call has asked.
+function parted() {
+  return (globalThis.__odmTurnsParted ??= new Map<string, number>());
 }
 
-// The read-ahead that went out, for the comparison above.
+const textOf = (message: { content?: unknown } | undefined) => (typeof message?.content === "string" ? message.content : "");
+
+// Whether `conversation` opens on every message of `prefix`.
+export function opensOn(conversation: ReadonlyArray<{ role: string; content?: unknown }>, prefix: ReadonlyArray<{ role: string; content?: unknown }>): boolean {
+  return prefix.length <= conversation.length && prefix.every((message, index) => message.role === conversation[index].role && textOf(message) === textOf(conversation[index]));
+}
+
+// A turn built its prompt this way (src/lib/dm/turn-open.ts): the next one's
+// can be sent ahead when the state stands apart from the rules, for a
+// narrator that keeps what it read, and no small window chose the rules by
+// the players' words.
+export function rememberTurnPrompt(campaignId: string, state: { momentApart?: boolean; stateAfterRules?: boolean; momentAfterHistory?: boolean; ruleContext?: unknown }): void {
+  aheadable().set(campaignId, Boolean(state.momentApart && state.stateAfterRules && !state.momentAfterHistory && !state.ruleContext));
+}
+
+// False until a turn has run since the app started: the narrator's window
+// and tools are known from then on.
+export function turnCanBeSentAhead(campaignId: string): boolean {
+  return aheadable().get(campaignId) === true;
+}
+
+// The read-ahead that went out, for the comparison below.
 export function noteSentAhead(campaignId: string, messages: ChatMessage[]): void {
   sentAhead().set(campaignId, messages);
 }
 
-// The next turn's messages before the moment, or null when they cannot be
-// known: no turn has run since the app started, the table's prompt follows
-// the players' words (a small window), or its rules are no longer `rules`.
-export function nextTurnPrefix(campaignId: string, rules: string): ChatMessage[] | null {
-  const last = prompts().get(campaignId);
-  const campaign = getCampaignById(campaignId);
-  if (!last || !campaign || !last.momentApart || !last.stateAfterRules || last.momentAfterHistory || last.ruleContext) {
-    return null;
+// A turn, or an out-of-character answer, built its prompt: whether it opens
+// on what was sent ahead of it.
+export function noteTurnOpens(campaignId: string, conversation: readonly ChatMessage[]): void {
+  const ahead = sentAhead().get(campaignId);
+  sentAhead().delete(campaignId);
+  parted().delete(campaignId);
+  if (!ahead) {
+    return;
   }
-  const sheets = listSheets(campaignId);
-  const history = sceneHistory(campaign, listRecentMessages(campaignId, 400));
-  const { summary, coveredCount } = getCampaignSummaryState(campaignId);
-  const chapterImportance = peakImportanceByChapter(campaignId);
-  // As openTurn reads them (turn-open.ts): whatever stands before the moment
-  // and a turn, its upkeep or the table can change.
-  const state: DmGameState = {
-    ...last,
-    campaign,
-    sheets,
-    members: listMembers(campaignId),
-    encounter: buildEncounterState(campaignId, sheets),
-    storySummary: summary,
-    summaryCoveredSeq: coveredCount ? (listMessagesPage(campaignId, coveredCount - 1, 1)[0]?.seq ?? history.at(-1)?.seq ?? null) : null,
-    factionsBlock: factionsBlockFor(campaignId, { forTable: false }),
-    // Whether anyone has a standing decides a line of the rules; the
-    // standings themselves ride in the moment.
-    relationships: campaign.gameSettings.relationships === "off" ? [] : relationshipRosterForPrompt(campaignId),
-    ...(last.setting ? { setting: settingHere(campaign) } : {}),
-    pins: listPins(campaignId).map((pin) => ({ text: pin.text })),
-    chapters: listChapters(campaignId)
-      .filter((chapter) => chapter.status === "closed")
-      .map((chapter) => ({
-        id: chapter.id,
-        index: chapter.index,
-        title: chapter.title,
-        oneLiner: chapter.highlights[0] ?? "",
-        summary: chapter.summary || chapter.highlights[0] || "",
-        importance: chapterImportance.get(chapter.id),
-      })),
-    publicNotes: listPublicCampaignNotes(campaignId, 10).map((note) => ({ pinned: note.pinned, title: note.title, body: note.body })),
-    dmPrepNotes: listDmPrepNotes(campaignId, 8).map((note) => ({ title: note.title, body: note.body })),
-    // Said once, to the turn they were armed for; all of it rides in the
-    // moment or after it.
-    directorBlock: "",
-    directorNotes: [],
-    pendingPlayerWhispers: [],
-    factCue: "",
-    conversation: null,
-    contextTrace: undefined,
-  };
-  const messages = buildDmMessages(state, toldMessages(history));
-  const end = state.contextTrace?.shape?.historyEnd ?? -1;
-  const moment = textOf(messages[end]);
-  if (textOf(messages[0]) !== rules || !(moment.startsWith(THIS_MOMENT_HEADING) || moment.startsWith(THIS_ROUND_HEADING))) {
-    return null;
+  const at = ahead.findIndex((message, index) => message.role !== conversation[index]?.role || textOf(message) !== textOf(conversation[index]));
+  if (at >= 0) {
+    parted().set(campaignId, at);
   }
-  return messages.slice(0, end);
+  if (serverEnv("DM_DEBUG") === "1") {
+    console.log(
+      at < 0
+        ? `[dm-debug] read-ahead: the turn's prompt opens on all ${ahead.length} messages sent ahead`
+        : `[dm-debug] read-ahead: the turn's prompt parts from what was sent ahead at message ${at} of ${ahead.length} ("${textOf(ahead[at]).slice(0, 60)}")`,
+    );
+  }
+}
+
+// Asked once by the turn's first call (turn-warmup.ts takeTurnHead): whether
+// its prompt left what the narrator was sent ahead.
+export function turnParted(campaignId: string): boolean {
+  return parted().delete(campaignId);
 }
 
 // The fight's rules a prefix carries after the rules, if any.

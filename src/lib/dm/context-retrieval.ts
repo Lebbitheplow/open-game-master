@@ -178,6 +178,12 @@ export async function buildTurnRetrieval(
   // What the turn's tool definitions cost, so the rules budget is a share of
   // the same window the prompt is packed against (issue #120).
   toolTokens = 0,
+  // `standing`: only what rides whatever is said (the pinned sections and
+  // entries, a rules document small enough to ride whole), read against no
+  // line of the table's. It is what a local narrator reads before the
+  // transcript, where the prompt sent ahead of a turn puts it; what the
+  // newest lines pick follows the transcript (src/lib/dm/prompt.ts nowLast).
+  options: { standing?: boolean } = {},
 ): Promise<TurnRetrieval> {
   // Resolved from the campaign's own provider and model rather than assuming
   // a default window, so the rules budget matches what the backend will
@@ -203,7 +209,7 @@ export async function buildTurnRetrieval(
       ({ entry }) => (!entry.canon || canonAdmits(entry.canon, "play")) && inRealm(entry.realmId, scope),
     );
     if (rules.length || lore.length) {
-      const moment = buildMoment(campaign, history);
+      const moment = options.standing ? { scene: "", ask: "", query: "" } : buildMoment(campaign, history);
       const { query } = moment;
       // Pinned chunks and any whose trigger keyword appears in the query are
       // admitted outright; only what is left competes for the retrieval
@@ -240,7 +246,7 @@ export async function buildTurnRetrieval(
       }
 
       const pinnedRules = activation.forced;
-      const retrievedRules = activation.verbatim
+      const retrievedRules = activation.verbatim || options.standing
         ? []
         : pickFused(
             rankedRules.map((entry) => ({
@@ -276,6 +282,7 @@ export async function buildTurnRetrieval(
           show: (entry) => loreAsRolled(campaign.id, entry),
           budget: loreBudgetChars(retrievalTokens, houseRulesBlock.length),
           language: campaign.gameSettings.tableLanguage,
+          pinnedOnly: options.standing,
         });
         loreBlock = rendered.text;
         loreTrace = rendered.trace;

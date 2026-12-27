@@ -138,8 +138,11 @@ async function turnOn(line, window) {
   const turn = getDmTurn(getLatestDmTurnId(campaign.id));
   assert.equal(turn.status, "done", `the turn finished (${turn.status})`);
   const sent = requests[before].messages.map((message) => String(message.content ?? "")).join("\n\n");
-  const start = sent.indexOf("WORLD LORE (");
-  const block = start < 0 ? "" : sent.slice(start, sent.indexOf("\n\n", start) < 0 ? undefined : sent.indexOf("\n\n", start));
+  // A local narrator reads the pinned entries before the transcript and what
+  // the table's lines picked after it, each under the block's heading
+  // (src/lib/dm/prompt.ts nowLast): one list here, in that order.
+  const blocks = sent.split("\n\n").filter((part) => part.startsWith("WORLD LORE ("));
+  const block = blocks.length ? [blocks.at(-1).split("\n")[0], ...blocks.flatMap((part) => part.split("\n").slice(1))].join("\n") : "";
   return { block, trace: turn.contextTrace, sent };
 }
 const titlesIn = (block, entries) => entries.filter((entry) => block.includes(`] ${entry.title}`)).map((entry) => entry.title);

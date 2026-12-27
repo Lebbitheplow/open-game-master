@@ -404,20 +404,22 @@ export function sceneCutDue(campaign: Campaign, history: readonly CampaignMessag
   });
 }
 
-// GAME STATE's lines about the split, "" while the party is together and
-// stays so this turn.
-export function splitBlockFor(campaign: Campaign, sheets: readonly CharacterSheet[], place: string, history: readonly CampaignMessage[]): string {
+// GAME STATE's lines about the split, each "" while the party is together
+// and stays so this turn: who is away and where (`standing`), and the parting
+// the players' newest words bring (`parting`), which no turn before this one
+// could know.
+export function splitBlocksFor(campaign: Campaign, sheets: readonly CharacterSheet[], place: string, history: readonly CampaignMessage[]): { standing: string; parting: string } {
   const party = getParty(campaign.id);
   const now = partingNow(campaign, [...sheets]);
-  const parts = now ? partingBlock({ ids: now.stays.map((sheet) => sheet.id), to: now.to, at: 0 }, [...now.stays, ...now.goes]) : "";
+  const parting = now ? partingBlock({ ids: now.stays.map((sheet) => sheet.id), to: now.to, at: 0 }, [...now.stays, ...now.goes]) : "";
   if (!party.away.length) {
-    return parts;
+    return { standing: "", parting };
   }
   const gone = new Set(party.away.flatMap((group) => group.ids));
   const here = members(campaign, [...sheets]).map((sheet) => sheet.id).filter((id) => !gone.has(id));
   // Said on the reply that follows the cut, not on every one after it.
   const fresh = party.cut && !history.some((message) => message.authorType === "dm" && message.seq > (party.cut?.at ?? 0));
-  return [splitStateBlock({ here, place, away: party.away, roster: sheets, behind: fresh ? restCredit(party.cut, getClock(campaign.id).instant) : 0 }), parts].filter(Boolean).join(" ");
+  return { standing: splitStateBlock({ here, place, away: party.away, roster: sheets, behind: fresh ? restCredit(party.cut, getClock(campaign.id).instant) : 0 }), parting };
 }
 
 // A call that names someone who is not in the scene. A fight's own absentees
