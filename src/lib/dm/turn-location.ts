@@ -305,7 +305,7 @@ export function handleLocationCall(
       if (sceneHoldsSettlement(kind)) {
         const outcome = populateSettlement(campaign, location, {});
         if (!("error" in outcome)) {
-          peopled = `The server peopled ${location.name}: ${outcome.npcs} people and ${outcome.shops} shops, now in GAME STATE; generate_settlement is not needed.`;
+          peopled = `The server peopled ${outcome.place.name}: ${outcome.npcs} people and ${outcome.shops} shops, now in GAME STATE; generate_settlement is not needed.`;
         }
         location = getCurrentLocation(campaign.id) ?? location;
       } else {

@@ -13,7 +13,7 @@ import { getNpcById, getNpcByName } from "@/lib/db/npcs";
 import { perkPrice, shelfWithRanks, shopPerks } from "@/lib/dm/faction-standing";
 import { insertSheetAudit } from "@/lib/db/sheet-audit";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
-import { findShopNear, getShop, insertShop, listShops, listShopsAt, shopStandsAt, updateShop } from "@/lib/db/shops";
+import { findShopNear, getShop, insertShop, listShops, listShopsAt, shopAtHand, updateShop } from "@/lib/db/shops";
 import { searchItems } from "@/lib/content";
 import { SRD_GEAR, SRD_GOODS } from "@/lib/srd/adventuring-gear";
 import { SRD_ARMOR } from "@/lib/srd/armor";
@@ -402,7 +402,7 @@ export type TradeAt = { atCounter?: boolean };
 // away marks it for the trade route, which tells the panel.
 function shopElsewhere(campaign: Campaign, shop: Shop, nothing: string): (ToolError & { away: true }) | null {
   const here = getCurrentLocation(campaign.id);
-  if (shopStandsAt(shop, here)) {
+  if (shopAtHand(campaign.id, shop, here)) {
     return null;
   }
   const stands = shop.locationName.trim() ? ` It stands at ${shop.locationName.trim()}.` : "";

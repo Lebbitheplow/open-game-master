@@ -278,6 +278,66 @@ await test("Where some of the party go while the others stay is a spot in the sc
   table.close();
 });
 
+// The run of 2026-12-26: generate_settlement, called in a widow's house for
+// the town's shops, made a town of the house, with a keeper named for a hero.
+await test("generate_settlement builds the town the party is in, its people take no hero's name, and one building alone is refused.", async () => {
+  const table = await openWorld({ gameSettings: { ttsEnabled: false, worldSimulation: false } });
+  const { listNpcs } = await import("../src/lib/db/npcs.ts");
+  const { listShops } = await import("../src/lib/db/shops.ts");
+  const { getLocationByName } = await import("../src/lib/db/locations.ts");
+  const { populateSettlement } = await import("../src/lib/dm/settlement.ts");
+  // Both parts of this hero's name are names the generator draws.
+  table.addHero({ name: "Tobin Marrow" });
+  const moved = await table.invoke("move_party", { name: "The blue-door house", scene: "town", partOf: "Harrowmere", layoutDescription: "A peeling blue door at the lane's end." });
+  assert.ok(moved.ok, moved.error);
+  const made = await table.invoke("generate_settlement", { size: "town", terrain: "coast" });
+  assert.ok(made.ok, made.error);
+  assert.equal(made.result.place, "Harrowmere");
+  assert.match(String(made.result.builtOn), /^Harrowmere, which The blue-door house is part of/);
+  const town = getLocationByName(table.campaignId, "Harrowmere");
+  assert.ok(listShops(table.campaignId).length > 0 && listShops(table.campaignId).every((shop) => shop.locationId === town.id));
+  assert.ok(listNpcs(table.campaignId).every((npc) => npc.location === "Harrowmere"));
+  assert.doesNotMatch(JSON.stringify(made.result), /blue-door house's/);
+  // Forty more towns' worth of names, and not one Tobin or Marrow among them.
+  for (let seed = 1; seed <= 40; seed += 1) {
+    const again = populateSettlement(table.campaign(), town, { size: "thorp", seed, force: true });
+    assert.equal(again.ok, true, again.error);
+  }
+  const clash = [...listNpcs(table.campaignId).map((npc) => npc.name), ...listShops(table.campaignId).map((shop) => shop.name)].filter((name) => /\b(Tobin|Marrow)\b/.test(name));
+  assert.deepEqual(clash, []);
+  // A tavern on the road with no town named: one building.
+  const inn = await table.invoke("move_party", { name: "The Rusty Anchor", scene: "tavern", direction: "north", distance: "a day", layoutDescription: "A low taproom." });
+  assert.ok(inn.ok, inn.error);
+  const refused = await table.invoke("generate_settlement", {});
+  const error = refused.ok ? String(refused.result?.error ?? "") : refused.error;
+  assert.match(error, /The Rusty Anchor is one building \(tavern\)/);
+  table.close();
+});
+
+// A tavern sent as part of its town was peopled as a village of a hundred
+// roofs, because the place was peopled before it was filed.
+await test("The world simulation peoples the town a new street is part of, never the street, and never one building alone.", async () => {
+  const table = await openWorld({ gameSettings: { ttsEnabled: false, worldSimulation: true } });
+  const { listNpcs } = await import("../src/lib/db/npcs.ts");
+  const { listShops } = await import("../src/lib/db/shops.ts");
+  const { getLocationByName } = await import("../src/lib/db/locations.ts");
+  table.addHero({ name: "Kara" });
+  const start = await table.invoke("move_party", { name: "The Old Road", scene: "plains", layoutDescription: "A cart road." });
+  assert.ok(start.ok, start.error);
+  const moved = await table.invoke("move_party", { name: "Millbrook Market", scene: "market", partOf: "Millbrook" });
+  assert.ok(moved.ok, moved.error);
+  assert.match(JSON.stringify(moved.result), /The server peopled Millbrook:/);
+  const town = getLocationByName(table.campaignId, "Millbrook");
+  assert.ok(listNpcs(table.campaignId).length > 0 && listNpcs(table.campaignId).every((npc) => npc.location === "Millbrook"));
+  assert.ok(listShops(table.campaignId).every((shop) => shop.locationId === town.id));
+  const people = listNpcs(table.campaignId).length;
+  const inn = await table.invoke("move_party", { name: "The Lone Lantern", scene: "tavern", direction: "east", distance: "a day" });
+  assert.ok(inn.ok, inn.error);
+  assert.equal(listNpcs(table.campaignId).length, people, "one building alone was peopled as a village");
+  assert.doesNotMatch(JSON.stringify(inn.result), /peopled/);
+  table.close();
+});
+
 await test("Every kind that rules a settlement out is one of the game's kinds of place, and the kinds a settlement may have are the rest.", async () => {
   const { sceneIds } = await import("../src/lib/ambience/catalog.ts");
   const { UNSETTLED_SCENES, sceneHoldsSettlement } = await import("../src/lib/overworld/settlement.ts");
@@ -294,6 +354,11 @@ await test("Every kind that rules a settlement out is one of the game's kinds of
   for (const none of [null, undefined, ""]) {
     assert.equal(sceneHoldsSettlement(none), true, "a place with no kind keeps what it had");
   }
+  // Of the kinds a settlement may have, each is somewhere people come and
+  // go, or one building, or both (a tavern): a new kind is put on a side.
+  const { GATHERING_SCENES, BUILDING_SCENES } = await import("../src/lib/overworld/settlement.ts");
+  assert.deepEqual(kinds.filter((id) => sceneHoldsSettlement(id) && !GATHERING_SCENES.includes(id) && !BUILDING_SCENES.includes(id)), []);
+  assert.deepEqual([...GATHERING_SCENES, ...BUILDING_SCENES].filter((id) => !sceneHoldsSettlement(id)), []);
   // The wild kinds a village may stand in are wild ones, each with a terrain
   // the settlement tool takes.
   const { villageTerrainOf, SETTLEMENT_TERRAINS } = await import("../src/lib/overworld/settlement.ts");
