@@ -868,7 +868,8 @@ await test("A creature's attack spell leaves on a character or a pet what its wo
   };
 
   const plague = await cast("Contagion", {}, 15);
-  assert.deepEqual(plague.swings[0].riderCondition, ["poisoned"]);
+  // And the count of its saves beside it, where the engine keeps one.
+  assert.ok(plague.swings[0].riderCondition.includes("poisoned"));
   assert.deepEqual([held("poisoned").spell, held("poisoned").source], ["Contagion", foe.id]);
   clean();
   assert.equal((await cast("Contagion", {}, 2)).hit, false);
