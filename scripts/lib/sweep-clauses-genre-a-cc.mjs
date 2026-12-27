@@ -625,8 +625,8 @@ Object.assign(CC, {
 
 Object.assign(CC, {
   // The Final Movement: the ally spends the dirgesinger's d12 on a check; it
-  // rolls 12, 12 and 5, and the check carries the 29. The roll is
-  // behind the screen, so the die is added once the d20 falls short: 3 first.
+  // rolls 12, 12 and 5, and the check carries the 29. The roll is behind
+  // the screen, so the die is added once the d20 falls short: the 3 comes first.
   async cc_explode(t, run, feature) {
     const { listRecentRolls } = await load("lib/db/rolls.ts");
     const scene = await t.stage(feature);
