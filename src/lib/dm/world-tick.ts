@@ -196,8 +196,16 @@ export function tickWorldTimeskip(campaignId: string, ticks: number, kind?: Time
 
 // Pending sparks are consumed on read: the caller is about to put them in a
 // prompt, and a spark lost to a failed turn simply re-rolls later.
+// They wait out a fight where they are, unread: "work a small surprise into
+// the next scene" stood in the prompt of an ally's turn, and the model made
+// the surprise of her ("her body lunges on strings not her own", arc run
+// 2026-12-26, F79). The scene after the fight is the next scene.
 export function consumePendingSparks(campaignId: string): Spark[] {
   try {
+    const fight = getActiveEncounter(campaignId);
+    if (fight && fight.kind !== "scene") {
+      return [];
+    }
     const campaign = getCampaignById(campaignId);
     if (!campaign?.gameSettings.worldSimulation) {
       return [];

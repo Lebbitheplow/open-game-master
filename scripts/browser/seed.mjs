@@ -6966,8 +6966,119 @@ const storyEndTables = {};
   }
 }
 
+// The fights of the arc run's fixes (PR 1643), per viewport. Each holds the
+// lead's Wren Hale, the player's Corin Vale and a goblin that outlasts the
+// scenario, on an open board:
+//   wait   the AI's table on Wren's turn: End turn waits while the GM answers
+//          her own move (184-end-turn-waits, which holds the reply open);
+//   word   the AI's table on Wren's turn: her player's "I end my turn" ends
+//          it once the narration is in, and the table reads why;
+//   spent  a person's table on Wren's turn with her action and bonus action
+//          used and one square of movement left: the walk that spends it ends
+//          the turn, and the table reads why (184-turn-end-reason);
+//   aside  the AI's table on Corin's turn: Wren can still say a short line;
+//   down   the same with Wren at 0 hit points, who says nothing
+//          (184-say-out-of-turn);
+//   board  a person's table whose place has a layout: the fight's board holds
+//          what it names, each with its label (184-place-board).
+const FLOW_TITLE = "Fight Flow";
+const FLOW_LAYOUT =
+  "A long reading room of black brick. A heavy desk stands in the middle of the floor, and the door they came through is at the near end. A pool of still water has gathered in the east corner, and shelves line the far wall.";
+const flowTables = {};
+{
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const { initiativeFloorFor } = await import("../../src/lib/dm/encounter-tools.ts");
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const { freshBudget } = await import("../../src/lib/dm/action-budget.ts");
+  const { pcMoveBudget } = await import("../../src/lib/battlemap/view.ts");
+  const { upsertCurrentLocation } = await import("../../src/lib/db/locations.ts");
+  const fielded = async (viewport, part, { human = false, first = "wren", layout = "", told }) => {
+    const title = `${FLOW_TITLE} (${viewport}, ${part})`;
+    // A person's table is the player's to run, with the lead a player at it.
+    const owner = human ? player : world.owner;
+    const guest = human ? world.owner : player;
+    const table = campaigns.createCampaign(owner.id, {
+      title,
+      description: "A goblin, two fighters and whose turn it is.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, ...(human ? { dmMode: "human" } : {}) },
+    });
+    const seated = campaigns.joinByInviteCode(guest.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) throw new Error(`could not seat the second player at ${title}: ${seated.error}`);
+    campaigns.setCampaignStatus(table.id, "active");
+    const wren = sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Wren Hale", class: "fighter", level: 3 }));
+    const corin = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Corin Vale", class: "fighter", level: 3 }));
+    if (layout) {
+      upsertCurrentLocation({ campaignId: table.id, name: "The Scriptorium", layoutDescription: layout });
+    }
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: owner.id }, { name: "start_encounter", args: { enemies: [{ monster: "goblin", count: 1 }] } });
+    if (!started.ok) throw new Error(`the fight of ${title} did not start: ${started.error}`);
+    await keepOpeningRolls(table.id);
+    const encounter = encounterRows.getActiveEncounter(table.id);
+    const board = maps.getBattleMapForEncounter(encounter.id);
+    const [goblin] = encounterRows.listEnemies(encounter.id);
+    getDatabase().prepare("UPDATE encounter_enemies SET max_hp = 200, current_hp = 200 WHERE id = ?").run(goblin.id);
+    if (!layout) {
+      if (board.width < 9 || board.height < 7) throw new Error(`the board of ${title} is too small: ${board.width}x${board.height}`);
+      maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+      getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
+      // Apart, so no walk here leaves anyone's reach.
+      const at = { [wren.id]: [2, 3], [corin.id]: [2, 5], [goblin.id]: [7, 4] };
+      for (const token of maps.listTokens(board.id)) {
+        const [x, y] = at[token.refId] ?? [0, 0];
+        maps.moveToken(token.id, x, y, 0);
+      }
+    }
+    const row = (id) => encounter.order.find((entry) => (entry.kind === "pc" ? entry.characterId : entry.enemyId) === id);
+    const heroes = first === "wren" ? [row(wren.id), row(corin.id)] : [row(corin.id), row(wren.id)];
+    const order = [...heroes, row(goblin.id)];
+    if (order.some((entry) => !entry)) throw new Error(`the order of ${title} is missing a combatant`);
+    encounterRows.saveEncounter({ ...encounterRows.getActiveEncounter(table.id), order, orderReady: true, round: Math.max(1, encounter.round), turnIndex: 0, turnBudget: null, legendary: { ...encounter.legendary, due: [] } });
+    campaigns.setFloor(table.id, initiativeFloorFor(table.id) ?? { mode: "open" });
+    messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content: told });
+    return { id: table.id, title, wren: wren.id, corin: corin.id, goblin: goblin.id, board: board.id };
+  };
+  for (const viewport of ["desktop", "phone"]) {
+    const wait = await fielded(viewport, "wait", { told: "The goblin backs toward the well, knife low. It is Wren's turn." });
+    const word = await fielded(viewport, "word", { told: "The goblin spits in the dust and waits. It is Wren's turn." });
+    const spent = await fielded(viewport, "spent", { human: true, told: "Wren's blade has already rung off the goblin's buckler this turn." });
+    {
+      // Her action and bonus action are used, and all of her movement but one square.
+      const encounter = encounterRows.getActiveEncounter(spent.id);
+      encounterRows.saveEncounter({ ...encounter, turnBudget: { ...freshBudget({ ownerId: spent.wren, round: encounter.round }), actionUsed: true, bonusUsed: true, attacksMade: 1 } });
+      const token = maps.getTokenByRef(spent.board, spent.wren);
+      const sheet = sheets.getSheetById(spent.wren);
+      const left = () => pcMoveBudget(spent.id, encounterRows.getActiveEncounter(spent.id), maps.getBattleMapForEncounter(encounter.id), sheet, maps.getTokenByRef(spent.board, spent.wren));
+      maps.moveToken(token.id, token.x, token.y, left().fullTiles - 1);
+      if (left().tiles !== 1) throw new Error(`the spent table leaves Wren ${left().tiles} squares, not one`);
+      spent.step = { x: token.x + 1, y: token.y };
+    }
+    const aside = await fielded(viewport, "aside", { first: "corin", told: "The goblin circles Corin, looking for an opening. It is Corin's turn." });
+    const down = await fielded(viewport, "down", { first: "corin", told: "Wren lies still in the dust. It is Corin's turn." });
+    sheets.patchSheet(down.wren, { currentHp: 0, conditions: ["unconscious", "prone"] });
+    const board = await fielded(viewport, "board", { human: true, layout: FLOW_LAYOUT, told: "Something heavy drags itself toward the door of the scriptorium." });
+    const dressed = maps.getBattleMapForEncounter(encounterRows.getActiveEncounter(board.id).id);
+    board.labels = dressed.labels.map((label) => label.text);
+    // The heroes have walked the room: a player is shown a label only where
+    // their hero has been, and which squares a fresh board shows is the seed's.
+    const everySquare = new Set(Array.from({ length: dressed.width * dressed.height }, (_, index) => index));
+    for (const hero of [board.wren, board.corin]) {
+      maps.mergeExplored(dressed.id, hero, everySquare, dressed.width * dressed.height);
+    }
+    for (const label of ["Desk", "Door", "Pool", "Shelves"]) {
+      if (!board.labels.includes(label)) throw new Error(`the board table's place put no ${label} on its board (${board.labels.join(", ")})`);
+    }
+    flowTables[viewport] = { wait, word, spent, aside, down, board };
+  }
+}
+
 const ids = {
   storyEndTables,
+  flowTables,
   intentTables,
   canyonTables,
   partsTables,
@@ -7256,6 +7367,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(formTables).map(([viewport, table]) => [table.id, `Form Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(enemyMoves).map(([viewport, table]) => [table.id, `Enemy Moves Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(dominate).flatMap(([viewport, table]) => [[table.id, `Dominate Table (${viewport})`], [table.heldId, `Held Table (${viewport})`]])),
+    ...Object.fromEntries(Object.values(flowTables).flatMap((parts) => Object.values(parts).map((table) => [table.id, table.title]))),
   },
   systemLine,
   oocQuestion,

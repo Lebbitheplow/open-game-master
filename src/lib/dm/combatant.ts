@@ -81,6 +81,20 @@ export function foeRows<Row extends EncounterEnemy>(encounter: SidedEncounter, r
   return rows.filter((enemy) => !enemy.ledBy && sideOf(encounter, "enemy", enemy.id, enemy) === "foe");
 }
 
+// The enemy rows that stand with the party of their own will: an NPC who
+// travels with it (party-npcs-fight.ts), or one the story brought over. Not a
+// creature a Dominate spell holds, which fights for the party only while the
+// charm lasts and is told to the GM in those words. GAME STATE said
+// "dominated" of both, and a loyal ally was played as a puppet for two acts
+// (arc run 2026-12-26, F79 and F166).
+export function allyRowIds(encounter: SidedEncounter, rows: readonly EncounterEnemy[]): Set<string> {
+  return new Set(
+    rows
+      .filter((enemy) => !dominatorOf(enemy.conditions, enemy.conditionMeta) && sideOf(encounter, "enemy", enemy.id, enemy) === "party")
+      .map((enemy) => enemy.id),
+  );
+}
+
 export function sheetSide(encounter: SidedEncounter | null, sheetId: string): CombatSide {
   return encounter ? sideOf(encounter, "sheet", sheetId) : "party";
 }

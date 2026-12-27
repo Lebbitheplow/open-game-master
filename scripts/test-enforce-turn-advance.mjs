@@ -588,7 +588,9 @@ await test("The model's end_turn past a dying hero names the death save in the p
   dmTurnEnds(world, getDmTurn(turn.id));
   const lines = listRecentMessages(world.campaignId, 20).filter((message) => /It is now Cade's turn/.test(message.content));
   assert.equal(lines.length, 1, "the move is said once");
-  assert.match(lines[0].content, /^Brom is dying: their turn is a death save\. It is now Cade's turn \(round 1\)\./);
+  // The pass also says why Kara's turn ended with no End turn pressed
+  // (turn-end-reason-logic.ts).
+  assert.match(lines[0].content, /^Kara's turn ends at their player's word\. Brom is dying: their turn is a death save\. It is now Cade's turn \(round 1\)\./);
 });
 
 await test("Every wake leaves a note: the model's end_turn landing on a companion wakes the DM to play it", async () => {

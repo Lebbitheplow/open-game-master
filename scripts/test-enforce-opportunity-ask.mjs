@@ -369,6 +369,24 @@ await test("A screen that knows nothing of the card answers it as a roll: that i
   assert.deepEqual(at(goblin.id), { x: 2, y: 7 });
 });
 
+// Arc run 2026-12-26, F83: a client that answers every card at the roll's
+// own door could only ever strike. It can say no there too.
+await test("The roll's own door takes strike: false as Let it go.", async () => {
+  const goblin = await stage();
+  kit.place(kara.id, 6, 7);
+  await walk(goblin, 2, 7);
+  const [ask] = asks();
+  world.signIn(karaUser);
+  world.diceLog();
+  const out = await call(route.submit, "POST", { strike: false }, { campaignId: world.campaignId, pendingRollId: ask.id });
+  await settleQueue(world.campaignId);
+  assert.equal(out.status, 200, JSON.stringify(out.json));
+  assert.equal(reacted(kara), false, "letting it go spent the reaction");
+  assert.equal(swingsBy(kara).length, 0, "letting it go rolled a swing");
+  assert.deepEqual(at(goblin.id), { x: 2, y: 7 });
+  assert.equal(asks().length, 0, "the card is answered");
+});
+
 // ---- G10: Divine Smite on an opportunity attack ----
 
 // SRD 5.1, Paladin, Divine Smite: "when you hit a creature with a melee

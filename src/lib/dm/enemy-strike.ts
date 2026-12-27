@@ -79,6 +79,9 @@ export function enemyStrikesEnemy(
     bonus?: boolean;
     // The swing Haste's extra action buys (enemy-actions.ts).
     haste?: boolean;
+    // It attacks from where it stands and never walks in (an ally nobody
+    // played, encounter-tools.ts allyTurnUnplayed).
+    stay?: boolean;
     // One swing made with its reaction, off its turn (Infectious Fury's
     // forced attack, mt-fb-spend.ts): its action and its turn are untouched.
     reaction?: boolean;
@@ -123,7 +126,7 @@ export function enemyStrikesEnemy(
   const profiles = planned.map((attack) => enemyAttackProfile(attack, attacker.stats.traits ?? []));
   // A prone creature stands first, then walks into reach.
   const { enemy, stood } = standUpIfProne(encounter.id, attacker);
-  const spatial = approachTarget(campaign, encounter.id, enemy, target.id, leadProfile(profiles));
+  const spatial = approachTarget(campaign, encounter.id, enemy, target.id, leadProfile(profiles), input.stay ? { holder: enemy.displayName, trigger: "staying where it stands" } : null);
   if (spatial.blocked) {
     return spatial.blocked;
   }

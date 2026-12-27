@@ -109,6 +109,7 @@ import { owedFeatureLines } from "@/lib/dm/owed-feature-lines";
 import { dmSystemText, encounterRulesText, tracksAmmunition, type RuleContext } from "@/lib/dm/prompt-rules";
 import { healthState } from "@/lib/bestiary/health";
 import { fightRosterLine } from "@/lib/dm/foe-carry-logic";
+import { alliesDueLine, alliesRosterLine, allySidesEntry } from "@/lib/dm/ally-turn-logic";
 import { ALL_BROKEN_LINE } from "@/lib/dm/morale-logic";
 import { rollerName } from "@/lib/roll-labels";
 import { tableHazards } from "@/lib/srd/table-hazards";
@@ -237,7 +238,8 @@ export type DmEncounterState = {
   // when the enemies due close this one.
   // `endsRound`: the enemies are the last of that round, and `before` opens
   // the next (`round`), rather than acting first in it.
-  enemiesDue?: { before: string; enemies: Array<{ enemyId: string; name: string }>; round: number; endsRound?: number };
+  // `ally`: at the party's side of its own will (ally-turn-logic.ts).
+  enemiesDue?: { before: string; enemies: Array<{ enemyId: string; name: string; ally?: true }>; round: number; endsRound?: number };
   // The hits a reaction may still answer, by character (turn.ts
   // openHitsForState); `ai` marks a companion nobody commands, whose
   // reactions are the AI's. Absent when none are open.
@@ -275,7 +277,12 @@ export type DmEncounterState = {
   allBroken?: true;
   // Combatants fighting on the side their kind does not (issue 503): a
   // character turned against the party, a creature the party dominates.
-  sides?: Array<{ id: string; name: string; kind: "sheet" | "enemy"; side: "party" | "foe" }>;
+  // `ally`: an enemy row with the party of its own will (an NPC who travels
+  // with it), not one a Dominate spell holds.
+  sides?: Array<{ id: string; name: string; kind: "sheet" | "enemy"; side: "party" | "foe"; ally?: true }>;
+  // A hero lying at 0 HP on a water square: what the rules make of it
+  // (src/lib/dm/drowning-logic.ts). Absent when nobody is.
+  downInWater?: string[];
   // Serialized tactical grid with every token's position; null when the
   // encounter has no battle map.
   map: string | null;
@@ -1421,13 +1428,21 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       // would leave them to the backstop.
       if (encounter.enemiesDue) {
         const { before, enemies, round, endsRound } = encounter.enemiesDue;
-        const due = enemies.map((enemy) => `${enemy.name} [enemyId=${enemy.enemyId}]`);
+        // An ally's turn has its own words (ally-turn-logic.ts): the foes'
+        // cue says a turn left unplayed is a default attack.
+        const dueAllies = enemies.filter((enemy) => enemy.ally);
+        const due = enemies.filter((enemy) => !enemy.ally).map((enemy) => `${enemy.name} [enemyId=${enemy.enemyId}]`);
         const one = due.length === 1;
-        lines.push(
-          endsRound
-            ? `${due.join(" and ")} ${one ? "takes its turn" : "take their turns"} now, the last of round ${endsRound}; the turn passed ${one ? "it" : "them"} outside your turn. ${ENEMY_TURNS_CUE} Then round ${round} begins with ${before}: a new turn, its action, bonus action and movement unspent.`
-            : `${due.join(" and ")} ${one ? "acts" : "act"} before ${before}; the turn passed ${one ? "it" : "them"} outside your turn. ${ENEMY_TURNS_CUE} ${before}'s turn comes after ${one ? "its" : "theirs"}: a new turn in round ${round}, its action, bonus action and movement unspent.`,
-        );
+        if (due.length) {
+          lines.push(
+            endsRound
+              ? `${due.join(" and ")} ${one ? "takes its turn" : "take their turns"} now, the last of round ${endsRound}; the turn passed ${one ? "it" : "them"} outside your turn. ${ENEMY_TURNS_CUE} Then round ${round} begins with ${before}: a new turn, its action, bonus action and movement unspent.`
+              : `${due.join(" and ")} ${one ? "acts" : "act"} before ${before}; the turn passed ${one ? "it" : "them"} outside your turn. ${ENEMY_TURNS_CUE} ${before}'s turn comes after ${one ? "its" : "theirs"}: a new turn in round ${round}, its action, bonus action and movement unspent.`,
+          );
+        }
+        if (dueAllies.length) {
+          lines.push(alliesDueLine(dueAllies, before, due.length ? "" : endsRound ? ` Then round ${round} begins with ${before}: a new turn, its action, bonus action and movement unspent.` : ` ${before}'s turn comes after: a new turn in round ${round}, its action, bonus action and movement unspent.`));
+        }
       } else if (encounter.awaitingPlayer) {
         const name = encounter.awaitingPlayer;
         lines.push(
@@ -1465,9 +1480,13 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       "Enemies (GM-SECRET numbers, never revealed to players; HP and AC are server-authoritative and change only through tool results: pc_attack and the spell tools for the party's blows, enemy_attack for theirs, apply_damage only for harm that is neither an attack nor a spell):",
     );
     let disguised = false;
+    // The rows at the party's side of their own will, marked on their own
+    // line: the list is headed "Enemies".
+    const allyIds = new Set((encounter.sides ?? []).filter((entry) => entry.ally).map((entry) => entry.id));
+    const allyTag = (enemyId: string) => (allyIds.has(enemyId) ? " ALLY of the party" : "");
     for (const enemy of encounter.enemies) {
       if (enemy.status !== "alive") {
-        lines.push(`- ${enemy.name} [enemyId=${enemy.enemyId}] ${enemy.status.toUpperCase()}`);
+        lines.push(`- ${enemy.name} [enemyId=${enemy.enemyId}]${allyTag(enemy.enemyId)} ${enemy.status.toUpperCase()}`);
         continue;
       }
       // A small model told the players a thug had "barely three hit points
@@ -1476,12 +1495,12 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       const [current, max] = enemy.hp.split("/").map(Number);
       const parts = state.ruleContext?.brief
         ? [
-            `- ${enemy.name} [enemyId=${enemy.enemyId}] ${healthState(current, max)}`,
+            `- ${enemy.name} [enemyId=${enemy.enemyId}]${allyTag(enemy.enemyId)} ${healthState(current, max)}`,
             ...(enemy.attacks.length ? [`attacks: ${enemy.attacks.map((attack) => `${attack.name}${attack.bonusAction ? " (bonus action)" : ""}`).join(", ")}`] : []),
             ...enemy.traits,
           ]
         : [
-            `- ${enemy.name} [enemyId=${enemy.enemyId}] HP ${enemy.hp} AC ${enemy.ac}`,
+            `- ${enemy.name} [enemyId=${enemy.enemyId}]${allyTag(enemy.enemyId)} HP ${enemy.hp} AC ${enemy.ac}`,
             ...enemy.attacks.map(
               // A bonus action's attack is made beside the action's, by name.
               (attack) => `${attack.name} +${attack.toHit} (${attack.damage} ${attack.type})${attack.bonusAction ? " [bonus action]" : ""}`,
@@ -1529,9 +1548,13 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       lines.push(DISGUISE_RULE);
     }
     // The count, and that the list is the whole fight (issue #1094).
-    const roster = fightRosterLine(encounter.enemies);
+    const roster = fightRosterLine(encounter.enemies.filter((enemy) => !allyIds.has(enemy.enemyId)));
     if (roster) {
       lines.push(roster);
+    }
+    const besideParty = alliesRosterLine(encounter.enemies.filter((enemy) => enemy.status === "alive" && allyIds.has(enemy.enemyId)).map((enemy) => enemy.name));
+    if (besideParty) {
+      lines.push(besideParty);
     }
     if (encounter.allBroken) {
       lines.push(ALL_BROKEN_LINE);
@@ -1542,13 +1565,18 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
           .map((entry) =>
             entry.kind === "sheet"
               ? `${entry.name} [characterId=${entry.id}] fights AGAINST the party: you play their turns from their own sheet (pc_attack, cast_at_enemy at the party, cast_at_player with casterEnemyId=${entry.id}), and the party strikes them with pc_attack or cast_at_enemy, targetEnemyId=${entry.id} (a buff spell such as Polymorph takes their save)`
-              : `${entry.name} [enemyId=${entry.id}] fights FOR the party while it is dominated: its enemy_attack takes a foe's enemyId as targetCharacterId and a foe's takes ${entry.id}, the party's buffs reach it (cast_buff targetCharacterIds), and declare_intent's target is its standing order`,
+              : entry.ally
+                ? allySidesEntry({ enemyId: entry.id, name: entry.name })
+                : `${entry.name} [enemyId=${entry.id}] fights FOR the party while it is dominated: its enemy_attack takes a foe's enemyId as targetCharacterId and a foe's takes ${entry.id}, the party's buffs reach it (cast_buff targetCharacterIds), and declare_intent's target is its standing order`,
           )
           .join("; ")}.`,
       );
     }
     if (encounter.map) {
       lines.push(encounter.map);
+    }
+    if (encounter.downInWater?.length) {
+      lines.push(...encounter.downInWater);
     }
     if (state.foesAbout) {
       lines.push(state.foesAbout);
