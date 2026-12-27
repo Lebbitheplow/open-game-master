@@ -154,8 +154,8 @@ export const TAIL_CONDITION_EFFECTS: ConditionEffectRow[] = [
   },
   {
     // The floor is glib-tongue.ts's, on every Charisma check (rolls.ts).
-    id: "glib",
-    match: ["glib"],
+    id: "glibness",
+    match: ["glibness"],
     summary: "Glibness: a d20 below 15 counts as 15 on their Charisma checks, and magic that would tell whether they speak the truth says they do.",
   },
   {

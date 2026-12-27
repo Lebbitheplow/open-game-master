@@ -9,5 +9,5 @@ import { isConditionNamed } from "@/lib/srd/feature-names";
 export const GLIB_NOTE = "Glibness: a d20 face below 15 counts as 15";
 
 export function glibFloor(sheet: { conditions?: readonly string[] }, ability: string): number {
-  return ability === "cha" && (sheet.conditions ?? []).some((entry) => isConditionNamed(entry, "glib")) ? 15 : 0;
+  return ability === "cha" && (sheet.conditions ?? []).some((entry) => isConditionNamed(entry, "glibness")) ? 15 : 0;
 }

@@ -429,7 +429,7 @@ export const SRD_TAIL_ROWS: Record<string, SpellMech> = {
   },
   glibness: {
     resolution: "buff",
-    buff: { condition: "glib", target: "self", rounds: HOUR },
+    buff: { condition: "glibness", target: "self", rounds: HOUR },
     note: "For an hour a d20 below 15 counts as 15 on each of their Charisma checks (the server counts it), and magic that would tell whether they speak the truth says they do.",
   },
   "mind blank": {

@@ -178,7 +178,7 @@ export function materialPlan(sheet: Holder, facts: SpellFacts | null, ctx: Mater
       .map((item, index) => ({ item, index, value: item.worth ?? null, free: Math.max(1, item.qty ?? 1) - (taken.get(index) ?? 0) }))
       .filter(({ item, value, free }) => free > 0 && value !== null && (words.length ? words.some((word) => textKey(item.name).includes(word)) : true));
     // Priced by the Hit Die, the component is still one thing ("a special
-    // component worth at least 500 gp per Hit Die of the target").
+    // component ... worth at least 500gp per Hit Die of the target").
     const oneWorth = component.per === "hit die";
     const worth = oneWorth ? component.gp * units : component.gp;
     const pieces = oneWorth ? component.count : component.count * units;

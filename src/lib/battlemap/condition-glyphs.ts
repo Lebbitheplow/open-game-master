@@ -86,6 +86,7 @@ export const CONDITION_GLYPHS: Record<string, ConditionGlyph> = {
   enfeebled: { id: "enfeebled", label: "Enfeebled", tone: HARM, path: "M3 12l3-4 2 2 5-6M3 4h3" },
   regenerating: { id: "regenerating", label: "Regenerating", tone: BLESS, path: "M8 3v10M3 8h10M13 3a6 6 0 0 1 0 10" },
   foresight: { id: "foresight", label: "Foresight", tone: BLESS, path: "M2 8c2-3 4-4 6-4s4 1 6 4c-2 3-4 4-6 4s-4-1-6-4zM8 6v4M6 8h4" },
+  glibness: { id: "glibness", label: "Glibness", tone: BLESS, path: "M2 3h12v7H7l-3 3v-3H2zM8 4.5l.6 1.4 1.4.6-1.4.6L8 8.5l-.6-1.4L6 6.5l1.4-.6z" },
   mind: { id: "mindblank", label: "Mind blank", tone: WARD, path: "M8 2a5 5 0 0 0-5 5c0 2 1 3 2 4v3h6v-3c1-1 2-2 2-4a5 5 0 0 0-5-5zM6 7h4" },
   dancing: { id: "dancing", label: "Dancing", tone: HARM, path: "M8 2a1.5 1.5 0 1 0 0 3M8 5v4l-3 4M8 9l3 4M5 7l3-1 3 2" },
   // The SRD's diseases and madness (src/lib/srd/affliction-conditions.ts):
@@ -229,6 +230,7 @@ const GLYPH_ICON: Record<string, string> = {
   enfeebled: "exhaustion",
   regenerating: "blessed",
   foresight: "blessed",
+  glibness: "blessed",
   mindblank: "shielded",
   dancing: "charmed",
   cackle: "poisoned",

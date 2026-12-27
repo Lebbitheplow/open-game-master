@@ -9,7 +9,7 @@ import { textKey } from "@/lib/language/text-logic";
 // A spell that leaves a creature alone once it has saved. Imprisonment: "if it
 // succeeds, it is immune to this spell if you cast it again", a mark that
 // stays for good. And a held spell turned on a creature each turn, once it
-// has saved (SRD 5.1, Eyebite: "You can't target a creature again if it has
+// has saved (SRD 5.1, Eyebite: "can't target a creature again if it has
 // succeeded on a saving throw against this casting of eyebite"). The success
 // leaves a mark that names the spell and its caster, so it goes when that
 // casting's concentration does, as everything the casting laid goes

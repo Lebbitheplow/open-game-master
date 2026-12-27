@@ -664,8 +664,9 @@ await test("Fire Storm is up to ten cubes laid side by side, named by its creatu
   assert.equal(areaCells(card.area, { at: { x: 4, y: 6 }, toward: { x: 29, y: 19 } }, { width: 30, height: 20, terrain: ".".repeat(600) }, null).cells.length, 40);
 });
 
-// "You can't target a creature again if it has succeeded on a saving throw
-// against this casting of eyebite."
+// "you can use your action to target another creature but can't target a
+// creature again if it has succeeded on a saving throw against this casting of
+// eyebite."
 await test("Eyebite is not turned again on a creature that saved against this casting, a hero's or a creature's", async () => {
   const [first, second] = await stage(2);
   prepare(wizard, "Eyebite");
@@ -782,8 +783,8 @@ await test("Glibness counts a low d20 as 15 on every Charisma check, on both dic
   await kit.endFight();
   prepare(wizard, "Glibness");
   ok(await world.invoke("cast_buff", { characterId: wizard.id, spell: "Glibness" }));
-  assert.ok(sheetOf(wizard).conditions.includes("glib"));
-  assert.equal(sheetOf(wizard).conditionMeta.glib.rounds, 600);
+  assert.ok(sheetOf(wizard).conditions.includes("glibness"));
+  assert.equal(sheetOf(wizard).conditionMeta.glibness.rounds, 600);
   const check = async (args, die) => {
     world.dice(die);
     const out = ok(await world.invoke("request_roll", { characterId: wizard.id, reason: "a test", ...args }));
@@ -808,7 +809,7 @@ await test("Glibness counts a low d20 as 15 on every Charisma check, on both dic
     assert.equal((await check(args, 2)).total, 2 + plain, JSON.stringify(args));
   }
   const plain = await bare(lie);
-  await onRealDice(wizard, async ({ waiting, enter }) => {
+  await onRealDice(wizard, async ({ enter }) => {
     await world.invoke("request_roll", { characterId: wizard.id, reason: "a test", ...lie });
     const [asked] = listOpenPendingRolls(world.campaignId);
     const settled = await enter(asked, 3);
@@ -839,7 +840,8 @@ await test("A creature's Counterspell that fails is told to the Game Master, whi
   }
 });
 
-// Contagion: "On a hit, the target is poisoned." Ray of Frost: "its speed is
+// Contagion leaves the poison and the saves a character's own casting of it
+// leaves (its row in spell-mech-overrides.ts). Ray of Frost: "its speed is
 // reduced by 10 feet until the start of your next turn." Chill Touch: "it
 // can't regain hit points until the start of your next turn." Vampiric Touch:
 // "you regain hit points equal to half the amount of necrotic damage dealt."
@@ -970,7 +972,7 @@ await test("Imprisonment's five prisons are five states, a creature that saved i
     world.patch(wizard.id, { spellcasting: slots, conditions: ["casting complete"], conditionMeta: { "casting complete": { spell: "Imprisonment", source: wizard.id, slotLevel: 9, untilTurnEndOf: wizard.id, turnBegun: true } } });
     return call(wizard, "cast_at_enemy", { characterId: wizard.id, targetEnemyId: target.id, spell: "Imprisonment", level: 9, ...(condition ? { condition } : {}) }, die);
   };
-  // "A special component worth at least 500 gp per Hit Die of the target."
+  // "a special component ... worth at least 500gp per Hit Die of the target"
   const likeness = (worth) => world.patch(wizard.id, { equipment: [...sheetOf(wizard).equipment.filter((item) => item.name !== "Likeness component"), { name: "Likeness component", qty: 1, worth }] });
   // The Hand, before anyone is aimed at, asks for one worth a single Hit Die.
   const facts = { ...bundledSpellFacts("Imprisonment"), castingTime: "action" };
