@@ -7085,10 +7085,10 @@ const flowTables = {};
 }
 
 // The world behind the party (193-town-word-and-shops, PR 1648): a shop
-// opened on a town's market row, a walk down into its cellars, a piece of
-// news written meanwhile, and the party back up at the town's wharf. The
-// arrival tells the news in the chat, and the shop is at hand from the
-// wharf, another part of the same town. One table a viewport, so each reads
+// opened in a town, a walk down into its cellars, a piece of news written
+// meanwhile, and the party back up at the town's wharf. The arrival tells
+// the news in the chat, and the town's shop is at hand from the wharf, a
+// part of the town, though not from the cellars under it. One table a viewport, so each reads
 // a chat of its own.
 const townWordTables = {};
 {
@@ -7117,16 +7117,20 @@ const townWordTables = {};
       if (out.error) throw new Error(`the party of ${table.title} could not move: ${out.error}`);
     };
     const tell = (content) => messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content });
-    move({ name: `${TOWN} market row`, scene: "market", partOf: TOWN, layoutDescription: "Stalls under tarred awnings, nets on every fence." });
-    tell("The market row smells of tar and smoked eel. A chandler's door stands open under a sign of knotted rope.");
+    move({ name: TOWN, scene: "town", layoutDescription: "Slate roofs crowd down to a grey harbour, nets on every fence." });
+    tell("Saltmere smells of tar and smoked eel. A chandler's door stands open under a sign of knotted rope.");
     const opened = handleOpenShop(campaigns.getCampaignById(table.id), JSON.stringify({ name: SHOP, kind: "general", size: "town" }));
     if (!opened.ok) throw new Error(`could not open ${SHOP}: ${JSON.stringify(opened)}`);
-    move({ name: "The Salt Cellars", scene: "dungeon", partOf: `${TOWN} market row`, layoutDescription: "Low vaults of grey brick, stacked with salt barrels." });
+    move({ name: "The Salt Cellars", scene: "dungeon", partOf: TOWN, layoutDescription: "Low vaults of grey brick, stacked with salt barrels." });
+    const below = getCurrentLocation(table.id);
+    if (listShopsAt(table.id, below.id, below.name).length) {
+      throw new Error(`${table.title}: a shop is at hand in the cellars`);
+    }
     insertFact({ campaignId: table.id, category: "world", subject: "The Grey Fleet", fact: `Off-screen, "The Grey Fleet" advanced: ${NEWS.replace(/\.$/, "")}`, knownBy: "dm", source: "simulation", news: true });
     move({ name: `${TOWN} wharf`, scene: "harbour", partOf: TOWN, layoutDescription: "Tarred planks over black water, gulls on every post." });
     tell("Up in the daylight again, the wharf is loud with gulls, and a knot of fishwives talks low by the nets.");
-    // What the scenario stands on: the shop on the market row, the party at
-    // the wharf, the shop at hand from there, and the news told in the chat.
+    // What the scenario stands on: the shop in the town, the party at its
+    // wharf, the shop at hand from there, and the news told in the chat.
     const here = getCurrentLocation(table.id);
     const shop = listShops(table.id).find((entry) => entry.name === SHOP);
     if (!here || here.name !== `${TOWN} wharf` || !shop || shop.locationId === here.id) {

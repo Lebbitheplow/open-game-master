@@ -7,13 +7,13 @@
 //    opened the News panel. The line now carries the news in its own words.
 // 2. A town's shops. A shop stood only at the exact place it was opened at,
 //    so the Market was empty at the town's own wharf and the GM opened the
-//    same store a second time two streets on. A shop is now at hand from
-//    every part of the town it stands in.
+//    same store a second time two streets on. A shop that stands in a town
+//    is now at hand from every part of it that is not underground or wild.
 //
-// At the seed's Harbour Word tables the party opened a shop on the market
-// row, went down into the cellars, and came up at the wharf: the news line
-// is in the chat, whole, and the shop's Browse wares still opens the Market
-// on it from the wharf. Clean through axe and legible by night and by day.
+// At the seed's Harbour Word tables the party opened a shop in the town,
+// went down into its cellars, and came up at its wharf: the news line is in
+// the chat, whole, and the shop's Browse wares still opens the Market on it
+// from the wharf. Clean through axe and legible by night and by day.
 import { axeViolations, check, eventually, untilStill } from "../lib.mjs";
 
 export default {
@@ -53,8 +53,8 @@ export default {
     await setTheme("dark");
 
     // ---- the town's shop is at hand from the wharf ----
-    // The seed checked the record: the shop stands on the market row and the
-    // party stands at the wharf, another part of the same town.
+    // The seed checked the record: the shop stands in the town, the party
+    // stands at its wharf, and no shop was at hand in the cellars between.
     const opened = page.locator(`${root}.session-sysline`).filter({ hasText: `${table.shop} is open.` }).locator("visible=true");
     await eventually(() => opened.count(), { timeoutMs: 30_000, label: "the shop's line in the chat" });
     const browse = opened.first().getByRole("button", { name: "Browse wares" });
@@ -62,7 +62,7 @@ export default {
     await t.tap(browse);
     const shop = page.locator(`${root}[data-shop-id][data-spotlight]`).locator("visible=true");
     await eventually(() => shop.count(), { timeoutMs: 30_000, label: "the Market on the town's shop, from the wharf" });
-    check(((await shop.first().textContent()) ?? "").includes(table.shop), "the Market shows the shop opened on the market row");
+    check(((await shop.first().textContent()) ?? "").includes(table.shop), "the Market shows the town's shop");
     const goods = shop.first().locator("li");
     await eventually(() => goods.count(), { label: "the shop's shelf" });
     check((await goods.first().getByRole("button", { name: "Buy" }).count()) === 1, "and its goods can be bought from where the party stands");

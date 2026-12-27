@@ -867,7 +867,7 @@ function ArcCard({ campaignId }: { campaignId: string }) {
               ) : null}
               {plannedEvents?.length ? (
                 <div>
-                  <SectionHead title={t("Planned events (may never fire)")} glyph="tab-timeline" level="h4" className="mb-1" />
+                  <SectionHead title={t("Planned events (may never fire)")} glyph="tab-timeline" level="h4" className="mb-1 section-head-wraps" />
                   <ul className="mt-0.5 space-y-0.5">
                     {plannedEvents.map((event) => (
                       <li key={event.id} className="list-none text-xs leading-5 text-stone-400">

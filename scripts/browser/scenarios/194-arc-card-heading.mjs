@@ -2,8 +2,8 @@
 // desktop panel, "Planned events (may never fire)" dropped under its icon
 // and ran past the card's edge: the heading could neither shrink nor break
 // (seen in the arc-run fixes' screenshots, and on the release before them).
-// It now breaks onto a second line and stays beside its icon; a heading
-// that fits is as it was.
+// It now breaks onto a second line and stays beside its icon. Only this
+// heading asks for that: the titles beside it, which fit, stay on one line.
 //
 // At the seed's Arc Card tables the lead opens the Story tab's arc card. The
 // heading is measured as it is, and once more with the old rule put back by
@@ -66,6 +66,13 @@ export default {
     check(!pastEdge(after), `the heading ends inside its row (${JSON.stringify(after)})`);
     check(!underIcon(after), `the heading stays beside its icon (${JSON.stringify(after)})`);
     check(after.card === null || after.title.right <= after.card.right + 1, `and inside the card (${JSON.stringify(after)})`);
+    // The card's own title wears the same class in a row that sizes itself by
+    // its words: given the same rule it broke at every space.
+    const lines = await toggle.evaluate((button) => {
+      const title = button.querySelector(".section-head-title");
+      return title ? title.getBoundingClientRect().height / parseFloat(getComputedStyle(title).lineHeight) : 0;
+    });
+    check(lines > 0 && lines < 1.6, `the arc card's own title is still one line (${lines.toFixed(2)} lines)`);
     const text = ((await heading.textContent()) ?? "").trim();
     check(text === HEADING, `the heading reads whole (${text})`);
     if (viewport === "desktop") {
