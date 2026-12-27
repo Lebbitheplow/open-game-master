@@ -71,7 +71,7 @@ import { concentratesAtSlot } from "@/lib/srd/spell-duration";
 import { conditionTurnShape } from "@/lib/srd/condition-effects";
 import { canAct } from "@/lib/dm/can-act";
 import { companionQuestionRefusal, heldByCompanion } from "@/lib/dm/companion-question";
-import { heldTurnRefusal } from "@/lib/dm/held-turn";
+import { heldTurnRefusal, ownTurnOf } from "@/lib/dm/held-turn";
 import { attacksAllowedFor, budgetFor, markReactionUsed, storeBudget } from "@/lib/dm/turn-budget";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { droppedLine, setConcentration } from "@/lib/dm/concentration";
@@ -624,9 +624,8 @@ export function castSpell(
   // no object interaction, so its hands are as they are.
   const asHeld = castComponents(sheet, facts, grant, extras, { handsFree: !inFight });
   const handsOnly = inFight && asHeld.problem !== null && castComponents(sheet, facts, grant, extras, { handsFree: true }).problem === null;
-  const ownTurn = encounter?.order[encounter.turnIndex];
   const stow =
-    handsOnly && !reactionTime && !input.storing && encounter && ownTurn?.kind === "pc" && ownTurn.characterId === sheet.id && !ownBudget(encounter, sheet)?.interaction
+    handsOnly && !reactionTime && !input.storing && encounter && ownTurnOf(encounter, sheet.id) && !ownBudget(encounter, sheet)?.interaction
       ? weaponToStow(sheet)
       : null;
   const made = stow ? castComponents(sheet, facts, grant, extras, { handsFree: true }) : asHeld;

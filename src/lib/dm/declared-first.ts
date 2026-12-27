@@ -15,6 +15,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
+import { ownTurnOf } from "@/lib/dm/held-turn";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { linesThisTurn } from "@/lib/dm/player-word";
 import { resolveSheetRef } from "@/lib/dm/rolls";
@@ -41,10 +42,11 @@ export function rageDeclaredFirst(campaign: Campaign, turn: DmTurn, rawArguments
   if (!sheet || !encounter?.orderReady || !holdsFeature(sheet, "rage") || sheet.conditions.some((entry) => isConditionNamed(entry, RAGING))) {
     return null;
   }
-  // On their own turn, with the bonus action still theirs to spend.
-  const current = encounter.order[encounter.turnIndex];
+  // On their own turn, with the bonus action still theirs to spend. A turn
+  // held for the enemies before it has not begun: the attack is refused
+  // there, and no rage is entered for it.
   const budget = encounter.turnBudget;
-  if (!current || current.kind !== "pc" || current.characterId !== sheet.id || (budget?.ownerId === sheet.id && budget.bonusUsed)) {
+  if (!ownTurnOf(encounter, sheet.id) || (budget?.ownerId === sheet.id && budget.bonusUsed)) {
     return null;
   }
   if (!castDeclared([RAGE], linesThisTurn(campaign.id, sheet.id), campaign.gameSettings.tableLanguage)) {
