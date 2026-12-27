@@ -13,6 +13,7 @@
 // A person at the console keeps a free hand, as with every correction
 // (src/lib/dm/enemy-turn-order.ts is the same rule for enemies).
 
+import type { CampaignMessage } from "@/lib/db/messages";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getCampaignById } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
@@ -474,6 +475,13 @@ export function lastNarration(campaignId: string): { content: string; createdAt:
   const messages = listRecentMessages(campaignId, 50);
   const last = messages[messages.findLastIndex(isNarration)];
   return last ? { content: last.content, createdAt: last.createdAt } : null;
+}
+
+// The character's player's own lines since the DM last spoke, each with the
+// card it came on: what a tool reads to tell whether the player asked for
+// what the call does (cast-buff.ts: a spell cast again).
+export function linesThisTurn(campaignId: string, characterId: string, until?: string): Array<{ content: string; intent?: CampaignMessage["intent"] | null }> {
+  return ownWordsSinceDm(campaignId, characterId, until).map((message) => ({ content: message.content, intent: message.intent ?? null }));
 }
 
 // What the character's player wrote since the DM last spoke, table talk

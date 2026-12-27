@@ -13,6 +13,7 @@ import { parleyHolds } from "@/lib/dm/genre-cc-a-fixer";
 import { endRageBound } from "@/lib/dm/rage-bound";
 import { paBlowResists } from "@/lib/dm/genre-b-post-apocalyptic-blows";
 import { hostileTo, resolveCombatant } from "@/lib/dm/combatant";
+import { thrownWeaponUse } from "@/lib/dm/ally-thrown";
 import { enemyStrikesEnemy } from "@/lib/dm/enemy-strike";
 import { lashOutTarget } from "@/lib/dm/confusion";
 
@@ -760,6 +761,14 @@ export function handleEnemyAttack(
     }
     shots += mode.ranged ? 1 : 0;
     const ranged = mode.ranged;
+    // A party ally's thrown weapon is out of its hands until taken back
+    // (ally-thrown.ts).
+    const thrown = thrownWeaponUse(encounter, enemy, plannedAttack, ranged, { id: target.id, name: target.name });
+    if (thrown.skipped) {
+      swings.push({ attack: attack.name, skipped: thrown.skipped });
+      return;
+    }
+    notes.push(...thrown.notes);
     bulwark = ranged ? bulwarkCoverRaise(encounter.id, enemy.id, target.id, cover) : 0;
     // What the block deals instead at half its hit points or at range (a
     // swarm's weaker bite, a spear thrown), from here on the swing's blow.
@@ -1125,12 +1134,23 @@ export function handleEnemyAttack(
     if (typeof applied.note === "string" && (applied.dead === true || typeof applied.dying === "string" || applied.knockedOut === true)) {
       fell = { note: applied.note, ...(applied.dead === true ? { dead: true as const } : {}) };
     }
+    // A feature that kept the target on their feet at 1 hit point (Death
+    // Ward, Undying Sentinel, Relentless Endurance, Relentless Rage:
+    // pc-damage.ts). The damage path said so and the swing dropped it, so
+    // the GM told a hero at 1 hit point with no word of why, and a use
+    // spent for the day went unsaid (arc run F105).
+    const heldUp = typeof applied.relentlessRage === "string"
+      ? applied.relentlessRage
+      : typeof applied.note === "string" && (applied.deathWard === true || applied.undyingSentinel === true || applied.relentlessEndurance === true || typeof applied.held === "string")
+        ? applied.note
+        : null;
     swings.push({
       attack: attack.name,
       rolled: hitOutcome.total,
       hit: true,
       ...(crit ? { crit: true } : {}),
       damage: taken,
+      ...(heldUp ? { heldUp } : {}),
       ...(typeof applied.resistance === "string" ? { resistance: applied.resistance } : {}),
       ...(byType ? { damageByType: byType } : {}),
       // A ridden steed struck on its own sheet and gone: its rider's fall

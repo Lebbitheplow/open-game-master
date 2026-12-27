@@ -544,7 +544,15 @@ const FOR_A_PERSON_ONLY = {
   show_handout: ["imagePath"],
   add_companion: ["background", "skills"],
   // The console's Kind picker; the storyteller names the kind in variant.
-  cast_buff: ["kind"],
+  // And its "Cast it again" for a spell still running (cast-again-logic.ts):
+  // the storyteller casts it again when the caster's player asks, which the
+  // server reads from their words, so the field costs its window nothing.
+  cast_buff: ["kind", "renew"],
+  // Who was ready before the fight began. The storyteller says it with
+  // take_action ready before the fight opens (object-actions.ts readyAction),
+  // a call it already knows: a field here took the room a 16K window needs
+  // for the shop tools (scripts/test-tool-profiles.mjs).
+  start_encounter: ["readied"],
   // A pop scare a person ticks and gives its sound. A model is shown neither:
   // the server makes its scare from a picture and a startling sting, so the
   // fields cost a local model's window nothing (src/lib/dm/scare-logic.ts).

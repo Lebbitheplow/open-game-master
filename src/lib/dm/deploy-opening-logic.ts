@@ -4,7 +4,7 @@
 // Pure, so a suite can hold the names to both lists.
 
 // The start_encounter fields the dialog asks, in its order.
-export const OPENING_FIELDS = ["absent", "ambush", "surprised", "scene", "distanceFeet", "buildingEnemySide", "buildingOpenings", "lair", "from"] as const;
+export const OPENING_FIELDS = ["absent", "readied", "ambush", "surprised", "scene", "distanceFeet", "buildingEnemySide", "buildingOpenings", "lair", "from"] as const;
 
 // A field the GM left as it opened: no answer. The form holds a blank select
 // or number as "", nobody away as [], and an unticked lair as false; the

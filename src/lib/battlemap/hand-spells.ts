@@ -443,7 +443,10 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // costly material neither carried nor affordable, no slot, and the
   // bonus-action spell rule.
   const problem = (refusal: ToolError | null, spent = false): Gate => (refusal ? { reason: refusal.error, spent } : null);
-  const components = castComponents(sheet, facts, grantedCastOf(sheet, name, facts), undefined);
+  // Both hands full shuts the card only when no weapon can be put away for
+  // it: on the player's own turn with the object interaction unspent, the
+  // server stows one and casts (cast-guard.ts), so the card stays open.
+  const components = castComponents(sheet, facts, grantedCastOf(sheet, name, facts), undefined, { handsFree: turn.myTurn === true && !turn.interactionUsed && fact.castingTime !== "reaction" });
   const material = materialPlan(sheet, facts, { inFight: true, slotLevel: slotLevel ?? fact.level });
   const slotRefusal =
     !stored && fact.level > 0 && !slot && !free?.free

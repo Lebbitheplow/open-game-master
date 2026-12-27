@@ -286,7 +286,7 @@ export type SummonDoorRow = {
 function castBlocked(sheet: CharacterSheet, spell: string, inFight: boolean, slotLevel: number, fetched: SpellFact | undefined): string | null {
   const facts = fetched?.facts ?? bundledSpellFacts(spell);
   const material = materialPlan(sheet, facts, { inFight, slotLevel });
-  return (casterStateProblem(sheet) ?? deflectionCastProblem(sheet, facts?.name ?? spell, facts?.level) ?? componentProblem(sheet, facts) ?? focusProblem(sheet, facts) ?? ("error" in material ? material : null))?.error ?? null;
+  return (casterStateProblem(sheet) ?? deflectionCastProblem(sheet, facts?.name ?? spell, facts?.level) ?? componentProblem(sheet, facts, { handsFree: !inFight }) ?? focusProblem(sheet, facts) ?? ("error" in material ? material : null))?.error ?? null;
 }
 
 export function summonDoorRows(

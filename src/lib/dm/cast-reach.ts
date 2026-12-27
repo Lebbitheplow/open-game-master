@@ -11,6 +11,8 @@
 // Self spreads from the caster (a cone, a line, an aura): it reaches as far
 // as its area when the range line prints one, and never through a wall.
 
+import { getBattleMapForEncounter, getTokenByRef, listStandings } from "@/lib/db/battle-maps";
+import { chebyshev, TERRAIN, tileIndex } from "@/lib/battlemap/types";
 import { spellRangeFactor } from "@/lib/srd/feat-combat";
 import { holdsFeature } from "@/lib/srd/feature-names";
 import { textKey } from "@/lib/language/text-logic";
@@ -105,6 +107,88 @@ function reachFrom(
     return { error: `${input.targetName} is behind total cover from ${input.casterName}: a spell needs a clear path to its target. They must move to a clear line first or pick another target. Nothing was spent.`, retry: true };
   }
   return null;
+}
+
+// One answer for a spell cast on several creatures (cast_buff: Bless, Aid,
+// Fly from a higher slot). Asked one creature at a time, the refusal named
+// the first one out of reach and nobody else (arc run F160: Bless on three,
+// "Grusha is 35 ft from Tobin"; the GM walked Tobin 15 feet, which brought
+// Grusha in and left the other two out, and stopped there). It says who is in
+// reach, who is not and by how much, and the square within a turn's walk that
+// reaches the most of them.
+const WALK_TILES = 6;
+
+export function spellReachProblemAll(input: {
+  encounterId: string;
+  casterId: string;
+  casterName: string;
+  facts: SpellFacts | null;
+  targets: ReadonlyArray<{ id: string; name: string }>;
+}): ToolError | null {
+  const asked = input.targets.map((target) => ({
+    target,
+    problem: spellReachProblem({ encounterId: input.encounterId, casterId: input.casterId, casterName: input.casterName, targetId: target.id, targetName: target.name, facts: input.facts }),
+  }));
+  const out = asked.filter((entry) => entry.problem);
+  if (!out.length) {
+    return null;
+  }
+  const others = input.targets.filter((target) => target.id !== input.casterId);
+  const reach = input.facts ? (featureReachTiles(input.casterId, input.facts) ?? spellReachTiles(input.facts)) : null;
+  if (others.length < 2 || reach === null || !input.facts) {
+    return out[0].problem;
+  }
+  const feet = (id: string) => {
+    const apart = tilesBetween(input.encounterId, input.casterId, id);
+    return apart === null ? "" : ` (${apart * FEET_PER_TILE} ft)`;
+  };
+  const inReach = asked.filter((entry) => !entry.problem && entry.target.id !== input.casterId).map((entry) => `${entry.target.name}${feet(entry.target.id)}`);
+  const outOfReach = out.map((entry) => `${entry.target.name}${feet(entry.target.id)}`);
+  const best = bestCastSquare(input.encounterId, input.casterId, others, reach);
+  const better =
+    best && best.reached.length > inReach.length
+      ? ` From (${best.x},${best.y}), ${best.walk * FEET_PER_TILE} ft from where ${input.casterName} stands, ${best.reached.length === others.length ? "all of them" : best.reached.join(" and ")} would be within it.`
+      : "";
+  return {
+    error: `${input.facts.name} reaches ${reach * FEET_PER_TILE} ft from ${input.casterName}. In reach: ${inReach.length ? inReach.join(", ") : "nobody named"}. Out of reach: ${outOfReach.join(", ")}.${better} Ask the player whether ${input.casterName} moves first or casts it on those in reach, and name only the creatures it is cast on. Nothing was spent.`,
+    retry: true,
+  };
+}
+
+// A feature's own reach for this caster and spell, in tiles, or null.
+function featureReachTiles(casterId: string, facts: SpellFacts): number | null {
+  const featureFeet = featureSpellReachFeet(getSheetById(casterId), facts);
+  return featureFeet === null ? null : Math.floor(featureFeet / FEET_PER_TILE);
+}
+
+// The open square within a turn's walk of the caster from which the most of
+// these creatures are within `reach` tiles; the nearest such square. By
+// distance alone: a wall in the way is said when the cast is tried there.
+function bestCastSquare(encounterId: string, casterId: string, targets: ReadonlyArray<{ id: string; name: string }>, reach: number): { x: number; y: number; walk: number; reached: string[] } | null {
+  const map = getBattleMapForEncounter(encounterId);
+  const caster = map ? getTokenByRef(map.id, casterId) : null;
+  if (!map || !caster) {
+    return null;
+  }
+  const placed = targets.flatMap((target) => {
+    const token = getTokenByRef(map.id, target.id);
+    return token ? [{ name: target.name, x: token.x, y: token.y }] : [];
+  });
+  const taken = new Set(listStandings(map.id).filter((token) => token.id !== caster.id).map((token) => `${token.x},${token.y}`));
+  let best: { x: number; y: number; walk: number; reached: string[] } | null = null;
+  for (let y = Math.max(0, caster.y - WALK_TILES); y <= Math.min(map.height - 1, caster.y + WALK_TILES); y += 1) {
+    for (let x = Math.max(0, caster.x - WALK_TILES); x <= Math.min(map.width - 1, caster.x + WALK_TILES); x += 1) {
+      if (taken.has(`${x},${y}`) || map.terrain[tileIndex(map.width, x, y)] === TERRAIN.wall) {
+        continue;
+      }
+      const reached = placed.filter((token) => chebyshev(x, y, token.x, token.y) <= reach).map((token) => token.name);
+      const walk = chebyshev(caster.x, caster.y, x, y);
+      if (!best || reached.length > best.reached.length || (reached.length === best.reached.length && walk < best.walk)) {
+        best = { x, y, walk, reached };
+      }
+    }
+  }
+  return best && best.walk > 0 ? best : null;
 }
 
 // A ward around the target that the spell, once cast, does nothing through

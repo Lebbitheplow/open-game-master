@@ -1,3 +1,5 @@
+import { rageDeclaredFirst } from "@/lib/dm/declared-first";
+import { ridersInTheirFields } from "@/lib/dm/pc-attack-riders";
 import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { seatHolds } from "@/lib/dice/held-rolls";
 import { swearOath } from "@/lib/dm/oathbow";
@@ -327,7 +329,25 @@ export const PC_ATTACK_PARKED = "_parked";
 // before the sword swings), as the server's dice make the parts in turn.
 export const PC_ATTACK_WAITS = "_waitsOnChoice";
 
+// The pc_attack door: a rage the attacker's player declared first is
+// entered before the attack is read (declared-first.ts), and the result
+// says so, refused or not.
 export function handlePcAttack(
+  campaign: Campaign,
+  turn: DmTurn,
+  rawArguments: string,
+  sheets: CharacterSheet[],
+  sheetsById: Map<string, CharacterSheet>,
+  realDiceUserIds: Set<string>,
+  toolCallId: string | null,
+  engine: { anySide?: boolean; reactionAttack?: boolean; mayWait?: boolean } = {},
+): ToolResult {
+  const ragedFirst = engine.reactionAttack ? null : rageDeclaredFirst(campaign, turn, rawArguments, sheets, sheetsById);
+  const result = attackAsAsked(campaign, turn, rawArguments, sheets, sheetsById, realDiceUserIds, toolCallId, engine);
+  return ragedFirst ? { ...result, enteredFirst: ragedFirst } : result;
+}
+
+function attackAsAsked(
   campaign: Campaign,
   turn: DmTurn,
   rawArguments: string,
@@ -365,7 +385,7 @@ export function handlePcAttack(
   if (!sheet) {
     return unknownSheetRef("characterId", parsed.data.characterId, sheets);
   }
-  const args: PcAttackArgs = pounceArgs(parsed.data, sheet, encounter);
+  const args: PcAttackArgs = ridersInTheirFields(pounceArgs(parsed.data, sheet, encounter));
   // Swallowed: from inside, only the creature that swallowed them
   // (src/lib/dm/swallow.ts).
   const inside = swallowCover({ kind: "sheet", id: sheet.id }, { kind: "enemy", id: resolveEnemyRef(encounter.id, args.targetEnemyId)?.id ?? args.targetEnemyId });

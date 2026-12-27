@@ -35,6 +35,8 @@ export type { ConditionEffectRow, SaveAbilityId } from "@/lib/srd/condition-effe
 // Druid level for Starry Form's die upgrade and similar leveled attacks is
 // read from the holder's sheet level by the consumer; the table stores the
 // steps.
+
+export const READY_FOR_THE_FIGHT = "ready for the fight";
 export const CONDITION_EFFECTS: ConditionEffectRow[] = [
   {
     id: "empty_body",
@@ -100,6 +102,18 @@ export const CONDITION_EFFECTS: ConditionEffectRow[] = [
     match: ["barkskin"],
     summary: "Barkskin: AC cannot drop below 16.",
     acFloor: 16,
+  },
+  // A hero who had an action readied, or a weapon aimed, before the fight
+  // began (arc run F141: "ready to shoot the first thing that breaks the
+  // surface" counted for nothing once initiative was rolled). The SRD's
+  // Ready is an action of a fight; for the moment before one an ordinary
+  // table gives the edge on who acts first. Laid by start_encounter
+  // (encounter-open.ts readyForTheFight) and gone at their first turn.
+  {
+    id: "ready-for-the-fight",
+    match: [READY_FOR_THE_FIGHT],
+    summary: "Ready before the fight began: advantage on initiative.",
+    advantageOn: [{ kind: "initiative" }],
   },
   {
     id: "hasted",
@@ -1037,10 +1051,13 @@ export function conditionRollRiders(
 }
 
 function matchesRollKind(
-  grant: { kind: "save" | "check" | "attack"; ability?: SaveAbilityId },
+  grant: { kind: "save" | "check" | "attack" | "initiative"; ability?: SaveAbilityId },
   kind: RollRiderKind,
   ability?: SaveAbilityId,
 ): boolean {
+  if (grant.kind === "initiative") {
+    return kind === "initiative";
+  }
   // An attack whose caller names no ability is a blow: a creature's weapon
   // line gives a bonus and no ability, and its spells name theirs.
   if (grant.kind === "attack") {

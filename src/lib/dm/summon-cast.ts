@@ -195,6 +195,8 @@ export function castSummon(
     ...(spent.cost ? { cost: spent.cost } : {}),
     ...(spent.ritualOutcome ? { ritualOutcome: spent.ritualOutcome } : {}),
     ...(spent.droppedConcentration ? { droppedConcentration: spent.droppedConcentration } : {}),
+    // A weapon put away to free a hand for the casting (cast-guard.ts).
+    ...(spent.stowed ? { stowed: spent.stowed } : {}),
     ...(spell.concentration ? { concentration: `${caster.name} is concentrating on ${castAs}; the creatures vanish when it ends${spell.hostileOnBreak ? " (if it breaks, the creature turns hostile instead)" : ""}.` } : {}),
     spellNote: spell.note,
     note: `They are allies on the board and in the initiative order${spell.beforeCaster ? ", acting right before " + caster.name : spell.initiative === "caster" ? ", acting right after " + caster.name : ""}. Each attacks with pc_attack (its own characterId) on its turn; the server rolls its stat block's numbers. At 0 hit points one disappears. Narrate exactly this.`,
