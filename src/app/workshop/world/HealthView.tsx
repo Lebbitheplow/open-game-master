@@ -41,7 +41,7 @@ export function HealthView({ health, world, onOpen, onOpenSecrets }: { health: W
   const clean = !health.counts.contradictions && !health.counts.looseEnds;
   return (
     <div className="flex flex-col gap-4" data-testid="world-health">
-      <p className="text-[11px] text-stone-500">
+      <p className="text-[11px] text-stone-500" data-tour="world-health">
         {t("Found by reading the world's own dates, links and fields, with no AI. Nothing here changes the world: open an entry to fix it, and it leaves this list.")}
       </p>
       {clean ? (

@@ -68,6 +68,8 @@ const EDITED: Readonly<Record<string, number>> = {
   "table-dm": 2,
   // Kingdoms among the Region map's modes (issue 1590).
   "workshop-region": 2,
+  // World health, the one view of WorldForge the tour passed over.
+  "workshop-world": 2,
 };
 
 export function tourEdition(tourId: string): number {

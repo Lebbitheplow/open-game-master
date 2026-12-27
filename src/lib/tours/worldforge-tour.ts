@@ -119,6 +119,16 @@ export const WORLD_TOUR_STEPS: TourStep[] = [
     lazy: true,
   },
   {
+    id: "health",
+    title: "World health",
+    titleFr: "Santé du monde",
+    body: "One list of what the world's own dates, links and fields show to be wrong or unfinished, found without AI: someone who dies before being born, a child older than a parent, a person in an event outside their own life, a place nobody lives in, a faction with no members, a secret nobody keeps. The number on the tab counts the contradictions. Open an entry from its row and fix it there, and the row leaves the list; nothing in this view changes the world.",
+    bodyFr: "Une seule liste de ce que les dates, les liens et les champs du monde montrent de faux ou d’inachevé, trouvée sans IA : quelqu’un qui meurt avant d’être né, un enfant plus âgé qu’un parent, une personne dans un événement hors de sa propre vie, un lieu où personne ne vit, une faction sans membres, un secret que personne ne garde. Le nombre sur l’onglet compte les contradictions. Ouvre une entrée depuis sa ligne et corrige-la là-bas, et la ligne quitte la liste ; rien dans cette vue ne change le monde.",
+    anchors: ["world-health"],
+    prepare: "world-view-health",
+    lazy: true,
+  },
+  {
     id: "types",
     title: "Types and fields",
     titleFr: "Types et champs",
