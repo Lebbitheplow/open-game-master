@@ -1,3 +1,6 @@
+import { justRested } from "@/lib/db/clock";
+import { listRecentAudit } from "@/lib/db/sheet-audit";
+import { currentTurnId } from "@/lib/dm/job-control";
 import { breathAugment } from "@/lib/dm/mt-mr-dragon";
 import { genreCounterHeal, genreStimTemp } from "@/lib/dm/genre-a-heals";
 import { healDiceFloor } from "@/lib/dm/genre-a-cyberpunk-programs";
@@ -285,6 +288,22 @@ function computeFontOfMagic(
 }
 
 type PoolState = CharacterSheet["resources"][string];
+
+// Whether the short rest of this turn, or the one that ended at the clock's
+// present instant, spent this slot-recovery feature for this character: its
+// audited write carries the slots and the counter together.
+function recoveredByRestJustTaken(campaignId: string, characterId: string, resourceId: string): boolean {
+  const turnId = currentTurnId();
+  const rested = justRested(campaignId, characterId);
+  return listRecentAudit(campaignId, 80).some(
+    (entry) =>
+      entry.characterId === characterId &&
+      entry.kind === "rest_short" &&
+      (rested || (turnId !== null && entry.turnId === turnId)) &&
+      Boolean((entry.delta.resources as Record<string, unknown> | undefined)?.[resourceId]) &&
+      entry.delta.spellcasting !== undefined,
+  );
+}
 
 // What pays for a use: the pool itself or, with no use left, a pool that
 // pays for one instead (Breath of the Dragon's 2 ki, or five sorcery
@@ -618,6 +637,23 @@ export function computeUseResource(
   }
   const payment = slotPays ? { fallback: null } : payForUse(sheet, def, state, cost);
   if ("error" in payment) {
+    // The rest just taken used this feature itself (rest-tools.ts
+    // applySlotRecovery): the slots are back and the use is spent, which is
+    // what the call wanted. Refused as "0/1 left ... not available", the
+    // storyteller was told a thing that had happened was not done (arc run
+    // 2026-12-26, F52).
+    const byRest = def.effect.kind === "recover_slots" ? recoveredByRestJustTaken(campaign.id, sheet.id, def.id) : null;
+    if (byRest) {
+      return {
+        patch: {},
+        result: {
+          ok: true,
+          resource: def.displayName,
+          alreadyDone: `The rest just taken used ${sheet.name}'s ${def.displayName} itself: the slots it returns are back, and the use is spent. Nothing more to do; narrate it as done.`,
+          left: `${left}/${state.max}`,
+        },
+      };
+    }
     return payment;
   }
   const paid = payment.fallback;

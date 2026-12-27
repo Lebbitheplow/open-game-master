@@ -75,7 +75,7 @@ import { companionQuestionRefusal, heldByCompanion } from "@/lib/dm/companion-qu
 import { heldTurnRefusal, ownTurnOf } from "@/lib/dm/held-turn";
 import { attacksAllowedFor, budgetFor, markReactionUsed, storeBudget } from "@/lib/dm/turn-budget";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
-import { droppedLine, setConcentration } from "@/lib/dm/concentration";
+import { breakConcentration, droppedLine, setConcentration } from "@/lib/dm/concentration";
 import { repeatSpell } from "@/lib/dm/cast-repeat";
 import { stormOverhead } from "@/lib/dm/cast-storm";
 import { beginWithSlotTool, castingRoundsOf, castingTimeWords, completedCastingOf, failLine } from "@/lib/dm/long-casting-logic";
@@ -1086,6 +1086,18 @@ export function castSpell(
     }
     if (answered) {
       result.counterspell = answered.note;
+    }
+  }
+
+  // Cast anew, the spell a caster already concentrates on ends as the new
+  // casting begins. Left standing, the casting's own minutes on the clock (a
+  // ritual's ten) ran the first one out, and the table read "Detect Magic
+  // has run its course" straight after the ritual that cast it (arc run
+  // 2026-12-26, #83).
+  const takesMinutes = !completing && (Boolean(input.ritual) || typeof facts?.castingTime === "number");
+  if (takesMinutes && !input.storing && textKey(getSheetById(sheet.id)?.concentratingOn ?? "") === textKey(name)) {
+    if (breakConcentration(campaign, turnId, sheet.id, `${name} was cast again`)) {
+      result.droppedConcentration = droppedLine(name, name);
     }
   }
 

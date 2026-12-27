@@ -349,6 +349,9 @@ export function endFoeEffects(campaignId: string, enemyIds: readonly string[]): 
 // In-world minutes passing outside a fight: travel, a rest, pass_time. Inside
 // one the round wrap owns every lifetime (tickEffectRound), as it owns timed
 // conditions, so the same time is never counted twice.
-export function tickEffectMinutes(campaignId: string, minutes: number): ActiveEffect[] {
-  return persistTick(campaignId, tickMinutes(listEffects(campaignId), minutes, ROUNDS_PER_MINUTE));
+// `spared`: effects this passing of time does not count down (what was laid
+// in the turn whose own automatic minutes these are, src/lib/dm/scene-time.ts).
+export function tickEffectMinutes(campaignId: string, minutes: number, spared?: (effect: ActiveEffect) => boolean): ActiveEffect[] {
+  const effects = listEffects(campaignId);
+  return persistTick(campaignId, tickMinutes(spared ? effects.filter((effect) => !spared(effect)) : effects, minutes, ROUNDS_PER_MINUTE));
 }

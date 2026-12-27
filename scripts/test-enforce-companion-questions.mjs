@@ -24,6 +24,8 @@ world.patch(id, {
   spellcasting: { ...sheet.spellcasting, known: ["Detect Magic"], prepared: ["Detect Magic", "Mage Armor"], spellbook: ["Detect Magic", "Mage Armor", "Alarm", "Shield"], slots: { 1: { max: 2, used: 0 } } },
 });
 const used = () => world.sheet(id).spellcasting.slots[1].used;
+// A scene out of a fight takes a few minutes by itself (src/lib/dm/scene-time.ts,
+// arc run 2026-12-26 #27): what these measure is that no ritual's ten passed.
 const now = () => getClock(world.campaignId).instant;
 const cast = (ritual = false) => call("use_spell_slot", { characterId: id, spell: "Detect Magic", ritual });
 let clericId = null;
@@ -230,7 +232,7 @@ try {
       ]);
       await model.turn(world, question, hero.id, hero.userId);
       assert.equal(used(), before.spellcasting.slots[1].used, "no slot was used");
-      assert.equal(now(), start, "no ritual time elapsed");
+      assert.ok(now() - start < 10, "no ritual time elapsed");
       assert.deepEqual(world.sheet(id).conditionMeta, before.conditionMeta, "no new spell condition");
       assert.equal(world.sheet(id).concentratingOn, before.concentratingOn, "no spell concentration");
       assert.ok(model.requests.flatMap((request) => request.messages).some((message) =>
@@ -282,7 +284,7 @@ try {
     await model.turn(world, "„Hey Rowan, kannst du Detect Magic?“", hero.id, hero.userId);
     assert.equal(listRecentRolls(world.campaignId, 500).length, rolled, "no check was rolled");
     assert.equal(used(), slots, "no slot was used");
-    assert.equal(now(), start, "no ritual time elapsed");
+    assert.ok(now() - start < 10, "no ritual time elapsed");
     const told = model.requests.at(-1).messages.filter((message) => message.role === "tool").map((message) => String(message.content));
     assert.equal(told.filter((text) => text.includes("a check answers no such question")).length, 2, told.join("\n"));
     assert.ok(told.some((text) => text.includes("asked about capability, not for a cast")), told.join("\n"));
@@ -342,14 +344,16 @@ try {
       const rolls = listRecentRolls(world.campaignId, 100).length;
       model.script([reply({ calls: [selfRitual()] }), reply({ text: "Rowan erklärt beide Möglichkeiten und wartet." })]);
       await model.turn(world, "Hey Rowan, kannst du Detect Magic?", hero.id, hero.userId);
-      assert.equal(now(), start, "a question does not cast a ritual");
+      assert.ok(now() - start < 10, "a question does not cast a ritual");
       assert.equal(world.sheet(id).concentratingOn ?? null, null);
       assert.match(model.requests.flatMap((request) => request.messages).filter((m) => m.role === "tool").map((m) => m.content).join(" "), /asked about capability, not for a cast/);
       assert.equal(listRecentRolls(world.campaignId, 100).length, rolls);
 
+      // Measured from here: the question's own scene took its minutes.
+      const asked = now();
       model.script([reply({ calls: [selfRitual()] }), reply({ text: "Rowan wirkt das Ritual und schaut sich im Vorraum um." })]);
       await model.turn(world, "Ja, Rowan, bitte wirke Detect Magic als Ritual. Hier haben wir genug Zeit.", hero.id, hero.userId);
-      assert.equal(now() - start, 10, "the wrongly routed but legal ritual should resolve through the cast guard");
+      assert.equal(now() - asked, 10, "the wrongly routed but legal ritual should resolve through the cast guard");
       assert.equal(used(), 2, "no slot was spent");
       assert.equal(world.sheet(id).concentratingOn, spell);
     } finally {
@@ -372,12 +376,14 @@ try {
       });
       model.script([reply({ calls: [castAt(hero.id)] }), reply({ text: "Ash hält inne und korrigiert das Ziel." })]);
       await model.turn(world, "Ash, bitte wirke Detect Poison and Disease.", hero.id, hero.userId);
-      assert.equal(now(), start, "the wrongly targeted call must not cast");
+      assert.ok(now() - start < 10, "the wrongly targeted call must not cast");
       assert.equal(world.sheet(caster.id).concentratingOn ?? null, null);
 
+      // Measured from here: the refused call's own scene took its minutes.
+      const refused = now();
       model.script([reply({ calls: [castAt(caster.id)] }), reply({ text: "Ash vollendet das Ritual am Proviant." })]);
       await model.turn(world, "Ash, bitte wirke das Ritual jetzt auf dich selbst.", hero.id, hero.userId);
-      assert.equal(now() - start, 10);
+      assert.equal(now() - refused, 10);
       assert.equal(world.sheet(caster.id).spellcasting.slots[1].used, caster.spellcasting.slots[1].used);
       assert.equal(world.sheet(caster.id).concentratingOn, spell);
     } finally {
@@ -395,7 +401,7 @@ try {
     await model.turn(world, "Die Wachen kommen gleich zurück. „Dann mach mal, wir haben nur eine Minute.“", hero.id, hero.userId);
     assert.match(JSON.stringify(model.requests[0]?.messages), /nur eine Minute/);
     assert.equal(used(), before + 1, "the requested cast spends a slot");
-    assert.equal(now(), start, "the faster cast does not wait ten minutes");
+    assert.ok(now() - start < 10, "the faster cast does not wait ten minutes");
   });
 } finally {
   model.close();

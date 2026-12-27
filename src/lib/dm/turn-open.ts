@@ -1,5 +1,6 @@
 // A turn's beginning: the prompt built from the table as it stands, and the
 // turn's row made.
+import { skyOverParty } from "@/lib/dm/place-light";
 import { directQuestion } from "@/lib/dm/direct-npc-question";
 import { fightingParty } from "@/lib/dm/party-budget";
 import { placeRealms, realmScope, settingHere } from "@/lib/realms/realm-here";
@@ -443,6 +444,8 @@ export async function openTurn(
             // What has happened here and where the routes lead (the living
             // world): only places that have a state, so most tables send none.
             placeLines: placeStateLinesFor(campaignId),
+            // Under ground or under a roof, for the sky line (place-light.ts).
+            skyOver: skyOverParty(campaignId),
           }
         : null,
       ...(scope !== null ? { setting: settingHere(campaign) } : {}),

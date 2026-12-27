@@ -1,3 +1,4 @@
+import { clockTimeOf, minutesUntil } from "@/lib/dm/scene-time-logic";
 import { turnLedger, writeTurnLedger } from "@/lib/dm/turn-marks";
 import { authoredPaceFactor } from "@/lib/srd/authored-effects";
 import { z } from "zod";
@@ -34,7 +35,7 @@ import { publishTitleCard } from "@/lib/dm/scene-state";
 import { handleApplyHazard } from "@/lib/dm/hazard-tools";
 import { describeWeather, weatherExposure, weatherTravelFactor } from "@/lib/srd/weather";
 import type { Weather } from "@/lib/scene/state";
-import { advance, ADVANCE_UNITS, describeDuration, describeInstant, restMinutes } from "@/lib/dm/calendar";
+import { advance, ADVANCE_UNITS, describeDuration, describeInstant, restMinutes, toldInstant } from "@/lib/dm/calendar";
 import { passRestingDays, restingDaysLine, restingDaysResult } from "@/lib/dm/rest-benefits";
 import { handleTakeRest } from "@/lib/dm/rest-tools";
 import { insertCampaignMessage } from "@/lib/db/messages";
@@ -233,7 +234,7 @@ export const worldTools: ToolDef[] = [
     function: {
       name: "pass_time",
       description:
-        "Move the in-world clock forward when nothing else accounts for the time (waiting out a storm, a long conversation); a night's sleep is take_rest. Pass all the time the story tells. Travel, rests and downtime already advance the clock themselves, so do not call it alongside them. Time only moves forward.",
+        "Move the in-world clock forward (waiting until an hour, hours of talk or work); a night's sleep is take_rest. Travel, rests and downtime move the clock themselves. Time only moves forward.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -244,11 +245,12 @@ export const worldTools: ToolDef[] = [
             enum: ["minutes", "hours", "days", "weeks"],
             description: "Unit of the amount. Default: 'hours'.",
           },
+          until: { type: "string", description: "Or the clock time to wait until: '23:00'." },
           water: WATER_PROPERTY,
           meal: MEAL_PROPERTY,
           reason: { type: "string", description: "Short note on what filled the time." },
         },
-        required: ["amount"],
+        required: [],
       },
     },
   },
@@ -664,8 +666,10 @@ function tableNote(campaign: Campaign, content: string) {
 }
 
 const passTimeSchema = z.object({
-  amount: z.coerce.number().int().min(1).max(10000),
+  amount: z.coerce.number().int().min(1).max(10000).optional(),
   unit: z.enum(ADVANCE_UNITS).default("hours"),
+  // A clock time to wait until, in place of an amount ("23:00").
+  until: fittedText(20).optional(),
   water: z.enum(["plenty", "half", "none"]).optional(),
   meal: mealArg.optional(),
   reason: fittedText(200).optional(),
@@ -696,10 +700,20 @@ export function handlePassTime(
   try {
     args = passTimeSchema.parse(JSON.parse(rawArguments || "{}"));
   } catch (error) {
-    const refused = badArguments(`Invalid arguments: pass_time needs an amount and a unit.`, error, rawArguments);
+    const refused = badArguments(`Invalid arguments: pass_time needs an amount and a unit, or until with a clock time.`, error, rawArguments);
     return { ...refused, error: `${refused.error}${mealRefused(rawArguments) ? ` ${MEAL_REFUSAL}` : ""}` };
   }
-  const span = advance(0, args.amount, args.unit);
+  // "Wait until 11 at night" is a clock time, and the sum to it is the
+  // server's: asked for hours, a storyteller told to wait until evening slept
+  // the party at once instead (arc run 2026-12-26, #27).
+  const untilMinute = args.until?.trim() ? clockTimeOf(args.until) : null;
+  if (args.until?.trim() && untilMinute === null) {
+    return { error: `pass_time's until is a clock time such as "23:00" or "6am"; "${args.until.trim()}" is not one. Send it again, or an amount and a unit. Nothing moved: the clock is as it was.`, retry: true };
+  }
+  if (untilMinute === null && args.amount === undefined) {
+    return { error: `pass_time needs an amount (with a unit), or until with a clock time such as "23:00". Nothing moved: the clock is as it was.`, retry: true };
+  }
+  const span = untilMinute !== null ? advance(0, minutesUntil(getClock(campaign.id).instant, untilMinute), "minutes") : advance(0, args.amount ?? 1, args.unit);
   if ("error" in span) {
     return span;
   }
@@ -958,10 +972,12 @@ function unaskedForcedMarch(
     return null;
   }
   const asked = marchesAsked.get(campaignId);
-  if (asked && asked.instant === before.instant && asked.turnId !== turn.id) {
+  // By told time (calendar.ts toldInstant): the minutes of the scene in
+  // which the players answered are not the clock having moved on.
+  if (asked && asked.instant === toldInstant(before) && asked.turnId !== turn.id) {
     return null;
   }
-  marchesAsked.set(campaignId, { instant: before.instant, turnId: turn.id });
+  marchesAsked.set(campaignId, { instant: toldInstant(before), turnId: turn.id });
   const left = Math.max(0, legHours - past);
   // With the day's 8 hours already marched there is no shorter leg to offer
   // ("stop after no more marching"). Naming a destination is not the choice,
