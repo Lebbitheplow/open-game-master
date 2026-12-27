@@ -89,13 +89,13 @@ test("a townsperson does not settle the story's own question off screen; once th
   setStoryArc(table.id, arc);
   const alderman = upsertNpc({ campaignId: table.id, name: "Alderman Besskara" });
   const smith = upsertNpc({ campaignId: table.id, name: "Edda Greaves" });
-  patchNpcAgency(alderman.id, { goals: { session: { text: "Stop the disappearances quietly — without anyone tracing the bell to what she built over.", progress: 0, target: 2 } }, personality: flat });
+  patchNpcAgency(alderman.id, { goals: { session: { text: "Stop the disappearances quietly \u2014 without anyone tracing the bell to what she built over.", progress: 0, target: 2 } }, personality: flat });
   patchNpcAgency(smith.id, { goals: { session: { text: "Pay off her debt to the capital", progress: 0, target: 2 } }, personality: flat });
   withTwenties(() => {
     for (let pass = 0; pass < 4; pass += 1) advanceNpcAgency(table.id, "");
   });
   assert.deepEqual(newsOf(table.id).filter((fact) => /achieved/.test(fact)), ["Off-screen, Edda Greaves achieved what they were working toward: Pay off her debt to the capital."]);
-  assert.deepEqual(getNpcById(alderman.id).agency.goals.session, { text: "Stop the disappearances quietly — without anyone tracing the bell to what she built over.", progress: 1, target: 2 }, "one step short, and waiting");
+  assert.deepEqual(getNpcById(alderman.id).agency.goals.session, { text: "Stop the disappearances quietly \u2014 without anyone tracing the bell to what she built over.", progress: 1, target: 2 }, "one step short, and waiting");
   // The story is told: every beat done.
   setStoryArc(table.id, { ...arc, beats: arc.beats.map((beat) => ({ ...beat, status: "done" })) });
   withTwenties(() => advanceNpcAgency(table.id, ""));

@@ -315,10 +315,10 @@ test("three NPCs after one prize are rivals for it, however many goals name it",
 
 // The goals of the run of 2026-12-26, which gave "Neris outmaneuvered Corl in
 // their rivalry over "walked"", a rivalry over "learn" and one over "bell".
-const CORL = "To row one last passenger across who will never come back — his own son, who walked into the water two nights ago";
+const CORL = "To row one last passenger across who will never come back \u2014 his own son, who walked into the water two nights ago";
 const NERIS = "To learn what happened to her husband Aldous, who walked into the lake three nights ago still holding his net.";
 const KELL = "To learn what really took her son Sten, and whether the bell is the truth or a lie.";
-const BESSKARA = "Stop the disappearances quietly — without anyone tracing the bell to what she built over.";
+const BESSKARA = "Stop the disappearances quietly \u2014 without anyone tracing the bell to what she built over.";
 const HARROWMERE_TITLE = "The Bell Beneath Harrowmere";
 const HARROWMERE_PREMISE = "Harrowmere is a fishing town on a cold black lake. Now the drowned bell has begun to ring again, and each night it rings, somebody walks into the water.";
 
