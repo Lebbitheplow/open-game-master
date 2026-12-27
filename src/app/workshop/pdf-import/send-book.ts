@@ -1,7 +1,6 @@
 "use client";
 
 import { PAGES_PER_BATCH, type ReadPage } from "@/lib/pdf-import/reading";
-import { furnitureIds, mapPagesOf } from "@/lib/pdf-import/picture-logic";
 import type { ImportView } from "@/lib/pdf-import/view";
 import { translate } from "@/lib/messages-logic";
 
@@ -119,7 +118,7 @@ export async function sendBook(
 
     // Ornaments repeated on every page and specks are left behind here, so
     // a book's borders never cross the network.
-    const furniture = furnitureIds(pages, mapPagesOf(book.head.outline));
+    const furniture = reader.furnitureIds(pages, reader.mapPagesOf(book.head.outline));
     const kept = pages.flatMap((page) => page.pictures.filter((picture) => !furniture.has(picture.id)).map((picture) => ({ page, picture })));
     let sent = 0;
     for (const { page, picture } of kept) {

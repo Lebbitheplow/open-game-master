@@ -21,6 +21,10 @@ import { codedBook, type ShapeDrawer } from "@/lib/pdf-import/coded-text-logic";
 import { drawInk, KNOWN_FACES, knownLetters, PAD_HEIGHT, PAD_WIDTH } from "@/lib/pdf-import/glyph-ink";
 import { answeringWorker } from "@/lib/pdf-import/worker-start-logic";
 
+// The rules for which pictures are worth sending come with the reader, so a
+// page that only offers the import does not load them (send-book.ts).
+export { furnitureIds, mapPagesOf } from "@/lib/pdf-import/picture-logic";
+
 // Reading an adventure PDF in the page with pdf.js. The page, not the
 // server, reads the book: the same code then runs on the website and in the
 // desktop and Android apps (whose screens are the server's pages compiled
