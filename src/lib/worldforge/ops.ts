@@ -9,7 +9,7 @@ import { LIMITS, readSlice, type Slice, type WorldDoc } from "@/lib/worldforge/m
 // rather than overwritten. Pure: the browser and the server run the same.
 
 export type RowSlice = Exclude<Slice, "entries">;
-export const ROW_SLICES: RowSlice[] = ["types", "links", "folders", "calendars", "events", "secrets", "stubs", "maps", "pins"];
+export const ROW_SLICES: RowSlice[] = ["types", "links", "folders", "calendars", "events", "secrets", "stubs", "maps", "pins", "silences"];
 
 type Row = { id: string };
 // `base`: the row's hash as the editor last saw it, or null for a row the

@@ -19,7 +19,7 @@ import { AtlasView } from "./AtlasView";
 import { SecretsView } from "./SecretsView";
 import { StubsView } from "./StubsView";
 import { HealthView } from "./HealthView";
-import { worldHealth } from "@/lib/worldforge/health";
+import { worldHealth, type HealthFinding } from "@/lib/worldforge/health";
 import { TypesView } from "./TypesView";
 import { ForgeView } from "./ForgeView";
 import { useForge } from "./useForge";
@@ -292,6 +292,13 @@ export function WorldForgePanel({
   // Read once for each change to the world, for the rail's badge and the
   // view alike: every check is one pass over the entries and links.
   const health = useMemo(() => (world ? worldHealth(world.doc, world.entities) : null), [world]);
+  // "Leave it" and "Bring back" (src/lib/worldforge/silence.ts): one row
+  // of the document's silences added or removed, saved as every slice is.
+  const leaveFinding = (finding: HealthFinding, left: boolean) => {
+    if (!world) return;
+    const rest = world.doc.silences.filter((silence) => silence.id !== finding.id);
+    void api.patch({ silences: left ? [...rest, { id: finding.id, ...finding.key }] : rest });
+  };
   const counts: Partial<Record<View, number>> = world
     ? {
         wiki: world.entities.length,
@@ -301,7 +308,8 @@ export function WorldForgePanel({
         secrets: world.doc.secrets.filter((secret) => !secret.partyKnows).length,
         stubs: world.doc.stubs.filter((stub) => stub.status === "open").length,
         // Contradictions only: a loose end is not a mistake, and a new
-        // world would wear a number that never goes away.
+        // world would wear a number that never goes away. One the author
+        // left alone is not counted.
         health: health?.counts.contradictions,
       }
     : {};
@@ -433,7 +441,7 @@ export function WorldForgePanel({
             {view === "atlas" ? <AtlasView campaignId={campaignId} api={api} world={world} onOpen={open} onOpenPrep={openPrep} atTable={atTable} /> : null}
             {view === "secrets" ? <SecretsView campaignId={campaignId} api={api} world={world} onOpen={open} atTable={atTable} canShowHandouts={canShowHandouts} /> : null}
             {view === "stubs" ? <StubsView api={api} world={world} onOpen={open} /> : null}
-            {view === "health" && health ? <HealthView health={health} world={world} onOpen={open} onOpenSecrets={() => setView("secrets")} /> : null}
+            {view === "health" && health ? <HealthView health={health} world={world} onOpen={open} onOpenSecrets={() => setView("secrets")} onLeave={leaveFinding} /> : null}
             {view === "types" ? <TypesView api={api} world={world} /> : null}
             {api.error && !["wiki", "forge", "ask"].includes(view) ? <PanelError className="mt-2">{api.error}</PanelError> : null}
           </div>

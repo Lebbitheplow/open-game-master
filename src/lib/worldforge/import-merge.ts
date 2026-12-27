@@ -1,5 +1,6 @@
 import { LIMITS, newId, type Entry, type Origin, type WorldDoc, type YearValue } from "./model";
 import { textKey } from "../language/text-logic";
+import { joinSilences, moveSilences, type Silence } from "./silence";
 
 // A world brought in again: a WorldForge file imported a second time, or a
 // workshop copied into a campaign again. Audit findings WF-03 and WF-04.
@@ -203,6 +204,16 @@ export function remapIds(incoming: Pick<WorldDoc, ImportSlice>, plan: IdPlan): P
     maps: incoming.maps.map((row) => ({ ...row, id: moved(plan.maps, row.id), parentPinId: moved(plan.pins, row.parentPinId) })),
     pins: incoming.pins.map((row) => ({ ...row, id: moved(plan.pins, row.id), mapId: moved(plan.maps, row.mapId), linkedMapId: moved(plan.maps, row.linkedMapId) })),
   };
+}
+
+// The World Health silences an import brings (silence.ts), added to the
+// document's own. `incoming` already names this world's entries (remapDoc);
+// the event or secret one is about is moved to the id the plan gave that
+// row here. They are added and never taken away: one this world left is
+// its own choice, and one about a finding this world does not have is
+// forgotten the next time the world is read (src/lib/db/world-forge.ts).
+export function mergeSilences(doc: WorldDoc, incoming: readonly Silence[], plan: IdPlan) {
+  doc.silences = joinSilences(doc.silences, moveSilences(incoming, (ref) => ref, (slice, id) => plan[slice].get(id) ?? null), LIMITS.silences);
 }
 
 // An entry's folder and the calendars its year fields count in, moved.

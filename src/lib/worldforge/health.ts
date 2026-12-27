@@ -3,6 +3,7 @@ import { absoluteYear, hasFieldValue, lifespan, lifespanIssue, sortEvents } from
 import { family, linkInView } from "./web.ts";
 import { PLAY_WORDS } from "./play-fields.ts";
 import { compareNames, textKey } from "../language/text-logic.ts";
+import { CONTRADICTION_KINDS, LOOSE_END_KINDS, findingOf, silencedIds, type FindingKey, type HealthKind, type Silence } from "./silence.ts";
 
 // World Health, after WorldForge's continuity audit (by Smoebo): what code
 // alone can find wrong or unfinished in a world, with no model. A world of
@@ -25,10 +26,13 @@ import { compareNames, textKey } from "../language/text-logic.ts";
 // Nothing here looks for a link, a keeper or a pin that points at a deleted
 // entry: the document is pruned of those when it is read and when it is
 // saved (pruneDoc, model.ts), so a world on screen has none. Pure.
+//
+// A finding the author chose to leave (silence.ts, which also says what a
+// finding's id is) is still found: it is listed apart, in `left`, and is in
+// no group and no count.
 
-export const CONTRADICTION_KINDS = ["dies-before-born", "event-outside-life", "born-before-parent"] as const;
-export const LOOSE_END_KINDS = ["empty-place", "empty-faction", "unkept-secret", "blank-fields"] as const;
-export type HealthKind = (typeof CONTRADICTION_KINDS)[number] | (typeof LOOSE_END_KINDS)[number];
+export { CONTRADICTION_KINDS, LOOSE_END_KINDS };
+export type { HealthKind };
 
 // An entry as the checks read it. `table` is what play holds for the record
 // (src/lib/db/world-forge.ts worldEntities): a Cast member's home and faction
@@ -47,6 +51,8 @@ export type HealthSubject = { ref: string; name: string; canon: Canon };
 export type HealthFinding = {
   id: string;
   kind: HealthKind;
+  // What it is about, as a silence keeps it (silence.ts).
+  key: FindingKey;
   // The entry the row opens. Null only for a secret that is about no entry.
   entry: HealthSubject | null;
   // How far apart the two dates are, and which side of the life an event
@@ -64,8 +70,14 @@ export type HealthGroup = { kind: HealthKind; findings: HealthFinding[] };
 export type WorldHealth = {
   contradictions: HealthGroup[];
   looseEnds: HealthGroup[];
+  // The findings left alone, contradictions first, each kind in its list's
+  // order.
+  left: HealthFinding[];
+  // What is shown: a finding left alone is counted nowhere.
   counts: { contradictions: number; looseEnds: number };
 };
+
+type HealthDoc = Pick<WorldDoc, "types" | "links" | "calendars" | "events" | "secrets"> & { silences?: readonly Silence[] };
 
 // The link words that put someone somewhere or in something, read the way
 // every name an author writes is (textKey), so "Lives In" is "lives in".
@@ -73,7 +85,7 @@ export type WorldHealth = {
 const RESIDENT_WORDS = new Set(PLAY_WORDS.home.map(textKey));
 const MEMBER_WORDS = new Set(PLAY_WORDS.faction.map(textKey));
 
-export function worldHealth(doc: Pick<WorldDoc, "types" | "links" | "calendars" | "events" | "secrets">, entities: readonly HealthEntity[]): WorldHealth {
+export function worldHealth(doc: HealthDoc, entities: readonly HealthEntity[]): WorldHealth {
   // Read once: every check below asks the same few things of every entry,
   // and a world holds up to 4,000 of them.
   const live = new Map<string, HealthEntity>();
@@ -105,7 +117,7 @@ export function worldHealth(doc: Pick<WorldDoc, "types" | "links" | "calendars" 
   const diesBeforeBorn: HealthFinding[] = [];
   for (const [ref, span] of spans) {
     if (span.birth !== null && span.death !== null && span.death < span.birth) {
-      diesBeforeBorn.push({ id: `dies:${ref}`, kind: "dies-before-born", entry: subject(live.get(ref)!), years: span.birth - span.death });
+      diesBeforeBorn.push({ ...findingOf("dies-before-born", [ref]), entry: subject(live.get(ref)!), years: span.birth - span.death });
     }
   }
 
@@ -120,8 +132,7 @@ export function worldHealth(doc: Pick<WorldDoc, "types" | "links" | "calendars" 
       if (!span || !lifespanIssue(span, at)) continue;
       const before = span.birth !== null && at < span.birth;
       eventOutsideLife.push({
-        id: `event:${event.id}:${ref}`,
-        kind: "event-outside-life",
+        ...findingOf("event-outside-life", [ref], event.id),
         entry: subject(live.get(ref)!),
         years: before ? span.birth! - at : at - span.death!,
         side: before ? "before" : "after",
@@ -139,8 +150,7 @@ export function worldHealth(doc: Pick<WorldDoc, "types" | "links" | "calendars" 
       const childBorn = spans.get(childRef)?.birth ?? null;
       if (childBorn === null || childBorn >= parentBorn) continue;
       bornBeforeParent.push({
-        id: `parent:${parentRef}:${childRef}`,
-        kind: "born-before-parent",
+        ...findingOf("born-before-parent", [parentRef, childRef]),
         entry: subject(live.get(childRef)!),
         years: parentBorn - childBorn,
         parent: subject(live.get(parentRef)!),
@@ -175,16 +185,16 @@ export function worldHealth(doc: Pick<WorldDoc, "types" | "links" | "calendars" 
   const blankFields: HealthFinding[] = [];
   for (const entity of live.values()) {
     if (entity.shelf === "location" && !lived.has(entity.ref) && !homes.has(textKey(entity.name)) && !entity.table?.parts) {
-      emptyPlace.push({ id: `place:${entity.ref}`, kind: "empty-place", entry: subject(entity) });
+      emptyPlace.push({ ...findingOf("empty-place", [entity.ref]), entry: subject(entity) });
     }
     // A god is kept as a faction (src/lib/dm/faction-ranks-logic.ts) and
     // has worshippers, not members.
     if (entity.shelf === "faction" && !entity.table?.god && !joined.has(entity.ref) && !sides.has(textKey(entity.name))) {
-      emptyFaction.push({ id: `faction:${entity.ref}`, kind: "empty-faction", entry: subject(entity) });
+      emptyFaction.push({ ...findingOf("empty-faction", [entity.ref]), entry: subject(entity) });
     }
     const type = typeOf(entity);
     if (type.fields.length && !type.fields.some((def) => hasFieldValue(def, entity.entry.fields[def.id]))) {
-      blankFields.push({ id: `fields:${entity.ref}`, kind: "blank-fields", entry: subject(entity), fields: type.fields.map((def) => def.name) });
+      blankFields.push({ ...findingOf("blank-fields", [entity.ref]), entry: subject(entity), fields: type.fields.map((def) => def.name) });
     }
   }
 
@@ -194,10 +204,18 @@ export function worldHealth(doc: Pick<WorldDoc, "types" | "links" | "calendars" 
   for (const secret of doc.secrets) {
     if (secret.partyKnows || retired.has(secret.subject) || secret.knownBy.some((ref) => live.has(ref))) continue;
     const about = secret.subject ? live.get(secret.subject) : undefined;
-    unkeptSecret.push({ id: `secret:${secret.id}`, kind: "unkept-secret", entry: about ? subject(about) : null, secret: { id: secret.id, title: secret.title } });
+    unkeptSecret.push({ ...findingOf("unkept-secret", [], secret.id), entry: about ? subject(about) : null, secret: { id: secret.id, title: secret.title } });
   }
 
-  const group = (kind: HealthKind, findings: HealthFinding[], sorted = true): HealthGroup => ({ kind, findings: sorted ? findings.sort(byName) : findings });
+  // Sorted first, then split, so the findings left alone keep the order
+  // they had in their lists.
+  const silenced = silencedIds(doc.silences);
+  const left: HealthFinding[] = [];
+  const group = (kind: HealthKind, findings: HealthFinding[], sorted = true): HealthGroup => {
+    const shown: HealthFinding[] = [];
+    for (const finding of sorted ? findings.sort(byName) : findings) (silenced.has(finding.id) ? left : shown).push(finding);
+    return { kind, findings: shown };
+  };
   const contradictions = [group("dies-before-born", diesBeforeBorn), group("event-outside-life", eventOutsideLife, false), group("born-before-parent", bornBeforeParent)];
   const looseEnds = [
     group("empty-place", emptyPlace),
@@ -206,5 +224,15 @@ export function worldHealth(doc: Pick<WorldDoc, "types" | "links" | "calendars" 
     group("blank-fields", blankFields),
   ];
   const count = (groups: HealthGroup[]) => groups.reduce((sum, entry) => sum + entry.findings.length, 0);
-  return { contradictions, looseEnds, counts: { contradictions: count(contradictions), looseEnds: count(looseEnds) } };
+  return { contradictions, looseEnds, left, counts: { contradictions: count(contradictions), looseEnds: count(looseEnds) } };
+}
+
+// The silences whose finding is still there. The rest are forgotten, so a
+// finding that comes back is shown again. Only for a caller that holds the
+// whole world, every entry with its row's columns: a finding missing because
+// an entry was not read would lose its silence for good.
+export function keptSilences(doc: HealthDoc, entities: readonly HealthEntity[]): Silence[] {
+  if (!doc.silences?.length) return [];
+  const found = silencedIds(worldHealth(doc, entities).left);
+  return doc.silences.filter((silence) => found.has(silence.id));
 }

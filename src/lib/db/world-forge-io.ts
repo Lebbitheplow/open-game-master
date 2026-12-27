@@ -21,6 +21,7 @@ import {
   IMPORT_SLICES,
   firstReadings,
   hashOf,
+  mergeSilences,
   mergeSliceRows,
   mergeValues,
   originFrom,
@@ -377,6 +378,7 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
       const rows = mergeSlices(doc, moved, mapped, source, LATER_SLICES, (atlas) => ({ ...atlas, image: artUrl.get(atlas.id) ? `src:${hashOf(artUrl.get(atlas.id))}` : "" }));
       doc.maps = doc.maps.map((atlas) => (atlas.image.startsWith("src:") ? { ...atlas, image: saveImage(artBytes.get(atlas.id) ?? null, written) } : atlas));
       settle(doc, [...firstRows.pending, ...rows.pending], (origin, key) => rowValue(doc, origin, key));
+      mergeSilences(doc, mapped.silences, plan);
       conflicts.push(...merged.conflicts, ...firstRows.conflicts, ...rows.conflicts);
 
       // The file's scenes, as storyboard cards in each story's order, each
@@ -589,6 +591,7 @@ export function copyWorldDoc(
     return shownHere.has(atlas.id) ? { ...rest, party: "shown" as const } : rest;
   });
   settle(target, [...firstRows.pending, ...rows.pending], (origin, value) => rowValue(target, origin, value));
+  mergeSilences(target, mapped.silences, plan);
   saveWorldDoc(targetId, target);
   // What this source's earlier imports kept and the author has not settled
   // yet is said again beside this import's own clashes, in the same words,
