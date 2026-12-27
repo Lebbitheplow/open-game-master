@@ -36,15 +36,20 @@ import {
   quotedText,
   sentencesOf,
   speakerMatchers,
+  SPEECH_WINDOW_WORDS,
   strangerLines,
   subjectOf,
+  tagCarriesOn,
   tagOf,
-  wordCount,
   written,
   type Named,
   type Pointer,
   type Reading,
 } from "@/lib/dm/speech-prose";
+
+// How far a tag may run between the two halves of one split line
+// (speech-prose.ts tagCarriesOn), for the modules that read by it.
+export { SPEECH_WINDOW_WORDS };
 
 // `pc` is a character at the table (a player's, or an AI companion), and
 // `monster` a creature of the fight. `aliases` are other names the same
@@ -68,17 +73,6 @@ export type SpeechSegment = { kind: "prose"; text: string } | { kind: "speech"; 
 // edit keeps for every line it leaves unchanged. `how` is how it is said
 // (delivery-logic.ts), for the narration voices, when the claims reader told.
 export type SpokenLine = { line: string; speaker: Speaker; how?: Delivery };
-
-// How far a tag may run between the two halves of one split line.
-export const SPEECH_WINDOW_WORDS = 8;
-
-// Whether the words between two quoted lines are a tag the sentence runs on
-// through: they end on a comma, are a few words, and stay in one paragraph
-// ("We ride at dawn," said Marla, "and not a moment later."). The two quotes
-// are then one line said by one person.
-export function tagCarriesOn(between: string): boolean {
-  return /,\s*$/.test(between) && wordCount(between) <= SPEECH_WINDOW_WORDS && !between.includes("\n");
-}
 
 // A sentence that hands the floor straight to the line after it: a known
 // name, a word or two, and the comma or colon before the line ("Pike
@@ -498,6 +492,33 @@ export function utterancesOf(text: string, lines: readonly SpokenLine[]): Array<
   }
   close();
   return out.filter((entry) => entry.line);
+}
+
+// The stored lines of a passage that it gives to a person it never names:
+// not by the name stored with the line, nor by any name `namesOf` knows them
+// by today. Every way a line finds its speaker starts from a name the
+// passage writes (the reader is only offered who it names, the structural
+// reading follows a name), so such a line was given by a reading that has
+// since been corrected: a hero's possessive read as the name of the mentor
+// named after her put four lines on a dead woman (arc run 2026-12-26, F206).
+// Only the lines of people of the world, and only those the passage holds:
+// a line of another take is judged by its own take.
+export function unnamedSpeakerLines(text: string, lines: readonly SpokenLine[], namesOf: (speaker: Speaker) => readonly string[]): SpokenLine[] {
+  const writes = (name: string): boolean => {
+    const [matcher] = speakerMatchers([{ kind: "npc", id: "", name }]);
+    return matcher !== undefined && [...text.matchAll(matcher.pattern)].some((found) => !matcher.short.has(textKey(found[0])) || /^\p{Lu}/u.test(found[0]));
+  };
+  const named = new Map<string, boolean>();
+  return lines.filter(({ line, speaker }) => {
+    if (speaker.kind !== "npc" || !text.includes(line)) {
+      return false;
+    }
+    const key = keyOf(speaker);
+    if (!named.has(key)) {
+      named.set(key, [speaker.name, ...namesOf(speaker)].some((name) => name.trim() !== "" && writes(name)));
+    }
+    return named.get(key) === false;
+  });
 }
 
 // The lines a message keeps after a rewrite: every earlier line, so an

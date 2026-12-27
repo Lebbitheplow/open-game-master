@@ -217,7 +217,8 @@ await test("Lines already in the transcript find their speaker once the table kn
     seq: (await import("../src/lib/db/campaigns.ts")).allocateSeq(later.campaignId),
     authorType: "dm",
     content: "“Out,” says Old Brannoc. “And take Pell with you.”",
-    speech: [{ line: "And take Pell with you.", speaker: { kind: "npc", id: "someone", name: "Someone Else" } }],
+    // Stored under someone the passage names, as every reading stores a line.
+    speech: [{ line: "And take Pell with you.", speaker: { kind: "npc", id: "someone", name: "Pell the Elder" } }],
   });
   const brannoc = npcs.upsertNpc({ campaignId: later.campaignId, name: "Old Brannoc" });
   await until(() => (messages.getCampaignMessage(old.id).speech ?? []).length > 0);
@@ -225,7 +226,7 @@ await test("Lines already in the transcript find their speaker once the table kn
   await until(() => (messages.getCampaignMessage(kept.id).speech ?? []).length > 1);
   assert.deepEqual(
     messages.getCampaignMessage(kept.id).speech.map((entry) => `${entry.speaker.name}: ${entry.line}`),
-    ["Someone Else: And take Pell with you.", "Old Brannoc: Out,"],
+    ["Pell the Elder: And take Pell with you.", "Old Brannoc: Out,"],
     "the stored speaker stands; only the line nobody spoke is read",
   );
 
@@ -245,6 +246,42 @@ await test("Lines already in the transcript find their speaker once the table kn
   assert.ok(wren, "the plan's cast is registered by an old line too");
   assert.deepEqual(messages.getCampaignMessage(planned.id).speech, [{ line: "The harbour is closed.", speaker: { kind: "npc", id: wren.id, name: "Wren Halloway" } }]);
   assert.equal(await rereadSpeakers(later.campaignId), 0, "a second read finds nothing more");
+});
+
+await test("A line stored under a person its passage never names is nobody's again, and is read like any other.", async () => {
+  // The run's passage (arc run 2026-12-26, F206): a hero's own lines stored
+  // under the dead mentor whose planned name began with the hero's.
+  const hero = later.addHero({ name: "Ilvane Merrow", class: "wizard", level: 3 });
+  const maerin = { kind: "npc", id: "gone-row", name: "Ilvane's mentor Maerin (deceased)" };
+  const corl = npcs.upsertNpc({ campaignId: later.campaignId, name: "Corl", gender: "Male" });
+  const seq = async () => (await import("../src/lib/db/campaigns.ts")).allocateSeq(later.campaignId);
+  const ward = messages.insertCampaignMessage({
+    campaignId: later.campaignId,
+    seq: await seq(),
+    authorType: "dm",
+    content: "Ilvane's light catches the sigil rings set into the ceiling beams. “It is a ward,” she says, and her voice is very steady in the dark. “Not a haunting. Osseth bound something beneath the chapel with this ring.”",
+    speech: [
+      { line: "It is a ward,", speaker: maerin },
+      { line: "Not a haunting. Osseth bound something beneath the chapel with this ring.", speaker: maerin },
+    ],
+  });
+  // A line whose speaker the passage does name is left as it is stored,
+  // whoever the words around it point to, and so is a line of another take.
+  const shore = messages.insertCampaignMessage({
+    campaignId: later.campaignId,
+    seq: await seq(),
+    authorType: "dm",
+    content: "Ilvane cuts straight to Corl, the old ferryman. Corl looks at her. “Three. Since the bell stopped.”",
+    speech: [
+      { line: "Three. Since the bell stopped.", speaker: { kind: "npc", id: "second-row", name: "Ferryman Corl" } },
+      { line: "A line of a take the table never read.", speaker: maerin },
+    ],
+  });
+  assert.equal(await rereadSpeakers(later.campaignId), 1);
+  assert.deepEqual(messages.getCampaignMessage(ward.id).speech, [], "the hero's lines are no longer the mentor's; a party character is given none by a re-read");
+  assert.deepEqual(messages.getCampaignMessage(shore.id).speech.map((entry) => entry.speaker.name), ["Ferryman Corl", "Ilvane's mentor Maerin (deceased)"]);
+  assert.equal(await rereadSpeakers(later.campaignId), 0, "a second read finds nothing more");
+  assert.ok(hero.id && corl.id);
 });
 
 await test("A person's prose is read from its words: structure at every table, pronouns at an English one.", () => {

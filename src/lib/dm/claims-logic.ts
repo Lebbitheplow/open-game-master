@@ -11,7 +11,7 @@ import { z } from "zod";
 import { replyJsonObject } from "../reply-json-logic.ts";
 import { DELIVERIES, type Delivery } from "./delivery-logic.ts";
 import type { Speaker } from "./speech.ts";
-import { QUOTE, QUOTE_OPEN, quotedText, speakerMatchers } from "./speech-prose.ts";
+import { QUOTE, QUOTE_OPEN, quotedText, speakerMatchers, tagCarriesOn } from "./speech-prose.ts";
 import { namesPattern, textKey, WORD_CHAR, words } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { DEED_KINDS, type DeedKind } from "./companion-values-logic.ts";
@@ -603,10 +603,17 @@ export type ClaimContext = {
 // is a weapon, not Old Pike.
 export function namedSpeakers(text: string, speakers: ReadonlyMap<string, Speaker>): Map<string, Speaker> {
   const prose = text.replace(QUOTE, " ");
+  // Read against the whole list, as the lines themselves are (speech.ts
+  // attributeSpeech): a word two listed names share stands for neither. Each
+  // read alone, "Corl" in the prose named the tracked Corl and the plan's
+  // "Ferryman Corl" both, the reader was offered the two and gave the line to
+  // the one with no row, who was then registered as a second person (arc run
+  // 2026-12-26, F207).
+  const matchers = new Map(speakerMatchers([...speakers.values()]).map((matcher) => [matcher.speaker, matcher]));
   return new Map(
     [...speakers].filter(([, speaker]) => {
-      const [{ pattern, short }] = speakerMatchers([speaker]);
-      return [...prose.matchAll(pattern)].some((found) => !short.has(textKey(found[0])) || /^\p{Lu}/u.test(found[0]));
+      const matcher = matchers.get(speaker);
+      return matcher !== undefined && [...prose.matchAll(matcher.pattern)].some((found) => !matcher.short.has(textKey(found[0])) || /^\p{Lu}/u.test(found[0]));
     }),
   );
 }
@@ -616,14 +623,38 @@ function listedNamed(speakers: ReadonlyMap<string, Speaker>, name: string): Spea
   return [...speakers.values()].find((speaker) => [speaker.name, ...(speaker.aliases ?? [])].some((known) => textKey(known) === textKey(name)));
 }
 
-// The quoted line a speaker claim's quote comes from, when exactly one line
-// of the passage holds it. A quote copied with the line's own quotation
-// marks («…», as small local models do) stands for the words inside them.
-function speakerLine(text: string, quote: string): string | null {
+// The quoted lines a speaker claim's quote comes from. A quote copied with
+// the line's own quotation marks («…», as small local models do) stands for
+// the words inside them. One line holds it: that line. Several do: the one
+// that is the quote word for word, when there is one ("It is a ward," beside two longer
+// lines that open on the same words; the claim was dropped, and the hero's
+// line went to somebody else: arc run 2026-12-26, F206). None does: the
+// halves of a line its tag splits, when the quote is those halves joined
+// ("Two vials of healing draught," she says again, "and tinctures..."),
+// which the reader copies as the one sentence it is.
+function speakerLines(text: string, quote: string): string[] {
   const [marked] = quote.trim().matchAll(QUOTE);
   const words = marked?.[0] === quote.trim() ? quotedText(marked) : quote;
-  const lines = [...text.matchAll(QUOTE)].map(quotedText).filter((line) => squash(line).includes(squash(words)));
-  return lines.length === 1 ? lines[0] : null;
+  const quotes = [...text.matchAll(QUOTE)].map((match) => ({ line: quotedText(match), start: match.index, end: match.index + match[0].length }));
+  const holding = [...new Set(quotes.map((entry) => entry.line).filter((line) => squash(line).includes(squash(words))))];
+  if (holding.length === 1) {
+    return holding;
+  }
+  if (holding.length > 1) {
+    const whole = holding.filter((line) => squash(line) === squash(words));
+    return whole.length === 1 ? whole : [];
+  }
+  for (let from = 0; from + 1 < quotes.length; from += 1) {
+    let to = from;
+    while (to + 1 < quotes.length && tagCarriesOn(text.slice(quotes[to].end, quotes[to + 1].start))) {
+      to += 1;
+      const halves = quotes.slice(from, to + 1).map((entry) => entry.line);
+      if (squash(halves.join(" ")) === squash(words)) {
+        return halves;
+      }
+    }
+  }
+  return [];
 }
 
 // The second person, in the table's languages: the reader is told that
@@ -693,7 +724,10 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
     const quote = squash(claim.quote);
     const inNarration = text.includes(quote);
     // A bond may quote the players' words; every other kind the narration.
-    if (!asked.has(claim.kind) || (!inNarration && claim.kind !== "bond")) {
+    // A speaker's quote is held to the passage's own quoted lines below
+    // (speakerLines), where the halves of a line its tag splits may be
+    // copied as the one sentence they are.
+    if (!asked.has(claim.kind) || (!inNarration && claim.kind !== "bond" && claim.kind !== "speaker")) {
       continue;
     }
     switch (claim.kind) {
@@ -832,8 +866,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         const named = claim.name ? listedNamed(context.speakers, claim.name) : undefined;
         const speaker = (claim.ref ? context.speakers.get(claim.ref) : undefined) ?? named;
         const proposed: Speaker | undefined = !speaker && claim.name && !claim.ref ? { kind: "npc", id: "", name: claim.name, proposed: true } : undefined;
-        const line = speaker || proposed ? speakerLine(context.text, claim.quote) : null;
-        if (line && (speaker || proposed)) {
+        for (const line of speaker || proposed ? speakerLines(context.text, claim.quote) : []) {
           kept.push({ kind: "speaker", line, speaker: (speaker ?? proposed) as Speaker, ...(claim.how ? { how: claim.how } : {}) });
         }
         break;
