@@ -1,9 +1,10 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import { getTemplateSetup, listEncounterTemplates, setTemplateCued, type EncounterTemplate } from "@/lib/db/encounter-templates";
 import { layFightSetup } from "@/lib/workshop/fight-setup";
-import { getActiveEncounter, getEncounterNote } from "@/lib/db/encounters";
+import { getActiveEncounter, getEncounterNote, listEnemies } from "@/lib/db/encounters";
 import { listRemovals } from "@/lib/db/fight-removals";
 import { getPreparedMap } from "@/lib/db/prepared-maps";
+import { tacticsLine } from "@/lib/dm/tactics-logic";
 import { describeExtras, fightNoteLine, formatRoster, rosterSummary, savedMapNote } from "@/lib/dm/encounter-template-logic";
 import { preparedFit } from "@/lib/dm/prepared-fit";
 import { fightingParty } from "@/lib/dm/party-budget";
@@ -126,7 +127,11 @@ export function preparedFightsBlock(campaign: Campaign): string {
   const encounter = getActiveEncounter(campaign.id);
   if (encounter) {
     const note = getEncounterNote(encounter.id);
-    return [note ? fightNoteLine(note) : "", firedEventsBlock(campaign.id), takenOutLine(encounter.id)].filter(Boolean).join("\n\n");
+    // One text of prep, from the nearest source (issue 1500): the fight's
+    // own notes, or with none what its creatures say of themselves
+    // (tactics-logic.ts), of those still standing.
+    const prep = note ? fightNoteLine(note) : tacticsLine(listEnemies(encounter.id).filter((enemy) => enemy.status === "alive"));
+    return [prep, firedEventsBlock(campaign.id), takenOutLine(encounter.id)].filter(Boolean).join("\n\n");
   }
   const ready = readyTemplates(campaign.id);
   if (!ready.length) {
@@ -257,10 +262,13 @@ export function runPreparedEncounter(
   // turn was built before the fight existed, and the enemies may act in it.
   const fight = getActiveEncounter(campaign.id);
   const note = fight ? getEncounterNote(fight.id) : "";
+  // The fight's own notes are the nearer prep: with them, what its creatures
+  // say of themselves (the start's own `tactics`) is not read as well.
+  const { tactics, ...begun } = started;
   return {
-    ...started,
+    ...begun,
     prepared: template.name,
-    ...(note ? { notes: fightNoteLine(note) } : {}),
+    ...(note ? { notes: fightNoteLine(note) } : tactics ? { tactics } : {}),
     ...(fit.kind === "scaled"
       ? { scaled: `As prepared it is beyond the party as it stands, so it runs without ${rosterSummary(fit.dropped)}. Narrate the fight that is here.` }
       : {}),

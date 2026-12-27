@@ -10,6 +10,7 @@ import { ui } from "@/lib/ui";
 import { Select } from "@/components/ui/Select";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Field } from "@/app/workshop/kit";
+import { MONSTER_TACTICS_MAX } from "@/lib/dm/tactics-logic";
 import { MAX_SWINGS, MONSTER_NAME_MAX, type MonsterDraft, type MonsterReadout } from "@/lib/bestiary/monster-draft";
 import { crLabel } from "@/lib/bestiary/derive-cr";
 import {
@@ -270,6 +271,26 @@ export function MonsterEditor({
     </Field>
   );
 
+  // How it fights, for the storyteller: a fight of this creature that
+  // nobody prepared has no notes to say it in (src/lib/dm/tactics-logic.ts).
+  const tactics = (
+    <Field
+      as="label"
+      label={t("How it fights")}
+      hint={t("For the storyteller, while this creature is in a fight. Players never see it. A prepared fight's own notes are read instead of it.")}
+    >
+      <textarea
+        value={draft.stats.tactics ?? ""}
+        onChange={(event) => setStats({ tactics: event.target.value.slice(0, MONSTER_TACTICS_MAX) })}
+        rows={2}
+        maxLength={MONSTER_TACTICS_MAX}
+        data-monster-tactics=""
+        placeholder={t("Shoots from cover, goes for whoever is casting, and runs when cornered.")}
+        className={cn(ui.input, "resize-y")}
+      />
+    </Field>
+  );
+
   const rating = readout ? (
     <>
       <SectionHead title={t("The rating the numbers support")} glyph="rest-xp" className="mb-0" />
@@ -346,6 +367,7 @@ export function MonsterEditor({
             {regionalFold}
             {extraDamage}
             {description}
+            {tactics}
           </div>
         </div>
         {rating}
@@ -375,6 +397,7 @@ export function MonsterEditor({
       {printedBlock}
       {extraDamage}
       {description}
+      {tactics}
       {rating}
       {footer}
     </div>
