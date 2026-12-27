@@ -22,7 +22,9 @@ export const THIS_MOMENT_HEADING = "=== GAME STATE, THIS MOMENT (authoritative; 
 // In a fight, for a narrator whose server keeps the prompt it read, the state
 // that every round changes is told after the transcript, right before the
 // lines the turn answers (prompt.ts fightStateLast). This opens it; it ends
-// on FIGHT_STATE_CUE, which hands the turn to those lines.
+// on FIGHT_STATE_CUE, which hands the turn to those lines. Out of a fight
+// the whole moment stands there, under its own heading and ending on the same
+// cue (prompt.ts stateBeforeAnswers).
 export const THIS_ROUND_HEADING = "=== GAME STATE, THIS ROUND (authoritative; never contradict) ===";
 export const FIGHT_STATE_CUE =
   "What the table did since your last narration follows. Resolve it with your tools, then write the narration.";

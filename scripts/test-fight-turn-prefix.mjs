@@ -246,15 +246,21 @@ await test("a transcript over its allowance begins on the same line for many tur
   assert.deepEqual(fitHistory(entries.slice(0, 5), 8_192, { roomTokens: 20_000 }), fitHistory(entries.slice(0, 5), 8_192));
 });
 
-await test("out of a fight, and for every other narrator, nothing moves", () => {
-  for (const extra of [{ encounter: null }, { momentApart: false }, { momentApart: false, stateAfterRules: false }, { momentAfterHistory: true }]) {
+await test("for every other narrator nothing moves, and out of a fight the whole moment stands where the round does", () => {
+  for (const extra of [{ momentApart: false }, { momentApart: false, stateAfterRules: false }, { momentAfterHistory: true }]) {
     const messages = buildDmMessages(state(extra), history);
     assert.equal(at(messages, THIS_ROUND_HEADING), -1);
     assert.ok(!messages.some((message) => textOf(message).includes(FIGHT_STATE_CUE)));
   }
+  // Out of a fight (prompt.ts stateBeforeAnswers): one message, after the
+  // transcript and before the lines the turn answers, as the round is.
   const quiet = buildDmMessages(state({ encounter: null }), history);
-  assert.ok(textOf(quiet[at(quiet, THIS_MOMENT_HEADING)]).includes("Party, as they stand now:"), "the heroes' numbers ride in the moment");
-  assert.equal(at(quiet, THIS_MOMENT_HEADING), quiet.length - history.length - 1, "the moment keeps its place before the transcript");
+  assert.equal(at(quiet, THIS_ROUND_HEADING), -1);
+  const moment = at(quiet, THIS_MOMENT_HEADING);
+  assert.ok(textOf(quiet[moment]).includes("Party, as they stand now:"), "the heroes' numbers ride in the moment");
+  assert.ok(textOf(quiet[moment]).endsWith(FIGHT_STATE_CUE));
+  const answered = history.length - 1 - history.findLastIndex((entry) => entry.authorType === "dm");
+  assert.equal(moment, quiet.length - answered - 1, "the moment stands right before the lines the turn answers");
 });
 
 console.log(`PASS: ${passed} checks: a fight turn reads the round and the new lines, not the evening.`);

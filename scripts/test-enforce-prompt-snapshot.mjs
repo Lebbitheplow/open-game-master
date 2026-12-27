@@ -423,7 +423,9 @@ await test("A question to a companion and one out of character are read on the t
   for (const [what, request] of [["the first answer", first], ["the second answer", second], ["the aside", aside], ["the turn after", next]]) {
     assert.deepEqual(request.tools, turn.tools, `${what} was read behind other tools`);
     assert.deepEqual(request.messages.slice(0, 2), turn.messages.slice(0, 2), `${what} does not open on the rules and the standing state`);
-    assert.ok(request.messages[2].content.startsWith(THIS_MOMENT_HEADING), `${what} has the moment elsewhere`);
+    // The moment follows the transcript (prompt.ts stateBeforeAnswers).
+    assert.equal(request.messages.filter((message) => String(message.content).startsWith(THIS_MOMENT_HEADING)).length, 1, `${what} has no moment, or two`);
+    assert.ok(!String(request.messages[2].content).startsWith(THIS_MOMENT_HEADING), `${what} has the moment before the transcript`);
   }
 
   // The server restarted: the answer has the first message put back.
