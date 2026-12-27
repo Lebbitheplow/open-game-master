@@ -287,8 +287,9 @@ export function startTurnConditions(
   combatantIds: string[],
   // The turn that is ending, as the pointer held it before it moved on.
   // advancePointer passes it; a caller that does not leaves the stored row
-  // to be read, which holds it until the pointer's save.
-  endedTurn?: { budget: TurnBudget | null },
+  // to be read, which holds it until the pointer's save. Null where no turn
+  // ended: the first turns of a fight (turns-begin.ts beginFirstTurns).
+  endedTurn?: { budget: TurnBudget | null } | null,
   // The character the pointer landed on while enemies it walked past still
   // take their turns (src/lib/dm/held-turn.ts): what lasts until the start
   // of their turn holds until those enemies have acted.
@@ -297,7 +298,9 @@ export function startTurnConditions(
   if (!combatantIds.length) {
     return { lostTurns: [] };
   }
-  endTurnRage(campaign, encounter, combatantIds[0], endedTurn);
+  if (endedTurn !== null) {
+    endTurnRage(campaign, encounter, combatantIds[0], endedTurn);
+  }
   startTurnFeatures(campaign, combatantIds);
   let enemiesChanged = endTurnStartHolds(campaign, encounter.id, new Set(combatantIds.filter((id) => !held.includes(id))));
   // A count that belongs to these turns runs down now: "for 1 minute" from

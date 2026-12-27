@@ -684,4 +684,79 @@ await test("A creature back from the lower planes can be struck again", async ()
   assert.equal(out.ok, true, out.error);
 });
 
+// ---- What starts a turn, on the first turn of a fight ----
+
+// A fight as the console opens it: `ahead` puts the foes' count before the
+// heroes', and nothing gives anybody the floor by hand.
+const open = (t, { ahead = false, foes = 1, ...args } = {}) =>
+  t.world.beginFight([{ monster: "goblin", count: foes }], {
+    enemyFace: ahead ? 20 : 1,
+    heroFaces: Object.fromEntries(t.world.sheets().map((entry, at) => [entry.id, (ahead ? 10 : 20) - at])),
+    ...args,
+  });
+const champion = (t, currentHp) => {
+  const who = t.hero({ class: "fighter", level: 18, subclass: "Champion" });
+  t.patch(who, { currentHp });
+  return who;
+};
+
+await test("Survivor heals on the first turn of a fight, whoever goes first", async () => {
+  for (const [ahead, hp, now] of [[false, 30, 37], [true, 30, 37], [false, 41, 41], [false, 0, 0]]) {
+    const t = await rig.table();
+    const who = champion(t, hp);
+    t.hero({ name: "Friend" });
+    await open(t, { ahead });
+    assert.equal(t.sheet(who).currentHp, now, `${hp} hit points, ${ahead ? "a goblin" : "the hero"} first`);
+  }
+  // A second champion's turn has not come: theirs starts when the first ends.
+  const t = await rig.table();
+  const first = champion(t, 30);
+  const second = champion(t, 30);
+  await open(t);
+  assert.deepEqual([t.sheet(first).currentHp, t.sheet(second).currentHp], [37, 30]);
+  t.kit.endTurn(t.sheet(first).userId);
+  assert.deepEqual([t.sheet(first).currentHp, t.sheet(second).currentHp], [37, 37]);
+});
+
+await test("A surprised party's lost round starts their turns too, and round 2 starts them again", async () => {
+  const t = await rig.table();
+  const who = champion(t, 10);
+  await open(t, { surprised: "party" });
+  assert.equal(t.world.encounter().round, 2);
+  assert.equal(t.sheet(who).currentHp, 24, "one Survivor for the lost turn, one for round 2's");
+});
+
+await test("Shield cast at a foe ahead of them ends as their first turn begins, and the reaction is back", async () => {
+  const t = await rig.table();
+  const who = t.hero({ class: "wizard", level: 5, spells: ["Shield"], cantrips: ["Fire Bolt"] });
+  await open(t, { ahead: true });
+  const [foe] = t.world.enemies();
+  t.kit.place(who.id, 5, 5);
+  t.kit.place(foe.id, 6, 5);
+  const held = await t.invoke("pc_attack", { characterId: who.id, targetEnemyId: foe.id, spell: "Fire Bolt" }, [15, 4]);
+  assert.equal(held.ok, false, "a hero acts before the foe ahead of them has");
+  const hit = await t.invoke("enemy_attack", { enemyId: foe.id, targetCharacterId: who.id }, [12, 3]);
+  assert.equal(hit.ok, true, hit.error);
+  const shield = await t.invoke("use_reaction", { characterId: who.id, feature: "Shield" });
+  assert.equal(shield.ok, true, shield.error);
+  assert.ok(t.has(who, "shielded"), "the Shield is up");
+  assert.ok(t.world.encounter().reactionsUsed.includes(who.id));
+  t.kit.handOnEnemies();
+  assert.equal(t.has(who, "shielded"), false, "the Shield runs on through its caster's turn");
+  assert.equal(t.world.encounter().reactionsUsed.includes(who.id), false, "the reaction is still spent");
+});
+
+await test("Heroism gives its temporary hit points on the first turn, and a rage begun before the fight outlives it", async () => {
+  const t = await rig.table();
+  const bard = t.hero({ class: "bard", level: 5, spells: ["Heroism"], abilities: { cha: 16 } });
+  const who = t.hero({ class: "barbarian", level: 5 });
+  const cast = await t.invoke("cast_buff", { characterId: bard.id, spell: "Heroism", targetCharacterIds: [bard.id] });
+  assert.equal(cast.ok, true, cast.error);
+  const rage = await t.use(who, "Rage");
+  assert.equal(rage.ok, true, rage.error);
+  await open(t);
+  assert.equal(t.sheet(bard).tempHp, 3);
+  assert.ok(t.has(who, "raging"), "nobody's turn had ended, and the rage was asked what fed it");
+});
+
 await finish();
