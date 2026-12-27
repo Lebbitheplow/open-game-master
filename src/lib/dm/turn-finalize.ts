@@ -53,6 +53,8 @@ import { clearParting, elsewhereBySheet, partingOwed, sceneCutDue } from "@/lib/
 import { listPendingPlayerWhispers, markPlayerWhispersAnswered } from "@/lib/db/dm-whispers";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { advanceAfterTurn } from "@/lib/dm/encounter-tools";
+import { turnCallHolder } from "@/lib/dm/turn-call";
+import { withoutWrongTurnCalls } from "@/lib/dm/turn-call-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { fightNames, getActiveEncounter } from "@/lib/db/encounters";
 import { settleTableWait } from "@/lib/dm/table-wait";
@@ -152,6 +154,10 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   // A paragraph pasted from one of the GM's newest passages is not told
   // again (issues 1104 and 1109).
   // Nor is a player's own line of this beat, copied out as a paragraph.
+  // And whose move it is comes from the server: the narration's own turn
+  // calls are held to the fight's pointer (turn-call-logic.ts).
+  const fighters = getActiveEncounter(campaignId) ? fightNames(campaignId, turn.createdAt) : [];
+  const heldTurn = { names: fighters, holder: turnCallHolder(context.campaign, turn), language: campaignLanguage(campaignId) };
   const narrationParts = withoutRepeatedParagraphs(withoutEarlierPassages(
     withoutPlayerEchoes(
       tableNarrationParts(
@@ -160,7 +166,7 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
         campaignLanguage(campaignId),
         listSheets(campaignId).map((sheet) => sheet.name),
         tableSpelling(context.campaign),
-      ),
+      ).map((part) => withoutWrongTurnCalls(part, heldTurn)).filter(Boolean),
       playerLinesSinceDm(campaignId).map((line) => line.content),
     ),
     recentGmNarrations(campaignId),

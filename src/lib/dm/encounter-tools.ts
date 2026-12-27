@@ -2919,7 +2919,7 @@ function followTurn(campaign: Campaign, turn?: DmTurn) {
 
 // Whether the turn rests on a player character who cannot take it (down,
 // incapacitated, surprised), read fresh.
-function turnStuck(campaign: Campaign): boolean {
+export function turnStuck(campaign: Campaign): boolean {
   const encounter = getActiveEncounter(campaign.id);
   const current = encounter?.orderReady ? encounter.order[encounter.turnIndex] : undefined;
   if (!encounter || current?.kind !== "pc") {
