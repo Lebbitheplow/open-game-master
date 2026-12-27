@@ -226,6 +226,29 @@ await test("The opening scene's season, time of day and spot are laid on the clo
   assert.equal(getCurrentLocation(dated.campaignId)?.name, "Harrow Ford");
   third.close();
   dated.close();
+
+  // The run of 2026-12-26 opened at "stone pier, Harrowmere": one place, in
+  // lower case, with no town above it. The spot is stored with its town.
+  const pier = await openWorld({ status: "lobby" });
+  const fourth = await fakeModel();
+  fourth.pointAt(pier);
+  fourth.script([setup({ startPlace: "stone pier, Harrowmere", season: "autumn", timeOfDay: "evening" })]);
+  await runStorySetup(pier.campaignId);
+  assert.match(fourth.requests[0].messages[0].content, /"startTown": string/, "the pass is asked which town the spot lies in");
+  assert.deepEqual([getCurrentLocation(pier.campaignId)?.name, getCurrentLocation(pier.campaignId)?.parentName], ["Stone pier", "Harrowmere"]);
+  const town = listLocations(pier.campaignId).find((place) => place.name === "Harrowmere");
+  assert.deepEqual([town?.visited, town?.isCurrent, town?.parentName ?? null], [false, false, null], "the town is a place of its own, and the party stands in a part of it");
+  fourth.close();
+  pier.close();
+
+  const wharf = await openWorld({ status: "lobby" });
+  const fifth = await fakeModel();
+  fifth.pointAt(wharf);
+  fifth.script([setup({ startPlace: "Harrowmere wharf", startTown: "Harrowmere", season: "", timeOfDay: "" })]);
+  await runStorySetup(wharf.campaignId);
+  assert.deepEqual([getCurrentLocation(wharf.campaignId)?.name, getCurrentLocation(wharf.campaignId)?.parentName], ["Harrowmere wharf", "Harrowmere"]);
+  fifth.close();
+  wharf.close();
 });
 
 await test("The opening's words are read loosely and its hours fall in the part of the day they name.", async () => {
@@ -241,6 +264,16 @@ await test("The opening's words are read loosely and its hours fall in the part 
   assert.equal(openingPlace("  The Old   Mill Gate. "), "The Old Mill Gate");
   assert.equal(openingPlace("x"), null);
   assert.equal(openingPlace("a".repeat(61)), null);
+  const { openingSpot } = await import("../src/lib/dm/opening-logic.ts");
+  assert.deepEqual(openingSpot("stone pier, Harrowmere", ""), { place: "Stone pier", town: "Harrowmere" });
+  assert.deepEqual(openingSpot("stone pier, Harrowmere", "Harrowmere"), { place: "Stone pier", town: "Harrowmere" });
+  assert.deepEqual(openingSpot("The Old Mill Gate", "Harrow Ford"), { place: "The Old Mill Gate", town: "Harrow Ford" });
+  assert.deepEqual(openingSpot("The Old Mill Gate", undefined), { place: "The Old Mill Gate", town: null });
+  // A town named as its own spot is a place of its own.
+  assert.deepEqual(openingSpot("Harrow Ford", "harrow ford"), { place: "Harrow Ford", town: null });
+  // A sentence is no town either.
+  assert.deepEqual(openingSpot("The Old Mill Gate", "A village. It has a mill."), { place: "The Old Mill Gate", town: null });
+  assert.equal(openingSpot("x", "Harrow Ford"), null);
   const start = defaultClock().instant;
   // The table's clock is in spring: up at six, down at seven. The hour is the
   // one the sun gives the word (dawn and dusk are its twilights), and the
