@@ -213,15 +213,18 @@ ran it out of memory.
 
 After each turn the app also reads ahead: while the table reads, the narrator is
 sent what the next turn's prompt opens with, as far as it is known (the rules, a
-fight's rules, the standing state and the transcript up to the GM's last reply),
-asking for one token. The server's checkpoint then stands where the turn's own first
-call goes on from, so that call reads the turn-to-turn state and the new lines: about
-3,000 tokens where it read 7,500 to 24,000 on a recorded campaign. For a server that
-loses checkpoints the snapshot is put back before the read-ahead and written again
-after one that had more than 4,000 tokens to read (about every fourth turn, and after
-a chapter's close or a fight's start and end), so the file follows the story. A
-table still in its lobby has its rules read once a hero sits at it.
-`DM_TURN_WARMUP=0` turns the read-ahead off.
+fight's rules, the game state as it stands and the transcript up to the GM's last
+reply), asking for one token. The server's checkpoint then stands where the turn's own
+first call goes on from, so that call reads the date, what the players' newest lines
+bring up and the lines themselves: a few hundred tokens where it read 7,500 to 24,000
+on a recorded campaign. A turn that changed the state (a hero hurt, a purchase, a step
+of the plan met) has the state and the transcript read again by this request, behind
+play, and not by the next turn. For a server that loses checkpoints the snapshot is
+put back before the read-ahead, and a second one, of the story, is written after a
+read-ahead that had more than 4,000 tokens to read while the state stood as it did a
+turn before (a run of talk, about one turn in five), so the turns that follow go on
+from it. A table still in its lobby has its rules read once a hero sits at it.
+`DM_TURN_WARMUP=0` turns the read-ahead off; the prompt keeps its order.
 
 `DM_PROMPT_SNAPSHOTS=0` leaves the flag unused.
 
