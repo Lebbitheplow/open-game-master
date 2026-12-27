@@ -15,7 +15,7 @@ const { test, finish } = suite("test-claims");
 const world = await openWorld({ gameSettings: { ttsEnabled: false } });
 
 const { enoughLeft } = await import("../src/lib/dm/quote-logic.ts");
-const { checkClaims, claimKindsFor, cutKeepingEnough, englishEndsTurn, englishKeepsTurn, englishOwnTurn, namedSpeakers, parseReaderReply, quoteAsks, readerSystem, renderReaderInput, withoutAsides, withoutSentences } = await import(
+const { checkClaims, claimKindsFor, cutKeepingEnough, englishEndsTurn, englishKeepsTurn, englishOwnTurn, namedSpeakers, onlySeen, parseReaderReply, quoteAsks, readerSystem, renderReaderInput, samePlace, withoutAsides, withoutSentences } = await import(
   "../src/lib/dm/claims-logic.ts"
 );
 const { askedThisTurn, leveledSpellNames, readClaims, ruledFor } = await import("../src/lib/dm/claims.ts");
@@ -902,6 +902,33 @@ await test("An arrival is kept unless it names the place the map already has or 
   assert.deepEqual(checkClaims([{ kind: "arrived", place: "Weide", quote: "Geht ihr weiter zur Weide?" }], at), [], "a question moves nobody");
   assert.deepEqual(checkClaims([{ kind: "arrived", place: "Weide", quote: "ihr steht auf der Weide" }], at), [], "a quote the narration does not hold");
   assert.deepEqual(checkClaims([{ kind: "arrived", place: "Weide", quote }], { ...at, kinds: ALL }), [], "not asked, not kept");
+});
+
+// The arrival reads of a four-hero campaign played start to end (2026-12-26):
+// four false alarms, each of which cost the table a correction round, and the
+// three true arrivals of the same run, which must still be kept.
+await test("An arrival at the map's own place, or at a place only seen or headed for, is no arrival; the run's true arrivals are kept.", () => {
+  const arrival = (text, location, place, quote) => checkClaims([{ kind: "arrived", place, quote }], { ...context(text, [...ALL, "arrived"]), location });
+  // The opening scene: the article made the place another place.
+  const wharf = "The ferry touches the Harrowmere wharf just as the lake gives a single deep chime that no one aboard can explain.";
+  assert.deepEqual(arrival(wharf, "Harrowmere wharf", "the Harrowmere wharf", wharf), []);
+  assert.ok(samePlace("the wharf", "Harrowmere wharf") && samePlace("the Harrowmere wharf's far end", "Harrowmere wharf"));
+  assert.ok(!samePlace("the far side", "The Undercroft") && !samePlace("the bell chamber", "Chapel Antechamber") && !samePlace("the antechamber", "Flooded Scriptorium"));
+  // A room seen ahead, a room seen through a door, a boat turned toward open water.
+  const ahead = "The passage opens ahead into a wider, lower chamber, and the pulse is louder there.";
+  assert.deepEqual(arrival(`Tobin's palm goes flat against the black brick. ${ahead}`, "The Cut Passage", "a wider, lower chamber", ahead), []);
+  const beyond = "beyond it is the bell chamber — a vault of black water standing perfectly still";
+  assert.deepEqual(arrival(`The blackened bronze swings inward, and ${beyond}, and above it the drowned bell itself.`, "Chapel Antechamber", "the bell chamber", beyond), []);
+  const toward = "turning the boat toward the lake's centre — toward the drowned ground where the sound rises";
+  assert.deepEqual(arrival(`Corl leans on the oar, ${toward}.`, "Harrowmere wharf", "the lake's centre", toward), []);
+  assert.ok(onlySeen(ahead, ahead) && !onlySeen("she reaches the far side", "she reaches the far side"));
+  // True: a swim to the far side, a stair taken together, a crossing.
+  const swim = "she reaches the far side, hauling herself onto the cut brickwork at the waterline";
+  assert.equal(arrival(`Grusha kicks out hard through the black water and the rope pulls taut as ${swim}.`, "The Undercroft", "the far side", swim).length, 1);
+  const stair = "the antechamber opens ahead of them: a low stone hall with dark votive niches";
+  assert.equal(arrival(`The reading hall is dry, and the second stair runs from here; they take it together, and ${stair}, their candles long drowned.`, "Flooded Scriptorium", "the antechamber", stair).length, 1, "the party moves in the sentence: an arrival");
+  const crossing = "the whole shape of a chapel standing drowned and upright in the middle of the lake";
+  assert.equal(arrival(`The crossing is long and utterly silent, and then the boat grounds against ${crossing}.`, "Harrowmere waterfront", "the middle of the lake", crossing).length, 1);
 });
 
 await test("Only an arrival is sent back, and its correction names the place when the reader gave one.", async () => {

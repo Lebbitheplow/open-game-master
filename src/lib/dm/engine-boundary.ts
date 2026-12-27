@@ -1242,6 +1242,25 @@ export function unmovedArrivalPrompt(
   return `[System] Your narration has the party arrive somewhere new ("${arrival.quote}"), but nothing moved them: the map still has them at ${here}, so the map and the story disagree. If they did get there, call move_party with the place's name${named} (characterIds for only those who went, when the party splits up), then narrate the arrival from its result. If they are not there yet (still on the way, held up, turned back), or the place is only a part of ${here}, tell the moment again as it is, without the arrival.`;
 }
 
+// The send-back above needs a call with tools after it. An arrival the turn's
+// last narration told has none, and neither has one told after the turn's one
+// send-back was spent: the party rowed out onto the lake, walked back to the
+// ferry house and went down to the scriptorium stairs in the story while the
+// map kept them where they had been, through a night's rest and a chapter
+// (full arc run 2026-12-26). The narration that stands is read for it at the
+// end of the turn (narration-guard.ts) and the next turn's GM reads this
+// note, as for a fight the story started (unstartedFightNote). The server
+// does not make the move itself: a place only seen, misread as reached, would
+// put the whole party on a wrong map. Whole within a fact's length.
+export const UNMOVED_ARRIVAL = "Unmoved arrival from";
+
+export function unmovedArrivalNote(arrival: Extract<NarrationClaim, { kind: "arrived" }>, here: string): string {
+  const note = (words: string) =>
+    `Your last narration had the party reach ${arrival.place || "a new place"} ("${words}"), but nothing moved them: the map still has them at ${here}. If they are there, call move_party with that place before anything else; if they are not, tell it so and leave the map.`;
+  const room = FACT_MAX_CHARS - note("").length;
+  return note(arrival.quote.length > room ? `${arrival.quote.slice(0, Math.max(0, room - 3))}...` : arrival.quote);
+}
+
 // The tools that pass the time a rest or an hour takes: a call that ran and
 // was not refused, or one the reply being read sends. A rest or hours told
 // beside one of them are the clock's.
