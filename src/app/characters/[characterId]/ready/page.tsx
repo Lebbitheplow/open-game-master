@@ -200,13 +200,13 @@ export default function HeroReadyPage({ params }: { params: Promise<{ characterI
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={portraitUrl}
-                alt={`Portrait of ${character.name}`}
+                alt={locale === "zh" ? t("Portrait of {name}", { name: character.name }) : `Portrait of ${character.name}`}
                 className="size-28 rounded-xl border border-amber-500/30 object-cover shadow-glow-gold sm:size-32"
               />
             ) : (
               <CharacterPortrait
                 look={{ race: character.race, class: character.class, gender: character.sheet.gender }}
-                alt={`${character.name}, placeholder portrait`}
+                alt={t("{name}, placeholder portrait", { name: character.name })}
                 size="size-28 sm:size-32"
                 rounded="rounded-xl"
                 className="border-amber-500/30 shadow-glow-gold"

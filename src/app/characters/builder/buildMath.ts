@@ -1,4 +1,4 @@
-import { builderSpeaks, type Locale } from "../../../lib/i18n/translate.ts";
+import { builderSpeaks, translateContext, type Locale } from "../../../lib/i18n/translate.ts";
 // The build math table (backlog F10): every number the sheet will carry,
 // beside the picks, with the parts each is made of. Pure, so
 // scripts/test-builder-build-math.mjs can check it without React.
@@ -311,11 +311,11 @@ export function buildMathSections({ t, derived, scores, klass, atTable }: BuildM
       ? [
           {
             id: `weapon-${row.name}`,
-            label: builderSpeaks(locale) ? contentName("items", row.name, locale) : row.name,
+            label: builderSpeaks(locale) && !row.slug?.startsWith("homebrew:") ? contentName("items", row.name, locale) : row.name,
             value: t("{toHit} to hit, {damage} {type}", {
               toHit: formatModifier(row.weapon.toHit),
               damage: row.weapon.damage,
-              type: row.weapon.damageType,
+              type: translateContext(locale, row.weapon.damageType, "builder.weapon.damage"),
             }),
             working: [
               t("to hit: {parts}", { parts: workingOf(t, row.weapon.toHitParts) }),
@@ -384,11 +384,17 @@ export function knownSoFarRows({
       let left = placed;
       const open = choice.amounts.filter((amount) => (left >= amount ? ((left -= amount), false) : true));
       if (open.length) {
-        bonuses.push(`${open.map((amount) => `+${amount}`).join(" and ")} to ${COUNT_WORDS[open.length] ?? open.length} ${bonuses.length ? "more " : ""}of your choice`);
+        if (locale === "zh" && t) {
+          bonuses.push(t("{count} abilities to raise, by {amounts}", { count: open.length, amounts: open.join("、") }));
+        } else {
+          bonuses.push(`${open.map((amount) => `+${amount}`).join(" and ")} to ${COUNT_WORDS[open.length] ?? open.length} ${bonuses.length ? "more " : ""}of your choice`);
+        }
       }
     } else {
       const owed = choice.count - Math.round(placed / choice.amount);
-      if (owed > 0) {
+      if (locale === "zh" && t && owed > 0) {
+        bonuses.push(t("Raise {count} abilities of your choice by {amount}", { count: owed, amount: choice.amount }));
+      } else if (owed > 0) {
         bonuses.push(
           say(
             "+{amount} to {word}{more}of your choice",
@@ -428,8 +434,8 @@ export function knownSoFarRows({
       ? [
           {
             id: "species-choice",
-            label: race.variants.label,
-            value: variant?.name ?? say("still to choose", {}, "still to choose"),
+            label: locale === "zh" ? translateContext(locale, race.variants.label, "builder.lineage.variant") : race.variants.label,
+            value: locale === "zh" && variant ? translateContext(locale, variant.name, "builder.lineage.variant") : variant?.name ?? say("still to choose", {}, "still to choose"),
             working: locale === "zh" ? contentName("species", race.name, locale) : race.name,
           },
         ]

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Suspense, useState } from "react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
+import { translateContext } from "@/lib/i18n/translate";
 import { useLocale, useT } from "@/lib/locale";
 import { CampaignCover } from "@/components/CampaignCover";
 import { Tooltip } from "@/components/ui/Tooltip";
@@ -163,7 +164,7 @@ function SaveSlot({
             </span>
           ) : null}
           <span className="ts-slot-meta">
-            {t("Level {level} start · {difficulty}", { level: campaign.startingLevel, difficulty: campaign.difficulty })}
+            {t("Level {level} start · {difficulty}", { level: campaign.startingLevel, difficulty: translateContext(locale, campaign.difficulty, "campaign.difficulty") })}
             {campaign.maxPlayers === 1 ? t(" · solo") : ""}
           </span>
         </Link>

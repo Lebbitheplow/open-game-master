@@ -139,7 +139,7 @@ export function BuildMathPanel({
             <thead>
               <tr>
                 <th scope="col" className="px-2 pb-1 text-sm font-semibold text-stone-400">
-                  {t("Number")}
+                  {t("Number", { context: "builder.math" })}
                 </th>
                 <th scope="col" className="px-2 pb-1 text-sm font-semibold text-stone-400">
                   {t("Value")}
@@ -247,13 +247,13 @@ function PicksSoFar({
         <thead>
           <tr>
             <th scope="col" className="px-2 pb-1 text-sm font-semibold text-stone-400">
-              {t("Number")}
+              {t("Number", { context: "builder.math" })}
             </th>
             <th scope="col" className="px-2 pb-1 text-sm font-semibold text-stone-400">
               {t("Value")}
             </th>
             <th scope="col" className="px-2 pb-1 text-sm font-semibold text-stone-400">
-              {t("From")}
+              {t("From", { context: "builder.math" })}
             </th>
           </tr>
         </thead>

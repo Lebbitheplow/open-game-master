@@ -104,12 +104,12 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
         // Refused whole: the stored character is as it was.
-        setError(refusalText(data, "Could not save the character."));
+        setError(refusalText(data, t.locale === "zh" ? t("Could not save the character.") : "Could not save the character."));
         return;
       }
       navigateTo(`/characters/${characterId}`);
     } catch {
-      setError("Could not reach the server.");
+      setError(t.locale === "zh" ? t("Could not reach the server.") : "Could not reach the server.");
     } finally {
       setBusy(false);
     }
@@ -118,7 +118,7 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
   // The copy was made when Duplicate and edit was pressed; leaving it
   // unwanted takes it away again and goes back to the original.
   async function discardCopy() {
-    if (!character || !(await appConfirm(`Delete ${character.name}? ${sourceName || "The original"} stays as it is.`))) {
+    if (!character || !(await appConfirm(t("Delete {name}? {source} stays as it is.", { name: character.name, source: sourceName || t("The original") })))) {
       return;
     }
     setDiscarding(true);
@@ -126,7 +126,7 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
     try {
       const response = await fetch(`/api/characters/${characterId}`, { method: "DELETE" }).catch(() => null);
       if (!response?.ok) {
-        setError(`${character.name} was not deleted. Check the connection and try again.`);
+        setError(t("{name} was not deleted. Check the connection and try again.", { name: character.name }));
         return;
       }
       navigateTo(copyOf ? `/characters/${copyOf}` : "/characters");
@@ -192,7 +192,7 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
               disabled={discarding || busy}
               className={cn(ui.btnSmall, "text-xs")}
             >
-              {discarding ? "Deleting..." : "Discard this copy"}
+              {discarding ? t("Deleting...") : t("Discard this copy")}
             </button>
           </div>
         ) : null}

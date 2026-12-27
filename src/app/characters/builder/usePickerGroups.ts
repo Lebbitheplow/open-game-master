@@ -5,13 +5,13 @@ import { classGenres } from "@/lib/classes";
 import { GENRE_PRESETS } from "@/lib/genres";
 import { describeRace } from "@/lib/help";
 import type { Genre } from "@/lib/schemas/game-settings";
-import { builderSpeaks } from "@/lib/i18n/translate";
+import { builderSpeaks, translateContext } from "@/lib/i18n/translate";
 import { skillLabel, SRD_SKILLS } from "@/lib/srd";
 import { subclassBlurb, subclassGate, subclassNamesFor } from "@/lib/srd/features";
 import { packRecommends, type Reskinned } from "@/lib/worlds/reskin-logic";
 import type { WorldPack } from "@/lib/worlds/types";
 import type { PickerGroup, PickerOption } from "./OptionPicker";
-import { contentName, subclassName } from "@/lib/content/names";
+import { backgroundFeatureLabel, contentName, subclassName } from "@/lib/content/names";
 import { useLocale, useT } from "@/lib/locale";
 import type { Locale } from "@/lib/messages-logic";
 import type {
@@ -133,12 +133,20 @@ export function classInfoText(entry: { id?: string; workshop?: boolean; packBlur
 }
 
 export function backgroundInfoText(entry: {
+  name?: string;
   packBlurb?: string;
   blurb?: string;
   desc?: string;
   feature?: string;
   featureDesc?: string;
-}): string | undefined {
+}, t?: ReturnType<typeof useT>): string | undefined {
+  // Only the bundled backgrounds supply a blurb. A workshop description
+  // stays the text its author entered, even if it matches a menu label.
+  if (t?.locale === "zh" && entry.blurb && entry.name) {
+    const title = entry.feature && t("Feature: {feature}.", { feature: backgroundFeatureLabel(entry.name, entry.feature, t.locale) });
+    const feature = title && [`**${title}**`, entry.featureDesc && t(entry.featureDesc)].filter(Boolean).join(" ");
+    return [entry.packBlurb || t(entry.blurb), feature, entry.desc].filter(Boolean).join("\n\n");
+  }
   const feature = entry.feature
     ? `**Feature: ${entry.feature}.**${entry.featureDesc ? ` ${entry.featureDesc}` : ""}`
     : "";
@@ -260,7 +268,7 @@ export function usePickerGroups({
       // A pack-only lineage has no bundled lines; leaving the text empty
       // lets the dialog fetch the row's full trait write-up instead of
       // showing the card's clipped summary.
-      infoText: entry.packBlurb || describeRace(entry.id) || undefined,
+      infoText: entry.packBlurb || describeRace(entry.id, locale) || undefined,
       // The pack row behind the option, which is not always the id
       // (src/lib/content/race-options.ts optionIdFor).
       reference: { kind: "races", slug: entry.slug ?? entry.id, name: entry.name },
@@ -277,7 +285,7 @@ export function usePickerGroups({
     }
     const books = groupByBook(races);
     if (books.length > 1) {
-      return books.map((book) => ({ label: book.label, options: book.options.map((entry) => toOption(entry, false)) }));
+      return books.map((book) => ({ label: translateContext(locale, book.label, "builder.book"), options: book.options.map((entry) => toOption(entry, false)) }));
     }
     return [{ label: null, options: races.map((entry) => toOption(entry, false)) }];
   }, [races, rawRaces, raceTier, pack, locale, t, recommendedLabel]);
@@ -313,7 +321,7 @@ export function usePickerGroups({
       return [
         { label: t("Standard classes (5e Core Rules)"), options: bySource.standard.map((entry) => toOption(entry, false)) },
         ...bySource.books.map((book) => ({
-          label: t("From {book}", { book: book.label }),
+          label: t("From {book}", { book: translateContext(locale, book.label, "builder.book") }),
           options: book.options.map((entry) => toOption(entry, false)),
         })),
         ...bySource.packs.map((source) => ({
@@ -418,7 +426,7 @@ export function usePickerGroups({
         .map((skillId) => (builderSpeaks(locale) ? skillLabel(skillId, locale) : (SRD_SKILLS.find((skill) => skill.id === skillId)?.name ?? skillId)))
         .join(", "),
       ...(showSource && entry.source && !isCoreDocument(entry.documentSlug) ? { source: entry.source } : {}),
-      infoText: backgroundInfoText(entry),
+      infoText: backgroundInfoText(entry, t),
       reference: { kind: "backgrounds", slug: entry.id, name: entry.name },
     });
     if (backgroundTier.recommended.length) {
@@ -439,7 +447,7 @@ export function usePickerGroups({
           options: bySource.standard.map((entry) => toOption(entry, false)),
         },
         ...bySource.books.map((book) => ({
-          label: t("From {book}", { book: book.label }),
+          label: t("From {book}", { book: translateContext(locale, book.label, "builder.book") }),
           options: book.options.map((entry) => toOption(entry, false)),
         })),
         ...bySource.packs.map((source) => ({
