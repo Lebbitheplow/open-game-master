@@ -1,4 +1,5 @@
 import { actionUsed, effectUsed, foeTarget, namedUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
+import { withstoodMark, withstoodProblem } from "@/lib/dm/spell-withstood";
 import { canAct } from "@/lib/dm/can-act";
 import { sheetIntelligence, sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
 import { sheetCreatureType } from "@/lib/dm/summon-rules";
@@ -120,6 +121,11 @@ export function trackEnemyConcentration(
   }
   const resolved = spellMechanicsFor({ spell, userIds: spellAuthorsFor(campaign) });
   if (!resolved?.concentration) {
+    return null;
+  }
+  // Eyebite turned on another creature is the same casting: its minute runs
+  // on. A new one has let the old go by now (enemy-casting.ts commit).
+  if (resolved.mech.sparesSaved && textKey(enemy.concentration ?? "") === textKey(resolved.name)) {
     return null;
   }
   if (enemy.concentration && textKey(enemy.concentration) !== textKey(resolved.name)) {
@@ -473,6 +479,11 @@ function castAtPlayer(
     if (immuneToUse(getSheetById(sheet.id) ?? sheet, prepared)) {
       return { error: `${immuneLine(sheet.name, prepared)} Nothing was spent; ${prepared.enemy.displayName} may target someone else or do something else.`, retry: true };
     }
+    // Saved against this casting of Eyebite already (spell-withstood.ts).
+    const withstood = prepared.repeats ? withstoodProblem(campaign, { spell: prepared.name, caster: { id: prepared.enemy.id, name: prepared.enemy.displayName }, target: getSheetById(sheet.id) ?? sheet }) : null;
+    if (withstood) {
+      return withstood;
+    }
     // Sanctuary answers a harmful spell as it answers an attack; the refused
     // caster keeps its action for another target.
     const warded = sanctuaryWard(campaign.id, prepared.enemy, sheet, sanctuaryRefusal);
@@ -631,6 +642,10 @@ function castAtPlayer(
   };
   if (use && settleSaveImmunity(campaign.id, sheet.id, use, saved) && saved) {
     base.immune = immuneLine(sheet.name, use);
+  }
+  const leaves = use && saved ? withstoodMark(campaign, use.spell, use.enemy.id) : null;
+  if (leaves) {
+    handleSetCondition(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { condition: leaves[0], sourceEnemyId: use!.enemy.id }, `saved against ${use!.name}`, { spellEffect: leaves[1] });
   }
 
   if (damage) {

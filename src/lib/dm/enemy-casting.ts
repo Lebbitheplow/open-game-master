@@ -97,6 +97,8 @@ export type EnemyUse = {
   // the spell and its caster and ends with the enemy's concentration.
   spellCondition?: SpellCondition;
   slotLevel?: number;
+  // The effect of a spell it already holds, coming again: no new casting.
+  repeats?: boolean;
   // Sleep's and Color Spray's pool of hit points, rolled instead of a save
   // (src/lib/dm/enemy-spell-pool.ts), and the spell's own level it scales from.
   hitPointPool?: NonNullable<SpellMech["hitPointPool"]>;
@@ -234,8 +236,14 @@ export function prepareEnemyUse(campaign: Campaign, input: Input): EnemyUse | To
     // A casting Slow held back on its last turn, completed by this one: the
     // use or the slot is already spent.
     const held = heldBySlow(enemy, use.name);
-    slowed = { spell: use.name, slotLevel: null, action: facts?.castingTime === "action", completes: Boolean(held) };
-    if (held) {
+    // Eyebite turned on another creature "on each of your turns until the
+    // spell ends" (SRD 5.1): its action, and no new casting, so no use is
+    // spent and what the casting holds stays held.
+    use.repeats = Boolean(resolved?.mech.sparesSaved) && textKey(enemy.concentration ?? "") === textKey(use.name);
+    slowed = use.repeats ? null : { spell: use.name, slotLevel: null, action: facts?.castingTime === "action", completes: Boolean(held) };
+    if (use.repeats) {
+      slot = null;
+    } else if (held) {
       slot = held.slotLevel;
     } else if (listed && listed.perDay) {
       if (spellUsesLeft(ledger, listed) <= 0) {
@@ -250,7 +258,9 @@ export function prepareEnemyUse(campaign: Campaign, input: Input): EnemyUse | To
       const chosen = slot;
       spend = (next) => spendSlot(next, chosen);
     }
-    slowed.slotLevel = slot;
+    if (slowed) {
+      slowed.slotLevel = slot;
+    }
     const mech = resolved?.mech;
     use.fromBlock = Boolean(mech);
     if (mech?.save) {
@@ -433,7 +443,7 @@ export function prepareEnemyUse(campaign: Campaign, input: Input): EnemyUse | To
       // is one casting, and its targets all come after it. Ended afterwards,
       // and only for a different spell, a hag's second Hold Person kept the
       // first one's hero paralyzed beside the new one's.
-      const held = use.spell ? getEnemy(enemy.id)?.concentration : null;
+      const held = use.spell && !use.repeats ? getEnemy(enemy.id)?.concentration : null;
       if (held) {
         setEnemyConcentration(enemy.id, null);
         clearSpellConditionsByName(campaign, held, undefined, enemy.id);

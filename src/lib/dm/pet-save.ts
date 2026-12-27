@@ -19,6 +19,7 @@
 // failed save's condition is laid on the pet as on a character
 // (pet-condition-lay.ts) and ends on the pet's clock (pet-conditions.ts).
 
+import { withstoodMark, withstoodProblem } from "@/lib/dm/spell-withstood";
 import { actionUsed, effectUsed, foeTarget, keptTarget, namedUsed, saveSaid, type SaveSaid } from "@/lib/roll-parts";
 import { sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -187,6 +188,10 @@ export function castAtPet(campaign: Campaign, turn: DmTurn, args: CastAtPetArgs,
     if ("error" in prepared) {
       return prepared;
     }
+    const withstood = prepared.repeats ? withstoodProblem(campaign, { spell: prepared.name, caster: { id: prepared.enemy.id, name: prepared.enemy.displayName }, target: pet }) : null;
+    if (withstood) {
+      return withstood;
+    }
     // A Globe of Invulnerability or an Antimagic Field around the owner's
     // square holds the pet beside them too (zone-rules.ts).
     ward = spellWardOn({ encounterId: prepared.enemy.encounterId, casterId: prepared.enemy.id, targetId: owner.id, targetName: pet.name, facts: args.spell ? spellFactsFor(args.spell, authors) : null });
@@ -281,6 +286,10 @@ export function castAtPet(campaign: Campaign, turn: DmTurn, args: CastAtPetArgs,
     } else {
       base.damage = 0;
     }
+  }
+  const leaves = use && save.success ? withstoodMark(campaign, use.spell, use.enemy.id) : null;
+  if (leaves) {
+    layPetSpellConditions(campaign, owner, pet, [leaves[0]], leaves[1]);
   }
   // What the failure lays, timed as on a character (cast-at-player.ts): the
   // block's count and repeat save, or the hazard's rounds, else a save at the

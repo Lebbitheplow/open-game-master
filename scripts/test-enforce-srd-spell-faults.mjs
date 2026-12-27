@@ -663,4 +663,50 @@ await test("Fire Storm is up to ten cubes laid side by side, named by its creatu
   assert.equal(areaCells(card.area, { at: { x: 4, y: 6 }, toward: { x: 29, y: 19 } }, { width: 30, height: 20, terrain: ".".repeat(600) }, null).cells.length, 40);
 });
 
+// "You can't target a creature again if it has succeeded on a saving throw
+// against this casting of eyebite."
+await test("Eyebite is not turned again on a creature that saved against this casting, a hero's or a creature's", async () => {
+  const [first, second] = await stage(2);
+  prepare(wizard, "Eyebite");
+  const gaze = (foe, die, extra = {}) => call(wizard, "cast_at_enemy", { characterId: wizard.id, enemyId: foe.id, spell: "Eyebite", condition: "sickened", ...extra }, die);
+  assert.equal(ok(await gaze(first, 20)).saved, true);
+  kit.freshRound();
+  const action = () => JSON.stringify(sheetOf(wizard).spellcasting.slots);
+  const slots = action();
+  const refused = await gaze(first, 2);
+  assert.match(String(refused.error), /succeeded on a save against this casting of Eyebite/);
+  assert.equal(ok(await gaze(second, 2)).saved, false, "the refusal left the action for another creature");
+  assert.equal(action(), slots, "and no slot is spent on a held spell");
+  // The Sickened creature's own later save is a save against the casting too.
+  ok(await call(priest, "end_turn", { characterId: priest.id }));
+  world.dice(20);
+  kit.endTurn(sheetOf(hero).userId);
+  world.clearDice();
+  assert.ok(!kit.enemy(second.id).conditions.includes("sickened"), JSON.stringify(kit.enemy(second.id).conditions));
+  kit.freshRound();
+  assert.match(String((await gaze(second, 2)).error), /succeeded on a save/);
+  // A new casting may take either again.
+  breakConcentration(world.campaign(), null, wizard.id, "let go");
+  assert.ok(!kit.enemy(first.id).conditions.some((name) => /eyebite/i.test(name)), JSON.stringify(kit.enemy(first.id).conditions));
+  kit.freshRound();
+  assert.equal(ok(await gaze(first, 2, { level: 7 })).saved, false);
+
+  // A creature that casts it turns it on another each round of one use.
+  const [hag] = await stage();
+  foeCasts(hag, [["Eyebite", 6]]);
+  const glare = async (hero, die) => {
+    kit.freshRound();
+    kit.enemyTurn(hag.id);
+    world.dice(die);
+    const out = await world.invoke("cast_at_player", { characterId: hero.id, casterEnemyId: hag.id, spell: "Eyebite", condition: "sickened" });
+    world.clearDice();
+    return out;
+  };
+  restore(friend);
+  assert.equal(ok(await glare(friend, 20)).saved, true);
+  assert.match(String((await glare(friend, 2)).error), /succeeded on a save against this casting of Eyebite/);
+  assert.equal(ok(await glare(priest, 2)).saved, false);
+  assert.ok(sheetOf(friend).conditions.some((name) => /eyebite/i.test(name)), "the same casting, still held");
+});
+
 await finish();

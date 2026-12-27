@@ -8,6 +8,7 @@
 // of cast-tools.ts, which re-exports it; this module imports mutations (for
 // the slot spend) and must never be imported by it.
 
+import { withstoodMark, withstoodProblem } from "@/lib/dm/spell-withstood";
 import { castMarked, markCast } from "@/lib/dm/cast-bonus";
 import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { heldActionNamed } from "@/lib/srd/workshop-actions";
@@ -383,6 +384,10 @@ export function handleCastAtEnemy(
   // already heats, wherever it is now. Neither is held to the range from the
   // caster a new casting is.
   const held = Boolean(mech?.repeat) && textKey(sheet.concentratingOn ?? "") === textKey(spellName);
+  const withstood = held ? withstoodProblem(campaign, { spell: spellName, caster: sheet, target: { name: enemy.displayName, conditions: enemy.conditions, conditionMeta: enemy.conditionMeta } }) : null;
+  if (withstood) {
+    return withstood;
+  }
   const zoneRow = zoneRowFor({ spell: spellName, ...(resolvedMech?.runsAs ?? facts?.runsAs ? { runsAs: resolvedMech?.runsAs ?? facts?.runsAs ?? undefined } : {}) });
   const zoneMove = held && mech?.repeat ? planZoneMove({ encounter, caster: sheet, spell: spellName, runsAs: resolvedMech?.runsAs ?? facts?.runsAs, repeatCost: mech.repeat, toward: { refId: enemy.id } }) : null;
   if (zoneMove && "refused" in zoneMove) {
@@ -716,6 +721,10 @@ export function handleCastAtEnemy(
   }
   if (saved && main && !untouched) {
     base.note = `${enemy.displayName} resists: no ${main}.`;
+  }
+  const leaves = saved && !base.dead && !base.encounterOver ? withstoodMark(campaign, spellName, sheet.id) : null;
+  if (leaves) {
+    layOnEnemy(enemy.id, [leaves]);
   }
   // What a failed save leaves beyond damage and condition: a push, a
   // shrunken maximum, a lost action, Divine Word's tiers.

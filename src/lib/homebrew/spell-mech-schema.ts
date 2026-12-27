@@ -134,6 +134,9 @@ export const spellMechSchema = z.object({
       condition: word(),
       target: z.enum(["self", "ally", "allies"]),
       rounds,
+      withCaster: z.boolean().optional(),
+      withinFeet: feet.optional(),
+      onlyLatest: z.boolean().optional(),
       variants: words(8).optional(),
       tempHp: z
         .object({
@@ -184,6 +187,7 @@ export const spellMechSchema = z.object({
   // Witch Bolt's beam on later turns: unnamed here, the parse dropped it, and
   // a workshop copy's later turns dealt nothing.
   repeatDice: dice.optional(),
+  sparesSaved: z.boolean().optional(),
   stormDice: dice.optional(),
   targetTypes: words(14).optional(),
   immuneTypes: words(14).optional(),

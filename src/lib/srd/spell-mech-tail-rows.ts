@@ -293,7 +293,8 @@ export const SRD_TAIL_ROWS: Record<string, SpellMech> = {
     },
     noDamage: true,
     repeat: "action",
-    note: "Pass condition: unconscious (Asleep: ends on damage), frightened (Panicked: it Dashes away) or sickened (disadvantage on attacks and checks, a WIS save at the end of each turn). Each later turn the caster's action targets another creature with no slot.",
+    sparesSaved: true,
+    note: "Pass condition: unconscious (Asleep: ends on damage), frightened (Panicked: it Dashes away) or sickened (disadvantage on attacks and checks, a WIS save at the end of each turn). Each later turn the caster's action targets a creature with no slot, never one that has saved against this casting.",
   },
   sunbeam: {
     resolution: "save",

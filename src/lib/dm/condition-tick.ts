@@ -1,4 +1,5 @@
 import { legendEnded } from "@/lib/dm/genre-b-post-apocalyptic-beast";
+import { withWithstood } from "@/lib/dm/spell-withstood";
 import { ccTurnStart } from "@/lib/dm/genre-cc-a-turns";
 import { settleFrenzies } from "@/lib/dm/frenzy";
 import { regainHitPoints } from "@/lib/dm/regain";
@@ -648,8 +649,7 @@ function tickEnemyConditions(campaign: Campaign, encounter: Encounter, by: numbe
       }
       if (outcome.success) {
         const removed = removeConditionInstances(conditions, meta, due.name, holds);
-        conditions = removed.conditions;
-        meta = removed.meta;
+        ({ conditions, meta } = withWithstood(campaign, removed.conditions, removed.meta, instance));
         lines.push(
           removed.ended
             ? `${enemy.displayName} shakes off ${due.name} (${due.ability.toUpperCase()} save ${shown} vs DC ${due.dc}).`
@@ -816,8 +816,7 @@ function tickSheetConditions(
           due.name,
           (instance) => instanceIdentity(instance) === due.key && instance.saveEnds?.dc === due.dc,
         );
-        conditions = removed.conditions;
-        meta = removed.meta;
+        ({ conditions, meta } = withWithstood(campaign, removed.conditions, removed.meta, holding));
         lines.push(
           removed.ended
             ? `${sheet.name} shakes off ${due.name} (${due.ability.toUpperCase()} save ${shown} vs DC ${due.dc}).`
