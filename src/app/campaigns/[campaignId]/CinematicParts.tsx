@@ -576,6 +576,14 @@ function useFollowBottom(signature: string) {
   return { logRef, flowRef, onScroll, away, unseen, jump };
 }
 
+
+// A line said aloud is stored inside its quotation marks (speech.ts
+// spokenLine), and the chronicle sets every player's line in marks of its
+// own: the stored pair is taken off, or the line read “"Louder, lass!"”.
+function withoutOwnQuotes(words: string): string {
+  return /^"[^"“”«»„]*"$/.test(words) ? words.slice(1, -1) : words;
+}
+
 export function TabletopChronicle({
   messages,
   rolls,
@@ -708,7 +716,7 @@ export function TabletopChronicle({
             if (message.authorType === "player") {
               const line = (
                 <p key={message.id} className="cine-chronicle-line">
-                  {t("{name}: “{content}”", { name: nameOf(message), content: (playerWords ? playerWords(t, locale, message) : message.content).trim() })}
+                  {t("{name}: “{content}”", { name: nameOf(message), content: withoutOwnQuotes((playerWords ? playerWords(t, locale, message) : message.content).trim()) })}
                 </p>
               );
               // A card the GM never carried out says so here too (issue 570).
