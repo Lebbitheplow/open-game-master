@@ -140,6 +140,9 @@ export type AttackRecord = PendingAttack & {
   // Advantage on this attack throws a third d20 (Elven Accuracy: not a
   // Strength attack). Master Duelist's reroll with advantage reads it.
   elvenAccuracy?: boolean;
+  // A weapon attack made with Strength: Ray of Enfeeblement halves its damage
+  // (attack-blow.ts).
+  strength?: boolean;
   // A luck point was bought with the attack (pc_attack luck: true): the roll
   // has had its one, so the pause offers no other (after-roll.ts).
   luck?: boolean;
@@ -270,6 +273,7 @@ export function attackRecord(plan: AttackPlan, strike: { critExtraDice: number; 
     ...(mote ? { mote } : {}),
     ...(extras.luck ? { luck: true } : {}),
     ...(profile.ability !== "str" && hasElvenAccuracy(sheet) ? { elvenAccuracy: true } : {}),
+    ...(profile.ability === "str" && plan.kind !== "spell" ? { strength: true } : {}),
     ...(Object.keys(kept).length ? { extras: kept } : {}),
   };
 }

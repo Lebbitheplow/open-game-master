@@ -14,6 +14,7 @@
 // swing, and taken back when a reaction turns the swing into a miss
 // (takeRetortBack, retort-logic.ts).
 
+import { getFoe } from "@/lib/dm/sheet-foe";
 import { withActor } from "@/lib/dm/acting-party";
 import { spellKill } from "@/lib/dm/ar-ws-harvest";
 import { fallLines } from "@/lib/dm/foe-falls";
@@ -65,7 +66,7 @@ export function layEnfeeblement(
   enemyId: string,
   casterId: string,
 ): string | null {
-  const enemy = getEnemy(enemyId);
+  const enemy = getFoe(enemyId);
   const caster = getSheetById(casterId);
   if (!enemy || enemy.status !== "alive" || !caster) {
     return null;

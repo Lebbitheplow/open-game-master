@@ -839,4 +839,119 @@ await test("A creature's Counterspell that fails is told to the Game Master, whi
   }
 });
 
+// Contagion: "On a hit, the target is poisoned." Ray of Frost: "its speed is
+// reduced by 10 feet until the start of your next turn." Chill Touch: "it
+// can't regain hit points until the start of your next turn." Vampiric Touch:
+// "you regain hit points equal to half the amount of necrotic damage dealt."
+await test("A creature's attack spell leaves on a character or a pet what its words say", async () => {
+  const [foe] = await stage();
+  foeCasts(foe, [["Contagion", 5], ["Ray of Frost", 0], ["Chill Touch", 0], ["Shocking Grasp", 0], ["Guiding Bolt", 1], ["Vampiric Touch", 3], ["Acid Arrow", 2], ["Ray of Enfeeblement", 2]]);
+  const TOUCH = ["Contagion", "Shocking Grasp", "Vampiric Touch"];
+  const cast = async (spell, extra, ...dice) => {
+    kit.place(foe.id, 4, TOUCH.includes(spell) ? 5 : 7);
+    kit.freshRound();
+    kit.enemyTurn(foe.id);
+    world.dice(...dice);
+    const out = ok(await world.invoke("enemy_attack", { enemyId: foe.id, targetCharacterId: friend.id, spell, ...extra }));
+    world.clearDice();
+    return out;
+  };
+  const held = (name) => {
+    const { conditions, conditionMeta } = sheetOf(friend);
+    return conditions.includes(name) ? conditionMeta[name] : null;
+  };
+  const clean = () => {
+    kit.setEnemy(foe.id, { conditions: [], conditionMeta: {} });
+    restore(friend);
+  };
+
+  const plague = await cast("Contagion", {}, 15);
+  assert.deepEqual(plague.swings[0].riderCondition, ["poisoned"]);
+  assert.deepEqual([held("poisoned").spell, held("poisoned").source], ["Contagion", foe.id]);
+  clean();
+  assert.equal((await cast("Contagion", {}, 2)).hit, false);
+  assert.equal(held("poisoned"), null, "a miss lays nothing");
+
+  await cast("Ray of Frost", {}, 15, 3, 3, 3, 3);
+  assert.equal(held("ray of frost").untilTurnOf, foe.id);
+  clean();
+  await cast("Chill Touch", {}, 15, 3, 3, 3, 3);
+  const cold = sheetOf(friend).currentHp;
+  prepare(priest, "Cure Wounds");
+  kit.place(priest.id, 4, 3);
+  await call(priest, "heal", { characterId: friend.id, casterCharacterId: priest.id, spell: "Cure Wounds" }, 5);
+  assert.equal(sheetOf(friend).currentHp, cold, "no hit points regained");
+  clean();
+  await cast("Shocking Grasp", {}, 15, 3, 3, 3, 3);
+  assert.equal(held("shocked").untilTurnOf, friend.id);
+  clean();
+  await cast("Guiding Bolt", {}, 15, 3, 3, 3, 3);
+  assert.equal(held("guiding bolt").untilTurnEndOf, foe.id);
+
+  // The creature drinks half of what it dealt.
+  clean();
+  kit.setEnemy(foe.id, { currentHp: 100 });
+  const drunk = await cast("Vampiric Touch", {}, 15, 6, 6, 6);
+  assert.equal(kit.enemy(foe.id).currentHp, 100 + Math.floor(drunk.totalDamage / 2));
+  kit.setEnemy(foe.id, { currentHp: 200 });
+
+  // Acid Arrow: 4d4, half on a miss, and 2d4 more as the target's next turn ends.
+  clean();
+  const splash = await cast("Acid Arrow", {}, 2, 4, 4, 4, 4);
+  assert.deepEqual([splash.hit, sheetOf(friend).currentHp, held("acid arrow")], [false, 52, null]);
+  clean();
+  await cast("Acid Arrow", {}, 15, 4, 4, 4, 4);
+  assert.equal(sheetOf(friend).currentHp, 44);
+  await turnBegins(friend);
+  world.dice(3, 3);
+  await kit.endTurn(sheetOf(friend).userId);
+  world.clearDice();
+  assert.deepEqual([sheetOf(friend).currentHp, held("acid arrow")], [38, null]);
+
+  // Ray of Enfeeblement: half damage from a Strength weapon, on both dice paths.
+  clean();
+  await cast("Ray of Enfeeblement", {}, 15);
+  assert.deepEqual(held("enfeebled").saveEnds, { ability: "con", dc: 15 });
+  kit.place(foe.id, 4, 5);
+  const before = () => kit.enemy(foe.id).currentHp;
+  const strike = async (weapon) => {
+    const was = before();
+    ok(await call(friend, "pc_attack", { characterId: friend.id, attacks: [{ targetEnemyId: foe.id, weapon }] }, 18, 7));
+    return was - before();
+  };
+  const weak = await strike("Longsword");
+  world.patch(friend.id, { conditions: [], conditionMeta: {} });
+  assert.equal(weak, Math.floor((await strike("Longsword")) / 2));
+
+  // At a companion.
+  clean();
+  world.patch(friend.id, { pets: [{ name: "Ash", kind: "beast_companion", form: "Wolf", hp: 40, maxHp: 40, ac: 13, speed: 40 }] });
+  const bitten = await cast("Ray of Frost", { targetPet: "Ash" }, 15, 3, 3, 3, 3);
+  assert.deepEqual(bitten.swings[0].riderCondition, ["ray of frost"]);
+  assert.deepEqual(sheetOf(friend).pets[0].conditions, ["ray of frost"]);
+  world.patch(friend.id, { pets: [] });
+});
+
+// Shield's +5 counts "including against the triggering attack": a hit it turns
+// into a miss leaves nothing behind.
+await test("Shield answers a creature's spell attack and takes back what its hit left", async () => {
+  const [foe] = await stage();
+  foeCasts(foe, [["Shocking Grasp", 0], ["Vampiric Touch", 3]]);
+  prepare(sorcerer, "Shield");
+  kit.place(sorcerer.id, 4, 4);
+  kit.place(foe.id, 4, 5);
+  kit.setEnemy(foe.id, { currentHp: 100 });
+  for (const spell of ["Shocking Grasp", "Vampiric Touch"]) {
+    kit.freshRound();
+    kit.saveEncounter({ ...world.encounter(), reactionsUsed: [] });
+    kit.enemyTurn(foe.id);
+    world.dice(6, 6, 6, 6, 6);
+    assert.equal(ok(await world.invoke("enemy_attack", { enemyId: foe.id, targetCharacterId: sorcerer.id, spell })).hit, true);
+    world.clearDice();
+    ok(await world.invoke("use_reaction", { characterId: sorcerer.id, feature: "Shield" }));
+    assert.deepEqual([sheetOf(sorcerer).conditions.includes("shocked"), sheetOf(sorcerer).currentHp, kit.enemy(foe.id).currentHp], [false, 60, 100], spell);
+    world.patch(sorcerer.id, { conditions: [], conditionMeta: {} });
+  }
+});
+
 await finish();
