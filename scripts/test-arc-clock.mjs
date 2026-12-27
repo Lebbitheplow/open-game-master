@@ -93,6 +93,14 @@ await test("the storyteller's own time stands alone: nothing is added to pass_ti
   // Time the story names does.
   await world.invoke("pass_time", { amount: 10, unit: "minutes" });
   assert.equal(inShortRestWindow(world.campaignId, grusha.id), false);
+  // And so does walking on: the rest is behind them.
+  await world.invoke("take_rest", { kind: "short" });
+  assert.equal(inShortRestWindow(world.campaignId, grusha.id), true);
+  const away = call("move_party", { name: "Harrowmere ferry house", scene: "town", partOf: "Harrowmere", visionClear: true, layoutDescription: "A low square building of grey stone at the wharf's end." });
+  await passed([reply({ calls: [away] }), reply({ text: "The ferry house door stands open." })], "We go up to the ferry house.");
+  assert.equal(inShortRestWindow(world.campaignId, grusha.id), false, "the hit dice of a rest the party walked away from stayed open");
+  const back = call("move_party", { name: "Harrowmere wharf", visionClear: true });
+  await passed([reply({ calls: [back] }), reply({ text: "Back on the planks." })], "We go back down to the wharf.");
 });
 
 await test("a move takes its travel time on top of the scene, and none beside travel", async () => {

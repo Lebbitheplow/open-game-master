@@ -4,7 +4,7 @@
 // door every passing of time goes through, so the sky, the torches, the
 // timed effects and a turn's revert all follow.
 import { getDatabase, parseJson } from "@/lib/db/core";
-import { advanceClock, getClock } from "@/lib/db/clock";
+import { advanceClock, getClock, openShortRestWindow } from "@/lib/db/clock";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getPreparedMap } from "@/lib/db/prepared-maps";
@@ -138,8 +138,18 @@ export function passSceneTime(campaign: Campaign, turn: { id: string; createdAt:
   if ("error" in moved) {
     return 0;
   }
-  // The sky follows the clock: dusk falls, a storm blows over.
-  refreshSky(campaign.id, { before, minutes: moved.minutes });
+  // The sky follows the clock: dusk falls, a storm blows over. Asked only
+  // as an hour turns, which is when the light or the weather can change: a
+  // few minutes inside one hour are no news for every screen.
+  if (Math.floor(moved.clock.instant / 60) !== Math.floor(before.instant / 60)) {
+    refreshSky(campaign.id, { before, minutes: moved.minutes });
+  }
+  // The party walked on: the hit dice of the rest they left behind are no
+  // longer theirs to choose. (A scene's own minutes leave that choice open,
+  // src/lib/db/clock.ts.)
+  if (walked > 0 && getClock(campaign.id).shortRest) {
+    openShortRestWindow(campaign.id, []);
+  }
   return moved.minutes;
 }
 

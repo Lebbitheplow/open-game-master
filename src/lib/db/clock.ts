@@ -59,6 +59,10 @@ export function setClock(campaignId: string, clock: CampaignClock) {
     .run(JSON.stringify(clock), campaignId);
 }
 
+// How long the choosing of hit dice after a short rest stays open while the
+// clock only moves by itself.
+const SHORT_REST_CHOICE_MINUTES = 30;
+
 // Moving the clock forward, read and written in one place so two engines
 // advancing it at once (a rest finishing while the world ticks) cannot both
 // write from the same stale instant.
@@ -95,6 +99,11 @@ export function advanceClock(
   } else {
     // Kept apart from told time (calendar.ts toldInstant).
     clock.byItself = (current.byItself ?? 0) + moved.minutes;
+    // Half an hour of scenes after the rest, and its hit dice are spent or
+    // left: the choice does not stay open for the rest of the day.
+    if (clock.byItself >= SHORT_REST_CHOICE_MINUTES) {
+      delete clock.shortRest;
+    }
   }
   const fed = options.meal ? mealAtTable(campaignId, current.supplies ?? {}, current.waterRation) : null;
   if (fed) {
