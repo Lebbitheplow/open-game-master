@@ -716,6 +716,54 @@ export function coinFigure(quote: string, value: number): boolean {
   return new RegExp(`${word(COIN_NOUNS)}|${word(COIN_METALS)}(?=\\s*(?:[.,;:!?]|$))`, "iu").test(quote) && !new RegExp(word(HARM_STEMS), "iu").test(quote);
 }
 
+// Whether the place an arrival names is the one the map already has: by its
+// longer words, so an article or a part of the place makes no other place of
+// it. A campaign's opening scene told "The ferry touches the Harrowmere
+// wharf" with the map at "Harrowmere wharf"; the reader filed an arrival at
+// "the Harrowmere wharf", the two texts differed by the article, and the
+// first turn of the campaign was sent back for a move to where it stood (full
+// arc run 2026-12-26). "The wharf" and "the wharf's far end" are the wharf
+// too; "the far side" and "the bell chamber" are not.
+const placeWords = (name: string) => squash(name).split(" ").filter((word) => word.length >= 4);
+export function samePlace(place: string, location: string): boolean {
+  if (squash(place) === squash(location)) {
+    return true;
+  }
+  const named = placeWords(place);
+  const here = placeWords(location);
+  if (!named.length || !here.length) {
+    return false;
+  }
+  return named.every((word) => here.includes(word)) || here.every((word) => named.includes(word));
+}
+
+// A place the narration only shows from where the party stands, or has them
+// heading for, is no arrival: "The passage opens ahead into a wider, lower
+// chamber, and the pulse is louder there", "beyond it is the bell chamber",
+// "turning the boat toward the lake's centre" were each filed as one, and
+// each sent a turn back to move_party for a room nobody had entered (the
+// redraft after the last one lost a check's answer, same run). The reader is
+// told so and files them anyway, so the quote is held to it here: words of
+// sight or heading, in a sentence where nobody of the party moves. "They take
+// it together, and the antechamber opens ahead of them" has them moving and
+// stays an arrival. English phrasings; any other quote is the reader's alone.
+const SEEN_OR_HEADED = /\bopens?\s+(?:up\s+)?ahead\b|\b(?:lies?|waits?|stands?|looms?)\s+ahead\b|\bbeyond\s+(?:it|them|that|this|the\s+\p{L}+)\s+(?:is|lies|stands|waits|opens)\b|\btowards?\b|\bin\s+the\s+distance\b|\bcomes?\s+into\s+(?:view|sight)\b|\bcan\s+(?:see|make\s+out)\b/iu;
+const PARTY_MOVES = /\b(?:they|you|we|the\s+party|everyone|all\s+(?:two|three|four|five|six|seven|eight)(?:\s+of\s+them)?)\s+(?:all\s+|both\s+|then\s+|now\s+)?(?:take|go|walk|climb|step|cross|follow|descend|come|file|move|pass|wade|row|ride|reach|enter|arrive|emerge|push|head|make\s+(?:their|your|our)\s+way)s?\b/iu;
+
+// `names`: the party's characters. A sentence that names one of them may be
+// their arrival ("Grusha leads them toward the door and through it"), so the
+// claim stays the reader's, as it was.
+export function onlySeen(text: string, quote: string, names: readonly string[] = []): boolean {
+  if (!SEEN_OR_HEADED.test(quote)) {
+    return false;
+  }
+  const key = squash(quote);
+  const holding = (text.match(/[^.!?\n]+[.!?]*/g) ?? []).filter((sentence) => squash(sentence).includes(key) || key.includes(squash(sentence)));
+  const heroes = names.flatMap((name) => words(name).slice(0, 1)).filter((name) => name.length >= 3).map((name) => squash(name));
+  const named = (sentence: string) => squash(sentence).split(" ").some((word) => heroes.includes(word));
+  return !(holding.length ? holding : [quote]).some((sentence) => PARTY_MOVES.test(sentence) || named(sentence));
+}
+
 // The claims that may act: shaped as their kind, asked for, quoting the
 // narration word for word, and naming only refs, spells, skills and
 // abilities the engine knows. Anything else is dropped, so an invented
@@ -838,7 +886,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
       // ("Do you cross to the pasture?").
       case "arrived": {
         const place = claim.place?.trim() ?? "";
-        if (!quoteAsks(context.text, claim.quote) && !(place && context.location && squash(place) === squash(context.location))) {
+        if (!quoteAsks(context.text, claim.quote) && !(place && context.location && samePlace(place, context.location)) && !onlySeen(context.text, claim.quote, [...context.party.values()])) {
           kept.push({ kind: "arrived", place, quote: claim.quote });
         }
         break;

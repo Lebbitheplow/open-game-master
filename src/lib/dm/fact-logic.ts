@@ -153,6 +153,96 @@ export function classifyCandidate(
   return sawSubject ? "supersedes" : "new";
 }
 
+// Who someone is and where a place lies must outlast the news about them.
+//
+// A new fact about a subject used to retire every earlier fact about it that
+// the memory call had not itself chosen to keep. So "Vesh is Maerin's
+// apprentice who has lived alone in the drowned quarter for 111 days" was
+// retired by "Vesh confirmed that something stood at Maerin's door", which
+// says nothing of who she is; a few turns later the narrator told the desk
+// Vesh "watched Maerin's apprentice carry books out of" (full arc run
+// 2026-12-26: ages, trades and grandfathers drifted the same way).
+//
+// The first fact play recorded about a person or a place is the one that
+// introduces them (of twelve subjects in that run's records, eleven), so it
+// is kept as the subject's founding fact: later news retires the other facts
+// about the subject, as before, and the founding one only when it speaks of
+// the same matter, which is an update of that very statement ("the bell fell
+// silent" after "the bell began tolling again"). A fact the memory call
+// itself says it replaces is still replaced: it read both. Off-screen
+// simulation lines found nothing.
+export type FiledFact = { id: string; category: FactCategory; subject: string; fact: string; source?: string; createdAt?: string };
+
+const FOUNDED: ReadonlySet<FactCategory> = new Set(["npc", "location"]);
+// One longer word in seven shared, the subject's own aside: the run's update
+// of a state shares 0.23 and its news about a person 0.07.
+const SAME_MATTER = 0.15;
+
+// Whether two facts about one subject speak of the same matter: their longer
+// words, the subject's own aside, overlap. "The bell fell silent" updates
+// "the bell began tolling again"; "Vesh confirmed something stood at the
+// door" does not update "Vesh is Maerin's apprentice".
+export function sameMatter(a: string, b: string, subject: string): boolean {
+  const named = new Set(textKey(subject).split(" "));
+  const words = (text: string) => new Set(textKey(text).split(" ").filter((word) => word.length > 3 && !named.has(word)));
+  const first = words(a);
+  const second = words(b);
+  if (!first.size || !second.size) {
+    return true;
+  }
+  let shared = 0;
+  for (const word of first) {
+    if (second.has(word)) {
+      shared += 1;
+    }
+  }
+  return shared / Math.min(first.size, second.size) >= SAME_MATTER;
+}
+
+// The founding fact of the candidate's subject that the candidate leaves
+// standing, by id; null when there is none or the candidate replaces it.
+export function foundingFactKept(candidate: FactCandidate, existing: readonly FiledFact[]): string | null {
+  const subject = normalizeSubject(candidate.subject);
+  if (!subject || !FOUNDED.has(candidate.category)) {
+    return null;
+  }
+  const filed = existing
+    .filter((fact) => fact.category === candidate.category && normalizeSubject(fact.subject) === subject && fact.source !== "simulation")
+    .sort((a, b) => (a.createdAt ?? "").localeCompare(b.createdAt ?? ""));
+  const founding = filed[0];
+  return founding && !sameMatter(candidate.fact, founding.fact, subject) ? founding.id : null;
+}
+
+// The facts on file about a person or a place this moment names, which the
+// fact sheet below left out: it holds the six newest a category, whoever is
+// in the scene, so the oldest facts, who someone is and where a place lies,
+// are the first to fall off it. They go in the per-turn part of the prompt
+// (prompt.ts), a few lines at most, oldest first. Only what the whole party
+// knows, by its subject named as written.
+export const SCENE_FACTS_MAX = 3;
+
+export function sceneFacts(facts: readonly FactLike[], shown: string, scene: string): string[] {
+  const named = ` ${textKey(scene)} `;
+  if (!named.trim()) {
+    return [];
+  }
+  const lines: string[] = [];
+  for (const fact of [...facts].reverse()) {
+    const subject = normalizeSubject(fact.subject);
+    if (!FOUNDED.has(fact.category) || fact.knownBy !== "party" || subject.length < 3 || !named.includes(` ${subject} `)) {
+      continue;
+    }
+    const line = `- ${fact.subject}: ${fact.fact}`;
+    if (!shown.includes(`${fact.subject}: ${fact.fact}`) && !lines.includes(line)) {
+      lines.push(line);
+    }
+    if (lines.length >= SCENE_FACTS_MAX) {
+      break;
+    }
+  }
+  return lines;
+}
+
 export const CATEGORY_LABELS: Record<FactCategory, string> = {
   location: "Places",
   npc: "People",

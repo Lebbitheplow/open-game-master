@@ -49,7 +49,7 @@ import { ARC_TURNING_HEADING, renderArcPrompt, renderedOpenSubArcs } from "@/lib
 import type { ArcTrace } from "@/lib/dm/arc-relevance";
 import type { LoreTrace } from "@/lib/dm/world-lore-logic";
 import { renderWorldArcsForPrompt } from "@/lib/dm/world-arc-logic";
-import { renderFactsForPrompt, type FactLike } from "@/lib/dm/fact-logic";
+import { renderFactsForPrompt, sceneFacts, type FactLike } from "@/lib/dm/fact-logic";
 import { companionCapabilityCue } from "@/lib/dm/companion-question";
 import { FIGHT_STATE_CUE, MOMENT_INSTRUCTION, splitAtMoment, splitAtRound, THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_ROUND_HEADING, THIS_TURN_HEADING } from "@/lib/prompt-boundary";
 import { closingVarietyNote, repeatedClosing, repeatedSpeech, speechVarietyNote, withoutLineLabels } from "@/lib/dm/narration-tidy-logic";
@@ -1676,6 +1676,13 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       sections.push(
         `GM-only facts (players do not know these; never state them outright):\n${rendered.dmOnly}`,
       );
+    }
+    // Who and what this moment names, when the sheet above left them out
+    // (fact-logic.ts sceneFacts): with the moment, so the part of the prompt
+    // a narrator keeps between turns is not reordered by who is speaking.
+    const about = sceneFacts(state.facts, rendered.party, [state.currentLocation?.name ?? "", state.npcMomentText ?? ""].join("\n"));
+    if (about.length) {
+      moment.push(`On file about who and what this moment names (canon; keep to it):\n${about.join("\n")}`);
     }
   }
   if (state.npcs?.length) {

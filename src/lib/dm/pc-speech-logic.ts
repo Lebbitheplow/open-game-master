@@ -6,8 +6,9 @@
 // reader already says who speaks each quoted line (claims-logic.ts speaker),
 // so this costs no model call.
 //
-// A line is the player's when it shares a word with what the players wrote
-// this turn: the player's own quote told back, or what they declared put
+// A line is the player's when it shares a word with what its own
+// character's player wrote this turn: their own quote told back, or what they
+// declared put
 // into speech ("Sera fragt den Wirt nach Arbeit" told as "Habt Ihr Arbeit?").
 // Words are compared by their first five letters, so "fragt" and "frage"
 // are one, and stop words never count. A companion the GM plays is the GM's
@@ -35,18 +36,30 @@ const STEM = 5;
 
 const allWords = (text: string) => textKey(text).split(" ").filter(Boolean);
 
+// `wordsOf`: what the player of one character wrote this turn. A line is held
+// to its own character's player, not to the table: with four players posting
+// in a beat nearly every invented line shared a word with somebody's post,
+// and the narrator gave heroes lines nobody typed turn after turn ("I have
+// read this before, in the temple's own books", for a player who had only
+// written that he reads the door; full arc run 2026-12-26). Left out, the
+// whole table's words stand in, as before.
 export function unsaidPlayerLines(
   spoken: readonly SpokenLine[],
   players: ReadonlySet<string>,
   playerWords: readonly string[],
   stopWords: ReadonlySet<string>,
+  wordsOf?: (characterId: string) => readonly string[],
 ): SpokenLine[] {
-  const said = new Set(playerWords.flatMap((text) => searchWords(text, stopWords)).map((word) => word.slice(0, STEM)));
-  const every = new Set(playerWords.flatMap(allWords));
+  const heard = (texts: readonly string[]) => ({
+    said: new Set(texts.flatMap((text) => searchWords(text, stopWords)).map((word) => word.slice(0, STEM))),
+    every: new Set(texts.flatMap(allWords)),
+  });
+  const table = heard(playerWords);
   return spoken.filter((entry) => {
     if (entry.speaker.kind !== "pc" || !players.has(entry.speaker.id)) {
       return false;
     }
+    const { said, every } = wordsOf ? heard(wordsOf(entry.speaker.id)) : table;
     const content = searchWords(entry.line, stopWords);
     if (content.length) {
       return !content.some((word) => said.has(word.slice(0, STEM)));

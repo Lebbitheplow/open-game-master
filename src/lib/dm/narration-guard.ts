@@ -10,10 +10,13 @@ import { requestDmMessage } from "@/lib/dm/model";
 import { extractStoryText } from "@/lib/story-prompt";
 import { stripToolText } from "@/lib/dm/tool-text";
 import {
+  brokenGrapples,
   buildCorrectionPrompt,
   fightStartOwed,
   guardOutcomes,
+  movedParty,
   ruleClaims,
+  unmovedArrival,
   type Contradiction,
   type ResolvedOutcomes,
 } from "@/lib/dm/engine-boundary";
@@ -27,6 +30,9 @@ import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 import { guardGate, liveStateFor, readClaims, readMissedDeeds, turnOverFor } from "@/lib/dm/claims";
 import { exchangeWords } from "@/lib/dm/story-moves";
 import { lostBrackets } from "@/lib/language/spoken-words";
+import { noteUnmovedArrival } from "@/lib/dm/arrival-told";
+import { elsewhereBySheet, partingOwed } from "@/lib/dm/party-split";
+import { getCurrentLocation } from "@/lib/db/locations";
 import type { GuardKind, GuardOutcome, GuardReport } from "@/lib/narrator-quality";
 
 // The DB/model rim of the engine-boundary guard. The ruling lives in
@@ -84,7 +90,7 @@ async function readNarration(
   parts: readonly string[],
   partReads: ReadonlyMap<string, PartRead>,
   ritual?: RitualReadingHint,
-): Promise<{ contradictions: Contradiction[]; lines: SpokenLine[]; keptQuotes: string[]; deeds: DeedClaim[]; bonds: BondClaim[]; fight: FightClaim[]; unread: boolean }> {
+): Promise<{ contradictions: Contradiction[]; lines: SpokenLine[]; keptQuotes: string[]; deeds: DeedClaim[]; bonds: BondClaim[]; fight: FightClaim[]; arrival: ArrivalClaim | null; unread: boolean }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const kinds = guardKinds(campaign, outcomes, sheets);
   const waiting = turnOverFor(campaign.id, turn);
@@ -133,6 +139,20 @@ async function readNarration(
   if (!readFailed) {
     read.push(...(await readMissedDeeds(campaign, sheets, { label: `turn ${turn.id}`, text: unread.join("\n\n"), kinds: readKinds, claims: read, outcomes, words })));
   }
+  // An arrival told with nothing moving the party, on the parts no read in
+  // the loop was asked it of: the turn's last reply, which no correction can
+  // follow, and what was told after the one correction was spent. One narrow
+  // read, made only then; the next turn's GM reads a note for it
+  // (arrival-told.ts). Never in a fight, beside a move, or while the party is
+  // apart, where each scene has its own place.
+  const here =
+    !outcomes.liveFight && !movedParty(turn.conversation) && !partingOwed(campaign) && !elsewhereBySheet(campaign.id, sheets).size
+      ? getCurrentLocation(campaign.id)?.name
+      : undefined;
+  const unreadForArrival = here ? parts.filter((part) => !partReads.get(part)?.kinds.includes("arrived")) : [];
+  const arrivals = unreadForArrival.length
+    ? await readClaims(campaign, { label: `turn ${turn.id}`, text: unreadForArrival.join("\n\n"), kinds: ["arrived"], outcomes, sheets, location: here })
+    : [];
   // Words that tell the waiting character the turn is theirs ("It is your
   // turn.") hand nothing on and stay in the story (claims-logic.ts
   // englishOwnTurn).
@@ -144,10 +164,15 @@ async function readNarration(
   // The actual end-turn tools/control and the player's own words are handled
   // by the engine; narration is only checked and corrected here.
   return {
-    contradictions: ruleClaims(
-      claims.filter((claim) => kinds.includes(claim.kind) && claim.kind !== "deed"),
-      outcomes,
-    ),
+    contradictions: [
+      ...ruleClaims(
+        claims.filter((claim) => kinds.includes(claim.kind) && claim.kind !== "deed"),
+        outcomes,
+      ),
+      // A grapple the prose breaks while the board holds it: read from the
+      // words, since the reader has no claim for it.
+      ...(campaign.gameSettings.narrationGuard ? brokenGrapples(parts.join("\n\n"), liveStateFor(campaign.id), campaign.gameSettings.tableLanguage) : []),
+    ],
     lines: claims.flatMap((claim) => (claim.kind === "speaker" ? [spokenClaim(claim)] : [])),
     keptQuotes: waiting ? claims.flatMap((claim) => (claim.kind === "turn_over" ? [claim.quote] : [])) : [],
     // A deed is no contradiction: the turn notes the ones nothing recorded
@@ -156,6 +181,7 @@ async function readNarration(
     fight: claims.flatMap((claim) => (claim.kind === "fight_end" || claim.kind === "flees" || (claim.kind === "fight_start" && fightKinds.includes("fight_start")) ? [claim] : [])),
     // And the romantic moves and kindnesses (src/lib/dm/story-moves-settle.ts).
     bonds: claims.flatMap((claim) => (claim.kind === "bond" ? [claim] : [])),
+    arrival: here ? unmovedArrival(arrivals) : null,
     unread: failedRead && kinds.length > 0,
   };
 }
@@ -214,6 +240,7 @@ function kindsOf(contradictions: readonly Contradiction[], crossed: readonly str
 }
 
 type DeedClaim = Extract<NarrationClaim, { kind: "deed" }>;
+type ArrivalClaim = Extract<NarrationClaim, { kind: "arrived" }>;
 type FightClaim = Extract<NarrationClaim, { kind: "fight_start" | "fight_end" | "flees" }>;
 type BondClaim = Extract<NarrationClaim, { kind: "bond" }>;
 
@@ -299,6 +326,7 @@ export async function enforceEngineBoundary(
   ritual?: RitualReadingHint,
 ): Promise<GuardedNarration> {
   if (!turn.narrationParts.join("\n\n").trim()) {
+    noteUnmovedArrival(campaign, turn, null);
     return { spoken: [], deeds: [], guard: { outcome: "none", kinds: [] } };
   }
   // A line crossed is refused the same way a hit written on a miss is
@@ -307,6 +335,7 @@ export async function enforceEngineBoundary(
   const lines = campaign.gameSettings.safety?.lines ?? [];
   const read = await readNarration(campaign, turn, sheets, turn.narrationParts, partReads, ritual);
   const { lines: spoken, deeds, bonds, unread } = read;
+  noteUnmovedArrival(campaign, turn, read.arrival);
   cutHandOff(turn, read.keptQuotes);
   // What the table will read, and what a rewrite is asked to mend.
   const narration = turn.narrationParts.join("\n\n").trim();
@@ -444,6 +473,8 @@ export async function enforceEngineBoundary(
   // a killing the rewrite took out is noted against nobody, and a kindness it
   // still tells is recorded. A reading that failed leaves the first one's.
   const told = retold.unread ? { deeds, bonds } : { deeds: retold.deeds, bonds: retold.bonds };
+  // The rewrite is what stands: an arrival it no longer tells is owed no note.
+  noteUnmovedArrival(campaign, turn, retold.arrival);
   // finalize() renders the turn's dice cards between the last narration part
   // and the ones before it, so a multi-part turn keeps that shape: the rewrite
   // splits back at its final paragraph break rather than collapsing to one

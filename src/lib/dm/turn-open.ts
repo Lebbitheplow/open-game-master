@@ -49,6 +49,7 @@ import { stripToolText } from "@/lib/dm/tool-text";
 import { romanceSceneNotes } from "@/lib/dm/romance-scenes";
 import type { Speaker } from "@/lib/dm/speech";
 import { fightNoteAnswered } from "@/lib/dm/fight-told";
+import { arrivalNoteAnswered } from "@/lib/dm/arrival-told";
 import { textKey } from "@/lib/language/text-logic";
 import { conscienceSecretLines, souredLeaving } from "@/lib/dm/conscience";
 import { companionMomentBlock, settleCompanionLeaving } from "@/lib/dm/departure-turn";
@@ -487,7 +488,7 @@ export async function openTurn(
       // An out-of-character answer goes to the whole table, so its prompt
       // carries none of the storyteller's own secrets (src/lib/dm/viewer.ts).
       facts: listActiveFacts(campaignId)
-        .filter((fact) => (!oocOnly || (!isStorytellerFact(fact.knownBy) && !Array.isArray(fact.knownBy))) && inRealm(fact.realmId, scope) && !fightNoteAnswered(campaignId, fact.subject) && !regionalAway.has(fact.id))
+        .filter((fact) => (!oocOnly || (!isStorytellerFact(fact.knownBy) && !Array.isArray(fact.knownBy))) && inRealm(fact.realmId, scope) && !fightNoteAnswered(campaignId, fact.subject) && !arrivalNoteAnswered(campaignId, fact.subject) && !regionalAway.has(fact.id))
         .map((fact) => ({
           category: fact.category,
           subject: fact.subject,
