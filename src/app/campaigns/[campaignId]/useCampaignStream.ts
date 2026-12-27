@@ -73,6 +73,7 @@ import { revealIsNews, STAGE_HEARD_MAX } from "@/lib/dice/roll-stage-logic";
 import type { WorkshopClass } from "@/lib/homebrew/class-data";
 import { useCampaignAppearance } from "@/lib/theme-mode";
 import { mergeOlder } from "@/lib/chronicle-jump-logic";
+import { volumeLocked } from "@/lib/media-level";
 
 export type DmStatus =
   | "idle"
@@ -850,7 +851,10 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
           // which is what makes it replayable.
           const messageId = String(payload.messageId ?? "");
           const url = String(payload.url ?? "");
-          if (messageId && url) {
+          // A device that takes its level through a gain cannot do that with
+          // a file still being written (media-level.ts): it waits for
+          // tts_ready, so the narration volume holds.
+          if (messageId && url && !volumeLocked()) {
             next.latestTts = { messageId, url, seq: 0, live: true };
           }
           return next;

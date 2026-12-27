@@ -1385,6 +1385,7 @@
     "lib/json-compression.ts#toLowerCase": [["key",1,"HTTP header name (protocol)"]],
     "lib/art-direction.ts#str-list": [["english-source",1,"the image prompt ODM writes"]],
     "lib/audio-devices.ts#str-list": [["key",1,"the names getUserMedia gives a missing device (OverconstrainedError, NotFoundError): browser error names"]],
+    "lib/media-level.ts#str-list": [["key",1,"DOM event names (the gestures that start sound)"]],
     "lib/auth.ts#str-eq": [["key",1,"URL scheme and HTTP Authorization scheme (protocol)"]],
     "lib/auth.ts#str-startsWith": [["key",1,"URL scheme and HTTP Authorization scheme (protocol)"]],
     "lib/auth.ts#toLowerCase": [["key",1,"HTTP header"]],

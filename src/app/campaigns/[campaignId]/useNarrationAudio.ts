@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { readStored } from "@/lib/safe-storage";
 import { registerOutput, releaseOutput } from "@/lib/audio-devices";
+import { armLevels, setMediaLevel } from "@/lib/media-level";
 import { AUDIO_PREF_FIELDS, hydrateAudioPrefs, writeAudioPref } from "@/lib/audio-prefs";
 
 // Plays DM narration audio (tts_ready events). Only events that arrive
@@ -104,6 +105,7 @@ export function useNarrationAudio(onBreak = false): NarrationAudio {
   // user touched a control first.
   useEffect(() => {
     hydrateAudioPrefs();
+    armLevels();
   }, []);
 
   // Unmount: the one element this hook owns stops and leaves the output
@@ -141,7 +143,7 @@ export function useNarrationAudio(onBreak = false): NarrationAudio {
   useEffect(() => {
     const follow = () => {
       if (audioRef.current) {
-        audioRef.current.volume = readVolume();
+        setMediaLevel(audioRef.current, readVolume());
       }
       if (readMuted()) {
         silence();
@@ -165,7 +167,7 @@ export function useNarrationAudio(onBreak = false): NarrationAudio {
     const clamped = Math.max(0, Math.min(1, next));
     writeAudioPref("narrationVolume", clamped);
     if (audioRef.current) {
-      audioRef.current.volume = clamped;
+      setMediaLevel(audioRef.current, clamped);
     }
   }, []);
 
@@ -207,7 +209,7 @@ export function useNarrationAudio(onBreak = false): NarrationAudio {
       setPlayingMessageId(id);
       setPlaybackFailure((current) => (current === id ? null : current));
       audio.src = src;
-      audio.volume = readVolume();
+      setMediaLevel(audio, readVolume());
       let retried = false;
       const start = () => {
         audio.play().catch((error: unknown) => {
