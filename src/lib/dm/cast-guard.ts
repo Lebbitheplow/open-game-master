@@ -54,7 +54,7 @@ import { publishPersisted } from "@/lib/events";
 import { advanceClock } from "@/lib/db/clock";
 import type { CharacterSheet, FullPatchSheetInput } from "@/lib/schemas/sheet";
 import { materialPatch } from "@/lib/dm/cast-material";
-import { freeCastCounter, signatureCounter, spendSignature } from "@/lib/dm/caster-features";
+import { freeCastCounter, signatureCounter, spendSignature } from "@/lib/dm/slotless-casts-logic";
 import { freeCastRestOf } from "@/lib/srd/feat-spells";
 import { debtComesDue } from "@/lib/dm/genre-a-slots";
 import { genreFreeCast, genreFreeCastPatch } from "@/lib/dm/genre-a-casts";

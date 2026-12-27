@@ -13,7 +13,7 @@
 // Pure; scripts/test-hand-engine.mjs drives it.
 import { heldSituational, SITUATIONAL_AC } from "@/lib/srd/situational-bonus";
 import { zoneFeetKey } from "@/lib/battlemap/zone-feet";
-import { casterStateProblem, componentProblem, focusProblem } from "@/lib/dm/cast-rules";
+import { castComponents, casterStateProblem, grantedCastOf } from "@/lib/dm/cast-rules";
 import { beforeFailedSave, deflectionCastProblem } from "@/lib/dm/ar-ws-deflection-mark";
 import type { PublicLastHit, PublicSave } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -182,7 +182,8 @@ function spellReaction(
     problem(casterStateProblem(sheet)),
     // Arcane Deflection's price bars a reaction spell too (ar-ws-deflection-mark.ts).
     problem(deflectionCastProblem(sheet, spell, facts?.level)),
-    problem(componentProblem(sheet, facts) ?? focusProblem(sheet, facts)),
+    // Its components as this caster makes them (hand-spells.ts asks the same).
+    problem(castComponents(sheet, facts, grantedCastOf(sheet, spell, facts)).problem),
     free?.free || slot ? null : { reason: free?.spent ?? t("{name} has no spell slot left for {spell}.", { name: sheet.name, spell }), spent: true },
     costGate("reaction", turn, fallen ? asTheyStood(sheet, hit) : sheet, spell, t),
   );

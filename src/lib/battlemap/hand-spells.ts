@@ -6,6 +6,7 @@ import { cardMetamagic } from "@/lib/dm/mt-srd-metamagic-logic";
 import { takesTheDead } from "@/lib/srd/dead-targets";
 import { BEST_EFFORT_NOTE, BEST_EFFORT_SHORT } from "@/lib/content/reading-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { signatureCounter } from "@/lib/dm/slotless-casts-logic";
 import { pointsForCard } from "@/lib/dm/ar-ws-points-offer";
 import { holdsCantripAttack } from "@/lib/dm/ar-ws-cantrip-attack";
 import { deflectionCastProblem } from "@/lib/dm/ar-ws-deflection-mark";
@@ -447,7 +448,9 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // bonus-action spell rule.
   const problem = (refusal: ToolError | null, spent = false): Gate => (refusal ? { reason: refusal.error, spent } : null);
   const components = castComponents(sheet, facts, grantedCastOf(sheet, name, facts), undefined);
-  const material = materialPlan(sheet, facts, { inFight: true, slotLevel: slotLevel ?? fact.level });
+  // The material as this caster needs it, too: none for a feature that casts
+  // without it, whatever the spell prints.
+  const material = materialPlan(sheet, components.facts, { inFight: true, slotLevel: slotLevel ?? fact.level });
   const slotRefusal =
     !stored && fact.level > 0 && !slot && !free?.free
       ? free?.spent
@@ -634,13 +637,18 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   );
 }
 
-// The free use a spell has this turn: a race's grant (its counter, or at
-// will) or a feat's free cast, while one is left, with the level it is cast
+// The free use a spell has this turn: a Signature Spell's, a race's grant (its
+// counter, or at will) or a feat's free cast, while one is left, with the level it is cast
 // at; `spent` says why a grant no slot can cast is out of uses. The Hand's
 // spell cards and its reaction cards (hand-react.ts) both read it, as the
 // cast guard spends it.
 export type FreeUse = { free: boolean; line: string; note?: string; spent?: string; castAt?: number };
 export function freeUseOf(sheet: CharacterSheet, name: string, facts: ReturnType<typeof bundledSpellFacts>, t: T = enT): FreeUse | null {
+  // A wizard's Signature Spell first, as the cast guard spends it: once until
+  // a short rest, at 3rd level.
+  if (signatureCounter(sheet, facts, undefined)) {
+    return { free: true, castAt: 3, line: t("Free {left}/{max}", { left: 1, max: 1 }), note: t("No slot: {left} of {max} free uses left until a {rest} rest.", { left: 1, max: 1, rest: t("short") }) };
+  }
   const grant = grantedCastOf(sheet, name, facts);
   if (grant?.slot === "free") {
     if (grantCastsFree(sheet, grant, facts, undefined)) {
