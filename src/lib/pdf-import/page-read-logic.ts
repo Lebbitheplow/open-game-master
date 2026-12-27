@@ -160,7 +160,10 @@ export function readPageFrom(source: PageSource): ReadPage {
     const t = item.transform;
     // Text set sideways (a spine, a copyright line up the margin) is not
     // part of the reading.
-    if (Math.abs(t[1]) > Math.abs(t[0]) * 0.05 || Math.abs(t[2]) > Math.abs(t[3]) * 0.05) continue;
+    // A baseline that is not level is turned text. One that is level with its
+    // letters leaning is a font slanted to stand for its italic, which is how
+    // many books set titles and read-aloud words: those are the book's own.
+    if (Math.abs(t[1]) > Math.abs(t[0]) * 0.05 || Math.abs(t[2]) > Math.abs(t[3]) * 0.6) continue;
     const [x, y] = toPage(t[4], t[5]);
     if (x < -5 || y < -5 || x > source.width + 5 || y > source.height + 5) continue;
     const size = Math.hypot(t[2], t[3]);

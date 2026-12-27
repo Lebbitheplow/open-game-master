@@ -1,0 +1,231 @@
+// The story of an imported adventure (src/lib/pdf-import/story-logic.ts) and
+// where it goes: a one-shot's background, premise and scenes read from its
+// headings with no model, landed as the GM's own, carried into a campaign
+// (its premise, its arc, its lore out of the players' sight) and answered by
+// Ask the GM. A player's imported one-shot had no backstory at any of these.
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import os from "node:os";
+import path from "node:path";
+import { PDFDocument } from "pdf-lib";
+import { openWorld } from "./lib/enforce-world.mjs";
+import { suite } from "./lib/enforce-harness.mjs";
+import { adventurePdf, oneShotPdf } from "./lib/pdf-fixture.mjs";
+import { readPdfInNode } from "./lib/pdf-read-node.mjs";
+
+const { test, finish } = suite("test-pdf-story");
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "odm-pdf-story-"));
+process.chdir(scratch);
+
+const PITCH = "Ships are steering onto the rocks in clear weather, and the harbour master will pay to learn why.";
+const requests = [];
+const server = http.createServer((req, res) => {
+  const chunks = [];
+  req.on("data", (chunk) => chunks.push(chunk));
+  req.on("end", () => {
+    if (req.method !== "POST") return void res.writeHead(404).end();
+    const body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    requests.push(body);
+    const system = String(body.messages[0].content);
+    const content = system.includes("answering a question at the table")
+      ? '{"answer":"There is one.","scope":"story","citations":[]}'
+      : JSON.stringify({ pitch: PITCH, scenes: [{ title: "The keeper's grief", kind: "backstory", summary: "A retelling." }] });
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ choices: [{ index: 0, message: { role: "assistant", content }, finish_reason: "stop" }] }));
+  });
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+process.env.DEFAULT_TEXT_PROVIDER = "custom";
+process.env.OPENAI_COMPAT_BASE_URL = `http://127.0.0.1:${server.address().port}/v1`;
+process.env.OPENAI_COMPAT_MODEL = "stand-in";
+
+const world = await openWorld({ status: "lobby" });
+const { withoutShadows } = await import("../src/lib/pdf-import/layout-logic.ts");
+const { buildDraft, partyOf } = await import("../src/lib/pdf-import/draft-logic.ts");
+const { withStory, wordlessPages } = await import("../src/lib/pdf-import/story-logic.ts");
+const { startImportJob } = await import("../src/lib/pdf-import/job.ts");
+const { landImport } = await import("../src/lib/pdf-import/land.ts");
+const { reviewView } = await import("../src/lib/pdf-import/view.ts");
+const pdfImports = await import("../src/lib/db/pdf-imports.ts");
+const { runContentImport } = await import("../src/lib/db/content-import.ts");
+const { PREP_KINDS } = await import("../src/lib/workshop/import-kinds.ts");
+const { getCampaignById, joinByInviteCode, updateCampaignInfo } = await import("../src/lib/db/campaigns.ts");
+const { insertLoreEntry, listLoreEntries } = await import("../src/lib/db/lore.ts");
+const { createWorkshop } = await import("../src/lib/db/workshops.ts");
+const { insertBeat } = await import("../src/lib/db/workshop-beats.ts");
+const { runAsk } = await import("../src/lib/dm/ask.ts");
+
+const reading = await readPdfInNode(await oneShotPdf(), { fileName: "salt-lantern.pdf" });
+const read = (from) => withStory(buildDraft(from, []));
+const beatsOf = (draft) => draft.records.filter((record) => record.kind === "beat");
+const section = (id, title, body, more = {}) => ({ id, title, path: [title], level: 1, pageStart: id, pageEnd: id, text: body, ...more });
+const drafted = (sections, more = {}) => ({ title: "The Test", premise: "", party: null, system: "5e", sections, records: [], ...more });
+const LONG = "The old king buried his brother alive beneath the hall, and told the court that he had sailed west. ";
+
+await test("A one-shot read with no model has its background, its scenes and a premise its players may read.", () => {
+  const draft = read(reading);
+  const [first, ...scenes] = beatsOf(draft);
+  assert.equal(first.data.beatKind, "backstory");
+  assert.equal(first.name, "Background");
+  assert.match(first.data.body, /Orsolya Venn put out the lamp[\s\S]*walked into the sea/);
+  assert.match(first.data.body, /They call the light the Salt Lantern\./, "slanted words were dropped as turned ones");
+  assert.doesNotMatch(first.data.body, /two hundred gold/);
+  assert.deepEqual(first.check, []);
+  assert.deepEqual(scenes.map((beat) => beat.name), ["A Light Under the Water", "The Drowned Stair", "What the Smugglers Kept", "Conclusion"]);
+  assert.ok(scenes.every((beat) => beat.data.beatKind === "event"));
+  // Words read to the players, never the background, the credits or a
+  // sidebar for the GM in the same tinted box.
+  assert.match(draft.premise, /^A green light swells/);
+  assert.deepEqual([draft.party?.level, draft.party?.levelTo], [4, 5]);
+  assert.deepEqual(beatsOf(withStory(draft)).map((beat) => beat.name), beatsOf(draft).map((beat) => beat.name), "a second pass changed the story");
+});
+
+await test("A title printed twice for its shadow is read once; words that only look alike are kept.", () => {
+  const run = (s, x, y, z = 20, w = s.length * 10) => ({ s, x, y, z, w });
+  const kept = (runs) => withoutShadows(runs).map((entry) => entry.s);
+  assert.deepEqual(kept([run("Background", 50, 100), run("Background", 51, 101)]), ["Background"]);
+  assert.deepEqual(kept([run("The", 50, 100), run("The Mill", 50, 100), run("Mill", 91, 101)]), ["The Mill"]);
+  assert.deepEqual(kept([run("l", 50, 100, 20, 4), run("l", 54, 100, 20, 4)]), ["l", "l"]);
+  assert.deepEqual(kept([run("no", 50, 100), run("no", 80, 100), run("no", 50, 125)]), ["no", "no", "no"]);
+});
+
+await test("A background is found by its name in the book's language; without one the book's summary stands in and says so.", () => {
+  for (const title of ["Adventure Background", "Backstory", "The Story So Far", "What Happened Before", "Vorgeschichte", "Trasfondo", "Contexte"]) {
+    const [card] = beatsOf(withStory(drafted([section(1, "Welcome", LONG.repeat(4)), section(2, title, LONG.repeat(4))])));
+    assert.deepEqual([card.data.beatKind, card.pages, card.check.length], ["backstory", [2], 0], title);
+  }
+  const [guess] = beatsOf(withStory(drafted([section(1, "Credits", "Editor: A. Layout: B. Copyright C. ".repeat(8)), section(2, "Synopsis", LONG.repeat(4))])));
+  assert.deepEqual([guess.name, guess.pages], ["Background", [2]]);
+  assert.match(guess.check[0], /no section named Background/);
+  // A bold notice under the heading is part of it, not a heading of its own.
+  const [intro] = beatsOf(withStory(drafted([section(1, "The Adventure", LONG.repeat(4)), section(2, "Adventure Introduction", `**If you are a player, stop reading here! The rest of this document**\n\nis for the Game Master only.\n\n${"The dragon's eggs were moved to the cave by a storm. ".repeat(6)}`)])));
+  assert.match(intro.data.body, /^The dragon's eggs/);
+  // A skill on a hero's sheet, and a form's field, are not the story.
+  const sheet = withStory(drafted([section(1, "Synopsis", LONG.repeat(4)), section(9, "History", LONG.repeat(4)), section(10, "Background", "Soldier")]));
+  assert.deepEqual(beatsOf(sheet)[0].pages, [1]);
+});
+
+await test("A premise gives nothing away: with nothing read aloud it names the adventure, and notes on a world are not made into scenes.", () => {
+  const story = [section(1, "Background", LONG.repeat(4)), section(2, "The Hall", LONG.repeat(3)), section(3, "The Vault", LONG.repeat(3))];
+  const draft = withStory(drafted(story, { party: { size: 4, level: 3 } }));
+  assert.equal(draft.premise, "The Test, an adventure for characters of level 3.");
+  const notes = withStory(drafted([section(1, "The Hall", LONG.repeat(3)), section(2, "The Vault", LONG.repeat(3))], { format: "notes", premise: "My world." }));
+  assert.deepEqual([beatsOf(notes).length, notes.premise], [0, "My world."]);
+});
+
+await test("The party's levels are read the ways one-shots print them.", () => {
+  assert.deepEqual([partyOf("A fourth/fifth level adventure").level, partyOf("A fourth/fifth level adventure").levelTo], [4, 5]);
+  const spread = partyOf("for three to seven characters, levels 1 and 2");
+  assert.deepEqual([spread.level, spread.levelTo], [1, 2]);
+  assert.equal(partyOf("The second level of the tower is dark."), null);
+});
+
+await test("The numbered book keeps its chapters and gets a card for what came before.", async () => {
+  const draft = read(await readPdfInNode(await adventurePdf(), { fileName: "sunken-mill.pdf" }));
+  assert.equal(beatsOf(draft)[0].data.beatKind, "backstory");
+  assert.ok(beatsOf(draft).some((beat) => beat.name === "Chapter 1: The Drowned Village"));
+});
+
+// ---- the job, the landing and a campaign ----
+
+const account = { id: world.owner.id, isAdmin: true };
+async function imported(from, useModel) {
+  const item = pdfImports.createPdfImport({ userId: account.id, campaignId: null, fileName: "salt-lantern.pdf", title: "", pageCount: from.pageCount, outline: from.outline });
+  pdfImports.savePages(item.id, from.fonts, from.pages);
+  pdfImports.setImportState(item.id, { useModel });
+  startImportJob(item.id);
+  const started = Date.now();
+  while (["working", "ready"].includes(pdfImports.getPdfImport(item.id).state)) {
+    if (Date.now() - started > 30_000) throw new Error("the import never finished");
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
+  const done = pdfImports.getPdfImport(item.id);
+  assert.equal(done.state, "review", done.reason);
+  return done;
+}
+
+let workshopId = "";
+await test("Landed, the background is the GM's own page, pinned for the storyteller.", async () => {
+  const item = await imported(reading, false);
+  const landed = landImport(item, account, "workshop");
+  assert.ok(landed.workshopId, landed.error);
+  workshopId = landed.workshopId;
+  const page = listLoreEntries(workshopId).find((entry) => entry.body.includes("Orsolya Venn put out the lamp"));
+  assert.deepEqual([page.pinned, page.visibility, page.category], [true, "dm", "history"]);
+});
+
+const player = world.addUser("player");
+joinByInviteCode(player.id, world.campaign().inviteCode);
+await test("A campaign made from it opens with its premise, its arc and its background once, none of it on a player's screen.", () => {
+  const outcome = runContentImport({ sourceId: workshopId, campaignId: world.campaignId, selection: PREP_KINDS, houseRulesMode: "replace" });
+  assert.ok(!("error" in outcome), outcome.error);
+  const campaign = getCampaignById(world.campaignId);
+  assert.match(campaign.description, /^A green light swells/);
+  assert.match(campaign.storyArc.premise, /Orsolya Venn/);
+  assert.equal(campaign.storyArc.beats.length, 4);
+  const lore = listLoreEntries(world.campaignId);
+  assert.equal(lore.filter((entry) => entry.body.includes("Orsolya Venn put out the lamp")).length, 1, "the background came twice");
+  assert.deepEqual(lore.filter((entry) => entry.visibility !== "dm").map((entry) => entry.title), []);
+});
+
+await test("The storyboard alone still keeps a book's background from the players; a premise the table wrote is kept.", async () => {
+  const table = await openWorld({ status: "lobby", campaign: { description: "Our own words." } });
+  runContentImport({ sourceId: workshopId, campaignId: table.campaignId, selection: ["storyboard"], houseRulesMode: "replace" });
+  const [entry] = listLoreEntries(table.campaignId);
+  assert.deepEqual([entry.visibility, entry.pinned], ["dm", true]);
+  assert.equal(getCampaignById(table.campaignId).description, "Our own words.");
+  // A workshop of the GM's own is shared with the table as before.
+  const own = createWorkshop(world.owner.id, { title: "Mine" });
+  insertBeat(own.id, { kind: "backstory", title: "The old war", body: "Everyone at the table knows how the old war ended at the bridge.", links: {}, edges: [], x: 0, y: 0 });
+  runContentImport({ sourceId: own.id, campaignId: table.campaignId, selection: ["storyboard"], houseRulesMode: "replace" });
+  assert.equal(listLoreEntries(table.campaignId).find((page) => page.title === "The old war").visibility, "party");
+});
+
+await test("Asked for the backstory, the GM has it: whole for the lead, only that there is one for a player or an answer the table reads.", async () => {
+  insertLoreEntry({ campaignId: world.campaignId, category: "history", title: "The harbour", body: "Cold Quay was built on the bones of an older harbour.\n\n:::secret\nThe bones are giants.\n:::", tags: [], visibility: "party" });
+  const asked = async (userId, more = {}) => {
+    const before = requests.length;
+    const result = await runAsk({ campaignId: world.campaignId, userId, question: "What is the backstory of the harbour?", scope: "auto", ...more });
+    assert.equal(result.answer, "There is one.", JSON.stringify(result));
+    assert.ok(requests.length > before);
+    return requests.at(-1).messages.at(-1).content;
+  };
+  const lead = await asked(world.owner.id);
+  assert.match(lead, /\[premise\] What this campaign is about: A green light/);
+  assert.match(lead, /\[lore:Background\][^\n]*Orsolya Venn put out the lamp[^\n]*walked into the sea/);
+  assert.doesNotMatch(lead, /GM keeps more background/);
+  for (const seen of [await asked(player.id), await asked(world.owner.id, { forTable: true })]) {
+    assert.match(seen, /\[premise\] What this campaign is about: A green light/);
+    assert.match(seen, /older harbour/);
+    assert.doesNotMatch(seen, /Orsolya|giants|\[lore:Background\]/);
+    assert.match(seen, /The GM keeps more background to this story than the players have been told\. It exists/);
+  }
+  updateCampaignInfo(world.campaignId, { description: "" });
+  assert.doesNotMatch(await asked(player.id), /\[premise\]/);
+});
+
+await test("With a model the premise is its spoiler-free pitch, and the book's own background still opens the story.", async () => {
+  const item = await imported(reading, true);
+  const draft = pdfImports.readDraft(item.id);
+  assert.equal(draft.premise, PITCH);
+  assert.equal(beatsOf(draft)[0].name, "Background");
+  assert.match(beatsOf(draft)[0].data.body, /Orsolya Venn/);
+});
+
+await test("A scan with no words says so instead of failing or looking like a book with no story.", async () => {
+  const blank = await PDFDocument.create();
+  for (let page = 0; page < 3; page += 1) blank.addPage([612, 792]);
+  const scan = await readPdfInNode(await blank.save(), { fileName: "scan.pdf" });
+  for (const useModel of [false, true]) {
+    const item = await imported(scan, useModel);
+    assert.deepEqual(reviewView(pdfImports.readDraft(item.id)).wordless, { pages: 3, of: 3 });
+  }
+  assert.deepEqual(wordlessPages([{ runs: [] }, { runs: [{ s: "A page with its words on it." }] }]), { pages: 1, of: 2 });
+  // A cover and a map are any book's.
+  assert.equal(reviewView({ ...pdfImports.readDraft((await imported(reading, false)).id), wordless: { pages: 2, of: 6 } }).wordless, undefined);
+});
+
+world.close();
+server.close();
+finish();

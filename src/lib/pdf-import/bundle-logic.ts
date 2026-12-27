@@ -291,7 +291,8 @@ export function draftToBundle(draft: Draft, fileName: string, picture: PictureLo
       body: str(record.data.body),
       tags: strings(record.data.tags).slice(0, 20),
       visibility: record.data.visibility === "party" ? "party" : "dm",
-      pinned: false,
+      // The backstory (story-logic.ts).
+      pinned: record.data.pinned === true,
       style: "plain",
       image: image ? picture(str(image.data.picture)) : "",
     };

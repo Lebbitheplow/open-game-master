@@ -77,6 +77,8 @@ const SYSTEM = [
   '"scenes": [{"title", "kind" ("hook", "event", "encounter", "setting", "secret", "npc_moment" or "backstory"), "summary" (what happens and what the heroes can do), "place", "npc"}]',
   '"secrets": [{"title", "about" (the person, place or faction it is about), "notes", "knownBy" (names of people who know it)}]',
   '"links": [{"from", "to", "label" (a few words: "serves", "rival of", "member of", "lives in", "guards")}]',
+  'What happened before the adventure begins (its background or backstory) is a scene of kind "backstory", told in full in its summary.',
+  'One more key, "pitch": one string, two or three sentences the players may read before play: where the heroes are and why they set out. No secret, no twist, no villain they have not heard of. "" when these pages do not say how the adventure opens.',
   "Only named people go in npcs (not \"a guard\"). Only places with a name go in places. Creatures in encounters are named as their stat block is titled, one kind of creature per entry (\"Kobold\" with count 6, not \"6 kobolds\").",
   "The book may be written for any game (5th edition, an older edition, Old-School Essentials, Pathfinder): report what it says; the import turns it into SRD 5.1 terms.",
 ].join("\n");
@@ -132,6 +134,9 @@ export type ChunkFindings = {
   scenes: Array<Record<string, unknown>>;
   secrets: Array<Record<string, unknown>>;
   links: Array<{ from: string; to: string; label: string }>;
+  // What the players may be told before play; absent from a reply read
+  // before it was asked for.
+  pitch?: string;
 };
 
 export const NO_FINDINGS: ChunkFindings = { npcs: [], places: [], factions: [], items: [], encounters: [], scenes: [], secrets: [], links: [] };
@@ -228,6 +233,7 @@ export function readChunkReply(raw: string): ChunkFindings | null {
     links: list(parsed.links, 30)
       .map((item) => ({ from: str(item.from, 120), to: str(item.to, 120), label: str(item.label, 40) || "linked to" }))
       .filter((item) => item.from && item.to && textKey(item.from) !== textKey(item.to)),
+    pitch: nameOf(parsed.pitch, 600),
   };
 }
 
@@ -357,7 +363,9 @@ export function mergeFindings(draft: Draft, findings: Array<{ chunk: Chunk; foun
   }
   // The chapter cards stay as the story's headings, the model's scenes
   // between them in book order.
-  return { ...draft, records, links: dedupeLinks([...(draft.links ?? []), ...links]), secrets: [...(draft.secrets ?? []), ...secrets] };
+  // The first piece that says how the adventure opens is its opening pages.
+  const pitch = findings.map(({ found }) => found.pitch ?? "").find((text) => text.length >= 40) ?? draft.pitch;
+  return { ...draft, ...(pitch ? { pitch } : {}), records, links: dedupeLinks([...(draft.links ?? []), ...links]), secrets: [...(draft.secrets ?? []), ...secrets] };
 }
 
 function dedupeLinks(links: Array<{ from: string; to: string; label: string }>) {

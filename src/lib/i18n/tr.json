@@ -10576,6 +10576,7 @@
     "Those pages could not be read. Try the PDF again.": "Bu sayfalar okunamadı. PDF'yi yeniden deneyin.",
     "A page past the end of the book arrived.": "Kitabın sonunun ötesinde bir sayfa geldi.",
     "This book has more text than an import can read. Split the PDF and import it in parts.": "Bu kitapta bir içe aktarmanın okuyabileceğinden fazla metin var. PDF'yi bölün ve parçalar hâlinde içe aktarın.",
+    "{pages} of this book's {of} pages are pictures with no words an import can read. If it is a scan, put it through a text recognition (OCR) program and import it again.": "Bu kitabın {of} sayfasından {pages} tanesi, içe aktarmanın okuyabileceği hiçbir sözcük içermeyen resimler. Taranmış bir belgeyse onu bir metin tanıma (OCR) programından geçirip yeniden içe aktar.",
     "This import has its pictures already.": "Bu içe aktarmanın görselleri zaten var.",
     "That picture could not be read.": "Bu görsel okunamadı.",
     "A picture past the end of the book arrived.": "Kitabın sonunun ötesinde bir görsel geldi.",

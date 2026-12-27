@@ -10215,6 +10215,7 @@
     "Those pages could not be read. Try the PDF again.": "No se pudieron leer esas páginas. Prueba con el PDF de nuevo.",
     "A page past the end of the book arrived.": "Llegó una página más allá del final del libro.",
     "This book has more text than an import can read. Split the PDF and import it in parts.": "Este libro tiene más texto del que una importación puede leer. Divide el PDF e impórtalo por partes.",
+    "{pages} of this book's {of} pages are pictures with no words an import can read. If it is a scan, put it through a text recognition (OCR) program and import it again.": "{pages} de las {of} páginas de este libro son imágenes sin palabras que una importación pueda leer. Si es un escaneo, pásalo por un programa de reconocimiento de texto (OCR) e impórtalo de nuevo.",
     "This import has its pictures already.": "Esta importación ya tiene sus imágenes.",
     "That picture could not be read.": "No se pudo leer esa imagen.",
     "A picture past the end of the book arrived.": "Llegó una imagen más allá del final del libro.",

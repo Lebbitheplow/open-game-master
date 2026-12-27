@@ -150,6 +150,11 @@ export function PdfReview({
         </p>
       ) : null}
 
+      {review.wordless ? (
+        <p className="motion-pop mt-2 text-xs text-amber-200/90">
+          {t("{pages} of this book's {of} pages are pictures with no words an import can read. If it is a scan, put it through a text recognition (OCR) program and import it again.", review.wordless)}
+        </p>
+      ) : null}
       {review.modelNote ? <p className="motion-pop mt-2 text-xs text-amber-200/90">{review.modelNote}</p> : null}
       {review.modelFailed ? (
         <div className="motion-pop mt-1 flex flex-wrap items-center gap-2">

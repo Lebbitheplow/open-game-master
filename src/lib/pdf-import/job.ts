@@ -21,6 +21,7 @@ import { configuredDefaultStorySettings } from "@/lib/runtime-defaults";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { runInUsageScope } from "@/lib/usage/scope";
 import { settleItemsAndSpells, settleMonsters } from "@/lib/pdf-import/equivalents";
+import { withStory, wordlessPages } from "@/lib/pdf-import/story-logic";
 import { settleNames } from "@/lib/pdf-import/matches";
 import { buildDraftFromBlocksSliced, buildDraftSliced, withoutExtension, type Draft } from "@/lib/pdf-import/draft-logic";
 import { DOCUMENT_LORE_FLOOR, documentBlocks, documentFormatOf, notesAsChapters } from "@/lib/doc-import/document-logic";
@@ -128,6 +129,8 @@ async function runImport(id: string): Promise<void> {
         return;
       }
       draft = await buildDraftSliced({ fileName: item.fileName, title: item.title, pageCount: item.pageCount, outline: readOutline(id), fonts: readFonts(id), pages }, describePictures(pages, readPictures(id), readOutline(id)));
+      const wordless = wordlessPages(pages);
+      if (wordless.pages) draft.wordless = wordless;
     }
     settleMonsters(draft);
     settleItemsAndSpells(draft);
@@ -143,10 +146,12 @@ async function runImport(id: string): Promise<void> {
     settleItemsAndSpells(draft);
     setImportState(id, { step: "Matching creatures to SRD 5.1" });
     await settleNames(draft, draft.model?.used ? (asks) => pickEquivalents(item, asks) : null);
+    draft = withStory(draft);
     saveDraft(id, draft);
   } else if (!draft.settled) {
     await settleNames(draft, null);
     draft.settled = true;
+    draft = withStory(draft);
     saveDraft(id, draft);
   }
   if (cancelled(id)) return;
@@ -167,6 +172,8 @@ async function readWithModel(item: PdfImport, draft: Draft): Promise<Draft | nul
   const settings = settingsFor(item);
   const window = await utilityContextTokens(settings).catch(() => 16_384);
   const chunks = chunksOf(draft.sections, chunkChars(window));
+  // Pictures of pages and no words: nothing to ask a model about.
+  if (!chunks.length) return { ...draft, model: { used: false, chunks: 0, failed: 0, note: "" } };
   const outline = draft.sections.filter((section) => section.level === 1).map((section) => section.title);
   // Answers are kept by what the piece holds, not its place in the book: a
   // model with another window cuts the book differently, and its pieces

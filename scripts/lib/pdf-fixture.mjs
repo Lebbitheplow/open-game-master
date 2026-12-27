@@ -7,7 +7,7 @@
 // with pdf-lib so the suites need no binary fixture.
 
 import { deflateSync } from "node:zlib";
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
+import { degrees, PDFDocument, rgb, StandardFonts } from "pdf-lib";
 
 const crcTable = Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -265,4 +265,81 @@ export async function oldSchoolPdf() {
   creature("Starved Grey Ooze", "AC 8 [11], HD 3* (13hp), Att 1 x touch (2d8), THAC0 17 [+2], MV 10' (3'), SV D12 W13 P14 B15 S16 (2), ML 12, AL Neutral, XP 50");
   creature("Skeleton", "AC 7 [12], HD 1 (4hp), Att 1 x weapon (1d6), THAC0 19 [0], MV 60' (20'), SV D12 W13 P14 B15 S16 (1), ML 12, AL Chaotic, XP 10");
   return Buffer.from(await doc.save());
+}
+
+// A short one-shot, laid out as small publishers lay them out: titles set
+// with a drop shadow (printed twice), the credits before anything else, the
+// background inside an "Introduction", scenes with titles and no numbers,
+// a GM's sidebar in the same tinted box as the read-aloud text, and a hero's
+// sheet at the back whose skills include History. Original content.
+export async function oneShotPdf() {
+  const doc = await PDFDocument.create();
+  doc.setTitle("The Salt Lantern");
+  const serif = await doc.embedFont(StandardFonts.TimesRoman);
+  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  let page;
+  let y;
+  const open = () => {
+    page = doc.addPage([W, H]);
+    y = 730;
+  };
+  const title = (text, size) => {
+    page.drawText(text, { x: 55.2, y: y - 1.2, size, font: bold, color: rgb(0.6, 0.6, 0.6) });
+    page.drawText(text, { x: 54, y, size, font: bold });
+    y -= size * 1.6;
+  };
+  const prose = (text, boxed = false) => {
+    const lines = [];
+    let line = "";
+    for (const word of text.split(/\s+/)) {
+      const next = line ? `${line} ${word}` : word;
+      if (serif.widthOfTextAtSize(next, 10) > 480 && line) {
+        lines.push(line);
+        line = word;
+      } else line = next;
+    }
+    lines.push(line);
+    if (boxed) page.drawRectangle({ x: 48, y: y - lines.length * 12.5 + 4, width: 500, height: lines.length * 12.5 + 12, color: rgb(0.91, 0.86, 0.75) });
+    for (const entry of lines) {
+      page.drawText(entry, { x: 56, y, size: 10, font: serif });
+      y -= 12.5;
+    }
+    y -= boxed ? 20 : 10;
+  };
+
+  open();
+  y = 560;
+  title("The Salt Lantern", 36);
+  prose("A fourth/fifth level adventure for a single evening.");
+  open();
+  title("Credits", 22);
+  prose("Lead designer: A. Writer. Editor: B. Reader. Layout and art director: C. Setter. Cartography: D. Mapper. Playtesters: the whole harbour. Copyright the authors, all rights reserved. Published by nobody at all, for the sake of a test that reads it.");
+  open();
+  title("Introduction", 22);
+  prose("This adventure is written for one evening of play. It can be set on any coast the Game Master likes.");
+  title("Background", 15);
+  prose("Ten years ago the lighthouse keeper Orsolya Venn put out the lamp on the night the grain fleet came home, because the smugglers of Cold Quay had taken her son. Forty sailors drowned on the Teeth.");
+  prose("The smugglers never gave the boy back. Orsolya walked into the sea with the lamp in her arms, and she has burned beneath the water ever since, calling ships onto the rocks until somebody tells her where he lies.");
+  // Words leaning in a font with no italic of its own.
+  page.drawText("They call the light the Salt Lantern.", { x: 56, y, size: 10, font: serif, ySkew: degrees(10) });
+  y -= 24;
+  title("Adventure Hook", 15);
+  prose("The harbour master of Cold Quay offers two hundred gold pieces to anyone who can say why three ships in a month have steered straight for the Teeth in clear weather.");
+  prose("Running the adventure: the characters should reach the lighthouse before midnight, and the Game Master decides how rough the sea is on the way.", true);
+  open();
+  title("A Light Under the Water", 22);
+  prose("The adventure begins on the quay at dusk, as a fourth ship turns toward the rocks while its crew stand smiling at the rail.");
+  prose("A green light swells beneath the black water, and for a moment you smell lamp oil and hear a woman calling a name you do not know.", true);
+  title("The Drowned Stair", 22);
+  prose("The lighthouse door is barred with driftwood. Inside, the stair goes down where it should go up, and every step below the seventh is under the sea.");
+  title("What the Smugglers Kept", 22);
+  prose("In the cellar of the Gull and Anchor the party can find the boy's sea chest, his letters, and the name of the man who buried him.");
+  open();
+  title("Conclusion", 22);
+  prose("If Orsolya learns where her son lies she lets the lamp go out for good. If she is destroyed instead, the Teeth stay dark and the drowned go on calling.");
+  open();
+  title("Maren, Sea-Born Scout", 22);
+  title("History", 15);
+  prose("Add your Intelligence modifier and your proficiency bonus when you try to recall lore about old wars, lost kingdoms and the great families of the coast.");
+  return doc.save();
 }

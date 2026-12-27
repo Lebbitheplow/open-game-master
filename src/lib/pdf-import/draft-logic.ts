@@ -60,6 +60,10 @@ export type Draft = {
   // SRD 5.1 terms either way (equivalents.ts).
   system?: BookSystem;
   premise: string;
+  // The model's spoiler-free pitch, for the premise (story-logic.ts).
+  pitch?: string;
+  // Pages with no words on them, when the book has any (a scan).
+  wordless?: { pages: number; of: number };
   party: { size: number; level: number; stated?: boolean; levelTo?: number } | null;
   records: DraftRecord[];
   // Each section's words, in order, for the model pass and the binder.
@@ -110,12 +114,21 @@ export function loreCategory(title: string): string {
 // The party a book is written for. The size is 4 when the book does not
 // say (a workshop needs one), and `stated` says whether it did; `levelTo`
 // is the top of a range ("levels 3 to 5").
-export function partyOf(text: string): { size: number; level: number; stated?: boolean; levelTo?: number } | null {
+const LEVEL_WORDS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
+export function partyOf(printed: string): { size: number; level: number; stated?: boolean; levelTo?: number } | null {
+  // "A fourth/fifth level adventure" as the digits the patterns read.
+  const text = printed.replace(new RegExp(`\\b(${LEVEL_WORDS.join("|")})(?=(?:\\s*(?:/|-|to|or|and)\\s*(?:${LEVEL_WORDS.join("|")}))?[-\\s]+level\\b)`, "gi"), (word) => {
+    const n = LEVEL_WORDS.indexOf(word.toLowerCase()) + 1;
+    return `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"}`;
+  });
   const words: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8 };
   const level =
     /\b(\d{1,2})(?:st|nd|rd|th)[-\s]level\s+(?:player\s+)?(?:characters|adventurers|heroes|party)\b/i.exec(text) ??
     /\b(?:characters|adventurers|heroes|party)\s+of\s+(\d{1,2})(?:st|nd|rd|th)\s+level\b/i.exec(text) ??
-    /\bfor\s+(?:characters\s+of\s+)?levels?\s+(\d{1,2})\s*(?:[–—-]|to)\s*(\d{1,2})\b/i.exec(text);
+    /\bfor\s+(?:characters\s+of\s+)?levels?\s+(\d{1,2})\s*(?:[–—-]|to)\s*(\d{1,2})\b/i.exec(text) ??
+    // "three to seven characters, levels 1 and 2", "a 4th/5th level adventure".
+    /\b(?:characters|adventurers|heroes|party),?\s+(?:of\s+)?levels?\s+(\d{1,2})(?:\s*(?:[–—-]|to|and|or)\s*(\d{1,2}))?\b/i.exec(text) ??
+    /\b(\d{1,2})(?:st|nd|rd|th)(?:\s*(?:\/|-|to|or|and)\s*(\d{1,2})(?:st|nd|rd|th))?[-\s]level\s+(?:adventure|one[-\s]shot|quest|module)\b/i.exec(text);
   if (!level) return null;
   const value = Number(level[1]);
   if (!value || value > 20) return null;

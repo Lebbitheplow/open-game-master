@@ -289,8 +289,13 @@ export function compileBoard(beats: Beat[], clues: Clue[] = [], elsewhere: Reado
   const premiseNode =
     ordered.find((node) => node.kind === "backstory") ??
     ordered.find((node) => node.kind === "setting");
+  // A backstory is prose of several paragraphs, and its first alone can be a
+  // line of scene-setting: the arc is told as much of it as it holds.
   compiled.premise = premiseNode
-    ? beatLine(premiseNode.title, premiseNode.body).slice(0, 600)
+    ? (premiseNode.kind === "backstory" && premiseNode.body.trim()
+        ? `${premiseNode.title}: ${premiseNode.body.replace(/\s+/g, " ").trim()}`
+        : beatLine(premiseNode.title, premiseNode.body)
+      ).slice(0, 600)
     : "";
 
   // Counted from the CARDS rather than from the output, because two kinds

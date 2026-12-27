@@ -362,7 +362,43 @@ function tableRun(lines: Line[], from: number): number {
   return end;
 }
 
-export function* layoutWork(pages: ReadPage[], fonts: ReadFont[]): Generator<void, Block[]> {
+// A title set with a drop shadow or an outline is printed twice, a hair
+// apart and sometimes cut into other pieces, and was read as both:
+// "BackgroundBackground", a heading no reader below would know. A run whose
+// words another run already prints over the same place is dropped. Letters
+// set one at a time ("ll") sit beside each other, so they are never it.
+const SHADOW_ROW = 12;
+export function withoutShadows(runs: Run[]): Run[] {
+  const rows = new Map<number, Run[]>();
+  const dropped = new Set<Run>();
+  // The longest first, so a piece is held against the whole it belongs to.
+  for (const run of [...runs].sort((a, b) => b.s.trim().length - a.s.trim().length)) {
+    const words = run.s.trim();
+    if (!words || run.w <= 0) continue;
+    const reach = run.z * 0.25;
+    const over = (other: Run) =>
+      Math.abs(other.y - run.y) <= reach &&
+      Math.abs(other.z - run.z) <= other.z * 0.35 &&
+      Math.min(other.x + other.w, run.x + run.w) - Math.max(other.x, run.x) >= run.w * 0.6 &&
+      other.s.includes(words);
+    let shadow = false;
+    for (let row = Math.floor((run.y - reach) / SHADOW_ROW); row <= Math.floor((run.y + reach) / SHADOW_ROW) && !shadow; row += 1) shadow = (rows.get(row) ?? []).some(over);
+    if (shadow) {
+      dropped.add(run);
+      continue;
+    }
+    const row = Math.floor(run.y / SHADOW_ROW);
+    rows.set(row, [...(rows.get(row) ?? []), run]);
+  }
+  return dropped.size ? runs.filter((run) => !dropped.has(run)) : runs;
+}
+
+export function* layoutWork(printed: ReadPage[], fonts: ReadFont[]): Generator<void, Block[]> {
+  const pages: ReadPage[] = [];
+  for (const page of printed) {
+    pages.push({ ...page, runs: withoutShadows(page.runs) });
+    yield;
+  }
   const body = bodySize(pages);
   const furniture = yield* furnitureWork(pages);
   const perPage: Array<{ page: ReadPage; lines: Line[] }> = [];

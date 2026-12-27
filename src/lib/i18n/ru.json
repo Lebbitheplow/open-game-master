@@ -9910,6 +9910,7 @@
     "This answer cites nothing on file. Treat it as a starting point and check it against a book before it settles anything at the table.": "В ответе нет ссылок на имеющиеся материалы. Считайте его отправной точкой и сверьтесь с книгой, прежде чем применять его за игровым столом.",
     "This archive failed verification.": "Проверка архива не пройдена.",
     "This book has more text than an import can read. Split the PDF and import it in parts.": "В этой книге слишком много текста для одного импорта. Разделите PDF и импортируйте по частям.",
+    "{pages} of this book's {of} pages are pictures with no words an import can read. If it is a scan, put it through a text recognition (OCR) program and import it again.": "Страниц без текста, который может прочитать импорт: {pages} из {of}, это только изображения. Если это скан, обработайте его программой распознавания текста (OCR) и импортируйте снова.",
     "This builder does not offer {who}'s {what}: a table's own content, or a row this server no longer has. The save waits until you pick on purpose. Leave without saving to keep {them} as stored.": "В этом редакторе недоступны {what} персонажа {who}: собственные материалы стола или запись, которой больше нет на сервере. Сохранение подождёт, пока вы сделаете явный выбор. Выйдите без сохранения, чтобы оставить {them} как прежде.",
     "This campaign has ended": "Эта кампания завершена",
     "This campaign has ended. The story stays here to read.": "Эта кампания завершена. История осталась доступна для чтения.",

@@ -47,6 +47,9 @@ export type ReviewView = {
   premise: string;
   party: Draft["party"];
   modelNote: string;
+  // Set when half the pages or more hold no words an import can read: a
+  // scan. A cover and a few full-page maps are any book's.
+  wordless?: { pages: number; of: number };
   modelUsed: boolean;
   // Pieces of the book the model could not read, which reading again asks
   // for once more.
@@ -167,6 +170,7 @@ export function reviewView(draft: Draft): ReviewView {
     premise: draft.premise,
     party: draft.party,
     modelNote: draft.model?.note ?? "",
+    ...(draft.wordless && draft.wordless.pages * 2 >= draft.wordless.of ? { wordless: draft.wordless } : {}),
     modelUsed: draft.model?.used ?? false,
     modelFailed: draft.model?.failed ?? 0,
     records: draft.records.map((record) => ({
