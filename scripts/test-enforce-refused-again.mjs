@@ -87,6 +87,24 @@ await test("What the last call is told: each tool whose latest answer for a char
   assert.equal(undoneLine([{ ...wind, result: { healed: 9 } }, { name: "request_roll", args: { characterId: "pc-1" }, result: null }], known), null);
 });
 
+await test("A call that was only at fault was never tried: the last call is told so, and never to tell what stopped it (the run's improvised action told as a fall no die rolled).", () => {
+  const known = [{ id: "pc-1", name: "Pip Tansy" }];
+  const improvise = { name: "take_action", args: { characterId: "pc-1", action: "improvise" } };
+  const fault = undoneLine([{ ...improvise, result: { error: 'The narration of this place never shows "skids", "slams". Nothing was spent.', retry: true } }], known);
+  assert.match(fault, /Nothing of it was tried in the story/);
+  assert.match(fault, /Never tell it as an attempt that failed/);
+  assert.ok(!fault.includes("what stopped this"), fault);
+  assert.equal(fault.split("\n").length, 1);
+  // The game saying no is a real stop, told as one.
+  const ruling = undoneLine([{ ...improvise, result: { error: "The thing is 60 ft from Pip Tansy, who can reach 30 ft.", refused: "rules" } }], known);
+  assert.match(ruling, /what stopped this if the table should know/);
+  assert.ok(!ruling.includes("Nothing of it was tried"), ruling);
+  // One of each: the fault is still never told as a failure.
+  const both = undoneLine([{ ...improvise, result: { error: "Refused by the rules.", refused: "rules" } }, { name: "grant_item", args: { characterId: "pc-1" }, result: { error: "Unknown characterId.", retry: true } }], known);
+  assert.match(both, /only at fault was never tried/);
+  assert.match(both, /what stopped this/);
+});
+
 // ---- the turn loop ----
 
 await test("Second Wind with no use left, sent three times: the second and third copies are answered as the same call, with the first refusal.", async () => {

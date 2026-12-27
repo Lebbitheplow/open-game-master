@@ -394,6 +394,46 @@ await test("the counter trades only where the party stands, as the Market lists;
   assert.equal((await world.invoke("buy_item", { characterId: hero.id, shop: "Town Counter", item: "Rope" })).ok, true);
 });
 
+// The arc run of 2026-12-26 (F37): two heroes bought at the Market's counter
+// while the GM wrote; the GM then bought the same goods again, was told the
+// shop "does not stock" them, and narrated both purchases as failed.
+await test("a trade at the counter leaves a line in the chat, and a GM who then buys what the shelf just ran out of is told the trade is made", async () => {
+  const { listRecentMessages } = await import("../src/lib/db/messages.ts");
+  const world = await openWorld();
+  world.addHero({ name: "Lead" });
+  const player = world.addUser("buyer");
+  const hero = world.addHero({ user: player, name: "Tobin", gold: 100, copper: 0, equipment: [] });
+  const r = await routesOf(world);
+  const row = upsertCurrentLocation({ campaignId: world.campaignId, name: "Harrowmere market row" });
+  const physic = shops.insertShop(world.campaignId, {
+    name: "The Last Physic", kind: "apothecary", size: "town", markup: 1, locationId: row.id, locationName: row.name,
+    stock: [{ itemName: "Potion of Healing", qty: 1, priceCp: 5000, note: "" }, { itemName: "Antitoxin (Vial)", qty: 2, priceCp: 5000, note: "" }],
+  });
+  const said = () => listRecentMessages(world.campaignId, 8).filter((message) => message.authorType === "system").map((message) => message.content);
+  assert.equal((await as(world, player, r.trade, "POST", { action: "buy", item: "Potion of Healing" }, { shopId: physic.id })).status, 200);
+  assert.ok(said().includes("Tobin buys Potion of Healing at The Last Physic for 50 gp."), said().join(" | "));
+  assert.equal(world.sheet(hero.id).gold, 50);
+  // The GM's purchase of the same thing: the trade that was made, and nothing moves.
+  const again = await world.invoke("purchase", { characterId: hero.id, action: "buy", item: "Potion of Healing", shop: "The Last Physic" });
+  assert.equal(again.ok, true, again.error);
+  assert.equal(again.result.already, true);
+  assert.match(again.result.note, /Tobin already bought this at The Last Physic a moment ago, at its counter, for 50 gp/);
+  assert.match(again.result.note, /Nothing changed hands now/);
+  assert.equal(world.sheet(hero.id).gold, 50, "paid once");
+  assert.equal(world.sheet(hero.id).equipment.find((item) => item.name === "Potion of Healing")?.qty, 1, "and one potion in the pack");
+  // Must not trip: what was never sold is still not stocked, and the counter
+  // itself sells only its shelf.
+  const never = await world.invoke("purchase", { characterId: hero.id, action: "buy", item: "Wyvern poison", shop: "The Last Physic" });
+  assert.match(never.error ?? "", /does not stock "Wyvern poison"/);
+  assert.equal((await as(world, player, r.trade, "POST", { action: "buy", item: "Potion of Healing" }, { shopId: physic.id })).status, 409);
+  // A sale says so too; the GM's own trades write no line (its narration tells them).
+  assert.equal((await as(world, player, r.trade, "POST", { action: "sell", item: "Potion of Healing" }, { shopId: physic.id })).status, 200);
+  assert.ok(said().some((line) => /^Tobin sells Potion of Healing at The Last Physic for /.test(line)), said().join(" | "));
+  const lines = said().length;
+  assert.equal((await world.invoke("buy_item", { characterId: hero.id, shop: physic.id, item: "Antitoxin (Vial)" })).ok, true);
+  assert.equal(said().length, lines, "the GM's own purchase added a line");
+});
+
 await test("a party that is nowhere trades at the shops that are nowhere too, as open_shop opens them, and at no other", async () => {
   const world = await openWorld();
   world.addHero({ name: "Lead" });

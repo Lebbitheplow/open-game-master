@@ -264,6 +264,13 @@ button:hover > .rail-glyph { filter: none; opacity: 1; }
   background: linear-gradient(90deg, transparent, rgba(212, 171, 58, 0.35));
 }
 .session-sysline::after { scale: -1 1; }
+/* A system line arrives as the narration and the players' lines do: it is
+   how a purchase at the counter, a stash move or a turn passing reaches the
+   rest of the table, and it used to pop in with no motion at all. */
+.session-sysline { animation: fade-up var(--dur-move) var(--ease-settle) both; }
+@media (prefers-reduced-motion: reduce) {
+  .session-sysline { animation: none; }
+}
 
 /* The "Previously" recap that opens a session: a card at narration weight,
    upright and as bright as the story, where the faint italic of a system

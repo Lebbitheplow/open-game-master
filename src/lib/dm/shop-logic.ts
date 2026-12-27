@@ -62,6 +62,24 @@ export const MARKUP_STEPS = [0.8, 0.9, 1, 1.1, 1.25, 1.5, 2] as const;
 export const SIZE_MARKUP: Record<ShopSize, number> = { hamlet: 1.25, village: 1.1, town: 1, city: 1 };
 export const SIZE_STOCK_LINES: Record<ShopSize, number> = { hamlet: 6, village: 10, town: 16, city: 24 };
 
+// The dearest thing a shelf stocks by chance, by the size of the place, in
+// copper; null for no ceiling. A fishing town's apothecary rolled purple
+// worm poison at 2,000 gp beside wyvern and drow poison (arc run
+// 2026-12-26, F36): nothing held a rolled line to what such a place trades
+// in. A hamlet's shelf still has its healing potion (50 gp), a village's a
+// common magic item (100 gp) and a town's splint or half plate; plate, a
+// spyglass and the dear poisons want a city, or a seller the story provides
+// (a purchase with no shop named). A shelf its author wrote is never cut.
+export const SIZE_PRICE_CAP_CP: Record<ShopSize, number | null> = {
+  hamlet: 50 * COPPER_PER_GOLD,
+  village: 150 * COPPER_PER_GOLD,
+  town: 750 * COPPER_PER_GOLD,
+  city: null,
+};
+
+// How many lines of a shelf the prompt shows for each shop.
+export const SHELF_LINES_SHOWN = 12;
+
 // The skills a haggle may be made with. Persuasion is the ordinary one;
 // Intimidation leans on the keeper and Deception lies to them.
 export const HAGGLE_SKILLS = ["persuasion", "intimidation", "deception"] as const;
@@ -287,7 +305,8 @@ export function stockFromPool(
   const byName = (a: StockLine, b: StockLine) => compareNames(a.itemName, b.itemName);
   const staples = priced.filter((item) => item.staple).map(line).sort(byName);
   const picked: StockLine[] = [];
-  const remaining = priced.filter((item) => !item.staple);
+  const cap = SIZE_PRICE_CAP_CP[size];
+  const remaining = priced.filter((item) => !item.staple && (cap === null || item.cp <= cap));
   const want = Math.min(SIZE_STOCK_LINES[size], remaining.length);
   while (picked.length < want && remaining.length) {
     const [item] = remaining.splice(pickIndex(remaining, random), 1);
@@ -321,14 +340,21 @@ export function refillStock(stock: StockLine[], prepared: StockLine[]): StockLin
 // offered camels, galleys, a cow and Assassin's Blood. Magic items are priced
 // by rarity (src/lib/srd/magic-item-value.ts); an apothecary's are its
 // potions and oils, not a Periapt of Proof against Poison.
-export const KIND_POOL: Record<ShopKind, { kinds: Array<"weapon" | "armor" | "gear" | "magic_item">; match?: RegExp; staples?: RegExp; skip?: readonly string[] }> = {
+// The pack writes the SRD's flask of oil as "Lamp oil (flask)", so "oil"
+// alone at the head of a name never matched it and no general store ever
+// stocked oil: a GM told the table the shop had it, and the purchase was
+// refused (arc run 2026-12-26, F33).
+// An apothecary's shelf holds no poison but the gear list's basic vial
+// (keep): the others are contraband a keeper sells under the counter, when
+// the story has one who does (a purchase with no shop named).
+export const KIND_POOL: Record<ShopKind, { kinds: Array<"weapon" | "armor" | "gear" | "magic_item">; match?: RegExp; staples?: RegExp; skip?: readonly string[]; keep?: RegExp }> = {
   general: {
     kinds: ["gear"],
-    staples: /^(torch|rations|rope|waterskin|tinderbox|bedroll|backpack|oil(?! of)|candle|blanket)\b/i,
+    staples: /^(torch|rations|rope|waterskin|tinderbox|bedroll|backpack|(?:lamp )?oil(?! of)|candle|blanket)\b/i,
     skip: ["trade good", "poison", "waterborne vehicle", "land vehicle", "mount", "wondrous item"],
   },
   smith: { kinds: ["weapon", "armor"] },
-  apothecary: { kinds: ["gear", "magic_item"], match: /potion|antitoxin|healer|herb|oil|vial|acid|poison/i, skip: ["wondrous item", "ammunition"] },
+  apothecary: { kinds: ["gear", "magic_item"], match: /potion|antitoxin|healer|herb|oil|vial|acid|poison/i, skip: ["wondrous item", "ammunition", "poison"], keep: /^poison, basic\b/i },
   outfitter: { kinds: ["gear", "armor"], match: /pack|rope|tent|bedroll|rations|torch|lantern|cloak|boots|leather|climber|waterskin|backpack|tinder/i },
   curiosities: { kinds: ["magic_item"] },
 };
@@ -346,10 +372,14 @@ export function renderShopsForPrompt(shops: Array<Shop & { keeperName: string; s
     return "";
   }
   const lines = shops.slice(0, 4).map((shop) => {
-    const shelf = shop.stock
-      .slice(0, 12)
+    // The lines left out are counted, and the call that lists them named:
+    // shown twelve of twenty-five with no word of the rest, a GM told the
+    // table what the shelf "must" hold and was refused at the counter.
+    const more = shop.stock.length - SHELF_LINES_SHOWN;
+    const shelf = `${shop.stock
+      .slice(0, SHELF_LINES_SHOWN)
       .map((line) => `${line.itemName} x${line.qty} at ${formatPrice(askingPriceCp(line.priceCp, shop.markup))}`)
-      .join("; ");
+      .join("; ")}${more > 0 ? `; and ${more} more (open_shop lists the whole shelf)` : ""}`;
     const haggled = shop.haggles.map((deal) => {
       const paid = !deal.steps
         ? "pay these prices (the keeper held firm)"

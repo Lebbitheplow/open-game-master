@@ -145,7 +145,7 @@ export const actionTools: ToolDef[] = [
             type: "string",
             description: "Use an Object only: a carried object (consumables are use_item). Manacles or Thieves' Tools on a target bind, unlock or pick; captors out of a fight send Manacles and targetCharacterId alone.",
           },
-          scene: { type: "string", description: "Improvise (required): the thing used, in the narration's words." },
+          scene: { type: "string", description: "Improvise: the thing used, in the narration's words." },
           enemyId: {
             type: "string",
             description: "An enemy's Dash, Disengage, Dodge, Escape, Wake, Search or Rally: its exact enemyId from GAME STATE. Omit characterId; with Manacles it binds targetCharacterId.",

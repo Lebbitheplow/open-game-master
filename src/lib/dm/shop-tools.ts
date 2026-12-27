@@ -11,7 +11,7 @@ import { getActiveEncounter } from "@/lib/db/encounters";
 import { getCurrentLocation, listLocations, type CampaignLocation } from "@/lib/db/locations";
 import { getNpcById, getNpcByName } from "@/lib/db/npcs";
 import { perkPrice, shelfWithRanks, shopPerks } from "@/lib/dm/faction-standing";
-import { insertSheetAudit } from "@/lib/db/sheet-audit";
+import { insertSheetAudit, listAuditSince } from "@/lib/db/sheet-audit";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
 import { findShopNear, getShop, insertShop, listShops, listShopsAt, shopAtHand, updateShop } from "@/lib/db/shops";
 import { searchItems } from "@/lib/content";
@@ -58,6 +58,7 @@ import {
 } from "@/lib/dm/shop-logic";
 import { magicItemValue } from "@/lib/srd/magic-item-value";
 import { MINUTES_PER_DAY } from "@/lib/dm/calendar";
+import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { addCopper, formatCopper, formatPrice } from "@/lib/srd/currency";
@@ -198,7 +199,7 @@ export function stockPool(kind: string, levelUp = false): Array<{ name: string; 
     for (const item of packItemsOfKind(itemKind, levelUp)) {
       const magic = item.kind === "magic_item" ? magicItemValue(item) : undefined;
       const cost = magic === undefined ? item.cost : magic === null ? "" : `${magic.cp} cp`;
-      if (!cost || (spec.match && !spec.match.test(item.name)) || spec.skip?.includes(item.category) || seen.has(textKey(item.name))) {
+      if (!cost || (spec.match && !spec.match.test(item.name)) || (spec.skip?.includes(item.category) && !spec.keep?.test(item.name)) || seen.has(textKey(item.name))) {
         continue;
       }
       seen.add(textKey(item.name));
@@ -341,7 +342,7 @@ export function handleOpenShop(campaign: Campaign, rawArguments: string, random:
   });
   publishShops(campaign.id);
   announceShop(campaign.id, shop);
-  return { ok: true, shop: shop.name, reopened: false, restocked: false, lines: shop.stock.length, shelf: shelfLines(shop), ...unknownKeeper };
+  return { ok: true, shop: shop.name, reopened: false, restocked: false, lines: shop.stock.length, shelf: shelfLines(shop), note: NEW_SHELF_NOTE, ...unknownKeeper };
 }
 
 // The shop of this kind that the new shop's keeper already keeps in the same
@@ -375,9 +376,16 @@ function keptUnderAnotherName(campaignId: string, name: string, kind: string, ke
   return null;
 }
 
+// The whole shelf: the answer to open_shop is where the GM reads it in
+// full (GAME STATE shows the first lines and counts the rest).
 function shelfLines(shop: Shop): string[] {
-  return shop.stock.slice(0, 12).map((line) => `${line.itemName} x${line.qty} at ${formatPrice(askingPriceCp(line.priceCp, shop.markup))}`);
+  return shop.stock.map((line) => `${line.itemName} x${line.qty} at ${formatPrice(askingPriceCp(line.priceCp, shop.markup))}`);
 }
+
+// Said once, when a shop first opens: the shelf is rolled then, and what the
+// GM told of its wares before the call ("two vials of healing draught", for
+// a shelf that rolled one) is not on it.
+const NEW_SHELF_NOTE = "This is the whole shelf, stocked just now: wares told before the shop opened are not on it unless listed here. Tell the shelf as it is.";
 
 const buySchema = z.object({
   characterId: z.string().trim().min(1),
@@ -489,6 +497,14 @@ export function handleBuyItem(campaign: Campaign, rawArguments: string, at: Trad
   const perks = shopPerks(campaign.id, shop, sheet.id);
   const line = findStockLine(shelfWithRanks(shop, perks), args.item);
   if (!line) {
+    // Sold a moment ago, to someone of the party: the trade is done, and
+    // said so. The players buy at the Market's counter while the GM writes;
+    // told "does not stock", a GM narrated two purchases as failed that
+    // were paid for and in the packs (arc run 2026-12-26, F37).
+    const done = at.atCounter ? null : boughtJustNow(campaign, shop, args.item);
+    if (done) {
+      return done;
+    }
     // The GM's call is told where else the goods come from (issue 1317): a
     // peddler's wares were sent at the one shop standing here, refused, and
     // paid for with modify_gold alone. The Market's counter sells its shelf.
@@ -523,7 +539,52 @@ export function handleBuyItem(campaign: Campaign, rawArguments: string, at: Trad
   publishSheet(campaign, sheet.id);
   publishShops(campaign.id);
   publishEphemeral(campaign.id, "coins", { characterId: sheet.id, direction: "out", amountCp: total, at: Date.now() });
+  if (at.atCounter) {
+    announceTrade(campaign, `${sheet.name} buys ${line.itemName}${args.qty > 1 ? ` x${args.qty}` : ""} at ${shop.name} for ${formatPrice(total)}.`);
+  }
   return { ok: true, bought: line.itemName, qty: args.qty, paid: formatPrice(total), purse: formatCopper(paid.purse.gold * 100 + paid.purse.copper), note: alreadyInPack(sheet.name, true) };
+}
+
+// The purchase of this item at this shop that somebody of the party made in
+// the last half hour, as the answer to buying it again once the shelf has
+// run out of it: nothing moves, and the answer is the trade that was made.
+const JUST_NOW_MS = 30 * 60 * 1000;
+
+function boughtJustNow(campaign: Campaign, shop: Shop, item: string): ToolResult | null {
+  const since = new Date(Date.now() - JUST_NOW_MS).toISOString();
+  const sale = listAuditSince(campaign.id, since).findLast(
+    (entry) =>
+      entry.kind === "purchase" &&
+      !entry.revertedAt &&
+      entry.delta.action === "buy" &&
+      entry.delta.shop === shop.name &&
+      lineNamed([{ name: String(entry.delta.item ?? "") }], item) >= 0,
+  );
+  const buyer = sale ? getSheetById(sale.characterId) : null;
+  if (!sale || !buyer) {
+    return null;
+  }
+  const qty = Number(sale.delta.qty ?? 1);
+  const paid = formatPrice(Number(sale.delta.priceCp ?? 0) * qty);
+  return {
+    ok: true,
+    bought: String(sale.delta.item),
+    qty,
+    paid,
+    already: true,
+    note: `${buyer.name} already bought this at ${shop.name} a moment ago, at its counter, for ${paid}: it is in their pack and paid for, and the shelf has no more. Nothing changed hands now. Tell that purchase as made, and do NOT call grant_item, modify_gold or handle_item for it.`,
+  };
+}
+
+// A trade made at the Market's counter leaves a line in the chat, as a move
+// to or from the party's stash does (party-stash.ts): the rest of the table
+// sees it, and so does the GM, in the place it reads what the players did.
+// Stored in English like the stash's line; the chat words a system line in
+// the reader's language where it knows the line.
+function announceTrade(campaign: Campaign, content: string) {
+  const seq = tableNoteSeq(campaign.id);
+  const message = insertCampaignMessage({ campaignId: campaign.id, seq, authorType: "system", glyph: "cue-coin", content });
+  publishWithSeq(campaign.id, seq, "message_added", { message });
 }
 
 // A price the table cannot check is still held to the ceiling purchase keeps
@@ -592,6 +653,9 @@ export function handleSellItem(campaign: Campaign, rawArguments: string, at: Tra
   publishSheet(campaign, sheet.id);
   publishShops(campaign.id);
   publishEphemeral(campaign.id, "coins", { characterId: sheet.id, direction: "in", amountCp: total, at: Date.now() });
+  if (at.atCounter) {
+    announceTrade(campaign, `${sheet.name} sells ${carried}${removal.removed > 1 ? ` x${removal.removed}` : ""} at ${shop.name} for ${formatPrice(total)}.`);
+  }
   return { ok: true, sold: carried, qty: removal.removed, received: formatPrice(total), purse: formatCopper(paid.purse.gold * 100 + paid.purse.copper) };
 }
 

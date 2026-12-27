@@ -76,7 +76,7 @@ const UNDONE_MOST = 3;
 // then sent again and refused (a feature used, then asked for twice) did
 // happen, and is not listed.
 export function undoneLine(calls: readonly AnsweredCall[], known: readonly Named[]): string | null {
-  const latest = new Map<string, { name: string; who: string; error: string | null }>();
+  const latest = new Map<string, { name: string; who: string; error: string | null; fault: boolean }>();
   const ran = new Set<string>();
   for (const call of calls) {
     if (!call.result) {
@@ -88,7 +88,7 @@ export function undoneLine(calls: readonly AnsweredCall[], known: readonly Named
     if (!error) {
       ran.add(key);
     }
-    latest.set(`${call.name} ${who}`, { name: call.name, who, error: error !== null && ran.has(key) ? null : error });
+    latest.set(`${call.name} ${who}`, { name: call.name, who, error: error !== null && ran.has(key) ? null : error, fault: call.result.retry === true });
   }
   const undone = [...latest.values()].filter((entry) => entry.error !== null).slice(-UNDONE_MOST);
   if (!undone.length) {
@@ -101,5 +101,17 @@ export function undoneLine(calls: readonly AnsweredCall[], known: readonly Named
     const reason = (/^.*?[.!?](?=\s|$)/.exec(entry.error ?? "")?.[0] ?? entry.error ?? "").slice(0, 200).replace(/[.!?]$/, "");
     return `${entry.name}${name ? ` for ${name}` : ""} (${reason})`;
   });
-  return `[System] ${UNDONE_OPENING} (the call was refused): ${told.join("; ")}. Do not narrate ${undone.length > 1 ? "any of these" : "it"} as done or as having any effect: narrate what did happen, and what stopped this if the table should know, in the story's own words. Say nothing of calls, refusals or the game's bookkeeping.`;
+  const these = undone.length > 1 ? "any of these" : "it";
+  // A call at fault (retry) decided nothing in the story: the character
+  // never tried, and nothing was spent. Told only "narrate what stopped
+  // this", the model made the stop up: a relic set on an altar mark, refused
+  // for the call's own wording, was told as a kneeling drop that "catches him
+  // at the shin", a failure no die had rolled (arc run 2026-12-26). A ruling
+  // of the game's (refused) is a real stop, and is told as one.
+  const faults = undone.filter((entry) => entry.fault).length;
+  const how =
+    faults === undone.length
+      ? `Nothing of it was tried in the story: the call was at fault, not the character, and nothing was spent. Never tell ${these} as an attempt that failed, and invent no reason it did not work. Narrate what did happen in the story's own words, and leave this for the character still to do.`
+      : `${faults ? "A call that was only at fault was never tried: never tell it as an attempt that failed. " : ""}Narrate what did happen, and what stopped this if the table should know, in the story's own words.`;
+  return `[System] ${UNDONE_OPENING} (the call was refused): ${told.join("; ")}. Do not narrate ${these} as done or as having any effect. ${how} Say nothing of calls, refusals or the game's bookkeeping.`;
 }

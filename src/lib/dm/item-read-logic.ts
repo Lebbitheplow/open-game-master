@@ -59,6 +59,9 @@ export type ItemClaim = {
   // The second look answered yes: the character has the thing, or has paid
   // the money (item-claims.ts standingClaims). Set by that look alone.
   confirmed?: true;
+  // Coin told as gained above what the turn's calls moved for them: the
+  // copper those calls did move (item-claims-logic.ts unrecordedItems).
+  moved?: number;
 };
 
 // Money as the reader writes it: digits and the coins' codes ("5 gp", "3 sp
@@ -93,7 +96,7 @@ Answer as before with exactly one JSON object, {"claims":[ ... ]}, holding only 
 
 One item claim: {"kind":"item","who":PARTY_REF,"change":"gains"|"gives"|"uses"|"loses","item":ITEM,"qty":N,"to":PARTY_REF,"said":true|false,"quote":Q}
 - who: the party character whose pack or purse changes, by the ref listed below.
-- change: "gains" when they are handed it, are paid it, or take it and keep it. "gives" when they hand it over, give it away or pay it, to anyone; when someone takes or accepts what the character holds out, that is the character's gives. "uses" when they drink it, read it, light it or use it up (a potion drunk, a scroll read, a torch lit); an ordinary meal or a drink of water is not a use and is left out. "loses" when it is stolen or taken from them against their will, lost or destroyed.
+- change: "gains" when they are handed it, are paid it, or take it and keep it. "gives" when they hand it over, give it away or pay it, to anyone; when someone takes or accepts what the character holds out, that is the character's gives. "uses" when they drink it, read it, light it or use it up (a potion drunk, a scroll read, a torch lit, a spike hammered in and left); an ordinary meal or a drink of water is not a use and is left out. "loses" when it is stolen or taken from them against their will, lost or destroyed.
 - item: the Item ref, when the thing is one listed below as carried by that character. Otherwise its name in a few words, as the narration writes it. Money is only ever the amount in digits with the coin's code pp, gp, ep, sp or cp, counted from the words that give it, in any language: "a gold coin" is "1 gp", "three silver" is "3 sp", "14 copper" is "14 cp". When the narration and the Player's words do not say how much money it is, leave the money out.
 - qty: only when the narration says how many.
 - to: only when another party character is the one who receives it.
@@ -284,23 +287,31 @@ export function checkItemMoves(reply: string, context: ItemContext): ItemClaim[]
 // own job in the message.
 
 // Whether a claim is one the second look is asked about: a thing or money a
-// party character is read as gaining, and money they are read as paying or
-// losing. A carried thing handed over, used or lost is held to the pack that
-// holds it and needs no second look.
+// party character is read as gaining, money they are read as paying or
+// losing, and a carried thing they are read as handing over or losing. A
+// thing used up is held to the pack that holds it and needs no second look.
+//
+// A carried thing given or lost was once taken on the one reading. On the
+// arc run of 2026-12-26 a waterskin offered with a bit of fish ("She takes
+// the fish, does not drink, and sets both down") was read as given and left
+// the hero's pack by the server's own hand, and a rope and a hammer set down
+// by a door ("go across the threshold") were read as lost and sent the
+// narrator back for a round. Asked alone whether the hero has parted with
+// the thing, a reader has only that to weigh.
 export function needsSecondLook(claim: ItemClaim): boolean {
-  return claim.change === "gains" || claim.copper !== undefined;
+  return claim.change === "gains" || claim.copper !== undefined || (claim.carried === true && (claim.change === "gives" || claim.change === "loses"));
 }
 
-// The first line of each of the two questions, for what answers the reader
+// The first line of each of the three questions, for what answers the reader
 // in a test (scripts/lib/claims-reader.mjs).
-export const ITEM_LOOK_STARTS = ["Ask: taken\n", "Ask: paid\n"] as const;
+export const ITEM_LOOK_STARTS = ["Ask: taken\n", "Ask: paid\n", "Ask: parted\n"] as const;
 
 const LOOK_HEAD = "This message is a different job from the one described above. The claim kinds and the rules above do not apply to it: follow only what this message says.";
 
 // The question for one claim: whether the character has the thing in their
 // keeping when the narration ends, or, for money leaving them, whether they
 // have parted with it.
-export function secondLookRequest(claim: Pick<ItemClaim, "name" | "change" | "item" | "qty">, said: string, narration: string): string {
+export function secondLookRequest(claim: Pick<ItemClaim, "name" | "change" | "item" | "qty" | "copper">, said: string, narration: string): string {
   const name = claim.name;
   const thing = `${claim.qty && claim.qty > 1 ? `${claim.qty} ` : ""}${claim.item}`;
   const passage = `Character: ${name}\n\nPlayer's words:\n<<<\n${said.trim() || "(none)"}\n>>>\n\nNarration:\n<<<\n${narration}\n>>>`;
@@ -310,6 +321,16 @@ export function secondLookRequest(claim: Pick<ItemClaim, "name" | "change" | "it
 Answer with exactly one JSON object: {"has":"yes"|"no"}
 - "yes": ${name} took it, picked it up, pocketed it or was handed it: it is in their hand, pack or purse now, however the narration tells it, a character's spoken words included.
 - "no": it is only held out or slid toward them, set down for the taking, shown, named at a price, promised or offered on a condition, and ${name} has not yet taken it up, paid or agreed; or the one offering still has a hand on it.
+
+Thing: ${thing}
+${passage}`;
+  }
+  if (claim.copper === undefined) {
+    return `${ITEM_LOOK_STARTS[2]}${LOOK_HEAD} Below are what the players wrote, the narration that answered them, and one thing ${name} carries. Say whether ${name} has parted with that thing when the narration ends.
+
+Answer with exactly one JSON object: {"parted":"yes"|"no"}
+- "yes": ${name} handed it over and the other keeps it, or it was taken from them, lost or destroyed: it is out of their keeping now, however the narration tells it, a character's spoken words included.
+- "no": it was only offered, shown or lent for a moment and handed back or set down again; or ${name} drew it, put it away, threw it, set it down or left it lying where they can take it up again. ${name} still has it, or has only to pick it up.
 
 Thing: ${thing}
 ${passage}`;
@@ -333,8 +354,8 @@ export function secondLookAnswer(reply: string): boolean | null {
   if (!record || typeof record !== "object") {
     return null;
   }
-  const { has, paid } = record as { has?: unknown; paid?: unknown };
-  const answer = has ?? paid;
+  const { has, paid, parted } = record as { has?: unknown; paid?: unknown; parted?: unknown };
+  const answer = has ?? paid ?? parted;
   if (answer === true || answer === false) {
     return answer;
   }

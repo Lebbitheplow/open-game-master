@@ -6,6 +6,7 @@ import { textKey } from "../language/text-logic.ts";
 import { lineNamed } from "../srd/item-row.ts";
 import { bundlesAsRounds, carriedAsRounds } from "../srd/ammo-bundles.ts";
 import type { ItemTag } from "@/lib/schemas/item-tags";
+import { itemRow } from "@/lib/srd/item-tags";
 
 export type SlotState = { max: number; used: number };
 export type EquipmentRow = {
@@ -302,8 +303,20 @@ export function grantItemMath(
 // rather than silently doing nothing.
 // The unidentified line reveal_item names, by the description it carries as
 // its name, or -1. The tool's gate (ai-gate.ts) reads the same line.
+// Whether a carried line is a plain story thing: identified, on no list,
+// with no row named for it and no tag or workshop entry saying what it is.
+export function isPlainStoryItem(item: EquipmentRow & { tags?: readonly ItemTag[]; gear?: unknown }): boolean {
+  return isIdentified(item) && !item.srdName && !item.gear && !item.tags?.length && !itemRow(item);
+}
+
+// A plain story item (one no list knows, with no row and no tag said) is
+// revealed the same way: a thing granted with nothing said of what it is can
+// still turn out to be a potion or a focus (item-logic.ts PLAIN_ITEM_NOTE).
+// An unidentified line of the name comes first.
 export function unrevealedLine(equipment: readonly EquipmentRow[], name: string): number {
-  return equipment.findIndex((item) => textKey(item.name) === textKey(name) && !isIdentified(item));
+  const named = (item: EquipmentRow) => textKey(item.name) === textKey(name);
+  const hidden = equipment.findIndex((item) => named(item) && !isIdentified(item));
+  return hidden >= 0 ? hidden : equipment.findIndex((item) => named(item) && isPlainStoryItem(item));
 }
 
 export function revealItemMath(
@@ -318,6 +331,12 @@ export function revealItemMath(
   }
   const from = equipment[index].name;
   const to = (revealedName ?? "").trim().slice(0, 80) || from;
+  // Only a mystery is renamed. A story item nothing was said of may be said
+  // to be what it is (its row or its tags), under the name it has: a pebble
+  // is never revealed into a Staff of Power.
+  if (isIdentified(equipment[index]) && to !== from) {
+    return null;
+  }
   const next = [...equipment];
   // The flag is dropped rather than set to true: absent already means known,
   // and one representation for "identified" is one fewer thing to disagree.
