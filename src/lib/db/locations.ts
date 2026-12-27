@@ -527,6 +527,11 @@ export function unlinkLocation(campaignId: string, locationId: string): boolean 
       }
     }
     db.prepare(`UPDATE campaign_messages SET location_id = NULL WHERE campaign_id = ? AND location_id = ?`).run(campaignId, locationId);
+    // And where a passage says the scene stood as it was told
+    // (schema/campaign-columns.ts told_at_location_id): the Codex and the
+    // export pass over an id that names no place, but a row should not keep
+    // pointing at one that is gone.
+    db.prepare(`UPDATE campaign_messages SET told_at_location_id = NULL WHERE campaign_id = ? AND told_at_location_id = ?`).run(campaignId, locationId);
     db.prepare(`UPDATE dm_turns SET location_id = NULL WHERE campaign_id = ? AND location_id = ?`).run(campaignId, locationId);
   })();
   return true;

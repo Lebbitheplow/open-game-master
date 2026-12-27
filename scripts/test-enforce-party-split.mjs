@@ -410,6 +410,13 @@ await test("a split taken back takes the place it made off the map; a party that
   // The mill was made by the move that split the party. The story is with
   // the two at the docks when the split is taken back there.
   const { world, bram, tovin, move, away, here, lines } = await table();
+  // A passage told while the scene stood at the mill keeps that place
+  // (campaign_messages.told_at_location_id).
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const mill = getCurrentLocation(world.campaignId).id;
+  world.say("dm", "The mill's wheel hangs still over the dry race.");
+  const toldAtMill = () => getDatabase().prepare("SELECT COUNT(*) AS n FROM campaign_messages WHERE campaign_id = ? AND told_at_location_id = ?").get(world.campaignId, mill).n;
+  assert.equal(toldAtMill(), 1, "the passage knows where it was told");
   await move({ name: "The Docks", characterIds: [bram.id, tovin.id] });
   assert.deepEqual(places(world), ["The Docks", "The Old Mill"]);
   assert.equal(getParty(world.campaignId).made.length, 1, "the record knows which place the split made");
@@ -422,6 +429,7 @@ await test("a split taken back takes the place it made off the map; a party that
   assert.equal(lines("system").at(-1).content, "The party is together again at The Docks.");
   assert.deepEqual(getParty(world.campaignId).made, []);
   assert.ok(!getCurrentLocation(world.campaignId).connections.includes("The Old Mill"), "and no place still leads to it");
+  assert.equal(toldAtMill(), 0, "and no passage still says it was told at a place that is gone");
   // Taken back where the split-off two stand, their place is where everyone is: kept.
   const there = await table();
   const kept = await there.world.invoke("move_party", { name: "The Old Mill", characterIds: ["everyone"], visionClear: false });
