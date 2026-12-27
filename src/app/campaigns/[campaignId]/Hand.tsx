@@ -388,9 +388,12 @@ function HandInner({
                     .map((entry) => ({ id: entry.id, name: entry.name, ...(ownFeet?.[entry.id] !== undefined ? { feet: ownFeet[entry.id] } : {}) })),
                 }
               : {}),
+            // The Study card (issue 1501, step 5): the server's word that
+            // the enemy in sight is a group nobody has read for a leader.
+            ...(encounter.leaderUnread ? { unreadFoes: true } : {}),
           }
         : undefined,
-    [sheet, sheets, drops, mounts, wakes, mounting, ownFeet],
+    [sheet, sheets, drops, mounts, wakes, mounting, ownFeet, encounter.leaderUnread],
   );
   // A host too old to catch the creatures in a laid blast keeps its blasts
   // aimed at one enemy (src/lib/capabilities.ts handBlasts).

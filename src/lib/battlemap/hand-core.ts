@@ -31,7 +31,7 @@ export type HandCardType = "attack" | "rider" | "spell" | "control" | "mend" | "
 export type HandTarget = "enemy" | "ally" | "self" | "none";
 export type BasicActionId =
   | "dodge" | "dash" | "disengage" | "help" | "hide" | "ready" | "grapple" | "shove" | "use-object" | "end-turn"
-  | "search" | "escape" | "stand-up" | "stabilize" | "dismount" | "mount" | "wake";
+  | "search" | "escape" | "stand-up" | "stabilize" | "dismount" | "mount" | "wake" | "study";
 
 // What the structured commit carries beside the sentence. An optional extra
 // field on the action body: a server that does not know it drops it. The
@@ -477,6 +477,11 @@ export type HandGearContext = {
   // card. Absent from a host that does not resolve it (capabilities.ts
   // shakeAwake).
   sleepers?: Array<{ id: string; name: string; feet?: number }>;
+  // The enemy in sight is a group the party has not read for a leader
+  // (encounter-view.ts leaderUnread): the Study card. The server says so
+  // whether or not there is a leader to find, and a host that does not
+  // resolve the study never says it, so the card needs no capability.
+  unreadFoes?: boolean;
 };
 
 // The fan's seats, End turn's included (src/lib/battlemap/hand-layout.ts).

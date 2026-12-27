@@ -1756,7 +1756,7 @@
     "lib/dm/ability-entries.ts#toLowerCase": [["table-language",3,"meaning reader: a section of a pack row's entries split into its abilities (options, breaths an entry announces, a second save) and its legendary count"]],
     "lib/dm/action-budget.ts#re-word": [["english-source",1,"the action labels the engine itself writes (Haste's choices)"]],
     "lib/dm/action-common.ts#toLowerCase": [["key",1,"condition label (engine vocabulary)"]],
-    "lib/dm/action-tools.ts#str-eq": [["key",4,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["english-source",1,"reference: ODM's own genre feature name (Adrenaline Surge) a price names"]],
+    "lib/dm/action-tools.ts#str-eq": [["key",5,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["english-source",1,"reference: ODM's own genre feature name (Adrenaline Surge) a price names"]],
     "lib/dm/action-tools.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/action-walk.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/action-walk.ts#str-eq": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],

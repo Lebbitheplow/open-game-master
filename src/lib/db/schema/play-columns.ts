@@ -62,6 +62,14 @@ export function addPlayColumns(db: SqliteDatabase) {
     // getEncounterNote and setEncounterNote: it is never part of the
     // Encounter a client's view is drawn from.
     ["prepared_note", `TEXT NOT NULL DEFAULT ''`],
+    // What the party has read of who leads the enemy side (issue 1501, step
+    // 5, src/lib/dm/leader-logic.ts): '' for nothing yet, the id of the
+    // creature they found to lead it, or '-' once they read the side and
+    // nobody leads it. On the fight's own row, so it ends and reverts with
+    // the fight. Read and written only by getEncounterLeaderRead and
+    // setEncounterLeaderRead, never by saveEncounter, so a handler holding a
+    // stale Encounter cannot take back what a hero found.
+    ["leader_read", `TEXT NOT NULL DEFAULT ''`],
     // Once-a-turn and once-a-round marks of features off the turn budget
     // (Grim Harvest, Keeper of Souls, Form of the Beast's bite), as
     // {key: stamp} (src/lib/dm/turn-marks.ts). In the database, so a restart

@@ -69,6 +69,7 @@ import { windStepOn } from "@/lib/dm/jump-reach";
 import { undoableMove, undoOffer } from "@/lib/battlemap/move-undo";
 import { knownTerrain, shownTerrain, stepsInto } from "@/lib/battlemap/unseen";
 import { partyFinds } from "@/lib/battlemap/view-unseen";
+import { partyLeaderFacts } from "@/lib/dm/leader-side";
 import { viewIntents } from "@/lib/battlemap/view-intents";
 import { viewParts } from "@/lib/battlemap/view-parts";
 import type { AuraTone, PlayerMapView } from "@/lib/battlemap/view-types";
@@ -399,6 +400,12 @@ export function buildPlayerMapView(
   // Sides (src/lib/dm/combatant.ts): who is an ally of this viewer, and the
   // rim of a creature fighting on the side its kind does not.
   const sides = tokenSides(encounter);
+  // Who leads the enemy, as the party knows it (leader-side.ts): the fight's
+  // own list says the same of the same rows (encounter-view.ts).
+  const led =
+    encounter.status === "active" && encounter.kind !== "scene"
+      ? partyLeaderFacts(encounter, [...enemiesById.values()], new Set(tokens.filter((token) => token.hidden).map((token) => token.refId)))
+      : null;
   const viewerSide = sheet ? sides({ kind: "pc", refId: sheet.id }) : "party";
   // Who a figure is, for its flat face and a 3D view's model, read after the
   // filter below so a figure a viewer may not see carries nothing to them
@@ -466,6 +473,8 @@ export function buildPlayerMapView(
       stamp: token.stamp ?? "",
       ...lookOf(token),
       ...offSide(token, sides(token)),
+      ...(token.kind === "enemy" && led?.leaderId === token.refId && (gmSees || led.known) ? { leader: true as const } : {}),
+      ...(token.kind === "enemy" && led?.leaderId === token.refId && gmSees && !led.known ? { leaderUnfound: true as const } : {}),
     }));
 
   // Reachable tiles for click-to-move, only when the player may move now.

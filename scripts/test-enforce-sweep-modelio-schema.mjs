@@ -613,6 +613,57 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// Leaders the party has to find (issue 1501, step 5): the same busiest table.
+// The study is a player's, pressed on a Hand card and rolled by the engine,
+// and the passive Perception of a rally is the engine's too: the storyteller
+// is offered no tool, no field and no word for either, so its call costs what
+// it cost before. What a fight pays is said once when it happens: a study's
+// result, and the sentence a rally's report ends on, here at its longest with
+// all four heroes catching who called.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { activePublicEncounter } = await import("../src/lib/db/encounter-view.ts");
+  const { studyNote, rallyNoticeNote } = await import("../src/lib/dm/leader-logic.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  const fielded = listEnemies(tableWorld.encounter().id);
+  // The reading is live on this table: the party's screens either mark a
+  // leader or are dealt the Study card.
+  const view = activePublicEncounter(tableWorld.campaignId);
+  const live = view?.leaderUnread === true || (view?.enemies ?? []).some((enemy) => enemy.leader);
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) + JSON.stringify(first.tools) : "";
+  const said = ["studies the enemy", "leads them", "marked as the leader", "who called", "name no leader"].filter((words) => sent.toLowerCase().includes(words));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /leader|study/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const leader = fielded[0].displayName;
+  const study = estimateTokens(studyNote("Hero 1", 14, { found: "leader", id: fielded[0].id, name: leader }));
+  const notice = estimateTokens(rallyNoticeNote(leader, heroes.map((_, index) => `Hero ${index + 1}`)));
+  const spare = need === null ? null : window - REPLY_FLOOR - need - study - notice;
+  budgetLines.push(
+    `48K trimmed, four heroes in a fight whose enemy the party can read for a leader: call ${need} tokens, 0 of them for the leader; when it happens a study says ${study} and a rally four heroes catch says ${notice} more, ${spare} spare of ${window - REPLY_FLOOR} after both`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:find-the-leader", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(live, "the party's screens mark a leader or deal the Study card, so the side was read on this table");
+    assert.deepEqual(said, [], "the storyteller's call says nothing of finding a leader");
+    assert.deepEqual(fields, [], "finding the leader is no tool and no field of one");
+    assert.ok(study > 0 && study <= 48, `a study's result is ${study} tokens`);
+    assert.ok(notice > 0 && notice <= 48, `the rally's notice is ${notice} tokens`);
+    assert.ok(spare >= 1_500, `with both said the call is ${need + study + notice} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 // The table's own languages (issue 1609): the same busiest table with two
 // workshop languages at the longest they can be written. While neither is in
 // play the call carries nothing of them; with every enemy speaking both it

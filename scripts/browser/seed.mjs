@@ -6275,6 +6275,23 @@ const bench2Titles = {};
     turnOf(table, maren.id);
     bench2.mountCard[viewport] = { id: table.id, rider: maps.getTokenByRef(board.id, maren.id).id, steed: { id: steed.id, name: steed.name } };
   }
+  // find-leader (184): a fighter on her own turn at a table the player runs,
+  // facing three bandits and the captain who leads them and looks like one
+  // of them (issue 1501, step 5). The Hand deals Study, and playing it marks
+  // the captain, so each viewport has a table of its own.
+  bench2.findLeader = {};
+  for (const viewport of ["desktop", "phone"]) {
+    const table = tableFor(`Find the Leader Table (${viewport})`, player, world.owner);
+    const sera = sheets.createSheet(table.id, world.owner.id, 5, heroInput({ name: "Sera Quill", class: "fighter", level: 5, maxHp: 44, abilities: { wis: 20 } }));
+    // Insight +11: the study's DC 10 cannot be missed, so the scenario needs
+    // no set die (only a test fight's table may script one).
+    sheets.patchSheet(sera.id, { proficiencies: { ...sera.proficiencies, skills: [...new Set([...sera.proficiencies.skills, "insight"])], expertise: ["insight"] } });
+    const { rows, place } = await fightAt(table, player, [{ monster: "bandit", count: 3 }, { monster: "bandit-captain", count: 1 }]);
+    const captain = named(rows, "bandit-captain");
+    [[sera.id, -3, 0], [named(rows, "bandit", 0).id, 2, -1], [named(rows, "bandit", 1).id, 2, 1], [named(rows, "bandit", 2).id, 3, 0], [captain.id, 4, 0]].forEach(([refId, dx, dy]) => place(refId, dx, dy));
+    turnOf(table, sera.id);
+    bench2.findLeader[viewport] = { id: table.id, hero: sera.id, captain: { id: captain.id, name: captain.displayName } };
+  }
   // autofail-line (153): a human on an unlit board, asked by the AI GM for a
   // Perception check by sight, fails it with no dice, and the engine's own
   // line says so where the card would have been. One table per viewport.

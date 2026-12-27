@@ -319,6 +319,7 @@ export const TokenFigure = memo(function TokenFigure({
     health ? healthLabel(t, health) : null,
     mount ? t("Riding {mount}", { mount }) : null,
     offSide,
+    token.leader ? (token.leaderUnfound ? t("Leader, not found by the party") : t("Leader")) : null,
     ...(conditions ?? []).map((c) =>
       c.note ? `${c.label} (${c.rounds ? `${c.rounds} rd, ` : ""}${c.note})` : c.rounds ? `${c.label} (${c.rounds})` : c.label,
     ),
@@ -589,6 +590,16 @@ export const TokenFigure = memo(function TokenFigure({
             color="#d6cfc2"
             pointerEvents="none"
           />
+        ) : null}
+        {/* The side's leader (view.ts token.leader): a pennant at the upper
+            left, clear of the elevation glyph. Dashed and dim on the GM's
+            board while no player's board marks it. */}
+        {token.leader && !down && !dead ? (
+          <g pointerEvents="none" data-token-leader={token.leaderUnfound ? "unfound" : "known"} opacity={token.leaderUnfound ? 0.6 : 1} className="fx-pop">
+            <circle cx={9} cy={9} r={7} fill="#0c0a09" fillOpacity={0.92} stroke="#fbbf24" strokeWidth={1} strokeDasharray={token.leaderUnfound ? "2 2" : undefined} />
+            <path d="M6.6 4.6 V13.4" stroke="#fbbf24" strokeWidth={1.3} strokeLinecap="round" fill="none" />
+            <path d="M7.2 5 L12.6 7.2 L7.2 9.4 Z" fill="#fbbf24" />
+          </g>
         ) : null}
         {token.hidden ? (
           <text x={size - 5} y={9} textAnchor="middle" fontSize={9} fill="#fbbf24" pointerEvents="none">

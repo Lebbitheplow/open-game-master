@@ -363,6 +363,11 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
           return intent.targetId ? { name: "stabilize", args: { characterId: intent.targetId, healerId: characterId } } : null;
         case "wake":
           return intent.targetId ? { name: "take_action", args: { characterId, action: "wake", targetCharacterId: intent.targetId } } : null;
+        case "study":
+          // Studying the enemy for its leader is take_action's Search with
+          // Insight (issue 1501, step 5, leader.ts): the engine rolls it, and
+          // it needs a fight. Out of one the GM hears the sentence.
+          return inFight ? { name: "take_action", args: { characterId, action: "search", skill: "insight" } } : null;
         case "dismount":
           return { name: "dismount", args: { characterId } };
         case "mount":

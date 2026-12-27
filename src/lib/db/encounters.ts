@@ -620,6 +620,24 @@ export function getEncounterNote(encounterId: string): string {
   return row?.prepared_note ?? "";
 }
 
+// What the party has read of who leads the enemy side (issue 1501, step 5,
+// src/lib/dm/leader-logic.ts): '' for nothing, an enemy's id, or '-' for a
+// side they read and found leaderless. Apart from saveEncounter for the
+// reason setEncounterSides is.
+export function setEncounterLeaderRead(encounterId: string, read: string) {
+  keepRow("encounters", encounterId);
+  getDatabase()
+    .prepare(`UPDATE encounters SET leader_read = ?, updated_at = ? WHERE id = ?`)
+    .run(read, nowIso(), encounterId);
+}
+
+export function getEncounterLeaderRead(encounterId: string): string {
+  const row = getDatabase().prepare(`SELECT leader_read FROM encounters WHERE id = ?`).get(encounterId) as
+    | { leader_read?: string | null }
+    | undefined;
+  return row?.leader_read ?? "";
+}
+
 export function setEncounterSummary(encounterId: string, summary: EncounterSummary, line: string) {
   keepRow("encounters", encounterId);
   getDatabase()

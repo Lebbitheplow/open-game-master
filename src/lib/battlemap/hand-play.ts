@@ -479,6 +479,8 @@ export function composeSentence(
       return `I try to stabilize ${who || "my dying ally"}.`;
     case "wake":
       return `I shake ${who || "my ally"} awake.`;
+    case "study":
+      return "I study the enemy to tell who leads them.";
     case "dismount":
       return "I dismount.";
     case "mount": {
@@ -634,6 +636,8 @@ export function composeDisplaySentence(
       return t("I try to stabilize {who}.", { who: who || t("my dying ally") });
     case "wake":
       return t("I shake {who} awake.", { who: who || t("my ally") });
+    case "study":
+      return t("I study the enemy to tell who leads them.");
     case "dismount":
       return t("I dismount.");
     case "mount": {
