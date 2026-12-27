@@ -35,5 +35,15 @@ await test("A hit on a hero carries its weight in words beside the figures, and 
   assert.match(String(landed.result.weight), /^(?:a light wound|a hard blow: a good part of what Bryn had left|a grave wound: most of what Bryn had left is gone)(?:; Bryn is (?:bloodied|nearly down))?\. Tell this hit, as bad as that\.$/);
 });
 
+await test("The answer that ends the fight says what still holds a hero, and that none of it ended with the fight.", async () => {
+  // A shadow's drain outlived the shadow, and the story told it lifting
+  // (fight-end-conditions-logic.ts).
+  const set = await world.invoke("set_condition", { characterId: bryn.id, condition: "poisoned", rounds: 20 });
+  assert.equal(set.ok, true, JSON.stringify(set));
+  const ended = await world.invoke("end_encounter", { outcome: "truce" });
+  assert.equal(ended.ok, true, JSON.stringify(ended));
+  assert.match(String(ended.result.stillOn), /^Still in effect as the fight ends: Bryn: [^.]*poisoned[^.]*\. None of it ended because the fight did: tell nothing here as lifted, healed or worn off\.$/);
+});
+
 world.close();
 await finish();

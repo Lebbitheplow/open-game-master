@@ -1,4 +1,5 @@
 import { noteMarkFell } from "@/lib/dm/attack-marks";
+import { stillOnLine } from "@/lib/dm/fight-end-conditions-logic";
 import { feedItemGrowth } from "@/lib/dm/item-growth";
 import { foeFell } from "@/lib/dm/foe-falls";
 import { settleDroppedOnFightEnd } from "@/lib/db/dropped-items";
@@ -252,9 +253,14 @@ export function finishEncounter(
   // (issue 1567).
   const neverFought = partyPrevailed(outcome) ? neverFoughtLine(hostilesNotIn(campaign, encounter).map((npc) => npc.name)) : "";
 
+  // What still holds each hero, as the sheets stand now: a foe's end reads
+  // as the end of what it did (fight-end-conditions-logic.ts).
+  const stillOn = stillOnLine(party.map((sheet) => getSheetById(sheet.id) ?? sheet).filter((sheet) => !sheet.deathSaves?.dead).map((sheet) => ({ name: sheet.name, conditions: sheet.conditions })));
+
   return {
     encounterOver: true,
     ...(neverFought ? { stillStanding: neverFought } : {}),
+    ...(stillOn ? { stillOn } : {}),
     ...(deathSaves.length ? { deathSaves } : {}),
     ...(stillDying.length
       ? {
