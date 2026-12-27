@@ -61,6 +61,8 @@ const REGISTRY = {
   "hands-full-ask.ts:asked": { kind: "ruling", what: "\"A restart forgets which characters' full hands wait on their player; the storyteller turn it was noted in ends with the restart, so nothing waits on it.\"" },
   "manual-ticks.ts:ticks": { kind: "ruling", what: "\"A restart forgets them, which costs only the old behaviour (the cast spends).\"" },
   "world-tools.ts:marchesAsked": { kind: "ruling", what: "\"A restart forgets the question, and it is asked once more.\"" },
+  "provoking-move-logic.ts:asked": { kind: "ruling", what: "\"A restart forgets them, and the move is asked about once more.\"" },
+  "encounter-tools.ts:turnEndReasons": { kind: "ruling", what: "\"In memory only: a restart between the narration and the pass costs the reason and nothing else.\"" },
   // ---- plumbing ----
   "call-tracker.ts:__odmUtilityCalls": { kind: PLUMBING, what: "model calls in flight" },
   "cast.ts:__odmCastSent": { kind: PLUMBING, what: "digests of the cast last sent: empty, the next write sends it again" },
@@ -87,7 +89,7 @@ const REGISTRY = {
   "job-control.ts:__odmTurnDoneHooks": { kind: PLUMBING, what: "hooks registered at load" },
   "job-control.ts:__odmOpenTurnScopes": { kind: PLUMBING, what: "turns in flight" },
   "job-control.ts:__odmStandInTurns": { kind: PLUMBING, what: "stand-in turns in flight" },
-  "loop.ts:__odmTurnRequested": { kind: PLUMBING, what: "turn requests, recovered at boot (test-real-dice-restart)" },
+  "turn-requested.ts:__odmTurnRequested": { kind: PLUMBING, what: "turn requests, recovered at boot (test-real-dice-restart)" },
   "loop.ts:__odmTurnOwedAfterDice": { kind: PLUMBING, what: "a turn owed once the narration parked on dice is told, owed again at boot when the parked turn's row says a person posted while it waited (test-real-dice-restart)" },
   "model.ts:__odmUtilityBreakers": { kind: PLUMBING, what: "circuit breakers" },
   "narration-slot.ts:__odmNarrationSlots": { kind: PLUMBING, what: "narration in flight; the place a parked turn's narration holds is kept on its row and its slot opened again at boot (test-real-dice-restart)" },

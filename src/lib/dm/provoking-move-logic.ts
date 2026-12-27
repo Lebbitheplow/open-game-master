@@ -24,7 +24,8 @@ export function provokingMoveRefusal(name: string, threats: readonly Threat[], t
 }
 
 // The moves asked about once already, by GM turn: the same one sent again in
-// that turn is the confirmation.
+// that turn is the confirmation. A restart forgets them, and the move is
+// asked about once more.
 const asked = new Map<string, Set<string>>();
 const TURNS_KEPT = 50;
 
