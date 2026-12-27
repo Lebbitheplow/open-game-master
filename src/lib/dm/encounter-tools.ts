@@ -47,6 +47,7 @@ import {
   orderEntryId,
   type OrderEntry,
   setEncounterAway,
+  setEncounterEndReason,
 } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { feralInstinctOpening } from "@/lib/dm/mt-srd-barbarian";
@@ -1237,6 +1238,7 @@ function handleEndEncounter(
     const outcome = raw && typeof raw === "object" ? endArgsSchema.shape.outcome.safeParse((raw as Record<string, unknown>).outcome) : null;
     args = { outcome: outcome?.success ? outcome.data : undefined };
   }
+  const reason = typeof args.reason === "string" ? args.reason.trim() : "";
   // A foe lying knocked out is beaten, not standing (issue #667: the fight
   // read as a truce, paid half and marked the beaten foe fled).
   const fought = listEnemies(encounter.id);
@@ -1249,12 +1251,19 @@ function handleEndEncounter(
   // Its creatures let go of whoever they held: none of them is in reach
   // once the fight is over (grapple.ts releaseGrapplesHeldByAny).
   releaseGrapplesHeldByAny(campaign, listEnemies(encounter.id).map((enemy) => enemy.id));
+  const finished = finishEncounter(campaign, turn, encounter, outcome, sheets, sheetsById);
+  // How it ended is the only word the record has for a foe left alive: the
+  // reason was read and dropped, so a villain bound by a rite was exported
+  // as alive after a victory and nothing more (arc run 2026-12-26, F209).
+  if (reason) {
+    setEncounterEndReason(encounter.id, reason);
+  }
   return {
     ok: true,
     ...(inferred
       ? { note: `Outcome "${args.outcome ?? ""}" was not recognized; recorded as ${outcome}.` }
       : {}),
-    ...finishEncounter(campaign, turn, encounter, outcome, sheets, sheetsById),
+    ...finished,
     ...(standing.length
       ? { survivors: `${standing.join(" and ")} left this fight alive. Tell the table how it ended for them (they ran, they yielded, both sides stopped), as your reason has it: none of them is dead, so tell no bodies of theirs.` }
       : {}),

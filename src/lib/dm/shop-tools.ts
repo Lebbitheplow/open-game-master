@@ -8,7 +8,7 @@ import { insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
 import { insertCharacterEvent } from "@/lib/db/character-events";
 import { getClock } from "@/lib/db/clock";
 import { getActiveEncounter } from "@/lib/db/encounters";
-import { getCurrentLocation } from "@/lib/db/locations";
+import { getCurrentLocation, listLocations, type CampaignLocation } from "@/lib/db/locations";
 import { getNpcById, getNpcByName } from "@/lib/db/npcs";
 import { perkPrice, shelfWithRanks, shopPerks } from "@/lib/dm/faction-standing";
 import { insertSheetAudit } from "@/lib/db/sheet-audit";
@@ -64,7 +64,8 @@ import { addCopper, formatCopper, formatPrice } from "@/lib/srd/currency";
 import { argumentsRefusal, noneNamed, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { alreadyInPack, notCarried } from "@/lib/dm/item-logic";
 import { isTableGearName } from "@/lib/db/homebrew";
-import { containsPhrase, textKey } from "@/lib/language/text-logic";
+import { containsPhrase, textKey, words } from "@/lib/language/text-logic";
+import { placeTree } from "@/lib/overworld/places";
 import { lineNamed } from "@/lib/srd/item-row";
 import type { EngineCall, ToolArgs } from "@/lib/dm/tool-merge-logic";
 
@@ -320,6 +321,13 @@ export function handleOpenShop(campaign: Campaign, rawArguments: string, random:
       retry: true,
     };
   }
+  const theirs = keptUnderAnotherName(campaign.id, args.name, kind, keeper, location);
+  if (theirs) {
+    return {
+      error: `open_shop: ${theirs.keeper} already keeps "${theirs.shop.name}" (${kind})${theirs.shop.locationName ? ` at ${theirs.shop.locationName}` : ""}, in this same town. That is their shop: the party trades there (move_party to it, then open_shop "${theirs.shop.name}"), or this one gets a keeper and a name of its own. Nothing was opened.`,
+      retry: true,
+    };
+  }
   const shop = insertShop(campaign.id, {
     name: args.name,
     kind,
@@ -334,6 +342,37 @@ export function handleOpenShop(campaign: Campaign, rawArguments: string, random:
   publishShops(campaign.id);
   announceShop(campaign.id, shop);
   return { ok: true, shop: shop.name, reopened: false, restocked: false, lines: shop.stock.length, shelf: shelfLines(shop), ...unknownKeeper };
+}
+
+// The shop of this kind that the new shop's keeper already keeps in the same
+// town: the keeper the call names, or the tracked person a word of the new
+// shop's name is a word of ("Hesta's Store" for Hesta Ashcombe, who keeps
+// The Last Provisions two streets away). Opened all the same, it was a
+// second store for one keeper, with a shelf and prices of its own (arc run
+// 2026-12-26, cap 1292). A town is a place of its own and all its parts; a
+// keeper may still keep a shop in another, and one of another kind anywhere.
+function keptUnderAnotherName(campaignId: string, name: string, kind: string, keeper: { id: string } | null, location: CampaignLocation | null): { shop: Shop; keeper: string } | null {
+  const tree = placeTree(listLocations(campaignId));
+  const townOf = (id: string) => (id ? tree.topOf(id) : "");
+  const here = townOf(location?.id ?? "");
+  // A name's words, cut at an apostrophe so a possessive or a particle
+  // leaves the name it stands on ("Hesta's", "dell'Oracolo").
+  const named = new Set(
+    words(name)
+      .flatMap((word) => word.split("'"))
+      .filter((piece) => piece.length >= 3 && /^\p{Lu}/u.test(piece))
+      .map(textKey),
+  );
+  for (const shop of listShops(campaignId)) {
+    if (shop.kind !== kind || !shop.keeperNpcId || townOf(shop.locationId) !== here) {
+      continue;
+    }
+    const npc = getNpcById(shop.keeperNpcId);
+    if (npc && (keeper?.id === npc.id || words(npc.name).some((word) => word.length >= 3 && named.has(textKey(word))))) {
+      return { shop, keeper: npc.name };
+    }
+  }
+  return null;
 }
 
 function shelfLines(shop: Shop): string[] {

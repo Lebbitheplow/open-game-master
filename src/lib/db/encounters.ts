@@ -139,6 +139,9 @@ export type Encounter = {
   // (src/lib/dm/foe-return.ts, issue #667). Null while it runs, and on a
   // fight that ended before it was kept.
   endedInstant: number | null;
+  // How it ended, in the words end_encounter's reason gave; "" when none
+  // were given, and on a fight the server closed itself.
+  endReason: string;
   // The place the party stood at when it began (locations.id); null at a
   // table with no place on record, and on a fight from before it was kept.
   locationId: string | null;
@@ -244,6 +247,7 @@ type EncounterRow = {
   legendary_json: string | null;
   summary_json: string | null;
   ended_instant?: number | null;
+  end_reason?: string | null;
   location_id?: string | null;
   turn_since?: number | null;
   created_at: string;
@@ -350,6 +354,7 @@ function mapEncounter(row: EncounterRow): Encounter {
     summary: row.summary,
     summaryCard: parseJson<EncounterSummary | null>(row.summary_json ?? "null", null),
     endedInstant: typeof row.ended_instant === "number" ? row.ended_instant : null,
+    endReason: row.end_reason ?? "",
     locationId: row.location_id || null,
     ...(typeof row.turn_since === "number" ? { turnSince: row.turn_since } : {}),
     createdAt: row.created_at,
@@ -634,6 +639,14 @@ export function endEncounter(id: string, outcome: string, endedInstant?: number)
   getDatabase()
     .prepare(`UPDATE encounters SET status = 'ended', outcome = ?, ended_instant = COALESCE(?, ended_instant), updated_at = ? WHERE id = ?`)
     .run(outcome.slice(0, 60), endedInstant ?? null, nowIso(), id);
+}
+
+// The story's words for how a fight ended, kept with it once it is over.
+export const END_REASON_MAX = 300;
+
+export function setEncounterEndReason(id: string, reason: string) {
+  keepRow("encounters", id);
+  getDatabase().prepare(`UPDATE encounters SET end_reason = ? WHERE id = ?`).run(reason.trim().slice(0, END_REASON_MAX), id);
 }
 
 // The size on a mount's block, for its rider's row.

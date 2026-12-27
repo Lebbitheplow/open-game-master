@@ -464,6 +464,13 @@ export function addCampaignColumns(db: SqliteDatabase) {
     // narrator's takes stay beside it, so an edit never loses the original
     // (issue #460). Null when nobody has edited the message.
     ["edited_take", `INTEGER`],
+    // Where the party stood when a GM's passage was told (locations.id), on
+    // every passage. location_id links a passage to the place it moved the
+    // party to only where that place has a map to show under it, and the
+    // Codex read where people were seen from that link alone: at a table
+    // without map pictures, and wherever a person runs the story, nobody
+    // was ever seen anywhere (arc run 2026-12-26). NULL on older rows.
+    ["told_at_location_id", `TEXT`],
   ]);
 
   addColumns("dm_turns", [

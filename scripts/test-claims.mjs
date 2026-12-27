@@ -972,5 +972,54 @@ await test("The first rest or hours told is sent back, each names its tool, and 
   assert.equal(withoutUntoldTime("Unchanged.", [{ kind: "aside", quote: "Unchanged." }]), "Unchanged.");
 });
 
+// ---- who speaks: the passages and the reader's own answers from the arc run (2026-12-26) ----
+
+const WARD =
+  "Ilvane follows with the sigil page in her hand, and her voice carries up the stair: \"It is not the bell that rings,\" she says. \"It is a ward, a binding sigil, drawn once and drawn again. The bell is not the source.\" She stops. \"It is a ward. Osseth bound something with it, and someone has been redrawing it.\"\n\nIlvane's light catches the sigil rings set into the ceiling beams. \"It is a ward,\" she says, and her voice is very steady in the dark. \"Not a haunting. Osseth bound something beneath the chapel with this ring.\"";
+const SHOP =
+  "Ilvane's page costs two coppers and goes into her pack.\n\nThey cross to The Last Physic and find Marla Ashcombe watching the tide-relic under Pip's coat. \"Two vials of healing draught,\" she says again, \"and tinctures for the water in your bones. The smith across the row has iron for a healer's kit.\" Her eyes go to the rear door. \"Whatever you are planning, plan it in the day.\"";
+const SHORE =
+  "Ilvane cuts straight to Corl, the old ferryman standing at the shore with his oars unshipped. \"It's awake,\" she says. Corl looks at her and then back at the lake. \"Three. Since the bell stopped. Two before it rang again.\" He pauses. \"All three heard it. Every one.\"";
+const TABLE = new Map([
+  ["corl", { kind: "npc", id: "corl", name: "Corl", gender: "Male" }],
+  ["marla", { kind: "npc", id: "marla", name: "Marla Ashcombe", gender: "Female" }],
+  ["ilvane", { kind: "pc", id: "ilvane", name: "Ilvane Merrow", gender: "Female" }],
+  ["pip", { kind: "pc", id: "pip", name: "Pip Tansy" }],
+  ["plan:np2", { kind: "npc", id: "", name: "Ferryman Corl" }],
+  ["plan:np5", { kind: "npc", id: "", name: "Ilvane's mentor Maerin (deceased)" }],
+]);
+const speakerBase = (text) => ({ text, kinds: ["speaker"], attackRefs: new Set(), creatureRefs: new Set(), party: new Map(), leveledSpells: new Set(), normalizeSpell: (name) => name, skills: new Set(), spent: new Map(), speakers: namedSpeakers(text, TABLE) });
+
+await test("The reader is offered only who the passage names: a hero's possessive is not the mentor named after her, and a planned name the tracked one is part of is not a second person.", () => {
+  assert.deepEqual([...namedSpeakers(WARD, TABLE).keys()], ["ilvane"], "\"Ilvane's light\" names Ilvane, not \"Ilvane's mentor Maerin\"");
+  assert.deepEqual([...namedSpeakers(SHOP, TABLE).keys()], ["marla", "ilvane", "pip"]);
+  assert.deepEqual([...namedSpeakers(SHORE, TABLE).keys()], ["corl", "ilvane"], "\"Corl\" is the tracked Corl; \"Ferryman Corl\" is never written");
+  // Written out, each is still found, and a one-word name nobody shares still stands for its owner.
+  assert.ok(namedSpeakers("Ferryman Corl ships his oars.", TABLE).has("plan:np2"));
+  assert.ok(namedSpeakers("Maerin wrote it down before she died.", TABLE).has("plan:np5"));
+  assert.ok(namedSpeakers("Marla looks up.", TABLE).has("marla"));
+});
+
+await test("A quote several lines hold is the line that is those words, and a quote that joins the halves of a split line is both halves.", () => {
+  // cap 0252: the reader's own answer, right, and dropped before.
+  assert.deepEqual(
+    checkClaims([{ kind: "speaker", ref: "ilvane", quote: "It is a ward", how: "plain" }], speakerBase(WARD)).map((claim) => [claim.line, claim.speaker.name]),
+    [["It is a ward,", "Ilvane Merrow"]],
+  );
+  // cap 0207: Marla named for the two halves copied as the one sentence they are.
+  const joined = "Two vials of healing draught, and tinctures for the water in your bones. The smith across the row has iron for a healer's kit.";
+  assert.deepEqual(
+    checkClaims([{ kind: "speaker", ref: "marla", quote: joined }], speakerBase(SHOP)).map((claim) => [claim.line, claim.speaker.name]),
+    [
+      ["Two vials of healing draught,", "Marla Ashcombe"],
+      ["and tinctures for the water in your bones. The smith across the row has iron for a healer's kit.", "Marla Ashcombe"],
+    ],
+  );
+  // Still nobody's: words two different lines hold with neither being them, and a join across a full stop.
+  assert.deepEqual(checkClaims([{ kind: "speaker", ref: "ilvane", quote: "It is" }], speakerBase(WARD)), []);
+  assert.deepEqual(checkClaims([{ kind: "speaker", ref: "corl", quote: "Three. Since the bell stopped. Two before it rang again. All three heard it. Every one." }], speakerBase(SHORE)), []);
+  assert.deepEqual(checkClaims([{ kind: "speaker", ref: "plan:np2", quote: "All three heard it. Every one." }], speakerBase(SHORE)), [], "a ref the passage was not offered");
+});
+
 world.close();
 finish();

@@ -13,7 +13,9 @@ import { getCurrentLocation } from "@/lib/db/locations";
 import { listActiveFacts } from "@/lib/db/facts";
 import { renderWitnessNote } from "@/lib/dm/witness-logic";
 import {
+  describedAs,
   getNpcByName,
+  rememberNpcAlias,
   listCastNpcs,
   listNpcs,
   nearestNpcName,
@@ -25,6 +27,7 @@ import {
   type Attitude,
   type Npc,
 } from "@/lib/db/npcs";
+import { sameUnderTitle, withoutDeadNote } from "@/lib/dm/entity-logic";
 import { companionNpcFor } from "@/lib/db/companion-npcs";
 import { meetNpc } from "@/lib/dm/party-bonds";
 import { attractionFromTold, attractionWords, openToMore, TOLD_ATTRACTION } from "@/lib/attraction";
@@ -200,15 +203,31 @@ function bootstrapAgency(
   if (!npc.agency.personality) {
     patch.personality = derivePersonality(npc.name, npc.attitude, npc.trait);
   }
-  const cast = !npc.arcCastId
-    ? campaign.storyArc?.cast?.find(
-        (entry) =>
-          entry.status !== "gone" &&
-          textKey(entry.name) === textKey(npc.name),
-      )
-    : undefined;
+  // The plan's person by the same name, by a name the row already answers
+  // to, or by the row's name with a title beside it that the row's own words
+  // bear out ("Ferryman Corl" for Corl, "a weathered old ferryman"): the
+  // planner named the cast after the table had met them, and a second row
+  // was made for the longer name (arc run 2026-12-26, F207).
+  // A planned name's note that they are dead is no part of the name
+  // (entity-logic.ts withoutDeadNote); linked, it is their condition.
+  const answersTo = new Set([npc.name, ...npc.aliases].map((name) => textKey(withoutDeadNote(name).name)));
+  // Found by name every time, not only for a row with no link yet: a sequel
+  // numbers its cast from one again, so a link made under the last saga
+  // names somebody else's entry in this one (the run's Vesh was linked to
+  // the entry that had become her dead mentor's, arc run 2026-12-26).
+  const named = campaign.storyArc?.cast?.find((entry) => {
+    const planned = withoutDeadNote(entry.name).name;
+    return entry.status !== "gone" && (answersTo.has(textKey(planned)) || sameUnderTitle({ name: planned, described: entry.role }, { name: npc.name, described: describedAs(npc) }));
+  });
+  const cast = named && named.id !== npc.arcCastId ? named : undefined;
   if (cast) {
     patch.arcCastId = cast.id;
+    const planned = withoutDeadNote(cast.name);
+    // Their planned name is another name of theirs from here on.
+    rememberNpcAlias(npc.id, cast.name);
+    if (planned.dead && npc.state.condition !== "dead") {
+      setNpcState(npc.id, { ...npc.state, condition: "dead" });
+    }
   }
   const goals = { ...npc.agency.goals };
   let goalsChanged = false;
@@ -267,7 +286,7 @@ export function handleSetNpc(campaign: Campaign, rawArguments: string): ToolResu
   }
   // gender is optional so an update need not restate it, which leaves a
   // registration free to forget it: the result then asks, never refuses.
-  const before = getNpcByName(campaign.id, args.name);
+  const before = getNpcByName(campaign.id, args.name, args.trait ?? "");
   const untold = !args.gender && !before;
   // A race the SRD list does not have is left unrecorded and said so, never
   // refused: registering the NPC matters more than their face.
