@@ -47,7 +47,8 @@ import { ABILITY_NAMES } from "@/lib/srd/legality/types";
 import { textKey } from "@/lib/language/text-logic";
 import { rolledAdvantage, rollExpression } from "@/lib/dice";
 import { heroRollTag } from "@/lib/dice-script-logic";
-import { fightActionRefusal } from "@/lib/dm/fight-check-logic";
+import { fightActionRefusal, freeCheckNote } from "@/lib/dm/fight-check-logic";
+import { ownBudget } from "@/lib/dm/gear-store";
 import { ownTurnOf } from "@/lib/dm/held-turn";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getFoe } from "@/lib/dm/sheet-foe";
@@ -754,6 +755,16 @@ export function handleRequestRoll(
       ? countTowardGoal(campaign, sheet, sheets.map((entry) => entry.name), { reason: args.reason ?? "", stems: task.stems, check: checked.skill ?? checked.tool ?? checked.ability ?? "check", dc: args.dc, total: roll.total, success: roll.total >= args.dc })
       : null;
     const goalHint = !goal && aiAsked && dcRuling?.repeated && getActiveEncounter(campaignId) ? GOAL_HINT : null;
+    // Rolled on the character's own turn with the action unspent: the answer
+    // says the check cost none and where a deed that takes one goes
+    // (fight-check-logic.ts freeCheckNote). The AI's call only: a person at
+    // the console rules what a check costs.
+    const fight = aiAsked && sheet ? getActiveEncounter(campaignId) : null;
+    const budget = fight && sheet ? ownBudget(fight, getSheetById(sheet.id) ?? sheet) : null;
+    const freeCheck =
+      fight && sheet
+        ? freeCheckNote({ kind: args.kind, skillId: skillRow?.id ?? null }, sheet.name, ownTurnOf(fight, sheet.id), Boolean(budget) && !budget?.actionUsed && !budget?.attacksMade)
+        : null;
     return {
       ok: true,
       total: roll.total,
@@ -762,6 +773,7 @@ export function handleRequestRoll(
       ...(means ? { means } : {}),
       ...(goal ? { goal: goal.goal, ...(goal.ended ? { goalEnded: goal.ended } : {}) } : {}),
       ...(goalHint ? { goalHint } : {}),
+      ...(freeCheck ? { action: freeCheck } : {}),
       // A check sent with no difficulty cannot fail: the total is read
       // against the ladder, so the telling is held to what it beats.
       ...(aiAsked && checked && args.dc === undefined ? { ladder: ladderReading(roll.total, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard")) } : {}),
