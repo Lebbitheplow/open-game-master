@@ -31,7 +31,7 @@ import { guardGate, liveStateFor, readClaims, readMissedDeeds, turnOverFor } fro
 import { exchangeWords } from "@/lib/dm/story-moves";
 import { lostBrackets } from "@/lib/language/spoken-words";
 import { noteUnmovedArrival } from "@/lib/dm/arrival-told";
-import { modelTextLines } from "@/lib/dm/speech-lines";
+import { readLines } from "@/lib/dm/speech-lines";
 import { echoedLines, inventedLine } from "@/lib/dm/retold-logic";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
 import { listRecentMessages } from "@/lib/db/messages";
@@ -197,16 +197,23 @@ async function readNarration(
 // one campaign ("I have read this before, in the temple's own books", before
 // the hero's player had posted at all; full arc run 2026-12-26). A quoted
 // line counts when the reader gives it to a hero a player plays AND the words
-// around it say so too (speech-lines.ts modelTextLines, which stores no line
-// for a player's hero otherwise), and few of its words are that player's own
-// of late (retold-logic.ts inventedLine: what they declared may be set in
-// quotation marks, and a cry is anybody's). A line the player wrote word for
-// word is an echo, cut when the turn is stored.
+// around it say so too (the structural reading, as speech-lines.ts
+// modelTextLines asks before it stores a line for a player's hero; read here
+// with readLines, which registers nobody, since this text may yet be told
+// again), and few of its words are that player's own of late (retold-logic.ts
+// inventedLine: what they declared may be set in quotation marks, and a cry
+// is anybody's). A line the player wrote word for word is an echo, cut when
+// the turn is stored.
 //
 // Told again, never cut: the line is often what a check just revealed, in
 // the hero's mouth. One contradiction a hero, quoting two lines at most.
 function heroVoices(campaign: Campaign, sheets: readonly CharacterSheet[], text: string, spoken: readonly SpokenLine[]): Contradiction[] {
-  const lines = spoken.length ? modelTextLines(campaign, text, spoken).filter((entry) => entry.speaker.kind === "pc") : [];
+  const read = spoken.filter((entry) => entry.speaker.kind === "pc" && entry.speaker.id);
+  if (!read.length) {
+    return [];
+  }
+  const fromWords = readLines(campaign, text);
+  const lines = read.filter((entry) => fromWords.some((worded) => worded.line === entry.line && worded.speaker.id === entry.speaker.id));
   if (!lines.length) {
     return [];
   }
