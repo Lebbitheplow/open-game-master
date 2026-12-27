@@ -8,6 +8,7 @@ import { StarOnGitHub } from "@/components/StarOnGitHub";
 import type { BuildInfo, UpdateStatus } from "@/lib/build-info";
 import { copyText } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
+import { interpolate } from "@/lib/i18n/translate";
 import { shellHost } from "@/lib/shell-host";
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
@@ -41,7 +42,7 @@ function moment(iso: string, locale: Locale): string {
 
 // The build in a sentence: what the label's metadata means, for someone who
 // does not read git.
-function buildLine(build: BuildInfo, t: ReturnType<typeof useT>): string {
+function buildLine(build: BuildInfo, t: typeof interpolate): string {
   if (!build.known) {
     return t("This build did not record which commit it was made from.");
   }
@@ -96,7 +97,8 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 }
 
 function UpdateLine({ update, build }: { update: UpdateStatus; build: BuildInfo }) {
-  const t = useT();
+  const reader = useT();
+  const t = reader.locale === "zh" ? reader : interpolate;
   if (update.state === "off") {
     return (
       <p className="text-sm text-stone-400">
@@ -110,12 +112,12 @@ function UpdateLine({ update, build }: { update: UpdateStatus; build: BuildInfo 
     return <p className="text-sm text-stone-400">{t("Could not reach GitHub to look for a newer release.")}</p>;
   }
   const { latest } = update;
-  const released = day(latest.publishedAt, t.locale);
+  const released = day(latest.publishedAt, reader.locale);
   // On the stable channel the newest release is always a stable one; on the
   // beta channel it may be either.
   const kind = update.channel === "stable" ? t("stable release") : latest.prerelease ? t("beta") : t("release");
   if (update.state === "available") {
-    const version = { kind: latest.prerelease ? t("Beta") : t("Version"), latest: latest.version, current: build.version };
+    const version = { kind: latest.prerelease ? reader("Beta") : reader("Version"), latest: latest.version, current: build.version };
     return (
       <div className="live-in rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2.5">
         <p className="text-sm text-amber-100">
@@ -141,7 +143,10 @@ function UpdateLine({ update, build }: { update: UpdateStatus; build: BuildInfo 
 }
 
 export function AboutDialog({ open, onOpenChange, isAdmin = false }: { open: boolean; onOpenChange: (open: boolean) => void; isAdmin?: boolean }) {
-  const t = useT();
+  // Version and channel labels already follow the reader in every language.
+  // The rest of this dialog has a complete translation only in Chinese.
+  const reader = useT();
+  const t = reader.locale === "zh" ? reader : interpolate;
   const [about, setAbout] = useState<About | null>(null);
   const [failed, setFailed] = useState(false);
   const [checking, setChecking] = useState(false);
@@ -192,7 +197,7 @@ export function AboutDialog({ open, onOpenChange, isAdmin = false }: { open: boo
           <div>
             <p className="gold-title font-display text-xl tracking-wide">Open Game Master</p>
             <p className="mt-0.5 text-sm text-stone-300">
-              {t("Version")} <span className="font-code text-amber-100">{build.version}</span>
+              {reader("Version")} <span className="font-code text-amber-100">{build.version}</span>
               {about.serverName && about.serverName !== "Open Game Master" ? <span className="text-stone-500">{t(" on {server}", { server: about.serverName })}</span> : null}
             </p>
           </div>
@@ -215,9 +220,9 @@ export function AboutDialog({ open, onOpenChange, isAdmin = false }: { open: boo
                 </a>
               </Row>
             ) : null}
-            {build.builtAt ? <Row label={t("Built")}>{moment(build.builtAt, t.locale)}</Row> : null}
-            {"channel" in about.update ? <Row label={t("Update channel")}>{about.update.channel === "beta" ? t("Beta (nightly builds)") : t("Stable", { context: "about.stableChannel" })}</Row> : null}
-            {"checkedAt" in about.update ? <Row label={t("Checked for updates")}>{moment(about.update.checkedAt, t.locale)}</Row> : null}
+            {build.builtAt ? <Row label={t("Built")}>{moment(build.builtAt, reader.locale)}</Row> : null}
+            {"channel" in about.update ? <Row label={reader("Update channel")}>{about.update.channel === "beta" ? reader("Beta (nightly builds)") : reader("Stable", { context: "about.stableChannel" })}</Row> : null}
+            {"checkedAt" in about.update ? <Row label={t("Checked for updates")}>{moment(about.update.checkedAt, reader.locale)}</Row> : null}
           </dl>
           <p className={cn("text-xs leading-relaxed", build.dirty ? "text-amber-300/90" : "text-stone-500")}>{buildLine(build, t)}</p>
 

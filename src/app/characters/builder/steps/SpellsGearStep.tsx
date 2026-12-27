@@ -10,7 +10,7 @@ import { anyListPickRefusal, anyListTiles, builderAnyListGroup } from "@/lib/srd
 import { GameTerm } from "@/components/ui/GameTerm";
 import { cn } from "@/lib/cn";
 import { useLocale, useT, useTp } from "@/lib/locale";
-import { translateContext } from "@/lib/i18n/translate";
+import { interpolate, translateContext } from "@/lib/i18n/translate";
 import { contentName } from "@/lib/content/names";
 import { builderSpeaks } from "@/lib/i18n/translate";
 import { OWNS_ESCAPE } from "@/lib/owned-escape";
@@ -278,7 +278,11 @@ export function SpellsSection({
   const wizard = spellStyle === "spellbook";
   // A wizard fills the book first, then prepares from it.
   const [phase, setPhase] = useState<"book" | "prepare">("book");
-  const [limitNote, setLimitNote] = useState("");
+  const [note, setNote] = useState<{ text: string; locale: typeof locale }>();
+  const limitNote = note?.locale === locale ? note.text : "";
+  function setLimitNote(text: string) {
+    setNote(text ? { text, locale } : undefined);
+  }
   // A tap on a spell while its list is full asks which spell it replaces
   // (backlog F13), instead of refusing it; the tile tapped gets focus back
   // if the swap is called off.
@@ -431,7 +435,8 @@ export function SpellsSection({
       setBookPrepared((current) => current.filter((entry) => textKey(entry) !== textKey(out)));
     }
     setSwap(null);
-    setLimitNote(t("Swapped {out} out for {into}.", { out: noticeName(out), into: noticeName(into) }));
+    const swapText = locale === "zh" ? t : interpolate;
+    setLimitNote(swapText("Swapped {out} out for {into}.", { out: noticeName(out), into: noticeName(into) }));
     focusTile(into);
   }
 

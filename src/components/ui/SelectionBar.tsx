@@ -1,9 +1,9 @@
 "use client";
 
-import { useT } from "@/lib/locale";
-
 import { Copy, Link2, Move, Pencil, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { interpolate } from "@/lib/i18n/translate";
+import { useT } from "@/lib/locale";
 
 // The compact action bar above a selected object (docs/vtt-parity-
 // implementation-plan.md section 10.1): Edit, Move, Duplicate, Delete, and
@@ -30,7 +30,8 @@ export function SelectionBar({
   onClear: () => void;
   className?: string;
 }) {
-  const t = useT();
+  const reader = useT();
+  const t = reader.locale === "zh" ? reader : interpolate;
   const buttons: Array<{ action: SelectionAction; label: string; icon: typeof Move; tone?: "danger" }> = [
     { action: "edit", label: "Edit", icon: Pencil },
     { action: "move", label: moving ? "Tap the new tile" : "Move", icon: Move },

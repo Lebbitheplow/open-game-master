@@ -41,7 +41,7 @@ export function GameTerm({
   // sit in every catalog, so French and the others changed a label's case
   // and number over an explanation that had not changed.
   const label = hasMessage(locale, entry.short)
-    ? typeof children === "string" ? t(children) : children ?? t(entry.term, { context: "rulebook.quick" })
+    ? typeof children === "string" ? t(children) : children ?? t(entry.term, locale === "zh" ? { context: "rulebook.quick" } : undefined)
     : locale === "fr" && entry.fr ? entry.fr : (children ?? entry.term);
   const french = locale === "fr";
   const body = [

@@ -1,13 +1,13 @@
 "use client";
 
-import { useT } from "@/lib/locale";
-
 import * as RadixDialog from "@radix-ui/react-dialog";
 import { returnFocus } from "@/components/ui/return-focus";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { prefersReducedMotion } from "@/lib/effects-mode";
+import { interpolate } from "@/lib/i18n/translate";
+import { useT } from "@/lib/locale";
 
 // A painted book with turning pages, for reading something that has chapters
 // (the story archive; docs/visual-overhaul-plan.md 8b.4). Each entry is a
@@ -35,7 +35,9 @@ export function Book({
   entries: BookEntry[];
   startAt?: number;
 }) {
-  const t = useT();
+  // Other catalogs use "Later" for time, not for turning a page.
+  const reader = useT();
+  const t = reader.locale === "zh" ? reader : interpolate;
   const [index, setIndex] = useState(startAt);
   // The direction of a turn in flight, or null at rest.
   const [turning, setTurning] = useState<"forward" | "back" | null>(null);

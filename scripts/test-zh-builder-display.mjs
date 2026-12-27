@@ -10,6 +10,8 @@ const { LocaleProvider } = await import("../src/lib/locale.tsx");
 const { translate } = await import("../src/lib/i18n/translate.ts");
 const { loadCatalog } = await import("../src/lib/i18n/catalog-loader.ts");
 const { PersonaLines } = await import("../src/app/characters/builder/PersonalityFields.tsx");
+const { CardText } = await import("../src/app/characters/builder/CardText.tsx");
+const { SelectionBar } = await import("../src/components/ui/SelectionBar.tsx");
 const { lineageChoices, parseTrait } = await import("../src/app/characters/builder/lineage.ts");
 const { preparedCapLine } = await import("../src/app/characters/builder/casting.ts");
 const { SRD_RACES } = await import("../src/lib/srd/index.ts");
@@ -20,13 +22,14 @@ const highElf = SRD_RACES.find((race) => race.id === "high_elf");
 const suggestion = BUNDLED_PERSONA.acolyte.trait[0];
 const persona = Object.freeze({ trait: suggestion, ideal: "Attack", bond: "Level {level}" });
 
-async function render(initialLocale) {
+async function render(initialLocale, content = createElement(PersonaLines, { persona })) {
   await loadCatalog(initialLocale);
   const stream = await renderToReadableStream(
-    createElement(LocaleProvider, { initialLocale }, createElement(PersonaLines, { persona })),
+    createElement(LocaleProvider, { initialLocale }, content),
   );
   await stream.allReady;
-  return new Response(stream).text();
+  // Loading a catalog may add React's Suspense markers around the same visible content.
+  return (await new Response(stream).text()).replace(/<!--[\s\S]*?-->/g, "");
 }
 
 const english = await render("en");
@@ -46,7 +49,21 @@ assert.notEqual(zh("Gold"), "金龙");
 for (const entry of options.options) {
   assert.match(zh(entry.n, { context: "builder.class.option" }), /\p{Script=Han}/u, entry.n);
 }
-for (const locale of ["fr", "de", "es"]) {
+const bonus = createElement(CardText, { text: "Choose +1 / +1" });
+const selection = createElement(SelectionBar, {
+  title: "Attack", count: 2, actions: ["edit", "delete"], onAction() {}, onClear() {},
+});
+assert.match(await render("zh", bonus), /自选 \+1 \/ \+1/);
+assert.match(await render("zh", selection), /已选 2 项/);
+// Neither a generic translation for "Delete" nor a translated "Choose"
+// should replace the original labels outside the Chinese interface.
+const originalSelection = await render("en", selection);
+const originalBonus = await render("en", bonus);
+assert.ok(originalBonus.includes("Choose +1 / +1"));
+assert.match(originalSelection, />Delete</);
+for (const locale of ["en", "fr", "de", "es", "tr", "ru"]) {
+  assert.equal(await render(locale, bonus), originalBonus, locale);
+  assert.equal(await render(locale, selection), originalSelection, locale);
   assert.doesNotMatch(await render(locale), /\p{Script=Han}/u);
   assert.doesNotMatch(lineageChoices(highElf, t(locale)).join(" "), /\p{Script=Han}/u);
 }

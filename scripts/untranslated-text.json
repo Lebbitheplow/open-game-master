@@ -1985,9 +1985,6 @@
       "Passive perception",
       "Skills"
     ],
-    "app/characters/[characterId]/edit/page.tsx": [
-      "Could not reach the server."
-    ],
     "app/characters/[characterId]/ready/page.tsx": [
       "Portrait of {…}"
     ],
