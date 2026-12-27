@@ -274,7 +274,8 @@ const { closeChapterRow, ensureOpenChapter } = await import("../src/lib/db/chapt
 const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { setNpcState, upsertNpc } = await import("../src/lib/db/npcs.ts");
 const { createEncounter, endEncounter, insertEnemy, patchEnemyHp } = await import("../src/lib/db/encounters.ts");
-const { generateStoryArc, planExhaustedArc } = await import("../src/lib/dm/arc.ts");
+const { continueStory, generateStoryArc, planExhaustedArc } = await import("../src/lib/dm/arc.ts");
+const { restSaga } = await import("../src/lib/dm/arc-logic.ts");
 const { runStorySetup } = await import("../src/lib/dm/setup.ts");
 
 const lead = createUser(`lead${randomBytes(3).toString("hex")}`, "x", { isAdmin: true });
@@ -323,7 +324,12 @@ try {
 
     requests.length = 0;
     script.sequels = [undoneSequel, freshSequel];
-    assert.equal(await planExhaustedArc(game.id), true);
+    // A saga played out rests, and its sequel is plotted when the lead says
+    // the story goes on (src/lib/dm/story-ending.ts), never by itself.
+    assert.equal(await planExhaustedArc(game.id), false, "nothing is plotted while the story rests");
+    assert.equal(sent("sequel").length, 0);
+    setStoryArc(game.id, restSaga(game.arc(), 0));
+    assert.equal(await continueStory(game.id), true);
     const asked = sent("sequel")[0].user;
     assert.match(asked, /THE STORY SO FAR, as the table played it/);
     assert.match(asked, /^- Vesh \(she\/her\), travels with the party as their friend: /m, "the sequel is told how Vesh stands now, which the arc's cast line (\"wants: free the Tidefather\") does not say");
