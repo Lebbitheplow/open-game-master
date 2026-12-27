@@ -192,8 +192,11 @@ A server that keeps what it has read does not read it again at all:
   end, after the server restarts, and when another table has had the slot.
   Measured on the BC-250 with gpt-oss-20b: 0.6 seconds to save, 0.6 to 0.8 to
   restore, against 88 to 105 seconds to read the same 33K to 37K tokens. A
-  snapshot is about 450 to 490 MB there, and the app keeps at most six per
-  model in that folder, writing over the one used longest ago. With this flag
+  snapshot is about 450 to 490 MB there, and the app keeps at most six of the
+  rules per model in that folder, writing over the one used longest ago, and at
+  most two of the story (below) for a server that loses checkpoints: eight files
+  a model at most, and no table has more than three of them (its rules in and out
+  of a fight, and its story). With this flag
   the app also sends a table's turns to one slot and its helper calls to
   another, so a helper call never takes the turn's prompt (it did, about once a
   session, and that turn read everything again).
@@ -211,7 +214,20 @@ wants `--slot-save-path` too. What held on the BC-250 with Qwen4 35B at IQ2_XXS 
 [the 16 GB command](#the-16-gb-tier-qwen4-35b-a3b); more slots or more checkpoints
 ran it out of memory.
 
-After each turn the app also reads ahead: while the table reads, the narrator is
+After each turn the app also reads ahead, on a server that has shown it keeps a
+slot for the table. The app asks every custom address once, with the two requests
+it already made to find the flag above, and the server qualifies when it answers
+either of them as llama-server does: it refuses a made-up slot action by name
+(`POST /slots/0?action=probe` answered `400` with "Invalid action", which is a
+server started with `--slot-save-path`), or its `/props` reports `total_slots` of
+two or more. Nothing else decides it: not the host, not the model's name, and not
+`DM_PROMPT_SNAPSHOTS`. A custom address that answers neither way (another server,
+a hosted service, a llama-server with one slot and no save path) is sent the
+prompt in the order it always had and nothing ahead but the rules when they
+change. The question is answered before a table's first prompt is built, so the
+first turn after the app starts already has its order.
+
+While the table reads, such a narrator is
 sent what the next turn's prompt opens with, as far as it is known (the rules, a
 fight's rules, the game state as it stands and the transcript up to the GM's last
 reply), asking for one token. The server's checkpoint then stands where the turn's own
@@ -223,7 +239,12 @@ play, and not by the next turn. For a server that loses checkpoints the snapshot
 put back before the read-ahead, and a second one, of the story, is written after a
 read-ahead that had more than 4,000 tokens to read while the state stood as it did a
 turn before (a run of talk, about one turn in five), so the turns that follow go on
-from it. A table still in its lobby has its rules read once a hero sits at it.
+from it; a turn whose prompt opens on what that file holds has it put back before
+its first call, after a restart or another table's turn. A table still in its
+lobby has its rules read once a hero sits at it, on a server with
+`--slot-save-path` and while no other table on that server has played in the last
+half hour; a table that goes back to its lobby, ends or is deleted is read ahead
+no more, and what the app noted of its prompt (marks, never text) is dropped.
 `DM_TURN_WARMUP=0` turns the read-ahead off; the prompt keeps its order.
 
 `DM_PROMPT_SNAPSHOTS=0` leaves the flag unused.
