@@ -404,6 +404,18 @@ await test("an ally is told from a foe, and a foe left alive says how the fight 
   }
 });
 
+// ---- where somebody was seen ----
+
+await test("a person is seen at the place the scene stood in when the story named them, at a table with no map pictures", () => {
+  // The run had no picture server: no passage was ever linked to a place,
+  // and every person's seenAt was empty (arc run 2026-12-26).
+  const told = world.say("dm", "Old Tamsin waves from her shed on the quay.");
+  assert.equal(getDatabase().prepare(`SELECT location_id AS linked FROM campaign_messages WHERE id = ?`).get(told.id).linked, null, "no map, no link");
+  for (const data of [players(), gms()]) {
+    assert.deepEqual(data.people.find((person) => person.id === tamsin.id).seenAt, [docks.id], data.copy);
+  }
+});
+
 // ---- what somebody said ----
 
 await test("what a person said is told a whole line at a time, not cut where the tag stands", () => {

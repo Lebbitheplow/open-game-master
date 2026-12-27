@@ -78,7 +78,10 @@ export function forgetCodexScan(campaignId: string) {
 function readRows(campaignId: string, afterSeq: number, toSeq: number): CodexRecordRow[] {
   const rows = getDatabase()
     .prepare(
-      `SELECT seq, author_type, content, speech_json, location_id FROM campaign_messages
+      // Where the party was: the place a passage moved it to, else the place
+      // the scene stood at as the passage was told (told_at_location_id,
+      // kept on every GM passage, whether or not the place has a map).
+      `SELECT seq, author_type, content, speech_json, COALESCE(location_id, told_at_location_id) AS location_id FROM campaign_messages
        WHERE campaign_id = ? AND seq > ? AND seq <= ? ORDER BY seq`,
     )
     .all(campaignId, afterSeq, toSeq) as Array<{ seq: number; author_type: CodexRecordRow["authorType"]; content: string; speech_json: string | null; location_id: string | null }>;
