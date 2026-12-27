@@ -2,7 +2,7 @@ import { getCampaignById, latestSeq } from "@/lib/db/campaigns";
 import { listChapters } from "@/lib/db/chapters";
 import { slainFoeNames } from "@/lib/db/encounters";
 import { listMessagesInSeqRange } from "@/lib/db/messages";
-import { listNpcs } from "@/lib/db/npcs";
+import { listNpcs, sameTitledNpc, type Npc } from "@/lib/db/npcs";
 import { listSheets } from "@/lib/db/sheets";
 import { renderStorySoFar, STORY_SO_FAR_RULE, type StorySoFar } from "@/lib/dm/arc-story-logic";
 import { callingWords, raceWords } from "@/lib/sheet-words";
@@ -13,6 +13,25 @@ import { callingWords, raceWords } from "@/lib/sheet-words";
 // last lines. Read at planning time, never stored, so it cannot go stale.
 
 const OPEN_SCENE_MESSAGES = 6;
+
+// The tracked rows that are one person: one name is the other with a title
+// beside it, by the record's own words (npcs.ts sameTitledNpc). A table that
+// held "Corl" and "Ferryman Corl" as two rows before the server learned to
+// link them still holds both, and a planner told of two ferrymen writes two.
+// Each group is told under its oldest row's name, as the export tells it,
+// with the other names as what they are also called; the newest row leads.
+function onePersonEach(npcs: readonly Npc[]): Npc[][] {
+  const groups: Npc[][] = [];
+  for (const npc of npcs) {
+    const group = groups.find((members) => members.some((member) => sameTitledNpc(member, npc)));
+    if (group) {
+      group.push(npc);
+    } else {
+      groups.push([npc]);
+    }
+  }
+  return groups;
+}
 
 export function storySoFar(campaignId: string): StorySoFar {
   const chapters = listChapters(campaignId);
@@ -41,20 +60,27 @@ export function storySoFar(campaignId: string): StorySoFar {
     })),
     // The Cast as play left it, the ones touched last first. Someone put
     // away (archived) is still someone the table met.
-    people: listNpcs(campaignId)
-      .filter((npc) => !npc.companionSheetId)
-      .sort((a, b) => Number(a.archived) - Number(b.archived) || (a.updatedAt < b.updatedAt ? 1 : a.updatedAt > b.updatedAt ? -1 : 0))
-      .map((npc) => ({
-        name: npc.name,
-        aliases: npc.aliases,
-        gender: npc.gender,
-        note: npc.trait,
-        attitude: npc.attitude,
-        location: npc.location,
-        dead: npc.state.condition === "dead",
-        withParty: npc.state.withParty,
-        captive: npc.state.custody === "captive",
-      })),
+    people: onePersonEach(
+      listNpcs(campaignId)
+        .filter((npc) => !npc.companionSheetId)
+        .sort((a, b) => Number(a.archived) - Number(b.archived) || (a.updatedAt < b.updatedAt ? 1 : a.updatedAt > b.updatedAt ? -1 : 0)),
+    ).map((rows) => {
+      // How they stand is the newest row's word; who they are is the oldest's.
+      const newest = rows[0];
+      const first = rows.reduce((oldest, row) => (row.createdAt < oldest.createdAt ? row : oldest));
+      const names = rows.flatMap((row) => [row.name, ...row.aliases]);
+      return {
+        name: first.name,
+        aliases: [...new Set(names)].filter((name) => name !== first.name),
+        gender: first.gender || newest.gender,
+        note: first.trait || newest.trait,
+        attitude: newest.attitude,
+        location: newest.location,
+        dead: rows.some((row) => row.state.condition === "dead"),
+        withParty: newest.state.withParty,
+        captive: newest.state.custody === "captive",
+      };
+    }),
     fallen,
     chapters: chapters
       .filter((chapter) => chapter.status === "closed")

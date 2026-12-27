@@ -272,7 +272,9 @@ const { createSheet } = await import("../src/lib/db/sheets.ts");
 const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { closeChapterRow, ensureOpenChapter } = await import("../src/lib/db/chapters.ts");
 const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
-const { setNpcState, upsertNpc } = await import("../src/lib/db/npcs.ts");
+const { listNpcs, setNpcState, upsertNpc } = await import("../src/lib/db/npcs.ts");
+const { getDatabase } = await import("../src/lib/db/core.ts");
+const { storySoFar } = await import("../src/lib/dm/arc-story.ts");
 const { createEncounter, endEncounter, insertEnemy, patchEnemyHp } = await import("../src/lib/db/encounters.ts");
 const { continueStory, generateStoryArc, planExhaustedArc } = await import("../src/lib/dm/arc.ts");
 const { restSaga } = await import("../src/lib/dm/arc-logic.ts");
@@ -356,9 +358,18 @@ try {
     const game = table("Act two", played(1));
     upsertNpc({ campaignId: game.id, name: "Corl", gender: "Male", trait: "A weathered old ferryman who has rowed this lake for forty years" });
     closeChapter(game.id, "The Tallyman's Ledger", "Corl rowed the party out over the old chapel and back, and said he would not row them out again.");
+    // A table that held him twice before the server learned that a name with
+    // a title beside it is the same person: the rows stay two (nothing merges
+    // unasked), and the planner is still told of one ferryman.
+    const twin = upsertNpc({ campaignId: game.id, name: "Old Hobbard", gender: "Male", trait: "Rows the evening crossing" });
+    getDatabase().prepare("UPDATE npcs SET name = 'Ferryman Corl' WHERE id = ?").run(twin.id);
+    assert.equal(listNpcs(game.id).filter((npc) => /Corl/.test(npc.name)).length, 2, "two rows on record");
+    const ferrymen = storySoFar(game.id).people.filter((person) => /Corl/.test(person.name));
+    assert.deepEqual(ferrymen.map((person) => [person.name, person.aliases]), [["Corl", ["Ferryman Corl"]]], "one person, under the name the table met first, also called by the other");
     requests.length = 0;
     assert.equal(await planExhaustedArc(game.id), true);
     const asked = sent("detail")[0].user;
+    assert.equal(asked.split("\n").filter((line) => /^- (?:Ferryman )?Corl \(/.test(line)).length, 1, "and listed once");
     assert.match(asked, /^1\. "The Tallyman's Ledger": Corl rowed the party out over the old chapel and back, and said he would not row them out again\.$/m, "act 2 of the run opened on that boat trip again: the planner had one sentence of the chapter, and not this one");
     assert.match(asked, /^- Corl \(he\/him\), indifferent: A weathered old ferryman/m);
     assert.match(asked, /^- Ilvane Merrow \(she\/her\): .*His last letter is still in her book\./m);

@@ -268,8 +268,9 @@ export type StoryData = {
   // How the table ended the saga's conflict before its planned last act.
   concluded?: string;
   // The sagas played before this one, oldest first, each by its number, its
-  // title and how it ended.
-  earlier?: Array<{ saga: number; title: string; resolution: string }>;
+  // title and how it ended, and who it was against and the fight it built
+  // toward where the record kept them (sagas ended from this version on).
+  earlier?: Array<{ saga: number; title: string; resolution: string; antagonist?: string; finaleBoss?: { name: string; detail: string } }>;
   cast?: StoryCastData[];
 };
 
@@ -482,7 +483,13 @@ export function storyFrom(
     finale: arc.finale,
     finaleBoss: arc.saga?.finaleBoss ?? null,
     ...(arc.saga?.concluded ? { concluded: arc.saga.concluded } : {}),
-    earlier: (arc.saga?.priorSagas ?? []).map((saga, index) => ({ saga: index + 1, title: saga.title, resolution: saga.resolution })),
+    earlier: (arc.saga?.priorSagas ?? []).map((saga, index) => ({
+      saga: index + 1,
+      title: saga.title,
+      resolution: saga.resolution,
+      ...(saga.antagonist ? { antagonist: saga.antagonist } : {}),
+      ...(saga.finaleBoss ? { finaleBoss: { name: saga.finaleBoss.name, detail: saga.finaleBoss.detail } } : {}),
+    })),
     cast: arc.cast.map((entry) => {
       const planned = withoutDeadNote(entry.name);
       return { name: planned.name, role: entry.role, agenda: entry.agenda, notes: entry.notes ?? "", status: entry.status, person: personOf(entry), ...(planned.dead ? { dead: true as const } : {}) };

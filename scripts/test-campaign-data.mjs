@@ -14,8 +14,8 @@ const { test, finish } = suite("test-campaign-data");
 
 const { splitsFrom, lastSaid, seenTerrain, foeEnd, placesToTell, shopsOnce } = await import("../src/lib/export/campaign-data-logic.ts");
 const { handleNpcState } = await import("../src/lib/dm/npc-state-tools.ts");
-const { normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
-const { setStoryArc } = await import("../src/lib/db/campaigns.ts");
+const { applySagaChain, normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
+const { getCampaignById, setStoryArc } = await import("../src/lib/db/campaigns.ts");
 const chapters = await import("../src/lib/db/chapters.ts");
 const messages = await import("../src/lib/db/messages.ts");
 const { allocateSeq } = await import("../src/lib/db/campaigns.ts");
@@ -586,6 +586,40 @@ await test("the GM's copy holds the story plan and its villain; a player's holds
   const text = JSON.stringify(mine);
   for (const secret of ["STAKES-WORDS", "FINALE-WORDS", "BEAT-ONE", "BEAT-TWO", "MILESTONE-ONE", "ACT-THREE-TITLE", "AGENDA-WORDS", "SAGA-TITLE", "Wardenless", "Tidefather, a thing"]) {
     assert.ok(!text.includes(secret), `the players' copy holds ${secret}`);
+  }
+});
+
+await test("a campaign that went on keeps the villain and the last fight of each saga it played, in the GM's copy alone", () => {
+  // The sequel's plan takes the played saga's place in the arc: before this
+  // the record of a continued campaign could name the last saga's villain only.
+  const played = getCampaignById(id).storyArc;
+  const sequel = normalizeStoryArc({
+    version: 3,
+    premise: "The lake is quiet, and something has noticed.",
+    stakes: "The salt road closes.",
+    antagonist: "SEQUEL-VILLAIN the Salt Regent",
+    finale: "The regent is met on the causeway.",
+    beats: [
+      { text: "A stranger asks after the bell", status: "active", act: 1 },
+      { text: "The stranger's ledger is read", status: "pending", act: 1 },
+      { text: "The stranger is named", status: "pending", act: 1 },
+    ],
+    saga: { title: "SEQUEL-TITLE", plannedActs: 1, sagaIndex: 1, sketches: [{ act: 1, milestone: "The stranger is named", title: "The Quiet Ledger", boss: null, status: "detailed" }], finaleBoss: { name: "The Salt Regent", detail: "crowned in brine" }, priorSagas: [] },
+  });
+  setStoryArc(id, applySagaChain(played, sequel, "RESOLUTION-WORDS the bell was bound."));
+  try {
+    const whole = gms();
+    assert.equal(whole.story.saga, 2);
+    assert.equal(whole.story.antagonist, "SEQUEL-VILLAIN the Salt Regent", "the plan in the file is the sequel's");
+    assert.deepEqual(whole.story.earlier, [
+      { saga: 1, title: "SAGA-TITLE", resolution: "RESOLUTION-WORDS the bell was bound.", antagonist: "The Tidefather, a thing bound beneath the chapel", finaleBoss: { name: "The Tidefather", detail: "risen" } },
+    ]);
+    const text = JSON.stringify(players());
+    for (const secret of ["RESOLUTION-WORDS", "Tidefather, a thing", "SEQUEL-VILLAIN"]) {
+      assert.ok(!text.includes(secret), `the players' copy holds ${secret}`);
+    }
+  } finally {
+    setStoryArc(id, played);
   }
 });
 

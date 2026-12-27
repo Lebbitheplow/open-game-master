@@ -339,6 +339,13 @@ test("a concluded saga chains into a sequel carrying threads, cast, and history"
     chained.saga.priorSagas[0].resolution,
     "The heart was stilled and Osseth fell into the sanctum.",
   );
+  // Who the played saga was against and the fight it built toward stay with
+  // it: the sequel's plan has taken their place in the arc.
+  assert.equal(chained.saga.priorSagas[0].antagonist, "Vicar Osseth, who wants the god reborn.");
+  assert.deepEqual(chained.saga.priorSagas[0].finaleBoss, { name: "Vicar Osseth Ascendant", detail: "Half-merged with the waking god" });
+  const stored = normalizeStoryArc(JSON.parse(JSON.stringify(chained)));
+  assert.deepEqual(stored.saga.priorSagas, chained.saga.priorSagas, "and they survive the arc being stored and read again");
+  assert.deepEqual(normalizeStoryArc({ ...JSON.parse(JSON.stringify(chained)), saga: { ...chained.saga, priorSagas: [{ title: "An older saga", resolution: "It ended." }] } }).saga.priorSagas, [{ title: "An older saga", resolution: "It ended." }], "a saga concluded before they were kept reads as it was");
   assert.equal(chained.premise, sequelJson.premise);
   assert.ok(
     chained.beats.every((beat) => beat.status !== "done"),

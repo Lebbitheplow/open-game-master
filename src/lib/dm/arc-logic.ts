@@ -194,7 +194,12 @@ export type Saga = {
   finaleBoss: PlannedBoss | null;
   // 1 = the campaign's first saga, 2+ = sequels.
   sagaIndex: number;
-  priorSagas: Array<{ title: string; resolution: string }>;
+  // Each saga already played, with who it was against and the fight it
+  // built toward: a sequel's plan replaces the old one, and without these a
+  // record of a continued campaign could name the villain of its last saga
+  // only (src/lib/export/campaign-data-logic.ts `earlier`). Absent on
+  // sagas concluded before they were kept.
+  priorSagas: Array<{ title: string; resolution: string; antagonist?: string; finaleBoss?: PlannedBoss | null }>;
   // How the table ended this saga's central conflict before its planned
   // last act (concludeSaga), in one line. The sequel chain reads it and
   // then replaces the saga; absent while a saga is in play, and on one
@@ -799,7 +804,9 @@ function normalizeSaga(raw: unknown): Saga | null {
     const prior = entry as Record<string, unknown> | null;
     const priorTitle = str(prior?.title, 80);
     if (priorTitle) {
-      priorSagas.push({ title: priorTitle, resolution: str(prior?.resolution, FIELD_CAP) });
+      const antagonist = str(prior?.antagonist, FIELD_CAP);
+      const finaleBoss = normalizeBoss(prior?.finaleBoss);
+      priorSagas.push({ title: priorTitle, resolution: str(prior?.resolution, FIELD_CAP), ...(antagonist ? { antagonist } : {}), ...(finaleBoss ? { finaleBoss } : {}) });
     }
     if (priorSagas.length >= MAX_PRIOR_SAGAS) {
       break;
@@ -2496,6 +2503,10 @@ export function applySagaChain(oldArc: StoryArc, newArc: StoryArc, resolution: s
       str(oldArc.saga?.concluded, FIELD_CAP) ||
       str(oldArc.finale, FIELD_CAP) ||
       "The saga concluded.",
+    // Who it was against and its final fight, as its plan had them when it
+    // ended: the sequel's plan is about to take their place.
+    ...(str(oldArc.antagonist, FIELD_CAP) ? { antagonist: str(oldArc.antagonist, FIELD_CAP) } : {}),
+    ...(oldArc.saga?.finaleBoss ? { finaleBoss: { ...oldArc.saga.finaleBoss } } : {}),
   };
   if (next.saga) {
     next.saga.sagaIndex = (oldArc.saga?.sagaIndex ?? 1) + 1;
