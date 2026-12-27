@@ -5,7 +5,8 @@ import { arcTextTimeoutMs } from "@/lib/model-client";
 import { requestUtilityMessage } from "@/lib/dm/model";
 import { trackUtilityCall } from "@/lib/dm/call-tracker";
 import { renderArcForPrompt, type StoryArc } from "@/lib/dm/arc-logic";
-import { parseWorldArcsJson, type WorldArc } from "@/lib/dm/world-arc-logic";
+import { parseWorldArcsJson, withoutHeroRungs, type WorldArc } from "@/lib/dm/world-arc-logic";
+import { listSheets } from "@/lib/db/sheets";
 import { tableTermsLines, TABLE_LIMITS_RULE } from "@/lib/dm/table-terms-logic";
 import { listLocations } from "@/lib/db/locations";
 import { listFactions } from "@/lib/db/factions";
@@ -23,7 +24,7 @@ Reply with ONLY a strict JSON array, no code fences, shaped exactly: [{"name": s
 name: the arc's short name. driver: who or what pushes it forward (a faction or figure, not the party). rungs: 5 to 7 ordered escalation stages, each ONE sentence describing a world change observable in play (rumors, prices, refugees, omens, troop movements), from first whisper to full catastrophe or triumph. The last rung is what happens if nobody ever stops it.
 places (optional, at most 3 per arc, [] when no rung changes a place): what reaching rung number "rung" (0 is the first) does to a place. "place" is one of the known places listed below, or a new place's name with "reveal": true when that rung brings a place onto the map (a ruin unearthed, a camp raised). "state" is what the place becomes, or null for a reveal alone; "held" needs "faction", the name of who holds it (one of the known factions when one fits).
 
-Rules: grow the arcs out of the campaign's own antagonist, factions, and unfinished threads rather than inventing an unrelated world; at most one arc may belong to the main antagonist. Do not include the party in any rung; these are what the WORLD does. Every string under 220 characters. Players never see this.
+Rules: grow the arcs out of the campaign's own antagonist, factions, and unfinished threads rather than inventing an unrelated world; at most one arc may belong to the main antagonist. Do not include the party in any rung; these are what the WORLD does. The arcs share one world: no rung contradicts a rung of another arc or what the story arc plans, and none settles how the story arc ends. Every string under 220 characters. Players never see this.
 
 ${TABLE_LIMITS_RULE} An arc can be a harvest, a festival, a trade war or a rival's ambition as well as a threat.`;
 
@@ -86,7 +87,11 @@ export async function generateWorldArcs(
     }
     return [];
   }
-  const arcs = parseWorldArcsJson(typeof message?.content === "string" ? message.content : "");
+  // A rung that names a player's hero is not the world's to write.
+  const arcs = withoutHeroRungs(
+    parseWorldArcsJson(typeof message?.content === "string" ? message.content : ""),
+    listSheets(campaignId).filter((sheet) => !sheet.isCompanion).map((sheet) => sheet.name),
+  );
   if (!arcs.length && process.env.DM_DEBUG) {
     console.log(
       "[dm-debug] world arc generation: unparseable reply:",

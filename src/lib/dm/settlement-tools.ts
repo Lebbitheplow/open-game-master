@@ -22,7 +22,7 @@ export const settlementTools: ToolDef[] = [
     function: {
       name: "generate_settlement",
       description:
-        "Populate the party's current place when nothing is written for it, once on arrival somewhere new: the server invents its people, its shops, two rumours and a hook. The people join the cast, the shops come stocked and priced, the rumours as a roll table, and the hook is for you alone. Then narrate from what comes back and GAME STATE.",
+        "Populate the village or town the party is in when nothing is written for it, once on arrival somewhere new: the server invents its people, its shops, two rumours and a hook. The people join the cast, the shops come stocked, the rumours as a roll table; the hook is yours alone. Then narrate from the result and GAME STATE.",
       parameters: {
         type: "object",
         properties: {
@@ -51,10 +51,12 @@ export function handleGenerateSettlement(campaign: Campaign, rawArguments: strin
   if ("error" in outcome) {
     return outcome;
   }
-  const { settlement } = outcome;
+  const { settlement, place } = outcome;
   return {
     ok: true,
     place: settlement.name,
+    // Built on the town, when the party stands in one of its houses.
+    ...(place.id !== location.id ? { builtOn: `${place.name}, which ${location.name} is part of: the people and the shops are the town's, at hand from its streets.` } : {}),
     layout: settlement.layoutDescription,
     people: settlement.npcs.map((npc) => `${npc.name} (${npc.role}, ${npc.attitude}): ${npc.trait}`),
     shops: settlement.shops.map((shop) => `${shop.name} (${shop.kind}, kept by ${shop.keeper})`),

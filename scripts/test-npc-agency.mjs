@@ -20,7 +20,7 @@ import {
 } from "../src/lib/dm/npc-logic.ts";
 import { RELATIONSHIP_BEATS, beatDelta } from "../src/lib/dm/relationship-logic.ts";
 import { textKey } from "../src/lib/language/text-logic.ts";
-import { detectGoalCollisions } from "../src/lib/dm/npc-goal-logic.ts";
+import { detectGoalCollisions, goalIsStorys, rivalryNote, rivalrySettled, sharesWord } from "../src/lib/dm/npc-goal-logic.ts";
 
 let passed = 0;
 function test(name, fn) {
@@ -311,6 +311,79 @@ test("three NPCs after one prize are rivals for it, however many goals name it",
   const found = detectGoalCollisions(after, "english", pool, ["Lower Ford"]);
   assert.equal(found.length, 3, JSON.stringify(found));
   assert.ok(found.every((entry) => entry.over === "strongbox"), JSON.stringify(found));
+});
+
+// The goals of the run of 2026-12-26, which gave "Neris outmaneuvered Corl in
+// their rivalry over "walked"", a rivalry over "learn" and one over "bell".
+const CORL = "To row one last passenger across who will never come back \u2014 his own son, who walked into the water two nights ago";
+const NERIS = "To learn what happened to her husband Aldous, who walked into the lake three nights ago still holding his net.";
+const KELL = "To learn what really took her son Sten, and whether the bell is the truth or a lie.";
+const BESSKARA = "Stop the disappearances quietly \u2014 without anyone tracing the bell to what she built over.";
+const HARROWMERE_TITLE = "The Bell Beneath Harrowmere";
+const HARROWMERE_PREMISE = "Harrowmere is a fishing town on a cold black lake. Now the drowned bell has begun to ring again, and each night it rings, somebody walks into the water.";
+
+test("mourners who share a verb are no rivals: a stake is named in the main clause, and is not what both goals open with", () => {
+  const mourners = [
+    { name: "Corl", goalText: CORL },
+    { name: "Neris", goalText: NERIS },
+    { name: "Widow Kell", goalText: KELL },
+    { name: "Alderman Besskara", goalText: BESSKARA },
+  ];
+  const pool = mourners.map((entry) => entry.goalText);
+  assert.deepEqual(detectGoalCollisions(mourners, "english", pool, ["Harrowmere wharf"]), []);
+  // Two people who do the same thing to different things.
+  const seekers = [
+    { name: "A", goalText: "Find the lost heir" },
+    { name: "B", goalText: "Find a buyer for the mill" },
+  ];
+  assert.deepEqual(detectGoalCollisions(seekers, "english", seekers.map((entry) => entry.goalText)), []);
+  // The same thing, whatever each does with it, is still a prize.
+  const heirs = [
+    { name: "A", goalText: "Find the lost heir before winter" },
+    { name: "B", goalText: "Find the lost heir, and sell him to the duke" },
+  ];
+  assert.equal(detectGoalCollisions(heirs, "english", heirs.map((entry) => entry.goalText)).length, 1);
+});
+
+test("the story's own subject and the people of the cast are nobody's prize", () => {
+  const overTheBell = [
+    { name: "Widow Kell", goalText: "Prove the bell is a lie" },
+    { name: "Alderman Besskara", goalText: "Keep the bell out of every mouth" },
+  ];
+  const pool = overTheBell.map((entry) => entry.goalText);
+  assert.equal(detectGoalCollisions(overTheBell, "english", pool)[0]?.over, "bell", "with no story told, a bell is a thing like any other");
+  assert.deepEqual(detectGoalCollisions(overTheBell, "english", pool, [], [HARROWMERE_TITLE]), []);
+  const overAldous = [
+    { name: "Neris", goalText: "Bring Aldous home" },
+    { name: "Corl", goalText: "Row Aldous across one last time" },
+  ];
+  assert.deepEqual(detectGoalCollisions(overAldous, "english", overAldous.map((entry) => entry.goalText), [], ["Aldous"]), []);
+});
+
+test("a rivalry has one outcome: the pair is settled for that stake", () => {
+  assert.equal(rivalryNote("lost", "strongbox"), "outmaneuvered over strongbox");
+  assert.equal(rivalryNote("won", "strongbox"), "rival over strongbox");
+  const relations = [{ npcName: "Osric Fen", score: -1, note: rivalryNote("lost", "strongbox") }];
+  assert.equal(rivalrySettled(relations, "Osric Fen", "strongbox", "english"), true);
+  assert.equal(rivalrySettled(relations, "osric fen", "Strongboxes", "english"), true, "the same stake however it is written");
+  assert.equal(rivalrySettled(relations, "Osric Fen", "mill", "english"), false, "another prize is another rivalry");
+  assert.equal(rivalrySettled(relations, "Mara Fen", "strongbox", "english"), false);
+  // A note from before the stake was kept settles whatever it was over.
+  assert.equal(rivalrySettled([{ npcName: "Neris", score: -3, note: "outmaneuvered" }], "Neris", "walked", "english"), true);
+  assert.equal(rivalrySettled([{ npcName: "Neris", score: 2, note: "old friend" }], "Neris", "walked", "english"), false);
+});
+
+test("a goal that is the story's own waits on the story; a private errand does not", () => {
+  const core = [HARROWMERE_TITLE];
+  const wider = [HARROWMERE_PREMISE];
+  for (const goal of [CORL, NERIS, KELL, BESSKARA]) {
+    assert.equal(goalIsStorys(goal, "english", core, wider), true, goal);
+  }
+  assert.equal(goalIsStorys("Pay off her debt to the capital", "english", core, wider), false);
+  // One common word shared with the premise is not enough.
+  assert.equal(goalIsStorys("Buy a fishing boat of her own", "english", core, wider), false);
+  assert.equal(sharesWord("The Pulling Tide the Tidefather's hunger", "The Tidefather, a drowned god", "english"), true);
+  assert.equal(sharesWord("The Cracked Bells a hill temple's order", "The Tidefather, a drowned god", "english"), false);
 });
 
 test("pressure ticks, resets on engagement, and caps", () => {

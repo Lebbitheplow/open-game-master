@@ -2,7 +2,7 @@ import { z } from "zod";
 import { hasPrepAuthority, isErrorResponse, requireMember, requirePrepAuthority, steersStory } from "@/lib/campaign-api";
 import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import { listNpcs } from "@/lib/db/npcs";
-import { insertShop, listShops, normalizeStock, shopRefProblem, shopStandsAt, stockLineSchema } from "@/lib/db/shops";
+import { insertShop, listShops, normalizeStock, shopRefProblem, shopAtHand, stockLineSchema } from "@/lib/db/shops";
 import { SIZE_MARKUP, stockFromPool } from "@/lib/dm/shop-logic";
 import { shopView } from "@/lib/db/shop-view";
 import { getSheetForUser } from "@/lib/db/sheets";
@@ -28,7 +28,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
   const here = getCurrentLocation(campaignId);
   const dm = steersStory(context);
   const prep = hasPrepAuthority(context);
-  const shops = dm ? listShops(campaignId) : listShops(campaignId).filter((shop) => shopStandsAt(shop, here));
+  const shops = dm ? listShops(campaignId) : listShops(campaignId).filter((shop) => shopAtHand(campaignId, shop, here));
   const viewerId = getSheetForUser(campaignId, context.user.id)?.id ?? null;
   return Response.json({
     // standsHere: whether the shop is where the party is now, which is where
@@ -36,7 +36,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
     // steers the story is shown a shop elsewhere, to prep it, and the shops
     // the party can reach come first.
     shops: shops
-      .map((shop) => ({ ...shopView(shop, prep, viewerId), standsHere: shopStandsAt(shop, here) }))
+      .map((shop) => ({ ...shopView(shop, prep, viewerId), standsHere: shopAtHand(campaignId, shop, here) }))
       .sort((a, b) => Number(b.standsHere) - Number(a.standsHere)),
     here: here ? { id: here.id, name: here.name } : null,
     places: dm ? listLocations(campaignId).map((location) => ({ id: location.id, name: location.name })) : [],
