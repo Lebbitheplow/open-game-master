@@ -520,7 +520,7 @@ const baseUrl = `http://127.0.0.1:${server.address().port}/v1`;
 
 const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign, getCampaignById, setCampaignStatus, setStoryArc, updateStorySettings, allocateSeq } = await import("../src/lib/db/campaigns.ts");
-const { createSheet } = await import("../src/lib/db/sheets.ts");
+const { createSheet, getSheetById } = await import("../src/lib/db/sheets.ts");
 const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { insertCampaignMessage, listMessagesPage } = await import("../src/lib/db/messages.ts");
 const { listChapters, ensureOpenChapter } = await import("../src/lib/db/chapters.ts");
@@ -633,6 +633,10 @@ try {
     const told = notes(game.id).join("\n");
     assert.match(told, /Act I, "The Quiet Parish", comes to a close\./);
     assert.match(told, /Act II, "The Salt Marsh", begins\./);
+    // An act's end is a milestone (src/lib/dm/story-xp.ts): the chapter paid
+    // its 30, and the act brings the level 1 hero the rest of level 2.
+    assert.equal(getSheetById(game.sheetId).xp, 300, "act 1 behind them, the hero has the experience for level 2");
+    assert.match(told, /The act's end brings Bram the experience for a new level: level up from your sheet\./);
     assert.equal(listChapters(game.id).find((chapter) => chapter.status === "open").act, 2, "the chapter that opens is in the new act");
     ok("an overtaken plan: the rest of the saga is plotted again at that close, and the next act begins");
   }
@@ -651,6 +655,9 @@ try {
     assert.equal(sent("course").length, 1, "the check is one call");
     assert.equal(sent("replot").length + sent("sequel").length, 0);
     assert.equal(after.saga.turnedAt, undefined);
+    // No act ended: the chapter's own slice and nothing more.
+    assert.equal(getSheetById(game.sheetId).xp, 30);
+    assert.doesNotMatch(notes(game.id).join("\n"), /The act's end brings/);
     ok("a plan that still fits is annotated and otherwise left as written");
   }
 

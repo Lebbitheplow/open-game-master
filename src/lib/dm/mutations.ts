@@ -528,6 +528,10 @@ const argsSchema = z.object({
   delta: z.coerce.number().int().optional(),
   // party_award: XP for each character, and gold in all.
   xp: z.coerce.number().int().optional(),
+  // party_award / award_xp, internal: what the AI gate says about an award it
+  // paid at the level's ceiling (src/lib/dm/story-xp.ts), for the answer.
+  // Not in the tool schema.
+  sized: z.string().max(600).optional(),
   gold: z.coerce.number().int().optional(),
   // modify_gold / purchase in the coins' codes: "340 sp", "2 pp 5 sp".
   // Parsed to copper by src/lib/srd/currency.ts, and it wins over `delta`
@@ -863,7 +867,7 @@ function dmMutation(
         campaign,
         turnId,
         "award_xp",
-        JSON.stringify({ characterIds: targets.map((entry) => entry.id), amount: xp, reason }),
+        JSON.stringify({ characterIds: targets.map((entry) => entry.id), amount: xp, reason, ...(args.sized ? { sized: args.sized } : {}) }),
         sheets,
         sheetsById,
       );
@@ -922,7 +926,9 @@ function dmMutation(
     if (!awarded.length) {
       return { result: refused.length ? { error: `Nothing was awarded: ${refused.join("; ")}`, retry: true } : { error: "party_award needs xp, gold or item to hand out.", retry: true } };
     }
-    return { result: { ok: true, awarded: awarded.join("; "), ...(refused.length ? { refused } : {}), ...experience } };
+    // An award whose experience the chapter had no room for says so beside
+    // the spoils it did hand out.
+    return { result: { ok: true, awarded: awarded.join("; "), ...(refused.length ? { refused } : {}), ...(args.sized && !(xp > 0) ? { note: args.sized } : {}), ...experience } };
   }
 
   if (toolName === "award_xp") {
@@ -1001,6 +1007,8 @@ function dmMutation(
       result: {
         ok: true,
         awarded: amount,
+        // Why it is less than was asked (src/lib/dm/story-xp.ts).
+        ...(args.sized ? { note: args.sized } : {}),
         to: targets.map((sheet) => sheet.name),
         ...(dead.length ? { skippedDead: dead } : {}),
         ...(levelUps.length ? { levelUpAvailable: levelUps } : {}),

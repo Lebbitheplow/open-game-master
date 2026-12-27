@@ -3,6 +3,7 @@ import { withLanguage } from "@/lib/dm/table-language-logic";
 import { campaignSeats, getCampaignById, latestSeq, setStoryArc } from "@/lib/db/campaigns";
 import { listChapters } from "@/lib/db/chapters";
 import { slainFoeNames } from "@/lib/db/encounters";
+import { awardActMilestone } from "@/lib/dm/story-xp";
 import { retireArcQuests } from "@/lib/db/quests";
 import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
 import { getLatestDmMessage, listMessagesInSeqRange } from "@/lib/db/messages";
@@ -1433,6 +1434,14 @@ async function announceActs(
         ? `Act ${numeral}${named} comes to a close, and with it the saga of "${ended.sagaTitle}". ${written.recap}`
         : `Act ${numeral}${named} comes to a close. ${written.recap}`,
     );
+    // An act's end is a milestone: each hero is brought to the level the
+    // story's pace calls for by now (src/lib/dm/story-xp.ts). A short story
+    // paid a third of a level an act, and met its finale at the level it
+    // began.
+    const milestone = awardActMilestone(campaignId, ended.act, ended.sagaIndex);
+    if (milestone) {
+      noteAtTable(campaignId, milestone);
+    }
   }
   if (transition.began) {
     const began = transition.began;
