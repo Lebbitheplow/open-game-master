@@ -510,4 +510,121 @@ await test("A Heavy weapon in Small hands shows its disadvantage, and the roll h
   }
 });
 
+// ---- Reflexive Resistance and a drake the damage dropped ----
+
+const REFLEX = "Reflexive Resistance";
+const drakeOf = (t, who) => t.sheet(who).pets.find((pet) => pet.kind === "drake");
+// A Drakewarden of 15 with the drake out at this many hit points, on a creature's turn.
+const drakewarden = async (t, hp, { ridden = false } = {}) => {
+  const who = t.hero({ class: "ranger", subclass: "Drakewarden", level: 15, abilities: { wis: 16 } });
+  const out = await t.invoke("summon_pet", { characterId: who.id, kind: "drake", form: "drake", essence: "fire" });
+  assert.equal(out.ok, true, out.error);
+  const [foe] = await t.fight([who]);
+  if (ridden) {
+    const up = await t.invoke("mount_up", { characterId: who.id, mount: drakeOf(t, who).name });
+    assert.equal(up.ok, true, up.error);
+  }
+  t.patch(who, { pets: t.sheet(who).pets.map((pet) => ({ ...pet, hp })) });
+  t.foesTurn(foe);
+  return who;
+};
+const reflexCard = (t, who) => hand.deal(t, who).named(REFLEX)[0];
+const { getMounts } = await import("../src/lib/db/mounts.ts");
+
+await test("Reflexive Resistance saves a drake that half the damage would have left standing", async () => {
+  const t = await rig.table();
+  const who = await drakewarden(t, 10);
+  const name = drakeOf(t, who).name;
+  const hurt = await t.invoke("apply_damage", { characterId: who.id, petName: name, amount: 15, type: "slashing" });
+  assert.equal(hurt.ok, true, hurt.error);
+  assert.equal(drakeOf(t, who), undefined, "the drake is gone");
+  const card = reflexCard(t, who);
+  assert.ok(card, "no card for the damage that dropped the drake");
+  const out = await hand.play(t, who, card.id);
+  assert.equal(out.ok, true, out.error);
+  assert.equal(drakeOf(t, who)?.hp, 10 - 7);
+  assert.equal(t.used(who, "sub_reflexive_resistance"), 1);
+  assert.equal(reflexCard(t, who), undefined, "the damage is answered");
+});
+
+await test("Reflexive Resistance offers nothing for a drake half the damage drops too", async () => {
+  const t = await rig.table();
+  const who = await drakewarden(t, 7);
+  await t.invoke("apply_damage", { characterId: who.id, petName: drakeOf(t, who).name, amount: 15, type: "slashing" });
+  assert.equal(drakeOf(t, who), undefined);
+  assert.equal(reflexCard(t, who), undefined);
+  const out = await t.invoke("use_reaction", { characterId: who.id, feature: REFLEX, petName: "Drake" });
+  assert.equal(out.ok, false, "the reaction was spent on a drake it cannot save");
+  assert.equal(t.used(who, "sub_reflexive_resistance"), 0);
+});
+
+await test("A drake saved under its rider carries them still, for the one reaction", async () => {
+  const t = await rig.table();
+  const who = await drakewarden(t, 10, { ridden: true });
+  const { name } = drakeOf(t, who);
+  await t.invoke("apply_damage", { characterId: who.id, petName: name, amount: 15, type: "slashing" });
+  assert.equal(getMounts(t.world.campaignId)[who.id], undefined, "the rider came down");
+  assert.ok(t.world.encounter().reactionsUsed.includes(who.id), "landing on their feet took their reaction");
+  const card = reflexCard(t, who);
+  assert.equal(card?.disabled, null, card ? card.disabled : "no card");
+  const out = await hand.play(t, who, card.id);
+  assert.equal(out.ok, true, out.error);
+  assert.equal(drakeOf(t, who)?.hp, 3);
+  assert.equal(getMounts(t.world.campaignId)[who.id]?.name, name);
+  assert.ok(t.world.encounter().reactionsUsed.includes(who.id));
+});
+
+// ---- The Chain Master's invocations ----
+
+const { owedBondLines } = await import("../src/lib/dm/pet-build.ts");
+const chained = async (t, names, foes = 1) => {
+  const who = pactCaster(t, ["Hex", "Find Familiar"], { level: 5, gold: 10, abilities: { cha: 20 } });
+  picks(t, who, "Pact Boon: Pact of the Chain", ...names.map((name) => `Invocation: ${name}`));
+  const bound = await t.invoke("cast_buff", { characterId: who.id, spell: "Find Familiar", variant: "quasit" });
+  assert.equal(bound.ok, true, bound.error);
+  const [foe] = await t.fight([who], foes);
+  return { who, foe };
+};
+const claw = (t, who, foe, faces) => t.invoke("pet_attack", { characterId: who.id, targetEnemyId: foe.id, attack: "Claws" }, faces);
+
+await test("Investment of the Chain Master: a bonus action bids the familiar strike, with a magical blow and the warlock's save DC", async () => {
+  const t = await rig.table();
+  const { who, foe } = await chained(t, ["Investment of the Chain Master"]);
+  t.kit.setEnemy(foe.id, { stats: { resist: "bludgeoning, piercing, and slashing from nonmagical attacks" } });
+  // A hit for 1d4 + 3, and a 10 on the save: past the quasit's DC 10, short of the warlock's 16.
+  const out = await claw(t, who, foe, [15, 2, 10, 4, 4]);
+  assert.equal(out.ok, true, out.error);
+  assert.match(out.result.economy, /bonus action/);
+  const budget = t.world.encounter().turnBudget;
+  assert.equal(budget.bonusUsed, true);
+  assert.equal(budget.actionUsed, false, "the warlock's own action went with it");
+  assert.match(JSON.stringify(out.result.onHit), /fails the CON save \(1\d vs DC 16\)/);
+  assert.ok(300 - t.enemy(foe).currentHp >= 5, `the resistant creature halved a magical claw: ${JSON.stringify(out.result)}`);
+  // Its reaction is still the pact's: one of the warlock's own attacks forgone.
+  const again = await claw(t, who, foe, [2]);
+  assert.equal(again.ok, true, again.error);
+  assert.match(again.result.economy, /in place of one of/);
+  assert.equal((await claw(t, who, foe, [2])).ok, false, "a third attack in one turn");
+});
+
+await test("Without the investment a familiar still strikes only for one of the warlock's attacks, by its own DC", async () => {
+  const t = await rig.table();
+  const { who, foe } = await chained(t, []);
+  const out = await claw(t, who, foe, [15, 2, 10, 4, 4]);
+  assert.equal(out.ok, true, out.error);
+  assert.match(out.result.economy, /in place of one of/);
+  assert.equal(t.world.encounter().turnBudget.bonusUsed, false);
+  assert.match(JSON.stringify(out.result.onHit), /vs DC 10\)/);
+});
+
+await test("GAME STATE says what Voice of the Chain Master gives a warlock whose familiar is out", async () => {
+  const t = await rig.table();
+  const { who } = await chained(t, ["Voice of the Chain Master"]);
+  const [line, ...rest] = owedBondLines(t.sheet(who)).filter((entry) => /Chain Master/.test(entry));
+  assert.match(line ?? "", /perceive through its senses and speak through it in their own voice, at any distance on the same plane/);
+  assert.equal(rest.length, 0);
+  t.patch(who, { pets: [] });
+  assert.ok(!owedBondLines(t.sheet(who)).some((entry) => /telepathy/.test(entry)));
+});
+
 await finish();

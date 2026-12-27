@@ -21,6 +21,7 @@ import { ownTurnOf } from "@/lib/dm/held-turn";
 import { rerollsFailedSave, standingForReroll } from "@/lib/dm/save-reroll-logic";
 import { listOpenPendingRolls } from "@/lib/db/dm-turns";
 import { attackCardWaitsLine, attackRollWithPlayer } from "@/lib/dm/open-roll-logic";
+import { landingGivesWay } from "@/lib/dm/pet-spared";
 import { reactionRefusal } from "@/lib/dm/reaction-gate";
 import { spendsNoReaction } from "@/lib/dm/reaction-kinds";
 import { reactsForAnother, timingOfUseReaction } from "@/lib/dm/reaction-tools";
@@ -313,7 +314,7 @@ export function intentRefusal(
   }
   // A reaction (Uncanny Dodge, Shield) needs the reaction the fight still
   // holds for them; the spend function says so in the engine's words.
-  if (intent.card === "reaction" && encounter?.reactionsUsed.includes(sheet.id)) {
+  if (intent.card === "reaction" && encounter?.reactionsUsed.includes(sheet.id) && !landingGivesWay(campaign.id, sheet, intent.feature ?? "")) {
     const spent = spendAction({ ...freshBudget({ ownerId: sheet.id, round: encounter.round }), reactionUsed: true }, "reaction", intent.feature ?? "The reaction", sheet.name);
     return spent.ok ? null : spent.error;
   }

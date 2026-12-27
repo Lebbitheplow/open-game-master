@@ -57,6 +57,7 @@ import { mantleMove } from "@/lib/dm/ar-wbf-bard-mantle";
 import { reactionPatch, settleLastHit } from "@/lib/dm/reaction-refund";
 import { unseenRefusal } from "@/lib/dm/authored-saves";
 import { asReaction, lateReaction } from "@/lib/dm/held-turn";
+import { landingGivesWay } from "@/lib/dm/pet-spared";
 import { authoredReaction } from "@/lib/dm/authored-reactions";
 import { mysteryReaction } from "@/lib/dm/genre-b-mystery-reactions";
 import { freeAuthoredReaction } from "@/lib/dm/authored-reactions-more";
@@ -743,7 +744,10 @@ function useReaction(
   // acting combatant's turn budget. Both sides of the table share
   // encounter.reactionsUsed; a combatant's entry leaves it as their own turn
   // starts (advancePointer).
-  if (encounter && (encounter.reactionsUsed.includes(sheet.id) || reactedLate(campaign.id, encounter, sheet.id))) {
+  // The rider of a drake that fell spent it landing on their feet: sparing the
+  // drake undoes the fall, and takes that reaction (pet-spared.ts).
+  const landing = landingGivesWay(campaign.id, sheet, feature);
+  if (encounter && !landing && (encounter.reactionsUsed.includes(sheet.id) || reactedLate(campaign.id, encounter, sheet.id))) {
     return {
       error: `${sheet.name} has already used their reaction; it comes back at the start of their next turn. ${feature} does not happen.`,
       refused: "rules",

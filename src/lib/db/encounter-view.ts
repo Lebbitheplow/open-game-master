@@ -612,6 +612,7 @@ function savesView(saves: LastSave[] | undefined, hidden: Set<string>, showNumbe
           ...(save.against ? { against: save.against } : {}),
           ...(save.damage ? { damage: save.damage } : {}),
           ...(save.petName ? { petName: save.petName } : {}),
+          ...(save.gone?.landed ? { landed: true } : {}),
           ...(save.creatureType !== undefined ? { creatureType: save.creatureType } : {}),
           ...(save.killerId !== undefined ? { killerId: save.killerId } : {}),
           ...(save.spell ? { spell: save.spell } : {}),
