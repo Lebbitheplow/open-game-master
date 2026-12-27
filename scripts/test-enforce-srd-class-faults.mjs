@@ -627,4 +627,61 @@ await test("GAME STATE says what Voice of the Chain Master gives a warlock whose
   assert.ok(!owedBondLines(t.sheet(who)).some((entry) => /telepathy/.test(entry)));
 });
 
+// ---- A creature sent through hell is not here ----
+
+const { saveZones } = await import("../src/lib/dm/zone-store.ts");
+const { zoneTurnStart } = await import("../src/lib/dm/zone-triggers.ts");
+
+await test("Nothing reaches a creature Hurl Through Hell sent away, from any door, and the Hand offers it to nobody", async () => {
+  const t = await rig.table();
+  const fiend = t.hero({ class: "warlock", subclass: "The Fiend", level: 14, abilities: { cha: 18, str: 16 }, equipment: worn("Mace") });
+  picks(t, fiend, "Hurl Through Hell");
+  const wizard = t.hero({ class: "wizard", level: 9, spellcasting: { ability: "int", slots: { 3: { max: 3, used: 0 } }, known: [], prepared: ["Fireball", "Magic Missile"], cantrips: ["Fire Bolt"] }, equipment: worn("Component pouch") });
+  const keeper = t.hero({ class: "fighter", level: 5, abilities: { str: 16 } });
+  const [foe] = await t.fight([fiend, wizard, keeper]);
+  assert.ok(hand.deal(t, wizard).targets(hand.deal(t, wizard).named("Fire Bolt")[0]).includes(foe.id), "the rig: Fire Bolt has no target");
+  const hit = await t.swing(fiend, foe, [15, 3], { weapon: "Mace", hurlThroughHell: true });
+  assert.equal(hit.ok, true, hit.error);
+  assert.ok(t.foeHas(foe, "hurled through hell"));
+  const { currentHp } = t.enemy(foe);
+  const bound = await t.invoke("summon_pet", { characterId: keeper.id, kind: "other", form: "wolf", name: "Patch" });
+  assert.equal(bound.ok, true, bound.error);
+  t.kit.place(keeper.id, 6, 6);
+  const doors = [
+    [wizard, "cast_at_enemy", { characterId: wizard.id, spell: "Magic Missile", targetEnemyId: foe.id }],
+    [wizard, "pc_attack", { characterId: wizard.id, spell: "Fire Bolt", targetEnemyId: foe.id }],
+    [wizard, "aoe_damage", { casterCharacterId: wizard.id, spell: "Fireball", targets: foe.id }],
+    [keeper, "pet_attack", { characterId: keeper.id, targetEnemyId: foe.id, petName: "Patch" }],
+    [keeper, "take_action", { characterId: keeper.id, action: "shove", targetEnemyId: foe.id }],
+    [keeper, "take_action", { characterId: keeper.id, action: "help", targetCharacterId: fiend.id, targetEnemyId: foe.id }],
+    [keeper, "pc_attack", { characterId: keeper.id, weapon: "unarmed strike", targetEnemyId: foe.id }],
+  ];
+  for (const [who, tool, args] of doors) {
+    t.kit.giveTurn(who.id);
+    const out = await t.invoke(tool, args, [15, 5, 5, 5, 5, 5, 5, 5, 5]);
+    assert.equal(out.ok, false, `${tool} ${args.action ?? args.spell ?? ""} reached it: ${JSON.stringify(out.result)}`);
+    assert.match(out.error, /lower planes|out of reach/, `${tool}: ${out.error}`);
+  }
+  // Standing fire where it vanished burns nothing.
+  const map = t.kit.map();
+  const cells = [5 * map.width + 6];
+  saveZones(map.id, [{ id: "fire", spell: "Wall of Fire", casterId: wizard.id, casterKind: "pc", casterName: wizard.name, origin: { x: 6, y: 5 }, cells, concentration: false, castRound: 1, slotLevel: 4, dc: 14 }]);
+  zoneTurnStart(t.world.campaign(), t.world.encounter(), [foe.id]);
+  assert.equal(t.enemy(foe).currentHp, currentHp, "the wall burned a creature in the lower planes");
+  const dealt = hand.deal(t, wizard);
+  assert.ok(!dealt.targets(dealt.named("Fire Bolt")[0]).includes(foe.id), "the aim bar offers it");
+});
+
+await test("A creature back from the lower planes can be struck again", async () => {
+  const t = await rig.table();
+  const wizard = t.hero({ class: "wizard", level: 9, spellcasting: { ability: "int", slots: {}, known: [], prepared: [], cantrips: ["Fire Bolt"] }, equipment: worn("Component pouch") });
+  const [foe] = await t.fight([wizard]);
+  t.kit.setEnemy(foe.id, { conditions: ["hurled through hell"] });
+  const cast = () => t.invoke("pc_attack", { characterId: wizard.id, spell: "Fire Bolt", targetEnemyId: foe.id }, [15, 5, 5]);
+  assert.equal((await cast()).ok, false);
+  t.kit.setEnemy(foe.id, { conditions: [] });
+  const out = await cast();
+  assert.equal(out.ok, true, out.error);
+});
+
 await finish();

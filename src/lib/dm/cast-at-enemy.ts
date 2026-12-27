@@ -42,7 +42,6 @@ import { beamHeld, beamProblem, noteBeamAction } from "@/lib/dm/witch-bolt";
 
 export { castRedirect };
 import { conditionEffectsFor } from "@/lib/srd/condition-effects";
-import { conditionUntargetable } from "@/lib/srd/condition-effect-queries";
 import type { SaveAbility } from "@/lib/bestiary/statblock";
 import { applyDmMutation, canonicalCondition, castBarred } from "@/lib/dm/mutations";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
@@ -193,13 +192,6 @@ export function handleCastAtEnemy(
   const away = castingHold(sheet);
   if (away) {
     return away;
-  }
-  const sealed = conditionUntargetable(enemy.conditions);
-  if (sealed) {
-    return { error: `${enemy.displayName} is ${sealed} and nothing from outside reaches it until the spell ends. Nothing was spent; pick another target.`, refused: "rules" };
-  }
-  if (enemy.conditions.includes("banished")) {
-    return { error: `${enemy.displayName} is banished to another plane and cannot be targeted until the spell ends. Nothing was spent; pick another target.`, refused: "rules" };
   }
   // The content pack decides how a known spell resolves; the model's
   // arguments are corrected rather than trusted. Unknown spells resolve only

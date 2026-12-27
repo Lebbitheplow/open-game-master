@@ -19,6 +19,7 @@ export const COMBAT_CONDITION_EFFECTS: ConditionEffectRow[] = [
     match: ["hurled through hell"],
     summary:
       "Hurl Through Hell: gone through the lower planes until the end of the warlock's next turn; it returns to its space and, unless a fiend, takes 10d10 psychic damage.",
+    untargetable: true,
   },
   {
     id: "undead_dread",
