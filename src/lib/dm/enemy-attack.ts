@@ -9,6 +9,7 @@
 // against stat block (src/lib/dm/enemy-strike.ts).
 
 import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
+import { blowWeightOf } from "@/lib/dm/blow-weight-logic";
 import { parleyHolds } from "@/lib/dm/genre-cc-a-fixer";
 import { endRageBound } from "@/lib/dm/rage-bound";
 import { paBlowResists } from "@/lib/dm/genre-b-post-apocalyptic-blows";
@@ -1165,6 +1166,7 @@ export function handleEnemyAttack(
     patchEnemyConditions(hider.id, hider.conditions.filter((entry) => !isConditionNamed(entry, "hidden")));
   }
   const names = [...new Set(planned.map((attack) => attack.name))];
+  const weight = dropped ? null : blowWeightOf(target.name, takenTotal, targetHp);
   // Set inside the routine's callback, where the checker cannot follow it.
   const landed = fell as { note: string; dead?: true } | null;
   return {
@@ -1181,6 +1183,9 @@ export function handleEnemyAttack(
     ...(totalDamage > 0 ? { totalDamage: takenTotal, damageType: [...damageTypes].join("/") } : {}),
     ...(notes.length ? { conditionEffects: notes } : {}),
     ...(targetHp ? { targetHp } : {}),
+    // How bad it was, in words (blow-weight-logic.ts): the figures above are
+    // never restated, and a hit told as a scratch took most of a hero.
+    ...(weight ? { weight } : {}),
     ...(landed ? { ...(dropped ? { dropped: true } : {}), ...landed } : dropped ? { dropped: true, note: `${target.name} falls to 0 HP.` } : {}),
     ...(answersLanded.length ? { answersLanded } : {}),
   };
