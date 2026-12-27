@@ -477,6 +477,14 @@ await test("Two tables on two slots and no --slot-save-path: neither is pinned t
   };
   const first = await slotsOf("Orla");
   assert.ok(first.turn.length && first.turn.every((slot) => slot === 1), `the only table's turn went to ${first.turn}`);
+  // The first table's read-ahead follows its turn behind play, pinned to the
+  // slot it had as the only table. On a loaded runner it landed after the
+  // second table's count had begun and was taken for that table's turn: it
+  // is let land first.
+  for (let seen = -1; seen !== twin.requests.length + twin.readerRequests.length; ) {
+    seen = twin.requests.length + twin.readerRequests.length;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
   const second = await slotsOf("Pell");
   assert.ok(second.turn.length && second.turn.every((slot) => slot === undefined), `the second table's turn was pinned to ${second.turn}`);
   assert.ok(second.helpers.length && second.helpers.every((slot) => slot === undefined), `a helper was pinned to ${second.helpers}`);
