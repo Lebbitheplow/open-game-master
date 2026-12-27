@@ -37,7 +37,7 @@ import { keptWordReading, readWords } from "@/lib/dm/player-word-read";
 import { LEAD_NOTE_PREFIX } from "@/lib/campaign-types";
 import { ENGLISH_ENDS_TURN, englishEndsTurn } from "@/lib/dm/claims-logic";
 import { onlyEndsTurn, turnEndInWords } from "@/lib/dm/turn-end-words-logic";
-import { words as wordsOf } from "@/lib/language/text-logic";
+import { textKey, words as wordsOf } from "@/lib/language/text-logic";
 
 // The character's own words since the DM last spoke, table talk and
 // reactions aside. A reaction card answers a hit in somebody else's turn
@@ -343,7 +343,10 @@ export function moveUnstated(campaignId: string, actor: Pick<DmTurn, "actor"> | 
   const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
   const said = lines.map((line) => ({ content: line.content, card: null }));
   const clock = getClock(campaignId);
-  if (clock.travelPace || clock.journey || ridingAboard(clock) || namesPlace(said, place, getCurrentLocation(campaignId)?.name ?? "")) {
+  const here = getCurrentLocation(campaignId)?.name ?? "";
+  // A move to the place the party stands in walks nobody anywhere: it is how
+  // a split party is put together again (party-split-logic.ts EVERYONE).
+  if (clock.travelPace || clock.journey || ridingAboard(clock) || (Boolean(here) && textKey(place) === textKey(here)) || namesPlace(said, place, here)) {
     return null;
   }
   const held = english ? statesNoGoing(said) : keptWordReading(campaign, lines.map((line) => line.content).join("\n\n"))?.moves === false;

@@ -134,6 +134,7 @@ import { UNWRITTEN, type SpokenWords } from "@/lib/language/spoken-logic";
 import { lostBrackets, sealedStream, sealTakes, withOpenQuotes } from "@/lib/language/spoken-words";
 import { mostlyEnglishNarration, textKey } from "@/lib/language/text-logic";
 import { partingOwed, readParting, sceneCutDue, sceneHistory } from "@/lib/dm/party-split";
+import { rejoinIfSaid } from "@/lib/dm/party-rejoin";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { recordDeclaredDeeds, settleStoryMoves } from "@/lib/dm/story-moves-settle";
 import { itemsReadable, openItems, readItemMoves, settleItemClaims, standingClaims } from "@/lib/dm/item-claims";
@@ -371,6 +372,12 @@ export async function startDmTurn(campaignId: string, carried: CarriedTurn = {})
   // waited longest before anything is read, so the prompt, the place and the
   // people in it are theirs. Then the transcript is read as this scene reads
   // it: a move by someone elsewhere waits for the scene to come to them.
+  // Before any cut: those whose own words put them back with the others are
+  // with them again (party-rejoin.ts), so one reply answers them all.
+  if (await rejoinIfSaid(campaign, history)) {
+    campaign = getCampaignById(campaignId) ?? campaign;
+    history = listRecentMessages(campaignId, 400);
+  }
   if (cutSceneIfDue(campaign, history)) {
     campaign = getCampaignById(campaignId) ?? campaign;
     history = listRecentMessages(campaignId, 400);

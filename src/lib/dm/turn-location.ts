@@ -242,7 +242,7 @@ export function handleLocationCall(
     publishPersisted(campaign.id, "campaign_updated", { scene: location.name });
     // Who is where now is kept, the table is told, and a companion holding a
     // plan to slip away may take the moment (issue 563).
-    split = move ? settlePartyMove(campaign, { ...move, to: location.name }) : "";
+    split = move ? settlePartyMove(campaign, { ...move, to: location.name }, onRecord ? null : location.id) : "";
     if (movedToNewLocation && previous && !cutTo) {
       noteWalk(campaign.id, previous.name);
     }

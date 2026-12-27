@@ -64,6 +64,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { waypointProperty } from "@/lib/dm/waypoint-logic";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { containsPhrase, textKey } from "@/lib/language/text-logic";
+import { nameList } from "@/lib/dm/party-split-logic";
 import { stepTakenThisExchange } from "@/lib/dm/step-exchange";
 import { fittedText } from "@/lib/dm/fitted-text";
 import { keptByParty, npcStateKeepsInView, npcStateWords } from "@/lib/dm/npc-state-logic";
@@ -691,6 +692,12 @@ export function npcRosterForPrompt(campaignId: string, options: { romance?: bool
     fact: fact.fact,
     witnessedBy: fact.witnessedBy,
   }));
+  // While the party is split up, who each group elsewhere is, by its place:
+  // an NPC who travels with the party and stands there is with them, and not
+  // in the scene (npc-state-logic.ts npcStateWords).
+  const names = sheetNamesById(campaignId);
+  const groups = getParty(campaignId).away.map((group) => ({ place: textKey(group.place), who: nameList(group.ids.flatMap((id) => names.get(id) ?? [])) }));
+  const apartFrom = (npc: Npc) => (npc.state.withParty && npc.location.trim() ? (groups.find((group) => group.place && group.who && group.place === textKey(npc.location))?.who ?? "") : "");
   // Archived NPCs stay out of the prompt until someone names them again
   // (src/lib/dm/npc-archive-logic.ts). They are never deleted. A companion
   // in the party is in the Party block, not here.
@@ -719,7 +726,7 @@ export function npcRosterForPrompt(campaignId: string, options: { romance?: bool
     identity: npcIdentity(npc, options.romance ?? false),
     // Prisoner, bound, down, with the party (npc_state): said every turn, so
     // nobody forgets the man tied on the cart (src/lib/dm/npc-state-logic.ts).
-    state: npcStateWords(npc.state),
+    state: npcStateWords(npc.state, apartFrom(npc)),
     inView: npcStateKeepsInView(npc.state),
   }));
 }
