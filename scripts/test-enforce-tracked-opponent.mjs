@@ -39,7 +39,9 @@ await test("A tracked person with no stat block is an ordinary person: a commone
   assert.ok(typeof marla.stats.skills.deception === "number");
   const holt = trackedOpponent(world.campaign(), "Sergeant Holt");
   assert.deepEqual(holt.stats.abilities, guard.abilities);
-  assert.equal(holt.stats.skills.perception, guard.skills.perception);
+  // A block may list no skills at all (the built-in bestiary's guard, with
+  // no content pack installed): then the sergeant has none from it either.
+  assert.equal(holt.stats.skills.perception, guard.skills?.perception);
   assert.equal(trackedOpponent(world.campaign(), "Nobody At All"), null);
 });
 
