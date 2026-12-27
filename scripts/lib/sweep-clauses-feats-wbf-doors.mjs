@@ -91,15 +91,16 @@ export function doorProbes(rig, P) {
     assert.deepEqual(seen.holder, { dc: 13, d20: 1, pushedTo: 7, bonus: true, again: false, saved: true, held: 7, far: false, farBonus: false }, `the shove: ${JSON.stringify(seen)}`);
   };
 
-  // Mage Hand has words and gestures; a blade in each hand stops the
-  // gestures for anyone but a Telekinetic.
+  // Mage Hand has words and gestures; a blade in each hand costs anyone but
+  // a Telekinetic one of them, put away with the turn's free object
+  // interaction so a hand can make the gestures (cast-guard.ts).
   P["feat.telekinetic.hand"] = async () => {
     const seen = await each("Telekinetic", { class: "wizard", cantrips: ["Mage Hand"], spells: ["Magic Missile"], equipment: worn("Shortsword", "Dagger") }, async (t, hero) => {
       await t.fight([hero]);
       const out = await t.invoke("use_spell_slot", { characterId: hero.id, spell: "Mage Hand" });
-      return out.ok === true;
+      return { cast: out.ok === true, inHand: t.sheet(hero).equipment.filter((item) => item.equipped).length };
     });
-    assert.deepEqual(seen, { plain: false, holder: true }, "Mage Hand cast with both hands full");
+    assert.deepEqual(seen, { plain: { cast: true, inHand: 1 }, holder: { cast: true, inHand: 2 } }, "Mage Hand cast with both hands full");
   };
 
   // Intelligence 16 at 4th level: DC 8 + 3 + 2 = 13.
