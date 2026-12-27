@@ -3875,7 +3875,7 @@
     "lib/pdf-import/story-logic.ts#keyed": [["identity",1,"a heading that is already a place, by its whole name through matchKey"]],
     "lib/pdf-import/story-logic.ts#first": [["parse",2,"the first of the background sections in the book's order, whose heading names the card"]],
     "lib/pdf-import/story-logic.ts#whole": [["identity",6,"a heading, its rooms and its card held to each other by their whole names through matchKey, and record kinds"]],
-    "lib/pdf-import/story-logic.ts#partial": [["parse",50,"a published book's printed text cut and tested for its formats (stat-block lines, dice, headings, room keys, captions); names no record"]],
+    "lib/pdf-import/story-logic.ts#partial": [["parse",51,"a published book's printed text cut and tested for its formats (stat-block lines, dice, headings, room keys, captions); names no record"]],
     "lib/pdf-import/ai-logic.ts#fallback": [["parse",1,"the model's pitch: the first piece of the book that gave one"]],
     "lib/pdf-import/draft-logic.ts#whole": [["parse",1,"a level word (\"fourth\") to its number; names no record"]],
     "lib/db/content-import.ts#whole": [["identity",1,"a storyboard card held to the workshop's lore entry of the same whole title through textKey, for who may read it"]],

@@ -114,6 +114,13 @@ await test("A premise gives nothing away: with nothing read aloud it names the a
   assert.deepEqual([beatsOf(notes).length, notes.premise], [0, "My world."]);
 });
 
+await test("With the model's scenes the story still opens on what came before, and a creature's name set as a chapter is no card.", () => {
+  const card = (name, beatKind, order, from, body = LONG) => ({ key: `beat:${name}`, kind: "beat", name, pages: [1], source: "", check: [], include: true, from, data: { beatKind, body, place: "", npc: "", order } });
+  const records = [card("The Hall", "setting", 1, "book"), card("Guz", "setting", 2, "book", "**Medium humanoid (half-orc), chaotic neutral** **Armor Class** 14"), card("A knock", "event", 3, "model"), card("The vault opens", "event", 4, "model"), card("The brother's grave", "backstory", 5, "model")];
+  const draft = withStory(drafted([], { records }));
+  assert.deepEqual(beatsOf(draft).map((beat) => beat.name), ["The brother's grave", "The Hall", "A knock", "The vault opens"]);
+});
+
 await test("The party's levels are read the ways one-shots print them.", () => {
   assert.deepEqual([partyOf("A fourth/fifth level adventure").level, partyOf("A fourth/fifth level adventure").levelTo], [4, 5]);
   const spread = partyOf("for three to seven characters, levels 1 and 2");

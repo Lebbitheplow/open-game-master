@@ -304,7 +304,7 @@ export function withStory(draft: Draft): Draft {
       BACKSTORY_MAX,
     );
     const check = backstory.sure ? [] : ["The book has no section named Background, so this is its own summary or opening. If the story before the adventure is told elsewhere, put it here."];
-    const data = { beatKind: "backstory", body, place: "", npc: "", order: -1 };
+    const data = { beatKind: "backstory", body, place: "", npc: "", order: -2 };
     if (same) {
       same.data = { ...same.data, ...data };
       same.check = check;
@@ -338,6 +338,12 @@ export function withStory(draft: Draft): Draft {
       out.records = records.filter((record) => record.kind !== "beat" || record.from !== "book" || record.data.beatKind !== "setting" || made.has(record.key));
     }
   }
+  // A creature's name set as large as a chapter's is no card of the story,
+  // whoever found the scenes.
+  out.records = out.records.filter((record) => record.kind !== "beat" || record.from !== "book" || record.data.beatKind !== "setting" || !STAT_LINE.test(plain(String(record.data.body ?? "").slice(0, 200))));
+  // What came before opens the board, on whichever page it was told: the
+  // book's own background, then the model's.
+  for (const record of out.records) if (record.kind === "beat" && record.data.beatKind === "backstory" && record.data.order !== -2) record.data.order = -1;
   sortBeats(out.records);
 
   if (!notes) out.premise = premiseOf(draft, scenes[0]?.section);
