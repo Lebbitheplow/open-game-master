@@ -63,7 +63,7 @@ import { featSaveProficiency } from "@/lib/srd/feat-effects";
 import { applyFeatGrants, featGrantSpec, pickedExpertiseSkills, withoutFeatPicks, type FeatChoices } from "@/lib/srd/feat-grants";
 import { elementalAdeptFeatureName, elementalAdeptFeatureOf } from "@/lib/srd/feat-combat";
 import { expandBackgroundGear } from "@/lib/srd/gear-choices";
-import { kitNames, startingKitFor } from "@/lib/srd/starting-kit";
+import { classKitFor, kitNames, kitOptionHints, startingKitFor } from "@/lib/srd/starting-kit";
 import { judgeStartingGear, wealthCeilingGold } from "@/lib/srd/starting-wealth";
 import { abilityProblems, baseSpans } from "@/lib/srd/legality/abilities";
 import { applyHalfFeats, halfFeatPicks, halfFeatPoints } from "@/lib/srd/legality/half-feats";
@@ -289,7 +289,10 @@ function freeKitOf(
     input.kitChoices,
     who.subclass,
     klass.name,
+    // A request that made no choice is read from the gear it carries.
+    input.equipment ?? [],
   );
+  const tabled = kit.tabled ? classKitFor(klass.id) : null;
   // The background's kit with its choice lines answered: a tool line from
   // the training the character holds, an either-or line from the pick the
   // sheet records (issue #127).
@@ -302,6 +305,10 @@ function freeKitOf(
     names: [...kitNames(kit.items), ...backgroundKit.names],
     problems: [...kit.problems, ...backgroundKit.problems],
     choices: kit.tabled ? kit.choices : undefined,
+    // For a purse the gear overran: the kit options that would have paid for
+    // a piece of it (starting-kit.ts kitOptionHints).
+    hints: () =>
+      tabled ? kitOptionHints(tabled, kit.choices, input.equipment ?? [], { armor: who.armor, weapons: who.weapons, subclass: who.subclass }, klass.name) : [],
   };
 }
 
@@ -869,7 +876,11 @@ export function legalizeSheet(input: CreateSheetInput, context: LegalityContext)
       coinCopper,
       priceOf: context.priceOf,
     });
-    problems.push(...(kit?.problems ?? []), ...verdict.problems);
+    // A purse the gear overran says which of the kit's own options would
+    // have paid for a piece of it, in the same message: a screen shows the
+    // first problem only (src/lib/characters/admit.ts refusal).
+    const hints = kit && verdict.spentCopper > coinCopper ? kit.hints() : [];
+    problems.push(...(kit?.problems ?? []), ...verdict.problems.map((problem) => (hints.length ? `${problem} ${hints.join(" ")}` : problem)));
     const left = Math.max(0, coinCopper - verdict.spentCopper);
     gold = Math.floor(left / 100);
     copper = left % 100;
