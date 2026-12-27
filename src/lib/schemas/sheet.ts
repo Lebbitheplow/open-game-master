@@ -283,6 +283,13 @@ export const equipmentItemSchema = z.object({
   // the moment it comes back to them (src/lib/dm/mutation-math.ts
   // handedOverRow). Absent on every other row.
   attunedBy: z.string().trim().max(80).optional(),
+  // A Flame Tongue lit by its command word (src/lib/dm/kindle-item.ts), until
+  // it is put out, dropped or sheathed. Absent on every other row.
+  ablaze: z.literal(true).optional(),
+  // On a worn cursed suit remove curse has freed (Demon Armor,
+  // src/lib/srd/cursed-items.ts): it may be taken off, and the mark goes with
+  // it. Absent on every other row.
+  curseLifted: z.literal(true).optional(),
   // A warlock's pact weapon (SRD 5.1, Pact of the Blade): "conjured:<the
   // warlock's sheet id>" for the weapon the pact made, which exists only
   // while the pact holds it there; "bonded" for a magic weapon the ritual

@@ -25,7 +25,7 @@ import { normalizeAway, normalizeCame, normalizeCut, normalizeParting, type Part
 
 // What a carried row says about how its holder wears it, and what is read
 // again from the workshop entry on every sheet read. None of it is the item's.
-const WORN_FIELDS = ["equipped", "heldGuess", "layered", "attuned", "attuning", "gear", "enhanced"] as const;
+const WORN_FIELDS = ["equipped", "heldGuess", "layered", "attuned", "attuning", "curseLifted", "ablaze", "gear", "enhanced"] as const;
 
 // A line of the shared pack is the carried row without how it was worn: a
 // wand keeps its charges, an infused shield its infusion, a workshop sword the

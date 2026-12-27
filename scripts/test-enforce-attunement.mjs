@@ -118,7 +118,10 @@ await test("the fourth attunement through the player's route does not take, and 
   for (const name of FOUR) {
     await attune(name);
   }
-  await shortRest();
+  // "A short rest focused on only that item": three items, three rests.
+  for (let rest = 0; rest < 4; rest += 1) {
+    await shortRest();
+  }
   assert.deepEqual(attunedNames(), FOUR.slice(0, 3));
   assert.equal(sheet().ac, 12);
   assert.equal(saves().wis, 3);

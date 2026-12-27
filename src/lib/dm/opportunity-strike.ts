@@ -75,6 +75,7 @@ import { isUndeadOrFiend, otherHandArmed, smiteDice } from "@/lib/dm/attack-rule
 import { wearsUntrainedArmor } from "@/lib/srd/armor";
 import { heavyLoadOnAttack } from "@/lib/dm/load-rules";
 import { gearCritRiders, itemRidersAgainst } from "@/lib/dm/gear-attack";
+import { finishWeakened } from "@/lib/dm/gear-finish";
 import { foldDamageRiders, landBlow, strikesAsMagic, withSneakAttack } from "@/lib/dm/pc-attack-damage";
 import { clearHitSpent, spendOnHit } from "@/lib/dm/pc-attack-riders";
 import { smiteSlotOf } from "@/lib/dm/opportunity-ask-logic";
@@ -463,6 +464,12 @@ export function pcOpportunitySwing(input: {
       flags: { ...(strikesAsMagic({ kind, profile, riders, sheet }) ? { magical: true } : {}), ...(profile.material ?? {}) },
     });
     closeLog();
+    const finished = profile.gearFinish && !isSheetFoe(enemy)
+      ? withActor({ kind: "sheet", ref: sheet.id }, () => finishWeakened(campaign, { turn, encounter, sheet, weapon: profile.weapon, used: swingUsed(profile), enemyId: enemy.id, finish: profile.gearFinish!, natural20: hitOutcome.crit === "nat20", holdVictory: true, sheets, sheetsById: new Map(sheets.map((entry) => [entry.id, entry])) }))
+      : null;
+    if (finished) {
+      notes.push(finished.line, ...fallLines(finished.applied ?? {}));
+    }
     const struck = getFoe(enemy.id);
     // Down at 0 walks no further, dead or not (a troll that will rise).
     const dropped = reducedToZero(enemy, applied) || struck?.status === "dead";

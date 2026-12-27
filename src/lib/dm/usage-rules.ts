@@ -211,7 +211,7 @@ export function gearPatch(
     const attuning = asks ? true : lets ? undefined : item.attuning;
     // A row taken off is no longer the DM's exception.
     const layered = equipped === false ? undefined : entry?.layered === true ? true : item.layered;
-    const { attuning: _pending, layered: _layered, ...rest } = item;
+    const { attuning: _pending, layered: _layered, curseLifted, ...rest } = item;
     void _pending;
     void _layered;
     return {
@@ -220,6 +220,8 @@ export function gearPatch(
       ...(attuned === undefined ? {} : { attuned }),
       ...(attuning ? { attuning } : {}),
       ...(layered ? { layered } : {}),
+      // Put on again, the suit remove curse freed holds on again.
+      ...(curseLifted && equipped !== false ? { curseLifted } : {}),
     };
   });
   // Judged against what was worn, the implicit pack read as the step above

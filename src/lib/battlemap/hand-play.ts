@@ -435,6 +435,9 @@ export function composeSentence(
       case "hand":
         return `I hand my ${item} to ${who || "my ally"}.`;
       case "use":
+        if (card.id.startsWith("gear:kindle:")) {
+          return `I speak the command word of my ${item}.`;
+        }
         if (card.id === "gear:consume") {
           return aim && aim.kind !== "self" ? `I use my ${item} on ${who}.` : `I use my ${item}.`;
         }
@@ -588,6 +591,9 @@ export function composeDisplaySentence(
       case "hand":
         return t("I hand my {item} to {who}.", { item, who: who || t("my ally") });
       case "use":
+        if (card.id.startsWith("gear:kindle:")) {
+          return t("I speak the command word of my {item}.", { item });
+        }
         if (card.id === "gear:consume") {
           return aim && aim.kind !== "self" ? t("I use my {item} on {who}.", { who, item }) : t("I use my {item}.", { item });
         }

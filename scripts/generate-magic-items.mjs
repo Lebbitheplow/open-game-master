@@ -27,7 +27,7 @@ import { fileURLToPath } from "node:url";
 import Database from "better-sqlite3-multiple-ciphers";
 import { ADDED, ALIASES, CHECKS_DROPPED, DROPPED, EXTRA, REPLACED, UNCHARGED } from "./lib/magic-item-corrections.mjs";
 import { parseCheckRiders } from "./lib/magic-item-checks.mjs";
-import { categoryBase, COUNTED_USES, DAILY_POWERS, GEAR_RIDERS, LAST_CHARGE_BECOMES, POWERS } from "./lib/magic-item-riders.mjs";
+import { categoryBase, COUNTED_USES, DAILY_POWERS, GEAR_RIDERS, LAST_CHARGE_BECOMES, POWERS, SPEAKS_FOR_LESS, SPENT_ON_A_HIT } from "./lib/magic-item-riders.mjs";
 import { nameBase } from "./lib/name-base.mjs";
 import { PLAYED_DOCUMENTS_SQL } from "../src/lib/content/edition.ts";
 
@@ -109,6 +109,8 @@ const NOT_STANDING =
 
 // The wearer is the one who benefits.
 const WEARER = /\byou (?:also )?(?:have|gain)\b|\byour \w+ score\b/i;
+
+const BASE_AC = /\bif you aren['’]t wearing armor, your base Armor Class is (\d+) \+ your Dexterity modifier/i;
 
 function sentencesOf(desc) {
   return desc
@@ -249,6 +251,13 @@ function parseEffects(desc, category) {
     effects.push({ kind: "ac_unarmored", amount: unarmored });
   } else if (ac !== null) {
     effects.push({ kind: "ac_bonus", amount: ac });
+  }
+  // "If you aren't wearing armor, your base Armor Class is 15 + your
+  // Dexterity modifier" (Robe of the Archmagi): a base, not a bonus.
+  const base = armorCategory ? null : BASE_AC.exec(desc);
+  if (base) {
+    effects.push({ kind: "ac_base", base: Number(base[1]) });
+    note(base[0]);
   }
   if (save !== null) {
     effects.push({ kind: "save_bonus", amount: save });
@@ -436,6 +445,19 @@ function attunedBy(text) {
 
 const keyOf = (name) => name.trim().toLowerCase();
 
+// A staff or a rod that its own text makes a weapon too: "This staff can be
+// wielded as a magic quarterstaff that grants a +3 bonus to attack and damage
+// rolls made with it" (Staff of Striking), "it functions as a magic mace that
+// grants a +3 bonus" (Rod of Lordly Might), "The staff can also be used as a
+// magic quarterstaff" (Staff of Charming). A staff whose text does not say it
+// (Staff of Fire) is no weapon.
+const WIELDED = /\b(?:wielded|used|functions) as a magic (quarterstaff|mace|dagger|javelin)\b(?: that grants (?:you )?a \+(\d) bonus to attack and damage rolls)?/i;
+
+function wieldedAs(desc) {
+  const said = WIELDED.exec(desc);
+  return said ? { name: said[1].charAt(0).toUpperCase() + said[1].slice(1).toLowerCase(), bonus: Number(said[2] ?? 0) } : null;
+}
+
 // What the attack and armor engines read off a row beyond its effects: the
 // base item its category names, the SRD's riders (scripts/lib/
 // magic-item-riders.mjs), a +N any magic weapon or armor states in the
@@ -449,7 +471,8 @@ function gearOf(row, desc, match, rawDesc) {
   const srd = row.document_slug === "wotc-srd";
   const kind = /^weapon/i.test(category) ? "weapon" : /^armor/i.test(category) ? "armor" : null;
   const named = !srd && kind ? nameBase(row.name, kind) : null;
-  const base = srd ? categoryBase(category) : named ? { kind, name: named } : null;
+  const wielded = kind ? null : wieldedAs(desc);
+  const base = wielded ? { kind: "weapon", name: wielded.name } : srd ? categoryBase(category) : named ? { kind, name: named } : null;
   if (base) {
     out.base = { kind: base.kind, name: base.name, ...(base.any ? { any: base.any } : {}) };
   }
@@ -457,6 +480,9 @@ function gearOf(row, desc, match, rawDesc) {
   const bonus = gearBonus(desc, category);
   if (/^weapon/i.test(category) && (authored?.weapon || bonus)) {
     out.weapon = { ...(bonus ? { bonus } : {}), ...(authored?.weapon ?? {}) };
+  }
+  if (wielded) {
+    out.weapon = wielded.bonus ? { bonus: wielded.bonus } : {};
   }
   if (/^armor/i.test(category) && (authored?.armor || bonus)) {
     out.armor = { ...(bonus ? { bonus } : {}), ...(authored?.armor ?? {}) };
@@ -467,11 +493,16 @@ function gearOf(row, desc, match, rawDesc) {
   const charges = srd && UNCHARGED[match] ? null : chargesOf(desc, srd ? match : null);
   const dailyCast = srd && !charges && !DAILY_POWERS[match] ? dailyCastOf(rawDesc) : null;
   if (charges) {
-    out.charges = charges;
+    out.charges = { ...charges, ...(srd && SPENT_ON_A_HIT.has(match) ? { activation: "free" } : {}) };
   } else if (srd && DAILY_POWERS[match]) {
     out.charges = { max: 1, regain: "all", daily: DAILY_POWERS[match] };
   } else if (dailyCast) {
     out.charges = { max: 1, regain: "all", daily: dailyCast };
+  }
+  // "use an action to speak the bowl's command word": no use without a voice
+  // (src/lib/dm/command-word.ts).
+  if (srd && out.charges && /\bcommand words?\b/i.test(desc) && !SPEAKS_FOR_LESS.has(match)) {
+    out.spoken = true;
   }
   if (srd && POWERS[match]) {
     out.powers = POWERS[match];
@@ -583,6 +614,7 @@ function collect() {
       ...(added.base ? { base: added.base } : {}),
       ...(added.charges ? { charges: added.charges } : {}),
       ...(added.noWear ? { noWear: true } : {}),
+      ...(added.spoken ? { spoken: true } : {}),
     });
   }
   return {

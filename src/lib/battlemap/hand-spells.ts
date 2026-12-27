@@ -601,15 +601,12 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   if (words) card.targetWords = words;
   // No components, no slot and no room in the turn's spell rule: the ring asks
   // what use_item asks (src/lib/dm/spell-storing.ts).
-  // An item with no numbers of its own casts with its user's, and a fighter has
-  // none: the spell's tool would refuse it after the item had paid.
-  const noNumbers = stored?.item && ((save === null && mech.resolution === "save" && mech.save) || (toHit === null && mech.resolution === "attack"));
   // A reaction spell is cast when its trigger comes, and the reaction strip
   // deals it then (hand-react.ts), in this card's place (withReactions): open
   // here it was refused in every state, out of a fight too. A ring's own gates
   // already say so (hand-ring.ts waitsForTrigger).
   const waits: Gate = cost === "reaction" ? waitsForTrigger(name, false, t, fact.runsAs) : null;
-  if (stored) return gated(card, ...stored.gates, noNumbers ? { reason: `${stored.ring} casts ${name} with its user's own spell numbers, and ${sheet.name} has none.`, spent: false } : null);
+  if (stored) return gated(card, ...stored.gates);
   return gated(
     card,
     standingGate(sheet, turn, cost === "reaction" ? "reaction" : "cast", t),

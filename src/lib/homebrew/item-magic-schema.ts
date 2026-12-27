@@ -81,10 +81,19 @@ export const weaponRidersSchema = z.object({
   extra: z.array(gearDice).max(4).optional(),
   critExtra: z.array(gearDice).max(4).optional(),
   onHit: z.array(gearOnHit).max(4).optional(),
-  // A Sword of Wounding's wound and an Oathbow's sworn enemy, which only a
-  // copy of the published item carries; the form has no control for them.
+  // A Sword of Wounding's wound, an Oathbow's sworn enemy and what the maces
+  // of Disruption and Smiting destroy, which only a copy of the published item
+  // carries; the form has no control for them.
   wounds: flag,
+  kindles: flag,
   oath: flag,
+  finish: z.object({
+    vs: words(),
+    hpAtMost: int(1, 200),
+    onNatural20: flag,
+    save: z.object({ ability: abilityEnum, dc: int(1, 30) }).optional(),
+    frightens: flag,
+  }).optional(),
 });
 
 export const armorRidersSchema = z.object({
@@ -93,6 +102,8 @@ export const armorRidersSchema = z.object({
   noStealthPenalty: flag,
   proficientAnyway: flag,
   critProof: flag,
+  cannotDoff: flag,
+  rangedAc: int(1, 3).optional(),
 });
 
 export const chargeRuleSchema = z.object({

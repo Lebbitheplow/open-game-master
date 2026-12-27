@@ -534,6 +534,8 @@ export function describeEffect(effect: MagicItemEffect): string {
       return `AC ${effect.amount >= 0 ? "+" : ""}${effect.amount}`;
     case "ac_unarmored":
       return `AC ${effect.amount >= 0 ? "+" : ""}${effect.amount} unarmoured`;
+    case "ac_base":
+      return `AC ${effect.base} + DEX while unarmoured`;
     case "save_bonus":
       return `saves ${effect.amount >= 0 ? "+" : ""}${effect.amount}`;
     case "set_ability":
