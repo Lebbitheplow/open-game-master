@@ -13,6 +13,7 @@ import {
   normalizeName,
   sameUnderTitle,
   tokensOf,
+  withoutDeadNote,
 } from "../src/lib/dm/entity-logic.ts";
 
 let passed = 0;
@@ -173,6 +174,16 @@ test("a tracked name with a title beside it is the same person when the record c
   // Another language reads the same way where it writes common nouns small.
   assert.ok(sameUnderTitle({ name: "Il traghettatore Corl", described: "" }, { name: "Corl", described: "il vecchio traghettatore del lago" }));
   assert.ok(!sameUnderTitle({ name: "Fährmann Corl", described: "" }, { name: "Corl", described: "Ein alter Fährmann am See" }), "nouns with capitals: left to the lead, as before");
+});
+
+test("a note after a name that says they are dead is their condition, never part of the name", () => {
+  assert.deepEqual(withoutDeadNote("Ilvane's mentor Maerin (deceased)"), { name: "Ilvane's mentor Maerin", dead: true });
+  assert.deepEqual(withoutDeadNote("Old Fenwick [Dead]"), { name: "Old Fenwick", dead: true });
+  assert.deepEqual(withoutDeadNote("  Maerin  ( late ) "), { name: "Maerin", dead: true });
+  // Any other note is how the table tells two people apart, and stays.
+  for (const name of ["Marla Venn", "Bram (the younger)", "Guard (2)", "The Late Shift", "Deceased", "(deceased)", "Maerin (deceased) Vale"]) {
+    assert.deepEqual(withoutDeadNote(name), { name, dead: false }, name);
+  }
 });
 
 console.log(`test-entity: ${passed} tests passed`);

@@ -2,14 +2,14 @@ import { moveRelationshipsToSubject } from "@/lib/db/relationships";
 import { publishEphemeral } from "@/lib/events";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { byName } from "@/lib/language/text-logic";
-import { matchEntity, mergeAliases, normalizeName, sameUnderTitle, type EntityMatch } from "@/lib/dm/entity-logic";
+import { matchEntity, mergeAliases, normalizeName, sameUnderTitle, withoutDeadNote, type EntityMatch } from "@/lib/dm/entity-logic";
 import { namesHeard } from "@/lib/dm/cast-logic";
 import { normalizeNpcVoice, type NpcDraft, type NpcVoice } from "@/lib/npcs/forge";
 import { isUploadedImagePath } from "@/lib/uploads";
 import { storedGender, type Gender } from "@/lib/gender";
 import { storedRace } from "@/lib/npc-race";
 import { attractionJson, keptAttraction, normalizeAttraction, type Attraction } from "@/lib/attraction";
-import { parseNpcState, serializeNpcState, type NpcState } from "@/lib/dm/npc-state-logic";
+import { DEFAULT_NPC_STATE, parseNpcState, serializeNpcState, type NpcState } from "@/lib/dm/npc-state-logic";
 import { knownBeforeColumn, parseKnownBefore, type KnownBefore } from "@/lib/dm/known-before-logic";
 import {
   parseBonds,
@@ -262,6 +262,11 @@ export function npcNamedIn(npcs: Npc[], name: string, described = ""): Npc | nul
   if (found && sameNpc(found.match)) {
     return found.npc;
   }
+  // "Maerin (deceased)" names Maerin (entity-logic.ts withoutDeadNote).
+  const told = withoutDeadNote(name);
+  if (told.dead) {
+    return npcNamedIn(npcs, told.name, described);
+  }
   // One person only: a name two tracked people could both be is nobody's.
   const titled = npcs.filter((npc) => [npc.name, ...npc.aliases].some((known) => sameUnderTitle({ name: name.trim(), described }, { name: known, described: describedAs(npc) })));
   return titled.length === 1 ? titled[0] : null;
@@ -303,7 +308,10 @@ function matchRosterIn(npcs: Npc[], name: string): { npc: Npc; match: EntityMatc
   // alias.
   const ownerByName = new Map<string, Npc>(npcs.map((npc) => [npc.name, npc]));
   for (const npc of npcs) {
-    for (const alias of npc.aliases) {
+    // A row recorded before the note was taken off at the door answers to
+    // its name without it as well.
+    const bare = withoutDeadNote(npc.name);
+    for (const alias of [...npc.aliases, ...(bare.dead ? [bare.name] : [])]) {
       if (!ownerByName.has(alias)) {
         ownerByName.set(alias, npc);
       }
@@ -357,13 +365,18 @@ export function upsertNpc(input: {
 }): Npc {
   const db = getDatabase();
   const now = nowIso();
+  // A note after the name that says they are dead is their condition as
+  // well (entity-logic.ts withoutDeadNote). The name is kept as the story
+  // wrote it, which is how the table knows; the record now says it too, so
+  // the roster reads "dead" and nobody fields them in a fight.
+  const told = withoutDeadNote(input.name);
   const existing = getNpcByName(input.campaignId, input.name, input.trait ?? "");
   if (existing) {
     // Registering a known NPC under a new spelling records that spelling
     // rather than creating a second row. The canonical name never changes,
     // so nothing already written about them has to be rewritten.
     const aliases =
-      normalizeName(input.name) === normalizeName(existing.name)
+      normalizeName(told.name) === normalizeName(withoutDeadNote(existing.name).name)
         ? existing.aliases
         : mergeAliases(existing.aliases, input.name);
     const attraction = keptAttraction(existing.attraction, input.attraction);
@@ -382,6 +395,9 @@ export function upsertNpc(input: {
       now,
       existing.id,
     );
+    if (told.dead && existing.state.condition !== "dead") {
+      setNpcState(existing.id, { ...existing.state, condition: "dead" });
+    }
     touchCast(input.campaignId);
     return mapNpc(db.prepare(`SELECT * FROM npcs WHERE id = ?`).get(existing.id) as NpcRow);
   }
@@ -402,6 +418,9 @@ export function upsertNpc(input: {
     now,
     now,
   );
+  if (told.dead) {
+    setNpcState(id, { ...DEFAULT_NPC_STATE, condition: "dead" });
+  }
   touchCast(input.campaignId);
   return mapNpc(
     db.prepare(`SELECT * FROM npcs WHERE id = ?`).get(id) as NpcRow,

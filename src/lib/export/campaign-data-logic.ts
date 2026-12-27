@@ -7,6 +7,7 @@
 // A field is only ever added within a version; one that changes meaning or
 // goes away takes the next number.
 import type { AppearanceTheme } from "@/lib/appearance-themes";
+import { withoutDeadNote } from "../dm/entity-logic.ts";
 import type { StoryArc } from "@/lib/dm/arc-logic";
 import type { SplitLine } from "@/lib/dm/party-split-logic";
 import type { AbilityScores } from "@/lib/schemas/sheet";
@@ -100,6 +101,10 @@ export type RealmData = {
 export type PersonData = {
   id: string;
   name: string;
+  // "dead" or "alive", as far as this copy's reader knows: the GM's copy by
+  // the record, a player's by what the table saw (a death in a fight, or a
+  // person the story named as dead from the start).
+  status: "alive" | "dead";
   gender: string;
   race: string;
   // As a hero's.
@@ -236,6 +241,8 @@ export type StoryCastData = {
   // The person of `people` they are, by id; null while the story has not
   // brought them on.
   person: string | null;
+  // Planned as dead from the start: someone the story is about, not in.
+  dead?: true;
 };
 
 // The story as it was planned and told. A player's copy holds what the table
@@ -467,7 +474,10 @@ export function storyFrom(
     finaleBoss: arc.saga?.finaleBoss ?? null,
     ...(arc.saga?.concluded ? { concluded: arc.saga.concluded } : {}),
     earlier: (arc.saga?.priorSagas ?? []).map((saga) => ({ title: saga.title, resolution: saga.resolution })),
-    cast: arc.cast.map((entry) => ({ name: entry.name, role: entry.role, agenda: entry.agenda, notes: entry.notes ?? "", status: entry.status, person: personOf(entry) })),
+    cast: arc.cast.map((entry) => {
+      const planned = withoutDeadNote(entry.name);
+      return { name: planned.name, role: entry.role, agenda: entry.agenda, notes: entry.notes ?? "", status: entry.status, person: personOf(entry), ...(planned.dead ? { dead: true as const } : {}) };
+    }),
   };
 }
 

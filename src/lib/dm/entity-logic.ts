@@ -185,6 +185,23 @@ export function sameUnderTitle(a: { name: string; described: string }, b: { name
   return extra.every((token) => said.has(token));
 }
 
+// A person's name without the note in brackets after it that says they are
+// dead, and whether it carried one: "Maerin (deceased)" is Maerin, dead. A
+// planner wrote the note into a cast member's name, the name was all that
+// said so, and a reader of the export met a living woman called
+// "(deceased)" (arc run 2026-12-26, F206). Whether somebody is dead is the
+// record's to say in every language (npc-state-logic.ts condition); this
+// reads the English note as an extra beside it, so a table in another
+// language is where every table was: the name as written, and alive until
+// the record says otherwise.
+const DEAD_NOTE = /\s*[([]\s*(?:dead|deceased|late|slain|killed)\s*[)\]]\s*$/i;
+
+export function withoutDeadNote(name: string): { name: string; dead: boolean } {
+  const whole = name.trim();
+  const bare = whole.replace(DEAD_NOTE, "").trim();
+  return bare && bare !== whole ? { name: bare, dead: true } : { name: whole, dead: false };
+}
+
 // The alias list a canonical row should carry after absorbing a variant.
 // Merging records the variant rather than rewriting history: past narration
 // keeps the words it was written with, and the lexical retriever still

@@ -423,6 +423,45 @@ await test("a table that holds one person twice, by a name and by that name with
   assert.ok(players().people.some((person) => person.id === son.id && person.name === "Young Corl"));
 });
 
+// ---- the dead ----
+
+await test("a dead person has a status: by the record in the GM's copy, by what the table saw in a player's, and never as part of a name", async () => {
+  // Registered with the planner's note in the name (arc run 2026-12-26,
+  // F206): the name stays as the story wrote it, and the record says dead.
+  const maerin = npcs.upsertNpc({ campaignId: id, name: "Maerin (deceased)" });
+  assert.deepEqual([maerin.name, maerin.state.condition], ["Maerin (deceased)", "dead"]);
+  assert.equal(npcs.getNpcByName(id, "Maerin (deceased)").id, maerin.id, "the name with its note still finds her");
+  assert.equal(npcs.getNpcByName(id, "Maerin").id, maerin.id);
+  npcs.markNpcMet(maerin.id);
+  // A row recorded before that, note and all.
+  const old = npcs.upsertNpc({ campaignId: id, name: "Before The Fix" });
+  getDatabase().prepare(`UPDATE npcs SET name = 'Old Fenwick (deceased)' WHERE id = ?`).run(old.id);
+  npcs.markNpcMet(old.id);
+  assert.equal(npcs.getNpcByName(id, "Old Fenwick").id, old.id, "found by the name without its note");
+  // Dead by the GM's word alone, where no player saw it.
+  const quell = npcs.getNpcByName(id, "Quell");
+  npcs.markNpcMet(quell.id);
+  npcs.setNpcState(quell.id, { ...quell.state, condition: "dead" });
+  // Dead in a fight the party fought.
+  const started = await world.invoke("start_encounter", { enemies: [{ monster: "bandit", name: "Old Tamsin" }] });
+  assert.ok(started.ok, started.error);
+  const row = world.enemies().find((enemy) => enemy.displayName === "Old Tamsin");
+  assert.equal(row.npcId, tamsin.id, "the foe is the person");
+  encounters.patchEnemyHp(row.id, 0, "dead");
+  assert.ok((await world.invoke("end_encounter", { outcome: "victory" })).ok);
+
+  const status = (data) => Object.fromEntries(data.people.map((person) => [person.name, person.status]));
+  const mine = status(players());
+  const whole = status(gms());
+  for (const told of [mine, whole]) {
+    assert.deepEqual([told.Maerin, told["Old Fenwick"], told["Old Tamsin"], told.Corl], ["dead", "dead", "dead", "alive"]);
+    assert.ok(!Object.keys(told).some((name) => /deceased/i.test(name)), Object.keys(told).join(", "));
+  }
+  assert.equal(whole.Quell, "dead");
+  assert.equal(mine.Quell, "alive", "a death the table never saw is the GM's to tell");
+  npcs.setNpcState(quell.id, { ...quell.state, condition: "up" });
+});
+
 // ---- the story: what was planned, what the table was told ----
 
 await test("the GM's copy holds the story plan and its villain; a player's holds the acts the table was told", () => {

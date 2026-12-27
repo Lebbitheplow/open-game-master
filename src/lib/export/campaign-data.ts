@@ -19,6 +19,7 @@ import { travellingPicture, type PictureBudget } from "@/lib/db/species-picture-
 import { defaultSkinFor } from "@/lib/battlemap/skins";
 import { shownTerrain } from "@/lib/battlemap/unseen";
 import { readCodexBook } from "@/lib/codex/codex";
+import { withoutDeadNote } from "@/lib/dm/entity-logic";
 import { isKnockedOut } from "@/lib/dm/knockout";
 import { readTableLine } from "@/lib/dm/party-split-logic";
 import { utterancesOf } from "@/lib/dm/speech";
@@ -193,9 +194,11 @@ function peopleOf(
   shown: ReadonlySet<string>,
   gm: boolean,
   budget: PictureBudget,
+  fallen: ReadonlySet<string>,
 ): { people: PersonData[]; toldAs: Map<string, string> } {
   const book = readCodexBook(campaign, { userId: reader.userId, steersStory: gm, storyteller: gm && reader.storytellerSecrets });
   const rows = new Map(listCastNpcs(campaign.id).map((npc) => [npc.id, npc]));
+  const plannedDead = new Set((campaign.storyArc?.cast ?? []).filter((entry) => withoutDeadNote(entry.name).dead).map((entry) => entry.id));
   const listed = book.entries.flatMap((entry) => {
     const npc = entry.kind === "person" ? rows.get(entry.id) : undefined;
     return npc ? [{ entry, npc }] : [];
@@ -233,10 +236,17 @@ function peopleOf(
       const last = latest.entry.seen?.last.placeId ?? null;
       const seenAt = [...new Set(records.flatMap((one) => one.entry.places.map((place) => place.id)))].filter((id) => shown.has(id));
       const first = <T,>(pick: (npc: Npc) => T): T => pick(records.find((one) => Boolean(pick(one.npc)))?.npc ?? npc);
-      const aliases = [...new Set(records.flatMap((one) => [one.npc.name, ...one.npc.aliases]))].filter((name) => textKey(name) !== textKey(npc.name));
+      // The name without a note that they are dead: that is their status.
+      const told = withoutDeadNote(npc.name);
+      const aliases = [...new Set(records.flatMap((one) => [one.npc.name, ...one.npc.aliases]).map((name) => withoutDeadNote(name).name))].filter((name) => textKey(name) !== textKey(told.name));
+      // What the record says is the GM's to know, unless the table saw it:
+      // a death in a fight, or a name (theirs, or the plan's for them) that
+      // said so from the start.
+      const dead = records.some((one) => withoutDeadNote(one.npc.name).dead || plannedDead.has(one.npc.arcCastId) || (one.npc.state.condition === "dead" && (gm || fallen.has(one.npc.id))));
       return {
         id: npc.id,
-        name: npc.name,
+        name: told.name,
+        status: dead ? ("dead" as const) : ("alive" as const),
         gender: first((one) => one.gender),
         race: first((one) => one.race),
         portrait: portraitOf(first((one) => one.portraitUrl), budget),
@@ -367,14 +377,18 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
   };
   const portraits: PictureBudget = { remaining: PORTRAIT_CHARS, skipped: 0 };
   const heroes = sheets.filter((sheet) => !sheet.summon).map((sheet) => heroOf(sheet, portraits));
-  const { people, toldAs } = peopleOf(campaign, reader, messages, shown, gm, portraits);
+  const ended = listEndedFights(campaignId);
+  // The people a fight killed where the table could see: the record's word
+  // for a death the players' copy may tell.
+  const fallen = new Set(ended.flatMap((fight) => listEnemies(fight.id).flatMap((enemy) => (enemy.npcId && enemy.status === "dead" ? [enemy.npcId] : []))));
+  const { people, toldAs } = peopleOf(campaign, reader, messages, shown, gm, portraits, fallen);
   // The id a person of the file goes by, for a record of theirs told under another.
   const personId = (id: string) => toldAs.get(id) ?? id;
   const names = new Map(people.map((person) => [person.id, person.name]));
   const ever = partyEver(campaignId, sheets);
   const cast = new Map(listCastNpcs(campaignId).map((npc) => [npc.id, npc]));
   const moves = messages.filter((message) => message.locationId);
-  const fights = listEndedFights(campaignId).map((fight) =>
+  const fights = ended.map((fight) =>
     fightOf(
       campaign,
       fight,
@@ -433,7 +447,8 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
     chapters: chapters.map((chapter) => ({ number: chapter.index, title: chapter.title, summary: chapter.summary, closed: chapter.status === "closed", act: chapter.act, saga: chapter.act ? (chapter.saga ?? 1) : null })),
     // The act under way counts as played before its chapter has a name.
     story: storyFrom(campaign.storyArc, everyChapter, gm, (entry) => {
-      const row = castRows.find((npc) => npc.arcCastId === entry.id) ?? castRows.find((npc) => [npc.name, ...npc.aliases].some((name) => textKey(name) === textKey(entry.name)));
+      const planned = textKey(withoutDeadNote(entry.name).name);
+      const row = castRows.find((npc) => npc.arcCastId === entry.id) ?? castRows.find((npc) => [npc.name, ...npc.aliases].some((name) => textKey(withoutDeadNote(name).name) === planned));
       return row && names.has(personId(row.id)) ? personId(row.id) : null;
     }),
     portraitsLeftOut: portraits.skipped,

@@ -27,7 +27,7 @@ import {
   type Attitude,
   type Npc,
 } from "@/lib/db/npcs";
-import { sameUnderTitle } from "@/lib/dm/entity-logic";
+import { sameUnderTitle, withoutDeadNote } from "@/lib/dm/entity-logic";
 import { companionNpcFor } from "@/lib/db/companion-npcs";
 import { meetNpc } from "@/lib/dm/party-bonds";
 import { attractionFromTold, attractionWords, openToMore, TOLD_ATTRACTION } from "@/lib/attraction";
@@ -208,18 +208,23 @@ function bootstrapAgency(
   // bear out ("Ferryman Corl" for Corl, "a weathered old ferryman"): the
   // planner named the cast after the table had met them, and a second row
   // was made for the longer name (arc run 2026-12-26, F207).
-  const answersTo = new Set([npc.name, ...npc.aliases].map(textKey));
+  // A planned name's note that they are dead is no part of the name
+  // (entity-logic.ts withoutDeadNote); linked, it is their condition.
+  const answersTo = new Set([npc.name, ...npc.aliases].map((name) => textKey(withoutDeadNote(name).name)));
   const cast = !npc.arcCastId
-    ? campaign.storyArc?.cast?.find(
-        (entry) =>
-          entry.status !== "gone" &&
-          (answersTo.has(textKey(entry.name)) || sameUnderTitle({ name: entry.name, described: entry.role }, { name: npc.name, described: describedAs(npc) })),
-      )
+    ? campaign.storyArc?.cast?.find((entry) => {
+        const planned = withoutDeadNote(entry.name).name;
+        return entry.status !== "gone" && (answersTo.has(textKey(planned)) || sameUnderTitle({ name: planned, described: entry.role }, { name: npc.name, described: describedAs(npc) }));
+      })
     : undefined;
   if (cast) {
     patch.arcCastId = cast.id;
+    const planned = withoutDeadNote(cast.name);
     // Their planned name is another name of theirs from here on.
     rememberNpcAlias(npc.id, cast.name);
+    if (planned.dead && npc.state.condition !== "dead") {
+      setNpcState(npc.id, { ...npc.state, condition: "dead" });
+    }
   }
   const goals = { ...npc.agency.goals };
   let goalsChanged = false;
