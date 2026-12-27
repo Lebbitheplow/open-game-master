@@ -53,7 +53,7 @@ check("the story's own maps, rolls, tables and servers stay", () => {
     "The server has brought the ale before anyone asks, and sets the bowls down without a word.",
     "The whole table says a prayer for people in small boats.",
     "Ilvane copies the parts of the map that matter into her notebook.",
-    "The map is right about the stair and wrong about everything below it.".replace("is right about", "shows"),
+    "The map is right about the stair and wrong about everything below it.",
     "Corl's dice say nothing a sober man would trust.",
     "The engine of the old pump has not turned in a century.",
     "No spell holds the door; the slot in the stone is where a bar once ran.",

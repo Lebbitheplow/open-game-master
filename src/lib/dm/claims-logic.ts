@@ -710,13 +710,18 @@ export function samePlace(place: string, location: string): boolean {
 const SEEN_OR_HEADED = /\bopens?\s+(?:up\s+)?ahead\b|\b(?:lies?|waits?|stands?|looms?)\s+ahead\b|\bbeyond\s+(?:it|them|that|this|the\s+\p{L}+)\s+(?:is|lies|stands|waits|opens)\b|\btowards?\b|\bin\s+the\s+distance\b|\bcomes?\s+into\s+(?:view|sight)\b|\bcan\s+(?:see|make\s+out)\b/iu;
 const PARTY_MOVES = /\b(?:they|you|we|the\s+party|everyone|all\s+(?:two|three|four|five|six|seven|eight)(?:\s+of\s+them)?)\s+(?:all\s+|both\s+|then\s+|now\s+)?(?:take|go|walk|climb|step|cross|follow|descend|come|file|move|pass|wade|row|ride|reach|enter|arrive|emerge|push|head|make\s+(?:their|your|our)\s+way)s?\b/iu;
 
-export function onlySeen(text: string, quote: string): boolean {
+// `names`: the party's characters. A sentence that names one of them may be
+// their arrival ("Grusha leads them toward the door and through it"), so the
+// claim stays the reader's, as it was.
+export function onlySeen(text: string, quote: string, names: readonly string[] = []): boolean {
   if (!SEEN_OR_HEADED.test(quote)) {
     return false;
   }
   const key = squash(quote);
   const holding = (text.match(/[^.!?\n]+[.!?]*/g) ?? []).filter((sentence) => squash(sentence).includes(key) || key.includes(squash(sentence)));
-  return !(holding.length ? holding : [quote]).some((sentence) => PARTY_MOVES.test(sentence));
+  const heroes = names.flatMap((name) => words(name).slice(0, 1)).filter((name) => name.length >= 3).map((name) => squash(name));
+  const named = (sentence: string) => squash(sentence).split(" ").some((word) => heroes.includes(word));
+  return !(holding.length ? holding : [quote]).some((sentence) => PARTY_MOVES.test(sentence) || named(sentence));
 }
 
 // The claims that may act: shaped as their kind, asked for, quoting the
@@ -838,7 +843,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
       // ("Do you cross to the pasture?").
       case "arrived": {
         const place = claim.place?.trim() ?? "";
-        if (!quoteAsks(context.text, claim.quote) && !(place && context.location && samePlace(place, context.location)) && !onlySeen(context.text, claim.quote)) {
+        if (!quoteAsks(context.text, claim.quote) && !(place && context.location && samePlace(place, context.location)) && !onlySeen(context.text, claim.quote, [...context.party.values()])) {
           kept.push({ kind: "arrived", place, quote: claim.quote });
         }
         break;

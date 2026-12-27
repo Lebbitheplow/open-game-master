@@ -80,6 +80,10 @@ check("the story's own turns, moves and orders are no call", () => {
     "\"Grusha, it's your move,\" Tobin growls, not taking his eyes off the water.",
     "\"Whose turn is it to row?\" Corl asks.",
     "It is her turn to hold the rope while the others climb.",
+    "The altar is next to the pilaster, and the water is already at its foot.",
+    "The name was cut first in the order's later copy, not in Osseth's own hand.",
+    "It is Tobin's turn of phrase that stops her, not his hammer.",
+    "Grusha's move to the doorway leaves the thrall nowhere to go but the water.",
     "What does Grusha do this turn?",
   ]) {
     assert.equal(tidy(told, "Pip Tansy"), told, told);

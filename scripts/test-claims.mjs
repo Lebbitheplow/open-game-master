@@ -922,6 +922,8 @@ await test("An arrival at the map's own place, or at a place only seen or headed
   const toward = "turning the boat toward the lake's centre — toward the drowned ground where the sound rises";
   assert.deepEqual(arrival(`Corl leans on the oar, ${toward}.`, "Harrowmere wharf", "the lake's centre", toward), []);
   assert.ok(onlySeen(ahead, ahead) && !onlySeen("she reaches the far side", "she reaches the far side"));
+  const led = "Grusha leads them toward the door and through it into the nave.";
+  assert.ok(onlySeen(led, led) && !onlySeen(led, led, ["Grusha Ashtusk"]), "a sentence that names a hero may be their arrival: left to the reader");
   // True: a swim to the far side, a stair taken together, a crossing.
   const swim = "she reaches the far side, hauling herself onto the cut brickwork at the waterline";
   assert.equal(arrival(`Grusha kicks out hard through the black water and the rope pulls taut as ${swim}.`, "The Undercroft", "the far side", swim).length, 1);

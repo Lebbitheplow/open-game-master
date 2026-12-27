@@ -28,19 +28,23 @@ const SPEECH_MARK = /["“”„«»]/;
 // The table asked who acts: the server knows.
 const ASKS_WHOSE = /\bwhose\s+(?:move|turn|go)\b/i;
 // The order recited in running prose (a numbered list of it is cut by
-// narration-tidy-logic.ts withoutCombatBookkeeping).
-const ORDER_TALK = /\b(?:in|on)\s+the\s+(?:initiative\s+|turn\s+)?order\b|\binitiative\s+order\b/i;
+// narration-tidy-logic.ts withoutCombatBookkeeping): somebody ahead, next or
+// first "in the order". An order of monks is no such thing ("first in the
+// order's later copy").
+const ORDER_TALK = /\b(?:ahead|next|first|last|behind)\b[^.!?\n]*\b(?:in|on)\s+the\s+(?:initiative\s+|turn\s+)?order\b(?!['’])|\binitiative\s+order\b/i;
 
 const POSSESSIVE = "(?:'s|’s|s'|s’)";
 // "Grusha, it's your move." / "Pip, you're up."
 const CALLED = new RegExp(`^[\\s*_>]*([\\p{Lu}][\\p{L}'’ -]{1,40}?),\\s+(?:it(?:'s|’s| is)\\s+)?(?:you(?:'re|’re| are)\\s+up|your\\s+(?:move|turn|go))\\b`, "u");
 // "<somebody>'s turn" with what makes it a call: "It is ... turn", "... turn
 // is next", or nothing else in the sentence ("Tobin's turn.").
-const WHOSE_TURN = new RegExp(`((?:[\\p{L}'’-]+\\s+){0,3}[\\p{L}'’-]+?)${POSSESSIVE}\\s+(?:turn|move)\\b`, "u");
+// "Tobin's turn of phrase" and "Grusha's move to the door" are the story's.
+const WHOSE_TURN = new RegExp(`((?:[\\p{L}'’-]+\\s+){0,3}[\\p{L}'’-]+?)${POSSESSIVE}\\s+(?:turn|move)\\b(?!\\s+(?:of|to|that)\\b)`, "u");
 const IT_IS = /\bit(?:'s|’s| is)\s+(?:now\s+|still\s+)?$/i;
 const COMES_NEXT = /^\s*(?:is\s+|comes\s+)?(?:next|now|up|still)\b/i;
 // "Grusha is next." / "The Wardenless acts next."
-const IS_NEXT = /^[\s*_>]*((?:the\s+)?[\p{Lu}][\p{L}'’ -]{1,40}?)\s+(?:is|goes|acts|moves)\s+(?:up\s+)?next\b/iu;
+// Never "The altar is next to the pilaster".
+const IS_NEXT = /^[\s*_>]*((?:the\s+)?[\p{Lu}][\p{L}'’ -]{1,40}?)\s+(?:is|goes|acts|moves)\s+(?:up\s+)?next\b(?!\s+to\b)/iu;
 
 const nameWords = (name: string) => textKey(name).split(" ").filter((word) => word.length >= 3 && word !== "the");
 
