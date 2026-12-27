@@ -30,6 +30,7 @@ import {
   type DmTurn,
   watchChoiceOf,
 } from "@/lib/db/dm-turns";
+import { ENEMY_TURN_NAME, turnOwner } from "@/lib/dm/turn-owner";
 import { haltDmTurn } from "@/lib/dm/turn-halt";
 import { assertJobLive, DmJobStopped, jobAbandoned, runInTurnScope, setJobStage } from "@/lib/dm/job-control";
 import { noteTurnCall, turnCallOptions } from "@/lib/dm/turn-fit";
@@ -2746,7 +2747,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // A fight this call opened, with cards already on the table: whose
       // counts now (direct-card-logic.ts cardsAtFightStart).
       const fightOpened = offeredAs(toolCall.name) === "start_encounter" && !("error" in outcome) ? getActiveEncounter(campaignId) : null;
-      const queued = fightOpened?.orderReady ? cardsAtFightStart(cards, fightOpened.order[fightOpened.turnIndex] ?? null) : null;
+      // Whose turn it is, not who the pointer rests on: with enemies due
+      // before the first hero, no hero's card counts yet (turn-owner.ts).
+      const opening = fightOpened ? turnOwner(fightOpened) : null;
+      const queued = opening ? cardsAtFightStart(cards, opening.enemies.length ? { kind: "enemy", name: ENEMY_TURN_NAME } : opening.next) : null;
       turn.conversation.push({
         role: "tool",
         ...(toolCall.id ? { tool_call_id: toolCall.id } : {}),

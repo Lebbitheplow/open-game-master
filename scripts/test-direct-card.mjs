@@ -910,6 +910,13 @@ await test("The call that opens a fight is told whose queued card counts now and
     "It is Ilvane Merrow's turn: only Ilvane Merrow's card counts now. The cards of Pip Tansy, Grusha Ashtusk, Tobin Brackenhelm wait for their own turns: call nothing for them now, it would be refused.",
   );
   assert.match(cardsAtFightStart(cards, { kind: "enemy", name: "The Undertow" }), /^It is The Undertow's turn, so no card played before the fight counts yet\. The cards of Pip Tansy, Grusha Ashtusk, Ilvane Merrow, Tobin Brackenhelm wait/);
+  // With enemies due before the first hero the pointer already rests on that
+  // hero, but the turn is the enemies': the note names them as the engine's
+  // own turn check does, and no hero's card counts yet (turn-owner.ts).
+  const { ENEMY_TURN_NAME, turnOwner } = await import("../src/lib/dm/turn-owner.ts");
+  const held = turnOwner({ orderReady: true, turnIndex: 0, order: [{ kind: "pc", characterId: "ilvane", name: "Ilvane Merrow" }], legendary: { due: ["e1"] } });
+  assert.deepEqual(held.enemies, ["e1"]);
+  assert.match(cardsAtFightStart(cards, { kind: "enemy", name: ENEMY_TURN_NAME }), /^It is the enemy's turn, so no card played before the fight counts yet\. The cards of Pip Tansy, Grusha Ashtusk, Ilvane Merrow, Tobin Brackenhelm wait/);
   assert.equal(cardsAtFightStart([{ characterId: "ilvane", name: "Ilvane Merrow" }], { kind: "pc", characterId: "ilvane", name: "Ilvane Merrow" }), null, "the one card played is the one whose turn it is");
   assert.equal(cardsAtFightStart(cards, null), null, "initiative is still out");
   assert.equal(cardsAtFightStart([], { kind: "pc", characterId: "ilvane", name: "Ilvane Merrow" }), null);
