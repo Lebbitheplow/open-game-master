@@ -39,6 +39,7 @@ import { tilesBetween } from "@/lib/dm/attack-spatial";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { SaveAbilityId } from "@/lib/srd/condition-effects";
 import { castRedirect } from "@/lib/dm/cast-redirect";
+import { CAST_ON_THEMSELF, selfSpellRefusal } from "@/lib/dm/self-spell";
 import { overchannelProblem, payOverchannel, sculptedIds } from "@/lib/dm/caster-features";
 import { carefulIds, factsAsCast } from "@/lib/dm/mt-srd-metamagic";
 import { maximumOf } from "@/lib/dm/heal-spell";
@@ -155,6 +156,12 @@ export function planAoeSpell(
   const unheld = !mech && !facts ? spellHeldProblem(caster, input.spell, null) : null;
   if (unheld) {
     return { ...unheld, error: `${unheld.error} Nothing was spent.` };
+  }
+  // A Self spell catches nobody but its caster (self-spell.ts).
+  const others = input.enemies.length > 0 || input.characters.some((entry) => entry.id !== caster.id);
+  const alone = others ? selfSpellRefusal(caster.name, name, authors, CAST_ON_THEMSELF) : null;
+  if (alone) {
+    return alone;
   }
   if (mech?.resolution !== "auto" && !mech?.save && !input.saveAbility) {
     return { error: `The server does not know which save ${name} forces; send saveAbility (and dc) with it. Nothing was spent.`, retry: true };

@@ -35,6 +35,7 @@ import {
   spendSpellUse,
   type AbilityLedger,
 } from "@/lib/dm/monster-abilities";
+import { selfSpellRefusal } from "@/lib/dm/self-spell";
 import { toolError, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { conditionCantripsOnly } from "@/lib/srd/condition-effect-queries";
@@ -123,6 +124,8 @@ type Input = {
   spell?: string;
   source?: string;
   targetIds: string[];
+  // It is aimed at a creature `targetIds` does not name: a pet, another foe.
+  atOthers?: boolean;
   // What the caller sent, compared with the block for the corrections line.
   sent: { save?: string; dc?: number; damage?: string };
   // The turn the call is made in, for a rule the engine holds only the AI to
@@ -205,6 +208,12 @@ export function prepareEnemyUse(campaign: Campaign, input: Input): EnemyUse | To
       };
     }
     const authors = spellAuthorsFor(campaign);
+    // Misty Step or Shield at a hero: the caller's own save and damage went
+    // through under the spell's name (self-spell.ts).
+    const alone = input.targetIds.length || input.atOthers ? selfSpellRefusal(enemy.displayName, spellName, authors, "it may cast another spell or take another action.") : null;
+    if (alone) {
+      return alone;
+    }
     const resolved = spellMechanicsFor({ spell: spellName, userIds: authors });
     const facts = spellFactsFor(spellName, authors);
     const level = listed?.level ?? resolved?.spellLevel ?? facts?.level ?? 0;

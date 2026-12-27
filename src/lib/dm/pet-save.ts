@@ -182,6 +182,7 @@ export function castAtPet(campaign: Campaign, turn: DmTurn, args: CastAtPetArgs,
       spell: args.spell,
       source: args.source,
       targetIds: [],
+      atOthers: true,
       sent: { save: args.saveAbility, dc: args.dc, damage: args.damage },
     });
     if ("error" in prepared) {

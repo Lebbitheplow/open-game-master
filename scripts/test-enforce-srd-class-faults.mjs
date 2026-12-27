@@ -6,6 +6,7 @@
 // them in order, and the Hand's cards are dealt as the page deals them.
 import "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
+import { aiEngine } from "./lib/enforce-narrator.mjs";
 import { assert, clauseRig } from "./lib/sweep-clauses-srd-rig.mjs";
 import { classFaultsHand } from "./lib/srd-class-faults-hand.mjs";
 
@@ -757,6 +758,72 @@ await test("Heroism gives its temporary hit points on the first turn, and a rage
   await open(t);
   assert.equal(t.sheet(bard).tempHp, 3);
   assert.ok(t.has(who, "raging"), "nobody's turn had ended, and the rage was asked what fed it");
+});
+
+// ---- Spells with a range of Self ----
+
+await test("A creature's Self spell is cast on nobody else: no save, no damage and no teleport under its name", async () => {
+  const knows = (spell) => ({ spells: [spell], spellcasting: { ability: "int", dc: 15, attack: 7, casterLevel: 18, slots: { 1: 3, 2: 3, 4: 3, 6: 3 }, spells: [{ name: spell, level: null }] } });
+  const area = { saveAbility: "wis", dc: 15, damage: "2d6" };
+  const sent = { ...area, condition: "stunned" };
+  for (const spell of ["Misty Step", "Shield", "Fire Shield", "Disguise Self"]) {
+    const t = await rig.table();
+    const who = t.hero({ level: 5 });
+    const [foe, other] = await t.fight([who], { foes: 2, foe: knows(spell) });
+    t.foesTurn(foe);
+    for (const [tool, args] of [
+      ["cast_at_player", { characterId: who.id, ...sent }],
+      ["aoe_damage", { characterIds: [who.id], ...area }],
+      ["aoe_damage", { enemyIds: [other.id], ...area }],
+    ]) {
+      const cast = await t.invoke(tool, { casterEnemyId: foe.id, spell, ...args }, [2, 3, 3]);
+      assert.equal(cast.ok, false, `${spell} by ${tool}: ${JSON.stringify(cast.result)}`);
+      assert.match(cast.error, /range of Self/);
+    }
+    assert.equal(t.sheet(who).currentHp, 80);
+    assert.equal(t.has(who, "stunned"), false);
+    assert.equal(t.enemy(foe).currentHp, 300);
+    // Nothing was spent: its action is still there.
+    const club = await t.invoke("enemy_attack", { enemyId: foe.id, targetCharacterId: who.id }, [16, 4]);
+    assert.equal(club.ok, true, club.error);
+  }
+});
+
+await test("A creature's Misty Step moves its caster alone, and a spell that turns on others still does", async () => {
+  const t = await rig.table();
+  const who = t.hero({ level: 5 });
+  const [foe, other] = await t.fight([who], { foes: 2, foe: { spells: ["Misty Step", "Eyebite"], spellcasting: { ability: "int", dc: 15, attack: 7, casterLevel: 18, slots: { 2: 3, 6: 3 }, spells: [{ name: "Misty Step", level: 2 }, { name: "Eyebite", level: 6 }] } } });
+  t.foesTurn(foe);
+  // By the AI's own door: a person moves any token by hand.
+  const gm = await aiEngine(t.world);
+  const step = (token, x) => gm.invoke("move_token", { token, x, y: 9, teleport: true, casterEnemyId: foe.id, spell: "Misty Step" });
+  for (const [id, x] of [[who.id, 9], [other.id, 14]]) {
+    const moved = await step(id, x);
+    assert.equal(moved.ok, false, "it moved another");
+    assert.match(moved.error, /moves only its caster/);
+  }
+  const own = await step(foe.id, 9);
+  assert.equal(own.ok, true, own.error);
+  const eye = await t.invoke("cast_at_player", { characterId: who.id, casterEnemyId: foe.id, spell: "Eyebite" }, [2]);
+  assert.equal(eye.ok, true, eye.error);
+  assert.ok(t.has(who, "unconscious"));
+});
+
+await test("A hero's Self spell strikes nobody else either, and costs no slot when it is aimed at one", async () => {
+  for (const spell of ["Misty Step", "Disguise Self"]) {
+    const t = await rig.table();
+    const who = t.hero({ class: "wizard", level: 9, spells: [spell] });
+    const [foe] = await t.fight([who]);
+    const at = { characterId: who.id, casterCharacterId: who.id, spell, saveAbility: "wis", damage: "2d6", condition: "stunned" };
+    const one = await t.invoke("cast_at_enemy", { ...at, targetEnemyId: foe.id }, [2, 3, 3]);
+    const area = await t.invoke("aoe_damage", { casterCharacterId: who.id, spell, saveAbility: "wis", damage: "2d6", enemyIds: [foe.id] }, [2, 3, 3]);
+    for (const cast of [one, area]) {
+      assert.equal(cast.ok, false, `${spell}: ${JSON.stringify(cast.result)}`);
+      assert.match(cast.error, /range of Self/);
+    }
+    assert.equal(t.enemy(foe).currentHp, 300);
+    assert.deepEqual(Object.values(t.sheet(who).spellcasting.slots).map((slot) => slot.used), [0, 0, 0, 0, 0]);
+  }
 });
 
 await finish();

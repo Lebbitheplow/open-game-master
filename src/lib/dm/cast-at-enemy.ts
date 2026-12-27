@@ -37,6 +37,7 @@ import { isValidExpression } from "@/lib/dice";
 import { spellSaveDcFor, castsSpells } from "@/lib/srd";
 import { spellDamageFor, spellFactsFor, spellMechanicsFor } from "@/lib/content";
 import { castRedirect } from "@/lib/dm/cast-redirect";
+import { CAST_ON_THEMSELF, selfSpellRefusal } from "@/lib/dm/self-spell";
 import { castInStorm } from "@/lib/dm/cast-storm";
 import { beamHeld, beamProblem, noteBeamAction } from "@/lib/dm/witch-bolt";
 
@@ -245,6 +246,12 @@ export function handleCastAtEnemy(
   const unheld = !mech && !facts ? spellHeldProblem(sheet, args.spell, null) : null;
   if (unheld) {
     return { ...unheld, error: `${unheld.error} Nothing was spent.` };
+  }
+  // A Self spell with no rules of the engine's (Misty Step) took the save and
+  // the damage the call sent and struck the target with them.
+  const alone = selfSpellRefusal(sheet.name, facts?.name ?? args.spell, authors, CAST_ON_THEMSELF);
+  if (alone) {
+    return alone;
   }
   if (!mech?.save && !args.saveAbility && mech?.resolution !== "auto") {
     return { error: "cast_at_enemy needs saveAbility for a spell the server does not know.", retry: true };

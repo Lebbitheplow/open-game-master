@@ -11,6 +11,7 @@ import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { getTokenByRef, listTokens, moveToken, type BattleMap } from "@/lib/db/battle-maps";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { spellFactsFor } from "@/lib/content";
+import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { withZoneSteps } from "@/lib/dm/zone-rules";
 import { zonesAfterMove } from "@/lib/dm/zone-triggers";
 import { findPath, speedToTiles, walkPathWithBudget } from "@/lib/battlemap/movement";
@@ -161,6 +162,11 @@ export function payForTeleport(
       (enemy.stats.spells ?? []).some((name) => textKey(name) === key) ||
       abilityNames(enemy.stats).some((name) => textKey(name) === key) ||
       (enemy.stats.traits ?? []).some((line) => textKey(line).startsWith(key));
+    // Its Misty Step moved a hero, or another creature, as an ally's never
+    // could: the caster's own token alone, as for a character above.
+    if (listed && token.refId !== enemy.id && spellFactsFor(named, spellAuthorsFor(campaign))?.range.kind === "self") {
+      return { error: `${named} moves only its caster, ${enemy.displayName}.`, retry: true };
+    }
     return listed ? null : { error: `${enemy.displayName} has no ${named} on its stat block, so it cannot teleport. It may move with move_token or take another action.`, retry: true };
   }
   return { error: `${spell} needs its caster: casterCharacterId for a character, casterEnemyId for an enemy.`, retry: true };
