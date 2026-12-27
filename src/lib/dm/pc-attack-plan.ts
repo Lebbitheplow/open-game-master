@@ -113,6 +113,8 @@ export type AttackPlan = {
   profile: AttackProfile;
   castsSpell: boolean;
   spellSlotLevel: number | null;
+  // Overchannel: the spell's dice land at their maximum (caster-features.ts).
+  overchannel: boolean;
   weaponAttack: boolean;
   ammo: AmmoSpend | null;
   // An Oathbow shot that swears its target, written once the shot is made
@@ -876,6 +878,7 @@ export function planPcAttack(input: {
     profile,
     castsSpell: spell.castsSpell,
     spellSlotLevel: spell.spellSlotLevel,
+    overchannel: spell.overchannel,
     missesBecause,
     weaponAttack,
     // Curving Shot's reroll is the same arrow.

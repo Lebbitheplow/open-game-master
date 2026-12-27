@@ -10,7 +10,9 @@
 // critical's copy beside them, the extra critical dice trailing), so the dice
 // written at their maximum are exactly the ones the landing counts as
 // lightning or thunder. Before this the attack's first dice term was matched
-// as text, and a rider with the same dice was maximized with it.
+// as text, and a rider with the same dice was maximized with it. A spell
+// attack cast at its maximum (Overchannel) is written the same way, over the
+// types the spell deals (`takes`).
 //
 // Pure: the expression and riders in, the expression to roll out.
 
@@ -119,10 +121,11 @@ export type WrathDice = {
 // when it rolls none. Its own dice become numbers in place (the own type is
 // whatever the riders do not claim); a lightning or thunder rider becomes one
 // number, carried as a flat rider of its type so the landing still finds it.
-export function attackWrathDice(expression: string, ownType: string, riders: TypedRider[], options: { crit: boolean; trailingTerms?: number }): WrathDice | null {
+export function attackWrathDice(expression: string, ownType: string, riders: TypedRider[], options: { crit: boolean; trailingTerms?: number; takes?: (type: string) => boolean }): WrathDice | null {
   const terms = termsOf(expression);
   const owner = owners(terms, ownType, riders, options);
-  const ownMaxed = isWrathType(ownType);
+  const takes = options.takes ?? isWrathType;
+  const ownMaxed = takes(ownType);
   const sums = new Map<number, number>();
   // A term as written, or the place a maximized rider's one number goes.
   const out: Array<Term | number> = [];
@@ -135,7 +138,7 @@ export function attackWrathDice(expression: string, ownType: string, riders: Typ
       out.push(ownMaxed && top !== null ? { sign: term.sign, body: String(top) } : term);
       return;
     }
-    if (!isWrathType(riders[at].type) || riders[at].flat !== undefined) {
+    if (!takes(riders[at].type) || riders[at].flat !== undefined) {
       out.push(term);
       return;
     }

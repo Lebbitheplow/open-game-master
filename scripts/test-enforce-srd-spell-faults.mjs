@@ -33,8 +33,8 @@ const fresh = new Map(heroes.map((sheet) => [sheet.id, world.sheet(sheet.id)]));
 
 const sheetOf = (who) => world.sheet(who.id);
 const restore = (who) => {
-  const { spellcasting, resources, maxHp } = fresh.get(who.id);
-  world.patch(who.id, { currentHp: maxHp, maxHp, tempHp: 0, conditions: [], conditionMeta: {}, deathSaves: null, spellcasting, resources, exhaustion: 0 });
+  const { spellcasting, resources, maxHp, features } = fresh.get(who.id);
+  world.patch(who.id, { currentHp: maxHp, maxHp, tempHp: 0, conditions: [], conditionMeta: {}, deathSaves: null, spellcasting, resources, features, exhaustion: 0 });
 };
 
 // Everyone whole, in a fight on an open board: the party along y 4, the
@@ -237,6 +237,56 @@ await test("On real dice a casting's second ray to hit goes without the bonus th
     }
   });
   assert.equal(200 - kit.enemy(foe.id).currentHp, 12 + charisma);
+});
+
+// "When you cast a wizard spell of 1st through 5th level that deals damage, you
+// can deal maximum damage with that spell. The first time you do so, you suffer
+// no adverse effect. If you use this feature again before you finish a long
+// rest, you take 2d12 necrotic damage for each level of the spell".
+const evoker = () => world.patch(wizard.id, { features: [...sheetOf(wizard).features, { name: "Overchannel", source: "subclass" }] });
+const channeled = () => sheetOf(wizard).resources.overchannel?.used ?? 0;
+await test("Overchannel is one use for a Magic Missile sent out dart by dart", async () => {
+  const [foe] = await stage();
+  evoker();
+  const dart = { characterId: wizard.id, targetEnemyId: foe.id, spell: "Magic Missile", level: 1, darts: 1 };
+  for (const [index, run] of [call.bind(null, wizard), sameTurn, sameTurn].entries()) {
+    const out = ok(await run("cast_at_enemy", { ...dart, overchannel: index < 2 }));
+    assert.equal(out.damage, 5, "every dart of the casting is at its maximum");
+    assert.equal(channeled(), 1);
+  }
+  assert.equal(sheetOf(wizard).currentHp, 60, "the first use is free");
+  ok(await call(wizard, "cast_at_enemy", { ...dart, overchannel: true }, 5, 6));
+  assert.deepEqual([channeled(), sheetOf(wizard).currentHp], [2, 49], "a second casting pays 2d12 for a 1st level spell");
+});
+
+await test("Overchannel takes a spell with an attack roll: every ray at its maximum, a critical's dice too, and one price", async () => {
+  const [foe] = await stage();
+  evoker();
+  const ray = { targetEnemyId: foe.id, spell: "Scorching Ray", level: 2 };
+  const dealt = async (run) => {
+    const before = kit.enemy(foe.id).currentHp;
+    ok(await run());
+    return before - kit.enemy(foe.id).currentHp;
+  };
+  assert.equal(await dealt(() => call(wizard, "pc_attack", { characterId: wizard.id, attacks: [{ ...ray, overchannel: true }] }, 15)), 12);
+  assert.equal(await dealt(() => sameTurn("pc_attack", { characterId: wizard.id, attacks: [ray, ray] }, 20, 2)), 24, "a critical doubles the dice, and the last ray misses");
+  assert.deepEqual([channeled(), sheetOf(wizard).currentHp], [1, 60]);
+  // On the player's own dice: the d20 is theirs, and there is nothing to roll after it.
+  await onRealDice(wizard, async ({ waiting, enter }) => {
+    kit.freshTurn();
+    kit.giveTurn(wizard.id);
+    world.dice(1, 1, 1, 1);
+    await world.invoke("pc_attack", { characterId: wizard.id, attacks: [{ ...ray, overchannel: true }] });
+    world.clearDice();
+    assert.equal(sheetOf(wizard).currentHp, 56, "4d12 for a 2nd level spell's second use");
+    const before = kit.enemy(foe.id).currentHp;
+    await enter(waiting("attack")[0], 15);
+    assert.equal(waiting("damage").length, 0);
+    assert.equal(before - kit.enemy(foe.id).currentHp, 12);
+  });
+  // Not a cantrip, and not without the feature.
+  const cantrip = await call(wizard, "pc_attack", { characterId: wizard.id, attacks: [{ targetEnemyId: foe.id, spell: "Fire Bolt", overchannel: true }] }, 15, 5, 5, 5, 5);
+  assert.match(JSON.stringify(cantrip), /1st through 5th level/);
 });
 
 await finish();

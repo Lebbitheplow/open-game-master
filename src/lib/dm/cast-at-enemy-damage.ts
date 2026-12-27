@@ -4,7 +4,7 @@
 // the features that answer one. Split from cast-at-enemy.ts, which has
 // checked and paid for the cast and rolled the save before calling this.
 
-import { castBonusUsed, takeCastBonus } from "@/lib/dm/cast-bonus";
+import { castMarked, markCast } from "@/lib/dm/cast-bonus";
 import { getSheetById } from "@/lib/db/sheets";
 import { markAffinityCast } from "@/lib/dm/affinity-cast";
 import { markSpellDamage } from "@/lib/dm/spell-damage-mark";
@@ -74,7 +74,7 @@ export function landSpellDamage(input: {
   });
   // Darts sent out a call at a time roll a call at a time, and the bonus is
   // one roll's (cast-bonus.ts). An area's later creatures share the one roll.
-  const riders = sharedRoll === undefined && castBonusUsed(campaign.id, sheet.id, spellName) ? withoutBonus(allRiders) : allRiders;
+  const riders = sharedRoll === undefined && castMarked(campaign.id, sheet.id, spellName, "bonus") ? withoutBonus(allRiders) : allRiders;
   // A spell of a Draconic sorcerer's dragon's type opens Elemental Affinity's
   // resistance (src/lib/dm/affinity-cast.ts).
   markAffinityCast(campaign, sheet, damageType);
@@ -96,7 +96,7 @@ export function landSpellDamage(input: {
     return { dealt: 0, rolled: null, rolledSecond: null };
   }
   if (sharedRoll === undefined && riders.notes.length) {
-    takeCastBonus(campaign.id, sheet.id, spellName);
+    markCast(campaign.id, sheet.id, spellName, "bonus");
   }
   const adept = elementalAdeptApplies(sheet, damageType);
   // A spell of two types (Blazing Chariot's fire and radiant): its last dice

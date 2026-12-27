@@ -84,6 +84,9 @@ export type AttackRecord = PendingAttack & {
   // Destructive Wrath, chosen on the hit (after-roll.ts): its lightning and
   // thunder dice are dealt at their maximum.
   destructiveWrath?: boolean;
+  // An overchanneled spell: the damage types it deals, whose dice land at
+  // their maximum, a critical's too.
+  maximum?: string[];
   // The spell whose one bonus this hit's damage takes (cast-bonus.ts).
   castBonus?: string;
   unarmed?: boolean;
@@ -260,6 +263,7 @@ export function attackRecord(plan: AttackPlan, strike: { critExtraDice: number; 
       ? { maneuver: { name: plan.maneuver.name, ...rider, dc: 8 + plan.derived.proficiencyBonus + Math.max(plan.derived.abilityMods.str, plan.derived.abilityMods.dex) } }
       : {}),
     ...(typeFeat ? { typeFeat } : {}),
+    ...(plan.overchannel ? { maximum: [profile.damageType, ...(profile.gearTyped ?? []).map((rider) => rider.type)] } : {}),
     ...(profile.castBonus ? { castBonus: profile.castBonus } : {}),
     ...(plan.budget ? { round: plan.budget.round } : {}),
     ...(context.notes.length ? { notes: [...context.notes] } : {}),

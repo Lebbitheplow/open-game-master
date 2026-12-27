@@ -8,6 +8,7 @@
 // of cast-tools.ts, which re-exports it; this module imports mutations (for
 // the slot spend) and must never be imported by it.
 
+import { castMarked, markCast } from "@/lib/dm/cast-bonus";
 import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { heldActionNamed } from "@/lib/srd/workshop-actions";
 import { heldActionNumbers } from "@/lib/srd";
@@ -518,11 +519,14 @@ export function handleCastAtEnemy(
   // Overchannel: the dice at their maximum, and its price after the cast. The
   // dice stay written (landSpellDamage maximizes them) so a spell of two types
   // keeps both: collapsed to one number here, Ice Storm landed all as hail.
-  const overchannel = Boolean(args.overchannel && damageExpression);
+  // Darts sent out a call at a time are one overchanneled spell, paid once.
+  const channeling = Boolean(cast.continuing) && castMarked(campaign.id, sheet.id, spellName, "overchannel");
+  const overchannel = Boolean((args.overchannel || channeling) && damageExpression);
   // Their Power, Your Hands: the stigmata it pays for at its maximum (genre-a-casts.ts).
   const genreMaximum = Boolean(damageExpression) && genreCastsAtMaximum(sheet, spellLevel) !== null;
-  if (overchannel) {
+  if (overchannel && !channeling) {
     base.overchannel = payOverchannel(campaign, turn, sheet.id, spellLevel);
+    markCast(campaign.id, sheet.id, spellName, "overchannel");
   }
   // Reality Rend: the next damaging psionic at its maximum (genre-a-cyberpunk-spends.ts).
   const rend = damageExpression ? spendRealityRend(campaign, sheet) : null;
