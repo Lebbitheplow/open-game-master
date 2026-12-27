@@ -35,6 +35,31 @@ await test("A hit on a hero carries its weight in words beside the figures, and 
   assert.match(String(landed.result.weight), /^(?:a light wound|a hard blow: a good part of what Bryn had left|a grave wound: most of what Bryn had left is gone)(?:; Bryn is (?:bloodied|nearly down))?\. Tell this hit, as bad as that\.$/);
 });
 
+const WEIGHT = /^(?:a light wound|a hard blow: a good part of what Bryn had left|a grave wound: most of what Bryn had left is gone)(?:; Bryn is (?:bloodied|nearly down))?\. Tell this hit, as bad as that\.$/;
+
+await test("A fall, and an enemy's spell a hero fails to save against, carry the same weight in words; a spell that hurt nobody carries none.", async () => {
+  world.patch(bryn.id, { currentHp: world.sheet(bryn.id).maxHp });
+  // A save against a spell or a hazard (one handler rolls both): failed, it
+  // hurts, and the answer says how badly.
+  world.dice(1);
+  const burned = await world.invoke("cast_at_player", { characterId: bryn.id, source: "A gout of flame from the brazier", saveAbility: "dex", dc: 25, damage: "3d6", damageType: "fire", halfOnSave: true });
+  assert.equal(burned.ok, true, JSON.stringify(burned));
+  assert.ok(burned.result.damage > 0, JSON.stringify(burned.result));
+  assert.match(String(burned.result.weight), WEIGHT);
+  // A spell with no damage weighs nothing.
+  world.dice(20);
+  const held = await world.invoke("cast_at_player", { characterId: bryn.id, source: "A cold stare from the idol", saveAbility: "wis", dc: 2, condition: "frightened" });
+  assert.equal(held.ok, true, JSON.stringify(held));
+  assert.equal(held.result.weight, undefined);
+  // A fall is nobody's blow, and is told as bad as it was all the same.
+  world.patch(bryn.id, { currentHp: world.sheet(bryn.id).maxHp });
+  const fell = await world.invoke("apply_hazard", { type: "falling", characterIds: [bryn.id], feet: 20 });
+  assert.equal(fell.ok, true, JSON.stringify(fell));
+  const landed = fell.result.results.find((entry) => entry.name === "Bryn");
+  assert.ok(landed.damage > 0, JSON.stringify(landed));
+  assert.match(String(landed.weight), WEIGHT);
+});
+
 await test("The answer that ends the fight says what still holds a hero, and that none of it ended with the fight.", async () => {
   // A shadow's drain outlived the shadow, and the story told it lifting
   // (fight-end-conditions-logic.ts).

@@ -29,3 +29,15 @@ export function blowWeightOf(name: string, taken: number, pair: string | undefin
   const read = /^(\d{1,4})\s*\/\s*(\d{1,4})$/.exec(pair?.trim() ?? "");
   return read ? blowWeight(name, taken, Number(read[1]), Number(read[2])) : null;
 }
+
+// The same for a blow of which only the damage's own answer is left to read
+// (a fall, a hazard's save, an enemy's spell): the hit points the hero stood
+// at before it, and the answer, which says where they stand now. One that
+// floored them has a note of its own, as above.
+export function blowWeightAfter(name: string, hpBefore: number, applied: Readonly<Record<string, unknown>>): string | null {
+  if (applied.dropped === true || typeof applied.hp !== "string") {
+    return null;
+  }
+  const now = /^(\d{1,4})\s*\//.exec(applied.hp.trim());
+  return now ? blowWeightOf(name, hpBefore - Number(now[1]), applied.hp) : null;
+}

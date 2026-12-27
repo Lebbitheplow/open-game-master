@@ -3,7 +3,7 @@
 // gone in one enemy turn, told as "the first swing lands, driving her back",
 // and a hit for 2 that was never told.
 import assert from "node:assert/strict";
-import { blowWeight, blowWeightOf } from "../src/lib/dm/blow-weight-logic.ts";
+import { blowWeight, blowWeightAfter, blowWeightOf } from "../src/lib/dm/blow-weight-logic.ts";
 
 let passed = 0;
 const check = (name, fn) => {
@@ -27,6 +27,16 @@ check("a blow that took nothing, or dropped the hero, has no weight of its own",
   assert.equal(blowWeight("Grusha", 20, 0, 20), null);
   assert.equal(blowWeightOf("Grusha", 5, undefined), null);
   assert.equal(blowWeightOf("Grusha", 5, "bloodied"), null);
+});
+
+check("a fall's, a hazard's or a spell's harm is weighed from where the hero stood before it and the damage's own answer", () => {
+  assert.equal(blowWeightAfter("Grusha", 20, { hp: "3/20" }), blowWeight("Grusha", 17, 3, 20));
+  assert.equal(blowWeightAfter("Tobin", 20, { hp: "12/24" }), blowWeight("Tobin", 8, 12, 24));
+  // Temporary hit points took it all, or the answer carries no figures: nothing to say.
+  assert.equal(blowWeightAfter("Grusha", 20, { hp: "20/20" }), null);
+  assert.equal(blowWeightAfter("Grusha", 20, {}), null);
+  // One that floored the hero has its own note.
+  assert.equal(blowWeightAfter("Grusha", 6, { hp: "0/20", dropped: true }), null);
 });
 
 console.log(`blow weight: ${passed} tests passed`);
