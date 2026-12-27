@@ -5402,6 +5402,49 @@ for (const viewport of ["desktop", "phone"]) {
   clockTables[viewport] = { id: table.id, hero: hero.id, heroName: hero.name };
 }
 
+// The campaign's chapters on its world's Timeline (timeline-chapters
+// scenario): a table the lead runs with the AI, three chapters closed over
+// two acts (the second closed with no date), a fourth open, and a world with
+// one calendar and one dated event. One per viewport, since the scenario
+// keeps a chapter as an event.
+const chapterLineTables = {};
+{
+  const chapterRows = await import("../../src/lib/db/chapters.ts");
+  const worldRows = await import("../../src/lib/db/world-forge.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Chapter Line (${viewport})`,
+      description: "A salt road with three chapters behind it.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Odalys Brine", class: "cleric", level: 3 }));
+    const narrate = (content) =>
+      messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content }).seq;
+    const closed = [
+      { act: 1, title: "The Salt Gate", clockLabel: "Day 2 of Harvestmoon, dusk", summary: "Odalys reached the Salt Gate as the tide bell rang and found the gatewardens gone. She raised the gate alone and let the last caravan through before the water came." },
+      { act: 1, title: "Low Water", clockLabel: "", summary: "With the tide out, the old causeway showed. Odalys walked it to the drowned chapel and brought back the warden's ledger." },
+      { act: 2, title: "The Warden's Ledger", clockLabel: "Day 9 of Harvestmoon, midnight", summary: "The ledger named the buyer of the gate's keys: the harbourmaster of Brinehold. Odalys read it aloud in the square, and the town shut its doors to her.\n\nShe left by the north road before dawn." },
+    ];
+    for (const entry of closed) {
+      narrate(`${entry.title} begins.`);
+      const seqEnd = narrate("The road waits to see what Odalys does next.");
+      chapterRows.closeChapterRow(chapterRows.ensureOpenChapter(table.id).id, { title: entry.title, summary: entry.summary, highlights: [], seqEnd, clockLabel: entry.clockLabel, act: entry.act, saga: 1 });
+    }
+    chapterRows.setChapterAct(chapterRows.ensureOpenChapter(table.id).id, 2, 1);
+    narrate("The north road climbs out of the salt flats.");
+    const doc = worldRows.getWorldDoc(table.id);
+    doc.calendars = [{ id: "cal_tides", name: "Reckoning of Tides", abbrev: "RT", epochOffset: 0, notes: "" }];
+    doc.events = [{ id: "ev_gate", title: "The Salt Gate is raised", body: "Brinehold walls off the tide.", era: "", when: { calendarId: "cal_tides", yearNum: 212, year: "" }, refs: [], canon: "canon" }];
+    worldRows.saveWorldDoc(table.id, doc);
+    chapterLineTables[viewport] = { id: table.id };
+  }
+}
+
 // The 2026-11-15 rules audit's new GM console fields and a pet's conditions
 // on the party panel (139-console-audit-fields), one table per viewport the
 // lead runs: a wizard whose cat lies restrained under a weighted net, in a
@@ -6783,6 +6826,8 @@ const ids = {
   lentTables,
   leaveTables,
   clockTables,
+  // The campaign's chapters on the world's Timeline, one table per viewport.
+  chapterLineTables,
   auditFields,
   audit1116,
   resolveTables,
@@ -6976,6 +7021,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(lentTables).map(([viewport, table]) => [table.id, `${LENT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(leaveTables).flatMap(([viewport, table]) => [[table.id, `${LEAVE_TITLE} (${viewport})`], [table.guest.id, `${LEAVE_GUEST_TITLE} (${viewport})`]])),
     ...Object.fromEntries(Object.entries(clockTables).map(([viewport, table]) => [table.id, `Clock Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(chapterLineTables).map(([viewport, table]) => [table.id, `Chapter Line (${viewport})`])),
     ...Object.fromEntries(Object.entries(auditFields).map(([viewport, table]) => [table.id, `Audit Fields Table (${viewport})`])),
     ...audit1116Titles,
     ...Object.fromEntries(Object.entries(resolveTables).map(([viewport, table]) => [table.id, `${RESOLVE_TITLE} (${viewport})`])),

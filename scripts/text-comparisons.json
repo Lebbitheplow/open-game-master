@@ -3442,6 +3442,7 @@
     "lib/worldforge/adapters.ts#str-list": [["key",1,"fields of the item reply format ODM's prompt asks for"]],
     "lib/worldforge/canon.ts#str-list": [["key",1,"canon states (a fixed choice)"]],
     "lib/worldforge/canon.ts#toUpperCase": [["display",1,"canon state in capitals"]],
+    "lib/worldforge/chapter-band.ts#str-eq": [["key",1,"a chapter's status, open or closed (a fixed choice)"]],
     "lib/worldforge/entry-merge.ts#str-list": [["key",1,"field names"]],
     "lib/worldforge/forge.ts#re-word": [["key",1,"code fence markup"],["table-language",1,"meaning reader: artifact/item/relic/weapon/object read in the name an author gives a WorldForge type"]],
     "lib/worldforge/forge.ts#str-eq": [["table-language",1,"meaning reader: the catch-all type found by the English name \"other\" among the type names an author gives"]],

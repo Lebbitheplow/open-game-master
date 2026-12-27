@@ -11,6 +11,7 @@ import { CANON_STATES, newId, type Calendar, type WorldEvent } from "@/lib/world
 import { absoluteYear, formatYear, lifespan, lifespanIssue, sortEvents } from "@/lib/worldforge/time";
 import type { WorldApi, WorldState } from "./useWorld";
 import { EntityAvatar, EntityPicker, typeOf } from "./world-ui";
+import { TimelineChapters } from "./TimelineChapters";
 import { useT, useTp } from "@/lib/locale";
 
 // The timeline, after WorldForge's: calendars are reckonings, each with an
@@ -20,7 +21,8 @@ import { useT, useTp } from "@/lib/locale";
 
 const blankEvent = (calendarId: string): WorldEvent => ({ id: "", title: "", body: "", era: "", when: { calendarId, yearNum: null, year: "" }, refs: [], canon: "canon" });
 
-export function TimelineView({ api, world, onOpen }: { api: WorldApi; world: WorldState; onOpen: (ref: string) => void }) {
+// `chaptersOf`: at a table, the campaign whose chapters close the line.
+export function TimelineView({ api, world, onOpen, chaptersOf }: { api: WorldApi; world: WorldState; onOpen: (ref: string) => void; chaptersOf?: string }) {
   const t = useT();
   const tp = useTp();
   const { doc, entities } = world;
@@ -144,6 +146,7 @@ export function TimelineView({ api, world, onOpen }: { api: WorldApi; world: Wor
           );
         })}
       </ol>
+      {chaptersOf ? <TimelineChapters campaignId={chaptersOf} api={api} world={world} onOpenEvent={setEditing} /> : null}
     </div>
   );
 }
