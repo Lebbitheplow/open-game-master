@@ -591,14 +591,21 @@ export const TokenFigure = memo(function TokenFigure({
             pointerEvents="none"
           />
         ) : null}
-        {/* The side's leader (view.ts token.leader): a pennant at the upper
-            left, clear of the elevation glyph. Dashed and dim on the GM's
-            board while no player's board marks it. */}
+        {/* The side's leader (view.ts token.leader): a pennant on the rim's
+            lower left. The upper half belongs to the elevation glyph and to
+            the intent badge (BoardIntent.tsx), which keeps its size as the
+            board shrinks and covers a phone token's top. Dashed and dim on
+            the GM's board while no player's board marks it. */}
         {token.leader && !down && !dead ? (
-          <g pointerEvents="none" data-token-leader={token.leaderUnfound ? "unfound" : "known"} opacity={token.leaderUnfound ? 0.6 : 1} className="fx-pop">
-            <circle cx={9} cy={9} r={7} fill="#0c0a09" fillOpacity={0.92} stroke="#fbbf24" strokeWidth={1} strokeDasharray={token.leaderUnfound ? "2 2" : undefined} />
-            <path d="M6.6 4.6 V13.4" stroke="#fbbf24" strokeWidth={1.3} strokeLinecap="round" fill="none" />
-            <path d="M7.2 5 L12.6 7.2 L7.2 9.4 Z" fill="#fbbf24" />
+          <g
+            pointerEvents="none"
+            data-token-leader={token.leaderUnfound ? "unfound" : "known"}
+            opacity={token.leaderUnfound ? 0.6 : 1}
+            transform={`translate(${(size * 0.146 - 3).toFixed(1)} ${(size * 0.854 + 3).toFixed(1)})`}
+          >
+            <circle r={9} fill="#0c0a09" fillOpacity={0.94} stroke="#fbbf24" strokeWidth={1.5} strokeDasharray={token.leaderUnfound ? "3 2" : undefined} />
+            <path d="M-3 -5.5 V5.5" stroke="#fbbf24" strokeWidth={1.8} strokeLinecap="round" fill="none" />
+            <path d="M-2.2 -5 L5.6 -1.8 L-2.2 1.4 Z" fill="#fbbf24" />
           </g>
         ) : null}
         {token.hidden ? (
