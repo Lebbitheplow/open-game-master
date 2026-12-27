@@ -38,12 +38,14 @@ export type RallyCreature = {
   broken: boolean;
   rallied: boolean;
   hears: boolean;
+  // Its prepared fight names it the leader (EncounterEnemy.leads).
+  leads?: boolean;
 };
 
 // The creature that may rally the side: its leader, while it stands and its
 // own nerve holds ("a leader or officer who held"). Null for a side with no
 // leader, and for one whose leader is down or has broken.
-export function rallyLeader(side: ReadonlyArray<Pick<RallyCreature, "id" | "cr" | "standing" | "broken">>): string | null {
+export function rallyLeader(side: ReadonlyArray<Pick<RallyCreature, "id" | "cr" | "standing" | "broken" | "leads">>): string | null {
   const leaderId = leaderOf(side);
   return side.find((creature) => creature.id === leaderId && creature.standing && !creature.broken)?.id ?? null;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { EyeOff, Flag, Plus, X } from "lucide-react";
+import { Crown, EyeOff, Flag, Plus, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -97,6 +97,7 @@ export function EncounterExtras({
             const override = overrideFor(slot.slot);
             const placed = value.placements.find((entry) => entry.slot === slot.slot);
             const hidden = value.hidden.includes(slot.slot);
+            const leads = value.leader?.slot === slot.slot;
             return (
               <li key={slot.slot} className="flex flex-wrap items-center gap-1.5 text-xs">
                 <button
@@ -138,6 +139,21 @@ export function EncounterExtras({
                 >
                   <EyeOff className="size-3" /> {hidden ? t("Hidden", { context: "workshop.encounters.hidden" }) : t("Seen")}
                 </button>
+                {/* Who leads the side (issue 1501): one creature, or nobody
+                    picked, and then the strongest leads as in any fight.
+                    One creature alone leads nobody, so it has no button. */}
+                {slots.length > 1 ? (
+                  <button
+                    type="button"
+                    aria-pressed={leads}
+                    data-leader-slot={slot.slot}
+                    title={t("The others look to it: they may break when it falls, and it can rally them. With none picked, the strongest leads.")}
+                    onClick={() => set({ leader: leads ? null : { slot: slot.slot } })}
+                    className={cn(ui.btnSmall, addChip, leads && "border-amber-600 bg-amber-950/40 text-amber-200")}
+                  >
+                    <Crown className="size-3" /> {t("Leader")}
+                  </button>
+                ) : null}
               </li>
             );
           })}

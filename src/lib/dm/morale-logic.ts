@@ -44,6 +44,8 @@ export type MoraleCreature = {
   // Nothing can frighten it: its block's condition immunities, or a spell
   // on it (src/lib/dm/damage-logic.ts immuneToCondition).
   fearless?: boolean;
+  // Its prepared fight names it the leader (EncounterEnemy.leads).
+  leads?: boolean;
   asleep?: boolean;
 };
 
@@ -73,10 +75,16 @@ export function neverBreaks(creature: Pick<MoraleCreature, "kind" | "intelligenc
 // other's, fallen or not. A side of equals has none (four goblins look to
 // nobody), and neither has a creature alone. Read from the whole side as it
 // was fielded, so the next highest does not become the leader when the
-// first falls: one leader to a side.
-export function leaderOf(side: ReadonlyArray<Pick<MoraleCreature, "id" | "cr">>): string | null {
+// first falls: one leader to a side. A creature its prepared fight names
+// leads whatever the ratings say (ruling 3: "unless a prepared fight names
+// one"): the shaman among stronger brutes.
+export function leaderOf(side: ReadonlyArray<Pick<MoraleCreature, "id" | "cr" | "leads">>): string | null {
   if (side.length < 2) {
     return null;
+  }
+  const named = side.find((creature) => creature.leads);
+  if (named) {
+    return named.id;
   }
   let leader: string | null = null;
   let top = Number.NEGATIVE_INFINITY;

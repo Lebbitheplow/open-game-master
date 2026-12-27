@@ -229,6 +229,10 @@ export function addPlayColumns(db: SqliteDatabase) {
     // whether the rally turned it back or not. Beside `broken` and written
     // alone for the same reason.
     ["rallied", `INTEGER NOT NULL DEFAULT 0`],
+    // The prepared fight it came from names it the side's leader (issue 1501,
+    // ruling 3: "the creature with the highest challenge rating in the group,
+    // unless a prepared fight names one"; src/lib/dm/template-apply.ts).
+    ["leads", `INTEGER NOT NULL DEFAULT 0`],
   ]);
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_encounter_enemies_npc ON encounter_enemies(campaign_id, npc_id);
