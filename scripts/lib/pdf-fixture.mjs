@@ -6,8 +6,10 @@
 // with page numbers. Original content (no published book's words), built
 // with pdf-lib so the suites need no binary fixture.
 
+import { readFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
-import { degrees, PDFDocument, rgb, StandardFonts } from "pdf-lib";
+import fontkit from "@pdf-lib/fontkit";
+import { decodePDFRawStream, degrees, PDFArray, PDFDict, PDFDocument, PDFName, PDFRawStream, rgb, StandardFonts } from "pdf-lib";
 
 const crcTable = Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -271,12 +273,14 @@ export async function oldSchoolPdf() {
 // with a drop shadow (printed twice), the credits before anything else, the
 // background inside an "Introduction", scenes with titles and no numbers,
 // a GM's sidebar in the same tinted box as the read-aloud text, and a hero's
-// sheet at the back whose skills include History. Original content.
-export async function oneShotPdf() {
+// sheet at the back whose skills include History. Original content. `faces`
+// sets it in typefaces of its own ({ prose, title }, font files' bytes).
+export async function oneShotPdf({ faces } = {}) {
   const doc = await PDFDocument.create();
   doc.setTitle("The Salt Lantern");
-  const serif = await doc.embedFont(StandardFonts.TimesRoman);
-  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  if (faces) doc.registerFontkit(fontkit);
+  const serif = await (faces ? doc.embedFont(faces.prose, { subset: true }) : doc.embedFont(StandardFonts.TimesRoman));
+  const bold = await (faces ? doc.embedFont(faces.title, { subset: true }) : doc.embedFont(StandardFonts.HelveticaBold));
   let page;
   let y;
   const open = () => {
@@ -342,4 +346,93 @@ export async function oneShotPdf() {
   title("History", 15);
   prose("Add your Intelligence modifier and your proficiency bonus when you try to recall lore about old wars, lost kingdoms and the great families of the coast.");
   return doc.save();
+}
+
+// Two typefaces at hand that the PDF reader does not compare letters with
+// (glyph-ink.ts KNOWN_FACES).
+export const ownFaces = () => ({
+  prose: readFileSync(new URL("../../node_modules/pdfjs-dist/standard_fonts/LiberationSans-BoldItalic.ttf", import.meta.url)),
+  title: readFileSync(new URL("../../public/assets/fonts/book/book-display.ttf", import.meta.url)),
+});
+
+// The same book as a "print friendly" copy printed to PDF on a Mac: every
+// font cut down to the shapes used, numbered from 33 in the order they came,
+// and nothing anywhere saying which letter a number is. `oneByte:
+// false` keeps pdf-lib's own two-byte numbering, as other printers write it.
+export async function withoutLetters(bytes, { oneByte = true } = {}) {
+  const doc = await PDFDocument.load(bytes);
+  const { context } = doc;
+  const get = (dict, key) => dict.lookup(PDFName.of(key));
+  for (const [ref, font] of context.enumerateIndirectObjects()) {
+    if (!(font instanceof PDFDict) || get(font, "Subtype") !== PDFName.of("Type0")) continue;
+    font.delete(PDFName.of("ToUnicode"));
+    if (!oneByte) continue;
+    const drawn = get(font, "DescendantFonts").lookup(0, PDFDict);
+    const descriptor = get(drawn, "FontDescriptor");
+    const file = Buffer.from(decodePDFRawStream(get(descriptor, "FontFile2")).decode());
+    const glyphs = file.readUInt16BE(tableOf(file, "maxp").offset + 4);
+    const widths = new Array(glyphs - 1).fill(0);
+    const listed = get(drawn, "W");
+    for (let index = 0; index < listed.size(); index += 2) {
+      const first = listed.lookup(index).asNumber();
+      listed.lookup(index + 1, PDFArray).asArray().forEach((width, at) => {
+        if (first + at > 0) widths[first + at - 1] = width.asNumber();
+      });
+    }
+    context.assign(
+      descriptor.get(PDFName.of("FontFile2")),
+      context.flateStream(numbered(file, glyphs)),
+    );
+    descriptor.set(PDFName.of("Flags"), context.obj(4));
+    context.assign(ref, context.obj({ Type: "Font", Subtype: "TrueType", BaseFont: get(font, "BaseFont"), FirstChar: 33, LastChar: 32 + widths.length, Widths: widths, FontDescriptor: drawn.get(PDFName.of("FontDescriptor")) }));
+  }
+  if (oneByte) {
+    for (const [ref, stream] of context.enumerateIndirectObjects()) {
+      if (!(stream instanceof PDFRawStream) || stream.dict.has(PDFName.of("Subtype")) || stream.dict.has(PDFName.of("Length1"))) continue;
+      const text = Buffer.from(decodePDFRawStream(stream).decode()).toString("latin1");
+      if (!/> Tj/.test(text)) continue;
+      const renumbered = text.replace(/<([0-9A-Fa-f]+)> Tj/g, (_, hex) => `<${hex.replace(/.{4}/g, (code) => (parseInt(code, 16) + 32).toString(16).padStart(2, "0"))}> Tj`);
+      context.assign(ref, context.flateStream(Buffer.from(renumbered, "latin1")));
+    }
+  }
+  return doc.save();
+}
+
+function tableOf(file, name) {
+  for (let index = 0; index < file.readUInt16BE(4); index += 1) {
+    const at = 12 + index * 16;
+    if (file.toString("latin1", at, at + 4) === name) return { offset: file.readUInt32BE(at + 8), length: file.readUInt32BE(at + 12) };
+  }
+  throw new Error(`no ${name} table`);
+}
+
+// The font file with a table naming its shapes by number alone, the first
+// shape 33: what a Mac's printer driver writes.
+function numbered(file, glyphs) {
+  const map = Buffer.alloc(12 + 262);
+  map.writeUInt16BE(1, 2);
+  map.writeUInt16BE(1, 4);
+  map.writeUInt32BE(12, 8);
+  map.writeUInt16BE(262, 14);
+  for (let glyph = 1; glyph < glyphs; glyph += 1) map[18 + 32 + glyph] = glyph;
+  const count = file.readUInt16BE(4);
+  const tables = Array.from({ length: count }, (_, index) => {
+    const name = file.toString("latin1", 12 + index * 16, 16 + index * 16);
+    const { offset, length } = tableOf(file, name);
+    return [name, file.subarray(offset, offset + length)];
+  }).concat([["cmap", map]]).sort(([a], [b]) => (a < b ? -1 : 1));
+  const head = Buffer.alloc(12 + tables.length * 16);
+  file.copy(head, 0, 0, 4);
+  head.writeUInt16BE(tables.length, 4);
+  const body = [];
+  let at = head.length;
+  tables.forEach(([name, data], index) => {
+    head.write(name, 12 + index * 16, "latin1");
+    head.writeUInt32BE(at, 20 + index * 16);
+    head.writeUInt32BE(data.length, 24 + index * 16);
+    const padded = Buffer.concat([data, Buffer.alloc((4 - (data.length % 4)) % 4)]);
+    body.push(padded);
+    at += padded.length;
+  });
+  return Buffer.concat([head, ...body]);
 }

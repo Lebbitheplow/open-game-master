@@ -98,18 +98,24 @@ export async function sendBook(
       batch = [];
       await withRetries(() => call(t, `/api/pdf-imports/${id}/pages`, { method: "POST", body: JSON.stringify({ fonts: book.fonts, pages: sending }) }));
     };
-    for (let n = 1; n <= book.head.pageCount; n += 1) {
-      if (options.signal.cancelled) throw new Error(t("Stopped."));
-      const page = await book.readPage(n);
+    const send = async (page: ReadPage) => {
       // Only what the picture pass needs stays in memory past its batch: the
       // pictures, and how many words the page has (a scan under many words
       // is the page itself, not a picture).
       pages.push({ ...page, runs: page.runs.slice(0, 60) });
       batch.push(page);
       if (batch.length >= PAGES_PER_BATCH) await flush();
+    };
+    for (let n = 1; n <= book.head.pageCount; n += 1) {
+      if (options.signal.cancelled) throw new Error(t("Stopped."));
+      const page = await book.readPage(n);
+      if (page) await send(page);
       options.onProgress({ phase: "pages", done: n, total: book.head.pageCount });
     }
+    // Pages whose fonts do not name their letters wait for the whole book.
+    for (const page of await book.heldPages()) await send(page);
     await flush();
+    pages.sort((a, b) => a.n - b.n);
 
     // Ornaments repeated on every page and specks are left behind here, so
     // a book's borders never cross the network.

@@ -16,6 +16,8 @@ import {
 } from "@/lib/pdf-import/reading";
 import { averageHash, detectGrid, mapPagesOf, pixelSpread, type GridGuess } from "@/lib/pdf-import/picture-logic";
 import { readPageFrom, type TextItem } from "@/lib/pdf-import/page-read-logic";
+import { codedBook, type ShapeDrawer } from "@/lib/pdf-import/coded-text-logic";
+import { drawInk, KNOWN_FACES, knownLetters, PAD_HEIGHT, PAD_WIDTH } from "@/lib/pdf-import/glyph-ink";
 import { answeringWorker } from "@/lib/pdf-import/worker-start-logic";
 
 // Reading an adventure PDF in the page with pdf.js. The page, not the
@@ -95,7 +97,10 @@ export type OpenedBook = {
   doc: PDFDocumentProxy;
   head: ReadingHead;
   fonts: ReadFont[];
-  readPage: (pageNumber: number) => Promise<ReadPage>;
+  // Null for a page held back until the whole book has been read, because a
+  // font on it does not name its letters: heldPages gives those at the end.
+  readPage: (pageNumber: number) => Promise<ReadPage | null>;
+  heldPages: () => Promise<ReadPage[]>;
   // `of`: the scanned page picture a cut-out part (picture.of) comes from.
   encodePicture: (pageNumber: number, picture: Picture, findGrid: boolean, of?: Picture) => Promise<EncodedPicture | null>;
   close: () => Promise<void>;
@@ -190,11 +195,13 @@ export async function openBook(file: File): Promise<OpenedBook> {
   };
 
   const mapPages = mapPagesOf(head.outline);
+  const lettering = codedBook();
   return {
     doc,
     head,
     fonts,
-    readPage: (pageNumber) => readOnePage(lib, doc, pageNumber, fontOf, pictureObjects, mapPages.has(pageNumber)),
+    readPage: (pageNumber) => readOnePage(lib, doc, pageNumber, fontOf, pictureObjects, lettering, mapPages.has(pageNumber)),
+    heldPages: () => mendPages(lettering),
     encodePicture: (pageNumber, picture, findGrid, of) => encodeOnePicture(lib, doc, pageNumber, picture, pictureObjects, findGrid, of),
     close: async () => {
       await task.destroy().catch(() => undefined);
@@ -237,8 +244,9 @@ async function readOnePage(
   pageNumber: number,
   fontOf: (name: string) => number,
   pictureObjects: Map<string, { objId: string; common: boolean; paint: number }>,
+  lettering: ReturnType<typeof codedBook>,
   mapPage = false,
-): Promise<ReadPage> {
+): Promise<ReadPage | null> {
   const page = await doc.getPage(pageNumber);
   try {
     const viewport = page.getViewport({ scale: 1 });
@@ -247,16 +255,20 @@ async function readOnePage(
     const content = await page.getTextContent();
     const styles = content.styles as Record<string, { fontFamily?: string }>;
     await fontsReady(page, content.items.flatMap((item) => ("fontName" in item && typeof item.fontName === "string" ? [item.fontName] : [])));
-    return readPageFrom({
-      pageNumber,
+    const textItems = content.items.filter((item) => "str" in item) as unknown as TextItem[];
+    const frame = {
       width: viewport.width,
       height: viewport.height,
-      toPage: (x, y) => viewport.convertToViewportPoint(x, y) as [number, number],
+      toPage: (x: number, y: number) => viewport.convertToViewportPoint(x, y) as [number, number],
+      fontName: (id: string) => fontNameOf(page, id, styles),
+      fontIndex: fontOf,
+    };
+    const read = readPageFrom({
+      ...frame,
+      pageNumber,
       ops,
       codes: lib.OPS,
-      textItems: content.items.filter((item) => "str" in item) as unknown as TextItem[],
-      fontName: (id) => fontNameOf(page, id, styles),
-      fontIndex: fontOf,
+      textItems,
       image: (objId) => imageObject(page, objId),
       inlineImage: (args) => (args && typeof args === "object" ? (args as PdfImage) : null),
       hash: (objId) => {
@@ -266,8 +278,48 @@ async function readOnePage(
       remember: (pictureId, objId, paint) => pictureObjects.set(pictureId, { objId, common: objId.startsWith("g_"), paint }),
       mapPage,
     });
+    return lettering.take(read, textItems, ops, lib.OPS, frame) ? null : read;
   } finally {
     page.cleanup();
+  }
+}
+
+// The held pages, their letters told by their shapes. pdf.js has loaded the
+// book's fonts into the page under their own ids by now; the typefaces they
+// are compared with are the app's, loaded for this alone and let go after.
+async function mendPages(lettering: ReturnType<typeof codedBook>): Promise<ReadPage[]> {
+  const canvas = document.createElement("canvas");
+  canvas.width = PAD_WIDTH;
+  canvas.height = PAD_HEIGHT;
+  const pen = canvas.getContext("2d", { willReadFrequently: true });
+  const loaded = new Set([...document.fonts].filter((face) => face.status === "loaded").map((face) => face.family.replace(/^["']|["']$/g, "")));
+  const faces: FontFace[] = [];
+  const loadFaces = async () => {
+    await Promise.all(
+      KNOWN_FACES.map(async ({ file, family }) => {
+        try {
+          const response = await fetch(file);
+          if (!response.ok) throw new Error(String(response.status));
+          const face = await new FontFace(family, await response.arrayBuffer()).load();
+          document.fonts.add(face);
+          faces.push(face);
+        } catch (error) {
+          console.warn(`[pdf-import] ${file} could not be loaded to compare letters with`, error);
+        }
+      }),
+    );
+  };
+  const drawer: ShapeDrawer = {
+    ready: loadFaces,
+    canDraw: (font) => pen !== null && faces.length > 0 && loaded.has(font),
+    ink: (font, shape) => (pen ? drawInk(pen, font, shape) : null),
+    known: () => (pen ? knownLetters(pen, KNOWN_FACES.filter(({ family }) => faces.some((face) => face.family.replace(/^["']|["']$/g, "") === family))) : []),
+  };
+  try {
+    // A breath between fonts, so the progress bar and the page stay alive.
+    return await lettering.mend(drawer, () => new Promise((resolve) => setTimeout(resolve, 0)));
+  } finally {
+    for (const face of faces) document.fonts.delete(face);
   }
 }
 

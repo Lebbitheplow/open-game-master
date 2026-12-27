@@ -98,6 +98,10 @@ export const pageSchema = z.object({
   runs: z.array(runSchema).max(MAX_RUNS_PER_PAGE),
   boxes: z.array(boxSchema).max(MAX_BOXES_PER_PAGE).default([]),
   pictures: z.array(pictureSchema).max(MAX_IMAGES_PER_PAGE).default([]),
+  // Set when a font on the page does not say which letters its shapes stand
+  // for (coded-font-logic.ts): "shapes" when they were told by their look,
+  // "lost" when some could not be and their text was left out.
+  lettering: z.enum(["shapes", "lost"]).optional(),
 });
 export type ReadPage = z.infer<typeof pageSchema>;
 

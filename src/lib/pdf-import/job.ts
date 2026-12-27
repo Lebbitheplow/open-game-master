@@ -21,7 +21,7 @@ import { configuredDefaultStorySettings } from "@/lib/runtime-defaults";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { runInUsageScope } from "@/lib/usage/scope";
 import { settleItemsAndSpells, settleMonsters } from "@/lib/pdf-import/equivalents";
-import { withStory, wordlessPages } from "@/lib/pdf-import/story-logic";
+import { letteringOf, withStory, wordlessPages } from "@/lib/pdf-import/story-logic";
 import { settleNames } from "@/lib/pdf-import/matches";
 import { buildDraftFromBlocksSliced, buildDraftSliced, withoutExtension, type Draft } from "@/lib/pdf-import/draft-logic";
 import { DOCUMENT_LORE_FLOOR, documentBlocks, documentFormatOf, notesAsChapters } from "@/lib/doc-import/document-logic";
@@ -131,6 +131,8 @@ async function runImport(id: string): Promise<void> {
       draft = await buildDraftSliced({ fileName: item.fileName, title: item.title, pageCount: item.pageCount, outline: readOutline(id), fonts: readFonts(id), pages }, describePictures(pages, readPictures(id), readOutline(id)));
       const wordless = wordlessPages(pages);
       if (wordless.pages) draft.wordless = wordless;
+      const lettering = letteringOf(pages);
+      if (lettering) draft.lettering = lettering;
     }
     settleMonsters(draft);
     settleItemsAndSpells(draft);

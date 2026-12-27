@@ -80,6 +80,30 @@ const round = (value: number) => Math.round(value * 10) / 10;
 const isMatrix = (value: unknown): value is Matrix =>
   Array.isArray(value) || ArrayBuffer.isView(value) ? (value as ArrayLike<number>).length === 6 : false;
 
+// The text of a page where it stands: also asked for again, for a page whose
+// letters had to be worked out first (coded-text-logic.ts).
+export type RunFrame = Pick<PageSource, "width" | "height" | "toPage" | "fontName" | "fontIndex">;
+export function placeRuns(items: TextItem[], frame: RunFrame): Run[] {
+  const runs: Run[] = [];
+  for (const item of items) {
+    if (runs.length >= MAX_RUNS_PER_PAGE) break;
+    const text = item.str;
+    if (!text || !text.trim()) continue;
+    const t = item.transform;
+    // Text set sideways (a spine, a copyright line up the margin) is not
+    // part of the reading.
+    // A baseline that is not level is turned text. One that is level with its
+    // letters leaning is a font slanted to stand for its italic, which is how
+    // many books set titles and read-aloud words: those are the book's own.
+    if (Math.abs(t[1]) > Math.abs(t[0]) * 0.05 || Math.abs(t[2]) > Math.abs(t[3]) * 0.6) continue;
+    const [x, y] = frame.toPage(t[4], t[5]);
+    if (x < -5 || y < -5 || x > frame.width + 5 || y > frame.height + 5) continue;
+    const size = Math.hypot(t[2], t[3]);
+    runs.push({ s: text.slice(0, MAX_RUN_CHARS), x: round(x), y: round(y), w: round(item.width), z: round(size), f: frame.fontIndex(frame.fontName(item.fontName)) });
+  }
+  return runs;
+}
+
 export function readPageFrom(source: PageSource): ReadPage {
   const { codes, toPage } = source;
   const rectOf = (m: Matrix, x0: number, y0: number, x1: number, y1: number) => {
@@ -152,23 +176,7 @@ export function readPageFrom(source: PageSource): ReadPage {
     }
   }
 
-  const runs: Run[] = [];
-  for (const item of source.textItems) {
-    if (runs.length >= MAX_RUNS_PER_PAGE) break;
-    const text = item.str;
-    if (!text || !text.trim()) continue;
-    const t = item.transform;
-    // Text set sideways (a spine, a copyright line up the margin) is not
-    // part of the reading.
-    // A baseline that is not level is turned text. One that is level with its
-    // letters leaning is a font slanted to stand for its italic, which is how
-    // many books set titles and read-aloud words: those are the book's own.
-    if (Math.abs(t[1]) > Math.abs(t[0]) * 0.05 || Math.abs(t[2]) > Math.abs(t[3]) * 0.6) continue;
-    const [x, y] = toPage(t[4], t[5]);
-    if (x < -5 || y < -5 || x > source.width + 5 || y > source.height + 5) continue;
-    const size = Math.hypot(t[2], t[3]);
-    runs.push({ s: text.slice(0, MAX_RUN_CHARS), x: round(x), y: round(y), w: round(item.width), z: round(size), f: source.fontIndex(source.fontName(item.fontName)) });
-  }
+  const runs = placeRuns(source.textItems, source);
 
   // A scanned page: its one picture is the page. Its art and maps are the
   // parts with no words on them, cut out of that picture when uploaded.

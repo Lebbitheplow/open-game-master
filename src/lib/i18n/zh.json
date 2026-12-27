@@ -10246,6 +10246,8 @@
     "Those pages could not be read. Try the PDF again.": "无法读取这些页面。请再试一次 PDF。",
     "A page past the end of the book arrived.": "收到了超出书末的一页。",
     "This book has more text than an import can read. Split the PDF and import it in parts.": "这本书的文字量超出了导入可读取的范围。请拆分 PDF 后分部分导入。",
+    "This PDF does not say which letter each of its shapes is, so {pages} of its {of} pages were read by how the letters look. Check names and numbers against the book.": "此 PDF 没有注明每个字形对应哪个字母，因此 {of} 页中有 {pages} 页是根据字母的外形读取的。请对照原书核对名称和数字。",
+    "Some of the lettering on {pages} of this book's {of} pages could not be made out and was left out. Try another copy of the PDF, or put this one through a text recognition (OCR) program and import it again.": "本书 {of} 页中有 {pages} 页的部分文字无法辨认，已略去。请换用该 PDF 的其他版本，或先用文字识别（OCR）程序处理此文件，再重新导入。",
     "{pages} of this book's {of} pages are pictures with no words an import can read. If it is a scan, put it through a text recognition (OCR) program and import it again.": "本书 {of} 页中有 {pages} 页是图片，没有导入可以读取的文字。如果是扫描件，请先用文字识别（OCR）程序处理，再重新导入。",
     "This import has its pictures already.": "此导入已拥有其图片。",
     "That picture could not be read.": "无法读取该图片。",

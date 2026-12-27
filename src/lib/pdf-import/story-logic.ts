@@ -382,3 +382,12 @@ export function wordlessPages(pages: Array<{ runs: Array<{ s: string }> }>): { p
   const few = pages.filter((page) => page.runs.reduce((sum, run) => sum + run.s.replace(/\s/g, "").length, 0) < 20).length;
   return { pages: few, of: pages.length };
 }
+
+// How many of a book's pages had their letters told by their shapes, and on
+// how many some could not be (reading.ts lettering).
+export type Lettering = { shapes: number; lost: number; of: number };
+export function letteringOf(pages: Array<{ lettering?: "shapes" | "lost" }>): Lettering | null {
+  const lost = pages.filter((page) => page.lettering === "lost").length;
+  const shapes = pages.filter((page) => page.lettering === "shapes").length;
+  return lost || shapes ? { shapes, lost, of: pages.length } : null;
+}

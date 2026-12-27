@@ -7,7 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { PDFDocument } from "pdf-lib";
-import { oneShotPdf } from "../../lib/pdf-fixture.mjs";
+import { oneShotPdf, ownFaces, withoutLetters } from "../../lib/pdf-fixture.mjs";
 import { check, untilStill } from "../lib.mjs";
 
 async function fileOf(name, bytes) {
@@ -53,6 +53,18 @@ export default {
     check(!(await review.innerText()).includes("pictures with no words"), "a book with its words says nothing of a scan");
     await untilStill(page);
     await t.shot("pdf-one-shot-review");
+    await discard();
+
+    // A copy whose fonts do not say which letters they hold ("print friendly"
+    // PDFs made on a Mac): another player's review was all signs.
+    const coded = await read(await fileOf("print-friendly.pdf", await withoutLetters(await oneShotPdf({ faces: ownFaces() }))));
+    await coded.locator("section button", { hasText: "Storyboard cards" }).first().click();
+    const spelled = coded.locator('[data-record^="beat:"]');
+    await spelled.first().waitFor({ state: "visible", timeout: 10_000 });
+    check(/Background/i.test(await spelled.first().innerText()) && /Orsolya Venn put out the lamp/.test(await coded.innerText()), "a book of unnamed letters is read by their shapes");
+    check((await coded.locator("p", { hasText: "6 of its 6 pages were read by how the letters look" }).count()) === 1, "and the review says to check it");
+    await untilStill(page);
+    await t.shot("pdf-one-shot-lettering");
     await discard();
 
     const empty = await read(await fileOf("scan.pdf", await scan()));

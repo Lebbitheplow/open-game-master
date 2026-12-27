@@ -150,7 +150,17 @@ export function PdfReview({
         </p>
       ) : null}
 
-      {review.wordless ? (
+      {review.lettering?.shapes ? (
+        <p className="motion-pop mt-2 text-xs text-amber-200/90">
+          {t("This PDF does not say which letter each of its shapes is, so {pages} of its {of} pages were read by how the letters look. Check names and numbers against the book.", { pages: review.lettering.shapes, of: review.lettering.of })}
+        </p>
+      ) : null}
+      {review.lettering?.lost ? (
+        <p className="motion-pop mt-2 text-xs text-amber-200/90">
+          {t("Some of the lettering on {pages} of this book's {of} pages could not be made out and was left out. Try another copy of the PDF, or put this one through a text recognition (OCR) program and import it again.", { pages: review.lettering.lost, of: review.lettering.of })}
+        </p>
+      ) : null}
+      {review.wordless && !review.lettering?.lost ? (
         <p className="motion-pop mt-2 text-xs text-amber-200/90">
           {t("{pages} of this book's {of} pages are pictures with no words an import can read. If it is a scan, put it through a text recognition (OCR) program and import it again.", review.wordless)}
         </p>

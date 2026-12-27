@@ -11,7 +11,7 @@ import path from "node:path";
 import { PDFDocument } from "pdf-lib";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
-import { adventurePdf, oneShotPdf } from "./lib/pdf-fixture.mjs";
+import { adventurePdf, oneShotPdf, ownFaces, withoutLetters } from "./lib/pdf-fixture.mjs";
 import { readPdfInNode } from "./lib/pdf-read-node.mjs";
 
 const { test, finish } = suite("test-pdf-story");
@@ -43,7 +43,9 @@ process.env.OPENAI_COMPAT_MODEL = "stand-in";
 const world = await openWorld({ status: "lobby" });
 const { withoutShadows } = await import("../src/lib/pdf-import/layout-logic.ts");
 const { buildDraft, partyOf } = await import("../src/lib/pdf-import/draft-logic.ts");
-const { withStory, wordlessPages } = await import("../src/lib/pdf-import/story-logic.ts");
+const { letteringOf, withStory, wordlessPages } = await import("../src/lib/pdf-import/story-logic.ts");
+const { runningText } = await import("../src/lib/pdf-import/coded-font-logic.ts");
+const { judgeFont } = await import("../src/lib/pdf-import/coded-text-logic.ts");
 const { startImportJob } = await import("../src/lib/pdf-import/job.ts");
 const { landImport } = await import("../src/lib/pdf-import/land.ts");
 const { reviewView } = await import("../src/lib/pdf-import/view.ts");
@@ -218,6 +220,49 @@ await test("With a model the premise is its spoiler-free pitch, and the book's o
   assert.equal(draft.premise, PITCH);
   assert.equal(beatsOf(draft)[0].name, "Background");
   assert.match(beatsOf(draft)[0].data.body, /Orsolya Venn/);
+});
+
+const wordsOf = (from) => from.pages.flatMap((page) => page.runs.flatMap((run) => run.s.trim().split(/\s+/)));
+const plain = await oneShotPdf({ faces: ownFaces() });
+const named = await readPdfInNode(plain);
+
+await test("A book whose fonts do not say which letters they hold is read by the shapes, story and all.", async () => {
+  // Printed to PDF on a Mac (a byte a letter), and as other printers do it.
+  for (const oneByte of [true, false]) {
+    const coded = await readPdfInNode(await withoutLetters(plain, { oneByte }), { fileName: "salt-lantern.pdf" });
+    const wanted = wordsOf(named);
+    const got = wordsOf(coded);
+    assert.equal(got.length, wanted.length);
+    const wrong = wanted.filter((word, index) => word.toLowerCase() !== got[index].toLowerCase());
+    assert.ok(wrong.length <= wanted.length * 0.01, `${wrong.length} of ${wanted.length} words misread: ${wrong.slice(0, 8).join(", ")}`);
+    assert.deepEqual(letteringOf(coded.pages), { shapes: 6, lost: 0, of: 6 });
+    const item = await imported(coded, false);
+    const review = reviewView(pdfImports.readDraft(item.id));
+    assert.deepEqual(review.lettering, { shapes: 6, lost: 0, of: 6 });
+    const [first, ...scenes] = beatsOf(pdfImports.readDraft(item.id));
+    assert.equal(first.data.beatKind, "backstory");
+    assert.match(first.data.body, /Orsolya Venn put out the lamp/);
+    assert.equal(scenes.length, 4);
+  }
+});
+
+await test("A book that names its letters is left as it reads, dots, bullets and figures too.", async () => {
+  assert.equal(letteringOf(named.pages), null);
+  for (const text of ["The old mill stands by the river.", "MAREN, SEA-BORN SCOUT", "Стара мельница стоит у реки", "被淹没的磨坊", "Karczma stoi nad brzegiem rzeki, a poszukiwacze szukają skarbów", "12 14 +2 1d6 2d8+4", "", "\u2022 \u2022 \u2022"]) {
+    assert.ok(runningText(text) || text.includes("\u2022"), text);
+  }
+  for (const text of ["!\"#$%#&'#!%$()$%*+\"(',$ -./\"!\"(0%#$", "7KH 6HFUHWV RI WKH ROG PLOO E\\ WKH ULYHU", "\u0001\u0002\u0003\u0004\u0002\u0005\u0003\u0006\u0007"]) assert.ok(!runningText(text), text);
+});
+
+await test("Letters no shape explains are left out and said to be, never imported as signs.", async () => {
+  const runs = [{ font: "f", codes: [33, 34, 35, 36, 37, 35, 38], transform: [10, 0, 0, 10, 50, 700], width: 60 }];
+  const font = { shapes: new Map([33, 34, 35, 36, 37, 38].map((code) => [code, String(code)])), named: new Map([33, 34, 35, 36, 37, 38].map((code) => [code, String.fromCharCode(code)])) };
+  const blot = { cells: new Array(256).fill(1 / 16), filled: new Array(256).fill(1 / 16), top: 2, bottom: -1, width: 3 };
+  const slim = { ...blot, cells: [1, ...new Array(255).fill(0)], filled: [1, ...new Array(255).fill(0)], top: 0.7, bottom: 0, width: 0.4 };
+  assert.deepEqual(judgeFont(runs, font, () => blot, [{ letter: "a", ink: slim }]), { kind: "lost" });
+  const lost = { ...named, pages: named.pages.map((page) => ({ ...page, runs: [], lettering: "lost" })) };
+  const draft = pdfImports.readDraft((await imported(lost, false)).id);
+  assert.deepEqual(reviewView(draft).lettering, { shapes: 0, lost: 6, of: 6 });
 });
 
 await test("A scan with no words says so instead of failing or looking like a book with no story.", async () => {

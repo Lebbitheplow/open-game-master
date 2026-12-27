@@ -64,6 +64,8 @@ export type Draft = {
   pitch?: string;
   // Pages with no words on them, when the book has any (a scan).
   wordless?: { pages: number; of: number };
+  // Pages whose fonts do not name their letters (story-logic.ts letteringOf).
+  lettering?: { shapes: number; lost: number; of: number };
   party: { size: number; level: number; stated?: boolean; levelTo?: number } | null;
   records: DraftRecord[];
   // Each section's words, in order, for the model pass and the binder.
