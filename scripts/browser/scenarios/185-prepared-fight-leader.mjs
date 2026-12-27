@@ -25,7 +25,7 @@ export default {
       check(made.ok(), `a prepared fight (${made.status()}: ${(await made.text()).slice(0, 200)})`);
       return (await made.json()).template;
     };
-    const band = await prepare(`Captain's band ${stamp}`, "bandit-captain, goblin x3");
+    const band = await prepare(`Captain's band ${stamp}`, "bandit-captain\ngoblin x3");
     const lone = await prepare(`Lone ogre ${stamp}`, "ogre");
     const stored = async (id) => {
       const data = await (await api.get(`${base}/api/campaigns/${workshopId}/dm/encounter-templates`)).json();
