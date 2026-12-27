@@ -63,6 +63,8 @@ const REGISTRY = {
   "world-tools.ts:marchesAsked": { kind: "ruling", what: "\"A restart forgets the question, and it is asked once more.\"" },
   "provoking-move-logic.ts:asked": { kind: "ruling", what: "\"A restart forgets them, and the move is asked about once more.\"" },
   "encounter-tools.ts:turnEndReasons": { kind: "ruling", what: "\"In memory only: a restart between the narration and the pass costs the reason and nothing else.\"" },
+  "invoke-roll.ts:heldAutoFails": { kind: "ruling", what: "\"In memory only: a turn that never ends posts nothing, and its narration says what happened either way.\"" },
+  "scene-time.ts:walkedByTurn": { kind: "ruling", what: "\"In memory: a turn lost to a restart loses a few minutes of walking and nothing else.\"" },
   // ---- plumbing ----
   "arc.ts:schemaFailed": { kind: PLUMBING, what: "the storytellers that failed a planner call sent with a reply schema: empty, the next plan is asked with one once more and falls back the same way" },
   "arc.ts:unanswered": { kind: PLUMBING, what: "one planning pass's scratch: whether its last call was answered at all, read by the failure note that follows it" },
