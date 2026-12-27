@@ -1,3 +1,4 @@
+import type { SetAsideDraft } from "./draft-keep-logic.ts";
 import type { ArcTrace } from "./arc-relevance.ts";
 import type { LoreTrace } from "./world-lore-logic.ts";
 import { withoutStorytellerSecrets, type StorytellerSecret, type ViewerCaps } from "./viewer.ts";
@@ -141,6 +142,9 @@ export type ContextTrace = {
   // taken off (src/lib/model-client.ts toolsDropped): narration with nothing
   // to call. Absent when every call kept its tools.
   toolsDropped?: number;
+  // The drafts the turn has taken back so far (draft-keep-logic.ts), kept on
+  // its row so a turn that waits on a player's dice still has them.
+  drafts?: SetAsideDraft[];
   // What the turn changed for the table's model, one line each (issue #383,
   // src/lib/dm/model-tuning-logic.ts). Absent when nothing was changed.
   tuning?: string[];

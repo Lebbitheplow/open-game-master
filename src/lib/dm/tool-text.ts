@@ -118,6 +118,9 @@ const SYSTEM_OPENINGS = [
   "Narrate this moment again",
   // refused-calls-logic.ts undoneLine.
   "Not done this turn",
+  // ooc-question.ts: an out-of-character answer that promised a change and
+  // called no tool is asked once to make it.
+  "That answer says you will change the record",
   "That reply ",
   "The Game Master ran this stretch",
   "The newest table talk asks you",

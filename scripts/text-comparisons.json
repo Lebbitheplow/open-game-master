@@ -2305,8 +2305,8 @@
     "lib/dm/object-damage.ts#str-eq": [["key",1,"a damage type, the engine's own English name (a net is cut only by slashing)"]],
     "lib/dm/object-damage.ts#toLowerCase": [["key",1,"damage type"]],
     "lib/dm/ooc-question.ts#re-affix": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
-    "lib/dm/ooc-question.ts#re-word": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",1,"the (ooc) marker ODM writes on table talk, and the OOC: a model writes for it, at the head of a line of a turn's own narration (withoutOocLabels): the server's own label, the same at every table"]],
-    "lib/dm/ooc-question.ts#str-eq": [["key",7,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",1,"Bounded quest-log syntax and localized display of stored state"]],
+    "lib/dm/ooc-question.ts#re-word": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",1,"the (ooc) marker ODM writes on table talk, and the OOC: a model writes for it, at the head of a line of a turn's own narration (withoutOocLabels): the server's own label, the same at every table"],["english-extra",1,"PROMISES_CHANGE: an out-of-character answer that says in English it will change the record (\"I'll correct it\") when it called no tool, read only at an English table as a net under the instruction that serves every language; a miss leaves the answer as it was written, which is what every other table gets"]],
+    "lib/dm/ooc-question.ts#str-eq": [["key",6,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/open-roll-logic.ts#str-eq": [["key",6,"a roll kind the engine fixes, ids and the turn key a card was parked on"]],
     "lib/dm/opportunity-strike.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",1,"an unarmed strike by the engine's own attack name, which credits no item with a kill's growth"]],
     "lib/dm/opportunity-strike.ts#str-includes": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
@@ -2605,7 +2605,7 @@
     "lib/dm/tool-text.ts#[a-z]": [["key",1,"the head of an id's argument key (characterId=, enemyId=) still arriving, held from the draft (issue 900)"]],
     "lib/dm/tool-text.ts#re-word": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",1,"a roll marker the model imitates (ODM's own markup)"],["key",1,"a card's line the model copies back: the server's own words to the model, the same at every table (intent-logic.ts describeIntent; issue 900)"],["key",4,"the server's other lines a model copies back, by their tags (a table note, a correction's opening, an agent program's transcript label), and the keys of the ids they carry: the server's own words, the same at every table (issue 900)"],["key",1,"the story arc's markers the prompt itself writes ([NOW], [ahead], a waypoint checklist and its step numbers), ODM's own markup a model copies back into the story, the same at every table (issue 941)"]],
     "lib/dm/tool-text.ts#str-list": [["key",1,"the server's own line tags and a correction's openings, which a model copies back: the server's own words, the same at every table (issue 900)"]],
-    "lib/dm/refused-calls-logic.ts#str-list": [["key",1,"the argument keys a tool call names its actor under (characterId, casterId, healerId, enemyId): the tools' own field names, the same at every table"]],
+    "lib/dm/refused-calls-logic.ts#str-list": [["key",2,"the argument keys a tool call names its actor under (characterId, casterId, healerId, enemyId) and the thing it is about (resource, feature, spell): the tools' own field names, the same at every table"]],
     "lib/dm/trade-value.ts#str-eq": [["key",1,"the content pack's item category field: a shield takes a shield's rarity for its bonus"]],
     "lib/dm/trap-escape.ts#toLowerCase": [["key",4,"condition labels (engine vocabulary)"]],
     "lib/dm/pc-attack-riders.ts#str-list": [["english-extra",1,"the placeholder words a model fills an unused maneuver field with; a miss only refuses the swing to be sent again"],["english-extra", 6, "the English names of riders that have a field of their own or are the server's to apply, read in a tool argument the model filled; a miss leaves the refusal as it was"]],
@@ -2619,8 +2619,8 @@
     "lib/dm/turn-end.ts#toLowerCase": [["key",2,"condition labels (engine vocabulary)"]],
     "lib/dm/turn-warmup.ts#str-eq": [["key",1,"a conversation message's role or the engine's own heading (engine vocabulary), never text a person wrote"]],
     "lib/dm/table-language-logic.ts#str-eq": [["key",1,"a conversation message's role (engine vocabulary), to find the engine's own table-language note"]],
-    "lib/dm/turn.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
-    "lib/dm/turn.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/turn.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",2,"a transcript row's author type, a tool's own name and the engine's own statuses: the server's vocabulary, the same at every table (arc run 2026-12-26, the turn loop)"]],
+    "lib/dm/turn.ts#str-list": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/turn-casts.ts#str-list": [["key",1,"supported locale codes for exact spell-name matches in explicit ritual orders"]],
     "lib/dm/turn-encounter-state.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/turn-encounter-state.ts#toUpperCase": [["display",1,"ability abbreviation shown"]],
@@ -3846,7 +3846,7 @@
     "lib/dm/narration-tidy-logic.ts#[a-z]": [["key",1,"SELF_TALK: what stands between \"we have the\" and \"result\" in a model's planning aloud, a tool's own name (end_turn): a protocol identifier no story uses"]],
     "lib/dm/narration-tidy-logic.ts#str-list": [["key", 1, "FOREIGN_SCRIPTS: the Unicode script names (Han, Kana, Hangul, Arabic, ...) a letter is read by, identifiers of the standard and no word of any language"]],
     "lib/dm/notice-logic.ts#\\b": [["english-extra",6,"the English words of a place's name and description (caves, crypts, inns, roads), read only at an English table and only where the place's scene settles nothing (englishPlaceKind, offBoardLight): a place written before the location tools took a scene, or reached without one; the scene serves every language, and at any other table such a place is the DM's to light, as it always was"],["english-extra",4,"the English words that say an indoor place is left unlit (unlit, pitch-black, abandoned, drowned), read only at an English table as an extra: a table in another language keeps the place's own light, and its GM names the dark with seenIn (saidUnlit)"]],
-    "lib/dm/ooc-question.ts#\\b": [["key",1,"the @GM (or older @DM) mention marker"]],
+    "lib/dm/ooc-question.ts#\\b": [["key",1,"the @GM (or older @DM) mention marker"],["english-extra",4,"PROMISES_CHANGE: an out-of-character answer that says in English it will change the record (\"I'll correct it\") when it called no tool, read only at an English table as a net under the instruction that serves every language; a miss leaves the answer as it was written, which is what every other table gets"]],
     "lib/dm/option-costs.ts#\\b": [["display",1,"an SRD option name title-cased"],["english-source",4,"a workshop option's own words read for the turn they state first (bonus action, reaction or action), the turn words the SRD's options print"]],
     "lib/dm/option-costs.ts#\\w": [["display",1,"an SRD option name title-cased"]],
     "lib/dm/pet-save-logic.ts#\\b": [["english-source",2,"reference: SRD trait names at the start of a block's line (Magic Resistance, Evasion), as monster-abilities.ts reads them"]],
@@ -4904,6 +4904,7 @@
     "lib/battlemap/place-features-logic.ts#re-word": [["english-extra",37,"the English words a place's layout names a board feature with (water and how deep, furniture, pillars, rubble, doors and stairs) and where it stands (readPlaceFeatures): an extra over the board the generator draws for every table; a layout in another language lays nothing, and its board is the one every table had before (arc run 2026-12-26, F43)"]],
     "lib/battlemap/declared-positions-logic.ts#re-word": [["english-extra",23,"the English placing words and feature nouns of where a combatant says they stand as a fight opens (readDeclaredPositions): an extra over the travel formation that places every table's tokens; unread, the formation stands as it did for every table (arc run 2026-12-26, F78)"]],
     "app/api/campaigns/[campaignId]/encounter/end-turn/route.ts#re-word": [["english-source",1,"the engine's own English refusal sentence (own-line-waits-logic.ts endTurnAnsweringLine), matched whole to carry it into the reader's language"]],
-    "app/campaigns/[campaignId]/TurnAnswering.tsx#str-eq": [["key",1,"the GM status's fixed states"]]
+    "app/campaigns/[campaignId]/TurnAnswering.tsx#str-eq": [["key",1,"the GM status's fixed states"]],
+    "lib/dm/direct-card-logic.ts#str-eq": [["key",2,"a transcript row's author type, a tool's own name and the engine's own statuses: the server's vocabulary, the same at every table (arc run 2026-12-26, the turn loop)"]]
   }
 }

@@ -1,3 +1,4 @@
+import { keptThroughRewrite, numbersIn } from "@/lib/dm/draft-keep-logic";
 import { withLanguage } from "@/lib/dm/table-language-logic";
 import { noteTurnCall, turnCallOptions } from "@/lib/dm/turn-fit";
 import { buildLinePrompt } from "@/lib/dm/safety-logic";
@@ -480,7 +481,18 @@ export async function enforceEngineBoundary(
   // splits back at its final paragraph break rather than collapsing to one
   // block and pushing every roll card above the whole message.
   const multiPart = turn.narrationParts.length > 1;
-  const paragraphs = corrected.split(/\n{2,}/).map((part) => part.trim()).filter(Boolean);
+  // A rewrite is one more correction round, and lost story the way the
+  // others did (arc run 2026-12-26, #8): what the first telling held before
+  // the first thing found wrong, where the rewrite does not tell it again,
+  // stays in front of it (draft-keep-logic.ts), with the lines it speaks.
+  const results = turn.conversation.flatMap((entry) => (entry.role === "tool" && typeof entry.content === "string" ? [entry.content] : []));
+  const whole = crossed.length ? corrected : keptThroughRewrite(narration, corrected, contradictions.map((entry) => entry.clause), numbersIn(results));
+  const keptText = whole.slice(0, whole.length - corrected.length);
+  const allSpoken = keptText ? [...spoken.filter((entry) => keptText.includes(entry.line)), ...respoken] : respoken;
+  if (keptText) {
+    console.warn(`[engine-boundary] turn ${turn.id}: kept ${keptText.trim().length} characters of the first telling that the rewrite did not tell again`);
+  }
+  const paragraphs = whole.split(/\n{2,}/).map((part) => part.trim()).filter(Boolean);
   turn.narrationParts.length = 0;
   if (multiPart && paragraphs.length > 1) {
     turn.narrationParts.push(
@@ -488,9 +500,9 @@ export async function enforceEngineBoundary(
       paragraphs[paragraphs.length - 1],
     );
     cutHandOff(turn, rekept);
-    return { spoken: respoken, ...told, fight: refight, guard: { outcome: "rewritten", kinds: found } };
+    return { spoken: allSpoken, ...told, fight: refight, guard: { outcome: "rewritten", kinds: found } };
   }
-  turn.narrationParts.push(corrected);
+  turn.narrationParts.push(whole);
   cutHandOff(turn, rekept);
-  return { spoken: respoken, ...told, fight: refight, guard: { outcome: "rewritten", kinds: found } };
+  return { spoken: allSpoken, ...told, fight: refight, guard: { outcome: "rewritten", kinds: found } };
 }

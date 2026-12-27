@@ -63,7 +63,10 @@ await test("The reported turn: the crossing told with no move is held back and s
   assert.equal(model.served(), 3);
   assert.equal(getCurrentLocation(world.campaignId)?.name, PASTURE, "the map did not follow the crossing");
   assert.ok(dm?.content.includes(after), `the telling after the move did not reach the table: ${dm?.content}`);
-  assert.ok(!dm?.content.includes(quote), `the arrival told with no move reached the table: ${dm?.content}`);
+  // The move made the crossing true, so the first telling stands in front of
+  // what followed it: nothing the turn told is lost to the correction (arc run
+  // 2026-12-26, src/lib/dm/draft-keep-logic.ts).
+  assert.ok(dm?.content.startsWith(told), `the crossing the move made true was lost: ${dm?.content}`);
 });
 
 await test("Not there yet: told again without the arrival, the party stays where the map has them.", async () => {

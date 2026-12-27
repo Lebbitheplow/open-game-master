@@ -10,7 +10,7 @@ import { dmQueuePausedFor, enqueueDmJob, onDmQueueDrained } from "@/lib/dm/queue
 import { listRecentMessages } from "@/lib/db/messages";
 import { getDmStatus, setDmStatus } from "@/lib/dm/status";
 import { settleTableWait, tableWaitTurnStarted, waitsForTable } from "@/lib/dm/table-wait";
-import { startDmTurn } from "@/lib/dm/turn";
+import { answersTableTalkOnly, startDmTurn } from "@/lib/dm/turn";
 import { hasHumanDm } from "@/lib/dm/viewer";
 import { lineAwaitsGm } from "@/lib/dm/ooc-question";
 import { registerDmWaker } from "@/lib/dm/wake";
@@ -138,7 +138,11 @@ export function requestDmTurn(campaignId: string): boolean {
     requested().delete(campaignId);
     // A table that waits for everyone opens its next window here, so a post
     // made while this turn writes counts for the next one.
-    tableWaitTurnStarted(campaignId, latestSeq(campaignId));
+    // A turn that only answers table talk put to the GM reads no move: the
+    // window stays, with the answers the table has already gathered in it.
+    if (!answersTableTalkOnly(campaignId)) {
+      tableWaitTurnStarted(campaignId, latestSeq(campaignId));
+    }
     await startDmTurn(campaignId);
   }, { kind: "turn" });
   return true;

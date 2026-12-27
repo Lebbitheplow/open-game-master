@@ -101,6 +101,16 @@ export async function answerModelCall(
 // when it is sent again, and dice that land start the turn's run anew.
 const refusedCalls = new WeakMap<DmTurn, Map<string, ToolError>>();
 
+// A call the loop carries out itself (a move, a scene cut, a person put on
+// the roster, a beat closed: turn.ts) changes the game as much as one run
+// above, and never passed through answerModelCall: a purchase refused for a
+// hero "not in this scene" was sent again after the move_party its refusal
+// asked for, and was answered from memory (arc run 2026-12-26, turn f9810f).
+// Every such call that goes through forgets the refusals here.
+export function forgetRefusals(turn: DmTurn): void {
+  refusedCalls.delete(turn);
+}
+
 export async function resolveModelCall(
   context: TurnContext,
   turn: DmTurn,
