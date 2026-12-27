@@ -12,7 +12,7 @@ import { suite } from "./lib/enforce-harness.mjs";
 
 const { test, finish } = suite("test-campaign-data");
 
-const { splitsFrom, lastSaid, seenTerrain, foeEnd } = await import("../src/lib/export/campaign-data-logic.ts");
+const { splitsFrom, lastSaid, seenTerrain, foeEnd, placesToTell, shopsOnce } = await import("../src/lib/export/campaign-data-logic.ts");
 const { handleNpcState } = await import("../src/lib/dm/npc-state-tools.ts");
 const { normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
 const { setStoryArc } = await import("../src/lib/db/campaigns.ts");
@@ -78,6 +78,37 @@ await test("how a fight left a combatant is read from its row, the fight's outco
   assert.equal(end({ outcome: "aborted" }), undefined, "a fight the lead cut short says nothing");
   assert.equal(end({ ally: true }), "stood");
   assert.equal(end({ ally: true, status: "dead" }), "killed");
+});
+
+await test("a place that is only a name is left out; a town known by its parts, a place written up and one a way leads to are told", () => {
+  const spot = (name, over = {}) => ({ id: name, name, parentName: null, visited: false, isCurrent: false, layoutDescription: "", connections: [], ...over });
+  // The run's map (arc run 2026-12-26): a town nobody "stood in" but in its
+  // parts, a cove the story only named, a place a misread move made.
+  const places = [
+    spot("Harrowmere"),
+    spot("Harrowmere wharf", { parentName: "Harrowmere", visited: true, connections: ["The Sunken Stair", "A lane with no record"] }),
+    spot("Dried Cove"),
+    spot("The Sunken Stair"),
+    spot("The Lighthouse", { layoutDescription: "Under the lamp." }),
+    spot("The Drowned Lair", { hidden: true }),
+    spot("The Shed"),
+    spot("Nowhere At All", { parentName: "Dried Cove" }),
+  ];
+  const told = placesToTell(places, (place) => place.name === "The Shed").map((place) => place.name);
+  assert.deepEqual(told, ["Harrowmere", "Harrowmere wharf", "The Sunken Stair", "The Lighthouse", "The Drowned Lair", "The Shed"]);
+  assert.deepEqual(placesToTell([spot("Dried Cove", { isCurrent: true })], () => false).length, 1, "where the party stands is told");
+});
+
+await test("a shop opened twice by one name and kind is one shop: the one with a keeper, else the one opened last", () => {
+  const shop = (name, kind, createdAt, keeper = false) => ({ name, kind, createdAt, keeper });
+  const all = [
+    shop("The Last Physic", "apothecary", "t1"),
+    shop("The Last Provisions", "general", "t1", true),
+    shop("The Last Provisions", "general", "t2", true),
+    shop("The Last Physic", "apothecary", "t3", true),
+    shop("the last physic", "smith", "t4"),
+  ];
+  assert.deepEqual(shopsOnce(all, (one) => one.keeper).map((one) => `${one.name} ${one.kind} ${one.createdAt}`), ["The Last Provisions general t2", "The Last Physic apothecary t3", "the last physic smith t4"]);
 });
 
 // ---- a table that split up, fought apart and met again ----
@@ -392,6 +423,21 @@ await test("what a person said is told a whole line at a time, not cut where the
   for (const data of [players(), gms()]) {
     assert.deepEqual(data.people.find((person) => person.id === tamsin.id).said, ["Rope, oil, pitons, and nothing else that moves on water.", "It's done"], data.copy);
   }
+});
+
+// ---- places and shops ----
+
+await test("a place the story only named is in nobody's copy, and a shop that stands twice is listed once", () => {
+  const cove = locations.insertKnownLocation({ campaignId: id, name: "Dried Cove" });
+  shops.insertShop(id, { locationId: mill.id, name: "Tamsin's Tackle", kind: "general" });
+  for (const data of [players(), gms()]) {
+    assert.ok(!data.places.some((entry) => entry.id === cove.id), `${data.copy}: a bare name is no place of the file`);
+    assert.ok(!data.realms[0].anchors[cove.id], "nor a spot on its map");
+    assert.ok(data.places.some((entry) => entry.name === "The Lighthouse"), "a place written up is told though nobody went");
+    const tackle = data.places.flatMap((entry) => entry.shops.filter((shop) => shop.name === "Tamsin's Tackle").map((shop) => [entry.id, shop.keeper]));
+    assert.deepEqual(tackle, [[docks.id, tamsin.id]], `${data.copy}: the shop with its keeper, once`);
+  }
+  assert.ok(gms().places.some((entry) => entry.id === lair.id), "a place the GM prepared and hid is the GM's to keep");
 });
 
 // ---- one person under two records ----

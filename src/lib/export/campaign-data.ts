@@ -31,7 +31,9 @@ import {
   emptyOpenChapter,
   foeEnd,
   lastSaid,
+  placesToTell,
   seenTerrain,
+  shopsOnce,
   splitsFrom,
   storyFrom,
   type BoardData,
@@ -136,7 +138,7 @@ function partyEver(campaignId: string, sheets: readonly CharacterSheet[]): Map<s
 
 function placesOf(campaign: Campaign, shown: readonly CampaignLocation[], people: ReadonlySet<string>, personId: (id: string) => string, gm: boolean): PlaceData[] {
   const byName = new Map(shown.map((place) => [textKey(place.name), place.id]));
-  const shops = listShops(campaign.id);
+  const shops = shopsOnce(listShops(campaign.id), (shop) => people.has(personId(shop.keeperNpcId)));
   return shown.map((place) => {
     const known = gm || place.visited || place.isCurrent;
     return {
@@ -363,8 +365,15 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
   const messages = listAllMessages(campaignId);
   const marks = codexMarks(campaignId);
   const every = listLocations(campaignId).sort((a, b) => Number(a.createdAt > b.createdAt) - Number(a.createdAt < b.createdAt));
-  // A place the GM took out of the players' Codex is out of their copy too.
-  const places = gm ? every : placesShownToPlayers(every).filter((place) => !marks.get(markKey("place", place.id))?.hidden);
+  const party = getParty(campaignId);
+  const allShops = listShops(campaignId);
+  const awayAt = new Set(party.away.map((group) => textKey(group.place)));
+  // A place the GM took out of the players' Codex is out of their copy too,
+  // and a place that is only a name is in nobody's (placesToTell).
+  const places = placesToTell(
+    gm ? every : placesShownToPlayers(every).filter((place) => !marks.get(markKey("place", place.id))?.hidden),
+    (place) => awayAt.has(textKey(place.name)) || allShops.some((shop) => shopStandsAt(shop, place)),
+  );
   const shown = new Set(places.map((place) => place.id));
   const byName = new Map(places.flatMap((place) => [...place.aliases, place.name].map((name) => [textKey(name), place] as const)));
   const placeNamed = (name: string): PlaceRefData => {
@@ -407,7 +416,6 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
     const line = message.authorType === "system" && message.glyph === "system-party" ? readTableLine(message.content, roster) : null;
     return line ? [{ at: message.createdAt, line }] : [];
   });
-  const party = getParty(campaignId);
   const settings = campaign.gameSettings;
   const everyChapter = listChapters(campaignId);
   const chapters = everyChapter.filter((chapter) => !emptyOpenChapter(chapter));

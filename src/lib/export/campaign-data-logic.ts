@@ -8,6 +8,8 @@
 // goes away takes the next number.
 import type { AppearanceTheme } from "@/lib/appearance-themes";
 import { withoutDeadNote } from "../dm/entity-logic.ts";
+import { textKey } from "../language/text-logic.ts";
+import { placeTree } from "../overworld/places.ts";
 import type { StoryArc } from "@/lib/dm/arc-logic";
 import type { SplitLine } from "@/lib/dm/party-split-logic";
 import type { AbilityScores } from "@/lib/schemas/sheet";
@@ -486,6 +488,56 @@ export function storyFrom(
 // one, with nothing in it (arc run 2026-12-26, F209).
 export function emptyOpenChapter(chapter: { status: string; title: string; summary: string }): boolean {
   return chapter.status === "open" && !chapter.title.trim() && !chapter.summary.trim();
+}
+
+// The places a file tells of: every place on record but one that is only a
+// name. Nobody ever stood in it (not visited, not where anyone is, and no
+// part of it stood in), nothing is written of it, nobody prepared it (a
+// hidden mark), nothing stands there (`holds`: a shop, a group of the party)
+// and no way leads to it from a place that is told. A place the story only
+// named, or one a misread move made and nobody reached, was a place of its
+// own on a reader's map, with a road to it (arc run 2026-12-26, F208). A
+// town known only as what holds the places the party stood in is told: its
+// parts are.
+export function placesToTell<T extends { id: string; name: string; parentName?: string | null; visited: boolean; isCurrent: boolean; hidden?: boolean; layoutDescription: string; connections: string[] }>(
+  places: readonly T[],
+  holds: (place: T) => boolean,
+): T[] {
+  const tree = placeTree([...places]);
+  const byName = new Map(places.map((place) => [textKey(place.name), place.id]));
+  const told = new Set(places.filter((place) => place.visited || place.isCurrent || place.hidden || place.layoutDescription.trim() !== "" || holds(place)).map((place) => place.id));
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const place of places) {
+      if (!told.has(place.id)) {
+        continue;
+      }
+      for (const id of [tree.parentOf.get(place.id), ...place.connections.map((name) => byName.get(textKey(name)))]) {
+        if (id && !told.has(id)) {
+          told.add(id);
+          grew = true;
+        }
+      }
+    }
+  }
+  return places.filter((place) => told.has(place.id));
+}
+
+// Each shop once. A table that opened one shop twice (the same name and
+// kind at two places: a generated one and the narrator's own for the same
+// keeper) had both in the file; the one with a keeper is the shop, else the
+// one opened last, where the story went on.
+export function shopsOnce<T extends { name: string; kind: string; createdAt: string }>(shops: readonly T[], kept: (shop: T) => boolean): T[] {
+  const best = new Map<string, T>();
+  for (const shop of shops) {
+    const key = `${textKey(shop.name)}|${shop.kind}`;
+    const known = best.get(key);
+    if (!known || Number(kept(shop)) > Number(kept(known)) || (kept(shop) === kept(known) && shop.createdAt > known.createdAt)) {
+      best.set(key, shop);
+    }
+  }
+  const chosen = new Set(best.values());
+  return shops.filter((shop) => chosen.has(shop));
 }
 
 // A player's board: a square nobody of the party ever saw is blank.
