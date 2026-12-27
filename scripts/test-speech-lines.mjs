@@ -284,6 +284,49 @@ await test("A line stored under a person its passage never names is nobody's aga
   assert.ok(hero.id && corl.id);
 });
 
+await test("A planned person the table already tracks under a shorter name is that person: no second row, and the planned name is theirs.", async () => {
+  // The run's pair (arc run 2026-12-26, F207): the table met "Hobb", the
+  // plan then named "Ferryman Hobb", the reader gave him a line by that name
+  // and a second person was registered.
+  const table = await openWorld({ gameSettings: { ttsEnabled: false } });
+  model.pointAt(table);
+  const hero = table.addHero({ name: "Pip Tansy", class: "rogue", level: 3 });
+  const hobb = npcs.upsertNpc({ campaignId: table.campaignId, name: "Hobb", gender: "Male", trait: "A weathered old ferryman who has rowed this lake for forty years." });
+  setStoryArc(
+    table.campaignId,
+    normalizeStoryArc({
+      premise: "A drowned bell rings again.",
+      beats: [{ text: "Cross the lake.", status: "active", act: 1 }, { text: "Go under.", act: 1 }],
+      cast: [
+        { name: "Ferryman Hobb", role: "the town's ferryman and reluctant ally", agenda: "Row his dead son back across." },
+        { name: "Young Hobb", role: "Hobb's young son, who walked into the water", agenda: "Be found." },
+      ],
+    }),
+  );
+  const people = () => npcs.listNpcs(table.campaignId).map((npc) => npc.name).sort();
+  // The reader names him as the plan does; the line is the tracked Hobb's.
+  model.script([reply({ text: "Hobb looks at the lake and then back. “Three. Since the bell stopped.”" })]);
+  model.claims([[{ kind: "speaker", name: "Ferryman Hobb", quote: "Three. Since the bell stopped." }]]);
+  const told = await model.turn(table, "Who has gone in?", hero.id);
+  assert.deepEqual(told.speech, [{ line: "Three. Since the bell stopped.", speaker: { kind: "npc", id: hobb.id, name: "Hobb" } }]);
+  assert.deepEqual(people(), ["Hobb"]);
+  const offered = model.readerRequests.at(-1).messages[1].content;
+  assert.match(offered, /for Hobb \(also: Ferryman Hobb\)/, "one speaker, with the planned name as another name of his");
+  assert.doesNotMatch(offered, /plan:\w+" for Ferryman Hobb/);
+  // The narrator registering the planned name updates the one row and links it to the plan.
+  const set = await table.invoke("set_npc", { name: "Ferryman Hobb", location: "the wharf" });
+  assert.equal(set.result?.npc, "Hobb", set.error);
+  const row = npcs.getNpcByName(table.campaignId, "Ferryman Hobb");
+  assert.deepEqual([row.id, row.location, row.aliases, Boolean(row.arcCastId)], [hobb.id, "the wharf", ["Ferryman Hobb"], true]);
+  assert.equal(row.agency.goals.ambition, "Row his dead son back across.", "the plan's agenda is his");
+  // Somebody the record does not call that is somebody else.
+  const son = await table.invoke("set_npc", { name: "Young Hobb", gender: "Male" });
+  assert.equal(son.result?.npc, "Young Hobb", son.error);
+  assert.deepEqual(people(), ["Hobb", "Young Hobb"]);
+  model.pointAt(world);
+  table.close();
+});
+
 await test("A person's prose is read from its words: structure at every table, pronouns at an English one.", () => {
   const text = "Marla looks up. She smiles. “Sit.”";
   assert.deepEqual(personLines(world.campaign(), text), [], "an Italian table follows no English pronoun");

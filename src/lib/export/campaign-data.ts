@@ -8,7 +8,7 @@ import { publicEncounter } from "@/lib/db/encounter-view";
 import { listEndedFights, listEnemies, type Encounter } from "@/lib/db/encounters";
 import { listLocations, type CampaignLocation } from "@/lib/db/locations";
 import { listAllMessages, type CampaignMessage } from "@/lib/db/messages";
-import { listCastNpcs, listNpcs, type Npc } from "@/lib/db/npcs";
+import { listCastNpcs, listNpcs, sameTitledNpc, type Npc } from "@/lib/db/npcs";
 import { overworldView } from "@/lib/db/overworld";
 import { getParty } from "@/lib/db/party";
 import { listQuests } from "@/lib/db/quests";
@@ -133,7 +133,7 @@ function partyEver(campaignId: string, sheets: readonly CharacterSheet[]): Map<s
   return ever;
 }
 
-function placesOf(campaign: Campaign, shown: readonly CampaignLocation[], people: ReadonlySet<string>, gm: boolean): PlaceData[] {
+function placesOf(campaign: Campaign, shown: readonly CampaignLocation[], people: ReadonlySet<string>, personId: (id: string) => string, gm: boolean): PlaceData[] {
   const byName = new Map(shown.map((place) => [textKey(place.name), place.id]));
   const shops = listShops(campaign.id);
   return shown.map((place) => {
@@ -153,7 +153,7 @@ function placesOf(campaign: Campaign, shown: readonly CampaignLocation[], people
       shops: known
         ? shops
             .filter((shop) => shopStandsAt(shop, place))
-            .map((shop) => ({ name: shop.name, kind: shop.kind, size: shop.size, keeper: people.has(shop.keeperNpcId) ? shop.keeperNpcId : null }))
+            .map((shop) => ({ name: shop.name, kind: shop.kind, size: shop.size, keeper: people.has(personId(shop.keeperNpcId)) ? personId(shop.keeperNpcId) : null }))
         : [],
       ...(gm && place.hidden && !place.visited ? { hidden: true as const } : {}),
     };
@@ -180,9 +180,34 @@ function realmsOf(campaignId: string, shown: ReadonlySet<string>, gm: boolean): 
     });
 }
 
-function peopleOf(campaign: Campaign, reader: ExportReader, messages: readonly CampaignMessage[], shown: ReadonlySet<string>, gm: boolean, budget: PictureBudget): PersonData[] {
+// The people of the file, and for a table that holds one person under two
+// records (a name, and that name with a title beside it: db/npcs.ts
+// sameTitledNpc) which record each of them is told under: the older one.
+// The rows stay two at the table, where only the lead merges people; a
+// reader of the file meets one person, with both names and everything
+// either record holds.
+function peopleOf(
+  campaign: Campaign,
+  reader: ExportReader,
+  messages: readonly CampaignMessage[],
+  shown: ReadonlySet<string>,
+  gm: boolean,
+  budget: PictureBudget,
+): { people: PersonData[]; toldAs: Map<string, string> } {
   const book = readCodexBook(campaign, { userId: reader.userId, steersStory: gm, storyteller: gm && reader.storytellerSecrets });
   const rows = new Map(listCastNpcs(campaign.id).map((npc) => [npc.id, npc]));
+  const listed = book.entries.flatMap((entry) => {
+    const npc = entry.kind === "person" ? rows.get(entry.id) : undefined;
+    return npc ? [{ entry, npc }] : [];
+  });
+  const byAge = [...listed].sort((a, b) => Number(a.npc.createdAt > b.npc.createdAt) - Number(a.npc.createdAt < b.npc.createdAt));
+  const toldAs = new Map<string, string>();
+  byAge.forEach((later, index) => {
+    const earlier = byAge.slice(0, index).find((one) => sameTitledNpc(one.npc, later.npc));
+    if (earlier) {
+      toldAs.set(later.npc.id, toldAs.get(earlier.npc.id) ?? earlier.npc.id);
+    }
+  });
   const said = new Map<string, string[]>();
   for (const message of messages) {
     if (!message.speech?.length) {
@@ -192,30 +217,44 @@ function peopleOf(campaign: Campaign, reader: ExportReader, messages: readonly C
     // that stands was read at the table, and only its quotes are read here.
     for (const { line, speaker } of utterancesOf(message.content, message.speech)) {
       if (speaker.kind === "npc") {
-        said.set(speaker.id, [...(said.get(speaker.id) ?? []), line]);
+        const id = toldAs.get(speaker.id) ?? speaker.id;
+        said.set(id, [...(said.get(id) ?? []), line]);
       }
     }
   }
-  return book.entries.flatMap((entry) => {
-    const npc = entry.kind === "person" ? rows.get(entry.id) : undefined;
-    if (!npc) {
-      return [];
-    }
-    const last = entry.seen?.last.placeId ?? null;
-    const seenAt = entry.places.map((place) => place.id).filter((id) => shown.has(id));
-    return [
-      {
+  const people = listed
+    .filter(({ npc }) => !toldAs.has(npc.id))
+    .map(({ entry, npc }) => {
+      const twins = listed.filter((one) => toldAs.get(one.npc.id) === npc.id);
+      const records = [{ entry, npc }, ...twins];
+      // Where the story named them, the place it named them at last being
+      // the last of the list.
+      const latest = records.reduce((best, one) => ((one.entry.seen?.last.seq ?? -1) > (best.entry.seen?.last.seq ?? -1) ? one : best));
+      const last = latest.entry.seen?.last.placeId ?? null;
+      const seenAt = [...new Set(records.flatMap((one) => one.entry.places.map((place) => place.id)))].filter((id) => shown.has(id));
+      const first = <T,>(pick: (npc: Npc) => T): T => pick(records.find((one) => Boolean(pick(one.npc)))?.npc ?? npc);
+      const aliases = [...new Set(records.flatMap((one) => [one.npc.name, ...one.npc.aliases]))].filter((name) => textKey(name) !== textKey(npc.name));
+      return {
         id: npc.id,
         name: npc.name,
-        gender: npc.gender,
-        race: npc.race,
-        portrait: portraitOf(npc.portraitUrl, budget),
+        gender: first((one) => one.gender),
+        race: first((one) => one.race),
+        portrait: portraitOf(first((one) => one.portraitUrl), budget),
         seenAt: last && seenAt.includes(last) ? [...seenAt.filter((id) => id !== last), last] : seenAt,
         said: lastSaid(said.get(npc.id) ?? []),
-        ...(gm ? { role: npc.role, attitude: npc.attitude, trait: npc.trait, whereabouts: npc.location, ...(entry.unknown ? { unknown: true as const } : {}) } : {}),
-      },
-    ];
-  });
+        ...(gm
+          ? {
+              ...(aliases.length ? { aliases } : {}),
+              role: first((one) => one.role),
+              attitude: npc.attitude,
+              trait: first((one) => one.trait),
+              whereabouts: first((one) => one.location),
+              ...(records.every((one) => one.entry.unknown) ? { unknown: true as const } : {}),
+            }
+          : {}),
+      };
+    });
+  return { people, toldAs };
 }
 
 function boardOf(campaign: Campaign, map: BattleMap | null, gm: boolean): BoardData | null {
@@ -250,12 +289,13 @@ function fightOf(
   ever: ReadonlyMap<string, { id: string; name: string }>,
   people: ReadonlyMap<string, string>,
   cast: ReadonlyMap<string, Npc>,
+  personId: (id: string) => string,
   place: PlaceRefData | null,
 ): FightData {
   const map = getBattleMapForEncounter(fight.id);
   const enemies = listEnemies(fight.id);
   const rows = new Map(enemies.map((enemy) => [enemy.id, enemy]));
-  const persons = new Map(enemies.map((enemy) => [enemy.id, enemy.npcId ?? ""]));
+  const persons = new Map(enemies.map((enemy) => [enemy.id, enemy.npcId ? personId(enemy.npcId) : ""]));
   const view = publicEncounter(fight, enemies, { enemyNumbers: gm, hiddenRefIds: map ? listHiddenRefIds(map.id) : [] });
   // The initiative order holds everyone who fought; a fight that ended before
   // there was one has its after-the-fight card.
@@ -327,7 +367,9 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
   };
   const portraits: PictureBudget = { remaining: PORTRAIT_CHARS, skipped: 0 };
   const heroes = sheets.filter((sheet) => !sheet.summon).map((sheet) => heroOf(sheet, portraits));
-  const people = peopleOf(campaign, reader, messages, shown, gm, portraits);
+  const { people, toldAs } = peopleOf(campaign, reader, messages, shown, gm, portraits);
+  // The id a person of the file goes by, for a record of theirs told under another.
+  const personId = (id: string) => toldAs.get(id) ?? id;
   const names = new Map(people.map((person) => [person.id, person.name]));
   const ever = partyEver(campaignId, sheets);
   const cast = new Map(listCastNpcs(campaignId).map((npc) => [npc.id, npc]));
@@ -340,6 +382,7 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
       ever,
       names,
       cast,
+      personId,
       // A fight from before its place was kept: the last place a passage had
       // moved the party to by the time it was over.
       placeById(fight.locationId ?? moves.filter((message) => message.createdAt <= fight.updatedAt).at(-1)?.locationId),
@@ -376,7 +419,7 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
     party: heroes,
     shared: { copper: party.copper, items: party.inventory.map((item) => ({ name: item.name, qty: item.qty })) },
     realms: realmsOf(campaignId, shown, gm),
-    places: placesOf(campaign, places, new Set(names.keys()), gm),
+    places: placesOf(campaign, places, new Set(names.keys()), personId, gm),
     people,
     quests: questsVisibleTo(listQuests(campaignId), gm).map((quest) => ({
       id: quest.id,
@@ -391,7 +434,7 @@ export function collectCampaignData(campaignId: string, reader: ExportReader): C
     // The act under way counts as played before its chapter has a name.
     story: storyFrom(campaign.storyArc, everyChapter, gm, (entry) => {
       const row = castRows.find((npc) => npc.arcCastId === entry.id) ?? castRows.find((npc) => [npc.name, ...npc.aliases].some((name) => textKey(name) === textKey(entry.name)));
-      return row && names.has(row.id) ? row.id : null;
+      return row && names.has(personId(row.id)) ? personId(row.id) : null;
     }),
     portraitsLeftOut: portraits.skipped,
   };

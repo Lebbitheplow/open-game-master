@@ -13,7 +13,9 @@ import { getCurrentLocation } from "@/lib/db/locations";
 import { listActiveFacts } from "@/lib/db/facts";
 import { renderWitnessNote } from "@/lib/dm/witness-logic";
 import {
+  describedAs,
   getNpcByName,
+  rememberNpcAlias,
   listCastNpcs,
   listNpcs,
   nearestNpcName,
@@ -25,6 +27,7 @@ import {
   type Attitude,
   type Npc,
 } from "@/lib/db/npcs";
+import { sameUnderTitle } from "@/lib/dm/entity-logic";
 import { companionNpcFor } from "@/lib/db/companion-npcs";
 import { meetNpc } from "@/lib/dm/party-bonds";
 import { attractionFromTold, attractionWords, openToMore, TOLD_ATTRACTION } from "@/lib/attraction";
@@ -200,15 +203,23 @@ function bootstrapAgency(
   if (!npc.agency.personality) {
     patch.personality = derivePersonality(npc.name, npc.attitude, npc.trait);
   }
+  // The plan's person by the same name, by a name the row already answers
+  // to, or by the row's name with a title beside it that the row's own words
+  // bear out ("Ferryman Corl" for Corl, "a weathered old ferryman"): the
+  // planner named the cast after the table had met them, and a second row
+  // was made for the longer name (arc run 2026-12-26, F207).
+  const answersTo = new Set([npc.name, ...npc.aliases].map(textKey));
   const cast = !npc.arcCastId
     ? campaign.storyArc?.cast?.find(
         (entry) =>
           entry.status !== "gone" &&
-          textKey(entry.name) === textKey(npc.name),
+          (answersTo.has(textKey(entry.name)) || sameUnderTitle({ name: entry.name, described: entry.role }, { name: npc.name, described: describedAs(npc) })),
       )
     : undefined;
   if (cast) {
     patch.arcCastId = cast.id;
+    // Their planned name is another name of theirs from here on.
+    rememberNpcAlias(npc.id, cast.name);
   }
   const goals = { ...npc.agency.goals };
   let goalsChanged = false;
@@ -267,7 +278,7 @@ export function handleSetNpc(campaign: Campaign, rawArguments: string): ToolResu
   }
   // gender is optional so an update need not restate it, which leaves a
   // registration free to forget it: the result then asks, never refuses.
-  const before = getNpcByName(campaign.id, args.name);
+  const before = getNpcByName(campaign.id, args.name, args.trait ?? "");
   const untold = !args.gender && !before;
   // A race the SRD list does not have is left unrecorded and said so, never
   // refused: registering the NPC matters more than their face.

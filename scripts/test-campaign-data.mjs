@@ -394,6 +394,35 @@ await test("what a person said is told a whole line at a time, not cut where the
   }
 });
 
+// ---- one person under two records ----
+
+await test("a table that holds one person twice, by a name and by that name with their title, is told of one person", () => {
+  // The run's pair (arc run 2026-12-26, F207), as a campaign played before
+  // the fix holds it: two rows, a line under each, a shop kept by the second.
+  const corl = npcs.upsertNpc({ campaignId: id, name: "Corl", gender: "Male", trait: "A weathered old ferryman who has rowed this lake for forty years." });
+  const twin = npcs.upsertNpc({ campaignId: id, name: "Second Row" });
+  getDatabase().prepare(`UPDATE npcs SET name = 'Ferryman Corl', created_at = ? WHERE id = ?`).run(new Date(Date.now() + 1000).toISOString(), twin.id);
+  npcs.markNpcMet(corl.id);
+  npcs.markNpcMet(twin.id);
+  const line = (speaker, content, said) => messages.insertCampaignMessage({ campaignId: id, seq: allocateSeq(id), authorType: "dm", content, speech: [{ line: said, speaker }] });
+  line({ kind: "npc", id: corl.id, name: "Corl" }, 'Corl ships his oars. "The big boat\'s still afloat."', "The big boat's still afloat.");
+  line({ kind: "npc", id: twin.id, name: "Ferryman Corl" }, 'Corl looks at the lake. "All three heard it. Every one."', "All three heard it. Every one.");
+  shops.insertShop(id, { locationId: docks.id, name: "The Ferry Shed", kind: "general", keeperNpcId: twin.id });
+  for (const data of [players(), gms()]) {
+    const told = data.people.filter((person) => /Corl/.test(person.name));
+    assert.deepEqual(told.map((person) => [person.id, person.name, person.said]), [[corl.id, "Corl", ["The big boat's still afloat.", "All three heard it. Every one."]]], data.copy);
+    assert.equal(data.places.find((entry) => entry.id === docks.id).shops.find((shop) => shop.name === "The Ferry Shed").keeper, corl.id, "what the second record keeps is his");
+    assert.ok(!JSON.stringify(data).includes(twin.id), "the second record's id is nowhere in the file");
+  }
+  assert.deepEqual(gms().people.find((person) => person.id === corl.id).aliases, ["Ferryman Corl"]);
+  assert.equal(players().people.find((person) => person.id === corl.id).aliases, undefined, "another name is the GM's to know");
+  // Somebody the record does not call that stays a person of their own.
+  const son = npcs.upsertNpc({ campaignId: id, name: "Young Corl", trait: "Corl's young son" });
+  npcs.markNpcMet(son.id);
+  assert.notEqual(son.id, corl.id);
+  assert.ok(players().people.some((person) => person.id === son.id && person.name === "Young Corl"));
+});
+
 // ---- the story: what was planned, what the table was told ----
 
 await test("the GM's copy holds the story plan and its villain; a player's holds the acts the table was told", () => {

@@ -109,6 +109,9 @@ export type PersonData = {
   // The last few things they said, as the table read them.
   said: string[];
   // GM's copy only: what they do and how they feel can be the story's secret.
+  // `aliases`: the other names they have gone by, a second record of the same
+  // person among them ("Ferryman Corl" for Corl).
+  aliases?: string[];
   role?: string;
   attitude?: string;
   trait?: string;

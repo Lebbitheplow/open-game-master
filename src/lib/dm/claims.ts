@@ -5,7 +5,7 @@ import { aiPlaysSheet, commanderOf } from "@/lib/dm/companion-command";
 import { conscienceOn, consciousCompanions } from "@/lib/dm/conscience";
 import { getActiveEncounter, listEnemies, orderEntryId } from "@/lib/db/encounters";
 import { budgetApplies } from "@/lib/dm/action-budget";
-import { listCastNpcs } from "@/lib/db/npcs";
+import { listCastNpcs, npcNamedIn } from "@/lib/db/npcs";
 import { listFactions } from "@/lib/db/factions";
 import { getSheetById } from "@/lib/db/sheets";
 import { justRested } from "@/lib/db/clock";
@@ -328,10 +328,22 @@ export function speakerRoster(
     taken.add(textKey(sheet.name));
   }
   for (const entry of planned?.cast ?? []) {
-    if (entry.status !== "gone" && entry.name.trim() && !taken.has(textKey(entry.name))) {
-      roster.set(`plan:${entry.id}`, { kind: "npc", id: "", name: entry.name.trim() });
-      taken.add(textKey(entry.name));
+    if (entry.status === "gone" || !entry.name.trim() || taken.has(textKey(entry.name))) {
+      continue;
     }
+    // A planned person the table already tracks, under an alias or under
+    // their name with a title beside it (db/npcs.ts npcNamedIn), is that
+    // person: the planned name rides as another name of theirs. Listed as a
+    // speaker of their own, "Ferryman Corl" was given the tracked Corl's
+    // lines and registered as a second person (arc run 2026-12-26, F207).
+    const tracked = npcNamedIn(npcs, entry.name, entry.role);
+    const known = tracked ? roster.get(tracked.id) : undefined;
+    if (known) {
+      known.aliases = [...(known.aliases ?? []), entry.name.trim()];
+    } else {
+      roster.set(`plan:${entry.id}`, { kind: "npc", id: "", name: entry.name.trim() });
+    }
+    taken.add(textKey(entry.name));
   }
   return roster;
 }

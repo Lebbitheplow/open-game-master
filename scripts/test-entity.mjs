@@ -11,6 +11,7 @@ import {
   mergeAliases,
   nameSimilarity,
   normalizeName,
+  sameUnderTitle,
   tokensOf,
 } from "../src/lib/dm/entity-logic.ts";
 
@@ -145,6 +146,33 @@ test("mergeAliases dedupes on the normalized form and bounds growth", () => {
   assert.deepEqual(mergeAliases(["Marla"], "  "), ["Marla"]);
   const many = Array.from({ length: 12 }, (_, index) => `Name${index}`);
   assert.equal(mergeAliases(many, "Overflow").length, 12);
+});
+
+test("a tracked name with a title beside it is the same person when the record calls them that, and only then", () => {
+  // The run's pair (arc run 2026-12-26, F207), with Corl's own trait.
+  const corl = { name: "Corl", described: "A weathered old ferryman who has rowed this lake for forty years; quiet, economical with words, and grieving." };
+  const same = (name, described = "") => sameUnderTitle({ name, described }, corl);
+  assert.ok(same("Ferryman Corl"));
+  assert.ok(same("ferryman corl"), "case aside");
+  assert.ok(sameUnderTitle({ name: "Corl the ferryman", described: "" }, { name: "Corl", described: "the old ferryman of the lake" }), "the role after the name, each word of it in his own line");
+  assert.ok(!same("Corl the ferryman"), "a word his line never uses is no title of his");
+  assert.ok(sameUnderTitle(corl, { name: "Ferryman Corl", described: "" }), "either way round");
+  // Somebody else: nothing in Corl's own line calls him that.
+  assert.ok(!same("Young Corl", "Corl's young son, who walked into the water"), "what is said of the longer name proves nothing");
+  assert.ok(!same("Jorin Corl"));
+  assert.ok(!same("Captain Corl"));
+  assert.ok(!same("Corl"), "the same name is the exact tier's, not a title");
+  assert.ok(!same("Ferryman"), "a title alone names nobody");
+  assert.ok(!same("Ferryman Corlan"));
+  assert.ok(!same("Corl Ferryman Aldous"), "the name is not at one end");
+  // A relative named in a line is written with a capital: never a title.
+  assert.ok(!sameUnderTitle({ name: "Sabine Hollis", described: "" }, { name: "Hollis", described: "brother of Sabine, is the whole watch" }));
+  // The shorter name's own words are what count, whichever side it is on.
+  assert.ok(sameUnderTitle({ name: "Hobb", described: "the ferryman who rows the evening crossing" }, { name: "Ferryman Hobb", described: "" }));
+  assert.ok(!sameUnderTitle({ name: "Hobb", described: "" }, { name: "Ferryman Hobb", described: "a ferryman" }));
+  // Another language reads the same way where it writes common nouns small.
+  assert.ok(sameUnderTitle({ name: "Il traghettatore Corl", described: "" }, { name: "Corl", described: "il vecchio traghettatore del lago" }));
+  assert.ok(!sameUnderTitle({ name: "Fährmann Corl", described: "" }, { name: "Corl", described: "Ein alter Fährmann am See" }), "nouns with capitals: left to the lead, as before");
 });
 
 console.log(`test-entity: ${passed} tests passed`);
