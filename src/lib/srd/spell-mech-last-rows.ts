@@ -108,8 +108,16 @@ export const SRD_LAST_ROWS: Record<string, SpellMech> = {
   },
   imprisonment: {
     resolution: "save", save: "wis", noDamage: true,
-    condition: { name: "imprisoned" },
-    note: "The chosen prison (burial, chaining, hedged prison, minimus containment, slumber) is the caster's to narrate; the creature is out of the fight until the spell is dispelled.",
+    condition: {
+      name: "imprisoned (burial)",
+      variants: ["imprisoned (burial)", "imprisoned (chaining)", "imprisoned (hedged prison)", "imprisoned (minimus containment)", "imprisoned (slumber)"],
+      // Chains restrain and sleep is unconsciousness; the other three shut
+      // the creature away where nothing reaches it.
+      choices: { chaining: ["restrained"], slumber: ["unconscious"] },
+    },
+    sparesSaved: true,
+    dispelLevel: 9,
+    note: "Pass condition: burial, hedged prison or minimus containment (shut away: no actions, and nothing can target it), chaining (restrained, and it cannot move or be moved, but it still acts and can be attacked) or slumber (asleep, and it cannot be awoken). A creature that saves is immune to this caster's Imprisonment. Only a 9th-level Dispel Magic ends it.",
   },
   maze: {
     resolution: "save", save: "int", noDamage: true,

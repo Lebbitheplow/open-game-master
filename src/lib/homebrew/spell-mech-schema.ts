@@ -188,6 +188,7 @@ export const spellMechSchema = z.object({
   // a workshop copy's later turns dealt nothing.
   repeatDice: dice.optional(),
   sparesSaved: z.boolean().optional(),
+  dispelLevel: z.number().int().min(1).max(9).optional(),
   stormDice: dice.optional(),
   targetTypes: words(14).optional(),
   immuneTypes: words(14).optional(),

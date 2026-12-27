@@ -189,7 +189,7 @@ export function castAtPet(campaign: Campaign, turn: DmTurn, args: CastAtPetArgs,
     if ("error" in prepared) {
       return prepared;
     }
-    const withstood = prepared.repeats ? withstoodProblem(campaign, { spell: prepared.name, caster: { id: prepared.enemy.id, name: prepared.enemy.displayName }, target: pet }) : null;
+    const withstood = withstoodProblem(campaign, { spell: prepared.name, caster: { id: prepared.enemy.id, name: prepared.enemy.displayName }, target: pet, holding: prepared.repeats === true });
     if (withstood) {
       return withstood;
     }

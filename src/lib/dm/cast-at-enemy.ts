@@ -8,6 +8,8 @@
 // of cast-tools.ts, which re-exports it; this module imports mutations (for
 // the slot spend) and must never be imported by it.
 
+import { hitDiceOf } from "@/lib/bestiary/hit-points-logic";
+import { targetUnits } from "@/lib/dm/cast-materials";
 import { withstoodMark, withstoodProblem } from "@/lib/dm/spell-withstood";
 import { castMarked, markCast } from "@/lib/dm/cast-bonus";
 import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
@@ -176,7 +178,10 @@ export function handleCastAtEnemy(
   if (isSheetFoe(enemy) && !hostileTo(encounter, { kind: "sheet", id: sheet.id }, { kind: "sheet", id: enemy.id })) {
     return { error: `${enemy.displayName} fights on ${sheet.name}'s side: cast_at_enemy does not aim at an ally. Nothing was spent.`, refused: "rules" };
   }
-  const barred = castBarred(campaign, turn.id, { characterId: sheet.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), ...(args.damageType ? { swapType: args.damageType } : {}), via }, sheets, sheetsById);
+  // Imprisonment's component is priced by the Hit Dice of the creature it is
+  // cast at, which its own block or sheet tells.
+  const units = targetUnits(spellFactsFor(args.spell, spellAuthorsFor(campaign)), (isSheetFoe(enemy) ? sheetsById.get(enemy.id)?.level : undefined) ?? hitDiceOf(enemy.stats).count);
+  const barred = castBarred(campaign, turn.id, { characterId: sheet.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), ...(args.damageType ? { swapType: args.damageType } : {}), ...units, via }, sheets, sheetsById);
   if (barred) {
     return barred;
   }
@@ -384,7 +389,7 @@ export function handleCastAtEnemy(
   // already heats, wherever it is now. Neither is held to the range from the
   // caster a new casting is.
   const held = Boolean(mech?.repeat) && textKey(sheet.concentratingOn ?? "") === textKey(spellName);
-  const withstood = held ? withstoodProblem(campaign, { spell: spellName, caster: sheet, target: { name: enemy.displayName, conditions: enemy.conditions, conditionMeta: enemy.conditionMeta } }) : null;
+  const withstood = withstoodProblem(campaign, { spell: spellName, caster: sheet, target: { name: enemy.displayName, conditions: enemy.conditions, conditionMeta: enemy.conditionMeta }, holding: held });
   if (withstood) {
     return withstood;
   }
@@ -440,6 +445,7 @@ export function handleCastAtEnemy(
       // A Scribe's damage type swap is the guard's to judge (ar-ws-awakened.ts).
       ...(args.damageType ? { swapType: args.damageType } : {}),
       ...(outsideFree ? { freeFits: false } : {}),
+      ...units,
       via,
       reason: (args.reason ?? "").slice(0, 200),
     }),

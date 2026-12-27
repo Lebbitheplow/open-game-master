@@ -954,4 +954,93 @@ await test("Shield answers a creature's spell attack and takes back what its hit
   }
 });
 
+// Imprisonment: "if it succeeds, it is immune to this spell if you cast it
+// again"; Chaining "restrained ... and it can't move or be moved by any
+// means"; Slumber "falls asleep and can't be awoken"; "A dispel magic spell
+// can end the spell only if it is cast as a 9th-level spell."
+await test("Imprisonment's five prisons are five states, a creature that saved is immune, and only a 9th-level Dispel Magic ends one", async () => {
+  const [foe, other] = await stage(2);
+  prepare(wizard, "Imprisonment", "Dispel Magic", "Thunderwave");
+  world.patch(wizard.id, { gold: 0, equipment: [...sheetOf(wizard).equipment, { name: "Likeness component", qty: 1, worth: 50000 }] });
+  // The casting's minute is over: its spell is resolved on this turn.
+  const cast = (target, condition, die) => {
+    const sheet = sheetOf(wizard);
+    const slots = structuredClone(sheet.spellcasting);
+    slots.slots[9].used = 0;
+    world.patch(wizard.id, { spellcasting: slots, conditions: ["casting complete"], conditionMeta: { "casting complete": { spell: "Imprisonment", source: wizard.id, slotLevel: 9, untilTurnEndOf: wizard.id, turnBegun: true } } });
+    return call(wizard, "cast_at_enemy", { characterId: wizard.id, targetEnemyId: target.id, spell: "Imprisonment", level: 9, ...(condition ? { condition } : {}) }, die);
+  };
+  // "A special component worth at least 500 gp per Hit Die of the target."
+  const likeness = (worth) => world.patch(wizard.id, { equipment: [...sheetOf(wizard).equipment.filter((item) => item.name !== "Likeness component"), { name: "Likeness component", qty: 1, worth }] });
+  // The Hand, before anyone is aimed at, asks for one worth a single Hit Die.
+  const facts = { ...bundledSpellFacts("Imprisonment"), castingTime: "action" };
+  const spells = { imprisonment: { level: 9, school: "Abjuration", castingTime: "1 action", range: "30 feet", concentration: false, desc: "", higherLevel: "", facts } };
+  const card = () => deriveHand(sheetOf(wizard), undefined, { spells }).find((entry) => entry.name === "Imprisonment").disabled;
+  likeness(499);
+  assert.match(String(card()), /worth 500 gp/);
+  likeness(500);
+  assert.equal(card(), null);
+  kit.setEnemy(foe.id, { stats: { hitDice: "20d8+60" } });
+  likeness(9999);
+  assert.match((await cast(foe, "burial", 2)).error, /worth 10000 gp/, "twenty Hit Dice");
+  likeness(10000);
+  assert.match((await cast(foe, null, 2)).error, /burial.*chaining.*hedged prison.*minimus containment.*slumber/);
+  const strikes = async () => {
+    kit.freshRound();
+    kit.enemyTurn(foe.id);
+    world.dice(15, 15, 3, 3, 3, 3);
+    const out = await world.invoke("enemy_attack", { enemyId: foe.id, targetCharacterId: friend.id });
+    world.clearDice();
+    return out;
+  };
+  const struck = (target = foe) => call(friend, "pc_attack", { characterId: friend.id, attacks: [{ targetEnemyId: target.id, weapon: "Longsword" }] }, 2, 2);
+  const free = () => kit.setEnemy(foe.id, { conditions: [], conditionMeta: {} });
+  kit.place(foe.id, 4, 5);
+
+  for (const prison of ["burial", "hedged prison", "minimus containment"]) {
+    ok(await cast(foe, prison, 2));
+    assert.deepEqual(kit.enemy(foe.id).conditions, [`imprisoned (${prison})`]);
+    assert.equal((await strikes()).ok, false, `${prison}: it acts`);
+    assert.equal((await struck()).ok, false, `${prison}: nothing reaches it`);
+    free();
+  }
+
+  ok(await cast(foe, "chaining", 2));
+  assert.deepEqual(kit.enemy(foe.id).conditions, ["imprisoned (chaining)", "restrained"]);
+  ok(await struck());
+  ok(await strikes());
+  kit.place(wizard.id, 3, 5);
+  ok(await call(wizard, "cast_at_enemy", { characterId: wizard.id, targetEnemyId: foe.id, spell: "Thunderwave", level: 1 }, 2, 2, 2));
+  const { x, y } = kit.token(foe.id);
+  assert.deepEqual([x, y], [4, 5], "nothing moves it");
+
+  const dispel = (level, ...dice) => call(wizard, "cast_at_enemy", { characterId: wizard.id, targetEnemyId: foe.id, spell: "Dispel Magic", level }, ...dice);
+  assert.match(JSON.stringify(await dispel(8, 20)), /only a Dispel Magic cast from a slot of level 9/);
+  assert.ok(kit.enemy(foe.id).conditions.includes("restrained"));
+  free();
+
+  ok(await cast(foe, "slumber", 2));
+  assert.deepEqual(kit.enemy(foe.id).conditions, ["imprisoned (slumber)", "unconscious", "prone"]);
+  ok(await struck());
+  assert.ok(kit.enemy(foe.id).conditions.includes("unconscious"), "a blow does not wake it");
+  const slots = structuredClone(sheetOf(wizard).spellcasting);
+  slots.slots[9].used = 0;
+  world.patch(wizard.id, { spellcasting: slots });
+  ok(await dispel(9));
+  assert.deepEqual(kit.enemy(foe.id).conditions, ["prone"], "awake, and still on the ground");
+
+  // The one that saves is left alone by this caster for good.
+  ok(await cast(other, "burial", 20));
+  assert.match((await cast(other, "burial", 2)).error, /immune to it if they cast it again/);
+
+  // From a creature, on a character.
+  foeCasts(foe, [["Imprisonment", 9]]);
+  kit.freshRound();
+  kit.enemyTurn(foe.id);
+  world.dice(2);
+  ok(await world.invoke("cast_at_player", { characterId: friend.id, casterEnemyId: foe.id, spell: "Imprisonment", condition: "chaining" }));
+  world.clearDice();
+  assert.deepEqual(sheetOf(friend).conditions, ["imprisoned (chaining)", "restrained"]);
+});
+
 await finish();

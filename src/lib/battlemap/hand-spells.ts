@@ -14,6 +14,7 @@ import { translate, type Locale } from "@/lib/messages-logic";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
+import { targetUnits } from "@/lib/dm/cast-materials";
 import { bonusCastOf, castComponents, casterStateProblem, grantCastsFree, grantedCastOf, materialPlan, silenceRefusal, slotPlan, turnCharge } from "@/lib/dm/cast-rules";
 import { castingAbilityMod, healAdditions, healModifier } from "@/lib/dm/heal-bonus";
 import { spellAttackLines } from "@/lib/battlemap/hand-attack-lines";
@@ -450,7 +451,9 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   const components = castComponents(sheet, facts, grantedCastOf(sheet, name, facts), undefined);
   // The material as this caster needs it, too: none for a feature that casts
   // without it, whatever the spell prints.
-  const material = materialPlan(sheet, components.facts, { inFight: true, slotLevel: slotLevel ?? fact.level });
+  // A component priced by the target's Hit Dice is asked for one here, before
+  // anyone is aimed at; the cast counts them.
+  const material = materialPlan(sheet, components.facts, { inFight: true, slotLevel: slotLevel ?? fact.level, ...targetUnits(components.facts, 1) });
   const slotRefusal =
     !stored && fact.level > 0 && !slot && !free?.free
       ? free?.spent

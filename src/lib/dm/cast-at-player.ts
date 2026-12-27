@@ -1,4 +1,5 @@
 import { actionUsed, effectUsed, foeTarget, namedUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
+import { laidBeside } from "@/lib/srd/spell-choice-extras";
 import { hitPointsNow, shrinkMaximum, speakDeath, unmovedByWord, wordOfDeath } from "@/lib/dm/creature-word";
 import { withstoodMark, withstoodProblem } from "@/lib/dm/spell-withstood";
 import { canAct } from "@/lib/dm/can-act";
@@ -167,7 +168,7 @@ export function layEnemyCondition(
     // Evil and Good: a fiend "can't charm, frighten, or possess the
     // target"); unnamed, a fiend's Charm Person charmed the warded paladin.
     const first = handleSetCondition(campaign, turn.id, fresh, { condition, sourceEnemyId: use.enemy.id }, reason, { spellEffect });
-    const also = (use.spellCondition.also ?? []).filter((name) => name.toLowerCase() !== condition.toLowerCase());
+    const also = laidBeside(use.spellCondition, condition).filter((name) => name.toLowerCase() !== condition.toLowerCase());
     const landed = also.filter((name) => !("error" in handleSetCondition(campaign, turn.id, getSheetById(sheet.id) ?? fresh, { condition: name, sourceEnemyId: use.enemy.id }, reason, { spellEffect })));
     return landed.length && !("error" in first) ? { ...first, alsoApplied: landed } : first;
   }
@@ -481,7 +482,7 @@ function castAtPlayer(
       return { error: `${immuneLine(sheet.name, prepared)} Nothing was spent; ${prepared.enemy.displayName} may target someone else or do something else.`, retry: true };
     }
     // Saved against this casting of Eyebite already (spell-withstood.ts).
-    const withstood = prepared.repeats ? withstoodProblem(campaign, { spell: prepared.name, caster: { id: prepared.enemy.id, name: prepared.enemy.displayName }, target: getSheetById(sheet.id) ?? sheet }) : null;
+    const withstood = withstoodProblem(campaign, { spell: prepared.name, caster: { id: prepared.enemy.id, name: prepared.enemy.displayName }, target: getSheetById(sheet.id) ?? sheet, holding: prepared.repeats === true });
     if (withstood) {
       return withstood;
     }

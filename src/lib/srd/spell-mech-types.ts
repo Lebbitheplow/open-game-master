@@ -252,6 +252,9 @@ export type SpellMech = {
   // A creature that saved against the casting is not its target again
   // (Eyebite): src/lib/dm/spell-withstood.ts.
   sparesSaved?: boolean;
+  // The lowest slot a Dispel Magic ends the spell from, with no check that
+  // could do it for a lower one (Imprisonment: 9th): src/lib/dm/dispel.ts.
+  dispelLevel?: number;
   // What that later effect deals by itself, whatever slot the spell was cast
   // from, with no attack roll (Witch Bolt's beam): src/lib/dm/witch-bolt.ts.
   repeatDice?: string;
