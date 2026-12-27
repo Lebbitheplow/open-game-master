@@ -6299,6 +6299,25 @@ const bench2Titles = {};
     }
     bench2.autofail[viewport] = { id: table.id, name: wren.name };
   }
+  // act-milestone-line (190): an act has just ended at a table the AI
+  // narrates, and its end brought both heroes the experience for a level
+  // (src/lib/dm/story-xp.ts). The table reads so under the act's close, as
+  // arc.ts announceActs tells it. One table per viewport.
+  bench2.actMilestone = {};
+  for (const viewport of ["desktop", "phone"]) {
+    const table = tableFor(`Act's End Table (${viewport})`, world.owner, player, { dmMode: "ai" });
+    const grusha = sheets.createSheet(table.id, world.owner.id, 5, heroInput({ name: "Grusha Ashtusk", class: "barbarian", level: 5, maxHp: 55 }));
+    const pip = sheets.createSheet(table.id, player.id, 5, heroInput({ name: "Pip Tansy", class: "rogue", level: 5, maxHp: 33 }));
+    const { awardActMilestone } = await import("../../src/lib/dm/story-xp.ts");
+    const line = awardActMilestone(table.id, 1, 1);
+    if (!line || ![grusha, pip].every((hero) => sheets.getSheetById(hero.id).xp >= 14_000)) {
+      throw new Error(`the act's end did not bring both heroes to level 6: ${line}`);
+    }
+    for (const content of ['Act I, "What the Water Remembered", comes to a close. You traced the drowned bell to the undercroft below the ferry house, and came back up with its name.', line]) {
+      messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "system", glyph: "cue-bell", content });
+    }
+    bench2.actMilestone[viewport] = { id: table.id, line };
+  }
   // hand-share (140): the turn of a companion the lead commands, on the
   // lead's own board. On a short board the turn's heading gives way, and the
   // plate still has to say whose stats it shows.

@@ -763,6 +763,22 @@ export function slainFoeNames(campaignId: string, since: string): string[] {
   return rows.map((row) => row.name);
 }
 
+// The foes of the fights that ended since `since` and were worth
+// experience, by the names they fought under: what a later award's reason is
+// read against, so a fight the server paid is not paid again under its foes'
+// names (src/lib/dm/story-xp.ts). An ally on the board is worth none and is
+// not among them.
+export function listPaidFoeNames(campaignId: string, since: string): string[] {
+  const rows = getDatabase()
+    .prepare(
+      `SELECT enemy.display_name AS name FROM encounter_enemies enemy
+       JOIN encounters fight ON fight.id = enemy.encounter_id
+       WHERE fight.campaign_id = ? AND fight.kind = 'fight' AND fight.status = 'ended' AND fight.updated_at >= ? AND enemy.xp > 0`,
+    )
+    .all(campaignId, since) as Array<{ name: string }>;
+  return rows.map((row) => row.name);
+}
+
 // A prepared encounter's overrides: this one is called Snik, that one has
 // 3 hit points. Written before anybody has acted, so the stat snapshot
 // keeps the printed block. The damage a creature already carries stays

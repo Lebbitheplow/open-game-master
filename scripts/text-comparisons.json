@@ -1781,6 +1781,7 @@
     "lib/dm/ai-gate.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/ai-gate.ts#toLowerCase": [["key",1,"ability abbreviation (tool argument)"]],
     "lib/dm/ai-gate.ts#toUpperCase": [["display",1,"ability abbreviation shown in a roll note"]],
+    "lib/dm/story-xp-logic.ts#re-word": [["key",2,"the reasons the server itself writes for its own XP awards (\"encounter victory\", \"encounter ended: ...\", \"chapter N milestone\", \"act N milestone\"): engine vocabulary, never text a person or a model writes"]],
     "lib/dm/aoe-damage-tool.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/aoe-damage.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/aoe-shape.ts#[a-z]": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],

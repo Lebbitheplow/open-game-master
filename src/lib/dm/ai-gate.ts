@@ -60,6 +60,7 @@ import { gearFromHomebrewData } from "@/lib/homebrew/item-data";
 import { unrevealedLine } from "@/lib/dm/mutation-math";
 import { enemyHoldsItem } from "@/lib/dm/gear-ground";
 import { listAuditSince } from "@/lib/db/sheet-audit";
+import { storyAwardGate } from "@/lib/dm/story-xp";
 import { textKey } from "@/lib/language/text-logic";
 import { conditionUsed, effectUsed, foeTarget, healingOnParts, keptTarget, namedUsed, rollAbility, rollSkill, saveSaid, sheetTarget, thrownSaid, unnamedTarget, unseenTarget, type RollTarget } from "@/lib/roll-parts";
 
@@ -202,7 +203,8 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     case "award_xp":
     case "party_award": {
       const twice = fightXpTwice(ctx, name, args);
-      return twice ? { result: twice } : { args: rawArguments };
+      // Then by the foes' names, and sized by level (story-xp.ts).
+      return twice ? { result: twice } : storyAwardGate(ctx, name, args, rawArguments);
     }
     // Loot answers a find, never a look or a count of one's own purse; a party
     // moves when a player says it goes (player-word.ts).
