@@ -198,8 +198,13 @@ export function probes(rig, shared) {
         equipment: [{ name: "Shortsword", qty: 1, equipped: true }, { name: "Dagger", qty: 1, equipped: true }],
       }, "a blade in each hand");
       const [enemy] = await stage(who);
+      // Each casting on a turn whose free object interaction is already
+      // spent: with it unspent the server puts a blade away and casts
+      // (cast-guard.ts), and full hands would refuse nothing.
+      const { budgetFor } = await import("../../src/lib/dm/turn-budget.ts");
       const cast = (spell) => {
-        kit.freshTurn();
+        const encounter = { ...world.encounter(), turnBudget: null };
+        kit.saveEncounter({ ...encounter, turnBudget: { ...budgetFor(encounter, who.id, 1), interaction: { what: "a door", weapons: 0 } } });
         return call("pc_attack", { characterId: who.id, targetEnemyId: enemy.id, spell }, [15, 4]);
       };
       const bound = await cast("Chill Touch");
