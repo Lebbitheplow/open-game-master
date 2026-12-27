@@ -142,11 +142,15 @@ await test("one batch's facts on a subject all stay, while an earlier batch's fa
 await test("a fact shown to the extraction call is not superseded by subject; one not shown still is", () => {
   const shownTable = table("Shown");
   const [shownFact] = recordExtractedFacts(shownTable, [{ category: "party", subject: "Kara", fact: "Kara is sworn to the Grey Guard." }], "chapter");
-  const [unshown] = recordExtractedFacts(shownTable, [{ category: "npc", subject: "Maren", fact: "Maren rows the ferry." }], "chapter");
+  const [unshown] = recordExtractedFacts(shownTable, [{ category: "world", subject: "the ferry", fact: "The ferry runs at dawn and at dusk." }], "chapter");
+  // Who a person is outlasts the news about them (fact-logic.ts
+  // foundingFactKept): the fact that introduced Maren stands, shown or not.
+  const [founding] = recordExtractedFacts(shownTable, [{ category: "npc", subject: "Maren", fact: "Maren rows the ferry." }], "chapter");
   recordExtractedFacts(
     shownTable,
     [
       { category: "party", subject: "Kara", fact: "Kara means to return with rope and a lantern." },
+      { category: "world", subject: "the ferry", fact: "A storm holed the hull on the rocks below the weir." },
       { category: "npc", subject: "Maren", fact: "Maren waits at the landing every dawn." },
     ],
     "chapter",
@@ -154,6 +158,7 @@ await test("a fact shown to the extraction call is not superseded by subject; on
   );
   assert.equal(getFactById(shownFact.id).status, "active");
   assert.equal(getFactById(unshown.id).status, "superseded");
+  assert.equal(getFactById(founding.id).status, "active");
 });
 
 await test("a chapter close retires what its summary call replaces or lists, and nothing of another campaign", async () => {
