@@ -56,6 +56,7 @@ import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { deleteCharacterRelationships, moveCharacterRelationships } from "@/lib/db/relationships";
 import { openJoinerBonds } from "@/lib/dm/party-bonds";
 import { afterLevelUp } from "@/lib/dm/level-up-followers";
+import { correctSheet } from "@/lib/dm/sheet-correction";
 import { requestProblem } from "@/lib/schemas/request-problem-logic";
 
 const fromLibrarySchema = z.object({
@@ -604,6 +605,14 @@ export async function PATCH(
   } else {
     sheet = typeof body.characterId === "string" ? getSheetById(body.characterId) : getSheetForUser(campaignId, context.user.id);
     if (sheet && (sheet.campaignId !== campaignId || sheet.userId !== context.user.id || sheet.isCompanion)) {
+      // Another hero's sheet, named by whoever runs the story: the
+      // correction the refusal below sends players to ask for, made by the
+      // code the sheet's Adjust dialog uses (src/lib/dm/sheet-correction.ts).
+      // The lead who followed that message here was told the hero was not
+      // theirs (arc run, F19).
+      if (sheet.campaignId === campaignId && steersStory(context)) {
+        return correctSheet(context, sheet, body, t);
+      }
       return Response.json({ error: t("That is not one of your characters.") }, { status: 404 });
     }
   }
@@ -646,10 +655,17 @@ export async function PATCH(
     );
   }
   if (!levelingUp && patchedKeys.some((key) => !cosmeticKeys.has(key))) {
+    // Whoever runs the story corrects their own hero's numbers as they
+    // correct anyone's, audited the same way.
+    if (steersStory(context) && !companionPortrait) {
+      return correctSheet(context, sheet, body, t);
+    }
+    // Says who adjusts the rest at THIS table and where: the message named
+    // the party lead at a table a person runs too, and no door at all.
+    const who = context.campaign.dmUserId ? "the Game Master" : "the party lead";
     return Response.json(
       {
-        error:
-          "Only portrait, notes, backstory, personality, and hopes for the story can be changed here outside of a level-up. Ask the party lead to adjust other stats.",
+        error: `Only portrait, notes, backstory, personality, and hopes for the story can be changed here outside of a level-up. Ask ${who} to adjust other stats: they can from this hero's sheet, or by sending this same request with "characterId": "${sheet.id}".`,
       },
       { status: 403 },
     );
