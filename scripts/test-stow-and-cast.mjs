@@ -23,7 +23,7 @@ const ARMED = [
   { name: "Shield", qty: 1, equipped: true },
   { name: "Chain Mail", qty: 1, equipped: true },
 ];
-const tobin = world.addHero(cleric(3, { name: "Tobin", proficiencies: TRAINED, equipment: ARMED, spellcasting: { cantrips: ["Guidance", "Sacred Flame"], prepared: ["Bless"] } }));
+const tobin = world.addHero(cleric(3, { name: "Tobin", proficiencies: TRAINED, equipment: ARMED, spellcasting: { cantrips: ["Guidance", "Sacred Flame"], prepared: ["Bless", "Detect Magic"] } }));
 const pip = world.addHero({ name: "Pip", class: "rogue", level: 3, maxHp: 24, proficiencies: TRAINED });
 const held = () => world.sheet(tobin.id).equipment.filter((item) => item.equipped).map((item) => item.name);
 const rearm = () => world.patch(tobin.id, { equipment: ARMED });
@@ -71,6 +71,20 @@ await test("with the interaction already spent, the hands are full and the cast 
   assert.equal(out.ok, false);
   assert.match(out.error, /Guidance needs a free hand for its gestures, and both of Tobin's hands are full/);
   assert.deepEqual(held(), ["Warhammer", "Shield", "Chain Mail"]);
+  await kit.endFight();
+});
+
+await test("a casting held across turns puts the weapon away as it begins, as one finished at once does", async () => {
+  rearm();
+  await kit.fight(1, { heroFaces: { [tobin.id]: 19, [pip.id]: 3 }, enemyFace: 1 });
+  kit.giveTurn(tobin.id);
+  kit.freshTurn();
+  const out = await world.invoke("use_spell_slot", { characterId: tobin.id, spell: "Detect Magic", ritual: true });
+  assert.equal(out.ok, true, out.error);
+  assert.ok(out.result.roundsLeft > 0, `the ritual was to be held across turns: ${JSON.stringify(out.result).slice(0, 300)}`);
+  assert.match(out.result.stowed ?? "", /Tobin puts Warhammer away to free a hand for the spell/, JSON.stringify(out.result).slice(0, 400));
+  assert.deepEqual(held(), ["Shield", "Chain Mail"]);
+  assert.equal(world.encounter().turnBudget.interaction?.what, "Warhammer");
   await kit.endFight();
 });
 
