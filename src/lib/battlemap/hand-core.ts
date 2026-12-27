@@ -6,6 +6,7 @@ import type { SpellFacts } from "@/lib/srd/spell-facts";
 import {
   spendAction,
   spendAttack,
+  thirstingRefusal,
   type AttackSpendOptions,
   type TurnBudget,
 } from "@/lib/dm/action-budget";
@@ -905,6 +906,9 @@ export function attackGate(
     `${who} has already made all ${allowed} of their attack${allowed === 1 ? "" : "s"} this turn. They cannot attack again; move, take a bonus action, or end their turn.`
   ) {
     return { reason: tp("{name} has already made all {count} of their attack this turn. They cannot attack again; move, take a bonus action, or end their turn.", "{name} has already made all {count} of their attacks this turn. They cannot attack again; move, take a bonus action, or end their turn.", { name: who, count: allowed }), spent: true };
+  }
+  if (error === thirstingRefusal(who)) {
+    return { reason: t("{name} has made the attacks of their Attack action. Thirsting Blade adds a second one with the pact weapon, after a first one with it, and none with anything else.", { name: who }), spent: true };
   }
   if (error === `${who} has already used their action this turn, so they cannot take the Attack action.`) {
     return { reason: t("{name} has already used their action this turn, so they cannot take the Attack action.", { name: who }), spent: true };

@@ -13,7 +13,7 @@ import { settleAttackDie } from "@/lib/dm/forced-save";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { d20Expression, rollExpression, type RollResult } from "@/lib/dice";
 import type { RollVisibility } from "@/lib/battlemap/fx-plan";
-import { attacksLeft } from "@/lib/dm/action-budget";
+import { attacksLeft, pactSwingOnly } from "@/lib/dm/action-budget";
 import { attackRecord, recordTargetAc, type AttackRecord, type DamageAsk } from "@/lib/dm/attack-record";
 import { hitSwing, judgeSwing, missSwing, type SwingScene } from "@/lib/dm/attack-swing";
 import { landSwingBlow } from "@/lib/dm/attack-blow";
@@ -142,7 +142,7 @@ export function rollPcAttack(plan: AttackPlan, strike: Strike, mote: HeldMote | 
     ...(budget && attacksLeft(budget) > 0 && budget.attacksMade > 0
       ? {
           attacksRemaining: attacksLeft(budget),
-          extraAttack: `${sheet.name} has ${attacksLeft(budget)} more attack${attacksLeft(budget) === 1 ? "" : "s"} this turn: one more entry each in pc_attack's attacks, before ending their turn.`,
+          extraAttack: `${sheet.name} has ${attacksLeft(budget)} more attack${attacksLeft(budget) === 1 ? "" : "s"} this turn${pactSwingOnly(budget) ? ", with the pact weapon" : ""}: one more entry each in pc_attack's attacks, before ending their turn.`,
         }
       : {}),
   });

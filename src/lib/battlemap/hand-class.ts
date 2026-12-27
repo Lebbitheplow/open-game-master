@@ -16,7 +16,7 @@ import { translate } from "@/lib/messages-logic";
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
 import { hasOpenHandTechnique, hurlProblem, OPEN_HAND_NOT_FLURRY } from "@/lib/dm/attack-choice-rules";
-import { inspirationProblem, strokeOfLuckProblem } from "@/lib/dm/attack-features";
+import { inspirationProblem, strokeOfLuckProblem, swingBasis } from "@/lib/dm/attack-features";
 import { weaponAttackProfile, type AttackProfile } from "@/lib/dm/attack-logic";
 import { dmgWithType } from "@/lib/battlemap/hand";
 import { handsRuling, longRangeTilesOf } from "@/lib/dm/attack-rules";
@@ -227,7 +227,6 @@ export function bonusStrikeCards(
   t: T = enT,
 ): HandCard[] {
   const derived = computeSheetDerived(sheet);
-  const profs = sheet.proficiencies.weapons;
   const cards: HandCard[] = [];
   const standing = standingGate(sheet, turn, "bonus", t);
   // A two-handed weapon is not swung at all with a shield on the arm, as
@@ -254,10 +253,11 @@ export function bonusStrikeCards(
     feat: { shape?: (profile: AttackProfile) => AttackProfile; refusal: string } | null = null,
     engineFeature?: string,
   ): HandCard => {
+    const basis = swingBasis(sheet, { displayName: weapon, srd, unarmed: srd === null }, derived);
     const made = weaponAttackProfile(
-      derived,
-      profs,
-      { displayName: weapon, srd, unarmed: srd === null },
+      basis.derived,
+      basis.weapons,
+      basis.resolved,
       { riders, martialArts: martialArtsApplies(sheet), worn: magicItemRiders(sheet.equipment, sheet).weaponRiders },
     );
     const profile = feat?.shape ? feat.shape(made) : made;
@@ -267,7 +267,7 @@ export function bonusStrikeCards(
     // action's cards read them (hand-attack-lines.ts): a raging Frenzy card
     // left the Rage bonus out.
     const line = attackDamageLine({ sheet, turn, profile, riders, kind: "weapon" });
-    const rolled = attackRollLine(sheet, profile.toHit, aura, profile);
+    const rolled = attackRollLine(sheet, profile.toHit, aura, profile, undefined, t);
     const notes = [...line.notes, ...rolled.notes];
     const card: HandCard = {
       id: `attack:${textKey(weapon)}:${bonusAttack.replace(/\s+/g, "-")}${key ? `:${key}` : ""}`,

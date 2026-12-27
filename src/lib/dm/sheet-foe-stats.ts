@@ -17,6 +17,7 @@
 import type { EnemyAttack, EnemyStats } from "@/lib/bestiary/statblock";
 import { deriveCr } from "@/lib/bestiary/derive-cr";
 import { resolveAttackWeapon, weaponAttackProfile } from "@/lib/dm/attack-logic";
+import { swingBasis } from "@/lib/dm/attack-features";
 import { enemyStatsFromSummon, sheetCreatureType } from "@/lib/dm/summon-rules";
 import { attacksAllowedFor } from "@/lib/dm/turn-budget";
 import { acBreakdownFor, computeSheetDerived, sheetSize as lineageSize } from "@/lib/srd";
@@ -40,7 +41,8 @@ function weaponAttack(sheet: CharacterSheet, derived: ReturnType<typeof computeS
     });
     // Swung as pc_attack swings it: a worn item's bonus (a pair of wraps,
     // Bracers of Archery) and Martial Arts only out of armor.
-    const profile = weaponAttackProfile(derived, sheet.proficiencies.weapons, resolved, {
+    const basis = swingBasis(sheet, resolved, derived);
+    const profile = weaponAttackProfile(basis.derived, basis.weapons, basis.resolved, {
       riders: combatRiders(sheet),
       martialArts: martialArtsApplies(sheet),
       worn: magicItemRiders(sheet.equipment, sheet).weaponRiders,

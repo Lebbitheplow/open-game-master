@@ -350,4 +350,164 @@ await test("One with Shadows works in the dim ring of a lamp and not in its brig
   }
 });
 
+// ---- The warlock's Hand and pact ----
+
+const pactCaster = (t, known = ["Hex"], extra = {}) =>
+  t.hero({ class: "warlock", level: 5, equipment: worn("Component pouch"), spellcasting: { ability: "cha", slots: { 3: { max: 2, used: 0 } }, known, prepared: [], cantrips: [] }, ...extra, abilities: { cha: 18, ...(extra.abilities ?? {}) } });
+const slotsUsed = (t, who) => t.sheet(who).spellcasting.slots[3].used;
+
+await test("An invocation's at-will spells are on the Hand of a warlock who knows none of them, and play for no slot", async () => {
+  const t = await rig.table();
+  const who = pactCaster(t);
+  picks(t, who, "Invocation: Armor of Shadows", "Invocation: Eldritch Sight", "Invocation: Fiendish Vigor", "Invocation: Chains of Carceri");
+  const [foe] = await t.fight([who]);
+  const slots = JSON.stringify(t.sheet(who).spellcasting);
+  const { named, targets } = hand.deal(t, who);
+  for (const spell of ["Mage Armor", "Detect Magic", "False Life", "Hold Monster"]) {
+    assert.equal(named(spell).length, 1, `${spell}: ${named(spell).length} cards`);
+    assert.equal(named(spell)[0].disabled, null, spell);
+    assert.equal(named(spell)[0].resource, "Free · at will", spell);
+  }
+  assert.equal(named("Mage Armor")[0].target, "self", "Armor of Shadows is for the warlock alone");
+  assert.ok(targets(named("Hold Monster")[0]).includes(foe.id));
+  const out = await hand.play(t, who, "spell:mage armor");
+  assert.equal(out.ok, true, out.error);
+  assert.equal(t.has(who, "mage armor"), true);
+  t.freshTurn();
+  const sight = await t.invoke("use_spell_slot", { characterId: who.id, spell: "Detect Magic" });
+  assert.equal(sight.ok, true, sight.error);
+  assert.equal(JSON.stringify(t.sheet(who).spellcasting), slots, "a slot was spent");
+});
+
+await test("An invocation cast from a slot once a long rest is one card, the spell's, which spends both", async () => {
+  const t = await rig.table();
+  const who = pactCaster(t);
+  picks(t, who, "Invocation: Thief of Five Fates");
+  const [foe] = await t.fight([who]);
+  const before = hand.deal(t, who);
+  assert.equal(before.cards.some((card) => card.id.startsWith("feature:invocation_")), false, "a second card that only ticks the counter");
+  assert.match(before.card("spell:bane").resource, /Uses 1\/1/);
+  const out = await hand.play(t, who, "spell:bane", { aim: foe.id, choices: { shares: [foe.id] } }, [2]);
+  assert.equal(out.ok, true, out.error);
+  assert.equal(t.used(who, "invocation_thief_of_five_fates"), 1);
+  assert.equal(slotsUsed(t, who), 1);
+  t.freshTurn();
+  assert.match(hand.deal(t, who).card("spell:bane").disabled ?? "open", /spent until a long rest/);
+});
+
+await test("An at-will invocation spares the slot of a warlock who has the spell on a list too, on themselves", async () => {
+  const t = await rig.table();
+  const who = pactCaster(t, ["Mage Armor"]);
+  const friend = t.hero({ class: "fighter", level: 5 });
+  picks(t, who, "Invocation: Armor of Shadows");
+  const self = await t.invoke("cast_buff", { characterId: who.id, spell: "Mage Armor", targetCharacterIds: [who.id] });
+  assert.equal(self.ok, true, self.error);
+  assert.equal(slotsUsed(t, who), 0, "the slot paid for a casting at will");
+  const other = await t.invoke("cast_buff", { characterId: who.id, spell: "Mage Armor", targetCharacterIds: [friend.id] });
+  assert.equal(other.ok, true, other.error);
+  assert.equal(slotsUsed(t, who), 1);
+});
+
+const SIMPLE = { weapons: ["simple"], armor: ["light"], tools: [], saves: [], skills: [], expertise: [], languages: [] };
+const bladelock = (t, names, equipment = [{ name: "Longsword", qty: 1, equipped: true, pact: "bonded" }, { name: "Dagger", qty: 1, equipped: true }]) => {
+  const who = t.hero({ class: "warlock", level: 5, proficiencies: SIMPLE, equipment, abilities: { str: 8, dex: 12, cha: 18 } });
+  picks(t, who, "Pact Boon: Pact of the Blade", ...names);
+  return who;
+};
+
+await test("The pact weapon's card shows the bonus the swing rolls: its proficiency and Hex Warrior's Charisma", async () => {
+  // STR -1, proficiency +3, CHA +4.
+  for (const [names, bonus] of [[[], 2], [["Hex Warrior"], 7]]) {
+    const t = await rig.table();
+    const who = bladelock(t, names);
+    const [foe] = await t.fight([who]);
+    const card = hand.deal(t, who).card("attack:longsword");
+    assert.equal(card.toHit, bonus, `the card says ${card.toHit}`);
+    const swing = await t.swing(who, foe, [12, 4], { weapon: "Longsword" });
+    assert.equal(swing.ok, true, swing.error);
+    assert.equal(swing.result.rolled, 12 + bonus, JSON.stringify(swing.result));
+
+  }
+});
+
+await test("Thirsting Blade's second attack is the pact weapon's: no dagger, no shove, and none after a first attack with a dagger", async () => {
+  const LONG = { weapon: "Longsword" };
+  const KNIFE = { weapon: "Dagger" };
+  for (const [what, first, second, opens] of [
+    ["pact, pact", LONG, LONG, true],
+    ["pact, dagger", LONG, KNIFE, false],
+    ["dagger, pact", KNIFE, LONG, false],
+  ]) {
+    const t = await rig.table();
+    const who = bladelock(t, ["Invocation: Thirsting Blade"]);
+    const [foe] = await t.fight([who]);
+    assert.equal((await t.swing(who, foe, [12, 4], first)).ok, true);
+    const card = hand.deal(t, who).card(`attack:${second.weapon.toLowerCase()}`);
+    assert.equal(card.disabled === null, opens, `${what}: the card says ${card.disabled}`);
+    const swing = await t.swing(who, foe, [12, 4], second);
+    assert.equal(swing.ok, opens, `${what}: ${swing.error}`);
+    if (!opens) assert.match(swing.error, /Thirsting Blade/);
+    if (opens) assert.equal((await t.swing(who, foe, [12, 4], LONG)).ok, false, "a third attack");
+  }
+  const t = await rig.table();
+  const who = bladelock(t, ["Invocation: Thirsting Blade"]);
+  const [foe] = await t.fight([who]);
+  assert.equal((await t.swing(who, foe, [12, 4], LONG)).ok, true);
+  const shove = await t.invoke("take_action", { characterId: who.id, action: "shove", targetEnemyId: foe.id }, [15, 2]);
+  assert.equal(shove.ok, false, "a shove in place of the pact weapon's second attack");
+  assert.equal((await t.swing(who, foe, [12, 4], LONG)).ok, true, "the refused shove took the pact weapon's attack");
+});
+
+await test("A fighter's Extra Attack still takes any weapon with Thirsting Blade beside it", async () => {
+  const t = await rig.table();
+  const who = t.hero({ class: "fighter", level: 10, classes: [{ id: "fighter", subclass: "", level: 5 }, { id: "warlock", subclass: "", level: 5 }], equipment: [{ name: "Longsword", qty: 1, equipped: true, pact: "bonded" }, { name: "Dagger", qty: 1, equipped: true }] });
+  picks(t, who, "Pact Boon: Pact of the Blade", "Invocation: Thirsting Blade");
+  t.patch(who, { features: [...t.sheet(who).features, { name: "Extra Attack", description: "" }] });
+  const [foe] = await t.fight([who]);
+  assert.equal((await t.swing(who, foe, [12, 4], { weapon: "Dagger" })).ok, true);
+  const second = await t.swing(who, foe, [12, 4], { weapon: "Dagger" });
+  assert.equal(second.ok, true, second.error);
+});
+
+await test("Every word of the pact's cards goes through the reader's language", async () => {
+  const marked = (key, vars = {}) => `<${key.replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? "")}>`;
+  for (const equipment of [undefined, []]) {
+    const t = await rig.table();
+    const who = bladelock(t, [], equipment);
+    await t.fight([who]);
+    const cards = hand.deal(t, who, marked).cards.filter((card) => card.id.startsWith("feature:pact-of-the-blade"));
+    assert.ok(cards.length, "no pact card");
+    for (const card of cards) {
+      assert.equal(card.engineName, card.id.endsWith("dismiss") ? "Pact of the Blade (dismiss)" : "Pact of the Blade");
+      for (const [field, words] of Object.entries({ name: card.name, dice: card.dice, rules: card.rules, range: card.range, roll: card.roll, ...(card.choice ? { label: card.choice.label } : {}) })) {
+        assert.match(words, /^<.*>$/, `${card.id} ${field}: ${words}`);
+      }
+    }
+  }
+});
+
+// ---- What the Hand shows of a roll ----
+
+const { previewAdvantage } = await import("../src/lib/battlemap/hand-odds.ts");
+
+await test("A Heavy weapon in Small hands shows its disadvantage, and the roll has it on the turn and off it", async () => {
+  for (const [race, features, small] of [["halfling", [], true], ["human", [], false], ["owlfolk", [{ name: "Size (Small)", source: "race" }], true]]) {
+    const t = await rig.table();
+    const who = t.hero({ class: "fighter", level: 1, race, equipment: worn("Greatsword") });
+    if (features.length) t.patch(who, { features: [...t.sheet(who).features, ...features] });
+    const [foe] = await t.fight([who]);
+    const dealt = hand.deal(t, who);
+    const card = dealt.card("attack:greatsword");
+    assert.equal(previewAdvantage(card, dealt.chip(foe.id), []).advantage, small ? "disadvantage" : "none", `${race}: the preview`);
+    assert.equal(/Small wielder: disadvantage/.test(card.description), small, `${race}: ${card.description}`);
+    const swing = await t.swing(who, foe, small ? [15, 3, 2, 2] : [15, 2, 2], { weapon: "Greatsword" });
+    assert.equal(swing.ok, true, swing.error);
+    assert.equal(swing.result.hit, !small, `${race}: the roll`);
+    t.foesTurn(foe);
+    const walk = await t.invoke("move_token", { token: foe.id, x: 12, y: 5 }, small ? [18, 3, 2, 2] : [18, 2, 2]);
+    assert.equal(walk.ok, true, walk.error);
+    assert.equal(t.enemy(foe).currentHp < (small ? 300 : 300 - swing.result.damage), !small, `${race}: the opportunity attack`);
+  }
+});
+
 await finish();

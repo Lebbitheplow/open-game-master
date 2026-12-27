@@ -28,8 +28,7 @@ import { d20Expression, isValidExpression, rollExpression, type Advantage, type 
 import { ragingMeleeBonus, type AttackProfile } from "@/lib/dm/attack-logic";
 import { exhaustionRollState, mergeAdvantage } from "@/lib/dm/condition-logic";
 import { wearsUntrainedArmor } from "@/lib/srd/armor";
-import { sizeForRace } from "@/lib/srd";
-import { liftsSmallHeavyPenalty } from "@/lib/srd/feat-combat";
+import { heavyInSmallHands } from "@/lib/dm/attack-burdens";
 import { hasHalflingLuck } from "@/lib/srd/feature-effects";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { rollCharacterD20 } from "@/lib/dm/character-roll";
@@ -341,7 +340,7 @@ export function damageObject(
 function objectSwingState(sheet: CharacterSheet, profile: AttackProfile): { advantage: Advantage; notes: string[] } {
   const exhaustion = exhaustionRollState(sheet.exhaustion ?? 0, "attack");
   const untrained = wearsUntrainedArmor(sheet);
-  const smallWithHeavy = profile.heavy && sizeForRace(sheet.race) === "Small" && !liftsSmallHeavyPenalty(sheet);
+  const smallWithHeavy = heavyInSmallHands(sheet, profile);
   return {
     advantage: mergeAdvantage([exhaustion.advantage, ...(untrained || smallWithHeavy ? ["disadvantage" as const] : [])]),
     notes: [

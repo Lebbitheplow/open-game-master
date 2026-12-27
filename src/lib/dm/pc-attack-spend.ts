@@ -34,6 +34,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { toolError, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { SPECIAL_WEAPONS } from "@/lib/srd/weapons";
+import { pactWeaponAttack } from "@/lib/srd/pact-weapon";
 
 // SRD 5.1 Weapons, Special Weapons (Net): "When you use an action, bonus
 // action, or reaction to attack with a net, you can make only one attack
@@ -153,7 +154,7 @@ export function spendAttackEconomy(input: {
             { ok: true as const, budget }
           : // The Auto-Loader Harness's extra firearm attack rides this spend
             // (src/lib/srd/genre-b-steampunk-attacks.ts).
-            autoLoaderSwing(sheet, profile, budget, (open) => spendAttack(open, sheet.name, { unarmed: profile.weapon === "Unarmed strike" || sunBoltStrike(sheet, profile.weapon), flurry: args.flurryStrike === true }));
+            autoLoaderSwing(sheet, profile, budget, (open) => spendAttack(open, sheet.name, { unarmed: profile.weapon === "Unarmed strike" || sunBoltStrike(sheet, profile.weapon), flurry: args.flurryStrike === true, pact: pactWeaponAttack(sheet, kind, profile) }));
     if (!spend.ok) {
       return { refused: usesAttackAction ? withSurgeOpen(toolError(spend), sheet, budget) : toolError(spend) };
     }

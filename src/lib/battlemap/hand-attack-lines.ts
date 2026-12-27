@@ -18,6 +18,7 @@ import type { AttackKind } from "@/lib/dm/pc-attack-profile";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { CombatRiders } from "@/lib/srd/feature-effects";
 import { addFlat, type HandCard, type HandTurn } from "@/lib/battlemap/hand-core";
+import { attackBurdens } from "@/lib/dm/attack-burdens";
 import { translate } from "@/lib/messages-logic";
 import type { SaveAbilityId } from "@/lib/srd/condition-effect-types";
 
@@ -81,16 +82,20 @@ export function attackDamageLine(
 // `aura`: what an ally's aura adds where this character stands, as the board
 // view sends it (HandBoardFacts.attackAura: Warlord of the Wastes' +1).
 // `swing`: the weapon the card swings, for a feature's die on a weapon's roll.
+// Its wielder's own disadvantage rides the line as well (attack-burdens.ts): a
+// heavy weapon in Small hands showed the odds of a plain roll.
 // `castWith`: the ability a spell attack is made with, which strife 4 weighs on.
-export function attackRollLine(sheet: CharacterSheet, toHit: number, aura?: AttackAura | null, swing?: { base?: string }, castWith?: SaveAbilityId | null): Pick<HandCard, "toHit" | "toHitDice" | "rollAdvantage"> & { notes: string[] } {
+export function attackRollLine(sheet: CharacterSheet, toHit: number, aura?: AttackAura | null, swing?: { base?: string; heavy?: boolean }, castWith?: SaveAbilityId | null, t: T = enT): Pick<HandCard, "toHit" | "toHitDice" | "rollAdvantage"> & { notes: string[] } {
   const extras = attackRollExtras(sheet, null, swing, castWith);
   const split = splitRollSuffix(extras.diceSuffix);
   const shed = attackAuraExtras(aura);
+  const burdens = attackBurdens(sheet, swing, t);
+  const states = [...extras.advantageSources, ...burdens.map(() => "disadvantage" as const)];
   return {
     toHit: toHit + split.flat + (shed?.flat ?? 0),
     ...(split.dice ? { toHitDice: split.dice } : {}),
-    ...(extras.advantageSources.length ? { rollAdvantage: extras.advantageSources } : {}),
-    notes: [...extras.notes, ...(shed ? [shed.note] : [])].map((note) => `${note}.`),
+    ...(states.length ? { rollAdvantage: states } : {}),
+    notes: [...burdens, ...[...extras.notes, ...(shed ? [shed.note] : [])].map((note) => `${note}.`)],
   };
 }
 

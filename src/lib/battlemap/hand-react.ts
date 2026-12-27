@@ -667,7 +667,7 @@ export function reactionCards(
   // A ward of Bastion of Law the character carries, spent off an open blow (hand-ar-ws-ward.ts).
   cards.push(...wardCards(sheet, turn, hits));
   // The move a Glamour bard's mantle lends (hand-feature-doors.ts).
-  cards.push(...mantleStrideCards(sheet, turn));
+  cards.push(...mantleStrideCards(sheet, turn, t));
   return cards;
 }
 

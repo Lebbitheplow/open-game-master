@@ -33,6 +33,7 @@ import {
   XP_THRESHOLDS,
 } from "@/lib/srd";
 import { classListFor, slotTableFor } from "@/lib/srd/multiclass";
+import { swingBasis } from "@/lib/dm/attack-features";
 import { weaponAttackProfile, weaponOf } from "@/lib/dm/attack-logic";
 import { matchWeapon } from "@/lib/srd/weapons";
 import { formatPrice, purseCopper } from "@/lib/srd/currency";
@@ -499,11 +500,8 @@ function weaponAttacks(
     if (!srd) {
       continue;
     }
-    const profile = weaponAttackProfile(derived, c.proficiencies.weapons, {
-      displayName: item.name,
-      srd,
-      unarmed: false,
-    });
+    const basis = swingBasis({ ...c, conditions: [], resources: {} }, { displayName: item.name, srd, unarmed: false }, derived);
+    const profile = weaponAttackProfile(basis.derived, basis.weapons, basis.resolved);
     rows.push({
       name: profile.weapon,
       toHit: profile.toHit,
