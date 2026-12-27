@@ -576,5 +576,40 @@ await test("A07 An Animal Lords warlock picks its lord, and the air, earth or wa
   assert.ok(lord("Brother Ox", 5).includes(textKey("Phantom Seed")));
 });
 
+// Arc run, F169: the level-up offered Path of the Zealot, Assassin and
+// Swashbuckler "on a server without those books". They are read from no book:
+// they are ODM's own expanded options (src/lib/srd/subclasses.json,
+// docs/LICENSES.md "Expanded options"), in every build with their features,
+// and the content pack adds only archetypes from openly licensed documents.
+// What must hold is that the offer never names a subclass the server has
+// nothing for: every name a class is offered grants features of its own.
+await test("Every subclass a class is offered is one this server holds the content for, with or without a content pack.", async () => {
+  const { offeredSubclasses } = await import("../src/lib/characters/catalog.ts");
+  const { subclassExtrasFor } = await import("../src/lib/db/subclass-extras.ts");
+  const { subclassBlurb } = await import("../src/lib/srd/features.ts");
+  const extras = subclassExtrasFor([]);
+  const bare = [];
+  let offered = 0;
+  let bundled = 0;
+  for (const classId of new Set([...CLASS_IDS, "artificer"])) {
+    const own = new Set(classFeaturesFor(classId, "", 20).map((feature) => feature.name));
+    bundled += subclassNamesFor(classId).length;
+    for (const name of offeredSubclasses(classId)) {
+      offered += 1;
+      if (!classFeaturesFor(classId, name, 20, extras).some((feature) => !own.has(feature.name))) {
+        bare.push(`${classId}: ${name}`);
+      }
+    }
+  }
+  assert.deepEqual(bare, [], "a subclass on offer that grants nothing of its own");
+  assert.equal(bundled, 118, "the SRD's twelve and the 106 written here");
+  assert.ok(world.hasPack ? offered > bundled : offered === bundled, `${offered} offered, ${bundled} bundled`);
+  // The three the run named are bundled, each with its own line and features.
+  for (const [classId, name] of [["barbarian", "Path of the Zealot"], ["rogue", "Assassin"], ["rogue", "Swashbuckler"]]) {
+    assert.ok(subclassNamesFor(classId).includes(name), name);
+    assert.ok(subclassBlurb(classId, name), `${name} has no line of its own`);
+  }
+});
+
 world.close();
 finish();
