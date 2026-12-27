@@ -17,7 +17,7 @@ import { argsOf, modelCallsIn, resultOf, textOf, type StoredMessage } from "@/li
 import { DIRECT_CALL_ID_PREFIX, INTENT_CORRECTION_MARK } from "@/lib/dm/intent-logic";
 import { AGENT_MARK, UNBUILT_TURN_MARK } from "@/lib/dm/agent-mark";
 import { isLanguageNote } from "@/lib/dm/table-language-logic";
-import { THIS_ROUND_HEADING } from "@/lib/prompt-boundary";
+import { THIS_MOMENT_HEADING, THIS_ROUND_HEADING } from "@/lib/prompt-boundary";
 
 // A person's call at a test table, kept on their turn in the conversation's
 // own shape (src/lib/dm/invoke.ts), so it reads like any other call here.
@@ -186,7 +186,10 @@ function answeredLines(turn: TraceTurnInput): string[] {
   if (!shape || end <= shape.historyStart) {
     return [];
   }
-  const history = turn.conversation.slice(shape.historyStart, end).filter((message) => !textOf(message.content).startsWith(THIS_ROUND_HEADING));
+  // Out of a fight the moment stands there, under its own heading.
+  const history = turn.conversation
+    .slice(shape.historyStart, end)
+    .filter((message) => !textOf(message.content).startsWith(THIS_ROUND_HEADING) && !textOf(message.content).startsWith(THIS_MOMENT_HEADING));
   let from = 0;
   history.forEach((message, index) => {
     if (message.role === "assistant") {

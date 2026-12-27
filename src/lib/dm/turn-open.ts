@@ -107,6 +107,7 @@ import { buildEncounterState } from "@/lib/dm/turn-encounter-state";
 import { compactTurnTools, dmTurnTools, dmTurnToolTokens, dmTurnTuning, measureTurnTools, profileSignals, turnToolsCounted } from "@/lib/dm/turn-tools";
 import { directCards, returnStaleCards } from "@/lib/dm/turn-cards";
 import { loadContext, recentRollsShown, type TurnContext } from "@/lib/dm/turn-context";
+import { rememberTurnPrompt } from "@/lib/dm/turn-ahead";
 
 // What a turn started over by Retry carries from the prompt it replaces
 // (src/lib/dm/retry-turn.ts): the director's one-turn steer, which that
@@ -610,6 +611,8 @@ export async function openTurn(
   // marks them answered only when the turn succeeds.
   turn.playerWhisperIds = pendingWhispers.map((whisper) => whisper.id);
   saveDmTurn(turn);
+  // What the next turn's prompt is read ahead from (src/lib/dm/turn-ahead.ts).
+  rememberTurnPrompt(campaignId, promptState, conversation);
   // A fight still collecting initiative that no call of the model opened (a
   // companion turning on the party, issue 503) or whose opening asked nobody:
   // the players who roll their own dice get their cards now, and the model

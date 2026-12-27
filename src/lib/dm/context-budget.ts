@@ -152,8 +152,9 @@ export type ContextTrace = {
   // historyEnd) may be dropped oldest first when a later call must be fitted
   // again, and the turn's own calls and results start at promptMessages
   // (src/lib/dm/request-fit.ts). Absent on turns taken before it was kept.
-  // answersEnd: in a fight the round's state stands at historyEnd and the
-  // lines the turn answers follow it, up to here; no fit drops either.
+  // answersEnd: for a narrator that keeps what it read, the round's state
+  // (out of a fight, the moment) stands at historyEnd and the lines the turn
+  // answers follow it, up to here; no fit drops either.
   shape?: { historyStart: number; historyEnd: number; answersEnd?: number; promptMessages: number };
   // Which tools the turn's calls were offered (src/lib/dm/tool-profiles.ts):
   // for the compact profile, the groups the players' words opened when the

@@ -329,11 +329,12 @@ export type DmGameState = {
   // reused. An agent program's rendering splits the prompt itself.
   stateAfterRules?: boolean;
   // With stateAfterRules, for a narrator whose server keeps the prompt it
-  // read (a local llama-server): the state as two messages, both before the
-  // transcript. The first holds what ordinary play leaves alone (the premise,
-  // the world, the canon, who the heroes are and what they can do) and stays
-  // byte for byte the same from turn to turn; the second opens on
-  // THIS_MOMENT_HEADING and holds the rest. As one message, a new line of
+  // read (a local llama-server): the state as two messages. The first stands
+  // before the transcript and holds what ordinary play leaves alone (the
+  // premise, the plan, who the heroes are and what they can do): byte for
+  // byte the same from turn to turn. The second opens on THIS_MOMENT_HEADING,
+  // holds the rest and is told after the transcript, right before the lines
+  // the turn answers (stateBeforeAnswers). As one message, a new line of
   // chat or a step into the next room had the whole state read again with the
   // transcript, thousands of tokens a turn. What the newest lines pick, a move, a tool call of
   // ordinary play or a fight's every blow changes moves to the second message
@@ -1155,6 +1156,20 @@ function fightStateLast(state: DmGameState): boolean {
   return Boolean(state.stateAfterRules && state.momentApart && state.encounter && !state.momentAfterHistory);
 }
 
+// The same out of a fight (arc run of 2026-12-26): the moment stood before
+// the transcript, so a ticked waypoint, a spent slot or a step into the next
+// room had the whole transcript read again, 5,000 to 12,000 tokens before
+// 127 of 178 turns. Now it is told where the fight's round is, after the
+// transcript and before the lines the turn answers, and the prompt is the
+// same up to there from one turn to the next. In a fight what outlasts a
+// round still stands before the transcript. Not for a call packed for a small
+// window out of a fight: its tools and rules follow the players' words, so
+// its prompt is read from the start anyway, and the cue would cost it a tool
+// group.
+function stateBeforeAnswers(state: DmGameState): boolean {
+  return fightStateLast(state) || Boolean(state.stateAfterRules && state.momentApart && !state.momentAfterHistory && !state.ruleContext);
+}
+
 export function buildGameStateBlock(state: DmGameState, playerText = ""): string {
   const { campaign, members, sheets, recentRolls, storySummary } = state;
   const usernamesById = new Map(members.map((member) => [member.userId, member.username]));
@@ -1284,7 +1299,8 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     if (campaign.gameSettings.worldSimulation) {
       const worldArcs = renderWorldArcsForPrompt(campaign.storyArc.worldArcs);
       if (worldArcs) {
-        sections.push(worldArcs);
+        // The world's tick rewrites it between turns (25 of 178 turns).
+        turning.push(worldArcs);
       }
     }
   } else if (campaign.dmOutline) {
@@ -1581,7 +1597,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     }
     moment.push(lines.join("\n"));
   } else if (state.enemySuggestions?.length) {
-    sections.push(
+    // Said only out of a fight: standing, it changed the state's first
+    // message at every fight's start and end.
+    turning.push(
       `Enemy picks for this world (use these with start_encounter when violence breaks out; any 5e monster slug also works, and you may rename any monster to fit the setting):\n${state.enemySuggestions
         .map((entry) => {
           const cr =
@@ -1666,14 +1684,16 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     );
   }
   if (state.facts?.length) {
+    // A fact learned, changed or picked for the moment is ordinary play: the
+    // canon changed before 35 of 178 turns of a recorded campaign.
     const rendered = renderFactsForPrompt(state.facts);
     if (rendered.party) {
-      sections.push(
+      turning.push(
         `Established facts (server-tracked canon; never contradict these):\n${rendered.party}`,
       );
     }
     if (rendered.dmOnly) {
-      sections.push(
+      turning.push(
         `GM-only facts (players do not know these; never state them outright):\n${rendered.dmOnly}`,
       );
     }
@@ -1721,7 +1741,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   }
   // The table's prepared fights, out of combat only (#154).
   if (state.preparedFightsBlock) {
-    sections.push(state.preparedFightsBlock);
+    turning.push(state.preparedFightsBlock);
   }
   if (state.factionsBlock) {
     sections.push(state.factionsBlock);
@@ -1860,7 +1880,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     // much it mattered, so the chapter the campaign turns on read exactly
     // like the one where they bought rope.
     const lod = renderChapterLod(
-      state.chapters.map((chapter) => ({
+      // A chapter sealed and not yet summed up says nothing, and its row
+      // would change the standing state twice: once sealed, once written.
+      state.chapters.filter((chapter) => (chapter.summary ?? chapter.oneLiner ?? "").trim()).map((chapter) => ({
         id: chapter.id ?? String(chapter.index),
         index: chapter.index,
         title: chapter.title,
@@ -1891,7 +1913,8 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   // when the workshop has some.
   const work = state.encounter ? "" : tableWorkLine(campaign.id);
   if (work) {
-    sections.push(work);
+    // Out of a fight only, like the enemy picks and the prepared fights.
+    turning.push(work);
   }
   return [
     ...sections,
@@ -2467,7 +2490,8 @@ export function buildDmMessages(
   // long as it begins on the same line: a transcript at its allowance lost
   // its oldest line every turn and was read again whole for it.
   const roundLast = fightStateLast(state);
-  const fitted = fitHistory(uncovered.kept, historyAllowance, roundLast ? { roomTokens: usableTokens(state.contextLimitTokens) - fixedTokens } : undefined);
+  const stateLast = stateBeforeAnswers(state);
+  const fitted = fitHistory(uncovered.kept, historyAllowance, stateLast ? { roomTokens: usableTokens(state.contextLimitTokens) - fixedTokens } : undefined);
   const keptText = new Map(fitted.kept.map((entry) => [entry.id, entry.text]));
   // Lines no summary covers that were left out: said at the head of the
   // transcript, ahead of the lines the per-call fit may drop, so the gap
@@ -2651,7 +2675,8 @@ export function buildDmMessages(
     table = [dmSystem.slice(turnAt), whisperRules, gameStateBlock].filter(Boolean).join("\n\n");
   }
   let moment = "";
-  // The fight as it stands this round, told after the transcript.
+  // The fight as it stands this round, or out of one the whole moment, told
+  // after the transcript (stateBeforeAnswers).
   let round = "";
   const apart = Boolean(table && state.momentApart);
   if (apart) {
@@ -2666,6 +2691,8 @@ export function buildDmMessages(
       const inFight = splitAtRound(split.moment);
       moment = inFight.standing;
       round = [inFight.round, ...turnOnly].filter(Boolean).join("\n\n");
+    } else if (stateLast) {
+      round = [split.moment, ...turnOnly].filter(Boolean).join("\n\n");
     } else {
       moment = [split.moment, ...turnOnly].filter(Boolean).join("\n\n");
     }
@@ -2715,8 +2742,10 @@ export function buildDmMessages(
     // line is still what the model resolves (src/lib/prompt-boundary.ts).
     ...(momentAfter
       ? [{ role: "user" as const, content: [momentAfter, variety, capability, MOMENT_INSTRUCTION].filter(Boolean).join("\n\n") }]
-      : !round && (variety || capability)
-        ? [{ role: "user" as const, content: [variety, capability].filter(Boolean).join("\n\n") }]
+      : // The round's message has said the variety notes; what a companion
+        // can cast and the records a question asks after still come last.
+        (round ? capability : variety || capability)
+        ? [{ role: "user" as const, content: [round ? "" : variety, capability].filter(Boolean).join("\n\n") }]
         : []),
     // Last, after the newest player line, so the model reads it closest to
     // the point of generation. Omitted entirely when nothing is armed.

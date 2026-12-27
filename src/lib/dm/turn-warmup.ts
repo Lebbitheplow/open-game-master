@@ -15,6 +15,11 @@
 // never competes with play: it runs as background work, and stops the moment
 // any table's turn calls the same narrator (a two-slot server shares one
 // cache, and two long prompts do not fit it together).
+//
+// After every turn the same request carries the rest of what the next turn
+// will open with: the standing state and the transcript up to the GM's last
+// reply (src/lib/dm/turn-ahead.ts). The turn's first call then reads the
+// moment and the new lines, where it read everything behind the rules.
 import { settingHere } from "@/lib/realms/realm-here";
 import { campaignSeats, getCampaignById } from "@/lib/db/campaigns";
 import { listSheets } from "@/lib/db/sheets";
@@ -23,7 +28,9 @@ import { MODEL_STAGE_GRACE_MS } from "@/lib/dm/job-stage-logic";
 import { interactiveInFlight } from "@/lib/dm/inference-gate";
 import { requestDmMessage, storyRouteKey } from "@/lib/dm/model";
 import { turnRulesMessage } from "@/lib/dm/prompt";
-import { SNAPSHOT_ACTION_TIMEOUT_MS, keepPromptHead, keepsPromptSnapshots, notePromptReuse, promptHeadKey, readyPromptHead, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
+import { createHash } from "node:crypto";
+import { SNAPSHOT_ACTION_TIMEOUT_MS, keepPromptAhead, keepPromptHead, keepsPromptSnapshots, notePromptReuse, promptHeadKey, readyPromptHead, storySnapshotKey, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
+import { fightRulesOf, nextTurnPrefix, noteSentAhead } from "@/lib/dm/turn-ahead";
 import { relationshipRosterForPrompt } from "@/lib/dm/relationship-tools";
 import { endpointKind } from "@/lib/dm/sampling-logic";
 import { THIS_FIGHT_HEADING } from "@/lib/prompt-boundary";
@@ -50,12 +57,55 @@ export type NextTurnCall = {
 const MAX_TURN_WAIT_MS = 180_000;
 const WATCH_MS = 250;
 
-type Warming = { key: string; control: DmJobControl; done: Promise<void>; awaited: boolean };
+// `mark`: what the request reads, so the same is not sent twice.
+type Warming = { key: string; mark: string; control: DmJobControl; done: Promise<void>; awaited: boolean };
 
 declare global {
   var __odmTurnHeads: Map<string, string> | undefined;
   var __odmTurnWarmups: Map<string, Warming> | undefined;
+  var __odmTurnsRead: Map<string, string> | undefined;
 }
+
+// What each campaign's narrator was last sent ahead and has read, until a
+// turn's own call takes the slot.
+function readAhead() {
+  return (globalThis.__odmTurnsRead ??= new Map<string, string>());
+}
+
+// When each table's narrator last took a turn's call, for a table still
+// gathering: it is read ahead only while no other table plays.
+declare global {
+  var __odmTurnsTaken: Map<string, number> | undefined;
+}
+function turnsTaken() {
+  return (globalThis.__odmTurnsTaken ??= new Map<string, number>());
+}
+const OTHERS_PLAY_MS = 30 * 60_000;
+
+// What each table's story snapshot holds (prompt-snapshot.ts
+// keepPromptAhead): the messages read ahead when it was written. A
+// read-ahead that goes on from them has that file put back; any other the
+// rules', whose checkpoint at the end of the rules is the one it needs.
+type AheadMessages = { key: string; messages: ReadonlyArray<{ role: string; content: unknown }> };
+declare global {
+  var __odmStoriesSaved: Map<string, AheadMessages> | undefined;
+  var __odmSlotsAhead: Map<string, AheadMessages> | undefined;
+}
+function storiesSaved() {
+  return (globalThis.__odmStoriesSaved ??= new Map<string, AheadMessages>());
+}
+// And what each table's slot was last read ahead with, until a turn's call
+// takes it: a read-ahead that goes on from that needs nothing put back.
+function slotsAhead() {
+  return (globalThis.__odmSlotsAhead ??= new Map<string, AheadMessages>());
+}
+function goesOnFrom(prefix: ReadonlyArray<{ role: string; content: unknown }>, saved: ReadonlyArray<{ role: string; content: unknown }>): boolean {
+  return saved.length <= prefix.length && saved.every((message, index) => message.role === prefix[index].role && message.content === prefix[index].content);
+}
+
+// Closes a request sent ahead: the server's checkpoint stands where this
+// message starts, which is where the turn's moment will.
+const WAITING_NOTE = "(The table is reading. Wait for the players.)";
 
 // What each campaign's narrator last read as a turn's first message.
 function heads() {
@@ -163,9 +213,13 @@ export function noteTurnReuse(
   }
 }
 
-// A turn's call went out with this first message: the narrator holds it now.
+// A turn's call went out with this first message: the narrator holds it now,
+// and what was read ahead has been built on.
 export function noteTurnHead(campaignId: string, key: string): void {
   heads().set(campaignId, key);
+  readAhead().delete(campaignId);
+  slotsAhead().delete(campaignId);
+  turnsTaken().set(campaignId, Date.now());
 }
 
 // Called by a turn before its first call. A warm-up of the same first
@@ -274,8 +328,22 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
   const sendsNothing = serverEnv("DM_TURN_WARMUP") === "0";
   try {
     const campaign = getCampaignById(campaignId);
-    if (!campaign || campaign.status !== "active" || hasHumanDm(campaignSeats(campaign))) {
+    if (!campaign || campaign.status === "ended" || hasHumanDm(campaignSeats(campaign))) {
       return;
+    }
+    // A table still gathering (arc run, 2026-12-26: the opening turn's first
+    // call read 50,504 tokens of rules and tools, 109 seconds of the four
+    // minutes before the first line). The rules are known once the table
+    // has its settings, so they are read while the players choose heroes:
+    // once someone has one, and only while no other table plays, whose slot
+    // this would take. The story's planners cannot run beside it: one card
+    // reads or writes.
+    if (campaign.status === "lobby") {
+      const now = Date.now();
+      const othersPlay = [...turnsTaken()].some(([table, at]) => table !== campaignId && now - at < OTHERS_PLAY_MS);
+      if (sendsNothing || othersPlay || !listSheets(campaignId).length) {
+        return;
+      }
     }
     if (sendsNothing && !keepsPromptSnapshots(narratorAddress(campaign.settings))) {
       return;
@@ -290,11 +358,16 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
     const { tools } = next;
     const key = turnHeadKey(campaign.settings, rules, tools);
     const address = narratorAddress(campaign.settings);
-    if (heads().get(campaignId) === key || warmups().get(campaignId)?.key === key) {
+    const held = heads().get(campaignId) === key;
+    // The next turn's prompt up to the moment, when a turn has run and its
+    // rules still hold; else the rules alone, as before a table's first turn.
+    const prefix = sendsNothing ? null : nextTurnPrefix(campaignId, rules);
+    const mark = prefix ? createHash("sha1").update(JSON.stringify([key, prefix])).digest("hex") : key;
+    if (prefix ? readAhead().get(campaignId) === mark || warmups().get(campaignId)?.mark === mark : held || warmups().get(campaignId)?.key === key) {
       // Held, and read by a turn's own call: a first message with no
       // snapshot yet is saved now, while the table reads, and a server that
       // forgets it has it put back.
-      if (heads().get(campaignId) === key) {
+      if (!prefix && held) {
         void keepPromptHead(address, campaignId, key);
       }
       return;
@@ -305,7 +378,7 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
     warmups().get(campaignId)?.control.controller.abort();
     const control = createDmJobControl(campaignId, "work", () => {});
     const routeKey = storyRouteKey(campaign.settings);
-    const entry: Warming = { key, control, done: Promise.resolve(), awaited: false };
+    const entry: Warming = { key, mark, control, done: Promise.resolve(), awaited: false };
     // Another table's turn on the same narrator: this gives way at once.
     const watch = setInterval(() => {
       if (!entry.awaited && interactiveInFlight(routeKey) > 0) {
@@ -315,14 +388,26 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
     watch.unref?.();
     entry.done = runInDmJob(control, async () => {
       // A first message read before is restored from its snapshot, and the
-      // request below then reads next to nothing.
-      const slot = await readyPromptHead(address, campaignId, key);
+      // request below then reads next to nothing. Sent after a turn, the
+      // slot is asked for as a turn's first call asks: a server that lost
+      // its checkpoints in the turn has its snapshot put back first, and
+      // what this request reuses says whether it lost them.
+      const story = storiesSaved().get(campaignId);
+      const onStory = Boolean(prefix && story && story.key === key && goesOnFrom(prefix, story.messages));
+      const onSlot = slotsAhead().get(campaignId);
+      const parted = Boolean(prefix) && !(onSlot && onSlot.key === key && goesOnFrom(prefix ?? [], onSlot.messages));
+      slotsAhead().delete(campaignId);
+      const slot = await readyPromptHead(address, campaignId, key, Boolean(prefix) && held, {
+        ...(onStory ? { story: storySnapshotKey(key, campaignId) } : {}),
+        parted,
+      });
+      const messages = [...(prefix ?? [{ role: "system" as const, content: rules }]), { role: "user" as const, content: WAITING_NOTE }];
+      if (prefix) {
+        noteSentAhead(campaignId, prefix);
+      }
       return requestDmMessage(
         campaign.settings,
-        [
-          { role: "system", content: rules },
-          { role: "user", content: "(The table is reading. Wait for the players.)" },
-        ],
+        messages,
         {
           tools: [...tools],
           // The same thinking request a turn's first call makes, so the
@@ -331,6 +416,9 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
           maxOutputTokens: 1,
           background: true,
           turnAhead: true,
+          // Streamed as a turn's calls are, so what the server says it
+          // reused is read the way a turn's is.
+          ...(prefix ? { onDelta: () => {} } : {}),
           meta: { task: "turn_warmup" },
           ...(slot !== undefined ? { slot } : {}),
         },
@@ -339,8 +427,19 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
       .then(async (result) => {
         if (!result.error) {
           heads().set(campaignId, key);
-          // Kept before the turn's own call adds to the slot.
-          await keepPromptHead(address, campaignId, key, true);
+          if (prefix) {
+            readAhead().set(campaignId, mark);
+            slotsAhead().set(campaignId, { key, messages: prefix });
+            const cached = result.usage?.cachedInputTokens;
+            notePromptReuse(address, campaignId, cached);
+            const read = result.usage?.inputTokens === undefined || cached === undefined ? undefined : result.usage.inputTokens - cached;
+            if ((await keepPromptAhead(address, campaignId, key, { readTokens: read, fight: fightRulesOf(prefix) })) === "story") {
+              storiesSaved().set(campaignId, { key, messages: prefix });
+            }
+          } else {
+            // Kept before the turn's own call adds to the slot.
+            await keepPromptHead(address, campaignId, key, true);
+          }
         }
       })
       .catch((error) => {

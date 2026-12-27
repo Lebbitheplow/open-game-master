@@ -21,7 +21,10 @@
 //     is restored when there is one;
 //   - after a turn or a warm-up, a first message with no snapshot is saved;
 //   - a server that keeps the slot and still cannot go back to the first
-//     message (below) has it put back after each turn, while the table reads.
+//     message (below) has it put back after each turn, while the table reads;
+//   - after a turn the next one's prompt is read ahead as far as it is known
+//     (src/lib/dm/turn-ahead.ts), and for such a server the slot is saved
+//     again when that took much reading, so the file follows the story.
 //
 // A model with a recurrent state (Qwen4, and hybrids like it) cannot drop the
 // end of a prompt: llama-server goes back only to a checkpoint it made on the
@@ -31,6 +34,17 @@
 // 65K tokens again, 122 to 148 seconds on a BC-250 (2026-12-22). A snapshot
 // written at a turn's end has lost that checkpoint too, so for such a server
 // it is written right after a turn's first call.
+// That one file was then put back after every turn of a recorded campaign
+// (2026-12-26: 3 saves, 178 restores), and it held the first turn's prompt:
+// its only checkpoint the next turn could use was the one at the end of the
+// rules, so each turn read 7,500 to 24,000 tokens again. It is now written
+// A second file follows the story (keepPromptAhead): written after a
+// read-ahead that had much to read, with the checkpoint that request left at
+// the end of the standing state and the transcript. Never over the first:
+// each read-ahead adds checkpoints, the oldest goes when a slot is full, and
+// the one at the end of the rules is what a changed standing state, a fight's
+// start or a transcript cut short goes back to. Without it the server reads
+// everything from the first token.
 // A server that does not offer it is asked once and left alone, but for its
 // slots: with two or more, a table's turns and the helper calls still keep
 // apart (Narrator.actions).
@@ -69,6 +83,12 @@ const STORE_SETTING = "promptSnapshots";
 // A call that reused less than this of a restored prompt restored the wrong
 // one: the file is forgotten and written again.
 const REUSED_AT_LEAST_TOKENS = 1_000;
+// A read-ahead that read more than this past its snapshot has the slot saved
+// again. A save writes more than a gigabyte (1.2 to 1.4 GB for a 60K-token
+// prompt, two seconds), and a turn adds about a thousand tokens of
+// transcript, so this is one save in four or five turns, and one after each
+// change of the standing state.
+const RESAVE_AFTER_TOKENS = 4_000;
 
 type Narrator = {
   id: string;
@@ -108,6 +128,10 @@ type Narrator = {
   // Slots put back to their first message with nothing sent since, and those
   // being put back.
   fresh: Set<number>;
+  // Of those, the ones a read-ahead left holding more than the first
+  // message: what the next call saves of the slot is no snapshot of the
+  // rules (keepPromptAhead).
+  ahead: Set<number>;
   refreshing: Map<number, Promise<void>>;
 };
 
@@ -204,6 +228,7 @@ async function probe(address: NarratorAddress): Promise<Narrator | null> {
     restored: new Map(),
     expected: new Set(),
     fresh: new Set(),
+    ahead: new Set(),
     refreshing: new Map(),
   };
   narrator.auth = auth;
@@ -232,6 +257,7 @@ async function probe(address: NarratorAddress): Promise<Narrator | null> {
     narrator.restored.clear();
     narrator.expected.clear();
     narrator.fresh.clear();
+    narrator.ahead.clear();
   }
   narrator.checkedAt = Date.now();
   narrators().set(id, narrator);
@@ -343,7 +369,19 @@ async function restartedSince(narrator: Narrator, slot: number): Promise<boolean
 // whose calls go as they always did. `check` asks the server first whether
 // the slot still holds anything (a turn's first call: the server may have
 // been restarted since the last).
-export async function readyPromptHead(address: NarratorAddress, campaignId: string, key: string, check = false): Promise<number | undefined> {
+// `from.story`: the key of the table's story snapshot (keepPromptAhead),
+// when the call's prompt goes on from what that file holds; it is restored
+// in place of the rules'. `from.parted`: the prompt does not go on from what
+// the slot was last put back to or read ahead with, so a server that forgets
+// has a snapshot put back even over a slot nothing was sent to since.
+export async function readyPromptHead(
+  address: NarratorAddress,
+  campaignId: string,
+  key: string,
+  check = false,
+  from: { story?: string; parted?: boolean } = {},
+): Promise<number | undefined> {
+  const { story } = from;
   const narrator = await narratorFor(address);
   if (!narrator) {
     return undefined;
@@ -367,15 +405,17 @@ export async function readyPromptHead(address: NarratorAddress, campaignId: stri
   narrator.restored.delete(slot);
   narrator.expected.delete(slot);
   const fresh = narrator.fresh.delete(slot);
-  if (held === key && check && !fresh) {
+  if (held === key && check && (!fresh || from.parted)) {
     if (forgets(narrator) && snapshotServes(readEntries(narrator).find((entry) => entry.key === key), undefined)) {
       held = null;
-    } else {
+    } else if (!fresh) {
       narrator.expected.add(slot);
     }
   }
   if (held !== key) {
-    const entry = readEntries(narrator).find((candidate) => candidate.key === key);
+    narrator.ahead.delete(slot);
+    const entries = readEntries(narrator);
+    const entry = (story ? entries.find((candidate) => candidate.key === story) : undefined) ?? entries.find((candidate) => candidate.key === key);
     if (entry) {
       if (await slotAction(narrator, slot, "restore", entry.file)) {
         narrator.restored.set(slot, entry.file);
@@ -417,7 +457,10 @@ export function notePromptReuse(
   if (narrator.expected.delete(slot) && reread) {
     noteForgets(narrator);
   }
-  if (first && forgets(narrator)) {
+  // After a read-ahead the slot holds the story, whose checkpoints may no
+  // longer reach back to the rules: nothing of it is saved as theirs.
+  const ahead = narrator.ahead.delete(slot);
+  if (first && forgets(narrator) && !ahead) {
     const fight = first.fight ? createHash("sha1").update(first.fight).digest("hex").slice(0, 12) : undefined;
     if (!snapshotServes(readEntries(narrator).find((entry) => entry.key === first.key), fight)) {
       void writeSnapshot(narrator, slot, first.key, { clean: true, ...(fight ? { fight } : {}) });
@@ -454,6 +497,55 @@ export async function keepPromptHead(address: NarratorAddress, campaignId: strin
   return entry ? true : writeSnapshot(narrator, slot, key, { clean });
 }
 
+// The key a table's story snapshot is filed under: its own, beside the one
+// for its rules.
+export function storySnapshotKey(key: string, campaignId: string): string {
+  return createHash("sha1").update(JSON.stringify([key, campaignId, "story"])).digest("hex");
+}
+
+// After a read-ahead on the table's slot (turn-warmup.ts): the slot holds
+// the next turn's prompt up to the moment, with the server's checkpoint at
+// its end, and is marked as put back, so the turn's first call goes on from
+// it instead of restoring a file. What is saved: the rules' snapshot when
+// none serves (the request then read from the rules on, or all of it); for a
+// server that forgets, the story's when there is none or the request had
+// much to read. Says which. Never throws.
+export async function keepPromptAhead(
+  address: NarratorAddress,
+  campaignId: string,
+  key: string,
+  read: { readTokens?: number; fight?: string },
+): Promise<"rules" | "story" | null> {
+  const narrator = knownNarrator(address);
+  if (!narrator?.actions) {
+    return null;
+  }
+  const slot = tableSlot(narrator, campaignId);
+  if (narrator.holds.get(slot) !== key) {
+    return null;
+  }
+  const fight = read.fight ? createHash("sha1").update(read.fight).digest("hex").slice(0, 12) : undefined;
+  const made = { clean: true, ...(fight ? { fight } : {}) };
+  const entries = readEntries(narrator);
+  const rules = entries.find((candidate) => candidate.key === key);
+  const story = storySnapshotKey(key, campaignId);
+  let saved: "rules" | "story" | null = null;
+  // The rules' snapshot serves a fight too here: the fight's rules are read
+  // once behind play and kept by the story's snapshot from then on, and a
+  // fight's own snapshot written now could have lost the checkpoint at the
+  // end of the rules to a long transcript's.
+  if (forgets(narrator) ? !snapshotServes(rules, undefined) : !rules) {
+    saved = (await writeSnapshot(narrator, slot, key, made)) ? "rules" : null;
+  } else if (forgets(narrator) && (!entries.some((candidate) => candidate.key === story) || (read.readTokens ?? 0) > RESAVE_AFTER_TOKENS)) {
+    saved = (await writeSnapshot(narrator, slot, story, made, key)) ? "story" : null;
+  }
+  if (narrator.holds.get(slot) === key) {
+    narrator.fresh.add(slot);
+    narrator.ahead.add(slot);
+  }
+  return saved;
+}
+
 // Puts a slot back to its first message while the table reads, once until
 // the next call takes it.
 async function putBack(narrator: Narrator, slot: number, entry: SnapshotEntry): Promise<void> {
@@ -472,7 +564,7 @@ async function putBack(narrator: Narrator, slot: number, entry: SnapshotEntry): 
   return work;
 }
 
-async function writeSnapshot(narrator: Narrator, slot: number, key: string, made: Pick<SnapshotEntry, "clean" | "fight">): Promise<boolean> {
+async function writeSnapshot(narrator: Narrator, slot: number, key: string, made: Pick<SnapshotEntry, "clean" | "fight">, holds: string | undefined = key): Promise<boolean> {
   try {
     if (narrator.saving.has(key)) {
       return false;
@@ -485,7 +577,9 @@ async function writeSnapshot(narrator: Narrator, slot: number, key: string, made
       const saved = await slotAction(narrator, slot, "save", file);
       // The server saves when the slot is free. A call with another first
       // message that reached it first is what the file holds now: unknown.
-      if (!saved || narrator.holds.get(slot) !== key) {
+      // (`holds`: the first message the slot was asked for, which a story
+      // snapshot is filed beside, not under.)
+      if (!saved || (holds !== undefined && narrator.holds.get(slot) !== holds)) {
         return false;
       }
       writeEntries(narrator, withEntry(readEntries(narrator), { file, key, at: Date.now(), ...made }));
@@ -515,6 +609,7 @@ export function slotForOtherCall(address: NarratorAddress, first: unknown, tools
     for (const [slot, held] of narrator.holds) {
       if (held === key) {
         narrator.fresh.delete(slot);
+        narrator.ahead.delete(slot);
         return slot;
       }
     }
@@ -529,6 +624,7 @@ export function slotForOtherCall(address: NarratorAddress, first: unknown, tools
   if (helper === null) {
     narrator.holds.clear();
     narrator.fresh.clear();
+    narrator.ahead.clear();
     return undefined;
   }
   if (long) {

@@ -211,6 +211,18 @@ wants `--slot-save-path` too. What held on the BC-250 with Qwen4 35B at IQ2_XXS 
 [the 16 GB command](#the-16-gb-tier-qwen4-35b-a3b); more slots or more checkpoints
 ran it out of memory.
 
+After each turn the app also reads ahead: while the table reads, the narrator is
+sent what the next turn's prompt opens with, as far as it is known (the rules, a
+fight's rules, the standing state and the transcript up to the GM's last reply),
+asking for one token. The server's checkpoint then stands where the turn's own first
+call goes on from, so that call reads the turn-to-turn state and the new lines: about
+3,000 tokens where it read 7,500 to 24,000 on a recorded campaign. For a server that
+loses checkpoints the snapshot is put back before the read-ahead and written again
+after one that had more than 4,000 tokens to read (about every fourth turn, and after
+a chapter's close or a fight's start and end), so the file follows the story. A
+table still in its lobby has its rules read once a hero sits at it.
+`DM_TURN_WARMUP=0` turns the read-ahead off.
+
 `DM_PROMPT_SNAPSHOTS=0` leaves the flag unused.
 
 Measured on the BC-250 with gpt-oss-20b (`scripts/smoke-local.mjs`, 2026-11-14,
