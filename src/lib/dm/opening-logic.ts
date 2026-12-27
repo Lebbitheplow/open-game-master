@@ -13,6 +13,7 @@
 // Pure, so scripts/test-opening.mjs imports it directly.
 import { breakDown, seasonOf, toInstant, type CalendarDefinition, type Instant, type Season } from "./calendar.ts";
 import { sunFor, type Sun } from "./sun-logic.ts";
+import { textKey } from "../language/text-logic.ts";
 
 export const OPENING_TIMES = ["dawn", "morning", "midday", "afternoon", "dusk", "evening", "night"] as const;
 export type OpeningTime = (typeof OPENING_TIMES)[number];
@@ -107,7 +108,7 @@ export function openingSpot(rawPlace: unknown, rawTown: unknown): { place: strin
     return null;
   }
   const capital = (name: string) => name.charAt(0).toUpperCase() + name.slice(1);
-  const same = (one: string, other: string) => one.toLowerCase() === other.toLowerCase();
+  const same = (one: string, other: string) => textKey(one) === textKey(other);
   let place = written;
   let town = openingPlace(rawTown);
   const comma = written.split(/\s*,\s*/u);

@@ -1,5 +1,6 @@
 import type { NpcDraft } from "@/lib/npcs/forge";
 import type { RollTableEntry } from "@/lib/dm/roll-table-logic";
+import { textKey } from "../language/text-logic.ts";
 
 // The settlement generator (docs/vtt-parity-implementation-plan.md 12.1):
 // pure and seeded. From a size, a terrain and a genre it writes a place the
@@ -345,15 +346,14 @@ export function generateSettlement(input: {
   // Two people who share a name is a slip the seed can make; nobody at the
   // table should have to tell them apart, and a family name is shared only
   // when the pool runs out.
-  const part = (text: string) => text.toLowerCase();
-  const takenParts = new Set((input.taken ?? []).flatMap((entry) => entry.split(/\s+/u)).filter((entry) => entry.length > 2).map(part));
+  const takenParts = new Set((input.taken ?? []).flatMap((entry) => entry.split(/\s+/u)).filter((entry) => entry.length > 2).map(textKey));
   const seen = new Set<string>();
   const used = new Set<string>();
   const draw = (): string => {
     let drawn = personName(random, genre);
     for (let attempt = 0; attempt < 60; attempt += 1) {
       const [first, last = ""] = drawn.split(" ");
-      const clash = seen.has(drawn) || takenParts.has(part(first)) || takenParts.has(part(last));
+      const clash = seen.has(drawn) || takenParts.has(textKey(first)) || takenParts.has(textKey(last));
       // Three Hestas and three of the Hollis family in a town of seven read
       // as a slip: a first or a family name comes round again only when the
       // draws keep landing on used ones.

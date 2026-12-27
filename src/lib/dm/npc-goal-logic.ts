@@ -5,7 +5,7 @@
 
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { stems } from "../language/language.ts";
-import { words } from "../language/text-logic.ts";
+import { tableLowerCase, words } from "../language/text-logic.ts";
 
 export type GoalCollision = { a: string; b: string; over: string };
 
@@ -51,7 +51,7 @@ function stakeTerms(text: string, language: TableLanguage): Map<string, StakeTer
     opened = true;
     if (word.length > 3 && !terms.has(stem)) {
       const first = word.charAt(0);
-      terms.set(stem, { word, opening, named: index > 0 && first !== first.toLowerCase() });
+      terms.set(stem, { word, opening, named: index > 0 && first !== tableLowerCase(first, language) });
     }
   });
   return terms;
@@ -141,7 +141,7 @@ export function rivalrySettled(
   over: string,
   language: TableLanguage,
 ): boolean {
-  const key = (text: string) => words(text).map((word) => stems(word, language)[0] ?? word.toLowerCase()).join(" ");
+  const key = (text: string) => words(text).map((word) => stems(word, language)[0] ?? tableLowerCase(word, language)).join(" ");
   return relations.some((relation) => {
     if (key(relation.npcName) !== key(other) || !relation.note) {
       return false;
