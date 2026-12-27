@@ -410,8 +410,8 @@ export const SRD_TAIL_ROWS: Record<string, SpellMech> = {
     // the next long rest while the story said it was lifted.
     // So is "one reduction to one of the target's ability scores": a
     // shadow's drained Strength (src/lib/srd/ability-drain-logic.ts).
-    cures: { conditions: ["exhaustion", "charmed", "petrified", "cursed", "indefinite madness", "max hp reduced", "ability reduced"] },
-    note: "Ends one: a level of exhaustion, charmed, petrified, a curse, an indefinite madness, a reduced hit point maximum or a reduced ability score (name it in variant: max hp reduced, ability reduced).",
+    cures: { conditions: ["exhaustion", "charmed", "petrified", "cursed", "indefinite madness", "max hp reduced", "ability reduced", "insane (contact other plane)"] },
+    note: "Ends one: a level of exhaustion, charmed, petrified, a curse, an indefinite madness, a reduced hit point maximum, a reduced ability score or Contact Other Plane's insanity (name it in variant: max hp reduced, ability reduced, insane).",
   },
   "remove curse": {
     resolution: "buff",
@@ -433,8 +433,8 @@ export const SRD_TAIL_ROWS: Record<string, SpellMech> = {
   },
   foresight: {
     resolution: "buff",
-    buff: { condition: "foresight", target: "ally", rounds: 8 * HOUR },
-    note: "Advantage on attack rolls, checks and saves, and attacks against it have disadvantage, for 8 hours (the server applies all of it).",
+    buff: { condition: "foresight", target: "ally", rounds: 8 * HOUR, onlyLatest: true },
+    note: "Advantage on attack rolls, checks and saves, attacks against it have disadvantage, and it cannot be surprised, for 8 hours (the server applies all of it). A second casting ends the first.",
   },
 
   // ---- creatures, not damage ----

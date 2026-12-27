@@ -122,7 +122,7 @@ export type DirectContext = {
   // (src/lib/battlemap/area-shape.ts BlastPick): laid on its squares, it is
   // the engine's, which catches everyone standing in them (issue 570).
   // Absent with no board, and for a lasting area or none.
-  blast?: "point" | "direction" | "none";
+  blast?: "point" | "wall" | "direction" | "none";
   // How one casting is shared out among creatures (SpellMech darts, attacks,
   // targets), so a card's shares become one call each (issue 570), and
   // whether its creatures must stand together (Acid Splash), which only
@@ -174,6 +174,7 @@ function blastLaid(intent: MessageIntent, blast: DirectContext["blast"]): boolea
     case "none":
       return true;
     case "point":
+    case "wall":
       return intent.atX !== undefined && intent.atY !== undefined;
     case "direction":
       return intent.towardX !== undefined && intent.towardY !== undefined;

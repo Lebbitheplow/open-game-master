@@ -22,6 +22,8 @@ const afterRollRoute = await world.route("campaigns/[campaignId]/pending-rolls/[
 const pendingRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
 const { summonDoorRows } = await import("../src/lib/battlemap/hand-summon.ts");
 const { bundledSpellFacts } = await import("../src/lib/srd/spell-facts.ts");
+const { areaCells } = await import("../src/lib/battlemap/hand-area.ts");
+const { spellMechFor } = await import("../src/lib/srd/spell-mechanics.ts");
 const { deriveHand } = await import("../src/lib/battlemap/hand.ts");
 
 const BODY = { str: 16, dex: 12, con: 14, int: 10, wis: 10, cha: 10 };
@@ -529,6 +531,136 @@ await test("Slow's d20 is rolled for a creature that casts, and the spell it hol
   assert.ok(sheetOf(friend).conditions.includes("paralyzed"), JSON.stringify(done));
   assert.ok(!kit.enemy(foe.id).conditions.includes("slowed casting"));
   assert.equal(JSON.stringify(uses("Hold Person")), spent);
+});
+
+// A caster who has these spells ready for one test (restore takes them back).
+const prepare = (who, ...spells) => {
+  const { spellcasting } = sheetOf(who);
+  world.patch(who.id, { spellcasting: { ...spellcasting, prepared: [...spellcasting.prepared, ...spells] } });
+};
+
+// "A greater restoration spell cast on you ends this effect."
+await test("Greater Restoration ends Contact Other Plane's insanity, named or not", async () => {
+  await stage();
+  await kit.endFight();
+  for (const variant of [undefined, "insanity", "Contact Other Plane"]) {
+    restore(priest);
+    prepare(priest, "Greater Restoration");
+    world.patch(priest.id, { gold: 500, equipment: [{ name: "Diamond dust", qty: 1, worth: 100 }] });
+    world.patch(hero.id, { conditions: ["insane (contact other plane)"], conditionMeta: { "insane (contact other plane)": { spell: "Contact Other Plane", source: hero.id } } });
+    const out = ok(await world.invoke("cast_buff", { characterId: priest.id, spell: "Greater Restoration", targetCharacterIds: [hero.id], ...(variant ? { variant } : {}) }));
+    assert.deepEqual(out.ended, ["insane (contact other plane)"]);
+    assert.deepEqual(sheetOf(hero).conditions, []);
+  }
+});
+
+// "You and up to ten willing creatures you can see within range".
+await test("Wind Walk takes its caster and up to ten more, and the spells that print ten take ten", async () => {
+  const wide = await openWorld();
+  const druid = wide.addHero({ name: "Fen", ...caster("druid", "wis", ["Wind Walk", "Water Walk"], [], 11) });
+  // A campaign seats six.
+  const others = Array.from({ length: 5 }, (_, index) => wide.addHero({ name: `Walker ${index + 1}`, class: "fighter", level: 5, abilities: BODY, proficiencies: TRAINED }));
+  const cast = (spell, count) => wide.invoke("cast_buff", { characterId: druid.id, spell, targetCharacterIds: others.slice(0, count).map((who) => who.id) });
+  const misty = () => [druid, ...others].filter((who) => wide.sheet(who.id).conditions.includes("wind walk")).length;
+  ok(await cast("Wind Walk", 5));
+  assert.equal(misty(), 6, "the caster is one of them");
+  wide.patch(druid.id, { conditions: [], conditionMeta: {} });
+  // Past the count, with creatures on the party's side among those named.
+  await wide.beginFight([{ monster: "goblin", count: 6 }]);
+  const guides = wide.enemies();
+  for (const guide of guides) moveToSide(wide.campaign(), guide.id, "party");
+  const crowd = (spell, count) => wide.invoke("cast_buff", { characterId: druid.id, spell, targetCharacterIds: [...others.slice(0, 5), ...guides].slice(0, count).map((who) => who.id) });
+  assert.equal(spellMechFor(["Wind Walk"]).targets.count, 11);
+  assert.match((await crowd("Water Walk", 11)).error, /at most 10 creatures; 11 were named/);
+  assert.doesNotMatch(String((await crowd("Water Walk", 10)).error), /at most/);
+});
+
+// "For the duration, the target can't be surprised ... This spell immediately
+// ends if you cast it again before its duration ends."
+await test("Foresight is on one creature at a time, and its target cannot be surprised", async () => {
+  await stage();
+  await kit.endFight();
+  prepare(wizard, "Foresight");
+  const cast = async (who) => {
+    world.patch(wizard.id, { spellcasting: { ...sheetOf(wizard).spellcasting, slots: fresh.get(wizard.id).spellcasting.slots } });
+    ok(await world.invoke("cast_buff", { characterId: wizard.id, spell: "Foresight", targetCharacterIds: [who.id] }));
+  };
+  await cast(hero);
+  await cast(friend);
+  assert.deepEqual([hero, friend].map((who) => sheetOf(who).conditions.includes("foresight")), [false, true]);
+  ok(await world.invoke("start_encounter", { enemies: [{ monster: "goblin", count: 1 }], surprised: "party" }));
+  const caught = world.encounter().surprisedIds;
+  assert.ok(caught.includes(hero.id));
+  assert.ok(!caught.includes(friend.id));
+});
+
+// "Creatures of your choice in that radius when you cast this spell ... until
+// the spell ends": those chosen carry it, wherever they and the caster go.
+await test("Holy Aura is on the creatures chosen within 30 feet as it is cast, as its text has it", async () => {
+  await stage();
+  const ready = () => {
+    restore(priest);
+    prepare(priest, "Holy Aura");
+    world.patch(priest.id, { equipment: [{ name: "Reliquary", qty: 1, worth: 1000 }] });
+  };
+  ready();
+  kit.place(friend.id, 15, 4);
+  const cast = () => call(priest, "cast_buff", { characterId: priest.id, spell: "Holy Aura", targetCharacterIds: [priest.id, hero.id, friend.id] });
+  assert.match((await cast()).error, /Bram is 40 ft from Thane, beyond Holy Aura's reach of 30 ft/);
+  kit.place(friend.id, 9, 4);
+  ok(await cast());
+  kit.place(friend.id, 19, 4);
+  assert.ok(sheetOf(friend).conditions.includes("holy aura"));
+});
+
+// "Teleportation and planar travel fail to work in the sphere, whether the
+// sphere is the destination or the departure point for such magical travel."
+await test("Antimagic Field stops a teleport into it and out of it, and nothing is spent", async () => {
+  await stage();
+  prepare(wizard, "Antimagic Field");
+  prepare(sorcerer, "Misty Step");
+  kit.place(wizard.id, 10, 4);
+  kit.place(sorcerer.id, 6, 4);
+  ok(await call(wizard, "use_spell_slot", { characterId: wizard.id, spell: "Antimagic Field" }));
+  const jump = (who, x, y) => call(who, "teleport_token", { token: who.id, x, y, spell: "Misty Step", casterCharacterId: who.id });
+  const slots = JSON.stringify(sheetOf(sorcerer).spellcasting.slots);
+  assert.match((await jump(sorcerer, 9, 5)).error, /inside Orrin's Antimagic Field/);
+  assert.equal(JSON.stringify(sheetOf(sorcerer).spellcasting.slots), slots);
+  ok(await jump(sorcerer, 6, 7));
+  kit.place(sorcerer.id, 9, 4);
+  assert.match((await jump(sorcerer, 6, 4)).error, /Antimagic Field/);
+  ok(await jump(hero, 7, 7));
+});
+
+// "The area of the storm consists of up to ten 10-foot cubes, which you can
+// arrange as you wish. Each cube must have at least one face adjacent to the
+// face of another cube."
+await test("Fire Storm is up to ten cubes laid side by side, named by its creatures or laid on the board", async () => {
+  const foes = await stage(3);
+  const spots = [[1, 6], [11, 6], [18, 6]];
+  foes.forEach((foe, index) => kit.place(foe.id, ...spots[index]));
+  const hurt = () => foes.map((foe) => 200 - kit.enemy(foe.id).currentHp);
+  const storm = (args, ...dice) => {
+    world.patch(priest.id, { spellcasting: { ...sheetOf(priest).spellcasting, slots: fresh.get(priest.id).spellcasting.slots } });
+    return call(priest, "aoe_damage", { casterCharacterId: priest.id, spell: "Fire Storm", ...args }, ...dice);
+  };
+  const seven = Array(7).fill(1);
+  // Nine cubes in a row reach from the first to the last.
+  ok(await storm({ enemyIds: foes.map((foe) => foe.id) }, ...seven, 1, 1, 1));
+  assert.deepEqual(hurt(), [7, 7, 7]);
+  kit.place(foes[1].id, 18, 12);
+  assert.match((await storm({ enemyIds: foes.map((foe) => foe.id) })).error, /10 cubes of 10 feet, each touching the next, cannot reach/);
+  assert.deepEqual(hurt(), [7, 7, 7]);
+  // Laid from one square to another, it catches whoever stands on it.
+  kit.place(foes[1].id, 11, 6);
+  ok(await storm({ atX: 1, atY: 6, towardX: 12, towardY: 6 }, ...seven, 1, 1));
+  assert.deepEqual(hurt(), [14, 14, 7]);
+  // The card draws those squares.
+  const card = cardOf(priest, "Fire Storm");
+  assert.equal(card.area.pick, "wall");
+  const cells = areaCells(card.area, { at: { x: 4, y: 6 }, toward: { x: 15, y: 6 } }, { width: 30, height: 20, terrain: ".".repeat(600) }, null).cells;
+  assert.equal(cells.length, 24);
+  assert.equal(areaCells(card.area, { at: { x: 4, y: 6 }, toward: { x: 29, y: 19 } }, { width: 30, height: 20, terrain: ".".repeat(600) }, null).cells.length, 40);
 });
 
 await finish();

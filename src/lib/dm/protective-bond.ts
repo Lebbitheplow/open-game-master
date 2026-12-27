@@ -7,6 +7,7 @@
 // here: both creatures carry the bond, and the protector's token steps to an
 // open square beside the one it shields. Before this any two creatures could
 // trade the blow, and the protector stayed where it stood.
+import { antimagicTravel } from "@/lib/dm/zone-rules";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, getTokenByRef, listTokens, placeToken } from "@/lib/db/battle-maps";
 import { publishEphemeral } from "@/lib/events";
@@ -39,7 +40,7 @@ export function teleportBeside(campaignId: string, moverId: string, besideId: st
   const open: Array<{ x: number; y: number; d: number }> = [];
   for (let y = anchor.y - 1; y <= anchor.y + wide; y += 1) {
     for (let x = anchor.x - 1; x <= anchor.x + wide; x += 1) {
-      if (spaceRefusal(map, taken, { x, y }, 1)) continue;
+      if (spaceRefusal(map, taken, { x, y }, 1) || antimagicTravel(map, mover, { x, y })) continue;
       open.push({ x, y, d: Math.max(Math.abs(mover.x - x), Math.abs(mover.y - y)) });
     }
   }

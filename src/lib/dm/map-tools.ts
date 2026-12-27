@@ -96,7 +96,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { z } from "zod";
 import { zonesAfterMove } from "@/lib/dm/zone-triggers";
 import { recordMovesNear } from "@/lib/dm/move-near";
-import { zoneCoverBetween } from "@/lib/dm/zone-rules";
+import { antimagicTravel, zoneCoverBetween } from "@/lib/dm/zone-rules";
 import { longRangeTilesOf, pastNormalRange } from "@/lib/dm/attack-rules";
 import { dragLandings, draggedWords, enemyDrag, setDownDragged } from "@/lib/dm/drag-move";
 import { walkCostFactor } from "@/lib/dm/drag";
@@ -364,6 +364,10 @@ export function teleportSquareRefusal(map: BattleMap, token: BattleToken, x: num
   }
   if (occupiedTiles(map, listTokens(map.id), token).has(tileIndex(map.width, x, y))) {
     return { error: `(${x},${y}) is occupied by another combatant.`, retry: true };
+  }
+  const suppressed = antimagicTravel(map, token, { x, y });
+  if (suppressed) {
+    return { error: suppressed, retry: true };
   }
   const distanceFeet = Math.max(Math.abs(x - token.x), Math.abs(y - token.y)) * TILE_FEET;
   if (rangeFeet !== null && distanceFeet > rangeFeet) {

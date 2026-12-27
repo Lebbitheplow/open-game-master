@@ -6,10 +6,13 @@
 //   Greater Restoration: one level of exhaustion, or charmed, petrified,
 //     one curse, or one reduction to the hit point maximum. At a table with
 //     the Level Up add-on one level of fatigue or strife is one more choice.
+//     Contact Other Plane's insanity is one more it ends, by that spell's own
+//     text ("A greater restoration spell cast on you ends this effect").
 //   Remove Curse: every curse (Bestow Curse's "cursed (...)" among them).
 // This module imports mutations (for the slot spend) through its caller's
 // cast function and must never be imported by it.
 
+import { INSANE } from "@/lib/dm/spell-self";
 import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter } from "@/lib/db/encounters";
@@ -66,7 +69,7 @@ export function curePlan(
   // only where the add-on is played (src/lib/srd/level-up-logic.ts), and after
   // everything the spell's own text lists.
   const lifts = cures.conditions.includes("exhaustion") ? [...cures.conditions, ...LEVEL_TRACKS] : cures.conditions;
-  const offered = lifts.filter((entry) => !word || entry === word || (entry === "cursed" && isCurse(word)));
+  const offered = lifts.filter((entry) => !word || entry === word || (entry === "cursed" && isCurse(word)) || (entry === INSANE && /^insan|contact other plane/.test(word)));
   const held = offered.map(heldFor).filter((found) => found.length);
   const chosen = cures.all ? held.flat() : (held[0] ?? []).slice(0, 1);
   return {
