@@ -427,6 +427,11 @@ export const SRD_TAIL_ROWS: Record<string, SpellMech> = {
     riders: { hpTiers: [{ atMost: 100, conditions: [], dies: true }] },
     note: "No save: a creature with 100 hit points or fewer dies; one with more is untouched.",
   },
+  glibness: {
+    resolution: "buff",
+    buff: { condition: "glib", target: "self", rounds: HOUR },
+    note: "For an hour a d20 below 15 counts as 15 on each of their Charisma checks (the server counts it), and magic that would tell whether they speak the truth says they do.",
+  },
   "mind blank": {
     resolution: "buff",
     buff: { condition: "mind blank", target: "ally", rounds: DAY },
