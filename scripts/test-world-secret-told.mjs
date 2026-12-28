@@ -331,6 +331,24 @@ await test("an entry taken back to the GM is told again, and a told entry delete
   await call(worldRoute, "PATCH", { secrets: getWorldDoc(campaignId).secrets.filter((secret) => secret.id !== "sec_well") }, { campaignId });
 });
 
+await test("a secret left alone in World Health is no loose end once somebody was told, and its silence goes", async () => {
+  const { silenceOf } = await import("../src/lib/worldforge/silence.ts");
+  world.signIn(seat.dm);
+  const add = { id: "sec_kiln", title: "The kiln hides a door", subject: "", notes: "", knownBy: [], partyKnows: false };
+  const silence = silenceOf("unkept-secret", [], "sec_kiln");
+  const kept = await call(worldRoute, "PATCH", { secrets: [...getWorldDoc(campaignId).secrets, add], silences: [silence] }, { campaignId });
+  assert.deepEqual(kept.json.doc.silences, [silence], "left alone while nobody knows it");
+  const one = await reveal(seat.dm, "sec_kiln", { title: "The kiln", body: "There is a draught behind it.", characters: [seat.sheet.id] });
+  assert.equal(one.status, 200, JSON.stringify(one.json));
+  assert.deepEqual(one.json.doc.silences, [], "somebody knows it now");
+  assert.deepEqual(getWorldDoc(campaignId).silences, []);
+  assert.deepEqual(secretOf("sec_kiln").toldTo, [seat.sheet.id], "and forgetting the silence left who was told alone");
+  world.signIn(seat.player);
+  assert.notEqual((await call(worldRoute, "GET", undefined, { campaignId })).status, 200, "a player reads no findings");
+  world.signIn(seat.dm);
+  await call(worldRoute, "PATCH", { secrets: getWorldDoc(campaignId).secrets.filter((secret) => secret.id !== "sec_kiln") }, { campaignId });
+});
+
 await test("an import brought in again reports no clash over who was told", async () => {
   const { mergeSliceRows } = await import("../src/lib/worldforge/import-merge.ts");
   const row = { id: "s1", title: "T", subject: "", notes: "", knownBy: [], partyKnows: false };
