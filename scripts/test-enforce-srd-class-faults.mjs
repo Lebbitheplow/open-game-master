@@ -492,7 +492,8 @@ await test("Every word of the pact's cards goes through the reader's language", 
 const { previewAdvantage } = await import("../src/lib/battlemap/hand-odds.ts");
 
 await test("A Heavy weapon in Small hands shows its disadvantage, and the roll has it on the turn and off it", async () => {
-  for (const [race, features, small] of [["halfling", [], true], ["human", [], false], ["owlfolk", [{ name: "Size (Small)", source: "race" }], true]]) {
+  // The bundled list's own halfling: a plain "halfling" is a row of the content pack.
+  for (const [race, features, small] of [["lightfoot_halfling", [], true], ["human", [], false], ["owlfolk", [{ name: "Size (Small)", source: "race" }], true]]) {
     const t = await rig.table();
     const who = t.hero({ class: "fighter", level: 1, race, equipment: worn("Greatsword") });
     if (features.length) t.patch(who, { features: [...t.sheet(who).features, ...features] });
