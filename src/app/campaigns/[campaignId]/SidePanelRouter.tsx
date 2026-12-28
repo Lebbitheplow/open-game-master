@@ -874,6 +874,7 @@ export function SidePanelRouter({
           campaignId={campaignId}
           at="table"
           canShowHandouts={adjudicates}
+          heroes={sheets.filter((sheet) => !sheet.isCompanion).map((sheet) => ({ id: sheet.id, name: sheet.name }))}
           refreshKey={worldVersion + factionsVersion}
           livingKey={livingVersion}
           onOpenCodex={

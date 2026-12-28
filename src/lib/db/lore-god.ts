@@ -188,7 +188,7 @@ export function godFromLore(campaignId: string, ref: string, join = ""): EntityR
     });
     // Everything that pointed at the lore entry points at the god: links both
     // ways, dates, secrets and who knows them, pins and regions.
-    const moved = remapDoc(doc, (value) => (value === ref ? now : value));
+    const moved = remapDoc(doc, (value) => (value === ref ? now : value), (id) => id);
     moved.entries[now] = entry;
     const seen = new Set<string>();
     moved.links = moved.links.filter((link) => {

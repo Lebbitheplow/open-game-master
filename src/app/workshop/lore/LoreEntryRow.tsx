@@ -102,7 +102,9 @@ export function LoreEntryRow({
   const where = useShareCampaign();
   // Only what the whole party can read is shared: an entry for the GM's eyes
   // never becomes a picture, and handoutCard cuts its secret blocks.
-  const shareable = entry.visibility === "party" && !entry.audience?.length;
+  // An entry kept to some characters may have nobody reading it now (an
+  // empty list), which is still not the party.
+  const shareable = entry.visibility === "party" && !entry.audience;
   // The same doors the opened entry shows as buttons, for a right-click, a
   // long press or the kebab, so an entry can be pinned without opening it.
   const items: ContextMenuItem[] = [
@@ -146,7 +148,7 @@ export function LoreEntryRow({
         <GameIcon icon={{ kind: "glyph", key: entry.visibility === "dm" ? "quest-hidden" : "system-lore" }} size="size-7" />
         {entry.pinned ? <Pin className="size-3 shrink-0 text-amber-400" /> : null}
         {entry.visibility === "dm" ? <EyeOff className="size-3 shrink-0 text-violet-300" /> : null}
-        {entry.audience?.length ? <Users className="size-3 shrink-0 text-sky-300" /> : null}
+        {entry.audience ? <Users className="size-3 shrink-0 text-sky-300" /> : null}
         <span className="min-w-0 flex-1 truncate text-sm font-medium text-stone-200">
           {entry.title}
         </span>

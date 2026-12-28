@@ -4,6 +4,8 @@ import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { createNpcFromDraft, deleteNpc, getNpcById, listNpcs, renameNpc, setNpcPlace, setNpcPortrait, updateNpcFromDraft } from "@/lib/db/npcs";
 import { getLocation, getLocationByName, insertKnownLocation, listLocations, renameLocation, setLocationLayout, setLocationParent } from "@/lib/db/locations";
 import { getParty } from "@/lib/db/party";
+import { listSheets } from "@/lib/db/sheets";
+import { keepToldFields, secretToldTo } from "@/lib/worldforge/secret-reach";
 import type { FactionKind } from "@/lib/dm/faction-ranks-logic";
 import { deleteFaction, getFaction, insertFaction, listFactions, updateFaction } from "@/lib/db/factions";
 import { deleteLoreEntry, getLoreEntry, insertLoreEntry, listLoreEntries, updateLoreEntry } from "@/lib/db/lore";
@@ -142,10 +144,24 @@ export function patchWorldDoc(campaignId: string, patch: Record<string, unknown>
   // And whether a map is on the party's Atlas is shown only by its own
   // reviewed step (src/lib/db/party-atlas.ts); a save may still hide one.
   doc = keepPartyFields(before, doc);
+  // And who a secret was told to is the reveal's alone (revealSecret).
+  doc = keepToldFields(before, doc);
+  closeUntoldLore(before, doc);
   moveFiledLore(campaignId, before, doc);
   doc = settlePlayLearned(campaignId, doc, inPlay);
   saveWorldDoc(campaignId, doc);
   return { doc, conflicts, before };
+}
+
+// A secret told to some characters and then deleted leaves the entry they
+// read it in with no record of who may read it. It goes back to the GM's
+// alone rather than open to the table: the rest of the party was never told.
+function closeUntoldLore(before: WorldDoc, doc: WorldDoc) {
+  const kept = new Set(doc.secrets.map((secret) => secret.id));
+  for (const secret of before.secrets) {
+    const entry = !kept.has(secret.id) && secretToldTo(secret).length ? parseRef(secret.revealedAs) : null;
+    if (entry?.shelf === "lore") updateLoreEntry(entry.id, { visibility: "dm" });
+  }
 }
 
 // A lore type given another lore category (the Types view) takes the lore
@@ -859,16 +875,37 @@ export function worldCounts(campaignId: string): { entries: number; links: numbe
 
 // ---- a secret told to the party ----
 
+// The player characters a secret can be told to: the party's own heroes.
+// An ally the GM plays reads nothing, so it is not one of them.
+export function tellableCharacters(campaignId: string): Array<{ id: string; name: string }> {
+  return listSheets(campaignId)
+    .filter((sheet) => !sheet.isCompanion)
+    .map((sheet) => ({ id: sheet.id, name: sheet.name }));
+}
+
+// The characters asked for, each one of this party's; null when one is not.
+function partyCharacters(campaignId: string, asked: readonly string[]): string[] | null {
+  const party = new Set(tellableCharacters(campaignId).map((sheet) => sheet.id));
+  const ids = [...new Set(asked)];
+  return ids.every((id) => party.has(id)) ? ids : null;
+}
+
 // "Reveal to the party" at a table (audit WF-10): the words the story
 // authority chose become a lore entry the whole table reads, and the secret
 // is marked learned with the record of when and where it was told. All of it
 // is this campaign's own copy: a world brought in from a workshop was copied
 // (src/lib/db/content-import.ts), so the workshop's secret is not touched.
 // One reveal per secret; a second is refused with the first entry named.
+//
+// `characters`: told to these characters only. The entry is the same one,
+// read by whoever plays them (src/lib/db/world-publication.ts loreStanding),
+// the secret records them, and the party as a whole still does not know:
+// tellSecret tells more of them, or the rest.
 export function revealSecret(
   campaignId: string,
   secretId: string,
   told: { title: string; body: string; category?: WorldLoreCategory },
+  characters: readonly string[] = [],
 ): { secret: Secret; entry: WorldLoreEntry } | Failure {
   const doc = getWorldDoc(campaignId);
   const secret = doc.secrets.find((entry) => entry.id === secretId);
@@ -876,8 +913,37 @@ export function revealSecret(
   if (secret.revealedAs && getLoreEntry(parseRef(secret.revealedAs)?.id ?? "")?.campaignId === campaignId) {
     return { error: "The party has already been told this one.", status: 409 };
   }
-  const entry = insertLoreEntry({ campaignId, category: told.category ?? "other", title: told.title, body: told.body, tags: [], visibility: "party" });
-  const revealed: Secret = { ...secret, partyKnows: true, revealedAt: new Date().toISOString(), revealedAs: refOf("lore", entry.id) };
+  const toldTo = partyCharacters(campaignId, characters);
+  if (!toldTo) return { error: "Pick characters of this party.", status: 400 };
+  const made = insertLoreEntry({ campaignId, category: told.category ?? "other", title: told.title, body: told.body, tags: [], visibility: "party" });
+  const { toldTo: _before, ...rest } = secret;
+  void _before;
+  const revealed: Secret = { ...rest, partyKnows: toldTo.length === 0, revealedAt: new Date().toISOString(), revealedAs: refOf("lore", made.id), ...(toldTo.length ? { toldTo } : {}) };
   saveWorldDoc(campaignId, { ...doc, secrets: doc.secrets.map((row) => (row.id === secretId ? revealed : row)) });
-  return { secret: revealed, entry };
+  // Read again: who reads the entry follows the secret just saved.
+  return { secret: revealed, entry: getLoreEntry(made.id) ?? made };
+}
+
+// A secret some characters were told, told to more of them or (null) to the
+// rest: the same lore entry widens, and with the rest told the secret is the
+// party's. Refused for a secret nobody was told one by one.
+export function tellSecret(campaignId: string, secretId: string, to: readonly string[] | null): { secret: Secret; entry: WorldLoreEntry } | Failure {
+  const doc = getWorldDoc(campaignId);
+  const secret = doc.secrets.find((entry) => entry.id === secretId);
+  if (!secret) return { error: "No such secret in this world.", status: 404 };
+  const entry = getLoreEntry(parseRef(secret.revealedAs)?.id ?? "");
+  if (!secret.toldTo?.length || entry?.campaignId !== campaignId) {
+    return { error: "Nobody has been told this one yet. Reveal it first.", status: 409 };
+  }
+  const { toldTo: known, ...rest } = secret;
+  let next: Secret;
+  if (!to) {
+    next = { ...rest, partyKnows: true, revealedAt: new Date().toISOString() };
+  } else {
+    const more = partyCharacters(campaignId, to);
+    if (!more?.length) return { error: "Pick characters of this party.", status: 400 };
+    next = { ...rest, toldTo: [...new Set([...known, ...more])] };
+  }
+  saveWorldDoc(campaignId, { ...doc, secrets: doc.secrets.map((row) => (row.id === secretId ? next : row)) });
+  return { secret: next, entry: getLoreEntry(entry.id) ?? entry };
 }

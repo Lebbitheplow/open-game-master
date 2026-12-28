@@ -1,6 +1,7 @@
 import { typeFor, type Canon, type WorldDoc } from "./model.ts";
 import { fieldLines } from "./time.ts";
 import { canonLegend, canonRank, canonTag, eventLine, secretStanding } from "./canon.ts";
+import { secretReach } from "./secret-reach.ts";
 import { accountOf } from "./account.ts";
 import { mentionSegments } from "./text.ts";
 import { entryLinks } from "./web.ts";
@@ -129,7 +130,7 @@ function linksByEnd(links: WorldDoc["links"]): Map<string, WorldDoc["links"]> {
   return at;
 }
 
-function candidatesOf(doc: WorldDoc, entities: DigestEntity[]): Candidate[] {
+function candidatesOf(doc: WorldDoc, entities: DigestEntity[], heroes: ReadonlyMap<string, string>): Candidate[] {
   const out: Candidate[] = [];
   // Settled entries first, so a tie in score goes to canon.
   const order = [...entities].sort((a, b) => canonRank(a.entry.canon) - canonRank(b.entry.canon));
@@ -183,7 +184,7 @@ function candidatesOf(doc: WorldDoc, entities: DigestEntity[]): Candidate[] {
   for (const secret of doc.secrets) {
     const about = nameOf.get(secret.subject) ?? "";
     const knowers = secret.knownBy.map((ref) => nameOf.get(ref)).filter(Boolean).join(", ");
-    const text = `${secretStanding(secret)}.${secret.notes ? ` ${flat(secret.notes)}` : ""}${knowers ? ` Kept by ${knowers}.` : ""}`;
+    const text = `${secretStanding(secret, (id) => heroes.get(id) ?? "")}.${secret.notes ? ` ${flat(secret.notes)}` : ""}${knowers ? ` Kept by ${knowers}.` : ""}`;
     push({
       ref: about ? secret.subject : "",
       name: secret.title,
@@ -192,7 +193,7 @@ function candidatesOf(doc: WorldDoc, entities: DigestEntity[]): Candidate[] {
       at: 1,
       of: 1,
       canon: "canon",
-      dmOnly: !secret.partyKnows,
+      dmOnly: secretReach(secret) !== "party",
       text,
       haystack: `${secret.title} ${about} ${secret.notes} ${knowers}`,
       entity: -1,
@@ -213,8 +214,11 @@ export function askPassages(
   language: TableLanguage,
   budget = ASK_BUDGET,
   max = ASK_PASSAGES,
+  // The table's player characters by id, to name the ones a secret was told
+  // to. A workshop has none.
+  heroes: ReadonlyMap<string, string> = new Map(),
 ): AskRetrieval {
-  const candidates = candidatesOf(doc, entities);
+  const candidates = candidatesOf(doc, entities, heroes);
   const idf = computeIdf(candidates.map((candidate) => candidate.haystack), language);
   const scored = candidates.map((candidate) => ({ id: candidate.id, lexical: lexicalScore(question, candidate.haystack, idf, language), similarity: null }));
   const byId = new Map(candidates.map((candidate) => [candidate.id, candidate]));

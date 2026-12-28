@@ -1,4 +1,5 @@
 import { parseFightSetup, portableSetup } from "@/lib/workshop/fight-setup-logic";
+import { loreStanding } from "@/lib/db/world-publication";
 import { normalizeFactionKind, normalizeRanks, normalizeValues } from "@/lib/dm/faction-ranks-logic";
 import { storyForBundle } from "@/lib/db/workshop-bundle-story";
 import { privateSourceOf, privateSourceOfEntries } from "@/lib/db/private-sources";
@@ -350,6 +351,7 @@ export function exportWorkshopBundle(
       : [];
   });
 
+  const toldLore = loreStanding(workshopId).told;
   const loreRows = allRows(
     `SELECT id, category, title, body, tags_json, pinned, visibility, image_path, style, realm_id, priority FROM lore_entries WHERE campaign_id = ? ORDER BY created_at, rowid`,
     workshopId,
@@ -427,7 +429,9 @@ export function exportWorkshopBundle(
       title: str(row.title),
       body: str(row.body),
       tags: parseJson<string[]>(str(row.tags_json, "[]"), []),
-      visibility: str(row.visibility) === "dm" ? ("dm" as const) : ("party" as const),
+      // An entry only some characters were told in is no party's elsewhere:
+      // the characters stay behind (src/lib/worldforge/model.ts remapDoc).
+      visibility: str(row.visibility) === "dm" || toldLore.has(str(row.id)) ? ("dm" as const) : ("party" as const),
       pinned: Number(row.pinned) === 1,
       image: loadImage(row.image_path, budget),
       // How it is dressed (docs/vtt-parity-implementation-plan.md 5.6).

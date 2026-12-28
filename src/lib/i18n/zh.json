@@ -2292,6 +2292,17 @@
     "Reveal to the party": "向队伍揭示",
     "Kept by": "掌握者",
     "Told to the party {date}": "已于 {date} 告知队伍",
+    "Told to {names} only, {date}": "仅告知 {names}，{date}",
+    "a character who has left": "已离开的角色",
+    "The same lore entry opens to every player, and the secret is the party's": "同一条设定条目将向所有玩家开放，这个秘密归队伍所有",
+    "Tell the rest of the party": "告知队伍其他人",
+    "Tell {name} too": "也告知 {name}",
+    "Only {names} can read \"{title}\" in their lore now.": "现在只有 {names} 可以在设定中阅读“{title}”。",
+    "Who learns it": "谁得知",
+    "The whole party": "整个队伍",
+    "Only whoever plays {names} will read this in their lore, and the GM keeps it out of what the whole table reads. You can tell the rest later.": "只有扮演 {names} 的玩家会在设定中读到这段内容，GM 不会把它写进全桌都能读到的叙述。之后可以再告知其他人。",
+    "Tell {names}": "告知 {names}",
+    "A secret told to some characters: whoever plays them reads this. Tell more of them, or the rest of the party, from the world's Secrets.": "这是只告知部分角色的秘密：扮演这些角色的玩家可以阅读。要告知更多角色或队伍其他人，请前往世界的“秘密”。",
     "The lore entry the players read": "玩家阅读的设定条目",
     "(its lore entry is gone)": "（它的设定条目已不存在）",
     "The party can read \"{title}\" in their lore now{onScreens}.": "队伍现在可以在设定中阅读“{title}”{onScreens}。",
@@ -15690,6 +15701,8 @@
     "Your version is already in use.": "已在使用你的版本。",
     "No such secret in this world.": "这个世界中没有这个秘密。",
     "The party has already been told this one.": "队伍已经知道这个秘密了。",
+    "Pick characters of this party.": "请选择这个队伍中的角色。",
+    "Nobody has been told this one yet. Reveal it first.": "还没有人得知这个秘密。请先揭示它。",
     "That request is not one WorldForge knows.": "WorldForge不认识该请求。",
     "Only a person or a place in the Codex is painted from it.": "只能根据Codex绘制其中的人物或地点。",
     "Expected the new entry's fields.": "缺少新条目的字段。",
@@ -19743,6 +19756,10 @@
     "{n} secret is still hidden from them.\u0000{n} secrets are still hidden from them.": [
       "{n} 个秘密仍对他们隐藏。",
       "{n} 个秘密仍对他们隐藏。"
+    ],
+    "{n} secret is known to some characters only.\u0000{n} secrets are known to some characters only.": [
+      "{n} 个秘密只有部分角色知道。",
+      "{n} 个秘密只有部分角色知道。"
     ],
     "{n} place is hidden until the party gets there.\u0000{n} places are hidden until the party gets there.": [
       "{n} 个地点在队伍抵达前保持隐藏。",

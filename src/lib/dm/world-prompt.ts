@@ -6,6 +6,8 @@ import { accountOf } from "@/lib/worldforge/account";
 import { entryLinks } from "@/lib/worldforge/web";
 import { phraseOffsets, textKey } from "@/lib/language/text-logic";
 import type { BlockParts } from "@/lib/dm/block-parts-logic";
+import { secretReach, toldNames } from "@/lib/worldforge/secret-reach";
+import { sheetNamesById } from "@/lib/db/sheets";
 
 // What the AI DM is told from the table's WorldForge (src/lib/worldforge/
 // model.ts), kept small: the prompt window is shared with everything else
@@ -19,8 +21,11 @@ import type { BlockParts } from "@/lib/dm/block-parts-logic";
 // relevance, so an entry made last week is found as surely as the first;
 // then the secrets the party has not learned and the hidden truths of places
 // and factions, the relevant ones first. Hidden truths and secrets are the
-// DM's: told never to state them outright. The secrets the party has learned
-// come last, as what the party now knows. Canon follows the one policy every
+// DM's: told never to state them outright. A secret told to some of the
+// party's characters (src/lib/worldforge/secret-reach.ts) is named with who
+// knows it, and kept out of what the whole table reads until the rest are
+// told. The secrets the party has learned come last, as what the party now
+// knows. Canon follows the one policy every
 // model path shares (src/lib/worldforge/canon.ts): a draft or an alternate
 // entry or event is tagged and the tags explained once, a retired one is left
 // out, and an entry's history is its settled events, latest first, read in
@@ -97,8 +102,15 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
   const entities = all.filter((entity) => canonAdmits(entity.entry.canon, "play"));
   const byRef = new Map(entities.map((entity) => [entity.ref, entity]));
   const nameOf = (ref: string) => byRef.get(ref)?.name ?? "";
-  const open = doc.secrets.filter((secret) => !secret.partyKnows);
-  const learned = doc.secrets.filter((secret) => secret.partyKnows);
+  // A secret told to some characters is one of the party's and not yet the
+  // party's own: named apart, with who knows it. One whose characters have
+  // all left the table is the GM's alone again.
+  const told = doc.secrets.filter((secret) => secretReach(secret) === "some");
+  const heroes = told.length ? sheetNamesById(campaignId) : new Map<string, string>();
+  const knowers = new Map(told.map((secret) => [secret.id, toldNames(secret, (id) => heroes.get(id) ?? "")]));
+  const some = told.filter((secret) => knowers.get(secret.id)!.length);
+  const open = doc.secrets.filter((secret) => secretReach(secret) !== "party" && !some.includes(secret));
+  const learned = doc.secrets.filter((secret) => secretReach(secret) === "party");
   const text = context.text ?? "";
   // The states the block's tags use, for the one line that explains them.
   const tagged: Canon[] = [];
@@ -124,7 +136,7 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
         return link.veracity === "hidden" ? `${ranked} (hidden)` : link.veracity === "believed" ? `${ranked} (believed, untrue)` : ranked;
       });
     if (ties.length) parts.push(ties.join("; "));
-    const keeps = open.filter((secret) => secret.knownBy.includes(entity.ref)).slice(0, 3).map((secret) => secret.title);
+    const keeps = [...open, ...some].filter((secret) => secret.knownBy.includes(entity.ref)).slice(0, 3).map((secret) => secret.title);
     if (keeps.length) parts.push(`knows: ${keeps.join("; ")}`);
     if (parts.length) npcNotes.set(entity.name, cut(parts.join(" | "), NPC_NOTE_MAX));
   }
@@ -198,7 +210,14 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
       const about = secret.subject && nameOf(secret.subject) ? ` (about ${nameOf(secret.subject)})` : "";
       return `- Learned: ${secret.title}${about}${secret.notes ? `: ${cut(secret.notes, 140)}` : ""}`;
     });
-  if (!inPlay.length && !lines.length && !known.length) {
+  const private_ = [...some]
+    .sort((a, b) => Number(aboutPlay([b.subject, ...b.knownBy])) - Number(aboutPlay([a.subject, ...a.knownBy])))
+    .slice(0, 4)
+    .map((secret) => {
+      const about = secret.subject && nameOf(secret.subject) ? ` (about ${nameOf(secret.subject)})` : "";
+      return `- Only ${knowers.get(secret.id)!.join(", ")}: ${secret.title}${about}${secret.notes ? `: ${cut(secret.notes, 140)}` : ""}`;
+    });
+  if (!inPlay.length && !lines.length && !known.length && !private_.length) {
     return { npcNotes, block: "", parts: null };
   }
   let block = "";
@@ -223,6 +242,7 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
   if (legend && add(legend)) parts.lead = legend;
   section("From the world's WorldForge, about who and what is in play now (the article is what the world knows and may surface as the party learns it; anything marked secretly is the GM's):", inPlay);
   section("From the world's WorldForge (GM-only; the party has not learned these, so let them surface through play and never state them outright):", lines);
+  section("From the world's WorldForge, secrets only the named characters have learned (the rest of the party has not: keep them out of narration the whole table reads, and tell those characters in a whisper, until they are shared):", private_);
   section("From the world's WorldForge, secrets the party has learned (established for them now: keep to them, and the characters may speak of them):", known);
   return { npcNotes, block, parts };
 }
