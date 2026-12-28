@@ -114,8 +114,11 @@ export function blowLandsOn(
   campaignId: string,
   taker: Combatant,
   swing: Pick<SwingRecord, "total" | "crit">,
-  attacker?: { stats?: { type?: string | null } } | null,
+  attacker: { stats?: { type?: string | null } } | null,
+  // Whether the attack turned is a ranged one (the swing's own word, else its
+  // record's), for the taker's Arrow-Catching Shield.
+  ranged: boolean,
 ): { ac: number; lands: boolean } {
-  const ac = taker.kind === "enemy" ? enemyAcWithEffects(campaignId, taker.enemy) : acWithEffects(campaignId, taker.sheet, attacker);
+  const ac = taker.kind === "enemy" ? enemyAcWithEffects(campaignId, taker.enemy, ranged) : acWithEffects(campaignId, taker.sheet, attacker, ranged);
   return { ac, lands: swing.crit || swing.total >= ac };
 }

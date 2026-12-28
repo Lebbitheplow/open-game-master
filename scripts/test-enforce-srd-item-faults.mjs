@@ -385,6 +385,35 @@ await test("Arrow-Catching Shield: an arrow meets 2 more AC than a blade does, f
   assert.match(magicItemLine({ name: "Arrow-Catching Shield", qty: 1, equipped: true, attuned: true }), /\+2 AC against ranged attacks/);
 });
 
+await test("Arrow-Catching Shield: every ranged attack meets the 2, whoever makes it: a hero shooting its bearer, a missile thrown back or turned onto them, a trap's darts.", async () => {
+  const { moveToSide } = await import("../src/lib/dm/combat-sides.ts");
+  const { acWithEffects, enemyAcWithEffects } = await import("../src/lib/dm/ac-effects.ts");
+  const { blowLandsOn } = await import("../src/lib/dm/redirect-target.ts");
+  const { getFoe } = await import("../src/lib/dm/sheet-foe.ts");
+  const shield = [inHand("Arrow-Catching Shield")];
+  await stage([{ name: "Longbow", qty: 1, equipped: true }, { name: "Longsword", qty: 1, equipped: false }]);
+  carry(shield, ally);
+  moveToSide(world.campaign(), ally.id, "foe");
+  kit.giveTurn(hero.id);
+  const ac = sheet(ally).ac;
+  const shot = await kit.swing(hero.id, ally.id, [ac - 1 - 2 - PB, 4], { weapon: "Longbow" });
+  assert.equal(shot.ok, true, shot.error);
+  assert.equal(shot.result.hit, false, JSON.stringify(shot.result).slice(0, 300));
+  const bearer = getFoe(ally.id);
+  assert.equal(enemyAcWithEffects(world.campaignId, bearer, true) - enemyAcWithEffects(world.campaignId, bearer), 2);
+  const taker = { kind: "sheet", id: ally.id, name: "Orin", sheet: sheet(ally) };
+  const turned = (ranged) => blowLandsOn(world.campaignId, taker, { total: ac + 1, crit: false }, null, ranged).lands;
+  assert.deepEqual([turned(false), turned(true)], [true, false]);
+  await kit.endFight();
+  carry(shield);
+  assert.equal(acWithEffects(world.campaignId, sheet(), null, true), sheet().ac + 2);
+  world.dice(...Array(4).fill(sheet().ac + 1 - 8));
+  const darts = await world.invoke("apply_hazard", { type: "trap", trap: "Poison Darts", characterIds: [hero.id], reason: "the plate gives" });
+  world.clearDice();
+  assert.equal(darts.ok, true, darts.error);
+  assert.equal(sheet().currentHp, 60, JSON.stringify(darts.result).slice(0, 400));
+});
+
 // ---- a kind nobody named ----
 // "There are six varieties of this belt, corresponding with and having rarity
 // according to the six kinds of true giants."
@@ -423,6 +452,13 @@ await test("A Belt of Giant Strength, a Ring of Resistance or an Ioun Stone gran
   const own = await ai("grant_item", { characterId: hero.id, item: "Gorm's Girdle", srdName: "Belt of Fire Giant Strength", reason: "the giant's hoard" });
   assert.equal(own.ok, true, own.error);
   assert.match(magicItemLine({ name: "Belt of Giant Strength", qty: 1, equipped: true }), /gives nothing until its kind is said/);
+  // A suit of the family is armor whatever its kind, and the GM is told so.
+  for (const [name, says] of [["Dragon Scale Mail", /scale mail.*\+1 AC/], ["Armor of Resistance", /no resistance until/]]) {
+    const line = magicItemLine({ name, qty: 1, equipped: true, attuned: true });
+    assert.match(line, says);
+    assert.match(line, /until its kind is said/);
+    assert.doesNotMatch(line, /gives nothing/);
+  }
 });
 
 // ---- a user with no spellcasting ability, or several ----
@@ -529,6 +565,18 @@ await test("Inside a Silence spell no command word sounds; outside it, it does."
   assert.match(hushed.error, /stands inside .*Silence/);
 });
 
+// A workshop copy as the catalog makes one, on the line that carries it.
+const { gearFromHomebrewData } = await import("../src/lib/homebrew/item-data.ts");
+const copyOf = (name, data, more = {}) => ({ name, slug: "homebrew:copy", qty: 1, ...more, gear: gearFromHomebrewData(name, { desc: "A copy.", itemKind: "magic_item", ...data }) });
+
+await test("A workshop copy of an item with a command word is as silent as the item it works as.", async () => {
+  const { commandWordProblem } = await import("../src/lib/dm/command-word.ts");
+  const bowl = copyOf("Tide Basin", { runsAs: "Bowl of Commanding Water Elementals" });
+  assert.equal(bowl.gear.runsAs, "Bowl of Commanding Water Elementals");
+  assert.match(commandWordProblem(sheet(), bowl, "Mira"), /command word/);
+  assert.equal(commandWordProblem(sheet(), copyOf("Tide Basin", {}), "Mira"), null);
+});
+
 // ---- Flame Tongue ----
 // "You can use a bonus action to speak this magic sword's command word,
 // causing flames to erupt from the blade ... The flames last until you use a
@@ -622,6 +670,40 @@ await test("Flame Tongue: the Hand deals its command word as a bonus action, shu
   assert.equal(rowOf("Flame Tongue").ablaze, true);
   assert.equal(kindleCard().name, "Put out Flame Tongue");
   assert.ok(kindleCard().disabled, "a second bonus action");
+});
+
+await test("A workshop blade that burns and has charges: its charges are spent when asked for, and with nothing named it is lit.", async () => {
+  await kit.endFight();
+  const blade = copyOf("Cinderfang", {
+    weapon: { category: "martial", kind: "melee", damage: "1d8 slashing", base: "Longsword" },
+    weaponRiders: { kindles: true, extra: [{ dice: "2d6", type: "fire" }] },
+    charges: { max: 3, regain: "all" },
+  }, { equipped: true });
+  const { chargedItemUse } = await import("../src/lib/dm/item-use.ts");
+  const bearer = { ...sheet(), equipment: [blade] };
+  const asked = (charges) => chargedItemUse(world.campaign(), "", bearer, "Cinderfang", charges, undefined, { dryRun: true });
+  assert.match(asked(4)?.error ?? "", /charge/, "four of three charges were not refused");
+  assert.equal(asked(undefined).ok, true);
+  // A plain Flame Tongue has none to spend: whatever is named, it is lit.
+  carry(TONGUE);
+  assert.equal((await use("Flame Tongue", { charges: 1 })).result.ablaze, true);
+});
+
+await test("On a host from before the flames and the new effect, the app deals no card to light a blade, and the workshop offers no base AC.", async () => {
+  const { SERVER_FEATURES } = await import("../src/lib/capabilities.ts");
+  const { effectChoices } = await import("../src/app/workshop/homebrew/EffectListFields.tsx");
+  const { EFFECT_KINDS } = await import("../src/lib/homebrew/gear.ts");
+  const { ENHANCE_EFFECT_KINDS } = await import("../src/lib/homebrew/enhancement-data.ts");
+  assert.equal(SERVER_FEATURES.kindledWeapons, true);
+  assert.equal(SERVER_FEATURES.itemBaseAc, true);
+  await stage(TONGUE);
+  assert.ok(kindleCard({}));
+  assert.equal(kindleCard({ kindles: false }), undefined);
+  assert.ok(effectChoices(EFFECT_KINDS, "ac_bonus", true).includes("ac_base"));
+  assert.ok(!effectChoices(EFFECT_KINDS, "ac_bonus", false).includes("ac_base"));
+  assert.ok(effectChoices(EFFECT_KINDS, "ac_base", false).includes("ac_base"), "an item that has it already showed no kind");
+  // An enhancement's list holds only what its reader keeps.
+  assert.ok(!effectChoices([...ENHANCE_EFFECT_KINDS], "ac_bonus", true).includes("ac_base"));
 });
 
 finish();

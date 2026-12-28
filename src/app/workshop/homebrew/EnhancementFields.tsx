@@ -1,7 +1,7 @@
 "use client";
 
 import { useT } from "@/lib/locale";
-import { ENHANCE_LIMITS, ENHANCE_TARGETS, ENHANCE_TARGET_WORDS, type EnhanceTarget } from "@/lib/homebrew/enhancement-data";
+import { ENHANCE_EFFECT_KINDS, ENHANCE_LIMITS, ENHANCE_TARGETS, ENHANCE_TARGET_WORDS, type EnhanceTarget } from "@/lib/homebrew/enhancement-data";
 import type { MagicItemEffect } from "@/lib/srd/magic-items";
 import { Field, TextField, ToggleChips } from "@/app/workshop/homebrew/fields";
 import { ItemEffectsBlock } from "@/app/workshop/homebrew/EffectListFields";
@@ -57,7 +57,7 @@ export function EnhancementFields({ data, onChange }: { data: Data; onChange: (n
       <CraftCostFields value={data.craft} onChange={(craft) => set({ craft })} title={t("Laying it by downtime")} empty={t("free, a day's work")} />
       <div className="panel reveal space-y-3 rounded-xl p-3">
         <SectionHead title={t("What it adds")} glyph="cue-wonder" className="mb-1" />
-        <ItemEffectsBlock effects={effects} onChange={(next) => set({ effects: next.slice(0, ENHANCE_LIMITS.effectsMax) })} />
+        <ItemEffectsBlock effects={effects} kinds={[...ENHANCE_EFFECT_KINDS]} onChange={(next) => set({ effects: next.slice(0, ENHANCE_LIMITS.effectsMax) })} />
         {weapon ? <WeaponRidersBlock data={data} set={set} /> : null}
         <FeatureActionsFields value={data.actions} canSpendUses={false} onChange={(actions) => set({ actions })} />
       </div>

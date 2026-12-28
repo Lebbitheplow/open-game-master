@@ -229,7 +229,7 @@ export function enemyStrikesEnemy(
     });
     const advantage = odds.advantage;
     notes.push(...odds.notes.filter((note) => !notes.includes(note)));
-    const vsAc = enemyAcWithEffects(campaign.id, now) + cover;
+    const vsAc = enemyAcWithEffects(campaign.id, now, mode.ranged) + cover;
     const toHit = rollExpression(`${d20Expression(attack.toHit + odds.attackBonus, advantage)}${riders.diceSuffix}`, undefined, {
       purpose: { roller: "enemy", kind: "attack", who: enemy.displayName },
     });

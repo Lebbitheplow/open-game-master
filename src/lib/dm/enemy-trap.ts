@@ -123,7 +123,7 @@ export function springOnEnemy(
   // An attack roll: a natural 1 misses, a natural 20 hits and is critical.
   let crit = false;
   if (trap.attackBonus !== undefined) {
-    const ac = enemyAcWithEffects(campaign.id, live());
+    const ac = enemyAcWithEffects(campaign.id, live(), trap.volley !== undefined);
     const sign = trap.attackBonus >= 0 ? "+" : "-";
     // The trap's own roll: it is named in front, and the creature is its target.
     const attack = sourceAttack(campaign, turn, by, { target: foeTarget(start) }, ac, `1d20${sign}${Math.abs(trap.attackBonus)}`);

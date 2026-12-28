@@ -451,6 +451,10 @@ export type HandOptions = {
   // (hand-ammo.ts): false for a host that does not read the pick
   // (src/lib/capabilities.ts magicAmmo). Absent means it does.
   magicAmmo?: boolean;
+  // Whether a Flame Tongue is lit by its command word (hand-gear.ts): false
+  // for a host whose blade always burns (src/lib/capabilities.ts
+  // kindledWeapons). Absent means it is.
+  kindles?: boolean;
   // What the board says of the character's own square (PlayerMapView.self).
   board?: HandBoardFacts;
 };

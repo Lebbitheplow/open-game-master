@@ -89,10 +89,12 @@ export function magicItemLine(item: EquipmentItem, equipment: readonly Equipment
   const listed = item.gear?.magic ? null : matchMagicItem(item);
   const worn = item.gear?.magic ? { effects: item.gear.magic.effects, requiresAttunement: item.gear.magic.requiresAttunement } : listed;
   // A Belt of Giant Strength whose giant nobody named gives nothing until its
-  // name says which it is.
+  // name says which it is. A suit whose kind nobody named (Dragon Scale Mail,
+  // Armor of Resistance) still gives its armor, and lacks the rest.
   const kinds = unsaidKinds(item);
-  if (kinds) {
-    return `${item.name}: gives nothing until its kind is said (${kinds.join(", ")}): settle which it is, then remove_item it and grant_item it by that name`;
+  const settle = kinds ? `until its kind is said (${kinds.join(", ")}): settle which it is, then remove_item it and grant_item it by that name` : null;
+  if (settle && !def?.base) {
+    return `${item.name}: gives nothing ${settle}`;
   }
   if (!def && !worn && !magicItemBonus(item.name)) {
     // A workshop entry is not the published item it may share a name with.
@@ -119,6 +121,9 @@ export function magicItemLine(item: EquipmentItem, equipment: readonly Equipment
   }
   for (const effect of worn?.effects ?? []) {
     parts.push(effectWords(effect));
+  }
+  if (settle) {
+    parts.push(`no resistance ${settle}`);
   }
   if (isSpellStorer(item)) {
     parts.push(storedSpellsLine(item));

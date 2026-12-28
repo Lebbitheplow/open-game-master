@@ -76,12 +76,12 @@ export function attackGeometry(
   // A creature in the line gives half cover; the better cover counts.
   const screen = spatials.cover < 5 ? creatureCover(encounterId, sheetId, enemy.id, from) : null;
   const cover: 0 | 2 | 5 = screen && spatials.cover < 2 ? 2 : spatials.cover;
-  const effectiveAc = enemyAcWithEffects(campaignId, enemy) + cover;
   // How far apart the two stand, when the board knows. A thrown weapon is a
   // ranged attack once it leaves the hand, a melee one inside its reach
   // (buildAttackProfile asks the same for a versatile weapon's die).
   const apart = from ? squaresFrom(encounterId, from, enemy.id) : tilesBetween(encounterId, sheetId, enemy.id);
   const atRange = profile.ranged || thrownAtRange(profile, apart);
+  const effectiveAc = enemyAcWithEffects(campaignId, enemy, atRange) + cover;
   const withinFiveFeet = apart === null ? !profile.ranged : apart <= 1;
   return { spatials, cover, screen, effectiveAc, apart, atRange, withinFiveFeet, from: from ?? null };
 }

@@ -265,7 +265,7 @@ function throwBack(ctx: Ctx, record: LastHit, monkLevel: number): Record<string,
   const bonus = derived.abilityMods.dex + derived.proficiencyBonus;
   const thrower: RollAttacker = { kind: "sheet", id: sheet.id, name: sheet.name };
   const hitRoll = wordedCard(campaign, ctx.turn, sheet.id, "attack", featureParts("Caught missile", foeTarget(enemy)), tranceFloored(sheet, d20Expression(bonus, apart !== null && apart > 4 ? "disadvantage" : "none")), thrower);
-  const ac = enemyAcWithEffects(campaign.id, enemy);
+  const ac = enemyAcWithEffects(campaign.id, enemy, true);
   const hit = hitRoll.crit !== "nat1" && (hitRoll.crit === "nat20" || hitRoll.total >= ac);
   if (!hit) {
     return { rolled: hitRoll.total, vsAc: ac, hit: false, ki: "1 ki spent" };

@@ -861,6 +861,14 @@ export const SERVER_FEATURES = {
   // `silences` in the world's document. An older host's document has none and
   // drops the rows unread, so "Leave it" is offered only with this.
   healthSilences: true,
+  // "Base AC while unarmoured" on a workshop item (item-data.ts
+  // normalizeEffects, ac_base). An older host drops the effect as it saves
+  // the item, so the editor does not offer it there.
+  itemBaseAc: true,
+  // A Flame Tongue is lit and put out by its command word (use_item,
+  // kindle-item.ts). An older host's blade always burns and use_item refuses
+  // it, so the Hand deals no "Light" card there.
+  kindledWeapons: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

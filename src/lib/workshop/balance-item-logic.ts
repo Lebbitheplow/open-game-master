@@ -296,7 +296,11 @@ export function buildItemBaselines(rows: Row[], source: string): ItemBaselines {
       attunement: shareOf(at.map((read) => read.attunement)),
     };
   }
-  const fit = fitLinear(reads.map(itemParts), reads.map((read) => RARITIES.indexOf(read.rarity!)), 1, true);
+  // A Staff of the Magi's rarity pays for its spells and hardly for its +2: in
+  // the fit, such rows pulled the weight of every weapon's bonus down until a
+  // plain +3 sword read as rare. They stay in the spreads above.
+  const fitted = reads.filter((read) => !(read.weaponBonus > 0 && read.spellLevel > 0));
+  const fit = fitLinear(fitted.map(itemParts), fitted.map((read) => RARITIES.indexOf(read.rarity!)), 1, true);
   return { source, rarities, fit };
 }
 

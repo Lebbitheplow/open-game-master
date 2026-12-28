@@ -11,13 +11,16 @@
 import { MUTE } from "@/lib/dm/cast-rules";
 import { textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
-import { gearDefOfRow } from "@/lib/srd/magic-gear";
+import { itemRunsAs } from "@/lib/srd/item-row";
+import { gearDefNamed, gearDefOfRow } from "@/lib/srd/magic-gear";
 
 // `silence`: who cast the Silence they stand in ("" for one nobody named), or
 // null outside any (zone-rules.ts silenceAround).
 export function commandWordProblem(sheet: Pick<CharacterSheet, "name" | "conditions" | "wildShape">, item: EquipmentItem, silence: string | null): string | null {
   const def = gearDefOfRow(item);
-  if (!def?.spoken && !def?.weapon?.kindles) {
+  // A workshop copy says what it does and not that it is spoken to: the
+  // published item it works as does (item-row.ts itemRunsAs).
+  if (!def?.spoken && !gearDefNamed(itemRunsAs(item) ?? "")?.spoken && !def?.weapon?.kindles) {
     return null;
   }
   if (silence !== null) {
