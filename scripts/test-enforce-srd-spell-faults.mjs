@@ -599,6 +599,33 @@ const prepare = (who, ...spells) => {
   world.patch(who.id, { spellcasting: { ...spellcasting, prepared: [...spellcasting.prepared, ...spells] } });
 };
 
+await test("A spell Slow held back is countered as it is completed for its action, and no second slot", async () => {
+  const [foe] = await stage();
+  kit.place(foe.id, 4, 5);
+  foeCasts(foe, [["Fireball", 3]], { spells: [{ name: "Fireball", level: 3 }], slots: { 3: 1 } });
+  kit.setEnemy(foe.id, { conditions: ["slowed"], conditionMeta: {} });
+  const act = async (...dice) => {
+    kit.freshRound();
+    kit.enemyTurn(foe.id);
+    world.dice(...dice);
+    const out = await world.invoke("aoe_damage", { casterEnemyId: foe.id, characterIds: [friend.id], spell: "Fireball" });
+    world.clearDice();
+    return out;
+  };
+  assert.match(ok(await act(11)).heldBySlow, /came up 11/);
+  const spent = JSON.stringify(world.encounter().legendary.abilities[foe.id]);
+  for (const { characterId } of world.encounter().order.filter((entry) => entry.characterId)) {
+    await call({ id: characterId }, "end_turn", { characterId });
+  }
+  kit.freshRound();
+  kit.enemyTurn(foe.id);
+  prepare(wizard, "Counterspell");
+  const out = ok(await world.invoke("use_reaction", { characterId: wizard.id, feature: "Counterspell", targetEnemyId: foe.id, spell: "Fireball" }));
+  assert.equal(out.countered, true, JSON.stringify(out));
+  assert.equal(JSON.stringify(world.encounter().legendary.abilities[foe.id]), spent, "the slot was spent as it was cast");
+  assert.ok(!kit.enemy(foe.id).conditions.includes("slowed casting"), "and the casting is over");
+});
+
 // "A greater restoration spell cast on you ends this effect."
 await test("Greater Restoration ends Contact Other Plane's insanity, named or not", async () => {
   await stage();

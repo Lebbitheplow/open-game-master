@@ -67,6 +67,15 @@ function withHeldCast(holder: Holder, id: string, held: { spell: string; slotLev
     : cleared;
 }
 
+// A creature's casting Slow held back is over: completed, or answered as it was.
+export function endHeldCast(enemyId: string) {
+  const enemy = getEnemy(enemyId);
+  if (enemy) {
+    const next = withHeldCast(enemy, enemyId, null);
+    patchEnemyConditions(enemyId, next.conditions, next.meta);
+  }
+}
+
 // The same rule for a creature the GM plays, once its casting is paid for
 // (enemy-casting.ts commit): what the tool answers when Slow holds the spell
 // back, or null when it takes effect now. `completes` is a casting held on its
@@ -81,8 +90,7 @@ export function slowHoldsEnemyCast(
     return null;
   }
   if (cast.completes) {
-    const next = withHeldCast(enemy, enemy.id, null);
-    patchEnemyConditions(enemy.id, next.conditions, next.meta);
+    endHeldCast(enemy.id);
     return null;
   }
   if (!cast.action || !conditionTurnShape(enemy.conditions).slowed) {
