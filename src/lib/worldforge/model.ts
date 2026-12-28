@@ -910,12 +910,12 @@ export function remapDoc(doc: WorldDoc, map: (ref: string) => string | null, cha
       const { revealedAs, revealedAt, toldTo, ...rest } = secret;
       const told = revealedAs ? one(revealedAs) : "";
       const moved = { ...rest, subject: one(secret.subject), knownBy: many(secret.knownBy) };
-      // A secret the whole party knows has no list to keep.
-      if (!toldTo?.length || secret.partyKnows) {
-        return { ...moved, ...(revealedAt ? { revealedAt } : {}), ...(told ? { revealedAs: told } : {}) };
-      }
-      const characters = told ? [...new Set(toldTo.map(character).filter((id): id is string => Boolean(id)))] : [];
-      return characters.length ? { ...moved, ...(revealedAt ? { revealedAt } : {}), revealedAs: told, toldTo: characters } : moved;
+      const characters = told ? [...new Set((toldTo ?? []).map(character).filter((id): id is string => Boolean(id)))] : [];
+      // At its own table the list stays while the party knows the secret:
+      // that switch may be turned back, and those characters still know it.
+      if (characters.length) return { ...moved, ...(revealedAt ? { revealedAt } : {}), revealedAs: told, toldTo: characters };
+      if (toldTo?.length && !secret.partyKnows) return moved;
+      return { ...moved, ...(revealedAt ? { revealedAt } : {}), ...(told ? { revealedAs: told } : {}) };
     }),
     maps: doc.maps.map((atlas) => ({ ...atlas, regions: atlas.regions.map((region) => ({ ...region, ref: one(region.ref) })) })),
     pins: doc.pins.map((pin) => {

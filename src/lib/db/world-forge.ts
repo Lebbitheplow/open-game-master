@@ -116,12 +116,16 @@ export function saveWorldDoc(campaignId: string, doc: WorldDoc) {
 // whole slice is still taken (an older client, a script), and replaces the
 // stored one. `moveFolder` re-homes the entries of a deleted folder.
 export function patchWorldDoc(campaignId: string, patch: Record<string, unknown>): { doc: WorldDoc; conflicts: string[]; before: WorldDoc } {
-  const before = getWorldDoc(campaignId);
-  // The editor saw secrets worked out in play as known (withPlayLearned), so
-  // its row operations are read against that same view, and the marks of
-  // play are settled again before the document is kept.
+  // The editor saw the world without what points at a deleted record
+  // (worldView), so that is what its row operations are read against. Read
+  // against the stored rows, a secret whose lore entry had been deleted
+  // looked changed by someone else, and no save of it was ever taken.
+  const stored = getWorldDoc(campaignId);
+  const before = pruneDoc(stored, new Set(worldEntities(campaignId, stored).map((entity) => entity.ref)));
+  // It saw secrets worked out in play as known too (withPlayLearned); the
+  // marks of play are settled again before the document is kept.
   const inPlay = playLearnedSecrets(campaignId, before);
-  let doc = withPlayLearned(campaignId, getWorldDoc(campaignId));
+  let doc = withPlayLearned(campaignId, structuredClone(before));
   let conflicts: string[] = [];
   if (patch.ops && typeof patch.ops === "object" && !Array.isArray(patch.ops)) {
     const applied = applyRowOps(doc, patch.ops as DocOps);
@@ -913,6 +917,11 @@ export function revealSecret(
   if (secret.revealedAs && getLoreEntry(parseRef(secret.revealedAs)?.id ?? "")?.campaignId === campaignId) {
     return { error: "The party has already been told this one.", status: 409 };
   }
+  // A secret the party knows already, by its switch or by play, is nobody's
+  // to be told in private: the words would be read by all of them.
+  if (characters.length && (secret.partyKnows || playLearnedSecrets(campaignId, doc).has(secretId))) {
+    return { error: "The party has already been told this one.", status: 409 };
+  }
   const toldTo = partyCharacters(campaignId, characters);
   if (!toldTo) return { error: "Pick characters of this party.", status: 400 };
   const made = insertLoreEntry({ campaignId, category: told.category ?? "other", title: told.title, body: told.body, tags: [], visibility: "party" });
@@ -944,6 +953,9 @@ export function tellSecret(campaignId: string, secretId: string, to: readonly st
     if (!more?.length) return { error: "Pick characters of this party.", status: 400 };
     next = { ...rest, toldTo: [...new Set([...known, ...more])] };
   }
+  // An entry taken back to the GM's eyes since is told again with it. The
+  // secret still keeps it to those who were told, so this opens it no wider.
+  if (entry.visibility === "dm") updateLoreEntry(entry.id, { visibility: "party" });
   saveWorldDoc(campaignId, { ...doc, secrets: doc.secrets.map((row) => (row.id === secretId ? next : row)) });
   return { secret: next, entry: getLoreEntry(entry.id) ?? entry };
 }

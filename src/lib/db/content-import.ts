@@ -727,14 +727,15 @@ export function runContentImport(input: {
 // How a storyboard card's words read at the target: as the source's own lore
 // entry holding them does, else the GM's alone when they come from a
 // published book, whose places and background are full of what the players
-// are to find out.
+// are to find out. An entry only some of the source's characters were told is
+// the GM's alone here, as its own copy is (content-copy.ts copyLoreRow).
 const SAME_WORDS = 120;
 function loreReadingIn(sourceId: string, copyOf: (id: string) => string | null): BoardResolver["loreReading"] {
   const flat = (text: string) => text.replace(/\*\*|^> ?/gm, "").replace(/\s+/g, " ").trim();
   let entries: Array<{ id: string; title: string; words: string; visibility: "party" | "dm" }> | null = null;
   const unsaid = privateSourceOf(sourceId) ? "dm" : "party";
   return (title, body) => {
-    entries ??= listLoreEntries(sourceId).map((entry) => ({ id: entry.id, title: textKey(entry.title), words: flat(entry.body), visibility: entry.visibility }));
+    entries ??= listLoreEntries(sourceId).map((entry) => ({ id: entry.id, title: textKey(entry.title), words: flat(entry.body), visibility: entry.toldTo ? "dm" : entry.visibility }));
     const words = flat(body).slice(0, SAME_WORDS);
     const same = words.length >= 40 ? entries.find((entry) => entry.words.includes(words)) : undefined;
     const named = same ?? entries.find((entry) => entry.title === textKey(title));

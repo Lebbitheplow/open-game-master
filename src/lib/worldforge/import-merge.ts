@@ -219,8 +219,11 @@ export function remapEntryIds(entry: Entry, plan: IdPlan): Entry {
 // realm whose Region it opens are this campaign's own
 // (src/lib/db/atlas-region.ts; realm ids mean nothing in another campaign):
 // a new row brings them, and a later import neither compares nor
-// overwrites them.
-const LOCAL_ONLY = new Set(["id", "role", "regionRealm", "frame", "regionLink", "opensRealm"]);
+// overwrites them. So are the characters a secret was told to.
+const LOCAL_ONLY = new Set(["id", "role", "regionRealm", "frame", "regionLink", "opensRealm", "toldTo"]);
+// When and in which entry a secret was told is this table's own play too:
+// beside an import that has told nobody it is no edit to report a clash over.
+const TELLING = ["revealedAt", "revealedAs"];
 const withoutId = (row: Row): Record<string, unknown> => Object.fromEntries(Object.entries(row).filter(([key]) => !LOCAL_ONLY.has(key)));
 
 export type RowMerge = { added: number; updated: number; conflicts: string[]; pending: Array<{ origin: string; key: string; source: string }> };
@@ -244,6 +247,7 @@ export function mergeSliceRows(doc: WorldDoc, slice: ImportSlice, rows: Row[], s
       return;
     }
     const mine = withoutId(own[at]);
+    if (!values.revealedAs) for (const field of TELLING) delete mine[field];
     const prior = origins[key]?.from === from ? origins[key] : undefined;
     const merged = mergeValues(prior, mine, values);
     if (Object.keys(merged.take).length) {
