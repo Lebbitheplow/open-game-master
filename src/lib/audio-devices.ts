@@ -6,6 +6,7 @@
 // they live in localStorage and never sync to the account.
 
 import { useSyncExternalStore } from "react";
+import { dropMediaLevel, yieldToMicrophone } from "@/lib/media-level";
 
 const OUTPUT_KEY = "odm.audio.outputId";
 const MIC_GAIN_KEY = "odm.voice.micGain";
@@ -87,6 +88,7 @@ export function registerOutput<T extends HTMLMediaElement>(element: T): T {
 
 export function releaseOutput(element: HTMLMediaElement) {
   outputs.delete(element);
+  dropMediaLevel(element);
 }
 
 // Sound synthesized in Web Audio (the chat chime) plays through its
@@ -144,6 +146,7 @@ export async function openMic(
   audio: MediaTrackConstraints = {},
   capture: Capture = (constraints) => navigator.mediaDevices.getUserMedia(constraints),
 ): Promise<{ stream: MediaStream; picked: boolean }> {
+  yieldToMicrophone();
   if (deviceId) {
     try {
       const stream = await capture({ audio: { ...audio, deviceId: { exact: deviceId } } });

@@ -27,6 +27,7 @@ import {
 } from "@/lib/audio-devices";
 import { AUDIO_PREF_FIELDS, writeAudioPref, type AudioPrefField } from "@/lib/audio-prefs";
 import { cn } from "@/lib/cn";
+import { yieldToMicrophone } from "@/lib/media-level";
 import { DiceLookButton } from "@/components/DiceLookEditor";
 import { DictationShortcutField } from "@/components/DictationShortcutField";
 import {
@@ -121,6 +122,7 @@ function useDevices() {
 
   const allow = useCallback(async () => {
     try {
+      yieldToMicrophone();
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       for (const track of stream.getTracks()) {
         track.stop();
