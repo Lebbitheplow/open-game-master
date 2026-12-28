@@ -32,6 +32,8 @@ export type LedCreature = {
   id: string;
   name: string;
   cr: number;
+  // Its prepared fight names it the leader (EncounterEnemy.leads).
+  leads?: boolean;
   standing: boolean;
   seen: boolean;
   kind?: CreatureType | null;

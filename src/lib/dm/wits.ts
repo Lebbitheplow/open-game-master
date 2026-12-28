@@ -30,6 +30,7 @@ export function leaderOfFoes(encounter: Fight, rows: readonly EncounterEnemy[]):
     side.map((enemy) => ({
       id: enemy.id,
       cr: enemy.cr,
+      leads: enemy.leads === true,
       standing: !isDefeated(enemy),
       broken: enemy.broken === true,
       helpless: incapacitatedBy(enemy.conditions) !== null,

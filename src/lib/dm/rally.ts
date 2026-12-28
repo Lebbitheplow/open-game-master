@@ -52,6 +52,7 @@ function rallySide(campaign: Campaign, rows: readonly EncounterEnemy[], rallier:
     id: enemy.id,
     name: enemy.displayName,
     cr: enemy.cr,
+    leads: enemy.leads === true,
     standing: !isDefeated(enemy),
     broken: enemy.broken === true,
     rallied: enemy.rallied === true,

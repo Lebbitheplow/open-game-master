@@ -46,6 +46,7 @@ const asCreature = (enemy: EncounterEnemy): MoraleCreature => ({
   maxHp: enemy.maxHp,
   standing: !isDefeated(enemy),
   broken: enemy.broken === true,
+  leads: enemy.leads === true,
   kind: normalizeCreatureType(enemy.stats.type),
   intelligence: enemy.stats.abilities?.int ?? null,
   fearless: immuneToCondition(enemy, "frightened"),

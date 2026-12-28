@@ -108,7 +108,7 @@ export function witsOf(intelligence: number | null | undefined, led: boolean): W
 // `side`: every enemy fighting on that side, fallen ones included, as morale
 // reads it.
 export function standingLeader(
-  side: ReadonlyArray<{ id: string; cr: number; standing: boolean; broken: boolean; helpless?: boolean }>,
+  side: ReadonlyArray<{ id: string; cr: number; standing: boolean; broken: boolean; helpless?: boolean; leads?: boolean }>,
 ): string | null {
   const leader = rallyLeader(side);
   return side.some((creature) => creature.id === leader && !creature.helpless) ? leader : null;

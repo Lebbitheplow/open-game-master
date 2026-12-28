@@ -220,6 +220,10 @@ export type EncounterEnemy = {
   // src/lib/dm/rally.ts): it rolled to turn back once, and no later rally
   // asks it again, whichever way that roll went.
   rallied?: true;
+  // Its prepared fight names it the side's leader (morale-logic.ts leaderOf
+  // reads it before any challenge rating). Set as the fight opens and never
+  // after.
+  leads?: true;
   createdAt: string;
   updatedAt: string;
 };
@@ -281,6 +285,7 @@ type EnemyRow = {
   led_by_enemy_id?: string | null;
   broken?: number | null;
   rallied?: number | null;
+  leads?: number | null;
   created_at: string;
   updated_at: string;
 };
@@ -407,6 +412,7 @@ function mapEnemy(row: EnemyRow): EncounterEnemy {
     ...(row.led_by_enemy_id === SLOT_OWED ? { slotOwed: true as const } : row.led_by_enemy_id ? { ledBy: row.led_by_enemy_id } : {}),
     ...(row.broken ? { broken: true as const } : {}),
     ...(row.rallied ? { rallied: true as const } : {}),
+    ...(row.leads ? { leads: true as const } : {}),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -1026,6 +1032,15 @@ export function markEnemyRallied(enemyId: string) {
   getDatabase()
     .prepare(`UPDATE encounter_enemies SET rallied = 1, updated_at = ? WHERE id = ?`)
     .run(nowIso(), enemyId);
+}
+
+// The one enemy its prepared fight names the leader (template-apply.ts):
+// the mark on it, and off every other row of the fight, so a side has one.
+export function nameEnemyLeader(encounterId: string, enemyId: string) {
+  keepRow("encounter_enemies", enemyId);
+  getDatabase()
+    .prepare(`UPDATE encounter_enemies SET leads = CASE WHEN id = ? THEN 1 ELSE 0 END, updated_at = ? WHERE encounter_id = ? AND (id = ? OR leads = 1)`)
+    .run(enemyId, nowIso(), encounterId, enemyId);
 }
 
 // Whether the table has seen what a disguised creature really is

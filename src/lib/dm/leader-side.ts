@@ -19,6 +19,7 @@ export function ledSide(encounter: Fight, rows: readonly EncounterEnemy[], unsee
     id: enemy.id,
     name: enemy.displayName,
     cr: enemy.cr,
+    leads: enemy.leads === true,
     standing: !isDefeated(enemy),
     seen: !unseen.has(enemy.id),
     kind: normalizeCreatureType(enemy.stats.type),

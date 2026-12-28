@@ -3,7 +3,7 @@ import { deployPreparedMap } from "@/lib/dm/map-library";
 import { applyStudioMap } from "@/lib/dm/map-studio";
 import type { EncounterTemplate } from "@/lib/db/encounter-templates";
 import { allocateSeq } from "@/lib/db/campaigns";
-import { getActiveEncounter, patchEnemyIdentity, setEncounterNote, type EncounterEnemy } from "@/lib/db/encounters";
+import { getActiveEncounter, nameEnemyLeader, patchEnemyIdentity, setEncounterNote, type EncounterEnemy } from "@/lib/db/encounters";
 import {
   getBattleMapForEncounter,
   getTokenByRef,
@@ -81,6 +81,13 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
   const note = fightNote(template.notes);
   if (encounter && note) {
     setEncounterNote(encounter.id, note);
+  }
+  // The creature the author named leads the side (issue 1501, ruling 3):
+  // marked on its row, where morale, the rally, the wits and the party's
+  // reading of the side all look first.
+  const named = encounter && extras.leader ? matched.get(extras.leader.slot) : null;
+  if (encounter && named) {
+    nameEnemyLeader(encounter.id, named.id);
   }
   if (encounter && hasBoardWork) {
     const map = getBattleMapForEncounter(encounter.id);

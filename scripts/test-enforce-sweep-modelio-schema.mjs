@@ -440,6 +440,62 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `with the notes the call is ${noted.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// A prepared fight names its leader (issue 1501, ruling 3): the same busiest
+// table, its four goblins laid from a plan that names one of them. The mark
+// is the engine's own: a column on the enemy that morale, the rally and the
+// wits read. The storyteller is told nothing of it and has no tool or field
+// for it, so the call costs what the same fight costs unprepared.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  applyTemplateExtras(
+    tableWorld.campaign(),
+    tableWorld.owner.id,
+    insertEncounterTemplate({
+      campaignId: tableWorld.campaignId,
+      name: "The treeline",
+      enemies: busiest.fight,
+      battlefield: "",
+      map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+      notes: "",
+      extras: { leader: { slot: 1 } },
+      createdByUserId: tableWorld.owner.id,
+    }),
+  );
+  const named = listEnemies(tableWorld.encounter().id).filter((enemy) => enemy.leads);
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  // The mark itself, as a row or a view would carry it. (The words "leader"
+  // and "leads" are in every call already: the party has a lead.)
+  const said = ['leads\\":', "names it the leader", "prepared fight names"].filter((words) => sent.includes(words));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /leader|leads/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a prepared fight that names one of its four goblins the leader: call ${need} tokens, 0 of them for the leader, ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:prepared-fight-leader", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.equal(named.length, 1, "the plan's leader is marked on this table");
+    assert.deepEqual(said, [], "the storyteller's call says nothing of who leads");
+    assert.deepEqual(fields, [], "a named leader is no tool and no field of one");
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 // Morale in the game state (issue 1501, step 1): the same busiest table, in a
 // fight where every enemy has broken, which is the most the rule ever says:
 // one word on each enemy's line and the one line that tells the GM the fight
