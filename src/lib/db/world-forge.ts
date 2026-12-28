@@ -13,6 +13,8 @@ import { draftFrom, normalizeNpcDraft } from "@/lib/npcs/forge";
 import { isUploadedImagePath } from "@/lib/uploads";
 import { LORE_BODY_MAX, type WorldLoreCategory, type WorldLoreEntry } from "@/lib/dm/world-lore-logic";
 import { applyRowOps, type DocOps } from "@/lib/worldforge/ops";
+import { keptSilences } from "@/lib/worldforge/health";
+import { silencedIds } from "@/lib/worldforge/silence";
 import { keepRegionFields } from "@/lib/worldforge/atlas-frame";
 import {
   SLICES,
@@ -414,12 +416,31 @@ export function worldView(campaignId: string): { doc: WorldDoc; entities: WorldE
   return { doc: shown, entities };
 }
 
+// The view the editor is answered with: worldView, with each World Health
+// silence whose finding is gone forgotten (src/lib/worldforge/silence.ts),
+// in the answer and in the stored document alike. Here and nowhere else,
+// because this is where the whole world is in hand, every entry with its
+// row's columns, exactly as the editor's own list is worked out from it: a
+// save sees one slice or one entry, and a finding it could not see would
+// lose its silence. Every save the editor makes is answered from here, so
+// the stored list is settled as often as it changes.
+export function editorView(campaignId: string): { doc: WorldDoc; entities: WorldEntity[] } {
+  const view = worldView(campaignId);
+  if (!view.doc.silences.length) return view;
+  const kept = keptSilences(view.doc, view.entities);
+  if (kept.length === view.doc.silences.length) return view;
+  const stays = silencedIds(kept);
+  const stored = getWorldDoc(campaignId);
+  saveWorldDoc(campaignId, { ...stored, silences: stored.silences.filter((silence) => stays.has(silence.id)) });
+  return { doc: { ...view.doc, silences: kept }, entities: view.entities };
+}
+
 // What the world routes send (audit WF-24): the view without the
 // document's entries, which every entity already carries as its `entry`.
 // They were a third of a big world's answer, sent twice. The client puts
 // them back (src/app/workshop/world/useWorld.ts fromAnswer).
 export function worldAnswer(campaignId: string): { doc: Omit<WorldDoc, "entries">; entities: WorldEntity[] } {
-  const { doc, entities } = worldView(campaignId);
+  const { doc, entities } = editorView(campaignId);
   const sent: Partial<WorldDoc> = { ...doc };
   delete sent.entries;
   return { doc: sent as Omit<WorldDoc, "entries">, entities };
@@ -430,7 +451,7 @@ export function worldAnswer(campaignId: string): { doc: Omit<WorldDoc, "entries"
 // (src/app/workshop/world/useWorld.ts), else the whole view, which the
 // app's screens compiled before 0.29.0 read the entries from.
 export function worldAnswerFor(request: Request, campaignId: string): ReturnType<typeof worldAnswer> | ReturnType<typeof worldView> {
-  return new URL(request.url).searchParams.get("lean") === "1" ? worldAnswer(campaignId) : worldView(campaignId);
+  return new URL(request.url).searchParams.get("lean") === "1" ? worldAnswer(campaignId) : editorView(campaignId);
 }
 
 function ownedBy(campaignId: string, ref: string): boolean {

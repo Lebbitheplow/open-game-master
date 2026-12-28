@@ -20,7 +20,7 @@ import { SecretsView, type SecretHero } from "./SecretsView";
 import { secretReach } from "@/lib/worldforge/secret-reach";
 import { StubsView } from "./StubsView";
 import { HealthView } from "./HealthView";
-import { worldHealth } from "@/lib/worldforge/health";
+import { worldHealth, type HealthFinding } from "@/lib/worldforge/health";
 import { TypesView } from "./TypesView";
 import { ForgeView } from "./ForgeView";
 import { useForge } from "./useForge";
@@ -300,6 +300,13 @@ export function WorldForgePanel({
   // Read once for each change to the world, for the rail's badge and the
   // view alike: every check is one pass over the entries and links.
   const health = useMemo(() => (world ? worldHealth(world.doc, world.entities) : null), [world]);
+  // "Leave it" and "Bring back" (src/lib/worldforge/silence.ts): one row
+  // of the document's silences added or removed, saved as every slice is.
+  const leaveFinding = (finding: HealthFinding, left: boolean) => {
+    if (!world) return;
+    const rest = world.doc.silences.filter((silence) => silence.id !== finding.id);
+    void api.patch({ silences: left ? [...rest, { id: finding.id, ...finding.key }] : rest });
+  };
   const counts: Partial<Record<View, number>> = world
     ? {
         wiki: world.entities.length,
@@ -309,7 +316,8 @@ export function WorldForgePanel({
         secrets: world.doc.secrets.filter((secret) => secretReach(secret) !== "party").length,
         stubs: world.doc.stubs.filter((stub) => stub.status === "open").length,
         // Contradictions only: a loose end is not a mistake, and a new
-        // world would wear a number that never goes away.
+        // world would wear a number that never goes away. One the author
+        // left alone is not counted.
         health: health?.counts.contradictions,
       }
     : {};
@@ -446,6 +454,7 @@ export function WorldForgePanel({
                 world={world}
                 onOpen={open}
                 onOpenSecrets={() => setView("secrets")}
+                onLeave={leaveFinding}
                 onOpenEvent={(id) => {
                   setEventAsked(id);
                   setView("timeline");

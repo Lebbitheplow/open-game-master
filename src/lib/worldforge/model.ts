@@ -18,6 +18,7 @@
 // its caps, never as an exception.
 
 import { textKey } from "../language/text-logic.ts";
+import { SILENCE_REFS_MAX, moveSilences, silenceOf, type Silence } from "./silence.ts";
 
 export const SHELVES = ["npc", "location", "faction", "lore"] as const;
 export type Shelf = (typeof SHELVES)[number];
@@ -314,11 +315,13 @@ export type WorldDoc = {
   stubs: Stub[];
   maps: AtlasMap[];
   pins: Pin[];
+  // World Health findings the author chose to leave (silence.ts).
+  silences: Silence[];
   // Keyed "<slice>/<id>", or "entries/<ref>". Absent until an import.
   origins?: Record<string, Origin>;
 };
 
-export const SLICES = ["types", "entries", "links", "folders", "calendars", "events", "secrets", "stubs", "maps", "pins"] as const;
+export const SLICES = ["types", "entries", "links", "folders", "calendars", "events", "secrets", "stubs", "maps", "pins", "silences"] as const;
 export type Slice = (typeof SLICES)[number];
 
 export const LIMITS = {
@@ -334,6 +337,9 @@ export const LIMITS = {
   stubs: 1_000,
   maps: 100,
   pins: 3_000,
+  // Findings left alone. Each is forgotten once its finding is gone, so
+  // this is only ever reached by leaving that many findings standing.
+  silences: 2_000,
   regions: 100,
   points: 200,
   refs: 40,
@@ -480,7 +486,7 @@ export function settleGodName(types: WorldType[]): WorldType[] {
 }
 
 export function emptyDoc(): WorldDoc {
-  return { version: 3, types: defaultTypes(), entries: {}, links: [], folders: [], calendars: [], events: [], secrets: [], stubs: [], maps: [], pins: [] };
+  return { version: 3, types: defaultTypes(), entries: {}, links: [], folders: [], calendars: [], events: [], secrets: [], stubs: [], maps: [], pins: [], silences: [] };
 }
 
 // ---- refs ----
@@ -738,6 +744,12 @@ const readers: { [K in Exclude<Slice, "entries" | "types">]: (value: unknown) =>
     const link = ref(raw.regionLink);
     return link && link === pin.ref && parseRef(link)?.shelf === "location" ? { ...pin, regionLink: link } : pin;
   },
+  // Kept only when whole: a ref that names no entry drops the silence
+  // rather than leaving one about fewer entries than its kind names.
+  silences: (value) => {
+    const raw = rec(value);
+    return Array.isArray(raw.refs) ? silenceOf(raw.kind, list(raw.refs, SILENCE_REFS_MAX + 1).map(ref), idOf(raw.row)) : null;
+  },
 };
 
 // One slice, read to its shape and caps.
@@ -923,6 +935,7 @@ export function remapDoc(doc: WorldDoc, map: (ref: string) => string | null, cha
       const link = pin.regionLink ? one(pin.regionLink) : "";
       return link && link === moved.ref ? { ...moved, regionLink: link } : moved;
     }),
+    silences: moveSilences(doc.silences, map),
   };
 }
 

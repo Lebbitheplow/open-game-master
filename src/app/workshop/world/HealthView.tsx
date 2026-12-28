@@ -12,9 +12,13 @@ import { useT, useTp } from "@/lib/locale";
 
 // World Health (src/lib/worldforge/health.ts): what code can find wrong or
 // unfinished in the world, in one place, each row a door to the entry it is
-// about. It reads the world already on screen and writes nothing: a problem
-// is fixed in the entry, the Timeline or Secrets, and leaves the list when
-// the world is read again.
+// about. It reads the world already on screen: a problem is fixed in the
+// entry, the Timeline or Secrets, and leaves the list when the world is read
+// again. The one thing it writes is the author's choice to leave a finding
+// (src/lib/worldforge/silence.ts): "Leave it" moves the row to the fold at
+// the foot of the list, out of every count, and "Bring back" returns it.
+// Everyone who reaches this view may edit the world (the world routes
+// answer story authority alone), so the two buttons are always offered.
 
 // A world of 4,000 entries can have thousands of loose ends. Each kind shows
 // this many and offers the rest a step at a time, so the page stays quick
@@ -23,6 +27,8 @@ const STEP = 50;
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 type Entries = { doc: WorldState["doc"]; byRef: Map<string, WorldEntity> };
+// A row's own action: "Leave it" in the lists, "Bring back" in the fold.
+type RowAction = { label: string; run: (finding: HealthFinding) => void };
 
 const HEADINGS: Record<HealthKind, (t: T) => string> = {
   "dies-before-born": (t) => t("Dies before being born"),
@@ -36,11 +42,14 @@ const HEADINGS: Record<HealthKind, (t: T) => string> = {
 
 type Opens = { onOpen: (ref: string) => void; onOpenSecrets: () => void; onOpenEvent: (id: string) => void };
 
-export function HealthView({ health, world, ...opens }: { health: WorldHealth; world: WorldState } & Opens) {
+// `onLeave` leaves a finding alone (true) or brings it back (false).
+export function HealthView({ health, world, onLeave, ...opens }: { health: WorldHealth; world: WorldState; onLeave: (finding: HealthFinding, left: boolean) => void } & Opens) {
   const t = useT();
   // One lookup for every row, made when the world changes.
   const entries = useMemo<Entries>(() => ({ doc: world.doc, byRef: new Map(world.entities.map((entity) => [entity.ref, entity])) }), [world]);
-  const clean = !health.counts.contradictions && !health.counts.looseEnds;
+  const clean = !health.counts.contradictions && !health.counts.looseEnds && !health.left.length;
+  const leave: RowAction = { label: t("Leave it"), run: (finding) => onLeave(finding, true) };
+  const bringBack: RowAction = { label: t("Bring back"), run: (finding) => onLeave(finding, false) };
   return (
     <div className="flex flex-col gap-4" data-testid="world-health">
       <p className="text-[11px] text-stone-500" data-tour="world-health">
@@ -59,6 +68,7 @@ export function HealthView({ health, world, ...opens }: { health: WorldHealth; w
             groups={health.contradictions}
             entries={entries}
             {...opens}
+            action={leave}
           />
           <HealthList
             label={t("Loose ends")}
@@ -67,7 +77,19 @@ export function HealthView({ health, world, ...opens }: { health: WorldHealth; w
             groups={health.looseEnds}
             entries={entries}
             {...opens}
+            action={leave}
           />
+          {health.left.length ? (
+            <details className="rounded-md border border-stone-800/80 bg-stone-950/40" data-testid="world-health-left">
+              <summary className="flex min-h-10 cursor-pointer items-center rounded-md px-2.5 py-1.5 text-xs text-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/40">
+                {t("Left alone ({count})", { count: health.left.length })}
+              </summary>
+              <div className="flex flex-col gap-1.5 px-2.5 pb-2.5">
+                <p className="text-[11px] text-stone-500">{t("Findings you chose to leave. One is forgotten once its cause is fixed, so it shows again if it comes back.")}</p>
+                <HealthRows findings={health.left} entries={entries} {...opens} action={bringBack} />
+              </div>
+            </details>
+          ) : null}
         </>
       )}
     </div>
@@ -80,6 +102,7 @@ function HealthList({
   empty,
   groups,
   entries,
+  action,
   ...opens
 }: {
   label: string;
@@ -87,6 +110,7 @@ function HealthList({
   empty: string;
   groups: HealthGroup[];
   entries: Entries;
+  action: RowAction;
 } & Opens) {
   const filled = groups.filter((group) => group.findings.length);
   const total = filled.reduce((sum, group) => sum + group.findings.length, 0);
@@ -98,33 +122,43 @@ function HealthList({
       <p className="text-[11px] text-stone-500">{hint}</p>
       {filled.length === 0 ? <p className="text-sm text-stone-400">{empty}</p> : null}
       {filled.map((group) => (
-        <HealthKindList key={group.kind} group={group} entries={entries} {...opens} />
+        <HealthKindList key={group.kind} group={group} entries={entries} {...opens} action={action} />
       ))}
     </section>
   );
 }
 
-function HealthKindList({ group, entries, ...opens }: { group: HealthGroup; entries: Entries } & Opens) {
+function HealthKindList({ group, entries, action, ...opens }: { group: HealthGroup; entries: Entries; action: RowAction } & Opens) {
   const t = useT();
-  const [shown, setShown] = useState(STEP);
   const heading = HEADINGS[group.kind](t);
-  const rest = group.findings.length - shown;
   return (
     <section className="flex flex-col gap-1.5" aria-label={heading} data-health-kind={group.kind}>
       <h4 className="text-xs text-stone-200">
         {heading} <span className="text-stone-400">{group.findings.length}</span>
       </h4>
+      <HealthRows findings={group.findings} entries={entries} {...opens} action={action} />
+    </section>
+  );
+}
+
+// A list of rows, a step at a time.
+function HealthRows({ findings, entries, action, ...opens }: { findings: HealthFinding[]; entries: Entries; action: RowAction } & Opens) {
+  const t = useT();
+  const [shown, setShown] = useState(STEP);
+  const rest = findings.length - shown;
+  return (
+    <>
       <ul className="flex flex-col gap-1.5">
-        {group.findings.slice(0, shown).map((finding) => (
-          <HealthRow key={finding.id} finding={finding} entries={entries} {...opens} />
+        {findings.slice(0, shown).map((finding) => (
+          <HealthRow key={finding.id} finding={finding} entries={entries} {...opens} action={action} />
         ))}
       </ul>
       {rest > 0 ? (
         <KitButton tone="small" className="self-start" onClick={() => setShown(shown + STEP)}>
-          {t("Show {count} more of {total}", { count: Math.min(STEP, rest), total: group.findings.length })}
+          {t("Show {count} more of {total}", { count: Math.min(STEP, rest), total: findings.length })}
         </KitButton>
       ) : null}
-    </section>
+    </>
   );
 }
 
@@ -138,7 +172,7 @@ function CanonTag({ canon }: { canon: Canon }) {
   );
 }
 
-function HealthRow({ finding, entries, onOpen, onOpenSecrets, onOpenEvent }: { finding: HealthFinding; entries: Entries } & Opens) {
+function HealthRow({ finding, entries, onOpen, onOpenSecrets, onOpenEvent, action }: { finding: HealthFinding; entries: Entries; action: RowAction } & Opens) {
   const t = useT();
   const tp = useTp();
   const entity = finding.entry ? entries.byRef.get(finding.entry.ref) : undefined;
@@ -195,6 +229,9 @@ function HealthRow({ finding, entries, onOpen, onOpenSecrets, onOpenEvent }: { f
           <Lock className="size-3.5" aria-hidden="true" /> {t("Open Secrets")}
         </KitButton>
       ) : null}
+      <KitButton tone="link" data-health-action onClick={() => action.run(finding)}>
+        {action.label}
+      </KitButton>
     </li>
   );
 }
