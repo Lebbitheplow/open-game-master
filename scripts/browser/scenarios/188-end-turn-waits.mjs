@@ -77,7 +77,7 @@ export default {
 
       // Each waiting line that arrives is caught as it mounts, with the
       // animations it starts on: by the time a check runs the fade is over.
-      await page.evaluate((line) => {
+      const watchControls = () => page.evaluate((line) => {
         window.__waitingNotes = [];
         window.__endTurnMoves = [];
         new MutationObserver((records) => {
@@ -103,6 +103,7 @@ export default {
           }
         }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "aria-disabled"] });
       }, WAITING);
+      await watchControls();
       const controlMoves = () => page.evaluate(() => window.__endTurnMoves.splice(0));
 
       // ---- before any move: open, with the rule as its hint ----
@@ -243,6 +244,8 @@ export default {
         } finally {
           await page.setViewportSize({ width: 412, height: 892 });
         }
+        // The page was loaded afresh for each language, its watcher with it.
+        if (!t.app) await watchControls();
       }
 
       // ---- the narration lands: the controls open again by themselves ----
