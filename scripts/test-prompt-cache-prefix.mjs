@@ -38,7 +38,9 @@
 //    spent slot, a hero hurt, a purchase, a refused call, a parting and the
 //    minutes a turn takes, what a turn's end knows (turn-state.ts
 //    nextTurnPrefix) is what the next turn opens on, message for message; and
-//    after talk the state is byte for byte what it was.
+//    after talk the state is byte for byte what it was;
+// 11. a secret told to some, ties from both ends, languages, tactics and a
+//    prepared fight's notes are all in that, and no quiet turn moves them.
 //
 // Usage: node scripts/test-prompt-cache-prefix.mjs
 import assert from "node:assert/strict";
@@ -719,6 +721,110 @@ await test("what a turn's end knows is what the next turn opens on, message for 
   sizes.sort((a, b) => a - b);
   console.log(`  the lines of right now over ${sizes.length} turns (chars/3.6): ${sizes[0]} to ${sizes.at(-1)} tokens, median ${sizes[Math.floor(sizes.length / 2)]}`);
   model.close();
+});
+
+// The text the 0.51 features write into the prompt, all at one table: a
+// secret told to one character, ties read from both ends, who leads a
+// faction, languages in play, a Workshop creature's own way of fighting and a
+// prepared fight's notes with a named leader. Each stands before the
+// transcript, is in what a turn's end sends ahead, and stays byte for byte
+// where it was while the table only talks or trades blows.
+await test("a secret told to one, ties from both ends, languages, creatures' tactics and a prepared fight's notes are all sent ahead, and a quiet turn changes none of them", async () => {
+  const { THIS_ROUND_HEADING } = await import("../src/lib/prompt-boundary.ts");
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
+  const { insertFaction } = await import("../src/lib/db/factions.ts");
+  const { getWorldDoc, revealSecret, saveWorldDoc, tellSecret } = await import("../src/lib/db/world-forge.ts");
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const table = await openWorld({ gameSettings: { ttsEnabled: false } });
+  const kara = table.addHero({ name: "Kara", class: "fighter", level: 5 });
+  const iris = table.addHero({ name: "Iris", class: "cleric", level: 5 });
+  const [mira, ivo] = ["Mira", "Ivo"].map((name) => upsertNpc({ campaignId: table.campaignId, name, trait: "keeps the ferry", location: "The ford" }));
+  const court = insertFaction(table.campaignId, { name: "The Reed Court" });
+  const link = (id, from, to, label) => ({ id, from, to, label, veracity: "true", oneway: false, rank: "" });
+  const secret = (id, title) => ({ id, title, subject: `npc:${mira.id}`, notes: "The toll buys silence.", knownBy: [`npc:${mira.id}`], partyKnows: false });
+  saveWorldDoc(table.campaignId, {
+    ...getWorldDoc(table.campaignId),
+    links: [link("l1", `npc:${mira.id}`, `npc:${ivo.id}`, "parent of"), link("l2", `npc:${mira.id}`, `faction:${court.id}`, "leads")],
+    secrets: [secret("s1", "Who paid for the ferry"), secret("s2", "What sleeps under the ford")],
+  });
+  assert.ok(!("error" in revealSecret(table.campaignId, "s1", { title: "Who paid", body: "The Court did." }, [kara.id])), "the secret was not told");
+  createHomebrew(table.owner.id, { kind: "language", name: "Rivermouth", data: { desc: "The ferry tongue.", speakers: "Ferry crews along the lower river", sound: "Soft and rolling" } });
+  getDatabase().prepare("UPDATE character_sheets SET proficiencies_json = json_set(proficiencies_json, '$.languages', json(?)) WHERE id = ?").run('["Rivermouth"]', kara.id);
+
+  const model = await fakeModel({ slots: 2 });
+  await model.pointAt(table);
+  let known = null;
+  const send = async (what, line, heading, who = kara) => {
+    model.script([reply({ text: `The river goes by. ${line}` })]);
+    await model.turn(table, line, who.id, who.userId);
+    await settleQueue(table.campaignId);
+    const opened = model.requests.find((request) => String(request.messages[0].content).length > 20_000).messages;
+    if (known) {
+      assert.deepEqual(opened.slice(0, known.length), known, `the turn after ${what} does not open on what its end knew`);
+      assert.ok(String(opened[known.length].content).startsWith(heading), `what the turn adds does not follow what was known after ${what}`);
+    }
+    await ahead(opened);
+    return opened;
+  };
+  const ahead = async (opened) => {
+    known = await nextTurnPrefix(table.campaignId, opened[0].content);
+    assert.ok(known, "nothing could be sent ahead");
+  };
+  const stands = (messages) => {
+    const from = messages.findIndex((message) => String(message.content).startsWith(THIS_TURN_HEADING));
+    return messages.slice(from, from + 2).map((message) => String(message.content)).join("\n\n");
+  };
+  const says = (messages, told) => {
+    for (const words of told) assert.ok(stands(messages).includes(words), `"${words}" does not stand before the transcript`);
+  };
+
+  const away = ["Only Kara: Who paid for the ferry", "parent of Ivo", "child of Mira", "leads The Reed Court"];
+  await send("the table sat down", "I ask Mira about Ivo in Rivermouth.", RIGHT_NOW_HEADING);
+  await send("a first question", "I wait for the Rivermouth ferry.", RIGHT_NOW_HEADING);
+  const quiet = await send("a wait", "I say no more of it, and hum a Rivermouth tune.", RIGHT_NOW_HEADING);
+  const still = await send("a second wait", "A quiet night in Rivermouth, then.", RIGHT_NOW_HEADING);
+  says(quiet, away);
+  // A language only talked of is told where talk is: after the transcript.
+  assert.ok(nowOf(quiet).includes("Ferry crews along the lower river") && !stands(quiet).includes("Ferry crews"), "a language the lines name is not told after the transcript");
+  assert.equal(stands(still), stands(quiet), "a line of talk changed the state before the transcript");
+  // Told to the second of them too: the state changes once, and what is sent
+  // ahead after it is what the next turn opens on.
+  assert.ok(!("error" in tellSecret(table.campaignId, "s1", [iris.id])));
+  await ahead(still);
+  says(await send("the secret went to Iris too", "We look at each other.", RIGHT_NOW_HEADING, iris), ["Only Kara, Iris: Who paid for the ferry"]);
+
+  await table.beginFight([{ monster: "goblin", count: 2 }], { heroFaces: { [kara.id]: 19, [iris.id]: 12 }, enemyFace: 1 });
+  const fight = table.encounter().id;
+  getDatabase().prepare("UPDATE encounter_enemies SET current_hp = 60, max_hp = 60, stat_json = json_set(stat_json, '$.tactics', 'Shoots from the treeline and falls back.', '$.languages', 'Rivermouth') WHERE encounter_id = ?").run(fight);
+  known = null;
+  await send("the fight began", "I hold my ground.", THIS_ROUND_HEADING);
+  const shot = await send("a first turn of the fight", "I hold still.", THIS_ROUND_HEADING);
+  says(shot, ["Shoots from the treeline and falls back.", "leads The Reed Court"]);
+  // In a fight what the lines may pick from is told whole with the round.
+  const round = String(shot.find((message) => String(message.content).startsWith(THIS_ROUND_HEADING)).content);
+  for (const words of ["Only Kara, Iris: Who paid for the ferry", "Ferry crews along the lower river"]) {
+    assert.ok(round.includes(words) && !stands(shot).includes(words), `"${words}" is not told with the round`);
+  }
+  getDatabase().prepare("UPDATE encounter_enemies SET current_hp = 41 WHERE id = ?").run(table.enemies()[0].id);
+  await ahead(shot);
+  const hurt = await send("a blow", "I hold.", THIS_ROUND_HEADING);
+  assert.equal(stands(hurt), stands(shot), "a blow changed the state before the transcript");
+  // The plan laid on the fight: its notes take the creatures' line's place.
+  applyTemplateExtras(table.campaign(), table.owner.id, insertEncounterTemplate({
+    campaignId: table.campaignId, name: "The treeline", enemies: [{ monster: "goblin", count: 2 }], battlefield: "",
+    map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+    notes: "Scatter when the shaman drops.", extras: { leader: { slot: 1 } }, createdByUserId: table.owner.id,
+  }));
+  assert.equal(table.enemies().filter((enemy) => enemy.leads).length, 1, "the plan's leader is not marked: the fixture proves nothing");
+  await ahead(hurt);
+  const noted = await send("the plan was laid", "I hold my shield up.", THIS_ROUND_HEADING);
+  says(noted, ["Scatter when the shaman drops."]);
+  assert.ok(!stands(noted).includes("Shoots from the treeline"), "the creatures' line is told beside the plan's notes");
+  assert.equal(stands(await send("a turn under the plan", "I hold on.", THIS_ROUND_HEADING)), stands(noted), "a turn changed the state before the transcript");
+  model.close();
+  table.close();
 });
 
 // The worst a turn brings at the two windows the docs promise: a transcript
