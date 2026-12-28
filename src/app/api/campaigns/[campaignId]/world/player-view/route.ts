@@ -28,9 +28,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cam
   const doc = withPlayLearned(campaignId, getWorldDoc(campaignId));
   const hidden = hiddenFactionIds(campaignId);
   const heard = new Map(listPlaceRecords(campaignId).map((record) => [record.locationId, placeStateForSeat(record.state, record.history, false, hidden).state]));
+  const says = saysOnShelf(doc.entries, "lore");
   return Response.json(
     playerWorld({
-      lore: listLoreEntries(campaignId).map((entry) => withSay(entry, saysOnShelf(doc.entries, "lore"))),
+      lore: listLoreEntries(campaignId).map((entry) => withSay(entry, says)),
       original: writtenIn(campaignId),
       // Each place with what the party has heard happened to it, and no more.
       places: listLocations(campaignId).map((place) => ({ ...place, state: heard.get(place.id) ?? null })),
