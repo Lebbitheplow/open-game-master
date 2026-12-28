@@ -86,6 +86,7 @@ function ComposerInner({
   error,
   inputBlocked,
   placeholder,
+  placeholderExplains,
   maxChars: lineLimit,
   dmStatus,
   dmJob,
@@ -157,6 +158,10 @@ function ComposerInner({
   error: string;
   inputBlocked: boolean;
   placeholder: string;
+  // The placeholder says why the box is shut or what may still be said, and
+  // is not only a prompt: a phone's one-row box shows it whole
+  // (theme-session.css).
+  placeholderExplains?: boolean;
   // A limit shorter than the mode's own: a line said out of turn in a fight
   // (SessionView's lineLimit). Absent, the mode's limit stands.
   maxChars?: number;
@@ -657,6 +662,7 @@ function ComposerInner({
             rows={2}
             disabled={inputBlocked}
             placeholder={placeholder}
+            data-explains={placeholderExplains || undefined}
             aria-describedby={noteId}
             aria-invalid={tooLong || undefined}
             // The box dims and lights with a movement when a mode opens or
