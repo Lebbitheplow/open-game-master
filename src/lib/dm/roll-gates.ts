@@ -284,6 +284,17 @@ export function applyRollGates<A extends GatedArgs>(
   if (!args.againstEnemyId && !args.againstMonster) {
     return { args };
   }
+  // An attack asked for as a roll against a creature. Told only that a contest
+  // is a skill check, a model asked to cut a sleeping sentry's throat sent the
+  // same call three times and then told the killing with no dice (issue 1686).
+  if (args.kind === "attack" || args.kind === "damage") {
+    return {
+      error: getActiveEncounter(campaign.id)
+        ? "An attack on a creature in the fight is pc_attack, which rolls to hit and deals the damage. Nothing was rolled."
+        : `An attack on ${args.againstMonster ?? "a creature"} starts a fight, even on someone asleep or unaware: call start_encounter with them in enemies (ambush "party" when the heroes strike from hiding), then the attack is pc_attack. Nothing was rolled, and no blow has landed.`,
+      retry: true,
+    };
+  }
   if (args.kind !== "skill_check" && args.kind !== "ability_check") {
     return { error: "A contest is a skill or ability check: send kind skill_check (or ability_check) with againstEnemyId or againstMonster.", retry: true };
   }

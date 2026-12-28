@@ -42,6 +42,7 @@ import { handleEndScene, handleSceneCheck, handleStartScene } from "@/lib/dm/sce
 import { handlePlaySting, handleSetAmbience } from "@/lib/dm/ambience-tools";
 import { takeStartleSting } from "@/lib/dm/scare";
 import { handleDismount, handleMountUp } from "@/lib/dm/mount-tools";
+import { grantForPickUp } from "@/lib/dm/gear-ground";
 import { handleItemCall } from "@/lib/dm/gear-tool";
 import { handleHideOrReveal } from "@/lib/dm/board-secrets";
 import { handleShiftGround } from "@/lib/dm/shift-ground";
@@ -201,6 +202,13 @@ async function dispatchCall(
   }
   // Held so a roll inside it may wait on its player (src/lib/dm/held-call.ts).
   return runHeld(campaign, turn, { name, rawArguments, toolCallId: context.toolCallId ?? null }, () => engineCall(name, rawArguments, context, casting));
+}
+
+// A pick-up of a thing the story laid down and no list holds is the grant it
+// stands for (gear-ground.ts grantForPickUp), past every gate a grant passes.
+function pickedUp(result: ToolResult, context: DispatchContext): ToolResult | Promise<ToolResult> {
+  const grant = grantForPickUp(result);
+  return grant ? dispatchCall("grant_item", JSON.stringify(grant), context) : result;
 }
 
 // The handler a call names, past the gates: the part of the call a held roll
@@ -376,7 +384,7 @@ function engineCall(
     case "dismount":
       return handleDismount(campaign, rawArguments, sheets, sheetsById, turn);
     case "handle_item":
-      return handleItemCall(campaign, rawArguments, sheets, sheetsById, turn);
+      return pickedUp(handleItemCall(campaign, rawArguments, sheets, sheetsById, turn), context);
     case "hide_or_reveal":
       return handleHideOrReveal(campaign, rawArguments);
     case "shift_ground":

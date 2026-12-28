@@ -48,6 +48,21 @@ async function stage() {
 }
 const hp = () => world.sheet(hero.id).currentHp;
 
+// ---- an attack asked for as a roll ----
+
+await test("An attack rolled against a creature out of a fight is sent to start_encounter, and in one to pc_attack (issue 1686).", async () => {
+  await kit.endFight();
+  const ask = { characterId: hero.id, kind: "attack", againstMonster: "Dorran", advantage: "advantage", advantageSource: "other", advantageReason: "asleep", reason: "a blade across a sleeping sentry's throat" };
+  const quiet = await aiTurn()("request_roll", ask);
+  assert.equal(quiet.ok, false);
+  assert.match(quiet.error, /attack on Dorran starts a fight, even on someone asleep.*start_encounter/);
+  assert.doesNotMatch(quiet.error, /contest/);
+  await stage();
+  const fighting = await aiTurn()("request_roll", ask);
+  assert.equal(fighting.ok, false);
+  assert.match(fighting.error, /pc_attack/);
+});
+
 // ---- damage and healing ----
 
 await test("The AI's bare damage number is refused and the hit points stay.", async () => {

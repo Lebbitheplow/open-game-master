@@ -28,9 +28,9 @@ const invoke = async (args) => {
 
 await test("Aimed at nobody by an unhurt paladin, Lay on Hands spends nothing and says how to use it on someone with no sheet.", async () => {
   const refused = await invoke({ amount: 5 });
-  assert.match(refused.error, /at full hit points.*onNpc naming them/);
+  assert.match(refused.error, /at full hit points.*targetCharacterId set to their name/);
   assert.equal(pool(), 0);
-  assert.match((await invoke({ amount: 5, targetCharacterId: "Edric" })).error, /onNpc naming them/, "a name no sheet has");
+  assert.match((await invoke({ amount: 5, targetCharacterId: "Edric" })).error, /targetCharacterId set to their name/, "a name neither a sheet nor the story has");
   assert.equal(pool(), 0);
 });
 
@@ -72,6 +72,46 @@ await test("Bardic Inspiration on someone with no sheet spends the use and lands
   assert.equal(given.ok, true, JSON.stringify(given));
   assert.equal(world.sheet(bard.id).resources.bardic_inspiration.used, 1);
   assert.deepEqual([...world.sheet(bard.id).conditions, ...world.sheet(paladin.id).conditions], []);
+});
+
+await test("heal sent for someone with no sheet names the feature's own call, and throws no dice first.", async () => {
+  const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
+  world.patch(paladin.id, { currentHp: 20, resources: { ...world.sheet(paladin.id).resources, lay_on_hands: { max: 15, used: 0 } } });
+  const thrown = listRecentRolls(world.campaignId, 100).length;
+  const heal = async (args) => {
+    ai.fresh();
+    const outcome = await ai.invoke("heal", { characterId: "Edric", ...args });
+    return outcome.result ?? outcome;
+  };
+  // What a live model sent, one after the other.
+  for (const args of [{ amount: 10, reason: "Lay on Hands" }, { dice: "10", reason: "Lay on Hands" }, { dice: "2d6", reason: "Lay on Hands" }]) {
+    const refused = await heal(args);
+    assert.equal(refused.retry, true, JSON.stringify(refused));
+    assert.match(refused.error, new RegExp(`use_resource with characterId "${paladin.id}", resource "lay_on_hands", targetCharacterId "Edric"`));
+  }
+  world.say("dm", "Osric the miller holds his bleeding arm.");
+  assert.match((await heal({ characterId: "Osric", dice: "2d6", reason: "a clean bandage" })).error, /Unknown characterId "Osric".*targetCharacterId set to their name/);
+  world.patch(bard.id, { equipment: [{ name: "Potion of Healing", qty: 1 }] });
+  assert.match((await heal({ dice: "2d4+2", reason: "Potion of Healing" })).error, new RegExp(`remove_item with characterId "${bard.id}" and item "Potion of Healing"`));
+  assert.match((await heal({ characterId: "Wren", dice: "2d6", reason: "Lay on Hands" })).error, new RegExp(`targetCharacterId "${bard.id}"`), "a hero sent by name still has a sheet");
+  assert.equal(listRecentRolls(world.campaignId, 100).length, thrown, "no dice shown for a healing that was refused");
+  assert.equal(pool(), 0);
+});
+
+// A server that holds a call to its tool's fields cannot send a field the
+// compact tool leaves off (tool-profiles.ts COMPACT_OMITS), so the name goes
+// where a character's does.
+await test("The stranger's name in targetCharacterId does it, once the story has them; a misspelt hero is still refused.", async () => {
+  assert.match((await invoke({ amount: 10, targetCharacterId: "Edric" })).error, /Unknown targetCharacterId "Edric"/);
+  world.say("dm", "A wounded traveller, Edric, lies propped against a milestone, one hand pressed to his side.");
+  const healed = await invoke({ amount: 10, resource: "lay_on_hands", targetCharacterId: "Edric" });
+  assert.equal(healed.ok, true, JSON.stringify(healed));
+  assert.equal(healed.target, "Edric");
+  assert.equal(pool(), 10);
+  assert.equal(world.sheet(paladin.id).currentHp, 20, "the paladin is not healed in their place");
+  assert.match((await invoke({ amount: 5, targetCharacterId: "Wrenn" })).error, /Unknown targetCharacterId "Wrenn"/);
+  assert.match((await invoke({ resource: "Divine Sense", targetCharacterId: "Edric" })).error, /Unknown targetCharacterId/, "a feature that helps nobody else has no such target");
+  assert.equal(pool(), 10);
 });
 
 await finish();

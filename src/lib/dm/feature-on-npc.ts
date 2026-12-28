@@ -10,18 +10,39 @@
 // for them.
 
 import type { Campaign } from "@/lib/db/campaigns";
+import { listRecentMessages } from "@/lib/db/messages";
+import { getNpcByName } from "@/lib/db/npcs";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { asksForCure, layOnHandsCure } from "@/lib/dm/mt-srd-paladin";
 import { computeUseResource } from "@/lib/dm/resource-tools";
 import { prepareResourceCharge } from "@/lib/dm/resource-turn";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import type { ToolResult } from "@/lib/dm/tool-errors";
-import { textKey } from "@/lib/language/text-logic";
+import { containsPhrase, textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { sheetCounter } from "@/lib/srd/class-resources";
 
 // What a refusal says to a call that named nobody, or somebody it cannot find.
-export const NPC_FEATURE = "If it is for someone with no sheet (a villager, an animal met on the road), send it again with onNpc naming them.";
+// It names targetCharacterId, which every size of the tool offers: a server
+// that holds a call to its tool's fields (llama.cpp's grammar) cannot send an
+// `onNpc` the compact tool leaves off, so a model told to send one put the
+// name in `variant` and gave up (a live 35B at a 32K window, issue 1681).
+export const NPC_FEATURE = "If it is for someone with no sheet (a villager, an animal met on the road), send it again with targetCharacterId set to their name, as the story has it.";
+
+// How far back a name is looked for in what was written at the table.
+const NAMED_WITHIN = 30;
+
+// Whether a target no sheet answers to is someone the story knows: a tracked
+// NPC, or a name the last lines at the table hold. A misspelt hero or an id
+// from nowhere is neither, and is refused as it always was.
+export function strangerNamed(campaignId: string, ref: string | undefined): string | null {
+  const name = (ref ?? "").trim();
+  if (!name) {
+    return null;
+  }
+  const known = getNpcByName(campaignId, name) !== null;
+  return known || listRecentMessages(campaignId, NAMED_WITHIN).some((line) => line.authorType !== "system" && containsPhrase(line.content, name)) ? name : null;
+}
 
 // The features that do something for another creature alone.
 const FOR_ANOTHER = ["heal_pool", "heal_dice_pool", "heal_target", "temp_hp", "inspire"];

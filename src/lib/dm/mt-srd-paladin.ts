@@ -115,7 +115,7 @@ export function layOnHandsCure(campaign: Campaign, stale: CharacterSheet, args: 
   }
   const target = args.targetCharacterId ? getSheetById(args.targetCharacterId) : sheet;
   if (!target || target.deathSaves?.dead) {
-    return { error: "Lay on Hands needs a living creature to touch: pass targetCharacterId, or onNpc naming someone with no sheet. Nothing was spent.", retry: true };
+    return { error: "Lay on Hands needs a living creature to touch: pass targetCharacterId, or the name of someone with no sheet in it. Nothing was spent.", retry: true };
   }
   const beyond = targetReachProblem(campaign.id, { id: "lay_on_hands", displayName: "Lay on Hands" }, sheet, target);
   if (beyond) {

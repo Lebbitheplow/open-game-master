@@ -79,7 +79,7 @@ import { characterCallUnasked } from "@/lib/dm/player-word";
 import { ZONE_ARGS, zoneArgsSchema, zonePlacement } from "@/lib/dm/zone-args";
 import { castHealingSpell } from "@/lib/dm/heal-spell";
 import { NPC_CAST } from "@/lib/dm/cast-redirect";
-import { NPC_FEATURE, featureHelpsAnother, spendFeatureOnNpc } from "@/lib/dm/feature-on-npc";
+import { NPC_FEATURE, featureHelpsAnother, spendFeatureOnNpc, strangerNamed } from "@/lib/dm/feature-on-npc";
 import { healPet } from "@/lib/dm/pet-heal";
 import { spendWardDice } from "@/lib/dm/ar-ws-bastion";
 import { listedCalls, listRefusal, oneCasting, PART_LISTS, partsResult, type OneCasting } from "@/lib/dm/action-parts-logic";
@@ -1024,7 +1024,7 @@ function dmMutation(
   const sheet = resolve(args.characterId);
   if (!sheet) {
     const spellOnStranger = toolName === "heal" && Boolean(args.spell?.trim());
-    return { result: unknownSheetRef("characterId", args.characterId, sheets, spellOnStranger ? NPC_CAST : toolName === "heal" ? "A healing feature used on someone with no sheet (Lay on Hands) is use_resource with onNpc naming them." : "") };
+    return { result: unknownSheetRef("characterId", args.characterId, sheets, spellOnStranger ? NPC_CAST : toolName === "heal" ? "A healing feature used on someone with no sheet (Lay on Hands) is use_resource with targetCharacterId set to their name." : "") };
   }
 
   switch (toolName) {
@@ -1642,8 +1642,11 @@ function dmMutation(
       if (actionDoor) {
         return { result: actionDoor };
       }
-      const target = args.targetCharacterId ? resolve(args.targetCharacterId) : sheet;
       const helps = featureHelpsAnother(sheet, resourceName);
+      // Someone the story knows and no sheet answers to, named where a
+      // character goes, is who the feature is used on (feature-on-npc.ts).
+      const stranger = helps && args.targetCharacterId && !resolve(args.targetCharacterId) ? strangerNamed(campaign.id, args.targetCharacterId) : null;
+      const target = args.targetCharacterId && !stranger ? resolve(args.targetCharacterId) : sheet;
       if (!target) {
         return { result: unknownSheetRef("targetCharacterId", args.targetCharacterId, sheets, helps ? NPC_FEATURE : "") };
       }
@@ -1657,8 +1660,8 @@ function dmMutation(
         };
       }
       // One used on someone with no sheet (feature-on-npc.ts, issue 1681).
-      const onNpc = (args.onNpc ?? "").trim();
-      if (onNpc && !args.targetCharacterId) {
+      const onNpc = stranger ?? (args.onNpc ?? "").trim();
+      if (onNpc && (stranger || !args.targetCharacterId)) {
         return {
           result: spendFeatureOnNpc(campaign, turnId, sheet, resourceName, { onNpc, amount: args.amount, variant: args.variant, level: args.level }, { sheets, sheetsById }, {
             record: (delta, patch) => audit(campaign, turnId, sheet, "use_resource", delta, reason || `${resourceName} on ${onNpc}`, patch),

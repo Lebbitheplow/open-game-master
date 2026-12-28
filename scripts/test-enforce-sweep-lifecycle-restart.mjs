@@ -148,6 +148,7 @@ const REGISTRY = {
   "turn-ahead.ts:__odmTurnsAheadable": { kind: PLUMBING, what: "prompt warm-ups: whether each table's last turn was built in a way that can be read ahead; empty, only the rules are read ahead until a turn has run" },
   "turn-ahead.ts:__odmTurnsAhead": { kind: PLUMBING, what: "prompt warm-ups: what was last sent ahead, until the turn's prompt has been compared with it" },
   "turn-ahead.ts:__odmTurnsParted": { kind: PLUMBING, what: "prompt warm-ups: where the opening turn's prompt left what was sent ahead, until its first call has asked; empty, the call goes on the slot as it stands" },
+  "gear-ground.ts:storyLaid": { kind: PLUMBING, what: "one call's scratch: the grant a refused pick-up stands for, read by the caller at once" },
   "turn-resolve.ts:CARDS_OUT": { kind: PLUMBING, what: "one call's scratch" },
   "held-call.ts:PARKED": { kind: PLUMBING, what: "one call's scratch: which answers are a held call's park" },
   "held-call.ts:WATCHED": { kind: PLUMBING, what: "one call's scratch: the watch stop a held call's answer opened" },

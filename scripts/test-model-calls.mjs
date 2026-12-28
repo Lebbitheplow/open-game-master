@@ -897,6 +897,58 @@ const lastCalls = (n) =>
   console.log("ok: a template that opens with the thinking switch gets one opening for the whole turn");
 }
 
+// ---- 12. a template that refuses a switch and an effort that disagree ---------------
+// Qwen4's template raises on enable_thinking false beside an effort, and a
+// server started with --reasoning-effort puts its own in every request, so each
+// call that wanted no thought was a 500: the readers behind a narration's
+// checks, and the narration after a tool. Its word for none is "off"; another
+// template's may be "none", and one that takes the switch alone is sent no more.
+{
+  const bodies = [];
+  const fake = http.createServer((req, res) => {
+    const chunks = [];
+    req.on("data", (chunk) => chunks.push(chunk));
+    req.on("end", () => {
+      const send = (value, status = 200) => res.writeHead(status, { "Content-Type": "application/json" }).end(JSON.stringify(value));
+      const body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString("utf8")) : {};
+      const none = req.url.includes("/off/") ? "off" : req.url.includes("/none/") ? "none" : null;
+      if (req.url.includes("/props")) return send({ n_ctx: 65_536, chat_template: `{% if enable_thinking %}{% endif %}${none ? "{{ reasoning_effort }}" : ""}` });
+      const kwargs = { ...(none ? { reasoning_effort: "high" } : {}), ...body.chat_template_kwargs };
+      if (none && (![none, "high"].includes(kwargs.reasoning_effort) || kwargs.enable_thinking === (kwargs.reasoning_effort === none))) {
+        return send({ error: { code: 500, message: "Jinja Exception: Conflicting thinking settings" } }, 500);
+      }
+      if (req.url.endsWith("/apply-template")) return send({ prompt: `effort ${kwargs.reasoning_effort}\n${body.messages.map((message) => message.content).join("\n")}` });
+      if (req.url.endsWith("/chat/completions")) {
+        bodies.push(body);
+        return send({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: "Done." } }], usage: { prompt_tokens: 9, completion_tokens: 2 } });
+      }
+      res.writeHead(404).end();
+    });
+  });
+  await new Promise((resolve) => fake.listen(0, "127.0.0.1", resolve));
+  const at = (kind) => `http://127.0.0.1:${fake.address().port}/${kind}/v1`;
+  const read = [{ role: "system", content: "Read." }, { role: "user", content: "Who speaks?" }];
+  const tools = [{ type: "function", function: { name: "request_roll", description: "Roll.", parameters: { type: "object", properties: {} } } }];
+  const ask = async (kind, options) => {
+    await requestDmMessage(settings({ customBaseUrl: at(kind), customModel: `both-${kind}` }), read, { meta: { task: "turn" }, ...options });
+    return bodies.at(-1);
+  };
+  forgetContextWindows();
+  for (const kind of ["off", "none", "alone"]) await probeCustomContextWindow(at(kind), "", `both-${kind}`);
+  for (const word of ["off", "none"]) {
+    assert.deepEqual((await ask(word, { tools: [], thinking: false })).chat_template_kwargs, { enable_thinking: false, reasoning_effort: word }, "a reader's call is refused by the template");
+    assert.deepEqual((await ask(word, { tools: [], thinking: true })).chat_template_kwargs, { enable_thinking: true }, "a call that thinks keeps the server's own effort");
+    // The effort is written at the prompt's start, so the turn's calls agree.
+    const tells = await ask(word, { tools, toolChoice: "none", thinking: false });
+    assert.deepEqual(tells.chat_template_kwargs, { enable_thinking: true });
+    assert.equal(tells.reasoning_budget_tokens, 0);
+  }
+  assert.deepEqual((await ask("alone", { tools: [], thinking: false })).chat_template_kwargs, { enable_thinking: false }, "a template with the switch alone is sent it alone");
+  fake.close();
+  forgetContextWindows();
+  console.log("ok: a template that wants the switch and the effort to agree is told both, in its own word for none");
+}
+
 server.close();
 removeTempDir(dir);
 console.log("model-calls: all passed");

@@ -36,6 +36,7 @@ import { slotRedirect } from "@/lib/dm/cast-redirect";
 import { castSpell } from "@/lib/dm/cast-guard";
 import { spellHeldProblem } from "@/lib/dm/cast-rules";
 import { resolveSheetRef } from "@/lib/dm/rolls";
+import { strangerNamed } from "@/lib/dm/feature-on-npc";
 import { healElsewhere, healSourceNamed } from "@/lib/dm/sheet-name-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { sourceDamage, wordedCard } from "@/lib/dm/roll-card";
@@ -154,6 +155,13 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
       if (elsewhere) {
         return { result: elsewhere };
       }
+      // Someone with no sheet has no hit points to restore, and the handler
+      // says so (mutations.ts): dice thrown first were shown to the table for
+      // a healing that was then refused.
+      const ref = String(args.characterId ?? "");
+      if (!args.petName && !resolveSheetRef(ref, [...ctx.sheetsById.values()], ctx.sheetsById) && !getEnemy(ref) && strangerNamed(ctx.campaign.id, ref)) {
+        return { args: rawArguments };
+      }
       // A spell name nobody knows and no list of the caster's holds is the
       // handler's to refuse, with that list (heal-spell.ts): no dice are
       // thrown for it first.
@@ -239,13 +247,14 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
 // Second Wind unspent, the slot unspent (audit of 2026-12-06, B6). The words
 // are the reason and a `spell` that is no spell the server knows.
 function healNamedElsewhere(ctx: GateContext, args: Record<string, unknown>): ToolError | null {
-  const target = ctx.sheetsById.get(String(args.characterId ?? ""));
+  const ref = String(args.characterId ?? "").trim();
+  const target = resolveSheetRef(ref, [...ctx.sheetsById.values()], ctx.sheetsById) ?? null;
   const said = [args.spell, args.reason].flatMap((value) => (typeof value === "string" && value.trim() ? [value.trim()] : []));
-  if (!target || !said.length || args.petName) {
+  if (!ref || !said.length || args.petName) {
     return null;
   }
   const healer = ctx.sheetsById.get(String((typeof args.casterId === "string" ? args.casterId : args.healerId) ?? ""));
-  const sheets = [...new Set([...(healer ? [healer] : []), target, ...ctx.sheetsById.values()])];
+  const sheets = [...new Set([...(healer ? [healer] : []), ...(target ? [target] : []), ...ctx.sheetsById.values()])];
   const authors = spellAuthorsFor(ctx.campaign);
   // The words are the table's language's, and the sheet's names English: a
   // heal whose reason was "Лечение ран" healed with no slot spent (issue 1568).
@@ -256,7 +265,7 @@ function healNamedElsewhere(ctx: GateContext, args: Record<string, unknown>): To
     (spell) => spellMechanicsFor({ spell, userIds: authors })?.mech.resolution === "heal",
     (kind, name) => contentName(kind, name, locale),
   );
-  return source ? healElsewhere(source, target, Number(args.amount) >= 1 ? Number(args.amount) : undefined) : null;
+  return source ? healElsewhere(source, target ?? { npc: ref }, Number(args.amount) >= 1 ? Number(args.amount) : undefined) : null;
 }
 
 // A fight's own experience awarded again. The server shares out what a fight
