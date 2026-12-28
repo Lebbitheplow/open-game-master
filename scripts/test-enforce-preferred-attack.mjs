@@ -168,6 +168,45 @@ await test("at another creature too, and only for a creature on the foes' side",
   assert.equal(made(await swing(turned, {}, foe.id)), "Scimitar");
 });
 
+// How a Workshop creature says it fights (issue 1500, tactics-logic.ts).
+const telling = (tactics) => ({ stats: { ...ARMED.stats, tactics } });
+
+await test("with no notes, a creature reaches for the attack its own block says it fights with", async () => {
+  const [goblin] = await stage("", 1, { 0: telling("Shortbow from cover, then the scimitar.") });
+  assert.equal(made(await swing(goblin)), "Shortbow");
+  assert.deepEqual(at(goblin), POST);
+  const [close] = await stage("", 1, { 0: telling("Shortbow from cover, then the scimitar.") });
+  kit.place(kara.id, ...BESIDE);
+  assert.equal(made(await swing(close)), "Scimitar");
+  // Words that name none of its attacks change nothing.
+  const [plain] = await stage("", 1, { 0: telling("Runs when cornered.") });
+  assert.equal(made(await swing(plain)), "Scimitar");
+});
+
+await test("the fight's notes are the nearer source: with them the creature's own words are not read", async () => {
+  const [goblin] = await stage("Scimitars, all of them.", 1, { 0: telling("Shortbow from cover.") });
+  assert.equal(made(await swing(goblin)), "Scimitar");
+  const [other] = await stage("They want the toll, not a fight.", 1, { 0: telling("Shortbow from cover.") });
+  assert.equal(made(await swing(other)), "Scimitar", "as the storyteller is shown the notes and not the creature's words");
+});
+
+await test("a creature on the party's side fights by its own words, which are its own on either side", async () => {
+  const [foe, turned] = await stage("", 2, { 0: ARMED, 1: telling("Shortbow from cover.") });
+  kit.place(turned.id, ...OFF);
+  kit.place(kara.id, ...AWAY);
+  setEncounterSides(world.encounter().id, { ...world.encounter().sides, [turned.id]: "party" });
+  kit.enemyTurn(turned.id);
+  assert.equal(made(await swing(turned, {}, foe.id)), "Shortbow");
+});
+
+await test("the swing a legendary action bought is the one that action names, never the habit", async () => {
+  const [goblin] = await stage(BOWS);
+  const encounter = world.encounter();
+  kit.saveEncounter({ ...encounter, legendary: { ...encounter.legendary, strikes: [goblin.id] } });
+  const out = await swing(goblin);
+  assert.match(String(out.error ?? out.result?.error), /makes one attack this turn: name it/);
+});
+
 await test("a prepared fight run by name carries its notes to the pick, and they end with the fight", async () => {
   await kit.endFight();
   insertEncounterTemplate({
