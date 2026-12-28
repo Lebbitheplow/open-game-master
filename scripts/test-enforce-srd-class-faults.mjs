@@ -737,6 +737,20 @@ await test("A creature that is away harms nobody here either, and two on the Eth
   assert.equal(beside.ok, true, beside.error);
 });
 
+await test("The Hand offers no heal for a banished ally, and still offers the caster", async () => {
+  const t = await rig.table();
+  const cleric = t.hero({ class: "cleric", level: 9, spells: ["Healing Word"] });
+  const friend = t.hero({ class: "fighter", level: 5 });
+  await t.fight([cleric, friend]);
+  const offered = () => {
+    const dealt = hand.deal(t, cleric);
+    return dealt.targets(dealt.named("Healing Word")[0]);
+  };
+  assert.deepEqual(offered().sort(), [cleric.id, friend.id].sort());
+  t.patch(friend, { conditions: ["banished"] });
+  assert.deepEqual(offered(), [cleric.id]);
+});
+
 // ---- What starts a turn, on the first turn of a fight ----
 
 // A fight as the console opens it: `ahead` puts the foes' count before the
