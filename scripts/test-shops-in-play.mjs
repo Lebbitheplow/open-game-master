@@ -193,5 +193,21 @@ test("a sale nobody can price goes to the keeper, not to a dead end", () => {
   assert.equal(priced.ok, true, JSON.stringify(priced));
 });
 
+test("open_shop answers with the whole shelf, and a new shop says its shelf is what it holds", () => {
+  const user = createUser("shelf-keeper", "x");
+  const table = createCampaign(user.id, { title: "Shelf", description: "", theme: "", maxPlayers: 4, startingLevel: 3, difficulty: "normal" });
+  upsertCurrentLocation({ campaignId: table.id, name: "Harrowmere market row" });
+  const opened = handleOpenShop(table, JSON.stringify({ name: "The Last Provisions", kind: "general", size: "town" }));
+  assert.equal(opened.ok, true, JSON.stringify(opened));
+  assert.ok(opened.lines > 12, `a town's general store holds more than the prompt shows (${opened.lines})`);
+  assert.equal(opened.shelf.length, opened.lines, "every line is in the answer");
+  assert.match(opened.note, /wares told before the shop opened are not on it unless listed here/);
+  // Reopened, it is the shelf the table already knows: nothing to warn of.
+  const again = handleOpenShop(table, JSON.stringify({ name: "The Last Provisions", kind: "general", size: "town" }));
+  assert.equal(again.reopened, true);
+  assert.equal(again.note, undefined);
+  assert.equal(again.shelf.length, again.lines);
+});
+
 console.log(`shops in play: ${passed} tests passed`);
 removeTempDir(dir);

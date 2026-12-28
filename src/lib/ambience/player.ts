@@ -41,6 +41,9 @@ export type AudioLike = {
 export type PlayerDeps = {
   create: (url: string) => AudioLike;
   release: (audio: AudioLike) => void;
+  // How an element is made this loud: not every device lets a page set its
+  // volume (src/lib/media-level.ts). Left out, the volume is set.
+  setLevel?: (audio: AudioLike, level: number) => void;
   now: () => number;
 };
 
@@ -262,7 +265,7 @@ export class AmbiencePlayer {
     }
     sting.ready = "";
     sting.gain = cueById(cueId)?.gain ?? 0.7;
-    sting.audio.volume = clamp(this.levels.master * sting.gain);
+    this.setLevel(sting.audio, clamp(this.levels.master * sting.gain));
     void sting.audio.play().catch(() => {});
   }
 
@@ -434,7 +437,7 @@ export class AmbiencePlayer {
     const audio = this.deps.create(url);
     audio.loop = false;
     audio.preload = "auto";
-    audio.volume = 0;
+    this.setLevel(audio, 0);
     const voice: Voice = {
       audio,
       url,
@@ -534,12 +537,20 @@ export class AmbiencePlayer {
     layer.blocked = false;
   }
 
+  private setLevel(audio: AudioLike, level: number) {
+    if (this.deps.setLevel) {
+      this.deps.setLevel(audio, level);
+    } else {
+      audio.volume = level;
+    }
+  }
+
   // Moves a voice along its fade and sets the element's volume from it.
   private advance(voice: Voice, now: number) {
     const progress = clamp((now - voice.fadeStart) / CROSSFADE_MS);
     voice.fade = voice.fadeFrom + (voice.fadeTo - voice.fadeFrom) * progress;
     const layer = voice === this.layers.bed.current || this.layers.bed.retiring.includes(voice) ? this.layers.bed : this.layers.music;
-    voice.audio.volume = clamp(voice.fade * this.target(layer, voice, now));
+    this.setLevel(voice.audio, clamp(voice.fade * this.target(layer, voice, now)));
   }
 
   // What one voice should be playing at, before its fade. A voice fading
@@ -581,7 +592,7 @@ export class AmbiencePlayer {
     }
     for (const { audio, gain } of this.stings) {
       if (!audio.paused && !audio.ended) {
-        audio.volume = this.levels.muted ? 0 : clamp(this.levels.master * gain);
+        this.setLevel(audio, this.levels.muted ? 0 : clamp(this.levels.master * gain));
       }
     }
   }

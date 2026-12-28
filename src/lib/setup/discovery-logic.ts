@@ -167,7 +167,7 @@ export function readModelsAnswer(status: number): ProbeVerdict {
 // the person types; it stays last. Every base ends in a version segment, as
 // normalizeBaseUrl keeps one (Gemini's /v1beta/openai would gain a /v1, so it
 // is reached as "other" through a gateway such as OpenRouter instead).
-export type KeyProviderId = "openai" | "openrouter" | "groq" | "deepseek" | "mistral" | "xai" | "together" | "other";
+export type KeyProviderId = "openai" | "openrouter" | "trustedrouter" | "groq" | "deepseek" | "mistral" | "xai" | "together" | "other";
 
 export type KeyProvider = {
   id: KeyProviderId;
@@ -191,7 +191,7 @@ export const KEY_PROVIDERS: readonly KeyProvider[] = [
     baseUrl: "https://api.openai.com/v1",
     keyUrl: "https://platform.openai.com/api-keys",
     keyPlaceholder: "sk-...",
-    keyPattern: /^sk-(?!or-)(proj-|svcacct-|admin-)?[A-Za-z0-9_-]{16,}/,
+    keyPattern: /^sk-(?!or-|tr-)(proj-|svcacct-|admin-)?[A-Za-z0-9_-]{16,}/,
     coversMedia: true,
   },
   {
@@ -201,6 +201,15 @@ export const KEY_PROVIDERS: readonly KeyProvider[] = [
     keyUrl: "https://openrouter.ai/keys",
     keyPlaceholder: "sk-or-...",
     keyPattern: /^sk-or-/i,
+    coversMedia: false,
+  },
+  {
+    id: "trustedrouter",
+    label: "TrustedRouter",
+    baseUrl: "https://api.trustedrouter.com/v1",
+    keyUrl: "https://trustedrouter.com/console/api-keys",
+    keyPlaceholder: "sk-tr-...",
+    keyPattern: /^sk-tr-/i,
     coversMedia: false,
   },
   {
@@ -288,9 +297,9 @@ export function keyProvider(id: KeyProviderId): KeyProvider {
   return KEY_PROVIDERS.find((provider) => provider.id === id) ?? KEY_PROVIDERS[KEY_PROVIDERS.length - 1];
 }
 
-// A pasted key often says whose it is: OpenRouter's start "sk-or-", Groq's
-// "gsk_", xAI's "xai-", most of OpenAI's "sk-". Anything else is left to the
-// person.
+// A pasted key often says whose it is: OpenRouter's start "sk-or-",
+// TrustedRouter's "sk-tr-", Groq's "gsk_", xAI's "xai-", most of OpenAI's
+// "sk-". Anything else is left to the person.
 export function providerForKey(key: string): KeyProviderId | null {
   const text = key.trim();
   return KEY_PROVIDERS.find((provider) => provider.keyPattern?.test(text))?.id ?? null;

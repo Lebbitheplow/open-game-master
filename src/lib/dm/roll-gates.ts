@@ -32,12 +32,14 @@ import { getActiveEncounter, type EncounterEnemy } from "@/lib/db/encounters";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { d20Expression, rollExpression } from "@/lib/dice";
 import { resolveMonster } from "@/lib/bestiary";
+import { plannedOpponent } from "@/lib/dm/planned-foes";
 import type { EnemyStats, SaveAbility } from "@/lib/bestiary/statblock";
 import { mergeAdvantage, rollDerivation } from "@/lib/dm/condition-logic";
 import { unknownEnemyRef } from "@/lib/dm/enemy-damage";
 import { effectOutcome } from "@/lib/dm/effect-tools";
 import { findSkill } from "@/lib/srd";
 import type { ToolError } from "@/lib/dm/tool-errors";
+import { trackedOpponent, unknownOpponent } from "@/lib/dm/tracked-opponent";
 
 // The check a creature makes against a character's, by the character's
 // skill: a lie is met by Insight, a sneak by Perception, a shove by
@@ -128,8 +130,8 @@ export function creatureCheckMod(stats: EnemyStats, skill: string | null, abilit
 
 export type Opponent = { name: string; stats: EnemyStats; conditions: string[]; enemyId?: string; sheetId?: string };
 
-// The creature a contest names: an enemy of the running fight, or a monster
-// by name from the bestiary when there is no fight to find it in.
+// The creature a contest names: an enemy of the running fight, or out of one
+// a monster by name from the bestiary, or a person the story tracks.
 export function contestOpponent(
   campaign: Campaign,
   ref: { enemyId?: string; monster?: string },
@@ -148,10 +150,19 @@ export function contestOpponent(
     return { name: enemy.displayName, stats: enemy.stats, conditions: enemy.conditions, enemyId: enemy.id, ...(isSheetFoe(enemy) ? { sheetId: enemy.id } : {}) };
   }
   const monster = resolveMonster(ref.monster ?? "", campaign.gameSettings, { userIds: spellAuthorsFor(campaign) });
-  if (!monster) {
-    return { error: `No stat block for "${ref.monster ?? ""}"; name a monster the bestiary knows (an SRD creature, or an NPC stat block such as guard, noble or spy).`, retry: true };
+  if (monster) {
+    return { name: monster.reskinName ?? monster.baseName, stats: monster.stats, conditions: [] };
   }
-  return { name: monster.reskinName ?? monster.baseName, stats: monster.stats, conditions: [] };
+  // A foe the story's plan names answers as the creature made for it: the
+  // same one start_encounter fields by that name, so a contest before the
+  // fight is rolled against what the party will meet (planned-foes.ts).
+  const planned = plannedOpponent(campaign, ref.monster ?? "");
+  if (planned) {
+    return { name: planned.name, stats: planned.stats, conditions: [] };
+  }
+  // Someone the story tracks is rolled as the person they are, with or
+  // without a stat block of their own (tracked-opponent.ts).
+  return trackedOpponent(campaign, ref.monster ?? "") ?? unknownOpponent(campaign, ref.monster ?? "");
 }
 
 export type ContestRoll = { name: string; skill: string; total: number; dc: number; answering: boolean };

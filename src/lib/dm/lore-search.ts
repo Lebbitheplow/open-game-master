@@ -18,6 +18,8 @@ import { canonAdmits, canonMeaning, eventLine, secretStanding } from "@/lib/worl
 import { fieldLines } from "@/lib/worldforge/time";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { accountOf } from "@/lib/worldforge/account";
+import { secretReach } from "@/lib/worldforge/secret-reach";
+import { sheetNamesById } from "@/lib/db/sheets";
 
 // search_lore: the DM's world-knowledge search. One query runs against
 // every canon source at once: the lead's world lore entries, the
@@ -368,7 +370,9 @@ function worldForgeCandidates(campaignId: string, category: string): LoreCandida
     }
   }
   // Secrets, each saying where it stands with the party: one it has learned
-  // is established for it, the rest are the DM's alone.
+  // is established for it, one told to some characters is theirs alone, the
+  // rest are the DM's alone.
+  const heroes = doc.secrets.some((secret) => secretReach(secret) === "some") ? sheetNamesById(campaignId) : new Map<string, string>();
   for (const secret of doc.secrets) {
     const subject = parseRef(secret.subject);
     if (category !== "any" && !(subject && inCategory(subject.shelf))) {
@@ -380,7 +384,7 @@ function worldForgeCandidates(campaignId: string, category: string): LoreCandida
       id: `world-secret:${secret.id}`,
       source: "worldforge secret",
       ref: `${secret.title}${about ? ` (about ${about})` : ""}`,
-      text: `${secretStanding(secret)}.${secret.notes ? ` ${secret.notes}` : ""}${knowers ? ` Known by ${knowers}.` : ""}`.slice(0, TEXT_CLIP),
+      text: `${secretStanding(secret, (id) => heroes.get(id) ?? "")}.${secret.notes ? ` ${secret.notes}` : ""}${knowers ? ` Known by ${knowers}.` : ""}`.slice(0, TEXT_CLIP),
       haystack: `${secret.title} ${about} ${secret.notes} ${knowers}`,
       embedding: null,
     });

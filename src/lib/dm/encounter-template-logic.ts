@@ -492,6 +492,11 @@ export type TemplateExtras = {
   // Slots hidden when the fight opens: the ambusher in the rafters.
   hidden: number[];
   overrides: TemplateOverride[];
+  // The slot that leads the enemy side, when the author says: the engine
+  // reads it before any challenge rating (morale-logic.ts leaderOf). Null
+  // for "as usual": the strongest. Under `slot`, so a fight refitted to a
+  // party renumbers it with the rest (workshop/fit-fight-logic.ts remapExtras).
+  leader: { slot: number } | null;
   // What the fight is worth, in the DM's words: coin, items, a table to roll.
   rewards: string;
   // "When the shaman drops, the wolves flee." One line each.
@@ -514,6 +519,7 @@ export const EMPTY_TEMPLATE_EXTRAS: TemplateExtras = {
   entry: null,
   hidden: [],
   overrides: [],
+  leader: null,
   rewards: "",
   phases: [],
   events: [],
@@ -597,11 +603,15 @@ export function normalizeTemplateExtras(
       overrides.set(slot, override);
     }
   }
+  // One creature leads nobody: a roster of one names no leader.
+  const leaderRaw = (source.leader ?? null) as { slot?: unknown } | null;
+  const leaderSlot = slotCount > 1 && leaderRaw && typeof leaderRaw.slot === "number" ? slotNumber(leaderRaw.slot, slotCount) : null;
   return {
     placements: [...placements.values()].sort((a, b) => a.slot - b.slot).slice(0, EXTRAS_LIMITS.slots),
     entry: entryX !== null && entryY !== null ? { x: entryX, y: entryY } : null,
     hidden,
     overrides: [...overrides.values()].sort((a, b) => a.slot - b.slot),
+    leader: leaderSlot === null ? null : { slot: leaderSlot },
     rewards: typeof source.rewards === "string" ? source.rewards.trim().slice(0, EXTRAS_LIMITS.rewards) : "",
     phases: (Array.isArray(source.phases) ? source.phases : [])
       .map((line) => (typeof line === "string" ? line.trim().slice(0, EXTRAS_LIMITS.phaseText) : ""))

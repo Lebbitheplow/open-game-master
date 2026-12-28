@@ -25,7 +25,7 @@ import { normalizeAway, normalizeCame, normalizeCut, normalizeParting, type Part
 
 // What a carried row says about how its holder wears it, and what is read
 // again from the workshop entry on every sheet read. None of it is the item's.
-const WORN_FIELDS = ["equipped", "heldGuess", "layered", "attuned", "attuning", "gear", "enhanced"] as const;
+const WORN_FIELDS = ["equipped", "heldGuess", "layered", "attuned", "attuning", "curseLifted", "ablaze", "gear", "enhanced"] as const;
 
 // A line of the shared pack is the carried row without how it was worn: a
 // wand keeps its charges, an infused shield its infusion, a workshop sword the
@@ -91,6 +91,11 @@ export type PartyState = {
   cut: PartyCut | null;
   came: PartyCame | null;
   parting: PartyParting | null;
+  // The places, by id, that a move made while the party was split: where
+  // only some of them ever went. Taken off the map again when the split is
+  // undone as a mistake (party-split.ts settlePartyMove), and forgotten when
+  // the party comes together any other way.
+  made: string[];
 };
 
 export const PARTY_ITEM_NAME_MAX = 80;
@@ -122,6 +127,7 @@ export function emptyParty(): PartyState {
     cut: null,
     came: null,
     parting: null,
+    made: [],
   };
 }
 
@@ -173,6 +179,7 @@ export function normalizeParty(raw: unknown): PartyState {
     cut: normalizeCut(record.cut),
     came: normalizeCame(record.came),
     parting: normalizeParting(record.parting),
+    made: Array.isArray(record.made) ? [...new Set((record.made as unknown[]).map((id) => String(id)).filter(Boolean))].slice(0, 12) : [],
   };
 }
 

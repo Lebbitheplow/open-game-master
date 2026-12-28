@@ -7,14 +7,32 @@
 // Callers register the alias loader first (scripts/lib/register-alias.mjs).
 
 import { readFileSync } from "node:fs";
+import { createCanvas, GlobalFonts } from "@napi-rs/canvas";
 import { getDocument, OPS } from "pdfjs-dist/legacy/build/pdf.mjs";
+
+let drawnBooks = 0;
 
 export async function readPdfInNode(fileOrBytes, { fileName = "book.pdf", maxPages = Infinity } = {}) {
   const { readPageFrom } = await import("../../src/lib/pdf-import/page-read-logic.ts");
+  const { codedBook } = await import("../../src/lib/pdf-import/coded-text-logic.ts");
+  const { drawInk, KNOWN_FACES, knownLetters, PAD_HEIGHT, PAD_WIDTH } = await import("../../src/lib/pdf-import/glyph-ink.ts");
   const { fontStyle } = await import("../../src/lib/pdf-import/reading.ts");
   const { averageHash, mapPagesOf } = await import("../../src/lib/pdf-import/picture-logic.ts");
   const data = typeof fileOrBytes === "string" ? new Uint8Array(readFileSync(fileOrBytes)) : new Uint8Array(fileOrBytes);
-  const task = getDocument({ data, fontExtraProperties: true, isEvalSupported: false, verbosity: 0, useSystemFonts: false });
+  // The data files the page has from public/pdfjs: without its decoder a
+  // JPEG 2000 picture comes back as nothing.
+  const files = (folder) => new URL(`../../node_modules/pdfjs-dist/${folder}/`, import.meta.url).pathname;
+  const task = getDocument({
+    data,
+    fontExtraProperties: true,
+    isEvalSupported: false,
+    verbosity: 0,
+    useSystemFonts: false,
+    wasmUrl: files("wasm"),
+    standardFontDataUrl: files("standard_fonts"),
+    cMapUrl: files("cmaps"),
+    cMapPacked: true,
+  });
   const doc = await task.promise;
   const fonts = [];
   const fontIndex = new Map();
@@ -41,6 +59,8 @@ export async function readPdfInNode(fileOrBytes, { fileName = "book.pdf", maxPag
   };
   await walk(await doc.getOutline(), 0);
   const pages = [];
+  const lettering = codedBook();
+  let fontFiles = null;
   const objects = new Map();
   const mapPages = mapPagesOf(outline);
   const count = Math.min(doc.numPages, maxPages);
@@ -63,33 +83,60 @@ export async function readPdfInNode(fileOrBytes, { fileName = "book.pdf", maxPag
         return null;
       }
     };
-    pages.push(
-      readPageFrom({
-        pageNumber: n,
-        width: viewport.width,
-        height: viewport.height,
-        toPage: (x, y) => viewport.convertToViewportPoint(x, y),
-        ops,
-        codes: OPS,
-        textItems: content.items.filter((item) => "str" in item),
-        fontName: (id) => {
-          try {
-            if (page.commonObjs.has(id)) return page.commonObjs.get(id)?.name ?? id;
-          } catch {
-            // Falls through to the family.
-          }
-          return content.styles[id]?.fontFamily ?? id;
-        },
-        fontIndex: fontOf,
-        image: imageOf,
-        inlineImage: (args) => args,
-        hash: (objId) => averageHash(shrink(imageOf(objId))),
-        remember: (pictureId, objId, paint) => objects.set(pictureId, { page: n, objId, paint }),
-        mapPage: mapPages.has(n),
-      }),
-    );
+    const textItems = content.items.filter((item) => "str" in item);
+    fontFiles = page.commonObjs;
+    const frame = {
+      width: viewport.width,
+      height: viewport.height,
+      toPage: (x, y) => viewport.convertToViewportPoint(x, y),
+      fontName: (id) => {
+        try {
+          if (page.commonObjs.has(id)) return page.commonObjs.get(id)?.name ?? id;
+        } catch {
+          // Falls through to the family.
+        }
+        return content.styles[id]?.fontFamily ?? id;
+      },
+      fontIndex: fontOf,
+    };
+    const read = readPageFrom({
+      ...frame,
+      pageNumber: n,
+      ops,
+      codes: OPS,
+      textItems,
+      image: imageOf,
+      inlineImage: (args) => args,
+      hash: (objId) => averageHash(shrink(imageOf(objId))),
+      remember: (pictureId, objId, paint) => objects.set(pictureId, { page: n, objId, paint }),
+      mapPage: mapPages.has(n),
+    });
+    if (!lettering.take(read, textItems, ops, OPS, frame)) pages.push(read);
     page.cleanup();
   }
+  // The page draws a book's shapes with the fonts pdf.js loaded into it; here
+  // the same font files are registered by hand (read-pdf.ts mendPages).
+  const pen = createCanvas(PAD_WIDTH, PAD_HEIGHT).getContext("2d", { willReadFrequently: true });
+  const family = (id) => `${id}-${drawnBooks}`;
+  drawnBooks += 1;
+  const drawable = new Map();
+  pages.push(
+    ...(await lettering.mend({
+      ready: async () => {
+        for (const known of KNOWN_FACES) if (!GlobalFonts.has(known.family)) GlobalFonts.register(readFileSync(new URL(`../../public${known.file}`, import.meta.url)), known.family);
+      },
+      canDraw: (id) => {
+        if (!drawable.has(id)) {
+          const font = fontFiles.get(id);
+          drawable.set(id, Boolean(font?.data) && !font.isType3Font && Boolean(GlobalFonts.register(Buffer.from(font.data), family(id))));
+        }
+        return drawable.get(id);
+      },
+      ink: (id, shape) => drawInk(pen, family(id), shape),
+      known: () => knownLetters(pen, KNOWN_FACES),
+    })),
+  );
+  pages.sort((a, b) => a.n - b.n);
   const info = (await doc.getMetadata().catch(() => null))?.info ?? {};
   await task.destroy();
   return {

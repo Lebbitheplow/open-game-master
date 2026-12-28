@@ -133,6 +133,16 @@ export function wornArmorTurnsCrits(equipment: WornItem[]): boolean {
   });
 }
 
+// SRD 5.1, Arrow-Catching Shield: "You gain a +2 bonus to AC against ranged
+// attacks while you wield this shield." Added to the swing it answers, for the
+// AC on the sheet is the one a blade meets.
+export function rangedAcBonus(equipment: WornItem[]): number {
+  return equipment.reduce((sum, item) => {
+    const def = isWorn(item, equipment) ? gearDefOfRow(item) : null;
+    return def?.armor?.rangedAc && gearRidersActive(def, item) ? sum + def.armor.rangedAc : sum;
+  }, 0);
+}
+
 // Whether a sheet's armor-training list covers this piece. Class armor
 // proficiencies are category terms ("light", "medium", "heavy", "shields",
 // "shields (nonmetal)"), and heavy training implies the lighter categories

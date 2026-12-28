@@ -1,9 +1,9 @@
+import { saysMap } from "./map-page-logic.ts";
 import type { Picture, ReadPage } from "./reading.ts";
-import type { KeptPicture } from "./draft-logic.ts";
 
-// The pictures of a book: which are worth keeping, which are maps, and the
-// grid a map is drawn on. Pure: the page runs the keeping and the grid (it
-// has the pixels), the server the kinds (it has the text around them).
+// The pictures of a book worth keeping, told in the page that reads it. What
+// each one is, the server tells from the words around it
+// (picture-kind-logic.ts). Pure.
 
 // An 8 x 8 average hash of RGBA pixels: one bit per cell, set where the cell
 // is brighter than the mean. Two drawings of the same ornament agree on it
@@ -35,6 +35,46 @@ export function isDrawnPage(page: { paths: number; runs: number; pictures: Array
   return page.paths >= 400 && page.runs <= 250 && pictured < area * 0.3;
 }
 
+// A picture a print driver cut into pieces: Word and older Acrobats write a
+// map as rows of tiles set edge to edge, and each came in as a picture of
+// its own. Four or more that touch and fill a rectangle between them are one
+// picture, rendered from the page where it stands.
+const TOUCH = 1.5;
+const MIN_TILES = 4;
+export function joinTiles(pictures: Picture[], pageNumber: number): Picture[] {
+  const group = pictures.map((_, index) => index);
+  const root = (index: number): number => (group[index] === index ? index : (group[index] = root(group[index])));
+  // Side by side (or one over the other), an edge in common.
+  const joined = (a: Picture, b: Picture) => {
+    const across = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+    const down = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+    const beside = Math.abs(across) <= TOUCH && Math.abs(a.y - b.y) <= TOUCH && Math.abs(a.h - b.h) <= TOUCH;
+    const over = Math.abs(down) <= TOUCH && Math.abs(a.x - b.x) <= TOUCH && Math.abs(a.w - b.w) <= TOUCH;
+    return beside || over;
+  };
+  for (let a = 0; a < pictures.length; a += 1) for (let b = a + 1; b < pictures.length; b += 1) if (joined(pictures[a], pictures[b])) group[root(b)] = root(a);
+  const sets = new Map<number, Picture[]>();
+  pictures.forEach((picture, index) => sets.set(root(index), [...(sets.get(root(index)) ?? []), picture]));
+  const out: Picture[] = [];
+  for (const tiles of sets.values()) {
+    const x = Math.min(...tiles.map((tile) => tile.x));
+    const y = Math.min(...tiles.map((tile) => tile.y));
+    const w = Math.max(...tiles.map((tile) => tile.x + tile.w)) - x;
+    const h = Math.max(...tiles.map((tile) => tile.y + tile.h)) - y;
+    const filled = tiles.reduce((sum, tile) => sum + tile.w * tile.h, 0);
+    if (tiles.length < MIN_TILES || filled < w * h * 0.75) {
+      out.push(...tiles);
+      continue;
+    }
+    // The tiles' marks run together, so the same picture on another page is
+    // known for the same.
+    const hash = [...Array(16).keys()].map((place) => (tiles.reduce((sum, tile, index) => sum + (index + 1) * parseInt(tile.hash[place] ?? "0", 16), 0) % 16).toString(16)).join("");
+    out.push({ id: `p${pageNumber}t${out.length}`, x: r1(x), y: r1(y), w: r1(w), h: r1(h), pw: 0, ph: 0, hash, drawn: true, scan: false });
+  }
+  return out;
+}
+const r1 = (value: number) => Math.round(value * 10) / 10;
+
 // Pictures that are page furniture: the same picture (by hash) on several
 // pages, or one too small to be anything but a flourish. A drawn page is
 // kept only when few pages are drawn: a book that draws its border on every
@@ -43,19 +83,20 @@ export function furnitureIds(pages: ReadPage[], mapPages: Set<number> = new Set(
   const pagesByHash = new Map<string, Set<number>>();
   for (const page of pages) {
     for (const picture of page.pictures) {
-      if (!picture.hash || picture.drawn) continue;
+      if (!picture.hash) continue;
       const seen = pagesByHash.get(picture.hash) ?? new Set<number>();
       seen.add(page.n);
       pagesByHash.set(picture.hash, seen);
     }
   }
-  const drawnPages = pages.filter((page) => page.pictures.some((picture) => picture.drawn)).length;
+  const wholePage = (picture: Picture) => picture.drawn && !picture.hash && !picture.of;
+  const drawnPages = pages.filter((page) => page.pictures.some(wholePage)).length;
   const tooManyDrawn = drawnPages > Math.max(6, pages.length * 0.2);
   const out = new Set<string>();
   for (const page of pages) {
     const area = Math.max(1, page.w * page.h);
     for (const picture of page.pictures) {
-      if (picture.drawn) {
+      if (wholePage(picture)) {
         if (tooManyDrawn) out.add(picture.id);
         continue;
       }
@@ -77,238 +118,6 @@ export function furnitureIds(pages: ReadPage[], mapPages: Set<number> = new Set(
       const repeated = (pagesByHash.get(picture.hash)?.size ?? 0) >= 3;
       if (repeated || flat || share < 0.012) out.add(picture.id);
     }
-  }
-  return out;
-}
-
-export type PictureKind = "map" | "art" | "backdrop";
-
-const MAP_WORDS = /\b(map|maps|level|floor|dungeon|cavern|caves|keep|tower|ruins|lair|crypt|temple|village|town|city|region|area)\b/i;
-const MAP_TITLE = /\bmap\b|\bmap\s+\d|\bfloor\s*plan\b|\blevel\s+\d/i;
-
-// What a kept picture is, from where it sits and the words near it. A map
-// fills much of its page and is named nearby ("Map 3: The Sunken Keep"), or
-// is a drawn page; a picture under the whole page's text is the page's
-// backdrop; the rest is art (portraits, scenes, items).
-export function pictureKind(page: ReadPage, picture: Picture, nearText: string): PictureKind {
-  if (picture.drawn) return "map";
-  const area = Math.max(1, page.w * page.h);
-  const share = (picture.w * picture.h) / area;
-  const covered = page.runs.filter((run) => run.x >= picture.x && run.x <= picture.x + picture.w && run.y >= picture.y && run.y <= picture.y + picture.h).length;
-  if (share >= 0.8 && covered >= 120 && !picture.of) return "backdrop";
-  if (MAP_TITLE.test(nearText)) return "map";
-  if (share >= 0.45 && covered <= 60 && MAP_WORDS.test(nearText)) return "map";
-  // Room numbers printed over a picture, as text: a keyed map.
-  const keys = page.runs.filter(
-    (run) => /^[A-Z]?\d{1,3}[a-z]?$/.test(run.s.trim()) && run.x >= picture.x && run.x <= picture.x + picture.w && run.y >= picture.y && run.y <= picture.y + picture.h,
-  ).length;
-  if (keys >= 3) return "map";
-  return "art";
-}
-
-// Room keys printed as text over a map picture, where they sit as a share
-// of the picture (0..1 each way). A map whose numbers are part of its
-// painting yields none; those are read by a model that can see, if any.
-export function mapKeys(page: ReadPage, picture: Picture): Array<{ key: string; fx: number; fy: number }> {
-  const out: Array<{ key: string; fx: number; fy: number }> = [];
-  if (picture.w <= 0 || picture.h <= 0) return out;
-  for (const run of page.runs) {
-    const key = run.s.trim();
-    if (!/^[A-Z]?\d{1,3}[a-z]?$/.test(key)) continue;
-    const cx = run.x + run.w / 2;
-    const cy = run.y - run.z / 3;
-    if (cx < picture.x || cx > picture.x + picture.w || cy < picture.y || cy > picture.y + picture.h) continue;
-    out.push({ key, fx: (cx - picture.x) / picture.w, fy: (cy - picture.y) / picture.h });
-    if (out.length >= 200) break;
-  }
-  return out;
-}
-
-export type GridGuess = { cell: number; offsetX: number; offsetY: number; confidence: number };
-
-// The grid a battle map is drawn on, from its pixels: edges summed down
-// each column and along each row repeat every cell, so the autocorrelation
-// of each profile peaks at the cell size. Both directions must agree, and
-// the peak must stand clear, or there is no grid to report (a region map, a
-// painting) and the GM sets the scale by hand.
-export function detectGrid(rgba: ArrayLike<number>, width: number, height: number): GridGuess | null {
-  if (width < 64 || height < 64 || rgba.length < width * height * 4) return null;
-  const grey = new Float32Array(width * height);
-  for (let index = 0; index < width * height; index += 1) {
-    const at = index * 4;
-    grey[index] = rgba[at] * 0.299 + rgba[at + 1] * 0.587 + rgba[at + 2] * 0.114;
-  }
-  const columns = new Float64Array(width);
-  const rows = new Float64Array(height);
-  for (let y = 1; y < height; y += 1) {
-    for (let x = 1; x < width; x += 1) {
-      const here = grey[y * width + x];
-      columns[x] += Math.abs(here - grey[y * width + x - 1]);
-      rows[y] += Math.abs(here - grey[(y - 1) * width + x]);
-    }
-  }
-  const across = periodOf(columns);
-  const down = periodOf(rows);
-  if (!across || !down) return null;
-  if (Math.abs(across.period - down.period) > Math.max(2, across.period * 0.08)) return null;
-  const cell = (across.period + down.period) / 2;
-  return {
-    cell: Math.round(cell * 100) / 100,
-    offsetX: phaseOf(columns, cell),
-    offsetY: phaseOf(rows, cell),
-    confidence: Math.round(Math.min(across.score, down.score) * 100) / 100,
-  };
-}
-
-function detrended(profile: ArrayLike<number>): Float64Array {
-  const out = new Float64Array(profile.length);
-  const half = 8;
-  let sum = 0;
-  let count = 0;
-  for (let index = 0; index < Math.min(profile.length, half); index += 1) {
-    sum += profile[index];
-    count += 1;
-  }
-  for (let index = 0; index < profile.length; index += 1) {
-    const add = index + half;
-    if (add < profile.length) {
-      sum += profile[add];
-      count += 1;
-    }
-    const drop = index - half - 1;
-    if (drop >= 0) {
-      sum -= profile[drop];
-      count -= 1;
-    }
-    out[index] = profile[index] - sum / Math.max(1, count);
-  }
-  return out;
-}
-
-function periodOf(raw: ArrayLike<number>): { period: number; score: number } | null {
-  const profile = detrended(raw);
-  const n = profile.length;
-  let energy = 0;
-  for (let index = 0; index < n; index += 1) energy += profile[index] * profile[index];
-  if (energy <= 0) return null;
-  const minLag = 12;
-  const maxLag = Math.min(400, Math.floor(n / 4));
-  if (maxLag <= minLag + 2) return null;
-  const score = new Float64Array(maxLag + 2);
-  for (let lag = minLag; lag <= maxLag + 1; lag += 1) {
-    let sum = 0;
-    for (let index = 0; index + lag < n; index += 1) sum += profile[index] * profile[index + lag];
-    score[lag] = sum / energy;
-  }
-  // The first clear peak: a local maximum that is strong on its own, whose
-  // double is strong too (a real grid repeats; a single strong line pair
-  // does not).
-  for (let lag = minLag + 1; lag <= maxLag; lag += 1) {
-    const value = score[lag];
-    if (value < 0.25 || value < score[lag - 1] || value < score[lag + 1]) continue;
-    const double = lag * 2 <= maxLag + 1 ? score[lag * 2] : value;
-    if (double < 0.15) continue;
-    // Refine to a fraction of a pixel with a parabola through the peak.
-    const left = score[lag - 1];
-    const right = score[lag + 1];
-    const bend = left - 2 * value + right;
-    const shift = bend !== 0 ? (0.5 * (left - right)) / bend : 0;
-    return { period: lag + Math.max(-0.5, Math.min(0.5, shift)), score: value };
-  }
-  return null;
-}
-
-function phaseOf(raw: ArrayLike<number>, cell: number): number {
-  const profile = detrended(raw);
-  let best = 0;
-  let bestSum = -Infinity;
-  for (let phase = 0; phase < Math.ceil(cell); phase += 1) {
-    let sum = 0;
-    for (let at = phase; at < profile.length; at += cell) sum += profile[Math.round(at)] ?? 0;
-    if (sum > bestSum) {
-      bestSum = sum;
-      best = phase;
-    }
-  }
-  return best;
-}
-
-// How a map picture sits on a board so its printed squares are the board's
-// squares: the board's size in squares, and the backdrop's scale and offset
-// (src/lib/battlemap/backdrop.ts stretches the picture over the board, then
-// scales it about the centre and shifts it by whole or part squares).
-// Without a grid the long edge is given 30 squares, the size of a room
-// map drawn at an inch a square on a page.
-export function gridFit(width: number, height: number, grid: GridGuess | null): { width: number; height: number; scale: number; offsetX: number; offsetY: number } {
-  const clampSize = (value: number) => Math.max(4, Math.min(200, Math.round(value)));
-  if (!grid || grid.cell <= 0) {
-    const long = Math.max(width, height) || 1;
-    return { width: clampSize((30 * width) / long), height: clampSize((30 * height) / long), scale: 1, offsetX: 0, offsetY: 0 };
-  }
-  const cols = clampSize(width / grid.cell);
-  const rows = clampSize(height / grid.cell);
-  const scale = Math.max(0.2, Math.min(5, ((width / (grid.cell * cols)) + (height / (grid.cell * rows))) / 2));
-  const shift = (squares: number, phase: number) => {
-    const start = (squares - squares * scale) / 2 + phase / grid.cell;
-    let offset = -(start - Math.floor(start));
-    if (offset < -0.5) offset += 1;
-    return Math.round(offset * 100) / 100;
-  };
-  return { width: cols, height: rows, scale: Math.round(scale * 1000) / 1000, offsetX: shift(cols, grid.offsetX), offsetY: shift(rows, grid.offsetY) };
-}
-
-// The words printed beside a picture: a caption just under or over it, or
-// failing that the biggest words on its page (the page's heading).
-export function nearText(page: ReadPage, picture: Picture): string {
-  const inColumn = (x: number) => x >= picture.x - 10 && x <= picture.x + picture.w + 10;
-  const bottom = picture.y + picture.h;
-  const caption = page.runs
-    .filter((run) => inColumn(run.x) && ((run.y >= bottom && run.y <= bottom + 30) || (run.y <= picture.y && run.y >= picture.y - 24)))
-    .sort((a, b) => a.y - b.y || a.x - b.x)
-    .map((run) => run.s)
-    .join(" ")
-    .replace(/\s+/g, " ")
-    .trim();
-  if (caption && caption.length <= 140) return caption;
-  const biggest = [...page.runs].sort((a, b) => b.z - a.z)[0];
-  if (!biggest) return "";
-  return page.runs
-    .filter((run) => Math.abs(run.y - biggest.y) < 2 && Math.abs(run.z - biggest.z) < 0.6)
-    .map((run) => run.s)
-    .join(" ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 140);
-}
-
-export type PictureUpload = { picture: Picture; page: number; width: number; height: number; grid: GridGuess | null };
-
-// What the server knows of each uploaded picture once the pages are in:
-// its kind, the room keys printed over a map, and its caption.
-export function describePictures(pages: ReadPage[], uploads: PictureUpload[], outline: Array<{ title: string; page: number }> = []): KeptPicture[] {
-  const byNumber = new Map(pages.map((page) => [page.n, page]));
-  // A book's bookmarks often name its maps ("[Map 1.1: Fortress Level]").
-  const mapTitles = new Map<number, string>();
-  for (const item of outline) {
-    if (/\bmap\b/i.test(item.title) && !mapTitles.has(item.page)) mapTitles.set(item.page, item.title.replace(/^\[|\]$/g, "").trim());
-  }
-  const out: KeptPicture[] = [];
-  for (const upload of uploads) {
-    const page = byNumber.get(upload.page);
-    if (!page) continue;
-    const marked = mapTitles.get(upload.page);
-    const near = marked ?? nearText(page, upload.picture);
-    const kind = marked && (upload.picture.w * upload.picture.h >= page.w * page.h * 0.25) ? "map" : pictureKind(page, upload.picture, near);
-    out.push({
-      id: upload.picture.id,
-      page: upload.page,
-      kind,
-      width: upload.width,
-      height: upload.height,
-      grid: kind === "map" ? upload.grid : null,
-      keys: kind === "map" ? mapKeys(page, upload.picture) : [],
-      near,
-    });
   }
   return out;
 }
@@ -438,5 +247,5 @@ export function pixelSpread(rgba: ArrayLike<number>): number {
 
 // The pages a book's bookmarks name as maps ("[Map 2.1: The Stone Tooth]").
 export function mapPagesOf(outline: Array<{ title: string; page: number }>): Set<number> {
-  return new Set(outline.filter((item) => /\bmaps?\b/i.test(item.title)).map((item) => item.page));
+  return new Set(outline.filter((item) => saysMap(item.title)).map((item) => item.page));
 }

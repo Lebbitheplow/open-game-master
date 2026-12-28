@@ -7,7 +7,7 @@
 // Without them a copied item lost what it does on a sheet.
 
 import type { ComponentProps } from "react";
-import { IMMUNE_CONDITIONS, SPEED_MODES } from "@/lib/homebrew/item-data";
+import { GEAR_LIMITS, IMMUNE_CONDITIONS, SPEED_MODES } from "@/lib/homebrew/item-data";
 import type { MagicItemEffect } from "@/lib/srd/magic-items";
 import { SRD_WEAPONS, UNARMED_STRIKE_KEY } from "@/lib/srd/weapons";
 import { textKey } from "@/lib/language/text-logic";
@@ -44,6 +44,7 @@ const damageLabel = (type: string, locale: Locale): string => (locale === "fr" ?
 const conditionLabel = (term: string, locale: Locale): string => contentName("conditions", term, locale);
 
 export const MORE_EFFECT_LABELS = {
+  ac_base: "Base AC while unarmoured",
   increase_ability: "Raises an ability score",
   immunity: "Damage immunity",
   condition_immunity: "Condition immunity",
@@ -62,6 +63,8 @@ export function startingEffect(kind: MagicItemEffect["kind"]): MagicItemEffect {
       return { kind, ability: "str", score: 19 };
     case "resistance":
       return { kind, types: ["fire"] };
+    case "ac_base":
+      return { kind, base: 15 };
     case "increase_ability":
       return { kind, ability: "con", amount: 2, max: 20 };
     case "immunity":
@@ -105,6 +108,8 @@ export function MoreEffectFields({ effect, update }: { effect: MagicItemEffect; 
   const t = useT();
   const locale = useLocale();
   switch (effect.kind) {
+    case "ac_base":
+      return <EffectStepper label={t("Base AC")} value={effect.base} min={GEAR_LIMITS.acMin} max={GEAR_LIMITS.acMax} onChange={(base) => update({ ...effect, base })} />;
     case "increase_ability":
       return (
         <>

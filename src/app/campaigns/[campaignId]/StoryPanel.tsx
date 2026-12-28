@@ -17,7 +17,9 @@ import { ui } from "@/lib/ui";
 import type { Chapter } from "@/lib/db/chapters";
 import { romanNumeral, type PublicAct, type StoryArc } from "@/lib/dm/arc-logic";
 import { MAX_BEAT_TEXT, type BeatEdit } from "@/lib/dm/arc-edit-logic";
-import { offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
+import type { PlanningFailure } from "@/lib/dm/arc-planning-logic";
+import { hostOffers, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
+import { answerStoryEnding } from "@/app/campaigns/[campaignId]/StoryEndingBanner";
 import { ExportMenu } from "./ExportMenu";
 import { NpcReviewPanel } from "./NpcReviewPanel";
 import { DictateField } from "@/components/DictateField";
@@ -316,10 +318,15 @@ function ArcCard({ campaignId }: { campaignId: string }) {
   const tp = useTp();
   const [loadingRequest, setLoadingRequest] = useState(false);
   const [regenerating, setRegenerating] = useState(false);
+  // `planning`: the last plan the storyteller could not write, until one is
+  // written; `plotting`: one is being written now. Both absent on a server
+  // from before they were told, which reads as neither.
   const [loadedArc, setLoadedArc] = useState<{
     campaignId: string;
     arc: StoryArc | null;
     dmOutline: string;
+    planning?: PlanningFailure | null;
+    plotting?: boolean;
   } | null>(null);
   const [reloadArc, setReloadArc] = useState(0);
   // A beat approved from a planning ask shows here without a reopen.
@@ -336,7 +343,16 @@ function ArcCard({ campaignId }: { campaignId: string }) {
   const [beatError, setBeatError] = useState("");
   // Plotting an arc is the story model's work; with none configured the
   // button and the promise that one gets written both go.
-  const canPlot = offersStoryModel(useCapabilities());
+  const capabilities = useCapabilities();
+  const canPlot = offersStoryModel(capabilities);
+  // Whether the host says when a plan failed and takes "plan the next act"
+  // (capabilities.ts storyPlanStatus); an older one would regenerate.
+  const tellsPlanning = hostOffers(capabilities, "storyPlanStatus");
+  // The story at rest (src/lib/dm/story-ending.ts): the choice the lead's
+  // banner offered stays here after "Not now".
+  const asksEnding = hostOffers(capabilities, "storyEnding");
+  const [endingBusy, setEndingBusy] = useState(false);
+  const [endingError, setEndingError] = useState("");
 
   useEffect(() => {
     if (!expanded) {
@@ -350,8 +366,8 @@ function ArcCard({ campaignId }: { campaignId: string }) {
           if (current) setLoadedArc({ campaignId, arc: null, dmOutline: "" });
           return;
         }
-        const data = (await response.json()) as { arc: StoryArc | null; dmOutline: string };
-        if (current) setLoadedArc({ campaignId, arc: data.arc, dmOutline: data.dmOutline });
+        const data = (await response.json()) as { arc: StoryArc | null; dmOutline: string; planning?: PlanningFailure | null; plotting?: boolean };
+        if (current) setLoadedArc({ campaignId, arc: data.arc, dmOutline: data.dmOutline, planning: data.planning ?? null, plotting: data.plotting === true });
       })
       .catch(() => {
         if (current) setLoadedArc({ campaignId, arc: null, dmOutline: "" });
@@ -379,7 +395,7 @@ function ArcCard({ campaignId }: { campaignId: string }) {
         setBeatError(data.error ?? t("That edit did not go through."));
         return false;
       }
-      setLoadedArc({ campaignId, arc: data.arc, dmOutline: outline });
+      setLoadedArc({ campaignId, arc: data.arc, dmOutline: outline, planning: currentArc?.planning ?? null, plotting: currentArc?.plotting ?? false });
       return true;
     } catch {
       setBeatError(t("That edit did not go through."));
@@ -416,12 +432,17 @@ function ArcCard({ campaignId }: { campaignId: string }) {
     setExpanded(next);
   }
 
-  async function regenerate() {
+  // `planNext`: the act (or the saga) the story is waiting for is planned
+  // now and nothing is thrown away, for a lead told that it could not be.
+  async function regenerate(planNext = false) {
     setRegenerating(true);
     setLoadedArc(null);
     setLoadingRequest(true);
     try {
-      await fetch(`/api/campaigns/${campaignId}/arc`, { method: "POST" });
+      await fetch(`/api/campaigns/${campaignId}/arc`, {
+        method: "POST",
+        ...(planNext ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "plan_next" }) } : {}),
+      });
     } finally {
       // The arc is written on the DM queue; a short hold avoids
       // double-submits, then the view refetches.
@@ -430,6 +451,37 @@ function ArcCard({ campaignId }: { campaignId: string }) {
         setReloadArc((current) => current + 1);
       }, 6_000);
     }
+  }
+
+  // A plan takes the storyteller a minute or two: while one is being
+  // written the view looks again, so it shows the plan, or that it failed,
+  // without being closed and opened.
+  const plotting = tellsPlanning && currentArc?.plotting === true;
+  useEffect(() => {
+    if (!expanded || !plotting) {
+      return;
+    }
+    const timer = setTimeout(() => setReloadArc((current) => current + 1), 4_000);
+    return () => clearTimeout(timer);
+  }, [expanded, plotting, currentArc]);
+  async function answerEnding(answer: "continue" | "end") {
+    if (endingBusy || !arc?.saga) {
+      return;
+    }
+    setEndingBusy(true);
+    setEndingError("");
+    const problem = await answerStoryEnding(campaignId, answer, arc.saga.title, t);
+    setEndingError(problem);
+    if (problem || answer === "end") {
+      setEndingBusy(false);
+      return;
+    }
+    // The new saga is written on the GM's queue; the card reads it again
+    // when it lands (arc_updated), and after a short hold either way.
+    setTimeout(() => {
+      setEndingBusy(false);
+      setReloadArc((current) => current + 1);
+    }, 6_000);
   }
 
   const openThreads = arc?.subArcs.filter(
@@ -450,6 +502,24 @@ function ArcCard({ campaignId }: { campaignId: string }) {
   const currentAct = arc
     ? (arc.beats.find((beat) => beat.status === "active")?.act ?? arc.acts)
     : 0;
+  // The last plan that could not be written, in words: what, why, and what
+  // happens next. Shown until a plan is written.
+  const failure = tellsPlanning ? (currentArc?.planning ?? null) : null;
+  const failed = failure
+    ? `${
+        failure.what === "saga"
+          ? t("The story's plan could not be written.")
+          : failure.what === "sequel"
+            ? t("The story's next saga could not be planned.")
+            : t("The story's next act could not be planned.")
+      } ${
+        failure.reason === "unreachable"
+          ? t("The storyteller could not be reached.")
+          : t("The storyteller's answer was not a plan that could be read, twice over.")
+      } ${failure.what === "saga" ? t("Play goes on without a plan until one is written.") : t("Play goes on, and it is tried again when the chapter closes.")}`
+    : "";
+  // Every beat played and nothing ahead: the story waits for its next act.
+  const waiting = Boolean(arc) && arc!.beats.every((beat) => beat.status === "done" || beat.status === "skipped");
 
   return (
     <div className="panel ornate rounded-lg p-2.5">
@@ -479,6 +549,24 @@ function ArcCard({ campaignId }: { campaignId: string }) {
                     {t("· act {act} of {total}", { act: currentAct, total: arc.saga.plannedActs })}
                   </span>
                 </p>
+              ) : null}
+              {asksEnding && arc.saga?.rest && aheadSketches.length === 0 && arc.beats.every((beat) => beat.status === "done" || beat.status === "skipped") ? (
+                <div className="reveal rounded-lg border border-amber-500/35 bg-amber-500/[0.07] p-2.5" data-story-rests="">
+                  <p className="eyebrow text-[10px] text-amber-300/90">{t("The story has reached its end")}</p>
+                  <p className="mt-1 text-xs leading-5 text-stone-300">
+                    {t("Nothing new is planned while the story rests. Keep playing and a new story is written for this party, or end the campaign here.")}
+                  </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                    <button type="button" disabled={endingBusy} onClick={() => void answerEnding("continue")} className={ui.btnSmall} data-story-rests-answer="continue">
+                      {endingBusy ? <Loader2 className="size-3.5 animate-spin" /> : null}
+                      {t("Keep playing")}
+                    </button>
+                    <button type="button" disabled={endingBusy} onClick={() => void answerEnding("end")} className={ui.btnSmall} data-story-rests-answer="end">
+                      {t("End the story here")}
+                    </button>
+                  </div>
+                  {endingError ? <p className="live-in mt-1 text-xs text-red-300">{endingError}</p> : null}
+                </div>
               ) : null}
               <p className="text-xs leading-5 text-stone-300">{arc.premise}</p>
               {arc.stakes ? (
@@ -779,7 +867,7 @@ function ArcCard({ campaignId }: { campaignId: string }) {
               ) : null}
               {plannedEvents?.length ? (
                 <div>
-                  <SectionHead title={t("Planned events (may never fire)")} glyph="tab-timeline" level="h4" className="mb-1" />
+                  <SectionHead title={t("Planned events (may never fire)")} glyph="tab-timeline" level="h4" className="mb-1 section-head-wraps" />
                   <ul className="mt-0.5 space-y-0.5">
                     {plannedEvents.map((event) => (
                       <li key={event.id} className="list-none text-xs leading-5 text-stone-400">
@@ -827,15 +915,30 @@ function ArcCard({ campaignId }: { campaignId: string }) {
           ) : (
             <EmptyState size="sm" art="scrolls" title={canPlot ? t("No story arc yet. It is written when the adventure begins, or generate one now.") : t("No story arc yet.")} />
           )}
-          {!loading && canPlot ? (
-            <KitButton onClick={regenerate} disabled={regenerating} title={t("Discard the current arc and have the GM plot a fresh one from the premise")}>
+          {!loading && plotting ? (
+            <p role="status" className="reveal flex items-center gap-1.5 text-xs text-stone-400" data-arc-plotting>
+              <Loader2 className="size-3 animate-spin" aria-hidden="true" /> {t("The storyteller is plotting the story now.")}
+            </p>
+          ) : null}
+          {!loading && failed && !plotting ? (
+            <div role="status" className="reveal-banner rounded-lg border border-amber-500/30 bg-stone-950/80 px-3 py-2 text-xs leading-5 text-amber-100" data-arc-plan-failed={failure?.what}>
+              <p>{failed}</p>
+              {waiting && canPlot ? (
+                <KitButton className="mt-1.5 min-h-10" onClick={() => void regenerate(true)} disabled={regenerating} title={t("Have the GM plan what comes next now, keeping everything already written")}>
+                  <RefreshCw className="size-3" /> {failure?.what === "sequel" ? t("Plan the next saga now") : t("Plan the next act now")}
+                </KitButton>
+              ) : null}
+            </div>
+          ) : null}
+          {!loading && canPlot && !plotting ? (
+            <KitButton onClick={() => void regenerate()} disabled={regenerating} title={t("Discard the current arc and have the GM plot a fresh one from the premise")}>
               {regenerating ? (
                 <>
                   <Loader2 className="size-3 animate-spin" /> {t("Plotting a new arc...")}
                 </>
               ) : (
                 <>
-                  <RefreshCw className="size-3" /> {t("Regenerate arc")}
+                  <RefreshCw className="size-3" /> {failure?.what === "saga" && !arc ? t("Plot the arc again") : t("Regenerate arc")}
                 </>
               )}
             </KitButton>

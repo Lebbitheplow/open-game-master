@@ -113,26 +113,56 @@ await test("A line that asks for no check is not sent back: the GM rules whether
 const ASKED = [{ characterId: "c1", name: "Wren", lines: ["Can I make a Stealth check?"] }];
 const moved = { name: "move_party", result: { ok: true } };
 
-await test("A check's tool the turn called answers the ask when the engine ran it or ruled against it, and so does any die the turn rolled.", () => {
-  assert.equal(checksAskedUnrolled(ASKED, [], 0).length, 1);
+await test("A check's tool the turn called answers the ask when the engine ran it or ruled against it, and so does a check roll the turn recorded for that character.", () => {
+  assert.equal(checksAskedUnrolled(ASKED, [], []).length, 1);
   for (const tool of ["request_roll", "group_check", "check_notice", "social_check", "take_action"]) {
-    assert.deepEqual(checksAskedUnrolled(ASKED, [moved, { name: tool, result: { ok: true, total: 14 } }], 0), [], tool);
+    assert.deepEqual(checksAskedUnrolled(ASKED, [moved, { name: tool, result: { ok: true, total: 14 }, rolledFor: ["c1"] }], []), [], tool);
     // The game said no (a question that asks for no deed, a sheet that cannot act): a ruling the GM narrates.
-    assert.deepEqual(checksAskedUnrolled(ASKED, [moved, { name: tool, result: { error: "Wren cannot act.", refused: "rules" } }], 0), [], `${tool} refused`);
+    assert.deepEqual(checksAskedUnrolled(ASKED, [moved, { name: tool, result: { error: "Wren cannot act.", refused: "rules" }, rolledFor: ["c1"] }], []), [], `${tool} refused`);
     // Sent in the reply being read, and not answered yet.
-    assert.deepEqual(checksAskedUnrolled(ASKED, [moved, { name: tool, result: null }], 0), [], `${tool} pending`);
+    assert.deepEqual(checksAskedUnrolled(ASKED, [moved, { name: tool, result: null, rolledFor: ["c1"] }], []), [], `${tool} pending`);
+    // A call that names nobody is made for the whole party.
+    assert.deepEqual(checksAskedUnrolled(ASKED, [moved, { name: tool, result: { ok: true }, rolledFor: null }], []), [], `${tool} for everyone`);
   }
-  assert.deepEqual(checksAskedUnrolled(ASKED, [moved], 1), []);
+  assert.deepEqual(checksAskedUnrolled(ASKED, [moved], ["c1"]), []);
+});
+
+// Arc run 2026-12-26 (F13): four players posted, one hero's check was
+// rolled, and the two other checks asked for by name were told with no
+// dice. Any roll at all used to answer every ask at the table.
+await test("A roll or a check's call for one character answers nobody else's ask.", () => {
+  const table = [
+    { characterId: "tobin", name: "Tobin", lines: ['"Neris, one more thing before we go: what did Aldous say?" I watch her face closely. Is she keeping something from me? (Insight)'] },
+    { characterId: "ilvane", name: "Ilvane", lines: ["She works it through from what she knows (Arcana)."] },
+    { characterId: "pip", name: "Pip", lines: ["Pip stays at the wall by the thin man's door and keeps listening."] },
+  ];
+  const pipRolled = { name: "request_roll", result: { ok: true, total: 20 }, rolledFor: ["pip"] };
+  assert.deepEqual(checksAskedUnrolled(table, [pipRolled], ["pip"]).map((ask) => ask.characterId), ["tobin", "ilvane"]);
+  assert.deepEqual(checksAskedUnrolled(table, [pipRolled, { name: "request_roll", result: null, rolledFor: ["tobin"] }], ["pip"]).map((ask) => ask.characterId), ["ilvane"]);
+  assert.deepEqual(checksAskedUnrolled(table, [], ["tobin", "ilvane"]), []);
+  // A foe's own roll (a contest's side) is nobody's check.
+  assert.equal(checksAskedUnrolled(table, [], ["someone-else"]).length, 2);
+  // One note names every ask still open.
+  const note = askedCheckPrompt(checksAskedUnrolled(table, [pipRolled], ["pip"]));
+  assert.match(note, /Tobin \(".*\(Insight\)", characterId=tobin\) and Ilvane \("She works it through from what she knows \(Arcana\)\.", characterId=ilvane\)/);
+});
+
+await test("The ask is quoted from where it stands: a long line's check marked at its end is not cut off.", () => {
+  const long = 'Tobin kneels by the widow and speaks low, the way he would at a deathbed, with his hand flat on the table between them so she can see it is empty and he means her no harm at all. "What did he say, just before he turned to the water?" Is she keeping something from me? (Insight)';
+  const [ask] = checksAskedUnrolled([{ characterId: "tobin", name: "Tobin", lines: [long] }], [], []);
+  assert.ok(ask.quote.endsWith("Is she keeping something from me? (Insight)"), ask.quote);
+  assert.ok(ask.quote.length <= 160, ask.quote);
+  assert.deepEqual(askedCheckRolls([ask]), [{ characterId: "tobin", skill: "insight" }]);
 });
 
 // Audit 2026-12-06, finding A10: a request_roll sent with a skill the engine
 // could not read came back as a mistake to send again, the model told the
 // check in prose instead, and the mistaken call counted as the check made.
 await test("A check's tool answered with a mistake in the call (retry) rolled nothing and ruled nothing: the ask is still open.", () => {
-  const mistaken = { name: "request_roll", result: { error: "Unknown skill.", retry: true } };
-  assert.equal(checksAskedUnrolled(ASKED, [moved, mistaken], 0).length, 1);
-  assert.deepEqual(checksAskedUnrolled(ASKED, [mistaken, { name: "request_roll", result: { total: 12 } }], 0), [], "sent again and rolled");
-  assert.deepEqual(checksAskedUnrolled(ASKED, [mistaken], 1), [], "a die the turn rolled still answers");
+  const mistaken = { name: "request_roll", result: { error: "Unknown skill.", retry: true }, rolledFor: ["c1"] };
+  assert.equal(checksAskedUnrolled(ASKED, [moved, mistaken], []).length, 1);
+  assert.deepEqual(checksAskedUnrolled(ASKED, [mistaken, { name: "request_roll", result: { total: 12 }, rolledFor: ["c1"] }], []), [], "sent again and rolled");
+  assert.deepEqual(checksAskedUnrolled(ASKED, [mistaken], ["c1"]), [], "a die the turn rolled for them still answers");
 });
 
 await test("The audit's turn: request_roll refused as a mistake, then the check told in prose, is sent back once and rolled.", async () => {
@@ -294,9 +324,71 @@ await test("A dice word in a request, and a check named as one, still ask for di
 
 await test("checksAskedUnrolled owes nothing for an everyday word or a rules question, and still owes the check a player asked for.", () => {
   for (const line of [...EVERYDAY, ...RULES_QUESTIONS]) {
-    assert.deepEqual(checksAskedUnrolled([{ characterId: "c1", name: "Wren", lines: [line] }], [], 0), [], line);
+    assert.deepEqual(checksAskedUnrolled([{ characterId: "c1", name: "Wren", lines: [line] }], [], []), [], line);
   }
-  assert.equal(checksAskedUnrolled([{ characterId: "c1", name: "Wren", lines: ["Ist das ein Vorwurf?", "Kann ich auf Heimlichkeit würfeln?"] }], [], 0)[0]?.quote, "Kann ich auf Heimlichkeit würfeln?");
+  assert.equal(checksAskedUnrolled([{ characterId: "c1", name: "Wren", lines: ["Ist das ein Vorwurf?", "Kann ich auf Heimlichkeit würfeln?"] }], [], [])[0]?.quote, "Kann ich auf Heimlichkeit würfeln?");
+});
+
+// ---- a check marked in brackets (arc run 2026-12-26, #50) ----
+// The run's players marked the check beside what the character does. About
+// a dozen were told with no roll: the reader wanted "check" or "roll".
+
+const MARKED = [
+  ['"Neris, one more thing before we go: what did Aldous say?" I watch her face closely. Is she keeping something from me? (Insight)', "insight"],
+  ['"It comes from under the bell, not from it. What school of magic is this?" She works it through from what she knows (Arcana).', "arcana"],
+  ["Grusha lies flat in the bow and listens for the current: which way is the water pulling? (Survival)", "survival"],
+  ["Pip crosses the lane low and quick. (Stealth, with Guidance)", "stealth"],
+  ["Grusha goes first into the black water. (Athletics to swim it)", "athletics"],
+  ["Pip puts his ear to the crack. (Perception, listening for how many)", "perception"],
+  ["Pip listens at the stair's edge. (Perception by hearing)", "perception"],
+  ["Grusha sets her shoulder to the door. (Athletics, Tobin helping)", "athletics"],
+  ['"Are you here to hold that thing, or to free it?" (Insight on Vesh)', "insight"],
+  ["Ilvane lays the tag on the mark and speaks the line. (Arcana, with advantage from Vesh's help)", "arcana"],
+  ["Ilvane reads the last line through the relic. (Arcana, DC 20 as before, with advantage from Pip's Help and Guidance from Tobin)", "arcana"],
+  ["Ilvane reads the plans by the window. (History, with the lamp right beside her)", "history"],
+  ["Pip leans over the tally-man's desk while the big one talks. (Sleight of Hand to turn the page)", "sleight_of_hand"],
+  ["Pip kneels at the lock. (thieves' tools and Perception)", "perception"],
+  ["Ilvane puts her palm on the tide-relic, with Guidance on her and Vesh holding the page (Help). Arcana, to finish the rite and bind the Tidefather.", "arcana"],
+  ["[Religion] Tobin lays a palm on the black brick.", "religion"],
+  ["Ich lausche an der Tür. (Wahrnehmung)", "perception"],
+  ["Je me glisse le long du mur. (Discrétion)", "stealth"],
+];
+const TWO_MARKED = [
+  '"Away from the water! Up the hill, all of you!" (Persuasion or Intimidation, to move the crowd)',
+  "Tobin turns the body over. (Investigation or Medicine, whichever fits)",
+  "Pip works at the catch. (thieves' tools or Sleight of Hand)",
+];
+// Brackets and skill words that mark no check.
+const UNMARKED = [
+  '"Jorin. I will remember it." I step into Corl\'s boat and it sits lower for it.',
+  "I ask the priest about the bell (history of it, who cast it and when).",
+  "Tobin keeps his voice level (the Persuasion can wait until she has stopped crying).",
+  "Pip shrugs (perception is everything in his trade).",
+  "Ilvane, with her insight into wards, reads on.",
+  "We study the arcana of the old ward together.",
+  "Grusha holds the door (she is no good at stealth anyway).",
+  "I show her the tag (the brass one, from the Marrow's Lark).",
+  "Nature has reclaimed the lower stair.",
+  "Pip palms the coin (sleight of hand is his whole religion).",
+];
+
+await test("A skill marked in brackets beside the deed, or opening a sentence with its purpose, asks for that check, in the run's own lines.", () => {
+  for (const [line, skill] of MARKED) {
+    assert.equal(asksForDice(line), true, line);
+    const [ask] = checksAskedUnrolled([{ characterId: "c1", name: "Hero", lines: [line] }], [], []);
+    assert.deepEqual(askedCheckRolls([ask]), skill === "perception" && line.includes("thieves") ? [{ characterId: "c1", skill }] : [{ characterId: "c1", skill }], line);
+  }
+  for (const line of TWO_MARKED) {
+    assert.equal(asksForDice(line), true, line);
+  }
+  // Two skills offered: the GM picks, the server rolls neither by itself.
+  assert.deepEqual(askedCheckRolls(checksAskedUnrolled([{ characterId: "c1", name: "Hero", lines: [TWO_MARKED[0]] }], [], [])), []);
+});
+
+await test("A bracket that only uses a skill's word, and a skill's word in a sentence, mark no check.", () => {
+  for (const line of UNMARKED) {
+    assert.equal(asksForDice(line), false, line);
+  }
 });
 
 let told_at = 0;
@@ -316,6 +408,30 @@ for (const line of ["„Das ist ein schwerer Vorwurf, Tamsin.“", "¿Tienes alg
     assert.ok(dm?.content.includes(told), `the reply did not reach the table: ${dm?.content}`);
   });
 }
+
+// ---- the run's turn, end to end ----
+
+await test("Two players post, one check is rolled and the other is told in prose: the reply is held back and the model is sent to roll the one still owed, by name.", async () => {
+  const tobin = world.addHero({ name: "Tobin", class: "cleric", level: 1, abilities: { wis: 16 } });
+  const told = "Wren reaches the gate unseen. The widow meets Tobin's eye and holds it: she is hiding nothing but grief.";
+  model.script([
+    reply({ calls: [call("request_roll", { kind: "skill_check", skill: "stealth", characterId: wren.id, difficulty: "moderate", reason: "to the gate" })] }),
+    reply({ text: told }),
+    reply({ calls: [call("request_roll", { kind: "skill_check", skill: "insight", characterId: tobin.id, difficulty: "moderate", reason: "the widow's face" })] }),
+    reply({ text: "Wren is at the gate before the lamp swings round. The widow's hand closes on the basket: there is a thing she has not said." }),
+  ]);
+  model.claims([]);
+  const before = rolled();
+  world.dice([14, 15]);
+  world.say("player", '"What did he say, just before he turned to the water?" I watch her face closely. Is she keeping something from me? (Insight)', tobin);
+  const dm = await model.turn(world, "I slip ahead along the wall to the gate. (Stealth)", wren.id, wren.userId);
+  world.clearDice();
+  assert.equal(model.served(), 4, "the model was not sent back for the check still owed");
+  assert.equal(lastUser(2), askedCheckPrompt([{ characterId: tobin.id, name: "Tobin", quote: '"What did he say, just before he turned to the water?" I watch her face closely. Is she keeping something from me? (Insight)' }]));
+  assert.equal(rolled() - before, 2, "both checks were not rolled");
+  assert.ok(!dm?.content.includes("hiding nothing but grief"), `the check told with no dice reached the table: ${dm?.content}`);
+  assert.ok(dm?.content.includes("a thing she has not said"), dm?.content);
+});
 
 model.close();
 await finish();

@@ -154,10 +154,10 @@ export function SheetGearRow({
         </span>
       ) : null}
       {status.attuning ? (
-        <span className="motion-pop shrink-0 rounded-full border border-sky-800/60 px-1.5 text-[10px] text-sky-300" title={t("Attuning takes a short rest; the next rest completes it.")}>
+        <span className="motion-pop shrink-0 rounded-full border border-sky-800/60 px-1.5 text-[10px] text-sky-300" title={status.attunesLater ? t("Attuning takes a short rest focused on one item, so this one waits for a rest after the next.") : t("Attuning takes a short rest; the next rest completes it.")}>
           {/* A phone's row has no room for the whole sentence beside a name; the sheet's item chip above says it in full. */}
           <span className="sm:hidden">{t("attuning")}</span>
-          <span className="hidden sm:inline">{t("attunes at the next rest")}</span>
+          <span className="hidden sm:inline">{status.attunesLater ? t("attunes at a later rest") : t("attunes at the next rest")}</span>
         </span>
       ) : null}
       {status.cursed ? (
@@ -169,7 +169,7 @@ export function SheetGearRow({
       {isWornGear(item) ? (
       <button
         type="button"
-        disabled={busy || armorLocked || shieldLocked || weaponLocked || wornLocked || dead}
+        disabled={busy || armorLocked || shieldLocked || weaponLocked || wornLocked || dead || status.stuckOn}
         aria-busy={busy}
         aria-label={
           inHand
@@ -181,6 +181,8 @@ export function SheetGearRow({
         title={
           dead
             ? t("{name} is dead and cannot change what they wear or are attuned to.", { name: sheet.name })
+            : status.stuckOn
+              ? t("{item} is cursed: {name} cannot take it off until remove curse or similar magic is cast on them.", { item: shownName, name: sheet.name })
             : weaponHint
               ? weaponHint
               : tack && !inCombat

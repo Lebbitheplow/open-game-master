@@ -169,7 +169,7 @@ await test("With the player's own dice, a Vicious Weapon's natural 20 still adds
 
 await test("A Flame Tongue's 2d6 on an opportunity attack is fire damage: a creature immune to fire takes only the sword's slashing.", async () => {
   const [enemy] = await stage(fighter);
-  world.patch(fighter.id, { equipment: [{ name: "Flame Tongue", qty: 1, attuned: true }] });
+  world.patch(fighter.id, { equipment: [{ name: "Flame Tongue", qty: 1, attuned: true, ablaze: true }] });
   kit.setEnemy(enemy.id, { stats: { immune: "fire" } });
   world.clearDice();
   world.dice(15, 4, 3, 3);

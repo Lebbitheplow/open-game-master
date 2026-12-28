@@ -7,7 +7,7 @@ import { maybeProposeItemChange } from "@/lib/dm/proposal-intercept";
 import { maybeCloseChapter } from "@/lib/dm/chapter-close";
 import { AGENT_MARK } from "@/lib/dm/agent-mark";
 import { enqueueDmJob } from "@/lib/dm/queue";
-import { handleCompleteBeat } from "@/lib/dm/arc";
+import { claimBeat } from "@/lib/dm/arc";
 import { handleCastBuff } from "@/lib/dm/cast-tools";
 import { summonFamiliar } from "@/lib/dm/familiar-cast";
 import { handleCheckNotice, handleGroupCheck } from "@/lib/dm/check-tools";
@@ -420,24 +420,20 @@ function engineCall(
       return handleGenerateImage(campaign, rawArguments, context.aiCall && turn ? turn.id : undefined);
     case "record_event":
       return handleRecordEvent(campaign, rawArguments, sheets, sheetsById);
-    case "complete_beat": {
-      const outcome = handleCompleteBeat(campaign.id, rawArguments, false);
-      // A person's "Beat achieved" counts toward the chapter the way the AI's
-      // does at the end of its turn (turn.ts): the console used to drop the
-      // flags, so a human table's chapters only closed at the message cap.
-      // A connected agent program's turn is an AI turn with no end of the
-      // loop to count it there, so its beat counts here too.
-      if ((turn.actor !== "ai" || turn.conversation[0]?.content === AGENT_MARK) && (outcome.completed || outcome.gated)) {
-        enqueueDmJob(campaign.id, () =>
-          maybeCloseChapter(campaign.id, {
-            beatCompleted: outcome.completed,
-            beatGated: outcome.completed && outcome.gated,
-            beatClaimed: !outcome.completed && outcome.gated,
-          }),
-        );
-      }
-      return outcome.result;
-    }
+    case "complete_beat":
+      // A person at the console is the record: their word ticks the beat's
+      // steps. An AI's claim is checked against the act's record (arc.ts).
+      return claimBeat(campaign.id, rawArguments, false, { believed: turn.actor !== "ai" }).then((outcome) => {
+        // A person's "Beat achieved" counts toward the chapter the way the
+        // AI's does at the end of its turn (turn.ts): the console used to
+        // drop the flags, so a human table's chapters only closed at the
+        // message cap. A connected agent program's turn is an AI turn with
+        // no end of the loop to count it there, so its beat counts here too.
+        if ((turn.actor !== "ai" || turn.conversation[0]?.content === AGENT_MARK) && outcome.completed) {
+          enqueueDmJob(campaign.id, () => maybeCloseChapter(campaign.id, { beatCompleted: true, beatGated: outcome.gated }));
+        }
+        return outcome.result;
+      });
     case "write_campaign_note":
       return handleWriteCampaignNote(campaign, rawArguments);
     case "send_whisper":

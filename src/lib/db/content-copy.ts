@@ -5,6 +5,7 @@ import { dedupeName, type ImportKind } from "@/lib/workshop/import";
 import { parseFightSetup, portableSetup } from "@/lib/workshop/fight-setup-logic";
 import { NEVER_COPIED, insertCopy, sourceRows } from "@/lib/db/content-copy-rows";
 import { realmFor, realmsFor } from "@/lib/db/content-copy-realms";
+import { loreStanding } from "@/lib/db/world-publication";
 
 // Copying prep rows from one campaign into another, column for column.
 //
@@ -142,6 +143,18 @@ function copyLocationRow(context: CopyContext, row: Row, name: string): string {
   return id;
 }
 
+// The source's lore entries that only some of its characters read
+// (src/lib/db/world-publication.ts loreStanding), read once for an import.
+const toldBySource = new WeakMap<CopyContext, Set<string>>();
+function toldLore(context: CopyContext): Set<string> {
+  let told = toldBySource.get(context);
+  if (!told) {
+    told = new Set(loreStanding(context.sourceId).told.keys());
+    toldBySource.set(context, told);
+  }
+  return told;
+}
+
 // The picture and an attached PDF are files both campaigns can read, the
 // same way a prepared map's backdrop travels.
 function copyLoreRow(context: CopyContext, row: Row, name: string): string {
@@ -150,6 +163,10 @@ function copyLoreRow(context: CopyContext, row: Row, name: string): string {
     id,
     campaign_id: context.campaignId,
     title: name,
+    // What a secret told to some of the source's characters, and not yet to
+    // its party: they do not travel, so nobody here has been told
+    // (remapDoc), and the entry is the GM's own until somebody is.
+    ...(toldLore(context).has(String(row.id)) ? { visibility: "dm" } : {}),
     // World-wide stays world-wide; an entry of one land belongs to that
     // land as it is here (issue 1352).
     realm_id: row.realm_id ? realmFor(context, row.realm_id) : "",

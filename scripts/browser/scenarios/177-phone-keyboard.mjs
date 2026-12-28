@@ -279,7 +279,8 @@ export default {
       check(quietBack, `the quiet table's tab bar returns at full height at 360x640 dark (shown: ${quietBack})`);
 
       // A keyboard raised by the Ask field is not the composer's keyboard:
-      // the dock and the bar it steps aside with stay where they are. A field
+      // the dock stays, and only the bar gives its room (187-phone-ask-panel
+      // reads the question box itself). A field
       // hidden under its writer loses the focus, and with it the keyboard, so
       // the field must still hold the focus when the dock is read.
       await t.tap(askButton);
@@ -288,8 +289,8 @@ export default {
       await page.setViewportSize({ width: 360, height: 640 - 260 });
       await untilStill(page);
       await sleep(600);
-      const asked = { field: await shown(askField), focused: await askField.evaluate((node) => node === document.activeElement), dock: await shown(ask), bar: await shown(bar) };
-      check(asked.field && asked.focused && asked.dock && asked.bar, `the Ask field, its dock and the tab bar stay shown while the Ask keyboard is up at 360x640 dark (shown: ${JSON.stringify(asked)})`);
+      const asked = { field: await shown(askField), focused: await askField.evaluate((node) => node === document.activeElement), dock: await shown(askButton), bar: await shown(bar) };
+      check(asked.field && asked.focused && asked.dock && !asked.bar, `the Ask field and its dock stay shown, and the tab bar stands down, while the Ask keyboard is up at 360x640 dark (shown: ${JSON.stringify(asked)})`);
       await blur();
       await page.setViewportSize({ width: 360, height: 640 });
       await untilStill(page);

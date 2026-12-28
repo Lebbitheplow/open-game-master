@@ -46,8 +46,10 @@ import { conditionRollRiders } from "@/lib/srd/condition-effects";
 import { landCreatureBlow } from "@/lib/dm/enemy-blow";
 import { approachTarget, reachesThisTurn, spendEnemyAction, standUpIfProne } from "@/lib/dm/enemy-approach";
 import { blowByType, sizedAttack } from "@/lib/dm/enemy-hit";
+import { preferredSwing } from "@/lib/dm/preferred-attack";
 import { alternativeBlow, attackNamed, enemyAttackProfile, pastRangedLimit, plannedSwings, swingMode, type EnemyAttackProfile } from "@/lib/dm/enemy-profile";
 import { critDamageExpression } from "@/lib/dm/encounter-logic";
+import { thrownWeaponUse } from "@/lib/dm/ally-thrown";
 import { publishFx, tokenPosition } from "@/lib/dm/fx";
 import { hasTrait } from "@/lib/dm/monster-abilities";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -78,6 +80,9 @@ export function enemyStrikesEnemy(
     bonus?: boolean;
     // The swing Haste's extra action buys (enemy-actions.ts).
     haste?: boolean;
+    // It attacks from where it stands and never walks in (an ally nobody
+    // played, encounter-tools.ts allyTurnUnplayed).
+    stay?: boolean;
     // One swing made with its reaction, off its turn (Infectious Fury's
     // forced attack, mt-fb-spend.ts): its action and its turn are untouched.
     reaction?: boolean;
@@ -113,7 +118,11 @@ export function enemyStrikesEnemy(
     }
     return reachOf.get(attack) === true;
   };
-  const planned = plannedSwings(attacker.stats, pool.length ? pool : attacks, asked, { single: input.single, rollCount: (dice) => rollExpression(dice).total, reaches });
+  // No attack named: the one its prepared fight's notes say it reaches for
+  // (issue 1500, preferred-attack.ts), as against a character. Not for a
+  // swing made off its turn, which the feature that forced it chose.
+  const preferred = !asked && !input.reaction && !input.bonus ? preferredSwing(encounter, attacker, target.id, pool, reaches) : null;
+  const planned = plannedSwings(attacker.stats, pool.length ? pool : attacks, asked ?? preferred, { single: input.single, rollCount: (dice) => rollExpression(dice).total, reaches });
   // Haste's extra action is one weapon attack (SRD 5.1), on a creature's row
   // as on a character (enemy-attack.ts).
   if (input.haste && planned.some((attack) => attack.spellAttack)) {
@@ -122,7 +131,7 @@ export function enemyStrikesEnemy(
   const profiles = planned.map((attack) => enemyAttackProfile(attack, attacker.stats.traits ?? []));
   // A prone creature stands first, then walks into reach.
   const { enemy, stood } = standUpIfProne(encounter.id, attacker);
-  const spatial = approachTarget(campaign, encounter.id, enemy, target.id, leadProfile(profiles));
+  const spatial = approachTarget(campaign, encounter.id, enemy, target.id, leadProfile(profiles), input.stay ? { holder: enemy.displayName, trigger: "staying where it stands" } : null);
   if (spatial.blocked) {
     return spatial.blocked;
   }
@@ -189,6 +198,14 @@ export function enemyStrikesEnemy(
       continue;
     }
     shots += mode.ranged ? 1 : 0;
+    // A party ally's thrown weapon is out of its hands until taken back
+    // (ally-thrown.ts).
+    const thrown = thrownWeaponUse(encounter, enemy, plannedAttack, mode.ranged, { id: now.id, name: now.displayName });
+    if (thrown.skipped) {
+      swings.push({ attack: plannedAttack.name, skipped: thrown.skipped });
+      continue;
+    }
+    notes.push(...thrown.notes);
     const swung: EnemyAttack = alternativeBlow(plannedAttack, { ranged: mode.ranged, bloodied: enemy.currentHp <= enemy.maxHp / 2 });
     // The charge this hit would ride, and its extra dice (enemy-charge.ts).
     const charge = chargeForHit(getActiveEncounter(campaign.id), enemy, swung, ranFeet);
@@ -212,7 +229,7 @@ export function enemyStrikesEnemy(
     });
     const advantage = odds.advantage;
     notes.push(...odds.notes.filter((note) => !notes.includes(note)));
-    const vsAc = enemyAcWithEffects(campaign.id, now) + cover;
+    const vsAc = enemyAcWithEffects(campaign.id, now, mode.ranged) + cover;
     const toHit = rollExpression(`${d20Expression(attack.toHit + odds.attackBonus, advantage)}${riders.diceSuffix}`, undefined, {
       purpose: { roller: "enemy", kind: "attack", who: enemy.displayName },
     });

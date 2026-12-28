@@ -3,6 +3,7 @@ import { getSheetById } from "@/lib/db/sheets";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
 import { withMoonlight } from "@/lib/dm/ar-ws-moonlight-logic";
+import { withSpellLight } from "@/lib/dm/spell-light-logic";
 import { burnDown, burningSource, burnLeftAt, lightIn, litLight, putOutIn, type LightSource } from "@/lib/dm/carried-light-logic";
 import { publishFx } from "@/lib/dm/fx";
 import { publishEphemeral } from "@/lib/events";
@@ -26,7 +27,8 @@ function sheds(sheet: LightBearer, source: LightSource | null): CarriedLight {
   // A Lunar sorcerer's moonlight is carried too (ar-ws-moonlight-logic.ts),
   // and an artificer's Radiant Weapon lit in the hand: bright light 30 feet
   // and dim 30 more, burning nothing (src/lib/dm/infusion-charges.ts).
-  const carried = withMoonlight(sheet, source ? { radius: source.radius, dim: source.dim, minutes: source.minutes } : { radius: 0, dim: 0, minutes: 0 });
+  // And a Light cantrip or Continual Flame they carry (spell-light-logic.ts).
+  const carried = withSpellLight(sheet, withMoonlight(sheet, source ? { radius: source.radius, dim: source.dim, minutes: source.minutes } : { radius: 0, dim: 0, minutes: 0 }));
   return radiantWeaponLit(sheet) && carried.radius < RADIANT_LIGHT.radius ? RADIANT_LIGHT : carried;
 }
 

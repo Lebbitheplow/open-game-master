@@ -118,6 +118,9 @@ const SYSTEM_OPENINGS = [
   "Narrate this moment again",
   // refused-calls-logic.ts undoneLine.
   "Not done this turn",
+  // ooc-question.ts: an out-of-character answer that promised a change and
+  // called no tool is asked once to make it.
+  "That answer says you will change the record",
   "That reply ",
   "The Game Master ran this stretch",
   "The newest table talk asks you",
@@ -126,6 +129,8 @@ const SYSTEM_OPENINGS = [
   "You have not yet privately answered",
   "Your last attempt at this turn",
   "Your narration ",
+  // model-tuning-logic.ts DECIDE_NOW_NOTE.
+  "Your thinking ran too long",
   // intent-logic.ts intentCorrection, INTENT_CORRECTION_MARK.
   "[^\\n]*?, and nothing resolved it",
   // asked-check-logic.ts askedCheckPrompt, which opens on the players' names:

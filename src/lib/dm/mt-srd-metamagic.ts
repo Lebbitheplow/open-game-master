@@ -10,11 +10,12 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
-import { AFTER_CAST, EMPOWERED, HEIGHTENED, PREFIX, TWINNED, charismaCount, isMark, paid, twinPlan, type TwinAsk } from "@/lib/dm/mt-srd-metamagic-logic";
+import { AFTER_CAST, EMPOWERED, HEIGHTENED, PREFIX, SEEKING, TWINNED, charismaCount, isMark, paid, twinPlan, type TwinAsk } from "@/lib/dm/mt-srd-metamagic-logic";
+import { untilTurnEnd } from "@/lib/dm/turn-end";
 import { textKey } from "@/lib/language/text-logic";
 import { optionsOfKind } from "@/lib/srd/options";
 
-export { carefulIds, empoweredLine, extendedMeta, extendedRounds, factsAsCast, secondOptionProblem, secondTargetProblem, twinExtra, type TwinAsk } from "@/lib/dm/mt-srd-metamagic-logic";
+export { HEIGHTENED_LINE, carefulIds, empoweredLine, extendedMeta, extendedRounds, factsAsCast, heightenedOne, metamagicPaid, secondOptionProblem, secondTargetProblem, transmutedType, twinExtra, type TwinAsk } from "@/lib/dm/mt-srd-metamagic-logic";
 
 // What was paid rides the mark: the points in `slotLevel` (Twinned Spell's
 // are the level of the spell they pay for) and the pool in `source`.
@@ -92,8 +93,9 @@ export function settleTwin(campaign: Pick<Campaign, "id">, casterId: string, spe
   return { extra: 1, note: `Twinned Spell: ${spell} takes a second creature in range, for ${plan.price} sorcery point${plan.price === 1 ? "" : "s"}${settled}. The second target is another creature, never the first again.` };
 }
 
-// Heightened Spell for the save a spell cast at one creature asks: the
-// option on the roll, taken off the sorcerer as it is used.
+// Heightened Spell for the save a spell asks of one creature (the one it is
+// cast at, one an area catches, the first to save against an area laid on
+// nobody): the option on the roll, taken off the sorcerer as it is used.
 export function heightenedSave(campaign: Pick<Campaign, "id">, casterId: string): { disadvantage?: true } {
   const sheet = getSheetById(casterId);
   if (!sheet || !paid(sheet).includes(HEIGHTENED)) {
@@ -101,6 +103,37 @@ export function heightenedSave(campaign: Pick<Campaign, "id">, casterId: string)
   }
   write(campaign, casterId, (conditions) => conditions.filter((entry) => textKey(entry) !== HEIGHTENED));
   return { disadvantage: true };
+}
+
+// Seeking Spell paid before the cast, on the spell attack that missed: taken off
+// the sorcerer, and the roll is thrown again.
+export function takeSeeking(campaign: Pick<Campaign, "id">, casterId: string): boolean {
+  const sheet = getSheetById(casterId);
+  if (!sheet || !paid(sheet).includes(SEEKING)) {
+    return false;
+  }
+  write(campaign, casterId, (conditions) => conditions.filter((entry) => textKey(entry) !== SEEKING));
+  return true;
+}
+
+// Slow holds the spell back until the caster's next turn (slow-cast.ts): what
+// was paid for it waits with it. The mark's one round ran out before that
+// turn came, and the spell was completed without what its points bought.
+export function holdCastMarks(campaign: Pick<Campaign, "id">, casterId: string) {
+  const sheet = getSheetById(casterId);
+  const waiting = sheet ? sheet.conditions.filter(isMark) : [];
+  if (!sheet || !waiting.length) {
+    return;
+  }
+  const meta = { ...(sheet.conditionMeta as ConditionMetaMap) };
+  for (const mark of waiting) {
+    const { slotLevel, source } = meta[mark] ?? {};
+    meta[mark] = untilTurnEnd(casterId, { ...(slotLevel ? { slotLevel } : {}), ...(source ? { source } : {}) });
+  }
+  const updated = patchSheet(casterId, { conditionMeta: meta });
+  if (updated) {
+    publishPersisted(campaign.id, "sheet_updated", { sheet: updated });
+  }
 }
 
 // A spell was cast: what was paid for it is used. Where the spell's save and

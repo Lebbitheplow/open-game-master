@@ -12,7 +12,14 @@ import { suite } from "./lib/enforce-harness.mjs";
 
 const { test, finish } = suite("test-campaign-data");
 
-const { splitsFrom, lastSaid, seenTerrain } = await import("../src/lib/export/campaign-data-logic.ts");
+const { splitsFrom, lastSaid, seenTerrain, foeEnd, placesToTell, shopsOnce } = await import("../src/lib/export/campaign-data-logic.ts");
+const { handleNpcState } = await import("../src/lib/dm/npc-state-tools.ts");
+const { applySagaChain, normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
+const { getCampaignById, setStoryArc } = await import("../src/lib/db/campaigns.ts");
+const chapters = await import("../src/lib/db/chapters.ts");
+const messages = await import("../src/lib/db/messages.ts");
+const { allocateSeq } = await import("../src/lib/db/campaigns.ts");
+const { buildChapters, storySection } = await import("../src/lib/export/story-document.ts");
 const { collectCampaignData } = await import("../src/lib/export/campaign-data.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const encounters = await import("../src/lib/db/encounters.ts");
@@ -54,6 +61,54 @@ await test("a split is told by who stood where, after which fight, and where the
 await test("what somebody said is kept once, latest last, and an unseen square is blank", () => {
   assert.deepEqual(lastSaid(["One.", "Two.", " One. ", "", "Three."], 2), ["One.", "Three."]);
   assert.equal(seenTerrain(".#~.", new Set([0, 2])), ". ~ ");
+});
+
+await test("how a fight left a combatant is read from its row, the fight's outcome and its side", () => {
+  const end = (over) => foeEnd({ status: "alive", knockedOut: false, ally: false, outcome: "victory", routed: false, held: null, ...over });
+  assert.equal(end({ status: "dead" }), "killed");
+  assert.equal(end({ knockedOut: true }), "knocked_out");
+  assert.equal(end({}), "overcome", "alive at a fight the party won: bound, sealed, talked down");
+  assert.equal(end({ held: "bound" }), "bound");
+  assert.equal(end({ status: "fled" }), "fled");
+  // A truce marks its survivors gone from the board, the same mark as flight.
+  assert.equal(end({ status: "fled", outcome: "truce" }), "yielded");
+  assert.equal(end({ status: "fled", outcome: "truce", routed: true }), "fled", "one whose nerve broke ran");
+  assert.equal(end({ status: "fled", outcome: "party_fled" }), "unbeaten");
+  assert.equal(end({ outcome: "party_defeated" }), "unbeaten");
+  assert.equal(end({ outcome: "aborted" }), undefined, "a fight the lead cut short says nothing");
+  assert.equal(end({ ally: true }), "stood");
+  assert.equal(end({ ally: true, status: "dead" }), "killed");
+});
+
+await test("a place that is only a name is left out; a town known by its parts, a place written up and one a way leads to are told", () => {
+  const spot = (name, over = {}) => ({ id: name, name, parentName: null, visited: false, isCurrent: false, layoutDescription: "", connections: [], ...over });
+  // The run's map (arc run 2026-12-26): a town nobody "stood in" but in its
+  // parts, a cove the story only named, a place a misread move made.
+  const places = [
+    spot("Harrowmere"),
+    spot("Harrowmere wharf", { parentName: "Harrowmere", visited: true, connections: ["The Sunken Stair", "A lane with no record"] }),
+    spot("Dried Cove"),
+    spot("The Sunken Stair"),
+    spot("The Lighthouse", { layoutDescription: "Under the lamp." }),
+    spot("The Drowned Lair", { hidden: true }),
+    spot("The Shed"),
+    spot("Nowhere At All", { parentName: "Dried Cove" }),
+  ];
+  const told = placesToTell(places, (place) => place.name === "The Shed").map((place) => place.name);
+  assert.deepEqual(told, ["Harrowmere", "Harrowmere wharf", "The Sunken Stair", "The Lighthouse", "The Drowned Lair", "The Shed"]);
+  assert.deepEqual(placesToTell([spot("Dried Cove", { isCurrent: true })], () => false).length, 1, "where the party stands is told");
+});
+
+await test("a shop opened twice by one name and kind is one shop: the one with a keeper, else the one opened last", () => {
+  const shop = (name, kind, createdAt, keeper = false) => ({ name, kind, createdAt, keeper });
+  const all = [
+    shop("The Last Physic", "apothecary", "t1"),
+    shop("The Last Provisions", "general", "t1", true),
+    shop("The Last Provisions", "general", "t2", true),
+    shop("The Last Physic", "apothecary", "t3", true),
+    shop("the last physic", "smith", "t4"),
+  ];
+  assert.deepEqual(shopsOnce(all, (one) => one.keeper).map((one) => `${one.name} ${one.kind} ${one.createdAt}`), ["The Last Provisions general t2", "The Last Physic apothecary t3", "the last physic smith t4"]);
 });
 
 // ---- a table that split up, fought apart and met again ----
@@ -315,6 +370,275 @@ await test("past the file's room the party's portraits come first", () => {
   assert.equal(data.portraitsLeftOut, 2);
   for (const hero of heroes) wears(hero, null);
   for (const one of crowd) npcs.setNpcPortrait(one, "");
+});
+
+// ---- who fought on which side, and how the fight left each of them ----
+
+await test("an ally is told from a foe, and a foe left alive says how the fight ended for it", async () => {
+  // The run's last fight: the party's friend on the board beside it, and a
+  // villain sealed by a rite, alive at a victory (arc run 2026-12-26).
+  npcs.upsertNpc({ campaignId: id, name: "Vesh", trait: "a young scholar" });
+  const travels = handleNpcState(world.campaign(), JSON.stringify({ name: "Vesh", withParty: true }));
+  assert.ok(travels.ok, travels.error);
+  const started = await world.invoke("start_encounter", { enemies: [{ monster: "ogre", name: "The Tidefather" }, { monster: "goblin", name: "The Thrall" }] });
+  assert.ok(started.ok, started.error);
+  const fightId = world.encounter().id;
+  const rows = world.enemies();
+  assert.ok(rows.some((row) => row.displayName === "Vesh"), "the friend took the field");
+  encounters.patchEnemyHp(rows.find((row) => row.displayName === "The Thrall").id, 0, "dead");
+  const reason = "Ilvane's completed binding rite sealed the Tidefather beneath the chapel again.";
+  const ended = await world.invoke("end_encounter", { outcome: "victory", reason });
+  assert.ok(ended.ok, ended.error);
+  assert.equal(encounters.getEncounter(fightId).endReason, reason, "the reason is kept with the fight");
+  for (const data of [players(), gms()]) {
+    const last = data.fights.at(-1);
+    assert.equal(last.id, fightId);
+    assert.equal(last.ending, reason);
+    const by = Object.fromEntries(last.foes.map((foe) => [foe.name, [foe.side, foe.status, foe.end]]));
+    assert.deepEqual(by, { Vesh: ["ally", "alive", "stood"], "The Tidefather": ["foe", "alive", "overcome"], "The Thrall": ["foe", "dead", "killed"] }, data.copy);
+    assert.ok(!last.heroes.some((hero) => hero.name === "Vesh"), "an ally is no hero of the party");
+    for (const earlier of data.fights.slice(0, -1)) {
+      assert.equal(earlier.ending, "");
+      assert.ok(earlier.foes.every((foe) => foe.side === "foe" && foe.end === "overcome"), "a fight with no friend in it");
+    }
+  }
+});
+
+// ---- where somebody was seen ----
+
+await test("a person is seen at the place the scene stood in when the story named them, at a table with no map pictures", () => {
+  // The run had no picture server: no passage was ever linked to a place,
+  // and every person's seenAt was empty (arc run 2026-12-26).
+  const told = world.say("dm", "Old Tamsin waves from her shed on the quay.");
+  assert.equal(getDatabase().prepare(`SELECT location_id AS linked FROM campaign_messages WHERE id = ?`).get(told.id).linked, null, "no map, no link");
+  for (const data of [players(), gms()]) {
+    assert.deepEqual(data.people.find((person) => person.id === tamsin.id).seenAt, [docks.id], data.copy);
+  }
+});
+
+// ---- what somebody said ----
+
+await test("what a person said is told a whole line at a time, not cut where the tag stands", () => {
+  const speaker = { kind: "npc", id: tamsin.id, name: "Old Tamsin" };
+  messages.insertCampaignMessage({
+    campaignId: id,
+    seq: allocateSeq(id),
+    authorType: "dm",
+    content: 'Old Tamsin wipes the counter. "Rope, oil, pitons," she says, "and nothing else that moves on water." She looks at the door. "It\'s done," she says.',
+    speech: [
+      { line: "Rope, oil, pitons,", speaker },
+      { line: "and nothing else that moves on water.", speaker },
+      { line: "It's done,", speaker },
+      { line: "A line from a take the table never read.", speaker },
+    ],
+  });
+  for (const data of [players(), gms()]) {
+    assert.deepEqual(data.people.find((person) => person.id === tamsin.id).said, ["Rope, oil, pitons, and nothing else that moves on water.", "It's done"], data.copy);
+  }
+});
+
+// ---- places and shops ----
+
+await test("a place the story only named is in nobody's copy, and a shop that stands twice is listed once", () => {
+  const cove = locations.insertKnownLocation({ campaignId: id, name: "Dried Cove" });
+  shops.insertShop(id, { locationId: mill.id, name: "Tamsin's Tackle", kind: "general" });
+  for (const data of [players(), gms()]) {
+    assert.ok(!data.places.some((entry) => entry.id === cove.id), `${data.copy}: a bare name is no place of the file`);
+    assert.ok(!data.realms[0].anchors[cove.id], "nor a spot on its map");
+    assert.ok(data.places.some((entry) => entry.name === "The Lighthouse"), "a place written up is told though nobody went");
+    const tackle = data.places.flatMap((entry) => entry.shops.filter((shop) => shop.name === "Tamsin's Tackle").map((shop) => [entry.id, shop.keeper]));
+    assert.deepEqual(tackle, [[docks.id, tamsin.id]], `${data.copy}: the shop with its keeper, once`);
+  }
+  assert.ok(gms().places.some((entry) => entry.id === lair.id), "a place the GM prepared and hid is the GM's to keep");
+});
+
+// ---- one person under two records ----
+
+await test("a table that holds one person twice, by a name and by that name with their title, is told of one person", () => {
+  // The run's pair (arc run 2026-12-26, F207), as a campaign played before
+  // the fix holds it: two rows, a line under each, a shop kept by the second.
+  const corl = npcs.upsertNpc({ campaignId: id, name: "Corl", gender: "Male", trait: "A weathered old ferryman who has rowed this lake for forty years." });
+  const twin = npcs.upsertNpc({ campaignId: id, name: "Second Row" });
+  getDatabase().prepare(`UPDATE npcs SET name = 'Ferryman Corl', created_at = ? WHERE id = ?`).run(new Date(Date.now() + 1000).toISOString(), twin.id);
+  npcs.markNpcMet(corl.id);
+  npcs.markNpcMet(twin.id);
+  const line = (speaker, content, said) => messages.insertCampaignMessage({ campaignId: id, seq: allocateSeq(id), authorType: "dm", content, speech: [{ line: said, speaker }] });
+  line({ kind: "npc", id: corl.id, name: "Corl" }, 'Corl ships his oars. "The big boat\'s still afloat."', "The big boat's still afloat.");
+  line({ kind: "npc", id: twin.id, name: "Ferryman Corl" }, 'Corl looks at the lake. "All three heard it. Every one."', "All three heard it. Every one.");
+  shops.insertShop(id, { locationId: docks.id, name: "The Ferry Shed", kind: "general", keeperNpcId: twin.id });
+  for (const data of [players(), gms()]) {
+    const told = data.people.filter((person) => /Corl/.test(person.name));
+    assert.deepEqual(told.map((person) => [person.id, person.name, person.said]), [[corl.id, "Corl", ["The big boat's still afloat.", "All three heard it. Every one."]]], data.copy);
+    assert.equal(data.places.find((entry) => entry.id === docks.id).shops.find((shop) => shop.name === "The Ferry Shed").keeper, corl.id, "what the second record keeps is his");
+    assert.ok(!JSON.stringify(data).includes(twin.id), "the second record's id is nowhere in the file");
+  }
+  assert.deepEqual(gms().people.find((person) => person.id === corl.id).aliases, ["Ferryman Corl"]);
+  assert.equal(players().people.find((person) => person.id === corl.id).aliases, undefined, "another name is the GM's to know");
+  // Somebody the record does not call that stays a person of their own.
+  const son = npcs.upsertNpc({ campaignId: id, name: "Young Corl", trait: "Corl's young son" });
+  npcs.markNpcMet(son.id);
+  assert.notEqual(son.id, corl.id);
+  assert.ok(players().people.some((person) => person.id === son.id && person.name === "Young Corl"));
+});
+
+// ---- the dead ----
+
+await test("a dead person has a status: by the record in the GM's copy, by what the table saw in a player's, and never as part of a name", async () => {
+  // Registered with the planner's note in the name (arc run 2026-12-26,
+  // F206): the name stays as the story wrote it, and the record says dead.
+  const maerin = npcs.upsertNpc({ campaignId: id, name: "Maerin (deceased)" });
+  assert.deepEqual([maerin.name, maerin.state.condition], ["Maerin (deceased)", "dead"]);
+  assert.equal(npcs.getNpcByName(id, "Maerin (deceased)").id, maerin.id, "the name with its note still finds her");
+  assert.equal(npcs.getNpcByName(id, "Maerin").id, maerin.id);
+  npcs.markNpcMet(maerin.id);
+  // A row recorded before that, note and all.
+  const old = npcs.upsertNpc({ campaignId: id, name: "Before The Fix" });
+  getDatabase().prepare(`UPDATE npcs SET name = 'Old Fenwick (deceased)' WHERE id = ?`).run(old.id);
+  npcs.markNpcMet(old.id);
+  assert.equal(npcs.getNpcByName(id, "Old Fenwick").id, old.id, "found by the name without its note");
+  // Dead by the GM's word alone, where no player saw it.
+  const quell = npcs.getNpcByName(id, "Quell");
+  npcs.markNpcMet(quell.id);
+  npcs.setNpcState(quell.id, { ...quell.state, condition: "dead" });
+  // Dead in a fight the party fought.
+  const started = await world.invoke("start_encounter", { enemies: [{ monster: "bandit", name: "Old Tamsin" }] });
+  assert.ok(started.ok, started.error);
+  const row = world.enemies().find((enemy) => enemy.displayName === "Old Tamsin");
+  assert.equal(row.npcId, tamsin.id, "the foe is the person");
+  encounters.patchEnemyHp(row.id, 0, "dead");
+  assert.ok((await world.invoke("end_encounter", { outcome: "victory" })).ok);
+
+  const status = (data) => Object.fromEntries(data.people.map((person) => [person.name, person.status]));
+  const mine = status(players());
+  const whole = status(gms());
+  for (const told of [mine, whole]) {
+    assert.deepEqual([told.Maerin, told["Old Fenwick"], told["Old Tamsin"], told.Corl], ["dead", "dead", "dead", "alive"]);
+    assert.ok(!Object.keys(told).some((name) => /deceased/i.test(name)), Object.keys(told).join(", "));
+  }
+  assert.equal(whole.Quell, "dead");
+  assert.equal(mine.Quell, "alive", "a death the table never saw is the GM's to tell");
+  npcs.setNpcState(quell.id, { ...quell.state, condition: "up" });
+});
+
+// ---- the story: what was planned, what the table was told ----
+
+await test("the GM's copy holds the story plan and its villain; a player's holds the acts the table was told", () => {
+  const vesh = npcs.getNpcByName(id, "Vesh");
+  npcs.markNpcMet(vesh.id);
+  setStoryArc(
+    id,
+    normalizeStoryArc({
+      version: 3,
+      premise: "A drowned bell rings again.",
+      stakes: "STAKES-WORDS: the town walks into the lake.",
+      antagonist: "The Tidefather, a thing bound beneath the chapel",
+      finale: "FINALE-WORDS at the altar.",
+      beats: [
+        { text: "BEAT-ONE reach the undercroft", status: "done", act: 1 },
+        { text: "BEAT-TWO read the ward", status: "active", act: 2, detail: "the gap is cut from inside" },
+        { text: "BEAT-THREE the binding", status: "pending", act: 3 },
+      ],
+      saga: {
+        title: "SAGA-TITLE",
+        plannedActs: 3,
+        sagaIndex: 1,
+        sketches: [
+          { act: 1, milestone: "MILESTONE-ONE", title: "The Ferry House", place: "Harrowmere", boss: null, status: "done" },
+          { act: 2, milestone: "MILESTONE-TWO", title: "The Drowned Quarter", boss: { name: "The Wardenless", detail: "a skeletal automaton" }, status: "detailed" },
+          { act: 3, milestone: "MILESTONE-THREE", title: "ACT-THREE-TITLE", boss: { name: "The Tidefather", detail: "risen" }, status: "sketch" },
+        ],
+        finaleBoss: { name: "The Tidefather", detail: "risen" },
+        priorSagas: [],
+      },
+      cast: [
+        { id: "np1", name: "Vesh", role: "Maerin's apprentice", agenda: "AGENDA-WORDS free the Tidefather", status: "active" },
+        { id: "np2", name: "Osseth the Unbending", role: "a century-dead paladin's shade", agenda: "see the binding through", status: "active" },
+      ],
+      actRecaps: [{ act: 1, sagaIndex: 1, title: "The Ferry House", recap: "RECAP-ONE the party went under." }],
+    }),
+  );
+  const open = chapters.ensureOpenChapter(id);
+  const { opened } = chapters.closeChapterRow(open.id, { title: "The Tallyman's Ledger", summary: "They went under.", highlights: [], seqEnd: 5, act: 1, saga: 1 });
+  chapters.setChapterAct(opened.id, 2, 1);
+
+  const whole = gms();
+  assert.deepEqual(
+    [whole.story.title, whole.story.antagonist, whole.story.finaleBoss.name, whole.story.premise],
+    ["SAGA-TITLE", "The Tidefather, a thing bound beneath the chapel", "The Tidefather", "A drowned bell rings again."],
+  );
+  assert.deepEqual(whole.story.acts.map((act) => [act.number, act.saga, act.title, act.status, act.boss?.name ?? null, act.beats.map((beat) => beat.status)]), [
+    [1, 1, "The Ferry House", "done", null, ["done"]],
+    [2, 1, "The Drowned Quarter", "detailed", "The Wardenless", ["active"]],
+    [3, 1, "ACT-THREE-TITLE", "sketch", "The Tidefather", ["pending"]],
+  ]);
+  assert.equal(whole.story.acts[0].recap, "RECAP-ONE the party went under.");
+  assert.deepEqual(whole.story.cast.map((entry) => [entry.name, entry.person]), [["Vesh", vesh.id], ["Osseth the Unbending", null]], "a planned person is the person of the file once the story has brought them on");
+  // A link a row keeps from an earlier saga names somebody else's entry in
+  // this one (the run's Vesh held the id that became her dead mentor's):
+  // the person is found by name, and nobody is dead by a stale link.
+  getDatabase().prepare(`UPDATE npcs SET arc_cast_id = 'np2' WHERE id = ?`).run(vesh.id);
+  getDatabase().prepare(`UPDATE npcs SET arc_cast_id = 'np1' WHERE id = ?`).run(tamsin.id);
+  assert.deepEqual(gms().story.cast.map((entry) => [entry.name, entry.person]), [["Vesh", vesh.id], ["Osseth the Unbending", null]]);
+  assert.equal(whole.story.saga, 1);
+
+  const mine = players();
+  assert.deepEqual(mine.story, { saga: 1, acts: [{ number: 1, saga: 1, title: "The Ferry House", recap: "RECAP-ONE the party went under." }, { number: 2, saga: 1, title: "The Drowned Quarter", recap: "" }] }, "the acts played, by the names on their cards");
+  const text = JSON.stringify(mine);
+  for (const secret of ["STAKES-WORDS", "FINALE-WORDS", "BEAT-ONE", "BEAT-TWO", "MILESTONE-ONE", "ACT-THREE-TITLE", "AGENDA-WORDS", "SAGA-TITLE", "Wardenless", "Tidefather, a thing"]) {
+    assert.ok(!text.includes(secret), `the players' copy holds ${secret}`);
+  }
+});
+
+await test("a campaign that went on keeps the villain and the last fight of each saga it played, in the GM's copy alone", () => {
+  // The sequel's plan takes the played saga's place in the arc: before this
+  // the record of a continued campaign could name the last saga's villain only.
+  const played = getCampaignById(id).storyArc;
+  const sequel = normalizeStoryArc({
+    version: 3,
+    premise: "The lake is quiet, and something has noticed.",
+    stakes: "The salt road closes.",
+    antagonist: "SEQUEL-VILLAIN the Salt Regent",
+    finale: "The regent is met on the causeway.",
+    beats: [
+      { text: "A stranger asks after the bell", status: "active", act: 1 },
+      { text: "The stranger's ledger is read", status: "pending", act: 1 },
+      { text: "The stranger is named", status: "pending", act: 1 },
+    ],
+    saga: { title: "SEQUEL-TITLE", plannedActs: 1, sagaIndex: 1, sketches: [{ act: 1, milestone: "The stranger is named", title: "The Quiet Ledger", boss: null, status: "detailed" }], finaleBoss: { name: "The Salt Regent", detail: "crowned in brine" }, priorSagas: [] },
+  });
+  setStoryArc(id, applySagaChain(played, sequel, "RESOLUTION-WORDS the bell was bound."));
+  try {
+    const whole = gms();
+    assert.equal(whole.story.saga, 2);
+    assert.equal(whole.story.antagonist, "SEQUEL-VILLAIN the Salt Regent", "the plan in the file is the sequel's");
+    assert.deepEqual(whole.story.earlier, [
+      { saga: 1, title: "SAGA-TITLE", resolution: "RESOLUTION-WORDS the bell was bound.", antagonist: "The Tidefather, a thing bound beneath the chapel", finaleBoss: { name: "The Tidefather", detail: "risen" } },
+    ]);
+    const text = JSON.stringify(players());
+    for (const secret of ["RESOLUTION-WORDS", "Tidefather, a thing", "SEQUEL-VILLAIN"]) {
+      assert.ok(!text.includes(secret), `the players' copy holds ${secret}`);
+    }
+  } finally {
+    setStoryArc(id, played);
+  }
+});
+
+await test("each chapter says its act, and the open chapter nobody has filled in is left out", () => {
+  for (const data of [players(), gms()]) {
+    assert.deepEqual(data.chapters, [{ number: 1, title: "The Tallyman's Ledger", summary: "They went under.", closed: true, act: 1, saga: 1 }], data.copy);
+  }
+  // The reading copies: no heading over nothing, and no act heading for it.
+  const t = (key, vars) => key.replace(/\{(\w+)\}/g, (_, name) => String(vars?.[name] ?? ""));
+  const summaries = storySection(buildChapters(id, { withLines: false, t }), { id: "story", title: "The story", summaries: true, transcriptHeading: "" });
+  assert.deepEqual(summaries.items.map((item) => item.heading), ["Act I: The Ferry House", "Chapter 1: The Tallyman's Ledger"]);
+  // With every line asked for, the open chapter has its lines to show.
+  const lines = storySection(buildChapters(id, { withLines: true, t }), { id: "story", title: "The full story", summaries: false, transcriptHeading: "" });
+  assert.deepEqual(lines.items.map((item) => item.heading), ["Act I: The Ferry House", "Chapter 1: The Tallyman's Ledger", "Act II: The Drowned Quarter", "Chapter 2 (in progress)"]);
+  // Named, it is a chapter under way and is told.
+  const open = chapters.getOpenChapter(id);
+  chapters.updateChapter(open.id, { title: "What the Water Draws" });
+  assert.deepEqual(players().chapters.map((chapter) => [chapter.number, chapter.closed, chapter.act]), [[1, true, 1], [2, false, 2]]);
+  chapters.updateChapter(open.id, { title: "" });
 });
 
 // ---- the door ----

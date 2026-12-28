@@ -544,7 +544,15 @@ const FOR_A_PERSON_ONLY = {
   show_handout: ["imagePath"],
   add_companion: ["background", "skills"],
   // The console's Kind picker; the storyteller names the kind in variant.
-  cast_buff: ["kind"],
+  // And its "Cast it again" for a spell still running (cast-again-logic.ts):
+  // the storyteller casts it again when the caster's player asks, which the
+  // server reads from their words, so the field costs its window nothing.
+  cast_buff: ["kind", "renew"],
+  // Who was ready before the fight began. The storyteller says it with
+  // take_action ready before the fight opens (object-actions.ts readyAction),
+  // a call it already knows: a field here took the room a 16K window needs
+  // for the shop tools (scripts/test-tool-profiles.mjs).
+  start_encounter: ["readied"],
   // A pop scare a person ticks and gives its sound. A model is shown neither:
   // the server makes its scare from a picture and a startling sting, so the
   // fields cost a local model's window nothing (src/lib/dm/scare-logic.ts).
@@ -828,7 +836,10 @@ const OMITTED_ON_PURPOSE = {
   // A pet's own check (issue 1219): a person at the console rolls it as
   // "Something else" with the pet's d20 and bonus, read off its block; the
   // model names the pet and the server reads the block for it.
-  request_roll: ["advantageSource", "seenIn", "petName"],
+  // Only the AI's repeated try at a task is held to the DC the task had
+  // (src/lib/dm/check-memory-logic.ts), so only it says what made the task
+  // harder; a person at the console sets the DC they rule.
+  request_roll: ["advantageSource", "seenIn", "petName", "harder"],
   // The light on what a check by sight looks at, where it is not the light
   // the roller stands in (src/lib/dm/place-light.ts rollerLight). Only the
   // model is held to naming the sense in the dark; a person at the console

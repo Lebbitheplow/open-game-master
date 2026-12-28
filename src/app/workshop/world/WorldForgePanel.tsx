@@ -4,7 +4,7 @@ import { ui } from "@/lib/ui";
 import { PdfImportButton } from "@/app/workshop/pdf-import/PdfImportButton";
 import { BookOpenText, Download, HeartPulse, Hourglass, Lock, Map as MapIcon, MessageCircleQuestion, Network, PenLine, ScrollText, Shapes, Sparkles, Upload, Wand2 } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { workshopHref } from "@/lib/workshop/links";
 import { mayLeaveDrafts } from "@/app/workshop/unsaved";
@@ -16,10 +16,11 @@ import { WikiView } from "./WikiView";
 import { WebView } from "./WebView";
 import { TimelineView } from "./TimelineView";
 import { AtlasView } from "./AtlasView";
-import { SecretsView } from "./SecretsView";
+import { SecretsView, type SecretHero } from "./SecretsView";
+import { secretReach } from "@/lib/worldforge/secret-reach";
 import { StubsView } from "./StubsView";
 import { HealthView } from "./HealthView";
-import { worldHealth } from "@/lib/worldforge/health";
+import { worldHealth, type HealthFinding } from "@/lib/worldforge/health";
 import { TypesView } from "./TypesView";
 import { ForgeView } from "./ForgeView";
 import { useForge } from "./useForge";
@@ -128,10 +129,12 @@ export function WorldForgePanel({
   campaignId,
   at = "workshop",
   canShowHandouts = false,
+  heroes,
   onOpenSystem,
   onCreate,
   refreshKey = 0,
   livingKey = 0,
+  chaptersKey,
   onOpenCodex,
 }: {
   campaignId: string;
@@ -143,6 +146,9 @@ export function WorldForgePanel({
   // The DM seat at the table, who may put a revealed secret on every screen
   // as a handout ("Show this now" is theirs alone).
   canShowHandouts?: boolean;
+  // The party's own characters at the table, whom a secret can be told to
+  // one by one (SecretsView).
+  heroes?: SecretHero[];
   // A record's own workshop tool. The table has none to open.
   onOpenSystem?: OpenSystem;
   // The workshop's Create chooser, offered while the world is empty.
@@ -152,6 +158,8 @@ export function WorldForgePanel({
   // At a table: bumped when a place's state or the news changed, and the
   // door to a person's or place's Codex entry (the Story tab).
   livingKey?: number;
+  // At a table: changes with its closed chapters, which end the Timeline.
+  chaptersKey?: string;
   onOpenCodex?: (ask: CodexAsk) => void;
 }) {
   const api = useWorld(campaignId);
@@ -172,6 +180,9 @@ export function WorldForgePanel({
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
+  // The event a World Health row asked the Timeline to open, until it has.
+  const [eventAsked, setEventAsked] = useState<string | null>(null);
+  const eventOpened = useCallback(() => setEventAsked(null), []);
   const [tablePlace, setTablePlace] = useState<Place>(() => (atTable ? readPlace(campaignId) : { view: "wiki", entry: null }));
   const askedView = atTable ? tablePlace.view : params.get("view");
   const chosenView: View = VIEWS.some((entry) => entry.value === askedView) ? (askedView as View) : "wiki";
@@ -292,16 +303,27 @@ export function WorldForgePanel({
   // Read once for each change to the world, for the rail's badge and the
   // view alike: every check is one pass over the entries and links.
   const health = useMemo(() => (world ? worldHealth(world.doc, world.entities) : null), [world]);
+  // "Leave it" and "Bring back" (src/lib/worldforge/silence.ts): one row
+  // of the document's silences added or removed, saved as every slice is.
+  // Only for a host that keeps them, and has said so: an older one's
+  // document has no such slice.
+  const keepsSilences = Boolean(capabilities) && hostOffers(capabilities, "healthSilences");
+  const leaveFinding = (finding: HealthFinding, left: boolean) => {
+    if (!world) return;
+    const rest = (world.doc.silences ?? []).filter((silence) => silence.id !== finding.id);
+    void api.patch({ silences: left ? [...rest, { id: finding.id, ...finding.key }] : rest });
+  };
   const counts: Partial<Record<View, number>> = world
     ? {
         wiki: world.entities.length,
         web: world.doc.links.length,
         timeline: world.doc.events.length,
         atlas: world.doc.maps.length,
-        secrets: world.doc.secrets.filter((secret) => !secret.partyKnows).length,
+        secrets: world.doc.secrets.filter((secret) => secretReach(secret) !== "party").length,
         stubs: world.doc.stubs.filter((stub) => stub.status === "open").length,
         // Contradictions only: a loose end is not a mistake, and a new
-        // world would wear a number that never goes away.
+        // world would wear a number that never goes away. One the author
+        // left alone is not counted.
         health: health?.counts.contradictions,
       }
     : {};
@@ -429,11 +451,21 @@ export function WorldForgePanel({
             {view === "ask" ? <AskView api={api} world={world} onOpen={open} /> : null}
             {view === "play" ? <SessionProposalsView campaignId={campaignId} api={api} world={world} onOpen={open} /> : null}
             {view === "web" ? <WebView world={world} focus={focus} onOpen={open} /> : null}
-            {view === "timeline" ? <TimelineView api={api} world={world} onOpen={open} /> : null}
+            {view === "timeline" ? <TimelineView api={api} world={world} onOpen={open} openEvent={eventAsked} onOpenedEvent={eventOpened} chaptersOf={atTable && hostOffers(capabilities, "chapterEvents") ? campaignId : undefined} chaptersKey={chaptersKey} /> : null}
             {view === "atlas" ? <AtlasView campaignId={campaignId} api={api} world={world} onOpen={open} onOpenPrep={openPrep} atTable={atTable} /> : null}
-            {view === "secrets" ? <SecretsView campaignId={campaignId} api={api} world={world} onOpen={open} atTable={atTable} canShowHandouts={canShowHandouts} /> : null}
+            {view === "secrets" ? <SecretsView campaignId={campaignId} api={api} world={world} onOpen={open} atTable={atTable} canShowHandouts={canShowHandouts} heroes={heroes} /> : null}
             {view === "stubs" ? <StubsView api={api} world={world} onOpen={open} /> : null}
-            {view === "health" && health ? <HealthView health={health} world={world} onOpen={open} onOpenSecrets={() => setView("secrets")} /> : null}
+            {view === "health" && health ? <HealthView
+                health={health}
+                world={world}
+                onOpen={open}
+                onOpenSecrets={() => setView("secrets")}
+                onLeave={keepsSilences ? leaveFinding : undefined}
+                onOpenEvent={(id) => {
+                  setEventAsked(id);
+                  setView("timeline");
+                }}
+              /> : null}
             {view === "types" ? <TypesView api={api} world={world} /> : null}
             {api.error && !["wiki", "forge", "ask"].includes(view) ? <PanelError className="mt-2">{api.error}</PanelError> : null}
           </div>

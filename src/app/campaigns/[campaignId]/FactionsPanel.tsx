@@ -42,6 +42,7 @@ import { findLostCreate, readLoad, readWrite, useLoadStatus } from "@/lib/load-s
 import { FACTION_ATTITUDES, REPUTATION_MAX, REPUTATION_MIN, attitudeLabel, reputationLabel, type FactionAttitude } from "@/lib/dm/faction-logic";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
+import { SayLine } from "@/components/SayLine";
 import { useT } from "@/lib/locale";
 import { SharedRecordNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
 import { refOf } from "@/lib/worldforge/model";
@@ -54,6 +55,8 @@ import { refOf } from "@/lib/worldforge/model";
 export type FactionView = {
   id: string;
   name: string;
+  // How the name is said, where its WorldForge entry says.
+  say?: string;
   blurb: string;
   attitude: FactionAttitude;
   tags: string[];
@@ -448,6 +451,7 @@ export function FactionsPanel({
                     {faction.hidden ? <GlyphChip glyph="quest-hidden" className="live-in">{t("The party has not heard of it")}</GlyphChip> : null}
                     {faction.power !== undefined ? <span className="text-[11px] font-normal text-violet-300">{t("power {power}", { power: faction.power })}</span> : null}
                   </p>
+                  <SayLine say={faction.say} />
                   {faction.blurb ? <p className="reveal text-xs leading-5 text-stone-400">{faction.blurb}</p> : null}
                   {faction.goal ? <p className="reveal text-xs italic leading-5 text-violet-300/80">{t("Goal: {goal}", { goal: faction.goal })}</p> : null}
                   {showsStanding && faction.kind === "deity" ? (

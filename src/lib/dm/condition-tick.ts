@@ -1,4 +1,5 @@
 import { legendEnded } from "@/lib/dm/genre-b-post-apocalyptic-beast";
+import { withWithstood } from "@/lib/dm/spell-withstood";
 import { ccTurnStart } from "@/lib/dm/genre-cc-a-turns";
 import { settleFrenzies } from "@/lib/dm/frenzy";
 import { regainHitPoints } from "@/lib/dm/regain";
@@ -63,6 +64,7 @@ import { listedAgainst, saveAgainst } from "@/lib/dm/roll-about";
 import { spellSchoolFor } from "@/lib/content";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
+import { conditionEndLine } from "@/lib/dm/condition-end-logic";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { markTurnEnded, saveHoldAtTurnEnd, type UnseenHold } from "@/lib/dm/unseen-save";
 import { settleDoom } from "@/lib/dm/level-up-tracks";
@@ -88,6 +90,12 @@ function forcerOf(key: string) {
   const enemy = source ? getEnemy(source) : null;
   return enemy && enemy.status === "alive" ? enemy : null;
 }
+
+// What a passing of time leaves uncounted: the conditions (by sheet, lower-
+// cased names) and the concentration (by caster) laid in the turn whose own
+// automatic minutes these are, and the active effects made since it began
+// (src/lib/dm/scene-time.ts). Time the story names counts everything.
+export type ClockSpare = { conditions: ReadonlyMap<string, ReadonlySet<string>>; casters: ReadonlySet<string>; since: string };
 
 export function tickEncounterConditions(campaign: Campaign, encounter: Encounter) {
   const lines: string[] = [];
@@ -151,7 +159,8 @@ export function tickEncounterConditions(campaign: Campaign, encounter: Encounter
 // Returns the death saves the stretch rolled, already shown to the table.
 // `startedAt` is the in-world instant the stretch began (the clock has
 // already moved to its end), which dates a death those saves bring.
-export function tickClockConditions(campaign: Campaign, minutes: number, startedAt?: number): string[] {
+// `spare`: what this stretch does not count down (ClockSpare).
+export function tickClockConditions(campaign: Campaign, minutes: number, startedAt?: number, spare?: ClockSpare): string[] {
   const rounds = Math.floor(Math.max(0, minutes) * ROUNDS_PER_MINUTE);
   if (rounds <= 0) {
     return [];
@@ -167,14 +176,15 @@ export function tickClockConditions(campaign: Campaign, minutes: number, started
   // How long each creature lies senseless into the stretch, read before the
   // stretch runs: one that wakes on its last round has had no time to get up.
   const downFor = new Map(listSheets(campaign.id).map((sheet) => [sheet.id, roundsSenseless(sheet)]));
-  lines.push(...settleRunningOut(campaign, rounds, () => true));
-  tickSheetConditions(campaign, rounds, lines, { endTurnBound: true });
+  const counted = (casterId: string) => !spare?.casters.has(casterId);
+  lines.push(...settleRunningOut(campaign, rounds, counted));
+  tickSheetConditions(campaign, rounds, lines, { endTurnBound: true, spared: spare ? (sheetId) => spare.conditions.get(sheetId) : undefined });
   // Full Throttle that the stretch ended burns its knight (genre-b-steampunk-ends.ts).
   lines.push(...settleFullThrottle(campaign));
   rollEffectSaves(campaign, null, () => true, lines);
   // A concentration spell lasts no longer than its duration on the road
   // either (src/lib/dm/concentration-clock.ts).
-  lines.push(...tickConcentrationClocks(campaign, rounds, () => true));
+  lines.push(...tickConcentrationClocks(campaign, rounds, counted));
   // A creature stabilized before the wait was kept on the sheet has no
   // timer to run out. Four hours in one stretch is the longest 1d4 asks for,
   // so that much time wakes it.
@@ -256,6 +266,35 @@ export function endTurnBoundAtFightEnd(campaign: Campaign): void {
   tickPetConditions(campaign, 0, [], { endTurnBound: true, saves: () => false });
 }
 
+// The fight is over and no foe is left to strike: a rage ends as it does
+// when a barbarian's turn passes with no attack made and no damage taken (SRD
+// 5.1, Rage), which the next six seconds are. Left on the sheet it ran until
+// the clock next moved: a barbarian raged through a search, a rite and a
+// talk, and broke an object with the rage's bonus (arc run 2026-12-26, #15).
+// Persistent Rage (barbarian 15) keeps its minute, which the clock ends.
+export function endRagesAtFightEnd(campaign: Campaign): void {
+  const lines: string[] = [];
+  for (const stale of listSheets(campaign.id)) {
+    const sheet = getSheetById(stale.id) ?? stale;
+    const ragingAs = sheet.conditions.find((entry) => entry.toLowerCase() === RAGING);
+    if (!ragingAs || holdsFeature(sheet, "Persistent Rage")) {
+      continue;
+    }
+    const cleared = removeConditions(sheet.conditions, sheet.conditionMeta, [ragingAs]);
+    patchSheetAudited(campaign.id, sheet.id, { conditions: cleared.conditions, conditionMeta: cleared.meta }, {
+      kind: "clear_condition",
+      reason: "the fight ended with no foe left to strike",
+      delta: { condition: ragingAs },
+    });
+    lines.push(`${sheet.name}'s rage ends: the fight is over.`);
+  }
+  if (lines.length) {
+    // What lasted until the rage ended ends with it (rage-bound.ts).
+    lines.push(...endRageBound(campaign.id).lines);
+    noteAtTable(campaign.id, lines);
+  }
+}
+
 // The rounds a creature stays senseless from now: none awake, its
 // unconscious's own count (a stable creature's 1d4 hours, a Sleep spell's
 // minute), the longest 1d4 hours for a stable creature with no count kept,
@@ -287,8 +326,9 @@ export function startTurnConditions(
   combatantIds: string[],
   // The turn that is ending, as the pointer held it before it moved on.
   // advancePointer passes it; a caller that does not leaves the stored row
-  // to be read, which holds it until the pointer's save.
-  endedTurn?: { budget: TurnBudget | null },
+  // to be read, which holds it until the pointer's save. Null where no turn
+  // ended: the first turns of a fight (turns-begin.ts beginFirstTurns).
+  endedTurn?: { budget: TurnBudget | null } | null,
   // The character the pointer landed on while enemies it walked past still
   // take their turns (src/lib/dm/held-turn.ts): what lasts until the start
   // of their turn holds until those enemies have acted.
@@ -297,7 +337,9 @@ export function startTurnConditions(
   if (!combatantIds.length) {
     return { lostTurns: [] };
   }
-  endTurnRage(campaign, encounter, combatantIds[0], endedTurn);
+  if (endedTurn !== null) {
+    endTurnRage(campaign, encounter, combatantIds[0], endedTurn);
+  }
   startTurnFeatures(campaign, combatantIds);
   let enemiesChanged = endTurnStartHolds(campaign, encounter.id, new Set(combatantIds.filter((id) => !held.includes(id))));
   // A count that belongs to these turns runs down now: "for 1 minute" from
@@ -580,7 +622,7 @@ function tickEnemyConditions(campaign: Campaign, encounter: Encounter, by: numbe
     let conditions = tick.conditions;
     let meta = tick.meta;
     for (const name of tick.expired) {
-      lines.push(`${enemy.displayName} is no longer ${name} (the effect ran its course).`);
+      lines.push(conditionEndLine(enemy.displayName, name, (enemy.conditionMeta as ConditionMetaMap | undefined)?.[name]));
     }
     // Haste running out costs an enemy its next turn as it costs a character
     // (tickSheetConditions below). This clock only runs at the round wrap.
@@ -648,8 +690,7 @@ function tickEnemyConditions(campaign: Campaign, encounter: Encounter, by: numbe
       }
       if (outcome.success) {
         const removed = removeConditionInstances(conditions, meta, due.name, holds);
-        conditions = removed.conditions;
-        meta = removed.meta;
+        ({ conditions, meta } = withWithstood(campaign, removed.conditions, removed.meta, instance));
         lines.push(
           removed.ended
             ? `${enemy.displayName} shakes off ${due.name} (${due.ability.toUpperCase()} save ${shown} vs DC ${due.dc}).`
@@ -677,20 +718,26 @@ function tickSheetConditions(
   by: number,
   lines: string[],
   // `encounter` is the fight being ticked; the clock path has none.
-  options?: { endTurnBound?: boolean; encounter?: Encounter } & HolderTick,
+  // `spared`: the conditions of a sheet, by lower-cased name, this tick
+  // leaves as they are (ClockSpare).
+  options?: { endTurnBound?: boolean; encounter?: Encounter; spared?: (sheetId: string) => ReadonlySet<string> | undefined } & HolderTick,
 ) {
   for (const stale of listSheets(campaign.id)) {
     const sheet = getSheetById(stale.id) ?? stale;
     if (!sheet.conditions.length || !Object.keys(sheet.conditionMeta).length || (options?.only && !options.only.has(sheet.id))) {
       continue;
     }
-    const tick = tickConditions(sheet.conditions, sheet.conditionMeta, by, {
+    const spared = options?.spared?.(sheet.id);
+    const left = spared?.size ? sheet.conditions.filter((name) => spared.has(name.toLowerCase())) : [];
+    const tick = tickConditions(left.length ? sheet.conditions.filter((name) => !left.includes(name)) : sheet.conditions, sheet.conditionMeta, by, {
       endTurnBound: options?.endTurnBound,
       counts: options?.counts,
       saves: options?.saves ? options.saves(sheet.id) : true,
     });
-    let conditions = tick.conditions;
-    let meta = tick.meta;
+    let conditions = left.length ? [...tick.conditions, ...left] : tick.conditions;
+    let meta = left.length
+      ? { ...tick.meta, ...Object.fromEntries(left.flatMap((name) => ((sheet.conditionMeta as ConditionMetaMap)[name] ? [[name, (sheet.conditionMeta as ConditionMetaMap)[name]]] : []))) }
+      : tick.meta;
     // SRD 5.1, Haste: when the spell ends, however it ends, the target cannot
     // move or take actions until after its next turn. A broken concentration
     // applies it in concentration.ts; running out applies it here. Time that
@@ -736,7 +783,7 @@ function tickSheetConditions(
       if ((finishing && name.toLowerCase() === CASTING) || name === DOOMED) {
         continue;
       }
-      lines.push(`${sheet.name} is no longer ${name} (the effect ran its course).`);
+      lines.push(conditionEndLine(sheet.name, name, (sheet.conditionMeta as ConditionMetaMap | undefined)?.[name]));
     }
     // One effect, one save: conditions one source laid together with the
     // same save to end them (Crawler Mucus's poison and its paralysis) end
@@ -816,8 +863,7 @@ function tickSheetConditions(
           due.name,
           (instance) => instanceIdentity(instance) === due.key && instance.saveEnds?.dc === due.dc,
         );
-        conditions = removed.conditions;
-        meta = removed.meta;
+        ({ conditions, meta } = withWithstood(campaign, removed.conditions, removed.meta, holding));
         lines.push(
           removed.ended
             ? `${sheet.name} shakes off ${due.name} (${due.ability.toUpperCase()} save ${shown} vs DC ${due.dc}).`

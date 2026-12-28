@@ -3,7 +3,7 @@ import { deployPreparedMap } from "@/lib/dm/map-library";
 import { applyStudioMap } from "@/lib/dm/map-studio";
 import type { EncounterTemplate } from "@/lib/db/encounter-templates";
 import { allocateSeq } from "@/lib/db/campaigns";
-import { getActiveEncounter, patchEnemyIdentity, setEncounterNote, type EncounterEnemy } from "@/lib/db/encounters";
+import { getActiveEncounter, nameEnemyLeader, patchEnemyIdentity, setEncounterNote, type EncounterEnemy } from "@/lib/db/encounters";
 import {
   getBattleMapForEncounter,
   getTokenByRef,
@@ -12,6 +12,7 @@ import {
   renameTokenByRef,
   setTokenHidden,
 } from "@/lib/db/battle-maps";
+import { restandLeader } from "@/lib/dm/leader-stand";
 import { seatMountedParty } from "@/lib/dm/mount-space";
 import { insertNote } from "@/lib/db/notes";
 import { nearestOpenTile } from "@/lib/battlemap/paint";
@@ -82,6 +83,13 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
   if (encounter && note) {
     setEncounterNote(encounter.id, note);
   }
+  // The creature the author named leads the side (issue 1501, ruling 3):
+  // marked on its row, where morale, the rally, the wits and the party's
+  // reading of the side all look first.
+  const named = encounter && extras.leader ? matched.get(extras.leader.slot) : null;
+  if (encounter && named) {
+    nameEnemyLeader(encounter.id, named.id);
+  }
   if (encounter && hasBoardWork) {
     const map = getBattleMapForEncounter(encounter.id);
     for (const override of extras.overrides) {
@@ -128,6 +136,16 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
       publishBattleMapUpdate(campaign.id);
     }
     publishEncounter(campaign.id);
+  }
+  // Its leader stands where it leads from, on the board as the plan now has
+  // it: the opening's own trade came before the leader was named above and
+  // before the plan's own map (leader-stand.ts restandLeader).
+  const laid = encounter ? getBattleMapForEncounter(encounter.id) : null;
+  if (encounter && laid) {
+    const fixed = new Set(extras.placements.flatMap((placement) => matched.get(placement.slot)?.id ?? []));
+    if (restandLeader(encounter, laid, fixed)) {
+      publishBattleMapUpdate(campaign.id);
+    }
   }
   const lines = describeExtras(extras, template.enemies);
   if (lines.length) {

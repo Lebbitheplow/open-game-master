@@ -27,6 +27,7 @@ import { hurtEnemy } from "@/lib/dm/spell-aura";
 import { sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
 import { attacksAllowedFor, budgetFor, storeBudget } from "@/lib/dm/turn-budget";
 import { conditionTurnShape } from "@/lib/srd/condition-effects";
+import { unattuned } from "@/lib/srd/death-attunement";
 import { matchWeapon } from "@/lib/srd/weapons";
 import { computeSheetDerived } from "@/lib/srd";
 import type { ToolError } from "@/lib/dm/tool-errors";
@@ -92,7 +93,10 @@ function lazarus({ campaign, sheet, label, args }: Ctx): Out {
   }
   const hp = Math.max(1, Math.floor(target.maxHp / 2));
   const conditions = target.conditions.filter((entry) => textKey(entry) !== "unconscious");
-  patchSheetAudited(campaign.id, target.id, { currentHp: hp, deathSaves: { successes: 0, failures: 0, stable: false, dead: false }, conditions }, { kind: "heal", reason: `${label} by ${sheet.name}`, delta: { hp } });
+  // The death ended their attunements, and living again gives none back
+  // (death-attunement.ts).
+  const equipment = unattuned(target.equipment, target.id);
+  patchSheetAudited(campaign.id, target.id, { currentHp: hp, deathSaves: { successes: 0, failures: 0, stable: false, dead: false }, conditions, ...(equipment ? { equipment } : {}) }, { kind: "heal", reason: `${label} by ${sheet.name}`, delta: { hp } });
   return { result: { applied: [`${label}: ${target.name} lives again at ${hp} hit points.`] } };
 }
 

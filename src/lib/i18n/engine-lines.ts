@@ -178,6 +178,8 @@ const WORLD: EngineLine[] = [
   "Your version is already in use.",
   "No such secret in this world.",
   "The party has already been told this one.",
+  "Pick characters of this party.",
+  "Nobody has been told this one yet. Reveal it first.",
   "No such picture for this entry.",
   "That picture is still waiting for the queue.",
   "That picture is being painted and cannot be stopped now.",

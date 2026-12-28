@@ -10,10 +10,12 @@ import { effectiveMaxHp, endedByRegain, maxHpRiders, removeConditions, tempHpCla
 import { settlePact, vanishStrays } from "@/lib/dm/mt-srd-pact";
 import { endedByFallingUnconscious, endedByLosingWeapon, fellUnconscious, proneAsItFalls, rageSuspension } from "@/lib/dm/mt-srd-unconscious";
 import { keptFromDrain } from "@/lib/dm/ar-ws-inured";
-import { populateFeaturesForClasses } from "@/lib/srd/features";
+import { canonicalSubclassName, populateFeaturesForClasses } from "@/lib/srd/features";
 import { populateResources } from "@/lib/srd/class-resources";
+import { attunementAtDeath } from "@/lib/srd/death-attunement";
+import { withoutFlames } from "@/lib/srd/magic-gear";
 import { itemProficiencyBonus, proficiencyBonusOf } from "@/lib/srd/proficiency";
-import { XP_THRESHOLDS, acBreakdownFor, deriveAc, type AcSource } from "@/lib/srd";
+import { XP_THRESHOLDS, acBreakdownFor, deriveAc, findClass, type AcSource } from "@/lib/srd";
 import { defaultHeld, keepHeldGuess, unguessed, wearGained } from "@/lib/dm/held-default";
 import { guessStands } from "@/lib/dm/gear-hands";
 import { lastAttackRoll } from "@/lib/db/rolls";
@@ -31,6 +33,7 @@ import { attractionJson, normalizeAttraction } from "@/lib/attraction";
 import { backgroundFeatureFor } from "@/lib/backgrounds";
 import { registerSpeciesReader } from "@/lib/srd/race-id";
 import { featsAsRun } from "@/lib/srd/feat-effects";
+import { repairedTraining } from "@/lib/srd/subclass-training";
 import { serverSpeciesName, serverSpeciesRules } from "@/lib/characters/species-rules";
 import {
   keyedFeatChoices,
@@ -946,6 +949,14 @@ function adjustPoolsSpent(
   return next;
 }
 
+// A Flame Tongue's flames last "until you drop or sheathe the sword": whatever
+// puts it away puts it out.
+function sheathedFlames(equipment: CharacterSheet["equipment"]): CharacterSheet["equipment"] {
+  return equipment.some((row) => row.ablaze) && wearingIsExplicit(equipment)
+    ? equipment.map((row) => (row.ablaze && row.equipped !== true ? withoutFlames(row) : row))
+    : equipment;
+}
+
 export function patchSheet(
   sheetId: string,
   input: FullPatchSheetInput,
@@ -966,20 +977,37 @@ export function patchSheet(
   const mended = input.currentHp !== undefined && !options.restoring
     ? endedByRegain(input.conditions ?? existing.conditions, input.conditionMeta ?? existing.conditionMeta, existing.currentHp, input.currentHp)
     : null;
-  const patch: FullPatchSheetInput = mended ? { ...input, conditions: mended.conditions, conditionMeta: mended.meta } : input;
+  // A class under its table's id ("Fighter" is "fighter"): the feature
+  // tables are keyed by it, so a class written in another case took every
+  // class feature off the sheet.
+  const tableClass = (id: string) => (findClass(id) ? id : (findClass(textKey(id).replace(/ /g, "_"))?.id ?? id));
+  const patch: FullPatchSheetInput = {
+    ...(mended ? { ...input, conditions: mended.conditions, conditionMeta: mended.meta } : input),
+    ...(input.class !== undefined ? { class: tableClass(input.class) } : {}),
+  };
 
   // Multiclass: the classes array is authoritative when present, and the
   // scalar class/subclass/level fields are mirrors of it. Scalar patches on
   // a multiclass sheet (lead edits, update_sheet) fold into the primary
   // entry so the two shapes can never disagree.
-  let classes = patch.classes ?? existing.classes;
+  // A subclass a patch names is stored under the table's own name
+  // (features.ts canonicalSubclassName): the lead's edit, the console and an
+  // undo all write through here, and "life" stored as typed gave the Life
+  // Domain's features with none of its training (arc run, F17). Read only
+  // when the patch names one, so no other write pays for the lookup.
+  const namedExtras =
+    patch.subclass !== undefined || patch.classes !== undefined ? subclassExtrasForTable(existing.campaignId, existing.userId) : null;
+  const tableName = (classId: string, subclass: string) => (namedExtras ? canonicalSubclassName(classId, subclass, namedExtras) : subclass);
+  let classes = patch.classes
+    ? patch.classes.map((entry) => ({ ...entry, id: tableClass(entry.id), subclass: tableName(tableClass(entry.id), entry.subclass ?? "") }))
+    : existing.classes;
   if (!patch.classes && existing.classes.length > 0) {
     classes = existing.classes.map((entry, index) =>
       index === 0
         ? {
             ...entry,
             id: patch.class ?? entry.id,
-            subclass: patch.subclass ?? entry.subclass,
+            subclass: patch.subclass !== undefined ? tableName(patch.class ?? entry.id, patch.subclass) : entry.subclass,
             level:
               patch.level !== undefined
                 ? Math.max(1, Math.min(20, entry.level + (patch.level - existing.level)))
@@ -1078,7 +1106,13 @@ export function patchSheet(
             proficiencyBonusOf({ ...existing, level: levelAfter, equipment: patch.equipment ?? existing.equipment }),
           )
         : existing.resources),
-    equipment: patch.equipment ?? existing.equipment,
+    // The dead are attuned to nothing (SRD 5.1, Attunement).
+    equipment: attunementAtDeath(
+      sheathedFlames(patch.equipment ?? existing.equipment),
+      existing.id,
+      existing.deathSaves?.dead === true,
+      (patch.deathSaves !== undefined ? patch.deathSaves : existing.deathSaves)?.dead === true,
+    ),
     hitDice: hitDicePools?.length
       ? poolsMirror(hitDicePools, classes[0]?.id)
       : (patch.hitDice ?? existing.hitDice),
@@ -1098,7 +1132,7 @@ export function patchSheet(
           : (existing.concentrationRounds ?? null),
     feats: patch.feats ?? existing.feats,
     features: patch.features ?? existing.features,
-    subclass: usingClasses ? classes[0].subclass : (patch.subclass ?? existing.subclass),
+    subclass: usingClasses ? classes[0].subclass : patch.subclass !== undefined ? tableName(patch.class ?? existing.class, patch.subclass) : existing.subclass,
     portrait: patch.portrait !== undefined ? patch.portrait : existing.portrait,
     notes: patch.notes ?? existing.notes,
     backstory: patch.backstory ?? existing.backstory,
@@ -1161,6 +1195,21 @@ export function patchSheet(
       { race: next.race, class: next.class, subclass: next.subclass, classes: next.classes, background: next.background },
       proficiencyBonusOf(next),
     );
+    // The training a subclass grants comes with it, as its features do: a
+    // lead who corrected a cleric's domain got "Bonus Proficiency (heavy
+    // armor)" on the sheet and no heavy armor in its training. Only ever
+    // adds (subclass-training.ts repairedTraining), and never over training
+    // the patch itself wrote.
+    if (patch.proficiencies === undefined) {
+      const trained = repairedTraining(
+        { proficiencies: next.proficiencies, abilities: next.abilities, featChoices: next.featChoices },
+        next.classes.length ? next.classes : [{ id: next.class, level: next.level, subclass: next.subclass }],
+        namedExtras ?? subclassExtrasForTable(existing.campaignId, existing.userId),
+      );
+      if (trained) {
+        next.proficiencies = trained;
+      }
+    }
   }
 
   // Maximum hit points that ride conditions (Aid, Heroes' Feast, a Life

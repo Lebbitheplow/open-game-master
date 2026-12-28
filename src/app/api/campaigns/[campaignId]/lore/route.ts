@@ -25,7 +25,8 @@ import { isUploadedImagePath, isUploadedPdfPath } from "@/lib/uploads";
 import { publishEphemeral } from "@/lib/events";
 import { recordsChanged } from "@/lib/workshop/record-events";
 import { normalizeLoreAliases, normalizeLorePriority } from "@/lib/dm/lore-keys-logic";
-import { loreAliasesOf, setLoreAliases } from "@/lib/db/world-forge";
+import { loreAliasesOf, saysOf, setLoreAliases } from "@/lib/db/world-forge";
+import { withSay } from "@/lib/worldforge/say";
 import { playerLore } from "@/lib/worldforge/player-view-logic";
 import { engineLine } from "@/lib/i18n/engine-lines";
 import { requestT } from "@/lib/request-locale";
@@ -62,9 +63,12 @@ export async function GET(
   // them afresh for the other side.
   const asRolled = (entry: ReturnType<typeof listLoreEntries>[number]) => (table && hasInlineDice(entry.body) ? loreAsRolled(campaignId, entry) : entry);
   const query = new URL(request.url).searchParams;
+  // How an entry's title is said goes to every seat that reads the entry
+  // (src/lib/worldforge/say.ts).
+  const says = saysOf(campaignId, "lore");
   if (dm && query.get("as") === "player") {
     // The player's view reads the numbers the players read.
-    return Response.json(playerLore(listLoreEntries(campaignId).map(asRolled), writtenIn(campaignId)));
+    return Response.json(playerLore(listLoreEntries(campaignId).map(asRolled).map((entry) => withSay(entry, says)), writtenIn(campaignId)));
   }
   const entries = loreVisibleTo(listLoreEntries(campaignId), dm, context.user.id);
   const aliases = dm ? loreAliasesOf(campaignId) : new Map<string, string[]>();
@@ -78,7 +82,7 @@ export async function GET(
   return Response.json({
     entries: dm
       ? entries.map((entry) => ({
-          ...entry,
+          ...withSay(entry, says),
           // The other names an entry is found by are the GM's working: an
           // alias can be the very name a secret hides behind.
           aliases: aliases.get(entry.id) ?? [],
@@ -91,7 +95,7 @@ export async function GET(
             : {}),
           ...(table && hasInlineDice(entry.body) ? { rolled: keptInlineTotals(campaignId, loreSubject(entry.id), entry.body) } : {}),
         }))
-      : entries.map((entry) => ({ ...entry, body: stripSecretBlocks(asRolled(entry).body, page ? reader : { ...reader, original: undefined }) })),
+      : entries.map((entry) => ({ ...withSay(entry, says), body: stripSecretBlocks(asRolled(entry).body, page ? reader : { ...reader, original: undefined }) })),
   });
 }
 

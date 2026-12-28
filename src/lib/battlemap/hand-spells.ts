@@ -6,6 +6,7 @@ import { cardMetamagic } from "@/lib/dm/mt-srd-metamagic-logic";
 import { takesTheDead } from "@/lib/srd/dead-targets";
 import { BEST_EFFORT_NOTE, BEST_EFFORT_SHORT } from "@/lib/content/reading-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { signatureCounter } from "@/lib/dm/slotless-casts-logic";
 import { pointsForCard } from "@/lib/dm/ar-ws-points-offer";
 import { holdsCantripAttack } from "@/lib/dm/ar-ws-cantrip-attack";
 import { deflectionCastProblem } from "@/lib/dm/ar-ws-deflection-mark";
@@ -13,13 +14,14 @@ import { translate, type Locale } from "@/lib/messages-logic";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
+import { targetUnits } from "@/lib/dm/cast-materials";
 import { bonusCastOf, castComponents, casterStateProblem, grantCastsFree, grantedCastOf, materialPlan, silenceRefusal, slotPlan, turnCharge } from "@/lib/dm/cast-rules";
 import { castingAbilityMod, healAdditions, healModifier } from "@/lib/dm/heal-bonus";
 import { spellAttackLines } from "@/lib/battlemap/hand-attack-lines";
 import { freeCastResourceId, freeCastRestOf, heldFreeCastId, isFreeCastResource } from "@/lib/srd/feat-spells";
 import { RACIAL_COUNTER_PREFIX } from "@/lib/srd/racial-grants";
 import { breathChoices } from "@/lib/battlemap/mt-mr-hand";
-import { grantUses } from "@/lib/srd/granted-casts";
+import { grantUses, INVOCATION_COUNTER_PREFIX } from "@/lib/srd/granted-casts";
 import { computeSheetDerived, spellAttackFor, spellSaveDcFor } from "@/lib/srd";
 import { formulaMods } from "@/lib/srd/proficiency";
 import { counterSpendCards, pickOption, playedAsSpendCard } from "@/lib/battlemap/hand-subclass";
@@ -74,6 +76,7 @@ import {
   type HandTurn,
   type SpellFact,
   failedSaveGate,
+  rerollGate,
 } from "@/lib/battlemap/hand-core";
 import { splitDamageExpression } from "@/lib/dm/aoe-parts";
 import { spellDamageRiders, type SpellDamageRiders } from "@/lib/srd/spell-damage-riders";
@@ -357,7 +360,11 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // A grant cast on its holder alone (Armor of Shadows, a duergar's
   // Enlarge/Reduce and Invisibility) offers no other target: cast_buff
   // refuses one (cast-buff.ts selfOnly).
-  const selfOnly = grantedCastOf(sheet, name, facts)?.selfOnly === true;
+  const grant = stored ? null : grantedCastOf(sheet, name, facts);
+  const selfOnly = grant?.selfOnly === true;
+  // An invocation's spell cast from a warlock slot once a long rest (Thief of
+  // Five Fates' bane): the slot pays, and the card says the one use as well.
+  const once = grant?.slot === "slot" ? grantUses(sheet.resources, grant) : null;
   const target: HandTarget =
     mech.resolution === "heal"
       ? "ally"
@@ -372,8 +379,11 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   const bonus = damage && !heals && !beam && mech.damageType
     ? spellDamageRiders(sheet, { school: fact.school || bundledSpellSchool(name), damageType: mech.damageType, secondType: mech.secondType, level: fact.level, classes: facts?.classes?.map((entry) => textKey(entry)) })
     : null;
-  const typed = damage ? typedDice(damage, mech, bonus, t, locale) : "";
-  if (damage && bonus) {
+  // Rays each roll their own damage, and the bonus is one roll's
+  // (cast-bonus.ts): the card shows a ray's dice and says the bonus beside them.
+  const onOneRay = bonus && mech.attacks ? addFlat([...bonus.dice, ...bonus.diceSecond].join("+"), bonus.flat + bonus.flatSecond).replace(/^\+/, "") : "";
+  const typed = damage ? typedDice(damage, mech, onOneRay ? null : bonus, t, locale) : "";
+  if (damage && bonus && !onOneRay) {
     damage = addFlat([damage, ...bonus.dice, ...bonus.diceSecond].join("+"), bonus.flat + bonus.flatSecond);
   }
   // A spell attack carries what pc_attack adds to any attack its caster
@@ -443,8 +453,15 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // costly material neither carried nor affordable, no slot, and the
   // bonus-action spell rule.
   const problem = (refusal: ToolError | null, spent = false): Gate => (refusal ? { reason: refusal.error, spent } : null);
-  const components = castComponents(sheet, facts, grantedCastOf(sheet, name, facts), undefined);
-  const material = materialPlan(sheet, facts, { inFight: true, slotLevel: slotLevel ?? fact.level });
+  // Both hands full shuts the card only when no weapon can be put away for
+  // it: on the player's own turn with the object interaction unspent, the
+  // server stows one and casts (cast-guard.ts), so the card stays open.
+  const components = castComponents(sheet, facts, grantedCastOf(sheet, name, facts), undefined, { handsFree: turn.myTurn === true && !turn.interactionUsed && fact.castingTime !== "reaction" });
+  // The material as this caster needs it, too: none for a feature that casts
+  // without it, whatever the spell prints.
+  // A component priced by the target's Hit Dice is asked for one here, before
+  // anyone is aimed at; the cast counts them.
+  const material = materialPlan(sheet, components.facts, { inFight: true, slotLevel: slotLevel ?? fact.level, ...targetUnits(components.facts, 1) });
   const slotRefusal =
     !stored && fact.level > 0 && !slot && !free?.free
       ? free?.spent
@@ -478,7 +495,6 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   const byPoints = stored || beam ? null : pointsForCard(sheet, engine, facts, slotLevel, { components: Boolean(components.problem) || hushed || "error" in material, slot: Boolean(slotRefusal && "error" in slotRefusal) });
   const bare = Boolean(byPoints?.bare);
   const melee = mech.resolution === "attack" && isMeleeSpellAttack(engine, spellReach.kind, fact.mech?.attack, spellReach.kind === "feet" ? spellReach.feet : undefined);
-  if (melee) notes.unshift(t("Melee spell attack: a creature beside you."));
   const metamagic = stored
     ? null
     : cardMetamagic(sheet, facts, {
@@ -486,8 +502,12 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
         slotLevel: slotLevel ?? null,
         rolls: Boolean(damage) && !heals,
         saves: Boolean(save) && Boolean(mech.area || mech.areaFeet),
+        forcesSave: Boolean(save),
+        type: mech.damageType,
         rounds: () => mech.buff?.rounds ?? mech.condition?.rounds ?? bakedSpellDuration(name),
       });
+  if (onOneRay) notes.unshift(t("The first ray that hits deals +{bonus} damage.", { bonus: onOneRay }));
+  if (melee && !metamagic?.range) notes.unshift(t("Melee spell attack: a creature beside you."));
   if (metamagic?.notes.length) notes.unshift(...metamagic.notes);
   if (stored) {
     notes.unshift(stored.item?.note ?? (stored.holds ? t("Out of {ring}, with no slot. It takes turns to cast: this begins it and holds your action each turn.", { ring: stored.ring }) : t("Out of {ring}, with no slot.", { ring: stored.ring })));
@@ -514,7 +534,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     roll,
     rules: notes.slice(0, 2).join(" "),
     description: [fact.desc, fact.higherLevel ? t("At higher levels: {text}", { text: fact.higherLevel }) : "", ...notes.map((note) => (note === BEST_EFFORT_SHORT ? t(BEST_EFFORT_NOTE) : note))].filter(Boolean).join("\n\n"),
-    resource: beam ? t("No slot") : (stored?.item?.resource ?? (stored ? t("Level {level}", { level: stored.entry.level }) : fact.level === 0 ? t("Cantrip", { context: "table.hand.spell.cantrip" }) : free?.free ? free.line : byPoints ? t("Sorcery points {points}", { points: byPoints.points }) : slot ? slotLine(slot, t) : t("Level {level} · no slots", { level: fact.level }))),
+    resource: beam ? t("No slot") : (stored?.item?.resource ?? (stored ? t("Level {level}", { level: stored.entry.level }) : fact.level === 0 ? t("Cantrip", { context: "table.hand.spell.cantrip" }) : free?.free ? free.line : byPoints ? t("Sorcery points {points}", { points: byPoints.points }) : slot ? [slotLine(slot, t), ...(once ? [t("Uses {left}/{max}", { left: once.left, max: once.max })] : [])].join(" · ") : t("Level {level} · no slots", { level: fact.level }))),
     ...(stored ? { fromItem: stored.fromItem } : {}),
     condition: beam ? "" : mech.condition?.name ?? (fact.concentration ? t("Concentration") : ""),
     icon: { kind: "spell", key: name, family: fact.school ? `spell-${fact.school.toLowerCase()}` : null },
@@ -534,7 +554,8 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     save,
     // A touch spell is a melee spell attack with touch reach (the engine's
     // isMeleeSpellAttack): it previews and aims like a swing.
-    melee,
+    // Distant Spell paid for it: aimed as far as it now reaches.
+    melee: melee && !metamagic?.range,
     ...(melee && !metamagic?.range ? { range: t("Touch") } : {}),
     disabled: null,
     spent: false,
@@ -596,15 +617,12 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   if (words) card.targetWords = words;
   // No components, no slot and no room in the turn's spell rule: the ring asks
   // what use_item asks (src/lib/dm/spell-storing.ts).
-  // An item with no numbers of its own casts with its user's, and a fighter has
-  // none: the spell's tool would refuse it after the item had paid.
-  const noNumbers = stored?.item && ((save === null && mech.resolution === "save" && mech.save) || (toHit === null && mech.resolution === "attack"));
   // A reaction spell is cast when its trigger comes, and the reaction strip
   // deals it then (hand-react.ts), in this card's place (withReactions): open
   // here it was refused in every state, out of a fight too. A ring's own gates
   // already say so (hand-ring.ts waitsForTrigger).
   const waits: Gate = cost === "reaction" ? waitsForTrigger(name, false, t, fact.runsAs) : null;
-  if (stored) return gated(card, ...stored.gates, noNumbers ? { reason: `${stored.ring} casts ${name} with its user's own spell numbers, and ${sheet.name} has none.`, spent: false } : null);
+  if (stored) return gated(card, ...stored.gates);
   return gated(
     card,
     standingGate(sheet, turn, cost === "reaction" ? "reaction" : "cast", t),
@@ -620,6 +638,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     // A reaction spell needs a reaction to spend (slowed takes it away).
     cost === "reaction" ? costGate("reaction", turn, sheet, name, t) : null,
     !bare && "error" in material ? { reason: material.error, spent: false } : null,
+    once && once.left <= 0 ? { reason: t("{name} is spent until a {recharge} rest.", { name, recharge: t(grant?.rest === "short" ? "short" : "long") }), spent: true } : null,
     !byPoints && slotRefusal && "error" in slotRefusal ? { reason: slotRefusal.error, spent: true } : null,
     chargeGate,
     // Last: what else would shut it says more (slowed, no slot).
@@ -627,13 +646,18 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   );
 }
 
-// The free use a spell has this turn: a race's grant (its counter, or at
-// will) or a feat's free cast, while one is left, with the level it is cast
+// The free use a spell has this turn: a Signature Spell's, a race's grant (its
+// counter, or at will) or a feat's free cast, while one is left, with the level it is cast
 // at; `spent` says why a grant no slot can cast is out of uses. The Hand's
 // spell cards and its reaction cards (hand-react.ts) both read it, as the
 // cast guard spends it.
 export type FreeUse = { free: boolean; line: string; note?: string; spent?: string; castAt?: number };
 export function freeUseOf(sheet: CharacterSheet, name: string, facts: ReturnType<typeof bundledSpellFacts>, t: T = enT): FreeUse | null {
+  // A wizard's Signature Spell first, as the cast guard spends it: once until
+  // a short rest, at 3rd level.
+  if (signatureCounter(sheet, facts, undefined)) {
+    return { free: true, castAt: 3, line: t("Free {left}/{max}", { left: 1, max: 1 }), note: t("No slot: {left} of {max} free uses left until a {rest} rest.", { left: 1, max: 1, rest: t("short") }) };
+  }
   const grant = grantedCastOf(sheet, name, facts);
   if (grant?.slot === "free") {
     if (grantCastsFree(sheet, grant, facts, undefined)) {
@@ -737,9 +761,9 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
   for (const [id, state] of [...Object.entries(sheet.resources), ...heldAtWill(sheet)]) {
     // A workshop feature's counter under the feature's own name.
     const def = sheetResourceDef(id, sheet);
-    // A spell's free uses (a race's, a feat's free cast) ride the spell's
-    // own card, which spends them (spellCard).
-    if (id.startsWith(RACIAL_COUNTER_PREFIX) || isFreeCastResource(id) || spentByActions.has(id)) continue;
+    // A spell's own uses (a race's, a feat's free cast, an invocation's once a
+    // rest) ride the spell's card, which spends them (spellCard).
+    if (id.startsWith(RACIAL_COUNTER_PREFIX) || id.startsWith(INVOCATION_COUNTER_PREFIX) || isFreeCastResource(id) || spentByActions.has(id)) continue;
     // Superiority dice ride attacks (riderCards); recoveries belong to a rest.
     // Ki is spent through its techniques, each a card of its own (hand-class.ts
     // Flurry of Blows, and the bonus-action moves in hand.ts).
@@ -902,7 +926,7 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
         card,
         // A use that replaces one attack is open while a swing of the Attack
         // action is (class-resources.ts replacesAttack).
-        standingGate(sheet, turn, cost === "reaction" ? "reaction" : cost === "bonus" ? "bonus" : cost === "free" ? "free" : def.replacesAttack ? "attack" : "action", t),
+        id === "indomitable" ? rerollGate(sheet, turn, t) : standingGate(sheet, turn, cost === "reaction" ? "reaction" : cost === "bonus" ? "bonus" : cost === "free" ? "free" : def.replacesAttack ? "attack" : "action", t),
         // With no use left, the other price its text names still pays
         // (counter-rules.ts otherPrice): sorcery points, or a spell slot.
         left > 0 || otherPrice(def, sheet) ? null : { reason: t("{name} is spent until a {recharge} rest.", { name, recharge: t(rechargeOf(def, sheet) === "long" ? "long" : "short") }), spent: true },

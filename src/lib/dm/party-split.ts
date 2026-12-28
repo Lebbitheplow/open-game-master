@@ -4,7 +4,11 @@ import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { getClock } from "@/lib/db/clock";
 import { getDmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter } from "@/lib/db/encounters";
-import { getCurrentLocation } from "@/lib/db/locations";
+import { getCurrentLocation, getLocation, listLocations, unlinkLocation } from "@/lib/db/locations";
+import { deleteWorldEntity } from "@/lib/db/world-forge";
+import { refOf } from "@/lib/worldforge/model";
+import { listNpcs } from "@/lib/db/npcs";
+import { listShops } from "@/lib/db/shops";
 import { insertCampaignMessage, listRecentMessages, type CampaignMessage } from "@/lib/db/messages";
 import { getParty, updateParty } from "@/lib/db/party";
 import { listSheets } from "@/lib/db/sheets";
@@ -12,12 +16,15 @@ import { departureNote, departureOpenings } from "@/lib/dm/departure";
 import { currentTurnId } from "@/lib/dm/job-control";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { fightingParty } from "@/lib/dm/party-budget";
+import { comingTo } from "@/lib/dm/party-rejoin-logic";
 import {
   awayIdsOf,
   cutDue,
+  EVERYONE,
   inScene,
   moveGroups,
   moveNote,
+  nameList,
   parseParting,
   partingBlock,
   partingReading,
@@ -33,7 +40,7 @@ import {
 } from "@/lib/dm/party-split-logic";
 import type { PartyState } from "@/lib/dm/party-logic";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
-import { textKey } from "@/lib/language/text-logic";
+import { containsPhrase, textKey } from "@/lib/language/text-logic";
 import { saidAloud } from "@/lib/dm/ooc-question";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
@@ -119,7 +126,9 @@ function heardSeqs(campaignId: string, byPerson: boolean): { heard: number; hear
   return { heard, heardHere: turn ? (recent.filter((message) => message.createdAt <= turn.createdAt).at(-1)?.seq ?? heard) : heard };
 }
 
-export type PartyMove = { outcome: MoveOutcome; to: string; from: string; byPerson: boolean };
+// `undo`: the move names everyone and the place the scene already stands at,
+// so nobody walks anywhere: the split is taken back, as a mistake.
+export type PartyMove = { outcome: MoveOutcome; to: string; from: string; byPerson: boolean; undo?: boolean };
 
 // Where the scene's own walked here from, while that walk is still the
 // latest thing told: at most one reply has followed it.
@@ -140,6 +149,26 @@ export function noteWalk(campaignId: string, from: string) {
 }
 
 type PartingReader = (messages: { role: "system" | "user"; content: string }[]) => Promise<string | null>;
+
+// The place on record that the players' word for where they go names, by the
+// name the record has it under, or "". The server only ever moves the scene
+// by itself to a place the story already has: a table's reader once answered
+// "through the door" for a hero who stood in front of one, and the move the
+// server made for it put a place of that name on the map, in every later
+// prompt and in the export (arc run 2026-12-26). A place of the players' own
+// naming that is new is the storyteller's to name, in its own move_party.
+// The longest name wins, so "the old mill yard" is not "The Old Mill".
+function placeOnRecord(campaignId: string, to: string, here: string): string {
+  if (!to) {
+    return "";
+  }
+  const names = listLocations(campaignId)
+    .filter((location) => !samePlaceName(location.name, here) && !isUnnamedPlace(location.name))
+    .flatMap((location) => [location.name, ...location.aliases].map((name) => ({ name, place: location.name })))
+    .filter((entry) => textKey(entry.name) && containsPhrase(to, entry.name))
+    .sort((a, b) => textKey(b.name).length - textKey(a.name).length);
+  return names[0]?.place ?? "";
+}
 
 // The players' words read once as the turn opens: do they part the party
 // (party-split-logic.ts partingReading)? What is found is kept on the party
@@ -180,11 +209,12 @@ export async function readParting(
   const place = getCurrentLocation(campaign.id)?.name ?? "";
   const words = lines.map((line) => `[${sheets.find((sheet) => sheet.id === line.characterId)?.name ?? "Unknown"}] ${line.content.slice(0, 600)}`);
   const reply = await read(partingReading({ party: present.map((sheet) => sheet.name), place, words }));
-  const found = reply === null ? null : parseParting(reply, present, lines.map((line) => line.content).join("\n"), place);
+  const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
+  const found = reply === null ? null : parseParting(reply, present, lines.map((line) => line.content).join("\n"), place, { english });
   if (!found) {
     return clear();
   }
-  updateParty(campaign.id, (current) => ({ ...current, parting: { ...found, at: lines.at(-1)?.seq ?? 0 } }));
+  updateParty(campaign.id, (current) => ({ ...current, parting: { ids: found.ids, to: placeOnRecord(campaign.id, found.to, place), at: lines.at(-1)?.seq ?? 0 } }));
 }
 
 // What the read found for the turn that is running, while it still holds:
@@ -209,9 +239,11 @@ export function clearParting(campaignId: string) {
 }
 
 // The turn ended with the parting its players asked for still unrecorded,
-// and their words named where the others went: the move the server makes for
-// it, or null. With no place named there is nowhere to put the scene, so the
-// party stays as the record has it.
+// and their words named a place on record as where the others went
+// (placeOnRecord): the move the server makes for it, or null. With no such
+// place there is nowhere to put the scene, so the party stays as the record
+// has it, and a narration that told an arrival is sent back to move_party
+// (turn.ts, the arrival check).
 export function partingOwed(campaign: Campaign): { name: string; characterIds: string[] } | null {
   const now = partingNow(campaign);
   return now?.to && !getActiveEncounter(campaign.id) ? { name: now.to, characterIds: now.goes.map((sheet) => sheet.id) } : null;
@@ -223,7 +255,10 @@ export function planPartyMove(campaign: Campaign, refs: unknown, to: string, fro
   const party = members(campaign);
   const away = getParty(campaign.id).away;
   const wanted = Array.isArray(refs) ? refs.filter((ref): ref is string => typeof ref === "string").map((ref) => ref.trim()) : [];
-  const said = party.filter((sheet) => wanted.some((ref) => ref === sheet.id || textKey(ref) === textKey(sheet.name))).map((sheet) => sheet.id);
+  // "everyone" is the whole party in play, wherever each of them is: the one
+  // call that puts a split party together (party-split-logic.ts EVERYONE).
+  const all = wanted.some((ref) => textKey(ref) === EVERYONE);
+  const said = party.filter((sheet) => all || wanted.some((ref) => ref === sheet.id || textKey(ref) === textKey(sheet.name))).map((sheet) => sheet.id);
   // The AI's move of "everyone", in a turn whose players parted the party
   // (readParting): a move of those who go.
   const parting = byPerson || said.length || samePlaceName(to, from) ? null : partingNow(campaign);
@@ -241,8 +276,37 @@ export function planPartyMove(campaign: Campaign, refs: unknown, to: string, fro
     ...heardSeqs(campaign.id, byPerson),
     now: getClock(campaign.id).instant,
     back: cameFrom(campaign.id),
+    // Whoever is elsewhere and has written that they go to this very place
+    // arrives with the scene (party-rejoin-logic.ts).
+    coming: away.length ? comingTo(away, listRecentMessages(campaign.id, 60), to) : [],
   });
-  return outcome.wasSplit || outcome.split ? { outcome, to, from: outcome.stayedAt, byPerson } : null;
+  return outcome.wasSplit || outcome.split ? { outcome, to, from: outcome.stayedAt, byPerson, undo: all && samePlaceName(to, from) } : null;
+}
+
+// A place a mistaken split made, taken off the map: nothing of the story
+// stands on it (no part of it is a place, nobody is recorded there, no shop
+// is kept there) and the party is not at it. A run's false "Through the
+// door" stayed on the map, in every later prompt and in the export.
+function unmakePlaces(campaign: Campaign, ids: readonly string[]): string[] {
+  const gone: string[] = [];
+  for (const id of ids) {
+    const place = getLocation(id);
+    if (!place || place.campaignId !== campaign.id || place.isCurrent) {
+      continue;
+    }
+    const key = textKey(place.name);
+    const held =
+      listLocations(campaign.id).some((other) => other.id !== id && textKey(other.parentName ?? "") === key) ||
+      listNpcs(campaign.id).some((npc) => textKey(npc.location) === key) ||
+      listShops(campaign.id).some((shop) => shop.locationId === id);
+    // Deleted the way the World tab deletes a place, so nothing the table's
+    // world document keeps about it is left pointing at nothing.
+    if (!held && unlinkLocation(campaign.id, id) && deleteWorldEntity(campaign.id, refOf("location", id))) {
+      publishPersisted(campaign.id, "location_removed", { locationId: id });
+      gone.push(place.name);
+    }
+  }
+  return gone;
 }
 
 // Who travels with the party on this move (src/lib/db/locations.ts): everyone
@@ -267,7 +331,7 @@ function waitingLines(campaignId: string, arrived: Record<string, number>, roste
 // The move, kept: who is away now, the table's line about it, and what the
 // storyteller is told. After the place has changed, so the line reads below
 // anything the move itself said.
-export function settlePartyMove(campaign: Campaign, move: PartyMove): string {
+export function settlePartyMove(campaign: Campaign, move: PartyMove, madeId: string | null = null): string {
   const { outcome, to, from } = move;
   const roster = listSheets(campaign.id);
   const gone = new Set(outcome.away.flatMap((group) => group.ids));
@@ -287,18 +351,26 @@ export function settlePartyMove(campaign: Campaign, move: PartyMove): string {
   const handed = !move.byPerson && Boolean(currentTurnId());
   const waiting = came && handed ? waitingLines(campaign.id, outcome.arrived, roster) : [];
   const clock = getClock(campaign.id).instant;
+  const madeBefore = getParty(campaign.id).made;
   const party = updateParty(campaign.id, (current) => ({
     ...current,
     // Whatever the players' words asked of this turn is recorded now.
     parting: null,
     away: outcome.away,
     cut: came && at ? { at, from: handed ? {} : outcome.arrived, behind: outcome.behind, clock } : current.cut,
+    // A place this move made while the party is apart is one only some of
+    // them went to; once they are together it is a place like any other.
+    made: outcome.split ? [...new Set([...current.made, ...(madeId ? [madeId] : [])])] : [],
   }));
   publishParty(campaign.id, party);
+  // The split taken back as a mistake: the places it made were never the
+  // story's.
+  const unmade = move.undo && !outcome.split ? unmakePlaces(campaign, madeBefore) : [];
   // Some of the party went and the rest stayed (issue 563): a moment a
   // companion holding a plan to slip away takes. Not a cut: nobody parted.
   const slipped = outcome.stayed.length && !came ? departureOpenings(campaign, "split").map(departureNote).filter(Boolean) : [];
-  return [moveNote(outcome, to, here, roster, waiting), ...slipped].filter(Boolean).join(" ");
+  const offMap = unmade.length ? `${nameList(unmade)} ${unmade.length === 1 ? "was" : "were"} only ever a place of that split, and ${unmade.length === 1 ? "is" : "are"} off the map.` : "";
+  return [moveNote(outcome, to, here, roster, waiting), offMap, ...slipped].filter(Boolean).join(" ");
 }
 
 // Someone away has come to the scene with no move_party saying so: their
@@ -332,20 +404,22 @@ export function sceneCutDue(campaign: Campaign, history: readonly CampaignMessag
   });
 }
 
-// GAME STATE's lines about the split, "" while the party is together and
-// stays so this turn.
-export function splitBlockFor(campaign: Campaign, sheets: readonly CharacterSheet[], place: string, history: readonly CampaignMessage[]): string {
+// GAME STATE's lines about the split, each "" while the party is together
+// and stays so this turn: who is away and where (`standing`), and the parting
+// the players' newest words bring (`parting`), which no turn before this one
+// could know.
+export function splitBlocksFor(campaign: Campaign, sheets: readonly CharacterSheet[], place: string, history: readonly CampaignMessage[]): { standing: string; parting: string } {
   const party = getParty(campaign.id);
   const now = partingNow(campaign, [...sheets]);
-  const parts = now ? partingBlock({ ids: now.stays.map((sheet) => sheet.id), to: now.to, at: 0 }, [...now.stays, ...now.goes]) : "";
+  const parting = now ? partingBlock({ ids: now.stays.map((sheet) => sheet.id), to: now.to, at: 0 }, [...now.stays, ...now.goes]) : "";
   if (!party.away.length) {
-    return parts;
+    return { standing: "", parting };
   }
   const gone = new Set(party.away.flatMap((group) => group.ids));
   const here = members(campaign, [...sheets]).map((sheet) => sheet.id).filter((id) => !gone.has(id));
   // Said on the reply that follows the cut, not on every one after it.
   const fresh = party.cut && !history.some((message) => message.authorType === "dm" && message.seq > (party.cut?.at ?? 0));
-  return [splitStateBlock({ here, place, away: party.away, roster: sheets, behind: fresh ? restCredit(party.cut, getClock(campaign.id).instant) : 0 }), parts].filter(Boolean).join(" ");
+  return { standing: splitStateBlock({ here, place, away: party.away, roster: sheets, behind: fresh ? restCredit(party.cut, getClock(campaign.id).instant) : 0 }), parting };
 }
 
 // A call that names someone who is not in the scene. A fight's own absentees

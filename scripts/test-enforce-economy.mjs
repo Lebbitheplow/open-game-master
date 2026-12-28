@@ -162,5 +162,41 @@ await test("a thing the table has no price for is traded at the price named", as
   assert.equal(purse(), 300);
 });
 
+await test("One keeper keeps one shop of a kind in a town: a second store named for them is asked again, with the shop they keep and where it stands.", async () => {
+  // The run's call (arc run 2026-12-26, cap 1292): open_shop "Hesta's
+  // Store", general, with no keeper, at the waterfront, while Hesta kept The
+  // Last Provisions on the market row of the same town.
+  // No generated townsfolk or shops: only what the calls below open.
+  const table = await openWorld({ gameSettings: { worldSimulation: false } });
+  table.addHero({ class: "rogue", level: 1 });
+  const npcs = await import("../src/lib/db/npcs.ts");
+  const shops = await import("../src/lib/db/shops.ts");
+  const move = async (name, partOf) => {
+    const out = await table.invoke("move_party", { name, visionClear: false, ...(partOf ? { partOf } : {}) });
+    assert.ok(out.ok, out.error);
+  };
+  const open = (args) => table.invoke("open_shop", { size: "town", ...args });
+  const names = () => shops.listShops(table.campaignId).map((shop) => shop.name).sort();
+  npcs.upsertNpc({ campaignId: table.campaignId, name: "Hesta Ashcombe", trait: "has goods nobody asked where from" });
+  await move("Harrowmere market row", "Harrowmere");
+  assert.ok((await open({ name: "The Last Provisions", kind: "general", keeper: "Hesta Ashcombe" })).ok);
+  await move("Harrowmere waterfront", "Harrowmere");
+
+  const second = await open({ name: "Hesta's Store", kind: "general" });
+  assert.equal(second.retry, true, JSON.stringify(second));
+  assert.match(second.error, /Hesta Ashcombe already keeps "The Last Provisions" \(general\) at Harrowmere market row/);
+  const named = await open({ name: "Waterfront Goods", kind: "general", keeper: "Hesta Ashcombe" });
+  assert.equal(named.retry, true, "the keeper named outright, under any shop name");
+  assert.deepEqual(names(), ["The Last Provisions"], "nothing was opened");
+
+  // Another kind of shop, a shop that is nobody's, and a shop in another town are opened.
+  assert.ok((await open({ name: "Hesta's Forge", kind: "smith" })).ok, "another kind");
+  assert.ok((await open({ name: "The Fish Stall", kind: "general" })).ok, "no keeper, and no name of hers");
+  await move("Dried Cove");
+  assert.ok((await open({ name: "Hesta's Store", kind: "general" })).ok, "another town");
+  assert.deepEqual(names(), ["Hesta's Forge", "Hesta's Store", "The Fish Stall", "The Last Provisions"]);
+  table.close();
+});
+
 world.close();
 finish();

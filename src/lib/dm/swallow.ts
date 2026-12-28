@@ -49,6 +49,8 @@ import { rollEnemySave } from "@/lib/dm/forced-save";
 import { dieParts, dieSaid, foeTarget, nameTarget, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { currentActor, turnInHand } from "@/lib/dm/acting-party";
 import { textKey } from "@/lib/language/text-logic";
+import { HURLED } from "@/lib/dm/attack-choice-rules";
+import { conditionUntargetable } from "@/lib/srd/condition-effect-queries";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
@@ -85,11 +87,58 @@ const insideOf = (party: Party | null) => {
 
 const swallowerName = (id: string) => getEnemy(id)?.displayName ?? "the creature that swallowed them";
 
+// Why nothing reaches a creature that is not here (Hurl Through Hell,
+// Banishment, Maze, Blink), or that a Resilient Sphere seals in; else null.
+export function awayWords(name: string, conditions: string[]): string | null {
+  const gone = conditionUntargetable(conditions);
+  if (!gone) {
+    return null;
+  }
+  return isConditionNamed(gone, HURLED)
+    ? `${name} is being hurled through the lower planes and cannot be reached until it returns at the end of the warlock's next turn.`
+    : isConditionNamed(gone, "banished")
+      ? `${name} is banished to another plane and cannot be reached until the spell ends.`
+      : `${name} is ${gone} and nothing from outside reaches it until the spell ends.`;
+}
+
+// The spells whose seal stands on this plane, where Dispel Magic takes it: a
+// sphere of force on the board, a prison ("a dispel magic spell can end the
+// spell only if it is cast as a 9th-level spell, targeting either the prison
+// or the special component used to create it", SRD 5.1, Imprisonment). A
+// creature banished or lost in a maze leaves nothing here to aim at.
+const SEALED_HERE = ["enclosed", "imprisoned"];
+
+// Two creatures on the Ethereal Plane are beside each other there.
+const onEtherealPlane = (conditions: string[]) => conditions.some((entry) => isConditionNamed(entry, "ethereal", "blinked"));
+
 // Total cover (SRD 5.1): a swallowed creature "has total cover against
 // attacks and other effects outside" its swallower, and reaches only it from
 // in there. Null when `from` may reach `to`; else the refusal. `from` null is
 // an effect with no creature behind it (a trap's): it is outside too.
-export function swallowCover(from: Party | null, to: Party): string | null {
+//
+// So is a creature that is not here at all: hurled through the lower planes,
+// banished, lost in a maze, sealed in a sphere (condition-effect-queries.ts
+// conditionUntargetable). Only the attack and spell doors asked that, so a
+// familiar, a shove or an ally's Help still reached a creature the Fiend's
+// warlock had sent through hell. Every door that asks for cover asks both.
+// Nor does one that is away reach anybody here, whatever it does: a dragon
+// sealed in a sphere breathed fire on the party outside it.
+//
+// `dispels`: Dispel Magic, which is aimed at the spell and not the creature.
+export function swallowCover(from: Party | null, to: Party, dispels = false): string | null {
+  const target = from?.id !== to.id ? read(to) : null;
+  const source = target && from ? read(from) : null;
+  if (target && !(source && onEtherealPlane(source.conditions) && onEtherealPlane(target.conditions))) {
+    const sealed = dispels && isConditionNamed(conditionUntargetable(target.conditions) ?? "", ...SEALED_HERE);
+    const away = sealed ? null : awayWords(target.name, target.conditions);
+    if (away) {
+      return away;
+    }
+    const gone = source ? conditionUntargetable(source.conditions) : null;
+    if (source && gone) {
+      return `${source.name} is ${gone}, and nothing it does reaches ${target.name} until that ends.`;
+    }
+  }
   const toInside = insideOf(to);
   const fromInside = insideOf(from);
   if (toInside && fromInside !== toInside) {
@@ -103,9 +152,9 @@ export function swallowCover(from: Party | null, to: Party): string | null {
 
 // The same, from ids alone (a spell's reach, a healer's touch): a
 // character's sheet or a creature's row, whichever the id names.
-export function swallowCoverBetween(fromId: string, toId: string): string | null {
+export function swallowCoverBetween(fromId: string, toId: string, dispels = false): string | null {
   const to = partyOf(toId);
-  return to ? swallowCover(partyOf(fromId), to) : null;
+  return to ? swallowCover(partyOf(fromId), to, dispels) : null;
 }
 
 // The refusal a tool returns when an act would cross a swallower's wall, or

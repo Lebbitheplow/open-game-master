@@ -98,6 +98,8 @@ expect("Signet Ring", "gear-signet-ring");
 // these drew boots, an ioun stone, a belt, gloves and a horn before.
 for (const name of ["Boot knife", "Stone tablet", "Belt buckle", "Glove puppet", "Horn bow", "Candle holder"]) expect(name, "item-gear");
 expect("Stone Staff", "magic-staff");
+// A magic staff may be swung as a quarterstaff; its picture stays the staff.
+expect("Splinter Staff", "magic-staff");
 expect("Feather Token", "magic-feather");
 for (const [name, key] of [["Ring of keys", "magic-ring"], ["Bag of flour", "magic-bag"], ["Gem (50 gp)", "magic-gem"], ["Bottle, glass", "magic-bottle"], ["Cape de voyage", "magic-cloak"]]) expect(name, key);
 // The potion's name comes first or last as the GM writes it.

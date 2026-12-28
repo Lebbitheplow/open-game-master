@@ -6,8 +6,10 @@
 // with page numbers. Original content (no published book's words), built
 // with pdf-lib so the suites need no binary fixture.
 
+import { readFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
+import fontkit from "@pdf-lib/fontkit";
+import { decodePDFRawStream, degrees, PDFArray, PDFDict, PDFDocument, PDFName, PDFRawStream, rgb, StandardFonts } from "pdf-lib";
 
 const crcTable = Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -265,4 +267,253 @@ export async function oldSchoolPdf() {
   creature("Starved Grey Ooze", "AC 8 [11], HD 3* (13hp), Att 1 x touch (2d8), THAC0 17 [+2], MV 10' (3'), SV D12 W13 P14 B15 S16 (2), ML 12, AL Neutral, XP 50");
   creature("Skeleton", "AC 7 [12], HD 1 (4hp), Att 1 x weapon (1d6), THAC0 19 [0], MV 60' (20'), SV D12 W13 P14 B15 S16 (1), ML 12, AL Chaotic, XP 10");
   return Buffer.from(await doc.save());
+}
+
+// A short one-shot, laid out as small publishers lay them out: titles set
+// with a drop shadow (printed twice), the credits before anything else, the
+// background inside an "Introduction", scenes with titles and no numbers,
+// a GM's sidebar in the same tinted box as the read-aloud text, and a hero's
+// sheet at the back whose skills include History. Original content. `faces`
+// sets it in typefaces of its own ({ prose, title }, font files' bytes).
+export async function oneShotPdf({ faces } = {}) {
+  const doc = await PDFDocument.create();
+  doc.setTitle("The Salt Lantern");
+  if (faces) doc.registerFontkit(fontkit);
+  const serif = await (faces ? doc.embedFont(faces.prose, { subset: true }) : doc.embedFont(StandardFonts.TimesRoman));
+  const bold = await (faces ? doc.embedFont(faces.title, { subset: true }) : doc.embedFont(StandardFonts.HelveticaBold));
+  let page;
+  let y;
+  const open = () => {
+    page = doc.addPage([W, H]);
+    y = 730;
+  };
+  const title = (text, size) => {
+    page.drawText(text, { x: 55.2, y: y - 1.2, size, font: bold, color: rgb(0.6, 0.6, 0.6) });
+    page.drawText(text, { x: 54, y, size, font: bold });
+    y -= size * 1.6;
+  };
+  const prose = (text, boxed = false) => {
+    const lines = [];
+    let line = "";
+    for (const word of text.split(/\s+/)) {
+      const next = line ? `${line} ${word}` : word;
+      if (serif.widthOfTextAtSize(next, 10) > 480 && line) {
+        lines.push(line);
+        line = word;
+      } else line = next;
+    }
+    lines.push(line);
+    if (boxed) page.drawRectangle({ x: 48, y: y - lines.length * 12.5 + 4, width: 500, height: lines.length * 12.5 + 12, color: rgb(0.91, 0.86, 0.75) });
+    for (const entry of lines) {
+      page.drawText(entry, { x: 56, y, size: 10, font: serif });
+      y -= 12.5;
+    }
+    y -= boxed ? 20 : 10;
+  };
+
+  open();
+  y = 560;
+  title("The Salt Lantern", 36);
+  prose("A fourth/fifth level adventure for a single evening.");
+  open();
+  title("Credits", 22);
+  prose("Lead designer: A. Writer. Editor: B. Reader. Layout and art director: C. Setter. Cartography: D. Mapper. Playtesters: the whole harbour. Copyright the authors, all rights reserved. Published by nobody at all, for the sake of a test that reads it.");
+  open();
+  title("Introduction", 22);
+  prose("This adventure is written for one evening of play. It can be set on any coast the Game Master likes.");
+  title("Background", 15);
+  prose("Ten years ago the lighthouse keeper Orsolya Venn put out the lamp on the night the grain fleet came home, because the smugglers of Cold Quay had taken her son. Forty sailors drowned on the Teeth.");
+  prose("The smugglers never gave the boy back. Orsolya walked into the sea with the lamp in her arms, and she has burned beneath the water ever since, calling ships onto the rocks until somebody tells her where he lies.");
+  // Words leaning in a font with no italic of its own.
+  page.drawText("They call the light the Salt Lantern.", { x: 56, y, size: 10, font: serif, ySkew: degrees(10) });
+  y -= 24;
+  title("Adventure Hook", 15);
+  prose("The harbour master of Cold Quay offers two hundred gold pieces to anyone who can say why three ships in a month have steered straight for the Teeth in clear weather.");
+  prose("Running the adventure: the characters should reach the lighthouse before midnight, and the Game Master decides how rough the sea is on the way.", true);
+  open();
+  title("A Light Under the Water", 22);
+  prose("The adventure begins on the quay at dusk, as a fourth ship turns toward the rocks while its crew stand smiling at the rail.");
+  prose("A green light swells beneath the black water, and for a moment you smell lamp oil and hear a woman calling a name you do not know.", true);
+  title("The Drowned Stair", 22);
+  prose("The lighthouse door is barred with driftwood. Inside, the stair goes down where it should go up, and every step below the seventh is under the sea.");
+  title("What the Smugglers Kept", 22);
+  prose("In the cellar of the Gull and Anchor the party can find the boy's sea chest, his letters, and the name of the man who buried him.");
+  open();
+  title("Conclusion", 22);
+  prose("If Orsolya learns where her son lies she lets the lamp go out for good. If she is destroyed instead, the Teeth stay dark and the drowned go on calling.");
+  open();
+  title("Maren, Sea-Born Scout", 22);
+  title("History", 15);
+  prose("Add your Intelligence modifier and your proficiency bonus when you try to recall lore about old wars, lost kingdoms and the great families of the coast.");
+  return doc.save();
+}
+
+// A one-shot whose battle maps carry their squares on the page and not in the
+// picture: lines ruled over it, letters and numbers along its edges, a
+// caption with the size, or one of the three alone. Small titles inside each
+// place, and at the end a numbered list beside a picture that is no map.
+// Original content.
+export const PRINTED_MAPS = [
+  { title: "The Ferry Landing", squares: 12, ruled: true, lettered: true, caption: "12 \u00d7 12 grid | 5 ft. per square | North is up. Entry F12; ferryman D7; bell rope F3-F4; way out A1/B1. Crates give half cover." },
+  { title: "The Bell House", squares: 12, lettered: true, caption: "Entry A12; the bell L1" },
+  { title: "The Long Pier", squares: 8, ruled: true, caption: "Each square is 10 feet." },
+  { title: "The Ice Cave", squares: 14, caption: "14 x 14 squares" },
+];
+export async function printedGridPdf() {
+  const doc = await PDFDocument.create();
+  doc.setTitle("The Bell Under the Ice");
+  const serif = await doc.embedFont(StandardFonts.TimesRoman);
+  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  // Ground with nothing regular in it: noise from the place, never a line.
+  const ground = (seed) => png(240, 240, (x, y) => {
+    const n = Math.sin((x >> 3) * 12.9898 + (y >> 3) * 78.233 + seed) * 43758.5453;
+    const v = Math.floor((n - Math.floor(n)) * 50);
+    return Math.hypot(x - 120, y - 110) < 60 ? [70 + v, 90 + v, 120 + v] : [130 + v, 120 + v, 100 + v];
+  });
+  let page;
+  let y;
+  const prose = (text, size = 10) => {
+    let line = "";
+    for (const word of [...text.split(/\s+/), null]) {
+      const next = word === null ? "" : line ? `${line} ${word}` : word;
+      if (word === null || serif.widthOfTextAtSize(next, size) > 500) {
+        page.drawText(line, { x: 42, y, size, font: serif });
+        y -= size * 1.3;
+        line = word ?? "";
+      } else line = next;
+    }
+    y -= 8;
+  };
+  const open = (title) => {
+    page = doc.addPage([W, H]);
+    page.drawText(title, { x: 42, y: 717, size: 26, font: bold });
+    y = 690;
+  };
+  open("The Bell Under the Ice");
+  prose("A one-hour adventure for one character of 1st level. The river has frozen in midsummer, and a bell is ringing somewhere beneath it. The ferryman's daughter followed the sound yesterday and has not come home, and nobody in the village will say why the old bell was sunk.");
+  for (const [index, map] of PRINTED_MAPS.entries()) {
+    open(map.title);
+    prose("Frost climbs the posts while the player watches, and something under the ice keeps time with the bell.");
+    const side = 336;
+    const [left, base] = [138, 278];
+    const cell = side / map.squares;
+    page.drawImage(await doc.embedPng(ground(index)), { x: left, y: base, width: side, height: side });
+    if (map.ruled) {
+      for (let at = 0; at <= map.squares; at += 1) {
+        page.drawLine({ start: { x: left + at * cell, y: base }, end: { x: left + at * cell, y: base + side }, thickness: 0.5 });
+        page.drawLine({ start: { x: left, y: base + at * cell }, end: { x: left + side, y: base + at * cell }, thickness: 0.5 });
+      }
+    }
+    if (map.lettered) {
+      for (let at = 0; at < map.squares; at += 1) {
+        const letter = String.fromCharCode(65 + at);
+        const number = String(at + 1);
+        page.drawText(letter, { x: left + (at + 0.5) * cell - serif.widthOfTextAtSize(letter, 8) / 2, y: base + side + 5, size: 8, font: serif });
+        page.drawText(number, { x: left - 6 - serif.widthOfTextAtSize(number, 8), y: base + side - (at + 0.5) * cell - 3, size: 8, font: serif });
+      }
+    }
+    page.drawText(map.caption, { x: 42, y: 254, size: 9.8, font: serif });
+    y = 230;
+    page.drawText("SETUP", { x: 42, y, size: 9, font: bold });
+    y -= 16;
+    prose("The player comes in from the south. Anyone who listens hears the bell a moment before it rings.");
+    page.drawText("CHOICE", { x: 42, y, size: 9, font: bold });
+    y -= 16;
+    prose("Cross the ice quickly and be heard, or go round by the bank and arrive after dark.");
+  }
+  open("What the River Keeps");
+  prose("The ferryman tells the truth in six pieces, one for every hour that he is kept from sleeping, and never in the same order twice.");
+  page.drawImage(await doc.embedPng(ground(9)), { x: 138, y: 470, width: 140, height: 160 });
+  for (let at = 0; at < 6; at += 1) page.drawText(String(at + 1), { x: 124, y: 614 - at * 26, size: 9, font: serif });
+  page.drawText("The ferryman", { x: 180, y: 455, size: 9, font: serif });
+  return Buffer.from(await doc.save());
+}
+
+// Two typefaces at hand that the PDF reader does not compare letters with
+// (glyph-ink.ts KNOWN_FACES).
+export const ownFaces = () => ({
+  prose: readFileSync(new URL("../../node_modules/pdfjs-dist/standard_fonts/LiberationSans-BoldItalic.ttf", import.meta.url)),
+  title: readFileSync(new URL("../../public/assets/fonts/book/book-display.ttf", import.meta.url)),
+});
+
+// The same book as a "print friendly" copy printed to PDF on a Mac: every
+// font cut down to the shapes used, numbered from 33 in the order they came,
+// and nothing anywhere saying which letter a number is. `oneByte:
+// false` keeps pdf-lib's own two-byte numbering, as other printers write it.
+export async function withoutLetters(bytes, { oneByte = true } = {}) {
+  const doc = await PDFDocument.load(bytes);
+  const { context } = doc;
+  const get = (dict, key) => dict.lookup(PDFName.of(key));
+  for (const [ref, font] of context.enumerateIndirectObjects()) {
+    if (!(font instanceof PDFDict) || get(font, "Subtype") !== PDFName.of("Type0")) continue;
+    font.delete(PDFName.of("ToUnicode"));
+    if (!oneByte) continue;
+    const drawn = get(font, "DescendantFonts").lookup(0, PDFDict);
+    const descriptor = get(drawn, "FontDescriptor");
+    const file = Buffer.from(decodePDFRawStream(get(descriptor, "FontFile2")).decode());
+    const glyphs = file.readUInt16BE(tableOf(file, "maxp").offset + 4);
+    const widths = new Array(glyphs - 1).fill(0);
+    const listed = get(drawn, "W");
+    for (let index = 0; index < listed.size(); index += 2) {
+      const first = listed.lookup(index).asNumber();
+      listed.lookup(index + 1, PDFArray).asArray().forEach((width, at) => {
+        if (first + at > 0) widths[first + at - 1] = width.asNumber();
+      });
+    }
+    context.assign(
+      descriptor.get(PDFName.of("FontFile2")),
+      context.flateStream(numbered(file, glyphs)),
+    );
+    descriptor.set(PDFName.of("Flags"), context.obj(4));
+    context.assign(ref, context.obj({ Type: "Font", Subtype: "TrueType", BaseFont: get(font, "BaseFont"), FirstChar: 33, LastChar: 32 + widths.length, Widths: widths, FontDescriptor: drawn.get(PDFName.of("FontDescriptor")) }));
+  }
+  if (oneByte) {
+    for (const [ref, stream] of context.enumerateIndirectObjects()) {
+      if (!(stream instanceof PDFRawStream) || stream.dict.has(PDFName.of("Subtype")) || stream.dict.has(PDFName.of("Length1"))) continue;
+      const text = Buffer.from(decodePDFRawStream(stream).decode()).toString("latin1");
+      if (!/> Tj/.test(text)) continue;
+      const renumbered = text.replace(/<([0-9A-Fa-f]+)> Tj/g, (_, hex) => `<${hex.replace(/.{4}/g, (code) => (parseInt(code, 16) + 32).toString(16).padStart(2, "0"))}> Tj`);
+      context.assign(ref, context.flateStream(Buffer.from(renumbered, "latin1")));
+    }
+  }
+  return doc.save();
+}
+
+function tableOf(file, name) {
+  for (let index = 0; index < file.readUInt16BE(4); index += 1) {
+    const at = 12 + index * 16;
+    if (file.toString("latin1", at, at + 4) === name) return { offset: file.readUInt32BE(at + 8), length: file.readUInt32BE(at + 12) };
+  }
+  throw new Error(`no ${name} table`);
+}
+
+// The font file with a table naming its shapes by number alone, the first
+// shape 33: what a Mac's printer driver writes.
+function numbered(file, glyphs) {
+  const map = Buffer.alloc(12 + 262);
+  map.writeUInt16BE(1, 2);
+  map.writeUInt16BE(1, 4);
+  map.writeUInt32BE(12, 8);
+  map.writeUInt16BE(262, 14);
+  for (let glyph = 1; glyph < glyphs; glyph += 1) map[18 + 32 + glyph] = glyph;
+  const count = file.readUInt16BE(4);
+  const tables = Array.from({ length: count }, (_, index) => {
+    const name = file.toString("latin1", 12 + index * 16, 16 + index * 16);
+    const { offset, length } = tableOf(file, name);
+    return [name, file.subarray(offset, offset + length)];
+  }).concat([["cmap", map]]).sort(([a], [b]) => (a < b ? -1 : 1));
+  const head = Buffer.alloc(12 + tables.length * 16);
+  file.copy(head, 0, 0, 4);
+  head.writeUInt16BE(tables.length, 4);
+  const body = [];
+  let at = head.length;
+  tables.forEach(([name, data], index) => {
+    head.write(name, 12 + index * 16, "latin1");
+    head.writeUInt32BE(at, 20 + index * 16);
+    head.writeUInt32BE(data.length, 24 + index * 16);
+    const padded = Buffer.concat([data, Buffer.alloc((4 - (data.length % 4)) % 4)]);
+    body.push(padded);
+    at += padded.length;
+  });
+  return Buffer.concat([head, ...body]);
 }

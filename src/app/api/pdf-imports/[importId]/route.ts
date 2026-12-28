@@ -13,6 +13,7 @@ import { getDatabase } from "@/lib/db/core";
 import { resumeIfStranded, startImportJob } from "@/lib/pdf-import/job";
 import { landImport } from "@/lib/pdf-import/land";
 import { importView, reviewView } from "@/lib/pdf-import/view";
+import { turnPictures } from "@/lib/pdf-import/picture-turn-logic";
 import { applyMatches } from "@/lib/pdf-import/matches";
 import { chooseMatches, optionDetail } from "@/lib/pdf-import/match-logic";
 import { isSrdCreature, srdCreatures } from "@/lib/pdf-import/srd-match";
@@ -56,6 +57,9 @@ export async function GET(request: Request, { params }: Params) {
 const patchSchema = z.object({
   // Records ticked in or out, by key.
   include: z.record(z.string().max(120), z.boolean()).default({}),
+  // Pictures taken for the wrong thing: a map that is an illustration, or
+  // the other way round, by the record's key.
+  pictures: z.record(z.string().max(120), z.enum(["map", "art"])).default({}),
   // The workshop's name.
   title: z.string().trim().min(1).max(70).optional(),
   // A document's licence, as the GM says it (src/lib/provenance): its
@@ -80,6 +84,7 @@ export async function PATCH(request: Request, { params }: Params) {
     const include = parsed.data.include[record.key];
     if (include !== undefined) record.include = include;
   }
+  turnPictures(draft, parsed.data.pictures);
   if (parsed.data.title) draft.title = parsed.data.title;
   if (parsed.data.licence && draft.format) draft.licence = parsed.data.licence;
   const choices = parsed.data.matches;

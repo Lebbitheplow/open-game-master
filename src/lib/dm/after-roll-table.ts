@@ -78,8 +78,9 @@ export type AfterRollRow = {
   // The feature's name as a sheet holds it, and as the card and the logs say it.
   feature: string;
   cost: AfterRollCost;
-  // The counter a "counter" row spends.
+  // The counter a "counter" row spends, and how much of it (one, unless said).
   counter?: string;
+  price?: number;
   // Spending it takes the holder's reaction.
   reaction: boolean;
   kinds: readonly AfterRollKind[];
@@ -96,6 +97,8 @@ export type AfterRollRow = {
   // A hit with a melee attack only (Touch of Death), or with a weapon
   // (Violent Attraction).
   hitBy?: "melee" | "weapon";
+  // Only a spell's attack roll (Seeking Spell).
+  spellAttack?: boolean;
   // The Hand deals no card for it: one played after the roll had landed
   // spent a use and changed nothing (hand-spells.ts, hand-options.ts).
   // use_resource still takes it, for a roll that cannot wait.
@@ -213,6 +216,23 @@ export const AFTER_ROLL_ROWS = [
     cardOnly: true,
     label: "Master Duelist: roll again with advantage",
     note: "Spend your use of Master Duelist: roll this attack again with advantage, and the new roll stands.",
+  },
+  {
+    // Seeking Spell (Metamagic): 2 sorcery points roll a spell's missed attack
+    // roll again.
+    id: "seeking_spell",
+    feature: "Metamagic: Seeking Spell",
+    cost: "counter",
+    counter: "sorcery_points",
+    price: 2,
+    reaction: false,
+    kinds: ["attack"],
+    whose: "own",
+    spellAttack: true,
+    effect: "reroll",
+    when: "short",
+    label: "Seeking Spell: roll it again",
+    note: "Spend 2 sorcery points: roll this spell attack again, and the new roll stands.",
   },
   {
     // Flash of Genius (Artificer 7): the artificer's reaction adds their

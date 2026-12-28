@@ -244,6 +244,8 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
       notes: entity.notes,
       fields: entity.fields,
       aliases: entity.aliases,
+      // ODM's own extension: how the name is said (say.ts).
+      say: entity.odmSay,
       wfId: id,
     });
     records.push({
@@ -319,6 +321,10 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
       linkedMapId: wfKey(pin.linkedMapId),
       notes: pin.notes,
     })),
+    // ODM's own extension: the World Health findings the author left
+    // (silence.ts). One about an entry the file does not hold names no ref
+    // and is dropped by the floor.
+    silences: list(world.odmHealthSilences, LIMITS.silences).map(rec).map((silence) => ({ kind: silence.kind, refs: list(silence.entityIds, 4).map(refOfWf), row: wfKey(silence.rowId) })),
   });
 
   const stories = new Map(list(world.stories, 40).map(rec).map((story) => [wfKey(story.id), str(story.name, 80)]));
@@ -389,6 +395,7 @@ export function writeWorldForge(input: {
   const entityImages: Record<string, string> = {};
   for (const record of input.records) if (record.portrait) entityImages[idOf(record.ref)] = record.portrait;
   const storyId = "st_odm_board";
+  const silences = doc.silences.filter((silence) => silence.refs.every((ref) => live.has(ref)));
   return {
     version: 4,
     exportedAt: input.now,
@@ -415,6 +422,9 @@ export function writeWorldForge(input: {
       ...(record.shelf === "lore" && record.entry.article && record.entry.article !== record.text ? { odmOlderText: record.entry.article } : {}),
       hiddenTruth: record.entry.hiddenTruth,
       notes: record.entry.notes,
+      // ODM's extension, written only for an entry that has one: how its
+      // name is said (say.ts). Other readers ignore it.
+      ...(record.entry.say ? { odmSay: record.entry.say } : {}),
       tags: record.tags,
       canon: record.entry.canon,
       // ODM's extension, written only when it says something: a lore entry
@@ -486,5 +496,9 @@ export function writeWorldForge(input: {
       castEntityIds: [],
     })),
     media: { entityImages, mapBackgrounds: input.mapImages },
+    // ODM's extension, written only when there are any: the World Health
+    // findings the author left, each by the ids this file gives the entries
+    // and the row it is about. WorldForge reads past it.
+    ...(silences.length ? { odmHealthSilences: silences.map((silence) => ({ kind: silence.kind, entityIds: silence.refs.map(idOf), ...(silence.row ? { rowId: silence.row } : {}) })) } : {}),
   };
 }

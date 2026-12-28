@@ -293,7 +293,8 @@ export const SRD_TAIL_ROWS: Record<string, SpellMech> = {
     },
     noDamage: true,
     repeat: "action",
-    note: "Pass condition: unconscious (Asleep: ends on damage), frightened (Panicked: it Dashes away) or sickened (disadvantage on attacks and checks, a WIS save at the end of each turn). Each later turn the caster's action targets another creature with no slot.",
+    sparesSaved: true,
+    note: "Pass condition: unconscious (Asleep: ends on damage), frightened (Panicked: it Dashes away) or sickened (disadvantage on attacks and checks, a WIS save at the end of each turn). Each later turn the caster's action targets a creature with no slot, never one that has saved against this casting.",
   },
   sunbeam: {
     resolution: "save",
@@ -410,8 +411,8 @@ export const SRD_TAIL_ROWS: Record<string, SpellMech> = {
     // the next long rest while the story said it was lifted.
     // So is "one reduction to one of the target's ability scores": a
     // shadow's drained Strength (src/lib/srd/ability-drain-logic.ts).
-    cures: { conditions: ["exhaustion", "charmed", "petrified", "cursed", "indefinite madness", "max hp reduced", "ability reduced"] },
-    note: "Ends one: a level of exhaustion, charmed, petrified, a curse, an indefinite madness, a reduced hit point maximum or a reduced ability score (name it in variant: max hp reduced, ability reduced).",
+    cures: { conditions: ["exhaustion", "charmed", "petrified", "cursed", "indefinite madness", "max hp reduced", "ability reduced", "insane (contact other plane)"] },
+    note: "Ends one: a level of exhaustion, charmed, petrified, a curse, an indefinite madness, a reduced hit point maximum, a reduced ability score or Contact Other Plane's insanity (name it in variant: max hp reduced, ability reduced, insane).",
   },
   "remove curse": {
     resolution: "buff",
@@ -426,6 +427,11 @@ export const SRD_TAIL_ROWS: Record<string, SpellMech> = {
     riders: { hpTiers: [{ atMost: 100, conditions: [], dies: true }] },
     note: "No save: a creature with 100 hit points or fewer dies; one with more is untouched.",
   },
+  glibness: {
+    resolution: "buff",
+    buff: { condition: "glibness", target: "self", rounds: HOUR },
+    note: "For an hour a d20 below 15 counts as 15 on each of their Charisma checks (the server counts it), and magic that would tell whether they speak the truth says they do.",
+  },
   "mind blank": {
     resolution: "buff",
     buff: { condition: "mind blank", target: "ally", rounds: DAY },
@@ -433,8 +439,8 @@ export const SRD_TAIL_ROWS: Record<string, SpellMech> = {
   },
   foresight: {
     resolution: "buff",
-    buff: { condition: "foresight", target: "ally", rounds: 8 * HOUR },
-    note: "Advantage on attack rolls, checks and saves, and attacks against it have disadvantage, for 8 hours (the server applies all of it).",
+    buff: { condition: "foresight", target: "ally", rounds: 8 * HOUR, onlyLatest: true },
+    note: "Advantage on attack rolls, checks and saves, attacks against it have disadvantage, and it cannot be surprised, for 8 hours (the server applies all of it). A second casting ends the first.",
   },
 
   // ---- creatures, not damage ----

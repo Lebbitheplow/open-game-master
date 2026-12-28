@@ -6,6 +6,7 @@
 
 import { namesPattern, textKey } from "../language/text-logic.ts";
 import { withoutOocLabels } from "./ooc-question.ts";
+import { withoutEngineTalk } from "./engine-talk-logic.ts";
 import { cutPieces, emphasisSpans, enoughLeft, QUOTE, quotedText, setPiece, speechMarkLeft, UNSPOKEN_MARKS, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 import { ARC_MARKER, DM_TOOL_NAME_PATTERN, withoutRollMarkers, withoutWithdrawnPassage } from "./tool-text.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
@@ -367,9 +368,12 @@ export function createOrphanCloserFilter() {
 // lines, tool talk and fight bookkeeping the table never read.
 // `party` are the party's characters by name, for the label a reply may open
 // on (withoutLineLabels).
+// The engine's words in the story's voice go first of all, while an
+// out-of-character answer still carries its label (engine-talk-logic.ts): it
+// may well speak of the rules.
 export function tableNarrationParts(parts: readonly string[], names: readonly string[], language: TableLanguage, party: readonly string[] = [], spelling: { names: readonly string[]; written: readonly string[] } = { names: [], written: [] }): string[] {
   return withoutRepeatedSentences(
-    parts.map((part) => withoutOrphanClosers(withoutForeignScript(withoutTableSelfTalk(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutCompanionLabel(withoutOocLabels(withoutWithdrawnPassage(part))), party)), names, language)), language), language, [...names, ...party, ...spelling.names], spelling.written))),
+    parts.map((part) => withoutOrphanClosers(withoutForeignScript(withoutTableSelfTalk(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutCompanionLabel(withoutOocLabels(withoutEngineTalk(withoutWithdrawnPassage(part), language))), party)), names, language)), language), language, [...names, ...party, ...spelling.names], spelling.written))),
   );
 }
 
@@ -607,6 +611,24 @@ export function speechVarietyNote(line: string): string {
 // inscription it found and "The Mark of Ash." once the paste was gone.
 export function repeatsEarlierNarration(text: string, earlier: readonly string[]): boolean {
   return earlier.some((previous) => repeatsNarration(text, previous)) || repeatsPassages(text, earlier);
+}
+
+// What a reply that repeats an earlier passage still tells that is new: the
+// paragraphs of it that are no repeat on their own, or "" when too little is
+// left to be a telling of the turn (a line or two). The rescue that copies an
+// earlier passage twice used to stop the turn with an error the player read
+// (play run 38, K1#31: a rest and a Constitution roll, then the old scene
+// again); a new tail of the copy now stands, and with none the turn is
+// answered from what its tools did (empty-turn.ts), never with an error.
+const FRESH_MIN_WORDS = 15;
+
+export function freshPartOfRepeat(text: string, earlier: readonly string[]): string {
+  const kept = text
+    .split(/\n{2,}/)
+    .map((paragraph) => paragraph.trim())
+    .filter((paragraph) => paragraph && !repeatsEarlierNarration(paragraph, earlier) && !earlier.some((previous) => previous.includes(paragraph)));
+  const fresh = kept.join("\n\n");
+  return (fresh.match(WORD) ?? []).length >= FRESH_MIN_WORDS && !repeatsEarlierNarration(fresh, earlier) ? fresh : "";
 }
 
 // How many of the GM's newest passages a reply is held against.

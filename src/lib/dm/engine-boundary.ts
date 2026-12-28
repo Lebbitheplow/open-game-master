@@ -14,8 +14,8 @@
 
 import type { NarrationClaim } from "./claims-logic.ts";
 import type { MadeRoll } from "./rolls.ts";
-import { FIGHT_BEGUN_NOTE, THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_ROUND_HEADING, THIS_TURN_HEADING } from "../prompt-boundary.ts";
-import { textKey, WORD_CHAR } from "../language/text-logic.ts";
+import { FIGHT_BEGUN_NOTE, RIGHT_NOW_HEADING, THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_ROUND_HEADING, THIS_TURN_HEADING } from "../prompt-boundary.ts";
+import { textKey, WORD_CHAR, words } from "../language/text-logic.ts";
 import { splitParts } from "./action-parts-logic.ts";
 import { isLanguageNote } from "./table-language-logic.ts";
 import { withoutLeadingStopWords } from "../language/language.ts";
@@ -48,7 +48,7 @@ The server is the rules engine and you are its voice. It rolls the dice, adjudic
 - Conditions and durations. Conditions land, tick, and expire through their tools, on characters and enemies alike. Never narrate one taking hold or lifting without the call that records it.
 - XP and level. The server awards XP and reports when a level-up is available. You never set a level, hit points, armor class, or a level's features and spells yourself: the player levels up from their sheet. A lasting gift the story grants is a story feature through update_sheet, and a spell the story teaches is learn_spell.
 - Gold and inventory. Coins, loot, purchases, and items move through their tools, which refuse what a purse cannot cover. Never let money or gear change hands in narration alone.
-- The weather and the hour. The clock and the sky in GAME STATE are what the world is doing; time passes through travel, rests and pass_time, and the sky rolls with it. Never narrate a dusk or a storm the state does not show.
+- The weather and the hour. The clock and the sky in GAME STATE are what the world is doing; minutes pass by themselves, hours through travel, rests and pass_time, and the sky rolls with it. Never narrate a dusk or a storm the state does not show.
 - Faction standing. The party's reputation with each faction moves only through adjust_reputation; a member's welcome and the DCs they set follow it.
 - Shop prices. What a shelf asks and pays is the server's; purchase and haggle move the coin and the goods. Never quote a price of your own.
 If a tool result has not come back, the thing it decides has NOT happened yet: call the tool, or write around it. If a tool refuses on the rules (refused "rules"), the game says no and nothing was tried: tell them plainly why and what they can do, never as a spell that fizzles or an act that fails unless the result says the attempt was made; if it marks the error retry, nothing happened and the fix is yours: send the call again fixed, or, when it says to ask the player, ask and wait, never choosing for them, or go on without the part it names and tell them that part did not apply, and never narrate the refused call. If an expected number is simply absent, proceed without it and never fabricate the value. Enemy stat-block numbers exist so you can run the fight and are never spoken aloud.`;
@@ -87,7 +87,14 @@ export type CreatureFact = {
   // Goblin 2) make every claim about "the goblin" unattributable, so the whole
   // key is skipped.
   ambiguous: boolean;
+  // Each creature under this key by the name the engine prints, with what is
+  // known of it: three drowned sailors share one key, and a death told of
+  // "the drowned sailor" is ruled against the ones this turn's calls touched
+  // (ruleClaims). `touched`: a result of this turn named it.
+  members?: Map<string, CreatureMember>;
 };
+
+export type CreatureMember = { hp: number | null; maxHp: number | null; dead: boolean; downed: boolean; touched: boolean };
 
 export type AttackFact = {
   display: string;
@@ -108,7 +115,10 @@ export type AttackFact = {
 // (dm/narration-guard.ts). It is what makes a claim checkable on a turn
 // whose tools said nothing about a creature: a kill narrated with no call
 // at all, or a hit on an attack the engine refused.
-export type LiveEnemy = { id: string; name: string; hp: number; maxHp: number; status: string };
+// `heldBy`: the party character who holds it in a grapple, by name, as the
+// board has it now: what a grapple told as broken is ruled against
+// (brokenGrapples).
+export type LiveEnemy = { id: string; name: string; hp: number; maxHp: number; status: string; heldBy?: string };
 // The attacks the acting combatant's turn rolled before this DM reply
 // (action-budget.ts TurnBudget.struck): a player's later word in the same
 // turn gets narration that may recall them ("your blade already bit").
@@ -292,12 +302,24 @@ function recordCreature(
   display: string,
   update: { hp?: number | null; maxHp?: number | null; dead?: boolean; downed?: boolean },
   language: TableLanguage,
+  // From one of this turn's results (the default), or only from the board as
+  // it stands (false).
+  touched = true,
 ) {
   const key = normalizeCreatureName(display, language);
   if (key.length < 3) {
     return;
   }
   const existing = creatures.get(key);
+  const members = existing?.members ?? new Map<string, CreatureMember>();
+  const member = members.get(display) ?? { hp: null, maxHp: null, dead: false, downed: false, touched: false };
+  members.set(display, {
+    hp: update.hp ?? member.hp,
+    maxHp: update.maxHp ?? member.maxHp,
+    dead: member.dead || update.dead === true,
+    downed: member.downed || update.downed === true,
+    touched: member.touched || touched,
+  });
   if (!existing) {
     creatures.set(key, {
       display,
@@ -306,6 +328,7 @@ function recordCreature(
       dead: update.dead === true,
       downed: update.downed === true,
       ambiguous: false,
+      members,
     });
     return;
   }
@@ -620,7 +643,7 @@ export function resolveOutcomes(
         hp: enemy.hp,
         maxHp: enemy.maxHp,
         dead: enemy.status === "dead",
-      }, language);
+      }, language, false);
     }
   }
 
@@ -666,7 +689,8 @@ export function resolveOutcomes(
 export type Contradiction = {
   // "card": a card from the Hand no call carried out (issue 570), which goes
   // back to its player; nothing in the prose is quoted for it.
-  kind: "hit" | "miss" | "death" | "number" | "spell" | "card";
+  // "hold": a grapple the prose breaks while the board keeps it.
+  kind: "hit" | "miss" | "death" | "number" | "spell" | "card" | "hold";
   detail: string;
   clause: string;
   // A spell's: who the prose has casting it, so the one their player asked
@@ -692,6 +716,28 @@ function allowedNumbers(outcomes: ResolvedOutcomes, of: "damage" | "healing" = "
     allowed.add(sum);
   }
   return allowed;
+}
+
+// Several foes under one name ("Drowned Sailor 1", "2" and "3" are all "the
+// drowned sailor" to a narrator): a death or a drop told of that name was
+// never ruled on, so in a fight with two of a kind nothing was checked. A
+// sailor at 5 hit points "folds into the silt ... then stills. That leaves
+// the burning one", and the table believed one foe was left while two stood
+// (four times in three rounds of one fight, full arc run 2026-12-26). The
+// claim is about the ones this turn's calls touched, or about any of them
+// when it touched none: it contradicts when every one of those stands with
+// hit points left. One of them dead or down may be the one meant, and a
+// corpse from an earlier turn may be the one described: then nothing is
+// said. Returns the standing ones as words, or null.
+function namesakesStanding(creature: CreatureFact): string | null {
+  const members = [...(creature.members ?? [])];
+  const touched = members.filter(([, member]) => member.touched);
+  const judged = touched.length ? touched : members;
+  if (!judged.length || judged.some(([, member]) => member.dead || member.downed || member.hp === null || member.hp <= 0)) {
+    return null;
+  }
+  const names = judged.map(([name, member]) => `${name} at ${member.hp}${member.maxHp === null ? "" : `/${member.maxHp}`} HP`);
+  return `${names.join(" and ")} ${judged.length === 1 ? "is" : "are"}`;
 }
 
 export function ruleClaims(claims: readonly NarrationClaim[], outcomes: ResolvedOutcomes): Contradiction[] {
@@ -779,7 +825,18 @@ export function ruleClaims(claims: readonly NarrationClaim[], outcomes: Resolved
             clause: claim.quote,
           });
         }
-        if (!creature || creature.ambiguous || creature.dead || creature.downed) {
+        if (creature?.ambiguous) {
+          const standing = namesakesStanding(creature);
+          if (standing) {
+            add({
+              kind: "death",
+              detail: `${standing} still up, but the narration ${claim.kind === "dies" ? "kills" : "drops"} one of them; a blow that leaves a foe standing is told as one it takes and stays up from`,
+              clause: claim.quote,
+            });
+          }
+          break;
+        }
+        if (!creature || creature.dead || creature.downed) {
           break;
         }
         if (creature.hp === null || creature.hp <= 0) {
@@ -974,6 +1031,43 @@ export function unfledFoePrompt(foes: readonly FleeingFoe[]): string {
   return `[System] Your narration takes ${names} out of the fight${quote ? ` ("${quote}")` : ""}, but you never called enemy_flees, so ${many ? "they are" : "it is"} still on the board, with ${many ? "their turns" : "its turn"} in the initiative order. For each one leaving the fight now, call enemy_flees with its enemyId from GAME STATE, then narrate from the result: it says whether it got away (a foe goes on its own turn, and a blow on the way out may stop it). For one that stays, or that the result keeps in the fight, call no tool for it and tell the moment again with it still in the fight.`;
 }
 
+// A grapple the prose breaks while the board holds it: "The thrall's hands
+// come free of Grusha's grip", then "slips free of her grip", then "staggers
+// free of Grusha's grip", three narrations running, with no escape tried and
+// the thrall grappled on the board the whole time (full arc run 2026-12-26).
+// The reader has no claim for it, so this is read from the words, at an
+// English table: a sentence that names the holder and has someone come free
+// or loose of a grip, while the board still has that foe held by them after
+// every call of the turn. A try, a wish or a denial breaks nothing ("strains
+// to pull free of her grip", "cannot break loose"). A table in another
+// language keeps what it has today.
+const FREE_OF_HOLD = /\b(?:slip|break|come|came|pull|tear|twist|stagger|wrench|wriggle|rip|jerk|work|get|got|is|are)(?:s|es|ed|ing)?\s+(?:(?:itself|himself|herself|themselves|its \p{L}+|his \p{L}+|her \p{L}+)\s+)?(?:free|loose)\s+(?:of|from)\b/iu;
+const NOT_FREED = /\b(?:to|tries|try|trying|tried|cannot|can't|can’t|could not|couldn't|couldn’t|fails?|failing|failed|not|never|without|unless|if|before|almost|nearly)\s+(?:\p{L}+\s+){0,2}$/iu;
+
+export function brokenGrapples(text: string, live: LiveState | null, language: TableLanguage): Contradiction[] {
+  const held = (live?.enemies ?? []).filter((enemy) => enemy.heldBy && enemy.status === "alive" && enemy.hp > 0);
+  if (language !== "english" || !held.length) {
+    return [];
+  }
+  const found: Contradiction[] = [];
+  for (const sentence of text.match(/[^.!?\n]+[.!?]*/g) ?? []) {
+    const freed = FREE_OF_HOLD.exec(sentence);
+    if (!freed || NOT_FREED.test(sentence.slice(0, freed.index)) || /["\u201c\u201d\u00ab\u00bb]/.test(sentence)) {
+      continue;
+    }
+    const prose = textKey(sentence);
+    const grip = held.find((enemy) => words(enemy.heldBy ?? "").some((name) => name.length >= 3 && prose.split(" ").includes(textKey(name))));
+    if (grip && !found.some((entry) => entry.clause === sentence.trim())) {
+      found.push({
+        kind: "hold",
+        detail: `${grip.name} is still grappled by ${grip.heldBy} on the board and no escape was rolled this turn, but the narration has it come free; tell it still held`,
+        clause: sentence.trim(),
+      });
+    }
+  }
+  return found;
+}
+
 // ---------------------------------------------------------------------------
 // Part 5: blows landed in prose alone
 // ---------------------------------------------------------------------------
@@ -1017,6 +1111,7 @@ export function unrolledFigure(
       isLanguageNote(message) ||
       message.content.startsWith(THIS_MOMENT_HEADING) ||
       message.content.startsWith(THIS_ROUND_HEADING) ||
+      message.content.startsWith(RIGHT_NOW_HEADING) ||
       message.content.startsWith(THIS_TURN_HEADING) ||
       message.content.startsWith(THIS_FIGHT_HEADING) ||
       message.content.startsWith(FIGHT_BEGUN_NOTE)
@@ -1146,6 +1241,25 @@ export function unmovedArrivalPrompt(
   }
   const named = arrival.place ? ` (${arrival.place})` : "";
   return `[System] Your narration has the party arrive somewhere new ("${arrival.quote}"), but nothing moved them: the map still has them at ${here}, so the map and the story disagree. If they did get there, call move_party with the place's name${named} (characterIds for only those who went, when the party splits up), then narrate the arrival from its result. If they are not there yet (still on the way, held up, turned back), or the place is only a part of ${here}, tell the moment again as it is, without the arrival.`;
+}
+
+// The send-back above needs a call with tools after it. An arrival the turn's
+// last narration told has none, and neither has one told after the turn's one
+// send-back was spent: the party rowed out onto the lake, walked back to the
+// ferry house and went down to the scriptorium stairs in the story while the
+// map kept them where they had been, through a night's rest and a chapter
+// (full arc run 2026-12-26). The narration that stands is read for it at the
+// end of the turn (narration-guard.ts) and the next turn's GM reads this
+// note, as for a fight the story started (unstartedFightNote). The server
+// does not make the move itself: a place only seen, misread as reached, would
+// put the whole party on a wrong map. Whole within a fact's length.
+export const UNMOVED_ARRIVAL = "Unmoved arrival from";
+
+export function unmovedArrivalNote(arrival: Extract<NarrationClaim, { kind: "arrived" }>, here: string): string {
+  const note = (words: string) =>
+    `Your last narration had the party reach ${arrival.place || "a new place"} ("${words}"), but nothing moved them: the map still has them at ${here}. If they are there, call move_party with that place before anything else; if they are not, tell it so and leave the map.`;
+  const room = FACT_MAX_CHARS - note("").length;
+  return note(arrival.quote.length > room ? `${arrival.quote.slice(0, Math.max(0, room - 3))}...` : arrival.quote);
 }
 
 // The tools that pass the time a rest or an hour takes: a call that ran and

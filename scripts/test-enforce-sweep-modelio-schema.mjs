@@ -30,7 +30,7 @@ process.env.DM_THINKING = "0";
 
 const { openWorld } = await import("./lib/enforce-world.mjs");
 const { suite } = await import("./lib/enforce-harness.mjs");
-const { fakeModel, reply } = await import("./lib/enforce-narrator.mjs");
+const { call, fakeModel, reply } = await import("./lib/enforce-narrator.mjs");
 const { toolUniverse, lintTool, keywordCensus, toolShape, everythingOn } = await import("./lib/sweep-modelio-tools.mjs");
 
 const { test, gap, finish } = suite("test-enforce-sweep-modelio-schema");
@@ -440,6 +440,62 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `with the notes the call is ${noted.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// A prepared fight names its leader (issue 1501, ruling 3): the same busiest
+// table, its four goblins laid from a plan that names one of them. The mark
+// is the engine's own: a column on the enemy that morale, the rally and the
+// wits read. The storyteller is told nothing of it and has no tool or field
+// for it, so the call costs what the same fight costs unprepared.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  applyTemplateExtras(
+    tableWorld.campaign(),
+    tableWorld.owner.id,
+    insertEncounterTemplate({
+      campaignId: tableWorld.campaignId,
+      name: "The treeline",
+      enemies: busiest.fight,
+      battlefield: "",
+      map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+      notes: "",
+      extras: { leader: { slot: 1 } },
+      createdByUserId: tableWorld.owner.id,
+    }),
+  );
+  const named = listEnemies(tableWorld.encounter().id).filter((enemy) => enemy.leads);
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  // The mark itself, as a row or a view would carry it. (The words "leader"
+  // and "leads" are in every call already: the party has a lead.)
+  const said = ['leads\\":', "names it the leader", "prepared fight names"].filter((words) => sent.includes(words));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /leader|leads/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a prepared fight that names one of its four goblins the leader: call ${need} tokens, 0 of them for the leader, ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:prepared-fight-leader", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.equal(named.length, 1, "the plan's leader is marked on this table");
+    assert.deepEqual(said, [], "the storyteller's call says nothing of who leads");
+    assert.deepEqual(fields, [], "a named leader is no tool and no field of one");
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 // Morale in the game state (issue 1501, step 1): the same busiest table, in a
 // fight where every enemy has broken, which is the most the rule ever says:
 // one word on each enemy's line and the one line that tells the GM the fight
@@ -581,14 +637,25 @@ for (const table of TABLES) {
   const { WITS_WORDS } = await import("../src/lib/dm/intent.ts");
   const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
   const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
-  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
-  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
-  model.pointAt(tableWorld);
-  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
-  tableWorld.patch(heroes[1].id, { currentHp: 3 });
+  // The table set and the enemies' likely marks the GM's board shows, so the
+  // reading is live on it.
+  const stage = async () => {
+    const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+    const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+    model.pointAt(tableWorld);
+    await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+    tableWorld.patch(heroes[1].id, { currentHp: 3 });
+    return { tableWorld, heroes, badges: buildPlayerMapView(tableWorld.campaignId, tableWorld.owner.id)?.intents?.length ?? 0 };
+  };
+  // About one fight in thirty opens with every enemy out of the party's sight
+  // and no mark to show, which says nothing of the call: it is laid out again.
+  let staged = await stage();
+  for (let again = 0; again < 5 && staged.badges === 0; again += 1) {
+    staged.tableWorld.close();
+    staged = await stage();
+  }
+  const { tableWorld, heroes, badges } = staged;
   const fielded = listEnemies(tableWorld.encounter().id);
-  // The reading is live on this table: the GM's board shows the enemies' likely marks.
-  const badges = buildPlayerMapView(tableWorld.campaignId, tableWorld.owner.id)?.intents?.length ?? 0;
   model.script([reply({ text: "The moment holds. What do you do?" })]);
   await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
   const first = model.requests.find((body) => Array.isArray(body.tools));
@@ -610,6 +677,102 @@ for (const table of TABLES) {
     assert.ok(badges > 0, "the board shows the enemies' likely marks, so wits were read on this table");
     assert.deepEqual(said, [], "the storyteller's call says nothing of wits");
     assert.deepEqual(fields, [], "wits are no tool and no field of one");
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+// Leaders the party has to find (issue 1501, step 5): the same busiest table.
+// The study is a player's, pressed on a Hand card and rolled by the engine,
+// and the passive Perception of a rally is the engine's too: the storyteller
+// is offered no tool, no field and no word for either, so its call costs what
+// it cost before. What a fight pays is said once when it happens: a study's
+// result, and the sentence a rally's report ends on, here at its longest with
+// all four heroes catching who called.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { activePublicEncounter } = await import("../src/lib/db/encounter-view.ts");
+  const { studyNote, rallyNoticeNote } = await import("../src/lib/dm/leader-logic.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  const fielded = listEnemies(tableWorld.encounter().id);
+  // The reading is live on this table: the party's screens either mark a
+  // leader or are dealt the Study card.
+  const view = activePublicEncounter(tableWorld.campaignId);
+  const live = view?.leaderUnread === true || (view?.enemies ?? []).some((enemy) => enemy.leader);
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) + JSON.stringify(first.tools) : "";
+  const said = ["studies the enemy", "leads them", "marked as the leader", "who called", "name no leader"].filter((words) => sent.toLowerCase().includes(words));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /leader|study/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const leader = fielded[0].displayName;
+  const study = estimateTokens(studyNote("Hero 1", 14, { found: "leader", id: fielded[0].id, name: leader }));
+  const notice = estimateTokens(rallyNoticeNote(leader, heroes.map((_, index) => `Hero ${index + 1}`)));
+  const spare = need === null ? null : window - REPLY_FLOOR - need - study - notice;
+  budgetLines.push(
+    `48K trimmed, four heroes in a fight whose enemy the party can read for a leader: call ${need} tokens, 0 of them for the leader; when it happens a study says ${study} and a rally four heroes catch says ${notice} more, ${spare} spare of ${window - REPLY_FLOOR} after both`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:find-the-leader", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(live, "the party's screens mark a leader or deal the Study card, so the side was read on this table");
+    assert.deepEqual(said, [], "the storyteller's call says nothing of finding a leader");
+    assert.deepEqual(fields, [], "finding the leader is no tool and no field of one");
+    assert.ok(study > 0 && study <= 48, `a study's result is ${study} tokens`);
+    assert.ok(notice > 0 && notice <= 48, `the rally's notice is ${notice} tokens`);
+    assert.ok(spare >= 1_500, `with both said the call is ${need + study + notice} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+// Where the leader stands (issue 1501, step 5): the same busiest table with a
+// captain over the enemies, so the board stood a leader behind its own as the
+// fight opened. That is a trade of squares on the board and nothing else: the
+// storyteller's call has no tool and no field for it, and the board it is
+// sent is the one it was always sent.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { leaderOf } = await import("../src/lib/dm/morale-logic.ts");
+  const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/battle-maps.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight([...busiest.fight, { monster: "bandit-captain", count: 1 }], { heroFaces: { [heroes[0].id]: 20 } });
+  const fielded = listEnemies(tableWorld.encounter().id);
+  const leaderId = leaderOf(fielded.map((enemy) => ({ id: enemy.id, cr: enemy.cr })));
+  const tokens = listTokens(getBattleMapForEncounter(tableWorld.encounter().id).id);
+  const party = tokens.filter((token) => token.kind === "pc");
+  const tiles = (id) => {
+    const token = tokens.find((entry) => entry.refId === id);
+    return Math.min(...party.map((hero) => Math.max(Math.abs(hero.x - token.x), Math.abs(hero.y - token.y))));
+  };
+  const behind = leaderId !== null && fielded.every((enemy) => tiles(enemy.id) <= tiles(leaderId));
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /leader|stands/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a fight whose ${fielded.length} enemies opened with their captain stood behind them: call ${need} tokens, 0 of them for where it stands, ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:leader-stands", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(behind, "the board stood the captain behind the ones it leads, so the rule ran on this table");
+    assert.deepEqual(fields, [], "where a leader stands is no tool and no field of one");
     assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
@@ -691,6 +854,255 @@ for (const table of TABLES) {
     assert.ok(added <= said + 16, `the languages added ${added} tokens to the call; their words are ${said}`);
     assert.ok(spare >= 1_500, `with two languages in play the call is ${spoken.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
+}
+// Preferred weapons (issue 1500, step 3): the same busiest table, in a
+// prepared fight whose notes name the attack its enemies reach for. The pick
+// is the server's alone, made inside enemy_attack when the storyteller names
+// no attack, and the rule writes no word anywhere. So the call carries the
+// notes' own line as step 2 left it, and no tool and no field for the
+// preference.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { fightNote, fightNoteLine } = await import("../src/lib/dm/encounter-template-logic.ts");
+  const { preferredSwing } = await import("../src/lib/dm/preferred-attack.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const notes = "Shortbows from the treeline until the heroes close, then the scimitar.";
+  const line = fightNoteLine(fightNote(notes));
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  const template = insertEncounterTemplate({
+    campaignId: tableWorld.campaignId,
+    name: "The treeline",
+    enemies: busiest.fight,
+    battlefield: "",
+    map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+    notes,
+    extras: {},
+    createdByUserId: tableWorld.owner.id,
+  });
+  applyTemplateExtras(tableWorld.campaign(), tableWorld.owner.id, template);
+  // The blade first and the bow second on every block, whatever pack is
+  // loaded: the bow is then no creature's pick but by the notes.
+  getDatabase()
+    .prepare("UPDATE encounter_enemies SET stat_json = json_set(stat_json, '$.attacks', json(?)) WHERE encounter_id = ?")
+    .run(
+      JSON.stringify([
+        { name: "Scimitar", toHit: 4, damage: "1d6+2", type: "slashing", mode: "melee", reach: 5 },
+        { name: "Shortbow", toHit: 4, damage: "1d6+2", type: "piercing", mode: "ranged", range: { normal: 80, long: 320 } },
+      ]),
+      tableWorld.encounter().id,
+    );
+  const fielded = listEnemies(tableWorld.encounter().id);
+  // The reading is live on this table: what each enemy would reach for.
+  const preferring = fielded.filter((enemy) => preferredSwing(tableWorld.encounter(), enemy, heroes[0].id, enemy.stats.attacks, () => true)?.name === "Shortbow").length;
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const inJson = JSON.stringify(line).slice(1, -1);
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /prefer/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const needWithoutNote = first ? requestTokens(JSON.parse(sent.split(inJson).join("")), first.tools) : null;
+  const noteCost = need === null || needWithoutNote === null ? null : need - needWithoutNote;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a prepared fight whose notes name the attack ${preferring} of the ${fielded.length} enemies reach for: call ${need} tokens (${noteCost} of them the notes' own line, as before), 0 of them for the preference, ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:preferred-weapons", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.equal(preferring, fielded.length, "every enemy of this table reaches for the attack the notes name");
+    assert.ok(sent.includes(inJson), "the prepared fight's notes are in the first call of the turn, as step 2 left them");
+    assert.ok(noteCost <= estimateTokens(line) + 16, `the notes' line is ${estimateTokens(line)} tokens and took ${noteCost} of the call`);
+    assert.deepEqual(fields, [], "the preference is no tool and no field of one");
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+// How a Workshop creature fights (issue 1500; src/lib/dm/tactics-logic.ts):
+// the same busiest table, in a fight nobody prepared where every enemy says
+// how it fights at the full length the Workshop allows and no two say the
+// same, which is the most the line ever holds: it is cut at the length of a
+// prepared fight's notes. A fight of creatures that say nothing is the plain
+// table: it carries no line, so the field costs it nothing.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const { MONSTER_TACTICS_MAX, tacticsLine } = await import("../src/lib/dm/tactics-logic.ts");
+  const { TEMPLATE_NOTES_MAX } = await import("../src/lib/dm/encounter-template-logic.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const SAID = ["Shoots from the treeline and falls back", "Goes for whoever is casting and will not", "Keeps to the high ground and waits there", "Runs for the gate when the first one falls"].map((start) =>
+    `${start} ${"until the party closes, then draws steel ".repeat(6)}`.slice(0, MONSTER_TACTICS_MAX - 1).trimEnd().concat("."),
+  );
+  const measure = async (said) => {
+    const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+    const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+    model.pointAt(tableWorld);
+    await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+    if (said) {
+      // As a fight's copy of a Workshop creature holds it: on its block.
+      const write = getDatabase().prepare("UPDATE encounter_enemies SET stat_json = json_set(stat_json, '$.tactics', ?) WHERE id = ?");
+      listEnemies(tableWorld.encounter().id).forEach((enemy, index) => write.run(SAID[index % SAID.length], enemy.id));
+    }
+    const fielded = listEnemies(tableWorld.encounter().id);
+    const line = tacticsLine(fielded);
+    model.script([reply({ text: "The moment holds. What do you do?" })]);
+    await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+    const first = model.requests.find((body) => Array.isArray(body.tools));
+    const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+    const sent = first ? JSON.stringify(first.messages) : "";
+    const inJson = JSON.stringify(line).slice(1, -1);
+    const measured = {
+      profile: turn?.contextTrace?.profile?.name,
+      error: String(turn?.error ?? "").slice(0, 200),
+      need: first ? requestTokens(first.messages, first.tools) : null,
+      offered: first ? names(first.tools) : [],
+      enemies: fielded.length,
+      line,
+      carries: Boolean(line) && sent.includes(inJson),
+      // Anything of it anywhere else in the call (an enemy's own line, say).
+      elsewhere: line ? sent.split(inJson).join("").includes("until the party closes") : sent.includes("How these creatures fight"),
+      // The same call with the line taken out, read off one table (two
+      // tables' fights differ by chance: the prepared-fight-notes row).
+      needWithout: first && line ? requestTokens(JSON.parse(sent.split(inJson).join("")), first.tools) : null,
+    };
+    tableWorld.close();
+    return measured;
+  };
+  const plain = await measure(false);
+  const told = await measure(true);
+  const added = told.need === null || told.needWithout === null ? null : told.need - told.needWithout;
+  const said = estimateTokens(told.line);
+  const spare = told.need === null ? null : window - REPLY_FLOOR - told.need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a fight where all ${told.enemies} enemies say how they fight at full length: call ${told.need} tokens (${plain.need} with none saying it, ${added} added; the line itself is ${said}), ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:monster-tactics", () => {
+    assert.equal(plain.profile, "lean", `a ${window} window plays on the trimmed profile: ${plain.error}`);
+    assert.equal(told.profile, "lean", `a ${window} window plays on the trimmed profile: ${told.error}`);
+    assert.ok(plain.need !== null && told.need !== null, `a turn was refused for room: ${plain.error} ${told.error}`);
+    assert.equal(plain.line, "", "creatures that say nothing write a line");
+    assert.equal(plain.elsewhere, false, "a fight of creatures that say nothing carries the line's words");
+    assert.equal(told.carries, true, "how the creatures fight is in the first call of the turn");
+    assert.equal(told.elsewhere, false, "it is said once, in its own line");
+    assert.ok(told.line.endsWith("..."), "four kinds at full length are cut to the length of a fight's notes");
+    assert.ok(told.line.length <= TEMPLATE_NOTES_MAX + 110, `the line is ${told.line.length} characters`);
+    assert.deepEqual(told.offered, plain.offered, "the line costs the call a tool");
+    assert.ok(added <= said + 16, `the line added ${added} tokens to the call; the line itself is ${said}`);
+    assert.ok(spare >= 1_500, `with the line the call is ${told.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+// Everything the 0.51 pull requests put in the prompt, at one table: the rows
+// above measure each alone. A private secret and ties from both ends in
+// WorldForge, a leader of a faction, two Workshop languages at full length
+// spoken by who is here, and in the fight a prepared plan with its notes full
+// and its leader named, over creatures that also say how they fight (the
+// notes take that line's place). The trimmed set on 48K, the full set on
+// 64K, and the shop table on the compact set at the narration floor.
+{
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
+  const { insertFaction } = await import("../src/lib/db/factions.ts");
+  const { upsertNpc } = await import("../src/lib/db/npcs.ts");
+  const { getWorldDoc, revealSecret, saveWorldDoc } = await import("../src/lib/db/world-forge.ts");
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { fightNote, fightNoteLine, TEMPLATE_NOTES_MAX } = await import("../src/lib/dm/encounter-template-logic.ts");
+  const LONGEST = ["Rivermouth", "Saltmarsh"].map((word) => ({
+    name: `${word} trade tongue of the old ferries`.slice(0, 40).trim(),
+    speakers: "Ferry crews, toll keepers and the reed cutters who live along the lower river",
+    sound: 'Soft and rolling, with long vowels: "sela" is water, "orrun" is a boat, "venn" is thank you and "tasca" is a toll.',
+  }));
+  const spoken = LONGEST.map((language) => language.name);
+  const notes = "Skirmish from the treeline; never close with armoured foes; scatter when the shaman drops. ".repeat(10).slice(0, TEMPLATE_NOTES_MAX);
+  const measure = async (window, table) => {
+    process.env.OPENAI_COMPAT_CONTEXT = String(window);
+    const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...(table.fight ? everythingOn({ gameSettings: {} }).gameSettings : {}) } });
+    const { campaignId } = tableWorld;
+    const heroes = table.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+    const [mira, ivo] = ["Mira", "Ivo"].map((name) => upsertNpc({ campaignId, name, trait: "keeps the ferry and its tolls", location: "The ford" }));
+    const court = insertFaction(campaignId, { name: "The Reed Court", goal: "hold every crossing of the river" });
+    const link = (id, from, to, label) => ({ id, from, to, label, veracity: "hidden", oneway: false, rank: "" });
+    saveWorldDoc(campaignId, {
+      ...getWorldDoc(campaignId),
+      links: [link("l1", `npc:${mira.id}`, `npc:${ivo.id}`, "parent of"), link("l2", `npc:${mira.id}`, `faction:${court.id}`, "leads")],
+      secrets: [{ id: "s0", title: "Who paid for the ferry", subject: `npc:${mira.id}`, notes: "The toll buys the silence of the lower river.", knownBy: [`npc:${mira.id}`, `npc:${ivo.id}`], partyKnows: false }],
+    });
+    assert.ok(!("error" in revealSecret(campaignId, "s0", { title: "Who paid", body: "The Court did." }, [heroes[0].id])), "the secret was not told");
+    for (const { name, speakers, sound } of LONGEST) {
+      createHomebrew(tableWorld.owner.id, { kind: "language", name, data: { desc: "x".repeat(2_000), speakers, sound } });
+    }
+    getDatabase().prepare("UPDATE character_sheets SET proficiencies_json = json_set(proficiencies_json, '$.languages', json(?)) WHERE id = ?").run(JSON.stringify(spoken), heroes[0].id);
+    model.pointAt(tableWorld);
+    if (table.fight) {
+      await tableWorld.beginFight(table.fight, { heroFaces: { [heroes[0].id]: 20 } });
+      getDatabase()
+        .prepare("UPDATE encounter_enemies SET stat_json = json_set(stat_json, '$.languages', ?, '$.tactics', ?) WHERE encounter_id = ?")
+        .run(spoken.join(", "), "Shoots from the treeline and falls back until the party closes.", tableWorld.encounter().id);
+      applyTemplateExtras(tableWorld.campaign(), tableWorld.owner.id, insertEncounterTemplate({
+        campaignId, name: "The treeline", enemies: table.fight, battlefield: "",
+        map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+        notes, extras: { leader: { slot: 1 } }, createdByUserId: tableWorld.owner.id,
+      }));
+    }
+    // Two calls: what the first one's result adds must not have the second
+    // refused for room.
+    model.script([reply({ calls: [call("recall_story", { query: "the ferry" })] }), reply({ text: "The moment holds. What do you do?" })]);
+    // In the fight the goblins speak the languages; at the shop a line names them.
+    await model.turn(tableWorld, table.fight ? table.line : `${table.line} I ask Mira of it in ${spoken.join(" and in ")}.`, heroes[0].id, heroes[0].userId);
+    const first = model.requests.find((body) => Array.isArray(body.tools));
+    const turn = getDmTurn(getLatestDmTurnId(campaignId));
+    const inFight = Boolean(tableWorld.encounter());
+    const answered = model.requests.filter((body) => Array.isArray(body.tools)).length;
+    const sent = first ? first.messages.map((message) => String(message.content)).join("\n") : "";
+    const richest = turn?.contextTrace?.profile?.name === "compact"
+      ? names(turnModule.compactTurnTools(tableWorld.campaign(), inFight, false, turnModule.profileSignals(tableWorld.campaign(), listSheets(campaignId), inFight), turn.contextTrace.profile.intent).tools)
+      : [];
+    const told = ["Only Hero 1: Who paid for the ferry", "leads The Reed Court", "child of Mira", ...LONGEST.map((language) => `- ${language.name} (${language.speakers})`), ...(table.fight ? [fightNoteLine(fightNote(notes))] : [])];
+    const need = first ? requestTokens(first.messages, first.tools) : null;
+    tableWorld.close();
+    return {
+      profile: turn?.contextTrace?.profile?.name,
+      error: String(turn?.error ?? "").slice(0, 200),
+      need,
+      answered,
+      spare: need === null ? null : window - REPLY_FLOOR - need,
+      missing: told.filter((words) => !sent.includes(words)),
+      tacticsToo: sent.includes("Shoots from the treeline"),
+      shed: first ? richest.filter((name) => !names(first.tools).includes(name)) : [],
+    };
+  };
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  for (const [id, window, profile, table, floor] of [
+    ["lean-48k", windowFlag(48_000), "lean", busiest, 1_500],
+    ["full-64k", 64_000, "full", busiest, 3_000],
+    [`compact-${windowLabel(windowFlag(MIN_NARRATION_WINDOW)).toLowerCase()}-shop`, windowFlag(MIN_NARRATION_WINDOW), "compact", TABLES.find((table) => table.id === "shop-words-fighter-1"), COMPACT_SPARE],
+  ]) {
+    const all = await measure(window, table);
+    budgetLines.push(`${id}, every new text of 0.51 at one table: call ${all.need} tokens, ${all.spare} spare of ${window - REPLY_FLOOR}`);
+    budgetRows += 1;
+    await budgetRow(`budget:${id}:all-of-0-51`, () => {
+      assert.equal(all.profile, profile, `a ${window} window plays on the ${profile} profile: ${all.error}`);
+      assert.ok(all.need !== null, `the turn was refused for room: ${all.error}`);
+      assert.ok(all.answered >= 2 && !all.error, `the turn's second call was refused for room: ${all.error}`);
+      assert.deepEqual(all.missing, [], "the first call of the turn left out some of what the table holds");
+      assert.equal(all.tacticsToo, false, "how the creatures fight is told beside the plan's notes");
+      assert.deepEqual(all.shed, [], "the first call of the turn gave up tools its compact set offers");
+      assert.ok(all.spare >= floor, `the call is ${all.need} tokens: ${all.spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves, under ${floor}`);
+    });
+  }
 }
 model.close();
 process.env.OPENAI_COMPAT_CONTEXT = "16384";

@@ -1,4 +1,5 @@
 import { boardPcStyles } from "@/lib/addons/pc-styles";
+import { conditionTruesightFeet } from "@/lib/srd/condition-effect-queries";
 import { formSenses } from "@/lib/srd/mt-srd-form-senses";
 import { visibleWalk } from "@/lib/battlemap/confirmed-walk";
 import { speedCannotBeReduced } from "@/lib/srd/genre-b-post-apocalyptic";
@@ -69,6 +70,7 @@ import { windStepOn } from "@/lib/dm/jump-reach";
 import { undoableMove, undoOffer } from "@/lib/battlemap/move-undo";
 import { knownTerrain, shownTerrain, stepsInto } from "@/lib/battlemap/unseen";
 import { partyFinds } from "@/lib/battlemap/view-unseen";
+import { partyLeaderFacts } from "@/lib/dm/leader-side";
 import { viewIntents } from "@/lib/battlemap/view-intents";
 import { viewParts } from "@/lib/battlemap/view-parts";
 import type { AuraTone, PlayerMapView } from "@/lib/battlemap/view-types";
@@ -132,8 +134,17 @@ export function sheetDarkvisionTiles(sheet: CharacterSheet): number {
 }
 
 // Every sense a character has, from race and feature names (Blind Fighting,
-// Devil's Sight, Ghostly Gaze, a homebrew "blindsight 30 ft" feature).
+// Devil's Sight, Ghostly Gaze, a homebrew "blindsight 30 ft" feature), and
+// the truesight a spell on them gives (True Seeing), which an attack and a
+// check already saw by (attack-light.ts characterSenses) while the fog of
+// war hid the dark from it. A worn form keeps the spell's too.
 export function sheetSenses(sheet: CharacterSheet): Senses {
+  const seeing = Math.floor(conditionTruesightFeet(sheet.conditions ?? []) / 5);
+  const own = ownSenses(sheet);
+  return seeing > own.truesight ? { ...own, truesight: seeing } : own;
+}
+
+function ownSenses(sheet: CharacterSheet): Senses {
   const worn = formSenses(sheet);
   if (worn) {
     return worn;
@@ -399,6 +410,12 @@ export function buildPlayerMapView(
   // Sides (src/lib/dm/combatant.ts): who is an ally of this viewer, and the
   // rim of a creature fighting on the side its kind does not.
   const sides = tokenSides(encounter);
+  // Who leads the enemy, as the party knows it (leader-side.ts): the fight's
+  // own list says the same of the same rows (encounter-view.ts).
+  const led =
+    encounter.status === "active" && encounter.kind !== "scene"
+      ? partyLeaderFacts(encounter, [...enemiesById.values()], new Set(tokens.filter((token) => token.hidden).map((token) => token.refId)))
+      : null;
   const viewerSide = sheet ? sides({ kind: "pc", refId: sheet.id }) : "party";
   // Who a figure is, for its flat face and a 3D view's model, read after the
   // filter below so a figure a viewer may not see carries nothing to them
@@ -466,6 +483,8 @@ export function buildPlayerMapView(
       stamp: token.stamp ?? "",
       ...lookOf(token),
       ...offSide(token, sides(token)),
+      ...(token.kind === "enemy" && led?.leaderId === token.refId && (gmSees || led.known) ? { leader: true as const } : {}),
+      ...(token.kind === "enemy" && led?.leaderId === token.refId && gmSees && !led.known ? { leaderUnfound: true as const } : {}),
     }));
 
   // Reachable tiles for click-to-move, only when the player may move now.

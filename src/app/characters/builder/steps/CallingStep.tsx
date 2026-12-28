@@ -5,7 +5,7 @@ import { GameTerm } from "@/components/ui/GameTerm";
 import { textKey } from "@/lib/language/text-logic";
 import { InfoButton, InfoDialog } from "@/components/ui/InfoDialog";
 import { describeFeature, describeSkill } from "@/lib/help";
-import { classFeatureName, contentName } from "@/lib/content/names";
+import { classFeatureName, contentName, subclassName } from "@/lib/content/names";
 import { builderSpeaks } from "@/lib/i18n/translate";
 import { useClassFeatureText } from "@/lib/classes/use-feature-text";
 import { firstSentence } from "@/lib/help/rules-text";
@@ -326,7 +326,7 @@ export function CallingStep({
                       t("A specialization within your class.")}
                   </span>
                   <InfoButton
-                    label={subclass}
+                    label={locale === "zh" ? subclassName(klass?.id ?? "", subclass, locale) : subclass}
                     text={chosenArchetype?.desc || subclassBlurb(klass?.id ?? "", subclass) || undefined}
                     reference={
                       chosenArchetype ? { kind: "archetypes", slug: chosenArchetype.id } : undefined
@@ -392,7 +392,7 @@ export function CallingStep({
         <StepPanel
           title={
             derived.multiclass
-              ? t("What your {class} gains by its level {level}", { class: klass?.name.toLowerCase() ?? "", level: primaryLevel })
+              ? t("What your {class} gains by its level {level}", { class: locale === "zh" && klass ? contentName("classes", klass.name, locale) : klass?.name.toLowerCase() ?? "", level: primaryLevel })
               : t("What you gain at level {level}", { level: effectiveLevel })
           }
           help={t("Tap any name to read what it does. Racial traits and background perks are added on top when the character is saved.")}

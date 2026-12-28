@@ -38,12 +38,14 @@ export type RallyCreature = {
   broken: boolean;
   rallied: boolean;
   hears: boolean;
+  // Its prepared fight names it the leader (EncounterEnemy.leads).
+  leads?: boolean;
 };
 
 // The creature that may rally the side: its leader, while it stands and its
 // own nerve holds ("a leader or officer who held"). Null for a side with no
 // leader, and for one whose leader is down or has broken.
-export function rallyLeader(side: ReadonlyArray<Pick<RallyCreature, "id" | "cr" | "standing" | "broken">>): string | null {
+export function rallyLeader(side: ReadonlyArray<Pick<RallyCreature, "id" | "cr" | "standing" | "broken" | "leads">>): string | null {
   const leaderId = leaderOf(side);
   return side.find((creature) => creature.id === leaderId && creature.standing && !creature.broken)?.id ?? null;
 }
@@ -143,10 +145,13 @@ export function rallyReport(leaderName: string, help: number, rolled: readonly R
 
 // The line the table reads when the engine plays the rally for a leader
 // whose turn nobody played: who called, and how it went, with no numbers.
-export function rallyLine(leaderName: string, rolled: readonly RallyRoll[]): string {
+// `leaderName`: null for a leader the party has not found (issue 1501, step
+// 5, leader-logic.ts), whose call the table hears without being told whose
+// it was.
+export function rallyLine(leaderName: string | null, rolled: readonly RallyRoll[]): string {
   const back = rolled.filter((entry) => entry.back).map((entry) => entry.name);
   const stayed = rolled.filter((entry) => !entry.back).map((entry) => entry.name);
-  const parts = [`${leaderName} rallies its side.`];
+  const parts = [leaderName ? `${leaderName} rallies its side.` : "A voice among the enemy calls its side back."];
   if (back.length) {
     parts.push(`${listed(back)} ${back.length === 1 ? "turns" : "turn"} back to fight.`);
   }

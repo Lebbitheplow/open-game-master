@@ -1,4 +1,5 @@
 import type { LentRoll } from "@/lib/srd/genre-a-lent";
+import { GLIB_NOTE, glibFloor } from "@/lib/srd/glib-tongue";
 import { juryRigged } from "@/lib/dm/genre-cc-a-fixer";
 import { listedAgainst, named } from "@/lib/dm/roll-about";
 import { LUCK_SPEND, computeAbilityScore, INSPIRATION_SPEND, toolProficiencyBonus } from "@/lib/dm/roll-riders";
@@ -821,7 +822,7 @@ function resolveUnfloored(
     ...(exhaustion.note ? [exhaustion.note] : []),
     ...riders.inspirationNotes,
     ...effects.notes,
-    ...(helped ? ["spends the Help their ally gave them: advantage"] : []),
+    ...(helped ? [extras?.helper ? `with ${extras.helper.name}'s help: advantage (the Help they gave is spent)` : "spends the Help their ally gave them: advantage"] : []),
     ...(untrainedHelper ? [`${untrainedHelper}'s Help gives nothing here: they are not trained with ${args.tool}`] : []),
     ...riders.notes,
     ...(bond ? [bond.note] : []),
@@ -907,7 +908,7 @@ function resolveUnfloored(
     // Silver Tongue, Ear for Deceit: a skill's own floor (authored-effects-more.ts).
     // Starry Form's Dragon: a floor on every Intelligence and Wisdom check.
     // Ear for Deceit's floor holds only on a check about a lie (args.about).
-    const floor = Math.max(reliable ? 10 : 0, mightFloor ?? 0, authoredCheckFloor(sheet, skill.id, checkAbility, named(args.about)), calculated ? 20 : 0);
+    const floor = Math.max(reliable ? 10 : 0, mightFloor ?? 0, authoredCheckFloor(sheet, skill.id, checkAbility, named(args.about)), glibFloor(sheet, checkAbility), calculated ? 20 : 0);
     // Reroll (Lucky) comes before floor (Reliable Talent): the 1 is rerolled,
     // then the surviving face is raised to 10 if still low.
     const d20Mods = `${lucky ? "r1" : ""}${floor > 1 ? `f${floor}` : ""}`;
@@ -921,6 +922,7 @@ function resolveUnfloored(
       ...(sightRot ? [`sight rot: -${sightRot} on a check that relies on sight`] : []),
       ...(checkAbility !== skill.ability ? [`a ${checkAbility.toUpperCase()} (${skill.name}) check: ${checkAbility.toUpperCase()} in place of ${skill.ability.toUpperCase()}, the skill's proficiency kept`] : []),
       ...(reliable ? ["Reliable Talent: a d20 face below 10 counts as 10"] : []),
+      ...(glibFloor(sheet, checkAbility) ? [GLIB_NOTE] : []),
       ...(calculated ? ["Difference Engine Mind: the calculated answer, the d20 counted as a 20"] : []),
       ...(armorStealth ? ["their armor imposes disadvantage on Stealth"] : []),
       ...(featRider ? [featRider.note] : []),
@@ -1013,12 +1015,14 @@ function resolveUnfloored(
     // with among them. Only skill checks read it, so a rogue's thieves'
     // tools check on a 2 stayed a 2.
     const reliable = Boolean(tool) && Boolean((defense as { reliableTalent?: boolean }).reliableTalent);
-    const floor = Math.max(reliable ? 10 : 0, mightFloor ?? 0);
+    const glib = args.kind === "ability_check" ? glibFloor(sheet, args.ability) : 0;
+    const floor = Math.max(reliable ? 10 : 0, mightFloor ?? 0, glib);
     const abilityNotes = [
       ...(conditionNotes ?? []),
       ...(halfBonus && !tool ? [`half proficiency on ability checks: +${halfBonus}`] : []),
       ...(tool ? [tool.note] : []),
       ...(reliable ? ["Reliable Talent: a d20 face below 10 counts as 10"] : []),
+      ...(glib ? [GLIB_NOTE] : []),
       ...(auraBonus && extras?.saveNote ? [extras.saveNote] : []),
       ...(extras?.effectNote ? [extras.effectNote] : []),
       ...(mightFloor ? ["Indomitable Might: the check totals at least their Strength score"] : []),

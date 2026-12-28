@@ -15,6 +15,8 @@
 //     tool releases it off their turn for the reaction (readied-release.ts;
 //     a readied attack through pc_attack, src/lib/dm/pc-attack-plan.ts).
 
+import { READY_FOR_THE_FIGHT } from "@/lib/srd/condition-effects";
+import { addSheetCondition } from "@/lib/dm/action-common";
 import { feelForUnseen } from "@/lib/dm/unseen-search";
 import { revealSetTraps } from "@/lib/dm/set-traps";
 import { findParts } from "@/lib/dm/moving-parts";
@@ -301,7 +303,17 @@ export function readyAction(
 ): ToolResult {
   const named = (trigger ?? "").trim();
   if (!inFight) {
-    return { error: "Ready is an action in a fight, where turns are taken in order; there is no active fight.", refused: "rules" };
+    // Before a fight there are no turns to hold an action across, and the
+    // call was refused: a hero "ready to shoot the first thing that breaks
+    // the surface" got nothing for it when the thing did (arc run F141).
+    // Being ready now counts for the moment the fight opens: advantage on
+    // initiative (condition-effects.ts "ready for the fight"), for a minute.
+    addSheetCondition(campaign, getSheetById(sheet.id) ?? sheet, READY_FOR_THE_FIGHT, { rounds: 10 }, named || "ready before the fight began");
+    return {
+      ok: true,
+      action: "Ready",
+      applied: `${sheet.name} is ready${named ? ` for: ${named.slice(0, 80)}` : ""}. No fight is on, so nothing is held across turns: if one opens within the minute, they roll initiative with advantage and the roll says why. When what they wait for happens with no fight, resolve what they do then.`,
+    };
   }
   if (!named) {
     return {

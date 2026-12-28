@@ -1,4 +1,5 @@
 import { noteMarkFell } from "@/lib/dm/attack-marks";
+import { stillOnLine } from "@/lib/dm/fight-end-conditions-logic";
 import { feedItemGrowth } from "@/lib/dm/item-growth";
 import { foeFell } from "@/lib/dm/foe-falls";
 import { settleDroppedOnFightEnd } from "@/lib/db/dropped-items";
@@ -28,6 +29,7 @@ import { closeFallenFoes } from "@/lib/dm/party-bonds";
 import { healthState } from "@/lib/bestiary/health";
 import { searchesTheField } from "@/lib/srd/ammunition";
 import { recoverAmmo } from "@/lib/dm/ammo-tally";
+import { alliesTakeBack } from "@/lib/dm/ally-thrown";
 import { clearSpellConditionsByName } from "@/lib/dm/concentration";
 import { spellEffectsOnEnemyDamage } from "@/lib/dm/spell-effects";
 import { enemyDamageMath, fightOverLine } from "@/lib/dm/encounter-logic";
@@ -46,7 +48,7 @@ import { fallsRegenerating, regeneratingDown } from "@/lib/dm/regeneration";
 import { rollEnemySave } from "@/lib/dm/forced-save";
 import { dieParts, dieSaid, foeTarget, saveSaid } from "@/lib/roll-parts";
 import { settleFrenzies } from "@/lib/dm/frenzy";
-import { endTurnBoundAtFightEnd } from "@/lib/dm/condition-tick";
+import { endRagesAtFightEnd, endTurnBoundAtFightEnd } from "@/lib/dm/condition-tick";
 import { settleFullThrottle } from "@/lib/dm/genre-b-steampunk-ends";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
@@ -76,6 +78,7 @@ import { hostilesNotIn, outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes
 import { neverFoughtLine, partyPrevailed } from "@/lib/dm/cast-foes-logic";
 import { idWithBlockDropped } from "@/lib/dm/id-copy-logic";
 import { moraleAfterBlow } from "@/lib/dm/morale";
+import { endOrders } from "@/lib/dm/undead-command";
 
 // The single server-side path for damage landing on an enemy. Used by the
 // damage_enemy tool AND by damage rolls carrying targetEnemyId, which the
@@ -195,6 +198,23 @@ export function finishEncounter(
   // (PHB). Only ever non-empty when the `ammunition` variant rule is on, so
   // a table that never asked for it pays nothing here.
   const ammoRecovered = searchesTheField(outcome) ? recoverAmmo(encounter) : {};
+  // The weapons the party's allies threw come back to them (ally-thrown.ts).
+  const thrownBack = searchesTheField(outcome) ? alliesTakeBack(encounter) : [];
+  // Told to the table: the quiver on the sheet fills again with no word of
+  // why, and half of what was loosed is gone for good (SRD 5.1, Ammunition).
+  const gathered = [
+    ...Object.entries(ammoRecovered).map(([line, count]) => {
+      // "Pip: Arrows (16)" is the owner and their quiver line as it reads now.
+      const at = line.indexOf(": ");
+      return `${line.slice(0, at)} recovers ${count} of the ${line.slice(at + 2).replace(/\s*\(\d+\)\s*$/, "")} they loosed`;
+    }),
+    ...thrownBack,
+  ];
+  if (gathered.length) {
+    const seq = tableNoteSeq(campaign.id);
+    const message = insertCampaignMessage({ campaignId: campaign.id, seq, authorType: "system", glyph: "system-party", content: `Gathered from the field after the fight: ${gathered.join("; ")}.` });
+    publishWithSeq(campaign.id, seq, "message_added", { message });
+  }
 
   // What the fight was worth: every enemy row (a creature the party turned
   // with a Dominate spell was overcome all the same), and every character
@@ -252,9 +272,14 @@ export function finishEncounter(
   // (issue 1567).
   const neverFought = partyPrevailed(outcome) ? neverFoughtLine(hostilesNotIn(campaign, encounter).map((npc) => npc.name)) : "";
 
+  // What still holds each hero, as the sheets stand now: a foe's end reads
+  // as the end of what it did (fight-end-conditions-logic.ts).
+  const stillOn = stillOnLine(party.map((sheet) => getSheetById(sheet.id) ?? sheet).filter((sheet) => !sheet.deathSaves?.dead).map((sheet) => ({ name: sheet.name, conditions: sheet.conditions })));
+
   return {
     encounterOver: true,
     ...(neverFought ? { stillStanding: neverFought } : {}),
+    ...(stillOn ? { stillOn } : {}),
     ...(deathSaves.length ? { deathSaves } : {}),
     ...(stillDying.length
       ? {
@@ -262,6 +287,7 @@ export function finishEncounter(
         }
       : {}),
     ...(Object.keys(ammoRecovered).length ? { ammoRecovered } : {}),
+    ...(thrownBack.length ? { thrownBack } : {}),
     ...(itemsLeft.length
       ? { itemsLeft: `On the ground after the fight: ${itemsLeft.join("; ")}. The party can collect them (handle_item pick_up).` }
       : {}),
@@ -306,6 +332,10 @@ export function settleFightState(campaign: Campaign, encounterId: string): { ite
   endFoeEffects(campaign.id, listEnemies(encounterId).map((enemy) => enemy.id));
   // What waited on a turn of this fight ends with it (condition-tick.ts).
   endTurnBoundAtFightEnd(campaign);
+  // A rage ends with the fight, by its own rule (condition-tick.ts).
+  endRagesAtFightEnd(campaign);
+  // The orders the undead were given for it too (undead-command.ts).
+  endOrders(campaign);
   // A frenzy outliving its rage costs its level of exhaustion (frenzy.ts).
   settleFrenzies(campaign);
   // Full Throttle that ended with the fight burns its knight (genre-b-steampunk-ends.ts).

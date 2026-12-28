@@ -21,10 +21,17 @@ import { configuredDefaultStorySettings } from "@/lib/runtime-defaults";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { runInUsageScope } from "@/lib/usage/scope";
 import { settleItemsAndSpells, settleMonsters } from "@/lib/pdf-import/equivalents";
+import { letteringOf, withStory, wordlessPages } from "@/lib/pdf-import/story-logic";
+import { isScanned, mendScansWork } from "@/lib/pdf-import/scan-words-logic";
+import { matchCreature } from "@/lib/pdf-import/srd-match";
+import { withoutCreatures } from "@/lib/pdf-import/creature-people-logic";
+import { vocabulary } from "@/lib/pdf-import/vocabulary";
 import { settleNames } from "@/lib/pdf-import/matches";
-import { buildDraftFromBlocksSliced, buildDraftSliced, withoutExtension, type Draft } from "@/lib/pdf-import/draft-logic";
+import { withoutExtension } from "@/lib/pdf-import/book-title-logic";
+import { finishSliced } from "@/lib/pdf-import/slices-logic";
+import { buildDraftFromBlocksSliced, buildDraftSliced, type Draft } from "@/lib/pdf-import/draft-logic";
 import { DOCUMENT_LORE_FLOOR, documentBlocks, documentFormatOf, notesAsChapters } from "@/lib/doc-import/document-logic";
-import { describePictures } from "@/lib/pdf-import/picture-logic";
+import { describePicturesWork } from "@/lib/pdf-import/picture-kind-logic";
 import {
   chunkChars,
   chunkMessages,
@@ -122,12 +129,18 @@ async function runImport(id: string): Promise<void> {
       if (draft.system === "unknown") draft.system = "5e";
     } else {
       setImportState(id, { step: "Reading the book's layout", done: 0, total: 0 });
-      const pages = readPages(id);
+      const read = readPages(id);
+      // A scan's words, put right where its reader misread them.
+      const pages = read.some(isScanned) ? await finishSliced(mendScansWork(read, vocabulary())) : read;
       if (!pages.length) {
         setImportState(id, { state: "failed", reason: "No pages arrived from this book. Pick the PDF again." });
         return;
       }
-      draft = await buildDraftSliced({ fileName: item.fileName, title: item.title, pageCount: item.pageCount, outline: readOutline(id), fonts: readFonts(id), pages }, describePictures(pages, readPictures(id), readOutline(id)));
+      draft = await buildDraftSliced({ fileName: item.fileName, title: item.title, pageCount: item.pageCount, outline: readOutline(id), fonts: readFonts(id), pages }, await finishSliced(describePicturesWork(pages, readPictures(id), readOutline(id))));
+      const wordless = wordlessPages(pages);
+      if (wordless.pages) draft.wordless = wordless;
+      const lettering = letteringOf(pages);
+      if (lettering) draft.lettering = lettering;
     }
     settleMonsters(draft);
     settleItemsAndSpells(draft);
@@ -143,10 +156,12 @@ async function runImport(id: string): Promise<void> {
     settleItemsAndSpells(draft);
     setImportState(id, { step: "Matching creatures to SRD 5.1" });
     await settleNames(draft, draft.model?.used ? (asks) => pickEquivalents(item, asks) : null);
+    draft = withStory(draft);
     saveDraft(id, draft);
   } else if (!draft.settled) {
     await settleNames(draft, null);
     draft.settled = true;
+    draft = withStory(draft);
     saveDraft(id, draft);
   }
   if (cancelled(id)) return;
@@ -167,6 +182,8 @@ async function readWithModel(item: PdfImport, draft: Draft): Promise<Draft | nul
   const settings = settingsFor(item);
   const window = await utilityContextTokens(settings).catch(() => 16_384);
   const chunks = chunksOf(draft.sections, chunkChars(window));
+  // Pictures of pages and no words: nothing to ask a model about.
+  if (!chunks.length) return { ...draft, model: { used: false, chunks: 0, failed: 0, note: "" } };
   const outline = draft.sections.filter((section) => section.level === 1).map((section) => section.title);
   // Answers are kept by what the piece holds, not its place in the book: a
   // model with another window cuts the book differently, and its pieces
@@ -204,9 +221,12 @@ async function readWithModel(item: PdfImport, draft: Draft): Promise<Draft | nul
   }
   const read = chunks.filter(answered).map((chunk) => ({ chunk, found: answers[keyOf(chunk)] as ChunkFindings }));
   const failed = chunks.length - read.length;
+  // A creature the model listed as a person is only a creature, by the book's
+  // own blocks or the rules'.
   const merged = mergeFindings(draft, read.length ? read : [{ chunk: chunks[0], found: NO_FINDINGS }]);
   return {
     ...merged,
+    records: withoutCreatures(merged.records, merged.sections, (name) => matchCreature(name)?.via === "exact"),
     model: {
       used: true,
       chunks: chunks.length,

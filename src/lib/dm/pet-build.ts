@@ -1,3 +1,4 @@
+import { chainMasterLines } from "@/lib/dm/chain-master";
 import { proficiencyBonusOf } from "@/lib/srd/proficiency";
 import { BEAST_FORMS, SHAPE_FORMS, beastFormsHolding, findBeastForm, findShapeForm, formatCr, wildShapeCapsFor, type BeastForm } from "@/lib/srd/beast-forms";
 import { isNamed } from "@/lib/srd/feature-names";
@@ -80,7 +81,7 @@ function hasDrakeFeature(sheet: CharacterSheet): boolean {
 // profileSignals), which before opened only once a pet existed.
 // Pact of the Chain is the same: the boon's familiar, its chain-only forms
 // and its attack, and the Voice and Investment of the Chain Master
-// invocations, did nothing until Find Familiar was cast, and nothing said so.
+// invocations (chain-master.ts), wait on Find Familiar, and nothing said so.
 export function owedBondLines(sheet: CharacterSheet): string[] {
   const lines: string[] = [];
   const pets = sheet.pets ?? [];
@@ -95,7 +96,8 @@ export function owedBondLines(sheet: CharacterSheet): string[] {
       `  Pact of the Chain: no familiar is bound to ${sheet.name} yet. At the next calm moment ask the player whether they cast Find Familiar (a ritual: an hour and 10 gp of incense) and in which form (an imp, quasit, pseudodragon or sprite as well as the usual), then cast it with cast_buff, the form in variant, before narrating it.`,
     );
   }
-  return lines;
+  // What the chain's invocations make of a familiar that is out.
+  return [...lines, ...chainMasterLines(sheet)];
 }
 
 // The ranger's own level, which a companion's hit points follow; a sheet

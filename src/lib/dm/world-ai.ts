@@ -33,6 +33,7 @@ import { npcRoleLabel } from "@/lib/placeholders";
 import { npcIdentity } from "@/lib/portrait-prompt";
 import { artDirection, portraitDirection, typedStyle } from "@/lib/art-direction";
 import { settingHere } from "@/lib/realms/realm-here";
+import { sheetNamesById } from "@/lib/db/sheets";
 import { boundaryNegativeTerms } from "@/lib/dm/safety-logic";
 import { lorePictureKind, lorePictureNegative, lorePicturePrompt, lorePictureText, type LorePictureKind } from "@/lib/lore-picture-logic";
 import type { AspectPreset } from "@/lib/types";
@@ -136,7 +137,7 @@ export type AskAnswer = { answer: string; refs: string[]; sources: AskPassage[];
 
 export async function askTheWorld(campaign: Campaign, question: string): Promise<AskAnswer | Failure> {
   const { doc, entities } = worldView(campaign.id);
-  const retrieval = askPassages(doc, entities, question, campaign.gameSettings.tableLanguage);
+  const retrieval = askPassages(doc, entities, question, campaign.gameSettings.tableLanguage, undefined, undefined, sheetNamesById(campaign.id));
   const reply = await ask(campaign, askMessages(retrieval, question, campaign.title));
   if (typeof reply !== "string") return reply;
   const sources = citedPassages(reply, retrieval.passages);

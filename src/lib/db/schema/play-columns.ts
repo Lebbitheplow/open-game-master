@@ -26,6 +26,11 @@ export function addPlayColumns(db: SqliteDatabase) {
     // back to a later fight has had the time since to come to and to rest
     // (issue #667, src/lib/dm/foe-return.ts). NULL while it runs.
     ["ended_instant", `INTEGER`],
+    // How the fight ended in the story's words, as end_encounter's reason
+    // gave it ("the rite sealed it beneath the chapel"). The call took the
+    // words and kept none of them, so a foe left alive at a victory read as
+    // nothing at all in the record (arc run 2026-12-26, F209).
+    ["end_reason", `TEXT NOT NULL DEFAULT ''`],
     // Where the party stood as the board was laid (locations.id), so a fight
     // can still be told by its place once the party has moved on. NULL on a
     // row from before it was kept, and at a table with no place on record.
@@ -62,6 +67,14 @@ export function addPlayColumns(db: SqliteDatabase) {
     // getEncounterNote and setEncounterNote: it is never part of the
     // Encounter a client's view is drawn from.
     ["prepared_note", `TEXT NOT NULL DEFAULT ''`],
+    // What the party has read of who leads the enemy side (issue 1501, step
+    // 5, src/lib/dm/leader-logic.ts): '' for nothing yet, the id of the
+    // creature they found to lead it, or '-' and how many were in sight once
+    // they read the side and nobody leads it. On the fight's own row, so it ends and reverts with
+    // the fight. Read and written only by getEncounterLeaderRead and
+    // setEncounterLeaderRead, never by saveEncounter, so a handler holding a
+    // stale Encounter cannot take back what a hero found.
+    ["leader_read", `TEXT NOT NULL DEFAULT ''`],
     // Once-a-turn and once-a-round marks of features off the turn budget
     // (Grim Harvest, Keeper of Souls, Form of the Beast's bite), as
     // {key: stamp} (src/lib/dm/turn-marks.ts). In the database, so a restart
@@ -221,6 +234,10 @@ export function addPlayColumns(db: SqliteDatabase) {
     // whether the rally turned it back or not. Beside `broken` and written
     // alone for the same reason.
     ["rallied", `INTEGER NOT NULL DEFAULT 0`],
+    // The prepared fight it came from names it the side's leader (issue 1501,
+    // ruling 3: "the creature with the highest challenge rating in the group,
+    // unless a prepared fight names one"; src/lib/dm/template-apply.ts).
+    ["leads", `INTEGER NOT NULL DEFAULT 0`],
   ]);
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_encounter_enemies_npc ON encounter_enemies(campaign_id, npc_id);

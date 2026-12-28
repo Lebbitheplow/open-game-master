@@ -90,6 +90,9 @@ export function enemySwingOdds(input: {
   const upright = input.standingTarget ? live.conditions.filter((entry) => !isConditionNamed(entry, UNCONSCIOUS) && !isConditionNamed(entry, PRONE)) : null;
   // Alert: an attacker the character cannot see gains nothing by it.
   const alert = holdsFeat(live, "Alert");
+  // A claim set aside is said back with the roll (pc-attack-options.ts):
+  // dropped in silence, the GM narrated an advantage nobody rolled.
+  const claim = claimedAdvantage({ requested: requested.advantage, source: requested.advantageSource, reason: requested.advantageReason, byAi: turn.actor === "ai" });
   const conditionContext = attackContext({
     targetAlert: alert,
     ...senses,
@@ -103,7 +106,7 @@ export function enemySwingOdds(input: {
     melee: !ranged,
     adjacent: distance === null ? !ranged : distance <= 1,
     // The AI names a circumstance the engine does not decide (pc-attack-options.ts).
-    requested: claimedAdvantage({ requested: requested.advantage, source: requested.advantageSource, reason: requested.advantageReason, byAi: turn.actor === "ai" }).requested,
+    requested: claim.requested,
     targetSeesAttacker: sight?.targetSees !== false,
   });
   // A gale over an outdoor board: disadvantage on ranged attacks past 30
@@ -155,6 +158,7 @@ export function enemySwingOdds(input: {
   ];
   const advantage: Advantage = mergeAdvantage(elusive ? sources.filter((source) => source !== "advantage") : sources);
   const notes = [
+    ...(claim.requested === "none" && claim.note ? [claim.note] : []),
     ...(effect.sources.length ? [`on its attack rolls: ${effect.sources.join("; ")}`] : []),
     ...conditionContext.notes,
     ...light.notes,

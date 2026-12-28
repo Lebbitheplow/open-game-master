@@ -240,7 +240,9 @@ export function readStatBlock(blocks: Block[], start: number, options: { typed?:
       unlabeledRun = 0;
       continue;
     }
-    const labelled = !seenChallenge ? labelOf(text) : null;
+    // Some books print the resistances under the challenge, before any trait.
+    const late = seenChallenge && list === "special_abilities" && !monster.special_abilities.length && /^\*\*(?:damage|condition|skills|saving)/i.test(text);
+    const labelled = !seenChallenge || late ? labelOf(text) : null;
     if (labelled) {
       readLabel(monster, labelled.label, labelled.rest);
       if (labelled.label === "challenge") seenChallenge = true;
@@ -285,6 +287,8 @@ export function readStatBlock(blocks: Block[], start: number, options: { typed?:
       used.push(block);
       continue;
     }
+    // The book's own prose again, in its own size.
+    if (block.kind !== "boxed" && Math.abs(block.size - typeBlock.size) >= 0.6) break;
     unlabeledRun += 1;
     const last = monster[list][monster[list].length - 1];
     if (!last || unlabeledRun > 2) break;
@@ -342,7 +346,7 @@ function readLabel(monster: PrintedMonster, label: (typeof LABELS)[number], rest
       }
       return;
     case "skills":
-      for (const match of text.matchAll(/([A-Za-z][A-Za-z ]+?)\s*([+-]\s*\d+)/g)) {
+      for (const match of text.matchAll(/(\p{L}[\p{L} ]+?)\s*([+-]\s*\d+)/gu)) {
         monster.skills[match[1].trim().toLowerCase().replace(/\s+/g, "_")] = Number(match[2].replace(/\s+/g, ""));
       }
       return;

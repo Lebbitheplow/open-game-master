@@ -25,8 +25,14 @@
 // module reads the live state and writes the spend. It must not import
 // mutations.ts (which imports it).
 
+import { findingAnswer } from "@/lib/dm/finding-spells";
+import { tableNoteSeq } from "@/lib/dm/narration-slot";
+import { insertCampaignMessage } from "@/lib/db/messages";
+import { publishWithSeq } from "@/lib/events";
+import { ownBudget } from "@/lib/dm/gear-store";
+import { withNewCast } from "@/lib/dm/cast-bonus";
 import { READING_THOUGHTS, isSuggestion, readsThoughts } from "@/lib/dm/read-thoughts";
-import { clearCastMarks, factsAsCast, settleTwin } from "@/lib/dm/mt-srd-metamagic";
+import { clearCastMarks, factsAsCast, holdCastMarks, metamagicPaid, settleTwin, transmutedType } from "@/lib/dm/mt-srd-metamagic";
 import { boonAtCast } from "@/lib/dm/ar-ws-lunar-boons";
 import { surgeChanceAfter } from "@/lib/dm/ar-ws-wild-surge";
 import { castRefills } from "@/lib/dm/ar-ws-transposition";
@@ -53,7 +59,7 @@ import { publishPersisted } from "@/lib/events";
 import { advanceClock } from "@/lib/db/clock";
 import type { CharacterSheet, FullPatchSheetInput } from "@/lib/schemas/sheet";
 import { materialPatch } from "@/lib/dm/cast-material";
-import { freeCastCounter, signatureCounter, spendSignature } from "@/lib/dm/caster-features";
+import { freeCastCounter, signatureCounter, spendSignature } from "@/lib/dm/slotless-casts-logic";
 import { freeCastRestOf } from "@/lib/srd/feat-spells";
 import { debtComesDue } from "@/lib/dm/genre-a-slots";
 import { genreFreeCast, genreFreeCastPatch } from "@/lib/dm/genre-a-casts";
@@ -67,10 +73,10 @@ import { concentratesAtSlot } from "@/lib/srd/spell-duration";
 import { conditionTurnShape } from "@/lib/srd/condition-effects";
 import { canAct } from "@/lib/dm/can-act";
 import { companionQuestionRefusal, heldByCompanion } from "@/lib/dm/companion-question";
-import { heldTurnRefusal } from "@/lib/dm/held-turn";
+import { heldTurnRefusal, ownTurnOf } from "@/lib/dm/held-turn";
 import { attacksAllowedFor, budgetFor, markReactionUsed, storeBudget } from "@/lib/dm/turn-budget";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
-import { droppedLine, setConcentration } from "@/lib/dm/concentration";
+import { breakConcentration, droppedLine, setConcentration } from "@/lib/dm/concentration";
 import { repeatSpell } from "@/lib/dm/cast-repeat";
 import { stormOverhead } from "@/lib/dm/cast-storm";
 import { beginWithSlotTool, castingRoundsOf, castingTimeWords, completedCastingOf, failLine } from "@/lib/dm/long-casting-logic";
@@ -94,8 +100,7 @@ import {
   MANTLE_OF_MAJESTY,
   type BonusCast,
   type OpenCast,
-  type SlotPlan,
-} from "@/lib/dm/cast-rules";
+  type SlotPlan, weaponToStow } from "@/lib/dm/cast-rules";
 import type { TurnBudget } from "@/lib/dm/action-budget";
 import { paidByManualTick } from "@/lib/dm/manual-ticks";
 import { reactionRefusal } from "@/lib/dm/reaction-gate";
@@ -190,7 +195,7 @@ function inRunningFight(encounter: Encounter | null): encounter is Encounter {
 // nothing more.
 function continueOpenCast(encounter: Encounter, budget: TurnBudget, open: OpenCast, name: string, input: CastInput): CastResult {
   if (input.dryRun) {
-    return { ok: true, dryRun: true, spell: name, slotLevel: open.slotLevel, continuing: true };
+    return { ok: true, dryRun: true, spell: name, slotLevel: open.slotLevel, continuing: true, ...(open.damageType ? { damageType: open.damageType } : {}) };
   }
   const uses = Math.max(1, Math.min(open.left, Math.floor(input.uses ?? 1)));
   storeBudget(encounter, withOpenCast(budget, { ...open, left: open.left - uses }));
@@ -202,6 +207,7 @@ function continueOpenCast(encounter: Encounter, budget: TurnBudget, open: OpenCa
     sharesLeft: open.left - uses,
     continuing: `${name}: more of the same casting (${open.left - uses} left); nothing more is spent.`,
     ...(open.item ? { fromItem: open.item } : {}),
+    ...(open.damageType ? { damageType: open.damageType } : {}),
   };
 }
 
@@ -225,7 +231,7 @@ function openItemShares(encounter: Encounter, sheet: CharacterSheet, name: strin
   if (!budget) {
     return {};
   }
-  storeBudget(encounter, withOpenCast(budget, { spell: name, slotLevel: cast.level, left, item: cast.item }));
+  storeBudget(encounter, withOpenCast(withNewCast(budget, name), { spell: name, slotLevel: cast.level, left, item: cast.item }));
   const list = mech?.attacks ? "pc_attack's attacks" : mech?.resolution === "heal" ? "heal's targets" : "cast_at_enemy's targets";
   return {
     uses,
@@ -361,6 +367,32 @@ function planTurn(
     return { kind: "budget", budget: charge.budget, cost: charge.cost, ...(charge.note ? { note: charge.note } : {}) };
   }
   return { kind: "free" };
+}
+
+// Stow and cast: the weapon leaves the hand on the sheet's rows, the table is
+// told, and the turn's one free object interaction is what it cost. Null
+// when the weapon is no longer in hand on those rows.
+function putAwayToCast(
+  campaign: Campaign,
+  sheet: CharacterSheet,
+  rows: CharacterSheet["equipment"],
+  stow: { name: string },
+  spell: string,
+): { equipment: CharacterSheet["equipment"]; stowed: string; interaction: NonNullable<TurnBudget["interaction"]> } | null {
+  const at = rows.findLastIndex((item) => item.equipped === true && item.name === stow.name);
+  if (at < 0) {
+    return null;
+  }
+  // Said to the table too: the sheet changes under the player's eyes, and
+  // some of the tools that cast copy only their own fields of the result.
+  const seq = tableNoteSeq(campaign.id);
+  const line = insertCampaignMessage({ campaignId: campaign.id, seq, authorType: "system", glyph: "system-party", content: `${sheet.name} puts ${stow.name} away to cast ${spell}.` });
+  publishWithSeq(campaign.id, seq, "message_added", { message: line });
+  return {
+    equipment: rows.map((item, index) => (index === at ? { ...item, equipped: false } : item)),
+    stowed: `${sheet.name} puts ${stow.name} away to free a hand for the spell: their free object interaction this turn. It is no longer in hand; drawing it again is next turn's interaction.`,
+    interaction: { what: stow.name, weapons: 1 },
+  };
 }
 
 // Casts a named spell for `sheet`, or spends a nameless slot. The sheet is
@@ -615,11 +647,30 @@ export function castSpell(
   // invocation that says so, an Archdruid's druid spells without the voice,
   // the gestures or a free material (cast-rules.ts componentsAsCast).
   // The Hand's spell cards ask castComponents too (hand-spells.ts).
-  const made = castComponents(sheet, facts, grant, extras);
+  // Full hands never stop a spell outside a fight; in one, on the caster's
+  // own turn with the free object interaction unspent, a weapon is put away
+  // first (cast-rules.ts weaponToStow), at the spend below. A reaction has
+  // no object interaction, so its hands are as they are.
+  const asHeld = castComponents(sheet, facts, grant, extras, { handsFree: !inFight });
+  const handsOnly = inFight && asHeld.problem !== null && castComponents(sheet, facts, grant, extras, { handsFree: true }).problem === null;
+  // A spell cast into a bead or a ring is cast like any other (the Hand's
+  // Arcane Abeyance card stays open on the same terms, hand-spells.ts), and
+  // so is one whose casting is held across turns.
   // Sorcery points in place of the slot (Eyes of the Dark's Darkness, Psionic
   // Sorcery's spells: ar-ws-points-cast.ts says when they pay). A psionic
   // spell they pay for is cast with no component, so none is asked of it.
   const pointsOffer = input.ritual || input.storing ? null : pointsOfferFor(sheet, engine, facts, input.level);
+  // Nothing is put away for a casting that asks no hand as it stands: a
+  // psionic spell the points pay for with both hands full, as before the
+  // stow existed, and any spell while The Rite Completed lasts (below).
+  const noHandAsked =
+    (pointsOffer?.bare === true && pointsPayFirst(campaign.id, sheet, pointsOffer, asHeld, { inFight, units: input.units }) && !("error" in pointsPlan(sheet, name, pointsOffer))) ||
+    (riteCompleted(sheet) && !asHeld.facts?.material);
+  const stow =
+    handsOnly && !noHandAsked && !reactionTime && encounter && ownTurnOf(encounter, sheet.id) && !ownBudget(encounter, sheet)?.interaction
+      ? weaponToStow(sheet)
+      : null;
+  const made = stow ? castComponents(sheet, facts, grant, extras, { handsFree: true }) : asHeld;
   const byPoints = pointsPayFirst(campaign.id, sheet, pointsOffer, made, { inFight, units: input.units });
   const components = byPoints && pointsOffer?.bare ? { facts: bareFacts(facts), problem: null } : made;
   const castFacts = components.facts;
@@ -793,8 +844,14 @@ export function castSpell(
       return noRoom;
     }
   }
+  // Transmuted Spell's new damage type, paid for with sorcery points
+  // (mt-srd-metamagic.ts); a spell that deals no damage by this path has none.
+  const transmuted = input.storing || (via !== "enemy" && via !== "aoe" && via !== "attack") ? null : transmutedType(sheet, { spell: name, asked: input.swapType, own: mech?.damageType });
+  if (transmuted && "error" in transmuted) {
+    return transmuted;
+  }
   // Awakened Spellbook: the damage type asked for, when the book allows it.
-  const swapped = awakenedDamageType(sheet, { spell: name, asked: input.swapType, own: mech?.damageType, second: mech?.secondType, level: facts?.level ?? null, slotLevel, slotPaid: slot.kind !== "none", authors });
+  const swapped = transmuted ?? awakenedDamageType(sheet, { spell: name, asked: input.swapType, own: mech?.damageType, second: mech?.secondType, level: facts?.level ?? null, slotLevel, slotPaid: slot.kind !== "none", authors });
   if (swapped && "error" in swapped) {
     return swapped;
   }
@@ -807,15 +864,22 @@ export function castSpell(
     if (swift) {
       spendSwiftRitual(campaign, sheet.id);
     }
-    const spent = turn.kind === "budget" ? { budget: turn.budget, ...(turn.note ? { note: turn.note } : {}) } : null;
-    return beginHeldCasting(campaign, turnId, sheet, encounter, spent, { name, facts, slotLevel, ritual: Boolean(input.ritual), rounds: holdRounds, ...(input.storing ? { storing: input.storing } : {}) });
+    // The weapon goes away as the casting begins: its gestures last as long
+    // as it does.
+    const away = stow ? putAwayToCast(campaign, sheet, sheet.equipment, stow, name) : null;
+    if (away) {
+      patchSheet(sheet.id, { equipment: away.equipment });
+    }
+    const spent = turn.kind === "budget" ? { budget: away ? { ...turn.budget, interaction: away.interaction } : turn.budget, ...(turn.note ? { note: turn.note } : {}) } : null;
+    const begun = beginHeldCasting(campaign, turnId, sheet, encounter, spent, { name, facts, slotLevel, ritual: Boolean(input.ritual), rounds: holdRounds, ...(input.storing ? { storing: input.storing } : {}) });
+    return away && !("error" in begun) ? { ...begun, stowed: away.stowed } : begun;
   }
 
   // ---- the spend: nothing below refuses ----
   const result: CastResult = { ok: true, spell: name, slotLevel, slot: slotLine(slot) };
   if (swapped) {
     result.damageType = swapped.type;
-    result.awakenedSpellbook = `${name} deals ${swapped.type} damage in place of ${mech?.damageType}: the type of ${swapped.from}, a spell of the slot's level in the book.`;
+    if ("from" in swapped) result.awakenedSpellbook = `${name} deals ${swapped.type} damage in place of ${mech?.damageType}: the type of ${swapped.from}, a spell of the slot's level in the book.`;
   }
   // What the server leaves to the DM of this spell (src/lib/srd/spell-support.ts).
   const manual = input.storing ? null : spellSupportLine(name);
@@ -827,6 +891,14 @@ export function castSpell(
     patch.spellcasting = spellcastingAfter(sheet, slot);
   }
   Object.assign(patch, materialPatch(sheet, material, result));
+  const away = stow ? putAwayToCast(campaign, sheet, patch.equipment ?? sheet.equipment, stow, name) : null;
+  if (away) {
+    patch.equipment = away.equipment;
+    result.stowed = away.stowed;
+    if (turn.kind === "budget") {
+      turn.budget = { ...turn.budget, interaction: away.interaction };
+    }
+  }
   if (readFree) {
     const cleared = removeConditions(patch.conditions ?? sheet.conditions, (patch.conditionMeta ?? sheet.conditionMeta) as ConditionMetaMap, [READING_THOUGHTS]);
     patch.conditions = cleared.conditions;
@@ -960,9 +1032,11 @@ export function castSpell(
   const twin = input.storing ? null : settleTwin(campaign, sheet.id, name, { facts, shares: via === "aoe" ? Math.max(2, ownShares) : ownShares, slotLevel });
   if (twin) {
     result.metamagic = twin.note;
+  } else if (transmuted) {
+    result.metamagic = `Transmuted Spell: ${name} deals ${transmuted.type} damage in place of ${mech?.damageType}.`;
   }
   if (turn.kind === "budget" && encounter) {
-    let budget = turn.budget;
+    let budget = withNewCast(turn.budget, name);
     // aoe_damage resolves every creature in the area in its one call, so
     // nothing of the casting is left open for a second call to reuse.
     const shares = via === "aoe" ? 1 : ownShares + (twin?.extra ?? 0);
@@ -970,7 +1044,7 @@ export function castSpell(
     const uses = Math.max(1, Math.min(shares, Math.floor(input.uses ?? 1)));
     const left = via === "slot" ? shares : shares - uses;
     if (left > 0) {
-      budget = withOpenCast(budget, { spell: name, slotLevel, left });
+      budget = withOpenCast(budget, { spell: name, slotLevel, left, ...(swapped ? { damageType: swapped.type } : {}) });
     }
     result.sharesLeft = left;
     result.uses = uses;
@@ -1001,6 +1075,7 @@ export function castSpell(
   ) {
     // Slow: paid for, and nothing happens until the caster's next turn.
     markSlowedCast(campaign.id, sheet.id, { spell: name, slotLevel });
+    holdCastMarks(campaign, sheet.id);
     return {
       error: `Slow holds ${name} back (the d20 came up 11 or higher): the slot and this turn's action are spent and the spell does not take effect yet. On ${sheet.name}'s next turn, cast it again with its tool to complete it: that spends their action and no slot. If they do not, the spell is wasted. Do not resolve it now.`,
       refused: "rules",
@@ -1018,10 +1093,25 @@ export function castSpell(
       if (open && encounter.turnBudget) {
         storeBudget(encounter, withOpenCast(encounter.turnBudget, { ...open, left: 0 }));
       }
+      // The Metamagic paid for it was this spell's: left on the sorcerer, it
+      // rode the next one for no points.
+      clearCastMarks(campaign, sheet.id);
       return { error: answered.note, refused: "rules", countered: true, slotSpent: result.slot };
     }
     if (answered) {
       result.counterspell = answered.note;
+    }
+  }
+
+  // Cast anew, the spell a caster already concentrates on ends as the new
+  // casting begins. Left standing, the casting's own minutes on the clock (a
+  // ritual's ten) ran the first one out, and the table read "Detect Magic
+  // has run its course" straight after the ritual that cast it (arc run
+  // 2026-12-26, #83).
+  const takesMinutes = !completing && (Boolean(input.ritual) || typeof facts?.castingTime === "number");
+  if (takesMinutes && !input.storing && textKey(getSheetById(sheet.id)?.concentratingOn ?? "") === textKey(name)) {
+    if (breakConcentration(campaign, turnId, sheet.id, `${name} was cast again`)) {
+      result.droppedConcentration = droppedLine(name, name);
     }
   }
 
@@ -1058,7 +1148,7 @@ export function castSpell(
   if (concentrates) {
     // The first spell ends, and with it every effect it held in place: an
     // earlier casting of this same spell too.
-    const { displaced, failedCasting } = setConcentration(campaign, turnId, sheet.id, name, slotLevel);
+    const { displaced, failedCasting } = setConcentration(campaign, turnId, sheet.id, name, slotLevel, true);
     result.concentration = true;
     if (displaced) {
       result.droppedConcentration = failedCasting ? failLine(sheet.name, failedCasting, `${name} took the concentration`) : droppedLine(displaced, name);
@@ -1069,6 +1159,11 @@ export function castSpell(
   }
   // Contact Other Plane's toll on its caster (spell-self.ts).
   Object.assign(result, casterCost(campaign, sheet, engine, name));
+  // What a spell of finding tells its caster, and what the narration owes
+  // them for it: Detect Magic's schools (finding-spells.ts).
+  if (!input.storing) {
+    Object.assign(result, findingAnswer(campaign, engine, (spell) => spellSchoolFor(spell, authors)));
+  }
   // A travel spell leaves its passage for the next move_party, a ward or a
   // sanctuary (src/lib/dm/magic-passage.ts).
   if (!input.storing && (via === "slot" || via === "buff")) {
@@ -1096,7 +1191,7 @@ export function castSpell(
     Object.assign(result, eruptOnCast(campaign, turnId, sheet, { spell: name, level: facts?.level ?? slotLevel ?? 0, types: [mech?.damageType, mech?.secondType] }));
   }
   // Its area on the board; aoe_damage and cast_at_enemy lay theirs after the saves.
-  const zone =!input.storing && (via === "slot" || via === "buff") ? placeSpellZone(campaign, { spell: name, runsAs: facts?.runsAs, caster: { kind: "pc", id: sheet.id, name: sheet.name }, slotLevel, dc: spellSaveDcFor(sheet, name), at: input.at, toward: input.toward, named: Boolean(input.at), ...(pointsPaid?.seesThrough ? { seenThroughBy: sheet.id } : {}) }) : null;
+  const zone =!input.storing && (via === "slot" || via === "buff") ? placeSpellZone(campaign, { spell: name, runsAs: facts?.runsAs, caster: { kind: "pc", id: sheet.id, name: sheet.name }, slotLevel, dc: spellSaveDcFor(sheet, name), at: input.at, toward: input.toward, named: Boolean(input.at), heightened: metamagicPaid(sheet).heightened, paidBy: sheet, ...(pointsPaid?.seesThrough ? { seenThroughBy: sheet.id } : {}) }) : null;
   return zone ? { ...result, area: zone } : result;
 }
 

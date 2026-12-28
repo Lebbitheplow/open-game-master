@@ -96,6 +96,10 @@ export type EnemyStats = {
   // flying speed."): the trait lines cut a long one short, and what an
   // option does is read from all of it (src/lib/dm/legendary-route-logic.ts).
   fullLegendary?: string[];
+  // How it fights, in its author's words (src/lib/dm/tactics-logic.ts): the
+  // storyteller reads it while the creature is in a fight, and no player is
+  // shown it. Only on a creature made in the Workshop that has one.
+  tactics?: string;
   resist: string;
   immune: string;
   vulnerable: string;

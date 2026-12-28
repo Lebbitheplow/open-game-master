@@ -1,6 +1,9 @@
 "use client";
 
+import { useState } from "react";
+import { SessionBanner, bannerButtonClass } from "@/app/campaigns/[campaignId]/SessionBanner";
 import { cn } from "@/lib/cn";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { nameList, placeAway, type PartyGroup } from "@/lib/dm/party-split-logic";
 import type { PartyState } from "@/lib/dm/party-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -79,5 +82,79 @@ export function ElsewhereNotice({ party, sheets, meUserId }: { party: PartyState
         </p>
       ))}
     </div>
+  );
+}
+
+// Above the composer, for whoever steers the story, while the party is split
+// up: who is elsewhere, and the one remedy for a split that should not be.
+// A hero was once recorded as gone who had never left, and the lead could
+// only ask the AI to put it right (arc run 2026-12-26). The button puts
+// everyone where the story is now (POST party/gather): the table reads
+// "together again", and a place only that split had made leaves the map.
+// Nothing shows while the party is together, to a player who does not steer
+// the story, or on a host that has no such route.
+export function SplitPartyBanner({ campaignId, party, sheets, steersStory }: { campaignId: string; party: PartyState | undefined; sheets: readonly CharacterSheet[]; steersStory: boolean }) {
+  const t = useT();
+  const offered = hostOffers(useCapabilities(), "partyGather");
+  const [busy, setBusy] = useState(false);
+  const [refusal, setRefusal] = useState("");
+  const away = party?.away ?? [];
+  if (!steersStory || !offered || !away.length) {
+    return null;
+  }
+  const names = new Map(sheets.map((sheet) => [sheet.id, sheet.name]));
+  const groups = away
+    .map((group) => ({ who: nameList(group.ids.flatMap((id) => names.get(id) ?? [])), place: group.place }))
+    .filter((group) => group.who);
+
+  async function gather() {
+    setBusy(true);
+    setRefusal("");
+    try {
+      const response = await fetch(`/api/campaigns/${campaignId}/party/gather`, { method: "POST" });
+      if (!response.ok) {
+        const data = (await response.json().catch(() => ({}))) as { error?: string };
+        setRefusal(data.error ?? t("The party could not be brought together."));
+      }
+    } catch {
+      setRefusal(t("Could not reach the table."));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <SessionBanner
+      glyph="tab-party"
+      tone="quiet"
+      title={t("The party is split up")}
+      actions={
+        <button
+          type="button"
+          onClick={gather}
+          disabled={busy}
+          data-party-gather=""
+          className={bannerButtonClass(true)}
+          title={t("Puts everyone where the story is now, as if they had never parted. A place made only for the split leaves the map.")}
+        >
+          {t("Bring the party together")}
+        </button>
+      }
+    >
+      <span data-split-party="">
+        {groups.map((group, index) => (
+          <span key={group.who}>
+            {index > 0 ? "; " : ""}
+            {group.place ? t("{who} at {place}", { who: group.who, place: group.place }) : t("{who} elsewhere", { who: group.who })}
+          </span>
+        ))}
+        <span className="opacity-80">{t(" · if they never parted, bring them back to where the story is")}</span>
+      </span>
+      {refusal ? (
+        <span key={refusal} role="alert" className="mt-0.5 block animate-fade-up text-xs text-amber-200">
+          {refusal}
+        </span>
+      ) : null}
+    </SessionBanner>
   );
 }

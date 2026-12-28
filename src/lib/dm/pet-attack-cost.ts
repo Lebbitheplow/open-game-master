@@ -12,17 +12,23 @@ import type { CharacterSheet, SheetPet } from "@/lib/schemas/sheet";
 import { toolError, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { holdsFeature } from "@/lib/srd/feature-names";
+import { investedFamiliar } from "@/lib/dm/chain-master";
 
 // The turn-budget mark a pet's attack leaves (Bestial Fury, Exceptional
 // Training read it).
 export const petAttackedKey = (name: string) => `pet-attacked:${textKey(name)}`;
+
+// The mark of a familiar's own action this turn: its Help (familiar-help.ts),
+// or the attack an invested one is commanded to.
+export const familiarActionKey = (name: string) => `familiar-action:${textKey(name)}`;
 
 // What commanding a pet's attack costs its owner in a fight (SRD 5.1 and
 // the subclasses' own text): a Beast Master's companion takes the ranger's
 // action (one swing of their Attack action once they have Extra Attack), a
 // drake the bonus action, a Pact of the Chain familiar attacks
 // with its reaction in place of one of the warlock's attacks of the Attack
-// action (once a turn), and a story pet the owner's action. The owner must
+// action (once a turn; or with its action, for the warlock's bonus action,
+// once Investment of the Chain Master is known), and a story pet the owner's action. The owner must
 // be able to act, on their own turn. Out of a fight there is no turn to
 // charge. Checked before the roll; commit() writes the charge.
 export function petAttackCost(
@@ -52,9 +58,18 @@ export function petAttackCost(
   // Bestial Fury (Beast Master 11): "Your companion makes two attacks when
   // you command it to attack": the second costs nothing more.
   const fury = pet.kind === "beast_companion" && holdsFeature(sheet, "Bestial Fury") && budget.oncePerTurn.includes(attacked) ? claimOncePerTurn(budget, furyKey) : null;
+  // Investment of the Chain Master: the familiar's own action, commanded with
+  // the warlock's bonus action. With either of them gone, the pact's way
+  // stays open: its reaction, for one of the warlock's attacks.
+  const own = investedFamiliar(sheet, pet) ? claimOncePerTurn(budget, familiarActionKey(pet.name)) : null;
+  const asked = own ? spendAction(own, "bonus", `commanding ${pet.name}`, sheet.name) : null;
+  const bidden = asked?.ok ? asked : null;
   if (fury) {
     spent = { ok: true as const, budget: fury };
     economy = `${pet.name} makes its second attack of the command (Bestial Fury).`;
+  } else if (bidden) {
+    spent = bidden;
+    economy = `Commanding ${pet.name} used ${sheet.name}'s bonus action (Investment of the Chain Master).`;
   } else if (pet.kind === "familiar") {
     const once = claimOncePerTurn(budget, `familiar:${textKey(pet.name)}`);
     if (!once) {

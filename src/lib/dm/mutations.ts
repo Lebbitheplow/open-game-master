@@ -34,6 +34,7 @@ import {
   healMath,
   quantityProblem,
   removeItemMath,
+  isPlainStoryItem,
   revealItemMath,
   sheetBuffViolation,
   spendSlotMath,
@@ -90,6 +91,7 @@ import { attacksAllowedFor, budgetFor, storeBudget } from "@/lib/dm/turn-budget"
 import { conditionTurnShape } from "@/lib/srd/condition-effects";
 import { payToStand } from "@/lib/dm/stand-up";
 import { copyCost, learnProblem, scrollCopyDc, scrollHolding, withoutOneScroll } from "@/lib/dm/learn-rules";
+import { copyFromOwnBook } from "@/lib/dm/spare-book";
 import { rollScrollCopy } from "@/lib/dm/scroll-copy";
 import { getAuditPreImage, listAuditForTurn, listAuditSince } from "@/lib/db/sheet-audit";
 import { autoLevelCompanion } from "@/lib/dm/companion-tools";
@@ -133,7 +135,7 @@ import { subclassSpellsFor } from "@/lib/srd/features";
 import { waypointProperty } from "@/lib/dm/waypoint-logic";
 import { badArguments, invalidArguments, toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { worthProblem } from "@/lib/dm/trade-value";
-import { coinGrantProblem, findCarriedItem, notCarried, sentItemTags, srdNameFor } from "@/lib/dm/item-logic";
+import { PLAIN_ITEM_NOTE, coinGrantProblem, findCarriedItem, fittingTags, leftOffNote, notCarried, sentItemTags, srdNameFor } from "@/lib/dm/item-logic";
 import { lightCarriedLight } from "@/lib/dm/light-timers";
 import { isTableGearName } from "@/lib/db/homebrew";
 import { freeSlotsLine, spentSlotRefusal } from "@/lib/dm/cast-rules";
@@ -190,7 +192,7 @@ const characterProperty = {
 const ITEM_SRD_NAME_PROPERTY = {
   type: "string",
   description:
-    "English SRD or pack name ('Potion of Healing') when item is the table's own; omit for invented loot. Send it with the first call: the server knows an item only by that name and refuses one it cannot read. A magic weapon or armor names its base as the SRD writes it ('Flame Tongue Scimitar', 'Mithral Half Plate'). Also omit when item already is that English name, and while it is unidentified.",
+    "English SRD or pack name ('Potion of Healing') when item is the table's own; omit for invented loot. Send it with the first call: the server knows an item only by that name. A magic weapon or armor names its base as the SRD writes it ('Flame Tongue Scimitar', 'Mithral Half Plate'). Also omit when item already is that English name, and while it is unidentified.",
 };
 
 const ITEM_TAGS_PROPERTY = {
@@ -403,7 +405,7 @@ export const mutationTools: ToolDef[] = [
     {
       action: { type: "string", enum: ["add", "remove"] },
       spell: { type: "string", description: "Exact spell name." },
-      from: { type: "string", enum: ["scroll", "book"], description: "A wizard's copy: scroll (one they carry; the server rolls the check) or book (or a teacher)." },
+      from: { type: "string", enum: ["scroll", "book", "own"], description: "A wizard's copy: scroll, book (or a teacher) or own (into a spare)." },
     },
     ["action", "spell"],
   ),
@@ -528,6 +530,10 @@ const argsSchema = z.object({
   delta: z.coerce.number().int().optional(),
   // party_award: XP for each character, and gold in all.
   xp: z.coerce.number().int().optional(),
+  // party_award / award_xp, internal: what the AI gate says about an award it
+  // paid at the level's ceiling (src/lib/dm/story-xp.ts), for the answer.
+  // Not in the tool schema.
+  sized: z.string().max(600).optional(),
   gold: z.coerce.number().int().optional(),
   // modify_gold / purchase in the coins' codes: "340 sp", "2 pp 5 sp".
   // Parsed to copper by src/lib/srd/currency.ts, and it wins over `delta`
@@ -596,7 +602,7 @@ const argsSchema = z.object({
   // learn_spell: add|remove; purchase: buy|sell.
   action: z.enum(["add", "remove", "buy", "sell"]).optional(),
   // learn_spell: where a wizard copies the spell from (scroll-copy.ts).
-  from: z.enum(["scroll", "book"]).optional(),
+  from: z.enum(["scroll", "book", "own"]).optional(),
   reason: z.string().optional(),
 });
 
@@ -656,7 +662,7 @@ export function castBarred(
   // `ritual` as the cast itself will be asked: a ritual needs no slot and a
   // wizard reads it from the book, so a preflight without it refused a legal
   // Find Familiar for a spent slot or an unprepared spell.
-  cast: { characterId: string; spell: string; level?: number; via: string; units?: number; ritual?: boolean },
+  cast: { characterId: string; spell: string; level?: number; via: string; units?: number; ritual?: boolean; swapType?: string },
   sheets: CharacterSheet[],
   sheetsById: Map<string, CharacterSheet>,
 ): ToolError | null {
@@ -863,7 +869,7 @@ function dmMutation(
         campaign,
         turnId,
         "award_xp",
-        JSON.stringify({ characterIds: targets.map((entry) => entry.id), amount: xp, reason }),
+        JSON.stringify({ characterIds: targets.map((entry) => entry.id), amount: xp, reason, ...(args.sized ? { sized: args.sized } : {}) }),
         sheets,
         sheetsById,
       );
@@ -922,7 +928,9 @@ function dmMutation(
     if (!awarded.length) {
       return { result: refused.length ? { error: `Nothing was awarded: ${refused.join("; ")}`, retry: true } : { error: "party_award needs xp, gold or item to hand out.", retry: true } };
     }
-    return { result: { ok: true, awarded: awarded.join("; "), ...(refused.length ? { refused } : {}), ...experience } };
+    // An award whose experience the chapter had no room for says so beside
+    // the spoils it did hand out.
+    return { result: { ok: true, awarded: awarded.join("; "), ...(refused.length ? { refused } : {}), ...(args.sized && !(xp > 0) ? { note: args.sized } : {}), ...experience } };
   }
 
   if (toolName === "award_xp") {
@@ -1001,6 +1009,8 @@ function dmMutation(
       result: {
         ok: true,
         awarded: amount,
+        // Why it is less than was asked (src/lib/dm/story-xp.ts).
+        ...(args.sized ? { note: args.sized } : {}),
         to: targets.map((sheet) => sheet.name),
         ...(dead.length ? { skippedDead: dead } : {}),
         ...(levelUps.length ? { levelUpAvailable: levelUps } : {}),
@@ -1290,6 +1300,10 @@ function dmMutation(
       return {
         result: {
           ok: true,
+          // The amount that moved, in the words to tell it by: given only the
+          // purse's new total, a narrator told "thirty-eight gold pieces" for
+          // 28 (arc run 2026-12-26, F113).
+          moved: `${change.applied < 0 ? "-" : "+"}${formatPrice(Math.abs(change.applied))}`,
           gold: change.purse.gold,
           purse: formatPurse(change.purse),
           // A loss the purse could not cover is floored, and said in words:
@@ -1328,7 +1342,10 @@ function dmMutation(
       if (priced) {
         return { result: priced };
       }
-      const tags = sentItemTags({ name, ...listed }, args.tags, args.spell);
+      // A tag that contradicts the thing its name says it is is left off, for
+      // the AI's call alone (item-logic.ts fittingTags).
+      const fitted = fittingTags({ name, ...listed }, sentItemTags({ name, ...listed }, args.tags, args.spell), getDmTurn(turnId)?.actor === "ai");
+      const tags = fitted.tags;
       const scroll = scrollSpellFor(campaign, { name, ...listed, tags }, args.spell, "grant_item");
       if ("error" in scroll) {
         return { result: scroll };
@@ -1358,7 +1375,18 @@ function dmMutation(
         kind: "item",
         summary: `Acquired ${name}${(args.qty ?? 1) > 1 ? ` x${args.qty}` : ""}.`,
       });
-      return { result: { ok: true, granted: name, ...(component ? { worth: component.gp, note: `${name} is ${componentNote}.` } : {}) } };
+      // Said of a thing the call said nothing about (no row, no tag): what it
+      // was taken as, and the call that says more.
+      const plain = known && args.tags === undefined && isPlainStoryItem({ name, qty: 1, ...listed, tags }) && !isTableGearName(campaign.id, name);
+      return {
+        result: {
+          ok: true,
+          granted: name,
+          ...(component ? { worth: component.gp, note: `${name} is ${componentNote}.` } : {}),
+          ...(fitted.leftOff.length ? { tags: leftOffNote(name, fitted.leftOff) } : {}),
+          ...(plain ? { as: PLAIN_ITEM_NOTE } : {}),
+        },
+      };
     }
     case "reveal_item": {
       const name = (args.item ?? "").trim();
@@ -1374,7 +1402,8 @@ function dmMutation(
       if (priced) {
         return { result: priced };
       }
-      const tags = sentItemTags({ name: revealed, ...listed }, args.tags, args.spell);
+      const fitted = fittingTags({ name: revealed, ...listed }, sentItemTags({ name: revealed, ...listed }, args.tags, args.spell), getDmTurn(turnId)?.actor === "ai");
+      const tags = fitted.tags;
       const scroll = scrollSpellFor(campaign, { name: revealed, ...listed, tags }, args.spell, "reveal_item");
       if ("error" in scroll) {
         return { result: scroll };
@@ -1383,7 +1412,7 @@ function dmMutation(
       if (!math) {
         return {
           result: {
-            error: `${sheet.name} is not carrying an unidentified "${name}". Only an item granted unidentified can be revealed.`,
+            error: `${sheet.name} is not carrying an unidentified "${name}". Only an item granted unidentified, or a story item nothing was said of yet, can be revealed.`,
             retry: true,
           },
         };
@@ -1404,7 +1433,7 @@ function dmMutation(
             ? `Identified ${math.to}.`
             : `${math.from} turned out to be ${math.to}.`,
       });
-      return { result: { ok: true, was: math.from, is: math.to } };
+      return { result: { ok: true, was: math.from, is: math.to, ...(fitted.leftOff.length ? { tags: leftOffNote(revealed, fitted.leftOff) } : {}) } };
     }
     case "remove_item": {
       const name = (args.item ?? "").trim();
@@ -1549,7 +1578,8 @@ function dmMutation(
       }
       // What bought goods no list has are, and a scroll's spell, as
       // grant_item reads them: the coin and the goods in one step (#1317).
-      const tags = action === "buy" ? sentItemTags({ name: itemName, ...listed }, args.tags, args.spell) : undefined;
+      const fitted = fittingTags({ name: itemName, ...listed }, action === "buy" ? sentItemTags({ name: itemName, ...listed }, args.tags, args.spell) : undefined, getDmTurn(turnId)?.actor === "ai");
+      const tags = fitted.tags;
       const scroll = action === "buy" ? scrollSpellFor(campaign, { name: itemName, ...listed, tags }, args.spell, "purchase") : {};
       if ("error" in scroll) {
         return { result: scroll };
@@ -1593,7 +1623,7 @@ function dmMutation(
           summary: outcome.event,
         });
       }
-      return { result: outcome.result };
+      return { result: fitted.leftOff.length ? { ...outcome.result, tags: leftOffNote(itemName, fitted.leftOff) } : outcome.result };
     }
     case "use_resource": {
       const unasked = characterCallUnasked(campaign.id, getDmTurn(turnId), rawArguments, "characterId");
@@ -2113,6 +2143,16 @@ function dmMutation(
       const book = sheet.spellcasting.spellbook ?? [];
       const pending = sheet.spellcasting.pending ?? [];
       const matches = (entry: string) => textKey(entry) === textKey(spell);
+      if (action === "add" && args.from === "own") {
+        const authors = spellAuthorsFor(campaign);
+        return {
+          result: copyFromOwnBook(campaign, sheet, spell, { facts: spellFactsFor(spell, authors), school: spellSchoolFor(spell, authors) }, (patch, detail) => {
+            patchSheet(sheet.id, patch);
+            audit(campaign, turnId, sheet, "learn_spell", { action, spell, ...detail }, reason, patch);
+            publishSheet(campaign, sheet.id);
+          }),
+        };
+      }
       if (action === "add") {
         if (known.some(matches) || prepared.some(matches) || cantrips.some(matches) || book.some(matches) || pending.some(matches)) {
           return { result: { ok: true, note: `${sheet.name} already knows ${spell}.` } };

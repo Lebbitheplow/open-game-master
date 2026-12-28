@@ -22,7 +22,7 @@ const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { subscribe } = await import("../src/lib/events.ts");
 const { normalizeGameSettings } = await import("../src/lib/schemas/game-settings.ts");
 const { decideTableWait, clampWaitSeconds, formatLeft, holdsPostForTable, TABLE_WAIT_DEFAULT_SECONDS } = await import("../src/lib/dm/table-wait-logic.ts");
-const { settleTableWait, passTable, currentTableWait, tableWaitTurnStarted, waitsForTable, tableWaitHasAnswers } = await import("../src/lib/dm/table-wait.ts");
+const { settleTableWait, passTable, currentTableWait, tableGathering, tableWaitTurnStarted, waitsForTable, tableWaitHasAnswers } = await import("../src/lib/dm/table-wait.ts");
 const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
 const { setDmStatus } = await import("../src/lib/dm/status.ts");
 const { pauseTable, resumeTable } = await import("../src/lib/dm/table-break.ts");
@@ -226,6 +226,16 @@ try {
     assert.equal(settleTableWait(campaign.id), false);
   });
 
+  // Arc run 2026-12-26, seq 81: a question put to the GM while the table
+  // still gathered ran a story turn on the one move in and ended the round.
+  await test("while the table still gathers, the moves in are held whatever the GM is doing: a question put to it is answered without them", () => {
+    assert.equal(tableGathering(campaign.id), true);
+    setDmStatus(campaign.id, "thinking");
+    assert.equal(tableGathering(campaign.id), true, "the GM answering a question let the round's moves go");
+    assert.equal(currentTableWait(campaign.id), null);
+    setDmStatus(campaign.id, "idle");
+  });
+
   await test("a player who already answered cannot pass; the last one's pass fires the turn", () => {
     const again = passTable(campaign.id, alice.id);
     assert.equal(again.ok, false);
@@ -427,7 +437,9 @@ await test("the routes hold open-floor posts, offer Pass, and re-arm after a res
   const pass = read("app/api/campaigns/[campaignId]/pass/route.ts");
   assert.match(pass, /export async function POST/);
   assert.match(pass, /requireVoice/);
-  assert.match(read("lib/dm/loop.ts"), /tableWaitTurnStarted\(campaignId, latestSeq\(campaignId\)\);\s*await startDmTurn/);
+  // The window moves as a turn begins to read the transcript, but not for a
+  // turn that only answers table talk put to the GM (arc run 2026-12-26).
+  assert.match(read("lib/dm/loop.ts"), /if \(!answersTableTalkOnly\(campaignId\)\) \{\s*tableWaitTurnStarted\(campaignId, latestSeq\(campaignId\)\);\s*\}\s*await startDmTurn/);
   assert.match(read("lib/dm/turn-finalize.ts"), /if \(settleTableWait\(campaignId\)\) \{\s*wakeDm\(campaignId\);/);
   assert.match(read("instrumentation.ts"), /rearmTableWaits\(\)/);
   assert.match(read("app/api/campaigns/[campaignId]/route.ts"), /tableWait: currentTableWait\(campaignId\)/);

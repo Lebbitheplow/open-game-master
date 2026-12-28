@@ -20,6 +20,7 @@ import {
   grantAction,
   paidSwingsLeft,
   releaseHeldAction,
+  THIRSTING,
   type StruckSwing,
   type TurnBudget,
 } from "@/lib/dm/action-budget";
@@ -98,7 +99,7 @@ export function budgetFor(
     // Read afresh when the caller knows: strife that eased, or an add-on
     // switched off, in the middle of a turn holds the rest of it no longer.
     const { either: strained, ...kept } = held;
-    return {
+    return withThirsting(owner, {
       ...kept,
       // attacksAllowed can change mid-turn (a level-up, a lead correction);
       // the higher of the two is the fair reading, unless Slow caps it.
@@ -106,9 +107,20 @@ export function budgetFor(
       ...(gained ? { extraActions: (held.extraActions ?? 0) + gained, hasteGranted: extraActions } : {}),
       ...(slowed ? { slowed: true } : {}),
       ...((typeof shape === "number" ? strained : either) ? { either: true } : {}),
-    };
+    });
   }
-  return freshBudget({ ownerId, round: encounter.round, attacksAllowed: allowed, extraActions, slowed, either, actionHeld });
+  return withThirsting(owner, freshBudget({ ownerId, round: encounter.round, attacksAllowed: allowed, extraActions, slowed, either, actionHeld }));
+}
+
+// The mark of a turn whose second attack is Thirsting Blade's, so every door
+// that spends an attack holds it to the pact weapon (action-budget.ts
+// swingsFor). It stays for the turn: the pact weapon put away does not turn
+// the attack into one for another weapon.
+function withThirsting(owner: CharacterSheet | null, budget: TurnBudget): TurnBudget {
+  if (!owner || owner.wildShape || budget.oncePerTurn.includes(THIRSTING)) {
+    return budget;
+  }
+  return thirstingBladeAttacks(owner) > combatRiders(owner).extraAttacks ? { ...budget, oncePerTurn: [...budget.oncePerTurn, THIRSTING] } : budget;
 }
 
 // One more attack in the Attack action the owner is now taking (Unleash

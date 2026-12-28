@@ -42,6 +42,12 @@ const friend = world.addHero({
   equipment: [{ name: "Mace", qty: 1, equipped: true }],
 });
 
+// A captain like its followers does not show as their leader, so its rally
+// is what gives it away: both heroes' passive Perception (10) meets the
+// number, and the report ends with that (issue 1501, step 5,
+// scripts/test-enforce-leader.mjs).
+const noticed = (boss) => `${hero.name} and ${friend.name} (passive Perception) see who called: ${boss.displayName} is now marked as the leader on the party's board.`;
+
 // A captain over the dummies: challenge 1 where theirs is 1/4, Charisma 14.
 const CAPTAIN = { stats: { cr: 1, abilities: { ...DUMMY.abilities, cha: 14 } } };
 
@@ -107,7 +113,7 @@ await test("the leader's rally rolls each broken creature's Wisdom save with its
   assert.equal(out.cost, "its action");
   assert.equal(
     out.applied,
-    `Rally, DC ${RALLY_DC}, +2 for ${boss.displayName}'s Charisma. ${b.displayName} (WIS save 10) turns back and fights on. ${a.displayName} (WIS save 9) stays broken. None of them is rallied again in this fight.`,
+    `Rally, DC ${RALLY_DC}, +2 for ${boss.displayName}'s Charisma. ${b.displayName} (WIS save 10) turns back and fights on. ${a.displayName} (WIS save 9) stays broken. None of them is rallied again in this fight. ${noticed(boss)}`,
   );
   assert.equal(fresh(a).broken, true);
   assert.equal(fresh(b).broken, undefined, "it turned back");
@@ -222,7 +228,7 @@ await test("only a creature that can hear the call is reached: the deafened and 
   const out = await aiRally(boss);
   assert.equal(out.error, undefined, JSON.stringify(out));
   assert.equal(clearDice(), 0, "one hears, one die");
-  assert.ok(out.applied.endsWith(`It is not rallied again in this fight. ${a.displayName} and ${b.displayName} did not hear it.`), out.applied);
+  assert.ok(out.applied.endsWith(`It is not rallied again in this fight. ${a.displayName} and ${b.displayName} did not hear it. ${noticed(boss)}`), out.applied);
   assert.equal(fresh(c).broken, undefined);
   assert.deepEqual([fresh(a).rallied, fresh(b).rallied, fresh(c).rallied], [undefined, undefined, true]);
   // The deafness lifts: the next round's call reaches it.

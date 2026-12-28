@@ -194,6 +194,21 @@ await test("A foe the last call runs off when it is not its turn stays: enemy_fl
   assert.equal(getEnemy(other.id)?.status, "alive", "a foe left the fight off its own turn");
 });
 
+await test("The sentence that ran off a foe the engine kept is cut from what the table reads, and the rest of the telling stays.", async () => {
+  // Full arc run 2026-12-26: "It retreats into the dark water below the
+  // stair, gone." stood, and on its next turn the thing that was gone struck.
+  const { other } = await twoFoes({ due: false });
+  const otherKey = normalizeCreatureName(other.displayName, "english");
+  const told = `Bryn's shield comes up and the yard rings with it. The ${other.displayName} retreats into the dark water below the stair, gone. Dust hangs in the lantern light over the trampled sand of the yard.`;
+  model.script([...busy(3), reply({ text: told })]);
+  const gone = { for: "retreats into the dark water", claims: [{ kind: "flees", target: otherKey, quote: `The ${other.displayName} retreats into the dark water below the stair, gone.` }] };
+  model.claims([gone, gone]);
+  const dm = await model.turn(world, "I raise my shield.", bryn.id, bryn.userId);
+  assert.equal(getEnemy(other.id)?.status, "alive");
+  assert.ok(!dm?.content.includes("retreats into the dark water"), `the table read: ${dm?.content}`);
+  assert.ok(dm?.content.includes("shield comes up") && dm.content.includes("Dust hangs"), `the table read: ${dm?.content}`);
+});
+
 model.close();
 world.close();
 await finish();

@@ -5,6 +5,7 @@ import { triggerRecords } from "@/lib/dm/reaction-triggers";
 import type { TriggerRecordView } from "@/lib/srd/trigger-table";
 import { defaultSide, type CombatSide } from "@/lib/dm/combat-sides-logic";
 import { nerveBroken, sideOf } from "@/lib/dm/combatant";
+import { partyLeaderFacts } from "@/lib/dm/leader-side";
 import { lairChoices, legendaryProfile } from "@/lib/dm/legendary-logic";
 import { enemyActionsView, type PublicEnemyActions, type PublicEnemyMovement } from "@/lib/dm/enemy-actions-view";
 import { enemyMoveBudget } from "@/lib/dm/enemy-speed";
@@ -173,6 +174,15 @@ export type PublicEncounter = {
     // (/dm/steady). Absent while it holds, and from an older server, so a
     // screen that sees it always has the route behind it.
     broken?: true;
+    // It leads its side, and this seat may know it (issue 1501, step 5,
+    // src/lib/dm/leader-logic.ts): a leader plain to see, or one the party
+    // found by studying the enemy or by catching its rally. The person
+    // running the fight always has it. Absent otherwise, and from an older
+    // server.
+    leader?: true;
+    // DM view only: it leads its side and the party has not found it yet, so
+    // no player's screen marks it.
+    leaderUnfound?: true;
     // DM view only: legendary actions left this round and resistances
     // left this fight (docs/vtt-parity-implementation-plan.md 4.1).
     legendary?: { actions: number; actionsMax: number; resistances: number; resistancesMax: number };
@@ -182,6 +192,12 @@ export type PublicEncounter = {
   }>;
   // Whether the lair acts on initiative 20, and whether it has this round.
   lair?: { active: boolean; usedThisRound: boolean };
+  // Every view: the party could still learn who leads the enemy by studying
+  // it (leader-logic.ts LeaderFacts.open). The Hand deals its Study card on
+  // this. True for a group with a leader to find and for one that has none
+  // alike, so it tells a player nothing by being there. Absent otherwise,
+  // and from an older server.
+  leaderUnread?: true;
   // Every view: when the turn under way began, in ms, the enemies' pass
   // before a player counting as its own turn (encounters.ts timedTurnKey).
   // What the GM's turn timer counts from. Absent from an older server.
@@ -292,6 +308,9 @@ export type PublicLastHit = {
   type: string;
   ranged: boolean;
   source: "attack" | "fall" | "missile" | "effect";
+  // The creature that rolled an effect's damage (its spell, its breath), when
+  // the player may know it: what Cutting Words answers with no attack made.
+  dealer?: { id: string; name: string };
   // The hit named above was a spell's attack (ICE Pick answers no other).
   spell?: boolean;
   // Whether any swing hit, and how many did.
@@ -399,6 +418,7 @@ function lastHitView(record: LastHit, hidden: Set<string>, showNumbers: boolean)
     ranged: answered?.ranged ?? record.ranged,
     ...(answered?.flags?.spell ? { spell: true } : {}),
     source: record.source,
+    ...(record.dealer && (showNumbers || !hidden.has(record.dealer.id)) ? { dealer: { id: record.dealer.id, name: record.dealer.name } } : {}),
     hit: record.source === "fall" || record.source === "effect" || record.swings.some((swing) => swing.hit),
     hits: record.swings.filter((swing) => swing.hit).length,
     damage: answered?.raw ?? 0,
@@ -476,6 +496,9 @@ export function publicEncounter(
       .filter((entry) => showNumbers || !hidden.has(orderEntryId(entry)))
       .map((entry) => ({ id: orderEntryId(entry), name: entry.name })),
   );
+  // Who leads the enemy, as the party knows it: the same answer on every
+  // seat, with the leader's own row marked for whoever may see the mark.
+  const led = encounter.status === "active" && encounter.kind !== "scene" ? partyLeaderFacts(encounter, enemies, hidden) : null;
   return {
     id: encounter.id,
     status: encounter.status,
@@ -534,6 +557,8 @@ export function publicEncounter(
       // Knocked out by a nonlethal blow (src/lib/dm/knockout.ts): alive at
       // 0 hit points, out of the fight, not dying.
       ...(knockedOut(enemy) ? { knockedOut: true } : {}),
+      ...(led?.leaderId === enemy.id && (showNumbers || led.known) ? { leader: true as const } : {}),
+      ...(led?.leaderId === enemy.id && showNumbers && !led.known ? { leaderUnfound: true as const } : {}),
       ...(enemy.status === "alive" && isRegeneratingDown(enemy)
         ? { regenerating: { stopped: enemy.conditions.includes(REGENERATION_STOPPED) } }
         : {}),
@@ -576,6 +601,7 @@ export function publicEncounter(
     ...(encounter.legendary.lair
       ? { lair: { active: true, usedThisRound: encounter.legendary.lairUsedRound === encounter.round } }
       : {}),
+    ...(led?.open ? { leaderUnread: true as const } : {}),
     ...turnView(encounter),
     // When the turn under way began (saveEncounter): every screen counts the
     // GM's turn timer from it, so a reload or a late joiner reads the same
@@ -608,6 +634,7 @@ function savesView(saves: LastSave[] | undefined, hidden: Set<string>, showNumbe
           ...(save.against ? { against: save.against } : {}),
           ...(save.damage ? { damage: save.damage } : {}),
           ...(save.petName ? { petName: save.petName } : {}),
+          ...(save.gone?.landed ? { landed: true } : {}),
           ...(save.creatureType !== undefined ? { creatureType: save.creatureType } : {}),
           ...(save.killerId !== undefined ? { killerId: save.killerId } : {}),
           ...(save.spell ? { spell: save.spell } : {}),

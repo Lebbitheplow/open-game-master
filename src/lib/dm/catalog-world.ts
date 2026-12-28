@@ -309,7 +309,7 @@ export const WORLD_ADJUDICATIONS: CatalogEntry[] = [
     category: "world",
     summary: "Moves the in-world clock forward. Travel and rests move it themselves.",
     fields: [
-      { name: "amount", label: "How much", kind: "number", required: true, min: 1, max: 10000 },
+      { name: "amount", label: "How much", kind: "number", min: 1, max: 10000 },
       {
         name: "unit",
         label: "Of",
@@ -321,6 +321,7 @@ export const WORLD_ADJUDICATIONS: CatalogEntry[] = [
           { value: "weeks", label: "weeks" },
         ],
       },
+      { name: "until", label: "Or until", kind: "text", placeholder: "23:00", help: "A time of day to wait until, in place of an amount." },
       { name: "water", label: "Water to be found", kind: "select", options: [{ value: "plenty", label: "Plenty" }, { value: "half", label: "Half (DC 15 CON a day)" }, { value: "none", label: "None" }], help: "Holds until set to plenty.", variant: "supplies" },
       MEAL_FIELD,
       REASON,
@@ -358,7 +359,7 @@ export const WORLD_ADJUDICATIONS: CatalogEntry[] = [
       { name: "ac", label: "Its armor class", kind: "number", min: 1, max: 30, help: "Overrides the material's." },
       { name: "hp", label: "Its hit points", kind: "number", min: 1, max: 1000, help: "Overrides the size's." },
       { name: "threshold", label: "Damage threshold", kind: "number", min: 1, max: 100, help: "A castle wall's or a ship's: a blow below it does nothing." },
-      { name: "blows", label: "Blows", kind: "number", min: 1, max: 20, help: "Struck again and again until it breaks or the blows run out; a named object only, outside a fight.", host: { feature: "actionParts" } },
+      { name: "blows", label: "Blows", kind: "number", min: 1, max: 20, help: "Outside a fight a character keeps at a named object until it breaks, and the time passes. 1 for a single blow, or the most to strike.", host: { feature: "actionParts" } },
       REASON,
     ],
   },

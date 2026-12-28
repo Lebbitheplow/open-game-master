@@ -115,6 +115,79 @@ export async function startServer({ tree, dbPath, key, port, log }) {
   };
 }
 
+// A stand-in storyteller for a table's AI GM: an OpenAI-compatible server on
+// a free port that answers every call with one short passage and no tool
+// call, streamed when the caller asks for a stream. Point a table at `url`
+// through its story settings (customBaseUrl). While `hold()` is on, a call
+// waits unanswered until `release()`, which is how a scenario looks at a
+// table in the middle of the GM's reply; `asked` counts the calls, so a
+// scenario can also say that no turn began.
+export async function standInNarrator({ passage = "The goblin shifts its grip on the knife and watches for an opening." } = {}) {
+  const port = await freePort();
+  const state = { asked: 0 };
+  const waiting = new Set();
+  let holding = false;
+  const answer = (res, stream) => {
+    if (res.destroyed) return;
+    if (stream) {
+      res.writeHead(200, { "Content-Type": "text/event-stream" });
+      res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: passage }, finish_reason: null }] })}\n\n`);
+      res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: "stop" }] })}\n\n`);
+      res.end("data: [DONE]\n\n");
+      return;
+    }
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ choices: [{ index: 0, message: { role: "assistant", content: passage }, finish_reason: "stop" }] }));
+  };
+  const server = http.createServer((req, res) => {
+    const chunks = [];
+    req.on("data", (chunk) => chunks.push(chunk));
+    req.on("end", () => {
+      if (!req.url?.endsWith("/chat/completions")) {
+        res.writeHead(404).end();
+        return;
+      }
+      let stream = false;
+      try {
+        stream = Boolean(JSON.parse(Buffer.concat(chunks).toString("utf8")).stream);
+      } catch {
+        // A body that is no JSON gets the plain answer.
+      }
+      state.asked += 1;
+      if (!holding) {
+        answer(res, stream);
+        return;
+      }
+      const call = { res, stream };
+      waiting.add(call);
+      res.on("close", () => waiting.delete(call));
+    });
+  });
+  await new Promise((resolve) => server.listen(port, "127.0.0.1", resolve));
+  return {
+    url: `http://127.0.0.1:${port}/v1`,
+    state,
+    // Calls now waiting on release().
+    waiting: () => waiting.size,
+    hold: () => {
+      holding = true;
+    },
+    release: () => {
+      holding = false;
+      for (const call of [...waiting]) {
+        waiting.delete(call);
+        answer(call.res, call.stream);
+      }
+    },
+    close: () => {
+      for (const call of waiting) call.res.destroy();
+      waiting.clear();
+      server.close();
+      server.closeAllConnections?.();
+    },
+  };
+}
+
 // The app's shell as plain web files (client mobile/www), served the way
 // the rigs in look-at-the-client-apps serve it. A path outside the folder
 // is refused; everything is served as-is with a guessed content type.
@@ -559,6 +632,26 @@ export async function openPanelTab(t, tab, { timeoutMs = 30_000 } = {}) {
   await eventually(() => row.count(), { label: `${tab} under More` });
   await t.tap(row);
   return "more";
+}
+
+// The phone desk's Hand waits in a strip after a card; the name over its
+// left end takes no touch, so a tap there opens it. A desktop hand is open.
+export async function openHand(t) {
+  const { page, root } = t;
+  const hand = page
+    .locator(`${root}.session-compose-hand .hand[data-folded]`)
+    .locator("visible=true")
+    .first();
+  if (!(await hand.count())) return;
+  const box = await hand.locator(".hand-head").first().boundingBox();
+  if (!box) return;
+  const at = { x: box.x + 16, y: box.y + box.height / 2 };
+  if (t.touch) await page.touchscreen.tap(at.x, at.y);
+  else await page.mouse.click(at.x, at.y);
+  await eventually(
+    async () => (await page.locator(`${root}.session-compose-hand .hand[data-folded]`).count()) === 0,
+    { label: "the Hand open" },
+  );
 }
 
 // Opens one of the table settings' named groups (src/app/campaigns/

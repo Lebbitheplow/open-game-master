@@ -9,7 +9,9 @@
 //     not read the language sees only what it is written in: the words are
 //     not in the page at all;
 //   - with Comprehend Languages on that hero the open page turns into words
-//     by itself, and closes again when the spell ends.
+//     by itself, and closes again when the spell ends;
+//   - kept to one player and shown again, that player and the GM read its
+//     title from the lore, since the event every seat gets no longer has it.
 import { axeViolations, check, eventually, laidOutBox, newContext, openPanelTab, signIn, untilStill } from "../lib.mjs";
 
 const WORDS = "Speak the name of the moon.";
@@ -99,6 +101,17 @@ export default {
       await themed(seat, '[data-testid="language-writing"]', "player-open", playerShot);
       await invoke("clear_condition", { characterId: heroId, condition: "comprehend languages" });
       await eventually(async () => (await sealed.count()) === 1 && !(await handout(seat).innerText()).includes(WORDS), { timeoutMs: 20_000, label: "the page sealed again" });
+
+      // ---- kept to that player alone: sent without its title, read with it ----
+      await invoke("dismiss_handout", {});
+      await eventually(async () => (await handout(page).count()) === 0 && (await handout(seat).count()) === 0, { timeoutMs: 15_000, label: "the page put away" });
+      const reader = (await (await api.get(campaign)).json()).sheets.find((sheet) => sheet.id === heroId).userId;
+      const narrowed = await api.patch(`${campaign}/lore/${(await kept()).id}`, { data: { audience: [reader] } });
+      check(narrowed.ok(), `the entry kept to one player (${narrowed.status()})`);
+      await invoke("show_handout", { lore: title });
+      await eventually(async () => (await handout(seat).count()) === 1 && (await handout(page).count()) === 1, { timeoutMs: 20_000, label: "the page named to its reader and the GM" });
+      await untilStill(seat);
+      await playerShot("player-kept");
     } finally {
       await playerContext.close().catch(() => {});
       await api.post(`${campaign}/dm/invoke`, { data: { name: "clear_condition", args: { characterId: heroId, condition: "comprehend languages" } } }).catch(() => {});

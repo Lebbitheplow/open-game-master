@@ -16,6 +16,7 @@ import { matchMagicItem, type MagicItemEffect } from "@/lib/srd/magic-items";
 import type { EquipmentItem } from "@/lib/schemas/sheet";
 import { textKey } from "@/lib/language/text-logic";
 import { isSpellStorer, storedSpellsLine } from "@/lib/srd/spell-storing";
+import { unsaidKinds } from "@/lib/srd/item-families";
 import { isWorkshopRow, magicItemBonus, rowName } from "@/lib/srd/item-row";
 import { isTack, onMount } from "@/lib/srd/tack";
 
@@ -25,6 +26,8 @@ function effectWords(effect: MagicItemEffect): string {
       return `+${effect.amount} AC`;
     case "ac_unarmored":
       return `+${effect.amount} AC without armor`;
+    case "ac_base":
+      return `AC ${effect.base} + DEX without armor`;
     case "save_bonus":
       return `+${effect.amount} saves`;
     case "set_ability":
@@ -85,6 +88,14 @@ export function magicItemLine(item: EquipmentItem, equipment: readonly Equipment
   const def = gearDefOfRow(item);
   const listed = item.gear?.magic ? null : matchMagicItem(item);
   const worn = item.gear?.magic ? { effects: item.gear.magic.effects, requiresAttunement: item.gear.magic.requiresAttunement } : listed;
+  // A Belt of Giant Strength whose giant nobody named gives nothing until its
+  // name says which it is. A suit whose kind nobody named (Dragon Scale Mail,
+  // Armor of Resistance) still gives its armor, and lacks the rest.
+  const kinds = unsaidKinds(item);
+  const settle = kinds ? `until its kind is said (${kinds.join(", ")}): settle which it is, then remove_item it and grant_item it by that name` : null;
+  if (settle && !def?.base) {
+    return `${item.name}: gives nothing ${settle}`;
+  }
   if (!def && !worn && !magicItemBonus(item.name)) {
     // A workshop entry is not the published item it may share a name with.
     const sentence = isWorkshopRow(item) ? null : itemSentence(rowName(item));
@@ -102,14 +113,23 @@ export function magicItemLine(item: EquipmentItem, equipment: readonly Equipment
     parts.push(`+${extra.dice} ${extra.type === "weapon" ? "damage" : extra.type}${extra.vs ? ` vs ${extra.vs.join("/")}` : ""}`);
   }
   const armor = armorOfRow(item);
+  if (def?.armor?.rangedAc) {
+    parts.push(`+${def.armor.rangedAc} AC against ranged attacks`);
+  }
   if (armor && armor.bonus) {
     parts.push(`+${armor.bonus} AC`);
   }
   for (const effect of worn?.effects ?? []) {
     parts.push(effectWords(effect));
   }
+  if (settle) {
+    parts.push(`no resistance ${settle}`);
+  }
   if (isSpellStorer(item)) {
     parts.push(storedSpellsLine(item));
+  }
+  if (item.copiedSpells?.length) {
+    parts.push(`a spare spellbook with copies of ${item.copiedSpells.join(", ")}`);
   }
   const rule = chargeRuleOf(item);
   if (rule) {
@@ -124,10 +144,14 @@ export function magicItemLine(item: EquipmentItem, equipment: readonly Equipment
     }
   }
   const state: string[] = [];
+  if (weapon?.kindles) {
+    state.push(item.ablaze ? "ablaze" : "not lit, so no fire yet (use_item: a bonus action and its command word)");
+  }
   if (item.attuned) {
     state.push("attuned");
   } else if (item.attuning) {
-    state.push("attuning at the next rest");
+    // One item a rest (rest-logic.ts settleAttuning).
+    state.push(equipment.find((entry) => entry.attuning) === item ? "attuning at the next rest" : "waiting for a short rest of its own to attune");
   } else if (def?.requiresAttunement || worn?.requiresAttunement) {
     state.push("not attuned");
   }

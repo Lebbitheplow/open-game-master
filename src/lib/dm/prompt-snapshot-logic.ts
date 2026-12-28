@@ -10,6 +10,13 @@
 // of the one nobody restores any more. A gpt-oss-20b snapshot of a 37K-token
 // prompt is 490 MB (BC-250, 2026-11-14), so about 3 GB in all.
 export const SNAPSHOT_FILES = 6;
+// And how many snapshots of a story it keeps beside them (prompt-snapshot.ts
+// keepPromptAhead): one a table at play, under names of their own, so a
+// story never writes over a table's rules. A story's file holds the rules,
+// the state and the transcript, 1.2 to 1.4 GB at 60K tokens. So a narrator
+// has at most eight files, a table at most three of them: its rules in and
+// out of a fight, and its story.
+export const STORY_FILES = 2;
 
 export type SnapshotEntry = {
   file: string;
@@ -22,6 +29,8 @@ export type SnapshotEntry = {
   clean?: boolean;
   // The fight's rules it holds after the first message (a hash), if any.
   fight?: string;
+  // A table's story, not a first message: one of the STORY_FILES.
+  story?: boolean;
 };
 
 // The slot a table's turns are pinned to. A server's last slot is left to
@@ -129,20 +138,24 @@ export function snapshotFileName(prefix: string, index: number): string {
   return `${prefix}-${index}.bin`;
 }
 
+export function storyFileName(prefix: string, index: number): string {
+  return `${prefix}-story-${index}.bin`;
+}
+
 // The file a first message is saved to: the one that already holds it, else
-// a name not used yet, else the one used longest ago.
-export function fileToWrite(entries: readonly SnapshotEntry[], key: string, prefix: string, files = SNAPSHOT_FILES): string {
+// a name not used yet, else the one used longest ago. A story (`story`) is
+// kept among the stories' own names and never takes a first message's file.
+export function fileToWrite(entries: readonly SnapshotEntry[], key: string, prefix: string, files = SNAPSHOT_FILES, story = false): string {
   const own = entries.find((entry) => entry.key === key);
   if (own) {
     return own.file;
   }
-  for (let index = 0; index < files; index += 1) {
-    const name = snapshotFileName(prefix, index);
-    if (!entries.some((entry) => entry.file === name)) {
-      return name;
-    }
+  const names = Array.from({ length: story ? STORY_FILES : files }, (_, index) => (story ? storyFileName(prefix, index) : snapshotFileName(prefix, index)));
+  const unused = names.find((name) => !entries.some((entry) => entry.file === name));
+  if (unused) {
+    return unused;
   }
-  return [...entries].sort((a, b) => a.at - b.at)[0].file;
+  return entries.filter((entry) => names.includes(entry.file)).sort((a, b) => a.at - b.at)[0].file;
 }
 
 // The entries after a file was written or restored: one entry per file and

@@ -3,7 +3,7 @@ import { mountOf, riderOf } from "@/lib/dm/enemy-riders";
 import { tokenFootprint } from "@/lib/dm/board-reach";
 import { legendaryLairLines } from "@/lib/dm/legendary-tools";
 import { defaultSide } from "@/lib/dm/combat-sides-logic";
-import { combatantsOf, nerveBroken } from "@/lib/dm/combatant";
+import { allyRowIds, combatantsOf, nerveBroken } from "@/lib/dm/combatant";
 import { manualTraits } from "@/lib/dm/monster-traits";
 import { getCampaignById } from "@/lib/db/campaigns";
 import { describeConditionDuration, incapacitatedBy } from "@/lib/dm/condition-logic";
@@ -23,7 +23,12 @@ import { getActiveEncounter, listEnemies, type Encounter, type EncounterEnemy } 
 import { atTheFight } from "@/lib/dm/fight-away-logic";
 import { takesOwnTurn } from "@/lib/dm/mount-link";
 import { enemyMoveBudget, enemyMovementNote } from "@/lib/dm/enemy-speed";
-import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds, listStandings, type BattleMap } from "@/lib/db/battle-maps";
+import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds, listStandings, listTokens, type BattleMap } from "@/lib/db/battle-maps";
+import { TERRAIN, blocksMove, tileAt } from "@/lib/battlemap/types";
+import { downInWaterLine, nearestDrySquare } from "@/lib/dm/drowning-logic";
+import { breathOf } from "@/lib/srd/mt-species-traits";
+import { suffocationRounds } from "@/lib/srd/hazards";
+import { computeSheetDerived } from "@/lib/srd";
 import { pcMoveBudget } from "@/lib/battlemap/view";
 import { serializeMapForPrompt } from "@/lib/battlemap/serialize";
 import { extraBlockLines } from "@/lib/bestiary/block-sections";
@@ -38,6 +43,9 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
   }
   const enemies = listEnemies(encounter.id);
   const due = enemiesOwedTurn(encounter);
+  // The rows that stand with the party of their own will: told in their own
+  // words wherever the state names them (combatant.ts allyRowIds).
+  const allies = allyRowIds(encounter, enemies);
   const board = getBattleMapForEncounter(encounter.id);
   // For the line of an enemy the genre draws in disguise (reveal-tools.ts).
   const genre = getCampaignById(campaignId)?.genre;
@@ -88,7 +96,7 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
       ? {
           enemiesDue: {
             before: encounter.order[encounter.turnIndex].name,
-            enemies: due.map((enemy) => ({ enemyId: enemy.id, name: enemy.displayName })),
+            enemies: due.map((enemy) => ({ enemyId: enemy.id, name: enemy.displayName, ...(allies.has(enemy.id) ? { ally: true as const } : {}) })),
             // Enemies before the end of the order act in this round, which
             // turns over once they have (issue 713): they close it, and the
             // one they come before opens the next (issue 931).
@@ -140,8 +148,9 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
       ...(enemy.status === "alive" && nerveBroken(encounter, enemy) ? { broken: true as const } : {}),
     })),
     ...(everyFoeBroken(encounter) ? { allBroken: true as const } : {}),
-    ...sidesForState(encounter),
-    map: buildMapText(encounter.id, sheets),
+    ...sidesForState(encounter, allies),
+    ...downInWaterForState(encounter, sheets, board),
+    map: buildMapText(encounter.id, sheets, allies),
   };
 }
 
@@ -216,12 +225,44 @@ function enemyMoving(encounter: Encounter, enemy: EncounterEnemy, board: BattleM
   return note ? { moving: note } : {};
 }
 
+// The heroes lying at 0 HP on a water square of the board (drowning-logic.ts):
+// what the rules make of it, for the GM to apply to this water. One who
+// breathes water is never listed.
+function downInWaterForState(encounter: Encounter, sheets: CharacterSheet[], board: BattleMap | null) {
+  if (!board) {
+    return {};
+  }
+  const taken = new Set(listTokens(board.id).map((token) => `${token.x},${token.y}`));
+  const water = (x: number, y: number) => tileAt(board.terrain, board.width, x, y) === TERRAIN.water;
+  const blocked = (x: number, y: number) => blocksMove(tileAt(board.terrain, board.width, x, y)) || taken.has(`${x},${y}`);
+  const lines = sheets.flatMap((sheet) => {
+    if (sheet.currentHp > 0 || sheet.deathSaves?.dead || encounter.awayIds.includes(sheet.id) || breathOf(sheet).water) {
+      return [];
+    }
+    const token = getTokenByRef(board.id, sheet.id);
+    if (!token || token.movement === "fly" || !water(token.x, token.y)) {
+      return [];
+    }
+    const at = { x: token.x, y: token.y };
+    return [
+      downInWaterLine({
+        name: sheet.name,
+        characterId: sheet.id,
+        at,
+        rounds: suffocationRounds(computeSheetDerived(sheet).abilityMods.con),
+        dry: nearestDrySquare(at, board.width, board.height, water, blocked),
+      }),
+    ];
+  });
+  return lines.length ? { downInWater: lines } : {};
+}
+
 // The combatants fighting on the side their kind does not (issue 503,
 // src/lib/dm/combatant.ts), for the model to play and target by.
-function sidesForState(encounter: Encounter) {
+function sidesForState(encounter: Encounter, allies: ReadonlySet<string>) {
   const turned = combatantsOf(encounter.campaignId, encounter)
     .filter((combatant) => combatant.side !== defaultSide(combatant.kind))
-    .map((combatant) => ({ id: combatant.id, name: combatant.name, kind: combatant.kind, side: combatant.side }));
+    .map((combatant) => ({ id: combatant.id, name: combatant.name, kind: combatant.kind, side: combatant.side, ...(allies.has(combatant.id) ? { ally: true as const } : {}) }));
   return turned.length ? { sides: turned } : {};
 }
 
@@ -242,7 +283,7 @@ function movementLeft(campaignId: string, encounter: Encounter, sheets: Characte
 
 // The DM is omniscient on the battle map: full grid, all positions, plus
 // per-combatant status notes (downed PCs, enemy conditions).
-export function buildMapText(encounterId: string, sheets: CharacterSheet[]): string | null {
+export function buildMapText(encounterId: string, sheets: CharacterSheet[], allies: ReadonlySet<string> = new Set()): string | null {
   const map = getBattleMapForEncounter(encounterId);
   if (!map) {
     return null;
@@ -273,5 +314,5 @@ export function buildMapText(encounterId: string, sheets: CharacterSheet[]): str
   // A mount under a rider has a line of its own, with its conditions and
   // the ranges to it (listStandings): it had none, and only the rider's
   // note said it was there.
-  return serializeMapForPrompt({ ...map, terrain: map.drawnTerrain }, listStandings(map.id), statuses, tokenFootprint);
+  return serializeMapForPrompt({ ...map, terrain: map.drawnTerrain }, listStandings(map.id), statuses, tokenFootprint, allies);
 }

@@ -34,6 +34,9 @@ import { cutParts, genreDamageCut } from "@/lib/srd/genre-b-combat";
 import type { CharacterSheet, FullPatchSheetInput } from "@/lib/schemas/sheet";
 import { applyDamageMath, wildShapeDamageMath } from "@/lib/dm/mutation-math";
 import { applyDamageDeathHook } from "@/lib/dm/death";
+import { insertCampaignMessage } from "@/lib/db/messages";
+import { tableNoteSeq } from "@/lib/dm/narration-slot";
+import { publishWithSeq } from "@/lib/events";
 import { releaseGrapplesHeldBy } from "@/lib/dm/set-condition";
 import { isMassiveDamage } from "@/lib/dm/death-logic";
 import { masteryOfDeathHold } from "@/lib/dm/mastery-of-death";
@@ -98,6 +101,9 @@ export type PcDamageInput = {
   knocksProne?: boolean;
   // Disintegrate: dropping to 0 is death, not dying.
   disintegrate?: boolean;
+  // Harm: the blow "can't reduce the target's hit points below 1". The hit
+  // points it leaves at the least, in whichever body takes it.
+  floor?: number;
   // The caster's share of a Warding Bond (never shared again).
   bond?: boolean;
   // A blow of several types (a bite's piercing and its poison), raw: each
@@ -296,6 +302,9 @@ export function applyPcDamage(
   // (Sage Advice Compendium; arcane-ward.ts).
   const arcaneWard = absorbByWard(campaign, sheet, amount);
   const { met, ...adjusted } = meetDefenses(blowDefenses(campaign.id, sheet, input), amount, input.type, input.parts, arcaneWard?.absorbed ?? 0);
+  if (input.floor !== undefined) {
+    adjusted.amount = Math.min(adjusted.amount, Math.max(0, (sheet.wildShape?.beastHp ?? sheet.currentHp) + sheet.tempHp - input.floor));
+  }
   const byType = met ? { damageByType: met.map((part) => `${part.amount} ${part.type}${part.note ? ` (${part.note})` : ""}`) } : {};
   // What landed when the defenses (or a ward) changed the amount: a result
   // with only the note and the hit points left an area's row saying the 20 a
@@ -463,6 +472,7 @@ export function applyPcDamage(
     patchSheet(sheet.id, ward);
     audit(campaign, turnId, sheet, "apply_damage", { deathWard: true }, reason, ward);
     publishSheet(campaign, sheet.id);
+    sayHeld(campaign, `Death Ward holds ${sheet.name} at 1 hit point, and the spell ends.`);
     return tookIt({ ok: true, hp: `1/${effectiveMaxHp(sheet)}`, deathWard: true, note: `Death Ward holds ${sheet.name} at 1 HP instead of 0, and the spell ends.` });
   }
   // Relentless Endurance: a half-orc who would drop stays up at 1 HP
@@ -478,6 +488,7 @@ export function applyPcDamage(
       patchSheet(sheet.id, patch);
       audit(campaign, turnId, sheet, "apply_damage", { undyingSentinel: true }, reason, patch);
       publishSheet(campaign, sheet.id);
+      sayHeld(campaign, `${sheet.name} should have fallen: Undying Sentinel holds them at 1 hit point. It is spent until a long rest.`);
       return tookIt({
         ok: true,
         hp: `1/${effectiveMaxHp(sheet)}`,
@@ -497,6 +508,7 @@ export function applyPcDamage(
         publishSheet(campaign, genreHold.giver.id);
       }
       const whose = genreHold.giver ? `${genreHold.giver.name}'s ${genreHold.name}` : genreHold.name;
+      sayHeld(campaign, `${sheet.name} should have fallen: ${whose} holds them at ${genreHold.hp} hit point${genreHold.hp === 1 ? "" : "s"}. The use is spent.`);
       return tookIt({ ok: true, hp: `${genreHold.hp}/${effectiveMaxHp(sheet)}`, held: genreHold.name, note: `${sheet.name} should have fallen, but ${whose} holds them at ${genreHold.hp} HP. The use is spent.` });
     }
     const spent = spendRelentlessEndurance(sheet.resources);
@@ -516,6 +528,7 @@ export function applyPcDamage(
       patchSheet(sheet.id, patch);
       audit(campaign, turnId, sheet, "apply_damage", { relentlessEndurance: true }, reason, patch);
       publishSheet(campaign, sheet.id);
+      sayHeld(campaign, `${sheet.name} should have fallen: Relentless Endurance holds them at 1 hit point. It is spent until a long rest.`);
       return tookIt({
         ok: true,
         hp: `1/${effectiveMaxHp(sheet)}`,
@@ -642,6 +655,18 @@ export function applyPcDamage(
     ...(letGo.length ? { grappleEnded: letGo } : {}),
     ...concentrationInfo,
   };
+}
+
+// A feature that held a hero at 1 hit point, said to the table as it is
+// spent (arc run F105): Relentless Endurance went from the sheet with no
+// word anywhere, so its player learned of it from a counter. Posted here,
+// where every door that deals damage passes (an attack, an area, a hazard);
+// a reaction that turns the blow into a miss gives the use back and says so
+// (reaction-refund.ts).
+function sayHeld(campaign: Campaign, content: string) {
+  const seq = tableNoteSeq(campaign.id);
+  const message = insertCampaignMessage({ campaignId: campaign.id, seq, authorType: "system", glyph: "cue-heal", content });
+  publishWithSeq(campaign.id, seq, "message_added", { message });
 }
 
 function relentlessRage(

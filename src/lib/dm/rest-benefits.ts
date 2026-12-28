@@ -60,10 +60,13 @@ export function auditRest(
 // Who gains from a long rest that ends at `endsAt`, read as it begins: alive,
 // at least 1 hit point, and no long rest ended in the 24 hours before this
 // one ends (SRD 5.1, Long Rest). The rest happens whoever gains from it.
-export function whoGainsLongRest(campaignId: string, sheets: CharacterSheet[], endsAt: Instant): { resting: string[]; unaffected: string[] } {
+// `tooSoon`: those kept from it by the one-in-24-hours rule alone, who rest
+// all the same (take_rest gives them a short rest's worth, rest-tools.ts).
+export function whoGainsLongRest(campaignId: string, sheets: CharacterSheet[], endsAt: Instant): { resting: string[]; unaffected: string[]; tooSoon: string[] } {
   const last = getClock(campaignId).longRests ?? {};
   const resting: string[] = [];
   const unaffected: string[] = [];
+  const tooSoon: string[] = [];
   for (const stale of sheets) {
     const sheet = getSheetById(stale.id);
     if (!sheet) {
@@ -77,11 +80,21 @@ export function whoGainsLongRest(campaignId: string, sheets: CharacterSheet[], e
       unaffected.push(`${sheet.name} (${NIGHTMARE_REST})`);
     } else if (!longRestAllowed(last[sheet.id], endsAt)) {
       unaffected.push(`${sheet.name} (finished a long rest less than 24 hours ago)`);
+      tooSoon.push(sheet.id);
     } else {
       resting.push(sheet.id);
     }
   }
-  return { resting, unaffected };
+  return { resting, unaffected, tooSoon };
+}
+
+// The instant from which a long rest of `minutes` begun by these characters
+// counts for all of them: a day after the last of their long rests ended,
+// less the rest's own length (calendar.ts longRestAllowed measures end to
+// end).
+export function longRestCountsFrom(campaignId: string, ids: readonly string[], minutes: number): Instant {
+  const last = getClock(campaignId).longRests ?? {};
+  return Math.max(0, ...ids.map((id) => (last[id] ?? -MINUTES_PER_DAY) + MINUTES_PER_DAY - minutes));
 }
 
 // Those a curse keeps from any rest's benefit (the rakshasa's claw,

@@ -24,9 +24,12 @@ export const PLAY_FIELDS: PlayField[] = ["faction", "home"];
 export const PLACE_FIELDS: PlayField[] = ["parent"];
 export const ALL_PLAY_FIELDS: PlayField[] = [...PLAY_FIELDS, ...PLACE_FIELDS];
 
-// The link words each column reads, and the shelf the link must reach.
+// The link words each column reads, and the shelf the link must reach. A
+// faction's leader is one of its people (World Health counts them so), so
+// "leads" is offered for the faction column as "member of" is, after it:
+// an author who wrote both for two factions meant "member of" as the home.
 export const PLAY_WORDS: Record<PlayField, readonly string[]> = {
-  faction: ["member of"],
+  faction: ["member of", "leads"],
   home: ["lives in", "located in"],
   parent: ["located in"],
 };
@@ -45,6 +48,8 @@ export type PlayCandidate = {
   to: string;
   name: string;
   rank: string;
+  // The link says they lead it ("leads"), not only that they belong.
+  leads: boolean;
   veracity: Veracity;
   state: PlayState;
 };
@@ -67,7 +72,10 @@ export function playFieldOf(label: string, shelf: Shelf | undefined, from: Shelf
 
 // The links from one Cast member or place that could set this column.
 function linksFor(doc: Pick<WorldDoc, "links">, fromRef: string, field: PlayField): WorldLink[] {
-  return doc.links.filter((link) => link.from === fromRef && PLAY_WORDS[field].includes(link.label) && parseRef(link.to)?.shelf === TARGET[field]);
+  const words = PLAY_WORDS[field];
+  return doc.links
+    .filter((link) => link.from === fromRef && words.includes(link.label) && parseRef(link.to)?.shelf === TARGET[field])
+    .sort((a, b) => words.indexOf(a.label) - words.indexOf(b.label));
 }
 
 // The columns of one entry (a Cast member's two by default, a place's one
@@ -90,6 +98,7 @@ export function playAdapters(
         to: link.to,
         name: names.get(link.to) ?? "",
         rank: link.rank,
+        leads: link.label === "leads",
         veracity: link.veracity,
         state: link.veracity === "believed" ? "false" : !now ? "fills" : now.ref === link.to ? "same" : "differs",
       }));

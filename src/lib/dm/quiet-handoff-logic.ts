@@ -24,10 +24,14 @@ export type HandOff = {
   heroDown: boolean;
   // The fight's plan still holds an event.
   eventsArmed: boolean;
-  // What the log holds below the GM's last passage: how many lines, and
-  // whether a player wrote any of them. One line is the pass note alone; a
-  // second is something the pass brought (a save, a turn's start) or a move
-  // nobody has told yet.
+  // What the pass itself wrote below the GM's last passage: one line is the
+  // pass note alone, a second is something the pass brought (a save, a
+  // turn's start). And whether a player has made a move nobody has told yet.
+  // Table talk and the table's own notes from before the button was pressed
+  // (a chapter closing, news, a stash move) bring nothing to tell: "Chapter
+  // 8 comes to a close" stood between the narration and an End Turn, and the
+  // GM was woken for 43 seconds to ask what the next hero does, with her card
+  // already posted (arc run 2026-12-26, turn 40e03d).
   linesSince: number;
   playerSpoke: boolean;
   // A whisper to the GM waits unanswered.

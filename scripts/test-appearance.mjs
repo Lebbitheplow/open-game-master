@@ -313,4 +313,17 @@ try {
     }
   });
 }
+// The header's mark was once redrawn with its 20 twice the size, so the logo in
+// the corner was no longer the app icon's.
+test("the header, the sign-in page and the app icon draw one d20", () => {
+  const read = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
+  const lines = (source) => [...source.matchAll(/\sd="([^"]+)"/g)].map((match) => match[1]);
+  const header = lines(read("../src/components/D20Mark.tsx"));
+  const icon = lines(read("../src/app/icon.svg"));
+  assert.equal(header.length, 2, "the die's lines, then its 20");
+  assert.equal(header[0], icon.join(" "));
+  assert.deepEqual(lines(read("../public/assets/ui/d20-mark.svg")), icon);
+  const tall = header[1].match(/-?[\d.]+/g).map(Number);
+  assert.ok(Math.max(...tall) < 40 && Math.min(...tall) > 25, "the 20 stays inside the middle face");
+});
 console.log(`${passed} appearance checks passed.`);

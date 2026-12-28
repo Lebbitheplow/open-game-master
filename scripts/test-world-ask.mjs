@@ -14,7 +14,7 @@ import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 
 const { test, finish } = suite("test-world-ask");
-const { askPassages, askMessages, citedPassages, passageLabel, ASK_PASSAGES } = await import("../src/lib/worldforge/ask.ts");
+const { askPassages, askMessages, citedPassages, passageLabel, ASK_PASSAGES, ASK_CARD_TIES } = await import("../src/lib/worldforge/ask.ts");
 const { askTheWorld } = await import("../src/lib/dm/world-ai.ts");
 const { importWorldForge } = await import("../src/lib/db/world-forge-io.ts");
 const { worldView, createWorldEntity, updateWorldEntity } = await import("../src/lib/db/world-forge.ts");
@@ -51,6 +51,7 @@ const server = http.createServer((req, res) => {
     const sent = String(body.messages?.at(-1)?.content ?? "");
     const bell = passageWith(sent, "melted anchors");
     const oil = passageWith(sent, "bladder kelp");
+    const members = passageWith(sent, "member of The Saltcoats");
     const content = sent.includes("# The question\nWhat was the harbour bell")
       ? bell
         ? `It was cast from the melted anchors of the first Saltcoat fleet [${bell}], and rings only for drowned wardens [${bell}][99].`
@@ -59,7 +60,11 @@ const server = http.createServer((req, res) => {
         ? oil
           ? `The Kelpwrights of Low Stair render it from bladder kelp each autumn [${oil}].`
           : "The world does not say."
-        : "The world does not say what the moon is made of.";
+        : sent.includes("# The question\nWho belongs to the Saltcoats")
+          ? members
+            ? `Ivo Brannock is a member [${members}].`
+            : "The world does not say who belongs to the Saltcoats."
+          : "The world does not say what the moon is made of.";
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ choices: [{ index: 0, message: { role: "assistant", content }, finish_reason: "stop" }] }));
   });
@@ -210,6 +215,64 @@ await test("A question nothing matches still reads the world's cards, none count
   assert.deepEqual(result.sources, []);
   const passages = none.passages;
   assert.deepEqual(citedPassages("See [2, 1] and [1][2] and [0] and [x].", passages).map((passage) => passage.n), [2, 1]);
+});
+
+// An entry's card lists its links as its page does (web.ts entryLinks):
+// "member of", "lives in" and "mentor of" start from the person, so the
+// faction, the town and the apprentice used to have a card that named nobody.
+await test("A faction's card names its members, a town's who lives there: links added from the other end are on the card.", async () => {
+  const { doc, entities } = view();
+  const card = (retrieval, name) => retrieval.passages.find((passage) => passage.part === "facts" && passage.name === name);
+  const all = askPassages(doc, entities, "Who belongs to the Saltcoats, and who lives in Gullhaven?", "english", 100_000, 500);
+  const saltcoats = card(all, "The Saltcoats");
+  assert.ok(doc.links.every((link) => link.from !== entity("The Saltcoats").ref), "the faction has a link of its own: the check proves nothing");
+  assert.match(saltcoats.text, /From other entries: Ivo Brannock member of The Saltcoats\./, saltcoats.text);
+  assert.match(card(all, "Gullhaven").text, /From other entries: Ivo Brannock lives in Gullhaven\./);
+  // The entry's own links read as before, and one whose words have a
+  // mirror is turned round and listed with them: Mira is "rival of" Ivo.
+  const ivo = card(all, "Ivo Brannock").text;
+  assert.match(ivo, /Ties: [^.]*lives in Gullhaven; mentor of Mira Fenn; member of The Saltcoats; fears Mira Fenn \(hidden\)[^.]*rival of Mira Fenn\./, ivo);
+  const mira = card(all, "Mira Fenn").text;
+  assert.match(mira, /Ties: rival of Ivo Brannock\./, mira);
+  assert.match(mira, /From other entries: Ivo Brannock mentor of Mira Fenn\./, mira);
+  // A one-way link is how its own end sees it, and stays off the other's card.
+  assert.ok(!mira.includes("fears"), "a one-way link reached the card of the entry it points at");
+  // The whole way: the model reads the card, and the card is the source.
+  const result = await askTheWorld(campaign(), "Who belongs to the Saltcoats?");
+  assert.ok(result.answer, result.error);
+  assert.match(result.answer, /Ivo Brannock is a member \[\d+\]/, result.answer);
+  assert.equal(result.sources.length, 1);
+  assert.equal(result.sources[0].ref, entity("The Saltcoats").ref);
+  assert.equal(result.sources[0].part, "facts");
+});
+
+await test("A card says a link's rank and whether it is true, turns a mirrored link round once, and counts the links it has no room for.", () => {
+  const { doc, entities } = view();
+  const ref = (name) => entities.find((entry) => entry.name === name).ref;
+  const link = (id, from, to, label, more = {}) => ({ id, from: ref(from), to: ref(to), label, veracity: "known", oneway: false, rank: "", ...more });
+  const card = (links, name) =>
+    askPassages({ ...doc, links }, entities, "q", "english", 100_000, 500).passages.find((passage) => passage.part === "facts" && passage.name === name).text;
+  const ranked = [
+    ...doc.links,
+    link("t1", "Mira Fenn", "The Saltcoats", "member of", { rank: "Warden-Captain", veracity: "hidden" }),
+    link("t2", "The Grey Lantern", "The Saltcoats", "member of", { veracity: "believed" }),
+    link("t3", "Mira Fenn", "Gullhaven", "parent of"),
+    // Written from both ends: once, as the entry's own.
+    link("t4", "Gullhaven", "Mira Fenn", "child of"),
+  ];
+  const saltcoats = card(ranked, "The Saltcoats");
+  assert.match(saltcoats, /From other entries: Ivo Brannock, Mira Fenn \(Warden-Captain\) \(hidden\), The Grey Lantern \[alternate\] \(believed, untrue\) member of The Saltcoats\./, saltcoats);
+  assert.match(card(ranked, "Mira Fenn"), /member of The Saltcoats \(Warden-Captain\) \(hidden\)/);
+  const gullhaven = card(ranked, "Gullhaven");
+  assert.equal(gullhaven.split("child of Mira Fenn").length, 2, gullhaven);
+  assert.ok(!gullhaven.includes("parent of Gullhaven"), "a link written from both ends was listed twice");
+  // More links than a card names: the entry's own first, the rest counted.
+  const crowd = entities.filter((entry) => entry.name.startsWith("Wall Lore"));
+  assert.ok(crowd.length + 1 > ASK_CARD_TIES, "too few entries to pass the cap");
+  const many = [...doc.links, ...crowd.map((entry, at) => ({ ...link(`m${at}`, "Mira Fenn", "The Saltcoats", "member of"), from: entry.ref }))];
+  const full = card(many, "The Saltcoats");
+  assert.equal(full.split(", ").length, ASK_CARD_TIES, full);
+  assert.match(full, new RegExp(`\\(${crowd.length + 1 - ASK_CARD_TIES} more links? (is|are) not listed\\.\\)`), full);
 });
 
 server.close();

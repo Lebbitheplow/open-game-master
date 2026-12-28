@@ -15,12 +15,14 @@ import type { ForgeApplied } from "@/lib/worldforge/forge";
 import { FORGE_APPLY } from "@/lib/worldforge/forge-reading";
 import { appendLine } from "@/lib/worldforge/session-proposals-logic";
 import { accountInRow } from "@/lib/worldforge/account";
+import { sayOf } from "@/lib/worldforge/say";
 import { firstSentence, readWorldForge, writeWorldForge, type ExportRecord, type WorldImport } from "@/lib/worldforge/format";
-import { GOD_TYPE_ID, LIMITS, LINK_LABELS, isPlaceBinding, newId, parseRef, readEntry, refOf, remapDoc, settleGodName, type Binding, type Entry, type PlaceBindingKind, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
+import { GOD_TYPE_ID, LIMITS, LINK_LABELS, isPlaceBinding, newId, parseRef, readEntry, refOf, remapDoc, settleGodName, withoutChapterMarks, type Binding, type Entry, type PlaceBindingKind, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
 import {
   IMPORT_SLICES,
   firstReadings,
   hashOf,
+  mergeSilences,
   mergeSliceRows,
   mergeValues,
   originFrom,
@@ -134,6 +136,7 @@ function overlayValues(entry: Entry): Values {
     article: entry.article,
     hiddenTruth: entry.hiddenTruth,
     notes: entry.notes,
+    say: sayOf(entry),
     aliases: entry.aliases,
     tags: entry.tags,
     image: entry.image,
@@ -157,6 +160,7 @@ function recordValues(entity: WorldEntity): Values {
     article: entity.entry.article,
     hiddenTruth: entity.entry.hiddenTruth,
     notes: entity.entry.notes,
+    say: sayOf(entity.entry),
     ...fieldValues(entity.entry.fields),
     ...(entity.shelf === "lore" ? { dmOnly: entity.table.visibility === "dm" } : {}),
     ...(entity.shelf === "faction" ? { dmOnly: entity.table.unheard === true, god: entity.table.god === true } : {}),
@@ -183,7 +187,7 @@ function entryPatch(entry: Entry | undefined, take: Values, portrait: string | u
   const own = entry ?? readEntry({});
   const fields = applyOverlay(own, Object.fromEntries(Object.entries(take).filter(([key]) => key.startsWith("fields.")))).fields;
   const picked = Object.fromEntries(
-    (["typeId", "folderId", "canon", "article", "hiddenTruth", "notes", "aliases", "tags"] as const).filter((key) => key in take).map((key) => [key, take[key]]),
+    (["typeId", "folderId", "canon", "article", "hiddenTruth", "notes", "say", "aliases", "tags"] as const).filter((key) => key in take).map((key) => [key, take[key]]),
   );
   return { ...picked, ...(portrait !== undefined ? { portrait } : {}), fields };
 }
@@ -302,6 +306,7 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
           article: entry.article,
           hiddenTruth: entry.hiddenTruth,
           notes: entry.notes,
+          say: sayOf(entry),
           ...fieldValues(entry.fields),
           ...(record.shelf === "lore" || record.shelf === "faction" ? { dmOnly: Boolean(record.dmOnly) } : {}),
           ...(record.shelf === "faction" ? { god: Boolean(record.god) } : {}),
@@ -377,6 +382,7 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
       const rows = mergeSlices(doc, moved, mapped, source, LATER_SLICES, (atlas) => ({ ...atlas, image: artUrl.get(atlas.id) ? `src:${hashOf(artUrl.get(atlas.id))}` : "" }));
       doc.maps = doc.maps.map((atlas) => (atlas.image.startsWith("src:") ? { ...atlas, image: saveImage(artBytes.get(atlas.id) ?? null, written) } : atlas));
       settle(doc, [...firstRows.pending, ...rows.pending], (origin, key) => rowValue(doc, origin, key));
+      mergeSilences(doc, mapped.silences, plan);
       conflicts.push(...merged.conflicts, ...firstRows.conflicts, ...rows.conflicts);
 
       // The file's scenes, as storyboard cards in each story's order, each
@@ -516,7 +522,8 @@ export function copyWorldDoc(
   resolveRecord: (kind: PlaceBindingKind, id: string) => string | null = () => null,
 ): { count: number; conflicts: string[]; unbound: number } {
   const source = `campaign:${sourceId}`;
-  const sourceDoc = getWorldDoc(sourceId);
+  // Which chapter an event was kept from is the source campaign's own.
+  const sourceDoc = withoutChapterMarks(getWorldDoc(sourceId));
   const toCopy = (ref: string) => {
     const parsed = parseRef(ref);
     const copy = parsed ? resolve(parsed.shelf, parsed.id) : null;
@@ -589,6 +596,7 @@ export function copyWorldDoc(
     return shownHere.has(atlas.id) ? { ...rest, party: "shown" as const } : rest;
   });
   settle(target, [...firstRows.pending, ...rows.pending], (origin, value) => rowValue(target, origin, value));
+  mergeSilences(target, mapped.silences, plan);
   saveWorldDoc(targetId, target);
   // What this source's earlier imports kept and the author has not settled
   // yet is said again beside this import's own clashes, in the same words,

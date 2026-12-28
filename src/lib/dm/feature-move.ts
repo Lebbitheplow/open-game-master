@@ -9,6 +9,7 @@
 // use_resource's x and y, which the console and the Hand send; the model's
 // tool description does not name them (the compact tool budget), and the
 // credited move_token stays its way.
+import { antimagicTravel } from "@/lib/dm/zone-rules";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveBoard, listEnemies } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, getTokenByRef, listTokens, moveToken, placeToken } from "@/lib/db/battle-maps";
@@ -61,6 +62,10 @@ export function planFeatureMove(
     return spot;
   }
   const { board, map, token } = spot;
+  const suppressed = input.teleport ? antimagicTravel(map, token, input.square) : null;
+  if (suppressed) {
+    return { error: `${suppressed} Nothing was spent.`, retry: true };
+  }
   const friend = input.along ? getTokenByRef(map.id, input.along.refId) : null;
   if (input.along && friend && tilesApart(token, friend) * TILE_FEET > input.along.withinFeet) {
     return { error: `${friend.name} is not within ${input.along.withinFeet} feet of ${token.name}, so ${input.what} cannot bring them along. Nothing was spent.`, refused: "rules" };
@@ -78,7 +83,7 @@ export function planFeatureMove(
       const lines = [`${token.name} ${input.teleport ? "teleports" : "is carried"} to (${input.square.x},${input.square.y})${input.teleport ? "" : " without drawing opportunity attacks"}.`];
       if (friend) {
         const moved = getTokenByRef(map.id, input.refId);
-        const beside = moved ? openSquaresBeside(board.id, map, friend, moved, 1)[0] : undefined;
+        const beside = moved ? openSquaresBeside(board.id, map, friend, moved, 1).find((square) => !input.teleport || !antimagicTravel(map, friend, square)) : undefined;
         if (beside) {
           // Brought along by a teleport, it is on record as teleported too.
           if (input.teleport) placeTeleported(campaign.id, friend, beside);

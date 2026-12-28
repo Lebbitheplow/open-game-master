@@ -14,6 +14,7 @@
 // swing, and taken back when a reaction turns the swing into a miss
 // (takeRetortBack, retort-logic.ts).
 
+import { getFoe } from "@/lib/dm/sheet-foe";
 import { withActor } from "@/lib/dm/acting-party";
 import { spellKill } from "@/lib/dm/ar-ws-harvest";
 import { fallLines } from "@/lib/dm/foe-falls";
@@ -65,7 +66,7 @@ export function layEnfeeblement(
   enemyId: string,
   casterId: string,
 ): string | null {
-  const enemy = getEnemy(enemyId);
+  const enemy = getFoe(enemyId);
   const caster = getSheetById(casterId);
   if (!enemy || enemy.status !== "alive" || !caster) {
     return null;
@@ -362,16 +363,17 @@ export function spellRetort(
 
 // Whether the creature attacks under Bestow Curse's attack curse laid by
 // this character: disadvantage against them, and only them.
-export function cursedAgainst(enemy: EncounterEnemy, targetId: string): boolean {
+export function cursedAgainst(enemy: Pick<EncounterEnemy, "conditions" | "conditionMeta">, targetId: string): boolean {
   const meta = enemy.conditionMeta as ConditionMetaMap;
   return enemy.conditions.includes("cursed (attacks)") && meta["cursed (attacks)"]?.source === targetId;
 }
 
 // The necrotic curse's die on a hit by the one who laid it, or null.
-export function curseRider(enemy: EncounterEnemy, attackerId: string): { dice: string; type: string } | null {
+// `spell` is the name its roll is said under.
+export function curseRider(enemy: Pick<EncounterEnemy, "conditions" | "conditionMeta">, attackerId: string): { dice: string; type: string; spell: string } | null {
   const meta = enemy.conditionMeta as ConditionMetaMap;
   return enemy.conditions.includes("cursed (necrotic)") && meta["cursed (necrotic)"]?.source === attackerId
-    ? { dice: "1d8", type: "necrotic" }
+    ? { dice: "1d8", type: "necrotic", spell: "Bestow Curse" }
     : null;
 }
 

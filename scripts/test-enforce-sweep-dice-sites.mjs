@@ -265,7 +265,9 @@ row("request_roll.save.in_fight", "request_roll", "fight", (c) => ({ characterId
 row("pc_attack.weapon", "pc_attack", "fight", (c) => ({ characterId: c.heroId, targetEnemyId: c.enemyId, weapon: "Longsword" }));
 row("pc_attack.spell", "pc_attack", "fight", (c) => ({ characterId: c.heroId, targetEnemyId: c.enemyId, spell: "Fire Bolt" }));
 row("cast_at_enemy.save_spell", "cast_at_enemy", "fight", (c) => ({ characterId: c.heroId, targetEnemyId: c.enemyId, spell: "Sacred Flame" }));
-row("damage_object.weapon", "damage_object", "out", (c) => ({ name: "a door", material: "wood", size: "medium", characterId: c.heroId, weapon: "Longsword", reason: "breaking in" }));
+// One blow (blows: 1): with time to spare a character works at an object
+// until it breaks, several attacks and the time between them in one call.
+row("damage_object.weapon", "damage_object", "out", (c) => ({ name: "a door", material: "wood", size: "medium", characterId: c.heroId, weapon: "Longsword", blows: 1, reason: "breaking in" }));
 row("opportunity.enemy_walks_off", "move_token", "fight-enemy-turn", (c) => ({ token: c.enemyId, x: 5, y: 12, reason: "it runs" }));
 // A creature fleeing the fight draws the same swing as its walk (enemy_flees, PR #930).
 row("opportunity.enemy_flees", "enemy_flees", "fight-enemy-turn", (c) => ({ enemyId: c.enemyId, reason: "it runs" }));
@@ -1108,6 +1110,8 @@ const SITES = {
   "lib/dm/encounter-tools.ts#ensureInitiativeProgress": "H",
   // A foe's blow the Cloud Rune turned onto another creature, its damage rolled for them.
   "lib/dm/cloud-rune.ts#landTurnedBlow": "F",
+  // Half of a creature's Acid Arrow on a miss: its own damage dice.
+  "lib/dm/creature-spell-hit.ts#creatureSplash": "F",
   "lib/dm/enemy-attack.ts#handleEnemyAttack": "F", "lib/dm/enemy-fall.ts#enemyFalls": "F", "lib/dm/enemy-hit-rows.ts#resolveRowOnHit": "F",
   "lib/dm/enemy-hit.ts#resolveOnHit": "F", "lib/dm/enemy-strike.ts#enemyStrikesEnemy": "F",
   "lib/dm/feat-reactions.ts#lucky": "H the Lucky feat's d20 against an attacker", "lib/dm/feat-reactions.ts#reservesRecovery": "D a hit die",

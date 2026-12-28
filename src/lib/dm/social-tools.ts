@@ -13,7 +13,9 @@ import { getCurrentLocation } from "@/lib/db/locations";
 import { listActiveFacts } from "@/lib/db/facts";
 import { renderWitnessNote } from "@/lib/dm/witness-logic";
 import {
+  describedAs,
   getNpcByName,
+  rememberNpcAlias,
   listCastNpcs,
   listNpcs,
   nearestNpcName,
@@ -25,6 +27,7 @@ import {
   type Attitude,
   type Npc,
 } from "@/lib/db/npcs";
+import { sameUnderTitle, withoutDeadNote } from "@/lib/dm/entity-logic";
 import { companionNpcFor } from "@/lib/db/companion-npcs";
 import { meetNpc } from "@/lib/dm/party-bonds";
 import { attractionFromTold, attractionWords, openToMore, TOLD_ATTRACTION } from "@/lib/attraction";
@@ -61,9 +64,10 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { waypointProperty } from "@/lib/dm/waypoint-logic";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { containsPhrase, textKey } from "@/lib/language/text-logic";
+import { nameList } from "@/lib/dm/party-split-logic";
 import { stepTakenThisExchange } from "@/lib/dm/step-exchange";
 import { fittedText } from "@/lib/dm/fitted-text";
-import { keptByParty, npcStateKeepsInView, npcStateWords } from "@/lib/dm/npc-state-logic";
+import { cowedWords, keptByParty, npcCowedBy, npcStateKeepsInView, npcStateWords } from "@/lib/dm/npc-state-logic";
 import { noteBelievedLie, socialEdge } from "@/lib/dm/genre-b-mystery-dossier";
 
 // The social-interaction engine: NPC disposition was pure narration with no
@@ -200,15 +204,31 @@ function bootstrapAgency(
   if (!npc.agency.personality) {
     patch.personality = derivePersonality(npc.name, npc.attitude, npc.trait);
   }
-  const cast = !npc.arcCastId
-    ? campaign.storyArc?.cast?.find(
-        (entry) =>
-          entry.status !== "gone" &&
-          textKey(entry.name) === textKey(npc.name),
-      )
-    : undefined;
+  // The plan's person by the same name, by a name the row already answers
+  // to, or by the row's name with a title beside it that the row's own words
+  // bear out ("Ferryman Corl" for Corl, "a weathered old ferryman"): the
+  // planner named the cast after the table had met them, and a second row
+  // was made for the longer name (arc run 2026-12-26, F207).
+  // A planned name's note that they are dead is no part of the name
+  // (entity-logic.ts withoutDeadNote); linked, it is their condition.
+  const answersTo = new Set([npc.name, ...npc.aliases].map((name) => textKey(withoutDeadNote(name).name)));
+  // Found by name every time, not only for a row with no link yet: a sequel
+  // numbers its cast from one again, so a link made under the last saga
+  // names somebody else's entry in this one (the run's Vesh was linked to
+  // the entry that had become her dead mentor's, arc run 2026-12-26).
+  const named = campaign.storyArc?.cast?.find((entry) => {
+    const planned = withoutDeadNote(entry.name).name;
+    return entry.status !== "gone" && (answersTo.has(textKey(planned)) || sameUnderTitle({ name: planned, described: entry.role }, { name: npc.name, described: describedAs(npc) }));
+  });
+  const cast = named && named.id !== npc.arcCastId ? named : undefined;
   if (cast) {
     patch.arcCastId = cast.id;
+    const planned = withoutDeadNote(cast.name);
+    // Their planned name is another name of theirs from here on.
+    rememberNpcAlias(npc.id, cast.name);
+    if (planned.dead && npc.state.condition !== "dead") {
+      setNpcState(npc.id, { ...npc.state, condition: "dead" });
+    }
   }
   const goals = { ...npc.agency.goals };
   let goalsChanged = false;
@@ -267,7 +287,7 @@ export function handleSetNpc(campaign: Campaign, rawArguments: string): ToolResu
   }
   // gender is optional so an update need not restate it, which leaves a
   // registration free to forget it: the result then asks, never refuses.
-  const before = getNpcByName(campaign.id, args.name);
+  const before = getNpcByName(campaign.id, args.name, args.trait ?? "");
   const untold = !args.gender && !before;
   // A race the SRD list does not have is left unrecorded and said so, never
   // refused: registering the NPC matters more than their face.
@@ -298,6 +318,13 @@ export function handleSetNpc(campaign: Campaign, rawArguments: string): ToolResu
   // scene, so it alone is not a meeting: a stranger stays one for the
   // reaction roll.
   const shifted = Boolean(before && args.attitude && (args.attitude !== before.attitude || (!before.metAt && args.attitude !== "indifferent")));
+  // The story moving how they feel ends a threat's hold on them: they are no
+  // longer only cowed (social_check intimidate, npc-state-logic.ts).
+  if (before?.state.cowed && args.attitude && args.attitude !== before.attitude) {
+    const { cowed: lifted, ...rest } = before.state;
+    void lifted;
+    setNpcState(before.id, rest);
+  }
   const met = shifted ? meetNpc(campaign, registered, true) : { npc: registered, opened: 0 };
   if (met.opened) {
     publishRelationshipsUpdated(campaign.id);
@@ -556,7 +583,7 @@ export function handleSocialCheck(
     publishRelationshipsUpdated(campaign.id);
   }
 
-  const outcome = resolveSocialCheck(rolled.total - edge.dcShift, npc.attitude);
+  const outcome = resolveSocialCheck(rolled.total - edge.dcShift, npc.attitude, skill);
   if (outcome.success && args.approach === "deceive") {
     noteBelievedLie(campaign, sheet, npc);
   }
@@ -599,6 +626,31 @@ export function handleSocialCheck(
         personality: driftPersonality(personality, args.approach, outcome.direction ?? "up"),
       });
     }
+  } else if (outcome.resented && !alreadyShifted) {
+    // Bullied into it: what a decisive persuasion would have warmed, a
+    // decisive threat costs, in this character's own standing with them and
+    // in their composure. The attitude holds, and the turn is stamped so one
+    // exchange is resented once.
+    setNpcAttitude(npc.id, npc.attitude, turn.id);
+    approval = applyApproval(approval, -SOCIAL_CHECK_SWING);
+    const moved = patchRelationship(relationship.id, { approval, owed: owedAfter(relationship.owed, approval - relationship.approval) });
+    if (moved && moved.romance !== "none") {
+      patchRelationship(moved.id, { romance: demoteRomance(moved.romance, outwardApproval(moved)) });
+    }
+    publishRelationshipsUpdated(campaign.id);
+    patchNpcAgency(npc.id, { personality: driftPersonality(npc.agency.personality ?? derivePersonality(npc.name, npc.attitude, npc.trait), "intimidate", "down") });
+  }
+  // Cowed while the threat holds, which is while the party is still where
+  // it was made (npc-state-logic.ts npcCowedBy): GAME STATE keeps saying so,
+  // so the next turn does not play them as won over. Being swayed another
+  // way, or a threat that fails, lifts it.
+  const state = getNpcByName(campaign.id, npc.name)?.state ?? npc.state;
+  if (outcome.complies) {
+    setNpcState(npc.id, { ...state, cowed: { by: sheet.name, place: getCurrentLocation(campaign.id)?.name ?? "" } });
+  } else if (state.cowed && (args.approach === "intimidate" || outcome.success)) {
+    const { cowed: lifted, ...rest } = state;
+    void lifted;
+    setNpcState(npc.id, rest);
   }
 
   return {
@@ -613,9 +665,10 @@ export function handleSocialCheck(
     startingAttitude: npc.attitude,
     attitude: finalAttitude,
     attitudeShifted: shifted ? outcome.direction : null,
+    ...(outcome.complies ? { complies: true } : {}),
     standing: friendshipTier(approval),
     ...(edge.notes.length ? { features: edge.notes } : {}),
-    note: buildSocialNote(sheet.name, npc.name, outcome.success, shifted, finalAttitude, outcome.direction, alreadyShifted && outcome.shifted, approval, turn.actor === "human_dm"),
+    note: buildSocialNote(sheet.name, npc.name, outcome.success, shifted, finalAttitude, outcome.direction, alreadyShifted && outcome.shifted, approval, turn.actor === "human_dm", outcome.complies),
   };
 }
 
@@ -630,10 +683,17 @@ function buildSocialNote(
   approval: number,
   // A person at the console is told when the attitude can move again.
   atConsole = false,
+  // An intimidation that worked.
+  complies = false,
 ): string {
-  const base = success
-    ? `${character} gets through to ${npc}: the check beats the DC. Narrate ${npc} yielding as far as ${attitude} disposition allows.`
-    : `${character} fails to sway ${npc}. Narrate the refusal or the words falling flat.`;
+  // A failed check has to reach the table: a failed Persuasion was answered
+  // by the person "standing at the gap, watching", and the players never
+  // learned they had been refused (arc run 2026-12-26, F180).
+  const base = complies
+    ? `${character} cows ${npc}: the check beats the DC. ${npc} does what was demanded, unwilling, while the threat holds (while ${character} is here to make it good), out of fear and not goodwill. Their attitude toward the party stays ${attitude}: never narrate them as won over or as a friend.`
+    : success
+      ? `${character} gets through to ${npc}: the check beats the DC. Narrate ${npc} yielding as far as ${attitude} disposition allows.`
+      : `${character} fails to sway ${npc}. Narrate ${npc} refusing, in words or in what they do, so the table sees the answer.`;
   const standing = ` ${npc} stands ${TIER_LABEL[friendshipTier(approval)]} toward ${character} personally.`;
   if (shifted) {
     return `${base} ${npc} is now ${attitude} toward the party (${direction === "up" ? "warmer" : "more hostile"}).${standing}`;
@@ -672,9 +732,16 @@ export function npcRosterForPrompt(campaignId: string, options: { romance?: bool
     fact: fact.fact,
     witnessedBy: fact.witnessedBy,
   }));
+  // While the party is split up, who each group elsewhere is, by its place:
+  // an NPC who travels with the party and stands there is with them, and not
+  // in the scene (npc-state-logic.ts npcStateWords).
+  const names = sheetNamesById(campaignId);
+  const groups = getParty(campaignId).away.map((group) => ({ place: textKey(group.place), who: nameList(group.ids.flatMap((id) => names.get(id) ?? [])) }));
+  const apartFrom = (npc: Npc) => (npc.state.withParty && npc.location.trim() ? (groups.find((group) => group.place && group.who && group.place === textKey(npc.location))?.who ?? "") : "");
   // Archived NPCs stay out of the prompt until someone names them again
   // (src/lib/dm/npc-archive-logic.ts). They are never deleted. A companion
   // in the party is in the Party block, not here.
+  const partyPlace = getCurrentLocation(campaignId)?.name ?? "";
   return listCastNpcs(campaignId)
     .filter((npc) => !npc.archived)
     .map((npc) => ({
@@ -700,7 +767,8 @@ export function npcRosterForPrompt(campaignId: string, options: { romance?: bool
     identity: npcIdentity(npc, options.romance ?? false),
     // Prisoner, bound, down, with the party (npc_state): said every turn, so
     // nobody forgets the man tied on the cart (src/lib/dm/npc-state-logic.ts).
-    state: npcStateWords(npc.state),
+    // And cowed, while the threat that cowed them holds.
+    state: [npcStateWords(npc.state, apartFrom(npc)), ...[npcCowedBy(npc.state, partyPlace, (a, b) => textKey(a) === textKey(b))].flatMap((by) => (by ? [cowedWords(by)] : []))].filter(Boolean).join(", "),
     inView: npcStateKeepsInView(npc.state),
   }));
 }

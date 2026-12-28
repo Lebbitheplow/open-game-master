@@ -17,6 +17,7 @@ import type { BuilderRole } from "@/app/characters/builder/steps/FinishStep";
 import { refusalText } from "@/app/characters/builder/refusal";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { useT } from "@/lib/locale";
+import { interpolate } from "@/lib/i18n/translate";
 import { loadCharacter, type CharacterLoadFailure } from "./load-character";
 import { CharacterLoadProblem } from "../CharacterLoadProblem";
 
@@ -56,7 +57,16 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
   const [role, setRole] = useState<BuilderRole>("pc");
   const [busy, setBusy] = useState(false);
   const [discarding, setDiscarding] = useState(false);
-  const [error, setError] = useState("");
+  const text = t.locale === "zh" ? t : interpolate;
+  const [failure, setFailure] = useState<
+    { kind: "save"; reason: string } | { kind: "network" } | { kind: "delete"; name: string } | null
+  >(null);
+  // Re-render local messages on a language change. Preserve a server's own explanation verbatim.
+  const error = !failure ? "" : failure.kind === "save"
+    ? failure.reason || text("Could not save the character.")
+    : failure.kind === "network"
+      ? text("Could not reach the server.")
+      : text("{name} was not deleted. Check the connection and try again.", { name: failure.name });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -90,7 +100,7 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
 
   async function save(result: BuilderResult) {
     setBusy(true);
-    setError("");
+    setFailure(null);
     try {
       const response = await fetch(`/api/characters/${characterId}`, {
         method: "PATCH",
@@ -104,12 +114,12 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
         // Refused whole: the stored character is as it was.
-        setError(refusalText(data, "Could not save the character."));
+        setFailure({ kind: "save", reason: refusalText(data, "") });
         return;
       }
       navigateTo(`/characters/${characterId}`);
     } catch {
-      setError("Could not reach the server.");
+      setFailure({ kind: "network" });
     } finally {
       setBusy(false);
     }
@@ -118,15 +128,15 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
   // The copy was made when Duplicate and edit was pressed; leaving it
   // unwanted takes it away again and goes back to the original.
   async function discardCopy() {
-    if (!character || !(await appConfirm(`Delete ${character.name}? ${sourceName || "The original"} stays as it is.`))) {
+    if (!character || !(await appConfirm(text("Delete {name}? {source} stays as it is.", { name: character.name, source: sourceName || text("The original") })))) {
       return;
     }
     setDiscarding(true);
-    setError("");
+    setFailure(null);
     try {
       const response = await fetch(`/api/characters/${characterId}`, { method: "DELETE" }).catch(() => null);
       if (!response?.ok) {
-        setError(`${character.name} was not deleted. Check the connection and try again.`);
+        setFailure({ kind: "delete", name: character.name });
         return;
       }
       navigateTo(copyOf ? `/characters/${copyOf}` : "/characters");
@@ -192,7 +202,7 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
               disabled={discarding || busy}
               className={cn(ui.btnSmall, "text-xs")}
             >
-              {discarding ? "Deleting..." : "Discard this copy"}
+              {discarding ? text("Deleting...") : text("Discard this copy")}
             </button>
           </div>
         ) : null}

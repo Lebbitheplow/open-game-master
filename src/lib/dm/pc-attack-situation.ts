@@ -5,10 +5,11 @@
 // the board, the conditions, the effects and the settings are looked at,
 // nothing is written and nothing is refused.
 
+import { cursedAgainst } from "@/lib/dm/spell-retort";
 import { attackRollExtras } from "@/lib/dm/attack-roll-extras";
 import { whisperedNameHolds } from "@/lib/dm/genre-gh-names";
 import { bondRider } from "@/lib/dm/emboldening-bond";
-import { liftsSmallHeavyPenalty, shootsFreelyInMelee } from "@/lib/srd/feat-combat";
+import { shootsFreelyInMelee } from "@/lib/srd/feat-combat";
 import type { Campaign } from "@/lib/db/campaigns";
 import { inDirectSunlight } from "@/lib/dm/sunlight";
 import { hasSunlightSensitivity } from "@/lib/srd/trait-rules";
@@ -32,7 +33,7 @@ import { pcAttackSpatials } from "@/lib/dm/map-tools";
 import type { FeatureRider } from "@/lib/dm/pc-attack-damage";
 import type { ManeuverPick } from "@/lib/dm/pc-attack-plan";
 import type { BuiltAttack } from "@/lib/dm/pc-attack-profile";
-import { sheetSize } from "@/lib/srd";
+import { heavyInSmallHands } from "@/lib/dm/attack-burdens";
 import { wearsUntrainedArmor } from "@/lib/srd/armor";
 import { heavyLoadOnAttack } from "@/lib/dm/load-rules";
 import type { CombatRiders } from "@/lib/srd/feature-effects";
@@ -75,12 +76,12 @@ export function attackGeometry(
   // A creature in the line gives half cover; the better cover counts.
   const screen = spatials.cover < 5 ? creatureCover(encounterId, sheetId, enemy.id, from) : null;
   const cover: 0 | 2 | 5 = screen && spatials.cover < 2 ? 2 : spatials.cover;
-  const effectiveAc = enemyAcWithEffects(campaignId, enemy) + cover;
   // How far apart the two stand, when the board knows. A thrown weapon is a
   // ranged attack once it leaves the hand, a melee one inside its reach
   // (buildAttackProfile asks the same for a versatile weapon's die).
   const apart = from ? squaresFrom(encounterId, from, enemy.id) : tilesBetween(encounterId, sheetId, enemy.id);
   const atRange = profile.ranged || thrownAtRange(profile, apart);
+  const effectiveAc = enemyAcWithEffects(campaignId, enemy, atRange) + cover;
   const withinFiveFeet = apart === null ? !profile.ranged : apart <= 1;
   return { spatials, cover, screen, effectiveAc, apart, atRange, withinFiveFeet, from: from ?? null };
 }
@@ -268,11 +269,16 @@ export function attackSituation(input: {
   // SRD heavy property: Small creatures swing oversized weapons at
   // disadvantage.
   // Giant Foe lifts the Small character's heavy-weapon disadvantage (feat-combat.ts).
-  const smallWithHeavy = profile.heavy && sheetSize(sheet) === "Small" && !liftsSmallHeavyPenalty(sheet);
+  const smallWithHeavy = heavyInSmallHands(sheet, profile);
   // Sunlight Sensitivity: in direct sunlight, disadvantage (sunlight.ts).
   const sunlit = hasSunlightSensitivity(sheet) && inDirectSunlight(campaign.id);
   if (sunlit) {
     conditionContext.notes.push(`${sheet.name} is in direct sunlight (Sunlight Sensitivity): disadvantage`);
+  }
+  // Bestow Curse on this character, by the creature they now attack.
+  const cursed = cursedAgainst(sheet, enemy.id);
+  if (cursed) {
+    conditionContext.notes.push(`${sheet.name} is cursed by ${enemy.displayName} (Bestow Curse): disadvantage on attack rolls against it`);
   }
   if (smallWithHeavy) {
     conditionContext.notes.push(
@@ -328,6 +334,7 @@ export function attackSituation(input: {
     ...(input.attackEffect.advantage ? ["advantage" as const] : []),
     ...(input.attackEffect.disadvantage ? ["disadvantage" as const] : []),
     ...(helped ? ["advantage" as const] : []),
+    ...(cursed ? ["disadvantage" as const] : []),
     ...(flanking ? ["advantage" as const] : []),
     ...(packTactics ? ["advantage" as const] : []),
     ...(groveler ? ["advantage" as const] : []),

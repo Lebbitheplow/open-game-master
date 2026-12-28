@@ -126,6 +126,31 @@ export default {
     check(await playAs(ids.marketHeroId), "back to Wren");
     await eventually(async () => !/two steps higher/.test((await rules.first().textContent()) ?? ""), { label: "Wren's own prices again" });
 
+    // A purchase at the counter leaves a line in the chat for the whole
+    // table (and for the GM, who used to buy the same thing again and tell
+    // the table it had failed). At a desk the chat is beside the Market, so
+    // the line is watched arriving: it moves in as the other lines do.
+    const firstName = ((await first.getByRole("button", { name: /^Details of / }).getAttribute("aria-label")) ?? "").replace(/^Details of /, "");
+    const bought = page.locator(`${root}.session-sysline`).filter({ hasText: /^Wren Ashby buys .+ at .+ for \d/ });
+    const before = await bought.count();
+    if (t.viewport !== "phone") {
+      await page.evaluate(() => {
+        window.__tradeLineMoved = false;
+        new MutationObserver((records, observer) => {
+          for (const node of records.flatMap((record) => [...record.addedNodes])) {
+            const line = node.nodeType === 1 ? (node.matches?.(".session-sysline") ? node : node.querySelector?.(".session-sysline")) : null;
+            if (line && /buys/.test(line.textContent ?? "")) {
+              window.__tradeLineMoved = line.getAnimations().length > 0;
+              observer.disconnect();
+            }
+          }
+        }).observe(document.body, { childList: true, subtree: true });
+      });
+    }
+    const traded = page.waitForResponse((response) => /\/shops\/[^/]+\/trade$/.test(new URL(response.url()).pathname) && response.request().method() === "POST");
+    await t.tap(first.getByRole("button", { name: "Buy" }));
+    check((await traded).ok(), `bought ${firstName} at the counter`);
+
     if (t.viewport === "phone") {
       // The panel took the table's place; the bar's Table cell is the way back.
       check((await line.count()) === 0, "the chat is behind the Market on a phone");
@@ -135,5 +160,27 @@ export default {
     } else {
       check((await line.count()) === 1, "the chat stays beside the Market at a desk");
     }
+    await eventually(async () => (await bought.count()) > before, { timeoutMs: 30_000, label: "the purchase's line in the chat" });
+    check(((await bought.last().textContent()) ?? "").includes(ids.marketShop), "the line names the shop");
+    if (t.viewport !== "phone") {
+      check(await page.evaluate(() => window.__tradeLineMoved === true), "the line moved in as it arrived");
+    }
+    await bought.last().scrollIntoViewIfNeeded();
+    await t.shot("counter-line");
+    // The same line by day: legible on the day theme's paper.
+    const setTheme = (mode) => page.evaluate((choice) => {
+      window.localStorage.setItem("odm.theme", choice);
+      document.documentElement.dataset.theme = choice;
+      document.documentElement.style.colorScheme = choice;
+    }, mode);
+    await setTheme("light");
+    await t.open(`/campaigns/${ids.marketTableId}`);
+    const byDay = bought.locator("visible=true");
+    await eventually(() => byDay.count(), { timeoutMs: 30_000, label: "the purchase's line by day" });
+    await byDay.last().scrollIntoViewIfNeeded();
+    const ink = await byDay.last().evaluate((el) => getComputedStyle(el).color);
+    check(ink !== "rgba(0, 0, 0, 0)", `the line has ink by day (${ink})`);
+    await t.shot("counter-line-day");
+    await setTheme("dark");
   },
 };

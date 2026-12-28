@@ -49,6 +49,10 @@ export const FIGHT_COLUMNS = [
   "targets_json",
   "intents_json",
   "sides_json",
+  // What the party has read of who leads the enemy (issue 1501, step 5): a
+  // study or a rally the turn made goes back with its roll, or the leader
+  // stayed marked on a board whose check never happened.
+  "leader_read",
   // Who the fight goes on without (issue 740): an arrival the turn made goes
   // back with the slot and token it was given, or they stayed off the list
   // with neither, and their next initiative roll brought no token.

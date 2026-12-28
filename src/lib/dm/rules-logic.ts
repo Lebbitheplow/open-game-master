@@ -4,6 +4,7 @@
 // scripts/test-rules-chunk.mjs can load it directly; the impure rim is
 // src/lib/db/rules.ts.
 
+import type { BlockParts } from "./block-parts-logic.ts";
 import { textKey } from "../language/text-logic.ts";
 
 export const HOUSE_RULES_MAX = 20_000;
@@ -220,7 +221,7 @@ export function renderHouseRulesWithTrace(
   pinned: RuleChunkDraft[],
   retrieved: RuleChunkDraft[],
   budget = 1_200,
-): { text: string; shown: string[]; omitted: string[] } {
+): { text: string; shown: string[]; omitted: string[]; parts: BlockParts | null } {
   const lines: string[] = [];
   const shown: string[] = [];
   const omitted: string[] = [];
@@ -249,19 +250,23 @@ export function renderHouseRulesWithTrace(
     retrievedShown ||= index >= pinned.length;
   }
   if (!lines.length && !omitted.length) {
-    return { text: "", shown, omitted };
+    return { text: "", shown, omitted, parts: null };
   }
   // Retrieval has no relevance cut-off (fusion-logic.ts).
   const picked = retrievedShown
     ? ". The sections picked for this moment are the nearest matches, nearest first; apply only those that bear on it"
     : "";
   const left = omitted.length
-    ? `\n(Also in effect, left out here for room: ${omitted.slice(0, 8).join("; ")}${omitted.length > 8 ? `; and ${omitted.length - 8} more` : ""}.)`
+    ? `(Also in effect, left out here for room: ${omitted.slice(0, 8).join("; ")}${omitted.length > 8 ? `; and ${omitted.length - 8} more` : ""}.)`
     : "";
+  // A section is its paragraphs as the lead wrote them, line breaks and all:
+  // one entry each (block-parts-logic.ts).
+  const heading = `HOUSE RULES (set by the party lead; they override the standard rules${picked}):`;
   return {
-    text: `HOUSE RULES (set by the party lead; they override the standard rules${picked}):\n${lines.join("\n")}${left}`,
+    text: `${heading}\n${lines.join("\n")}${left ? `\n${left}` : ""}`,
     shown,
     omitted,
+    parts: { sections: [{ heading, entries: lines }], ...(left ? { closing: left } : {}) },
   };
 }
 

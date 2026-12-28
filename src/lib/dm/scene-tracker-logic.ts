@@ -70,6 +70,15 @@ export type SceneTracker = {
   // Which characters are in it. Empty means the whole party.
   characterIds: string[];
   createdAt: string;
+  // A goal inside a fight (arc run 2026-12-26, F187: a rite spoken line by
+  // line while the fight went on, with nobody knowing how many lines were
+  // left): the fight it belongs to. Its rounds are the fight's, it may have
+  // no failure limit (failuresAllowed 0: the fight is the pressure), and it
+  // ends with the fight.
+  encounterId?: string;
+  // The words the goal's checks are told in, so a check rolled with another
+  // tool is counted toward it (src/lib/dm/scene-goal.ts).
+  stems?: string[];
 };
 
 export const TRACKER_STATUSES = ["running", "won", "lost", "abandoned"] as const;
@@ -83,6 +92,8 @@ export type TrackerInput = {
   onSuccess?: unknown;
   onFailure?: unknown;
   characterIds?: unknown;
+  // Begun inside this fight: a goal with no failure limit unless one is given.
+  encounterId?: string;
 };
 
 // The 4e default and still the best starting shape: three failures ends it,
@@ -101,10 +112,11 @@ export function checkTracker(
   if (!title) {
     return { error: "Name the scene.", retry: true };
   }
-  const successesNeeded = clampClock(input.successesNeeded, DEFAULT_SUCCESSES);
-  const failuresAllowed = clampClock(input.failuresAllowed, DEFAULT_FAILURES);
+  const successesNeeded = clampClock(input.successesNeeded, input.encounterId ? DEFAULT_GOAL_SUCCESSES : DEFAULT_SUCCESSES);
+  const failuresAllowed = input.encounterId ? clampFailures(input.failuresAllowed) : clampClock(input.failuresAllowed, DEFAULT_FAILURES);
   return {
     tracker: {
+      ...(input.encounterId ? { encounterId: input.encounterId } : {}),
       kind,
       title,
       onSuccess: String(input.onSuccess ?? "").trim().slice(0, 300),
@@ -121,6 +133,15 @@ export function checkTracker(
         : [],
     },
   };
+}
+
+// A goal in a fight: three successes unless the GM says how many.
+export const DEFAULT_GOAL_SUCCESSES = 3;
+
+// A fight's goal may have no failure limit: 0 unless a number is given.
+function clampFailures(raw: unknown): number {
+  const value = Math.round(Number(raw));
+  return Number.isFinite(value) && value >= 1 ? Math.min(MAX_CLOCK, value) : 0;
 }
 
 function clampClock(raw: unknown, fallback: number): number {
@@ -163,12 +184,21 @@ export function recordCheck(
   if (invalid) {
     return invalid;
   }
+  return countCheck(tracker, entry);
+}
+
+// One check counted against the clock, whoever made it and with whichever
+// tool: what recordCheck does once the attempt is allowed, and all a goal's
+// tick from another tool's roll does (a fight's own turns already say who
+// acts when).
+export function countCheck(tracker: SceneTracker, entry: Omit<TrackerEntry, "round">): TrackerAdvance {
   const successes = tracker.successes + (entry.success ? 1 : 0);
   const failures = tracker.failures + (entry.success ? 0 : 1);
   // Failure is checked first: a check that fills both clocks at once is a
-  // loss, because the failure that ended it happened.
+  // loss, because the failure that ended it happened. A clock with no
+  // failure limit (a goal in a fight) is never lost by its checks.
   const status: TrackerStatus =
-    failures >= tracker.failuresAllowed
+    tracker.failuresAllowed > 0 && failures >= tracker.failuresAllowed
       ? "lost"
       : successes >= tracker.successesNeeded
         ? "won"
@@ -184,6 +214,48 @@ export function recordCheck(
     log: [...tracker.log, { ...entry, round: tracker.round }].slice(-MAX_ROUNDS_RECORDED),
   };
   return { tracker: next, resolved: status !== "running", outcome: status };
+}
+
+// The count as the table reads it after every check that moved it: "The
+// rite: 1 of 3." The table saw a line when a scene began and when it ended,
+// and nothing in between.
+export function progressLine(tracker: SceneTracker): string {
+  const count = `${tracker.title}: ${tracker.successes} of ${tracker.successesNeeded}`;
+  const failures = tracker.failuresAllowed > 0 && tracker.failures > 0 ? `, ${tracker.failures} of ${tracker.failuresAllowed} failures` : "";
+  if (tracker.status === "won") {
+    return `${count}${failures}. Done${tracker.onSuccess ? `: ${tracker.onSuccess.replace(/[.\s]+$/u, "")}` : ""}.`;
+  }
+  if (tracker.status === "lost") {
+    return `${count}${failures}. It fails${tracker.onFailure ? `: ${tracker.onFailure.replace(/[.\s]+$/u, "")}` : ""}.`;
+  }
+  return `${count}${failures}.`;
+}
+
+// A goal and its count as a GM writes them in a roll's reason: "The rite: 1
+// of 3", "Binding the Tidefather, line 2 of 3". The words before the count
+// name the goal; the count says which success this would be and how many it
+// takes. Null for a reason with no such count, or one that counts nothing
+// (a goal of one, a step past the end).
+export function goalFromReason(reason: string): { title: string; step: number; of: number } | null {
+  const found = /^([\s\S]*?)[\s,:;(-]*(?<![\p{L}\p{N}])(\d{1,2})\s+of\s+(\d{1,2})(?![\p{N}])/u.exec(reason);
+  if (!found) {
+    return null;
+  }
+  const step = Number(found[2]);
+  const of = Number(found[3]);
+  const title = found[1].replace(/[\s,:;(-]*(?<![\p{L}])(?:line|step|part|stage|try|attempt)$/iu, "").trim();
+  return title.length >= 3 && of >= 2 && of <= MAX_CLOCK && step >= 1 && step <= of ? { title: title.slice(0, TRACKER_TITLE_MAX), step, of } : null;
+}
+
+// Whether a check told in these words is a try at the goal: it shares the
+// goal's main words (every word of a short title, or three of them).
+export function goalMatches(goal: readonly string[], task: readonly string[]): boolean {
+  if (!goal.length) {
+    return false;
+  }
+  const told = new Set(task);
+  const shared = goal.filter((stem) => told.has(stem)).length;
+  return shared === goal.length || shared >= 3;
 }
 
 export function advanceRound(tracker: SceneTracker): SceneTracker {
@@ -222,6 +294,9 @@ export function describeTracker(tracker: SceneTracker): string {
   if (tracker.status === "abandoned") {
     return `${tracker.title}: called off.`;
   }
+  if (tracker.encounterId) {
+    return `A goal in this fight, "${tracker.title}": ${tracker.successes} of ${tracker.successesNeeded}${tracker.failuresAllowed > 0 ? `, ${tracker.failures} of ${tracker.failuresAllowed} failures` : ""}.`;
+  }
   return `${TRACKER_KIND_LABELS[tracker.kind]} in progress, "${tracker.title}", round ${tracker.round}: ${tracker.successes} of ${tracker.successesNeeded} successes, ${tracker.failures} of ${tracker.failuresAllowed} failures.`;
 }
 
@@ -231,6 +306,13 @@ export function describeTracker(tracker: SceneTracker): string {
 export function trackerPromptBlock(tracker: SceneTracker | null): string {
   if (!tracker || tracker.status !== "running") {
     return "";
+  }
+  if (tracker.encounterId) {
+    // Short, since it rides a fight's prompt: the count, and who keeps it.
+    return [
+      `A goal in this fight: "${tracker.title}", ${tracker.successes} of ${tracker.successesNeeded}${tracker.failuresAllowed > 0 ? ` (${tracker.failures} of ${tracker.failuresAllowed} failures)` : ""}. The server counts each successful check at it and tells the table the count: narrate the step, never the number.`,
+      ...(tracker.onSuccess ? [`When it is reached: ${tracker.onSuccess}`] : []),
+    ].join("\n");
   }
   const lines = [
     `A structured scene is running: ${TRACKER_KIND_LABELS[tracker.kind].toLowerCase()}, "${tracker.title}".`,
@@ -272,8 +354,10 @@ export function normalizeTracker(raw: unknown): SceneTracker | null {
     title: String(record.title ?? "").slice(0, TRACKER_TITLE_MAX),
     onSuccess: String(record.onSuccess ?? "").slice(0, 300),
     onFailure: String(record.onFailure ?? "").slice(0, 300),
+    ...(typeof record.encounterId === "string" && record.encounterId ? { encounterId: record.encounterId } : {}),
+    ...(Array.isArray(record.stems) ? { stems: record.stems.filter((stem): stem is string => typeof stem === "string").slice(0, 40) } : {}),
     successesNeeded: clampClock(record.successesNeeded, DEFAULT_SUCCESSES),
-    failuresAllowed: clampClock(record.failuresAllowed, DEFAULT_FAILURES),
+    failuresAllowed: typeof record.encounterId === "string" && record.encounterId ? clampFailures(record.failuresAllowed) : clampClock(record.failuresAllowed, DEFAULT_FAILURES),
     successes: Math.max(0, Math.round(Number(record.successes) || 0)),
     failures: Math.max(0, Math.round(Number(record.failures) || 0)),
     round: Math.max(1, Math.round(Number(record.round) || 1)),

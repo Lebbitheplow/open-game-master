@@ -29,7 +29,7 @@ import { earnedAsiCountFor } from "@/lib/srd/asi";
 import { legacyAsiTaken, readAsiLedger, withAsiLedger } from "@/lib/srd/asi-ledger";
 import { backgroundFeatureFor } from "@/lib/backgrounds";
 import { attunementSlotsFor, matchArmor } from "@/lib/srd/armor";
-import { racialTraitsFor, subclassLevelFor } from "@/lib/srd/features";
+import { canonicalSubclassName, racialTraitsFor, subclassLevelFor } from "@/lib/srd/features";
 import { chosenFightingStyles, fightingStyleChoices, fightingStyleSlots, newStyleFits } from "@/lib/srd/feature-effects";
 import { styleSlotFeatures } from "@/lib/srd/style-slots";
 import {
@@ -63,7 +63,7 @@ import { featSaveProficiency } from "@/lib/srd/feat-effects";
 import { applyFeatGrants, featGrantSpec, pickedExpertiseSkills, withoutFeatPicks, type FeatChoices } from "@/lib/srd/feat-grants";
 import { elementalAdeptFeatureName, elementalAdeptFeatureOf } from "@/lib/srd/feat-combat";
 import { expandBackgroundGear } from "@/lib/srd/gear-choices";
-import { kitNames, startingKitFor } from "@/lib/srd/starting-kit";
+import { classKitFor, kitNames, kitOptionHints, startingKitFor } from "@/lib/srd/starting-kit";
 import { judgeStartingGear, wealthCeilingGold } from "@/lib/srd/starting-wealth";
 import { abilityProblems, baseSpans } from "@/lib/srd/legality/abilities";
 import { applyHalfFeats, halfFeatPicks, halfFeatPoints } from "@/lib/srd/legality/half-feats";
@@ -208,21 +208,26 @@ function subclassesOf(
   problems: string[],
 ): ClassEntry[] {
   return classes.map((entry) => {
-    const name = (entry.subclass ?? "").trim();
+    // Stored under the table's own name, whatever spelling the request used
+    // (features.ts canonicalSubclassName): every door a character comes
+    // through passes here.
+    // And each class of a split under its table's id, as the first is.
+    const id = context.classOf(entry.id)?.id ?? entry.id;
+    const name = canonicalSubclassName(id, entry.subclass ?? "", context.subclassExtras);
     if (!name) {
-      return { ...entry, subclass: "" };
+      return { ...entry, id, subclass: "" };
     }
-    const pickLevel = subclassLevelFor(entry.id);
+    const pickLevel = subclassLevelFor(id);
     if (pickLevel !== null && entry.level < pickLevel) {
       // Not yet theirs to choose: the name comes off, as the builder drops it.
-      return { ...entry, subclass: "" };
+      return { ...entry, id, subclass: "" };
     }
-    if (!context.subclassOffered(entry.id, name)) {
+    if (!context.subclassOffered(id, name)) {
       problems.push(
-        `${name} is not a subclass of the ${context.classOf(entry.id)?.name ?? entry.id}; pick one from that class's list.`,
+        `${name} is not a subclass of the ${context.classOf(id)?.name ?? id}; pick one from that class's list.`,
       );
     }
-    return { ...entry, subclass: name };
+    return { ...entry, id, subclass: name };
   });
 }
 
@@ -284,7 +289,10 @@ function freeKitOf(
     input.kitChoices,
     who.subclass,
     klass.name,
+    // A request that made no choice is read from the gear it carries.
+    input.equipment ?? [],
   );
+  const tabled = kit.tabled ? classKitFor(klass.id) : null;
   // The background's kit with its choice lines answered: a tool line from
   // the training the character holds, an either-or line from the pick the
   // sheet records (issue #127).
@@ -297,6 +305,10 @@ function freeKitOf(
     names: [...kitNames(kit.items), ...backgroundKit.names],
     problems: [...kit.problems, ...backgroundKit.problems],
     choices: kit.tabled ? kit.choices : undefined,
+    // For a purse the gear overran: the kit options that would have paid for
+    // a piece of it (starting-kit.ts kitOptionHints).
+    hints: () =>
+      tabled ? kitOptionHints(tabled, kit.choices, input.equipment ?? [], { armor: who.armor, weapons: who.weapons, subclass: who.subclass }, klass.name) : [],
   };
 }
 
@@ -327,6 +339,13 @@ export function legalizeSheet(input: CreateSheetInput, context: LegalityContext)
   }
   if (!klass || !baseRace) {
     return { problems, sheet: input };
+  }
+  // The class under its table's own id. The door finds a class whatever the
+  // case it is written in, and the feature tables are keyed by the id: a
+  // hero posted as "Fighter" was admitted and stored with no class feature
+  // at all (the fault of F17's "life", one field over).
+  if (input.class !== klass.id) {
+    input = { ...input, class: klass.id };
   }
   const held = policy.trustsHeld ? input : (context.baseline?.sheet ?? null);
   // A builder older than a species' own picks had no field for them
@@ -857,7 +876,11 @@ export function legalizeSheet(input: CreateSheetInput, context: LegalityContext)
       coinCopper,
       priceOf: context.priceOf,
     });
-    problems.push(...(kit?.problems ?? []), ...verdict.problems);
+    // A purse the gear overran says which of the kit's own options would
+    // have paid for a piece of it, in the same message: a screen shows the
+    // first problem only (src/lib/characters/admit.ts refusal).
+    const hints = kit && verdict.spentCopper > coinCopper ? kit.hints() : [];
+    problems.push(...(kit?.problems ?? []), ...verdict.problems.map((problem) => (hints.length ? `${problem} ${hints.join(" ")}` : problem)));
     const left = Math.max(0, coinCopper - verdict.spentCopper);
     gold = Math.floor(left / 100);
     copper = left % 100;

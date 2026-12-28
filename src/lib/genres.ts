@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/messages-logic";
+import { translateContext } from "./i18n/translate.ts";
 import type { Genre } from "@/lib/schemas/game-settings";
 import type { Climate } from "@/lib/srd/weather";
 
@@ -185,6 +186,8 @@ export function genrePreset(id: string): GenrePreset {
 // turns with the creator's locale.
 export function genrePresetFor(id: string, locale: Locale = "en"): GenrePreset {
   const preset = genrePreset(id);
+  const theme = translateContext(locale, preset.defaultTheme, "campaign.theme");
+  if (theme !== preset.defaultTheme) return { ...preset, defaultTheme: theme };
   if (locale !== "fr" || !preset.defaultThemeFr) {
     return preset;
   }

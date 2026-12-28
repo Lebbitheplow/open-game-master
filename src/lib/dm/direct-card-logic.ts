@@ -181,3 +181,26 @@ export function riderArgs(intent: MessageIntent): Record<string, unknown> | null
     ...(maneuvers.length ? { maneuver: maneuvers[0].trim() } : {}),
   };
 }
+
+// What the call that opens a fight is told of the cards played before it:
+// whose counts now, and whose wait. Four players' first cards arrived
+// together, the fight opened on one hero's turn, and the GM spent the turn's
+// calls on the other three, each refused "it is not their turn": 273 seconds
+// (arc run 2026-12-26, turn e9557f). Null when no card waits, or when the
+// order is not settled yet (`up` is null while initiative is still out).
+export function cardsAtFightStart(
+  cards: ReadonlyArray<{ characterId: string | null | undefined; name: string }>,
+  up: { kind: string; characterId?: string | null; name: string } | null,
+): string | null {
+  const played = [...new Map(cards.filter((card) => card.characterId).map((card) => [card.characterId, card.name])).entries()];
+  if (!up || !played.length) {
+    return null;
+  }
+  const theirs = up.kind === "pc" ? played.filter(([id]) => id === up.characterId).map(([, name]) => name) : [];
+  const waiting = played.filter(([id]) => !(up.kind === "pc" && id === up.characterId)).map(([, name]) => name);
+  if (!waiting.length) {
+    return null;
+  }
+  const first = theirs.length ? `It is ${up.name}'s turn: only ${up.name}'s card counts now.` : `It is ${up.name}'s turn, so no card played before the fight counts yet.`;
+  return `${first} The cards of ${waiting.join(", ")} wait for their own turns: call nothing for them now, it would be refused.`;
+}

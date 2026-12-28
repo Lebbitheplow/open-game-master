@@ -17,7 +17,7 @@ import { optionCards } from "@/lib/battlemap/hand-options";
 import { maneuverDieFor, maneuverUse, type ManeuverUse } from "@/lib/dm/maneuver-rules";
 import { weaponAttackProfile, weaponOf } from "@/lib/dm/attack-logic";
 import { dualWields, handsRuling, heldFirst, offHandProblem } from "@/lib/dm/attack-rules";
-import { shillelaghSwing } from "@/lib/dm/attack-features";
+import { swingBasis } from "@/lib/dm/attack-features";
 import { magicWeaponOfRow, type WeaponGear } from "@/lib/dm/gear-attack";
 import { bonusRouteFor, kiLeft, usesLeft, type BonusRoute, type MoveAction } from "@/lib/dm/bonus-routes";
 import { slowedSpeed } from "@/lib/dm/vitals-logic";
@@ -66,6 +66,7 @@ import { spellHoldOf } from "@/lib/battlemap/hand-escape";
 import { slipFeatureOf, squeezeSlips } from "@/lib/dm/ar-ws-revelation";
 import { gearCards, guessDrawNote, undrawnGate, wieldOf } from "@/lib/battlemap/hand-gear";
 import { pluralOf } from "@/lib/messages-logic";
+import { isPactWeapon, thirstingBladeAttacks } from "@/lib/srd/pact-weapon";
 import { grantedAttackCards } from "@/lib/battlemap/hand-granted";
 import { textKey } from "@/lib/language/text-logic";
 import { magicItemRiders } from "@/lib/srd/magic-items";
@@ -126,6 +127,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
   const derived = computeSheetDerived(sheet);
   const profs = sheet.proficiencies.weapons;
   const allowed = Math.max(1 + riders.extraAttacks, turn.attacksAllowed ?? 0);
+  const thirsting = thirstingBladeAttacks(sheet) > riders.extraAttacks;
   const standing = standingGate(sheet, turn, "attack");
   // Martial Arts only with no armor and no shield (the engine's own gate).
   const martialArts = martialArtsApplies(sheet);
@@ -188,22 +190,22 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
   const dualWielder = dualWields(sheet.feats, sheet.campaignId);
   const build = (name: string, srd: SrdWeapon | null, offHand: boolean, gear: WeaponGear | null = null, natural = false): HandCard => {
     const resolved = { displayName: name, srd, unarmed: srd === null, ...(gear ? { gear } : {}) };
-    // Shillelagh, as pc_attack swings it: a club or quarterstaff deals a d8
-    // with the spellcasting ability when that is better, and is no longer
-    // versatile (shillelaghSwing in src/lib/dm/attack-features.ts).
-    const shillelagh = shillelaghSwing(sheet, resolved, derived);
-    const held = shillelagh?.resolved.srd ?? srd;
+    // Shillelagh's die, Hex Warrior's Charisma and the pact weapon's
+    // proficiency, as pc_attack swings it (attack-features.ts swingBasis).
+    const basis = swingBasis(sheet, resolved, derived);
+    const { shillelagh, hexed } = basis;
+    const held = basis.resolved.srd ?? srd;
     const profile = weaponAttackProfile(
-      shillelagh?.derived ?? derived,
+      basis.derived,
       // A natural weapon is always proficient, as the engine swings it.
-      natural ? [...profs, "simple", name.toLowerCase()] : profs,
-      shillelagh?.resolved ?? resolved,
+      natural ? [...profs, "simple", name.toLowerCase()] : basis.weapons,
+      basis.resolved,
       // Bracers of Archery's longbow training and +2 damage, as pc_attack swings.
       { riders, offHand, martialArts, worn: magicItemRiders(sheet.equipment, sheet).weaponRiders },
     );
     // The damage and the roll as pc_attack makes them (hand-attack-lines.ts).
     const line = attackDamageLine({ sheet, turn, profile, riders, kind: "weapon" }, t);
-    const rolled = attackRollLine(sheet, profile.toHit, options.board?.attackAura, profile);
+    const rolled = attackRollLine(sheet, profile.toHit, options.board?.attackAura, profile, undefined, t);
     const damage = line.damage;
     const notes: string[] = [];
     // The off-hand card bears the same weapon's name as the main-hand one (a
@@ -222,7 +224,13 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
     // could not tell, and asked for one they thought was drawn.
     const wield = natural ? undefined : wieldOf(sheet, name);
     if (wield === "stowed") notes.push(guessDrawNote(sheet, name) ?? t("Packed away: the attack draws it with your free object interaction."));
-    if (!offHand && allowed > 1) notes.push(tp("Extra Attack: {count} swings on this action.", "Extra Attack: {count} swings on this action.", { count: allowed }));
+    // Thirsting Blade's second swing is the pact weapon's alone, and the
+    // engine counts it only once the turn has a budget.
+    const pact = srd !== null && !natural && isPactWeapon(sheet, name, !profile.ranged);
+    const swings = !thirsting ? allowed : pact ? Math.max(allowed, 2) : Math.max(1, allowed - 1);
+    if (!offHand && swings > 1) {
+      notes.push(thirsting ? t("Thirsting Blade: this weapon attacks twice on this action.") : tp("Extra Attack: {count} swings on this action.", "Extra Attack: {count} swings on this action.", { count: swings }));
+    }
     if (riders.sneakAttackDice > 0 && profile.sneakEligible) {
       notes.push(t("Sneak Attack +{dice}d6 once a turn when it applies.", { dice: riders.sneakAttackDice }));
     }
@@ -236,6 +244,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
     const thrownDamage = thrown && thrown !== damage ? thrown : null;
     if (thrownDamage) notes.push(`Thrown at range: ${thrownDamage}, without the melee bonuses.`);
     if (shillelagh) notes.push(`${shillelagh.note}.`);
+    if (hexed) notes.push(`${hexed.note}.`);
     notes.push(...profile.riderNotes.map((note) => `${note}.`));
     if (!profile.proficient) notes.push(t("Not proficient."));
     // The bigger die is for a melee attack (SRD 5.1), so a weapon that can
@@ -312,7 +321,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
     }
     // The Auto-Loader Harness's extra firearm attack keeps its card open
     // (src/lib/srd/genre-b-steampunk-attacks.ts, as pc_attack spends it).
-    return gated(card, standing, handsGate, attackGate(turn, allowed + autoLoaderOpen(sheet, profile, turn.marks ?? []), sheet, { unarmed: srd === null }, t), ammoGate, undrawnGate(sheet, turn, name, t));
+    return gated(card, standing, handsGate, attackGate(turn, allowed + autoLoaderOpen(sheet, profile, turn.marks ?? []), sheet, { unarmed: srd === null, pact }, t), ammoGate, undrawnGate(sheet, turn, name, t));
   };
 
   for (const weapon of carried) cards.push(build(weapon.name, weapon.srd, false, weapon.gear));
@@ -508,6 +517,7 @@ const BASIC_RULE_KEY: Record<BasicActionId, string> = {
   dismount: "Off {mount}: half your speed.",
   mount: "Onto {mount}: half your speed.",
   wake: "An action: shake an ally within 5 ft out of Sleep or Hypnotic Pattern. They wake still prone.",
+  study: "An action: an Insight check, DC {dc}, to tell who leads the enemy. A success marks the leader for the whole party.",
 };
 
 // The basics' own words, keyed so a French reader's cards read like the
@@ -531,6 +541,7 @@ const BASIC_NAME_KEYS: Record<BasicActionId, string> = {
   dismount: "Dismount",
   mount: "Mount",
   wake: "Wake",
+  study: "Study",
 };
 
 function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders, board: HandOptions["board"], t: T = enT): HandCard[] {
@@ -752,10 +763,10 @@ export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, o
     ...optionCards(sheet, turn, t),
     ...intimidatingPresenceCards(sheet, turn, t),
     ...subclassSpendCards(sheet, turn, taken, options.board, t),
-    ...featureDoorCards(sheet, turn, spells),
+    ...featureDoorCards(sheet, turn, spells, t),
     ...kiCards(sheet, turn, t),
     ...basicCards(sheet, turn, riders, options.board, t).map((card) => (card.id === "basic:ready" ? withReadySpells(card, spells, t) : card)),
-    ...gearCards(sheet, turn, options.gear, options.board?.walled, t),
+    ...gearCards(sheet, turn, options.gear, options.board?.walled, t, options.board?.silence?.by ?? null, options.kindles),
     ...fastHandsCards(sheet, turn, t),
   ];
 }

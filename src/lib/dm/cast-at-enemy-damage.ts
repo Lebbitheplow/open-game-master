@@ -4,6 +4,7 @@
 // the features that answer one. Split from cast-at-enemy.ts, which has
 // checked and paid for the cast and rolled the save before calling this.
 
+import { castMarked, markCast } from "@/lib/dm/cast-bonus";
 import { getSheetById } from "@/lib/db/sheets";
 import { markAffinityCast } from "@/lib/dm/affinity-cast";
 import { markSpellDamage } from "@/lib/dm/spell-damage-mark";
@@ -25,7 +26,7 @@ import { flooredDamage, maximizedDamage } from "@/lib/dm/spell-riders";
 import { spendWrath, wrathApplies, WRATH_NOTE } from "@/lib/dm/destructive-wrath";
 import { curseBurn } from "@/lib/dm/spell-retort";
 import { programSpellLanded } from "@/lib/dm/genre-a-cyberpunk-spell-hits";
-import { spellDamageRiders } from "@/lib/srd/spell-damage-riders";
+import { spellDamageRiders, withoutBonus } from "@/lib/srd/spell-damage-riders";
 import { genreBSpellAtMaximum, genreBSpellLanded } from "@/lib/dm/genre-b-spell-hits";
 import { catalystRerolls, spendCatalystReroll } from "@/lib/dm/genre-gb-alchemy";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -64,13 +65,16 @@ export function landSpellDamage(input: {
   atMaximum?: boolean;
 }): { dealt: number; rolled: number | null; rolledSecond: number | null } {
   const { campaign, turn, encounter, sheet, enemy, spell, spellName, authors, mech, facts, scaled, damageExpression, damageType, spellLevel, halfOnSave, saved, base, sheets, sheetsById, sharedRoll } = input;
-  const riders = spellDamageRiders(sheet, {
+  const allRiders = spellDamageRiders(sheet, {
     school: spellSchoolFor(spell, authors),
     damageType,
     secondType: mech?.secondType,
     level: spellLevel,
     classes: facts?.classes,
   });
+  // Darts sent out a call at a time roll a call at a time, and the bonus is
+  // one roll's (cast-bonus.ts). An area's later creatures share the one roll.
+  const riders = sharedRoll === undefined && castMarked(campaign.id, sheet.id, spellName, "bonus") ? withoutBonus(allRiders) : allRiders;
   // A spell of a Draconic sorcerer's dragon's type opens Elemental Affinity's
   // resistance (src/lib/dm/affinity-cast.ts).
   markAffinityCast(campaign, sheet, damageType);
@@ -90,6 +94,9 @@ export function landSpellDamage(input: {
   if (saved && !halfOnSave && !riders.potentCantrip && !mech?.riders?.damageIgnoresSave && sharedRoll === undefined) {
     base.damage = 0;
     return { dealt: 0, rolled: null, rolledSecond: null };
+  }
+  if (sharedRoll === undefined && riders.notes.length) {
+    markCast(campaign.id, sheet.id, spellName, "bonus");
   }
   const adept = elementalAdeptApplies(sheet, damageType);
   // A spell of two types (Blazing Chariot's fire and radiant): its last dice

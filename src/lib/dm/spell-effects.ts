@@ -353,3 +353,11 @@ export function deathWardPatch(sheet: {
   const cleared = removeConditions(sheet.conditions, sheet.conditionMeta as ConditionMetaMap, [ward]);
   return { currentHp: 1, conditions: cleared.conditions, conditionMeta: cleared.meta };
 }
+
+// The ward against "an effect that would kill it instantaneously without
+// dealing damage": the effect is negated and the spell ends, the hit points as
+// they were (SRD 5.1).
+export function deathWardNegates(sheet: Parameters<typeof deathWardPatch>[0]): { conditions: string[]; conditionMeta: ConditionMetaMap } | null {
+  const spent = deathWardPatch(sheet);
+  return spent && { conditions: spent.conditions, conditionMeta: spent.conditionMeta };
+}

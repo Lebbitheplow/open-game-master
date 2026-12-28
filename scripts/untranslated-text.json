@@ -953,7 +953,6 @@
       "A level-up names the next level, {…}.",
       "No character passes level 20.",
       "Only a companion's portrait can be changed from here.",
-      "Only portrait, notes, backstory, personality, and hopes for the story can be changed here outside of a level-up. Ask the party lead to adjust other stats.",
       "{…} is already level {…}. {…}"
     ],
     "app/api/campaigns/[campaignId]/sheet/spells/route.ts": [
@@ -1985,29 +1984,8 @@
       "Passive perception",
       "Skills"
     ],
-    "app/characters/[characterId]/edit/page.tsx": [
-      "Could not reach the server.",
-      "Deleting...",
-      "Discard this copy",
-      "{…} was not deleted. Check the connection and try again."
-    ],
     "app/characters/[characterId]/ready/page.tsx": [
-      "Portrait of {…}",
-      "{…}, placeholder portrait"
-    ],
-    "app/characters/builder/BackgroundKitSection.tsx": [
-      "{…} kit choice {…}"
-    ],
-    "app/characters/builder/CatalogBrowser.tsx": [
-      ". Search by name above for the rest.",
-      "Showing the first"
-    ],
-    "app/characters/builder/ContentPicker.tsx": [
-      "Could not reach the server to search. Type again to retry.",
-      "The content pack is not installed on this server, so there is nothing to search or browse. Whoever runs it can install it with: node scripts/import-open5e.mjs"
-    ],
-    "app/characters/builder/EquipmentSection.tsx": [
-      "Roll starting wealth ("
+      "Portrait of {…}"
     ],
     "app/characters/builder/LevelUpSheet.tsx": [
       "to"
@@ -2018,38 +1996,18 @@
     ],
     "app/characters/builder/RacialChoicesSection.tsx": [
       "Ability",
-      "Ability increase {…} (+{…})",
-      "Choose a skill or tool...",
-      "Choose a skill or tool...",
       "Choose a weapon...",
       "Expertise",
-      "Expertise: a skill or tool you are proficient in, its proficiency bonus doubled",
       "Skill",
       "Skill",
-      "Skill or tool proficiency {…}",
-      "Weapon proficiencies (",
-      "Weapon proficiency {…}",
       "increases ({…} to {…})",
-      "of your choice)",
-      "of your choice, in any mix)",
-      "or tool proficiencies (",
       "{…} abilities of your choice"
     ],
     "app/characters/builder/steps/BackgroundPanel.tsx": [
       "Skill"
     ],
-    "app/characters/builder/steps/ClassChoices.tsx": [
-      "Tap the info button on any one to read the spell.",
-      "asks for this. Each option gives your character what its card says.",
-      "{…} (pick 1)"
-    ],
     "app/characters/builder/steps/IdentityStep.tsx": [
       "Thornwick Ashvale"
-    ],
-    "app/characters/builder/steps/SpellsGearStep.tsx": [
-      "Swapped {…} out for {…}.",
-      "Your subclass's Spellcasting teaches {…}: choose it as one of your cantrips, then {…} if there is room.",
-      "{…} teaches one spell of level {…}, and {…} is yours. Remove it to choose {…}."
     ],
     "app/characters/new/page.tsx": [
       "Could not reach the server."
@@ -2351,36 +2309,6 @@
       "whole world",
       "{…} of the world"
     ],
-    "components/AboutDialog.tsx": [
-      ". This server runs",
-      "About",
-      "Asking the server...",
-      "Build",
-      "Built",
-      "Check again",
-      "Checked for updates",
-      "Commit",
-      "Copied",
-      "Copy details for a bug report",
-      "Copy these details",
-      "Could not ask this server what it is running.",
-      "Could not reach GitHub to look for a newer release.",
-      "Newer than the latest {…} ({…}).",
-      "Release notes",
-      "Report a problem",
-      "Something not working? Tell whoever runs this server.",
-      "This is the server you are connected to. The app's own version is in App settings.",
-      "This server does not look for new releases (ODM_UPDATE_CHECK is off).",
-      "This world runs inside the app, so it is updated by updating the app (App settings).",
-      "Up to date: {…} is the latest {…}.",
-      "Updating is done by whoever runs this server.",
-      "What is new in",
-      "beta",
-      "is out",
-      "on",
-      "release",
-      "stable release"
-    ],
     "components/AssistantLink.tsx": [
       "ChatGPT, Claude, Grok or Meta Muse (add as a custom connector, no sign-in)",
       "It keeps working when this world is shared again at a new address, and answers whenever it is shared.",
@@ -2465,9 +2393,7 @@
       "· server"
     ],
     "components/rulebook/RulebookContents.tsx": [
-      "(“SRD 5.1”) by Wizards of the Coast LLC, licensed under",
-      "CC-BY-4.0",
-      "This work includes material taken from the"
+      "CC-BY-4.0"
     ],
     "components/sheet/LoadBreakdown.tsx": [
       "{…}{…} lb"
@@ -2494,19 +2420,6 @@
       "Narrated",
       "Partly by hand"
     ],
-    "components/ui/Book.tsx": [
-      "Close the book",
-      "Earlier",
-      "Empty",
-      "Later",
-      "Nothing is written here yet.",
-      "{…} of {…}"
-    ],
-    "components/ui/ContentPick.tsx": [
-      "\". Try fewer letters.",
-      "Could not reach the server to search. Type again to retry.",
-      "Nothing matched \""
-    ],
     "components/ui/DateTimePicker.tsx": [
       "Hour"
     ],
@@ -2519,11 +2432,6 @@
     "components/ui/HotkeyOverlay.tsx": [
       "Every key has a button on screen; on a phone the buttons are the way in."
     ],
-    "components/ui/ImageLightbox.tsx": [
-      "Close image",
-      "Download image",
-      "Enlarge image: {…}"
-    ],
     "components/ui/Markdown.tsx": [
       "Nothing by this name yet",
       "Only the GM reads this",
@@ -2534,11 +2442,6 @@
     ],
     "components/ui/PromptDialog.tsx": [
       "Cancel"
-    ],
-    "components/ui/SelectionBar.tsx": [
-      "Clear selection",
-      "Selected: {…}",
-      "{…} selected"
     ],
     "components/ui/Sheet.tsx": [
       "Close"

@@ -8,6 +8,7 @@ import {
 import { RENDER_EVENT_CHARS, selectPendingEvents, type ArcTrace, type SceneCues } from "./arc-relevance.ts";
 import { containsPhrase, textKey } from "../language/text-logic.ts";
 import { parseJsonLeniently } from "./lenient-json.ts";
+import { normalizeCreatureType, type CreatureType } from "../bestiary/creature-type.ts";
 
 // Pure story-arc logic, kept free of alias imports so node test scripts
 // (scripts/test-arc.mjs) can load it directly. The arc is the DM's secret
@@ -149,6 +150,12 @@ export function lengthProfile(length: CampaignLength): LengthProfile {
   }
 }
 
+// A boss as a plan names it. `kind` is what sort of creature it is, one of
+// the engine's creature types (bestiary/creature-type.ts), picked by the
+// planner: with it the plan's foe is made as that kind of creature when the
+// fight comes (planned-foes-logic.ts). Absent on plans written before it.
+export type PlannedBoss = { name: string; detail: string; kind?: CreatureType };
+
 // One act of the saga plan. Only the current and past acts have real beats;
 // a future act lives as this sketch until the party reaches it, when the
 // act-detail pass turns it into beats using what actually happened. That is
@@ -167,7 +174,7 @@ export type ActSketch = {
   // Optional: sketches written before it have none.
   place?: string;
   // The major set-piece fight the act builds toward.
-  boss: { name: string; detail: string } | null;
+  boss: PlannedBoss | null;
   // 0-2 planned companion/ally encounters for the act.
   allies: string[];
   // 0-2 ways the act touches a party member's abilities, pets, or backstory.
@@ -184,10 +191,15 @@ export type Saga = {
   // One per act, including detailed/done acts (their milestone keeps the
   // finished-act render to one line).
   sketches: ActSketch[];
-  finaleBoss: { name: string; detail: string } | null;
+  finaleBoss: PlannedBoss | null;
   // 1 = the campaign's first saga, 2+ = sequels.
   sagaIndex: number;
-  priorSagas: Array<{ title: string; resolution: string }>;
+  // Each saga already played, with who it was against and the fight it
+  // built toward: a sequel's plan replaces the old one, and without these a
+  // record of a continued campaign could name the villain of its last saga
+  // only (src/lib/export/campaign-data-logic.ts `earlier`). Absent on
+  // sagas concluded before they were kept.
+  priorSagas: Array<{ title: string; resolution: string; antagonist?: string; finaleBoss?: PlannedBoss | null }>;
   // How the table ended this saga's central conflict before its planned
   // last act (concludeSaga), in one line. The sequel chain reads it and
   // then replaces the saga; absent while a saga is in play, and on one
@@ -196,6 +208,11 @@ export type Saga = {
   // The chapter at whose close the plan last changed course (a re-plot or
   // an early conclusion); courseMayChange spaces the next one from it.
   turnedAt?: number;
+  // The saga is played out and the story rests: nothing new is planned
+  // until the party lead says the story goes on (restSaga). `since` is the
+  // last line of play when the saga was found finished, which is where the
+  // homecoming begins and what the lead's question is timed from.
+  rest?: { since: number };
 };
 
 // Whether the plan AHEAD still fits the story: it holds; the table already
@@ -277,7 +294,7 @@ export type ArcDelta = {
   sketchUpdates: Array<{
     act: number;
     milestone?: string;
-    boss?: { name: string; detail: string } | null;
+    boss?: PlannedBoss | null;
     allies?: string[];
   }>;
   // Chapter-close stance judgments for the off-screen world arcs; ignoring
@@ -294,7 +311,7 @@ export type ArcReplot = {
   stakes?: string;
   antagonist?: string;
   finale?: string;
-  finaleBoss: { name: string; detail: string } | null;
+  finaleBoss: PlannedBoss | null;
   // Ids of still-pending planned events the new plan keeps; the old plan's
   // other moments go with it.
   keepEvents: string[];
@@ -315,7 +332,7 @@ export type SagaPlan = {
   antagonist: string;
   finale: string;
   sketches: ActSketch[];
-  finaleBoss: { name: string; detail: string } | null;
+  finaleBoss: PlannedBoss | null;
 };
 
 // Act 1 as its own reply: the beats, and the saga's planned moments.
@@ -362,7 +379,7 @@ export type SagaUpgrade = {
   title: string;
   plannedActs: number;
   sketches: Array<Pick<ActSketch, "act" | "milestone" | "title" | "place" | "boss" | "allies" | "hooks">>;
-  finaleBoss: { name: string; detail: string } | null;
+  finaleBoss: PlannedBoss | null;
 };
 
 // Storage caps. A storyboard holds up to 120 cards (src/lib/workshop/
@@ -394,7 +411,7 @@ const ACT_TITLE_CAP = 60;
 const ACT_RECAP_CAP = 1_200;
 const MAX_ACT_RECAPS = 40;
 const SUB_ARC_STATUSES: SubArc["status"][] = ["pending", "active", "resolved", "abandoned"];
-const EVENT_KINDS: ArcEventKind[] = [
+export const EVENT_KINDS: ArcEventKind[] = [
   "npc_encounter",
   "ally",
   "twist",
@@ -477,10 +494,17 @@ function fightsLast(waypoints: Waypoint[]): Waypoint[] {
 
 // An act's boss is its climax, not its opening scene (a table met act 1's
 // boss three messages into the campaign, over a question to the village
-// elder). A fight step naming the boss on an earlier beat of the act moves
-// to the act's last beat, or goes when that beat already fights it or is
-// full. Runs on beats a planner just wrote, never on a lead's or a board's.
-export function bossFoughtLast(beats: ArcBeat[], act: number, boss: string): void {
+// elder), so a fight step naming the boss never stays on the act's opening
+// beat. Where it goes is the beat that confronts the boss: one whose own
+// sentence names it. It used to go to the act's last beat whatever that beat
+// was, and an act that ended on its aftermath ("Saving Marin reveals...")
+// had the fight moved off "the party confronts the Undertide" onto the beat
+// after it (full campaign run, 2026-12-26). With no beat naming the boss the
+// last beat is still the place. One step is kept, however many were written.
+// `ensure`: the saga's last act must face its final boss, so the step is
+// written when no beat of the act carries it.
+// Runs on beats a planner just wrote, never on a lead's or a board's.
+export function seatBossFight(beats: ArcBeat[], act: number, boss: string, options: { ensure?: boolean } = {}): void {
   if (!textKey(boss)) {
     return;
   }
@@ -488,24 +512,31 @@ export function bossFoughtLast(beats: ArcBeat[], act: number, boss: string): voi
     waypoint.kind === "fight" &&
     (containsPhrase(waypoint.text, boss) || containsPhrase(boss, waypoint.text));
   const actBeats = beats.filter((beat) => beat.act === act && beat.status !== "done" && beat.status !== "skipped");
-  const last = actBeats.at(-1);
-  if (!last || actBeats.length < 2) {
+  if (!actBeats.length) {
     return;
   }
-  for (const beat of actBeats.slice(0, -1)) {
-    const moving = (beat.waypoints ?? []).filter(isBoss);
-    if (!moving.length) {
-      continue;
-    }
-    const kept = beat.waypoints!.filter((waypoint) => !isBoss(waypoint));
-    if (kept.length) {
+  const fights = (beat: ArcBeat) => (beat.waypoints ?? []).some(isBoss);
+  const names = (beat: ArcBeat) => containsPhrase(beat.text, boss);
+  // Never the opening beat of an act that has another.
+  const later = actBeats.length > 1 ? actBeats.slice(1) : actBeats;
+  const seat =
+    later.findLast((beat) => fights(beat) && names(beat)) ??
+    later.findLast((beat) => names(beat)) ??
+    actBeats[actBeats.length - 1];
+  const written = actBeats.flatMap((beat) => (beat.waypoints ?? []).filter(isBoss));
+  if (!written.length && !options.ensure) {
+    return;
+  }
+  const step: Waypoint = (seat.waypoints ?? []).find(isBoss) ?? (written[0] ? { ...written[0], done: false } : { kind: "fight", text: str(boss, WAYPOINT_CAP), done: false });
+  for (const beat of actBeats) {
+    const kept = (beat.waypoints ?? []).filter((waypoint) => !isBoss(waypoint));
+    if (beat === seat) {
+      // A full beat gives up its last step for the fight the act turns on.
+      beat.waypoints = [...kept.slice(0, MAX_WAYPOINTS_PER_BEAT - 1), step];
+    } else if (kept.length) {
       beat.waypoints = kept;
     } else {
       delete beat.waypoints;
-    }
-    const lastSteps = last.waypoints ?? [];
-    if (!lastSteps.some(isBoss) && lastSteps.length < MAX_WAYPOINTS_PER_BEAT) {
-      last.waypoints = [...lastSteps, { ...moving[0], done: false }];
     }
   }
 }
@@ -523,6 +554,32 @@ function unwrapBeat(entry: unknown): unknown {
   } catch {
     return entry;
   }
+}
+
+// A beats entry that is a waypoint: a waypoint's kind, and no steps of its
+// own. A model that left out the opening of two beats (`{"text": ...,
+// "waypoints": [`) and went straight on with their steps wrote six of
+// these into the beats list, and read as beats they made an act of "Ferryman
+// Corl, who rows the party back" and "Maerin's final letter", with no beat
+// that reached the villain (act 3 of a full campaign, 2026-12-26).
+function looseWaypoint(entry: unknown): boolean {
+  if (typeof entry !== "object" || entry === null) {
+    return false;
+  }
+  const fields = entry as Record<string, unknown>;
+  return (
+    typeof fields.kind === "string" &&
+    (WAYPOINT_KINDS as readonly string[]).includes(fields.kind.trim().toLowerCase()) &&
+    !("waypoints" in fields)
+  );
+}
+
+// Whether a list of beats as a planner wrote it holds such an entry: the
+// text of the beats those steps belonged to is gone, so no repair gives the
+// act back, and the reply is read as unreadable for its planner to be asked
+// again (arc.ts askPlanner).
+function reshapedBeats(value: unknown): boolean {
+  return Array.isArray(value) && value.some((entry) => looseWaypoint(unwrapBeat(entry)));
 }
 
 function beatPlans(value: unknown, max: number): BeatPlan[] {
@@ -658,7 +715,7 @@ function normalizeNpc(raw: unknown, fallbackId: string): ArcNpc | null {
   return npc;
 }
 
-function normalizeBoss(raw: unknown): { name: string; detail: string } | null {
+function normalizeBoss(raw: unknown): PlannedBoss | null {
   const record = raw as Record<string, unknown> | null;
   if (!record || typeof record !== "object") {
     return null;
@@ -667,7 +724,8 @@ function normalizeBoss(raw: unknown): { name: string; detail: string } | null {
   if (!name) {
     return null;
   }
-  return { name, detail: str(record.detail, FIELD_CAP) };
+  const kind = normalizeCreatureType(record.kind);
+  return { name, detail: str(record.detail, FIELD_CAP), ...(kind ? { kind } : {}) };
 }
 
 const SKETCH_STATUSES: ActSketch["status"][] = ["sketch", "detailed", "done"];
@@ -698,6 +756,27 @@ function normalizeSketch(raw: unknown): ActSketch | null {
   };
 }
 
+// The last act's boss and the saga's final boss are one: the planner is
+// asked to write them in both places, and a plan that named the villain as
+// the final boss and gave the last act no boss ("boss": null beside
+// "finaleBoss": Vaelthorn, full campaign run of 2026-12-26) had a finale
+// whose act knew nobody to face. Whichever of the two is written is read in
+// both. Two different names are left for the planner to be asked about
+// (sagaPlanProblems).
+function agreeOnFinalBoss<Boss extends { name: string; detail: string }>(
+  sketches: Array<{ boss: Boss | null }>,
+  finaleBoss: Boss | null,
+): Boss | null {
+  const last = sketches[sketches.length - 1];
+  if (!last) {
+    return finaleBoss;
+  }
+  if (finaleBoss && !last.boss) {
+    last.boss = { ...finaleBoss };
+  }
+  return finaleBoss ?? (last.boss ? { ...last.boss } : null);
+}
+
 // A corrupt saga degrades to null (v2-style behavior; the upgrade pass will
 // rebuild it) rather than taking the whole arc down with it.
 function normalizeSaga(raw: unknown): Saga | null {
@@ -725,7 +804,9 @@ function normalizeSaga(raw: unknown): Saga | null {
     const prior = entry as Record<string, unknown> | null;
     const priorTitle = str(prior?.title, 80);
     if (priorTitle) {
-      priorSagas.push({ title: priorTitle, resolution: str(prior?.resolution, FIELD_CAP) });
+      const antagonist = str(prior?.antagonist, FIELD_CAP);
+      const finaleBoss = normalizeBoss(prior?.finaleBoss);
+      priorSagas.push({ title: priorTitle, resolution: str(prior?.resolution, FIELD_CAP), ...(antagonist ? { antagonist } : {}), ...(finaleBoss ? { finaleBoss } : {}) });
     }
     if (priorSagas.length >= MAX_PRIOR_SAGAS) {
       break;
@@ -734,15 +815,21 @@ function normalizeSaga(raw: unknown): Saga | null {
   const highestAct = sketches[sketches.length - 1].act;
   const concluded = str(record.concluded, FIELD_CAP);
   const turnedAt = posInt(record.turnedAt);
+  // Only while the last act is still to be written: an act already in play
+  // or played is a record, and a re-plot may have ended the saga elsewhere.
+  const lastWaits = sketches[sketches.length - 1].status === "sketch";
+  const finaleBoss = lastWaits ? agreeOnFinalBoss(sketches, normalizeBoss(record.finaleBoss)) : normalizeBoss(record.finaleBoss);
+  const restSince = Number((record.rest as Record<string, unknown> | null | undefined)?.since);
   return {
     title,
     plannedActs: Math.min(Math.max(posInt(record.plannedActs) ?? highestAct, highestAct), MAX_ACTS),
     sketches,
-    finaleBoss: normalizeBoss(record.finaleBoss),
+    finaleBoss,
     sagaIndex: posInt(record.sagaIndex) ?? 1,
     priorSagas,
     ...(concluded ? { concluded } : {}),
     ...(turnedAt !== null ? { turnedAt } : {}),
+    ...(Number.isInteger(restSince) && restSince >= 0 ? { rest: { since: restSince } } : {}),
   };
 }
 
@@ -972,13 +1059,16 @@ export function actTransition(before: StoryArc, after: StoryArc): ActTransition 
       };
     }
   } else if (actFinished(after, act) && !actRecapFor(after, act, afterSaga)) {
+    // The saga's last act: the table hears the saga close with it, though
+    // no sequel follows (a finished saga rests).
+    const sagaEnded = sagaComplete(after);
     ended = {
       act,
       sagaIndex: afterSaga,
       title: actTitle(after, act),
-      sagaEnded: false,
+      sagaEnded,
       sagaTitle: after.saga?.title ?? "",
-      resolution: "",
+      resolution: sagaEnded ? (after.saga?.concluded ?? "") : "",
     };
   }
   let began: ActTransition["began"] = null;
@@ -1111,7 +1201,7 @@ export function publicActs(arc: StoryArc): PublicAct[] {
   return out;
 }
 
-// True for an arc that predates the v2 layers, so refreshStoryArc knows to
+// True for an arc that predates the v2 layers, so arcUpkeepSteps knows to
 // run the one-time enrichment pass. Version alone is not enough: a stored v1
 // row normalizes to version 2 on read.
 export function needsEnrichment(arc: StoryArc): boolean {
@@ -1119,7 +1209,7 @@ export function needsEnrichment(arc: StoryArc): boolean {
 }
 
 // True for an arc that predates the saga tier (v2 or earlier), so
-// refreshStoryArc knows to run the one-time upgrade pass that wraps the
+// arcUpkeepSteps knows to run the one-time upgrade pass that wraps the
 // existing acts into a saga and sketches the acts still ahead.
 export function needsSagaUpgrade(arc: StoryArc): boolean {
   return !arc.saga;
@@ -1148,12 +1238,13 @@ function extractJsonObject(raw: string): unknown | null {
 // Generation returns acts as a nested array; flatten it into the indexed
 // beat list the delta machinery addresses. Falls back to a flat `beats`
 // array (a model that ignored the act shape) tagged as a single act.
-function beatsFromActs(record: Record<string, unknown>): unknown[] {
+function beatsFromActs(record: Record<string, unknown>): unknown[] | null {
   const acts = Array.isArray(record.acts) ? record.acts : null;
   if (!acts) {
-    return Array.isArray(record.beats) ? record.beats : [];
+    return reshapedBeats(record.beats) ? null : Array.isArray(record.beats) ? record.beats : [];
   }
   const flattened: unknown[] = [];
+  let reshaped = false;
   acts.slice(0, MAX_ACTS).forEach((entry, index) => {
     const actNumber = index + 1;
     const actBeats = Array.isArray(entry)
@@ -1161,6 +1252,7 @@ function beatsFromActs(record: Record<string, unknown>): unknown[] {
       : Array.isArray((entry as Record<string, unknown>)?.beats)
         ? ((entry as Record<string, unknown>).beats as unknown[])
         : [];
+    reshaped ||= reshapedBeats(actBeats);
     for (const beat of actBeats.slice(0, MAX_ACT_BEATS)) {
       flattened.push(
         typeof beat === "string"
@@ -1169,7 +1261,7 @@ function beatsFromActs(record: Record<string, unknown>): unknown[] {
       );
     }
   });
-  return flattened;
+  return reshaped ? null : flattened;
 }
 
 // Parses a freshly generated arc. Fresh sub-arcs open as active (they are
@@ -1179,7 +1271,8 @@ export function parseArcJson(raw: string): StoryArc | null {
   if (!record || typeof record !== "object") {
     return null;
   }
-  const arc = normalizeStoryArc({ ...record, beats: beatsFromActs(record) });
+  const written = beatsFromActs(record);
+  const arc = written ? normalizeStoryArc({ ...record, beats: written }) : null;
   if (!arc) {
     return null;
   }
@@ -1202,13 +1295,19 @@ export function parseSagaJson(raw: string, profile: LengthProfile): StoryArc | n
   if (!record || typeof record !== "object") {
     return null;
   }
+  if (reshapedBeats(record.act1Beats)) {
+    return null;
+  }
   const act1Beats = beatPlans(record.act1Beats, MAX_ACT_BEATS);
   // A model that ignored the saga shape and answered with the old nested
   // acts (or flat beats) still yields a working arc.
-  const beats: unknown[] =
+  const beats: unknown[] | null =
     act1Beats.length >= 2
       ? act1Beats.map((plan) => ({ text: plan.text, act: 1, waypoints: plan.waypoints }))
       : beatsFromActs(record);
+  if (!beats) {
+    return null;
+  }
   const plan = Array.isArray(record.actPlan)
     ? record.actPlan.slice(0, Math.min(profile.maxActs, MAX_ACTS))
     : [];
@@ -1242,7 +1341,7 @@ export function parseSagaJson(raw: string, profile: LengthProfile): StoryArc | n
     }
     const boss = arc.saga.sketches.find((sketch) => sketch.act === 1)?.boss?.name;
     if (boss) {
-      bossFoughtLast(arc.beats, 1, boss);
+      seatBossFight(arc.beats, 1, boss);
     }
   }
   for (const subArc of arc.subArcs) {
@@ -1624,7 +1723,7 @@ export function parseSagaPlanJson(raw: string, profile: LengthProfile): SagaPlan
     antagonist: str(record.antagonist, 400),
     finale: str(record.finale, 400),
     sketches,
-    finaleBoss: normalizeBoss(record.finaleBoss),
+    finaleBoss: agreeOnFinalBoss(sketches, normalizeBoss(record.finaleBoss)),
   };
 }
 
@@ -1655,6 +1754,9 @@ export function renderSagaPlan(plan: SagaPlan): string {
 export function parseOpeningActJson(raw: string): OpeningAct | null {
   const record = extractJsonObject(raw) as Record<string, unknown> | null;
   if (!record || typeof record !== "object") {
+    return null;
+  }
+  if (reshapedBeats(record.beats ?? record.act1Beats)) {
     return null;
   }
   const beats = beatPlans(record.beats ?? record.act1Beats, MAX_ACT_BEATS);
@@ -1731,6 +1833,9 @@ export function parseArcExtensionJson(raw: string): ArcExtension | null {
   if (!record || typeof record !== "object") {
     return null;
   }
+  if (reshapedBeats(record.beats)) {
+    return null;
+  }
   const plans = beatPlans(record.beats, MAX_ACT_BEATS);
   const beats = plans.map((plan) => plan.text);
   if (beats.length < 2) {
@@ -1777,6 +1882,9 @@ export function parseArcEnrichmentJson(raw: string): ArcEnrichment | null {
 export function parseActDetailJson(raw: string): ActDetail | null {
   const record = extractJsonObject(raw) as Record<string, unknown> | null;
   if (!record || typeof record !== "object") {
+    return null;
+  }
+  if (reshapedBeats(record.beats)) {
     return null;
   }
   const plans = beatPlans(record.beats, MAX_ACT_BEATS);
@@ -1879,6 +1987,7 @@ function cloneSaga(saga: Saga | null): Saga | null {
     })),
     finaleBoss: saga.finaleBoss ? { ...saga.finaleBoss } : null,
     priorSagas: saga.priorSagas.map((entry) => ({ ...entry })),
+    ...(saga.rest ? { rest: { ...saga.rest } } : {}),
   };
 }
 
@@ -1917,6 +2026,11 @@ export function applyArcDelta(arc: StoryArc, delta: ArcDelta): StoryArc {
     const beat = next.beats[beatNumber - 1];
     if (beat) {
       beat.status = "done";
+      // A done beat has done its steps: the lead's panel read "[ ]" under a
+      // beat the refresh had closed.
+      for (const waypoint of beat.waypoints ?? []) {
+        waypoint.done = true;
+      }
     }
   }
   for (const beatNumber of delta.beatsSkipped) {
@@ -2204,11 +2318,46 @@ export function nextSketchAct(arc: StoryArc): ActSketch | null {
   );
 }
 
+// Whether a sketch is the saga's last act still to be written: none waits
+// behind it.
+export function lastSketchAct(arc: StoryArc, sketch: ActSketch): boolean {
+  return Boolean(arc.saga) && !arc.saga!.sketches.some((entry) => entry.status === "sketch" && entry.act > sketch.act);
+}
+
 // The saga is finished: every written beat is settled and no act sketch
-// remains to detail. The chapter-close orchestration then plans a sequel
-// saga rather than another act.
+// remains to detail. The story then rests (restSaga) until the party lead
+// says whether it ends here or goes on.
 export function sagaComplete(arc: StoryArc): boolean {
   return Boolean(arc.saga) && arcExhausted(arc) && nextSketchAct(arc) === null;
+}
+
+// ---- the story can end ----
+//
+// A table bound its saga's villain at the altar, and the line after "comes
+// to a close, and with it the saga" was "Act I begins: the saga of ...":
+// the sequel was plotted and announced inside the close that ended the
+// finale, while the heroes still stood in the nave, with nobody asked and no
+// homecoming (arc run of 2026-12-26). A finished saga now rests. Nothing is
+// planned or announced; the GM is told to play the homecoming and to open no
+// new hook (renderArcPrompt); and the party lead is asked once whether the
+// story ends here or goes on (src/lib/dm/story-ending.ts). With no answer it
+// stays at rest.
+
+// Marks a finished saga as resting from `since` on. The arc is returned as
+// it was when the saga is not finished or already rests.
+export function restSaga(arc: StoryArc, since: number): StoryArc {
+  if (!arc.saga || !sagaComplete(arc) || arc.saga.rest) {
+    return arc;
+  }
+  const next = cloneArc(arc);
+  next.saga!.rest = { since: Math.max(0, Math.floor(since)) };
+  next.updatedAt = new Date().toISOString();
+  return next;
+}
+
+// Whether the story is at rest: its saga played out and marked so.
+export function storyRests(arc: StoryArc | null | undefined): boolean {
+  return Boolean(arc?.saga?.rest) && sagaComplete(arc as StoryArc);
 }
 
 // Turns the next act sketch into real beats when the party reaches it: the
@@ -2229,9 +2378,16 @@ export function applyActDetail(arc: StoryArc, detail: ActDetail): StoryArc {
     const waypoints = detail.beatWaypoints?.[index] ?? [];
     next.beats.push({ text, status: "pending", act, ...(waypoints.length ? { waypoints } : {}) });
   });
+  // The saga's last act ends on its final boss, whatever set piece the
+  // planner made of the act: act 3 of a full campaign was written around a
+  // thrall, and no beat of it faced the villain (2026-12-26).
+  const finalBoss = lastSketchAct(arc, sketch) ? (arc.saga?.finaleBoss?.name ?? sketch.boss?.name ?? "") : "";
   const boss = detail.bossEvent?.name || sketch.boss?.name;
-  if (boss) {
-    bossFoughtLast(next.beats, act, boss);
+  if (boss && !(finalBoss && sameName(boss, finalBoss))) {
+    seatBossFight(next.beats, act, boss);
+  }
+  if (finalBoss) {
+    seatBossFight(next.beats, act, finalBoss, { ensure: true });
   }
   next.acts = act;
   if (next.saga) {
@@ -2251,8 +2407,11 @@ export function applyActDetail(arc: StoryArc, detail: ActDetail): StoryArc {
       if (detail.title) {
         target.title = detail.title;
       }
-      if (detail.bossEvent) {
-        target.boss = { name: detail.bossEvent.name, detail: detail.bossEvent.detail };
+      // The last act's boss stays the saga's final boss: a set piece on the
+      // way to it does not take its place.
+      if (detail.bossEvent && !(finalBoss && !sameName(detail.bossEvent.name, finalBoss))) {
+        const kind = target.boss && sameName(target.boss.name, detail.bossEvent.name) ? target.boss.kind : undefined;
+        target.boss = { name: detail.bossEvent.name, detail: detail.bossEvent.detail, ...(kind ? { kind } : {}) };
       }
     }
     next.saga.sketches.sort((a, b) => a.act - b.act);
@@ -2344,6 +2503,10 @@ export function applySagaChain(oldArc: StoryArc, newArc: StoryArc, resolution: s
       str(oldArc.saga?.concluded, FIELD_CAP) ||
       str(oldArc.finale, FIELD_CAP) ||
       "The saga concluded.",
+    // Who it was against and its final fight, as its plan had them when it
+    // ended: the sequel's plan is about to take their place.
+    ...(str(oldArc.antagonist, FIELD_CAP) ? { antagonist: str(oldArc.antagonist, FIELD_CAP) } : {}),
+    ...(oldArc.saga?.finaleBoss ? { finaleBoss: { ...oldArc.saga.finaleBoss } } : {}),
   };
   if (next.saga) {
     next.saga.sagaIndex = (oldArc.saga?.sagaIndex ?? 1) + 1;
@@ -2554,7 +2717,7 @@ export function fallenBosses(arc: StoryArc, slain: string[]): Array<{ name: stri
 // any language. An opening too long to be a name ("A drowned priestess who
 // seeks to silence all worship") names nobody here, and the final boss,
 // usually the same person, is still checked.
-function antagonistName(antagonist: string): string {
+export function antagonistName(antagonist: string): string {
   const opening = antagonist.split(/[,;:(\u2013\u2014]|\s-\s/)[0].trim();
   return opening.split(/\s+/).length <= 4 ? opening : "";
 }
@@ -2583,7 +2746,7 @@ const TITLE_WORDS = new Set(["lord", "lady", "captain", "elder", "master", "mist
 
 // The words one name is known by: the name whole, and each capitalised word
 // of it a line might use alone ("Malin" for "Malin Thorne").
-function nameTerms(name: string): string[] {
+export function nameTerms(name: string): string[] {
   const whole = name.trim().replace(ARTICLE, "");
   const key = textKey(whole);
   if (key.length < 4) {
@@ -2649,38 +2812,6 @@ export function holdSpoilerThreads(arc: StoryArc, publicText: string): StoryArc 
     return { ...subArc, status: "pending" as const, heldFor };
   });
   return changed ? { ...arc, subArcs } : arc;
-}
-
-// A step that scripts what one hero does: "Kara salutes the elder's request"
-// stood among the first beat's waypoints at a live table (2026-12-12), kind
-// narrative, and a beat cannot land until every step is ticked. Nothing
-// ticks a step like that unless that player happens to play it, so the
-// opening beat waits on a salute nobody knows is owed. What a hero does is
-// their player's: the step is dropped where the plan is read, and the beat
-// lands on its other steps. Only a step that opens on the hero's bare name,
-// so "Kara's old captain" (a person to meet) stays.
-export function withoutScriptedSteps(arc: StoryArc, heroes: readonly string[]): StoryArc {
-  const names = heroes.map((name) => name.trim()).filter((name) => name.length >= 2);
-  if (!names.length) {
-    return arc;
-  }
-  const scripted = (waypoint: Waypoint) =>
-    waypoint.kind === "narrative" &&
-    names.some((name) => {
-      const text = waypoint.text.trim();
-      return textKey(text.slice(0, name.length)) === textKey(name) && /^\s+\p{L}/u.test(text.slice(name.length));
-    });
-  let changed = false;
-  const beats = arc.beats.map((beat) => {
-    const kept = (beat.waypoints ?? []).filter((waypoint) => !scripted(waypoint));
-    if (kept.length === (beat.waypoints ?? []).length) {
-      return beat;
-    }
-    changed = true;
-    const { waypoints: _waypoints, ...rest } = beat;
-    return kept.length ? { ...rest, waypoints: kept } : rest;
-  });
-  return changed ? { ...arc, beats } : arc;
 }
 
 // Whether a thread is held off the quest log.
@@ -2863,6 +2994,13 @@ const EVENT_LABELS: Record<ArcEventKind, string> = {
   setpiece: "set piece",
 };
 
+// What the GM is told while a finished saga rests. Told that "a sequel saga
+// will be planned at the chapter break", a narrator asked for a last quiet
+// scene ended it on "footsteps in the shallows": a hook for the story it
+// had been promised.
+const STORY_AT_REST =
+  "The story rests here: nothing new is planned unless the party lead asks for it. Open no new hook: no new threat, no stranger with a job, no ominous last line. If the players start something of their own, follow it at their pace.";
+
 export const ARC_TURNING_HEADING = "GM story arc, where it stands now (secret; steer toward the [NOW] beat, never reveal or quote any of it):";
 
 // Bounded GAME STATE render. The header carries the steering instruction:
@@ -2888,10 +3026,18 @@ export function renderArcPrompt(
   arc: StoryArc,
   cues?: SceneCues,
   options: { turningApart?: boolean } = {},
-): { text: string; turning: string; trace: ArcTrace } {
+): { text: string; turning: string; trace: ArcTrace; events: string[] } {
   const trace: ArcTrace = { events: [], beats: { shown: 0, total: arc.beats.length }, chars: 0, budgetChars: 0 };
+  // The planned events shown, one whole entry each (its text may run over
+  // lines): prompt.ts tells apart the ones the newest line added.
+  const events: string[] = [];
   const lines = [
-    "GM story arc (secret; steer scenes toward the [NOW] beat while improvising freely on the way there; never reveal, quote, or rush it). The plan follows the table, never the reverse: once play has settled, killed or left behind what a beat, event or act ahead is about, never steer back to it or stage it again; play on from what is true now, and the plan is rewritten at the chapter break. The final boss and the bosses of later acts are out of reach until their acts (the party finds their agents, traces and traps); one the party ends early all the same stays ended. When your narration actually accomplishes the [NOW] beat, call complete_beat in that same reply. A beat listed with waypoints cannot complete until every one is ticked, but they are a checklist, not a schedule: play reaches each in its own time. The server ticks them from your move_party, update_location, set_npc, npc_reaction, social_check, grant_item, purchase, tick_objective and end_encounter calls when the party reaches a place, meets a person, gains a thing, finishes an objective or wins a fight; pass the step's number as `waypoint` on that call, whatever you call the place, person or thing:",
+    // What the plan holds as not yet known is said to be so where it stands
+    // (the cast's aims and the quests' hooks below): listed in the same voice
+    // as what the table knows, a narration told the party a quest's hook and
+    // a companion's hidden purpose as plain fact (full campaign run,
+    // 2026-12-26).
+    "GM story arc (secret; steer scenes toward the [NOW] beat while improvising freely on the way there; never reveal, quote, or rush it). A line marked SECRET is something the party does not know yet: no narration states it or takes it as known, until play reveals it (a check won, a clue found, someone telling). The plan follows the table, never the reverse: once play has settled, killed or left behind what a beat, event or act ahead is about, never steer back to it or stage it again; play on from what is true now, and the plan is rewritten at the chapter break. The final boss and the bosses of later acts are out of reach until their acts (the party finds their agents, traces and traps); one the party ends early all the same stays ended. When your narration actually accomplishes the [NOW] beat, call complete_beat in that same reply. A beat listed with waypoints completes by itself once every one is ticked; they are a checklist, not a schedule: a step counts whenever it happens, on a beat ahead too, and is never played twice. The server ticks them from your move_party, update_location, set_npc, npc_reaction, social_check, grant_item, purchase, tick_objective and end_encounter calls when the party reaches a place, meets a person, gains a thing, finishes an objective or wins a fight; pass a [NOW] step's number as `waypoint` on that call, whatever you call the place, person or thing:",
     `Premise: ${arc.premise}`,
   ];
   const turning = options.turningApart ? [ARC_TURNING_HEADING] : lines;
@@ -2982,8 +3128,11 @@ export function renderArcPrompt(
     const detail = beat.detail ? ` | table: ${beat.detail}` : "";
     turning.push(`${index + 1}. ${BEAT_MARKERS[beat.status]} ${beat.text}${detail}`);
     // Only the beat in play shows its checklist: the others' steps are
-    // tokens spent on a road the party is not on yet.
-    if (beat.status === "active" && beat.waypoints?.length) {
+    // tokens spent on a road the party is not on yet. A beat ahead shows its
+    // own once play has ticked something on it, so the GM reads what is
+    // already credited and does not stage it again.
+    const credited = beat.status === "pending" && beat.act === currentAct && Boolean(beat.waypoints?.some((waypoint) => waypoint.done));
+    if ((beat.status === "active" || credited) && beat.waypoints?.length) {
       turning.push(
         `   waypoints: ${beat.waypoints
           .map((waypoint, index) => `${index + 1}. [${waypoint.done ? "x" : " "}] ${waypoint.text} (${waypoint.kind})`)
@@ -3036,13 +3185,9 @@ export function renderArcPrompt(
         "The current act is complete; the next act will be planned at the chapter break. Play a breather or transition scene that follows from what just happened, and do not open a new major storyline yourself.",
       );
     } else if (endedEarly) {
-      turning.push(
-        "This saga is over, sooner than planned; a sequel saga will be planned at the chapter break. Play the aftermath of what the party actually did and let them savor it. The [skipped] beats never happened: never steer toward them, and do not open a new major storyline yourself.",
-      );
+      turning.push(`This saga is over, sooner than planned. Play the aftermath of what the party actually did and let them savor it. The [skipped] beats never happened: never steer toward them. ${STORY_AT_REST}`);
     } else if (saga) {
-      turning.push(
-        "The saga has concluded; a sequel saga will be planned at the chapter break. Play the aftermath and let the party savor the outcome; do not open a new major storyline yourself.",
-      );
+      turning.push(`The saga has reached its end. Play the homecoming and let the party savor the outcome: the way back, the people they saved, what it cost. ${STORY_AT_REST}`);
     }
   }
 
@@ -3053,7 +3198,7 @@ export function renderArcPrompt(
     );
     for (const npc of cast) {
       lines.push(
-        `- ${npc.name}${npc.role ? `, ${npc.role}` : ""}${npc.agenda ? ` | wants: ${npc.agenda}` : ""}${npc.notes ? ` | so far: ${npc.notes}` : ""}`,
+        `- ${npc.name}${npc.role ? `, ${npc.role}` : ""}${npc.agenda ? ` | SECRET aim: ${npc.agenda}` : ""}${npc.notes ? ` | so far: ${npc.notes}` : ""}`,
       );
     }
   }
@@ -3089,6 +3234,7 @@ export function renderArcPrompt(
     const arcOrder = new Map(pending.map((event, index) => [event.id, index]));
     for (const event of [...selection.included].sort((a, b) => (arcOrder.get(a.id) ?? 0) - (arcOrder.get(b.id) ?? 0))) {
       turning.push(eventLine(event));
+      events.push(eventLine(event));
     }
     trace.events = selection.picks;
     trace.chars = selection.chars;
@@ -3107,7 +3253,7 @@ export function renderArcPrompt(
     lines.push("Active quests (quest-scale arcs; weave them toward the main beats):");
     for (const subArc of open) {
       const beats = subArc.beats.length ? ` | expected: ${subArc.beats.join(" -> ")}` : "";
-      lines.push(`- [${subArc.id}] ${subArc.name} | goal: ${subArc.goal}${subArc.hook ? ` | hook: ${subArc.hook}` : ""}${beats}`);
+      lines.push(`- [${subArc.id}] ${subArc.name} | goal: ${subArc.goal}${subArc.hook ? ` | SECRET: ${subArc.hook}` : ""}${beats}`);
     }
   }
   const settled = arc.subArcs.filter(
@@ -3121,6 +3267,6 @@ export function renderArcPrompt(
         .join("; ")}`,
     );
   }
-  return { text: lines.join("\n"), turning: options.turningApart ? turning.join("\n") : "", trace };
+  return { text: lines.join("\n"), turning: options.turningApart ? turning.join("\n") : "", trace, events };
 }
 

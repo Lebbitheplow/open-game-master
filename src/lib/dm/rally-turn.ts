@@ -17,6 +17,7 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy, type EncounterEnemy } from "@/lib/db/encounters";
 import { handleEnemyTakeAction } from "@/lib/dm/enemy-actions";
 import { rallyOpen } from "@/lib/dm/rally";
+import { partyKnowsLeader } from "@/lib/dm/leader";
 import { hiddenNow } from "@/lib/dm/board-hidden";
 import { rallyLine } from "@/lib/dm/rally-logic";
 import { tableName } from "@/lib/dm/turn-lines-logic";
@@ -49,5 +50,8 @@ export function rallyTurn(campaign: Campaign, turn: DmTurn, stale: EncounterEnem
     const row = getEnemy(id);
     return row && !unseen.has(id) ? [{ name: row.displayName, total: null, back: row.broken !== true }] : [];
   });
-  return rallyLine(tableName(enemy.displayName, unseen.has(enemy.id)), rolled);
+  // Nor of who leads, where no hero caught the call (leader.ts noticeRally,
+  // which the take_action above has just asked): the table hears a voice.
+  const caller = unseen.has(enemy.id) || partyKnowsLeader(encounter, enemy.id) ? tableName(enemy.displayName, unseen.has(enemy.id)) : null;
+  return rallyLine(caller, rolled);
 }

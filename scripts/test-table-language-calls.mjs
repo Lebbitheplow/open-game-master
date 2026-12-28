@@ -259,8 +259,9 @@ const CLASSIFIED = {
   // Direct NPC dialogue is prose in the inherited table-language context,
   // as is the one tool-free correction of narration that slipped into English.
   "src/lib/dm/turn.ts": { prose: 5, machine: 0 },
-  // The answer to a question put to the GM out of character.
-  "src/lib/dm/turn-open.ts": { prose: 1, machine: 0 },
+  // The answer to a question put to the GM out of character, on the turn's
+  // own prompt (turn-open.ts builds it, directive included).
+  "src/lib/dm/ooc-turn.ts": { prose: 1, machine: 0 },
   // The per-turn readers' one call and its second ask (askReader), JSON the
   // server parses every time: the claims reader's claim list (claims.ts),
   // the read of an exchange for things and money changing hands (issue 1097,
@@ -277,17 +278,20 @@ const CLASSIFIED = {
   // a JSON pick of action and target.
   "src/lib/dm/delegate.ts": { prose: 1, machine: 1 },
   // The saga's plan, the arc passes (arcModelCall: its declaration, its one
-  // model call and its thirteen callers, the course check among them: its
+  // model call and its seven callers, the course check among them: its
   // answers are listed values, and its note is read at the table when an
-  // act's recap falls back on it) and the act recap; the beat judge answers
-  // YES or NO.
-  "src/lib/dm/arc.ts": { prose: 17, machine: 1 },
+  // act's recap falls back on it; one of the seven is askPlanner's, which
+  // the opening act, the waypoint fill, the extension, the upgrade, the act
+  // detail and the re-plot all go through) and the act recap; the beat
+  // judge answers YES or NO.
+  "src/lib/dm/arc.ts": { prose: 11, machine: 1 },
   "src/lib/dm/ask.ts": { prose: 2, machine: 0 },
   "src/lib/dm/assist.ts": { prose: 2, machine: 0 },
   "src/lib/dm/beats.ts": { prose: 1, machine: 0 },
   // The chapter summary, and the span accounts a long chapter is condensed
   // into first (in the table's language, since the summary is built on them).
-  "src/lib/dm/chapter-close.ts": { prose: 2, machine: 0 },
+  // Written behind play since the chapter is sealed at once.
+  "src/lib/dm/chapter-upkeep.ts": { prose: 2, machine: 0 },
   "src/lib/dm/compaction.ts": { prose: 2, machine: 0 },
   "src/lib/dm/lore-check.ts": { prose: 1, machine: 0 },
   "src/lib/dm/npc-suggest.ts": { prose: 1, machine: 0 },
@@ -316,6 +320,9 @@ const CLASSIFIED = {
   "src/lib/dm/world-ai.ts": { prose: 1, machine: 0 },
   // The waypoint judge: a list of step numbers.
   "src/lib/dm/waypoint-tick.ts": { prose: 0, machine: 1 },
+  // The quest check at a chapter close: the numbers it answers are read by
+  // code, and the job it writes down is read on the party's quest log.
+  "src/lib/dm/quest-check.ts": { prose: 1, machine: 0 },
   // The image rewrite: English for an image model, never the table's language.
   "src/lib/image-english.ts": { prose: 0, machine: 1 },
   // A story message put into one player's language, or a player's line put

@@ -91,7 +91,9 @@ await test("Not rested after all: told again without the rest, the clock stays w
   const dm = await model.turn(world, "We rest a while.", mira.id, mira.userId);
   assert.match(correction(1), /call take_rest with kind short/);
   assert.equal(model.served(), 2);
-  assert.equal(now(), before, "the clock moved with no tool");
+  // The scene's own few minutes pass (src/lib/dm/scene-time.ts); the hour's
+  // rest that was told and taken back does not.
+  assert.ok(now() - before < 60, "the clock moved with no tool");
   assert.ok(dm?.content.includes(retold), `the retelling did not stand: ${dm?.content}`);
 });
 

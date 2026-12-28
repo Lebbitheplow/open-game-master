@@ -25,6 +25,15 @@
 //     sorcery point if the spell is a cantrip)"; "a spell must be incapable
 //     of targeting more than one creature at the spell's current level."
 //
+// Two more come from the project's own options list (src/lib/srd/options.json),
+// not the SRD:
+//   - Seeking Spell: "Spend 2 sorcery points to reroll a missed attack roll for
+//     a spell." It is chosen on the roll that missed (after-roll-table.ts); a
+//     character whose rolls cannot wait pays first, and the spell's first miss
+//     is thrown again.
+//   - Transmuted Spell: "change a spell's damage type among acid, cold, fire,
+//     lightning, poison and thunder": the cast names the new type.
+//
 // The option paid is a mark on the sorcerer (a condition named for it) that
 // the next spell takes, and `metamagicPaid` is the one reader of it: every
 // cast path asks it through the helpers below (the range a spell reaches,
@@ -57,14 +66,16 @@ const markOf = (option: string) => textKey(`${PREFIX}${option}`);
 export const isMark = (entry: string) => textKey(entry).startsWith(PREFIX_KEY);
 export const EMPOWERED = markOf("Empowered Spell");
 export const HEIGHTENED = markOf("Heightened Spell");
+export const SEEKING = markOf("Seeking Spell");
+const TRANSMUTED = markOf("Transmuted Spell");
 const SUBTLE = markOf("Subtle Spell");
 const CAREFUL = markOf("Careful Spell");
 const DISTANT = markOf("Distant Spell");
 const EXTENDED = markOf("Extended Spell");
 export const TWINNED = markOf("Twinned Spell");
-// What the cast itself does not use: the spell's first save and its damage
-// roll take these two, after the cast.
-export const AFTER_CAST = [HEIGHTENED, EMPOWERED];
+// What the cast itself does not use: the spell's first save, its damage roll
+// and its first missed attack roll take these, after the cast.
+export const AFTER_CAST = [HEIGHTENED, EMPOWERED, SEEKING];
 
 type Marked = { conditions: readonly string[] };
 
@@ -172,6 +183,42 @@ export function carefulIds(caster: Caster, caught: string[], named: string[] | u
   return (named ?? caught).filter((id) => caught.includes(id) && id !== caster.id).slice(0, charismaCount(caster));
 }
 
+// ---- Heightened Spell ----
+
+export const HEIGHTENED_LINE = "Heightened Spell: disadvantage on this save.";
+
+// The one creature of an area that saves at disadvantage: the first the call
+// names, or, where the board caught them, the hardiest of the caster's foes
+// (a player who wants another names it first). `foes` are the creatures that
+// roll a save, in the call's order.
+export function heightenedOne(foes: Array<{ id: string; maxHp: number }>, named: boolean): string | null {
+  const one = named ? foes[0] : [...foes].sort((a, b) => b.maxHp - a.maxHp)[0];
+  return one?.id ?? null;
+}
+
+// ---- Transmuted Spell ----
+
+const TRANSMUTABLE = ["acid", "cold", "fire", "lightning", "poison", "thunder"];
+
+// The type this casting deals in place of its own, why it cannot, or null when
+// nothing changes: the option is not paid, or the spell deals none of the six.
+// A two-type spell's first type is the one that changes, as the cast tools
+// deal a swapped type.
+export function transmutedType(sheet: Marked, cast: { spell: string; asked?: string; own?: string }): { type: string } | ToolError | null {
+  const own = textKey(cast.own ?? "");
+  if (!paid(sheet).includes(TRANSMUTED) || !TRANSMUTABLE.includes(own)) {
+    return null;
+  }
+  const asked = textKey(cast.asked ?? "");
+  if (asked === own || !TRANSMUTABLE.includes(asked)) {
+    return {
+      error: `Transmuted Spell is paid for ${cast.spell}, which deals ${own} damage: name its new type (damageType; type on aoe_damage): ${TRANSMUTABLE.filter((type) => type !== own).join(", ")}. Ask the player which, unless they said. Nothing was spent.`,
+      retry: true,
+    };
+  }
+  return { type: asked };
+}
+
 // ---- Empowered Spell ----
 
 // What the result says of a roll Empowered Spell rode.
@@ -237,9 +284,12 @@ export function secondTargetProblem(open: { caught?: string[] } | null, ownShare
 export function cardMetamagic(
   sheet: Caster,
   facts: SpellFacts | null,
+  // `saves`: an area's save, which Careful Spell spares allies; `forcesSave`:
+  // any save the spell asks (Heightened Spell).
   // `rounds`: how long what the spell lays lasts, asked only when Extended
   // Spell is paid (it reads the spell's row).
-  spell: { shares: number; slotLevel: number | null; rolls: boolean; saves: boolean; rounds: () => number | null },
+  // `type`: the damage type the spell deals (Transmuted Spell).
+  spell: { shares: number; slotLevel: number | null; rolls: boolean; saves: boolean; forcesSave: boolean; type?: string; rounds: () => number | null },
 ): { range: SpellRange | null; notes: string[] } {
   const on = metamagicPaid(sheet);
   const notes: string[] = [];
@@ -251,6 +301,12 @@ export function cardMetamagic(
   if (on.twinned) {
     const plan = twinPlan(sheet, { facts, shares: spell.shares, slotLevel: spell.slotLevel });
     notes.push(plan?.problem ? `Twinned Spell does not take it: ${plan.problem}. Its points come back.` : `Twinned Spell: a second creature, for ${plan?.price ?? 1} sorcery point${(plan?.price ?? 1) === 1 ? "" : "s"} in all.`);
+  }
+  if (on.heightened && spell.forcesSave) {
+    notes.push("Heightened Spell: one creature has disadvantage on its first save against it.");
+  }
+  if (paid(sheet).includes(TRANSMUTED) && TRANSMUTABLE.includes(textKey(spell.type ?? ""))) {
+    notes.push(`Transmuted Spell: say which type it deals: ${TRANSMUTABLE.filter((type) => type !== textKey(spell.type ?? "")).join(", ")}.`);
   }
   if (on.careful && spell.saves) {
     const count = charismaCount(sheet);

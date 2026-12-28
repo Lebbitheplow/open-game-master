@@ -37,7 +37,10 @@ export function enemySpellPool(
   const spellLevel = use.spellLevel ?? 1;
   const dice = addDice(pool.dice, pool.perSlotLevel, Math.max(0, (use.slotLevel ?? spellLevel) - spellLevel));
   const caster = { kind: "enemy" as const, id: use.enemy.id, name: use.enemy.displayName };
-  use.commit();
+  const waits = use.commit();
+  if (waits) {
+    return waits;
+  }
   const rolled = wordedCard(campaign, turn, null, "custom", dieParts(dieSaid("can_affect", { from: actionUsed({ name: use.name }) })), dice, caster).total;
   const meta = poolConditionMeta(pool, { spell: use.name, casterId: use.enemy.id, slotLevel: use.slotLevel ?? null });
   type Caught = { kind: "sheet"; sheet: CharacterSheet } | { kind: "enemy"; enemy: EncounterEnemy };

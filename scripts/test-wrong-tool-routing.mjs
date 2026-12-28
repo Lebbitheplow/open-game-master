@@ -321,7 +321,10 @@ await test("in a fight the GM's Stealth check on the character's own turn is sen
   sentTo(await asks(brom, "I duck behind the cart and hide.", "request_roll", { characterId: brom.id, kind: "skill_check", skill: "stealth", dc: 12, reason: "hiding behind the cart" }), "take_action", /action "hide"/);
   sentTo(await asks(brom, "I grab the goblin and hold it.", "request_roll", { characterId: brom.id, kind: "skill_check", skill: "athletics", againstEnemyId: goblin.id, reason: "grapple the goblin" }), "take_action", /action "grapple" or "shove".*targetEnemyId/);
   assert.equal(rolls(), before, "neither bare check was rolled");
-  assert.deepEqual(world.sheet(brom.id).conditions, []);
+  // Hidden from the creep before the fight, which beat the goblin's passive
+  // Perception and carries in (encounter-open.ts carryHides); the two bare
+  // checks sent on added nothing.
+  assert.deepEqual(world.sheet(brom.id).conditions, ["hidden"]);
 
   // What is not one of those actions still rolls: a climb during the fight,
   // a Stealth contest against one enemy, a check off the character's turn,
@@ -332,6 +335,41 @@ await test("in a fight the GM's Stealth check on the character's own turn is sen
   world.dice(15);
   const byHand = await world.invoke("request_roll", { characterId: brom.id, kind: "skill_check", skill: "stealth", dc: 12, reason: "hiding behind the cart" });
   assert.equal(byHand.ok, true, JSON.stringify(byHand));
+  world.close();
+});
+
+// ---- A check rolled in a fight is free: the answer says so ----
+
+await test("a skill check the GM rolls for a character on their own turn, with the action unspent, says it spent no action and names take_action improvise for a deed that takes one", async () => {
+  const { world, asks } = await table();
+  const brom = world.addHero({ name: "Brom", class: "fighter", level: 3, maxHp: 30, abilities: { str: 16, dex: 14 }, equipment: [{ name: "Longsword", qty: 1 }] });
+  const sefa = world.addHero({ name: "Sefa", ...CLERIC });
+  const check = async (who, line, args = {}) => {
+    world.dice(15, 15);
+    const out = await asks(who, line, "request_roll", { characterId: who.id, kind: "skill_check", skill: "arcana", dc: 12, reason: "speaking the rite over the altar", ...args });
+    assert.equal(kindOf(out), "ok", JSON.stringify(answer(out)));
+    return answer(out);
+  };
+  // Out of a fight there is no action to speak of.
+  assert.equal((await check(brom, "I speak the rite over the altar.")).action, undefined, "out of a fight");
+
+  await world.beginFight([{ monster: "goblin", count: 1 }], { heroFaces: { [brom.id]: 20, [sefa.id]: 10 } });
+  const own = await check(brom, "I speak the rite over the altar.", { reason: "the rite, spoken a second time" });
+  assert.match(String(own.action), /spent no action/);
+  assert.match(String(own.action), /take_action with action "improvise"/);
+  assert.match(String(own.action), /Brom still has theirs/);
+  assert.equal(typeof own.total, "number", "and the check was rolled all the same");
+  // Not on another character's turn: nothing of theirs is at stake.
+  assert.equal((await check(sefa, "I watch the goblin's hands.", { skill: "insight", reason: "reading the goblin" })).action, undefined, "off the character's turn");
+  // Nor once the action is spent: the turn's deed is already done.
+  const dodge = await asks(brom, "I keep my guard up and dodge.", "take_action", { characterId: brom.id, action: "dodge" });
+  assert.equal(kindOf(dodge), "ok", JSON.stringify(answer(dodge)));
+  assert.equal((await check(brom, "What do I know of this rite?", { reason: "recalling the old rite's words" })).action, undefined, "with the action spent");
+  // A person at the console rules what a check costs.
+  world.dice(15);
+  const byHand = await world.invoke("request_roll", { characterId: sefa.id, kind: "skill_check", skill: "arcana", dc: 12, reason: "the rite" });
+  assert.equal(byHand.ok, true, JSON.stringify(byHand));
+  assert.equal(byHand.action, undefined, "at the console");
   world.close();
 });
 

@@ -16,6 +16,7 @@ import { textKey } from "@/lib/language/text-logic";
 import { mapPlaceholder, npcFaceSeed, npcPlaceholder } from "@/lib/placeholders";
 import { getWorldDoc } from "@/lib/db/world-forge";
 import { refOf } from "@/lib/worldforge/model";
+import { sayOf } from "@/lib/worldforge/say";
 import { codexPictureText } from "@/lib/lore-picture-logic";
 import {
   appearances,
@@ -78,7 +79,10 @@ export function forgetCodexScan(campaignId: string) {
 function readRows(campaignId: string, afterSeq: number, toSeq: number): CodexRecordRow[] {
   const rows = getDatabase()
     .prepare(
-      `SELECT seq, author_type, content, speech_json, location_id FROM campaign_messages
+      // Where the party was: the place a passage moved it to, else the place
+      // the scene stood at as the passage was told (told_at_location_id,
+      // kept on every GM passage, whether or not the place has a map).
+      `SELECT seq, author_type, content, speech_json, COALESCE(location_id, told_at_location_id) AS location_id FROM campaign_messages
        WHERE campaign_id = ? AND seq > ? AND seq <= ? ORDER BY seq`,
     )
     .all(campaignId, afterSeq, toSeq) as Array<{ seq: number; author_type: CodexRecordRow["authorType"]; content: string; speech_json: string | null; location_id: string | null }>;
@@ -149,6 +153,8 @@ type World = {
   ownedCharacterIds: string[];
   // A place's own picture from WorldForge (its Paint, or an upload), by id.
   placeImages: Map<string, string>;
+  // How a person's or a place's name is said, by its WorldForge ref.
+  said: (ref: string) => string;
 };
 
 function readWorld(campaign: Campaign, viewer: CodexViewerContext): World {
@@ -160,6 +166,7 @@ function readWorld(campaign: Campaign, viewer: CodexViewerContext): World {
   return {
     campaign,
     viewer,
+    said: (ref) => sayOf(doc.entries[ref]),
     npcs,
     places,
     reached: reachedPlaces(places),
@@ -306,6 +313,10 @@ export type CodexLink = { kind: CodexKind; id: string; name: string };
 
 export type CodexDetail = CodexEntry & {
   unit: CodexUnit;
+  // How the name is said, where the person's or place's WorldForge entry
+  // says (src/lib/worldforge/say.ts). On the entry's own page only: the
+  // Codex's list has none.
+  say?: string;
   facts: Array<{ id: string; text: string; secret?: boolean }>;
   lore: Array<{ id: string; title: string; body: string; imagePath: string; style: LoreStyle; attachmentPath: string; main: boolean }>;
   bonds: Array<{ characterName: string; tier: FriendshipTier; romance: RomanceStage; status: string }>;
@@ -424,9 +435,11 @@ function entryDetail(world: World, shared: Shared, kind: CodexKind, id: string):
     .sort((a, b) => Number(b.main) - Number(a.main))
     .slice(0, 12)
     .map(({ lore, main }) => ({ id: lore.id, title: lore.title, body: lore.body, imagePath: lore.imagePath, style: lore.style, attachmentPath: lore.attachmentPath, main }));
+  const say = world.said(refOf(kind === "person" ? "npc" : "location", id));
   return {
     ...entry,
     unit: world.unit,
+    ...(say ? { say } : {}),
     facts: facts.slice(0, 30),
     lore,
     bonds: kind === "person" ? (bonds.get(textKey(entry.name)) ?? []).map(({ characterName, tier, romance, status }) => ({ characterName, tier, romance, status })) : [],

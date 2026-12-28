@@ -1,4 +1,5 @@
 import type { Campaign } from "@/lib/db/campaigns";
+import { heldBySlow, slowHoldsEnemyCast } from "@/lib/dm/slow-cast";
 import { getActiveEncounter, getEnemy, saveEncounter, setEnemyConcentration, turnKey, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { clearSpellConditionsByName } from "@/lib/dm/concentration";
 import type { EnemyAttack, SaveAbility } from "@/lib/bestiary/statblock";
@@ -35,6 +36,7 @@ import {
   spendSpellUse,
   type AbilityLedger,
 } from "@/lib/dm/monster-abilities";
+import { selfSpellRefusal } from "@/lib/dm/self-spell";
 import { toolError, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { conditionCantripsOnly } from "@/lib/srd/condition-effect-queries";
@@ -96,6 +98,8 @@ export type EnemyUse = {
   // the spell and its caster and ends with the enemy's concentration.
   spellCondition?: SpellCondition;
   slotLevel?: number;
+  // The effect of a spell it already holds, coming again: no new casting.
+  repeats?: boolean;
   // Sleep's and Color Spray's pool of hit points, rolled instead of a save
   // (src/lib/dm/enemy-spell-pool.ts), and the spell's own level it scales from.
   hitPointPool?: NonNullable<SpellMech["hitPointPool"]>;
@@ -103,8 +107,10 @@ export type EnemyUse = {
   // The numbers the caller sent that the block overrode.
   corrections: string[];
   // Spends the action (or the legendary purchase), the recharge, the use
-  // or the slot. Called once the effect resolves.
-  commit: () => void;
+  // or the slot. Called once the effect resolves. What it answers, when it
+  // answers, is the whole result: Slow holds the spell back until the
+  // creature's next turn (slow-cast.ts), and nothing of it resolves now.
+  commit: () => ReturnType<typeof slowHoldsEnemyCast>;
 };
 
 function ledgerOf(encounter: Encounter, enemyId: string): AbilityLedger | undefined {
@@ -123,6 +129,8 @@ type Input = {
   spell?: string;
   source?: string;
   targetIds: string[];
+  // It is aimed at a creature `targetIds` does not name: a pet, another foe.
+  atOthers?: boolean;
   // What the caller sent, compared with the block for the corrections line.
   sent: { save?: string; dc?: number; damage?: string };
   // The turn the call is made in, for a rule the engine holds only the AI to
@@ -188,6 +196,7 @@ export function prepareEnemyUse(campaign: Campaign, input: Input): EnemyUse | To
   // (monster-abilities.ts multiattackAbilities).
   let routineKey: string | null = null;
   const use: Omit<EnemyUse, "commit"> = { enemy, name: "", magical: false, fromBlock: false, corrections: [] };
+  let slowed: Parameters<typeof slowHoldsEnemyCast>[2] | null = null;
   let spend: (ledger: AbilityLedger | undefined) => AbilityLedger | undefined = (ledger) => ledger;
 
   const spellName = (input.spell ?? "").trim();
@@ -205,6 +214,12 @@ export function prepareEnemyUse(campaign: Campaign, input: Input): EnemyUse | To
       };
     }
     const authors = spellAuthorsFor(campaign);
+    // Misty Step or Shield at a hero: the caller's own save and damage went
+    // through under the spell's name (self-spell.ts).
+    const alone = input.targetIds.length || input.atOthers ? selfSpellRefusal(enemy.displayName, spellName, authors, "it may cast another spell or take another action.") : null;
+    if (alone) {
+      return alone;
+    }
     const resolved = spellMechanicsFor({ spell: spellName, userIds: authors });
     const facts = spellFactsFor(spellName, authors);
     const level = listed?.level ?? resolved?.spellLevel ?? facts?.level ?? 0;
@@ -227,7 +242,19 @@ export function prepareEnemyUse(campaign: Campaign, input: Input): EnemyUse | To
     }
     const ledger = ledgerOf(encounter, enemy.id);
     let slot: number | null = null;
-    if (listed && listed.perDay) {
+    // A casting Slow held back on its last turn, completed by this one: the
+    // use or the slot is already spent.
+    const held = heldBySlow(enemy, use.name);
+    // Eyebite turned on another creature "on each of your turns until the
+    // spell ends" (SRD 5.1): its action, and no new casting, so no use is
+    // spent and what the casting holds stays held.
+    use.repeats = Boolean(resolved?.mech.sparesSaved) && textKey(enemy.concentration ?? "") === textKey(use.name);
+    slowed = use.repeats ? null : { spell: use.name, slotLevel: null, action: facts?.castingTime === "action", completes: Boolean(held) };
+    if (use.repeats) {
+      slot = null;
+    } else if (held) {
+      slot = held.slotLevel;
+    } else if (listed && listed.perDay) {
       if (spellUsesLeft(ledger, listed) <= 0) {
         return { error: `${enemy.displayName} has cast ${use.name} as many times as it can today.${describe(enemy)}`, retry: true };
       }
@@ -239,6 +266,9 @@ export function prepareEnemyUse(campaign: Campaign, input: Input): EnemyUse | To
       }
       const chosen = slot;
       spend = (next) => spendSlot(next, chosen);
+    }
+    if (slowed) {
+      slowed.slotLevel = slot;
     }
     const mech = resolved?.mech;
     use.fromBlock = Boolean(mech);
@@ -390,7 +420,7 @@ export function prepareEnemyUse(campaign: Campaign, input: Input): EnemyUse | To
     commit: () => {
       const live = getActiveEncounter(campaign.id);
       if (!live) {
-        return;
+        return null;
       }
       const abilities = { ...(live.legendary.abilities ?? {}) };
       let ledger = spend(abilities[enemy.id]);
@@ -412,17 +442,22 @@ export function prepareEnemyUse(campaign: Campaign, input: Input): EnemyUse | To
       }
       live.legendary.abilities = abilities;
       saveEncounter(live);
+      const waits = slowed ? slowHoldsEnemyCast(campaign, enemy.id, slowed) : null;
+      if (waits) {
+        return waits;
+      }
       // A new casting of a concentration spell ends the one the creature
       // holds, an earlier casting of the same spell too (SRD 5.1,
       // Concentration), before this casting's own effects land: each commit
       // is one casting, and its targets all come after it. Ended afterwards,
       // and only for a different spell, a hag's second Hold Person kept the
       // first one's hero paralyzed beside the new one's.
-      const held = use.spell ? getEnemy(enemy.id)?.concentration : null;
+      const held = use.spell && !use.repeats ? getEnemy(enemy.id)?.concentration : null;
       if (held) {
         setEnemyConcentration(enemy.id, null);
         clearSpellConditionsByName(campaign, held, undefined, enemy.id);
       }
+      return null;
     },
   };
 }

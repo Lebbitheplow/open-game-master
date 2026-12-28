@@ -131,3 +131,17 @@ export function settleRegionalMarks(campaign: Campaign): Set<string> {
   }
   return away;
 }
+
+// The same answer with nothing settled: the facts of the marks as they
+// stand, in a region the party is not in. For the prompt sent ahead of a
+// turn (src/lib/dm/turn-state.ts nextTurnPrefix), which reads the table and
+// changes nothing: the turn's own opening settles them.
+export function regionalFactsAway(campaign: Campaign): Set<string> {
+  const marks = listRegionalMarks(campaign.id);
+  if (!marks.length) {
+    return new Set();
+  }
+  const here = hereChain(campaign.id);
+  const parent = parentOf(campaign.id);
+  return new Set(marks.filter((mark) => !standsIn(mark.place, here, parent)).flatMap((mark) => mark.factIds));
+}

@@ -1,0 +1,111 @@
+// The quest check (src/lib/dm/quest-check.ts): pure halves, so a suite can
+// read the list a model is shown and the answer it gives without a database.
+//
+// A table finished its saga with the main quest standing open, every goal
+// unticked, and five of six quests active (arc run of 2026-12-26). The arc
+// knew the beats were done; nothing carried that to the quest log, because
+// a quest is ticked only when the GM calls tick_objective or the chapter's
+// refresh names its thread, and a model does both about one time in ten. The
+// check asks one small question at each chapter close: which of the open
+// steps has the story finished, and did the party take on a job that is on
+// no log?
+
+import { stems } from "../language/language.ts";
+import { textKey } from "../language/text-logic.ts";
+import { parseJsonLeniently } from "./lenient-json.ts";
+import type { Quest } from "./quest-logic.ts";
+import type { TableLanguage } from "../schemas/game-settings-options.ts";
+
+// One open step as the model is shown it: the number it answers with, and
+// the quest and objective it stands for.
+export type QuestStep = { questId: string; objectiveId: string; quest: string; text: string };
+
+// The open steps of the quests still in play, numbered in the order they are
+// listed. A quest with no step written is listed by its title, as its own
+// one step. Bounded: a log of forty quests is not read out whole.
+export const QUEST_CHECK_STEPS = 24;
+
+export function questSteps(quests: readonly Quest[]): QuestStep[] {
+  const steps: QuestStep[] = [];
+  for (const quest of quests) {
+    if (quest.status !== "active") {
+      continue;
+    }
+    const open = quest.objectives.filter((objective) => !objective.done);
+    if (!quest.objectives.length) {
+      steps.push({ questId: quest.id, objectiveId: "", quest: quest.title, text: quest.title });
+    }
+    for (const objective of open) {
+      steps.push({ questId: quest.id, objectiveId: objective.id, quest: quest.title, text: objective.text });
+    }
+    if (steps.length >= QUEST_CHECK_STEPS) {
+      break;
+    }
+  }
+  return steps.slice(0, QUEST_CHECK_STEPS);
+}
+
+// The list as the model reads it: each quest's title, its open steps under
+// it, numbered straight through.
+export function renderQuestSteps(steps: readonly QuestStep[]): string {
+  const lines: string[] = [];
+  let shown = "";
+  steps.forEach((step, at) => {
+    if (step.questId !== shown) {
+      shown = step.questId;
+      lines.push(`Quest: ${step.quest}`);
+    }
+    lines.push(`${at + 1}. ${step.text}`);
+  });
+  return lines.join("\n");
+}
+
+export type QuestCheck = {
+  // 0-based indexes into the steps shown.
+  done: number[];
+  // A job the party took on that is on no log, or null.
+  taken: { title: string; goal: string } | null;
+};
+
+const TITLE_MAX = 120;
+const GOAL_MAX = 240;
+
+// The reply: {"done": [numbers], "taken": {"title", "goal"} | null}. A bare
+// list of numbers is read as done. Anything else is nothing done and nothing
+// taken, so a model that cannot answer changes no quest.
+export function parseQuestCheck(raw: string, stepCount: number): QuestCheck {
+  const none: QuestCheck = { done: [], taken: null };
+  const cleaned = raw.replace(/```[a-z]*/gi, "").trim();
+  // A bare list of numbers ("[2]", "[1, 3]") is the steps done.
+  const bare = /^\[[\d,\s]*\]$/.test(cleaned) ? (cleaned.match(/\d+/g) ?? []).map(Number) : null;
+  const parsed = bare ?? (parseJsonLeniently(cleaned) as unknown);
+  const record = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : null;
+  const numbers = Array.isArray(parsed) ? parsed : Array.isArray(record?.done) ? (record?.done as unknown[]) : [];
+  const done = [...new Set(numbers.map((entry) => Number(entry)).filter((n) => Number.isInteger(n) && n >= 1 && n <= stepCount))].map((n) => n - 1);
+  const job = record?.taken && typeof record.taken === "object" ? (record.taken as Record<string, unknown>) : null;
+  const title = typeof job?.title === "string" ? job.title.trim().slice(0, TITLE_MAX) : "";
+  const goal = typeof job?.goal === "string" ? job.goal.trim().slice(0, GOAL_MAX) : "";
+  if (!record && !Array.isArray(parsed)) {
+    return none;
+  }
+  return { done, taken: title && goal ? { title, goal } : null };
+}
+
+// Whether the log already holds the job, open or settled: by its title, or
+// by most of its words (stems in the table's language, function words
+// dropped). A job the log holds is never added a second time, whatever the
+// model calls it.
+export function jobAlreadyLogged(job: { title: string; goal: string }, quests: readonly Quest[], language: TableLanguage): boolean {
+  const wanted = new Set(stems(`${job.title} ${job.goal}`, language));
+  if (!wanted.size) {
+    return true;
+  }
+  return quests.some((quest) => {
+    if (textKey(quest.title) === textKey(job.title)) {
+      return true;
+    }
+    const held = new Set(stems(`${quest.title} ${quest.objectives.map((objective) => objective.text).join(" ")}`, language));
+    const shared = [...wanted].filter((stem) => held.has(stem)).length;
+    return shared / Math.min(wanted.size, held.size || 1) >= 0.6;
+  });
+}

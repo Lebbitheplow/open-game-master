@@ -58,6 +58,7 @@ export function PlayFields({ campaignId, entity, onChanged }: { campaignId: stri
               <span className="text-stone-300">
                 {t("The World link says")} <span className="text-amber-100">{candidate.name}</span>
                 {candidate.rank ? <span className="text-stone-500"> ({candidate.rank})</span> : null}
+                {candidate.leads ? <span className="text-stone-500"> ({t("Leader", { context: "workshop.world.play.leads" })})</span> : null}
                 {candidate.veracity === "hidden" ? <span className="text-red-300"> {t("as a hidden truth")}</span> : null}
               </span>
               {candidate.state === "same" ? (

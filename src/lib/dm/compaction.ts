@@ -282,7 +282,7 @@ async function extractCharacterEvents(campaign: Campaign, transcript: string, ba
         {
           role: "system",
           content: withLanguage(
-            'Extract durable memory from this D&D transcript as JSON only, shaped: {"events": [{"characterName": string, "kind": "achievement"|"item"|"relationship"|"death"|"level_up"|"story", "summary": string}], "facts": [{"category": "location"|"npc"|"promise"|"world"|"party"|"lore", "subject": string, "fact": string}]}. events: lasting per-character milestones worth remembering months later (victories, treasures, bonds, deaths, oaths), one past-tense sentence each. facts: up to 6 world-state facts the passages showed (who is where, who holds what, alliances, deaths, promises, debts); subject names who or what each fact is about. Empty arrays if none. No code fences. ' +
+            'Extract durable memory from this D&D transcript as JSON only, shaped: {"events": [{"characterName": string, "kind": "achievement"|"item"|"relationship"|"death"|"level_up"|"story", "summary": string}], "facts": [{"category": "location"|"npc"|"promise"|"world"|"party"|"lore", "subject": string, "fact": string}]}. events: lasting per-character milestones worth remembering months later (victories, treasures, bonds, deaths, oaths), one past-tense sentence each. facts: up to 6 world-state facts the passages showed (who is where, who holds what, alliances, deaths, promises, debts, and for a person or place first named here, who they are to whom or where it lies); subject names who or what each fact is about. Empty arrays if none. No code fences. ' +
               SAID_IS_NOT_SHOWN +
             (onFile.shown.length ? ` ${CONSOLIDATION_INSTRUCTIONS}` : ""),
             campaign.gameSettings.tableLanguage,

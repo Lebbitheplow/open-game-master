@@ -47,12 +47,16 @@ import { readRomanceScene } from "@/lib/dm/romance-scenes";
 import type { SpokenLine } from "@/lib/dm/speech";
 import { backstopWaiting } from "@/lib/dm/backstop-calls";
 import { narratorKeepsPromptStart, warmNextTurn } from "@/lib/dm/turn-warmup";
+import { nextTurnPrefix } from "@/lib/dm/turn-state";
 import { separateQuestLogTail } from "@/lib/language/text-logic";
 import { releaseHeldThreads } from "@/lib/dm/held-threads";
 import { clearParting, elsewhereBySheet, partingOwed, sceneCutDue } from "@/lib/dm/party-split";
 import { listPendingPlayerWhispers, markPlayerWhispersAnswered } from "@/lib/db/dm-whispers";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { advanceAfterTurn } from "@/lib/dm/encounter-tools";
+import { turnCallHolder } from "@/lib/dm/turn-call";
+import { withoutEchoedLines, withoutRetoldParagraphs } from "@/lib/dm/retold-logic";
+import { withoutWrongTurnCalls } from "@/lib/dm/turn-call-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { fightNames, getActiveEncounter } from "@/lib/db/encounters";
 import { settleTableWait } from "@/lib/dm/table-wait";
@@ -152,7 +156,13 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   // A paragraph pasted from one of the GM's newest passages is not told
   // again (issues 1104 and 1109).
   // Nor is a player's own line of this beat, copied out as a paragraph.
-  const narrationParts = withoutRepeatedParagraphs(withoutEarlierPassages(
+  // And whose move it is comes from the server: the narration's own turn
+  // calls are held to the fight's pointer (turn-call-logic.ts).
+  const fighters = getActiveEncounter(campaignId) ? fightNames(campaignId, turn.createdAt) : [];
+  const heldTurn = { names: fighters, holder: turnCallHolder(context.campaign, turn), language: campaignLanguage(campaignId) };
+  // Nor a paragraph told again in another tense, nor a player's own line
+  // quoted back inside the reply (retold-logic.ts).
+  const narrationParts = withoutRetoldParagraphs(withoutEchoedLines(withoutRepeatedParagraphs(withoutEarlierPassages(
     withoutPlayerEchoes(
       tableNarrationParts(
         turn.narrationParts,
@@ -160,11 +170,11 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
         campaignLanguage(campaignId),
         listSheets(campaignId).map((sheet) => sheet.name),
         tableSpelling(context.campaign),
-      ),
+      ).map((part) => withoutWrongTurnCalls(part, heldTurn)).filter(Boolean),
       playerLinesSinceDm(campaignId).map((line) => line.content),
     ),
     recentGmNarrations(campaignId),
-  ), recentGmMessages(campaignId));
+  ), recentGmMessages(campaignId)), playerLinesSinceDm(campaignId).map((line) => line.content)), recentGmNarrations(campaignId));
   let content = narrationParts.join("\n\n").trim();
   if (!content) {
     // A refused player action says why instead of the bare fallback line.
@@ -372,6 +382,7 @@ export function warmNextTurnFor(campaignId: string) {
       thinking: tuning.thinking,
       wordsDecide: tuning.toolProfile === "compact" || tuning.briefRules,
       steadyRules: tuning.steadyTools,
+      prefix: (rules) => nextTurnPrefix(campaignId, rules),
     });
   }
 }

@@ -31,13 +31,20 @@ export function publishTitleCard(
 // A handout put in front of the table (docs/vtt-parity-implementation-
 // plan.md section 5.2). Persisted so a late joiner finds it in the log and
 // on the stage; dismissed by a second event that names it.
+//
+// The event goes to every seat, whoever the handout is for. A lore entry kept
+// to some players is therefore sent as its id alone: its title and its
+// picture can be the secret, and each seat allowed to see it reads them with
+// the entry (HandoutStage.tsx), which the server filters.
 export function publishHandout(
   campaignId: string,
   handout: Omit<HandoutShown, "id" | "at"> & { id?: string },
 ): HandoutShown {
   cardCounter = (cardCounter + 1) % 100_000;
+  const kept = Boolean(handout.loreId && handout.audience);
   const full: HandoutShown = {
     ...handout,
+    ...(kept ? { title: "A handout", imagePath: undefined } : {}),
     id: handout.id ?? `handout-${Date.now().toString(36)}-${cardCounter.toString(36)}`,
     at: Date.now(),
   };

@@ -22,9 +22,41 @@ export function wordCount(text: string): number {
   return text.trim() ? text.trim().split(/\s+/).length : 0;
 }
 
+// How far a tag may run between the two halves of one split line.
+export const SPEECH_WINDOW_WORDS = 8;
+
+// Whether the words between two quoted lines are a tag the sentence runs on
+// through: they end on a comma, are a few words, and stay in one paragraph
+// ("We ride at dawn," said Marla, "and not a moment later."). The two quotes
+// are then one line said by one person.
+export function tagCarriesOn(between: string): boolean {
+  return /,\s*$/.test(between) && wordCount(between) <= SPEECH_WINDOW_WORDS && !between.includes("\n");
+}
+
 // `short` holds the single words of a longer name, lower-cased: they only
 // count where the prose writes them as a name (`named`).
 export type Matcher = { speaker: Speaker; pattern: RegExp; short: Set<string> };
+
+// A word of a longer name that is somebody else's name with an ending or a
+// particle on it, so never a name of this person's: an English possessive
+// ("Ilvane's" in "Ilvane's mentor Maerin"), or a word whose part either side
+// of an apostrophe is a word of another listed name ("d'Ilvane"). Taken as a
+// name of the mentor's, "Ilvane's light catches the sigil rings" was a
+// sentence about a dead woman, and the hero's next two lines were hers (arc
+// run 2026-12-26, F206).
+function borrowedWord(word: string, own: ReadonlySet<string>, claimed: ReadonlyMap<string, number>): boolean {
+  const pieces = word.split("'");
+  if (pieces.length < 2) {
+    return false;
+  }
+  if (/^s$/i.test(pieces[pieces.length - 1])) {
+    return true;
+  }
+  return pieces.some((piece) => {
+    const key = textKey(piece);
+    return key.length >= 3 && (claimed.get(key) ?? 0) > (own.has(key) ? 1 : 0);
+  });
+}
 
 // Every name a speaker may go by in the prose: their name, their aliases,
 // and any one word of a longer name ("Marla" or "Venn" for "Marla Venn")
@@ -53,9 +85,10 @@ export function speakerMatchers(speakers: Speaker[]): Matcher[] {
     const short = new Set<string>();
     const parts = words(speaker.name);
     if (parts.length > 1) {
+      const own = new Set(parts.map(textKey));
       for (const word of parts) {
         const key = textKey(word);
-        if (word.length >= 3 && /^\p{Lu}/u.test(word) && claimed.get(key) === 1 && !full.has(key)) {
+        if (word.length >= 3 && /^\p{Lu}/u.test(word) && claimed.get(key) === 1 && !full.has(key) && !borrowedWord(word, own, claimed)) {
           names.add(word);
           short.add(key);
         }

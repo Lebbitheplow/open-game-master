@@ -19,6 +19,7 @@ import { textKey } from "@/lib/language/text-logic";
 import { BEAD_SLOT, isBeadSlot } from "@/lib/srd/ar-ws-conjured";
 import { PART_LISTS } from "@/lib/dm/action-parts-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
+import { asideNote } from "@/lib/dm/fight-aside-logic";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import { lastingAreaCall, riderArgs, selfBuffCall, summonCall, utilityCall } from "@/lib/dm/direct-card-logic";
 
@@ -40,6 +41,9 @@ export const messageIntentSchema = z.object({
   targetName: text(120).optional(),
   targetKind: z.enum(["enemy", "ally", "self"]).optional(),
   riders: z.array(text(80)).max(6).optional(),
+  // A line said out of turn in a fight (fight-aside-logic.ts): set by the
+  // actions route only, never read from a client's card.
+  aside: z.literal(true).optional(),
   // Where in the fight the card was played: stamped by the actions route,
   // never taken from the client (direct-card-logic.ts cardStillDue).
   declared: z
@@ -122,7 +126,7 @@ export type DirectContext = {
   // (src/lib/battlemap/area-shape.ts BlastPick): laid on its squares, it is
   // the engine's, which catches everyone standing in them (issue 570).
   // Absent with no board, and for a lasting area or none.
-  blast?: "point" | "direction" | "none";
+  blast?: "point" | "wall" | "direction" | "none";
   // How one casting is shared out among creatures (SpellMech darts, attacks,
   // targets), so a card's shares become one call each (issue 570), and
   // whether its creatures must stand together (Acid Splash), which only
@@ -174,6 +178,7 @@ function blastLaid(intent: MessageIntent, blast: DirectContext["blast"]): boolea
     case "none":
       return true;
     case "point":
+    case "wall":
       return intent.atX !== undefined && intent.atY !== undefined;
     case "direction":
       return intent.towardX !== undefined && intent.towardY !== undefined;
@@ -363,6 +368,11 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
           return intent.targetId ? { name: "stabilize", args: { characterId: intent.targetId, healerId: characterId } } : null;
         case "wake":
           return intent.targetId ? { name: "take_action", args: { characterId, action: "wake", targetCharacterId: intent.targetId } } : null;
+        case "study":
+          // Studying the enemy for its leader is take_action's Search with
+          // Insight (issue 1501, step 5, leader.ts): the engine rolls it, and
+          // it needs a fight. Out of one the GM hears the sentence.
+          return inFight ? { name: "take_action", args: { characterId, action: "search", skill: "insight" } } : null;
         case "dismount":
           return { name: "dismount", args: { characterId } };
         case "mount":
@@ -483,6 +493,9 @@ function drawFirst(intent: MessageIntent): string {
 // the conversation, and a model that called the tool again would cast the
 // spell or swing the sword twice.
 export function describeIntent(intent: MessageIntent, characterId: string | null, options: { resolved?: boolean; returned?: boolean } = {}): string {
+  if (intent.aside) {
+    return asideNote(characterId);
+  }
   const tools = intentTools(intent);
   const who = characterId ? ` for characterId=${characterId}` : "";
   if (isTypedReaction(intent)) {

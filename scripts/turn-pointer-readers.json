@@ -82,7 +82,7 @@
       "why": "reads the entry and asks ownTurnOf of it for the pact's own turn"
     },
     "lib/dm/encounter-tools.ts": {
-      "count": 28,
+      "count": 27,
       "why": "the pointer machinery itself (advancePointer, end_turn and the move it holds for a watcher's stop, the order, death saves at a turn's start); end_turn handles the held turn itself"
     },
     "lib/dm/enemy-actions-view.ts": {
@@ -150,8 +150,8 @@
       "why": "the character whose player's word the AI's call waits on: the floor's slot (the GM is shown the enemies due beside it); and turnCameRound, the slot the pointer came round to after this DM turn's own hand-off, held or not, since a call for that character spends a turn their player never asked for"
     },
     "lib/dm/quiet-handoff.ts": {
-      "count": 1,
-      "why": "names who the pointer landed on after a player's End Turn, to ask whether that seat is a player's own hero; the held turn is asked beside it (enemiesAheadOf, enemiesOwedTurn), so a hero waiting on enemies is never read as up"
+      "count": 2,
+      "why": "names who the pointer landed on after a player's End Turn, to ask whether that seat is a player's own hero; the held turn is asked beside it (enemiesAheadOf, enemiesOwedTurn), so a hero waiting on enemies is never read as up; and fightOwesTurn, the same question asked when a player puts a question to the GM in a fight, with enemiesOwedTurn and enemiesDue asked beside it"
     },
     "lib/dm/reaction-counters.ts": {
       "count": 1,
@@ -181,6 +181,10 @@
       "count": 1,
       "why": "turnRunning asks turnStart and the pass itself"
     },
+    "lib/dm/turn-call.ts": {
+      "count": 1,
+      "why": "names whose turn the pointer rests on as a narration is stored, so the narration's own turn calls are held to it: the pointer's own mechanics (only end_turn moves it), never a question of whether someone may act"
+    },
     "lib/dm/turn-budget.ts": {
       "count": 1,
       "why": "currentCombatantId: the budget's owner, the pointer's own mechanics: advancing it, splicing the order, the turn's key"
@@ -196,6 +200,10 @@
     "lib/dm/turn-tools.ts": {
       "count": 1,
       "why": "the AI turn's prompt and its pointer step: the pointer's own mechanics: advancing it, splicing the order, the turn's key"
+    },
+    "lib/dm/requested-save.ts": {
+      "count": 1,
+      "why": "finds the foe whose turn it is, on the pointer or in the pass before a held turn, which it asks of legendary.turnStart and passEnemies itself; it never says a character's turn is their own"
     }
   }
 }

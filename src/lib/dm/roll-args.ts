@@ -64,6 +64,9 @@ export const rollArgsSchema = z.object({
   advantageReason: fittedText(120).optional(),
   // kind=damage only: the enemy this damage strikes; the server applies the
   // rolled total to that enemy the moment the dice resolve.
+  // What made a repeated try at the same task harder than it was: without
+  // it the task keeps the DC it had (src/lib/dm/check-memory-logic.ts).
+  harder: fittedText(200).optional(),
   targetEnemyId: z.string().optional(),
   // kind=damage only: damage type, so resistances and immunities apply.
   damageType: z.string().optional(),

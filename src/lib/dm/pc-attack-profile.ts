@@ -4,12 +4,12 @@
 // module describes. Nothing is spent here and nothing is rolled: every
 // return is either a refusal or a profile.
 
+import { castTypeNow, openCastMarked } from "@/lib/dm/cast-bonus";
 import { heldActionNamed } from "@/lib/srd/workshop-actions";
 import { actionStrike } from "@/lib/srd/feature-actions";
 import { heldActionNumbers } from "@/lib/srd";
 import { hookReachTiles } from "@/lib/dm/genre-gb-hook";
 import { activeAuthored } from "@/lib/srd/authored-effects";
-import { isPactWeapon } from "@/lib/srd/pact-weapon";
 import { namedAmmo } from "@/lib/srd/ammunition";
 import { genreStrike } from "@/lib/srd/genre-b-combat";
 import { sheetSpellAuthors } from "@/lib/dm/spell-authors";
@@ -20,7 +20,7 @@ import { acBreakdownFor, computeSheetDerived, spellAbilityFor, spellAttackFor, t
 import { spellDamageFor, spellEngineName, spellFactsFor, spellMechanicsFor, spellSchoolFor, storedSpellAttack } from "@/lib/content";
 import { splitDamageExpression } from "@/lib/dm/aoe-parts";
 import type { DiceTarget } from "@/lib/srd/target-dice-logic";
-import { spellDamageRiders } from "@/lib/srd/spell-damage-riders";
+import { spellDamageRiders, withoutBonus } from "@/lib/srd/spell-damage-riders";
 import { isMeleeSpellAttack } from "@/lib/dm/spell-attack-riders";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { lastCastSlot } from "@/lib/dm/spell-effects";
@@ -36,7 +36,7 @@ import { handsRuling, otherHandArmed, thrownAtRange } from "@/lib/dm/attack-rule
 import { martialArtsApplies } from "@/lib/dm/pc-attack-options";
 import { kenseiStance } from "@/lib/srd/mt-mr-kensei";
 import { unarmedForm } from "@/lib/srd/mt-mr-unarmed";
-import { shillelaghSwing, hexWarriorSwing } from "@/lib/dm/attack-features";
+import { swingBasis } from "@/lib/dm/attack-features";
 import { combatRiders, type CombatRiders } from "@/lib/srd/feature-effects";
 import { grantedAttackConditions, grantedAttackDice, grantedAttackFor } from "@/lib/srd/granted-attacks";
 import { authoredNaturalWeapon, authoredReachBonus, naturalWeaponGated } from "@/lib/srd/authored-effects-more";
@@ -301,7 +301,10 @@ export function buildAttackProfile(
     // sum used to land as the first type.
     const secondType = resolvedMech?.mech.secondType ?? scaled?.secondType;
     const [firstDice, secondDice] = splitDamageExpression(damageArg, secondType) ?? [];
-    const spellRiders = spellDamageRiders(sheet, { school: spellSchoolFor(spellName, sheetSpellAuthors(sheet)), damageType: mechDamageType || args.damageType, secondType, level: facts?.level ?? 0, classes: facts?.classes });
+    // One damage roll of a casting takes them: a later ray goes without.
+    const bonusOf = facts?.name ?? spellName;
+    const allRiders = spellDamageRiders(sheet, { school: spellSchoolFor(spellName, sheetSpellAuthors(sheet)), damageType: castTypeNow(campaignId, sheet, { spell: bonusOf, asked: args.damageType, own: mechDamageType || args.damageType }), secondType, level: facts?.level ?? 0, classes: facts?.classes });
+    const spellRiders = openCastMarked(campaignId, sheet.id, bonusOf, "bonus") ? withoutBonus(allRiders) : allRiders;
     // A rider's die is written beside the dice of the type that earned it:
     // the first type's after the first dice, the second's after the second,
     // so the second type's dice are read back from the end (damage-parts.ts)
@@ -380,7 +383,7 @@ export function buildAttackProfile(
       profile = { ...profile, damageExpression: `${profile.damageExpression}+${flatTotal}` };
     }
     if (spellRiders.notes.length) {
-      profile = { ...profile, riderNotes: [...profile.riderNotes, ...spellRiders.notes] };
+      profile = { ...profile, riderNotes: [...profile.riderNotes, ...spellRiders.notes], castBonus: bonusOf };
     }
   } else if (sheet.summon && !sheet.wildShape) {
     // A creature a spell made fights with its stat block (summon-rules.ts).
@@ -503,17 +506,13 @@ export function buildAttackProfile(
       void _ok;
       return refusal;
     }
-    // Shillelagh: a club or quarterstaff swings with the spellcasting
-    // ability and a d8, and is magical (src/lib/dm/attack-features.ts).
-    const shillelagh = shillelaghSwing(sheet, used, derived);
-    // Hex Warrior: the bound weapon swings with Charisma (attack-features.ts).
-    const hexed = shillelagh ? null : hexWarriorSwing(sheet, used, derived);
+    // Shillelagh's d8 and spellcasting ability, Hex Warrior's Charisma and the
+    // pact weapon's proficiency (attack-features.ts swingBasis).
+    const basis = swingBasis(sheet, used, derived);
+    const { shillelagh, hexed } = basis;
     const material = weaponMaterial(sheet.equipment.find((item) => item.name === used.displayName));
-    // SRD 5.1, Pact of the Blade: "You are proficient with it while you
-    // wield it" (src/lib/srd/pact-weapon.ts).
-    const pactForm = used.srd && isPactWeapon(sheet, used.displayName, used.srd.kind === "melee") ? [used.srd.name.toLowerCase()] : [];
     const swing = (twoHanded: boolean, weapon = used) => ({
-      ...weaponAttackProfile(shillelagh?.derived ?? hexed?.derived ?? derived, [...sheet.proficiencies.weapons, ...pactForm], shillelagh?.resolved ?? weapon, {
+      ...weaponAttackProfile(basis.derived, basis.weapons, shillelagh?.resolved ?? weapon, {
         riders,
         martialArts: martialArtsApplies(sheet),
         kensei: kenseiStance(sheet),

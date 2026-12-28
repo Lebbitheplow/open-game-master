@@ -49,6 +49,7 @@ export function swapChoices(input: {
 
 // What the question over the tiles asks.
 export function swapQuestion(swap: PendingSwap, full: string, t?: ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale }): string {
+  if (t?.locale === "zh") return t("{full}. Swap {name} in for:", { full, name: swap.name });
   return t?.locale ? `${full}. ${t("Swap {name} in for:", { name: contentName("spells", swap.name, t.locale) })}` : `${full}. Swap ${swap.name} in for:`;
 }
 

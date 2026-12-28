@@ -23,6 +23,10 @@ async function walkBeside(rig, level, feetOff, feet) {
   const [foe] = await rig.fight(friend);
   rig.kit.place(foe.id, 15, 15);
   rig.kit.place(who.id, 5 - feetOff / 5, 5);
+  // The fight opened on the friend's turn, wherever the engine stood them: a
+  // start beside the paladin gave them the aura already. This turn's is what
+  // is asked, so that one goes.
+  rig.world.patch(friend.id, { conditions: [], conditionMeta: {} });
   rig.kit.giveTurn(friend.id);
   // giveTurn moves the pointer only; the engine starts a turn with the
   // pointer's turn-start hooks (condition-tick.ts startTurnConditions, as

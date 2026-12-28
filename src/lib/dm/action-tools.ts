@@ -52,6 +52,7 @@ import { badArguments, toolError, type ToolError, type ToolResult } from "@/lib/
 import { hasDestination, planActionWalk, walkActionPlan, type ActionWalk } from "@/lib/dm/action-walk";
 import { fittedText } from "@/lib/dm/fitted-text";
 import { shakeAwake } from "@/lib/dm/shake-awake";
+import { studyFoes } from "@/lib/dm/leader";
 import { conditionBlocksDash } from "@/lib/srd/condition-effect-queries";
 import { hitDiceLeft } from "@/lib/srd/hit-dice-left";
 
@@ -145,7 +146,7 @@ export const actionTools: ToolDef[] = [
             type: "string",
             description: "Use an Object only: a carried object (consumables are use_item). Manacles or Thieves' Tools on a target bind, unlock or pick; captors out of a fight send Manacles and targetCharacterId alone.",
           },
-          scene: { type: "string", description: "Improvise (required): the thing used, in the narration's words." },
+          scene: { type: "string", description: "Improvise: the thing used, in the narration's words." },
           enemyId: {
             type: "string",
             description: "An enemy's Dash, Disengage, Dodge, Escape, Wake, Search or Rally: its exact enemyId from GAME STATE. Omit characterId; with Manacles it binds targetCharacterId.",
@@ -605,6 +606,11 @@ export function handleTakeAction(
       return readyAction(campaign, sheet, args.trigger, inFight, { spend: () => spend() }, args.readied ?? "attack");
     case "search": {
       const skill = args.skill ?? "perception";
+      // With Insight, the hero studies the enemy for its leader (issue 1501,
+      // step 5, leader.ts): what the Hand's Study card sends.
+      if (skill === "insight") {
+        return studyFoes(campaign, turn, sheet, encounter, () => spend());
+      }
       if (skill !== "perception" && skill !== "investigation") {
         return { error: `Search is a Perception or an Investigation check, not ${skill}. Nothing was spent.`, retry: true };
       }

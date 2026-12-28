@@ -196,6 +196,8 @@ export type OneCasting = {
   paid: Record<string, unknown> | null;
   left: number;
   oneCall?: boolean;
+  // Blessed Healer has answered this casting (heal-spell.ts).
+  blessed?: boolean;
 };
 
 // The casting a heal list shares, or undefined: no spell named, or entries

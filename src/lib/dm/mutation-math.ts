@@ -6,6 +6,7 @@ import { textKey } from "../language/text-logic.ts";
 import { lineNamed } from "../srd/item-row.ts";
 import { bundlesAsRounds, carriedAsRounds } from "../srd/ammo-bundles.ts";
 import type { ItemTag } from "@/lib/schemas/item-tags";
+import { itemRow } from "@/lib/srd/item-tags";
 
 export type SlotState = { max: number; used: number };
 export type EquipmentRow = {
@@ -149,15 +150,21 @@ export function handedOverRow<Row extends EquipmentRow>(row: Row, qty: number, m
     attuned,
     attuning: _attuning,
     attunedBy,
+    curseLifted: _lifted,
+    ablaze: _ablaze,
     layered: _layered,
     gear: _gear,
     ...kept
-  } = row as Row & { equipped?: boolean; attuned?: boolean; attuning?: boolean; attunedBy?: string; layered?: boolean; gear?: unknown };
+  } = row as Row & { equipped?: boolean; attuned?: boolean; attuning?: boolean; attunedBy?: string; curseLifted?: true; ablaze?: true; layered?: boolean; gear?: unknown };
+  void _lifted;
+  void _ablaze;
   void _equipped;
   void _attuning;
   void _layered;
   void _gear;
-  const lender = attuned ? move.from : attunedBy;
+  // A row that names its own holder is one whose attunement their death ended
+  // (src/lib/srd/death-attunement.ts): it leaves them as nobody's.
+  const lender = attuned ? move.from : attunedBy === move.from ? undefined : attunedBy;
   const bond = lender && lender === move.to ? { attuned: true } : lender ? { attunedBy: lender } : {};
   // A stacked row's charges are the one in use's, the rest whole
   // (stabilize.ts kitAfterUse, item-charges.ts): some of a stack handed on
@@ -172,7 +179,7 @@ export function handedOverRow<Row extends EquipmentRow>(row: Row, qty: number, m
 // infusion laid in it, the spells a ring holds, whose pact or attunement it
 // is, how far it has grown. Joined by name alone, an infused longsword handed
 // to someone carrying a plain one became two plain longswords (issue #1593).
-const OWN_MARKS = ["infusion", "storedSpells", "conjured", "pact", "attuned", "attunedBy", "transmuted", "enhancements", "growth", "beadsSpent", "powerCharges"] as const;
+const OWN_MARKS = ["infusion", "storedSpells", "copiedSpells", "conjured", "pact", "attuned", "attunedBy", "transmuted", "enhancements", "growth", "beadsSpent", "powerCharges"] as const;
 
 function sameMarks(a: EquipmentRow, b: EquipmentRow): boolean {
   const mark = (row: EquipmentRow, field: string) => JSON.stringify((row as Record<string, unknown>)[field] || null);
@@ -302,8 +309,20 @@ export function grantItemMath(
 // rather than silently doing nothing.
 // The unidentified line reveal_item names, by the description it carries as
 // its name, or -1. The tool's gate (ai-gate.ts) reads the same line.
+// Whether a carried line is a plain story thing: identified, on no list,
+// with no row named for it and no tag or workshop entry saying what it is.
+export function isPlainStoryItem(item: EquipmentRow & { tags?: readonly ItemTag[]; gear?: unknown }): boolean {
+  return isIdentified(item) && !item.srdName && !item.gear && !item.tags?.length && !itemRow(item);
+}
+
+// A plain story item (one no list knows, with no row and no tag said) is
+// revealed the same way: a thing granted with nothing said of what it is can
+// still turn out to be a potion or a focus (item-logic.ts PLAIN_ITEM_NOTE).
+// An unidentified line of the name comes first.
 export function unrevealedLine(equipment: readonly EquipmentRow[], name: string): number {
-  return equipment.findIndex((item) => textKey(item.name) === textKey(name) && !isIdentified(item));
+  const named = (item: EquipmentRow) => textKey(item.name) === textKey(name);
+  const hidden = equipment.findIndex((item) => named(item) && !isIdentified(item));
+  return hidden >= 0 ? hidden : equipment.findIndex((item) => named(item) && isPlainStoryItem(item));
 }
 
 export function revealItemMath(
@@ -318,6 +337,12 @@ export function revealItemMath(
   }
   const from = equipment[index].name;
   const to = (revealedName ?? "").trim().slice(0, 80) || from;
+  // Only a mystery is renamed. A story item nothing was said of may be said
+  // to be what it is (its row or its tags), under the name it has: a pebble
+  // is never revealed into a Staff of Power.
+  if (isIdentified(equipment[index]) && to !== from) {
+    return null;
+  }
   const next = [...equipment];
   // The flag is dropped rather than set to true: absent already means known,
   // and one representation for "identified" is one fewer thing to disagree.
