@@ -24,6 +24,8 @@ const pendingRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pe
 const { summonDoorRows } = await import("../src/lib/battlemap/hand-summon.ts");
 const { bundledSpellFacts } = await import("../src/lib/srd/spell-facts.ts");
 const { areaCells } = await import("../src/lib/battlemap/hand-area.ts");
+const { characterDrag } = await import("../src/lib/dm/drag-move.ts");
+const { listTokens } = await import("../src/lib/db/battle-maps.ts");
 const { spellMechFor } = await import("../src/lib/srd/spell-mechanics.ts");
 const { deriveHand } = await import("../src/lib/battlemap/hand.ts");
 
@@ -1072,6 +1074,14 @@ await test("Imprisonment's five prisons are five states, a creature that saved i
   ok(await call(wizard, "cast_at_enemy", { characterId: wizard.id, targetEnemyId: foe.id, spell: "Thunderwave", level: 1 }, 2, 2, 2));
   const { x, y } = kit.token(foe.id);
   assert.deepEqual([x, y], [4, 5], "nothing moves it");
+
+  // By a grapple's drag, by a carry on another's turn, or by a teleport.
+  kit.setEnemy(foe.id, { conditions: ["imprisoned (chaining)", "restrained", "grappled"], conditionMeta: { ...kit.enemy(foe.id).conditionMeta, grappled: { source: friend.id } } });
+  kit.place(friend.id, 5, 5);
+  assert.match(String(characterDrag(sheetOf(friend), [kit.enemy(foe.id)], listTokens(kit.map().id)).error), /cannot be dragged: the chains of Imprisonment/);
+  assert.match(String((await sameTurn("move_token", { token: foe.id, x: 4, y: 7, forced: true })).error), /cannot be moved: the chains of Imprisonment/);
+  assert.deepEqual([kit.token(foe.id).x, kit.token(foe.id).y], [4, 5]);
+  kit.setEnemy(foe.id, { conditions: ["imprisoned (chaining)", "restrained"] });
 
   const dispel = (level, ...dice) => call(wizard, "cast_at_enemy", { characterId: wizard.id, targetEnemyId: foe.id, spell: "Dispel Magic", level }, ...dice);
   assert.match(JSON.stringify(await dispel(8, 20)), /only a Dispel Magic cast from a slot of level 9/);

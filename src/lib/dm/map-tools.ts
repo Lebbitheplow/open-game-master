@@ -97,7 +97,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { z } from "zod";
 import { zonesAfterMove } from "@/lib/dm/zone-triggers";
 import { recordMovesNear } from "@/lib/dm/move-near";
-import { antimagicTravel, zoneCoverBetween } from "@/lib/dm/zone-rules";
+import { antimagicTravel, CHAINED_IN_PLACE, chainedInPlace, zoneCoverBetween } from "@/lib/dm/zone-rules";
 import { longRangeTilesOf, pastNormalRange } from "@/lib/dm/attack-rules";
 import { dragLandings, draggedWords, enemyDrag, setDownDragged } from "@/lib/dm/drag-move";
 import { walkCostFactor } from "@/lib/dm/drag";
@@ -403,13 +403,6 @@ function resolveAnyToken(
 // A name the board holds no single token for: the names it does hold.
 function unknownCombatant(map: BattleMap, name: string): ToolError {
   return { error: `No combatant on the battle map is called "${name}"; it holds ${listStandings(map.id).map((token) => token.name).join(", ")}.`, retry: true };
-}
-
-// Imprisonment's chains: "it can't move or be moved by any means until then".
-const CHAINED_IN_PLACE = "the chains of Imprisonment hold it where it stands";
-function chainedInPlace(refId: string): boolean {
-  const { conditions } = getEnemy(refId) ?? getSheetById(refId) ?? { conditions: [] };
-  return conditions.some((entry) => isConditionNamed(entry, "imprisoned (chaining)"));
 }
 
 // Whether `token` may teleport to (x, y): on the map, open floor, nobody
@@ -810,6 +803,9 @@ export function handleMoveToken(
   // opportunity attacks and its turn are the mount's.
   const moverId = resolved.kind === "enemy" && resolved.enemy ? resolved.enemy.id : resolved.token.refId;
   const moverName = resolved.kind === "enemy" && resolved.enemy ? resolved.enemy.displayName : resolved.token.name;
+  if (args.forced && chainedInPlace(moverId)) {
+    return { error: `${moverName} cannot be moved: ${CHAINED_IN_PLACE}.`, refused: "rules" };
+  }
   // A rider is carried (ruling 2): the pair moves on its mount's turn.
   const ridden = resolved.enemy?.ridesEnemyId && !args.forced ? getEnemy(resolved.enemy.ridesEnemyId) : null;
   if (ridden) {

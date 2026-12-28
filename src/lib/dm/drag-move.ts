@@ -34,8 +34,15 @@ import { draggedFromSaddle } from "@/lib/dm/enemy-rider-falls";
 import { pushedFromSaddle } from "@/lib/dm/pc-rider-push";
 import { landPush } from "@/lib/dm/push-landing";
 import type { ToolError } from "@/lib/dm/tool-errors";
+import { CHAINED_IN_PLACE, chainedInPlace } from "@/lib/dm/zone-rules";
 
 export type EnemyDrag = { factor: 1 | 2; held: BattleToken[] };
+
+// Nobody drags what Imprisonment's chains hold ("be moved by any means").
+function chainedRefusal(held: BattleToken[]): ToolError | null {
+  const chained = held.find((token) => chainedInPlace(token.refId));
+  return chained ? { error: `${chained.name} cannot be dragged: ${CHAINED_IN_PLACE}. Move without drag.`, refused: "rules" } : null;
+}
 
 // The characters this enemy holds on the board and what dragging them costs,
 // or the refusal when it holds nobody.
@@ -48,6 +55,10 @@ export function enemyDrag(campaignId: string, enemy: EncounterEnemy, tokens: Bat
     .filter((token): token is BattleToken => Boolean(token));
   if (!held.length) {
     return { error: `${enemy.displayName} is not grappling anyone on the board, so there is nothing to drag. Move it without drag.`, retry: true };
+  }
+  const chained = chainedRefusal(held);
+  if (chained) {
+    return chained;
   }
   const factor = dragCostFactor(
     enemy.stats.size,
@@ -65,6 +76,10 @@ export function characterDrag(sheet: CharacterSheet, enemies: EncounterEnemy[], 
     .filter((token): token is BattleToken => Boolean(token));
   if (!held.length) {
     return { error: `${sheet.name} is not grappling anyone on the board, so there is nothing to drag. Move them without drag.`, retry: true };
+  }
+  const chained = chainedRefusal(held);
+  if (chained) {
+    return chained;
   }
   const factor = dragCostFactor(
     sheetSize(sheet),
