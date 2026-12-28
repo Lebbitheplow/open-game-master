@@ -23,9 +23,10 @@ const afterRollRoute = await world.route("campaigns/[campaignId]/pending-rolls/[
 const pendingRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
 const { summonDoorRows } = await import("../src/lib/battlemap/hand-summon.ts");
 const { bundledSpellFacts } = await import("../src/lib/srd/spell-facts.ts");
-const { areaCells } = await import("../src/lib/battlemap/hand-area.ts");
+const { areaCells, areaForHost, nextPick } = await import("../src/lib/battlemap/hand-area.ts");
 const { characterDrag } = await import("../src/lib/dm/drag-move.ts");
 const { listTokens } = await import("../src/lib/db/battle-maps.ts");
+const { COMBAT_ADJUDICATIONS } = await import("../src/lib/dm/catalog-combat.ts");
 const { spellMechFor } = await import("../src/lib/srd/spell-mechanics.ts");
 const { deriveHand } = await import("../src/lib/battlemap/hand.ts");
 
@@ -1110,6 +1111,20 @@ await test("Imprisonment's five prisons are five states, a creature that saved i
   ok(await world.invoke("cast_at_player", { characterId: friend.id, casterEnemyId: foe.id, spell: "Imprisonment", condition: "chaining" }));
   world.clearDice();
   assert.deepEqual(sheetOf(friend).conditions, ["imprisoned (chaining)", "restrained"]);
+});
+
+// An older host strips pc_attack's overchannel unread, and catches one cube of
+// Fire Storm's ten on the point it is sent.
+await test("On an older host the console hides an attack spell's Overchannel, and Fire Storm's card lays the one cube that host catches", async () => {
+  const field = COMBAT_ADJUDICATIONS.find((entry) => entry.name === "pc_attack").fields.find((entry) => entry.name === "overchannel");
+  assert.equal(field.host.feature, "attackOverchannel");
+  await stage();
+  const { area } = cardOf(priest, "Fire Storm");
+  assert.equal(areaForHost(area, true), area);
+  const single = areaForHost(area, false);
+  assert.deepEqual([area.pick, single.pick, single.summary], ["wall", "point", "10-foot cube"]);
+  assert.deepEqual(nextPick(single, { at: { x: 3, y: 3 } }, { x: 9, y: 3 }), { at: { x: 9, y: 3 } }, "a second tap moves it");
+  assert.equal(areaCells(single, { at: { x: 5, y: 5 } }, kit.map(), { x: 1, y: 1 }).cells.length, 4);
 });
 
 await finish();
