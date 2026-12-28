@@ -15,6 +15,7 @@ const world = await openWorld({ campaign: { maxPlayers: 4 } });
 const kit = await combatKit(world);
 const encounters = await import("../src/lib/db/encounters.ts");
 const maps = await import("../src/lib/db/battle-maps.ts");
+const npcs = await import("../src/lib/db/npcs.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
 const { listLiveTurnChangeViews } = await import("../src/lib/db/turn-changes.ts");
@@ -248,10 +249,13 @@ await test("a hidden leader that does not show can be studied for once it steps 
 });
 
 await test("a leader met as a person does not show for what it is under the disguise until it is revealed", async () => {
-  // A vampire that passes for one of the bandits it leads: "undead" is not
-  // what the table sees, so it is not marked out by its kind.
+  // A vampire the table knows as Sister Anne, by the portrait in the Cast:
+  // "undead" is not what they see, so it is not marked out by its kind.
   const [boss] = await stage(4, { 0: { stats: { ...CAPTAIN.stats, type: "undead" } } });
-  getDatabase().prepare("UPDATE encounter_enemies SET slug = 'vampire', display_name = 'Sister Anne' WHERE id = ?").run(boss.id);
+  const anne = npcs.upsertNpc({ campaignId: world.campaignId, name: "Sister Anne", attitude: "friendly" });
+  npcs.setNpcPortrait(anne.id, "/uploads/anne.webp");
+  npcs.markNpcMet(anne.id);
+  getDatabase().prepare("UPDATE encounter_enemies SET slug = 'vampire', display_name = 'Sister Anne', npc_id = ? WHERE id = ?").run(anne.id, boss.id);
   assert.equal(seen().enemies.find((enemy) => enemy.id === boss.id).type, "humanoid", "the list calls it a person");
   assert.deepEqual(marked(seen()), []);
   assert.equal(seen().leaderUnread, true);

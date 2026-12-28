@@ -5,7 +5,10 @@
 
 import { getEncounterLeaderRead, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { normalizeCreatureType, type CreatureType } from "@/lib/bestiary/creature-type";
+import { foeLook } from "@/lib/actor-sex-logic";
 import { getCampaignById } from "@/lib/db/campaigns";
+import { castLookup, type CastLookup } from "@/lib/db/npc-faces";
+import { castPortraitFor } from "@/lib/enemy-face-logic";
 import { seatIdentity } from "@/lib/enemy-identity-logic";
 import { foeRows } from "@/lib/dm/combatant";
 import { isDefeated } from "@/lib/dm/knockout";
@@ -22,23 +25,24 @@ const ownBlock = (enemy: EncounterEnemy) => enemy.stats.polymorphedFrom?.stats ?
 // (enemy-identity-logic.ts): read off the block itself, a vampire among its
 // bandits stood out as "another kind" and was marked the leader on every
 // screen from the first round, in a disguise nobody had seen through.
-function tableKind(enemy: EncounterEnemy, genre: string | null | undefined): CreatureType | null {
+function tableKind(enemy: EncounterEnemy, cast: CastLookup, genre: string | null | undefined): CreatureType | null {
   const type = normalizeCreatureType(ownBlock(enemy).type);
-  return type
-    ? normalizeCreatureType(
-        seatIdentity(
-          { id: enemy.id, slug: enemy.slug, name: enemy.displayName, cr: enemy.cr, type, race: enemy.race || undefined, gender: enemy.gender || undefined, revealed: enemy.revealed },
-          genre,
-        ).type,
-      )
-    : null;
+  if (!type) {
+    return null;
+  }
+  const npc = cast.byId(enemy.npcId);
+  const { race, gender } = foeLook(enemy, npc);
+  const met = { id: enemy.id, slug: enemy.slug, name: enemy.displayName, cr: enemy.cr, type, race, gender, revealed: enemy.revealed, portrait: castPortraitFor(enemy, npc, false) };
+  return normalizeCreatureType(seatIdentity(met, genre).type);
 }
 
 // Morale's own side (combatant.ts foeRows), so the leader is the same
 // creature here as for morale, the rally and the wits. `unseen`: the
 // creatures the GM keeps off the party's board.
 export function ledSide(encounter: Fight, rows: readonly EncounterEnemy[], unseen: ReadonlySet<string>): LedCreature[] {
-  const genre = rows.length ? getCampaignById(rows[0].campaignId)?.genre : null;
+  const campaignId = rows[0]?.campaignId ?? "";
+  const cast = castLookup(campaignId);
+  const genre = getCampaignById(campaignId)?.genre;
   return foeRows(encounter, rows).map((enemy) => ({
     id: enemy.id,
     name: enemy.displayName,
@@ -46,7 +50,7 @@ export function ledSide(encounter: Fight, rows: readonly EncounterEnemy[], unsee
     leads: enemy.leads === true,
     standing: !isDefeated(enemy),
     seen: !unseen.has(enemy.id),
-    kind: tableKind(enemy, genre),
+    kind: tableKind(enemy, cast, genre),
     size: ownBlock(enemy).size ?? null,
   }));
 }
