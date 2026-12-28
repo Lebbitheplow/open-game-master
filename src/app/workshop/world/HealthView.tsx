@@ -42,14 +42,15 @@ const HEADINGS: Record<HealthKind, (t: T) => string> = {
 
 type Opens = { onOpen: (ref: string) => void; onOpenSecrets: () => void; onOpenEvent: (id: string) => void };
 
-// `onLeave` leaves a finding alone (true) or brings it back (false).
-export function HealthView({ health, world, onLeave, ...opens }: { health: WorldHealth; world: WorldState; onLeave: (finding: HealthFinding, left: boolean) => void } & Opens) {
+// `onLeave` leaves a finding alone (true) or brings it back (false),
+// and is absent on a host that cannot keep the choice.
+export function HealthView({ health, world, onLeave, ...opens }: { health: WorldHealth; world: WorldState; onLeave?: (finding: HealthFinding, left: boolean) => void } & Opens) {
   const t = useT();
   // One lookup for every row, made when the world changes.
   const entries = useMemo<Entries>(() => ({ doc: world.doc, byRef: new Map(world.entities.map((entity) => [entity.ref, entity])) }), [world]);
   const clean = !health.counts.contradictions && !health.counts.looseEnds && !health.left.length;
-  const leave: RowAction = { label: t("Leave it"), run: (finding) => onLeave(finding, true) };
-  const bringBack: RowAction = { label: t("Bring back"), run: (finding) => onLeave(finding, false) };
+  const leave: RowAction | undefined = onLeave && { label: t("Leave it"), run: (finding) => onLeave(finding, true) };
+  const bringBack: RowAction | undefined = onLeave && { label: t("Bring back"), run: (finding) => onLeave(finding, false) };
   return (
     <div className="flex flex-col gap-4" data-testid="world-health">
       <p className="text-[11px] text-stone-500" data-tour="world-health">
@@ -110,7 +111,7 @@ function HealthList({
   empty: string;
   groups: HealthGroup[];
   entries: Entries;
-  action: RowAction;
+  action?: RowAction;
 } & Opens) {
   const filled = groups.filter((group) => group.findings.length);
   const total = filled.reduce((sum, group) => sum + group.findings.length, 0);
@@ -128,7 +129,7 @@ function HealthList({
   );
 }
 
-function HealthKindList({ group, entries, action, ...opens }: { group: HealthGroup; entries: Entries; action: RowAction } & Opens) {
+function HealthKindList({ group, entries, action, ...opens }: { group: HealthGroup; entries: Entries; action?: RowAction } & Opens) {
   const t = useT();
   const heading = HEADINGS[group.kind](t);
   return (
@@ -142,7 +143,7 @@ function HealthKindList({ group, entries, action, ...opens }: { group: HealthGro
 }
 
 // A list of rows, a step at a time.
-function HealthRows({ findings, entries, action, ...opens }: { findings: HealthFinding[]; entries: Entries; action: RowAction } & Opens) {
+function HealthRows({ findings, entries, action, ...opens }: { findings: HealthFinding[]; entries: Entries; action?: RowAction } & Opens) {
   const t = useT();
   const [shown, setShown] = useState(STEP);
   const rest = findings.length - shown;
@@ -172,7 +173,7 @@ function CanonTag({ canon }: { canon: Canon }) {
   );
 }
 
-function HealthRow({ finding, entries, onOpen, onOpenSecrets, onOpenEvent, action }: { finding: HealthFinding; entries: Entries; action: RowAction } & Opens) {
+function HealthRow({ finding, entries, onOpen, onOpenSecrets, onOpenEvent, action }: { finding: HealthFinding; entries: Entries; action?: RowAction } & Opens) {
   const t = useT();
   const tp = useTp();
   const entity = finding.entry ? entries.byRef.get(finding.entry.ref) : undefined;
@@ -229,9 +230,11 @@ function HealthRow({ finding, entries, onOpen, onOpenSecrets, onOpenEvent, actio
           <Lock className="size-3.5" aria-hidden="true" /> {t("Open Secrets")}
         </KitButton>
       ) : null}
-      <KitButton tone="link" data-health-action onClick={() => action.run(finding)}>
-        {action.label}
-      </KitButton>
+      {action ? (
+        <KitButton tone="link" data-health-action onClick={() => action.run(finding)}>
+          {action.label}
+        </KitButton>
+      ) : null}
     </li>
   );
 }

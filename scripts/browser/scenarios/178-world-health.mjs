@@ -185,6 +185,8 @@ export default {
       const leftSays = async () => ((await left.locator("summary").textContent().catch(() => "")) ?? "").trim();
       const leaveFirst = (name) => kind(name).locator("li").first().getByRole("button", { name: "Leave it", exact: true });
       check((await left.count()) === 0, "nothing is left alone yet, so there is no fold");
+      // The buttons wait for the host to say it keeps the choice.
+      await leaveFirst("dies-before-born").waitFor({ timeout: 30_000 });
       check((await view.getByRole("button", { name: "Leave it", exact: true }).count()) === 3 + 1 + 1 + 1 + 50, "every row offers to be left");
       if (t.viewport === "phone") {
         const box = await leaveFirst("dies-before-born").boundingBox();

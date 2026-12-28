@@ -416,6 +416,14 @@ check("every server feature flag is in the apps' features type", () => {
   assert.deepEqual(flags.filter((flag) => !typed.includes(`${flag}?: boolean`)), []);
 });
 
+check("a World Health finding is left alone only on a host that keeps the choice", () => {
+  // An older host's document has no `silences`, and drops the rows unread.
+  assert.match(source, /\n  healthSilences: true,/);
+  const panel = readFileSync(path.join(root, "src/app/workshop/world/WorldForgePanel.tsx"), "utf8");
+  assert.match(panel, /Boolean\(capabilities\) && hostOffers\(capabilities, "healthSilences"\)/);
+  assert.match(panel, /onLeave=\{keepsSilences \? leaveFinding : undefined\}/);
+});
+
 if (failures) {
   console.error(`\n${failures} capability check(s) failed.`);
   process.exit(1);

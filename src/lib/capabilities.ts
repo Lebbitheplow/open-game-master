@@ -835,6 +835,10 @@ export const SERVER_FEATURES = {
   // /export/jobs, src/lib/export/campaign-data.ts). An older host refuses the
   // format, so the dialog leaves it out there.
   campaignData: true,
+  // World Health findings left alone (src/lib/worldforge/silence.ts):
+  // `silences` in the world's document. An older host's document has none and
+  // drops the rows unread, so "Leave it" is offered only with this.
+  healthSilences: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

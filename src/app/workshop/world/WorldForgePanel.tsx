@@ -302,9 +302,12 @@ export function WorldForgePanel({
   const health = useMemo(() => (world ? worldHealth(world.doc, world.entities) : null), [world]);
   // "Leave it" and "Bring back" (src/lib/worldforge/silence.ts): one row
   // of the document's silences added or removed, saved as every slice is.
+  // Only for a host that keeps them, and has said so: an older one's
+  // document has no such slice.
+  const keepsSilences = Boolean(capabilities) && hostOffers(capabilities, "healthSilences");
   const leaveFinding = (finding: HealthFinding, left: boolean) => {
     if (!world) return;
-    const rest = world.doc.silences.filter((silence) => silence.id !== finding.id);
+    const rest = (world.doc.silences ?? []).filter((silence) => silence.id !== finding.id);
     void api.patch({ silences: left ? [...rest, { id: finding.id, ...finding.key }] : rest });
   };
   const counts: Partial<Record<View, number>> = world
@@ -454,7 +457,7 @@ export function WorldForgePanel({
                 world={world}
                 onOpen={open}
                 onOpenSecrets={() => setView("secrets")}
-                onLeave={leaveFinding}
+                onLeave={keepsSilences ? leaveFinding : undefined}
                 onOpenEvent={(id) => {
                   setEventAsked(id);
                   setView("timeline");
