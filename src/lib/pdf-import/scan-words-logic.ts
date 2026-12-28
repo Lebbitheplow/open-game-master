@@ -1,6 +1,7 @@
 import { runningText } from "./coded-font-logic.ts";
 import type { ReadPage, Run } from "./reading.ts";
 import { segmentsOf, setApart, textOf } from "./runs-logic.ts";
+import { finish } from "./slices-logic.ts";
 
 // The words of a scanned page, as the program that read the scan spelled
 // them: "ld6" for a die, "Tbe" and "comer" for The and corner, and a line of
@@ -88,6 +89,11 @@ const cased = (word: string, like: string) => {
 
 const small = (word: string) => word.toLowerCase().replace(/\u2019/g, "'");
 
+// Longer than any word of the six languages. Past it a line is a rule or a
+// run of marks, and trying every slip at every letter of one 2,000 letters
+// long held the server for half a minute.
+const LONGEST = 40;
+
 // Little words a scan runs into the next: "ofthe", "ofOtranto".
 const JOINED = /^(of|by|the|and|in|to|at|from|with|for)(?:(the|a|an|any|each|his|her|its|their|this|that)|(\p{Lu}\p{Ll}{2,}.*))$/u;
 
@@ -95,6 +101,7 @@ function mendWord(whole: string, words: Vocabulary): string {
   // "Tiamat^s", "worm*s".
   const text = whole.replace(/(\p{L}{2})[\^*]s$/u, "$1's");
   const word = small(text);
+  if (word.length > LONGEST) return whole;
   if ((word.match(/\p{L}/gu)?.length ?? 0) < 2 || words.knows(word) || new Set(word).size < 3) return text;
   const joined = JOINED.exec(text);
   if (joined) return `${joined[1]} ${joined[2] ?? joined[3]}`;
@@ -104,10 +111,11 @@ function mendWord(whole: string, words: Vocabulary): string {
   return meant ? cased(meant + tail, text) : text;
 }
 
-const WORD = /[\p{L}\p{N}\u20ac$|!^*.'\u2019]*\p{L}[\p{L}\p{N}\u20ac$|!^*.'\u2019]*/gu;
+const WORD = /[\p{L}\p{N}\u20ac$|!^*.'\u2019]+/gu;
 
 export function mendWords(text: string, words: Vocabulary): string {
   return mendNumbers(text).replace(WORD, (whole) => {
+    if (!/\p{L}/u.test(whole)) return whole;
     // Dice, and an address on the web.
     if (/^\d*d\d+$|\.\p{L}+\.|\.(?:com|org|net|nl|uk)$/iu.test(whole)) return whole;
     const [, before, word, after] = /^([.'\u2019!|*^$]*)(.*?)([.'\u2019!|*^$]*)$/u.exec(whole)!;
@@ -137,7 +145,7 @@ function orcs(words: string[], row: string, page: string): string[] {
 // A word as words are spelled: letters, one case or capitals first, with
 // enough vowels in it to be said.
 const SPELLED = /^(?:(?:\p{Lu}?\p{Ll}+){1,3}|\p{Lu}+)(?:['\u2019](?:\p{Lu}?\p{Ll}+|\p{Lu}+))*$/u;
-const spelled = (word: string) => SPELLED.test(word) && (word.length < 4 || (word.match(/[aeiouy\u00e0-\u00ff]|[^\u0000-\u024f]/giu)?.length ?? 0) >= word.length / 5);
+const spelled = (word: string) => word.length <= LONGEST && SPELLED.test(word) && (word.length < 4 || (word.match(/[aeiouy\u00e0-\u00ff]|[^\u0000-\u024f]/giu)?.length ?? 0) >= word.length / 5);
 
 // Whether a line of a scan has words on it at all.
 export function legible(text: string, { knows, shaped }: Vocabulary): boolean {
@@ -171,17 +179,31 @@ export function legible(text: string, { knows, shaped }: Vocabulary): boolean {
 // ---- the page ----
 
 // The words the book itself uses over and over: its people and places.
-function bookWords(pages: ReadPage[]): (word: string) => boolean {
+function* bookWords(pages: ReadPage[]): Generator<void, (word: string) => boolean> {
   const seen = new Map<string, number>();
-  for (const page of pages) for (const run of page.runs) for (const word of run.s.match(/\p{L}[\p{L}'\u2019]+/gu) ?? []) if (spelled(word)) seen.set(small(word), (seen.get(small(word)) ?? 0) + 1);
+  for (const page of pages) {
+    yield;
+    for (const run of page.runs) for (const word of run.s.match(/\p{L}[\p{L}'\u2019]+/gu) ?? []) if (spelled(word)) seen.set(small(word), (seen.get(small(word)) ?? 0) + 1);
+  }
   return (word) => (seen.get(word) ?? 0) >= 4;
 }
 
-export function mendScans(pages: ReadPage[], words: Vocabulary): ReadPage[] {
+// Yields between pages (slices-logic.ts): a scanned hardcover is two seconds
+// of work, which in one piece would stop every table on the server.
+export function* mendScansWork(pages: ReadPage[], words: Vocabulary): Generator<void, ReadPage[]> {
   if (!pages.some((page) => isScanned(page) && page.runs.length)) return pages;
-  const own = bookWords(pages);
+  const own = yield* bookWords(pages);
   const either: Vocabulary = { ...words, knows: (word) => words.knows(word) || own(word) };
-  return pages.map((page) => (isScanned(page) ? { ...page, runs: mendRuns(page.runs, either) } : page));
+  const out: ReadPage[] = [];
+  for (const page of pages) {
+    yield;
+    out.push(isScanned(page) ? { ...page, runs: mendRuns(page.runs, either) } : page);
+  }
+  return out;
+}
+
+export function mendScans(pages: ReadPage[], words: Vocabulary): ReadPage[] {
+  return finish(mendScansWork(pages, words));
 }
 
 function mendRuns(runs: Run[], vocabulary: Vocabulary): Run[] {
