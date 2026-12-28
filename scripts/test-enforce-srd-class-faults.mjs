@@ -685,7 +685,7 @@ await test("A creature back from the lower planes can be struck again", async ()
   assert.equal(out.ok, true, out.error);
 });
 
-const { patchEnemyConditions } = await import("../src/lib/db/encounters.ts");
+const { patchEnemyConditions, saveEncounter } = await import("../src/lib/db/encounters.ts");
 // Each held by the spell named, cast by the other side.
 const holdBoth = (t, friend, foe, condition, spell) => {
   t.patch(friend, { conditions: [condition], conditionMeta: { [condition]: { spell, source: foe.id } } });
@@ -791,6 +791,26 @@ await test("A surprised party's lost round starts their turns too, and round 2 s
   await open(t, { surprised: "party" });
   assert.equal(t.world.encounter().round, 2);
   assert.equal(t.sheet(who).currentHp, 24, "one Survivor for the lost turn, one for round 2's");
+});
+
+await test("A foe its first turn burned to death is not told to act", async () => {
+  const { resetInitiative } = await import("../src/lib/dm/initiative.ts");
+  for (const surprised of [false, true]) {
+    const t = await rig.table();
+    const who = t.hero({ class: "fighter", level: 5 });
+    await open(t, { ahead: true, foes: 2 });
+    const [burning, other] = t.world.enemies();
+    t.kit.setEnemy(burning.id, { currentHp: 1, conditions: ["burning"] });
+    t.world.dice(20, 20);
+    resetInitiative(t.world.campaign());
+    if (surprised) saveEncounter({ ...t.world.encounter(), surprisedIds: [who.id] });
+    const rolled = await t.roll(who, { kind: "initiative" }, [2]);
+    assert.equal(rolled.ok, true, rolled.error);
+    assert.equal(t.enemy(burning).status, "dead");
+    const said = JSON.stringify(rolled.out.result);
+    assert.match(said, new RegExp(`${other.displayName} acts (first|now)`));
+    assert.doesNotMatch(said, new RegExp(`${burning.displayName} (and|acts?|each|comes?) `));
+  }
 });
 
 await test("Shield cast at a foe ahead of them ends as their first turn begins, and the reaction is back", async () => {

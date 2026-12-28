@@ -992,7 +992,9 @@ function placeInitiativeRoll(
   }
   // Enemies ahead of the first character: a person plays them before the
   // floor opens (src/lib/dm/enemies-due.ts).
-  holdForEnemies(campaign, encounter, first.enemiesPassed);
+  // The ones who can still act, read now their turns have begun: the first
+  // turns may have dropped one.
+  const due = holdForEnemies(campaign, encounter, first.enemiesPassed);
   publishEncounter(campaignId);
   if (campaign) {
     for (const passedCharacterId of first.pcsPassed) {
@@ -1003,7 +1005,7 @@ function placeInitiativeRoll(
     }
   }
 
-  const actFirst = first.enemiesPassed
+  const actFirst = due
     .map((enemyId) => enemiesById.get(enemyId)?.displayName)
     .filter(Boolean);
   const current = encounter.order[encounter.turnIndex];
@@ -1046,7 +1048,7 @@ function openAfterAmbush(
   if (campaign && !beginFirstTurns(campaign, encounter, enemies, true)) {
     return `Combat begins. Initiative order: ${describeOrder(encounter)}. The party was surprised, and what the first turns brought ended the fight at once: narrate that.`;
   }
-  holdForEnemies(campaign, encounter, [...ambushers.map((enemy) => enemy.id), ...first.enemiesPassed]);
+  const due = holdForEnemies(campaign, encounter, [...ambushers.map((enemy) => enemy.id), ...first.enemiesPassed]);
   publishEncounter(campaignId);
   if (campaign) {
     for (const passedCharacterId of first.pcsPassed) {
@@ -1054,13 +1056,14 @@ function openAfterAmbush(
     }
   }
   const current = encounter.order[encounter.turnIndex];
-  const names = ambushers.map((enemy) => enemy.displayName);
+  const names = ambushers.filter((enemy) => due.includes(enemy.id)).map((enemy) => enemy.displayName);
   const ahead = first.enemiesPassed
+    .filter((enemyId) => due.includes(enemyId))
     .map((enemyId) => enemiesById.get(enemyId)?.displayName)
     .filter(Boolean);
-  return `Combat begins. Initiative order: ${describeOrder(encounter)}. The party was surprised and lost round 1: ${
-    names.join(" and ")
-  } ${names.length === 1 ? "acts" : "each act"} now, call enemy_attack for each.${
+  return `Combat begins. Initiative order: ${describeOrder(encounter)}. The party was surprised and lost round 1${
+    names.length ? `: ${names.join(" and ")} ${names.length === 1 ? "acts" : "each act"} now, call enemy_attack for each.` : "."
+  }${
     ahead.length
       ? ` ${ahead.join(" and ")} ${ahead.length === 1 ? "comes" : "come"} before ${current?.name} in the order and ${ahead.length === 1 ? "acts" : "act"} a second time, for round 2.`
       : ""
