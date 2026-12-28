@@ -203,6 +203,7 @@ import { ENEMY_TURNS_CUE, enemiesDue, enemiesOwedTurn, holdForEnemies, noteLostT
 import { closeHitsAtTurnEnd } from "@/lib/dm/last-hit";
 import { recordEnemyTurnEnds } from "@/lib/dm/last-save";
 import { approachForCompanion } from "@/lib/dm/companion-approach";
+import { tacticsLine } from "@/lib/dm/tactics-logic";
 import { toolError, badArguments, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { swallowTurnEnd } from "@/lib/dm/swallow";
@@ -670,6 +671,10 @@ function handleStartEncounter(
         }
       : {}),
     ...(again && "note" in again ? { again: again.note } : {}),
+    // How its creatures fight, where their author said (tactics-logic.ts):
+    // the game state of this turn was built before the fight existed, and
+    // the enemies may act in it.
+    ...(tacticsLine(enemies) ? { tactics: tacticsLine(enemies) } : {}),
     // Hostile, here, and left out of the roster: said while the opening is
     // still to be told (issue 1567).
     ...(outside.length ? { notInThisFight: notInFightLine(outside) } : {}),

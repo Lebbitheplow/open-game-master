@@ -928,6 +928,82 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// How a Workshop creature fights (issue 1500; src/lib/dm/tactics-logic.ts):
+// the same busiest table, in a fight nobody prepared where every enemy says
+// how it fights at the full length the Workshop allows and no two say the
+// same, which is the most the line ever holds: it is cut at the length of a
+// prepared fight's notes. A fight of creatures that say nothing is the plain
+// table: it carries no line, so the field costs it nothing.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const { MONSTER_TACTICS_MAX, tacticsLine } = await import("../src/lib/dm/tactics-logic.ts");
+  const { TEMPLATE_NOTES_MAX } = await import("../src/lib/dm/encounter-template-logic.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const SAID = ["Shoots from the treeline and falls back", "Goes for whoever is casting and will not", "Keeps to the high ground and waits there", "Runs for the gate when the first one falls"].map((start) =>
+    `${start} ${"until the party closes, then draws steel ".repeat(6)}`.slice(0, MONSTER_TACTICS_MAX - 1).trimEnd().concat("."),
+  );
+  const measure = async (said) => {
+    const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+    const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+    model.pointAt(tableWorld);
+    await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+    if (said) {
+      // As a fight's copy of a Workshop creature holds it: on its block.
+      const write = getDatabase().prepare("UPDATE encounter_enemies SET stat_json = json_set(stat_json, '$.tactics', ?) WHERE id = ?");
+      listEnemies(tableWorld.encounter().id).forEach((enemy, index) => write.run(SAID[index % SAID.length], enemy.id));
+    }
+    const fielded = listEnemies(tableWorld.encounter().id);
+    const line = tacticsLine(fielded);
+    model.script([reply({ text: "The moment holds. What do you do?" })]);
+    await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+    const first = model.requests.find((body) => Array.isArray(body.tools));
+    const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+    const sent = first ? JSON.stringify(first.messages) : "";
+    const inJson = JSON.stringify(line).slice(1, -1);
+    const measured = {
+      profile: turn?.contextTrace?.profile?.name,
+      error: String(turn?.error ?? "").slice(0, 200),
+      need: first ? requestTokens(first.messages, first.tools) : null,
+      offered: first ? names(first.tools) : [],
+      enemies: fielded.length,
+      line,
+      carries: Boolean(line) && sent.includes(inJson),
+      // Anything of it anywhere else in the call (an enemy's own line, say).
+      elsewhere: line ? sent.split(inJson).join("").includes("until the party closes") : sent.includes("How these creatures fight"),
+      // The same call with the line taken out, read off one table (two
+      // tables' fights differ by chance: the prepared-fight-notes row).
+      needWithout: first && line ? requestTokens(JSON.parse(sent.split(inJson).join("")), first.tools) : null,
+    };
+    tableWorld.close();
+    return measured;
+  };
+  const plain = await measure(false);
+  const told = await measure(true);
+  const added = told.need === null || told.needWithout === null ? null : told.need - told.needWithout;
+  const said = estimateTokens(told.line);
+  const spare = told.need === null ? null : window - REPLY_FLOOR - told.need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a fight where all ${told.enemies} enemies say how they fight at full length: call ${told.need} tokens (${plain.need} with none saying it, ${added} added; the line itself is ${said}), ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:monster-tactics", () => {
+    assert.equal(plain.profile, "lean", `a ${window} window plays on the trimmed profile: ${plain.error}`);
+    assert.equal(told.profile, "lean", `a ${window} window plays on the trimmed profile: ${told.error}`);
+    assert.ok(plain.need !== null && told.need !== null, `a turn was refused for room: ${plain.error} ${told.error}`);
+    assert.equal(plain.line, "", "creatures that say nothing write a line");
+    assert.equal(plain.elsewhere, false, "a fight of creatures that say nothing carries the line's words");
+    assert.equal(told.carries, true, "how the creatures fight is in the first call of the turn");
+    assert.equal(told.elsewhere, false, "it is said once, in its own line");
+    assert.ok(told.line.endsWith("..."), "four kinds at full length are cut to the length of a fight's notes");
+    assert.ok(told.line.length <= TEMPLATE_NOTES_MAX + 110, `the line is ${told.line.length} characters`);
+    assert.deepEqual(told.offered, plain.offered, "the line costs the call a tool");
+    assert.ok(added <= said + 16, `the line added ${added} tokens to the call; the line itself is ${said}`);
+    assert.ok(spare >= 1_500, `with the line the call is ${told.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 model.close();
 process.env.OPENAI_COMPAT_CONTEXT = "16384";
 
