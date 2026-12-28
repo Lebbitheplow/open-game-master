@@ -85,9 +85,9 @@ import { turnWords } from "@/lib/battlemap/turn-words";
 // the box is always there to type in instead.
 
 const COLLAPSED_KEY = "odm:hand-collapsed";
-// The phone desk's drawer keeps its own fold: a table opened on a phone has
-// the story above the box and the Hand in one strip, and opening it there
-// says nothing of the cards on the board's dock (Hand.tsx drawer).
+// The phone desk's drawer keeps its own fold: a card played there puts the
+// Hand away for the story above it, which says nothing of the cards on the
+// board's dock (Hand.tsx drawer).
 const TABLE_COLLAPSED_KEY = "odm:hand-collapsed-table";
 const STORE_EVENT = "odm-hand-store";
 // The committed card's beats, in step with hand.css and hand-motion.css: the
@@ -485,29 +485,31 @@ function HandInner({
   const notice = liveNotice(noticeEntry, noticeKey);
   const noticeRef = useRef<HTMLParagraphElement>(null);
 
-  // What the commit's beat reads when it ends, not the render that started
-  // it: a card raised again by then keeps the fan out.
-  const pickedIdRef = useRef<string | null>(null);
-  useEffect(() => {
-    pickedIdRef.current = pickedId;
-  }, [pickedId]);
   // A card's beat belongs to the page it played on: unmounting takes its timer.
   useEffect(() => () => window.clearTimeout(playedTimer.current), []);
 
-  // The phone's Table tab is the drawer: the desk's Hand waits in one strip
-  // until the reader opens it, and folds itself after a card so the answer it
-  // drew can be read. The board's dock keeps its cards (inDesk is the desk).
+  // The phone's Table tab is the drawer: the desk's Hand folds itself into one
+  // strip after a card, so the answer it drew can be read, and waits there
+  // until the reader opens it. The board's dock keeps its cards (inDesk is the
+  // desk).
   const drawer = usePhone() && inDesk;
   const foldKey = drawer ? TABLE_COLLAPSED_KEY : COLLAPSED_KEY;
   // Put away until the reader says otherwise where the open cards would leave
   // them no board; once they have shown or hidden the Hand, that choice holds.
-  // The drawer has its own key and, with no choice saved, starts put away.
   const covers = useHandCoversBoard();
-  const collapsed = useSyncExternalStore(subscribeStore, () => readFlag(foldKey, drawer ? true : covers), () => false);
+  const collapsed = useSyncExternalStore(subscribeStore, () => readFlag(foldKey, covers), () => false);
   // Once per account, like the tours (issue #306): only a definite "not
   // finished" from the account shows it unasked.
   const tutorialFinished = useTourFinished(HAND_TUTORIAL_ID);
   const [tutorialAsked, setTutorialAsked] = useState(false);
+  // What a card's beat reads when it ends, not the render that started it:
+  // whether the reader is at the Hand again by then (a card raised or read, a
+  // group or the other cards open, the Hand being customized, its help asked
+  // for), which keeps it out, and whether it is still the drawer's.
+  const beatEnd = useRef({ busy: false, drawer: false });
+  useEffect(() => {
+    beatEnd.current = { busy: Boolean(pickedId || readId || openGroupId || moreOpen || arranging || tutorialAsked), drawer };
+  }, [pickedId, readId, openGroupId, moreOpen, arranging, tutorialAsked, drawer]);
   const showTutorial = !boardNative && !collapsed && (tutorialAsked || (tutorialFinished === false && myTurn));
 
   // A card that stopped being playable (the turn moved on) drops out of aim.
@@ -910,9 +912,12 @@ function HandInner({
       playedTimer.current = window.setTimeout(() => {
         setPlayed(null);
         // The drawer waits again once the card just played has left, so the
-        // reply it drew has the story to itself. A card raised in the meantime
-        // keeps the fan out.
-        if (drawer && !pickedIdRef.current) foldFan();
+        // reply it drew has the story to itself.
+        if (!drawer || beatEnd.current.busy) return;
+        // The board was opened meanwhile: its cards stay out, and the fold is
+        // only noted for the desk.
+        if (beatEnd.current.drawer) foldFan();
+        else writeFlag(foldKey, true);
       }, PLAYED_MS);
     } catch {
       say(t("Could not reach the server.", { context: "table.unreachable" }));
@@ -920,7 +925,7 @@ function HandInner({
       commitBusy.current = false;
       setSending(false);
     }
-  }, [picked, raised, sheet, sending, sentence, campaignId, aim, attachedRiders, choices, signature, setPending, onReactionSent, boardName, setInput, clearAim, say, toComposer, inputBlocked, blockedReason, boardNative, turnHeld, turnAnswering, t, suggestAsking, clearSuggest, noticeKey, drawer, foldFan]);
+  }, [picked, raised, sheet, sending, sentence, campaignId, aim, attachedRiders, choices, signature, setPending, onReactionSent, boardName, setInput, clearAim, say, toComposer, inputBlocked, blockedReason, boardNative, turnHeld, turnAnswering, t, suggestAsking, clearSuggest, noticeKey, drawer, foldKey, foldFan]);
 
   const nativePanel = useMemo<BoardPanel | null>(() => {
     if (!boardNative) return null;

@@ -1,7 +1,8 @@
 // A fight on a phone's Table tab left the chronicle 72 px: the Hand took the
-// rest, so a played card's answer stayed unseen. The desk's Hand now waits in
-// one strip, opens from all of it, and folds after a card. The board's dock
-// keeps its cards, and a first visit starts in the strip.
+// rest, so a played card's answer stayed unseen. The desk's Hand is out on a
+// first visit, folds into one strip after a card and opens again from all of
+// it, and stays out for a reader who is customizing it when the card's beat
+// ends. The board's dock keeps its cards.
 import { axeViolations, check, eventually, openPanelTab, untilStill } from "../lib.mjs";
 
 const HAND = 'section[aria-label="Your hand"]';
@@ -11,18 +12,6 @@ const scenario = {
   viewports: ["phone"],
   async run(t) {
     const { page, root, ids } = t;
-    // A first visit has no saved fold; newContext opens it for the scenarios
-    // that play here.
-    await page.addInitScript(() => {
-      try {
-        localStorage.removeItem("odm:hand-collapsed-table");
-      } catch {
-        // A page with no storage starts from the strip anyway.
-      }
-    });
-    // The app's shell is already loaded, so a page script never runs; take the
-    // key from the storage its screens share.
-    if (t.app) await page.evaluate(() => localStorage.removeItem("odm:hand-collapsed-table"));
     await t.open(`/campaigns/${ids.campaignId}`);
     // The fight opens on the board; open it, wait for its Hand, then leave for
     // the desk.
@@ -67,9 +56,17 @@ const scenario = {
       else await page.mouse.click(at.x, at.y);
     };
 
+    // A first visit has no saved fold, and the cards are out.
+    await eventually(async () => (await cards.count()) >= 3, { timeoutMs: 30_000, label: "the cards out on a first visit" });
+    check((await hand.getAttribute("data-folded")) === null, "a first visit does not start in the strip");
+    const saved = await page.evaluate(() => localStorage.getItem("odm:hand-collapsed-table"));
+    check(saved === null, `nothing is saved before the reader folds the Hand (${saved})`);
+    await untilStill(page);
+    await t.shot("table-first-visit");
+    await t.tap(fold);
     await eventually(async () => (await hand.getAttribute("data-folded")) === "true", {
-      timeoutMs: 30_000,
-      label: "the Hand waiting in its strip",
+      timeoutMs: 15_000,
+      label: "the Hand put away in its strip",
     });
     await untilStill(page);
 
@@ -127,16 +124,19 @@ const scenario = {
       label: "the cards back out in the desk",
     });
     const dodge = page.locator(`${root}.session-compose-hand .hand-card[data-card-id="basic:dodge"]`).locator("visible=true").first();
-    if (!(await dodge.count())) {
-      // A full hand folds its basic actions into one group.
-      const actions = page.locator(`${root}.session-compose-hand`).getByRole("button", { name: /^Actions:/ }).first();
-      await eventually(() => actions.count(), { timeoutMs: 15_000, label: "the actions group in the hand" });
-      await t.tap(actions);
-    }
-    await eventually(() => dodge.count(), { timeoutMs: 15_000, label: "the Dodge card in the hand" });
-    await t.tap(dodge);
     const play = page.locator(`${root}.hand-aim`).getByRole("button", { name: "Dodge", exact: true });
-    await eventually(() => play.count(), { timeoutMs: 15_000, label: "the Dodge card raised in the aim bar" });
+    const playDodge = async () => {
+      if (!(await dodge.count())) {
+        // A full hand folds its basic actions into one group.
+        const actions = page.locator(`${root}.session-compose-hand`).getByRole("button", { name: /^Actions:/ }).first();
+        await eventually(() => actions.count(), { timeoutMs: 15_000, label: "the actions group in the hand" });
+        await t.tap(actions);
+      }
+      await eventually(() => dodge.count(), { timeoutMs: 15_000, label: "the Dodge card in the hand" });
+      await t.tap(dodge);
+      await eventually(() => play.count(), { timeoutMs: 15_000, label: "the Dodge card raised in the aim bar" });
+      await t.tap(play);
+    };
     const posted = [];
     // Answered here so the world does not move.
     await page.route("**/actions", async (route) => {
@@ -144,7 +144,24 @@ const scenario = {
       await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true }) });
     });
     try {
-      await t.tap(play);
+      // Customizing the Hand while the card leaves is being at the Hand: it
+      // stays out, and folds after the next card once that is closed.
+      const customize = hand.getByRole("button", { name: "Customize your hand", exact: true });
+      const arrange = page.getByRole("dialog", { name: "Customize your hand" });
+      await playDodge();
+      await eventually(() => posted.length === 1, { timeoutMs: 15_000, label: "the first card sent" });
+      await t.tap(customize);
+      await eventually(() => arrange.count(), { timeoutMs: 15_000, label: "the Hand's own settings open" });
+      // The card's beat is 1240 ms and the fold's 420 (Hand.tsx).
+      await page.waitForTimeout(2_500);
+      check((await hand.getAttribute("data-folded")) === null, "the Hand does not fold while it is being customized");
+      check((await arrange.count()) === 1, "the Hand's settings stay open past the card's beat");
+      await t.shot("table-customizing");
+      await page.keyboard.press("Escape");
+      await eventually(async () => (await arrange.count()) === 0, { timeoutMs: 15_000, label: "the Hand's settings closed" });
+      posted.length = 0;
+
+      await playDodge();
       await eventually(async () => (await hand.getAttribute("data-folded")) === "true", {
         timeoutMs: 20_000,
         label: "the drawer folding after the card",

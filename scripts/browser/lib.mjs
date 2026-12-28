@@ -270,13 +270,6 @@ export async function newContext(browser, viewport, { app, toursSeen = true }) {
   await context.addInitScript((keys) => {
     try {
       for (const key of keys) localStorage.setItem(key, "done");
-      // The phone's Table tab keeps its Hand in a drawer (Hand.tsx usePhone):
-      // one strip until the reader opens it, and a scenario that plays a card
-      // there would find it shut. "0" is a table someone already opened, the
-      // state every scenario but the drawer's own expects;
-      // 186-phone-hand-drawer removes the key to read what a first visit
-      // starts with.
-      localStorage.setItem("odm:hand-collapsed-table", "0");
     } catch {
       // A page with no storage shows its tour, and settle() closes it.
     }
