@@ -11,7 +11,8 @@ import { CANON_STATES, newId, type Calendar, type WorldEvent } from "@/lib/world
 import { absoluteYear, formatYear, lifespan, lifespanIssue, sortEvents } from "@/lib/worldforge/time";
 import type { WorldApi, WorldState } from "./useWorld";
 import { EntityAvatar, EntityPicker, typeOf } from "./world-ui";
-import { TimelineChapters } from "./TimelineChapters";
+import { ChapterCard, ClockYearsLine, TimelineChapters, useTimelineStory } from "./TimelineChapters";
+import { timelineLine } from "@/lib/worldforge/chapter-dates";
 import { useT, useTp } from "@/lib/locale";
 
 // The timeline, after WorldForge's: calendars are reckonings, each with an
@@ -24,8 +25,8 @@ const blankEvent = (calendarId: string): WorldEvent => ({ id: "", title: "", bod
 // `openEvent` is an event another view asked for by its id (a World Health
 // row): its form opens in its place on the line, and `onOpenedEvent` tells
 // the panel the ask was taken, so coming back to the Timeline later opens
-// nothing. `chaptersOf`: at a table, the campaign whose chapters close the
-// line.
+// nothing. `chaptersOf`: at a table, the campaign whose chapters stand on
+// the line at their year, or close it in a band (chapter-dates.ts).
 export function TimelineView({ api, world, onOpen, openEvent, onOpenedEvent, chaptersOf, chaptersKey }: { api: WorldApi; world: WorldState; onOpen: (ref: string) => void; openEvent?: string | null; onOpenedEvent?: () => void; chaptersOf?: string; chaptersKey?: string }) {
   const t = useT();
   const tp = useTp();
@@ -38,6 +39,8 @@ export function TimelineView({ api, world, onOpen, openEvent, onOpenedEvent, cha
   const byRef = useMemo(() => new Map(entities.map((entity) => [entity.ref, entity])), [entities]);
   const events = sortEvents(doc.events, doc.calendars);
   const eras = [...new Set(doc.events.map((event) => event.era).filter(Boolean))];
+  const story = useTimelineStory({ campaignId: chaptersOf, api, world, onOpenEvent: setEditing, refreshKey: chaptersKey });
+  const line = timelineLine(events, story.placed, doc.calendars);
 
   async function saveEvent(event: WorldEvent) {
     const id = event.id || newId("ev");
@@ -84,6 +87,7 @@ export function TimelineView({ api, world, onOpen, openEvent, onOpenedEvent, cha
       <p className="text-[11px] text-stone-500">
         {t("These calendars date the world's history. The table's own clock (the day and hour in play) runs on its own and is set from the session; nothing here moves it. The GM reads an event when the people or places it names are in play.")}
       </p>
+      {chaptersOf ? <ClockYearsLine story={story} world={world} /> : null}
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="eyebrow text-[10px] text-amber-400/80">{tp("{count} event", "{count} events", { count: events.length })}</h3>
@@ -94,8 +98,19 @@ export function TimelineView({ api, world, onOpen, openEvent, onOpenedEvent, cha
       {editing && !editing.id ? <EventForm event={editing} world={world} eras={eras} onSave={saveEvent} onCancel={() => setEditing(null)} /> : null}
 
       <ol className="relative flex flex-col gap-2 border-l border-amber-500/25 pl-5 motion-rule" aria-label={t("Timeline")}>
-        {events.length === 0 ? <li className="text-sm text-stone-500">{t("Nothing has happened yet.")}</li> : null}
-        {events.map((event, index) => {
+        {line.length === 0 ? <li className="text-sm text-stone-500">{t("Nothing has happened yet.")}</li> : null}
+        {line.map((item) => {
+          if (item.kind === "chapter") {
+            const { row, when } = item.chapter;
+            return (
+              <li key={row.id} className="relative" data-chapter={row.index}>
+                <span className="absolute -left-[1.62rem] top-3.5 size-2.5 rotate-45 border border-amber-400/70 bg-stone-950" aria-hidden="true" />
+                <ChapterCard row={row} when={when} story={story} world={world} onOpenEvent={setEditing} />
+              </li>
+            );
+          }
+          const { event } = item;
+          const index = events.indexOf(event);
           const header = headers[index];
           const year = formatYear(event.when, doc.calendars);
           const at = absoluteYear(event.when, doc.calendars);
@@ -153,7 +168,7 @@ export function TimelineView({ api, world, onOpen, openEvent, onOpenedEvent, cha
           );
         })}
       </ol>
-      {chaptersOf ? <TimelineChapters campaignId={chaptersOf} api={api} world={world} onOpenEvent={setEditing} refreshKey={chaptersKey} /> : null}
+      {chaptersOf ? <TimelineChapters story={story} world={world} onOpenEvent={setEditing} /> : null}
     </div>
   );
 }

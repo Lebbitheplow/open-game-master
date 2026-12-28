@@ -329,6 +329,11 @@ export function addPlayColumns(db: SqliteDatabase) {
     ["embedding", `BLOB`],
     // The in-world date the chapter closed on, for the timeline.
     ["clock_label", `TEXT NOT NULL DEFAULT ''`],
+    // The clock's moment it closed on, in minutes (src/lib/dm/calendar.ts
+    // Instant): what places the chapter among the world's years
+    // (src/lib/worldforge/chapter-dates.ts). NULL on a chapter closed
+    // before it was kept, which no label can be read back into a moment.
+    ["clock_instant", `INTEGER`],
   ]);
 
   addColumns("world_facts", [
