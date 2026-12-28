@@ -4095,7 +4095,7 @@
     "lib/pdf-import/picture-kind-logic.ts#whole": [["parse",1,"the rulebook's words gathered for reading scans; names no record"]],
     "lib/pdf-import/scan-words-logic.ts#keyed": [["parse",3,"the spelling of a scanned page's words put right letter by letter against known words; names no record"]],
     "lib/pdf-import/scan-words-logic.ts#whole-single": [["parse",1,"the spelling of a scanned page's words put right letter by letter against known words; names no record"]],
-    "lib/pdf-import/scan-words-logic.ts#partial": [["parse",33,"the spelling of a scanned page's words put right letter by letter against known words; names no record"]],
+    "lib/pdf-import/scan-words-logic.ts#partial": [["parse",34,"the spelling of a scanned page's words put right letter by letter against known words; names no record"]],
     "lib/pdf-import/scan-words-logic.ts#first": [["parse",1,"the spelling of a scanned page's words put right letter by letter against known words; names no record"]],
     "lib/pdf-import/scan-words-logic.ts#whole": [["parse",1,"the spelling of a scanned page's words put right letter by letter against known words; names no record"]],
     "lib/pdf-import/scan-words-logic.ts#normalizer": [["parse",1,"the spelling of a scanned page's words put right letter by letter against known words; names no record"]],
