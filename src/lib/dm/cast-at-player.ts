@@ -2,6 +2,7 @@ import { blowWeightAfter } from "@/lib/dm/blow-weight-logic";
 import { randomUUID } from "node:crypto";
 import { actionUsed, effectUsed, foeTarget, namedUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { laidBeside } from "@/lib/srd/spell-choice-extras";
+import { cursedPart } from "@/lib/dm/creature-spell-hit";
 import { hitPointsNow, shrinkMaximum, speakDeath, unmovedByWord, wordOfDeath } from "@/lib/dm/creature-word";
 import { withstoodMark, withstoodProblem } from "@/lib/dm/spell-withstood";
 import { canAct } from "@/lib/dm/can-act";
@@ -338,14 +339,16 @@ function autoSpellAtPlayer(
   const hitLog = openLastHit(campaign.id, sheet.id);
   const outcome = castDamage(campaign, turn, caster, spell, sheetTarget(sheet), { dice: cast.damage, type: cast.damageType });
   const shielded = isNamed(spell, "magic missile") && (getSheetById(sheet.id) ?? sheet).conditions.some((entry) => isConditionNamed(entry, "shielded"));
-  const dealt = shielded ? 0 : Math.max(0, outcome.total);
+  const cursed = shielded || outcome.total <= 0 ? null : cursedPart(campaign, turn, use, sheet);
+  const dealt = shielded ? 0 : Math.max(0, outcome.total) + (cursed?.amount ?? 0);
   // A spell of two types: each part meets the character's defences on its
   // own, as one wound (a save spell's parts below). It landed as the first.
   const [, secondDice] = cast.damage && cast.damageType ? (splitDamageExpression(cast.damage, cast.secondType) ?? []) : [];
   const secondRolled = secondDice && cast.damageType && cast.secondType ? secondTypeShare(outcome, cast.damageType, { dice: secondDice, type: cast.secondType }) : null;
-  const parts = secondRolled !== null && cast.damageType && cast.secondType
+  const split = secondRolled !== null && cast.damageType && cast.secondType
     ? [{ amount: Math.max(0, outcome.total - secondRolled), type: cast.damageType }, { amount: secondRolled, type: cast.secondType }]
     : null;
+  const parts = cursed ? [...(split ?? [{ amount: outcome.total, type: cast.damageType ?? "" }]), cursed] : split;
   const hpBefore = (getSheetById(sheet.id) ?? sheet).currentHp;
   const applied =
     dealt > 0 && parts
@@ -754,7 +757,14 @@ function castAtPlayer(
       // With what a success would have spared, for a save turned after it
       // landed (save-turned.ts): the same half-or-none rule, read as made.
       const onSuccess = saveDamageTaken({ total: outcome.total, saved: true, halfOnSave, ability, sheet }).damage;
-      const spared = saved ? 0 : Math.max(0, dealt - (trapWard ? Math.floor(onSuccess / 2) : onSuccess));
+      let spared = saved ? 0 : Math.max(0, dealt - (trapWard ? Math.floor(onSuccess / 2) : onSuccess));
+      const cursed = args.spell ? cursedPart(campaign, turn, use, sheet) : null;
+      if (cursed) {
+        typedParts = [...(typedParts ?? [{ amount: dealt, type: damageType ?? "" }]), cursed];
+        dealt += cursed.amount;
+        // A success that takes no damage takes none of the curse's either.
+        spared += !saved && onSuccess <= 0 ? cursed.amount : 0;
+      }
       if (use?.enemy) noteSaveDamage(campaign.id, sheet.id, use.enemy.id, dealt, damageType ?? "", Boolean(use.spell ?? args.spell), spared);
       const reason = `${source} (${ability.toUpperCase()} save ${saved ? "succeeded" : "failed"})`;
       // Kept for a reaction to damage taken (last-hit.ts openEffect): a save's
@@ -765,9 +775,9 @@ function castAtPlayer(
       const effect = openEffect(campaign.id, sheet.id);
       const hpBefore = (getSheetById(sheet.id) ?? sheet).currentHp;
       const applied = disintegrates
-        ? applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { amount: dealt, type: damageType, magical: true, disintegrate: true, reason })
+        ? applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { amount: dealt, type: damageType, ...(typedParts ? { parts: typedParts } : {}), magical: true, disintegrate: true, reason })
         : floor
-        ? applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { amount: dealt, type: damageType, magical: true, spell: true, floor, reason })
+        ? applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { amount: dealt, type: damageType, ...(typedParts ? { parts: typedParts } : {}), magical: true, spell: true, floor, reason })
         : typedParts
           ? applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, {
               amount: dealt,

@@ -11,6 +11,7 @@ import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { AFTER_CAST, EMPOWERED, HEIGHTENED, PREFIX, SEEKING, TWINNED, charismaCount, isMark, paid, twinPlan, type TwinAsk } from "@/lib/dm/mt-srd-metamagic-logic";
+import { untilTurnEnd } from "@/lib/dm/turn-end";
 import { textKey } from "@/lib/language/text-logic";
 import { optionsOfKind } from "@/lib/srd/options";
 
@@ -113,6 +114,26 @@ export function takeSeeking(campaign: Pick<Campaign, "id">, casterId: string): b
   }
   write(campaign, casterId, (conditions) => conditions.filter((entry) => textKey(entry) !== SEEKING));
   return true;
+}
+
+// Slow holds the spell back until the caster's next turn (slow-cast.ts): what
+// was paid for it waits with it. The mark's one round ran out before that
+// turn came, and the spell was completed without what its points bought.
+export function holdCastMarks(campaign: Pick<Campaign, "id">, casterId: string) {
+  const sheet = getSheetById(casterId);
+  const waiting = sheet ? sheet.conditions.filter(isMark) : [];
+  if (!sheet || !waiting.length) {
+    return;
+  }
+  const meta = { ...(sheet.conditionMeta as ConditionMetaMap) };
+  for (const mark of waiting) {
+    const { slotLevel, source } = meta[mark] ?? {};
+    meta[mark] = untilTurnEnd(casterId, { ...(slotLevel ? { slotLevel } : {}), ...(source ? { source } : {}) });
+  }
+  const updated = patchSheet(casterId, { conditionMeta: meta });
+  if (updated) {
+    publishPersisted(campaign.id, "sheet_updated", { sheet: updated });
+  }
 }
 
 // A spell was cast: what was paid for it is used. Where the spell's save and

@@ -111,6 +111,16 @@ export function blastAreaFor(
   };
 }
 
+// The area as the host lays it: one that knows no storm of cubes catches the
+// creatures in a single cube on the point picked (src/lib/capabilities.ts
+// cubeStorms), so the board draws and asks for that one.
+export function areaForHost(area: HandArea, offersCubes: boolean): HandArea {
+  if (offersCubes || !area.blast?.cubes) return area;
+  const blast: AreaShape = { ...area.blast };
+  delete blast.cubes;
+  return { ...area, blast, pick: blastPickOf(blast), summary: blastSummary(blast) };
+}
+
 const same = (a: XY | undefined, b: XY | undefined) => Boolean(a && b && a.x === b.x && a.y === b.y);
 
 // The placement arguments a pick sends, under the tools' own names.

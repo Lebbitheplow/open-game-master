@@ -230,7 +230,8 @@ export const COMBAT_ADJUDICATIONS: CatalogEntry[] = [
       { name: "ammo", label: "Ammunition", kind: "text", help: "Magic ammunition the shot fires, as on their sheet (+1 Arrows): its bonus on the attack and damage, and one is spent. Blank fires ordinary ammunition.", host: { feature: "magicAmmo" } },
       { name: "maneuver", label: "Maneuver", kind: "text", help: "Battle Master only. The Superiority Die is spent on a hit (on the roll for Precision Attack)." },
       { name: "stunningStrike", label: "Stunning Strike", kind: "boolean", help: "Monk 5+. One ki on a melee hit; the target saves CON or is stunned." },
-      { name: "overchannel", label: "Overchannel", kind: "boolean", help: "An evoker's maximum damage; the server rolls what a second use costs." },
+      // An older host strips it unread and rolls the dice.
+      { name: "overchannel", label: "Overchannel", kind: "boolean", help: "An evoker's maximum damage; the server rolls what a second use costs.", host: { feature: "attackOverchannel" } },
       { name: "powerAttack", label: "Power attack", kind: "boolean", help: "Great Weapon Master (heavy melee) or Sharpshooter (ranged): -5 to hit for +10 damage. Powerful Attacker: disadvantage for +10. Deadeye: the proficiency bonus off the roll for twice it on the damage." },
       { name: "luck", label: "Spend a luck point", kind: "boolean", help: "Lucky: an extra d20 on this attack roll, the best kept; the point is spent." },
       { name: "stunShot", label: "Stun on a crit (Stunning Sniper)", kind: "boolean", help: "A ranged weapon critical hit stuns the target until the shooter's next turn instead of doubling the damage." },

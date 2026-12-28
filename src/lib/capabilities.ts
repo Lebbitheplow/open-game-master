@@ -178,6 +178,10 @@ export const SERVER_FEATURES = {
   // sends a Fireball's square, which an older host could not catch anyone
   // in, so its blasts stay aimed at one enemy there.
   handBlasts: true,
+  // Fire Storm's ten cubes, laid from one square to another. An older host
+  // catches one cube's creatures and drops the second square, so the card
+  // lays that one cube there (hand-area.ts areaForHost).
+  cubeStorms: true,
   // A casting shared out among creatures in the Hand (issue 570): the
   // message's `shares`, which an older host drops and resolves as the aimed
   // creature alone, so the split stays shut there.
@@ -417,6 +421,9 @@ export const SERVER_FEATURES = {
   // An older host strips `ammo` unread and fires ordinary arrows, so the app
   // offers the pick only where the host reads it.
   magicAmmo: true,
+  // pc_attack's `overchannel`, for an attack spell at its maximum damage. An
+  // older host strips it unread and rolls the dice, so the console hides it.
+  attackOverchannel: true,
   // Watching a fight for Portent (src/lib/dm/foresight.ts): POST
   // /api/campaigns/[id]/foresight turns the stops on, and a stop's card
   // answers on pending-rolls/[id]/watch. An older host answers 404, so the

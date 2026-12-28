@@ -32,7 +32,7 @@ import { publishWithSeq } from "@/lib/events";
 import { ownBudget } from "@/lib/dm/gear-store";
 import { withNewCast } from "@/lib/dm/cast-bonus";
 import { READING_THOUGHTS, isSuggestion, readsThoughts } from "@/lib/dm/read-thoughts";
-import { clearCastMarks, factsAsCast, metamagicPaid, settleTwin, transmutedType } from "@/lib/dm/mt-srd-metamagic";
+import { clearCastMarks, factsAsCast, holdCastMarks, metamagicPaid, settleTwin, transmutedType } from "@/lib/dm/mt-srd-metamagic";
 import { boonAtCast } from "@/lib/dm/ar-ws-lunar-boons";
 import { surgeChanceAfter } from "@/lib/dm/ar-ws-wild-surge";
 import { castRefills } from "@/lib/dm/ar-ws-transposition";
@@ -1075,6 +1075,7 @@ export function castSpell(
   ) {
     // Slow: paid for, and nothing happens until the caster's next turn.
     markSlowedCast(campaign.id, sheet.id, { spell: name, slotLevel });
+    holdCastMarks(campaign, sheet.id);
     return {
       error: `Slow holds ${name} back (the d20 came up 11 or higher): the slot and this turn's action are spent and the spell does not take effect yet. On ${sheet.name}'s next turn, cast it again with its tool to complete it: that spends their action and no slot. If they do not, the spell is wasted. Do not resolve it now.`,
       refused: "rules",
@@ -1092,6 +1093,9 @@ export function castSpell(
       if (open && encounter.turnBudget) {
         storeBudget(encounter, withOpenCast(encounter.turnBudget, { ...open, left: 0 }));
       }
+      // The Metamagic paid for it was this spell's: left on the sorcerer, it
+      // rode the next one for no points.
+      clearCastMarks(campaign, sheet.id);
       return { error: answered.note, refused: "rules", countered: true, slotSpent: result.slot };
     }
     if (answered) {

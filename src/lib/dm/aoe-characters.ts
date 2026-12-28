@@ -7,6 +7,7 @@
 
 import { randomUUID } from "node:crypto";
 import { actionUsed, effectUsed, namedUsed, saveSaid } from "@/lib/roll-parts";
+import { cursedPart } from "@/lib/dm/creature-spell-hit";
 import { maskKeepsOut } from "@/lib/dm/genre-cc-a-drones";
 import { zoneRowFor } from "@/lib/battlemap/zones-spells";
 import { droneEvades } from "@/lib/dm/genre-cc-a-drones";
@@ -158,7 +159,9 @@ export function aoeOnCharacters(input: {
       halfOnSave &&
       (evasive || defenseRiders({ class: sheet.class, level: sheet.level, features: sheet.features }).evasion);
     const taken = partsTaken(blast, evasion ? (success ? "none" : "half") : success ? (halfOnSave ? "half" : "none") : evasive ? "half" : "full");
-    const damageTaken = partsTotal(taken);
+    // Bestow Curse's die on a spell of the creature that cursed them.
+    const cursed = input.spell && partsTotal(taken) > 0 ? cursedPart(campaign, turn, enemyUse, sheet) : null;
+    const damageTaken = partsTotal(taken) + (cursed?.amount ?? 0);
     const row: Record<string, unknown> = {
       target: sheet.name,
       ...(careful ? { careful: `${plan?.caster.name}'s Careful Spell: they succeed on the save.` } : save.autoFailed ? { autoFailed: save.notes.join("; ") } : { save: save.total }),
@@ -171,7 +174,8 @@ export function aoeOnCharacters(input: {
       ...(immune && enemyUse ? { immune: immuneLine(sheet.name, enemyUse) } : {}),
     };
     const hpBefore = getSheetById(sheet.id)?.currentHp ?? sheet.currentHp;
-    const landing = taken.filter((entry) => entry.amount > 0);
+    const parts: DamagePart[] = cursed ? [...taken, cursed] : taken;
+    const landing = parts.filter((entry) => entry.amount > 0);
     const reason = (input.reason ?? "area effect").slice(0, 200);
     // Two types are one wound, each meeting its own defences. Landed one type
     // at a time, the second was a hit at 0 hit points: a death-save failure no

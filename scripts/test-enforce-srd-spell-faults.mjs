@@ -23,7 +23,10 @@ const afterRollRoute = await world.route("campaigns/[campaignId]/pending-rolls/[
 const pendingRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
 const { summonDoorRows } = await import("../src/lib/battlemap/hand-summon.ts");
 const { bundledSpellFacts } = await import("../src/lib/srd/spell-facts.ts");
-const { areaCells } = await import("../src/lib/battlemap/hand-area.ts");
+const { areaCells, areaForHost, nextPick } = await import("../src/lib/battlemap/hand-area.ts");
+const { characterDrag } = await import("../src/lib/dm/drag-move.ts");
+const { listTokens } = await import("../src/lib/db/battle-maps.ts");
+const { COMBAT_ADJUDICATIONS } = await import("../src/lib/dm/catalog-combat.ts");
 const { spellMechFor } = await import("../src/lib/srd/spell-mechanics.ts");
 const { deriveHand } = await import("../src/lib/battlemap/hand.ts");
 
@@ -441,6 +444,34 @@ async function turnBegins(who, ...dice) {
 // A creature that casts: what its block prints, with a list of its own.
 const foeCasts = (foe, spells, extra = {}) => kit.setEnemy(foe.id, { stats: { spellcasting: { ability: "wis", dc: 15, attack: 7, casterLevel: 11, slots: {}, spells: spells.map(([name, level]) => ({ name, level, perDay: 9 })), ...extra } } });
 
+// The points bought the spell that was cast, whatever became of it.
+await test("A countered spell uses up the Metamagic paid for it: the next one takes none of it", async () => {
+  const [foe, reader] = await stage(2);
+  foeCasts(reader, [["Counterspell", 3]], { spells: [{ name: "Counterspell", level: 3 }], slots: { 3: 3 } });
+  kit.setEnemy(reader.id, { stats: { spells: ["Counterspell"] } });
+  await pay("Heightened Spell");
+  const out = await sameTurn("aoe_damage", { casterCharacterId: sorcerer.id, spell: "Fireball", level: 3, enemyIds: [foe.id] }, ...Array(8).fill(3), 2, 2);
+  assert.match(String(out.error), /Counterspell/, JSON.stringify(out));
+  assert.deepEqual(sheetOf(sorcerer).conditions.filter((entry) => entry.startsWith("metamagic")), []);
+});
+
+await test("Metamagic paid for a spell Slow holds back is still on it when the next turn completes it", async () => {
+  const [foe] = await stage();
+  world.patch(sorcerer.id, { conditions: ["slowed"], conditionMeta: {} });
+  await pay("Heightened Spell");
+  const cast = { characterId: sorcerer.id, targetEnemyId: foe.id, spell: "Hold Person", level: 2 };
+  assert.match(String((await sameTurn("cast_at_enemy", cast, 15)).error), /Slow holds/);
+  const { round } = world.encounter();
+  kit.endTurn(sorcerer.userId);
+  while (world.encounter().order[world.encounter().turnIndex]?.characterId !== sorcerer.id) {
+    kit.endTurn(sheetOf({ id: world.encounter().order[world.encounter().turnIndex].characterId }).userId);
+  }
+  assert.equal(world.encounter().round, round + 1, "the round has gone by");
+  const done = ok(await sameTurn("cast_at_enemy", cast, 19, 2));
+  assert.equal(done.saved, false, `the 2 of two d20s is kept: ${JSON.stringify(done)}`);
+  assert.deepEqual(sheetOf(sorcerer).conditions, ["slowed"], "and used");
+});
+
 // "While cursed, the target must make a Wisdom saving throw at the start of
 // each of its turns. If it fails, it wastes its action that turn doing nothing."
 await test("Bestow Curse's lost turn is played on a character: a Wisdom save as each turn starts, the action gone on a failure", async () => {
@@ -475,6 +506,34 @@ await test("Bestow Curse's lost turn is played on a character: a Wisdom save as 
   kit.freshRound();
   kit.enemyTurn(foe.id);
   assert.match(JSON.stringify(ok(await sameTurn("enemy_attack", { enemyId: foe.id, targetCharacterId: friend.id }, 18, 4, 5))), /necrotic/);
+});
+
+// "While the target is cursed, your attacks and spells deal an extra 1d8
+// necrotic damage to the target."
+await test("Bestow Curse's necrotic die rides a creature's spells at the character it cursed: a save, an area and Magic Missile", async () => {
+  const [foe, other] = await stage(2);
+  for (const caster of [foe, other]) foeCasts(caster, [["Sacred Flame", 0], ["Fireball", 3], ["Magic Missile", 1], ["Harm", 6]]);
+  const cast = async (from, tool, args, ...dice) => {
+    restore(friend);
+    world.patch(friend.id, { maxHp: 200, currentHp: 200, conditions: ["cursed (necrotic)"], conditionMeta: { "cursed (necrotic)": { spell: "Bestow Curse", source: foe.id } } });
+    kit.freshRound();
+    kit.enemyTurn(from.id);
+    world.dice(...dice);
+    const out = ok(await world.invoke(tool, { casterEnemyId: from.id, ...args }));
+    world.clearDice();
+    return { out, lost: 200 - sheetOf(friend).currentHp };
+  };
+  const flame = { characterId: friend.id, spell: "Sacred Flame" };
+  // A failed save, three d8 of fire, then the curse's d8.
+  assert.equal((await cast(foe, "cast_at_player", flame, 2, 1, 1, 1, 7)).lost, 10);
+  assert.equal((await cast(foe, "cast_at_player", flame, 20, 1, 1, 1, 7)).lost, 0, "a save that takes nothing takes none of it");
+  assert.equal((await cast(other, "cast_at_player", flame, 2, 1, 1, 1, 7)).lost, 3, "another creature's spell has no curse");
+  assert.equal((await cast(foe, "cast_at_player", { characterId: friend.id, spell: "Magic Missile" }, 1, 1, 1, 7)).lost, 13);
+  assert.equal((await cast(foe, "cast_at_player", { characterId: friend.id, spell: "Harm" }, 2, ...Array(14).fill(1), 7)).lost, 21);
+  const area = { characterIds: [friend.id, hero.id], spell: "Fireball" };
+  const { out, lost } = await cast(foe, "aoe_damage", area, ...Array(8).fill(1), 2, 7, 2);
+  assert.equal(lost, 15, JSON.stringify(out.results));
+  assert.equal(out.results.find((row) => row.target === hero.name).damage, 8, "whoever stands beside them is not cursed");
 });
 
 // "If the creature attempts to cast a spell with a casting time of 1 action,
@@ -1017,6 +1076,14 @@ await test("Imprisonment's five prisons are five states, a creature that saved i
   const { x, y } = kit.token(foe.id);
   assert.deepEqual([x, y], [4, 5], "nothing moves it");
 
+  // By a grapple's drag, by a carry on another's turn, or by a teleport.
+  kit.setEnemy(foe.id, { conditions: ["imprisoned (chaining)", "restrained", "grappled"], conditionMeta: { ...kit.enemy(foe.id).conditionMeta, grappled: { source: friend.id } } });
+  kit.place(friend.id, 5, 5);
+  assert.match(String(characterDrag(sheetOf(friend), [kit.enemy(foe.id)], listTokens(kit.map().id)).error), /cannot be dragged: the chains of Imprisonment/);
+  assert.match(String((await sameTurn("move_token", { token: foe.id, x: 4, y: 7, forced: true })).error), /cannot be moved: the chains of Imprisonment/);
+  assert.deepEqual([kit.token(foe.id).x, kit.token(foe.id).y], [4, 5]);
+  kit.setEnemy(foe.id, { conditions: ["imprisoned (chaining)", "restrained"] });
+
   const dispel = (level, ...dice) => call(wizard, "cast_at_enemy", { characterId: wizard.id, targetEnemyId: foe.id, spell: "Dispel Magic", level }, ...dice);
   assert.match(JSON.stringify(await dispel(8, 20)), /only a Dispel Magic cast from a slot of level 9/);
   assert.ok(kit.enemy(foe.id).conditions.includes("restrained"));
@@ -1044,6 +1111,20 @@ await test("Imprisonment's five prisons are five states, a creature that saved i
   ok(await world.invoke("cast_at_player", { characterId: friend.id, casterEnemyId: foe.id, spell: "Imprisonment", condition: "chaining" }));
   world.clearDice();
   assert.deepEqual(sheetOf(friend).conditions, ["imprisoned (chaining)", "restrained"]);
+});
+
+// An older host strips pc_attack's overchannel unread, and catches one cube of
+// Fire Storm's ten on the point it is sent.
+await test("On an older host the console hides an attack spell's Overchannel, and Fire Storm's card lays the one cube that host catches", async () => {
+  const field = COMBAT_ADJUDICATIONS.find((entry) => entry.name === "pc_attack").fields.find((entry) => entry.name === "overchannel");
+  assert.equal(field.host.feature, "attackOverchannel");
+  await stage();
+  const { area } = cardOf(priest, "Fire Storm");
+  assert.equal(areaForHost(area, true), area);
+  const single = areaForHost(area, false);
+  assert.deepEqual([area.pick, single.pick, single.summary], ["wall", "point", "10-foot cube"]);
+  assert.deepEqual(nextPick(single, { at: { x: 3, y: 3 } }, { x: 9, y: 3 }), { at: { x: 9, y: 3 } }, "a second tap moves it");
+  assert.equal(areaCells(single, { at: { x: 5, y: 5 } }, kit.map(), { x: 1, y: 1 }).cells.length, 4);
 });
 
 await finish();

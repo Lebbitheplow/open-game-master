@@ -16,6 +16,7 @@
 // roll row and its damage lands through spell-aura.ts hurtEnemy. Returns
 // the lines for the table.
 
+import { chainedInPlace } from "@/lib/dm/zone-rules";
 import { mountMoved, wentWithMount } from "@/lib/dm/mount-moved";
 import { pushedFromSaddle } from "@/lib/dm/pc-rider-push";
 import { getMounts } from "@/lib/db/mounts";
@@ -127,6 +128,9 @@ const holds = (conditions: string[], name: string) => conditions.some((entry) =>
 // `enemy` is the enemy pushed, which is not always whose token moves: a
 // ridden mount stands on its rider's token.
 function pushAlong(map: BattleMap, zone: SpellZone, token: BattleToken, feet: number, enemy: EncounterEnemy | null = null, saddle: Campaign | null = null): XY | null {
+  if (chainedInPlace(enemy?.id ?? token.refId)) {
+    return null;
+  }
   const toward = zone.toward ?? token;
   const distance = Math.max(1, chebyshev(zone.origin.x, zone.origin.y, toward.x, toward.y));
   const ux = Math.round((toward.x - zone.origin.x) / distance);
