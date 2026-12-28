@@ -88,6 +88,9 @@ export function createStarterCampaign(userId: string, options: { solo: boolean; 
     difficulty: "normal",
     gameSettings: {
       dmMode: "ai",
+      // The starter is played, not prepped: its lead meets the story as a
+      // player does (issue 1688), as every new AI-run table's does.
+      playUnspoiled: true,
       genre: "high_fantasy",
       campaignLength: "short",
       ...(options.locale === "tr" ? { tableLanguage: "turkish" } : {}),

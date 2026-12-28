@@ -1,4 +1,4 @@
-import { isErrorResponse, requireMember, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireMember, seesGmSide } from "@/lib/campaign-api";
 import { loreReaderFor } from "@/lib/dm/lore-reader";
 import { languageBooks } from "@/lib/language/table-dictionaries";
 
@@ -15,5 +15,5 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
     return context;
   }
   const reader = loreReaderFor(campaignId, context.user.id);
-  return Response.json({ languages: languageBooks(campaignId, steersStory(context) ? () => true : (language) => reader.reads?.(language) ?? false) });
+  return Response.json({ languages: languageBooks(campaignId, seesGmSide(context) ? () => true : (language) => reader.reads?.(language) ?? false) });
 }

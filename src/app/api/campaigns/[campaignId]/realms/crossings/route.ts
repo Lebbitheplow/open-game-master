@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { publishEphemeral } from "@/lib/events";
 import { createCrossing, getRealm } from "@/lib/db/realms";
 import { CROSSING_KINDS, crossingFloorMiles } from "@/lib/realms/realm-logic";
@@ -24,7 +24,7 @@ const createSchema = z.object({
 // plane), and a sea route or a pass is never shorter than its floor.
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

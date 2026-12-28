@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { hasPrepAuthority, isErrorResponse, requireMember, requirePrepAuthority, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireMember, requirePrepSight, seesGmSide, seesPrep } from "@/lib/campaign-api";
 import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import { listNpcs } from "@/lib/db/npcs";
 import { insertShop, listShops, normalizeStock, shopRefProblem, shopAtHand, stockLineSchema } from "@/lib/db/shops";
@@ -26,8 +26,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
     return context;
   }
   const here = getCurrentLocation(campaignId);
-  const dm = steersStory(context);
-  const prep = hasPrepAuthority(context);
+  const dm = seesGmSide(context);
+  const prep = seesPrep(context);
   const shops = dm ? listShops(campaignId) : listShops(campaignId).filter((shop) => shopAtHand(campaignId, shop, here));
   const viewerId = getSheetForUser(campaignId, context.user.id)?.id ?? null;
   return Response.json({
@@ -65,7 +65,7 @@ const createSchema = z.object({
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requirePrepAuthority(campaignId, request);
+  const context = await requirePrepSight(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

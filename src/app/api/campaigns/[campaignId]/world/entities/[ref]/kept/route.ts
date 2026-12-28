@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { settleKept } from "@/lib/db/world-forge";
 import { publishEphemeral } from "@/lib/events";
 import { parseRef } from "@/lib/worldforge/model";
@@ -29,7 +29,7 @@ const bodySchema = z.object({
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string; ref: string }> }) {
   const { campaignId, ref: rawRef } = await params;
   const t = requestT(request);
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

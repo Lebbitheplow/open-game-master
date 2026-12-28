@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireMember, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireMember, steersStory, seesGmSide } from "@/lib/campaign-api";
 import { getImportSourceForUser } from "@/lib/db/import-sources";
 import { planContentImport, runContentImport } from "@/lib/db/content-import";
 import { openPreStoryTies } from "@/lib/dm/known-before";
@@ -63,7 +63,7 @@ export async function GET(
   }
   const url = new URL(request.url);
   if (url.searchParams.get("kept") === "1") {
-    if (!steersStory(context)) {
+    if (!seesGmSide(context)) {
       return Response.json({ error: "Only the person steering the story reads this." }, { status: 403 });
     }
     return Response.json({ kept: keptNotes(campaignId) });

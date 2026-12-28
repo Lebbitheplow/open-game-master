@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { publishEphemeral } from "@/lib/events";
 import { deleteCrossing, getCrossing, getRealm, updateCrossing } from "@/lib/db/realms";
 import { crossingFloorMiles } from "@/lib/realms/realm-logic";
@@ -20,7 +20,7 @@ export async function PATCH(
   { params }: { params: Promise<{ campaignId: string; crossingId: string }> },
 ) {
   const { campaignId, crossingId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -44,7 +44,7 @@ export async function DELETE(
   { params }: { params: Promise<{ campaignId: string; crossingId: string }> },
 ) {
   const { campaignId, crossingId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

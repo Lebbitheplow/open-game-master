@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { applyWorldImport, worldSource } from "@/lib/db/world-forge-io";
 import { scenesWithoutRoom } from "@/lib/db/world-forge-scenes";
 import { MAX_BEATS } from "@/lib/workshop/board";
@@ -28,7 +28,7 @@ const bodySchema = z.object({ text: z.string().min(1).max(MAX_BUNDLE_BYTES), acc
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

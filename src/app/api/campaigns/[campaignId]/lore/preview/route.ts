@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import type { CampaignMessage } from "@/lib/db/messages";
 import { listRecentMessages } from "@/lib/db/messages";
 import { buildTurnRetrieval } from "@/lib/dm/context-retrieval";
@@ -27,7 +27,7 @@ const LINE_MAX = 1_200;
 
 export async function GET(_request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -46,7 +46,7 @@ const previewSchema = z.union([
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

@@ -1,4 +1,4 @@
-import { isErrorResponse, requireMember, seesStorytellerSecrets, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireMember, seesStorytellerSecrets, seesGmSide } from "@/lib/campaign-api";
 import { latestSeq } from "@/lib/db/campaigns";
 import { listChapters } from "@/lib/db/chapters";
 import { listFactsVisibleTo } from "@/lib/db/facts";
@@ -22,7 +22,7 @@ export async function GET(
   if (isErrorResponse(context)) {
     return context;
   }
-  const dm = steersStory(context);
+  const dm = seesGmSide(context);
   const owned = listSheets(campaignId)
     .filter((sheet) => sheet.userId === context.user.id)
     .map((sheet) => sheet.id);

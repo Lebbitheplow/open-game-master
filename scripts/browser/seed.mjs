@@ -969,6 +969,50 @@ for (const viewport of ["desktop", "phone"]) {
   spotlightTables[viewport] = table.id;
 }
 
+// A table the AI runs whose lead plays unspoiled (issue 1688): news the
+// party has not heard, a person not met and a roll behind the screen are
+// seeded, and the lead's own screen is sent none of them until the switch
+// on the lead's desk is turned off. One per viewport: the scenario turns it.
+const unspoiledTables = {};
+{
+  const unspoiledNpcs = await import("../../src/lib/db/npcs.ts");
+  const unspoiledFacts = await import("../../src/lib/db/facts.ts");
+  const unspoiledRolls = await import("../../src/lib/db/rolls.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Unspoiled Table (${viewport})`,
+      description: "A harbour town with a bell that tolls at midnight.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, playUnspoiled: true },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Kara Venn", class: "rogue", level: 3 }));
+    messages.insertCampaignMessage({
+      campaignId: table.id,
+      seq: campaigns.allocateSeq(table.id),
+      authorType: "dm",
+      speech: [],
+      content: "The bell of Saltmere tolls at midnight, and the reeds along the harbour wall are very still.",
+    });
+    unspoiledFacts.insertFact({ campaignId: table.id, category: "world", subject: "The bell", fact: "It tolls at midnight.", source: "manual" });
+    unspoiledFacts.insertFact({ campaignId: table.id, category: "world", subject: "The coast road", fact: "The Reed Court has cut the coast road.", knownBy: "dm", source: "simulation", news: true });
+    unspoiledNpcs.markNpcMet(unspoiledNpcs.upsertNpc({ campaignId: table.id, name: "Old Tamsin", role: "bell-keeper" }).id);
+    unspoiledNpcs.upsertNpc({ campaignId: table.id, name: "Quell the Smuggler", role: "smuggler", trait: "counts boats by lamplight" });
+    unspoiledRolls.insertRoll({
+      campaignId: table.id,
+      requestedBy: "dm",
+      kind: "check",
+      detail: "A bandit creeps through the reeds",
+      result: { expression: "1d20", total: 1, rolls: [{ sides: 20, value: 1, kept: true }], modifier: 0 },
+      visibility: "dm",
+    });
+    unspoiledTables[viewport] = table.id;
+  }
+}
+
 // A table at a village whose smithy the DM just opened (shops in play):
 // the "is open" line that opening wrote, whose Browse wares opens the
 // Market on the shop. Its own table, so no other scenario's chat or atlas
@@ -7377,6 +7421,7 @@ const ids = {
   wardrobe,
   tackTables,
   spotlightTables,
+  unspoiledTables,
   directed,
   gmTools,
   storyPrep,
@@ -7529,6 +7574,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(wardrobe).map(([viewport, id]) => [id, `Wardrobe (${viewport})`])),
     ...Object.fromEntries(Object.entries(tackTables).map(([viewport, id]) => [id, `Tack (${viewport})`])),
     ...Object.fromEntries(Object.entries(spotlightTables).map(([viewport, id]) => [id, `${SPOTLIGHT_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(unspoiledTables).map(([viewport, id]) => [id, `Unspoiled Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(directed).map(([viewport, table]) => [table.id, `Directed Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(gmTools).map(([viewport, table]) => [table.id, `GM Tools Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(partsTables).flatMap(([viewport, table]) => [[table.player.id, `Moving Hall (${viewport})`], [table.gm.id, `Moving Hall GM (${viewport})`]])),

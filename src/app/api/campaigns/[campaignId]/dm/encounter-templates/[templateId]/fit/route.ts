@@ -1,6 +1,6 @@
 import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
-import { isErrorResponse, requirePrepAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requirePrepSight } from "@/lib/campaign-api";
 import { getEncounterTemplate } from "@/lib/db/encounter-templates";
 import { TEMPLATE_NAME_MAX } from "@/lib/dm/encounter-template-logic";
 import { templateDifficulty } from "@/lib/dm/encounter-templates";
@@ -22,7 +22,7 @@ const bodySchema = z.object({
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string; templateId: string }> }) {
   const { campaignId, templateId } = await params;
-  const context = await requirePrepAuthority(campaignId, request);
+  const context = await requirePrepSight(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

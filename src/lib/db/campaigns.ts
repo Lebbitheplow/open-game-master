@@ -1023,6 +1023,9 @@ export function campaignSeats(campaign: Campaign): CampaignSeats {
     assistantDmUserId: campaign.assistantDmUserId,
     ...(campaign.kind === "workshop" ? { coAuthorUserIds: activeCoauthorIds(campaign.id) } : {}),
     dmMode: campaign.gameSettings.dmMode,
+    // A workshop is prep: its owner reads all of it whatever the setting
+    // says (a bundle or a copy can carry one in).
+    unspoiled: campaign.kind !== "workshop" && campaign.gameSettings.playUnspoiled,
   };
 }
 

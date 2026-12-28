@@ -240,7 +240,7 @@ export async function GET(
     auditLog: record.auditLog,
     // A place hidden until the party gets there is the story's alone
     // (src/lib/overworld/place-visibility.ts).
-    locations: caps.steersStory ? listLocations(campaignId) : placesShownToPlayers(listLocations(campaignId)),
+    locations: caps.secretStory ? listLocations(campaignId) : placesShownToPlayers(listLocations(campaignId)),
     chapters: listChaptersForSnapshot(campaignId),
     notes: listNotesVisibleTo(campaignId, user.id, caps.steersStory),
     characterEvents: listRecentCampaignEvents(campaignId, 30),

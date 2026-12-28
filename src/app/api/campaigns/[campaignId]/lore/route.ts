@@ -2,9 +2,9 @@ import { hasInlineDice } from "@/lib/dm/inline-dice-logic";
 import { keptInlineTotals, loreAsRolled, loreSubject } from "@/lib/db/inline-rolls";
 import {
   isErrorResponse,
-  requireStoryAuthority,
+  requireGmSide,
+  seesGmSide,
   requireMember,
-  steersStory,
 } from "@/lib/campaign-api";
 import { insertLoreEntry, listLoreEntries } from "@/lib/db/lore";
 import { ingestLoreAttachment } from "@/lib/dm/lore-attachments";
@@ -47,7 +47,7 @@ export async function GET(
   if (isErrorResponse(context)) {
     return context;
   }
-  const dm = steersStory(context);
+  const dm = seesGmSide(context);
   // "View as a player" (src/lib/worldforge/player-view-logic.ts): the
   // story's seat asks for the list exactly as a player who was written
   // nothing by name receives it, through the same filter the players' own
@@ -105,7 +105,7 @@ export async function POST(
 ) {
   const { campaignId } = await params;
   const t = requestT(request);
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

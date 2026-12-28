@@ -1,4 +1,4 @@
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { readFrameAsk, reframeMap } from "@/lib/db/atlas-edit";
 import { publishEphemeral } from "@/lib/events";
 import { partyAtlasChanged } from "@/lib/db/party-atlas";
@@ -28,7 +28,7 @@ const frameSchema = z.object({
 // it answers with what would move, Region places included.
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

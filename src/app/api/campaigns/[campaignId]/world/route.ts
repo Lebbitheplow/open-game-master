@@ -1,4 +1,4 @@
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { compressedJson } from "@/lib/compressed-json";
 import { followPins } from "@/lib/db/atlas-region";
 import { cardsUsing } from "@/lib/db/card-secrets";
@@ -29,7 +29,7 @@ const worldPatchSchema = z.looseObject({
 // ?counts=1 answers with the hub card's numbers only.
 export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -53,7 +53,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
 // where it stood before.
 export async function PATCH(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

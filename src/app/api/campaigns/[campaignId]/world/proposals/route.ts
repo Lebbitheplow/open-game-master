@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { endedSessions, getProposalRun, listProposalRuns, settleStaleRuns } from "@/lib/db/session-proposals";
 import { applyProposals, dismissProposals, queueSessionProposals } from "@/lib/dm/session-proposals";
 import { isPlaytest, isWorkshop } from "@/lib/workshop/kind";
@@ -31,7 +31,7 @@ const bodySchema = z.discriminatedUnion("action", [
 
 export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) return context;
   settleStaleRuns(campaignId);
   const runs = new Map(listProposalRuns(campaignId).map((run) => [run.sessionNumber, run]));
@@ -51,7 +51,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) return context;
   if (isWorkshop(context.campaign) || isPlaytest(context.campaign)) {
     return Response.json({ error: "Only a campaign has sessions to read." }, { status: 400 });

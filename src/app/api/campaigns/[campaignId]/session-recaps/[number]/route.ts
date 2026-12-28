@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireMember, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireMember, steersStory, seesGmSide } from "@/lib/campaign-api";
 import { deleteRecapRow, editPartyRecap, editSeat, getRecapRow, getSeat, markSeatRead } from "@/lib/db/session-recaps";
 import { cancelSessionRecap, endedSpans, queueSessionRecapWrite } from "@/lib/dm/session-recap";
 import { normalizeParty, normalizeSeat, partyIsEmpty } from "@/lib/dm/session-recap-logic";
@@ -32,7 +32,7 @@ export async function GET(_request: Request, { params }: Params) {
   if (!number) {
     return Response.json({ error: "No such session." }, { status: 404 });
   }
-  const view = recapView(campaignId, number, { userId: context.user.id, steersStory: steersStory(context) });
+  const view = recapView(campaignId, number, { userId: context.user.id, steersStory: seesGmSide(context) });
   if (!view) {
     const ended = endedSpans(campaignId).some((span) => span.number === number);
     return Response.json({ error: ended ? "No recap has been written for this session yet." : "No such session.", ended }, { status: 404 });
@@ -123,7 +123,7 @@ export async function PATCH(request: Request, { params }: Params) {
     editSeat(campaignId, number, context.user.id, normalizeSeat(parsed.data.mine));
   }
   publishPersisted(campaignId, "session_recap_updated", { number, status: "ready" });
-  return Response.json({ recap: recapView(campaignId, number, { userId: context.user.id, steersStory: steersStory(context) }) });
+  return Response.json({ recap: recapView(campaignId, number, { userId: context.user.id, steersStory: seesGmSide(context) }) });
 }
 
 export async function DELETE(_request: Request, { params }: Params) {

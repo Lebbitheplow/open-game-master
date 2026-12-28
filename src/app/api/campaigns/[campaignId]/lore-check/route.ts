@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, seesStorytellerSecrets, steersStory, requireMember } from "@/lib/campaign-api";
+import { isErrorResponse, seesStorytellerSecrets, steersStory, requireMember, seesGmSide } from "@/lib/campaign-api";
 import { listSheets } from "@/lib/db/sheets";
 import { correctionsField } from "@/lib/correction-reasons";
 import { getCampaignMessage } from "@/lib/db/messages";
@@ -108,7 +108,7 @@ export async function POST(
       ownedCharacterIds: listSheets(campaignId)
         .filter((sheet) => sheet.userId === context.user.id)
         .map((sheet) => sheet.id),
-      dmSecrets: steersStory(context),
+      dmSecrets: seesGmSide(context),
       storytellerSecrets: seesStorytellerSecrets(context),
     },
   });

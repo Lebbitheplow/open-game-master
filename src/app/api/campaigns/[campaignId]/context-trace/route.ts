@@ -1,4 +1,4 @@
-import { capsFor, isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { capsFor, isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { getLatestTracedDmTurnId, getDmTurn } from "@/lib/db/dm-turns";
 import { traceForViewer } from "@/lib/dm/context-budget";
 
@@ -21,7 +21,7 @@ export async function GET(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

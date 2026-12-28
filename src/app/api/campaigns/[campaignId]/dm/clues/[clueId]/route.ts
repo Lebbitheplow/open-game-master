@@ -1,4 +1,4 @@
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { deleteStoryClue, getStoryClue, listRevelations, updateStoryClue } from "@/lib/db/story-clues";
 import { clueTargetsFor, resolveClueTarget } from "@/lib/db/story-views";
 import { deliverClue, undeliverClue } from "@/lib/dm/story-progress";
@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ campaignId: string; clueId: string }> }) {
   const { campaignId, clueId } = await params;
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -64,7 +64,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
 
 export async function DELETE(request: Request, { params }: { params: Promise<{ campaignId: string; clueId: string }> }) {
   const { campaignId, clueId } = await params;
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
