@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { localeOfServerLanguage } from "@/lib/i18n/locale";
 import { setServerLocale } from "@/lib/locale";
 import { pageOrigin } from "@/lib/navigation";
@@ -95,16 +95,23 @@ export function loadCapabilities(): Promise<ClientCapabilities | null> {
   return load();
 }
 
+const unanswered = () => null;
+
+// Joins the listeners and asks, once an answer is more than 30 seconds old.
+function follow(changed: () => void): () => void {
+  listeners.add(changed);
+  void load();
+  return () => {
+    listeners.delete(changed);
+  };
+}
+
+// Read as a store rather than copied into state: an answer that landed after
+// a panel was drawn and before it had joined the listeners was missed, and
+// what waits for the host's word ("Leave it" in World Health, a secret told
+// to one character) stayed hidden until the page was loaded again.
 export function useCapabilities(): ClientCapabilities | null {
-  const [value, setValue] = useState<ClientCapabilities | null>(held);
-  useEffect(() => {
-    listeners.add(setValue);
-    void load();
-    return () => {
-      listeners.delete(setValue);
-    };
-  }, []);
-  return value;
+  return useSyncExternalStore(follow, held, unanswered);
 }
 
 // Every fresh answer, for code that acts on a change instead of drawing it
