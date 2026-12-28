@@ -703,7 +703,7 @@ await test("On a host from before the flames and the new effect, the app deals n
   assert.ok(!effectChoices(EFFECT_KINDS, "ac_bonus", false).includes("ac_base"));
   assert.ok(effectChoices(EFFECT_KINDS, "ac_base", false).includes("ac_base"), "an item that has it already showed no kind");
   // An enhancement's list holds only what its reader keeps.
-  assert.ok(!effectChoices(ENHANCE_EFFECT_KINDS, "ac_bonus", true).includes("ac_base"));
+  assert.ok(!effectChoices([...ENHANCE_EFFECT_KINDS], "ac_bonus", true).includes("ac_base"));
 });
 
 finish();

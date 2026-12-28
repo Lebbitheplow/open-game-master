@@ -184,7 +184,7 @@ function interactionGate(result: SpendResult, who: string, what: string, t: T): 
 }
 
 // `walled`: who beside this character a wall stands between (HandBoardFacts).
-export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGearContext = {}, walled: readonly string[] = [], t: T = enT, silence: string | null = null): HandCard[] {
+export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGearContext = {}, walled: readonly string[] = [], t: T = enT, silence: string | null = null, kindles = true): HandCard[] {
   const standing = standingGate(sheet, turn, "action", t);
   const free = standingGate(sheet, turn, "free", t);
   const interaction = interactionCost(sheet, turn, t);
@@ -315,7 +315,7 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
 
   // A Flame Tongue in hand, lit or put out by its command word: a bonus action
   // (use_item, src/lib/dm/kindle-item.ts).
-  for (const blade of held.filter((item) => item.attuned && gearDefOfRow(item)?.weapon?.kindles)) {
+  for (const blade of held.filter((item) => kindles && item.attuned && gearDefOfRow(item)?.weapon?.kindles)) {
     const mute = commandWordProblem(sheet, blade, silence);
     cards.push(
       gated(

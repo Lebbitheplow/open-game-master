@@ -29,10 +29,10 @@ export type EnhanceTarget = (typeof ENHANCE_TARGETS)[number];
 
 // The kinds of effect an enhancement may add: an item's, less a score set
 // outright (a belt's or a headband's whole magic, not an addition).
-export const ENHANCE_EFFECT_KINDS: readonly MagicItemEffect["kind"][] = [
+export const ENHANCE_EFFECT_KINDS = new Set<MagicItemEffect["kind"]>([
   "ac_bonus", "ac_unarmored", "save_bonus", "resistance", "immunity", "condition_immunity",
   "spell_attack_bonus", "spell_dc_bonus", "spell_save_advantage", "speed", "weapon_rider", "situational",
-];
+]);
 
 export const ENHANCE_LIMITS = {
   nounMax: 30,
@@ -69,7 +69,7 @@ export function normalizeEnhancementData(raw: unknown, readEffects: EffectReader
   }
   // The body takes no item, so it stands alone.
   const targets = appliesTo.includes("body") ? (["body"] as EnhanceTarget[]) : appliesTo;
-  const effects = readEffects(source.effects).filter((effect) => ENHANCE_EFFECT_KINDS.includes(effect.kind)).slice(0, ENHANCE_LIMITS.effectsMax);
+  const effects = readEffects(source.effects).filter((effect) => ENHANCE_EFFECT_KINDS.has(effect.kind)).slice(0, ENHANCE_LIMITS.effectsMax);
   const data: Raw = {
     desc: text(source.desc, 20_000),
     noun: text(source.noun, ENHANCE_LIMITS.nounMax) || "enhancement",
