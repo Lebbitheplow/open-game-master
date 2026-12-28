@@ -8,6 +8,7 @@ import type { EnemyUse } from "@/lib/dm/enemy-casting";
 import { layEnemyConditionInstance } from "@/lib/dm/enemy-condition-lay";
 import { canonicalCondition } from "@/lib/dm/set-condition";
 import { spellConditionMeta } from "@/lib/dm/spell-effects";
+import { layOnEnemy, turnEndMark } from "@/lib/dm/spell-riders";
 import { tieToTurn } from "@/lib/dm/turn-tie";
 
 // What a creature's area ability or spell lays on another creature caught in
@@ -63,6 +64,11 @@ export function layEnemyUseOnEnemy(
         };
     if (layEnemyConditionInstance(campaign, now, name, meta)) {
       laid.push(name);
+      // The spell's save at the end of each of its turns (spell-turn-end.ts).
+      const mark = name === primary ? turnEndMark(use.spellCondition, { spell: use.name, casterId: use.enemy.id, slotLevel: use.slotLevel }, now.id) : null;
+      if (mark) {
+        layOnEnemy(now.id, [mark]);
+      }
       if (use.until && !use.spellCondition && name === primary) {
         tieToTurn(
           campaign,

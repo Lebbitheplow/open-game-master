@@ -39,6 +39,7 @@ import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { saveDamageTaken } from "@/lib/srd/trait-rules";
 import { handleSetCondition } from "@/lib/dm/set-condition";
 import { spellConditionMeta } from "@/lib/dm/spell-effects";
+import { layOnEnemy, turnEndMark } from "@/lib/dm/spell-riders";
 import { sanctuaryRefusal } from "@/lib/dm/spell-defenses";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { thoughtShieldBack } from "@/lib/dm/thought-shield";
@@ -162,6 +163,12 @@ export function layEnemyCondition(
     const first = handleSetCondition(campaign, turn.id, fresh, { condition, sourceEnemyId: use.enemy.id }, reason, { spellEffect });
     const also = (use.spellCondition.also ?? []).filter((name) => name.toLowerCase() !== condition.toLowerCase());
     const landed = also.filter((name) => !("error" in handleSetCondition(campaign, turn.id, getSheetById(sheet.id) ?? fresh, { condition: name, sourceEnemyId: use.enemy.id }, reason, { spellEffect })));
+    // What the spell does at the end of each of their turns (Phantasmal
+    // Killer's save and its dice: spell-turn-end.ts), as on a creature.
+    const mark = "error" in first ? null : turnEndMark(use.spellCondition, { spell: use.name, casterId: use.enemy.id, slotLevel: use.slotLevel }, sheet.id);
+    if (mark) {
+      layOnEnemy(sheet.id, [mark]);
+    }
     return landed.length && !("error" in first) ? { ...first, alsoApplied: landed } : first;
   }
   // The block's own words for how long it lasts (monster-abilities.ts): a

@@ -368,8 +368,9 @@ function confusionRoll(campaign: Campaign, encounter: Encounter, who: { kind: "s
     : wordedCard(campaign, null, who.id, "custom", ownDieParts(spellUsed("Confusion"), hitterTarget(who)), "1d10", null).total;
   const lost = roll === 1 ? "wandering" : roll <= 6 ? "halted" : null;
   if (lost && !holder.conditions.includes(lost)) {
-    // Until the end of this turn (src/lib/dm/turn-end.ts reads the mark).
-    const next: ConditionMetaMap = { ...meta, [lost]: { spell: entry.spell, source: entry.source, untilTurnEndOf: who.id } };
+    // Until the end of this turn, which has begun (src/lib/dm/turn-end.ts reads
+    // the mark): without `turnBegun` it waited for the next one and took that too.
+    const next: ConditionMetaMap = { ...meta, [lost]: { spell: entry.spell, source: entry.source, untilTurnEndOf: who.id, turnBegun: true } };
     if (who.kind === "enemy") {
       patchEnemyConditions(who.id, [...holder.conditions, lost], next);
     } else {
@@ -405,7 +406,7 @@ function curseOfWill(campaign: Campaign, enemy: EncounterEnemy, lines: string[])
   }
   patchEnemyConditions(enemy.id, [...enemy.conditions, "dazed"], {
     ...meta,
-    dazed: { spell: entry?.spell ?? "Bestow Curse", source: caster.id, untilTurnEndOf: enemy.id },
+    dazed: { spell: entry?.spell ?? "Bestow Curse", source: caster.id, untilTurnEndOf: enemy.id, turnBegun: true },
   });
   lines.push(`${enemy.displayName} fails its WIS save against Bestow Curse and wastes its action.`);
 }

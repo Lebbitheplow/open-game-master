@@ -581,14 +581,25 @@ for (const table of TABLES) {
   const { WITS_WORDS } = await import("../src/lib/dm/intent.ts");
   const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
   const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
-  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
-  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
-  model.pointAt(tableWorld);
-  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
-  tableWorld.patch(heroes[1].id, { currentHp: 3 });
+  // The table set and the enemies' likely marks the GM's board shows, so the
+  // reading is live on it.
+  const stage = async () => {
+    const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+    const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+    model.pointAt(tableWorld);
+    await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+    tableWorld.patch(heroes[1].id, { currentHp: 3 });
+    return { tableWorld, heroes, badges: buildPlayerMapView(tableWorld.campaignId, tableWorld.owner.id)?.intents?.length ?? 0 };
+  };
+  // About one fight in thirty opens with every enemy out of the party's sight
+  // and no mark to show, which says nothing of the call: it is laid out again.
+  let staged = await stage();
+  for (let again = 0; again < 5 && staged.badges === 0; again += 1) {
+    staged.tableWorld.close();
+    staged = await stage();
+  }
+  const { tableWorld, heroes, badges } = staged;
   const fielded = listEnemies(tableWorld.encounter().id);
-  // The reading is live on this table: the GM's board shows the enemies' likely marks.
-  const badges = buildPlayerMapView(tableWorld.campaignId, tableWorld.owner.id)?.intents?.length ?? 0;
   model.script([reply({ text: "The moment holds. What do you do?" })]);
   await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
   const first = model.requests.find((body) => Array.isArray(body.tools));

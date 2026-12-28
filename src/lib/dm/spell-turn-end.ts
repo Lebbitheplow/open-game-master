@@ -37,6 +37,7 @@ import { castersWordedDamage } from "@/lib/dm/roll-card";
 import { castParts, foeTarget, saveSaid } from "@/lib/roll-parts";
 import { textKey } from "@/lib/language/text-logic";
 import { withActor, withTurnOf } from "@/lib/dm/acting-party";
+import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 type TurnEndHook = (campaign: Campaign, enemy: EncounterEnemy, meta: ConditionMeta) => string | null;
 
@@ -97,13 +98,20 @@ function rearm(enemyId: string, mark: string, meta: ConditionMeta) {
   patchEnemyConditions(live.id, conditions, { ...(live.conditionMeta as ConditionMetaMap), [mark]: next });
 }
 
+// The DC of the later saves: a character's for the spell, or the one a
+// creature's own spellcasting prints.
+function casterDc(caster: CharacterSheet | EncounterEnemy, spell: string): number {
+  return ("stats" in caster ? caster.stats.spellcasting?.dc : spellSaveDcFor(caster, spell)) ?? 13;
+}
+
 // Phantasmal Killer, Weird and Flesh to Stone: the save at the end of the
 // creature's turn, while the spell still holds it.
 function saveAtTurnEnd(campaign: Campaign, enemy: EncounterEnemy, meta: ConditionMeta): string | null {
   const encounter = getActiveEncounter(campaign.id);
   const resolved = meta.spell ? spellMechanicsFor({ spell: meta.spell, userIds: spellAuthorsFor(campaign) }) : null;
   const edge = resolved?.mech.condition?.turnEnd;
-  const caster = meta.source ? getSheetById(meta.source) : null;
+  const sheet = meta.source ? getSheetById(meta.source) : null;
+  const caster = sheet ?? castingFoe(meta, sheet);
   if (!encounter || !resolved?.mech.save || !edge || !caster || enemy.status !== "alive") {
     return null;
   }
@@ -116,7 +124,7 @@ function saveAtTurnEnd(campaign: Campaign, enemy: EncounterEnemy, meta: Conditio
     return null;
   }
   const ability = resolved.mech.save;
-  const dc = spellSaveDcFor(caster, resolved.name) ?? 13;
+  const dc = casterDc(caster, resolved.name);
   const save = rollEnemySave(campaign.id, enemy, ability, dc, {
     magical: true,
     resist: true,
@@ -156,7 +164,7 @@ function saveAtTurnEnd(campaign: Campaign, enemy: EncounterEnemy, meta: Conditio
   if (!dice) {
     return null;
   }
-  const hurt = castersWordedDamage(campaign, null, caster, castParts(resolved.name, foeTarget(enemy)), resolved.name, { dice, type: edge.type ?? "psychic" }, castingFoe(meta, caster)).total;
+  const hurt = castersWordedDamage(campaign, null, sheet, castParts(resolved.name, foeTarget(enemy)), resolved.name, { dice, type: edge.type ?? "psychic" }, castingFoe(meta, sheet)).total;
   return hurtHeld(campaign, encounter, enemy, hurt, edge.type ?? "psychic", resolved.name);
 }
 

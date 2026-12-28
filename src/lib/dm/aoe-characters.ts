@@ -23,7 +23,7 @@ import { applyDmMutation } from "@/lib/dm/mutations";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { handleSetCondition } from "@/lib/dm/set-condition";
 import { getFoe } from "@/lib/dm/sheet-foe";
-import { afterEnemySave } from "@/lib/dm/spell-riders";
+import { afterEnemySave, layOnEnemy, turnEndMark } from "@/lib/dm/spell-riders";
 import type { spellConditionMeta } from "@/lib/dm/spell-effects";
 import { defenseRiders } from "@/lib/srd/feature-effects";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -130,6 +130,12 @@ export function aoeOnCharacters(input: {
         } else {
           bound.push(condition);
         }
+      }
+      // The spell's save at the end of each of their turns (Weird), as on an
+      // enemy it catches (spell-riders.ts layAreaConditions).
+      const mark = bound.length ? turnEndMark(plan.mech?.condition, { spell: plan.spell, casterId: plan.caster.id, slotLevel: plan.slotLevel }, sheet.id) : null;
+      if (mark) {
+        layOnEnemy(sheet.id, [mark]);
       }
     }
     // Evasion: on a Dexterity save for half, a made save takes nothing and a

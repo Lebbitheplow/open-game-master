@@ -42,6 +42,12 @@ export function castingAbilityMod(sheet: CharacterSheet, spell: string, mods: Re
   return ability ? mods[ability] : undefined;
 }
 
+// Disciple of Life (Life 1): "Whenever you use a spell of 1st level or higher
+// to restore hit points to a creature, the creature regains additional hit
+// points equal to 2 + the spell's level", a spell of a set number (Heal, Mass
+// Heal) as one of dice.
+export const discipleOfLife = (caster: CharacterSheet, slotLevel: number): number => (slotLevel >= 1 && holdsFeature(caster, "disciple of life") ? 2 + slotLevel : 0);
+
 // What the caster's features add to a healing spell at this slot level.
 export function healAdditions(
   caster: CharacterSheet,
@@ -50,9 +56,10 @@ export function healAdditions(
 ): { flat: number; dice: string[]; notes: string[] } {
   let flat = 0;
   const notes: string[] = [];
-  if (slotLevel >= 1 && holdsFeature(caster, "disciple of life")) {
-    flat += 2 + slotLevel;
-    notes.push(`Disciple of Life +${2 + slotLevel}`);
+  const disciple = discipleOfLife(caster, slotLevel);
+  if (disciple) {
+    flat += disciple;
+    notes.push(`Disciple of Life +${disciple}`);
   }
   const bond = authoredSpellDice(caster, { healing: true }, mods);
   notes.push(...bond.notes);
