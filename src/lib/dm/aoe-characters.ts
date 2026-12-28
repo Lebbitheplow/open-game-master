@@ -174,7 +174,8 @@ export function aoeOnCharacters(input: {
       ...(immune && enemyUse ? { immune: immuneLine(sheet.name, enemyUse) } : {}),
     };
     const hpBefore = getSheetById(sheet.id)?.currentHp ?? sheet.currentHp;
-    const landing: DamagePart[] = [...taken.filter((entry) => entry.amount > 0), ...(cursed ? [cursed] : [])];
+    const parts: DamagePart[] = cursed ? [...taken, cursed] : taken;
+    const landing = parts.filter((entry) => entry.amount > 0);
     const reason = (input.reason ?? "area effect").slice(0, 200);
     // Two types are one wound, each meeting its own defences. Landed one type
     // at a time, the second was a hit at 0 hit points: a death-save failure no
