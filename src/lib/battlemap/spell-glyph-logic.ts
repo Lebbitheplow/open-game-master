@@ -112,6 +112,9 @@ export function glyphFromMech(mech: SpellMech | null | undefined): SpellGlyph | 
 
 export type GlyphSpell = {
   name: string;
+  // The other names the checklist prints it under (spellNamesOf), for a
+  // published spell held by one of them.
+  otherNames?: string[];
   // A table's workshop spell: the published spell it runs as, and whether
   // the table wrote it a mechanics block of its own.
   runsAs?: string;
@@ -125,7 +128,11 @@ export type GlyphSpell = {
 };
 
 export function spellGlyph(spell: GlyphSpell): SpellGlyph {
-  const named = (name: string | undefined) => (name ? BY_NAME.get(textKey(name)) ?? null : null);
+  // By any of the names given: the table holds a spell under the checklist's
+  // own name, and a card can hold it under another ("Leomund's Tiny Hut").
+  const listed = (name: string | undefined) => (name ? BY_NAME.get(textKey(name)) ?? null : null);
+  const named = (name: string | undefined) =>
+    listed(name) ?? (name === spell.name ? (spell.otherNames ?? []).map(listed).find((glyph) => glyph !== null) ?? null : null);
   // A workshop block is what the server casts, so it is read first: a copy
   // of Fireball rewritten to deal cold wears cold. The published spell's
   // glyph is the fallback for a block that does not say.

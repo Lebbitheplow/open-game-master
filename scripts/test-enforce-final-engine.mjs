@@ -500,14 +500,14 @@ await test("Supernatural Defense: the Monster Slayer adds 1d6 to saves against t
 
 const fathomless = hero({
   class: "warlock", subclass: "The Fathomless", level: 10, abilities: { cha: 16 },
-  spellcasting: { ability: "cha", slots: slotsOf(FULL_CASTER_SLOTS[9]), prepared: ["Evard's Black Tentacles"], known: ["Evard's Black Tentacles"], cantrips: [] },
+  spellcasting: { ability: "cha", slots: slotsOf(FULL_CASTER_SLOTS[9]), prepared: ["Black Tentacles"], known: ["Black Tentacles"], cantrips: [] },
 });
 
-await test("Grasping Tentacles: casting Evard's Black Tentacles gives the warlock temporary hit points equal to their level, and damage cannot break their concentration on it.", async () => {
+await test("Grasping Tentacles: casting Black Tentacles gives the warlock temporary hit points equal to their level, and damage cannot break their concentration on it.", async () => {
   const [enemy] = await stage(fathomless);
   fresh(fathomless.id);
   world.dice(1, 1, 1);
-  const cast = await world.invoke("aoe_damage", { spell: "Evard's Black Tentacles", casterCharacterId: fathomless.id, enemyIds: [enemy.id], saveAbility: "dex", dc: 15 });
+  const cast = await world.invoke("aoe_damage", { spell: "Black Tentacles", casterCharacterId: fathomless.id, enemyIds: [enemy.id], saveAbility: "dex", dc: 15 });
   world.clearDice();
   assert.equal(cast.ok, true, cast.error);
   assert.equal(world.sheet(fathomless.id).tempHp, 10, "the warlock level in temporary hit points");

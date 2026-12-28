@@ -3456,7 +3456,7 @@
     "lib/srd/spell-facts.ts#number": [["key",5,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/srd/spell-facts.ts#partial": [["pattern",20,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["key",4,"the SRD's or pack's English spell text (a homebrew spell's text: authoring)"]],
     "lib/srd/spell-lists.ts#keyed": [["identity",4,"SRD, spell, feature, subclass, hazard and magic rows by textKey (or armorKey/gearKey/rowKey/featureKey/priceKey, textKey-based); row tables keyed by the row's own name; the workshop's tables"]],
-    "lib/srd/spell-lists.ts#partial": [["identity",5,"spells and class lists by whole name or slug"]],
+    "lib/srd/spell-lists.ts#partial": [["identity",7,"spells and class lists by whole name or slug"]],
     "lib/srd/spell-lists.ts#whole": [["key",1,"class slugs"]],
     "lib/srd/spell-mech-last-rows.ts#sql": [["key",1,"slug and id lookups, sqlite_master probes, rules prose (\"CR 4 or lower\"); the schema's name COLLATE NOCASE uniques (locations, battle maps) are weaker than textKey, never stricter, and the app checks by textKey first"]],
     "lib/srd/spell-mechanics.ts#number": [["key",2,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],

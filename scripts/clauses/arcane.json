@@ -2133,10 +2133,10 @@
   "source": "src/lib/srd/subclasses.json",
   "group": "Lunar Sorcery",
   "level": 1,
-  "sha": "19f7a3b447c8",
+  "sha": "9fc33e38a5d8",
   "clauses": [
    {
-    "c": "You learn the spells of all three moon phases, one of each phase at sorcerer levels 1, 3, 5, 7 and 9, and they don't count against your spells known: Full Moon (shield, lesser restoration, dispel magic, death ward, Rary's telepathic bond), New Moon (ray of sickness, blindness/deafness, vampiric touch, confusion, hold monster) and Crescent Moon (color spray, alter self, phantom steed, hallucinatory terrain, mislead).",
+    "c": "You learn the spells of all three moon phases, one of each phase at sorcerer levels 1, 3, 5, 7 and 9, and they don't count against your spells known: Full Moon (shield, lesser restoration, dispel magic, death ward, telepathic bond), New Moon (ray of sickness, blindness/deafness, vampiric touch, confusion, hold monster) and Crescent Moon (color spray, alter self, phantom steed, hallucinatory terrain, mislead).",
     "is": "held",
     "by": "src/lib/srd/features.ts subclassSpellsFor (subclasses.json spells)",
     "probe": "scripts/test-enforce-sweep-clauses-arcane-sorcerer.mjs :: lunar-spells"
@@ -2909,10 +2909,10 @@
   "source": "src/lib/srd/subclasses.json",
   "group": "The Fathomless",
   "level": 10,
-  "sha": "911a7f4906ec",
+  "sha": "f0958bdfe17d",
   "clauses": [
    {
-    "c": "You learn Evard's black tentacles, a warlock spell for you that doesn't count against your spells known",
+    "c": "You learn black tentacles, a warlock spell for you that doesn't count against your spells known",
     "is": "held",
     "by": "src/lib/srd/features.ts subclassSpellsFor (subclasses.json spells, level 10)",
     "probe": "scripts/test-enforce-sweep-clauses-arcane-warlock.mjs :: grasping-learn"
@@ -2928,7 +2928,7 @@
     "c": "Casting it gives you temporary hit points equal to your warlock level, and damage can't break your concentration on it",
     "is": "held",
     "by": "authored effect concentration_guard black tentacles, tempHp level",
-    "probe": "scripts/test-enforce-final-engine.mjs :: Grasping Tentacles: casting Evard's Black Tentacles gives the warlock temporary hit points equal to their level, and damage cannot break their concentration on it."
+    "probe": "scripts/test-enforce-final-engine.mjs :: Grasping Tentacles: casting Black Tentacles gives the warlock temporary hit points equal to their level, and damage cannot break their concentration on it."
    }
   ]
  },

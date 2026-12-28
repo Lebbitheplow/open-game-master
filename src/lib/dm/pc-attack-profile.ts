@@ -341,9 +341,9 @@ export function buildAttackProfile(
     const storedAttack = facts?.homebrew ? storedSpellAttack(spellName, sheetSpellAuthors(sheet)) : undefined;
     const melee = isMeleeSpellAttack(spellEngineName(spellName, sheetSpellAuthors(sheet)), facts?.range.kind, storedAttack, facts?.range.kind === "feet" ? facts.range.feet : undefined);
     // The spell's row, where the content knows the spell, named as it was
-    // cast: a spell answers to more names than its row's own (the bundled
-    // data keeps "Acid Arrow" as "Melf's Acid Arrow", a content pack the
-    // other way round), and its roll is carried under the name cast. Named
+    // cast: a spell answers to more names than its row's own ("Acid Arrow"
+    // is also the book's "Melf's Acid Arrow", and a table's pack may lead
+    // with either), and its roll is carried under the name cast. Named
     // by the row's own, the roll's key and its name disagreed wherever the
     // two differ, and the card read in English.
     profile = { ...(melee ? { ...spellProfile, ranged: false, reachTiles: 1, rangeTiles: 1 } : spellProfile), ...(facts ? { named: { kind: "spell" as const, name: spellName } } : {}) };

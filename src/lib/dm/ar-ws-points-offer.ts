@@ -49,9 +49,9 @@ export function pointsOfferFor(sheet: CharacterSheet, engine: string, facts: Spe
     return { feature: "Eyes of the Dark", points: 2, level: facts.level, bare: false, seesThrough: true, first: named === undefined };
   }
   if (holdsFeature(sheet, "Psionic Sorcery")) {
-    // The table writes a spell under the name its book gives ("Evard's Black
-    // Tentacles"), the content under the SRD's ("Black Tentacles"): any of the
-    // spell's names answers.
+    // A sheet or a pack may hold a spell under the name its book gives
+    // ("Evard's Black Tentacles"), the table under the SRD's ("Black
+    // Tentacles"): any of the spell's names answers.
     // With the sheet's features: a psionic spell replaced at a level-up gives
     // way to the one swapped in (ar-ws-spell-swap-record.ts).
     if (hasName(subclassSpellsFor("sorcerer", "Aberrant Mind", level, undefined, sheet.features), namesOf(engine, facts))) {
