@@ -981,7 +981,7 @@ function HandInner({
   }, [campaignId, sheet?.id, signature]);
 
   useEffect(() => {
-    window.dispatchEvent(new CustomEvent(HAND_BOARD_STATUS_EVENT, { detail: { campaignId, sending: sending && !boardSwap, notice: notice || (waiting ? t("Waiting for the DM to resolve {name}.", { name: waiting.name }) : ""), panel: nativePanel, signature: nativeSignature } }));
+    window.dispatchEvent(new CustomEvent(HAND_BOARD_STATUS_EVENT, { detail: { campaignId, sending: sending && !boardSwap, notice: notice || (waiting ? t("Waiting for the GM to resolve {name}.", { name: waiting.name }) : ""), panel: nativePanel, signature: nativeSignature } }));
   }, [campaignId, sending, boardSwap, notice, waiting, nativePanel, nativeSignature, t]);
 
   useEffect(() => {

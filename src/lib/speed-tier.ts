@@ -40,7 +40,7 @@ type T = (key: string, vars?: Record<string, string | number>) => string;
 // campaign's own key is never spent at a premium on it.
 export function apiSpeedEligibility(t: T, input: { endpointKind: string; model: string }): SpeedEligibility {
   if (input.endpointKind !== "openai") {
-    return { ok: false, reason: t("Fast is offered on OpenAI's own API (api.openai.com). Other OpenAI-compatible servers, OpenRouter and local models have no Fast tier ODM can ask for.") };
+    return { ok: false, reason: t("Fast is offered on OpenAI's own API (api.openai.com). Other OpenAI-compatible servers, OpenRouter and local models have no Fast tier Open Game Master can ask for.") };
   }
   if (!input.model.trim()) {
     return { ok: false, reason: t("Name the model first; Fast depends on it.") };
@@ -69,7 +69,7 @@ export function agentSpeedEligibility(
       ? { ok: true }
       : { ok: false, reason: t("{program} does not list a Fast tier for {model} on this sign-in.", { program, model: input.model }) };
   }
-  return { ok: false, reason: t("This agent program has no Fast setting ODM can choose.") };
+  return { ok: false, reason: t("This agent program has no Fast setting Open Game Master can choose.") };
 }
 
 // What a provider's reply says ran, in words: OpenAI answers "priority" for

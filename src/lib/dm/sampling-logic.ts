@@ -339,7 +339,7 @@ export type Profile = {
 export const PROFILES: readonly Profile[] = [
   {
     id: "default",
-    label: "ODM default",
+    label: "Built-in default",
     description:
       "Whatever the build ships with: 0.9 for narration, 0.7 when the model is thinking. Nothing is sent that is not already sent.",
   },

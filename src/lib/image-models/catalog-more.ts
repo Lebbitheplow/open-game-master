@@ -251,7 +251,7 @@ export const MORE_MODELS: readonly ComfyModel[] = [
     maker: "PurpleSmartAI",
     license: "Fair AI Public License 1.0-SD",
     released: "2024-01",
-    blurb: "The SDXL fine-tune for stylised characters; ODM adds its score tags.",
+    blurb: "The SDXL fine-tune for stylised characters; Open Game Master adds its score tags.",
     files: {
       ckpt: checkpointFile(
         ["ponyDiffusionV6XL_v6StartWithThisOne.safetensors"],
