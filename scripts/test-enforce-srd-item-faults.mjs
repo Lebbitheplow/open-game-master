@@ -689,4 +689,21 @@ await test("A workshop blade that burns and has charges: its charges are spent w
   assert.equal((await use("Flame Tongue", { charges: 1 })).result.ablaze, true);
 });
 
+await test("On a host from before the flames and the new effect, the app deals no card to light a blade, and the workshop offers no base AC.", async () => {
+  const { SERVER_FEATURES } = await import("../src/lib/capabilities.ts");
+  const { effectChoices } = await import("../src/app/workshop/homebrew/EffectListFields.tsx");
+  const { EFFECT_KINDS } = await import("../src/lib/homebrew/gear.ts");
+  const { ENHANCE_EFFECT_KINDS } = await import("../src/lib/homebrew/enhancement-data.ts");
+  assert.equal(SERVER_FEATURES.kindledWeapons, true);
+  assert.equal(SERVER_FEATURES.itemBaseAc, true);
+  await stage(TONGUE);
+  assert.ok(kindleCard({}));
+  assert.equal(kindleCard({ kindles: false }), undefined);
+  assert.ok(effectChoices(EFFECT_KINDS, "ac_bonus", true).includes("ac_base"));
+  assert.ok(!effectChoices(EFFECT_KINDS, "ac_bonus", false).includes("ac_base"));
+  assert.ok(effectChoices(EFFECT_KINDS, "ac_base", false).includes("ac_base"), "an item that has it already showed no kind");
+  // An enhancement's list holds only what its reader keeps.
+  assert.ok(!effectChoices(ENHANCE_EFFECT_KINDS, "ac_bonus", true).includes("ac_base"));
+});
+
 finish();
