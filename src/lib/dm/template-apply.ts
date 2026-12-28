@@ -12,6 +12,7 @@ import {
   renameTokenByRef,
   setTokenHidden,
 } from "@/lib/db/battle-maps";
+import { restandLeader } from "@/lib/dm/leader-stand";
 import { seatMountedParty } from "@/lib/dm/mount-space";
 import { insertNote } from "@/lib/db/notes";
 import { nearestOpenTile } from "@/lib/battlemap/paint";
@@ -135,6 +136,16 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
       publishBattleMapUpdate(campaign.id);
     }
     publishEncounter(campaign.id);
+  }
+  // Its leader stands where it leads from, on the board as the plan now has
+  // it: the opening's own trade came before the leader was named above and
+  // before the plan's own map (leader-stand.ts restandLeader).
+  const laid = encounter ? getBattleMapForEncounter(encounter.id) : null;
+  if (encounter && laid) {
+    const fixed = new Set(extras.placements.flatMap((placement) => matched.get(placement.slot)?.id ?? []));
+    if (restandLeader(encounter, laid, fixed)) {
+      publishBattleMapUpdate(campaign.id);
+    }
   }
   const lines = describeExtras(extras, template.enemies);
   if (lines.length) {
