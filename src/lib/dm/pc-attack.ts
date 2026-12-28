@@ -233,7 +233,7 @@ export const pcAttackTool: ToolDef = {
               maneuver: {
                 type: "string",
                 description:
-                  "A Battle Master maneuver riding this weapon attack, by name ('Trip Attack', 'Precision Attack', 'Menacing Attack'). The server spends a Superiority Die and applies the die and the rider's save. Feinting Attack and Quick Toss take the bonus action; Grappling Strike keeps the die for the grapple after it. Parry, Riposte, Brace, Rally and Commander's Strike are not named here.",
+                  "A Battle Master maneuver riding this weapon attack, by name ('Trip Attack', 'Precision Attack'). Also 'Menacing Attack'. The server spends a Superiority Die and applies the die and the rider's save. Feinting Attack and Quick Toss take the bonus action; Grappling Strike keeps the die for the grapple after it. Parry, Riposte, Brace, Rally and Commander's Strike are not named here.",
               },
             },
             required: ["targetEnemyId"],
