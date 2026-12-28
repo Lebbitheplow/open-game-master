@@ -195,7 +195,7 @@
     "lib/codex/rename-logic.ts#whole": [["identity",1,"a new name refused when it is another person's or place's whole name, textKey on both sides"]],
     "lib/db/codex.ts#keyed": [["key",1,"a codex mark by kind and row id"]],
     "lib/codex/codex.ts#partial": [["identity",3,"a fact's subject, a lore entry's title and a [[link]] against the entry's own names, textKey on both sides"],["search",1,"the entry's whole name in a fact's or a lore entry's text (namedIn, word by word); a miss leaves it off the entry"],["key",4,"rows by id: the places reached, the places an entry was seen at, the places a person was met in, the reader's own characters"]],
-    "lib/codex/codex.ts#keyed": [["identity",3,"an NPC's bonds by the textKey of the name they are kept under, as the Bonds tab reads them"],["key",1,"a campaign's kept scan by its id"]],
+    "lib/codex/codex.ts#keyed": [["identity",3,"an NPC's bonds by the textKey of the name they are kept under, as the Bonds tab reads them"],["key",2,"a campaign's kept scan by its id; a WorldForge entry by its ref, for how its name is said"]],
     "lib/codex/codex.ts#whole": [["identity",3,"a place's bigger place and its parts by the textKey of the stored parent name, as the region map files them"]],
     "lib/codex/rename.ts#whole": [["identity",1,"an alias that is the new name, by textKey, dropped from the aliases it keeps"]],
     "lib/codex/rename.ts#whole-single": [["key",2,"the entry's kind and its row id, compared as stored"]],

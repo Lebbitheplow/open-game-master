@@ -15,6 +15,7 @@ import type { ForgeApplied } from "@/lib/worldforge/forge";
 import { FORGE_APPLY } from "@/lib/worldforge/forge-reading";
 import { appendLine } from "@/lib/worldforge/session-proposals-logic";
 import { accountInRow } from "@/lib/worldforge/account";
+import { sayOf } from "@/lib/worldforge/say";
 import { firstSentence, readWorldForge, writeWorldForge, type ExportRecord, type WorldImport } from "@/lib/worldforge/format";
 import { GOD_TYPE_ID, LIMITS, LINK_LABELS, isPlaceBinding, newId, parseRef, readEntry, refOf, remapDoc, settleGodName, withoutChapterMarks, type Binding, type Entry, type PlaceBindingKind, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
 import {
@@ -135,6 +136,7 @@ function overlayValues(entry: Entry): Values {
     article: entry.article,
     hiddenTruth: entry.hiddenTruth,
     notes: entry.notes,
+    say: sayOf(entry),
     aliases: entry.aliases,
     tags: entry.tags,
     image: entry.image,
@@ -158,6 +160,7 @@ function recordValues(entity: WorldEntity): Values {
     article: entity.entry.article,
     hiddenTruth: entity.entry.hiddenTruth,
     notes: entity.entry.notes,
+    say: sayOf(entity.entry),
     ...fieldValues(entity.entry.fields),
     ...(entity.shelf === "lore" ? { dmOnly: entity.table.visibility === "dm" } : {}),
     ...(entity.shelf === "faction" ? { dmOnly: entity.table.unheard === true, god: entity.table.god === true } : {}),
@@ -184,7 +187,7 @@ function entryPatch(entry: Entry | undefined, take: Values, portrait: string | u
   const own = entry ?? readEntry({});
   const fields = applyOverlay(own, Object.fromEntries(Object.entries(take).filter(([key]) => key.startsWith("fields.")))).fields;
   const picked = Object.fromEntries(
-    (["typeId", "folderId", "canon", "article", "hiddenTruth", "notes", "aliases", "tags"] as const).filter((key) => key in take).map((key) => [key, take[key]]),
+    (["typeId", "folderId", "canon", "article", "hiddenTruth", "notes", "say", "aliases", "tags"] as const).filter((key) => key in take).map((key) => [key, take[key]]),
   );
   return { ...picked, ...(portrait !== undefined ? { portrait } : {}), fields };
 }
@@ -303,6 +306,7 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
           article: entry.article,
           hiddenTruth: entry.hiddenTruth,
           notes: entry.notes,
+          say: sayOf(entry),
           ...fieldValues(entry.fields),
           ...(record.shelf === "lore" || record.shelf === "faction" ? { dmOnly: Boolean(record.dmOnly) } : {}),
           ...(record.shelf === "faction" ? { god: Boolean(record.god) } : {}),

@@ -3,6 +3,7 @@
 import { EmptyState } from "@/components/EmptyState";
 import { Plus, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { SayLine } from "@/components/SayLine";
 import { useTourPrepare } from "@/lib/tours/prepare";
 import { collectTags } from "@/lib/workshop/pickers";
 import { LORE_TITLE_MAX, WORLD_LORE_CATEGORIES, type LoreLinkTarget } from "@/lib/dm/world-lore-logic";
@@ -503,6 +504,7 @@ export function LorePanel({
             </div>
           ) : reading ? (
             <div className="reveal space-y-1">
+              <SayLine say={reading.say} />
               <LoreBody entry={reading} targets={targets} onLink={followLink} dmView={steersStory} campaignId={campaignId} />
               {reading.tags.length ? (
                 <p className="reveal text-[11px] text-stone-500">{reading.tags.join(" · ")}</p>

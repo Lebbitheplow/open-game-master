@@ -2390,6 +2390,8 @@
     "Edit the link to {name}": "Changer le lien vers {name}",
     "Remove the link to {name}": "Retirer le lien vers {name}",
     "Also called {list}": "Aussi nommé {list}",
+    "How to say it": "Prononciation",
+    "Optional. Shown small under the name on the entry's own page, and told to the GM for when someone asks.": "Facultatif. Affiché en petit sous le nom sur la page de l'entrée, et indiqué au MJ au cas où quelqu'un le demande.",
     "Paint a picture for this entry: a portrait, a vista, a sigil or an illustration by its type. It waits beside the current picture until you keep it.": "Peindre une image pour cette fiche : un portrait, une vue, un sceau ou une illustration selon son type. Elle attend à côté de l’image actuelle jusqu’à ce que tu la gardes.",
     "Queued": "En file",
     "Painting": "Peinture",

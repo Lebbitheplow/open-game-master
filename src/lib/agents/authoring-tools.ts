@@ -386,6 +386,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
       tags: { type: "array", items: { type: "string" } },
       fields: OPEN_OBJECT,
       hiddenTruth: { type: "string" },
+      say: { type: "string", maxLength: 80, description: "How the name is said, like \"shoo-LAN\"." },
       unheard: { type: "boolean", description: "A new faction or god only: the party has not heard of it yet, so no player sees it until the story names it or the GM shows it in Factions." },
       base: { ...OPEN_OBJECT, description: "With ref, in a shared workshop: the entry's fields as odm_workshop_drafts showed them (name, article, aliases, tags, fields, hiddenTruth). A field another author changed since is kept, and a field you both changed is refused with theirs." },
     },
@@ -403,7 +404,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
       const sent = Array.isArray(a.tags) ? a.tags.filter((tag): tag is string => typeof tag === "string") : null;
       const existing = sent === null && typeof a.ref === "string" ? worldView(String(a.workshopId)).entities.find((entity) => entity.ref === a.ref) : null;
       return {
-        ...pick(a, ["typeId", "name", "article", "aliases", "fields", "hiddenTruth", ...(a.ref ? ["base"] : [])]),
+        ...pick(a, ["typeId", "name", "article", "aliases", "fields", "hiddenTruth", "say", ...(a.ref ? ["base"] : [])]),
         tags: withAiTag(sent ?? existing?.tags ?? []),
         ...(a.unheard === true && !a.ref ? { hidden: true } : {}),
         canon: "draft",

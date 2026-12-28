@@ -821,6 +821,10 @@ export const SERVER_FEATURES = {
   // src/lib/db/lore-god.ts). An older host has no such route, so the button
   // is not shown there.
   godFromLore: true,
+  // How to say an entry's name (`say` on a WorldForge entry, src/lib/
+  // worldforge/say.ts). An older host drops the field unread, so the
+  // editor leaves its input out there.
+  entrySay: true,
   // Take out of the fight and its Undo (/encounter/take-out,
   // src/lib/dm/fight-removal.ts), with the creatures that can be put back in
   // the fight's `takenOut`. An older host has no such route, so its entries

@@ -4,6 +4,7 @@ import { canonAdmits, canonLegend, canonTag, eventLine, pickEvents } from "@/lib
 import { fieldLines } from "@/lib/worldforge/time";
 import { accountOf } from "@/lib/worldforge/account";
 import { entryLinks } from "@/lib/worldforge/web";
+import { SAY_RULE, sayNote } from "@/lib/worldforge/say";
 import { phraseOffsets, textKey } from "@/lib/language/text-logic";
 import type { BlockParts } from "@/lib/dm/block-parts-logic";
 import { secretReach, toldNames } from "@/lib/worldforge/secret-reach";
@@ -154,7 +155,7 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
     .sort((a, b) => b.score - a.score);
   const relevant = new Set(scored.map((row) => row.entity.ref));
 
-  const inPlay: string[] = [];
+  const inPlay: Array<{ line: string; said: boolean }> = [];
   for (const { entity } of scored.slice(0, RELEVANT_MAX)) {
     const article = accountOf(entity);
     const fields = fieldsLine(doc, entity);
@@ -172,7 +173,10 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
       entity.shelf !== "npc" && entity.entry.hiddenTruth ? `secretly: ${cut(entity.entry.hiddenTruth, 140)}` : "",
     ].filter(Boolean);
     if (parts.length) {
-      inPlay.push(`- ${entity.name}${status}: ${parts.join(" | ")}`);
+      // How the name is said goes with an entry given in full, and nowhere
+      // else in the note (src/lib/worldforge/say.ts).
+      const said = sayNote(entity.entry);
+      inPlay.push({ line: `- ${entity.name}${status}: ${[said, ...parts].filter(Boolean).join(" | ")}`, said: Boolean(said) });
       tagged.push(entity.entry.canon, ...picked.map((event) => event.canon));
     }
   }
@@ -227,7 +231,9 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
     return true;
   };
   const parts: BlockParts = { sections: [] };
-  const section = (heading: string, entries: string[]) => {
+  // `rule` is a line the entries that went in need after them (how a name's
+  // spoken line is used), an entry like them, so it stands and moves with them.
+  const section = (heading: string, entries: string[], rule?: (shown: string[]) => string) => {
     if (!entries.length) return;
     // A heading that no longer fits is left out and its lines still try, as
     // they always did.
@@ -237,10 +243,12 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
       if (!add(line)) break;
       shown.push(line);
     }
+    const after = rule?.(shown);
+    if (after && add(after)) shown.push(after);
   };
   const legend = canonLegend(tagged);
   if (legend && add(legend)) parts.lead = legend;
-  section("From the world's WorldForge, about who and what is in play now (the article is what the world knows and may surface as the party learns it; anything marked secretly is the GM's):", inPlay);
+  section("From the world's WorldForge, about who and what is in play now (the article is what the world knows and may surface as the party learns it; anything marked secretly is the GM's):", inPlay.map((row) => row.line), (shown) => (inPlay.some((row) => row.said && shown.includes(row.line)) ? SAY_RULE : ""));
   section("From the world's WorldForge (GM-only; the party has not learned these, so let them surface through play and never state them outright):", lines);
   section("From the world's WorldForge, secrets only the named characters have learned (the rest of the party has not: keep them out of narration the whole table reads, and tell those characters in a whisper, until they are shared):", private_);
   section("From the world's WorldForge, secrets the party has learned (established for them now: keep to them, and the characters may speak of them):", known);

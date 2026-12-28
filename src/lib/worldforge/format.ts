@@ -244,6 +244,8 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
       notes: entity.notes,
       fields: entity.fields,
       aliases: entity.aliases,
+      // ODM's own extension: how the name is said (say.ts).
+      say: entity.odmSay,
       wfId: id,
     });
     records.push({
@@ -420,6 +422,9 @@ export function writeWorldForge(input: {
       ...(record.shelf === "lore" && record.entry.article && record.entry.article !== record.text ? { odmOlderText: record.entry.article } : {}),
       hiddenTruth: record.entry.hiddenTruth,
       notes: record.entry.notes,
+      // ODM's extension, written only for an entry that has one: how its
+      // name is said (say.ts). Other readers ignore it.
+      ...(record.entry.say ? { odmSay: record.entry.say } : {}),
       tags: record.tags,
       canon: record.entry.canon,
       // ODM's extension, written only when it says something: a lore entry

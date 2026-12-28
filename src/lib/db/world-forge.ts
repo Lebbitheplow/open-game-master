@@ -1,3 +1,4 @@
+import { saysOnShelf } from "@/lib/worldforge/say";
 import { keepPartyFields } from "@/lib/worldforge/party-atlas";
 import { secretsSaved, usedSecrets } from "@/lib/db/card-secrets";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
@@ -479,7 +480,7 @@ export type EntityPatch = {
   // A faction or a god the party has not heard of yet, said as it is made;
   // Factions shows it to them or hides it again.
   hidden?: boolean;
-} & Partial<Pick<Entry, "typeId" | "folderId" | "canon" | "article" | "hiddenTruth" | "notes" | "fields" | "bindings">>;
+} & Partial<Pick<Entry, "typeId" | "folderId" | "canon" | "article" | "hiddenTruth" | "notes" | "fields" | "bindings" | "say">>;
 
 export type EntityResult = { entity: WorldEntity } | { error: string; status?: number; conflicts?: EntryConflict[]; entity?: WorldEntity };
 
@@ -601,6 +602,7 @@ export function nextEntry(doc: WorldDoc, ref: string, patch: EntityPatch): Entry
     article: patch.article ?? before.article,
     hiddenTruth: patch.hiddenTruth ?? before.hiddenTruth,
     notes: patch.notes ?? before.notes,
+    say: patch.say ?? before.say,
     fields,
     aliases: shelf === "npc" ? [] : cleanList(patch.aliases, 8, 80) ?? before.aliases,
     tags: shelf === "npc" || shelf === "location" ? cleanList(patch.tags, 8, 40) ?? before.tags : [],
@@ -655,6 +657,7 @@ export function createWorldEntity(campaignId: string, sent: { typeId?: unknown; 
     article: input.article,
     hiddenTruth: input.hiddenTruth,
     notes: input.notes,
+    say: input.say,
     fields: input.fields,
     aliases: input.aliases,
     tags: input.tags,
@@ -889,6 +892,13 @@ export function loreAliasesOf(campaignId: string, doc?: WorldDoc): Map<string, s
     if (parsed?.shelf === "lore" && entry.aliases.length) out.set(parsed.id, entry.aliases);
   }
   return out;
+}
+
+// How each record of one shelf is said, by the record's id, for the routes
+// that answer with the shelf's own records (src/lib/worldforge/say.ts).
+// Empty for a campaign with no WorldForge.
+export function saysOf(campaignId: string, shelf: Shelf): Map<string, string> {
+  return hasWorldDoc(campaignId) ? saysOnShelf(getWorldDoc(campaignId).entries, shelf) : new Map();
 }
 
 // How many things the workshop's WorldForge holds beyond its records, for

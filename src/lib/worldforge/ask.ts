@@ -3,6 +3,7 @@ import { fieldLines } from "./time.ts";
 import { canonLegend, canonRank, canonTag, eventLine, secretStanding } from "./canon.ts";
 import { secretReach } from "./secret-reach.ts";
 import { accountOf } from "./account.ts";
+import { sayNote } from "./say.ts";
 import { mentionSegments } from "./text.ts";
 import { entryLinks } from "./web.ts";
 import { CITATION, citationNumbers, omittedLine, partWords, type AskOmitted, type AskPart } from "./ask-words.ts";
@@ -147,6 +148,7 @@ function candidatesOf(doc: WorldDoc, entities: DigestEntity[], heroes: ReadonlyM
     const account = accountOf(entity);
     const facts = [
       entity.aliases.length ? `Also called ${entity.aliases.join(", ")}.` : "",
+      sayNote(entity.entry) ? `The name is ${sayNote(entity.entry)}.` : "",
       account === entity.tagline ? "" : flat(entity.tagline),
       fields ? `Facts: ${fields}.` : "",
       ties.own ? `Ties: ${ties.own}.` : "",

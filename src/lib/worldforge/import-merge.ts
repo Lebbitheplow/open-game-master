@@ -37,6 +37,7 @@ const VALUE_WORDS: Record<string, string> = {
   note: "note",
   article: "article",
   hiddenTruth: "hidden truth",
+  say: "line on how to say the name",
   canon: "canon setting",
   typeId: "type",
   folderId: "folder",
