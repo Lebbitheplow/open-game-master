@@ -207,7 +207,7 @@ export const KEY_PROVIDERS: readonly KeyProvider[] = [
     id: "trustedrouter",
     label: "TrustedRouter",
     baseUrl: "https://api.trustedrouter.com/v1",
-    keyUrl: "https://trustedrouter.com/console/api-keys?utm_source=open-game-master",
+    keyUrl: "https://trustedrouter.com/console/api-keys",
     keyPlaceholder: "sk-tr-...",
     keyPattern: /^sk-tr-/i,
     coversMedia: false,

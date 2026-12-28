@@ -13,7 +13,6 @@
     "The party lead can send the GM back in from here.": "El líder del grupo puede hacer que el GM continúe desde aquí.",
     "Could not restart that turn.": "No se pudo reiniciar ese turno.",
     "The model began repeating the same long passage, so generation was stopped. Retry the turn.": "El modelo empezó a repetir el mismo pasaje largo, así que se detuvo la generación. Repite el turno.",
-    "The Game Master repeated an earlier passage instead of narrating this turn, so it was stopped. Retry the turn.": "El director de juego repitió un pasaje anterior en lugar de narrar este turno, así que se detuvo. Repite el turno.",
     "The model repeated its narration and this turn was stopped.": "El modelo repitió su narración y este turno se detuvo.",
     "the lead stopped this turn. Retry it, or send a new action.": "el líder del grupo detuvo este turno. Repítelo o envía una nueva acción.",
     "the story was rewound while this turn was running.": "la historia se rebobinó mientras este turno estaba en curso.",

@@ -28,6 +28,8 @@ assert.equal(contentName("species", "Goblin", "zh"), "地精");
 assert.equal(trainingLanguageLabel("Goblin", "zh"), "地精语");
 assert.equal(contentName("species", "Orc", "zh"), "兽人");
 assert.equal(trainingLanguageLabel("Orc", "zh"), "兽人语");
+// One ruleset: an old hero's 2024 row reads as the 2014 Goliath it plays as.
+assert.equal(contentName("species", { slug: "srd-2024-goliath", name: "Goliath" }, "zh"), contentName("species", "Goliath", "zh"));
 assert.equal(contentName("items", "Shield", "zh"), "盾牌");
 assert.equal(contentName("spells", "Shield", "zh"), "护盾术");
 assert.equal(contentName("monsters", { name: "Goblin", source: "homebrew" }, "zh"), "Goblin");
@@ -36,6 +38,11 @@ assert.equal(classFeatureName("custom", "Second Wind", "zh"), "Second Wind");
 assert.equal(classFeatureName("fighter", "Second Wind", "zh"), "回气");
 assert.equal(subclassName("cleric", "life", "zh"), "生命领域");
 assert.equal(backgroundFeatureName("Shelter of the Faithful (Acolyte)", "zh"), "信众庇护 (侍僧)");
+
+// The Survival skill keeps one name: the sheet's, inside a sentence too.
+const survival = Object.entries(read("i18n/zh").messages).filter(([english]) => english.includes("(Survival)"));
+assert.ok(survival.length > 0);
+for (const [english, chinese] of survival) assert.ok(chinese.includes("（" + skillLabel("survival", "zh") + "）"), english);
 
 function translated(original, label) {
   assert.match(label, /\p{Script=Han}/u, original);
