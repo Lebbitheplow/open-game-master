@@ -7204,6 +7204,7 @@
     "Held: the scene will not change this on its own.": "已锁定：场景不会自行更改此项。",
     "No audio for this cue on this server": "此服务器上没有这个提示的音频",
     "Nothing is playing here.": "这里没有在播放任何内容。",
+    "Silent while the music plays": "音乐播放时静音",
     "Next {layer} take": "下一个{layer}版本",
     "Repeat": "循环",
     "on repeat": "循环中",
