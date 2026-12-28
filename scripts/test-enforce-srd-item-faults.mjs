@@ -452,6 +452,13 @@ await test("A Belt of Giant Strength, a Ring of Resistance or an Ioun Stone gran
   const own = await ai("grant_item", { characterId: hero.id, item: "Gorm's Girdle", srdName: "Belt of Fire Giant Strength", reason: "the giant's hoard" });
   assert.equal(own.ok, true, own.error);
   assert.match(magicItemLine({ name: "Belt of Giant Strength", qty: 1, equipped: true }), /gives nothing until its kind is said/);
+  // A suit of the family is armor whatever its kind, and the GM is told so.
+  for (const [name, says] of [["Dragon Scale Mail", /scale mail.*\+1 AC/], ["Armor of Resistance", /no resistance until/]]) {
+    const line = magicItemLine({ name, qty: 1, equipped: true, attuned: true });
+    assert.match(line, says);
+    assert.match(line, /until its kind is said/);
+    assert.doesNotMatch(line, /gives nothing/);
+  }
 });
 
 // ---- a user with no spellcasting ability, or several ----
