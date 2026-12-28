@@ -73,7 +73,9 @@ function Traits({ slide }: { slide: LineageSlide }) {
         const localized = locale === "zh" || locale === "tr" || locale === "ru" ? speciesTraitName(slide.id, line, locale) : line;
         const split = parsed.body && localized !== line ? /^(.+?)[（(](.+)[）)]$/.exec(localized) : null;
         const head = split?.[1].trim() ?? (localized !== line ? localized : speciesTraitName(slide.id, parsed.head, locale));
-        const body = split?.[2].trim() ?? (localized !== line && parsed.body ? localized : parsed.body);
+        // A choice like "One wizard cantrip" has a separate explanation.
+        // Repeating the translated heading here hid the actual instructions.
+        const body = split?.[2].trim() ?? (locale === "zh" && parsed.head === line ? parsed.body : localized !== line && parsed.body ? localized : parsed.body);
         const open = openTrait === index && Boolean(body);
         const bodyId = `${baseId}-trait-${index}`;
         const headEl = (

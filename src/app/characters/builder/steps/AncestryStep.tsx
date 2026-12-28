@@ -35,24 +35,24 @@ function languageHelp(t: (key: string, vars?: Record<string, string | number>) =
   const choice = race.languageChoice;
   const open = race.bonusLanguages - (choice?.count ?? 0);
   if (choice) {
-    parts.push(t(choice.count === 1 ? "plus one of {from}" : "plus {count} of {from}", { count: choice.count, from: choice.from.join(", ") }));
+    parts.push(t(choice.count === 1 ? "plus one of {from}" : "plus {count} of {from}", { count: choice.count, from: locale === "zh" ? choice.from.map((language) => trainingLanguageLabel(language, locale)).join("、") : choice.from.join(", ") }));
   }
   if (open > 0) {
     parts.push(t("{join} {count} of your choice", { join: choice ? t("and") : t("plus"), count: open }));
   }
   if (background?.knownLanguages?.length) {
-    parts.push(t("and {langs} from your {background} background", { langs: background.knownLanguages.map((language) => trainingLanguageLabel(language, locale)).join(locale === "zh" ? "、" : " and "), background: background.name }));
+    parts.push(t("and {langs} from your {background} background", { langs: background.knownLanguages.map((language) => trainingLanguageLabel(language, locale)).join(locale === "zh" ? "、" : " and "), background: locale === "zh" ? contentName("backgrounds", background.name, locale) : background.name }));
   }
   if (background?.languages) {
     parts.push(
       t("{join} {count} more from your {background} background", {
         join: race.bonusLanguages > 0 ? t("and") : t("plus"),
         count: background.languages,
-        background: background.name,
+        background: locale === "zh" ? contentName("backgrounds", background.name, locale) : background.name,
       }),
     );
   }
-  return `${parts.join(" ")}.`;
+  return locale === "zh" ? `${parts.join("，")}。` : `${parts.join(" ")}.`;
 }
 
 // Step 2: where they are from. The lineage grid (every race the picker
@@ -142,7 +142,7 @@ export function AncestryStep({
             </span>
             <InfoButton
               label={contentName("species", race.name, locale)}
-              text={describeRace(race.id) ?? race.note}
+              text={describeRace(race.id, locale) ?? race.note}
               reference={{ kind: "races", slug: race.slug ?? race.id }}
             />
           </span>

@@ -26,6 +26,7 @@ import { RacialCantripPicker } from "./RacialCantripPicker";
 import { featChoice } from "@/lib/schemas/sheet";
 import { skillLabel } from "@/lib/srd";
 import { useLocale, useT, useTp } from "@/lib/locale";
+import { translateContext } from "@/lib/i18n/translate";
 import { contentName } from "@/lib/content/names";
 
 // An ability key as its name in the reader's language (sheet.ability.*).
@@ -132,6 +133,9 @@ export function RacialChoicesSection({
   const t = useT();
   const tp = useTp();
   const locale = useLocale();
+  const translateRace = locale === "zh" && !race.id.startsWith("homebrew:");
+  const raceName = translateRace ? contentName("species", race.name, locale) : race.name;
+  const variantLabel = (text: string) => translateRace ? translateContext(locale, text, "builder.lineage.variant") : text;
   const draconic = takesDraconicAncestry(race.id);
   const racialFeats = onFeatsChange ? racialFeatCount(race.id) : 0;
   const hasChoices = Boolean(
@@ -163,26 +167,26 @@ export function RacialChoicesSection({
 
   return (
     <div className="space-y-3 rounded-lg border border-amber-900/40 bg-amber-950/10 p-3">
-      <p className="text-xs text-amber-200/90">{t("{race} choices", { race: race.name })}</p>
+      <p className="text-xs text-amber-200/90">{t("{race} choices", { race: raceName })}</p>
 
       {/* First: what it gives changes what the picks below may be. */}
       {race.variants && onVariantChange ? (
         <div data-builder-target="variant">
           <label className="block">
             <span className="mb-1 block text-stone-400">
-              {t("{label}: it changes what your {species} gets", { label: race.variants.label, species: race.name })}
+              {t("{label}: it changes what your {species} gets", { label: variantLabel(race.variants.label), species: raceName })}
             </span>
             <Select<string>
               value={variant}
               onChange={onVariantChange}
               className="w-full"
-              label={race.variants.label}
+              label={variantLabel(race.variants.label)}
               placeholder={t("Choose one...")}
               options={[
                 { value: "", label: t("Choose one...") },
                 ...race.variants.options.map((option) => ({
                   value: option.id,
-                  label: variantGivesAnything(option) ? `${option.name} (${variantShort(option)})` : option.name,
+                  label: variantGivesAnything(option) ? `${variantLabel(option.name)} (${variantLabel(variantShort(option))})` : variantLabel(option.name),
                 })),
               ]}
             />
@@ -192,7 +196,7 @@ export function RacialChoicesSection({
               nothing more than its name. */}
           {chosen && (variantGivesAnything(chosen) || chosen.description) ? (
             <p className="live-in mt-1 whitespace-pre-line text-xs text-stone-400" data-variant-summary>
-              {[variantGivesAnything(chosen) ? variantSummary(chosen) : "", chosen.description ?? ""].filter(Boolean).join("\n")}
+              {[variantGivesAnything(chosen) ? variantLabel(variantSummary(chosen)) : "", chosen.description ?? ""].filter(Boolean).join("\n")}
             </p>
           ) : null}
         </div>
@@ -202,7 +206,12 @@ export function RacialChoicesSection({
         <div data-builder-target="racialAsi">
           <span className="mb-1 block text-stone-400">
             <GameTerm id="ability_score">Ability</GameTerm>{" "}
-            {race.asiChoice.amounts
+            {locale === "zh"
+              ? t("increases ({bonus} to {from})", {
+                  bonus: asiPickWords(race.asiChoice),
+                  from: asiFrom ? asiFrom.map(abilityWord).join(t("or")) : t("{count} abilities of your choice", { count: race.asiChoice.count }),
+                })
+              : race.asiChoice.amounts
               ? `increases (${asiPickWords(race.asiChoice)} to ${asiFrom ? asiFrom.map((ability) => abilityWord(ability)).join(" or ") : `${race.asiChoice.count} abilities of your choice`})`
               : t(" increases (+{amount} to {from})", {
                   amount: race.asiChoice.amount,
@@ -221,7 +230,9 @@ export function RacialChoicesSection({
                   value={asi[index] ?? ""}
                   onChange={(next) => onAsiChange(index, next)}
                   className="min-w-0 grow"
-                  label={race.asiChoice!.amounts ? `Ability increase ${index + 1} (+${asiPickAmount(race.asiChoice!, index)})` : t("Ability increase {n}", { n: index + 1 })}
+                  label={race.asiChoice!.amounts
+                    ? t("Ability increase {n} (+{amount})", { n: index + 1, amount: asiPickAmount(race.asiChoice!, index) })
+                    : t("Ability increase {n}", { n: index + 1 })}
                   placeholder={t("Choose an ability...")}
                   options={[
                     // Still a row of its own, so a pick can be taken back.
@@ -294,7 +305,7 @@ export function RacialChoicesSection({
               ...DRACONIC_ANCESTRIES.map((entry) => ({
                 value: entry.id,
                 label: t("{dragon} ({type}, {area}, {save} save)", {
-                  dragon: t(entry.dragon),
+                  dragon: t(entry.dragon, { context: "builder.draconic.ancestry" }),
                   type: t(entry.damageType),
                   area: t(entry.area),
                   save: t(entry.save.toUpperCase()),
@@ -309,7 +320,7 @@ export function RacialChoicesSection({
         <div data-builder-target="repeatSkills">
           <span className="mb-1 flex flex-wrap items-center gap-1 text-stone-400">
             {t("Your race and background both give {list}; choose {choice} in its place", {
-              list: repeated.map((id) => skillLabel(id, locale)).join(" and "),
+              list: repeated.map((id) => skillLabel(id, locale)).join(locale === "zh" ? "、" : " and "),
               choice: tp("another skill", "{count} other skills", { count: repeated.length }),
             })}
           </span>
@@ -346,7 +357,7 @@ export function RacialChoicesSection({
             {t("Feat ({count} of your choice)", { count: racialFeats })}
           </span>
           <p className="mb-1.5 text-xs text-stone-500">
-            {t("A feat is a talent other characters only earn with an ability score improvement; {race} starts with one. Browse the list (tap ⓘ to read what each does), or search by name if you already have one in mind.", { race: race.name })}
+            {t("A feat is a talent other characters only earn with an ability score improvement; {race} starts with one. Browse the list (tap ⓘ to read what each does), or search by name if you already have one in mind.", { race: raceName })}
           </p>
           {feats.length ? (
             <div className="mb-1.5 flex flex-wrap gap-1.5">
@@ -428,7 +439,7 @@ export function RacialChoicesSection({
       {race.weaponChoice && onWeaponsChange ? (
         <div data-builder-target="racialWeapons">
           <span className="mb-1 block text-stone-400">
-            Weapon proficiencies ({race.weaponChoice.count} of your choice)
+            {t("Weapon proficiencies ({count} of your choice)", { count: race.weaponChoice.count })}
           </span>
           <div className="grid grid-cols-2 gap-2">
             {Array.from({ length: race.weaponChoice.count }, (_, index) => (
@@ -437,13 +448,13 @@ export function RacialChoicesSection({
                 value={weapons[index] ?? ""}
                 onChange={(next) => onWeaponsChange(index, next)}
                 className="min-w-0"
-                label={`Weapon proficiency ${index + 1}`}
-                placeholder="Choose a weapon..."
+                label={t("Weapon proficiency {n}", { n: index + 1 })}
+                placeholder={locale === "zh" ? t("Choose a weapon...") : "Choose a weapon..."}
                 options={[
-                  { value: "", label: "Choose a weapon..." },
+                  { value: "", label: locale === "zh" ? t("Choose a weapon...") : "Choose a weapon..." },
                   ...race.weaponChoice!.from
                     .filter((weapon) => weapons[index] === weapon || !weapons.includes(weapon))
-                    .map((weapon) => ({ value: weapon, label: weapon })),
+                    .map((weapon) => ({ value: weapon, label: locale === "zh" ? contentName("weapons", weapon, locale) : weapon })),
                 ]}
               />
             ))}
@@ -454,7 +465,7 @@ export function RacialChoicesSection({
       {race.trainingChoice && onTrainingChange ? (
         <div data-builder-target="racialTraining">
           <span className="mb-1 block text-stone-400">
-            <GameTerm id="skill">Skill</GameTerm> or tool proficiencies ({race.trainingChoice.count} of your choice, in any mix)
+            <GameTerm id="skill">Skill</GameTerm>{t(" or tool proficiencies ({count} of your choice, in any mix)", { count: race.trainingChoice.count })}
           </span>
           <div className="grid grid-cols-2 gap-2">
             {Array.from({ length: race.trainingChoice.count }, (_, index) => (
@@ -463,10 +474,10 @@ export function RacialChoicesSection({
                 value={training[index] ?? ""}
                 onChange={(next) => onTrainingChange(index, next)}
                 className="min-w-0"
-                label={`Skill or tool proficiency ${index + 1}`}
-                placeholder="Choose a skill or tool..."
+                label={t("Skill or tool proficiency {n}", { n: index + 1 })}
+                placeholder={t("Choose a skill or tool...")}
                 options={[
-                  { value: "", label: "Choose a skill or tool..." },
+                  { value: "", label: t("Choose a skill or tool...") },
                   ...ALL_SKILLS.filter((skill) => training[index] === skill || (!training.includes(skill) && !grantedSkills.includes(skill) && !skills.includes(skill))).map(
                     (skill) => ({ value: skill as string, label: skillLabel(skill, locale) }),
                   ),
@@ -481,16 +492,16 @@ export function RacialChoicesSection({
       {race.expertiseChoice && onExpertiseChange ? (
         <label className="block" data-builder-target="racialExpertise">
           <span className="mb-1 block text-stone-400">
-            Expertise: a skill or tool you are proficient in, its proficiency bonus doubled
+            {t("Expertise: a skill or tool you are proficient in, its proficiency bonus doubled")}
           </span>
           <Select<string>
             value={expertise}
             onChange={onExpertiseChange}
             className="w-full"
-            label="Expertise"
-            placeholder="Choose a skill or tool..."
+            label={locale === "zh" ? t("Expertise") : "Expertise"}
+            placeholder={t("Choose a skill or tool...")}
             options={[
-              { value: "", label: "Choose a skill or tool..." },
+              { value: "", label: t("Choose a skill or tool...") },
               ...[...new Set([...grantedSkills, ...skills.filter(Boolean), ...training.filter((pick) => (ALL_SKILLS as readonly string[]).includes(pick))])].map((skill) => ({
                 value: skill,
                 label: skillLabel(skill, locale),
@@ -512,6 +523,8 @@ export function RacialChoicesSection({
 
 // An ability's glossary entry behind an ⓘ, as a skill pick's is.
 function AbilityInfo({ ability }: { ability: Ability }) {
+  const t = useT();
   const entry = glossaryTerm(ability);
+  if (entry && t.locale === "zh") return <InfoButton label={t(entry.term)} text={[t(entry.short), entry.long && t(entry.long)].filter(Boolean).join("\n\n")} />;
   return entry ? <InfoButton label={entry.term} text={[entry.short, entry.long].filter(Boolean).join("\n\n")} /> : null;
 }

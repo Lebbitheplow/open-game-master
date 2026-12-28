@@ -23,13 +23,14 @@ export function AbilityText({ text }: { text: string }) {
   const t = useT();
   const parts = text.split(CODE);
   if (parts.length === 1) {
-    return text;
+    return text === "All" && t.locale === "zh" ? t("All") : text;
   }
   return parts.map((part, index) => {
     if (index % 2 === 0) {
       return part;
     }
     const name = ABILITY_KEYS[part] ? t(ABILITY_KEYS[part]) : abilityName(part.toLowerCase());
+    if (t.locale === "zh") return name;
     return (
       <abbr key={index} title={name} className="no-underline">
         <span aria-hidden="true">{part}</span>

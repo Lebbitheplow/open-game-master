@@ -7,6 +7,7 @@ import { formatPrice, purseCopper } from "@/lib/srd/currency";
 import { racialFeatCount } from "@/lib/srd/race-id";
 import { ui } from "@/lib/ui";
 import { useLocale, useT } from "@/lib/locale";
+import { translateContext } from "@/lib/i18n/translate";
 import { contentName } from "@/lib/content/names";
 import { HpExplainerButton } from "../AbilityExplainers";
 import { armorClassLine, hitPointsLine, purseViewFor } from "../derivedReasons";
@@ -85,7 +86,7 @@ export function FinishStep({
     purse: derived.purse,
     keepsStoredGear: state.keepsStoredGear,
     backgroundId: background?.id,
-    backgroundName: background?.name ?? "chosen",
+    backgroundName: background?.name ?? translateContext(locale, "chosen", "builder.purse"),
     backgroundPurse: background?.purse ?? 0,
     classId: klass?.id ?? "",
     className: klass?.name ?? "character",

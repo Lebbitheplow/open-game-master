@@ -18,6 +18,7 @@ import skillsJson from "@/lib/srd/skills.json";
 import { describeBackgroundFeature } from "@/lib/backgrounds";
 import { classFeatureDescription, spellClassFor } from "@/lib/classes";
 import { traitParagraphs } from "@/lib/content/mechanics";
+import { speciesTraitName } from "@/lib/content/names";
 import { srdRaceFor } from "@/lib/content/race-options";
 import { normalizeRulesText } from "@/lib/help/rules-text";
 import { findNamed, textKey } from "@/lib/language/text-logic";
@@ -192,9 +193,13 @@ function speciesTraitWords(data: Record<string, unknown>, name: string): string 
 // ("Darkvision 60 ft", "Powerful Build (count as one size larger for
 // carrying)"), so the trait list IS the description. A pack slug or the
 // pack's "odm-" copy of a bundled race resolves to the same entry.
-export function describeRace(raceId: string): string | null {
+export function describeRace(raceId: string, locale: Locale = "en"): string | null {
   const race = srdRaceFor(raceId);
-  return race ? race.traits.join(". ") + "." : null;
+  if (!race) return null;
+  if (locale === "zh") {
+    return race.traits.map((line) => speciesTraitName(race.id, line, locale)).join("。") + "。";
+  }
+  return race.traits.join(". ") + ".";
 }
 
 const SKILLS = (skillsJson as { skills: Array<{ id: string; name: string; fr?: string; ability: string }> })

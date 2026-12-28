@@ -6,6 +6,8 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { prefersReducedMotion } from "@/lib/effects-mode";
+import { interpolate } from "@/lib/i18n/translate";
+import { useT } from "@/lib/locale";
 
 // A painted book with turning pages, for reading something that has chapters
 // (the story archive; docs/visual-overhaul-plan.md 8b.4). Each entry is a
@@ -33,6 +35,9 @@ export function Book({
   entries: BookEntry[];
   startAt?: number;
 }) {
+  // Other catalogs use "Later" for time, not for turning a page.
+  const reader = useT();
+  const t = reader.locale === "zh" ? reader : interpolate;
   const [index, setIndex] = useState(startAt);
   // The direction of a turn in flight, or null at rest.
   const [turning, setTurning] = useState<"forward" | "back" | null>(null);
@@ -98,7 +103,7 @@ export function Book({
         >
           <div className="mb-3 flex items-center justify-between gap-3 px-1">
             <RadixDialog.Title className="gold-title font-display text-xl sm:text-2xl">{title}</RadixDialog.Title>
-            <RadixDialog.Close aria-label="Close the book" className="motion-nudge rounded-md p-1.5 text-stone-300 hover:text-amber-200">
+            <RadixDialog.Close aria-label={t("Close the book")} className="motion-nudge rounded-md p-1.5 text-stone-300 hover:text-amber-200">
               <X className="size-5" />
             </RadixDialog.Close>
           </div>
@@ -119,7 +124,7 @@ export function Book({
               </>
             ) : (
               <section className="kit-book-page kit-book-left">
-                <p className="kit-book-note">Nothing is written here yet.</p>
+                <p className="kit-book-note">{t("Nothing is written here yet.")}</p>
               </section>
             )}
             <span className="kit-book-leaf" aria-hidden="true" />
@@ -128,13 +133,13 @@ export function Book({
 
           <div className="mt-3 flex items-center justify-between gap-3 px-1 text-sm text-stone-300">
             <button type="button" onClick={() => turn("back")} disabled={at === 0 || Boolean(turning)} className="motion-press inline-flex items-center gap-1 rounded-lg border border-stone-600/60 bg-stone-900/60 px-3 py-1.5 disabled:opacity-40">
-              <ChevronLeft className="size-4" /> Earlier
+              <ChevronLeft className="size-4" /> {t("Earlier", { context: "book.page" })}
             </button>
             <span className="font-display text-xs uppercase tracking-[0.14em] text-amber-200/80" aria-live="polite">
-              {entries.length ? `${at + 1} of ${entries.length}` : "Empty"}
+              {entries.length ? t("{page} of {total}", { page: at + 1, total: entries.length }) : t("Empty")}
             </span>
             <button type="button" onClick={() => turn("forward")} disabled={at >= last || Boolean(turning)} className="motion-press inline-flex items-center gap-1 rounded-lg border border-stone-600/60 bg-stone-900/60 px-3 py-1.5 disabled:opacity-40">
-              Later <ChevronRight className="size-4" />
+              {t("Later", { context: "book.page" })} <ChevronRight className="size-4" />
             </button>
           </div>
         </RadixDialog.Content>

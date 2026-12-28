@@ -302,8 +302,8 @@ export function RulebookContents({
         <div className="rb-contents-body">
           {contents ? (
             <>
-              <section className="rb-quick" aria-label={t("At the table")}>
-                <p className="rb-section-label">{t("At the table")}</p>
+              <section className="rb-quick" aria-label={t("At the table", { context: "rulebook.quick" })}>
+                <p className="rb-section-label">{t("At the table", { context: "rulebook.quick" })}</p>
                 <div className="rb-chips">
                   {contents.quick.map((link) => (
                     <button key={link.label} type="button" className="rb-chip motion-press" onClick={() => onOpen(link.page, link.at)}>
@@ -364,8 +364,9 @@ export function RulebookContents({
 
               <p className="rb-legal">
                 {/* The source's own title: the book the reader has open, English or French, is the one credited. */}
-                This work includes material taken from the {contents.source.title} (&ldquo;SRD 5.1&rdquo;) by
-                Wizards of the Coast LLC, licensed under{" "}
+                {t("This work includes material taken from the {title} (“SRD 5.1”) by Wizards of the Coast LLC, licensed under", {
+                  title: contents.source.title,
+                })}{" "}
                 <a href={contents.source.licenseUrl} target="_blank" rel="noreferrer">
                   CC-BY-4.0
                 </a>

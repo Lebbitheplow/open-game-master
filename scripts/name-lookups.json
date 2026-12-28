@@ -1041,8 +1041,8 @@
     "app/characters/builder/FeatChoicesFields.tsx#whole": [["identity",3,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"],["identity",1,"feat weapon picks by their row names"]],
     "app/characters/builder/ExtraFeatEditor.tsx#bypass": [["key",5,"a picked feat's row name"]],
     "app/characters/builder/ExtraFeatEditor.tsx#keyed": [["identity",4,"feat texts and the feats already held, by textKey of the whole name"]],
-    "app/characters/builder/GearReceipt.tsx#bypass": [["key",5,"builder kit lines priced and counted by their row names"],["key",1,"a row's name handed to the world pack's renamer for display (reskin-logic.ts displayName)"]],
-    "app/characters/builder/GearReceipt.tsx#whole": [["key",1,"a world's name for the row shown beside its canonical name only when the two differ (display)"]],
+    "app/characters/builder/GearReceipt.tsx#bypass": [["key",5,"builder kit lines priced and counted by their row names"],["key",1,"a row's name handed to the world pack's renamer for display (reskin-logic.ts displayName)"],["key",1,"the kit row name passed to the item catalog for display only"]],
+    "app/characters/builder/GearReceipt.tsx#whole": [["key",1,"a world's name for the row shown beside its canonical name only when the two differ (display)"],["key",1,"suppress the duplicate source label when the displayed name is the Chinese catalog name"]],
     "app/characters/builder/MultiContentPicker.tsx#bypass": [["key",2,"a picked row's selection key"],["identity",1,"offering \"add as typed\" unless a row has the whole name"]],
     "app/characters/builder/MultiContentPicker.tsx#keyed": [["key",3,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "app/characters/builder/MultiContentPicker.tsx#partial": [["identity",2,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
@@ -1055,6 +1055,7 @@
     "app/characters/builder/OptionPicker.tsx#switch": [["key",1,"switches on tool names, event kinds, key names and kinds"]],
     "app/characters/builder/RacialCantripPicker.tsx#bypass": [["key",2,"a picked row's name"]],
     "app/characters/builder/RacialCantripPicker.tsx#whole": [["identity",2,"racial cantrip picks by whole name (textKey)"]],
+    "app/characters/builder/RacialChoicesSection.tsx#partial": [["key",1,"the homebrew id prefix keeps authored race names out of the bundled translation table"]],
     "app/characters/builder/RacialChoicesSection.tsx#bypass": [["key",2,"a picked row's name"]],
     "app/characters/builder/RacialChoicesSection.tsx#whole": [["identity",1,"feat picks by their row names"],["identity",1,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"],["key",2,"a weapon pick against the picks already made from the same list, as stored"]],
     "app/characters/builder/abilityDice.ts#partial": [
@@ -1131,7 +1132,7 @@
     "app/characters/builder/spellSupply.ts#partial": [["identity",2,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
     "app/characters/builder/spellSupply.ts#whole": [["identity",1,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
     "app/characters/builder/steps/SpellsGearStep.tsx#first": [["key",1,"the first casting class's tab, by position"]],
-    "app/characters/builder/steps/SpellsGearStep.tsx#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"],["identity",3,"spells on the class's list and the picks from any class, by textKey on both sides"]],
+    "app/characters/builder/steps/SpellsGearStep.tsx#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"],["identity",3,"spells on the class's list and the picks from any class, by textKey on both sides"],["identity",2,"look up the source for a spell label in the class pool or known spells by the full textKey on both sides"]],
     "app/characters/builder/steps/SpellsGearStep.tsx#partial": [["identity",4,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
     "app/characters/builder/steps/SpellsGearStep.tsx#whole-single": [["identity",1,"the cantrip a third caster's Spellcasting names (Mage Hand), by whole name"],["key",1,"whether the table pack display label is unchanged from the stored spell name, allowing the content locale fallback; this comparison does not select a rules record"]],
     "app/characters/builder/steps/SpellsGearStep.tsx#whole": [["identity",11,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
@@ -4525,7 +4526,7 @@
         "pdf-import section fallback"
       ]
     ],
-    "app/characters/builder/CardText.tsx#partial": [["parse",10,"character builder card text formatting/parsing"],["key",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
+    "app/characters/builder/CardText.tsx#partial": [["parse",10,"character builder card text formatting/parsing"],["key",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."],["parse",1,"the repeated signed bonuses on a Chinese builder card, read from a fixed Choose label"]],
     "app/characters/builder/LineageCarousel.tsx#partial": [["parse",1,"a Chinese trait line split at its bracket into name and text for the card (\"name（text）\"), after the catalog read it whole; names no record"]],
     "app/characters/builder/LineageCarousel.tsx#keyed": [
       [

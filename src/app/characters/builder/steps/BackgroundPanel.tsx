@@ -96,7 +96,7 @@ export function BackgroundPanel({
                   {t("Feature: {feature}", { feature: backgroundFeatureLabel(background.name, background.feature, locale) })}
                   <InfoButton
                     label={backgroundFeatureLabel(background.name, background.feature, locale)}
-                    text={background.featureDesc || undefined}
+                    text={locale === "zh" && background.blurb && background.featureDesc ? t(background.featureDesc) : background.featureDesc || undefined}
                     reference={background.featureDesc ? undefined : { kind: "backgrounds", slug: background.id }}
                   />
                 </span>
@@ -104,7 +104,7 @@ export function BackgroundPanel({
             </span>
             <InfoButton
               label={contentName("backgrounds", background.name, locale)}
-              text={backgroundInfoText(background)}
+              text={backgroundInfoText(background, t)}
               reference={{ kind: "backgrounds", slug: background.id }}
             />
           </span>

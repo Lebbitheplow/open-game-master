@@ -148,7 +148,8 @@ export function preparedCapLine(className: string, sum: PreparedSum, count: numb
   const half = t?.("halved ({count})", { count: sum.levelPart }) ?? `halved (${sum.levelPart})`;
   const levelWords = sum.levelPart === sum.level ? level : `${level}, ${half}`;
   const line = `${levelWords} + ${t?.(ABILITY_NAMES[sum.ability]) ?? ABILITY_SHORT[sum.ability]} ${formatModifier(sum.mod)} = ${count}`;
-  return sum.mod + sum.levelPart < 1 ? `${line} (never fewer than 1)` : line;
+  if (sum.mod + sum.levelPart >= 1) return line;
+  return t ? t("{line} (never fewer than 1)", { line }) : `${line} (never fewer than 1)`;
 }
 
 // How a prepared caster's count is worked out, said in the limit note so the
