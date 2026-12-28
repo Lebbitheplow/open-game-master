@@ -413,8 +413,8 @@ html[data-theme-ornaments="true"][data-theme] .theme-table .cine-fight-board .bo
 
   /* Modes and box: the modes keep their words, and the box grows with the
      draft. How far the desk gives way is not said here: hand.css keeps room in
-     it for the modes and the box, and session.css has it go first while Ask is
-     open, and a rule this specific would undo both. */
+     it for the modes and the box, and session.css has the Hand go first while
+     Ask is open, and a rule this specific would undo both. */
   html:not([data-text-size="large"]) .theme-table[data-fight] .session-desk { padding: 4px 12px; }
   html:not([data-text-size="large"]) .theme-table[data-fight] .cine-desk [data-tour="composer-modes"] { gap: 4px; margin-bottom: 4px; }
   html:not([data-text-size="large"]) .theme-table[data-fight] .cine-desk .session-mode {

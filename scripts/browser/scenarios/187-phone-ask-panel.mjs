@@ -27,6 +27,7 @@ export default {
     const box = page.locator(`${root}[data-tour="composer-input"] textarea`).first();
     const bar = page.locator(`${root}nav.cine-bottombar`).first();
     const cards = page.locator(`${root}.session-compose-hand .hand`).first();
+    const endTurn = page.locator(`${root}.session-banner[data-tone="blood"] .session-banner-actions button`).first();
     const answers = dock.locator("[data-ask-list]").first();
 
     // Whole on the screen and under nothing, read at its top, middle and foot.
@@ -75,6 +76,7 @@ export default {
             const left = await cards.evaluate((node) => node.getBoundingClientRect().height);
             const cut = await answers.evaluate((node) => node.scrollHeight - node.clientHeight);
             check(cut <= 1 || left <= 24, `the Hand is down to its name before the answers are cut at ${where} (${Math.round(left)} px of Hand, ${cut} px of answers cut)`);
+            check(await inReach(endTurn), `the round's End turn is whole beside Ask at ${where} (${JSON.stringify(await endTurn.boundingBox())})`);
           }
           if (width !== 320) await t.shot(`${id === ids.quietId ? "quiet" : "fight"}-${width}x${height}`);
 
