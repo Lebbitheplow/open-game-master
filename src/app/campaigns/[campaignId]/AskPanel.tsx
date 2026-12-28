@@ -403,7 +403,8 @@ function AskDockInner({
 
   const answered = asks.length;
   return (
-    <div data-ask-dock="" className="border-t border-stone-900">
+    // data-open: on a phone the rows round the panel make room for it (session.css).
+    <div data-ask-dock="" data-open={open ? "" : undefined} className="border-t border-stone-900">
       <button
         type="button"
         onClick={() => onOpenChange(!open)}
@@ -426,7 +427,10 @@ function AskDockInner({
           overflow-y-auto` has nothing to scroll against and a long thread
           pushes the question box off screen. */}
       <div className={cn("max-h-[28rem] flex-col", open ? "flex" : "hidden")}>
-        <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3 pt-1">
+        {/* The list is a Tab stop: with nothing in it to focus, no key could
+            scroll it (axe scrollable-region-focusable). */}
+        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region has to take focus for the arrow keys to scroll it */}
+        <div data-ask-list="" role="group" aria-label={t("Ask the GM")} tabIndex={0} className="min-h-0 flex-1 overflow-y-auto px-3 pb-3 pt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400/40">
           <p className="pb-2 text-xs leading-5 text-stone-500">
             {planning
               ? t("Planning with the GM. It reads the secret plan (the arc and its beats, the GM's facts, what the factions want) and may propose changes. Only you see this, and nothing changes until you approve it.")
