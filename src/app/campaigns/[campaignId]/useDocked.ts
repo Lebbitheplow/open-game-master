@@ -28,6 +28,25 @@ export function useDocked(): boolean {
   return useSyncExternalStore(subscribeDocked, readDocked, () => true);
 }
 
+// The phone's width, where hand.css turns the fan into a rail. The desk's
+// Hand waits in one strip there and opens when it is asked (Hand.tsx, the
+// drawer), so the story above it keeps the room.
+const PHONE_QUERY = "(max-width: 639px)";
+
+function subscribePhone(callback: () => void) {
+  const media = window.matchMedia(PHONE_QUERY);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function readPhone() {
+  return window.matchMedia(PHONE_QUERY).matches;
+}
+
+export function usePhone(): boolean {
+  return useSyncExternalStore(subscribePhone, readPhone, () => false);
+}
+
 // A window tall enough for the Hand to lie on the staged board's lower edge
 // with the board still showing above it. Under it the Hand is the rail in
 // the desk, as it is on a tablet on its side (hand.css).
