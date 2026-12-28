@@ -23,6 +23,8 @@ import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
 import { wearingIsExplicit } from "@/lib/srd/armor";
 import { healsByEntry, healsOf, itemTags } from "@/lib/srd/item-tags";
 import { textKey } from "@/lib/language/text-logic";
+import { commandWordProblem } from "@/lib/dm/command-word";
+import { gearDefOfRow } from "@/lib/srd/magic-gear";
 import {
   budgetOf,
   costGate,
@@ -182,7 +184,7 @@ function interactionGate(result: SpendResult, who: string, what: string, t: T): 
 }
 
 // `walled`: who beside this character a wall stands between (HandBoardFacts).
-export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGearContext = {}, walled: readonly string[] = [], t: T = enT): HandCard[] {
+export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGearContext = {}, walled: readonly string[] = [], t: T = enT, silence: string | null = null): HandCard[] {
   const standing = standingGate(sheet, turn, "action", t);
   const free = standingGate(sheet, turn, "free", t);
   const interaction = interactionCost(sheet, turn, t);
@@ -307,6 +309,29 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
         }, t),
         standing,
         interaction.gate,
+      ),
+    );
+  }
+
+  // A Flame Tongue in hand, lit or put out by its command word: a bonus action
+  // (use_item, src/lib/dm/kindle-item.ts).
+  for (const blade of held.filter((item) => item.attuned && gearDefOfRow(item)?.weapon?.kindles)) {
+    const mute = commandWordProblem(sheet, blade, silence);
+    cards.push(
+      gated(
+        card(
+          `kindle:${textKey(blade.name)}`,
+          blade.ablaze ? t("Put out {name}", { name: blade.name }) : t("Light {name}", { name: blade.name }),
+          "use",
+          "bonus",
+          blade.ablaze ? t("A bonus action and its command word: the flames go out.") : t("A bonus action and its command word: every hit burns until you put it out, drop it or put it away."),
+          { kind: "item", key: blade.name, family: "item-gear" },
+          { intent: { card: "gear", action: "use", bonus: true }, choice: pick(t("Item"), [rowPick(blade)]) },
+          t,
+        ),
+        mute ? { reason: mute, spent: false } : null,
+        standingGate(sheet, turn, "bonus", t),
+        costGate("bonus", turn, sheet, "speaking a command word", t),
       ),
     );
   }

@@ -27,6 +27,7 @@ export function reactingSheet(
   campaignId: string,
   sheet: CharacterSheet,
   timing: ReactionTiming,
+  forAnother = false,
 ): { sheet: CharacterSheet; beforeDrop: boolean } {
   if (timing === "after") {
     return { sheet, beforeDrop: false };
@@ -42,7 +43,15 @@ export function reactingSheet(
         sheet: { ...sheet, currentHp: before.currentHp, conditions: before.conditions, deathSaves: before.deathSaves },
         beforeDrop: true,
       }
-    : { sheet, beforeDrop: false };
+    : { sheet: forAnother ? sheet : beforeWhatItLaid(campaignId, sheet), beforeDrop: false };
+}
+
+// Still up, but held by the very hit they answer (a ghoul's paralysis,
+// Shocking Grasp's "can't take reactions"): Shield is raised as the blow
+// lands, before what the blow leaves.
+function beforeWhatItLaid(campaignId: string, sheet: CharacterSheet): CharacterSheet {
+  const laid = freshLastHit(campaignId, sheet.id)?.swings.flatMap((swing) => (swing.hit ? (swing.laid?.laid ?? []) : [])) ?? [];
+  return laid.length ? { ...sheet, conditions: sheet.conditions.filter((name) => !laid.includes(name)) } : sheet;
 }
 
 // The refusal for a reaction the character cannot take, or null. The timing
@@ -58,7 +67,7 @@ export function reactionRefusal(
   timing: ReactionTiming = reactionTimingOf(label),
   forAnother = false,
 ): ToolError | null {
-  const standing = reactingSheet(campaignId, sheet, timing);
+  const standing = reactingSheet(campaignId, sheet, timing, forAnother);
   if (timing === "at_zero" && !standing.beforeDrop) {
     return { error: sheet.currentHp > 0
       ? `${label} answers the hit that drops ${sheet.name} to 0 hit points, and they are not down. Nothing was spent.`

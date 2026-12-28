@@ -28,6 +28,7 @@ import type { TypedRider } from "@/lib/dm/damage-parts";
 import type { CreatureOnHit } from "@/lib/srd/creature-attacks";
 import type { ChargeTrait } from "@/lib/dm/charge-logic";
 import type { GearWeapon } from "@/lib/srd/gear-weapons";
+import type { GearFinish } from "@/lib/srd/magic-gear";
 import { damageTypeFeat, poisonerIgnoresResistance, type DamageTypeFeat } from "@/lib/srd/feat-combat";
 import { hasElvenAccuracy } from "@/lib/srd/feature-effects";
 import { heldActionNamed } from "@/lib/srd/workshop-actions";
@@ -84,6 +85,11 @@ export type AttackRecord = PendingAttack & {
   // Destructive Wrath, chosen on the hit (after-roll.ts): its lightning and
   // thunder dice are dealt at their maximum.
   destructiveWrath?: boolean;
+  // An overchanneled spell: the damage types it deals, whose dice land at
+  // their maximum, a critical's too.
+  maximum?: string[];
+  // The spell whose one bonus this hit's damage takes (cast-bonus.ts).
+  castBonus?: string;
   unarmed?: boolean;
   improvised?: boolean;
   // The weapon's catalog name, for Curving Shot's arrows.
@@ -135,6 +141,9 @@ export type AttackRecord = PendingAttack & {
   // Advantage on this attack throws a third d20 (Elven Accuracy: not a
   // Strength attack). Master Duelist's reroll with advantage reads it.
   elvenAccuracy?: boolean;
+  // A weapon attack made with Strength: Ray of Enfeeblement halves its damage
+  // (attack-blow.ts).
+  strength?: boolean;
   // A luck point was bought with the attack (pc_attack luck: true): the roll
   // has had its one, so the pause offers no other (after-roll.ts).
   luck?: boolean;
@@ -165,6 +174,8 @@ export type AttackRecord = PendingAttack & {
     creature?: CreatureOnHit;
     // A Sword of Wounding's wound (sword-wounding.ts).
     wounds?: boolean;
+    // A mace that destroys what it has worn down (gear-finish.ts).
+    finish?: GearFinish;
     // A form's or a summoned creature's charge this hit rides (party-charge.ts).
     charge?: ChargeTrait;
   };
@@ -209,6 +220,7 @@ export function attackRecord(plan: AttackPlan, strike: { critExtraDice: number; 
     ...(extras.tempHp ? { tempHp: extras.tempHp } : {}),
     ...(profile.creatureOnHit ? { creature: profile.creatureOnHit } : {}),
     ...(profile.gearWounds ? { wounds: true } : {}),
+    ...(profile.gearFinish ? { finish: profile.gearFinish } : {}),
     ...(extras.charge ? { charge: extras.charge } : {}),
   };
   return {
@@ -258,11 +270,14 @@ export function attackRecord(plan: AttackPlan, strike: { critExtraDice: number; 
       ? { maneuver: { name: plan.maneuver.name, ...rider, dc: 8 + plan.derived.proficiencyBonus + Math.max(plan.derived.abilityMods.str, plan.derived.abilityMods.dex) } }
       : {}),
     ...(typeFeat ? { typeFeat } : {}),
+    ...(plan.overchannel ? { maximum: [profile.damageType, ...(profile.gearTyped ?? []).map((rider) => rider.type)] } : {}),
+    ...(profile.castBonus ? { castBonus: profile.castBonus } : {}),
     ...(plan.budget ? { round: plan.budget.round } : {}),
     ...(context.notes.length ? { notes: [...context.notes] } : {}),
     ...(mote ? { mote } : {}),
     ...(extras.luck ? { luck: true } : {}),
     ...(profile.ability !== "str" && hasElvenAccuracy(sheet) ? { elvenAccuracy: true } : {}),
+    ...(profile.ability === "str" && plan.kind !== "spell" ? { strength: true } : {}),
     ...(Object.keys(kept).length ? { extras: kept } : {}),
   };
 }

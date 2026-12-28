@@ -133,7 +133,7 @@ export function enemiesAheadOf(encounter: Encounter, id: string): EncounterEnemy
 
 // The enemies of the pass before the held turn: those it left due, and those
 // an AI reply was handed while that reply still plays.
-function passEnemies(encounter: Encounter): string[] {
+export function passEnemies(encounter: Encounter): string[] {
   const handoff = encounter.legendary.handoff;
   const reply = handoff ? getDmTurn(handoff.turnId) : null;
   const playing = Boolean(reply && (reply.status === "running" || reply.status === "awaiting_rolls"));

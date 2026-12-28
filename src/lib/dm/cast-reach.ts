@@ -221,7 +221,8 @@ export function spellAttackReach(
   const authors = spellAuthorsFor(campaign);
   // Distant Spell paid for this cast doubles the range, and gives a touch
   // spell 30 feet (mt-srd-metamagic.ts).
-  const facts = factsAsCast(sheet.conditions ? { conditions: sheet.conditions } : null, spellFactsFor(spell, authors));
+  const printed = spellFactsFor(spell, authors);
+  const facts = factsAsCast(sheet.conditions ? { conditions: sheet.conditions } : null, printed);
   // Spell Sniper doubles an attack-roll spell's range (feat-combat.ts).
   const factor = spellRangeFactor(sheet);
   // SRD 5.1, Eldritch Spear (a warlock invocation): "When you cast eldritch
@@ -243,5 +244,9 @@ export function spellAttackReach(
       damageExpression = `${upcast}${damageExpression.slice(base.length)}`;
     }
   }
-  return { ...profile, rangeTiles, longRangeTiles: rangeTiles, damageExpression };
+  // A touch made at 30 feet is the melee spell attack it was, with a longer
+  // reach: its text still says "make a melee spell attack", so a foe beside
+  // the caster takes nothing from it.
+  const reachTiles = printed?.range.kind === "touch" && facts?.range.kind === "feet" && !profile.ranged ? Math.floor(facts.range.feet / FEET_PER_TILE) : profile.reachTiles;
+  return { ...profile, reachTiles, rangeTiles, longRangeTiles: rangeTiles, damageExpression };
 }

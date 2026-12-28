@@ -82,8 +82,10 @@ export function inventoryItemIcon(item: CategoryItem): IconRef {
   const name = withoutBonus(rowName(item));
   const magic = matchMagicItem(item);
   // Magic staves may also be quarterstaffs mechanically, but the focus is
-  // what the inventory picture identifies. Other magic weapons use their base.
-  const focus = magic && /^(staff|wand|rod)(?:\s|$)/i.test(magic.name) ? painting(magicPainting(magic.name)) : null;
+  // what the inventory picture identifies, whether the name begins with it
+  // (Staff of Fire) or ends with it (Stone Staff). Other magic weapons use
+  // their base.
+  const focus = magic && /^(staff|wand|rod)(?:\s|$)|\sstaff$/i.test(magic.name) ? painting(magicPainting(magic.name, true)) : null;
   if (focus) return focus;
   const base = gearDefOfRow(item)?.base;
   const ownName = (value: unknown) => typeof value === "object" && value !== null && "name" in value && typeof value.name === "string" ? value.name : "";

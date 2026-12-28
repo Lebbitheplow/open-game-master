@@ -38,7 +38,6 @@ import {
   createEncounter,
   endEncounter,
   getActiveEncounter,
-  getEncounter,
   getLatestEndedEncounter,
   insertEnemy,
   listEnemies,
@@ -169,11 +168,11 @@ import {
 import { incapacitatedBy, isIncapacitated } from "@/lib/dm/condition-logic";
 import { spellTurnHold } from "@/lib/srd/condition-effect-queries";
 import { attackLine, attackStopOf, standStillLine, stillFromStop, tableName, type StandStill } from "@/lib/dm/turn-lines-logic";
-import { endTurnSaves, startTurnConditions, tickEncounterConditions, turnHoldKeys } from "@/lib/dm/condition-tick";
+import { endTurnSaves, tickEncounterConditions } from "@/lib/dm/condition-tick";
 import { endTurns } from "@/lib/dm/turn-end";
 import { isHeldPark, registerNamedHeldRunner, runHeld } from "@/lib/dm/held-call";
 import { BACKSTOP_CALL, backstopWaiting } from "@/lib/dm/backstop-calls";
-import { turnStartEffects } from "@/lib/dm/turn-start-effects";
+import { beginFirstTurns, beginTurnsOf, carryStoredSaves, costLostTurns } from "@/lib/dm/turns-begin";
 import { castingTurnBudget } from "@/lib/dm/long-casting";
 import { endEncounterTool, endTurnTool, enemyAttackTool, startEncounterTool, type ToolDef } from "@/lib/dm/encounter-tool-defs";
 import { RUN_PREPARED_ENCOUNTER, runPreparedEncounter } from "@/lib/dm/prepared-encounter-tool";
@@ -192,7 +191,6 @@ import { settleLegendaryFollowUp } from "@/lib/dm/legendary-purchase";
 import { lairCountPassed } from "@/lib/dm/legendary-logic";
 import { publishTitleCard } from "@/lib/dm/scene-state";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { PET_REACTION_PREFIX, VIGILANT_PREFIX } from "@/lib/srd/authored-effects-more";
 import { handleCastAtEnemyTargets } from "@/lib/dm/cast-at-enemy-targets";
 import { beginHeldTurn, enemiesAhead, enemiesAheadOf, startHeldTurn } from "@/lib/dm/held-turn";
 import { heldMoveLine, holdMoveForWatch } from "@/lib/dm/turn-hold";
@@ -526,7 +524,7 @@ function handleStartEncounter(
   } else if (args.surprised === "party") {
     // Alert: a character with the feat cannot be surprised while conscious.
     encounter.surprisedIds = sheets
-      .filter((sheet) => !cannotBeSurprised(sheet, enemies))
+      .filter((sheet) => !cannotBeSurprised(getSheetById(sheet.id) ?? sheet, enemies))
       .map((sheet) => sheet.id);
   } else if (args.ambush) {
     // One lying knocked out lies in wait for nobody.
@@ -989,6 +987,9 @@ function placeInitiativeRoll(
   saveEncounter(encounter);
   const campaign = getCampaignById(campaignId);
   setInitiativeFloor(campaign, encounter);
+  if (campaign && !beginFirstTurns(campaign, encounter, enemies)) {
+    return `Combat begins. Initiative order: ${describeOrder(encounter)}. What the first turns brought ended the fight at once: narrate that.${FIGHT_CAST_NOTE}`;
+  }
   // Enemies ahead of the first character: a person plays them before the
   // floor opens (src/lib/dm/enemies-due.ts).
   holdForEnemies(campaign, encounter, first.enemiesPassed);
@@ -1042,6 +1043,9 @@ function openAfterAmbush(
   saveEncounter(encounter);
   const campaign = getCampaignById(campaignId);
   setInitiativeFloor(campaign, encounter);
+  if (campaign && !beginFirstTurns(campaign, encounter, enemies, true)) {
+    return `Combat begins. Initiative order: ${describeOrder(encounter)}. The party was surprised, and what the first turns brought ended the fight at once: narrate that.`;
+  }
   holdForEnemies(campaign, encounter, [...ambushers.map((enemy) => enemy.id), ...first.enemiesPassed]);
   publishEncounter(campaignId);
   if (campaign) {
@@ -2298,44 +2302,14 @@ function advancePointer(
   } else {
     delete encounter.legendary.endedTurn;
   }
-  // The character landed on after enemies this walk hands out, who act
-  // first: their turn begins once those enemies have acted
-  // (src/lib/dm/held-turn.ts). Until then their spent reaction stays spent
-  // and what lasts until the start of their turn holds, so a Shield cast
-  // against those enemies no longer runs on through the character's turn.
-  const landingEntry = encounter.order[next.turnIndex];
-  const heldTurn =
-    !stop &&
-    landingEntry?.kind === "pc" &&
-    handedOut.some((id) => {
-      const enemy = enemiesById.get(id);
-      return Boolean(enemy && canEnemyAct({ enemy, encounter, kind: "action" }).ok);
-    })
-      ? landingEntry.characterId
-      : null;
-  // A reaction comes back at the start of its owner's turn, and what lasted
-  // until that turn (Dodge, Shield) ends with it.
-  // Vigilant Defender's per-turn reactions ("vigilant:<id>:<mover>") come
-  // back with the defender's own turn too.
-  const startsNow = starting.filter((id) => id !== heldTurn);
-  encounter.reactionsUsed = encounter.reactionsUsed.filter(
-    (id) => !startsNow.includes(id) && !startsNow.some((owner) => id.startsWith(`${VIGILANT_PREFIX}${owner}:`) || id.startsWith(`${PET_REACTION_PREFIX}${owner}:`)),
-  );
-  const { lostTurns } = startTurnConditions(campaign, encounter, starting, endedTurn, heldTurn ? [heldTurn] : []);
-  if (heldTurn) {
-    encounter.legendary.turnStart = heldTurn;
-  }
-  // What the turns now starting bring, posted as one table note
-  // (src/lib/dm/turn-start-effects.ts).
-  turnStartEffects(campaign, encounter, starting, enemiesById, [...turnEnd.lines, ...swallowEnd, ...(beamEnd ? [beamEnd] : [])]);
-  // What holds the enemies walked past now that their turns have begun,
-  // read after what their turns' starts lay: the saves at the next move are
-  // against these only.
-  if (encounter.legendary.walked.length) {
-    encounter.legendary.walkedHolds = turnHoldKeys(campaign, encounter.id, encounter.legendary.walked);
-  } else {
-    delete encounter.legendary.walkedHolds;
-  }
+  const lostTurns = beginTurnsOf(campaign, encounter, {
+    starting,
+    landing: stop ? null : landingId,
+    handedOut,
+    enemiesById,
+    endedTurn,
+    endedLines: [...turnEnd.lines, ...swallowEnd, ...(beamEnd ? [beamEnd] : [])],
+  });
   if (wraps) {
     encounter.round += 1;
     // Surprise costs exactly one turn, so it is spent by the time round 1
@@ -2366,30 +2340,9 @@ function advancePointer(
       publishBattleMapUpdate(campaign.id);
     }
   }
-  // An enemy handed its turn while it could not act lost that turn, though
-  // what held it may end as the turn landed on begins (condition-tick.ts):
-  // a stun of one round from that character's turn has cost the turn it was
-  // meant to cost, and the creature does not take it once freed. Marked now
-  // the round the turn belongs to is the encounter's.
-  for (const id of lostTurns.filter((each) => handedOut.includes(each))) {
-    markEnemyActed(encounter, id);
-    encounter.legendary.lost = [...new Set([...(encounter.legendary.lost ?? []), id])];
-  }
-  // The saves rolled in this move write the encounter row themselves (a
-  // Legendary Resistance spent, the failed save legendary_resist answers);
-  // the row this move saves must carry them. Resistances only ever go down
-  // in a fight, so the lower count is the true one; the actions are this
-  // move's own (a creature whose turn began refilled them here).
-  const stored = getEncounter(encounter.id);
-  if (stored) {
-    for (const [id, pool] of Object.entries(stored.legendary.pools)) {
-      const own = encounter.legendary.pools[id];
-      encounter.legendary.pools[id] = own ? { ...own, resistances: Math.min(own.resistances, pool.resistances) } : pool;
-    }
-    if (stored.legendary.failedSave) {
-      encounter.legendary.failedSave = stored.legendary.failedSave;
-    }
-  }
+  // Marked now the round the turn belongs to is the encounter's.
+  costLostTurns(encounter, lostTurns, handedOut);
+  carryStoredSaves(encounter);
   // A caster in the middle of a spell of a minute or more starts the turn
   // with its action already gone to the casting, stored now so the board's
   // pips and GAME STATE show it before anything is spent (long-casting.ts).

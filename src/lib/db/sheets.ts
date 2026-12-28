@@ -12,6 +12,8 @@ import { endedByFallingUnconscious, endedByLosingWeapon, fellUnconscious, proneA
 import { keptFromDrain } from "@/lib/dm/ar-ws-inured";
 import { canonicalSubclassName, populateFeaturesForClasses } from "@/lib/srd/features";
 import { populateResources } from "@/lib/srd/class-resources";
+import { attunementAtDeath } from "@/lib/srd/death-attunement";
+import { withoutFlames } from "@/lib/srd/magic-gear";
 import { itemProficiencyBonus, proficiencyBonusOf } from "@/lib/srd/proficiency";
 import { XP_THRESHOLDS, acBreakdownFor, deriveAc, findClass, type AcSource } from "@/lib/srd";
 import { defaultHeld, keepHeldGuess, unguessed, wearGained } from "@/lib/dm/held-default";
@@ -947,6 +949,14 @@ function adjustPoolsSpent(
   return next;
 }
 
+// A Flame Tongue's flames last "until you drop or sheathe the sword": whatever
+// puts it away puts it out.
+function sheathedFlames(equipment: CharacterSheet["equipment"]): CharacterSheet["equipment"] {
+  return equipment.some((row) => row.ablaze) && wearingIsExplicit(equipment)
+    ? equipment.map((row) => (row.ablaze && row.equipped !== true ? withoutFlames(row) : row))
+    : equipment;
+}
+
 export function patchSheet(
   sheetId: string,
   input: FullPatchSheetInput,
@@ -1096,7 +1106,13 @@ export function patchSheet(
             proficiencyBonusOf({ ...existing, level: levelAfter, equipment: patch.equipment ?? existing.equipment }),
           )
         : existing.resources),
-    equipment: patch.equipment ?? existing.equipment,
+    // The dead are attuned to nothing (SRD 5.1, Attunement).
+    equipment: attunementAtDeath(
+      sheathedFlames(patch.equipment ?? existing.equipment),
+      existing.id,
+      existing.deathSaves?.dead === true,
+      (patch.deathSaves !== undefined ? patch.deathSaves : existing.deathSaves)?.dead === true,
+    ),
     hitDice: hitDicePools?.length
       ? poolsMirror(hitDicePools, classes[0]?.id)
       : (patch.hitDice ?? existing.hitDice),

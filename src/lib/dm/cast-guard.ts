@@ -30,8 +30,9 @@ import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { publishWithSeq } from "@/lib/events";
 import { ownBudget } from "@/lib/dm/gear-store";
+import { withNewCast } from "@/lib/dm/cast-bonus";
 import { READING_THOUGHTS, isSuggestion, readsThoughts } from "@/lib/dm/read-thoughts";
-import { clearCastMarks, factsAsCast, settleTwin } from "@/lib/dm/mt-srd-metamagic";
+import { clearCastMarks, factsAsCast, metamagicPaid, settleTwin, transmutedType } from "@/lib/dm/mt-srd-metamagic";
 import { boonAtCast } from "@/lib/dm/ar-ws-lunar-boons";
 import { surgeChanceAfter } from "@/lib/dm/ar-ws-wild-surge";
 import { castRefills } from "@/lib/dm/ar-ws-transposition";
@@ -58,7 +59,7 @@ import { publishPersisted } from "@/lib/events";
 import { advanceClock } from "@/lib/db/clock";
 import type { CharacterSheet, FullPatchSheetInput } from "@/lib/schemas/sheet";
 import { materialPatch } from "@/lib/dm/cast-material";
-import { freeCastCounter, signatureCounter, spendSignature } from "@/lib/dm/caster-features";
+import { freeCastCounter, signatureCounter, spendSignature } from "@/lib/dm/slotless-casts-logic";
 import { freeCastRestOf } from "@/lib/srd/feat-spells";
 import { debtComesDue } from "@/lib/dm/genre-a-slots";
 import { genreFreeCast, genreFreeCastPatch } from "@/lib/dm/genre-a-casts";
@@ -194,7 +195,7 @@ function inRunningFight(encounter: Encounter | null): encounter is Encounter {
 // nothing more.
 function continueOpenCast(encounter: Encounter, budget: TurnBudget, open: OpenCast, name: string, input: CastInput): CastResult {
   if (input.dryRun) {
-    return { ok: true, dryRun: true, spell: name, slotLevel: open.slotLevel, continuing: true };
+    return { ok: true, dryRun: true, spell: name, slotLevel: open.slotLevel, continuing: true, ...(open.damageType ? { damageType: open.damageType } : {}) };
   }
   const uses = Math.max(1, Math.min(open.left, Math.floor(input.uses ?? 1)));
   storeBudget(encounter, withOpenCast(budget, { ...open, left: open.left - uses }));
@@ -206,6 +207,7 @@ function continueOpenCast(encounter: Encounter, budget: TurnBudget, open: OpenCa
     sharesLeft: open.left - uses,
     continuing: `${name}: more of the same casting (${open.left - uses} left); nothing more is spent.`,
     ...(open.item ? { fromItem: open.item } : {}),
+    ...(open.damageType ? { damageType: open.damageType } : {}),
   };
 }
 
@@ -229,7 +231,7 @@ function openItemShares(encounter: Encounter, sheet: CharacterSheet, name: strin
   if (!budget) {
     return {};
   }
-  storeBudget(encounter, withOpenCast(budget, { spell: name, slotLevel: cast.level, left, item: cast.item }));
+  storeBudget(encounter, withOpenCast(withNewCast(budget, name), { spell: name, slotLevel: cast.level, left, item: cast.item }));
   const list = mech?.attacks ? "pc_attack's attacks" : mech?.resolution === "heal" ? "heal's targets" : "cast_at_enemy's targets";
   return {
     uses,
@@ -842,8 +844,14 @@ export function castSpell(
       return noRoom;
     }
   }
+  // Transmuted Spell's new damage type, paid for with sorcery points
+  // (mt-srd-metamagic.ts); a spell that deals no damage by this path has none.
+  const transmuted = input.storing || (via !== "enemy" && via !== "aoe" && via !== "attack") ? null : transmutedType(sheet, { spell: name, asked: input.swapType, own: mech?.damageType });
+  if (transmuted && "error" in transmuted) {
+    return transmuted;
+  }
   // Awakened Spellbook: the damage type asked for, when the book allows it.
-  const swapped = awakenedDamageType(sheet, { spell: name, asked: input.swapType, own: mech?.damageType, second: mech?.secondType, level: facts?.level ?? null, slotLevel, slotPaid: slot.kind !== "none", authors });
+  const swapped = transmuted ?? awakenedDamageType(sheet, { spell: name, asked: input.swapType, own: mech?.damageType, second: mech?.secondType, level: facts?.level ?? null, slotLevel, slotPaid: slot.kind !== "none", authors });
   if (swapped && "error" in swapped) {
     return swapped;
   }
@@ -871,7 +879,7 @@ export function castSpell(
   const result: CastResult = { ok: true, spell: name, slotLevel, slot: slotLine(slot) };
   if (swapped) {
     result.damageType = swapped.type;
-    result.awakenedSpellbook = `${name} deals ${swapped.type} damage in place of ${mech?.damageType}: the type of ${swapped.from}, a spell of the slot's level in the book.`;
+    if ("from" in swapped) result.awakenedSpellbook = `${name} deals ${swapped.type} damage in place of ${mech?.damageType}: the type of ${swapped.from}, a spell of the slot's level in the book.`;
   }
   // What the server leaves to the DM of this spell (src/lib/srd/spell-support.ts).
   const manual = input.storing ? null : spellSupportLine(name);
@@ -1024,9 +1032,11 @@ export function castSpell(
   const twin = input.storing ? null : settleTwin(campaign, sheet.id, name, { facts, shares: via === "aoe" ? Math.max(2, ownShares) : ownShares, slotLevel });
   if (twin) {
     result.metamagic = twin.note;
+  } else if (transmuted) {
+    result.metamagic = `Transmuted Spell: ${name} deals ${transmuted.type} damage in place of ${mech?.damageType}.`;
   }
   if (turn.kind === "budget" && encounter) {
-    let budget = turn.budget;
+    let budget = withNewCast(turn.budget, name);
     // aoe_damage resolves every creature in the area in its one call, so
     // nothing of the casting is left open for a second call to reuse.
     const shares = via === "aoe" ? 1 : ownShares + (twin?.extra ?? 0);
@@ -1034,7 +1044,7 @@ export function castSpell(
     const uses = Math.max(1, Math.min(shares, Math.floor(input.uses ?? 1)));
     const left = via === "slot" ? shares : shares - uses;
     if (left > 0) {
-      budget = withOpenCast(budget, { spell: name, slotLevel, left });
+      budget = withOpenCast(budget, { spell: name, slotLevel, left, ...(swapped ? { damageType: swapped.type } : {}) });
     }
     result.sharesLeft = left;
     result.uses = uses;
@@ -1134,7 +1144,7 @@ export function castSpell(
   if (concentrates) {
     // The first spell ends, and with it every effect it held in place: an
     // earlier casting of this same spell too.
-    const { displaced, failedCasting } = setConcentration(campaign, turnId, sheet.id, name, slotLevel);
+    const { displaced, failedCasting } = setConcentration(campaign, turnId, sheet.id, name, slotLevel, true);
     result.concentration = true;
     if (displaced) {
       result.droppedConcentration = failedCasting ? failLine(sheet.name, failedCasting, `${name} took the concentration`) : droppedLine(displaced, name);
@@ -1177,7 +1187,7 @@ export function castSpell(
     Object.assign(result, eruptOnCast(campaign, turnId, sheet, { spell: name, level: facts?.level ?? slotLevel ?? 0, types: [mech?.damageType, mech?.secondType] }));
   }
   // Its area on the board; aoe_damage and cast_at_enemy lay theirs after the saves.
-  const zone =!input.storing && (via === "slot" || via === "buff") ? placeSpellZone(campaign, { spell: name, runsAs: facts?.runsAs, caster: { kind: "pc", id: sheet.id, name: sheet.name }, slotLevel, dc: spellSaveDcFor(sheet, name), at: input.at, toward: input.toward, named: Boolean(input.at), ...(pointsPaid?.seesThrough ? { seenThroughBy: sheet.id } : {}) }) : null;
+  const zone =!input.storing && (via === "slot" || via === "buff") ? placeSpellZone(campaign, { spell: name, runsAs: facts?.runsAs, caster: { kind: "pc", id: sheet.id, name: sheet.name }, slotLevel, dc: spellSaveDcFor(sheet, name), at: input.at, toward: input.toward, named: Boolean(input.at), heightened: metamagicPaid(sheet).heightened, paidBy: sheet, ...(pointsPaid?.seesThrough ? { seenThroughBy: sheet.id } : {}) }) : null;
   return zone ? { ...result, area: zone } : result;
 }
 

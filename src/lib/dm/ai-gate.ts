@@ -17,6 +17,7 @@
 // dispatchAdjudication. The engine's own paths call the handlers directly,
 // and the console and the party lead keep their free hand.
 
+import { unsaidKinds } from "@/lib/srd/item-families";
 import { coinMove, formatPrice, purseCopper } from "@/lib/srd/currency";
 import { splitParts } from "@/lib/dm/action-parts-logic";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -502,6 +503,17 @@ function itemFacts(ctx: GateContext, name: string, args: Record<string, unknown>
     return {
       result: {
         error: `${name}: send it again with srdName naming the potion's kind (${HEALING_POTIONS.join(", ")}): its kind sets what it heals. Nothing changed yet.`,
+        retry: true,
+      },
+    };
+  }
+  // One name for several items (item-families.ts): which it is sets what it
+  // does, and only the GM knows.
+  const kinds = entry() ? null : unsaidKinds(item);
+  if (kinds) {
+    return {
+      result: {
+        error: `${name}: send it again saying which ${itemName} it is, for its kind sets what it does: ${kinds.join(", ")}. Put that name in ${name === "reveal_item" ? "revealedName" : "item"}, or in srdName beside a name of the table's own${name === "grant_item" ? "; one the party cannot tell yet is granted unidentified" : ""}. Nothing changed yet.`,
         retry: true,
       },
     };

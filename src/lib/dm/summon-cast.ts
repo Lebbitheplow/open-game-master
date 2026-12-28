@@ -7,6 +7,7 @@
 // Imported by cast-buff.ts only; it reaches mutations.ts through the cast
 // callback, so it must not be imported by mutations.ts.
 
+import { extendedRounds } from "@/lib/dm/mt-srd-metamagic-logic";
 import { randomUUID } from "node:crypto";
 import { authoredSummonHitPoints } from "@/lib/srd/authored-effects-more";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -163,7 +164,9 @@ export function castSummon(
         form,
         count,
         record,
-        rounds: spell.rounds,
+        // Extended Spell paid for the cast (Animate Objects): read off the
+        // caster as they stood before it, which used the mark.
+        rounds: extendedRounds(caster, spell.rounds),
         slotLevel: spentLevel,
         initiative: spell.beforeCaster ? "before" : spell.initiative,
         ...(spell.conditions?.length ? { conditions: spell.conditions } : {}),

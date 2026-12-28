@@ -72,6 +72,18 @@ export const LAST_CONDITION_EFFECTS: ConditionEffectRow[] = [
     noCasting: true,
   },
   {
+    id: "imprisoned_chaining",
+    match: ["imprisoned (chaining)"],
+    summary: "Imprisonment (chaining): chains hold it where it stands; it cannot move or be moved by any means until the spell ends.",
+    noMove: true,
+  },
+  {
+    id: "imprisoned_slumber",
+    match: ["imprisoned (slumber)"],
+    summary: "Imprisonment (slumber): asleep, and it cannot be awoken until the spell ends.",
+    noAction: true,
+  },
+  {
     id: "insane_contact",
     match: ["insane (contact other plane)"],
     summary: "Insane (Contact Other Plane): no actions, no understanding of speech or writing, only gibberish, until a long rest.",

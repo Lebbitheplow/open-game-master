@@ -3,6 +3,7 @@
 // a trap). Split out of encounter-tools-extra.ts; never imports encounter-tools.
 
 import { outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes";
+import { hostileTo } from "@/lib/dm/combatant";
 import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { sheetIntelligence, sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
 import { proofUnresisted } from "@/lib/dm/genre-gh-proof";
@@ -48,7 +49,7 @@ import { spellConditionMeta } from "@/lib/dm/spell-effects";
 import { afterEnemySave, concentrationShaken, layAreaConditions, spellAutoSave, spellSaveOptions } from "@/lib/dm/spell-riders";
 import { applyEnemyDamage, publishEncounter, resolveEnemyRef } from "@/lib/dm/enemy-damage";
 import { getSheetById } from "@/lib/db/sheets";
-import { empoweredLine, empoweredRoll, extendedMeta, factsAsCast } from "@/lib/dm/mt-srd-metamagic";
+import { HEIGHTENED_LINE, empoweredLine, empoweredRoll, extendedMeta, factsAsCast, heightenedOne, heightenedSave, metamagicPaid } from "@/lib/dm/mt-srd-metamagic";
 import { rollEnemySave, settleFailedSave } from "@/lib/dm/forced-save";
 import { aoeOnCharacters } from "@/lib/dm/aoe-characters";
 import { normalizeAbility } from "@/lib/dm/arg-coerce";
@@ -205,7 +206,7 @@ export function handleAoeDamage(
     // What bars the cast itself (no slot, not their turn) is said before a
     // question about where it lands (src/lib/dm/tool-errors.ts).
     const barred = caught && ("error" in caught || !(caught.enemyIds.length + caught.characterIds.length))
-      ? castBarred(campaign, turn.id, { characterId: blastCaster.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), via: "aoe" }, sheets, sheetsById)
+      ? castBarred(campaign, turn.id, { characterId: blastCaster.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), ...(args.type ? { swapType: args.type } : {}), via: "aoe" }, sheets, sheetsById)
       : null;
     if (barred) {
       return barred;
@@ -398,7 +399,7 @@ export function handleAoeDamage(
       : null;
     const beyond = laid ?? named;
     if (beyond) {
-      return castBarred(campaign, turn.id, { characterId: charmedCaster.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), via: "aoe" }, sheets, sheetsById) ?? beyond;
+      return castBarred(campaign, turn.id, { characterId: charmedCaster.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), ...(args.type ? { swapType: args.type } : {}), via: "aoe" }, sheets, sheetsById) ?? beyond;
     }
   }
   // A named player spell is cast and paid for, and its own numbers apply
@@ -477,11 +478,13 @@ export function handleAoeDamage(
   // caller's numbers.
   let enemyUse: EnemyUse | null = null;
   if (args.casterEnemyId) {
+    const casterRow = resolveEnemyRef(encounter.id, args.casterEnemyId);
     const prepared = prepareEnemyUse(campaign, {
       casterEnemyId: args.casterEnemyId,
       enemyAbility: args.enemyAbility,
       spell: args.spell,
       targetIds: pcTargets.map((sheet) => sheet.id),
+      atOthers: enemyTargets.some((target) => target.id !== casterRow?.id),
       sent: { save: args.saveAbility, dc: args.dc, damage: typeof args.damage === "string" ? args.damage : undefined },
       turn,
     });
@@ -541,7 +544,10 @@ export function handleAoeDamage(
       const pooled = enemySpellPool(campaign, turn, prepared, { sheets: pcTargets, enemies: enemyTargets });
       return corrections.length && !("error" in pooled) ? { ...pooled, corrected: corrections } : pooled;
     }
-    prepared.commit();
+    const waits = prepared.commit();
+    if (waits) {
+      return waits;
+    }
   }
   // Every branch above has set the save and the DC by now, or caught nobody
   // who would roll against them (an enemy's Darkness laid on empty ground).
@@ -707,6 +713,24 @@ export function handleAoeDamage(
     }
     return blast.map((part, at) => ({ ...part, amount: part.amount + (at === 0 ? one.first + (blast.length === 1 ? one.second : 0) : one.second) }));
   };
+  // Heightened Spell paid for this cast: "give one target of the spell
+  // disadvantage on its first saving throw made against the spell"
+  // (mt-srd-metamagic.ts). One of the caster's foes if it caught any.
+  const heightenedId = (() => {
+    const caster = plan && !plan.noSave ? getSheetById(plan.caster.id) : null;
+    if (!plan || !caster || repeating || !metamagicPaid(caster).heightened) {
+      return null;
+    }
+    const savers = [
+      ...enemyTargets.filter((enemy) => !spellAutoSave(plan.mech, enemy)).map((enemy) => ({ id: enemy.id, maxHp: enemy.maxHp, foe: hostileTo(encounter, { kind: "sheet", id: caster.id }, { kind: "enemy", id: enemy.id }) })),
+      ...pcTargets
+        .filter((sheet) => !plan.sculpted.includes(sheet.id) && !plan.careful.includes(sheet.id))
+        .map((sheet) => ({ id: sheet.id, maxHp: sheet.maxHp, foe: hostileTo(encounter, { kind: "sheet", id: caster.id }, { kind: "sheet", id: sheet.id }) })),
+    ];
+    const foes = savers.filter((entry) => entry.foe);
+    const one = heightenedOne(foes.length ? foes : savers, !caughtByArea);
+    return one && heightenedSave(campaign, caster.id).disadvantage ? one : null;
+  })();
   // Enemy saves roll silently from stat blocks; results ride the table.
   for (const [index, enemy] of enemyTargets.entries()) {
     // A Beguiling Arrow's charm ends on its ally's damage or forced save.
@@ -733,6 +757,7 @@ export function handleAoeDamage(
           // (Corona of Light: fire and radiant).
           ...(plan ? { damageType: [args.type, plan.secondType ?? plan.mech?.secondType].filter(Boolean).join(", ") } : {}),
           ...(plan ? spellSaveOptions(plan.mech, enemy) : {}),
+          ...(heightenedId === enemy.id ? { disadvantage: true } : {}),
           ...(plan ? { record: { turn, save: saveSaid("against", plan.spell) } } : {}),
         });
     const success = untouched ? true : save ? save.success : false;
@@ -743,6 +768,7 @@ export function handleAoeDamage(
       ...(!save ? { noSave: true } : save.autoFailed ? { autoFailed: save.notes.join("; ") } : { save: save.total }),
       success,
       damage: damageTaken,
+      ...(heightenedId === enemy.id ? { heightened: HEIGHTENED_LINE } : {}),
     };
     if (save?.legendaryResistance) {
       row.legendaryResistance = `${enemy.displayName} spends a Legendary Resistance: the failed save becomes a success.`;
@@ -931,6 +957,7 @@ export function handleAoeDamage(
       sheets,
       sheetsById,
       coverOf: saveCover,
+      heightenedId,
       named: laysCondition ? { condition: laysCondition, rounds: args.rounds } : null,
     }),
   );
@@ -1017,7 +1044,7 @@ export function handleAoeDamage(
   // moves it; it is laid around the creatures caught only when it is cast.
   const area = zoneMove && "move" in zoneMove && charmedCaster
     ? commitZoneMove(encounter, charmedCaster, zoneMove.move)
-    : areaCaster ? placeSpellZone(campaign, { spell: plan?.spell ?? enemyUse?.name ?? "", runsAs: plan?.runsAs, caster: areaCaster, slotLevel: plan?.slotLevel, dc: saveDc, caught: [...enemyTargets.map((enemy) => enemy.id), ...pcTargets.map((sheet) => sheet.id)], repeat: Boolean(repeating), ...zonePlacement(args) }) : null;
+    : areaCaster ? placeSpellZone(campaign, { spell: plan?.spell ?? enemyUse?.name ?? "", runsAs: plan?.runsAs, caster: areaCaster, slotLevel: plan?.slotLevel, dc: saveDc, caught: [...enemyTargets.map((enemy) => enemy.id), ...pcTargets.map((sheet) => sheet.id)], repeat: Boolean(repeating), ...(plan && !repeating ? { heightened: heightenedSave(campaign, plan.caster.id).disadvantage, paidBy: plan.caster } : {}), ...zonePlacement(args) }) : null;
   // This turn's strike of a recurring area, cast or come again.
   if (plan?.mech?.repeat === "free") {
     markRepeatStruck(campaign, plan.spell, plan.caster.id, [...enemyTargets.map((enemy) => enemy.id), ...pcTargets.map((sheet) => sheet.id)]);
@@ -1028,6 +1055,7 @@ export function handleAoeDamage(
   return {
     ok: true,
     ...(plan ? { spell: plan.spell, caster: plan.caster.name } : {}),
+    ...(plan?.counterspell ? { counterspell: plan.counterspell } : {}),
     ...(wrathNote ? { destructiveWrath: wrathNote } : {}),
     ...(empoweredNote ? { empowered: empoweredNote } : {}),
     ...(bombardNote ? { spellBombardment: bombardNote } : {}),

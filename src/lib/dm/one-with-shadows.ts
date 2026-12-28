@@ -11,19 +11,12 @@
 // and move_token), takes an action (take_action; an attack or a spell ends
 // any invisibility but Greater Invisibility's already, attack-marks.ts) or
 // takes a reaction (markReactionUsed).
-import { getClock } from "@/lib/db/clock";
 import { endCamouflage } from "@/lib/dm/mt-srd-camouflage";
-import { getBattleMapForEncounter, getTokenByRef, listTokens } from "@/lib/db/battle-maps";
+import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
-import { effectiveAmbient } from "@/lib/battlemap/daylight";
-import { cachedLitTiles } from "@/lib/battlemap/lit-cache";
-import { ambientAt, magicalDarknessAt } from "@/lib/battlemap/scene";
-import { tileIndex } from "@/lib/battlemap/types";
-import { skyMomentOf } from "@/lib/dm/sun-logic";
-import { lightsWithZones } from "@/lib/dm/zone-rules";
-import { weatherObscurementTiles } from "@/lib/srd/weather";
+import { squareLight } from "@/lib/dm/square-light";
 import { removeConditionInstances, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
@@ -53,32 +46,7 @@ export function brightSquare(campaignId: string, sheet: Pick<CharacterSheet, "id
     return null;
   }
   const spot = at ?? token;
-  const clock = getClock(campaignId);
-  const ambient = effectiveAmbient(map.ambient, map.outdoors, skyMomentOf(clock), clock.weather);
-  const zones = lightsWithZones(map);
-  if (zones.length && magicalDarknessAt(zones, spot.x, spot.y)) {
-    return null;
-  }
-  const local = zones.length ? ambientAt(zones, spot.x, spot.y, ambient) : ambient;
-  // A lamp or a carried light on the square brightens it; the lit set does
-  // not tell its bright radius from its dim one, so a lit square counts as
-  // bright.
-  const lit =
-    local !== "bright" &&
-    cachedLitTiles(
-      {
-        id: map.id,
-        terrain: map.terrain,
-        width: map.width,
-        height: map.height,
-        ambient,
-        zones,
-        obscureBeyond: map.outdoors ? weatherObscurementTiles(clock.weather) : Infinity,
-      },
-      listTokens(map.id),
-      map.lights,
-    ).has(tileIndex(map.width, spot.x, spot.y));
-  return local === "bright" || lit ? `${sheet.name} stands in bright light at (${spot.x},${spot.y})` : null;
+  return squareLight(map, spot) === "bright" ? `${sheet.name} stands in bright light at (${spot.x},${spot.y})` : null;
 }
 
 // The invisibility One with Shadows gives, as the condition list and meta to

@@ -149,6 +149,13 @@ function unitsFor(component: MaterialComponent, spell: string, ctx: MaterialCont
   return { error: `${spell}'s component is worth ${component.gp} gp per Hit Die of its target: send units with the target's Hit Dice. Nothing was spent.`, retry: true };
 }
 
+// The units a spell cast at one creature sends: that creature's Hit Dice for
+// the component priced by them (Imprisonment), and nothing for any other
+// spell, whose units count creatures or corpses.
+export function targetUnits(facts: SpellFacts | null, hitDice: number): { units?: number } {
+  return materialComponents(facts).some((component) => component.per === "hit die") ? { units: Math.max(1, Math.min(100, Math.floor(hitDice))) } : {};
+}
+
 const title = (word: string) => `${word[0].toUpperCase()}${word.slice(1)}`;
 
 export function materialPlan(sheet: Holder, facts: SpellFacts | null, ctx: MaterialContext = {}): MaterialPlan | ToolError {
@@ -170,11 +177,15 @@ export function materialPlan(sheet: Holder, facts: SpellFacts | null, ctx: Mater
     const lines = sheet.equipment
       .map((item, index) => ({ item, index, value: item.worth ?? null, free: Math.max(1, item.qty ?? 1) - (taken.get(index) ?? 0) }))
       .filter(({ item, value, free }) => free > 0 && value !== null && (words.length ? words.some((word) => textKey(item.name).includes(word)) : true));
-    const pieces = component.count * units;
+    // Priced by the Hit Die, the component is still one thing ("a special
+    // component ... worth at least 500gp per Hit Die of the target").
+    const oneWorth = component.per === "hit die";
+    const worth = oneWorth ? component.gp * units : component.gp;
+    const pieces = oneWorth ? component.count : component.count * units;
     let missing: { qty: number; gp: number } | null = null;
-    if (component.count === 1 && !component.per) {
+    if (component.count === 1 && (!component.per || oneWorth)) {
       // One worth, made by as many pieces as it takes, the dearest first.
-      let short = component.gp;
+      let short = worth;
       for (const line of lines.sort((a, b) => (b.value ?? 0) - (a.value ?? 0))) {
         if (short <= 0) break;
         const take = Math.min(line.free, Math.ceil(short / (line.value ?? 1)));
@@ -206,7 +217,7 @@ export function materialPlan(sheet: Holder, facts: SpellFacts | null, ctx: Mater
     // the table has not fetched yet) is still a component: "needs  worth 10
     // gp" read as if a word had fallen out.
     const what = component.what.replace(/\.$/, "") || "a material component";
-    const printed = `${pieces > 1 ? `${pieces} × ` : ""}${what}${stated ? "" : ` worth ${component.gp} gp${pieces > 1 ? " each" : ""}`}${component.consumed && !/consum/i.test(component.what) ? ", which the spell consumes" : ""}`;
+    const printed = `${pieces > 1 ? `${pieces} × ` : ""}${what}${stated ? "" : ` worth ${worth} gp${pieces > 1 ? " each" : ""}`}${component.consumed && !/consum/i.test(component.what) ? ", which the spell consumes" : ""}`;
     // A component the story handed over with no worth on its line (a live
     // table's GM granted "Forked Brass Rod" as a temple's gift for Plane
     // Shift) is put right by granting it again with its worth: said, since

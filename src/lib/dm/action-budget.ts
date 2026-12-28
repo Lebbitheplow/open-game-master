@@ -102,10 +102,43 @@ export const CASTING_HELD = "casting:held";
 // The creatures a character's weapon hit on their own turn, one budget key each,
 // for the spend that rides such a hit (Arcane Jolt).
 export const WEAPON_HIT = "weapon-hit:";
+// The creatures an unarmed strike of theirs hit, for what an unarmed strike
+// alone opens (Quivering Palm, src/lib/dm/unarmed-hit.ts).
+export const UNARMED_HIT = "unarmed-hit:";
 // The creature a hit carrying the turn's Sneak Attack struck: what answers a
 // Sneak Attack (Wails from the Grave) reads it, since any other weapon hit
 // leaves only WEAPON_HIT.
 export const SNEAK_HIT = "sneak-hit:";
+
+// Thirsting Blade: "You can attack with your pact weapon twice, instead of
+// once, whenever you take the Attack action on your turn." THIRSTING marks a
+// turn one of whose attacks comes from it (turn-budget.ts), and PACT_SWING is
+// there once for each attack the Attack action has made with the pact weapon.
+export const THIRSTING = "thirsting blade";
+export const PACT_SWING = "pact weapon attack";
+
+const pactSwings = (budget: TurnBudget) => budget.oncePerTurn.filter((key) => key === PACT_SWING).length;
+
+// The attacks the Attack action holds for a swing with the pact weapon, or
+// with anything else (another weapon, a grapple, a cantrip): the one Thirsting
+// Blade adds is the pact weapon's second, so it is there for that weapon once
+// it has attacked, and for nothing else.
+export function swingsFor(budget: TurnBudget, pact: boolean): number {
+  if (!budget.oncePerTurn.includes(THIRSTING) || budget.attacksAllowed <= 1) {
+    return budget.attacksAllowed;
+  }
+  const own = budget.attacksAllowed - 1;
+  const made = pactSwings(budget);
+  if (pact) {
+    return made >= 1 || budget.attacksMade < own ? budget.attacksAllowed : own;
+  }
+  return own + (made >= 2 ? 1 : 0);
+}
+
+// Whether what is left of the Attack action is the pact weapon's alone.
+export function pactSwingOnly(budget: TurnBudget): boolean {
+  return attacksLeft(budget) > 0 && budget.attacksMade >= swingsFor(budget, false);
+}
 
 export function freshBudget(input: {
   ownerId: string;
@@ -337,8 +370,9 @@ export function spendAction(
 // a Flurry of Blows strike be spent once the Attack action's own swings are
 // gone; `hasteOk: false` keeps Haste's extra action, which buys one WEAPON
 // attack, from paying for a grapple or a shove. `flurry` is an unarmed
-// strike the player declared as one of Flurry of Blows'.
-export type AttackSpendOptions = { unarmed?: boolean; hasteOk?: boolean; flurry?: boolean };
+// strike the player declared as one of Flurry of Blows'. `pact` is a swing with
+// a warlock's pact weapon (Thirsting Blade).
+export type AttackSpendOptions = { unarmed?: boolean; hasteOk?: boolean; flurry?: boolean; pact?: boolean };
 
 // One swing of the Attack action. The first attack spends the action; the
 // rest come free until Extra Attack runs out. Off-hand attacks are a bonus
@@ -352,7 +386,8 @@ export function spendAttack(
   if (slowed) {
     return slowed;
   }
-  const swingsGone = budget.attacksMade >= budget.attacksAllowed || budget.castThisAction === true;
+  const swings = swingsFor(budget, options.pact === true);
+  const swingsGone = budget.attacksMade >= swings || budget.castThisAction === true;
   // Flurry of Blows is spent only once the Attack action has no swing left
   // to give, so a monk with Extra Attack uses both before the flurry. A
   // strike declared as the flurry's is one of its strikes whatever is left:
@@ -377,7 +412,10 @@ export function spendAttack(
     if (granted && granted.ok) {
       return {
         ...granted,
-        budget: { ...granted.budget, actionUsed: true, attacksMade: 1, castThisAction: false },
+        budget: withPactSwing(
+          { ...granted.budget, actionUsed: true, attacksMade: 1, castThisAction: false, oncePerTurn: granted.budget.oncePerTurn.filter((key) => key !== PACT_SWING) },
+          options.pact === true,
+        ),
       };
     }
     // The normal Attack action is gone; the Haste extra action buys exactly
@@ -390,7 +428,9 @@ export function spendAttack(
         budget: {
           ...extra.budget,
           actionUsed: true,
-          attacksMade: Math.max(extra.budget.attacksMade, extra.budget.attacksAllowed),
+          // The pact weapon's second attack is still there after another
+          // weapon's took Haste's.
+          attacksMade: Math.max(extra.budget.attacksMade, swings),
         },
       };
     }
@@ -401,6 +441,9 @@ export function spendAttack(
       error: `${who} spent this turn's action casting a spell, so they cannot also take the Attack action. Extra Attack belongs to the Attack action.`,
       refused: "rules",
     };
+  }
+  if (budget.attacksMade >= swings && budget.attacksMade < budget.attacksAllowed) {
+    return { ok: false, error: thirstingRefusal(who), refused: "rules" };
   }
   if (budget.attacksMade >= budget.attacksAllowed) {
     // The action is spent AND the swings are gone: no more attacking.
@@ -421,12 +464,23 @@ export function spendAttack(
   }
   return {
     ok: true,
-    budget: {
-      ...budget,
-      actionUsed: true,
-      attacksMade: budget.attacksMade + 1,
-    },
+    budget: withPactSwing(
+      {
+        ...budget,
+        actionUsed: true,
+        attacksMade: budget.attacksMade + 1,
+      },
+      options.pact === true,
+    ),
   };
+}
+
+const withPactSwing = (budget: TurnBudget, pact: boolean): TurnBudget =>
+  pact && budget.oncePerTurn.includes(THIRSTING) ? { ...budget, oncePerTurn: [...budget.oncePerTurn, PACT_SWING] } : budget;
+
+// Said by the Hand's card too, through the reader's language (hand-core.ts).
+export function thirstingRefusal(who: string): string {
+  return `${who} has made the attacks of their Attack action. Thirsting Blade adds a second one with the pact weapon, after a first one with it, and none with anything else.`;
 }
 
 // An attack-roll spell cast through pc_attack: the whole action, never one
@@ -462,7 +516,7 @@ export function attacksLeft(budget: TurnBudget): number {
   if (budget.castThisAction) {
     return 0;
   }
-  return Math.max(0, budget.attacksAllowed - budget.attacksMade);
+  return Math.max(0, swingsFor(budget, true) - budget.attacksMade);
 }
 
 // Swings the turn has already paid for and not yet made: the rest of an
@@ -505,7 +559,7 @@ export function describeBudget(budget: TurnBudget): string {
   // reaction gate), and this line still offered them to the model.
   const acted = budget.actionUsed || budget.attacksMade > 0;
   if (budget.attacksMade > 0 && attacksLeft(budget) > 0) {
-    parts.push(`${attacksLeft(budget)} attack${attacksLeft(budget) === 1 ? "" : "s"} left`);
+    parts.push(`${attacksLeft(budget)} attack${attacksLeft(budget) === 1 ? "" : "s"} left${pactSwingOnly(budget) ? " (with the pact weapon)" : ""}`);
   } else if (!budget.actionUsed && !(oneActOnly(budget) && budget.bonusUsed)) {
     parts.push("action");
   }

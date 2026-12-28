@@ -507,8 +507,6 @@
     "lib/dm/pet-command.ts#partial": [["key",1,"a Bond of Fang and Scale feature already carrying its essence choice, \"Bond of Fang and Scale (Fire)\" (the builder's pick form)"]],
     "lib/dm/pet-command.ts#whole-single": [["key",1,"the pet record the change is for, by its stored name"]],
     "lib/dm/distant-strike.ts#first": [["key",1,"the nearest open square beside the creature, sorted by distance"]],
-    "lib/dm/feature-move.ts#fallback": [["key",1,"a token's own id and fields, no name read"]],
-    "lib/dm/feature-move.ts#first": [["key",1,"the first open square beside the destination"]],
     "lib/dm/authored-spend-divine-rng.ts#whole": [["key",3,"condition labels (engine vocabulary): Mighty Swarm's cover, an option by namedOption, a command's own condition"]],
     "lib/dm/authored-spend-divine-rng.ts#partial": [["key",1,"the turn's weapon-hit marks (action-budget.ts WEAPON_HIT)"]],
     "lib/dm/authored-spend-divine-clr.ts#first": [["parse",1,"the first letter of an item's name, capitalized for display"]],
@@ -714,13 +712,7 @@
     "app/workshop/homebrew/SubclassChoiceFields.tsx#bypass": [["authoring",1,"the subclass editor's draft read as it is typed"]],
     "app/AuthForm.tsx#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
     "app/ChangePasswordForm.tsx#whole-single": [["key",1,"change detection, UI keys, ids, slugs, password confirmation, a saved selection (src/app: every site read)"]],
-    "app/admin/AdminAddonsPanel.tsx#keyed": [
-      [
-        "key",
-        2,
-        "ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"
-      ]
-    ],
+    "app/admin/AdminAddonsPanel.tsx#keyed": [["key", 2, "ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "app/admin/AdminBackupSection.tsx#keyed": [["key",6,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "app/admin/AdminBackupSection.tsx#whole": [["key",7,"backup and file names"]],
     "app/admin/AdminImagesSection.tsx#partial": [["key",1,"backup and file names"],["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
@@ -755,7 +747,7 @@
     "app/api/campaigns/[campaignId]/sheet/spells/route.ts#fallback": [["key",1,"route keys, refs, slugs and data URLs"]],
     "app/api/campaigns/[campaignId]/sheet/spells/route.ts#first": [["key",1,"a sheet's casting classes by style, else its first (no text names one)"]],
     "app/api/campaigns/[campaignId]/sheet/usage/route.ts#bypass": [["identity",1,"the line taken up named in the free change's result (gear-hands.ts rehandLine)"]],
-    "app/api/campaigns/[campaignId]/sheet/usage/route.ts#keyed": [["identity",1,"a gear toggle by the carried line's own name (the sheet sends it)"]],
+    "app/api/campaigns/[campaignId]/sheet/usage/route.ts#keyed": [["identity", 2,"a gear toggle by the carried line's own name (the sheet sends it), read once more for a cursed suit it would take off"]],
     "app/api/campaigns/[campaignId]/sheet/usage/route.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "app/api/campaigns/[campaignId]/sheet/usage/route.ts#whole": [["identity",4,"a gear toggle by the carried line's own name (the sheet sends it)"],["identity",1,"each row a chosen swap names, by the carried line's own name (the sheet sends the names it was offered)"]],
     "app/api/campaigns/[campaignId]/sheets/[sheetId]/unknown-gear/route.ts#first": [["key",1,"the reader's newest workshop, the one the rulebook's start-from opens"]],
@@ -980,13 +972,7 @@
     "app/campaigns/[campaignId]/kingdomDraw.ts#fallback": [["key",2,"where a kingdom's name is written when no spot is free, its first one or none: geometry, no record"]],
     "app/campaigns/[campaignId]/kingdomDraw.ts#first": [["key",1,"the best of the spots a kingdom's name may be written at: geometry, no record"]],
     "app/campaigns/[campaignId]/table-layout-store.ts#partial": [["key",1,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
-    "app/campaigns/[campaignId]/table-settings-groups.ts#partial": [
-      [
-        "search",
-        2,
-        "the settings filter box"
-      ]
-    ],
+    "app/campaigns/[campaignId]/table-settings-groups.ts#partial": [["search", 2, "the settings filter box"]],
     "app/campaigns/[campaignId]/terrainDraw.ts#keyed": [["key",2,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "app/campaigns/[campaignId]/terrainDraw.ts#partial": [["key",3,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
     "app/campaigns/[campaignId]/useAmbienceAudio.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
@@ -1023,18 +1009,7 @@
     "app/characters/builder/CatalogBrowser.tsx#whole": [["identity",2,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"],["key",7,"UI section keys"]],
     "app/characters/builder/CharacterBuilder.tsx#whole": [["identity",2,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
     "app/characters/builder/CharacterBuilder.tsx#whole-single": [["key",1,"the wizard step key an undo was offered on"]],
-    "app/characters/builder/EquipmentSection.tsx#bypass": [
-      [
-        "key",
-        7,
-        "builder gear picked from the catalog, keyed by its row name"
-      ],
-      [
-        "key",
-        2,
-        "a gear name handed to the world pack's renamer for display (reskin-logic.ts displayName)"
-      ]
-    ],
+    "app/characters/builder/EquipmentSection.tsx#bypass": [["key", 7, "builder gear picked from the catalog, keyed by its row name"], ["key", 2, "a gear name handed to the world pack's renamer for display (reskin-logic.ts displayName)"]],
     "app/characters/builder/EquipmentSection.tsx#partial": [["identity",1,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"],["key",1,"builder gear picked from the catalog, keyed by its row name"]],
     "app/characters/builder/FeatChoicesFields.tsx#bypass": [["key",1,"a picked spell's row name"]],
     "app/characters/builder/FeatChoicesFields.tsx#partial": [["identity",6,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
@@ -1058,13 +1033,7 @@
     "app/characters/builder/RacialChoicesSection.tsx#partial": [["key",1,"the homebrew id prefix keeps authored race names out of the bundled translation table"]],
     "app/characters/builder/RacialChoicesSection.tsx#bypass": [["key",2,"a picked row's name"]],
     "app/characters/builder/RacialChoicesSection.tsx#whole": [["identity",1,"feat picks by their row names"],["identity",1,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"],["key",2,"a weapon pick against the picks already made from the same list, as stored"]],
-    "app/characters/builder/abilityDice.ts#partial": [
-      [
-        "pattern",
-        2,
-        "a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"
-      ]
-    ],
+    "app/characters/builder/abilityDice.ts#partial": [["pattern", 2, "a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "app/characters/builder/casting.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "app/characters/builder/classAbilities.ts#first": [["key",1,"a class id's first prerequisite"],["key",1,"a class's first ability"]],
     "app/characters/builder/featPrereqs.ts#keyed": [["identity",2,"feat names by textKey"]],
@@ -1086,13 +1055,7 @@
     "app/characters/builder/playstyles.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "app/characters/builder/playstyles.ts#whole": [["identity",2,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
     "app/characters/builder/quickBuild.ts#fallback": [["key",1,"a quick build's default pick: the best-scored or first offered option (no text names it)"]],
-    "app/characters/builder/quickBuild.ts#first": [
-      [
-        "key",
-        7,
-        "a quick build's default pick: the best-scored or first offered option (no text names it)"
-      ]
-    ],
+    "app/characters/builder/quickBuild.ts#first": [["key", 7, "a quick build's default pick: the best-scored or first offered option (no text names it)"]],
     "app/characters/builder/quickBuild.ts#partial": [["identity",9,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
     "app/characters/builder/quickBuild.ts#whole": [["identity",4,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"],["key",2,"builder draft field values compared as stored"],["identity",1,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"],["key",1,"a racial weapon pick against the picks already made from the same list, as stored"]],
     "app/characters/builder/quickBuild.ts#whole-single": [["key",1,"builder draft field values compared as stored"]],
@@ -1112,13 +1075,7 @@
     "app/characters/builder/steps/AbilitiesStep.tsx#partial": [["key",1,"an English article for a class name (UI copy)"]],
     "app/characters/builder/steps/AncestryStep.tsx#whole": [["key",1,"catalog class names on both sides"]],
     "app/characters/builder/steps/CallingStep.tsx#fallback": [["identity",1,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
-    "app/characters/builder/steps/CallingStep.tsx#partial": [
-      [
-        "identity",
-        2,
-        "builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"
-      ]
-    ],
+    "app/characters/builder/steps/CallingStep.tsx#partial": [["identity", 2, "builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
     "app/characters/builder/steps/ClassChoices.tsx#first": [["key",2,"the one tool a single choice holds, by id"]],
     "app/characters/builder/steps/MulticlassSection.tsx#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "app/characters/builder/steps/MulticlassSection.tsx#partial": [["key",1,"a skill held elsewhere, by id, textKey on both sides"],["identity",1,"a subclass the bundled tables already offer, by whole name through textKey"]],
@@ -1160,25 +1117,13 @@
     "app/characters/page.tsx#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "app/create-campaign/NarratorFields.tsx#number": [["key",2,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "app/create-campaign/VoiceChatFields.tsx#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
-    "app/create-campaign/titles.ts#fallback": [
-      [
-        "key",
-        2,
-        "title banks by genre"
-      ]
-    ],
+    "app/create-campaign/titles.ts#fallback": [["key", 2, "title banks by genre"]],
     "app/create-campaign/titles.ts#whole": [["key",1,"title banks by genre"]],
     "app/generated-audio/[...path]/route.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "app/reference/CalculatorsPanel.tsx#fallback": [["key",3,"calculator ids and compare slugs"]],
     "app/reference/CalculatorsPanel.tsx#keyed": [["key",2,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "app/reference/ComparePanel.tsx#partial": [["key",1,"calculator ids and compare slugs"]],
-    "app/reference/DeskPanel.tsx#keyed": [
-      [
-        "key",
-        2,
-        "ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"
-      ]
-    ],
+    "app/reference/DeskPanel.tsx#keyed": [["key", 2, "ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "app/reference/ResultBadges.tsx#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "app/reference/ResultBadges.tsx#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
     "app/reference/ResultBadges.tsx#partial": [["pattern",5,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
@@ -1219,13 +1164,7 @@
     "app/workshop/encounters/EncounterEvents.tsx#partial": [["authoring",1,"workshop authoring: the arrivals' place picker's own option value (slot:<n>)"]],
     "app/workshop/encounters/EncounterRows.tsx#fallback": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/encounters/EncounterRows.tsx#partial": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
-    "app/workshop/homebrew/ArchetypeFields.tsx#number": [
-      [
-        "authoring",
-        4,
-        "workshop authoring"
-      ]
-    ],
+    "app/workshop/homebrew/ArchetypeFields.tsx#number": [["authoring", 4, "workshop authoring"]],
     "app/workshop/homebrew/ArchetypeFields.tsx#whole": [["authoring",2,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/homebrew/BackgroundFields.tsx#partial": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/homebrew/BorrowFeature.tsx#partial": [["authoring",1,"the borrow box: a feature the draft already holds, by textKey of its whole name"]],
@@ -1333,13 +1272,7 @@
     "components/DeviceSettings.tsx#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "components/DiceLookEditor.tsx#whole": [["key",2,"UI keys, file names, glyphs and markdown"]],
     "components/HelpParts.tsx#first": [["search",2,"the help filter box's first hit"]],
-    "components/HelpParts.tsx#keyed": [
-      [
-        "key",
-        2,
-        "ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"
-      ]
-    ],
+    "components/HelpParts.tsx#keyed": [["key", 2, "ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "components/HelpParts.tsx#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
     "components/HelpParts.tsx#partial": [["search",2,"the help filter box"]],
     "components/InviteShareDialog.tsx#partial": [["key",2,"UI keys, file names, glyphs and markdown"]],
@@ -1366,13 +1299,7 @@
     "components/sheet/SheetSpells.tsx#whole": [["identity",1,"spells by whole name"]],
     "components/sheet/SpellBook.tsx#first": [["key",1,"the spell book's first useful level tab"]],
     "components/sheet/SpellBook.tsx#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
-    "components/sheet/SpellBook.tsx#number": [
-      [
-        "key",
-        3,
-        "digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"
-      ]
-    ],
+    "components/sheet/SpellBook.tsx#number": [["key", 3, "digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "components/sheet/SpellBook.tsx#partial": [["key",5,"spell levels and positions"]],
     "components/sheet/SpellBook.tsx#whole": [["key",1,"spell levels and positions"]],
     "components/sheet/SpellBook.tsx#whole-single": [["key",2,"UI page keys; the worn armor named by the AC breakdown (the same stored item's own name both sides)"]],
@@ -1520,13 +1447,7 @@
     "lib/battlemap/condition-glyphs.ts#keyed": [["key",2,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/battlemap/condition-glyphs.ts#partial": [["key",1,"a condition's head word for its glyph"]],
     "lib/battlemap/condition-notes.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
-    "lib/battlemap/condition-rules.ts#keyed": [
-      [
-        "key",
-        2,
-        "ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"
-      ]
-    ],
+    "lib/battlemap/condition-rules.ts#keyed": [["key", 2, "ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/battlemap/condition-notes.ts#partial": [["key",2,"canonical condition names and a spell's own name in its source note"]],
     "lib/battlemap/damage-palette.ts#fallback": [["key",1,"damage types, a neutral tone for the rest"]],
     "lib/battlemap/damage-palette.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
@@ -1543,20 +1464,14 @@
     "lib/dm/oathbow.ts#keyed": [["key",1,"a condition's own meta, by the condition name isConditionNamed found on the archer"]],
     "lib/dm/opportunity-ask-logic.ts#number": [["key",1,"a slot table's own level keys (\"1\" to \"9\") read as their numbers to find the lowest open slot: no record's name"]],
     "lib/battlemap/hand-core.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
-    "lib/battlemap/hand-core.ts#partial": [
-      [
-        "pattern",
-        5,
-        "a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"
-      ]
-    ],
+    "lib/battlemap/hand-core.ts#partial": [["pattern", 5, "a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/battlemap/hand-escape.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/battlemap/hand-escape.ts#whole": [["identity",1,"a hold rule by whole condition name"]],
     "lib/battlemap/hand-granted.ts#keyed": [["key",1,"a sheet's conditionMeta by the condition key it was written under"]],
     "lib/battlemap/hand-granted.ts#partial": [["key",1,"the turn's once-per-turn marks (pc-attack-spend.ts)"]],
     "lib/battlemap/hand-granted.ts#whole": [["identity",1,"one card for each granted attack by its whole name (dedupe)"]],
     "lib/battlemap/hand-feats.ts#first": [["key",1,"the feat a shut grapple or shove card is named for: the one open now, else the first feat the sheet holds of those that move it"]],
-    "lib/battlemap/hand-gear.ts#bypass": [["identity",4,"a hand card's weapon by the carried line's whole name (the card carries it)"]],
+    "lib/battlemap/hand-gear.ts#bypass": [["identity", 5,"a hand card's weapon by the carried line's whole name (the card carries it), a blade its command word lights among them"]],
     "lib/battlemap/hand-gear.ts#first": [["key",2,"a card's first gear line by kind (tags) or by what it heals (its icon)"]],
     "lib/battlemap/hand-gear.ts#partial": [["key",1,"two copies of one card name (dedupe)"]],
     "lib/battlemap/hand-gear.ts#whole": [["identity",3,"a hand card's weapon by the carried line's whole name (the card carries it)"]],
@@ -1564,7 +1479,7 @@
     "lib/battlemap/hand-ring.ts#partial": [["key",2,"two copies of one stored spell (dedupe) and the budget's own mark for a spell drawn"]],
     "lib/battlemap/hand-layout.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/battlemap/hand-options.ts#partial": [["key",1,"ODM's own \"Maneuver:\" feature format; the maneuver itself by isNamed"],["parse",1,"ODM's own counter guidance read for the turn cost it names (bundled data)"]],
-    "lib/battlemap/hand-play.ts#partial": [["key",3,"ODM's own card names and ids"],["pattern",3,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
+    "lib/battlemap/hand-play.ts#partial": [["key", 5,"ODM's own card names and ids"],["pattern",3,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/battlemap/hand-play.ts#whole": [["identity",1,"a target by whole name"]],
     "lib/battlemap/hand-react.ts#first": [["key",2,"the earliest open hit, the one Shield is cast against (no text names it)"]],
     "lib/battlemap/hand-react.ts#keyed": [["identity",2,"the Hand's fetched facts of a spell on the sheet by textKey of its own name, for the published spell a workshop copy runs as"]],
@@ -1576,20 +1491,14 @@
     "lib/battlemap/hand-full-text-logic.ts#partial": [["parse",2,"a card's own full text split into its paragraphs, and the start that repeats its rules line taken off (no record's name)"]],
     "lib/battlemap/hand-spell-names.ts#partial": [["identity",1,"a character's spells by whole name (textKey), each once (dedupe)"]],
     "lib/battlemap/hand-spells.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"],["identity",1,"a summoning spell's creature catalogue by textKey of the spell's name (issue 685)"]],
-    "lib/battlemap/hand-spells.ts#partial": [["pattern",4,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"a guidance line's first sentence"]],
+    "lib/battlemap/hand-spells.ts#partial": [["pattern",4,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"a guidance line's first sentence"],["key",1,"a counter card's id against ODM's own prefix of an invocation's counter"]],
     "lib/battlemap/hand-mount-logic.ts#whole": [["identity",1,"two called-up creatures under one name, which mount_up finds by neither, by textKey"]],
     "lib/battlemap/hand-options.ts#whole": [["identity",3,"the options aimed at one creature or at the creatures of the player's choice, by whole name"],["identity",3,"a counter's own condition, or a rule's word, by its whole name (textKey on both sides)"]],
     "lib/battlemap/hand-spells.ts#whole": [["identity",2,"spells and riders by whole name"],["key",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
     "lib/battlemap/hand-spells.ts#whole-single": [["identity",2,"concentration by textKey"]],
     "lib/battlemap/hand-subclass.ts#partial": [["identity",1,"spends by whole name"],["key",4,"the prefix of a once-per-turn budget key"],["parse",1,"ODM's own counter guidance read for the turn cost it names (bundled data)"]],
     "lib/battlemap/hand-summon.ts#first": [["key",1,"a spell's own level, read off the slot levels its catalogue's first form is offered at (issue 685)"]],
-    "lib/battlemap/hand-summon.ts#keyed": [
-      [
-        "key",
-        13,
-        "a summoning card's creatures by the name the catalogue gave them (picked from it), their numbers and budgets by slot level, the player's counts by those names, and the catalogues and the table's fetched spell facts by textKey of the sheet's spell names (issue 685)"
-      ]
-    ],
+    "lib/battlemap/hand-summon.ts#keyed": [["key", 14, "a summoning card's creatures by the name the catalogue gave them (picked from it), their numbers and budgets by slot level, the player's counts by those names, and the catalogues and the table's fetched spell facts by textKey of the sheet's spell names (issue 685)"]],
     "lib/battlemap/hand-summon.ts#partial": [["key",1,"a board control's own value, \"Skeleton:+\", which the Hand wrote and the bridge held to its offer"]],
     "lib/battlemap/hand-summon.ts#whole": [["identity",1,"the casting held, by textKey of its spell"]],
     "lib/battlemap/hand-table.ts#fallback": [["key",1,"the active sheet id, else the player's first"]],
@@ -1598,13 +1507,7 @@
     "lib/battlemap/hand.ts#bypass": [["key",2,"an attack card's label is the item's own name (display)"],["identity",1,"a natural weapon not shown twice when a carried weapon has its whole name"],["identity",1,"a carried weapon's line keyed by its whole name"]],
     "lib/battlemap/hand.ts#fallback": [["key",1,"the off-hand card: the second weapon, else the first again"]],
     "lib/battlemap/hand.ts#first": [["key",1,"the off-hand card: the second weapon, else the first again"]],
-    "lib/battlemap/hand.ts#keyed": [
-      [
-        "key",
-        2,
-        "ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"
-      ]
-    ],
+    "lib/battlemap/hand.ts#keyed": [["key", 2, "ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/battlemap/hand.ts#partial": [["key",2,"ODM's own \"Maneuver: \" feature names; carried-weapon dedupe"]],
     "lib/battlemap/hand.ts#whole": [["identity",1,"a natural weapon not shown twice when a carried weapon has its whole name"]],
     "lib/battlemap/initiative-rows.ts#whole": [["identity",1,"the acting row by whole name"]],
@@ -2001,7 +1904,7 @@
     "lib/dm/advance-logic.ts#helper": [["search",3,"presence: an NPC's usual place within the party's place, or their name in the narration just told; a miss only skips one roll"]],
     "lib/dm/advance-logic.ts#partial": [["search",1,"the romance words of every table language read in a table's safety lines and veils: an extra guard beside the family boundary, the Romance switch and the player's own opt-in"]],
     "lib/dm/afflictions.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
-    "lib/dm/afflictions.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["identity",1,"conditions by whole name"]],
+    "lib/dm/afflictions.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["identity",1,"conditions by whole name"],["pattern",1,"the engine's own label of a lowered hit point maximum"]],
     "lib/dm/afflictions.ts#whole": [["identity",2,"conditions by whole name"]],
     "lib/dm/after-roll-table.ts#number": [["parse",1,"a die's size, from the engine's own \"d8\""]],
     "lib/dm/before-roll-logic.ts#number": [["parse",1,"how many d20s a roll throws, from the engine's own \"2d20kl1\""]],
@@ -2088,7 +1991,7 @@
     "lib/dm/authored-mote.ts#partial": [["key",2,"ODM's own \"|\" list"]],
     "lib/dm/authored-reactions-more.ts#whole": [["key",2,"answered reaction labels"],["identity",1,"an attack by whole name"]],
     "lib/dm/authored-reactions.ts#partial": [["identity",1,"the Bardic Inspiration condition by its whole name and die (anchored)"],["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["key",1,"damage types"],["identity",1,"a reaction by its whole name or alias, its option after it (\"Raging Storm tundra\", documented)"]],
-    "lib/dm/authored-reactions.ts#whole": [["key",2,"damage types (answered labels are asked of answeredBy)"],["identity",2,"a damage type and a variant by whole name"],["identity",2,"conditions by whole name"],["identity",1,"a condition or held row by whole name or key"],["identity",1,"a damage type by whole name"],["identity",1,"a strike back's damage type by the variant's whole name (Wrath of the Storm thunder)"],["key",2,"a trigger record by its kind and its holder id (engine records)"],["identity",4,"the pet by its whole name, the echo mark and the declining variant (no attack), textKey on both sides"]],
+    "lib/dm/authored-reactions.ts#whole": [["key",2,"damage types (answered labels are asked of answeredBy)"],["identity",2,"a damage type and a variant by whole name"],["identity",2,"conditions by whole name"],["identity",1,"a condition or held row by whole name or key"],["identity",1,"a damage type by whole name"],["identity",1,"a strike back's damage type by the variant's whole name (Wrath of the Storm thunder)"],["key",2,"a trigger record by its kind and its holder id (engine records)"],["identity",3,"the pet by its whole name, the echo mark and the declining variant (no attack), textKey on both sides"]],
     "lib/dm/authored-reactions.ts#whole-single": [["identity",1,"concentration, spells, downtime subjects, relationships, trade lines and zones by textKey (zoneKey is textKey plus ODM's English spell aliases) or normalizeName; turn and order keys"]],
     "lib/dm/authored-saves.ts#keyed": [["key",2,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/authored-saves.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["identity",1,"ODM's own condition with its die note, whole"]],
@@ -2124,7 +2027,7 @@
     "lib/dm/cast-at-enemy.ts#whole-single": [["identity",2,"concentration, spells, downtime subjects, relationships, trade lines and zones by textKey (zoneKey is textKey plus ODM's English spell aliases) or normalizeName; turn and order keys"]],
     "lib/dm/cast-at-player.ts#keyed": [["key",3,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/cast-at-player.ts#whole": [["identity",1,"conditions by whole name (ODM's lowercase keys)"],["key",1,"the condition this enemy laid, by its engine name"]],
-    "lib/dm/cast-at-player.ts#whole-single": [["identity",1,"concentration, spells, downtime subjects, relationships, trade lines and zones by textKey (zoneKey is textKey plus ODM's English spell aliases) or normalizeName; turn and order keys"]],
+    "lib/dm/cast-at-player.ts#whole-single": [["identity",1,"concentration, spells, downtime subjects, relationships, trade lines and zones by textKey (zoneKey is textKey plus ODM's English spell aliases) or normalizeName; turn and order keys"],["identity",1,"the spell a creature holds by its whole name through textKey, to know its later turns from a new casting"]],
     "lib/dm/cast-at-player.ts#partial": [["key",1,"a creature type among a spell's target types (engine vocabulary)"]],
     "lib/dm/cast-buff.ts#keyed": [["key",4,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"],["key", 1, "the temporary hit point table by ODM's own condition key (a spell cast again)"]],
     "lib/dm/cast-buff.ts#partial": [["parse",1,"an error's CR text"]],
@@ -2152,8 +2055,6 @@
     "lib/dm/cast-rules.ts#whole": [["identity",1,"condition instances by whole name or key"],["identity",1,"a feature by its whole name"],["key",2,"class ids and ODM's own \"|\" records"]],
     "lib/dm/cast-slot-choice.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/dm/cast-slot-choice.ts#partial": [["identity",3,"a mastered spell by whole name"],["key",1,"ODM's own \"Spell Mastery: \" feature-name format"]],
-    "lib/dm/caster-features.ts#partial": [["key",2,"ODM's own feature names and their format"]],
-    "lib/dm/caster-features.ts#whole": [["identity",1,"a spell by its whole name"]],
     "lib/dm/catalog-result.ts#keyed": [["key",2,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/catalog-result.ts#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
     "lib/dm/catalog-result.ts#partial": [["parse",6,"result lines and keys"],["pattern",3,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
@@ -2268,15 +2169,9 @@
     "lib/dm/critical-raise.ts#partial": [["parse",5,"a damage dice expression cut into its terms and signs, no record's name"]],
     "lib/dm/critical-raise.ts#whole": [["key",1,"the attack's own stored name, kept on the hit record it was written to"]],
     "lib/dm/cure-spell.ts#first": [["key",1,"with no condition named, the first held one the cure ends (the caster's choice); a named one by its key"]],
-    "lib/dm/cure-spell.ts#partial": [["key",1,"the cure list's own words (disease, a kind of madness), ODM's data"],["key",2,"a reduced-maximum drain and a drained score by the labels the engine stores them under (Greater Restoration)"]],
+    "lib/dm/cure-spell.ts#partial": [["key",1,"the cure list's own words (disease, a kind of madness), ODM's data"],["key",2,"a reduced-maximum drain and a drained score by the labels the engine stores them under (Greater Restoration)"],["key",1,"the word for Contact Other Plane's insanity in a cure's variant, beside the label the engine stores it under"]],
     "lib/dm/cure-spell.ts#whole": [["identity",2,"a cured condition by whole name"]],
-    "lib/dm/damage-logic.ts#normalizer": [
-      [
-        "key",
-        2,
-        "slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"
-      ]
-    ],
+    "lib/dm/damage-logic.ts#normalizer": [["key", 2, "slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
     "lib/dm/damage-logic.ts#partial": [["key",7,"damage-type words in the SRD's English resistance lines"],["key",1,"the SRD row's English condition-immunity line against canonical condition names"],["pattern",4,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/dm/damage-logic.ts#whole": [["identity",1,"condition instances by whole name or key"],["key",1,"damage types"],["key",1,"Read-only labels for the closed damage enum and its untyped fallback; canonical damage rules and authored terms are unchanged."]],
     "lib/dm/damage-parts.ts#number": [["key",3,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
@@ -2334,7 +2229,7 @@
     "lib/dm/encounter-tools-extra.ts#switch": [["key",1,"switches on tool names, event kinds, key names and kinds"]],
     "lib/dm/encounter-tools-extra.ts#whole-single": [["identity",1,"a held condition by its stored key or its whole name (isConditionNamed)"]],
     "lib/dm/encounter-tools.ts#fallback": [["key",1,"the foe the last swing struck, by the display name the server stored for it on the turn, else the nearest"]],
-    "lib/dm/encounter-tools.ts#partial": [["key",1,"a sheet's id in an encounter's away list, compared as stored (issue 740)"],["key",1,"ODM's own pointer ids"],["key",2,"a zod issue's path on the building argument, against the argument's own name"],["key",1,"the dying a pass walked past, by the names dyingNames gave them, against the ones still dying as its line goes out (stillDying); a name dropped only leaves it out of the line"],["key", 2, "start_encounter's readied list: a sheet by its stored id, or by its whole name through textKey, in a Set"]],
+    "lib/dm/encounter-tools.ts#partial": [["key", 2, "a zod issue's path on the building argument, against the argument's own name"], ["key", 1, "the dying a pass walked past, by the names dyingNames gave them, against the ones still dying as its line goes out (stillDying); a name dropped only leaves it out of the line"], ["key", 2, "start_encounter's readied list: a sheet by its stored id, or by its whole name through textKey, in a Set"]],
     "lib/dm/encounter-tools.ts#switch": [["key",1,"switches on tool names, event kinds, key names and kinds"]],
     "lib/dm/encounter-workbench.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/dm/enemy-actions-view.ts#partial": [["key",2,"dedupe keys"],["key",1,"a special the block already prints, by its name as the trait reader keys it, so GAME STATE does not say it twice"]],
@@ -2422,7 +2317,7 @@
     "lib/dm/fusion-logic.ts#helper": [["search",2,"retrieval scoring: lexicalScore and lexicalScores hand the query and a document on to the scorer they share"]],
     "lib/dm/fusion-logic.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/fusion-logic.ts#partial": [["search",9,"retrieval scoring"]],
-    "lib/dm/gear-attack.ts#partial": [["key",4,"the SRD row's creature type against a magic weapon's English type list (its dice, its on-hit save)"],["parse",1,"a damage string's dice"]],
+    "lib/dm/gear-attack.ts#partial": [["key", 5,"the SRD row's creature type against a magic weapon's English type list (its dice, its on-hit save, what it finishes)"],["parse",1,"a damage string's dice"]],
     "lib/dm/genre-b-steampunk-spends.ts#bypass": [["identity",1,"moving the fallen line by its own name"]],
     "lib/dm/genre-b-steampunk-spends.ts#whole": [["identity",2,"what the holder let fall, by who dropped it and the place it lies, textKey on both sides"]],
     "lib/dm/gear-ground.ts#bypass": [["identity",3,"moving a line by its own name, and the line picked up named in the carrying refusal"]],
@@ -2437,7 +2332,7 @@
     "lib/dm/gear-hands.ts#bypass": [["identity",4,"a carried line by its whole own name (two copies of one sheet's lines)"]],
     "lib/dm/gear-hands.ts#partial": [["parse",1,"the engine's own hands-full sentence swapped for the player's words in a tool's refusal (no record's name)"]],
     "lib/dm/gear-hands.ts#whole": [["identity",2,"a carried line by its whole own name (two copies of one sheet's lines)"]],
-    "lib/dm/gear-tool.ts#bypass": [["identity",7,"moving a line by its own name, the line handed over named in the carrying refusal, and the weapon to be drawn named in the full-hands refusal that asks which held one goes"]],
+    "lib/dm/gear-tool.ts#bypass": [["identity", 8,"moving a line by its own name, the line handed over named in the carrying refusal, the cursed suit named in the refusal to take it off, and the weapon to be drawn named in the full-hands refusal that asks which held one goes"]],
     "lib/dm/grappler-pin.ts#keyed": [["key",2,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/grappler-pin.ts#partial": [["key",1,"the SRD row's English condition-immunity line"]],
     "lib/dm/hazard-tools.ts#partial": [["key",2,"cold or fire in the resistance list ODM writes"]],
@@ -2661,7 +2556,7 @@
     "lib/dm/attack-blow.ts#whole": [["identity",1,"condition instances by whole name or key"],["identity",1,"the held workshop action an attack record plays, by its whole name through textKey, for the item a kill's growth goes to"]],
     "lib/dm/attack-blow.ts#whole-single": [["identity",1,"a spell by its whole name"]],
     "lib/dm/attack-swing.ts#partial": [["parse",3,"damage text"]],
-    "lib/dm/attack-swing.ts#whole": [["identity",1,"once-a-turn marks by their key"]],
+    "lib/dm/attack-swing.ts#whole": [["identity",1,"once-a-turn marks by their key"],["key",1,"damage types the engine wrote on the attack's record"]],
     "lib/dm/pc-attack-parked.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/pc-attack-parked.ts#partial": [["parse",1,"damage text"]],
     "lib/dm/pc-attack-parts.ts#partial": [["key",1,"the engine's own refusal of a feature that grants no attack, found by its constant (NO_BONUS_ATTACK_FEATURE)"],["key",1,"a part's feature kind among those that take the bonus action (engine vocabulary)"]],
@@ -2843,41 +2738,9 @@
     "lib/dm/speech-prose.ts#partial": [["pattern",17,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["search",13,"speaker names in prose, and the quotes and paragraphs they stand in"],["search",6,"tagCarriesOn: the words between two quoted lines read for a tag the sentence runs on through (a closing comma, no line break); and borrowedWord: a word of a longer name cut at its apostrophes, its last piece read for the English possessive and each piece held whole (textKey) against the words of the other listed names, so a hero's possessive is no name of somebody named after her (arc run 2026-12-26, F206); neither chooses a record"]],
     "lib/dm/speech-reread.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: the quoted lines of a message"],["search",1,"the messages that may hold a name new to the cast, only to choose which to read again: the structural reading decides who speaks (issue 1027)"]],
     "lib/dm/delivery-logic.ts#partial": [["pattern",9,"a quoted line's own tag cut out of the passage and tested for a verb that whispers or shouts: it reads no record's name"]],
-    "lib/dm/speech.ts#first": [
-      [
-        "parse",
-        3,
-        "the first sentence of a text"
-      ],
-      [
-        "parse",
-        1,
-        "a regex match's text"
-      ],
-      [
-        "parse",
-        1,
-        "the first word of a sentence, read for a capital"
-      ]
-    ],
+    "lib/dm/speech.ts#first": [["parse", 3, "the first sentence of a text"], ["parse", 1, "a regex match's text"], ["parse", 1, "the first word of a sentence, read for a capital"]],
     "lib/dm/speech.ts#keyed": [["key",1,"whether the story writes a word in lower case: the set of common words, not a record found by name"]],
-    "lib/dm/speech.ts#partial": [
-      [
-        "pattern",
-        18,
-        "a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"
-      ],
-      [
-        "search",
-        11,
-        "speakers and quotes in prose, and a name the reader proposes for a newcomer, written in the prose (issue 1027)"
-      ],
-      [
-        "search",
-        4,
-        "utterancesOf: the comma a line ends on before its tag, taken off a thing said; unnamedSpeakerLines: whether a passage writes any name a stored line's speaker goes by (speakerMatchers over the name, a short word only with its capital) and holds the line at all, to take back a line no reading could have given (arc run 2026-12-26, F206); neither chooses a record"
-      ]
-    ],
+    "lib/dm/speech.ts#partial": [["pattern", 18, "a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"], ["search", 11, "speakers and quotes in prose, and a name the reader proposes for a newcomer, written in the prose (issue 1027)"], ["search", 4, "utterancesOf: the comma a line ends on before its tag, taken off a thing said; unnamedSpeakerLines: whether a passage writes any name a stored line's speaker goes by (speakerMatchers over the name, a short word only with its capital) and holds the line at all, to take back a line no reading could have given (arc run 2026-12-26, F206); neither chooses a record"]],
     "lib/dm/speech.ts#whole": [["identity",1,"a newcomer the reader proposes against the people the table lists, by whole name (issue 1027)"]],
     "lib/dm/spell-attack-riders.ts#partial": [["key",2,"SRD spell names and creature types"]],
     "lib/dm/spell-attack-riders.ts#whole": [["identity",1,"condition instances by whole name or key"]],
@@ -3310,13 +3173,7 @@
     "lib/rulebook/catalog-rows.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/rulebook/catalog-rows.ts#partial": [["pattern",11,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",7,"page markdown (a gear paragraph's head and the price a pack's head carries)"],["key",3,"the SRD race page for a race's English name forms"]],
     "lib/rulebook/catalog-rows.ts#whole": [["key",2,"the SRD race page for a race's English name forms"],["identity",1,"a page by whole title"]],
-    "lib/rulebook/crosswalk.ts#keyed": [
-      [
-        "key",
-        2,
-        "ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"
-      ]
-    ],
+    "lib/rulebook/crosswalk.ts#keyed": [["key", 2, "ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/rulebook/markdown.ts#first": [["parse",1,"a page's first block"]],
     "lib/rulebook/markdown.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/rulebook/markdown.ts#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
@@ -3373,7 +3230,7 @@
     "lib/srd/ammo-bundles.ts#partial": [["key", 1, "ODM's own \"(20)\" count in a line's name"]],
     "lib/srd/ammo-bundles.ts#number": [["key", 1, "digits a regex already captured: the \"(20)\" count of an ammunition bundle"]],
     "lib/srd/ammo-bundles.ts#whole-single": [["identity", 1, "a row that names only what the line's own name already says, by whole name (textKey on both sides), is dropped"]],
-    "lib/srd/cursed-items.ts#bypass": [["identity", 1, "a carried line read for the magic item row it is (gearDefOfRow, whole name or its srdName): whether that row is cursed"]],
+    "lib/srd/cursed-items.ts#bypass": [["identity", 3, "a carried line read for the magic item row it is (gearDefOfRow, whole name or its srdName): whether that row is cursed, and whether a worn one can come off"]],
     "lib/srd/armor.ts#first": [["key",1,"the first of the unarmored formulas a sheet holds, in its class list's order (the class it gained Unarmored Defense from first, SRD 5.1 multiclassing): features already matched by name, no text naming a record"]],
     "lib/srd/armor.ts#bypass": [["key",1,"the \"+N\" lives in the item's own name (magicItemBonus, the one helper)"]],
     "lib/srd/armor.ts#keyed": [["key",1,"an armour's other whole names, keyed by its row name"],["identity",3,"SRD, spell, feature, subclass, hazard and magic rows by textKey (or armorKey/gearKey/rowKey/featureKey/priceKey, textKey-based); row tables keyed by the row's own name; the workshop's tables"]],
@@ -3470,27 +3327,9 @@
     "lib/srd/granted-attacks.ts#whole-single": [["identity",1,"gate choices, feat twins, third-caster subclasses by textKey; dice parts"]],
     "lib/srd/granted-casts.ts#partial": [["identity",3,"invocations and spells by whole name (textKey sets)"]],
     "lib/srd/index.ts#fallback": [["key",1,"a class by id: the SRD's, else a setting or workshop class"]],
-    "lib/srd/index.ts#keyed": [
-      [
-        "identity",
-        4,
-        "SRD, spell, feature, subclass, hazard and magic rows by textKey (or armorKey/gearKey/rowKey/featureKey/priceKey, textKey-based); row tables keyed by the row's own name; the workshop's tables"
-      ]
-    ],
-    "lib/srd/index.ts#normalizer": [
-      [
-        "key",
-        4,
-        "slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"
-      ]
-    ],
-    "lib/srd/index.ts#partial": [
-      [
-        "pattern",
-        3,
-        "a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"
-      ]
-    ],
+    "lib/srd/index.ts#keyed": [["identity", 4, "SRD, spell, feature, subclass, hazard and magic rows by textKey (or armorKey/gearKey/rowKey/featureKey/priceKey, textKey-based); row tables keyed by the row's own name; the workshop's tables"]],
+    "lib/srd/index.ts#normalizer": [["key", 4, "slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
+    "lib/srd/index.ts#partial": [["pattern", 3, "a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/srd/index.ts#whole": [["identity",5,"a feature or spell by its whole name"],["key",1,"the worn armor's row, by the name the armor engine itself resolved it under"]],
     "lib/dm/feature-teleport.ts#whole": [["identity",3,"a credit by its feature key"]],
     "lib/srd/item-cast-credit.ts#whole": [["identity",8,"a credit by its spell key"]],
@@ -3771,18 +3610,7 @@
     "lib/workshop/import.ts#whole": [["authoring",1,"workshop authoring (boards, bundles, imports, catalogs, pickers, species traits); every site read"]],
     "lib/workshop/pickers.ts#partial": [["authoring",2,"workshop authoring (boards, bundles, imports, catalogs, pickers, species traits); every site read"],["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/workshop/pickers.ts#whole": [["authoring",1,"workshop authoring (boards, bundles, imports, catalogs, pickers, species traits); every site read"]],
-    "lib/workshop/prose-check.ts#partial": [
-      [
-        "authoring",
-        4,
-        "workshop authoring (boards, bundles, imports, catalogs, pickers, species traits); every site read"
-      ],
-      [
-        "pattern",
-        2,
-        "a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"
-      ]
-    ],
+    "lib/workshop/prose-check.ts#partial": [["authoring", 4, "workshop authoring (boards, bundles, imports, catalogs, pickers, species traits); every site read"], ["pattern", 2, "a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/workshop/species-traits.ts#partial": [["authoring",4,"workshop authoring (boards, bundles, imports, catalogs, pickers, species traits); every site read"],["pattern",7,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/workshop/species-traits.ts#whole": [["authoring",2,"workshop authoring (boards, bundles, imports, catalogs, pickers, species traits); every site read"]],
     "lib/workshop/spell-preview.ts#whole-single": [["authoring",2,"workshop authoring; every site read"]],
@@ -3922,7 +3750,7 @@
     "lib/homebrew/unknown-gear.ts#partial": [["key",1,"each carried name once in the list it answers"]],
     "app/campaigns/[campaignId]/BattleMapPanel.tsx#fallback": [["key",1,"native initiative panel defaults a missing or unselected order id to the current turn entry; no text-name lookup"]],
     "app/campaigns/[campaignId]/BattleMapPanel.tsx#partial": [["parse",1,"native initiative score input checked for an integer before range validation; not a record-name lookup"]],
-    "lib/battlemap/area-shape.ts#partial": [["pattern",6,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
+    "lib/battlemap/area-shape.ts#partial": [["pattern",6,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["pattern",2,"how many cubes a spell's text lays and that they touch (\"up to ten 10-foot cubes\", \"adjacent\"), read from the spell's own prose, no record's name"]],
     "lib/battlemap/area-shape.ts#number": [["key",3,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/battlemap/area-shape.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/battlemap/hand-area.ts#keyed": [["key",1,"a spell's damage type (engine vocabulary), keying the colour its blast is drawn in"]],
@@ -4189,10 +4017,10 @@
     "lib/dm/mt-srd-artificer.ts#keyed": [["key",1,"the artificer's own class id and the words a call ends a tinkered object with, and the counted condition the feature writes itself (tinkered objects (N)): engine vocabulary read through textKey"]],
     "lib/dm/mt-srd-bard.ts#keyed": [["key",1,"the words a call ends a Countercharm with and a condition's meta read by the key it was written under (engine vocabulary)"]],
     "lib/dm/mt-srd-druid.ts#partial": [["pattern",1,"the three SRD spells of plants magic makes to hold a creature (Entangle, Wall of Thorns, Grasping Vine), read in the name of what a save is against as its site says it in fields (a spell's own name, or the source a GM named)"]],
-    "lib/dm/mt-srd-metamagic.ts#whole": [["key",1,"the mark a paid Metamagic option leaves on the sorcerer (a condition ODM itself names), compared as keys through textKey"],["key",6,"the mark a paid Metamagic option leaves on the sorcerer (a condition ODM itself names), compared as keys through textKey"]],
+    "lib/dm/mt-srd-metamagic.ts#whole": [["key",2,"the mark a paid Metamagic option leaves on the sorcerer (a condition ODM itself names), compared as keys through textKey"],["key",6,"the mark a paid Metamagic option leaves on the sorcerer (a condition ODM itself names), compared as keys through textKey"]],
     "lib/dm/mt-srd-metamagic.ts#keyed": [["key",1,"the mark a paid Metamagic option leaves on the sorcerer (a condition ODM itself names), compared as keys through textKey"]],
     "lib/dm/mt-srd-metamagic-logic.ts#partial": [["key",1,"the mark a paid Metamagic option leaves on the sorcerer (a condition ODM itself names), compared as keys through textKey"]],
-    "lib/dm/mt-srd-metamagic-logic.ts#whole": [["key",1,"the mark a paid Metamagic option leaves on the sorcerer (a condition ODM itself names), compared as keys through textKey"]],
+    "lib/dm/mt-srd-metamagic-logic.ts#whole": [["key",1,"the mark a paid Metamagic option leaves on the sorcerer (a condition ODM itself names), compared as keys through textKey"],["key",3,"damage types by their whole word through textKey, against the six Transmuted Spell lists; any other is refused with the six"]],
     "lib/classes/pack-class-registry.ts#partial": [["key",3,"the pack's English class rows parsed (the pack's own rows): an Open5e v2 feature list's note rows (proficiencies, equipment, the column data) left out and the feature that asks for the subclass found by its heading's last word"],["pattern",1,"a fixed pattern over a pack class feature's text (\"make two attacks when you take the Attack action\"): its English words are scripts/text-comparisons.json's to classify"]],
     "lib/classes/pack-class-registry.ts#keyed": [["identity",2,"a pack class feature's text by its whole name (textKey), the first of a repeated name kept"],["key",1,"a count word the pattern above captured (two, three, four)"]],
     "lib/content/species-prose-logic.ts#whole": [["identity",1,"a skill id by the whole words the prose names (lower case, spaces to underscores); a miss names no skill"],["key",3,"damage types (engine vocabulary)"],["identity",1,"an SRD tool by its whole name as the prose lists it (lower case); a word that names none is dropped"]],
@@ -4228,20 +4056,8 @@
     "lib/srd/genre-gh-warded.ts#partial": [["key",2,"an attacker's creature type cut into words, and the type a Warded condition names in its bracket (engine vocabulary)"]],
     "lib/srd/genre-gh-warded.ts#whole": [["key",1,"a creature type among the attacker's type words (engine vocabulary)"]],
     "lib/dm/genre-gh-wards.ts#whole": [["key",1,"a warding creature type by its whole name (textKey on both sides); a miss is refused"],["identity",1,"a held condition replaced by its whole name (textKey on both sides)"]],
-    "lib/srd/item-row.ts#keyed": [
-      [
-        "identity",
-        1,
-        "French SRD item name reverse lookup (ITEM_EN_BY_FR)"
-      ]
-    ],
-    "lib/dm/item-logic.ts#keyed": [
-      [
-        "key",
-        1,
-        "French-to-English SRD item name reverse lookup (ITEM_EN_BY_FR)"
-      ]
-    ],
+    "lib/srd/item-row.ts#keyed": [["identity", 1, "French SRD item name reverse lookup (ITEM_EN_BY_FR)"]],
+    "lib/dm/item-logic.ts#keyed": [["key", 1, "French-to-English SRD item name reverse lookup (ITEM_EN_BY_FR)"]],
     "lib/content/names.ts#normalizer": [["key",4,"official SRD name table key normalizers (gearKey, slugKey, canonicalKey) for FR_NAMES_BY_TABLE lookup"],["key",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."]],
     "lib/content/names.ts#keyed": [["key",7,"French SRD name tables use canonical content keys"],["key",1,"installed language name tables use the same content keys"],["key",2,"the exact Open5e aliases for spells and crossbows refer to the same content row"],["key",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."]],
     "lib/content/names.ts#partial": [["key",3,"parenthetical and measurement suffix stripping for speciesTraitName and backgroundFeatureName"],["key",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."],["key",1,"a table slug split on its hyphens to try its other word orders (dwarf-mountain, mountain-dwarf) after the stored order missed: the same slug's words, never a word of it alone"]],
@@ -4293,90 +4109,18 @@
     "lib/inventory-art-logic.ts#partial": [["key",3,"illustration slug prefixes and leading or trailing physical-form tokens select decorative categories after canonical equipment matching"],["pattern",6,"fixed focus, wooden-shield, potion, scroll and rope patterns and the head-word test (a leading form word alone or before of, de, a comma or a bracket) select artwork only; unknown names retain their category icon and no equipment rules depend on the painting"],["key",1,"the painted wondrous forms by their painting keys' prefix, for a grown stage's look"]],
     "lib/inventory-art-logic.ts#keyed": [["key",3,"approved painting ids, physical-form slug keys and shared gear paintings select illustrative assets; a miss keeps the category icon and changes no item identity"]],
     "lib/dm/refused-calls-logic.ts#partial": [["key",1,"a character's or an enemy's id looked for in the refusal the server itself wrote a moment before, so whoever it already listed is not listed twice: an id, never a name, and no record is chosen by it"],["parse",2,"the first sentence of a refusal the server wrote and its closing mark, cut for the line the turn's last call reads: no record named"],["parse",4,"a refusal's own text and a tool answer's JSON, read for the tool it names and the feature it used: the engine's words, no record looked up by them"]],
-    "lib/i18n/locale.ts#partial": [
-      [
-        "parse",
-        6,
-        "Accept-Language BCP 47 tag/q-weight parsing and cookie header splitting (protocol), never a record's name"
-      ]
-    ],
-    "lib/i18n/locale.ts#number": [
-      [
-        "parse",
-        1,
-        "Accept-Language q weight parsed as a number (protocol)"
-      ]
-    ],
-    "lib/i18n/locale.ts#whole": [
-      [
-        "key",
-        1,
-        "cookie name comparison"
-      ]
-    ],
-    "app/characters/builder/abilityGains.ts#number": [
-      [
-        "key",
-        1,
-        "digits captured from \"at level N\" gain source"
-      ]
-    ],
-    "app/characters/builder/abilityGains.ts#partial": [
-      [
-        "pattern",
-        1,
-        "matching \"at level N\" gain source for translation"
-      ]
-    ],
-    "lib/battlemap/hand-core.ts#whole-single": [
-      [
-        "key",
-        10,
-        "engine/card kind or id equality checks"
-      ]
-    ],
-    "lib/dm/damage-logic.ts#keyed": [
-      [
-        "key",
-        2,
-        "French damage type display words (DAMAGE_TYPE_WORDS_FR)"
-      ]
-    ],
-    "lib/characters/class-words.ts#whole-single": [
-      [
-        "identity",
-        1,
-        "checking whether contentName returned the fallback string unchanged before falling back to idAsName"
-      ]
-    ],
-    "lib/dm/faction-logic.ts#keyed": [
-      [
-        "key",
-        1,
-        "standing and attitude message key table (ATTITUDE_KEYS)"
-      ]
-    ],
-    "lib/battlemap/skins.ts#keyed": [
-      [
-        "key",
-        1,
-        "battlemap skin table lookup by id"
-      ]
-    ],
-    "lib/dm/personality-labels.ts#keyed": [
-      [
-        "key",
-        1,
-        "stock GM personality name to message key slug table (SLUGS)"
-      ]
-    ],
-    "lib/roll-labels.ts#keyed": [
-      [
-        "key",
-        1,
-        "roll label lookup by roll kind/key"
-      ]
-    ],
+    "lib/i18n/locale.ts#partial": [["parse", 6, "Accept-Language BCP 47 tag/q-weight parsing and cookie header splitting (protocol), never a record's name"]],
+    "lib/i18n/locale.ts#number": [["parse", 1, "Accept-Language q weight parsed as a number (protocol)"]],
+    "lib/i18n/locale.ts#whole": [["key", 1, "cookie name comparison"]],
+    "app/characters/builder/abilityGains.ts#number": [["key", 1, "digits captured from \"at level N\" gain source"]],
+    "app/characters/builder/abilityGains.ts#partial": [["pattern", 1, "matching \"at level N\" gain source for translation"]],
+    "lib/battlemap/hand-core.ts#whole-single": [["key", 10, "engine/card kind or id equality checks"]],
+    "lib/dm/damage-logic.ts#keyed": [["key", 2, "French damage type display words (DAMAGE_TYPE_WORDS_FR)"]],
+    "lib/characters/class-words.ts#whole-single": [["identity", 1, "checking whether contentName returned the fallback string unchanged before falling back to idAsName"]],
+    "lib/dm/faction-logic.ts#keyed": [["key", 1, "standing and attitude message key table (ATTITUDE_KEYS)"]],
+    "lib/battlemap/skins.ts#keyed": [["key", 1, "battlemap skin table lookup by id"]],
+    "lib/dm/personality-labels.ts#keyed": [["key", 1, "stock GM personality name to message key slug table (SLUGS)"]],
+    "lib/roll-labels.ts#keyed": [["key", 1, "roll label lookup by roll kind/key"]],
     "lib/battlemap/hand-display.ts#partial": [["parse",12,"display formatting and parsing of action/hand strings"],["key",1,"Card type prefix in the display reader."],["parse",1,"a cast variant after a spell effect's name (fire shield (cold), magic weapon +1): the name read through the spells table, the damage type through its own words"]],
     "lib/i18n/engine-lines.ts#partial": [["parse",6,"the engine's own refusal sentences read by their whole pattern, to show them in the reader's words; a sentence no pattern reads keeps the engine's English, and no record is read by a name in it"]],
     "lib/i18n/engine-lines.ts#number": [["parse",1,"a count the engine wrote with its thousands marked, checked by its pattern, to write it the reader's way"]],
@@ -4384,288 +4128,50 @@
     "lib/ambience/top-up.ts#whole": [["key",3,"where a track came from (pack), and how a file is stored in a zip"]],
     "lib/ambience/top-up.ts#keyed": [["key",2,"the project's pins by the shipped file's whole name"]],
     "lib/battlemap/cast-refusal-words.ts#partial": [["parse",2,"the cast guard's refusal sentences read by their whole pattern, to show them in the reader's words; a sentence no pattern reads keeps the engine's English"]],
-    "lib/battlemap/hand-display.ts#keyed": [
-      [
-        "key",
-        2,
-        "hand display label/icon table lookups by key"
-      ],
-      [
-        "key",
-        1,
-        "a spell effect word a sheet keeps (blessed, hasted), keyed to the spell that lays it (EFFECT_SPELL)"
-      ]
-    ],
-    "lib/battlemap/hand-display.ts#whole-single": [
-      [
-        "key",
-        1,
-        "hand display kind comparison"
-      ],
-      [
-        "key",
-        1,
-        "whether the spells table gave a name back for a spell effect word, its stand-in spell or its variant's head: contentName returns the word itself on a miss (spellEffectWord)"
-      ]
-    ],
-    "lib/battlemap/hand-react.ts#fallback": [
-      [
-        "identity",
-        2,
-        "reaction target/option fallback"
-      ]
-    ],
-    "lib/dm/secret-action-request.ts#partial": [
-      [
-        "parse",
-        3,
-        "secret action request parsing"
-      ]
-    ],
-    "app/api/campaigns/[campaignId]/actions/route.ts#whole-single": [
-      [
-        "key",
-        6,
-        "action route kind/field comparisons"
-      ]
-    ],
-    "app/api/campaigns/[campaignId]/actions/route.ts#partial": [
-      [
-        "parse",
-        8,
-        "action route payload/text parsing"
-      ]
-    ],
-    "app/api/campaigns/[campaignId]/actions/route.ts#helper": [
-      [
-        "search",
-        1,
-        "action route named lookup helper"
-      ]
-    ],
-    "app/api/campaigns/[campaignId]/encounter/end-turn/route.ts#partial": [
-      [
-        "parse",
-        6,
-        "end-turn route effect/condition parsing"
-      ]
-    ],
-    "app/campaigns/[campaignId]/AfterRollCard.tsx#partial": [
-      [
-        "parse",
-        7,
-        "roll result card formatting/parsing"
-      ]
-    ],
-    "lib/battlemap/hand-play.ts#normalizer": [
-      [
-        "key",
-        1,
-        "hand-play key normalizer"
-      ]
-    ],
-    "app/campaigns/[campaignId]/MarketPanel.tsx#keyed": [
-      [
-        "key",
-        2,
-        "market panel category/label lookup"
-      ]
-    ],
-    "lib/battlemap/hand-gear.ts#whole-single": [
-      [
-        "identity",
-        1,
-        "carried gear item match"
-      ]
-    ],
-    "lib/battlemap/hand.ts#normalizer": [
-      [
-        "key",
-        1,
-        "hand action key normalizer"
-      ]
-    ],
-    "app/campaigns/[campaignId]/mapCatalogue.ts#keyed": [
-      [
-        "key",
-        1,
-        "map catalogue lookup by id"
-      ]
-    ],
-    "components/AttractionPicker.tsx#keyed": [
-      [
-        "key",
-        1,
-        "attraction picker lookup by key"
-      ]
-    ],
-    "components/rulebook/RulebookContents.tsx#keyed": [
-      [
-        "key",
-        2,
-        "rulebook contents lookup by slug/id"
-      ]
-    ],
-    "components/rulebook/RulebookReader.tsx#keyed": [
-      [
-        "key",
-        1,
-        "rulebook reader lookup by slug/id"
-      ]
-    ],
-    "app/campaigns/[campaignId]/MonsterFields.tsx#keyed": [
-      [
-        "key",
-        1,
-        "monster fields lookup by key"
-      ]
-    ],
-    "app/workshop/pdf-import/send-book.ts#fallback": [
-      [
-        "authoring",
-        1,
-        "pdf-import section fallback"
-      ]
-    ],
+    "lib/battlemap/hand-display.ts#keyed": [["key", 2, "hand display label/icon table lookups by key"], ["key", 1, "a spell effect word a sheet keeps (blessed, hasted), keyed to the spell that lays it (EFFECT_SPELL)"]],
+    "lib/battlemap/hand-display.ts#whole-single": [["key", 1, "hand display kind comparison"], ["key", 1, "whether the spells table gave a name back for a spell effect word, its stand-in spell or its variant's head: contentName returns the word itself on a miss (spellEffectWord)"]],
+    "lib/battlemap/hand-react.ts#fallback": [["identity", 2, "reaction target/option fallback"]],
+    "lib/dm/secret-action-request.ts#partial": [["parse", 3, "secret action request parsing"]],
+    "app/api/campaigns/[campaignId]/actions/route.ts#whole-single": [["key", 6, "action route kind/field comparisons"]],
+    "app/api/campaigns/[campaignId]/actions/route.ts#partial": [["parse", 8, "action route payload/text parsing"]],
+    "app/api/campaigns/[campaignId]/actions/route.ts#helper": [["search", 1, "action route named lookup helper"]],
+    "app/api/campaigns/[campaignId]/encounter/end-turn/route.ts#partial": [["parse", 6, "end-turn route effect/condition parsing"]],
+    "app/campaigns/[campaignId]/AfterRollCard.tsx#partial": [["parse", 7, "roll result card formatting/parsing"]],
+    "lib/battlemap/hand-play.ts#normalizer": [["key", 1, "hand-play key normalizer"]],
+    "app/campaigns/[campaignId]/MarketPanel.tsx#keyed": [["key", 2, "market panel category/label lookup"]],
+    "lib/battlemap/hand-gear.ts#whole-single": [["identity", 1, "carried gear item match"]],
+    "lib/battlemap/hand.ts#normalizer": [["key", 1, "hand action key normalizer"]],
+    "app/campaigns/[campaignId]/mapCatalogue.ts#keyed": [["key", 1, "map catalogue lookup by id"]],
+    "components/AttractionPicker.tsx#keyed": [["key", 1, "attraction picker lookup by key"]],
+    "components/rulebook/RulebookContents.tsx#keyed": [["key", 2, "rulebook contents lookup by slug/id"]],
+    "components/rulebook/RulebookReader.tsx#keyed": [["key", 1, "rulebook reader lookup by slug/id"]],
+    "app/campaigns/[campaignId]/MonsterFields.tsx#keyed": [["key", 1, "monster fields lookup by key"]],
+    "app/workshop/pdf-import/send-book.ts#fallback": [["authoring", 1, "pdf-import section fallback"]],
     "app/characters/builder/CardText.tsx#partial": [["parse",10,"character builder card text formatting/parsing"],["key",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."],["parse",1,"the repeated signed bonuses on a Chinese builder card, read from a fixed Choose label"]],
     "app/characters/builder/LineageCarousel.tsx#partial": [["parse",1,"a Chinese trait line split at its bracket into name and text for the card (\"name（text）\"), after the catalog read it whole; names no record"]],
-    "app/characters/builder/LineageCarousel.tsx#keyed": [
-      [
-        "key",
-        1,
-        "lineage carousel lookup by key"
-      ]
-    ],
-    "app/characters/builder/steps/AncestryStep.tsx#keyed": [
-      [
-        "key",
-        1,
-        "ancestry step lookup by key"
-      ]
-    ],
-    "app/characters/builder/PlaystylePicker.tsx#keyed": [
-      [
-        "key",
-        1,
-        "playstyle picker lookup by key"
-      ]
-    ],
-    "app/characters/builder/steps/CallingStep.tsx#whole": [
-      [
-        "key",
-        1,
-        "calling step option comparison"
-      ]
-    ],
-    "app/characters/builder/steps/CallingStep.tsx#whole-single": [
-      [
-        "key",
-        1,
-        "calling step selection comparison"
-      ]
-    ],
-    "app/characters/builder/steps/CallingStep.tsx#keyed": [
-      [
-        "key",
-        1,
-        "calling step lookup by key"
-      ]
-    ],
-    "app/characters/builder/steps/CallingSetup.tsx#partial": [
-      [
-        "parse",
-        2,
-        "calling setup option text parsing"
-      ]
-    ],
-    "app/characters/builder/EquipmentSection.tsx#keyed": [
-      [
-        "key",
-        1,
-        "equipment section lookup by key"
-      ]
-    ],
-    "app/characters/builder/levelProgression.ts#keyed": [
-      [
-        "key",
-        1,
-        "level progression lookup by key"
-      ]
-    ],
-    "app/characters/builder/QuickBuildQuiz.tsx#keyed": [
-      [
-        "key",
-        1,
-        "quick build quiz lookup by key"
-      ]
-    ],
-    "app/characters/builder/CharacterBuilder.tsx#keyed": [
-      [
-        "key",
-        2,
-        "character builder lookup by key"
-      ]
-    ],
-    "app/campaigns/[campaignId]/handTargets.ts#fallback": [
-      [
-        "identity",
-        1,
-        "hand target fallback"
-      ]
-    ],
-    "app/characters/[characterId]/ready/page.tsx#whole-single": [
-      [
-        "key",
-        1,
-        "ready page state comparison"
-      ]
-    ],
+    "app/characters/builder/LineageCarousel.tsx#keyed": [["key", 1, "lineage carousel lookup by key"]],
+    "app/characters/builder/steps/AncestryStep.tsx#keyed": [["key", 1, "ancestry step lookup by key"]],
+    "app/characters/builder/PlaystylePicker.tsx#keyed": [["key", 1, "playstyle picker lookup by key"]],
+    "app/characters/builder/steps/CallingStep.tsx#whole": [["key", 1, "calling step option comparison"]],
+    "app/characters/builder/steps/CallingStep.tsx#whole-single": [["key", 1, "calling step selection comparison"]],
+    "app/characters/builder/steps/CallingStep.tsx#keyed": [["key", 1, "calling step lookup by key"]],
+    "app/characters/builder/steps/CallingSetup.tsx#partial": [["parse", 2, "calling setup option text parsing"]],
+    "app/characters/builder/EquipmentSection.tsx#keyed": [["key", 1, "equipment section lookup by key"]],
+    "app/characters/builder/levelProgression.ts#keyed": [["key", 1, "level progression lookup by key"]],
+    "app/characters/builder/QuickBuildQuiz.tsx#keyed": [["key", 1, "quick build quiz lookup by key"]],
+    "app/characters/builder/CharacterBuilder.tsx#keyed": [["key", 2, "character builder lookup by key"]],
+    "app/campaigns/[campaignId]/handTargets.ts#fallback": [["identity", 1, "hand target fallback"]],
+    "app/characters/[characterId]/ready/page.tsx#whole-single": [["key", 1, "ready page state comparison"]],
     "lib/roll-labels.ts#whole-single": [["key",3,"Display-only roll wording and comparison of a legacy pending reason to its duplicate title."],["key",1,"Display-only closed legacy system roll templates after structured parts take priority; no outcome or mechanical fact inferred; unknown/authored detail remains literal."]],
     "lib/roll-labels.ts#partial": [["pattern",2,"display-only roll label pattern matching in roll-labels.ts"],["key",3,"Display-only closed legacy system roll templates after structured parts take priority; no outcome or mechanical fact inferred; unknown/authored detail remains literal."],["pattern",2,"Verify the exact human-GM note prefix rebuilt from complete rollIds and its separating boundary; display only, never choose an entity by a partial name."]],
-    "components/sheet/SheetParts.tsx#normalizer": [
-      [
-        "key",
-        1,
-        "display-only ability/skill key normalization in SheetParts.tsx"
-      ]
-    ],
-    "components/sheet/SheetParts.tsx#whole-single": [
-      [
-        "key",
-        1,
-        "display-only ability/skill key lookup in SheetParts.tsx"
-      ]
-    ],
-    "app/campaigns/[campaignId]/ContextPanel.tsx#partial": [
-      [
-        "pattern",
-        13,
-        "display-only NPC/location context label matching in ContextPanel.tsx"
-      ]
-    ],
-    "app/characters/builder/steps/ClassChoices.tsx#partial": [
-      [
-        "pattern",
-        5,
-        "display-only tool grant category matching in ClassChoices.tsx"
-      ]
-    ],
+    "components/sheet/SheetParts.tsx#normalizer": [["key", 1, "display-only ability/skill key normalization in SheetParts.tsx"]],
+    "components/sheet/SheetParts.tsx#whole-single": [["key", 1, "display-only ability/skill key lookup in SheetParts.tsx"]],
+    "app/campaigns/[campaignId]/ContextPanel.tsx#partial": [["pattern", 13, "display-only NPC/location context label matching in ContextPanel.tsx"]],
+    "app/characters/builder/steps/ClassChoices.tsx#partial": [["pattern", 5, "display-only tool grant category matching in ClassChoices.tsx"]],
     "app/characters/builder/derivedReasons.ts#keyed": [["key",1,"whether an armor class part names one of the six ability codes armor.ts writes (a closed list), never a record's name"]],
     "app/characters/builder/derivedReasons.ts#partial": [["pattern",2,"Read-only AC formula syntax and the known homebrew background id prefix; workshop classes use their existing isWorkshopClassId helper instead of parsing another prefix."]],
-    "app/characters/builder/derivedReasons.ts#whole-single": [
-      [
-        "key",
-        1,
-        "display-only ability abbreviation lookup in localizeAcPart in derivedReasons.ts"
-      ]
-    ],
-    "components/sheet/paperdoll-logic.ts#bypass": [
-      [
-        "key",
-        3,
-        "display-only item name localization callback in paperdoll-logic.ts"
-      ]
-    ],
+    "app/characters/builder/derivedReasons.ts#whole-single": [["key", 1, "display-only ability abbreviation lookup in localizeAcPart in derivedReasons.ts"]],
+    "components/sheet/paperdoll-logic.ts#bypass": [["key", 3, "display-only item name localization callback in paperdoll-logic.ts"]],
     "lib/dm/confirmed-travel-arrival.ts#partial": [["search",1,"An explicit arrival in the four table languages checked against the committed map; no record resolved"]],
     "lib/dm/equipment-line.ts#bypass": [["identity",1,"a background's keepsake by its carried name, textKey on both sides: a keepsake has no row, so the name on the sheet is the record (isKeepsake)"]],
     "lib/dm/item-logic.ts#bypass": [["identity",1,"a background's keepsake by its carried name, textKey on both sides: a keepsake has no row, so the name on the sheet is the record (isKeepsake)"]],
@@ -5069,6 +4575,33 @@
     "lib/dm/left-out-logic.ts#keyed": [["search",1,"a telling read for a hero's name or a word of their line, where a miss only asks the GM for one more reply"]],
     "lib/dm/refused-calls-logic.ts#helper": [["parse",2,"a refusal's own text and a tool answer's JSON, read for the tool it names and the feature it used: the engine's words, no record looked up by them"]],
     "lib/dm/refused-calls-logic.ts#whole": [["parse",3,"a refusal's own text and a tool answer's JSON, read for the tool it names and the feature it used: the engine's words, no record looked up by them"]],
-    "lib/dm/ooc-turn.ts#partial": [["key",2,"tool names compared as stored"]]
+    "lib/dm/ooc-turn.ts#partial": [["key",2,"tool names compared as stored"]],
+    "lib/srd/item-families.ts#partial": [["pattern", 1, "the item table's own English names searched by the family each belongs to; what a person wrote is never read by it"]],
+    "lib/srd/item-families.ts#bypass": [["identity", 1, "a carried line's own name asked for a printed bonus: one that carries it says its kind"]],
+    "lib/srd/item-families.ts#keyed": [["identity", 1, "the item families by a line's whole name (rowName, textKey); a miss is an item of one kind"]],
+    "lib/dm/command-word.ts#fallback": [["key", 1, "what keeps someone from speaking: a condition, else the form they are in; decides no record"]],
+    "lib/dm/command-word.ts#whole": [["key", 1, "a condition on the sheet, whole and folded, among the ones that take a voice away (cast-rules.ts MUTE)"]],
+    "lib/battlemap/area-shape.ts#whole": [["key",1,"the shape word the same pattern matched, one of the engine's own"]],
+    "lib/dm/mt-srd-metamagic-logic.ts#fallback": [["key",1,"the one creature Heightened Spell takes: the creature named, else the hardiest caught; ids, no name read"]],
+    "lib/dm/mt-srd-metamagic-logic.ts#first": [["key",1,"the one creature Heightened Spell takes: the creature named, else the hardiest caught; ids, no name read"]],
+    "lib/dm/cast-bonus.ts#whole": [["key",1,"the marks a casting leaves on its caster's turn, keys this file itself builds from textKey"]],
+    "lib/dm/reaction-gate.ts#whole": [["key",1,"the conditions the last hit laid, by the names the engine recorded as it laid them"]],
+    "lib/srd/spell-choice-extras.ts#whole": [["key",1,"the form of a spell's own condition (Imprisonment's chaining) by its whole word through textKey, against the row's choices"]],
+    "lib/dm/creature-spell-hit.ts#whole": [["key",1,"which conditions are new on the sheet after a hit, the sheet's own list compared with itself"]],
+    "lib/dm/slotless-casts-logic.ts#partial": [["key",2,"ODM's own feature names and their format (\"Signature Spells: Fireball, Counterspell\")"]],
+    "lib/dm/slotless-casts-logic.ts#whole": [["identity",1,"a spell by its whole name through textKey, among the two the feature names"]],
+    "lib/dm/spare-book.ts#whole": [["identity",1,"a spell by its whole name through textKey in a book's own list; a miss is refused"]],
+    "lib/dm/spare-book.ts#fallback": [["key",1,"the spare that takes a copy: one already begun, else a blank second book of the same row; no name decides between them"]],
+    "lib/dm/enemy-casting.ts#whole-single": [["identity",1,"the spell a creature holds by its whole name through textKey, to know its later turns from a new casting"]],
+    "lib/dm/spell-withstood.ts#whole": [["key",1,"the mark a saved creature carries, a key this file itself builds from the spell and its caster"]],
+    "lib/battlemap/hand-feature-doors.ts#whole-single": [["key",1,"whether the table's language gives a card's own name another wording (the English name is kept beside it for the engine)"]],
+    "lib/battlemap/hand-class.ts#partial": [["key",1,"ODM's own mark of an unarmed hit this turn (its prefix, then the enemy's id)"]],
+    "lib/dm/aoe-characters.ts#first": [["key",1,"the one damage type an area's parts share, read only when there is a single part"]],
+    "lib/dm/pet-spared.ts#whole": [["identity",1,"the pet by its whole name, textKey on both sides"]],
+    "lib/dm/requested-save.ts#fallback": [["key",1,"the last enemy of the pass once each has acted, by id: whose turn it still is, read from no name"]],
+    "lib/dm/requested-save.ts#whole": [["key",1,"an enemy of the pass by its place in the order, ids compared as stored"]],
+    "lib/dm/save-reroll-logic.ts#whole": [["identity",1,"a reroll spend by its feature's whole name, textKey on both sides"]],
+    "lib/dm/self-spell.ts#partial": [["pattern",1,"the SRD's words \"saving throw\" in a spell's own text, read off the row its whole name found"]],
+    "lib/dm/turns-begin.ts#partial": [["key",2,"ODM's own ids of a turn's reactions, by the prefix and the owner's id"]]
   }
 }

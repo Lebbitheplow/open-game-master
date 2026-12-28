@@ -30,6 +30,7 @@ import { holdsFeature } from "@/lib/srd/feature-names";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { openLastHit } from "@/lib/dm/last-hit";
+import { noteUnarmedHit } from "@/lib/dm/unarmed-hit";
 import { hasSentinel } from "@/lib/srd/feat-combat";
 import { attackerUnseen, tryParry } from "@/lib/dm/enemy-reactions";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -49,7 +50,6 @@ import { publishPersisted } from "@/lib/events";
 import { healthState } from "@/lib/bestiary/health";
 import { enemyAcWithEffects } from "@/lib/dm/ac-effects";
 import { coverFor } from "@/lib/dm/attack-spatial";
-import { isPactWeapon } from "@/lib/srd/pact-weapon";
 import { textKey } from "@/lib/language/text-logic";
 import { withActor, withMeleeBlow, withStriker } from "@/lib/dm/acting-party";
 import { fallLines } from "@/lib/dm/foe-falls";
@@ -70,19 +70,20 @@ import {
 import { critDamageExpression, ordinaryOfCritical } from "@/lib/dm/encounter-logic";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { martialArtsApplies } from "@/lib/dm/pc-attack-options";
-import { hexWarriorSwing, shillelaghSwing } from "@/lib/dm/attack-features";
+import { swingBasis } from "@/lib/dm/attack-features";
 import { isUndeadOrFiend, otherHandArmed, smiteDice } from "@/lib/dm/attack-rules";
 import { wearsUntrainedArmor } from "@/lib/srd/armor";
 import { heavyLoadOnAttack } from "@/lib/dm/load-rules";
-import { liftsSmallHeavyPenalty } from "@/lib/srd/feat-combat";
 import { gearCritRiders, itemRidersAgainst } from "@/lib/dm/gear-attack";
+import { finishWeakened } from "@/lib/dm/gear-finish";
 import { foldDamageRiders, landBlow, strikesAsMagic, withSneakAttack } from "@/lib/dm/pc-attack-damage";
 import { clearHitSpent, spendOnHit } from "@/lib/dm/pc-attack-riders";
 import { smiteSlotOf } from "@/lib/dm/opportunity-ask-logic";
 import { opportunityTwoHanded } from "@/lib/dm/opportunity-weapon";
 import { woundOnHit } from "@/lib/dm/sword-wounding";
 import { swornElsewhere } from "@/lib/dm/oathbow";
-import { acBreakdownFor, computeSheetDerived, sizeForRace } from "@/lib/srd";
+import { heavyInSmallHands } from "@/lib/dm/attack-burdens";
+import { acBreakdownFor, computeSheetDerived } from "@/lib/srd";
 import { conditionRollRiders } from "@/lib/srd/condition-effects";
 import { conditionsSpentAgainst } from "@/lib/srd/condition-effect-queries";
 import { combatRiders, hasHalflingLuck } from "@/lib/srd/feature-effects";
@@ -165,15 +166,10 @@ function turnUnderWay(encounter: Encounter, walkerId: string): string {
 // The profile of a weapon swung as the reaction, as the turn's swing builds
 // it (pc-attack-profile.ts).
 function weaponSwing(sheet: CharacterSheet, resolved: ResolvedWeapon, riders: ReturnType<typeof combatRiders>): AttackProfile {
-  const derived = computeSheetDerived(sheet);
-  const shillelagh = shillelaghSwing(sheet, resolved, derived);
-  // Hex Warrior's Charisma, as on the turn's swing (pc-attack-profile.ts).
-  const hexed = shillelagh ? null : hexWarriorSwing(sheet, resolved, derived);
-  // SRD 5.1, Pact of the Blade: "You are proficient with it while you wield
-  // it", on the reaction's swing as on the turn's (pc-attack-profile.ts). A
-  // warlock's pact longsword struck without the bonus.
-  const pactForm = resolved.srd && isPactWeapon(sheet, resolved.displayName, resolved.srd.kind === "melee") ? [textKey(resolved.srd.name)] : [];
-  const profile = weaponAttackProfile(shillelagh?.derived ?? hexed?.derived ?? derived, [...sheet.proficiencies.weapons, ...pactForm], shillelagh?.resolved ?? resolved, {
+  // Shillelagh, Hex Warrior's Charisma and the pact weapon's proficiency, on
+  // the reaction's swing as on the turn's (attack-features.ts swingBasis).
+  const basis = swingBasis(sheet, resolved, computeSheetDerived(sheet));
+  const profile = weaponAttackProfile(basis.derived, basis.weapons, basis.resolved, {
     riders,
     martialArts: martialArtsApplies(sheet),
     // A worn item's bonus rides the reaction's swing as it does the turn's.
@@ -188,7 +184,7 @@ function weaponSwing(sheet: CharacterSheet, resolved: ResolvedWeapon, riders: Re
   // left it off, and a werewolf resisted a silvered sword's opportunity
   // attack.
   const material = weaponMaterial(sheet.equipment[lineNamed(sheet.equipment, resolved.displayName)]);
-  return { ...profile, material, ...(shillelagh ? { magicWeapon: true } : {}) };
+  return { ...profile, material, ...(basis.shillelagh ? { magicWeapon: true } : {}) };
 }
 
 // The slot Divine Smite would spend on a character's opportunity attack, or
@@ -260,7 +256,7 @@ export function pcOpportunitySwing(input: {
   // (pc-attack-situation.ts): untrained armor, a heavy weapon in Small hands
   // and a heavy load (load-rules.ts) are each disadvantage, skipped here once.
   const untrained = wearsUntrainedArmor(sheet) || Boolean(heavyLoadOnAttack(campaign, sheet));
-  const smallWithHeavy = profile.heavy && sizeForRace(sheet.race) === "Small" && !liftsSmallHeavyPenalty(sheet);
+  const smallWithHeavy = heavyInSmallHands(sheet, profile);
   // Under the water, as on pc_attack (underwater.ts).
   const underwater = underwaterOpportunity(campaign.id, sheet.id, { weapon: profile.weapon, base: profile.base, swims: characterSwims(sheet) });
   const advantage: Advantage = mergeAdvantage([
@@ -335,6 +331,7 @@ export function pcOpportunitySwing(input: {
   // Relentless Avenger answers the hit (src/lib/dm/authored-reactions-more.ts).
   if (adjudicated.hit) {
     markOpportunityHit(campaign, sheet);
+    noteUnarmedHit(campaign.id, sheet.id, enemy.id, profile.weapon);
     // Sentinel: the creature's speed is 0 for the rest of the turn.
     if (hasSentinel(sheet)) {
       const fresh = getFoe(enemy.id);
@@ -467,6 +464,12 @@ export function pcOpportunitySwing(input: {
       flags: { ...(strikesAsMagic({ kind, profile, riders, sheet }) ? { magical: true } : {}), ...(profile.material ?? {}) },
     });
     closeLog();
+    const finished = profile.gearFinish && !isSheetFoe(enemy)
+      ? withActor({ kind: "sheet", ref: sheet.id }, () => finishWeakened(campaign, { turn, encounter, sheet, weapon: profile.weapon, used: swingUsed(profile), enemyId: enemy.id, finish: profile.gearFinish!, natural20: hitOutcome.crit === "nat20", holdVictory: true, sheets, sheetsById: new Map(sheets.map((entry) => [entry.id, entry])) }))
+      : null;
+    if (finished) {
+      notes.push(finished.line, ...fallLines(finished.applied ?? {}));
+    }
     const struck = getFoe(enemy.id);
     // Down at 0 walks no further, dead or not (a troll that will rise).
     const dropped = reducedToZero(enemy, applied) || struck?.status === "dead";

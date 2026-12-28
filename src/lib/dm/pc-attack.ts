@@ -148,12 +148,12 @@ export const pcAttackTool: ToolDef = {
               luck: {
                 type: "boolean",
                 description:
-                  "Lucky: spend a luck point for an extra d20 on this roll, the best kept. The server checks the feat and spends the point.",
+                  "Lucky: spend a luck point for an extra d20 on this roll, the best kept. The server spends the point.",
               },
               stunShot: {
                 type: "boolean",
                 description:
-                  "Stunning Sniper feat: stun on a ranged critical hit instead of doubling the damage. The player's choice before the roll; the server checks the feat.",
+                  "Stunning Sniper feat: stun on a ranged critical hit instead of doubling the damage. The player's choice before the roll.",
               },
               charged: {
                 type: "boolean",
@@ -163,7 +163,7 @@ export const pcAttackTool: ToolDef = {
               powerAttack: {
                 type: "boolean",
                 description:
-                  "The accuracy-for-damage trade: -5 to hit for +10 damage (Great Weapon Master, Sharpshooter). Great Weapon Master takes a heavy melee weapon, Sharpshooter a ranged one; Level Up's Powerful Attacker and Deadeye too. The player's choice before the roll; the server checks the feat and the weapon.",
+                  "The accuracy-for-damage trade: -5 to hit for +10 damage (Great Weapon Master, Sharpshooter). Great Weapon Master takes a heavy melee weapon, Sharpshooter a ranged one; Level Up's Powerful Attacker and Deadeye too. The player's choice before the roll.",
               },
               reckless: {
                 type: "boolean",
@@ -227,6 +227,10 @@ export const pcAttackTool: ToolDef = {
                 maximum: 9,
                 description:
                   "An attack-roll spell's slot level (Guiding Bolt, Scorching Ray); omit for the spell's own level. The server spends the slot. Each Eldritch Blast beam or Scorching Ray ray is its own entry in attacks, all from one casting.",
+              },
+              overchannel: {
+                type: "boolean",
+                description: "As on cast_at_enemy.",
               },
               maneuver: {
                 type: "string",
@@ -311,6 +315,8 @@ export const pcAttackArgsSchema = z.object({
   // takes a strike the ki paid for even while the Attack action has a swing
   // left, so the player's one swing and then a flurry is that.
   flurryStrike: z.coerce.boolean().optional(),
+  // A wizard's Overchannel on an attack-roll spell (caster-features.ts).
+  overchannel: z.coerce.boolean().optional(),
   // Attack-roll spells: the slot level cast from.
   level: z.coerce.number().int().min(1).max(9).optional(),
 });

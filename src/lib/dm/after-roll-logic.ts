@@ -205,7 +205,7 @@ export function holdsRow(sheet: CharacterSheet, row: AfterRollRow): boolean {
   if (row.cost === "channel_divinity") {
     return usesLeft(sheet, CHANNEL_DIVINITY) > 0 && channelOptions(sheet).some((option) => isNamed(option.name, row.feature)) && !(row.id === "destructive_wrath" && holdsDestructiveWrath(sheet));
   }
-  return usesLeft(sheet, row.counter ?? "") > 0 && holdsFeature(sheet, row.feature);
+  return usesLeft(sheet, row.counter ?? "") >= (row.price ?? 1) && holdsFeature(sheet, row.feature);
 }
 
 // What the row adds, in the card's words, for this holder.
@@ -273,12 +273,12 @@ function optionOf(sheet: CharacterSheet, row: AfterRollRow, kind: string, input:
 }
 
 // The roller's own choices on a roll as it stands, in the table's order.
-function ownOptions(sheet: CharacterSheet, roll: Reading, when: "short" | "hit", hit?: { melee?: boolean; weapon?: boolean; wrathDice?: boolean }, reactionFree = true): AfterRollOption[] {
+function ownOptions(sheet: CharacterSheet, roll: Reading, when: "short" | "hit", hit?: { melee?: boolean; weapon?: boolean; wrathDice?: boolean }, reactionFree = true, spellAttack = false): AfterRollOption[] {
   const options: AfterRollOption[] = [];
   for (const row of AFTER_ROLL_ROWS as readonly AfterRollRow[]) {
     // A row of its own (effect "own") is offered by its module, after these.
     if (ownsItself(row) || row.whose === "other" || row.ownAmongHelpers || row.when !== when || !answers(row, roll.kind) || roll.taken.has(row.id)) continue;
-    if (row.reaction && !reactionFree) continue;
+    if ((row.reaction && !reactionFree) || (row.spellAttack && !spellAttack)) continue;
     if (when === "hit" && ((row.hitBy === "melee" && !hit?.melee) || (row.hitBy === "weapon" && !hit?.weapon) || (row.amount?.kind === "max" && !hit?.wrathDice))) continue;
     if (!holdsRow(sheet, row)) continue;
     if (when === "short" && !carries(sheet, row, roll)) continue;
@@ -320,8 +320,9 @@ export function afterAttackOptions(
   sheet: CharacterSheet,
   // `wrathDice`: the hit would roll lightning or thunder dice (destructive-wrath-logic.ts rollsWrathDice).
   // `weapon`: a weapon attack (Orcish Fury rides only that).
+  // `spell`: a spell attack (Seeking Spell rides only that).
   // `swing`: the weapon and the turn, for the features that read them (mt-mr-offers-logic.ts).
-  roll: { outcome: RollResult; ac: number; critRange: number; spent?: readonly AfterRollId[]; reactionFree?: boolean; melee?: boolean; weapon?: boolean; wrathDice?: boolean; swing?: MrSwing },
+  roll: { outcome: RollResult; ac: number; critRange: number; spent?: readonly AfterRollId[]; reactionFree?: boolean; melee?: boolean; weapon?: boolean; spell?: boolean; wrathDice?: boolean; swing?: MrSwing },
 ): AfterRollOption[] {
   const { outcome, ac, critRange } = roll;
   if (!leadD20(outcome) || outcome.natural === undefined) {
@@ -341,7 +342,7 @@ export function afterAttackOptions(
   }
   // A natural 1 misses whatever is added to it.
   const situational = outcome.natural === 1 ? [] : situationalOptions(held, { kind: "attack", short: ac - outcome.total, taken: takenPicks(roll.spent) }).map((option) => ({ ...option, id: "situational" as AfterRollId }));
-  return [...ownOptions(sheet, reading, "short", undefined, roll.reactionFree !== false), ...mrAttackOffers(sheet, { total: outcome.total, natural: outcome.natural!, ac, taken }, roll.swing), ...situational];
+  return [...ownOptions(sheet, reading, "short", undefined, roll.reactionFree !== false, roll.spell === true), ...mrAttackOffers(sheet, { total: outcome.total, natural: outcome.natural!, ac, taken }, roll.swing), ...situational];
 }
 
 // The situational bonuses alone whose words the engine cannot read, for a

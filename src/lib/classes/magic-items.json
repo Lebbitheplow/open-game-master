@@ -674,7 +674,9 @@
         "kind": "armor",
         "name": "Shield"
       },
-      "armor": {}
+      "armor": {
+        "rangedAc": 2
+      }
     },
     {
       "name": "Ashwood Wand",
@@ -1579,7 +1581,8 @@
         "max": 1,
         "regain": "all",
         "daily": "the conjure elemental spell"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Box of Bees",
@@ -1734,7 +1737,8 @@
         "max": 1,
         "regain": "all",
         "daily": "the conjure elemental spell"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Breaker Lance",
@@ -2038,7 +2042,8 @@
         "max": 1,
         "regain": "all",
         "daily": "the conjure elemental spell"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Centaur Wrist-Wraps",
@@ -3195,7 +3200,8 @@
         "name": "Plate"
       },
       "armor": {
-        "bonus": 1
+        "bonus": 1,
+        "cannotDoff": true
       },
       "cursed": true
     },
@@ -3843,7 +3849,8 @@
         "max": 1,
         "regainDays": 5
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Ebony Fly)",
@@ -3859,7 +3866,8 @@
         "max": 1,
         "regainDays": 2
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Goat of Terror)",
@@ -3875,7 +3883,8 @@
         "max": 1,
         "regainDays": 15
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Goat of Travail)",
@@ -3891,7 +3900,8 @@
         "max": 1,
         "regainDays": 30
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Goat of Traveling)",
@@ -3907,7 +3917,8 @@
         "max": 24,
         "regainDays": 7
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Golden Lion)",
@@ -3923,7 +3934,8 @@
         "max": 1,
         "regainDays": 7
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Marble Elephant)",
@@ -3939,7 +3951,8 @@
         "max": 1,
         "regainDays": 7
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Obsidian Steed)",
@@ -3955,7 +3968,8 @@
         "max": 1,
         "regainDays": 5
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Onyx Dog)",
@@ -3971,7 +3985,8 @@
         "max": 1,
         "regainDays": 7
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Serpentine Owl)",
@@ -3987,7 +4002,8 @@
         "max": 1,
         "regainDays": 2
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Figurine of Wondrous Power (Silver Raven)",
@@ -4003,7 +4019,8 @@
         "max": 1,
         "regainDays": 2
       },
-      "noWear": true
+      "noWear": true,
+      "spoken": true
     },
     {
       "name": "Flame Tongue",
@@ -4020,6 +4037,7 @@
         "any": "any sword"
       },
       "weapon": {
+        "kindles": true,
         "extra": [
           {
             "dice": "2d6",
@@ -4258,7 +4276,12 @@
         "garments-of-winters-knight"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [
+        {
+          "kind": "ac_base",
+          "base": 15
+        }
+      ]
     },
     {
       "name": "Gauntlet of Dominion",
@@ -4306,7 +4329,8 @@
       "effects": [],
       "charges": {
         "max": 50
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Gem of Seeing",
@@ -4321,7 +4345,8 @@
       "charges": {
         "max": 3,
         "regain": "1d3"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Ghost Metal Axe",
@@ -4442,6 +4467,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Dagger"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 5,
         "regain": "1d4+1"
@@ -4777,6 +4809,10 @@
       ],
       "requiresAttunement": true,
       "effects": [
+        {
+          "kind": "ac_base",
+          "base": 13
+        },
         {
           "kind": "resistance",
           "types": [
@@ -5602,7 +5638,8 @@
         "max": 1,
         "regain": "all",
         "daily": "a ranged attack (Dexterity modifier + proficiency bonus) that restrains a Huge or smaller creature within 60 feet"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Iron Foe Mace",
@@ -5677,7 +5714,8 @@
         "max": 1,
         "regain": "all",
         "daily": "a 5-foot-wide line to a target within 120 feet: each other creature in it makes a DC 13 Dexterity save, 4d6 lightning or half on a success; then a ranged attack, and a hit adds 4d6 lightning"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Javelin of Teleportation",
@@ -5775,6 +5813,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 3
+      },
       "charges": {
         "max": 10,
         "regain": "1d8+4"
@@ -5890,6 +5935,13 @@
           ]
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Javelin"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 0
       }
@@ -6081,7 +6133,19 @@
               "undead"
             ]
           }
-        ]
+        ],
+        "finish": {
+          "vs": [
+            "fiend",
+            "undead"
+          ],
+          "hpAtMost": 25,
+          "save": {
+            "ability": "wis",
+            "dc": 15
+          },
+          "frightens": true
+        }
       }
     },
     {
@@ -6117,7 +6181,14 @@
               "construct"
             ]
           }
-        ]
+        ],
+        "finish": {
+          "vs": [
+            "construct"
+          ],
+          "hpAtMost": 25,
+          "onNatural20": true
+        }
       }
     },
     {
@@ -7009,7 +7080,8 @@
         "max": 1,
         "regain": "all",
         "daily": "regain one expended spell slot of 3rd level or lower"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Perdita Ravenwing’s True Name",
@@ -7234,7 +7306,8 @@
         "max": 1,
         "regain": "all",
         "daily": "the etherealness spell for 10 minutes"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Plumb of the Elements",
@@ -7609,7 +7682,8 @@
         "max": 1,
         "regainHours": 24,
         "unit": "use"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Ring of Dragon's Discernment",
@@ -8236,7 +8310,8 @@
           "ability": "con",
           "dc": 15
         }
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Riverine Blade",
@@ -8320,6 +8395,10 @@
       },
       "effects": [
         {
+          "kind": "ac_base",
+          "base": 15
+        },
+        {
           "kind": "spell_save_advantage"
         },
         {
@@ -8392,7 +8471,14 @@
         "rod-of-blade-bending"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Mace"
+      },
+      "weapon": {
+        "bonus": 1
+      }
     },
     {
       "name": "Rod of Bubbles",
@@ -8439,7 +8525,14 @@
         "rod-of-ghastly-might"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Mace"
+      },
+      "weapon": {
+        "bonus": 2
+      }
     },
     {
       "name": "Rod of Hellish Grounding",
@@ -8481,6 +8574,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Mace"
+      },
+      "weapon": {
+        "bonus": 3
+      },
       "powers": {
         "Drain Life": {
           "max": 1,
@@ -8594,7 +8694,12 @@
         "rod-of-the-disciplinarian"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Mace"
+      },
+      "weapon": {}
     },
     {
       "name": "Rod of the Infernal Realms",
@@ -8640,7 +8745,14 @@
         "rod-of-the-wastes"
       ],
       "requiresAttunement": true,
-      "effects": []
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Mace"
+      },
+      "weapon": {
+        "bonus": 2
+      }
     },
     {
       "name": "Rod of Thorns",
@@ -8650,10 +8762,31 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Mace"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 5,
         "regain": "1d4+1"
       }
+    },
+    {
+      "name": "Root of the World Tree",
+      "match": "root of the world tree",
+      "slugs": [
+        "root-of-the-world-tree"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Mace"
+      },
+      "weapon": {}
     },
     {
       "name": "Rose of the Enchantress",
@@ -8677,6 +8810,13 @@
           "kind": "spell_save_advantage"
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 10,
         "lastChargeBecomes": "Quarterstaff"
@@ -9025,6 +9165,11 @@
           ]
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {},
       "charges": {
         "max": 10,
         "regain": "1d6+4"
@@ -9555,6 +9700,13 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 3,
         "regain": "1d3"
@@ -9714,6 +9866,20 @@
       }
     },
     {
+      "name": "Splinter Staff",
+      "match": "splinter staff",
+      "slugs": [
+        "splinter-staff"
+      ],
+      "requiresAttunement": false,
+      "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {}
+    },
+    {
       "name": "Staff of Binding",
       "match": "staff of binding",
       "slugs": [
@@ -9773,6 +9939,11 @@
         ]
       },
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {},
       "charges": {
         "max": 10,
         "regain": "1d8+2",
@@ -9795,6 +9966,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 10,
         "regain": "1d6+4",
@@ -9987,6 +10165,13 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 12,
         "regain": "1d6",
@@ -10033,6 +10218,13 @@
           "amount": 2
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 20,
         "lastChargeRegain": "1d8+2"
@@ -10082,6 +10274,13 @@
           "amount": 2
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 20,
         "regain": "2d8+4",
@@ -10134,10 +10333,18 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 3
+      },
       "charges": {
         "max": 10,
         "regain": "1d6+4",
-        "lastChargeBecomes": "Quarterstaff"
+        "lastChargeBecomes": "Quarterstaff",
+        "activation": "free"
       }
     },
     {
@@ -10174,6 +10381,13 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 10,
         "regain": "1d8+2",
@@ -10188,6 +10402,13 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 10,
         "regain": "1d6+4",
@@ -10251,6 +10472,13 @@
           "kind": "spell_save_advantage"
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 50,
         "regain": "4d6+2",
@@ -10270,6 +10498,13 @@
           "amount": 2
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 10,
         "regain": "1d6+4",
@@ -10330,7 +10565,14 @@
             "necrotic"
           ]
         }
-      ]
+      ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
+      }
     },
     {
       "name": "Staff of the Unhatched",
@@ -10340,6 +10582,11 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {},
       "charges": {
         "max": 5,
         "lastChargeD20": true
@@ -10390,6 +10637,13 @@
           "amount": 2
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "charges": {
         "max": 10,
         "regain": "1d6+4",
@@ -10404,6 +10658,13 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 10,
         "regain": "1d6+4",
@@ -10419,6 +10680,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 2
+      },
       "powers": {
         "Lightning": {
           "max": 1,
@@ -10457,6 +10725,11 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {},
       "charges": {
         "max": 10,
         "regain": "1d6+4",
@@ -10501,9 +10774,15 @@
         ]
       },
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {},
       "charges": {
         "max": 3,
-        "regain": "1d3"
+        "regain": "1d3",
+        "activation": "free"
       }
     },
     {
@@ -10618,7 +10897,8 @@
         "max": 1,
         "regain": "all",
         "daily": "the conjure elemental spell"
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Stone of Good Luck (Luckstone)",
@@ -10649,6 +10929,13 @@
       ],
       "requiresAttunement": true,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {
+        "bonus": 1
+      },
       "charges": {
         "max": 10,
         "regain": "1d6+4"
@@ -10671,6 +10958,11 @@
       ],
       "requiresAttunement": false,
       "effects": [],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {},
       "charges": {
         "max": 10,
         "regain": "1d6+4",
@@ -11534,6 +11826,11 @@
           ]
         }
       ],
+      "base": {
+        "kind": "weapon",
+        "name": "Quarterstaff"
+      },
+      "weapon": {},
       "charges": {
         "max": 10,
         "regain": "1d6+4"
@@ -11868,7 +12165,8 @@
         "max": 7,
         "regain": "1d6+1",
         "lastChargeD20": true
-      }
+      },
+      "spoken": true
     },
     {
       "name": "Wand of Erudition",

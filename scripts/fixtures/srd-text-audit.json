@@ -10419,8 +10419,8 @@
    "page": "glibness",
    "anchor": null,
    "heading": "Glibness",
-   "status": "narrated",
-   "evidence": "Utility: narration is its resolution (docs/rules-coverage.md, Narrated by design, the pure utility spells); the slot, legality and concentration are held. facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level, ritual, concentration, casting time, components, materials, range, duration)",
+   "status": "held",
+   "evidence": "buff: scripts/test-enforce-srd-spell-faults.mjs (a low d20 on a Charisma check counts as 15, on both dice paths); facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level, ritual, concentration, casting time, components, materials, range, duration)",
    "finding": null
   },
   {

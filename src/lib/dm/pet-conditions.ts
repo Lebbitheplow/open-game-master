@@ -16,6 +16,7 @@
 // Must not import pet-tools.ts, pet-save.ts or enemy-damage.ts:
 // condition-tick.ts calls here on the clock path.
 
+import { withWithstood } from "@/lib/dm/spell-withstood";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
@@ -147,7 +148,7 @@ function tickPet(campaign: Campaign, owner: CharacterSheet, pet: SheetPet, by: n
     const shown = save.total ?? "an automatic failure";
     if (save.success) {
       const removed = removeConditionInstances(conditions, meta, listed.name, holds);
-      ({ conditions, meta } = removed);
+      ({ conditions, meta } = withWithstood(campaign, removed.conditions, removed.meta, holding));
       lines.push(
         removed.ended
           ? `${pet.name} shakes off ${listed.name} (${ability.toUpperCase()} save ${shown} vs DC ${listed.dc}).`

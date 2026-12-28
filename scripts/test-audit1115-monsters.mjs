@@ -783,8 +783,9 @@ async function petWalk(pet) {
   kit.giveTurn(kara.id);
   const disengage = await world.invoke("take_action", { characterId: kara.id, action: "disengage" });
   assert.equal(disengage.ok, true, disengage.error);
-  // A hit, and the club's 1d6 + 2 at 4.
-  world.dice(19, 4);
+  // A hit, and the club's 1d6 + 2 at 4. Two d20s: nobody has commanded the
+  // wolf, which Dodges from the start of Kara's first turn on.
+  world.dice(19, 19, 4);
   const swings = await walkTo(world.owner, 2, 5);
   return { goblin, swings };
 }

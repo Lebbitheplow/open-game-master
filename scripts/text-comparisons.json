@@ -507,7 +507,6 @@
     "lib/srd/trigger-table.ts#str-eq": [["key",1,"trigger kinds and ids (engine vocabulary)"]],
     "lib/dm/deploy-opening-logic.ts#str-list": [["key",1,"start_encounter's own field names (tool argument names)"]],
     "lib/dm/deploy-opening-logic.ts#str-eq": [["key",1,"start_encounter's own field name distanceFeet (a tool argument name)"]],
-    "lib/dm/last-save.ts#str-list": [["key",1,"the six save ability codes a requested save is read as (str to cha)"]],
     "lib/srd/trigger-table.ts#str-list": [["key",1,"trigger kinds (engine vocabulary)"]],
     "lib/content/subclass-choices.ts#[a-z]": [["key",3,"ODM's own pick ids (choice/option) and a choice id made from its label"]],
     "lib/content/subclass-choices.ts#toLowerCase": [["key",1,"a choice id made from its label"]],
@@ -605,13 +604,7 @@
     "app/api/auth/discord/start/route.ts#toUpperCase": [["key",1,"invite code"]],
     "app/api/auth/register/route.ts#[a-z]": [["key",1,"username rule (usernames are ASCII by design)"]],
     "app/api/auth/register/route.ts#toUpperCase": [["key",1,"join code"]],
-    "app/api/campaigns/[campaignId]/actions/route.ts#str-eq": [
-      [
-        "key",
-        3,
-        "the action body's kind, a fixed choice (table talk)"
-      ]
-    ],
+    "app/api/campaigns/[campaignId]/actions/route.ts#str-eq": [["key", 3, "the action body's kind, a fixed choice (table talk)"]],
     "lib/dm/turn-revert-run.ts#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/api/campaigns/[campaignId]/battle-map/move/route.ts#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/api/campaigns/[campaignId]/battle-map/move/route.ts#toLowerCase": [["key",1,"condition label (engine vocabulary)"]],
@@ -680,41 +673,17 @@
     "app/campaigns/[campaignId]/CompanionPaintButton.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/Composer.tsx#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/Composer.tsx#str-list": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/campaigns/[campaignId]/ContextPanel.tsx#re-word": [
-      [
-        "english-source",
-        9,
-        "the reason line ODM's context trace writes"
-      ]
-    ],
-    "app/campaigns/[campaignId]/ContextPanel.tsx#str-eq": [
-      [
-        "key",
-        3,
-        "model finish reasons (protocol)"
-      ]
-    ],
+    "app/campaigns/[campaignId]/ContextPanel.tsx#re-word": [["english-source", 9, "the reason line ODM's context trace writes"]],
+    "app/campaigns/[campaignId]/ContextPanel.tsx#str-eq": [["key", 3, "model finish reasons (protocol)"]],
     "app/campaigns/[campaignId]/DiceOverlay.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/DiceSourcesDialog.tsx#re-word": [["english-source",1,"the browser's own English Bluetooth error message"]],
     "app/campaigns/[campaignId]/DiceTrayDialog.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/DmActionFields.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/campaigns/[campaignId]/DmActionForm.tsx#str-eq": [
-      [
-        "key",
-        2,
-        "a form field's name (Summon a pet's kind, issue 685)"
-      ]
-    ],
+    "app/campaigns/[campaignId]/DmActionForm.tsx#str-eq": [["key", 2, "a form field's name (Summon a pet's kind, issue 685)"]],
     "app/campaigns/[campaignId]/DmAssistPanel.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/DmBestiaryPanel.tsx#str-eq": [["key",8,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/DmConsolePanel.tsx#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/campaigns/[campaignId]/DmConsolePanel.tsx#str-list": [
-      [
-        "english-source",
-        7,
-        "UI copy: tab labels and command palette keywords (the UI's own English copy)"
-      ]
-    ],
+    "app/campaigns/[campaignId]/DmConsolePanel.tsx#str-list": [["english-source", 7, "UI copy: tab labels and command palette keywords (the UI's own English copy)"]],
     "app/campaigns/[campaignId]/DmConsoleParts.tsx#str-eq": [["key",1,"tool names"]],
     "app/campaigns/[campaignId]/DmConsoleParts.tsx#str-includes": [["key",37,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/DmEncounterPrepPanel.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
@@ -728,24 +697,12 @@
     "app/campaigns/[campaignId]/DmTablesPanel.tsx#str-eq": [["key",8,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/DmWhisperPanel.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/DmWorkbenchPanel.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/campaigns/[campaignId]/DmWorkbenchPanel.tsx#str-key": [
-      [
-        "key",
-        2,
-        "UI: ids, fixed choices, DOM and keyboard names, stored values"
-      ]
-    ],
+    "app/campaigns/[campaignId]/DmWorkbenchPanel.tsx#str-key": [["key", 2, "UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/event-log-logic.ts#str-case": [["key",13,"audit row kinds the server writes, and fields its rows store"]],
     "app/campaigns/[campaignId]/event-log-logic.ts#str-eq": [["key",5,"audit row kinds the server writes, and fields its rows store"]],
     "app/campaigns/[campaignId]/FactionsPanel.tsx#str-eq": [["key",5,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/FactionsPanel.tsx#str-list": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/campaigns/[campaignId]/GameSettingsPanel.tsx#toLowerCase": [
-      [
-        "display",
-        2,
-        "label in a sentence"
-      ]
-    ],
+    "app/campaigns/[campaignId]/GameSettingsPanel.tsx#toLowerCase": [["display", 2, "label in a sentence"]],
     "app/campaigns/[campaignId]/HaltedTurnBanner.tsx#toUpperCase": [["display",1,"a sentence's first letter"]],
     "app/campaigns/[campaignId]/Hand.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/HandAimBar.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
@@ -785,13 +742,7 @@
     "app/campaigns/[campaignId]/NpcReviewPanel.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/PactOfferCard.tsx#str-eq": [["key",5,"an approach's answer ids and the card's busy state"]],
     "app/campaigns/[campaignId]/PactPanel.tsx#str-eq": [["key",10,"a secret action's kind and a pact's status"]],
-    "app/campaigns/[campaignId]/PactPanel.tsx#str-key": [
-      [
-        "key",
-        3,
-        "a secret action's kind, reading its label"
-      ]
-    ],
+    "app/campaigns/[campaignId]/PactPanel.tsx#str-key": [["key", 3, "a secret action's kind, reading its label"]],
     "app/campaigns/[campaignId]/PartyOrder.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/PartyPanel.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/PendingRollCard.tsx#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"],["key",2,"the stored reason a roll is parked for"]],
@@ -828,13 +779,7 @@
     "app/campaigns/[campaignId]/HeroChooser.tsx#toUpperCase": [["display",1,"an id shown title-cased"]],
     "app/campaigns/[campaignId]/level-up-preview.ts#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/mapCatalogue.ts#[a-z]": [["display",1,"a set id shown title-cased"]],
-    "app/campaigns/[campaignId]/mapCatalogue.ts#str-key": [
-      [
-        "key",
-        2,
-        "UI: ids, fixed choices, DOM and keyboard names, stored values"
-      ]
-    ],
+    "app/campaigns/[campaignId]/mapCatalogue.ts#str-key": [["key", 2, "UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/mapCatalogue.ts#toLowerCase": [["key",1,"genre id"]],
     "app/campaigns/[campaignId]/mapCatalogue.ts#toUpperCase": [["display",1,"a set id shown title-cased"]],
     "app/campaigns/[campaignId]/mapToolState.ts#str-list": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
@@ -879,33 +824,15 @@
     "app/characters/builder/CharacterBuilder.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/builder/CharacterBuilder.tsx#str-list": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/builder/FeatChoicesFields.tsx#[a-z]": [["display",1,"an SRD name title-cased"]],
-    "app/characters/builder/FeatChoicesFields.tsx#str-eq": [
-      [
-        "key",
-        1,
-        "UI: ids, fixed choices, DOM and keyboard names, stored values"
-      ]
-    ],
-    "app/characters/builder/FeatChoicesFields.tsx#str-key": [
-      [
-        "key",
-        3,
-        "UI: ids, fixed choices, DOM and keyboard names, stored values"
-      ]
-    ],
+    "app/characters/builder/FeatChoicesFields.tsx#str-eq": [["key", 1, "UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/characters/builder/FeatChoicesFields.tsx#str-key": [["key", 3, "UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/builder/FeatChoicesFields.tsx#toLowerCase": [["key",1,"spell list id"]],
     "app/characters/builder/FeatChoicesFields.tsx#toUpperCase": [["display",1,"an SRD name title-cased"]],
     "app/characters/builder/GearReceipt.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/builder/KitChoicesSection.tsx#toUpperCase": [["display",1,"capitalised label"]],
     "app/characters/builder/LevelUpSheet.tsx#toLowerCase": [["display",1,"class name in a sentence"]],
     "app/characters/builder/LineageCarousel.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/characters/builder/OptionCardGrid.tsx#str-eq": [
-      [
-        "key",
-        2,
-        "UI: ids, fixed choices, DOM and keyboard names, stored values"
-      ]
-    ],
+    "app/characters/builder/OptionCardGrid.tsx#str-eq": [["key", 2, "UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/builder/OptionPicker.tsx#str-case": [["key",6,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/builder/OptionPicker.tsx#str-eq": [["key",6,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/builder/RacialCantripPicker.tsx#toLowerCase": [["display",1,"a count word in a sentence"]],
@@ -931,13 +858,7 @@
     "app/characters/builder/roving.ts#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/builder/steps/AbilitiesStep.tsx#toLowerCase": [["display",4,"race and class in a sentence"]],
     "app/characters/builder/steps/AncestryStep.tsx#toUpperCase": [["display",1,"a lineage id the table does not offer, written as a name"]],
-    "app/characters/builder/steps/CallingStep.tsx#str-list": [
-      [
-        "key",
-        1,
-        "UI: ids, fixed choices, DOM and keyboard names, stored values"
-      ]
-    ],
+    "app/characters/builder/steps/CallingStep.tsx#str-list": [["key", 1, "UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/builder/steps/CallingStep.tsx#toLowerCase": [["key",3,"class role ids (playsLike); skill id"],["display",4,"class name in a sentence; a class name in a sentence; the first class's name in the subclass note and the features heading"]],
     "app/characters/builder/steps/CallingStep.tsx#toUpperCase": [["display",1,"a genre id written as words, its first letter capitalised"]],
     "app/characters/builder/steps/ClassChoices.tsx#str-includes": [["key",1,"class id (a rogue among the classes held)"]],
@@ -949,18 +870,7 @@
     "app/characters/builder/fillFeatPicks.ts#str-eq": [["key",3,"a weapon row's category and kind, fixed choices of its type"]],
     "app/characters/builder/fillFeatPicks.ts#str-list": [["key",2,"damage types and casting abilities a fill leans to"],["english-source",1,"reference: the SRD 5.1 cantrips that make a spell attack roll"]],
     "app/characters/builder/QuickBuildReadback.tsx#toLowerCase": [["display",1,"pick label in a button's spoken name"]],
-    "app/characters/builder/submit.ts#toLowerCase": [
-      [
-        "display",
-        6,
-        "names in a sentence; label in a sentence; a second class's name in a sentence"
-      ],
-      [
-        "key",
-        2,
-        "cantrip names as the builder keeps them, compared whole (the subclass's required cantrip)"
-      ]
-    ],
+    "app/characters/builder/submit.ts#toLowerCase": [["display", 6, "names in a sentence; label in a sentence; a second class's name in a sentence"], ["key", 2, "cantrip names as the builder keeps them, compared whole (the subclass's required cantrip)"]],
     "app/characters/builder/useBuilderDerived.ts#toLowerCase": [["key",1,"skill id"]],
     "app/characters/builder/useBuilderOptions.ts#str-eq": [["key",1,"row source kinds"]],
     "components/ui/BookLine.tsx#str-eq": [["key",1,"a catalog row's source: a table's homebrew"]],
@@ -979,20 +889,8 @@
     "app/create-campaign/cover-sheet.ts#toLowerCase": [["display",1,"labels shown"]],
     "app/create-campaign/cover-sheet.ts#toUpperCase": [["display",1,"labels shown"]],
     "app/create-campaign/portals.ts#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/create-campaign/titles.ts#str-key": [
-      [
-        "english-source",
-        2,
-        "the campaign title generator's own English words (UI copy, not a reader)"
-      ]
-    ],
-    "app/create-campaign/titles.ts#str-list": [
-      [
-        "english-source",
-        42,
-        "the campaign title generator's own English words (UI copy, not a reader)"
-      ]
-    ],
+    "app/create-campaign/titles.ts#str-key": [["english-source", 2, "the campaign title generator's own English words (UI copy, not a reader)"]],
+    "app/create-campaign/titles.ts#str-list": [["english-source", 42, "the campaign title generator's own English words (UI copy, not a reader)"]],
     "app/home/ContinueHero.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/home/Dashboard.tsx#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/home/JoinCard.tsx#toUpperCase": [["key",2,"join code"]],
@@ -1008,13 +906,7 @@
     "app/reference/page.tsx#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/reference/page.tsx#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/settings/ConnectedAgentsSection.tsx#str-includes": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/settings/ConnectedAgentsSection.tsx#str-list": [
-      [
-        "key",
-        2,
-        "UI: ids, fixed choices, DOM and keyboard names, stored values"
-      ]
-    ],
+    "app/settings/ConnectedAgentsSection.tsx#str-list": [["key", 2, "UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/settings/PlayerReceiverSetup.tsx#re-word": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/settings/page.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/setup/ReadyStep.tsx#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
@@ -1066,13 +958,7 @@
     "app/workshop/homebrew/HomebrewIcon.tsx#str-key": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/homebrew/HomebrewPanel.tsx#str-eq": [["key",7,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/homebrew/HomebrewPanel.tsx#toLowerCase": [["display",2,"label in a placeholder"]],
-    "app/workshop/homebrew/ItemEffectFields.tsx#toUpperCase": [
-      [
-        "display",
-        2,
-        "ability abbreviation shown"
-      ]
-    ],
+    "app/workshop/homebrew/ItemEffectFields.tsx#toUpperCase": [["display", 2, "ability abbreviation shown"]],
     "app/workshop/homebrew/ItemEffectFields.tsx#str-list": [["key",2,"UI: ids, fixed choices (abilities, conditions, damage types, SRD weapon keys) a new effect starts with"]],
     "app/workshop/homebrew/ItemEffectFields.tsx#str-eq": [["key",2,"UI: weapon categories and a speed equal to walking (fixed choices)"]],
     "app/workshop/homebrew/EffectListFields.tsx#toUpperCase": [["display",1,"ability abbreviation shown"]],
@@ -1108,13 +994,7 @@
     "app/workshop/maps/AddonMapGenerator.tsx#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/maps/ForgePreview.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/maps/MapEditor.tsx#toLowerCase": [["display",1,"label shown"]],
-    "app/workshop/maps/MapForge.tsx#str-list": [
-      [
-        "key",
-        1,
-        "UI: ids, fixed choices, DOM and keyboard names, stored values"
-      ]
-    ],
+    "app/workshop/maps/MapForge.tsx#str-list": [["key", 1, "UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/maps/MapForge.tsx#toLowerCase": [["display",3,"labels shown"]],
     "app/workshop/maps/forge.ts#toLowerCase": [["display",4,"labels in sentences"]],
     "app/workshop/plugin/PluginPanel.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
@@ -1152,13 +1032,7 @@
     "components/HandoutStage.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/HelpParts.tsx#[a-z]": [["key",1,"anchor id from a help title"]],
     "components/HelpParts.tsx#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "components/HelpParts.tsx#str-key": [
-      [
-        "key",
-        3,
-        "UI: ids, fixed choices, DOM and keyboard names, stored values"
-      ]
-    ],
+    "components/HelpParts.tsx#str-key": [["key", 3, "UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/HelpParts.tsx#toLowerCase": [["key",1,"anchor id from a help title"]],
     "components/NotificationBell.tsx#re-word": [["key",6,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/NotificationBell.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
@@ -1177,27 +1051,9 @@
     "components/sheet/SheetChoices.tsx#toUpperCase": [["display",1,"an id shown title-cased"]],
     "components/sheet/SheetDollDrag.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/sheet/SheetParts.tsx#[a-z]": [["display",1,"an id shown title-cased"]],
-    "components/sheet/SheetParts.tsx#str-eq": [
-      [
-        "key",
-        4,
-        "UI: ids, fixed choices, DOM and keyboard names, stored values"
-      ]
-    ],
-    "components/sheet/SheetParts.tsx#toLowerCase": [
-      [
-        "key",
-        3,
-        "class icon key"
-      ]
-    ],
-    "components/sheet/SheetParts.tsx#toUpperCase": [
-      [
-        "display",
-        2,
-        "an id shown title-cased"
-      ]
-    ],
+    "components/sheet/SheetParts.tsx#str-eq": [["key", 4, "UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "components/sheet/SheetParts.tsx#toLowerCase": [["key", 3, "class icon key"]],
+    "components/sheet/SheetParts.tsx#toUpperCase": [["display", 2, "an id shown title-cased"]],
     "components/sheet/SheetSpells.tsx#toUpperCase": [["display",1,"an id shown title-cased"]],
     "components/sheet/SpellBook.tsx#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/sheet/SpellBook.tsx#str-list": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
@@ -1227,13 +1083,7 @@
     "lib/backend-trial.ts#str-eq": [["key",2,"provider ids and the backend finish_reason"]],
     "lib/battlemap/hand-groups.ts#str-eq": [["key",5,"card ids, card types, costs and a route id"]],
     "lib/battlemap/hand-groups.ts#str-key": [["key",1,"a counter's id or a cost read in a fixed table"]],
-    "lib/battlemap/hand-groups.ts#str-list": [
-      [
-        "key",
-        10,
-        "the basic actions' ids, the costs and the group keys: the engine's own vocabulary"
-      ]
-    ],
+    "lib/battlemap/hand-groups.ts#str-list": [["key", 10, "the basic actions' ids, the costs and the group keys: the engine's own vocabulary"]],
     "lib/battlemap/hand-layout.ts#str-eq": [["key",1,"End turn's card id"]],
     "lib/characters/catalog.ts#str-startsWith": [["key",1,"a workshop class id's \"homebrew-\" prefix"]],
     "lib/characters/fallen-logic.ts#str-eq": [["key",2,"the table's multiCharacter setting, a fixed choice"]],
@@ -1458,14 +1308,8 @@
     "lib/battlemap/hand-react.ts#re-word": [["english-source",1,"the engine's own \"Maneuver:\" feature prefix and reaction amounts"]],
     "lib/battlemap/hand-react.ts#str-eq": [["display",1,"the prompt's own word for the character in their own hand"],["key",1,"a trigger record's kind (engine vocabulary)"],["key",1,"the spirit a Spirit Totem condition names (engine vocabulary)"]],
     "lib/battlemap/hand-react.ts#toLowerCase": [["key",1,"answered reaction names, condition label"]],
-    "lib/battlemap/hand-react.ts#toUpperCase": [
-      [
-        "display",
-        2,
-        "ability abbreviation shown in a reaction card's prompt"
-      ]
-    ],
-    "lib/battlemap/hand-spells.ts#str-eq": [["key",1,"condition ids (engine vocabulary)"],["key",2,"curse ids, feature ids and costs (the reroll card's counter id)"],["key",1,"ODM's own ids and words (engine vocabulary)"],["key", 1, "a spell's casting time (engine vocabulary), for whether a weapon can be put away first"]],
+    "lib/battlemap/hand-react.ts#toUpperCase": [["display", 2, "ability abbreviation shown in a reaction card's prompt"]],
+    "lib/battlemap/hand-spells.ts#str-eq": [["key", 1, "condition ids (engine vocabulary)"], ["key", 3, "curse ids, feature ids and costs (the reroll card's counter id)"], ["key", 1, "ODM's own ids and words (engine vocabulary)"], ["key", 1, "a spell's casting time (engine vocabulary), for whether a weapon can be put away first"]],
     "lib/battlemap/hand-spells.ts#str-includes": [["english-source",1,"ODM's own tool error line"]],
     "lib/battlemap/hand-spells.ts#str-key": [["key",2,"curse ids, feature ids and costs"]],
     "lib/battlemap/hand-spells.ts#toLowerCase": [["key",1,"school icon key"]],
@@ -1480,13 +1324,7 @@
     "lib/battlemap/hand.ts#str-includes": [["english-source",4,"reference: SRD weapon properties (fixed vocabulary of the SRD rows and the workshop's property picker)"]],
     "lib/battlemap/hand-weapon-spell.ts#str-includes": [["key",1,"a weapon's property list (engine vocabulary)"]],
     "lib/battlemap/hand.ts#str-list": [["key",1,"natural weapon kinds passed to racialNaturalWeapon"]],
-    "lib/battlemap/hand.ts#toLowerCase": [
-      [
-        "key",
-        4,
-        "SRD weapon name as a proficiency key; damage type key; condition labels (engine vocabulary)"
-      ]
-    ],
+    "lib/battlemap/hand.ts#toLowerCase": [["key", 4, "SRD weapon name as a proficiency key; damage type key; condition labels (engine vocabulary)"]],
     "lib/battlemap/intent.ts#str-list": [["key",1,"intent kinds (a fixed choice)"]],
     "lib/battlemap/los.ts#re-word": [["table-language",2,"meaning reader: \"darkvision\" and its range read in feature and trait text (SRD species traits, and homebrew species' free-text vision and traits)"]],
     "lib/battlemap/move-note-words.ts#re-word": [["display",3,"display-only translation of the engine's own lines about a walk (an opportunity attack, a jump's landing); a wording it does not know shows as written, and no engine fact is read from it"]],
@@ -1781,7 +1619,7 @@
     "lib/dm/advance-logic.ts#str-eq": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/affliction-poisons.ts#str-eq": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/affliction-poisons.ts#toLowerCase": [["key",1,"condition label (engine vocabulary)"]],
-    "lib/dm/afflictions.ts#str-eq": [["key",5,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/afflictions.ts#str-eq": [["key",7,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/afflictions.ts#toUpperCase": [["display",2,"ability abbreviation shown in a roll note"]],
     "lib/dm/after-roll-table.ts#str-eq": [["key",2,"the watch power and a roll kind, both enums the engine fixes"]],
     "lib/dm/before-roll-logic.ts#str-eq": [["key",2,"the omen and the dice's keep mode, values the engine fixes"]],
@@ -1903,13 +1741,12 @@
     "lib/dm/turn-trace-logic.ts#str-eq": [["key",13,"a stored message's role, the engine's refusal kind, a turn's actor and status, and the turn row's own marks: the protocol's tokens"]],
     "lib/dm/cast-at-enemy.ts#re-word": [["english-source",1,"the value the cast tool's description lists (\"armor\" for Heat Metal on worn armour)"]],
     "lib/dm/cast-at-enemy.ts#str-eq": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
-    "lib/dm/cast-at-enemy.ts#str-includes": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/cast-at-enemy.ts#toLowerCase": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/cast-at-enemy.ts#toUpperCase": [["display",3,"ability abbreviation shown in a note"]],
     "lib/dm/cast-at-player.ts#str-eq": [["key",1,"condition labels (engine vocabulary)"]],
     "lib/dm/cast-at-player.ts#str-includes": [["key",1,"condition labels (engine vocabulary)"]],
     "lib/dm/cast-at-player.ts#toLowerCase": [["key",4,"condition labels (engine vocabulary)"],["key",1,"a creature type (engine vocabulary)"]],
-    "lib/dm/cast-at-player.ts#toUpperCase": [["display",3,"ability abbreviation shown in a note"]],
+    "lib/dm/cast-at-player.ts#toUpperCase": [["display",4,"ability abbreviation shown in a note"]],
     "lib/dm/cast-buff.ts#str-eq": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/cast-buff.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/cast-buff.ts#toLowerCase": [["key",3,"buff variant (tool argument) against the engine's variant list; condition label (engine vocabulary)"],["key", 1, "condition label against the engine's temporary hit point table (a spell cast again)"]],
@@ -1937,7 +1774,6 @@
     "lib/dm/cast-slot-choice.ts#str-eq": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/cast-slot-choice.ts#toLowerCase": [["key",3,"class id"]],
     "lib/dm/cast-tools.ts#str-list": [["key",5,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
-    "lib/dm/caster-features.ts#re-word": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/caster-features.ts#str-eq": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/caster-features.ts#toLowerCase": [["key",2,"school of magic; class id"]],
     "lib/dm/catalog-combat.ts#str-list": [["key",6,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
@@ -2035,18 +1871,7 @@
     "lib/dm/damage-logic.ts#str-includes": [["english-source",2,"a block's resistance line (pack rows; the workshop writes it from its toggles)"]],
     "lib/dm/damage-logic.ts#str-list": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/damage-logic.ts#toLowerCase": [["key",4,"condition labels and French damage type word table lookup (engine vocabulary)"],["english-source",2,"reference: damage types (values the schema lists) and a block's resistance line"],["english-source",1,"a block's condition-immunity line (pack rows; the workshop writes it from its toggles)"],["display",2,"Canonical damage enum lookup and lower-case Russian words in the existing damage-expression reader; not authored names or general prose."]],
-    "lib/dm/damage-logic.ts#re-word": [
-      [
-        "english-source",
-        7,
-        "a block's resistance line (pack rows; the workshop writes it from its toggles)"
-      ],
-      [
-        "english-source",
-        1,
-        "a block's damage and condition immunity lines read for poison (pack rows; the workshop writes them from its toggles)"
-      ]
-    ],
+    "lib/dm/damage-logic.ts#re-word": [["english-source", 7, "a block's resistance line (pack rows; the workshop writes it from its toggles)"], ["english-source", 1, "a block's damage and condition immunity lines read for poison (pack rows; the workshop writes them from its toggles)"]],
     "lib/dm/damage-parts.ts#toLowerCase": [["key",2,"damage types"]],
     "lib/dm/death.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/death.ts#toLowerCase": [["key",1,"condition label (engine vocabulary)"]],
@@ -2336,7 +2161,6 @@
     "lib/dm/pc-attack-approach.ts#str-eq": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/pc-attack-damage.ts#str-startsWith": [["english-source",1,"the note line the engine writes"]],
     "lib/dm/pc-attack-damage.ts#toLowerCase": [["key",1,"SRD feature names as once-per-turn keys"]],
-    "lib/dm/pc-attack-gate.ts#str-includes": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/pc-attack-options.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/pc-attack-options.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/pc-attack-options.ts#toLowerCase": [["key",1,"condition labels (engine vocabulary)"]],
@@ -2344,7 +2168,7 @@
     "lib/dm/pc-attack-plan.ts#str-includes": [["key",4,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary); SRD weapon property id (thrown)"]],
     "lib/dm/pc-attack-plan.ts#toLowerCase": [["key",1,"condition label (engine vocabulary)"]],
     "lib/dm/pc-attack-profile.ts#str-includes": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
-    "lib/dm/pc-attack-profile.ts#toLowerCase": [["key",4,"damage type; SRD weapon names as proficiency keys"],["key",2,"ODM's own lineage weapon line kept to a form (\"Fangs (while shifted, ...)\"), by the racial weapon's name"],["display",1,"a weapon's name in a sentence"]],
+    "lib/dm/pc-attack-profile.ts#toLowerCase": [["key",3,"damage type; SRD weapon names as proficiency keys"],["key",2,"ODM's own lineage weapon line kept to a form (\"Fangs (while shifted, ...)\"), by the racial weapon's name"],["display",1,"a weapon's name in a sentence"]],
     "lib/dm/attack-blow.ts#str-eq": [["key",4,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/improvise.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/attack-blow.ts#toUpperCase": [["display",1,"ability abbreviation shown"]],
@@ -2453,7 +2277,7 @@
     "lib/dm/request-fit.ts#str-eq": [["key",2,"message part types (protocol)"]],
     "lib/dm/resource-tool-defs.ts#str-list": [["key",4,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/resource-tools.ts#re-word": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
-    "lib/dm/resource-tools.ts#str-eq": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/resource-tools.ts#str-eq": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",1,"a Metamagic option by the options list's own id name"]],
     "lib/dm/resource-tools.ts#str-key": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",1,"a learned Metamagic pick against the options list's own name (engine vocabulary)"]],
     "lib/dm/resource-tools.ts#toLowerCase": [["key",2,"resource variant (tool argument) against the engine's variant list; condition labels (engine vocabulary)"]],
     "lib/dm/rest-logic.ts#str-startsWith": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
@@ -2543,7 +2367,7 @@
     "lib/dm/spell-attack-riders.ts#re-word": [["english-source",10,"reference: SRD spell names matched whole"]],
     "lib/dm/spell-attack-riders.ts#str-eq": [["english-source",1,"reference: SRD spell names matched whole"]],
     "lib/dm/spell-aura.ts#str-eq": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
-    "lib/dm/spell-aura.ts#str-includes": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/spell-aura.ts#str-includes": [["key",4,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/spell-aura.ts#toLowerCase": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/spell-aura.ts#toUpperCase": [["display",4,"ability abbreviation shown"]],
     "lib/dm/spell-defenses.ts#str-eq": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
@@ -2955,20 +2779,8 @@
     "lib/rulebook/catalog-rows.ts#str-eq": [["key",2,"the rulebook's own page ids (adventuring-gear, tools)"]],
     "lib/rulebook/catalog-rows.ts#toLowerCase": [["english-source",8,"the bundled SRD rulebook's own Markdown (bundled data)"]],
     "lib/rulebook/crosswalk.ts#[a-z]": [["display",2,"engine keys shown as words"]],
-    "lib/rulebook/crosswalk.ts#str-eq": [
-      [
-        "key",
-        1,
-        "rulebook crosswalk key comparison"
-      ]
-    ],
-    "lib/rulebook/crosswalk.ts#str-key": [
-      [
-        "key",
-        4,
-        "page ids and engine field names"
-      ]
-    ],
+    "lib/rulebook/crosswalk.ts#str-eq": [["key", 1, "rulebook crosswalk key comparison"]],
+    "lib/rulebook/crosswalk.ts#str-key": [["key", 4, "page ids and engine field names"]],
     "lib/rulebook/crosswalk.ts#str-list": [["key",1,"page ids and engine field names"]],
     "lib/rulebook/crosswalk.ts#toLowerCase": [["display",1,"engine keys shown as words"]],
     "lib/rulebook/markdown.ts#[a-z]": [["key",3,"anchor slug, and a heading's or sidebar's explicit {#anchor} a translated book carries"]],
@@ -3151,13 +2963,7 @@
     "lib/srd/feat-grant-text.ts#re-affix": [["table-language",4,"meaning reader: a feat's or subclass feature's description (content-pack rows, and workshop feats and subclasses read by their text) parsed for what it grants"]],
     "lib/srd/feat-grant-text.ts#re-word": [["table-language",33,"meaning reader: a feat's or subclass feature's description (content-pack rows, and workshop feats and subclasses read by their text) parsed for what it grants"]],
     "lib/srd/feat-grant-text.ts#str-key": [["table-language",1,"meaning reader: a feat's or subclass feature's description (content-pack rows, and workshop feats and subclasses read by their text) parsed for what it grants"],["key",2,"tool aliases and pick kinds"]],
-    "lib/srd/feat-grant-text.ts#str-list": [
-      [
-        "key",
-        1,
-        "tool names and damage types (engine vocabulary)"
-      ]
-    ],
+    "lib/srd/feat-grant-text.ts#str-list": [["key", 1, "tool names and damage types (engine vocabulary)"]],
     "lib/srd/feat-grant-text.ts#toLowerCase": [["table-language",4,"meaning reader: a feat's or subclass feature's description (content-pack rows, and workshop feats and subclasses read by their text) parsed for what it grants"]],
     "lib/srd/feat-grant-text.ts#toUpperCase": [["display",1,"a language name title-cased"]],
     "lib/srd/feat-grants.ts#str-eq": [["english-source",1,"the grant line ODM writes"]],
@@ -3190,25 +2996,8 @@
     "lib/srd/genre-kits.ts#str-key": [["key",1,"genre class ids"]],
     "lib/srd/hit-points.ts#str-eq": [["key",1,"HP methods and feat ids"]],
     "lib/srd/hit-points.ts#str-list": [["key",1,"HP methods and feat ids"]],
-    "lib/srd/index.ts#[a-z]": [
-      [
-        "key",
-        2,
-        "race id from a race name"
-      ],
-      [
-        "key",
-        2,
-        "race id from a race name"
-      ]
-    ],
-    "lib/srd/index.ts#re-word": [
-      [
-        "key",
-        3,
-        "creature sizes"
-      ]
-    ],
+    "lib/srd/index.ts#[a-z]": [["key", 2, "race id from a race name"], ["key", 2, "race id from a race name"]],
+    "lib/srd/index.ts#re-word": [["key", 3, "creature sizes"]],
     "lib/srd/index.ts#str-eq": [["key",2,"creature sizes"],["key",2,"a lineage's size pick: its variant group label and the size it names"]],
     "lib/srd/index.ts#toLowerCase": [["key",5,"race id from a race name; class id"],["key",3,"race ids from a race name, and the size ODM's own \"Size (Small)\" pick names"]],
     "lib/srd/index.ts#toUpperCase": [["display",4,"ability abbreviation shown"]],
@@ -3606,9 +3395,9 @@
     "lib/addons/manifest-parts.ts#str-key": [["key",1,"the common modifies names, keys of a fixed table"]],
     "app/campaigns/[campaignId]/AddonBoardView.tsx#str-list": [["key",1,"native input message kinds gated while a native panel or dialog is active"]],
     "app/campaigns/[campaignId]/AddonBoardView.tsx#str-eq": [["key",1,"fixed CSS visibility value gates native input behind an open visible dialog"]],
-    "lib/battlemap/area-shape.ts#re-word": [["table-language",5,"meaning reader: an ability's range and area read from its text (pack rows, and the traits a workshop author writes)"],["english-source",1,"the content pack's spell text: whether a blast lets its caster choose the creatures it catches (\"of your choice\", \"you choose\"), issue 570"]],
-    "lib/battlemap/area-shape.ts#str-eq": [["table-language",1,"meaning reader: an ability's range and area read from its text (pack rows, and the traits a workshop author writes)"]],
-    "lib/battlemap/area-shape.ts#toLowerCase": [["table-language",3,"meaning reader: an ability's range and area read from its text (pack rows, and the traits a workshop author writes)"]],
+    "lib/battlemap/area-shape.ts#re-word": [["table-language",5,"meaning reader: an ability's range and area read from its text (pack rows, and the traits a workshop author writes)"],["english-source",1,"the content pack's spell text: whether a blast lets its caster choose the creatures it catches (\"of your choice\", \"you choose\"), issue 570"],["english-source",2,"the content pack's spell text: how many cubes an area lays and that they touch (\"up to ten 10-foot cubes\", \"adjacent to the face of another cube\")"]],
+    "lib/battlemap/area-shape.ts#str-eq": [["table-language",1,"meaning reader: an ability's range and area read from its text (pack rows, and the traits a workshop author writes)"],["key",1,"the shape word the pattern matched, one of the engine's own"]],
+    "lib/battlemap/area-shape.ts#toLowerCase": [["table-language",3,"meaning reader: an ability's range and area read from its text (pack rows, and the traits a workshop author writes)"],["english-source",2,"the content pack's spell text: how many cubes an area lays and that they touch (\"up to ten 10-foot cubes\", \"adjacent to the face of another cube\")"]],
     "lib/battlemap/area-shape.ts#str-key": [["english-source",1,"reference: SRD spell and ability names with their areas"]],
     "lib/battlemap/hand-area.ts#toLowerCase": [["key",1,"a spell's damage type (engine vocabulary), keying the colour its blast is drawn in"]],
     "lib/battlemap/hand-area.ts#str-key": [["key",1,"a spell's damage type (engine vocabulary), keying the colour its blast is drawn in"]],
@@ -3628,13 +3417,7 @@
     "lib/srd/racial-grants.ts#str-list": [["key",1,"the spellcasting abilities a racial spell group may name"]],
     "lib/srd/feat-spells.ts#str-eq": [["key",1,"an ASI choice's mode, as stored (\"feat\")"],["key",1,"a rest the pattern above captured (long or short)"],["english-source",1,"the feature line the engine writes (\"Free cast (short rest): X (Y)\")"]],
     "lib/content/species-spells.ts#str-eq": [["key",2,"a species spell row's rest, as stored (\"long\", \"short\")"]],
-    "lib/srd/species-spell-view.ts#toUpperCase": [
-      [
-        "display",
-        2,
-        "a spell's note capitalised for the sheet"
-      ]
-    ],
+    "lib/srd/species-spell-view.ts#toUpperCase": [["display", 2, "a spell's note capitalised for the sheet"]],
     "app/workshop/homebrew/SpeciesSpellFields.tsx#str-eq": [["key",1,"a species spell row's rest, as stored"]],
     "app/workshop/homebrew/SpeciesSpellFields.tsx#str-list": [["key",1,"the rests a spell's uses come back on, as stored"]],
     "lib/pdf-import/ai-logic.ts#toLowerCase": [["key",3,"a spell school and the model's fixed answers, folded to the stored form"]],
@@ -3883,18 +3666,11 @@
     "lib/dm/arc.ts#\\b": [["key",1,"model verdict token (YES/NO protocol)"]],
     "lib/dm/attack-rules.ts#\\b": [["table-language",2,"meaning reader: undead and fiend words read in an enemy's name when its block carries no type (legacy rows)"],["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/cast-slot-choice.ts#\\b": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
-    "lib/dm/caster-features.ts#\\b": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/claims-logic.ts#\\b": [["english-extra",6,"the English words of a player's that only declare an action or a bonus action (ENGLISH_DECLARES, ENGLISH_TURN_WORDS), read only at an English table (claims.ts readTurnEndInWords): a reader's turn_over claim on them ends nothing (issue 966); words in any other language stay the reader's"],["english-extra",10,"the plain English ways a player ends their turn and the words that keep it open (ENGLISH_ENDS_TURN, ENGLISH_NOT_YET), read only at an English table (claims.ts readTurnEndInWords); the reader's turn_over claim reads a player's words in every language, this only catches what a small reader missed"],["english-extra",16,"a net for a small model's English talk about its tool calls and the story arc's beats (ENGLISH_META_SENTENCE), read only at an English table (metaQuotes); the reader's aside claims cut that talk in every language, this only catches what a small reader missed"],["english-source",1,"the action-line and table-note formats ODM itself writes (\"[Name | attempt]\", \"[Table note]\") echoed back"],["english-extra",2,"the English words that end a turn (OWN_TURN_ENDS), read in a clause that tells the acting character the turn is theirs, only at an English table (narration-guard.ts readNarration): a reader's turn_over claim on \"It is your turn.\" hands nothing on (issues 1099 and 1101); englishOwnTurn's own words are read at Unicode word edges (text-logic.ts WORD_CHAR and namesPattern), words in any other language stay the reader's, and a fight's own opening is held by claims.ts turnOverFor at every table"],["english-extra",1,"a turn 'of' or 'toward' something after the English end-of-turn phrase (TURN_AS_MOTION): the swing or the pivot, which ends nothing; a miss costs the reader's reading alone, as at any other table (arc run 2026-12-26, F48)"],["english-extra",16,"onlySeen: the English words of sight or heading in an arrival claim's quote and of the party moving in its sentence (SEEN_OR_HEADED, PARTY_MOVES), read only of a quote the reader gave as an arrival; a quote in another language matches nothing, so the claim stands as the reader's alone"]],
     "lib/dm/claims-logic.ts#str-alt": [["table-language",1,"coinFigure: the fixed lists of words for coin and of harm or healing in every table language (COIN_NOUNS, COIN_METALS, HARM_STEMS), read only of a quote the reader gave as a damage or healing figure; a miss leaves the reader's claim standing as it did before"]],
     "lib/dm/claims-logic.ts#RegExp i": [["table-language",3,"coinFigure: words for coin beside a figure (COIN_NOUNS, COIN_METALS) and words of harm or healing (HARM_STEMS), in every table language; a figure so counted is a purse's, never a damage or healing claim, and a miss only means the reader's claim stands as it did before"],["table-language",1,"experienceFigure: the reward's name after a figure (\"25 Erfahrungspunkte\", \"40 XP\", \"30 points d'expérience\"), German, French, Spanish and English stems with their short forms (EP, XP, PX); a figure so named is never a damage or healing claim, and a table language with other words keeps the reader's claim as before"],["english-extra",1,"the English words that tell the acting character the turn is theirs (englishOwnTurn, OWN_TURN_ENDS: \"It is your turn.\", \"Jason, you're up.\"), read only at an English table (narration-guard.ts readNarration): a reader's turn_over claim on them hands nothing on (issues 1099 and 1101); words in any other language stay the reader's, and a fight's own opening is held by claims.ts turnOverFor at every table"],["english-extra",1,"namedDone: a player's English words that end their character's turn by the character's name (\"Vyrrath is done.\"), read only at an English table beside the reader (player-word.ts playerEndsTurnInWords, claims.ts readTurnEndInWords): a miss costs what any other phrasing pays, the reader's reading or the End turn button"]],
     "lib/dm/combatant-targets.ts#\\w": [["key",2,"tool parameter names (target..., second...Id, against...Id)"]],
-    "lib/dm/damage-logic.ts#\\b": [
-      [
-        "english-source",
-        12,
-        "a block's resistance line (pack rows; the workshop writes it from its toggles)"
-      ]
-    ],
+    "lib/dm/damage-logic.ts#\\b": [["english-source", 12, "a block's resistance line (pack rows; the workshop writes it from its toggles)"]],
     "lib/dm/enemy-attack.ts#\\b": [["key",1,"the engine's own damage breakdown"]],
     "lib/dm/enemy-damage.ts#\\b": [["key",4,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/enemy-defenses.ts#\\b": [["key",2,"damage types"]],
@@ -4017,8 +3793,8 @@
     "lib/worlds/plugin-filter.ts#\\w": [["display",1,"genre id title-cased"]],
     "lib/workshop/bundle.ts#\\w": [["key",1,"the portable \"homebrew:@kind:Name\" ref"]],
     "lib/srd/magic-item-value.ts#\\b": [["english-source",2,"a spell scroll's level and a bare Spell Scroll row's name, as the content pack writes them"]],
-    "lib/battlemap/area-shape.ts#\\b": [["table-language",5,"meaning reader: an ability's range and area read from its text (pack rows, and the traits a workshop author writes)"],["english-source",2,"the content pack's spell text: whether a blast lets its caster choose the creatures it catches (\"of your choice\", \"you choose\"), issue 570"]],
-    "lib/battlemap/area-shape.ts#\\w": [["table-language",1,"meaning reader: an ability's range and area read from its text (pack rows, and the traits a workshop author writes)"]],
+    "lib/battlemap/area-shape.ts#\\b": [["table-language",5,"meaning reader: an ability's range and area read from its text (pack rows, and the traits a workshop author writes)"],["english-source",2,"the content pack's spell text: whether a blast lets its caster choose the creatures it catches (\"of your choice\", \"you choose\"), issue 570"],["english-source",4,"the content pack's spell text: how many cubes an area lays and that they touch (\"up to ten 10-foot cubes\", \"adjacent to the face of another cube\")"]],
+    "lib/battlemap/area-shape.ts#\\w": [["table-language",1,"meaning reader: an ability's range and area read from its text (pack rows, and the traits a workshop author writes)"],["english-source",1,"the content pack's spell text: how many cubes an area lays and that they touch (\"up to ten 10-foot cubes\", \"adjacent to the face of another cube\")"]],
     "lib/pdf-import/draft-logic.ts#\\b": [["english-source",13,"a published adventure's printed English read by the import's layout pass (stat-block labels and lines, headings, room keys, captions, read-aloud cues); a book in another language still lands as the GM's lore, with fewer records"]],
     "lib/pdf-import/foreign-statblock-logic.ts#\\b": [["english-source",82,"another system's printed stat-block English (B/X and Old-School Essentials lines, Pathfinder and d20 labels) read into SRD 5.1 numbers"]],
     "lib/pdf-import/reading.ts#\\b": [["key",2,"an id's shape"]],
@@ -4159,459 +3935,75 @@
     "lib/inventory-art-logic.ts#re-word": [["english-source",1,"staff, wand and rod prefixes of the resolved English magic-item catalog name select its focus painting"],["english-extra",5,"wooden shield, potion, scroll and rope painting aliases and the of/de/du/des connector after a leading form word, after locale-aware equipment resolution; an unmatched name retains its category icon and no mechanics depend on the painting"]],
     "lib/inventory-art-logic.ts#str-key": [["english-extra",2,"physical-form and gear painting aliases after locale-aware canonical item matching; unidentified loot is excluded, and a name with no painting keeps its category icon without changing rules or identity"]],
     "lib/i18n/locale.ts#str-key": [["key",1,"the interface's own language codes and BCP 47 tags (protocol), never a record's name or words a person wrote"]],
-    "lib/i18n/locale.ts#toLowerCase": [
-      [
-        "key",
-        2,
-        "locale tag normalization"
-      ]
-    ],
+    "lib/i18n/locale.ts#toLowerCase": [["key", 2, "locale tag normalization"]],
     "lib/i18n/translate.ts#str-list": [["key",1,"the interface's own language codes and BCP 47 tags (protocol), never a record's name or words a person wrote"]],
-    "lib/i18n/translate.ts#[a-z]": [
-      [
-        "key",
-        1,
-        "gettext placeholder/plural token pattern"
-      ]
-    ],
-    "lib/i18n/translate.ts#str-eq": [
-      [
-        "key",
-        1,
-        "locale code comparison"
-      ]
-    ],
-    "app/campaigns/[campaignId]/MonsterFields.tsx#[a-z]": [
-      [
-        "display",
-        1,
-        "capitalize each word for display"
-      ]
-    ],
-    "app/characters/builder/CardText.tsx#toUpperCase": [
-      [
-        "display",
-        1,
-        "ability code display"
-      ]
-    ],
-    "lib/battlemap/hand-play.ts#toLowerCase": [
-      [
-        "key",
-        1,
-        "a save ability's code, lowered to look up its abbreviation"
-      ]
-    ],
-    "app/create-campaign/titles.ts#toUpperCase": [
-      [
-        "display",
-        1,
-        "capitalizing the first letter of a generated campaign title"
-      ]
-    ],
-    "app/workshop/homebrew/SpeciesChoiceFields.tsx#toUpperCase": [
-      [
-        "display",
-        1,
-        "capitalizing the first letter of a species choice label"
-      ]
-    ],
-    "app/workshop/homebrew/SubclassChoiceFields.tsx#toUpperCase": [
-      [
-        "display",
-        1,
-        "capitalizing the first letter of a damage type label"
-      ]
-    ],
-    "lib/messages-logic.ts#\\w": [
-      [
-        "key",
-        1,
-        "message template placeholder pattern"
-      ]
-    ],
-    "lib/srd/index.ts#str-list": [
-      [
-        "english-source",
-        1,
-        "SRD English terms list"
-      ]
-    ],
-    "app/characters/builder/abilityGains.ts#re-word": [
-      [
-        "english-source",
-        1,
-        "SRD ability gain text pattern"
-      ]
-    ],
-    "app/api/campaigns/[campaignId]/actions/route.ts#str-startsWith": [
-      [
-        "key",
-        1,
-        "action route prefix check"
-      ]
-    ],
-    "app/campaigns/[campaignId]/AfterRollCard.tsx#str-case": [
-      [
-        "key",
-        2,
-        "roll card kind switch cases"
-      ]
-    ],
-    "app/campaigns/[campaignId]/AfterRollCard.tsx#re-word": [
-      [
-        "english-source",
-        4,
-        "roll card text patterns"
-      ]
-    ],
-    "lib/battlemap/condition-rules.ts#str-list": [
-      [
-        "key",
-        1,
-        "condition names list (engine vocabulary)"
-      ]
-    ],
-    "app/campaigns/[campaignId]/DmEncounterPrepPanel.tsx#re-word": [
-      [
-        "key",
-        1,
-        "encounter prep pattern"
-      ]
-    ],
-    "app/characters/builder/CardText.tsx#str-list": [
-      [
-        "english-source",
-        14,
-        "SRD card text English terms"
-      ]
-    ],
-    "app/characters/builder/CardText.tsx#str-eq": [
-      [
-        "english-source",
-        4,
-        "SRD card text English comparisons"
-      ]
-    ],
+    "lib/i18n/translate.ts#[a-z]": [["key", 1, "gettext placeholder/plural token pattern"]],
+    "lib/i18n/translate.ts#str-eq": [["key", 1, "locale code comparison"]],
+    "app/campaigns/[campaignId]/MonsterFields.tsx#[a-z]": [["display", 1, "capitalize each word for display"]],
+    "app/characters/builder/CardText.tsx#toUpperCase": [["display", 1, "ability code display"]],
+    "lib/battlemap/hand-play.ts#toLowerCase": [["key", 1, "a save ability's code, lowered to look up its abbreviation"]],
+    "app/create-campaign/titles.ts#toUpperCase": [["display", 1, "capitalizing the first letter of a generated campaign title"]],
+    "app/workshop/homebrew/SpeciesChoiceFields.tsx#toUpperCase": [["display", 1, "capitalizing the first letter of a species choice label"]],
+    "app/workshop/homebrew/SubclassChoiceFields.tsx#toUpperCase": [["display", 1, "capitalizing the first letter of a damage type label"]],
+    "lib/messages-logic.ts#\\w": [["key", 1, "message template placeholder pattern"]],
+    "lib/srd/index.ts#str-list": [["english-source", 1, "SRD English terms list"]],
+    "app/characters/builder/abilityGains.ts#re-word": [["english-source", 1, "SRD ability gain text pattern"]],
+    "app/api/campaigns/[campaignId]/actions/route.ts#str-startsWith": [["key", 1, "action route prefix check"]],
+    "app/campaigns/[campaignId]/AfterRollCard.tsx#str-case": [["key", 2, "roll card kind switch cases"]],
+    "app/campaigns/[campaignId]/AfterRollCard.tsx#re-word": [["english-source", 4, "roll card text patterns"]],
+    "lib/battlemap/condition-rules.ts#str-list": [["key", 1, "condition names list (engine vocabulary)"]],
+    "app/campaigns/[campaignId]/DmEncounterPrepPanel.tsx#re-word": [["key", 1, "encounter prep pattern"]],
+    "app/characters/builder/CardText.tsx#str-list": [["english-source", 14, "SRD card text English terms"]],
+    "app/characters/builder/CardText.tsx#str-eq": [["english-source", 4, "SRD card text English comparisons"]],
     "app/characters/builder/CardText.tsx#re-word": [["english-source",8,"SRD card text patterns"],["english-source",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."],["english-source",1,"the fixed Choose label for repeated signed bonuses on a Chinese builder card"]],
-    "app/characters/builder/steps/CallingSetup.tsx#re-word": [
-      [
-        "english-source",
-        1,
-        "calling setup text pattern"
-      ]
-    ],
-    "lib/gender.ts#str-key": [
-      [
-        "key",
-        1,
-        "gender key lookup table"
-      ]
-    ],
-    "lib/dm/damage-logic.ts#str-key": [
-      [
-        "key",
-        1,
-        "damage type key lookup table"
-      ]
-    ],
-    "lib/srd/index.ts#str-key": [
-      [
-        "key",
-        1,
-        "SRD table key lookup"
-      ]
-    ],
-    "lib/dm/faction-logic.ts#str-key": [
-      [
-        "key",
-        1,
-        "faction attitude key lookup"
-      ]
-    ],
-    "lib/battlemap/skins.ts#str-key": [
-      [
-        "key",
-        1,
-        "battlemap skin key lookup"
-      ]
-    ],
-    "lib/dm/personality-labels.ts#str-key": [
-      [
-        "key",
-        1,
-        "GM personality key lookup"
-      ]
-    ],
-    "lib/battlemap/hand-display.ts#str-key": [
-      ["key", 1, "the Level Up add-on's two tracks, by name (engine vocabulary)"],
-      [
-        "key",
-        3,
-        "hand display key lookup tables"
-      ],
-      [
-        "key",
-        1,
-        "a spell effect word a sheet keeps (blessed, hasted), keyed to the spell that lays it so the spells table names it (EFFECT_SPELL)"
-      ]
-    ],
-    "lib/battlemap/hand-summon.ts#str-key": [
-      [
-        "key",
-        1,
-        "hand summon key lookup"
-      ]
-    ],
-    "app/campaigns/[campaignId]/AfterRollCard.tsx#str-key": [
-      [
-        "key",
-        1,
-        "after roll card key lookup"
-      ]
-    ],
-    "lib/battlemap/hand.ts#str-key": [
-      [
-        "key",
-        1,
-        "hand action key lookup"
-      ]
-    ],
-    "app/campaigns/[campaignId]/DmActionFields.tsx#str-key": [
-      [
-        "key",
-        1,
-        "DM action fields key lookup"
-      ]
-    ],
-    "app/campaigns/[campaignId]/DmOddsPanel.tsx#str-key": [
-      [
-        "key",
-        1,
-        "DM odds panel key lookup"
-      ]
-    ],
-    "components/AttractionPicker.tsx#str-key": [
-      [
-        "key",
-        1,
-        "attraction picker key lookup"
-      ]
-    ],
-    "app/workshop/cast/NpcEditorFields.tsx#str-key": [
-      [
-        "key",
-        1,
-        "NPC editor fields key lookup"
-      ]
-    ],
-    "app/campaigns/[campaignId]/DmEncounterPrepPanel.tsx#str-key": [
-      [
-        "key",
-        1,
-        "DM encounter prep panel key lookup"
-      ]
-    ],
-    "components/rulebook/RulebookContents.tsx#str-key": [
-      [
-        "key",
-        2,
-        "rulebook contents key lookups"
-      ]
-    ],
-    "app/workshop/bestiary/monster-folds.ts#str-key": [
-      [
-        "key",
-        1,
-        "monster folds key lookup"
-      ]
-    ],
-    "app/campaigns/[campaignId]/MonsterKitFields.tsx#str-key": [
-      [
-        "key",
-        1,
-        "monster kit fields key lookups"
-      ]
-    ],
-    "app/campaigns/[campaignId]/MonsterFields.tsx#str-key": [
-      [
-        "key",
-        2,
-        "monster fields key lookups"
-      ]
-    ],
-    "app/characters/builder/AbilityText.tsx#str-key": [
-      [
-        "key",
-        1,
-        "ability text key lookup"
-      ]
-    ],
-    "app/characters/builder/steps/AbilitiesStep.tsx#str-key": [
-      [
-        "key",
-        1,
-        "abilities step key lookup"
-      ]
-    ],
-    "app/characters/builder/steps/AncestryStep.tsx#str-key": [
-      [
-        "key",
-        1,
-        "ancestry step key lookup"
-      ]
-    ],
-    "app/characters/builder/levelProgression.ts#str-key": [
-      [
-        "key",
-        1,
-        "level progression key lookup"
-      ]
-    ],
-    "app/characters/builder/CharacterBuilder.tsx#str-key": [
-      [
-        "key",
-        1,
-        "character builder key lookup"
-      ]
-    ],
-    "lib/characters/hero-tips.ts#str-key": [
-      [
-        "key",
-        1,
-        "hero tips key lookup"
-      ]
-    ],
+    "app/characters/builder/steps/CallingSetup.tsx#re-word": [["english-source", 1, "calling setup text pattern"]],
+    "lib/gender.ts#str-key": [["key", 1, "gender key lookup table"]],
+    "lib/dm/damage-logic.ts#str-key": [["key", 1, "damage type key lookup table"]],
+    "lib/srd/index.ts#str-key": [["key", 1, "SRD table key lookup"]],
+    "lib/dm/faction-logic.ts#str-key": [["key", 1, "faction attitude key lookup"]],
+    "lib/battlemap/skins.ts#str-key": [["key", 1, "battlemap skin key lookup"]],
+    "lib/dm/personality-labels.ts#str-key": [["key", 1, "GM personality key lookup"]],
+    "lib/battlemap/hand-display.ts#str-key": [["key", 1, "the Level Up add-on's two tracks, by name (engine vocabulary)"], ["key", 3, "hand display key lookup tables"], ["key", 1, "a spell effect word a sheet keeps (blessed, hasted), keyed to the spell that lays it so the spells table names it (EFFECT_SPELL)"]],
+    "lib/battlemap/hand-summon.ts#str-key": [["key", 1, "hand summon key lookup"]],
+    "app/campaigns/[campaignId]/AfterRollCard.tsx#str-key": [["key", 1, "after roll card key lookup"]],
+    "lib/battlemap/hand.ts#str-key": [["key", 1, "hand action key lookup"]],
+    "app/campaigns/[campaignId]/DmActionFields.tsx#str-key": [["key", 1, "DM action fields key lookup"]],
+    "app/campaigns/[campaignId]/DmOddsPanel.tsx#str-key": [["key", 1, "DM odds panel key lookup"]],
+    "components/AttractionPicker.tsx#str-key": [["key", 1, "attraction picker key lookup"]],
+    "app/workshop/cast/NpcEditorFields.tsx#str-key": [["key", 1, "NPC editor fields key lookup"]],
+    "app/campaigns/[campaignId]/DmEncounterPrepPanel.tsx#str-key": [["key", 1, "DM encounter prep panel key lookup"]],
+    "components/rulebook/RulebookContents.tsx#str-key": [["key", 2, "rulebook contents key lookups"]],
+    "app/workshop/bestiary/monster-folds.ts#str-key": [["key", 1, "monster folds key lookup"]],
+    "app/campaigns/[campaignId]/MonsterKitFields.tsx#str-key": [["key", 1, "monster kit fields key lookups"]],
+    "app/campaigns/[campaignId]/MonsterFields.tsx#str-key": [["key", 2, "monster fields key lookups"]],
+    "app/characters/builder/AbilityText.tsx#str-key": [["key", 1, "ability text key lookup"]],
+    "app/characters/builder/steps/AbilitiesStep.tsx#str-key": [["key", 1, "abilities step key lookup"]],
+    "app/characters/builder/steps/AncestryStep.tsx#str-key": [["key", 1, "ancestry step key lookup"]],
+    "app/characters/builder/levelProgression.ts#str-key": [["key", 1, "level progression key lookup"]],
+    "app/characters/builder/CharacterBuilder.tsx#str-key": [["key", 1, "character builder key lookup"]],
+    "lib/characters/hero-tips.ts#str-key": [["key", 1, "hero tips key lookup"]],
     "app/workshop/homebrew/ItemEffectFields.tsx#str-key": [["key",1,"item effect fields key lookup"],["key",1,"a situational bonus's label by its applies pick"]],
-    "components/DeviceSettings.tsx#str-key": [
-      [
-        "key",
-        1,
-        "device settings key lookup"
-      ]
-    ],
-    "lib/content/names.ts#\\b": [
-      [
-        "key",
-        24,
-        "plural/suffix normalization for English SRD name lookup in names.ts"
-      ]
-    ],
-    "lib/content/names.ts#re-word": [
-      [
-        "key",
-        11,
-        "plural/suffix normalization for English SRD name lookup in names.ts"
-      ]
-    ],
-    "lib/content/names.ts#re-affix": [
-      [
-        "key",
-        1,
-        "affix stripping for English SRD name lookup in names.ts"
-      ]
-    ],
-    "lib/roll-labels.ts#str-indexOf": [
-      [
-        "display",
-        2,
-        "display-only roll label formatting in roll-labels.ts"
-      ]
-    ],
-    "app/characters/builder/steps/ClassChoices.tsx#re-word": [
-      [
-        "display",
-        4,
-        "display-only tool grant category formatting in ClassChoices.tsx"
-      ]
-    ],
-    "app/characters/builder/steps/ClassChoices.tsx#str-split": [
-      [
-        "display",
-        1,
-        "display-only tool grant category splitting in ClassChoices.tsx"
-      ]
-    ],
-    "app/campaigns/[campaignId]/CardReturnedNote.tsx#re-word": [
-      [
-        "display",
-        2,
-        "display-only translation of DB-stored English reach/range refusal lines in CardReturnedNote.tsx"
-      ]
-    ],
-    "app/campaigns/[campaignId]/MessageParts.tsx#\\b": [
-      [
-        "display",
-        2,
-        "display-only calendar year/day boundary in translateCalendarClause"
-      ]
-    ],
+    "components/DeviceSettings.tsx#str-key": [["key", 1, "device settings key lookup"]],
+    "lib/content/names.ts#\\b": [["key", 24, "plural/suffix normalization for English SRD name lookup in names.ts"]],
+    "lib/content/names.ts#re-word": [["key", 11, "plural/suffix normalization for English SRD name lookup in names.ts"]],
+    "lib/content/names.ts#re-affix": [["key", 1, "affix stripping for English SRD name lookup in names.ts"]],
+    "lib/roll-labels.ts#str-indexOf": [["display", 2, "display-only roll label formatting in roll-labels.ts"]],
+    "app/characters/builder/steps/ClassChoices.tsx#re-word": [["display", 4, "display-only tool grant category formatting in ClassChoices.tsx"]],
+    "app/characters/builder/steps/ClassChoices.tsx#str-split": [["display", 1, "display-only tool grant category splitting in ClassChoices.tsx"]],
+    "app/campaigns/[campaignId]/CardReturnedNote.tsx#re-word": [["display", 2, "display-only translation of DB-stored English reach/range refusal lines in CardReturnedNote.tsx"]],
+    "app/campaigns/[campaignId]/MessageParts.tsx#\\b": [["display", 2, "display-only calendar year/day boundary in translateCalendarClause"]],
     "app/campaigns/[campaignId]/MessageParts.tsx#re-word": [["display",89,"display-only translation of DB-stored English system note and player action templates"],["display",9,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
-    "app/campaigns/[campaignId]/MessageParts.tsx#re-affix": [
-      [
-        "display",
-        1,
-        "display-only plural suffix stripping for duration unit translation in MessageParts.tsx"
-      ]
-    ],
-    "app/campaigns/[campaignId]/MessageParts.tsx#str-startsWith": [
-      [
-        "display",
-        1,
-        "display-only: whether the split and the joining lines came back in English (no translation for them), so the server's own sentence is shown"
-      ]
-    ],
+    "app/campaigns/[campaignId]/MessageParts.tsx#re-affix": [["display", 1, "display-only plural suffix stripping for duration unit translation in MessageParts.tsx"]],
+    "app/campaigns/[campaignId]/MessageParts.tsx#str-startsWith": [["display", 1, "display-only: whether the split and the joining lines came back in English (no translation for them), so the server's own sentence is shown"]],
     "app/campaigns/[campaignId]/MessageParts.tsx#str-eq": [["display",27,"display-only translation of DB-stored English system note and player action templates"],["display",1,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
-    "app/campaigns/[campaignId]/MessageParts.tsx#str-key": [
-      [
-        "display",
-        1,
-        "display-only condition word lookup in translateConditionWord"
-      ]
-    ],
+    "app/campaigns/[campaignId]/MessageParts.tsx#str-key": [["display", 1, "display-only condition word lookup in translateConditionWord"]],
     "app/campaigns/[campaignId]/MessageParts.tsx#str-list": [["display",4,"display-only calendar day/month/part/season word lists in translateCalendarClause"],["display",5,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
-    "components/SceneTitle.tsx#re-word": [
-      [
-        "display",
-        3,
-        "display-only translation of Chapter/Act/End of Act title card labels in SceneTitle.tsx"
-      ]
-    ],
-    "app/characters/builder/steps/CallingStep.tsx#str-key": [
-      [
-        "key",
-        1,
-        "display-only role filter label lookup in CallingStep.tsx"
-      ]
-    ],
-    "app/characters/builder/EquipmentSection.tsx#\\b": [
-      [
-        "display",
-        2,
-        "display-only AC label replacement in suggestion notes in EquipmentSection.tsx"
-      ]
-    ],
-    "app/characters/builder/EquipmentSection.tsx#re-affix": [
-      [
-        "display",
-        1,
-        "display-only AC label replacement in suggestion notes in EquipmentSection.tsx"
-      ]
-    ],
-    "lib/embedding-language-text.ts#\\w": [
-      [
-        "key",
-        1,
-        "placeholder variable interpolation in passthrough fallback in embedding-language-text.ts"
-      ]
-    ],
-    "components/sheet/paperdoll-logic.ts#\\w": [
-      [
-        "key",
-        1,
-        "placeholder variable interpolation in passthrough fallback in paperdoll-logic.ts"
-      ]
-    ],
+    "components/SceneTitle.tsx#re-word": [["display", 3, "display-only translation of Chapter/Act/End of Act title card labels in SceneTitle.tsx"]],
+    "app/characters/builder/steps/CallingStep.tsx#str-key": [["key", 1, "display-only role filter label lookup in CallingStep.tsx"]],
+    "app/characters/builder/EquipmentSection.tsx#\\b": [["display", 2, "display-only AC label replacement in suggestion notes in EquipmentSection.tsx"]],
+    "app/characters/builder/EquipmentSection.tsx#re-affix": [["display", 1, "display-only AC label replacement in suggestion notes in EquipmentSection.tsx"]],
+    "lib/embedding-language-text.ts#\\w": [["key", 1, "placeholder variable interpolation in passthrough fallback in embedding-language-text.ts"]],
+    "components/sheet/paperdoll-logic.ts#\\w": [["key", 1, "placeholder variable interpolation in passthrough fallback in paperdoll-logic.ts"]],
     "lib/dm/quest-logic.ts#str-key": [["key",1,"JOURNAL_STATUS: a quest's stored status picks the catalog key its line is shown with"]],
     "lib/language/text-logic.ts#toLocaleLowerCase": [["human",1,"An explicit arrival in the four table languages checked against the committed map; no record resolved"],["human",1,"Apply Turkish case to Turkish prose"]],
     "lib/language/text-logic.ts#\\b": [["human",20,"An explicit arrival in the four table languages checked against the committed map; no record resolved"]],
@@ -4996,6 +4388,24 @@
     "lib/battlemap/declared-positions-logic.ts#re-word": [["english-extra",23,"the English placing words and feature nouns of where a combatant says they stand as a fight opens (readDeclaredPositions): an extra over the travel formation that places every table's tokens; unread, the formation stands as it did for every table (arc run 2026-12-26, F78)"]],
     "app/api/campaigns/[campaignId]/encounter/end-turn/route.ts#re-word": [["english-source",1,"the engine's own English refusal sentence (own-line-waits-logic.ts endTurnAnsweringLine), matched whole to carry it into the reader's language"]],
     "app/campaigns/[campaignId]/TurnAnswering.tsx#str-eq": [["key",1,"the GM status's fixed states"]],
-    "lib/dm/direct-card-logic.ts#str-eq": [["key",2,"a transcript row's author type, a tool's own name and the engine's own statuses: the server's vocabulary, the same at every table (arc run 2026-12-26, the turn loop)"]]
+    "lib/dm/direct-card-logic.ts#str-eq": [["key",2,"a transcript row's author type, a tool's own name and the engine's own statuses: the server's vocabulary, the same at every table (arc run 2026-12-26, the turn loop)"]],
+    "lib/dm/gear-finish.ts#toUpperCase": [["display", 1, "ability abbreviation shown"]],
+    "lib/srd/item-families.ts#\\w": [["english-source", 4, "the giants, damage types and dragons in the item table's own English names (magic-items.json), never what a person wrote"]],
+    "lib/srd/item-families.ts#re-word": [["english-source", 6, "the item table's own English names sorted into the families the SRD prints them under"]],
+    "lib/srd/item-families.ts#str-replace": [["english-source", 2, "a potion's kind worded from its belt's or ring's own table name, to be shown"]],
+    "lib/srd/item-families.ts#str-key": [["english-source", 1, "the SRD's family names, against a row's name or the srdName a line in any language carries"]],
+    "lib/battlemap/area-shape.ts#str-list": [["english-source",1,"the number words of the pack's spell text, two to ten, for how many cubes an area lays"]],
+    "lib/dm/slotless-casts-logic.ts#\\b": [["key",2,"ODM's own feature names and their format (\"Signature Spells: Fireball, Counterspell\")"]],
+    "lib/dm/slotless-casts-logic.ts#re-word": [["key",2,"ODM's own feature names and their format (\"Signature Spells: Fireball, Counterspell\")"]],
+    "lib/dm/mt-srd-metamagic-logic.ts#str-list": [["key",1,"the six damage types Transmuted Spell changes between, the engine's own damage type words"]],
+    "lib/srd/glib-tongue.ts#str-eq": [["key",1,"the ability id a check is rolled with"]],
+    "lib/dm/cure-spell.ts#re-word": [["key",1,"the words a cure's variant names Contact Other Plane's insanity by, beside the label the engine stores"]],
+    "lib/dm/attack-blow.ts#str-includes": [["key",1,"a condition label the engine itself lays (Ray of Enfeeblement)"]],
+    "lib/dm/enemy-casting.ts#str-eq": [["key",1,"the casting time in the spell's facts, a fixed word"]],
+    "lib/dm/attack-features.ts#toLowerCase": [["key",1,"a pact weapon's SRD weapon name as a proficiency key"]],
+    "lib/dm/requested-save.ts#str-list": [["key",1,"the six save ability codes a requested save is read as (str to cha)"]],
+    "lib/dm/save-reroll-logic.ts#str-eq": [["key",2,"ODM's own resource ids (indomitable, ki)"]],
+    "lib/dm/self-spell.ts#re-word": [["english-source",1,"the SRD's \"saving throw\" in a spell's own English text: a spell of range Self that asks others for one turns on them"]],
+    "lib/dm/unarmed-hit.ts#str-eq": [["key",1,"ODM's own weapon name of an unarmed strike"]]
   }
 }

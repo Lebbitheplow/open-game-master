@@ -2,6 +2,7 @@ import type { EnemyAttack, EnemyStats } from "@/lib/bestiary/statblock";
 import { deriveCr } from "@/lib/bestiary/derive-cr";
 import { spellDamageFor } from "@/lib/content";
 import { resolveAttackWeapon, weaponAttackProfile } from "@/lib/dm/attack-logic";
+import { swingBasis } from "@/lib/dm/attack-features";
 import { stepCr, supportHandicap, type Vitals } from "@/lib/dm/departure-logic";
 import { PACT, type SlotPool, type Wear } from "@/lib/dm/return-wear-logic";
 import { computeSheetDerived } from "@/lib/srd";
@@ -98,7 +99,8 @@ function bestAttack(sheet: SheetForStats): { attack: EnemyAttack; sneak: number 
   const resolved = resolveAttackWeapon(sheet.equipment, sheet.proficiencies.weapons, undefined);
   // What the sheet's worn items add, as its own swing has it (a pair of
   // wraps, Bracers of Archery): rated without them, the block read weaker.
-  const profile = weaponAttackProfile(derived, sheet.proficiencies.weapons, resolved, { riders, worn: magicItemRiders(sheet.equipment, sheet).weaponRiders });
+  const basis = swingBasis({ ...sheet, conditions: [], resources: {}, classes: sheet.classes ?? [], feats: sheet.feats ?? [] }, resolved, derived);
+  const profile = weaponAttackProfile(basis.derived, basis.weapons, basis.resolved, { riders, worn: magicItemRiders(sheet.equipment, sheet).weaponRiders });
   return {
     attack: {
       name: profile.weapon,

@@ -49,6 +49,8 @@ import { rollEnemySave } from "@/lib/dm/forced-save";
 import { dieParts, dieSaid, foeTarget, nameTarget, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { currentActor, turnInHand } from "@/lib/dm/acting-party";
 import { textKey } from "@/lib/language/text-logic";
+import { HURLED } from "@/lib/dm/attack-choice-rules";
+import { conditionUntargetable } from "@/lib/srd/condition-effect-queries";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
@@ -85,11 +87,38 @@ const insideOf = (party: Party | null) => {
 
 const swallowerName = (id: string) => getEnemy(id)?.displayName ?? "the creature that swallowed them";
 
+// Why nothing reaches a creature that is not here (Hurl Through Hell,
+// Banishment, Maze, Blink), or that a Resilient Sphere seals in; else null.
+export function awayWords(name: string, conditions: string[]): string | null {
+  const gone = conditionUntargetable(conditions);
+  if (!gone) {
+    return null;
+  }
+  return isConditionNamed(gone, HURLED)
+    ? `${name} is being hurled through the lower planes and cannot be reached until it returns at the end of the warlock's next turn.`
+    : isConditionNamed(gone, "banished")
+      ? `${name} is banished to another plane and cannot be reached until the spell ends.`
+      : `${name} is ${gone} and nothing from outside reaches it until the spell ends.`;
+}
+
 // Total cover (SRD 5.1): a swallowed creature "has total cover against
 // attacks and other effects outside" its swallower, and reaches only it from
 // in there. Null when `from` may reach `to`; else the refusal. `from` null is
 // an effect with no creature behind it (a trap's): it is outside too.
+//
+// So is a creature that is not here at all: hurled through the lower planes,
+// banished, lost in a maze, sealed in a sphere (condition-effect-queries.ts
+// conditionUntargetable). Only the attack and spell doors asked that, so a
+// familiar, a shove or an ally's Help still reached a creature the Fiend's
+// warlock had sent through hell. Every door that asks for cover asks both.
 export function swallowCover(from: Party | null, to: Party): string | null {
+  if (from?.id !== to.id) {
+    const target = read(to);
+    const away = target ? awayWords(target.name, target.conditions) : null;
+    if (away) {
+      return away;
+    }
+  }
   const toInside = insideOf(to);
   const fromInside = insideOf(from);
   if (toInside && fromInside !== toInside) {

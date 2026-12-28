@@ -625,17 +625,19 @@ Object.assign(CC, {
 
 Object.assign(CC, {
   // The Final Movement: the ally spends the dirgesinger's d12 on a check; it
-  // rolls 12, 12 and 5, and the check carries the 29.
+  // rolls 12, 12 and 5, and the check carries the 29. The roll is behind
+  // the screen, so the die is added once the d20 falls short: the 3 comes first.
   async cc_explode(t, run, feature) {
     const { listRecentRolls } = await load("lib/db/rolls.ts");
     const scene = await t.stage(feature);
     must(await t.world.invoke("use_resource", { characterId: scene.holder.id, resource: "Requiem Inspiration", targetCharacterId: scene.ally.id }), "Requiem Inspiration");
     t.world.clearDice();
-    t.world.dice(12, 12, 5, 10, 10);
-    must(await t.world.invoke("request_roll", { characterId: scene.ally.id, kind: "ability_check", ability: "str", dc: 10, reason: "a probe", visibility: "dm" }), "the check");
+    t.world.dice(3, 12, 12, 5, 10);
+    must(await t.world.invoke("request_roll", { characterId: scene.ally.id, kind: "ability_check", ability: "str", dc: 15, reason: "a probe", visibility: "dm" }), "the check");
     t.world.clearDice();
-    const expression = listRecentRolls(t.world.campaignId, 3).at(-1)?.expression ?? "";
-    eq(/\+29\b/.test(expression), true, `the exploded die in the check (${expression})`);
+    const check = listRecentRolls(t.world.campaignId, 3).at(-1);
+    const bonus = Number(/^1d20\+(\d+)/.exec(check?.expression ?? "")?.[1] ?? 0);
+    eq(check?.total, 3 + bonus + 29, `the check with the exploded die (${check?.expression})`);
   },
 });
 

@@ -144,7 +144,7 @@ function kindOfIntent(intent: MessageIntent): ActKind {
     // A shield's action, a draw's object interaction or a free drop: the
     // tool charges the right one; here only whether they may act at all.
     case "gear":
-      return intent.action === "use" ? "action" : "free";
+      return intent.action === "use" ? (intent.bonus ? "bonus" : "action") : "free";
   }
 }
 

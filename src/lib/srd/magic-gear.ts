@@ -48,7 +48,17 @@ export type WeaponRiders = {
   wounds?: boolean;
   // Oathbow: its sworn enemy (src/lib/dm/oathbow.ts).
   oath?: boolean;
+  // Flame Tongue: `extra` rides only while the blade is lit, a bonus action
+  // and its command word (src/lib/dm/kindle-item.ts).
+  kindles?: boolean;
+  // A creature of these types a hit leaves at this many hit points or fewer
+  // is destroyed (src/lib/dm/gear-finish.ts).
+  finish?: GearFinish;
 };
+
+// SRD 5.1's two maces: on a natural 20 only (Smiting), or on a failed save,
+// a success leaving the creature frightened (Disruption).
+export type GearFinish = { vs: string[]; hpAtMost: number; onNatural20?: boolean; save?: { ability: Ability; dc: number }; frightens?: boolean };
 
 export type GearOnHit = { vs?: string[]; save: Ability; dc: number; condition: string };
 
@@ -58,6 +68,11 @@ export type ArmorRiders = {
   noStealthPenalty?: boolean;
   proficientAnyway?: boolean;
   critProof?: boolean;
+  // Demon Armor: once on, it stays on (src/lib/srd/cursed-items.ts).
+  cannotDoff?: boolean;
+  // Arrow-Catching Shield: "+2 bonus to AC against ranged attacks" (armor.ts
+  // rangedAcBonus).
+  rangedAc?: number;
 };
 
 export type ChargeRule = {
@@ -157,6 +172,8 @@ export type GearDef = {
   reading?: { ability: Ability; amount: number };
   // Attuning curses the wearer: the attunement holds until remove curse.
   cursed?: boolean;
+  // It works by a command word spoken aloud (src/lib/dm/command-word.ts).
+  spoken?: boolean;
 };
 
 const ROWS = (magicItemsJson as { items: GearDef[] }).items;
@@ -294,6 +311,18 @@ function lookUp(name: string, slug: string | null | undefined): GearDef | null {
 // is a weapon or a suit either way.
 export function gearRidersActive(def: GearDef, item: { attuned?: boolean }): boolean {
   return !def.requiresAttunement || item.attuned === true;
+}
+
+// The riders of a blade that may be unlit: a Flame Tongue's fire only while it
+// burns (src/lib/dm/kindle-item.ts).
+export function burningRiders(riders: WeaponRiders, ablaze: boolean | undefined): WeaponRiders {
+  return riders.kindles && !ablaze ? { ...riders, extra: undefined } : riders;
+}
+
+export function withoutFlames<T extends { ablaze?: true }>(row: T): T {
+  const { ablaze: _ablaze, ...rest } = row;
+  void _ablaze;
+  return rest as T;
 }
 
 // The row a carried equipment line runs as: its own workshop block when it

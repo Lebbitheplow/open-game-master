@@ -16,6 +16,8 @@
 // (pet-tools.ts hurtPet) and the condition a failed save lays
 // (pet-condition-lay.ts) are its own.
 
+import type { EnemyUse } from "@/lib/dm/enemy-casting";
+import { creatureDrinks, creatureSpellHitPet } from "@/lib/dm/creature-spell-hit";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getEnemy, type EncounterEnemy } from "@/lib/db/encounters";
@@ -67,6 +69,8 @@ export function strikePet(input: {
   distance: number | null;
   cover: number;
   requested: AdvantageState;
+  // The spell this attack is cast as, for what its hit leaves (creature-spell-hit.ts).
+  use?: EnemyUse;
 }): ToolResult {
   const { campaign, turn, enemy, owner } = input;
   const first = findPet(getSheetById(owner.id) ?? owner, input.petName);
@@ -149,12 +153,15 @@ export function strikePet(input: {
       landing: null,
     });
     const blow = blowByType(attack, damage, crit);
-    const magical = hasTrait(enemy.stats, "magicWeapons") || Boolean(attack.magical);
+    const magical = hasTrait(enemy.stats, "magicWeapons") || Boolean(attack.magical) || Boolean(attack.spellAttack);
     const { ok: _ok, pet: _name, ...landed } = hurtPet(campaign, getSheetById(owner.id) ?? owner, pet, { parts: blow.parts ?? [{ amount: blow.amount, type: blow.type }], magical });
     void _ok;
     void _name;
     const rider = attack.onHit ? landRider(campaign, turn, owner, enemy, attack, attack.onHit, name) : null;
-    rows.push({ attack: attack.name, rolled: toHit.total, vsAc: ac, hit: true, ...(crit ? { crit: true } : {}), ...(context.notes.length ? { situation: context.notes.join("; ") } : {}), ...landed, ...(rider ?? {}) });
+    const struck = input.use ? currentPet(owner.id, name) : null;
+    const spelled = input.use && struck && struck.hp > 0 ? creatureSpellHitPet(campaign, input.use, owner, struck) : {};
+    const drunk = input.use ? creatureDrinks(campaign, input.use, Number(landed.damage) || 0) : null;
+    rows.push({ attack: attack.name, rolled: toHit.total, vsAc: ac, hit: true, ...(crit ? { crit: true } : {}), ...(context.notes.length ? { situation: context.notes.join("; ") } : {}), ...landed, ...(rider ?? {}), ...spelled, ...(drunk ? { spellEffect: drunk } : {}) });
   }
   const after = currentPet(owner.id, name);
   return {

@@ -1,4 +1,5 @@
 import { legendEnded } from "@/lib/dm/genre-b-post-apocalyptic-beast";
+import { withWithstood } from "@/lib/dm/spell-withstood";
 import { ccTurnStart } from "@/lib/dm/genre-cc-a-turns";
 import { settleFrenzies } from "@/lib/dm/frenzy";
 import { regainHitPoints } from "@/lib/dm/regain";
@@ -325,8 +326,9 @@ export function startTurnConditions(
   combatantIds: string[],
   // The turn that is ending, as the pointer held it before it moved on.
   // advancePointer passes it; a caller that does not leaves the stored row
-  // to be read, which holds it until the pointer's save.
-  endedTurn?: { budget: TurnBudget | null },
+  // to be read, which holds it until the pointer's save. Null where no turn
+  // ended: the first turns of a fight (turns-begin.ts beginFirstTurns).
+  endedTurn?: { budget: TurnBudget | null } | null,
   // The character the pointer landed on while enemies it walked past still
   // take their turns (src/lib/dm/held-turn.ts): what lasts until the start
   // of their turn holds until those enemies have acted.
@@ -335,7 +337,9 @@ export function startTurnConditions(
   if (!combatantIds.length) {
     return { lostTurns: [] };
   }
-  endTurnRage(campaign, encounter, combatantIds[0], endedTurn);
+  if (endedTurn !== null) {
+    endTurnRage(campaign, encounter, combatantIds[0], endedTurn);
+  }
   startTurnFeatures(campaign, combatantIds);
   let enemiesChanged = endTurnStartHolds(campaign, encounter.id, new Set(combatantIds.filter((id) => !held.includes(id))));
   // A count that belongs to these turns runs down now: "for 1 minute" from
@@ -686,8 +690,7 @@ function tickEnemyConditions(campaign: Campaign, encounter: Encounter, by: numbe
       }
       if (outcome.success) {
         const removed = removeConditionInstances(conditions, meta, due.name, holds);
-        conditions = removed.conditions;
-        meta = removed.meta;
+        ({ conditions, meta } = withWithstood(campaign, removed.conditions, removed.meta, instance));
         lines.push(
           removed.ended
             ? `${enemy.displayName} shakes off ${due.name} (${due.ability.toUpperCase()} save ${shown} vs DC ${due.dc}).`
@@ -860,8 +863,7 @@ function tickSheetConditions(
           due.name,
           (instance) => instanceIdentity(instance) === due.key && instance.saveEnds?.dc === due.dc,
         );
-        conditions = removed.conditions;
-        meta = removed.meta;
+        ({ conditions, meta } = withWithstood(campaign, removed.conditions, removed.meta, holding));
         lines.push(
           removed.ended
             ? `${sheet.name} shakes off ${due.name} (${due.ability.toUpperCase()} save ${shown} vs DC ${due.dc}).`

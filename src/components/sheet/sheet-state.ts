@@ -12,6 +12,7 @@
 //   - resistances and immunities (pcResistances, pcImmunities);
 //   - a magic item's charges, a pending attunement, a curse.
 // Pure (no React, no database): scripts/test-hand-engine.mjs drives it.
+import { cannotDoff } from "@/lib/srd/cursed-items";
 import {
   describeExhaustion,
   effectiveMaxHp,
@@ -249,6 +250,11 @@ export type ItemStatus = {
   stored: string | null;
   // Asked to attune; the next short or long rest completes it.
   attuning: boolean;
+  // Another item is ahead of it: attuning takes a short rest focused on one
+  // item (src/lib/dm/rest-logic.ts settleAttuning).
+  attunesLater: boolean;
+  // A worn cursed suit that will not come off (src/lib/srd/cursed-items.ts).
+  stuckOn: boolean;
   // Attuned and cursed: the wearer cannot end it.
   cursed: boolean;
   // The engine's refusal for pressing the attune toggle now, or null.
@@ -260,10 +266,12 @@ export function itemStatus(t: Translator, sheet: CharacterSheet, item: Equipment
   const charges = rule ? t("{left}/{max} charges", { left: chargesLeft(item, rule), max: chargeMax(rule) }) : null;
   // A workshop item's curse is its own block's (gearDefOfRow), never a
   // table row's: read by the table alone, a cursed homebrew ring had no badge.
-  const cursed = Boolean(item.attuned && gearDefOfRow(item)?.cursed);
+  const stuckOn = cannotDoff(item, sheet.equipment);
+  const cursed = stuckOn || Boolean(item.attuned && gearDefOfRow(item)?.cursed);
+  const attunesLater = Boolean(item.attuning) && sheet.equipment.find((entry) => entry.attuning)?.name !== item.name;
   const refusal = attunementRefusal(sheet, { [item.name]: { attuned: !(item.attuned || item.attuning) } });
-  const stored = isSpellStorer(item) ? storedSpellsSummary(item) : null;
-  return { charges, stored, attuning: Boolean(item.attuning), cursed, attuneRefusal: refusal };
+  const stored = isSpellStorer(item) ? storedSpellsSummary(item) : item.copiedSpells?.length ? t("Copies of {spells}", { spells: item.copiedSpells.join(", ") }) : null;
+  return { charges, stored, attuning: Boolean(item.attuning), attunesLater, stuckOn, cursed, attuneRefusal: refusal };
 }
 
 // ---- counters ----

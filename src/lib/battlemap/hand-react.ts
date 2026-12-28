@@ -13,7 +13,8 @@
 // Pure; scripts/test-hand-engine.mjs drives it.
 import { heldSituational, SITUATIONAL_AC } from "@/lib/srd/situational-bonus";
 import { zoneFeetKey } from "@/lib/battlemap/zone-feet";
-import { casterStateProblem, componentProblem, focusProblem } from "@/lib/dm/cast-rules";
+import { castComponents, casterStateProblem, grantedCastOf } from "@/lib/dm/cast-rules";
+import { catchProblem } from "@/lib/dm/mt-srd-monk";
 import { beforeFailedSave, deflectionCastProblem } from "@/lib/dm/ar-ws-deflection-mark";
 import type { PublicLastHit, PublicSave } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -175,14 +176,15 @@ function spellReaction(
     { type: "spell", rules: typeof rules === "function" ? rules(level) : rules, resource: free?.free ? free.line : slot ? slotLine(slot, t) : t("No slots"), icon: { kind: "spell", key: spell, family: null }, ...spellFace(spell, target), ...(target !== "none" && facts?.range.kind === "feet" ? { range: reachLabel(facts.range.feet, t) } : {}), ...answering(hit) },
   );
   const problem = (refusal: ToolError | null): Gate => (refusal ? { reason: refusal.error, spent: false } : null);
-  const fallen = droppedByThisHit(sheet, hit) && reactionTimingOf(published) === "answers";
+  const fallen = judgedAsStood(sheet, hit) && reactionTimingOf(published) === "answers";
   return gated(
     card,
     fallen ? stoodGate(sheet, turn, hit, t) : standingGate(sheet, turn, "reaction", t),
     problem(casterStateProblem(sheet)),
     // Arcane Deflection's price bars a reaction spell too (ar-ws-deflection-mark.ts).
     problem(deflectionCastProblem(sheet, spell, facts?.level)),
-    problem(componentProblem(sheet, facts) ?? focusProblem(sheet, facts)),
+    // Its components as this caster makes them (hand-spells.ts asks the same).
+    problem(castComponents(sheet, facts, grantedCastOf(sheet, spell, facts)).problem),
     free?.free || slot ? null : { reason: free?.spent ?? t("{name} has no spell slot left for {spell}.", { name: sheet.name, spell }), spent: true },
     costGate("reaction", turn, fallen ? asTheyStood(sheet, hit) : sheet, spell, t),
   );
@@ -211,7 +213,7 @@ function ringReactions(
   hit: PublicLastHit,
   idTail = "",
 ): HandCard[] {
-  const fallen = droppedByThisHit(sheet, hit) && reactionTimingOf(spell) === "answers";
+  const fallen = judgedAsStood(sheet, hit) && reactionTimingOf(spell) === "answers";
   const facts = bundledSpellFacts(spell);
   const slug = (name: string) => textKey(name).replace(/\s+/g, "-");
   return ringSpells(sheet)
@@ -363,19 +365,20 @@ export function reactionCards(
     prompt: string,
     rules: string,
     target: HandTarget = "none",
-    more: { icon?: HandCard["icon"]; fallen?: boolean; gate?: Gate; range?: string; pickWithin?: number; choice?: HandCard["choice"] } = {},
+    // `as`: a second card of the same reaction, under its own id and name.
+    more: { icon?: HandCard["icon"]; fallen?: boolean; gate?: Gate; range?: string; pickWithin?: number; pickAny?: number; choice?: HandCard["choice"]; as?: { id: string; name: string; engineName: string } } = {},
   ) => {
     if (answered(hit, name)) return;
     const card = base(
       t,
-      `${textKey(name).replace(/\s+/g, "-")}:${hit.characterId}${tail(hit)}`,
-      name,
+      `${more.as?.id ?? textKey(name).replace(/\s+/g, "-")}:${hit.characterId}${tail(hit)}`,
+      more.as?.name ?? name,
       prompt,
       target,
       aimedIntent({ card: "reaction", feature: name }, hit),
-      { rules, ...(more.icon ? { icon: more.icon } : {}), ...(more.range ? { range: more.range } : {}), ...(more.pickWithin ? { pickWithin: more.pickWithin } : {}), ...(more.choice ? { choice: more.choice } : {}), ...answering(hit) },
+      { rules, ...(more.icon ? { icon: more.icon } : {}), ...(more.range ? { range: more.range } : {}), ...(more.pickWithin ? { pickWithin: more.pickWithin } : {}), ...(more.pickAny ? { pickAny: more.pickAny } : {}), ...(more.as ? { engineName: more.as.engineName, icon: { kind: "feature" as const, key: name, family: null } } : {}), ...(more.choice ? { choice: more.choice } : {}), ...answering(hit) },
     );
-    const fallen = more.fallen ?? (droppedByThisHit(sheet, hit) && reactionTimingOf(name) === "answers");
+    const fallen = more.fallen ?? (judgedAsStood(sheet, hit) && reactionTimingOf(name) === "answers");
     cards.push(
       gated(
         card,
@@ -439,6 +442,11 @@ export function reactionCards(
   }
   for (const hit of mine) {
     const prompt = what(t, hit, self);
+    // The words answer a roll against the bard as one against a friend: "a
+    // creature that you can see within 60 feet of you".
+    if (cutsWithWords(sheet, hit, unseenMap)) {
+      feature(hit, "Cutting Words", prompt, cuttingRules(hit, t), "none", { range: reachLabel(60, t) });
+    }
     if (hit.source === "attack") {
       if (holdsFeature(sheet, "uncanny dodge") && !hidden(unseenMap, hit.attackerId)) {
         feature(hit, "Uncanny Dodge", prompt, t("Halve the damage of the attack that hit you."));
@@ -446,6 +454,18 @@ export function reactionCards(
       // A spell's ranged attack throws no missile (reaction-tools.ts deflectMissiles).
       if (hit.ranged && !hit.spell && holdsFeature(sheet, "deflect missiles")) {
         feature(hit, "Deflect Missiles", prompt, t("Take 1d10 + DEX + monk level off a ranged weapon hit."));
+        // "you can spend 1 ki point to make a ranged attack with the weapon or
+        // piece of ammunition you just caught, as part of the same reaction":
+        // the same reaction aimed at a creature, which use_reaction throws the
+        // missile back at when the damage came to 0 (reaction-tools.ts
+        // throwBack) and keeps the ki when it did not.
+        if (counterLeft("ki") && catchProblem(sheet, hit.attack) === null) {
+          feature(hit, "Deflect Missiles", prompt, t("Take 1d10 + DEX + monk level off a ranged weapon hit. If nothing is left of it, throw the missile at a creature for 1 ki: DEX to hit, your Martial Arts die."), "enemy", {
+            range: t("{range}/{long} ft", { range: 20, long: 60 }),
+            as: { id: "deflect-missiles-throw", name: t("Deflect Missiles: throw it back"), engineName: "Deflect Missiles: throw it back" },
+            pickAny: 60,
+          });
+        }
       }
       // Lucky (src/lib/dm/feat-reactions.ts lucky): a luck point and no
       // reaction, so the card stays open once the reaction is spent.
@@ -648,7 +668,7 @@ export function reactionCards(
   // A ward of Bastion of Law the character carries, spent off an open blow (hand-ar-ws-ward.ts).
   cards.push(...wardCards(sheet, turn, hits));
   // The move a Glamour bard's mantle lends (hand-feature-doors.ts).
-  cards.push(...mantleStrideCards(sheet, turn));
+  cards.push(...mantleStrideCards(sheet, turn, t));
   return cards;
 }
 
@@ -662,8 +682,10 @@ function madeMentalSave(save: PublicSave): boolean {
 // it (src/lib/dm/reaction-gate.ts reactingSheet): open to one that very hit
 // dropped, and shut to one stunned or down before it. An older host sends no
 // standing, and the card is open as before.
-function droppedByThisHit(sheet: CharacterSheet, hit: PublicLastHit): boolean {
-  return hit.characterId === sheet.id && sheet.currentHp <= 0;
+// One it left up but held (a ghoul's paralysis, Shocking Grasp) is asked the
+// same way.
+function judgedAsStood(sheet: CharacterSheet, hit: PublicLastHit): boolean {
+  return hit.characterId === sheet.id && (sheet.currentHp <= 0 || Boolean(hit.stood?.up));
 }
 
 // The conditions that switch reactions off (slowed) are read as they stood
@@ -679,20 +701,31 @@ function stoodGate(sheet: CharacterSheet, turn: HandTurn, hit: PublicLastHit, t:
 }
 
 
+// Cutting Words with a die left, against a hit or a creature's damage roll
+// with no attack before it, whose maker the bard can see (reaction-tools.ts
+// cuttingWords).
+function cutsWithWords(sheet: CharacterSheet, hit: PublicLastHit, unseen?: Unseen): boolean {
+  const bardic = sheet.resources.bardic_inspiration;
+  const maker = hit.source === "attack" ? hit.attackerId : hit.dealer?.id;
+  return holdsFeature(sheet, "cutting words") && (bardic?.max ?? 0) > (bardic?.used ?? 0) && Boolean(maker) && !hidden(unseen, maker ?? null);
+}
+
+const cuttingRules = (hit: PublicLastHit, t: Translator) =>
+  hit.source === "attack" ? t("Spend a Bardic Inspiration die off the roll or the damage.") : t("Spend a Bardic Inspiration die off the damage.");
+
 // The reactions the character holds that answer a hit on an ally: Cutting
 // Words with a die left, Protection, and the subclass reactions for an ally.
 // The cards above offer these, and the actions route takes words typed as a
 // reaction for an ally's hit only when one of them covers it (that call reads
 // the length alone, so its translator rides last, English by default).
 export function allyReactions(sheet: CharacterSheet, hit: PublicLastHit, feet?: Record<string, number>, unseen?: Unseen, t: Translator = enT): Array<{ name: string; rules: string; range: string }> {
-  if (hit.characterId === sheet.id || !hit.hit || hit.source !== "attack") return [];
-  // Cutting Words and Protection: "a creature (that) you can see" attacks.
+  if (hit.characterId === sheet.id || !hit.hit) return [];
+  const words = cutsWithWords(sheet, hit, unseen) ? [{ name: "Cutting Words", rules: cuttingRules(hit, t), range: reachLabel(60, t) }] : [];
+  if (hit.source !== "attack") return words;
+  // Protection: "a creature you can see" attacks.
   const attackerSeen = !hidden(unseen, hit.attackerId);
-  const bardic = sheet.resources.bardic_inspiration;
   return [
-    ...(holdsFeature(sheet, "cutting words") && attackerSeen && (bardic?.max ?? 0) > (bardic?.used ?? 0)
-      ? [{ name: "Cutting Words", rules: t("Spend a Bardic Inspiration die off the roll or the damage."), range: reachLabel(60, t) }]
-      : []),
+    ...words,
     // Protection: "a target other than you that is within 5 feet of you".
     ...(holdsFeature(sheet, "protection") && attackerSeen && inReach(feet, hit.characterId, 5) ? [{ name: "Protection", rules: t("Impose disadvantage on the attack: it is rolled again."), range: reachLabel(5, t) }] : []),
     ...subclassReactions(t, sheet, hit, "ally", feet, unseen).map((held) => ({ name: held.name, rules: held.rules, range: held.range })),
@@ -921,6 +954,9 @@ function markedBy(sheet: CharacterSheet, mark: string, attackerId: string | null
 // for is offered, and the engine judges it, as inReach does; so does whether it
 // stands between the attacker and the holder, which the Hand cannot see.
 export function reactionPicks<T extends { id: string }>(card: HandCard, foes: T[], feet?: Record<string, number>): T[] {
+  if (card.pickAny !== undefined) {
+    return foes.filter((foe) => !((feet?.[foe.id] ?? 0) > card.pickAny!));
+  }
   return card.pickWithin === undefined ? foes : pickableFoes(foes, card.pickWithin, card.answers, feet);
 }
 
@@ -941,7 +977,7 @@ export function reactionAim(
   // The card's own id, without the hero another character's card names
   // (offTurnReactionCards); that hero is `sheetId` here.
   const id = card.id.split("@")[0];
-  if (card.pickWithin !== undefined) {
+  if (card.pickWithin !== undefined || card.pickAny !== undefined) {
     return null;
   }
   // Commander's Strike's target is the player's pick, and so is the creature a

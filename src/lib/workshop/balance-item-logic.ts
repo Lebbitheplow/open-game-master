@@ -116,6 +116,10 @@ export function readItem(data: Data, name = "", actionBaselines?: SpellBaselines
       case "ac_unarmored":
         acBonus += num(effect.amount);
         break;
+      // Read against 13, what a leather suit's wearer or a Mage Armor has.
+      case "ac_base":
+        acBonus += Math.max(0, num(effect.base) - 13);
+        break;
       case "save_bonus":
         saveBonus += num(effect.amount);
         break;
@@ -166,11 +170,11 @@ export function readItem(data: Data, name = "", actionBaselines?: SpellBaselines
   const read: ItemRead = {
     rarity: rarityOf(data.rarity),
     weaponBonus: num(weapon.bonus) + (bane ? num(bane.bonus) / 2 : 0),
-    armorBonus: num(armor.bonus) + (armor.critProof ? 1 : 0),
+    armorBonus: num(armor.bonus) + (armor.critProof ? 1 : 0) + num(armor.rangedAc) / 2,
     acBonus,
     saveBonus,
     extraDamage: Math.round(extraDamage * 10) / 10,
-    onHitConditions: list(weapon.onHit).length,
+    onHitConditions: list(weapon.onHit).length + (weapon.finish ? 1 : 0),
     resistances,
     immunities,
     abilityRaise,

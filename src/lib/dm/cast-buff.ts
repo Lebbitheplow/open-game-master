@@ -13,6 +13,7 @@ import { spellNamesAt } from "@/lib/dm/cast-asked";
 import { linesThisTurn } from "@/lib/dm/player-word";
 import { castDeclared } from "@/lib/dm/slotless-cast-logic";
 import { castAgainProblem } from "@/lib/dm/cast-again-logic";
+import { clearSpellConditionsByName } from "@/lib/dm/concentration";
 import { heldActionNamed } from "@/lib/srd/workshop-actions";
 import { recordCast } from "@/lib/dm/last-save";
 import { shareSpell } from "@/lib/dm/pet-command";
@@ -407,6 +408,9 @@ export function handleCastBuff(
       targetSheets.push(sheet);
     }
   }
+  if (buff.withCaster && !targetSheets.some((target) => target.id === sheet.id)) {
+    targetSheets.push(sheet);
+  }
   // SRD 5.1, Armor of Shadows: "You can cast mage armor on yourself at
   // will": an invocation's self-only spell lands on the warlock alone.
   const granted = grantedCastOf(sheet, args.spell, spellFactsFor(args.spell, authors));
@@ -434,7 +438,8 @@ export function handleCastBuff(
   // The range, and the creatures, as this caster casts it: Distant Spell,
   // and Twinned Spell's second creature for a spell that takes one
   // (mt-srd-metamagic.ts).
-  const facts = factsAsCast(sheet, spellFactsFor(args.spell, authors));
+  const printed = factsAsCast(sheet, spellFactsFor(args.spell, authors));
+  const facts = printed && buff.withinFeet && printed.range.kind === "self" ? { ...printed, range: { ...printed.range, areaFeet: buff.withinFeet } } : printed;
   const own = buff.target === "self" ? 1 : (shares ?? (buff.target === "ally" ? 1 : 6));
   const most = own + (buff.target === "self" ? 0 : twinExtra(sheet, { facts, shares: own, slotLevel: plannedSlot ?? null }));
   if (targetSheets.length + targetRows.length > most) {
@@ -581,6 +586,9 @@ export function handleCastBuff(
     ...(slotLevel ? { slotLevel } : {}),
     ...(quarry ? { quarry: quarry.id } : {}),
   };
+  if (buff.onlyLatest) {
+    clearSpellConditionsByName(campaign, resolvedMech.name, sheet.userId, sheet.id);
+  }
   const applied: string[] = [];
   const neutralized: string[] = [];
   for (const target of targetSheets) {

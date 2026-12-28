@@ -37,6 +37,7 @@ import { getActiveBoard, getActiveEncounter, getEnemy, patchEnemyConditions, set
 import { getSheetById } from "@/lib/db/sheets";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
 import { spellSaveDcFor } from "@/lib/srd";
+import { conditionUntargetable } from "@/lib/srd/condition-effect-queries";
 import { addDice } from "@/lib/srd/spell-scaling";
 import { chebyshev, type BattleToken, type XY } from "@/lib/battlemap/types";
 import { hostileTo, layZone, type SpellZone } from "@/lib/battlemap/zones";
@@ -44,6 +45,8 @@ import { zoneRowFor, type ZoneMoment, type ZoneRow, type ZoneTrigger } from "@/l
 import { holdGasesBack } from "@/lib/battlemap/zones-walls";
 import { isQuake, quakeFissures, quakeShake } from "@/lib/dm/zone-quake";
 import { rollCharacterSave, rollEnemySave } from "@/lib/dm/forced-save";
+import { hostileTo as foes } from "@/lib/dm/combatant";
+import { HEIGHTENED_LINE } from "@/lib/dm/mt-srd-metamagic-logic";
 import { hurtEnemy } from "@/lib/dm/spell-aura";
 import { bramblesAfterMove } from "@/lib/dm/mt-fb-arrow-riders";
 import { runningSpellKill } from "@/lib/dm/ar-ws-harvest";
@@ -215,8 +218,9 @@ function strike(
       return [];
     }
     const immune = immuneSucceeds(trigger, [enemy.stats.immune ?? "", ...petrifiedImmunities(enemy.conditions)].join(", "));
+    const heightened = trigger.save && !immune && !held ? takeHeightened(encounter, zone, victim) : false;
     const save = trigger.save && !immune && !held
-      ? rollEnemySave(campaign.id, enemy, trigger.save, dc, { magical: !row.mundane, resist: Boolean(trigger.condition) && bindsWorthResisting([trigger.condition ?? ""]), against: trigger.condition ?? [], record: { save: saveSaid("against", zoneUsed(zone, row)) } })
+      ? rollEnemySave(campaign.id, enemy, trigger.save, dc, { ...(heightened ? { disadvantage: true } : {}), magical: !row.mundane, resist: Boolean(trigger.condition) && bindsWorthResisting([trigger.condition ?? ""]), against: trigger.condition ?? [], record: { save: saveSaid("against", zoneUsed(zone, row)) } })
       : null;
     const failed = !held && (trigger.save ? !immune && !save?.success : true);
     if (trigger.save && !held) {
@@ -273,8 +277,9 @@ function strike(
   // included (pc-defenses.ts).
   const immune = immuneSucceeds(trigger, pcImmunities(sheet));
   return withZoneTurn(campaign.id, (turn) => {
+    const heightened = trigger.save && !held && !immune ? takeHeightened(encounter, zone, victim) : false;
     const save = trigger.save && !held && !immune
-      ? rollCharacterSave(campaign, turn, sheet, trigger.save, dc, saveSaid("against", zoneUsed(zone, row)), saveAgainst({ damageType: trigger.type, magical: !row.mundane }))
+      ? rollCharacterSave(campaign, turn, sheet, trigger.save, dc, saveSaid("against", zoneUsed(zone, row)), saveAgainst({ damageType: trigger.type, magical: !row.mundane }), null, heightened ? { advantage: "disadvantage", reason: HEIGHTENED_LINE } : null)
       : null;
     const failed = !held && (trigger.save ? !immune && !save?.success : true);
     if (trigger.save && !held) {
@@ -321,6 +326,18 @@ function strike(
     }
     return lines;
   });
+}
+
+// Heightened Spell paid for the area before it had caught anybody: the first
+// of its caster's foes to save against it takes it (mt-srd-metamagic.ts). A
+// friend who walks in first does not: the caster gives it to "one target".
+function takeHeightened(encounter: Encounter, zone: SpellZone, victim: Victim): boolean {
+  const ref = (kind: "pc" | "enemy", id: string) => ({ kind: kind === "pc" ? ("sheet" as const) : ("enemy" as const), id });
+  if (!zone.heightened || !foes(encounter, ref(zone.casterKind, zone.casterId), ref(victim.kind, victim.id))) {
+    return false;
+  }
+  delete zone.heightened;
+  return true;
 }
 
 // The pets of a character the area strikes, which stand in that character's
@@ -463,6 +480,12 @@ function afterFailOnCharacter(campaign: Campaign, turn: DmTurn, map: BattleMap, 
 // The zone's creature filter: hostile-only areas spare the caster's side,
 // and nobody suffers their own aura.
 function touches(zone: SpellZone, trigger: ZoneTrigger, victim: Victim): boolean {
+  // Not in the area at all, though its token keeps its square: hurled through
+  // hell, banished, blinked away, or sealed in a sphere nothing passes.
+  const caught = victim.kind === "enemy" ? getEnemy(victim.id) : getSheetById(victim.id);
+  if (conditionUntargetable(caught?.conditions ?? [])) {
+    return false;
+  }
   if (victim.id === zone.casterId && (zoneRowFor(zone)?.shape === "aura" || trigger.others)) {
     return false;
   }

@@ -1,4 +1,5 @@
 import { boardPcStyles } from "@/lib/addons/pc-styles";
+import { conditionTruesightFeet } from "@/lib/srd/condition-effect-queries";
 import { formSenses } from "@/lib/srd/mt-srd-form-senses";
 import { visibleWalk } from "@/lib/battlemap/confirmed-walk";
 import { speedCannotBeReduced } from "@/lib/srd/genre-b-post-apocalyptic";
@@ -133,8 +134,17 @@ export function sheetDarkvisionTiles(sheet: CharacterSheet): number {
 }
 
 // Every sense a character has, from race and feature names (Blind Fighting,
-// Devil's Sight, Ghostly Gaze, a homebrew "blindsight 30 ft" feature).
+// Devil's Sight, Ghostly Gaze, a homebrew "blindsight 30 ft" feature), and
+// the truesight a spell on them gives (True Seeing), which an attack and a
+// check already saw by (attack-light.ts characterSenses) while the fog of
+// war hid the dark from it. A worn form keeps the spell's too.
 export function sheetSenses(sheet: CharacterSheet): Senses {
+  const seeing = Math.floor(conditionTruesightFeet(sheet.conditions ?? []) / 5);
+  const own = ownSenses(sheet);
+  return seeing > own.truesight ? { ...own, truesight: seeing } : own;
+}
+
+function ownSenses(sheet: CharacterSheet): Senses {
   const worn = formSenses(sheet);
   if (worn) {
     return worn;

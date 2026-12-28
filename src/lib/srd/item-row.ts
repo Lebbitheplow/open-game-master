@@ -85,15 +85,17 @@ export function magicItemBonus(name: string): number {
   return match ? Number(match[1]) : 0;
 }
 
-// A name without the one bonus it declares, in front or behind: "+1
-// Longsword" and "Longsword, +1" are a Longsword. A name listing several
+// A name without the one bonus it declares, in front, behind or in brackets of
+// its own: "+1 Longsword", "Longsword, +1" and "Longsword (+1)" are a
+// Longsword. A name listing several
 // ("Weapon, +1, +2, or +3") is a family's own row and stays whole, as does a
 // bonus inside a note ("Rations (+1 day)").
 export function withoutBonus(name: string): string {
   if ((name.match(/\+[123](?![0-9])/g) ?? []).length !== 1) {
     return name;
   }
-  return name.replace(/(?:^|,?\s+)\+[123](?![0-9])\s*/, " ").trim();
+  // "Longsword (+1)": the bonus alone in its brackets goes with them.
+  return name.replace(/\s*\(\s*\+[123]\s*\)\s*|(?:^|,?\s+)\+[123](?![0-9])\s*/, " ").trim();
 }
 
 // The item's srdName with the bonus its own name declares ("Spada lunga +1"

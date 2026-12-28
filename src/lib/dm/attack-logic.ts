@@ -17,7 +17,7 @@ import {
 } from "@/lib/dm/gear-attack";
 import type { TypedRider } from "@/lib/dm/damage-parts";
 import type { CreatureOnHit } from "@/lib/srd/creature-attacks";
-import type { GearDice, GearOnHit } from "@/lib/srd/magic-gear";
+import type { GearDice, GearFinish, GearOnHit } from "@/lib/srd/magic-gear";
 import type { WornWeaponRider } from "@/lib/srd/magic-items";
 import type { CombatRiders } from "@/lib/srd/feature-effects";
 import { rageDamageBonus } from "@/lib/srd/class-resources";
@@ -120,6 +120,9 @@ export type AttackProfile = {
   // The weapon's own properties (light, loading, two-handed...), for the
   // rules about hands and turns (src/lib/dm/attack-rules.ts).
   properties?: string[];
+  // The spell whose one bonus to a damage roll (cast-bonus.ts) is in
+  // damageExpression: the hit that rolls it uses it.
+  castBonus?: string;
   // Human-readable notes for the tool result ("Archery: +2 to hit").
   riderNotes: string[];
   // Thrown, it comes back to the hand: never spent from the sheet (Elemental
@@ -143,6 +146,9 @@ export type AttackProfile = {
   gearWounds?: boolean;
   // An Oathbow's sworn enemy (oathbow.ts).
   gearOath?: boolean;
+  // A mace that destroys what it has worn down (gear-finish.ts), kept by
+  // itemRidersAgainst only against the creatures it names.
+  gearFinish?: GearFinish;
   // A creature's natural attack (a beast form, a summoned creature): what
   // its hit does besides the damage (src/lib/dm/natural-onhit.ts), and the
   // "one prone creature" its hooves and stomps strike only.

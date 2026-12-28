@@ -282,6 +282,21 @@ export function reachThroughProblem(encounterId: string, attackerRef: string, ta
     : null;
 }
 
+// "Teleportation and planar travel fail to work in the sphere, whether the
+// sphere is the destination or the departure point for such magical travel"
+// (SRD 5.1, Antimagic Field): why a teleport from one square to the other
+// fails, or null. Every door that places a teleported token asks it before
+// anything is paid (map-tools.ts teleportSquareRefusal, feature-move.ts,
+// ar-ws-transposition.ts, mt-fb-echo.ts, distant-strike.ts, protective-bond.ts).
+export function antimagicTravel(map: BattleMap, from: XY, to: XY): string | null {
+  const inField = (at: XY) => zonesOf(map).find((zone) => zoneRowFor(zone)?.antimagic && zone.cells.includes(tileIndex(map.width, at.x, at.y)));
+  const left = inField(from);
+  const field = left ?? inField(to);
+  return field
+    ? `(${left ? `${from.x},${from.y}` : `${to.x},${to.y}`}) is inside ${field.casterName ? `${field.casterName}'s ` : ""}Antimagic Field, and no teleport works into it or out of it.`
+    : null;
+}
+
 // A caster standing in an Antimagic Field casts nothing: the refusal, or
 // null.
 export function antimagicProblem(campaignId: string, casterId: string, casterName: string): ToolError | null {

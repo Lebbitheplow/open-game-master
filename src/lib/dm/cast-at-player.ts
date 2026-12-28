@@ -1,5 +1,9 @@
 import { blowWeightAfter } from "@/lib/dm/blow-weight-logic";
+import { randomUUID } from "node:crypto";
 import { actionUsed, effectUsed, foeTarget, namedUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
+import { laidBeside } from "@/lib/srd/spell-choice-extras";
+import { hitPointsNow, shrinkMaximum, speakDeath, unmovedByWord, wordOfDeath } from "@/lib/dm/creature-word";
+import { withstoodMark, withstoodProblem } from "@/lib/dm/spell-withstood";
 import { canAct } from "@/lib/dm/can-act";
 import { sheetIntelligence, sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
 import { sheetCreatureType } from "@/lib/dm/summon-rules";
@@ -37,7 +41,8 @@ import { publishFx, tokenPosition } from "@/lib/dm/fx";
 import { applyDmMutation, canonicalCondition } from "@/lib/dm/mutations";
 import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { saveDamageTaken } from "@/lib/srd/trait-rules";
-import { handleSetCondition } from "@/lib/dm/set-condition";
+import { conditionImmunity, handleSetCondition } from "@/lib/dm/set-condition";
+import { chosenCondition } from "@/lib/dm/spell-riders";
 import { spellConditionMeta } from "@/lib/dm/spell-effects";
 import { layOnEnemy, turnEndMark } from "@/lib/dm/spell-riders";
 import { sanctuaryRefusal } from "@/lib/dm/spell-defenses";
@@ -123,6 +128,11 @@ export function trackEnemyConcentration(
   if (!resolved?.concentration) {
     return null;
   }
+  // Eyebite turned on another creature is the same casting: its minute runs
+  // on. A new one has let the old go by now (enemy-casting.ts commit).
+  if (resolved.mech.sparesSaved && textKey(enemy.concentration ?? "") === textKey(resolved.name)) {
+    return null;
+  }
   if (enemy.concentration && textKey(enemy.concentration) !== textKey(resolved.name)) {
     clearSpellConditionsByName(campaign, enemy.concentration, undefined, enemy.id);
   }
@@ -161,7 +171,7 @@ export function layEnemyCondition(
     // Evil and Good: a fiend "can't charm, frighten, or possess the
     // target"); unnamed, a fiend's Charm Person charmed the warded paladin.
     const first = handleSetCondition(campaign, turn.id, fresh, { condition, sourceEnemyId: use.enemy.id }, reason, { spellEffect });
-    const also = (use.spellCondition.also ?? []).filter((name) => name.toLowerCase() !== condition.toLowerCase());
+    const also = laidBeside(use.spellCondition, condition).filter((name) => name.toLowerCase() !== condition.toLowerCase());
     const landed = also.filter((name) => !("error" in handleSetCondition(campaign, turn.id, getSheetById(sheet.id) ?? fresh, { condition: name, sourceEnemyId: use.enemy.id }, reason, { spellEffect })));
     // What the spell does at the end of each of their turns (Phantasmal
     // Killer's save and its dice: spell-turn-end.ts), as on a creature.
@@ -311,7 +321,10 @@ function autoSpellAtPlayer(
   if (!cast.damage || !isValidExpression(cast.damage)) {
     return { error: `${spell} hits without a save: send its damage dice, or cast it from a creature whose block lists it. Nothing was spent.`, retry: true };
   }
-  use?.commit();
+  const waits = use?.commit();
+  if (waits) {
+    return waits;
+  }
   // A creature's spell at a character is a trigger (Counterspell and the
   // features that answer a casting: src/lib/dm/last-save.ts).
   if (use?.spell) recordTrigger(campaign.id, { kind: "cast", characterId: sheet.id, forcer: { id: use.enemy.id, name: use.enemy.displayName }, spell: use.spell });
@@ -413,7 +426,7 @@ function castAtPlayer(
   // Throws), where the GM once chose the damage on apply_damage.
   if (args.petName) {
     const atPet = castAtPet(campaign, turn, { ...args, petName: args.petName, saveAbility: args.saveAbility as SaveAbility | undefined }, sheet);
-    const tracked = "error" in atPet ? null : trackEnemyConcentration(campaign, args.casterEnemyId, args.spell);
+    const tracked = "error" in atPet || "heldBySlow" in atPet ? null : trackEnemyConcentration(campaign, args.casterEnemyId, args.spell);
     return tracked ? { ...atPet, enemyConcentration: tracked } : atPet;
   }
   // casterEnemyId naming a character on the other side: their own cast,
@@ -481,6 +494,11 @@ function castAtPlayer(
     if (immuneToUse(getSheetById(sheet.id) ?? sheet, prepared)) {
       return { error: `${immuneLine(sheet.name, prepared)} Nothing was spent; ${prepared.enemy.displayName} may target someone else or do something else.`, retry: true };
     }
+    // Saved against this casting of Eyebite already (spell-withstood.ts).
+    const withstood = withstoodProblem(campaign, { spell: prepared.name, caster: { id: prepared.enemy.id, name: prepared.enemy.displayName }, target: getSheetById(sheet.id) ?? sheet, holding: prepared.repeats === true });
+    if (withstood) {
+      return withstood;
+    }
     // Sanctuary answers a harmful spell as it answers an attack; the refused
     // caster keeps its action for another target.
     const warded = sanctuaryWard(campaign.id, prepared.enemy, sheet, sanctuaryRefusal);
@@ -512,12 +530,23 @@ function castAtPlayer(
   // one character, no save (src/lib/dm/enemy-spell-pool.ts).
   if (use?.hitPointPool) {
     if (ward) {
-      use.commit();
-      return { ok: true, target: sheet.name, source: use.name, ...castToNoEffect(ward) };
+      return use.commit() ?? { ok: true, target: sheet.name, source: use.name, ...castToNoEffect(ward) };
     }
     return enemySpellPool(campaign, turn, use, { sheets: [getSheetById(sheet.id) ?? sheet], enemies: [] });
   }
   const castName = use?.name || args.spell;
+  const castMech = castName ? spellMechanicsFor({ spell: castName, userIds: spellAuthorsFor(campaign) })?.mech : undefined;
+  // Power Word Kill: no save and no dice, their hit points decide it
+  // (creature-word.ts).
+  const kills = wordOfDeath(castMech);
+  if (castName && kills !== null) {
+    const waits = use?.commit();
+    if (waits) {
+      return waits;
+    }
+    if (use) recordTrigger(campaign.id, { kind: "cast", characterId: sheet.id, forcer: { id: use.enemy.id, name: use.enemy.displayName }, spell: castName });
+    return { ok: true, target: sheet.name, source: use ? `${use.enemy.displayName}'s ${castName}` : castName, ...(ward ? castToNoEffect(ward) : speakDeath(campaign, turn, sheet, castName, kills)) };
+  }
   const unsaved = castName && !use?.save && !args.saveAbility ? spellMechanicsFor({ spell: castName, userIds: spellAuthorsFor(campaign) }) : null;
   if (castName && unsaved?.mech.resolution === "auto") {
     return autoSpellAtPlayer(campaign, turn, sheet, use, castName, { damage: (use?.fromBlock ? use.damage : undefined) ?? args.damage, damageType: (use?.fromBlock ? use.damageType : undefined) ?? args.damageType ?? unsaved.mech.damageType, secondType: use?.secondType ?? unsaved.mech.secondType, source: args.source, trap: args.hazard === "trap", ward }, sheets, sheetsById);
@@ -536,7 +565,10 @@ function castAtPlayer(
   const damage = byBlock ? use?.damage : args.damage;
   const damageType = (byBlock ? use?.damageType : undefined) ?? args.damageType;
   const halfOnSave = byBlock ? Boolean(use?.halfOnSave) : Boolean(args.halfOnSave);
-  const conditionName = byBlock ? use?.condition : args.condition;
+  // A creature's spell of several conditions lays the one the storyteller
+  // named for it (Bestow Curse's nine, Eyebite's three), its first otherwise.
+  const picked = byBlock && use?.spellCondition?.variants?.length ? chosenCondition(use.spellCondition, args.condition ?? null) : null;
+  const conditionName = byBlock ? (picked && !("error" in picked) ? picked.name : use?.condition) : args.condition;
   const rounds = byBlock ? use?.rounds : args.rounds;
   const saveEnds = byBlock ? Boolean(use?.saveEnds) : !args.rounds;
   if (!damage && !conditionName && !(byBlock && use?.strain && tracksPlayed(campaign))) {
@@ -550,7 +582,10 @@ function castAtPlayer(
   if (damage && !isValidExpression(damage)) {
     return { error: `Invalid damage expression "${damage}".`, retry: true };
   }
-  use?.commit();
+  const waits = use?.commit();
+  if (waits) {
+    return waits;
+  }
   // A creature's spell at a character is a trigger (Counterspell and the
   // features that answer a casting: src/lib/dm/last-save.ts).
   if (use && (use.spell ?? args.spell)) recordTrigger(campaign.id, { kind: "cast", characterId: sheet.id, forcer: { id: use.enemy.id, name: use.enemy.displayName }, spell: use.spell ?? args.spell });
@@ -559,6 +594,25 @@ function castAtPlayer(
   }
 
   const source = (args.source ?? (use ? `${use.enemy.displayName}'s ${use.name}` : "the effect")).trim() || "the effect";
+  // Power Word Stun: "If the target has 150 hit points or fewer, it is
+  // stunned. Otherwise, the spell has no effect." No first save: the one it
+  // prints comes at the end of each of their turns.
+  const atMost = use?.spellCondition?.hpAtMost;
+  if (use && conditionName && atMost !== undefined) {
+    const now = getSheetById(sheet.id) ?? sheet;
+    const unmoved = hitPointsNow(now) > atMost ? unmovedByWord(now.name, use.name, atMost) : null;
+    const spared = castMech?.immuneIfImmuneTo ? conditionImmunity(campaign, now, castMech.immuneIfImmuneTo, true, use.enemy.id) : null;
+    const laid = unmoved || spared ? null : layEnemyCondition(campaign, turn, now, use, canonicalCondition(conditionName), { ability, dc }, { rounds, saveEnds }, source, sheets, sheetsById);
+    return {
+      ok: true,
+      target: now.name,
+      source,
+      ...(laid && !("error" in laid) ? { conditionApplied: canonicalCondition(conditionName), duration: `until they succeed on a ${ability.toUpperCase()} save (DC ${dc}) at the end of one of their turns` } : {}),
+      ...(laid && "error" in laid ? { conditionRefused: String(laid.error) } : {}),
+      ...(unmoved || spared ? { note: unmoved ?? `${now.name} is unaffected by ${use.name}: ${spared}.` } : {}),
+      ...(use.corrections.length ? { corrected: use.corrections } : {}),
+    };
+  }
   // The same source in fields, for the save's own words: the GM's words as
   // written, a creature's use as that creature's, else the engine's own name
   // for what nobody named.
@@ -635,6 +689,10 @@ function castAtPlayer(
   if (use && settleSaveImmunity(campaign.id, sheet.id, use, saved) && saved) {
     base.immune = immuneLine(sheet.name, use);
   }
+  const leaves = use && saved ? withstoodMark(campaign, use.spell, use.enemy.id) : null;
+  if (leaves) {
+    handleSetCondition(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { condition: leaves[0], sourceEnemyId: use!.enemy.id }, `saved against ${use!.name}`, { spellEffect: leaves[1] });
+  }
 
   if (damage) {
     // The card shows the dice as rolled; the save halves or stops what lands.
@@ -688,6 +746,8 @@ function castAtPlayer(
     }
     // Disintegrate: a character it drops to 0 is dust, not dying.
     const disintegrates = Boolean((use?.spell ?? args.spell) && spellMechanicsFor({ spell: use?.spell ?? args.spell ?? "", userIds: spellAuthorsFor(campaign) })?.mech.riders?.disintegrates);
+    // Harm "can't reduce the target's hit points below 1".
+    const floor = castMech?.riders?.hpFloor;
     if (dealt > 0) {
       // Damage the caster dealt through the save, for what answers being damaged
       // by a creature (Hellish Rebuke: src/lib/dm/last-save.ts).
@@ -706,6 +766,8 @@ function castAtPlayer(
       const hpBefore = (getSheetById(sheet.id) ?? sheet).currentHp;
       const applied = disintegrates
         ? applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { amount: dealt, type: damageType, magical: true, disintegrate: true, reason })
+        : floor
+        ? applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { amount: dealt, type: damageType, magical: true, spell: true, floor, reason })
         : typedParts
           ? applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, {
               amount: dealt,
@@ -730,9 +792,9 @@ function castAtPlayer(
             sheetsById,
           ).result);
       // The record is handed the source its roll names. A creature's spell
-      // is on record as that spell's effect, as it always was: the record of
-      // a save's damage names no creature.
-      effect.close({ raw: dealt, type: typedParts ? "" : (damageType ?? ""), by: caster.kind === "hazard" ? caster : effectSource(source) });
+      // is on record as that spell's effect, as it always was; the creature
+      // is its dealer, for a reaction to its damage roll (Cutting Words).
+      effect.close({ raw: dealt, type: typedParts ? "" : (damageType ?? ""), by: caster.kind === "hazard" ? caster : effectSource(source), ...(use?.enemy ? { dealer: { id: use.enemy.id, name: use.enemy.displayName, rolled: outcome.total, throwId: randomUUID() } } : {}) });
       // Thought Shield: the psychic damage a warlock took goes back to the caster.
       const back = thoughtShieldBack(campaign, turn, sheet, use?.enemy.id, { amount: dealt, type: typedParts ? undefined : damageType, parts: typedParts ?? undefined, flags: { magical: use?.magical === true, spell: Boolean(use?.spell ?? args.spell) } }, sheets, sheetsById);
       // How bad it was, in words, as an enemy's blow says it
@@ -740,6 +802,10 @@ function castAtPlayer(
       // figures alone, which the narrator is told never to restate.
       const weight = blowWeightAfter(sheet.name, hpBefore, applied);
       Object.assign(base, { damage: dealt, ...applied, ...back, ...(weight ? { weight } : {}) });
+      const shrunk = use && !saved && castMech?.riders?.shrinksMaxHp ? shrinkMaximum(campaign, turn, sheet, { spell: use.name, casterId: use.enemy.id }, typeof base.damageApplied === "number" ? base.damageApplied : dealt) : null;
+      if (shrunk) {
+        base.effects = [shrunk];
+      }
     } else {
       base.damage = 0;
     }

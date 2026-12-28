@@ -21,7 +21,7 @@ import { recordRoll } from "@/lib/dm/roll-record";
 import { cardRoller } from "@/lib/dm/roll-card";
 import { kindAndRoller } from "@/lib/db/rolls";
 import { beforeRollWords, ownBeforeRollChoices } from "@/lib/dm/before-roll-logic";
-import { recordRequestedSave } from "@/lib/dm/last-save";
+import { recordRequestedSave } from "@/lib/dm/requested-save";
 import { afterRollOptions, canWaitOnRoll } from "@/lib/dm/after-roll-logic";
 import { allyChoicesFor, reactionFreeFor, rollsCanWait } from "@/lib/dm/after-roll";
 import { noteShift, takeShift } from "@/lib/dm/chronal-shift";
@@ -58,7 +58,7 @@ import { getSheetById } from "@/lib/db/sheets";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
-import { rollExtrasFor, spendRollCarriers } from "@/lib/dm/forced-save";
+import { heldDieWaits, rollExtrasFor, settleHeldDie, spendRollCarriers } from "@/lib/dm/forced-save";
 import { autoApplyDamageRoll, serverLandsDamageRoll } from "@/lib/dm/enemy-damage";
 import { heldInitiative, recordInitiativeRoll } from "@/lib/dm/encounter-tools";
 import { applyInitiativeRefills } from "@/lib/dm/feature-hooks";
@@ -453,12 +453,23 @@ export function handleRequestRoll(
   // (src/lib/dm/after-roll.ts): a roll behind the screen cannot.
   const fresh = sheet ? (getSheetById(sheet.id) ?? sheet) : null;
   const canWait = (Boolean(model) || (args.visibility ?? "public") === "public") && canWaitOnRoll(args.kind) && rollsCanWait(fresh);
+  // The player rolls this kind of roll themselves, on screen or with dice
+  // in hand (src/lib/dice/held-rolls.ts).
+  const ownDice = sheet ? seatHolds(realDiceUserIds, sheet.userId, args.kind) : false;
+  // A roll that waits for nobody (a companion's, an agent's seat, one behind
+  // the screen) has its held Bardic Inspiration or Dark One's Own Luck die
+  // settled once the d20 is seen, as a forced save's is (forced-save.ts
+  // settleHeldDie): riding the roll, it was spent on one that had passed.
+  // With no DC named nobody can say whether it would have, and the die rides
+  // as before. Dice thrown at the table settle as they land
+  // (pending-roll-land.ts).
+  const settles = Boolean(fresh) && !canWait && canWaitOnRoll(args.kind) && args.kind !== "initiative" && heldDieWaits(fresh!, args.dc) && !(ownDice && rollsCanWait(fresh));
   // What a check by sight looks at may lie in other light than the roller
   // stands in (a lit room seen from a dark hall): named, it is the light the
   // check reads (place-light.ts rollerLight).
   const seenIn = sheet && args.seenIn && (args.kind === "skill_check" || args.kind === "ability_check") ? rollerLight(campaignId, sheet, args.seenIn) : null;
   const extras = sheet
-    ? { ...rollExtrasFor(campaign, sheet, args.kind), ...(seenIn ? { light: seenIn } : {}), ...(charmedTarget ? { charmedTarget } : {}), keepHeldDie: canWait }
+    ? { ...rollExtrasFor(campaign, sheet, args.kind), ...(seenIn ? { light: seenIn } : {}), ...(charmedTarget ? { charmedTarget } : {}), keepHeldDie: canWait || settles }
     : { encumbrance: campaign.gameSettings.variantRules.encumbrance };
   // A trait of the character's that a field the model left unnamed would
   // call on (src/lib/dm/roll-about.ts): it names the field, or 'none', before
@@ -580,9 +591,6 @@ export function handleRequestRoll(
   // still to make), and so does a wizard's own card.
   const beforeOwn = canWait && fresh ? ownBeforeRollChoices(fresh, { kind: args.kind, expression: resolved.expression, reactionFree: reactionFreeFor(campaignId, fresh.id) }) : [];
   const foretelling = canWait && fresh && args.kind !== "initiative" ? foretoldLeft(fresh).length > 0 || beforeOwn.length > 0 : false;
-  // The player rolls this kind of roll themselves, on screen or with dice
-  // in hand (src/lib/dice/held-rolls.ts).
-  const ownDice = sheet ? seatHolds(realDiceUserIds, sheet.userId, args.kind) : false;
   // A save asked with a DC goes on record with the foe whose turn it is as
   // it lands (recordRequestedSave, below): a card that waits carries the
   // ability, so the roll that lands from it is put on record too.
@@ -649,6 +657,9 @@ export function handleRequestRoll(
       outcome = takeFate(campaignId, purpose, sheet.name, outcome, args.dc)?.outcome ?? outcome;
       // Saving Face, Lucky Footwork, Inspired Ingenuity or Bountiful Luck (lineage-watch.ts).
       outcome = takeLineage(campaignId, purpose, sheet.name, outcome, { dc: args.dc }, args.kind === "saving_throw" ? rollAbility(flight) : null)?.outcome ?? outcome;
+    }
+    if (settles && sheet && args.dc !== undefined) {
+      outcome = settleHeldDie(campaignId, sheet.id, outcome, args.dc);
     }
     // The server threw it: the dice wait on the player when something they
     // hold could change the result, or a wizard beside them could make them
@@ -743,9 +754,9 @@ export function handleRequestRoll(
           )
         : null;
     // A save asked of a player in a fight goes on record with the foe whose
-    // turn it is (last-save.ts): Vigilant Rebuke answers it as it does a forced save.
+    // turn it is (requested-save.ts): Vigilant Rebuke answers it as it does a forced save.
     if (args.kind === "saving_throw" && sheet && args.dc !== undefined) {
-      recordRequestedSave(campaignId, sheet.id, args.ability, roll.total >= args.dc);
+      recordRequestedSave(campaignId, sheet.id, args.ability, roll.total >= args.dc, args.dc);
     }
     const means = args.dc !== undefined ? recordTry(roll.total >= args.dc, roll.total) : null;
     // A goal that takes several successes is counted by the server

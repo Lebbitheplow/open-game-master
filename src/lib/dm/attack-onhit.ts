@@ -68,13 +68,13 @@ function damageEnemy(campaign: Campaign, enemy: EncounterEnemy, amount: number, 
 
 // Spends one use of a feature's counter the hit (or the miss it rescued)
 // paid for, with its audit row. False when none was left.
-export function spendFeatureUse(campaign: Campaign, sheetId: string, resourceId: string, label: string, actor?: "player"): boolean {
+export function spendFeatureUse(campaign: Campaign, sheetId: string, resourceId: string, label: string, actor?: "player", spent = 1): boolean {
   const sheet = getSheetById(sheetId);
   const state = sheet?.resources?.[resourceId];
-  if (!sheet || !state || state.max - state.used <= 0) {
+  if (!sheet || !state || state.max - state.used < spent) {
     return false;
   }
-  const patch = { resources: { ...sheet.resources, [resourceId]: { max: state.max, used: state.used + 1 } } };
+  const patch = { resources: { ...sheet.resources, [resourceId]: { max: state.max, used: state.used + spent } } };
   const updated = patchSheet(sheet.id, patch);
   const entry = insertSheetAudit({
     campaignId: campaign.id,
@@ -82,7 +82,7 @@ export function spendFeatureUse(campaign: Campaign, sheetId: string, resourceId:
     turnId: null,
     ...(actor ? { actor } : {}),
     kind: "use_resource",
-    delta: { resource: label, spent: 1 },
+    delta: { resource: label, spent },
     reason: label,
     seq: allocateSeq(campaign.id),
     before: sheet,
