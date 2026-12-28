@@ -74,5 +74,16 @@ await test("Daemon Swarm: one Blight strikes three creatures for one slot; witho
   assert.ok(foes.every((foe) => t.foeHp(foe.id) < 300 || t.kit.enemy(foe.id).currentHp < t.kit.enemy(foe.id).maxHp), "each of the three took the Blight");
 });
 
+await test("Lazarus Protocol: the one brought back is attuned to nothing, since the death ended it", async () => {
+  const scene = await t.stage({ classId: "trauma_doc", level: 20 });
+  t.world.patch(scene.ally.id, { equipment: [{ name: "Ring of Protection", qty: 1, equipped: true, attuned: true }] });
+  must(await t.world.invoke("apply_damage", { characterId: scene.ally.id, amount: 900, damageType: "slashing", reason: "the crash" }), "the death");
+  assert.equal(t.world.sheet(scene.ally.id).deathSaves?.dead, true);
+  must(await spend(scene, "Lazarus Protocol", { targetCharacterId: scene.ally.id }), "Lazarus Protocol");
+  const back = t.world.sheet(scene.ally.id);
+  assert.ok(back.currentHp > 0 && !back.deathSaves?.dead, JSON.stringify(back.deathSaves));
+  assert.ok(back.equipment.every((item) => !item.attuned && !item.attunedBy), JSON.stringify(back.equipment));
+});
+
 t.close();
 console.log(`test-genre-a-cyberpunk: ${passed} passed`);
