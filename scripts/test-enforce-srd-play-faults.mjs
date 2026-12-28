@@ -17,7 +17,7 @@ const { spellSupportFor } = await import("../src/lib/srd/spell-support.ts");
 const BODY = { str: 16, dex: 12, con: 14, int: 10, wis: 10, cha: 10 };
 const hero = world.addHero({ name: "Mira", class: "fighter", level: 5, abilities: BODY, proficiencies: TRAINED, maxHp: 60, ac: 12, acOverride: true, equipment: [{ name: "Longsword", qty: 1 }] });
 const friend = world.addHero({ name: "Bram", class: "fighter", level: 5, abilities: BODY, proficiencies: TRAINED, maxHp: 60, ac: 12, acOverride: true, equipment: [{ name: "Longsword", qty: 1 }] });
-const mage = world.addHero({ name: "Sable", ...caster("wizard", "int", ["Power Word Kill", "Bestow Curse", "Weird"], [], 17), maxHp: 60, ac: 12, acOverride: true });
+const mage = world.addHero({ name: "Sable", ...caster("wizard", "int", ["Power Word Kill", "Bestow Curse", "Weird", "Shield"], [], 17), maxHp: 60, ac: 12, acOverride: true });
 const life = world.addHero({ name: "Thane", ...caster("cleric", "wis", ["Mass Healing Word", "Mass Cure Wounds", "Heal", "Mass Heal"], [], 17), subclass: "Life Domain", features: [{ name: "Disciple of Life" }, { name: "Blessed Healer" }], maxHp: 120, ac: 12, acOverride: true });
 const heroes = [hero, friend, mage, life];
 const slots = new Map(heroes.map((sheet) => [sheet.id, world.sheet(sheet.id).spellcasting]));
@@ -58,6 +58,16 @@ await test("Dodge ends One with Shadows' invisibility and does not bring it back
   assert.equal(out.ok, true, out.error);
   assert.deepEqual(world.sheet(hero.id).conditions, ["dodging"]);
   assert.equal(world.sheet(hero.id).conditionMeta.invisible, undefined);
+});
+
+await test("Shield, a reaction, ends that invisibility too and does not bring it back", async () => {
+  const [enemy] = await stage();
+  world.patch(mage.id, { conditions: ["invisible"], conditionMeta: { invisible: { source: "One with Shadows" } } });
+  await world.hitBy(mage.id, { enemyId: enemy.id, raw: 5, type: "slashing", attack: "Scimitar" });
+  const out = await world.invoke("use_reaction", { characterId: mage.id, feature: "Shield" });
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual(world.sheet(mage.id).conditions, ["shielded"]);
+  assert.equal(world.sheet(mage.id).conditionMeta.invisible, undefined);
 });
 
 // SRD 5.1, Wish: "each time you cast a spell until you finish a long rest, you
