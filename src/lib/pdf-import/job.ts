@@ -22,15 +22,16 @@ import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { runInUsageScope } from "@/lib/usage/scope";
 import { settleItemsAndSpells, settleMonsters } from "@/lib/pdf-import/equivalents";
 import { letteringOf, withStory, wordlessPages } from "@/lib/pdf-import/story-logic";
-import { isScanned, mendScans } from "@/lib/pdf-import/scan-words-logic";
+import { isScanned, mendScansWork } from "@/lib/pdf-import/scan-words-logic";
 import { matchCreature } from "@/lib/pdf-import/srd-match";
 import { withoutCreatures } from "@/lib/pdf-import/creature-people-logic";
 import { vocabulary } from "@/lib/pdf-import/vocabulary";
 import { settleNames } from "@/lib/pdf-import/matches";
 import { withoutExtension } from "@/lib/pdf-import/book-title-logic";
+import { finishSliced } from "@/lib/pdf-import/slices-logic";
 import { buildDraftFromBlocksSliced, buildDraftSliced, type Draft } from "@/lib/pdf-import/draft-logic";
 import { DOCUMENT_LORE_FLOOR, documentBlocks, documentFormatOf, notesAsChapters } from "@/lib/doc-import/document-logic";
-import { describePictures } from "@/lib/pdf-import/picture-kind-logic";
+import { describePicturesWork } from "@/lib/pdf-import/picture-kind-logic";
 import {
   chunkChars,
   chunkMessages,
@@ -130,12 +131,12 @@ async function runImport(id: string): Promise<void> {
       setImportState(id, { step: "Reading the book's layout", done: 0, total: 0 });
       const read = readPages(id);
       // A scan's words, put right where its reader misread them.
-      const pages = read.some(isScanned) ? mendScans(read, vocabulary()) : read;
+      const pages = read.some(isScanned) ? await finishSliced(mendScansWork(read, vocabulary())) : read;
       if (!pages.length) {
         setImportState(id, { state: "failed", reason: "No pages arrived from this book. Pick the PDF again." });
         return;
       }
-      draft = await buildDraftSliced({ fileName: item.fileName, title: item.title, pageCount: item.pageCount, outline: readOutline(id), fonts: readFonts(id), pages }, describePictures(pages, readPictures(id), readOutline(id)));
+      draft = await buildDraftSliced({ fileName: item.fileName, title: item.title, pageCount: item.pageCount, outline: readOutline(id), fonts: readFonts(id), pages }, await finishSliced(describePicturesWork(pages, readPictures(id), readOutline(id))));
       const wordless = wordlessPages(pages);
       if (wordless.pages) draft.wordless = wordless;
       const lettering = letteringOf(pages);

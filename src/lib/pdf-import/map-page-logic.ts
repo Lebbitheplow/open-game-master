@@ -1,6 +1,7 @@
 import { CONTENTS, fold } from "./title-words-logic.ts";
 import { printedLines, readsAsProse, type PrintedLine } from "./runs-logic.ts";
 import type { Picture, ReadPage } from "./reading.ts";
+import { finish } from "./slices-logic.ts";
 
 // Which pages of a book are its maps. An adventure gathers its maps at the
 // back ("Appendix A: Maps", and then a page a map with a place's name over
@@ -33,7 +34,16 @@ export const mapTitle = (text: string): boolean => MAP_WORD.test(text) && words(
 const folded = (text: string) => text.replace(/\d+/g, "#").replace(/\s+/g, " ").trim().toLowerCase();
 
 export function bookPages(pages: ReadPage[]): BookPage[] {
-  const read = pages.map((page) => ({ page, lines: printedLines(page) }));
+  return finish(bookPagesWork(pages));
+}
+
+// The same, yielding between pages (slices-logic.ts).
+export function* bookPagesWork(pages: ReadPage[]): Generator<void, BookPage[]> {
+  const read: Array<{ page: ReadPage; lines: PrintedLine[] }> = [];
+  for (const page of pages) {
+    yield;
+    read.push({ page, lines: printedLines(page) });
+  }
   const edge = (page: ReadPage, line: PrintedLine) => line.y < page.h * 0.09 || line.y > page.h * 0.92;
   // Words printed at the edge of three pages or more are the book's own.
   const seen = new Map<string, Set<number>>();

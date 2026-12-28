@@ -4,9 +4,10 @@ import { bodySize } from "./layout-logic.ts";
 import { captionLines, headingsOver, mapName, nameIn, pageTitles, readable } from "./map-name-logic.ts";
 import { evidentMap } from "./map-evidence-logic.ts";
 import { boardSquares, captionGrid, edgeCoordinates, placesIn, saysSquares, type Coordinates } from "./map-grid-logic.ts";
-import { bookPages, isSheet, mapPagesIn, mapTitle, onePageMaps, saysMap, type BookPage } from "./map-page-logic.ts";
+import { bookPages, bookPagesWork, isSheet, mapPagesIn, mapTitle, onePageMaps, saysMap, type BookPage } from "./map-page-logic.ts";
 import { isScanPicture } from "./picture-logic.ts";
 import type { Picture, ReadPage } from "./reading.ts";
+import { finish } from "./slices-logic.ts";
 
 // What each picture kept from a book is (a map, art, or what the page is
 // printed on) and what it is called, from where it sits and the words
@@ -136,10 +137,11 @@ function kindOf({ page, upload, words, title, mapPage, onePage, leaflet }: Told)
 }
 
 // What the server knows of each uploaded picture once the pages are in:
-// its kind, the room keys printed over a map, and its name.
-export function describePictures(pages: ReadPage[], uploads: PictureUpload[], outline: Array<{ title: string; page: number }> = []): KeptPicture[] {
+// its kind, the room keys printed over a map, and its name. Yields between
+// pages and pictures (slices-logic.ts).
+export function* describePicturesWork(pages: ReadPage[], uploads: PictureUpload[], outline: Array<{ title: string; page: number }> = []): Generator<void, KeptPicture[]> {
   const body = bodySize(pages);
-  const book = bookPages(pages);
+  const book = yield* bookPagesWork(pages);
   const byNumber = new Map(book.map((page) => [page.page.n, page]));
   // A book's bookmarks often name its maps ("[Map 1.1: Fortress Level]").
   // ("Appendix B: Maps" says where they are and not what they are of.)
@@ -149,6 +151,7 @@ export function describePictures(pages: ReadPage[], uploads: PictureUpload[], ou
   const onePagers = new Set(pages.length <= 2 ? book.flatMap((page) => [...onePageMaps(page, uploads.filter((upload) => upload.page === page.page.n).map((upload) => upload.picture))]) : []);
   const out: KeptPicture[] = [];
   for (const upload of uploads) {
+    yield;
     const whole = byNumber.get(upload.page);
     if (!whole) continue;
     const { picture } = upload;
@@ -190,6 +193,10 @@ export function describePictures(pages: ReadPage[], uploads: PictureUpload[], ou
     });
   }
   return out;
+}
+
+export function describePictures(pages: ReadPage[], uploads: PictureUpload[], outline: Array<{ title: string; page: number }> = []): KeptPicture[] {
+  return finish(describePicturesWork(pages, uploads, outline));
 }
 
 // The grid the page prints for a map, in the uploaded picture's pixels and

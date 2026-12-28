@@ -14,10 +14,10 @@ import { readPdfInNode } from "./lib/pdf-read-node.mjs";
 
 const world = await openWorld({ status: "lobby" });
 const load = (name) => import(`../src/lib/pdf-import/${name}.ts`);
-const { legible, mendNumbers, mendScans, mendWords } = await load("scan-words-logic");
+const { legible, mendNumbers, mendScans, mendScansWork, mendWords } = await load("scan-words-logic");
 const { vocabulary } = await load("vocabulary");
 const { mapLook } = await load("map-look-logic");
-const { describePictures } = await load("picture-kind-logic");
+const { describePictures, describePicturesWork } = await load("picture-kind-logic");
 const { nameIn } = await load("map-name-logic");
 const { buildDraft } = await load("draft-logic");
 const { draftToBundle } = await load("bundle-logic");
@@ -55,6 +55,33 @@ await test("Only a scanned page is mended: a printed book keeps every letter, it
   const text = after.runs.map((run) => run.s).join("\n");
   assert.match(text, /^The Lamp Room\nSix orcs wait at the door with 1d6 torches\./);
   assert.ok(!text.includes("_j"), "a line of marks is left out");
+});
+
+await test("A scanned book is mended a page at a time, so it never holds the server, and no line of marks takes longer than a line.", () => {
+  const words = vocabulary();
+  const scan = (n) => ({ ...page(n, [title("Tbe Lamp Room"), "Six ores wait at tbe door."]), pictures: [picture(`p${n}i0`, { x: 0, y: 0, w: 612, h: 792, scan: true })] });
+  const pages = [1, 2, 3, 4, 5].map(scan);
+  const steps = (work) => {
+    for (let count = 0; ; count += 1) {
+      const step = work.next();
+      if (step.done) return { count, value: step.value };
+    }
+  };
+  const mended = steps(mendScansWork(pages, words));
+  assert.ok(mended.count >= pages.length, `${mended.count} pauses`);
+  assert.deepEqual(mended.value, mendScans(pages, words));
+  const uploads = pages.map((each) => upload(each.n, each.pictures[0]));
+  const told = steps(describePicturesWork(pages, uploads));
+  assert.ok(told.count >= pages.length, `${told.count} pauses`);
+  assert.deepEqual(told.value, describePictures(pages, uploads));
+  // 1,000 letters that misread everywhere took three seconds; the most a
+  // piece of a page may hold, half a minute.
+  for (const line of ["tbrnvvcl".repeat(125), "1".repeat(2_000), ".".repeat(2_000)]) {
+    const from = performance.now();
+    assert.equal(mendWords(line, words), line);
+    legible(line, words);
+    assert.ok(performance.now() - from < 500, `${line.slice(0, 8)} took ${Math.round(performance.now() - from)} ms`);
+  }
 });
 
 await test("A scan stored in layers, paper and ink, is drawn from the page and never sent as blank paper.", async () => {
