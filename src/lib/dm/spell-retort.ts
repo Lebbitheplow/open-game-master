@@ -369,10 +369,11 @@ export function cursedAgainst(enemy: Pick<EncounterEnemy, "conditions" | "condit
 }
 
 // The necrotic curse's die on a hit by the one who laid it, or null.
-export function curseRider(enemy: Pick<EncounterEnemy, "conditions" | "conditionMeta">, attackerId: string): { dice: string; type: string } | null {
+// `spell` is the name its roll is said under.
+export function curseRider(enemy: Pick<EncounterEnemy, "conditions" | "conditionMeta">, attackerId: string): { dice: string; type: string; spell: string } | null {
   const meta = enemy.conditionMeta as ConditionMetaMap;
   return enemy.conditions.includes("cursed (necrotic)") && meta["cursed (necrotic)"]?.source === attackerId
-    ? { dice: "1d8", type: "necrotic" }
+    ? { dice: "1d8", type: "necrotic", spell: "Bestow Curse" }
     : null;
 }
 

@@ -83,7 +83,7 @@ export function creatureSpellHitPet(campaign: Campaign, use: EnemyUse, owner: Ch
 // more part of the same wound. Its spell attacks carry it in enemy-attack.ts.
 export function cursedPart(campaign: Campaign, turn: DmTurn, use: EnemyUse | null, target: CharacterSheet): { amount: number; type: string } | null {
   const rider = use ? curseRider(getSheetById(target.id) ?? target, use.enemy.id) : null;
-  return use && rider ? { amount: castDamage(campaign, turn, enemyAttacker(use.enemy), "Bestow Curse", sheetTarget(target), rider).total, type: rider.type } : null;
+  return use && rider ? { amount: castDamage(campaign, turn, enemyAttacker(use.enemy), rider.spell, sheetTarget(target), rider).total, type: rider.type } : null;
 }
 
 // Vampiric Touch: "you regain hit points equal to half the amount of necrotic

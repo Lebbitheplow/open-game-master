@@ -90,7 +90,9 @@ await test("a hero ready before the fight rolls initiative with advantage, and t
   world.clearDice();
   assert.equal(started.ok, true, started.error);
   assert.match(started.result.readied, /Pip was ready before the fight began: initiative with advantage/);
-  assert.ok(world.sheet(pip.id).conditions.includes("ready for the fight"));
+  // Being ready has given all it gives once his own first turn starts, and at
+  // 20 he goes first (encounter-open.ts: until that turn).
+  assert.ok(!world.sheet(pip.id).conditions.includes("ready for the fight"));
   const rolls = listRecentRolls(world.campaignId, 40).filter((roll) => roll.kind === "initiative" && !before.has(roll.id));
   const pips = rolls.find((roll) => roll.characterId === pip.id);
   const grushas = rolls.find((roll) => roll.characterId === grusha.id);
