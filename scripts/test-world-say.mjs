@@ -260,7 +260,7 @@ await test("A connected agent's drafting tool sends it, and what it reads back h
 });
 
 await test("A host says it keeps the line, so an app on an older host leaves the input out.", () => {
-  const source = fs.readFileSync(new URL("../src/lib/capabilities.ts", import.meta.url), "utf8");
+  const source = fs.readFileSync(new URL("../src/lib/capabilities.ts", import.meta.url), "utf8").replace(/\r\n/g, "\n");
   assert.match(source, /\n {2}entrySay: true,\n/);
 });
 
