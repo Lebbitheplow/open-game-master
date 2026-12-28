@@ -66,6 +66,7 @@ import {
 import { getCurrentLocation } from "@/lib/db/locations";
 import { getParty } from "@/lib/db/party";
 import { placeByFormation } from "@/lib/dm/formation-logic";
+import { leaderStoodSpots } from "@/lib/dm/leader-stand";
 import { getSheetById } from "@/lib/db/sheets";
 import { publishEphemeral } from "@/lib/events";
 import { resolveSheetRef } from "@/lib/dm/rolls";
@@ -201,7 +202,9 @@ export function createBattleMapForEncounter(
   // tokens (issue 741).
   const taken = new Set<number>();
   const partySpots = spotsForTokens(generated, generated.pcSpawns, sheets.length + allies.length, taken);
-  const enemySpots = spotsForTokens(generated, generated.enemySpawns, enemies.length, taken);
+  // The side's leader stands in front of its own or behind them, by its
+  // kind (leader-stand.ts): a trade of squares within the side.
+  const enemySpots = leaderStoodSpots(encounter, enemies, spotsForTokens(generated, generated.enemySpawns, enemies.length, taken), partySpots, house !== null);
   // The party stands by its travel formation: the front of it nearest the
   // enemy, or the rear when they came from behind (formation-logic.ts).
   const formation = placeByFormation(sheets, partySpots, enemySpots, getParty(campaign.id).marchingOrder, from);
