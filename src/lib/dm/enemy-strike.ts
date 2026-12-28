@@ -46,6 +46,7 @@ import { conditionRollRiders } from "@/lib/srd/condition-effects";
 import { landCreatureBlow } from "@/lib/dm/enemy-blow";
 import { approachTarget, reachesThisTurn, spendEnemyAction, standUpIfProne } from "@/lib/dm/enemy-approach";
 import { blowByType, sizedAttack } from "@/lib/dm/enemy-hit";
+import { preferredSwing } from "@/lib/dm/preferred-attack";
 import { alternativeBlow, attackNamed, enemyAttackProfile, pastRangedLimit, plannedSwings, swingMode, type EnemyAttackProfile } from "@/lib/dm/enemy-profile";
 import { critDamageExpression } from "@/lib/dm/encounter-logic";
 import { thrownWeaponUse } from "@/lib/dm/ally-thrown";
@@ -117,7 +118,11 @@ export function enemyStrikesEnemy(
     }
     return reachOf.get(attack) === true;
   };
-  const planned = plannedSwings(attacker.stats, pool.length ? pool : attacks, asked, { single: input.single, rollCount: (dice) => rollExpression(dice).total, reaches });
+  // No attack named: the one its prepared fight's notes say it reaches for
+  // (issue 1500, preferred-attack.ts), as against a character. Not for a
+  // swing made off its turn, which the feature that forced it chose.
+  const preferred = !asked && !input.reaction && !input.bonus ? preferredSwing(encounter, attacker, target.id, pool, reaches) : null;
+  const planned = plannedSwings(attacker.stats, pool.length ? pool : attacks, asked ?? preferred, { single: input.single, rollCount: (dice) => rollExpression(dice).total, reaches });
   // Haste's extra action is one weapon attack (SRD 5.1), on a creature's row
   // as on a character (enemy-attack.ts).
   if (input.haste && planned.some((attack) => attack.spellAttack)) {

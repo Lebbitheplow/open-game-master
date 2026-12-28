@@ -855,6 +855,79 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `with two languages in play the call is ${spoken.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// Preferred weapons (issue 1500, step 3): the same busiest table, in a
+// prepared fight whose notes name the attack its enemies reach for. The pick
+// is the server's alone, made inside enemy_attack when the storyteller names
+// no attack, and the rule writes no word anywhere. So the call carries the
+// notes' own line as step 2 left it, and no tool and no field for the
+// preference.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { fightNote, fightNoteLine } = await import("../src/lib/dm/encounter-template-logic.ts");
+  const { preferredSwing } = await import("../src/lib/dm/preferred-attack.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const notes = "Shortbows from the treeline until the heroes close, then the scimitar.";
+  const line = fightNoteLine(fightNote(notes));
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  const template = insertEncounterTemplate({
+    campaignId: tableWorld.campaignId,
+    name: "The treeline",
+    enemies: busiest.fight,
+    battlefield: "",
+    map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+    notes,
+    extras: {},
+    createdByUserId: tableWorld.owner.id,
+  });
+  applyTemplateExtras(tableWorld.campaign(), tableWorld.owner.id, template);
+  // The blade first and the bow second on every block, whatever pack is
+  // loaded: the bow is then no creature's pick but by the notes.
+  getDatabase()
+    .prepare("UPDATE encounter_enemies SET stat_json = json_set(stat_json, '$.attacks', json(?)) WHERE encounter_id = ?")
+    .run(
+      JSON.stringify([
+        { name: "Scimitar", toHit: 4, damage: "1d6+2", type: "slashing", mode: "melee", reach: 5 },
+        { name: "Shortbow", toHit: 4, damage: "1d6+2", type: "piercing", mode: "ranged", range: { normal: 80, long: 320 } },
+      ]),
+      tableWorld.encounter().id,
+    );
+  const fielded = listEnemies(tableWorld.encounter().id);
+  // The reading is live on this table: what each enemy would reach for.
+  const preferring = fielded.filter((enemy) => preferredSwing(tableWorld.encounter(), enemy, heroes[0].id, enemy.stats.attacks, () => true)?.name === "Shortbow").length;
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const inJson = JSON.stringify(line).slice(1, -1);
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /prefer/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const needWithoutNote = first ? requestTokens(JSON.parse(sent.split(inJson).join("")), first.tools) : null;
+  const noteCost = need === null || needWithoutNote === null ? null : need - needWithoutNote;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a prepared fight whose notes name the attack ${preferring} of the ${fielded.length} enemies reach for: call ${need} tokens (${noteCost} of them the notes' own line, as before), 0 of them for the preference, ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:preferred-weapons", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.equal(preferring, fielded.length, "every enemy of this table reaches for the attack the notes name");
+    assert.ok(sent.includes(inJson), "the prepared fight's notes are in the first call of the turn, as step 2 left them");
+    assert.ok(noteCost <= estimateTokens(line) + 16, `the notes' line is ${estimateTokens(line)} tokens and took ${noteCost} of the call`);
+    assert.deepEqual(fields, [], "the preference is no tool and no field of one");
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 model.close();
 process.env.OPENAI_COMPAT_CONTEXT = "16384";
 

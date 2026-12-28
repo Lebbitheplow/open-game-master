@@ -65,6 +65,7 @@ import { applyPcDamage, blowDefenses, meetDefenses, type BlowFlags } from "@/lib
 import { thoughtShieldBack } from "@/lib/dm/thought-shield";
 import { effectOutcome } from "@/lib/dm/effect-tools";
 import { hateAuraDamage } from "@/lib/dm/divine-auras";
+import { preferredSwing } from "@/lib/dm/preferred-attack";
 import { alternativeBlow, attackNamed, charmedBy, enemyAttackProfile, pastRangedLimit, plannedSwings, swingMode, type EnemyAttackProfile } from "@/lib/dm/enemy-profile";
 import { publishFx, tokenPosition } from "@/lib/dm/fx";
 import { hasTrait, multiattackAbilities } from "@/lib/dm/monster-abilities";
@@ -489,12 +490,27 @@ export function handleEnemyAttack(
   // Confusion's lash-out is one melee attack, not the routine.
   const strike = !bonus && !hasteSwing && !lash && owed;
   const single = Boolean(cast) || Boolean(swallowing) || bonus || hasteSwing || Boolean(lash) || strike || conditionTurnShape(found.conditions).slowed;
+  // Whether a swing can land on the target this turn, each attack's reach
+  // asked once: for the attack its fight's notes prefer, and for the routine
+  // of several whose swings land from here (enemy-profile.ts plannedSwings).
+  const reachOf = new Map<EnemyAttack, boolean>();
+  const reaches = (attack: EnemyAttack) => {
+    if (!reachOf.has(attack)) {
+      reachOf.set(attack, reachesThisTurn(campaign, encounter.id, found, target.id, enemyAttackProfile(attack, found.stats.traits ?? [])));
+    }
+    return reachOf.get(attack) === true;
+  };
+  // No attack named: the one its prepared fight's notes say it reaches for
+  // (issue 1500, preferred-attack.ts), before the server's own pick. Not a
+  // lash-out's, which Confusion's d10 chose and no habit of the creature's.
+  const preferred = !named && !lash ? preferredSwing(encounter, found, target.id, actionAttacks, reaches) : null;
   // The one swing the server picks when it plays the turn: a lash-out's is
   // a melee attack (SRD 5.1, Confusion), any other its first.
   const picked =
-    !named && single && engine.pickAttack && actionAttacks.length > 1
+    preferred ??
+    (!named && single && engine.pickAttack && actionAttacks.length > 1
       ? (lash ? actionAttacks.find((attack) => enemyAttackProfile(attack, found.stats.traits ?? []).melee) : null) ?? actionAttacks[0]
-      : null;
+      : null);
   // The Swallow action's bite carries the swallow (and the size it takes).
   const swung =
     named && swallowing ? { ...named, onHit: { ...(named.onHit ?? {}), swallow: true, ...(swallowing.maxSize ? { maxSize: swallowing.maxSize } : {}) } } : named;
@@ -503,14 +519,7 @@ export function handleEnemyAttack(
     return { error: `${found.displayName} makes one attack this turn: name it in attack (${actionAttacks.map((attack) => attack.name).join(", ")}).`, retry: true };
   }
   // Of several routines, the one whose swings land from here this turn
-  // (enemy-profile.ts plannedSwings), each attack's reach asked once.
-  const reachOf = new Map<EnemyAttack, boolean>();
-  const reaches = (attack: EnemyAttack) => {
-    if (!reachOf.has(attack)) {
-      reachOf.set(attack, reachesThisTurn(campaign, encounter.id, found, target.id, enemyAttackProfile(attack, found.stats.traits ?? [])));
-    }
-    return reachOf.get(attack) === true;
-  };
+  // (enemy-profile.ts plannedSwings).
   const planned = plannedSwings(found.stats, bonus ? attacks : actionAttacks, asked, { single, rollCount: (dice) => rollExpression(dice).total, reaches });
   if (hasteSwing && planned.some((attack) => attack.spellAttack)) {
     return { error: `Haste's extra action is one weapon attack, and ${found.displayName}'s ${planned[0].name} is a spell attack. Nothing was spent.`, refused: "rules" };

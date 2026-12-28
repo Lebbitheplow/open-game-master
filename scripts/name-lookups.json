@@ -2708,6 +2708,7 @@
     "lib/dm/prep-logic.ts#partial": [["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/dm/prepared-encounter-tool.ts#first": [["parse",1,"the first line of a description"]],
     "lib/dm/prepared-encounter-tool.ts#partial": [["parse",1,"a template's first note line"]],
+    "lib/dm/preferred-attack-logic.ts#helper": [["search",1,"firstNamedAt: where a prepared fight's notes name one of a creature's own attacks, the bare name whole and either number, by phraseOffsets (issue 1500, preferred weapons); it reorders the server's own pick among the attacks that block lists when the storyteller names none, never an attack the block lacks, and a miss leaves the pick the block's first, as before"]],
     "lib/dm/prompt-rules.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/prompt-rules.ts#partial": [["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["key",1,"class ids"]],
     "lib/dm/prompt.ts#fallback": [["key",1,"the member's active sheet id, else their first"]],
