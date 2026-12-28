@@ -138,6 +138,15 @@ function endProblem(world: WorldRows, value: unknown, field: string): string | n
   return world.names.has(ref) ? null : fix(`"${ref}" is not an entry of this world. A link joins two entries it holds: read their refs with odm_workshop_drafts (what: world).`, field);
 }
 
+// Words past what the world keeps are cut by its floor without a word, and a
+// row cut in its title or label then reads as one the world did not keep.
+function lengthProblem(args: Args, most: Record<string, number>): string | null {
+  for (const [field, max] of Object.entries(most)) {
+    if (str(args[field]).length > max) return fix(`${field} holds ${max.toLocaleString("en-US")} characters at most.`, field);
+  }
+  return null;
+}
+
 // The link a call would save: its own fields over the stored row's.
 export function linkRow(stored: WorldLink | undefined, args: Args): Record<string, unknown> {
   const row: Record<string, unknown> = { ...(stored ?? {}) };
@@ -155,6 +164,8 @@ export function linkProblem(args: Args, world: WorldRows, shared: boolean): stri
   } else if (world.links.length >= LIMITS.links) {
     return limit(`This world holds ${LIMITS.links} links, the most it keeps.`);
   }
+  const long = lengthProblem(args, { label: 60, rank: 60 });
+  if (long) return long;
   const row = linkRow(stored, args);
   const refused = endProblem(world, row.from, "from") ?? endProblem(world, row.to, "to");
   if (refused) return refused;
@@ -193,6 +204,8 @@ export function eventProblem(args: Args, world: WorldRows, shared: boolean): str
   } else if (world.events.length >= LIMITS.events) {
     return limit(`This world's timeline holds ${LIMITS.events} events, the most it keeps.`);
   }
+  const long = lengthProblem(args, { title: LIMITS.name, era: 60, body: LIMITS.note });
+  if (long) return long;
   if (!str(eventRow(stored, args).title)) return fix("An event has a title.", "title");
   if (args.refs !== undefined) {
     if (!Array.isArray(args.refs)) return fix("refs lists the refs of the entries the event names.", "refs");

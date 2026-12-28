@@ -28,13 +28,18 @@ export type ChapterBandRow = {
   when: string;
   act: number | null;
   summary: string;
+  // Closed, and its title and summary still being written behind play
+  // (src/lib/dm/chapter-upkeep.ts). Kept as an event before then it would be
+  // an empty "Chapter 3" for good, since a chapter is kept once.
+  owed: boolean;
   // The id of the event this chapter was kept as, while that event stands.
   keptAs: string | null;
 };
 
 // The band's rows: closed chapters only (the open one is still being
-// played), in play order.
-export function chapterBand(chapters: readonly BandChapter[], events: readonly Pick<WorldEvent, "id" | "fromChapter">[]): ChapterBandRow[] {
+// played), in play order. `owed` are the ids of those whose words are still
+// being written.
+export function chapterBand(chapters: readonly BandChapter[], events: readonly Pick<WorldEvent, "id" | "fromChapter">[], owed: readonly string[] = []): ChapterBandRow[] {
   const kept = new Map<string, string>();
   for (const event of events) {
     if (event.fromChapter && !kept.has(event.fromChapter)) kept.set(event.fromChapter, event.id);
@@ -49,6 +54,7 @@ export function chapterBand(chapters: readonly BandChapter[], events: readonly P
       when: chapter.clockLabel.trim(),
       act: chapter.act,
       summary: chapter.summary.trim(),
+      owed: owed.includes(chapter.id),
       keptAs: kept.get(chapter.id) ?? null,
     }));
 }

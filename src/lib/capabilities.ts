@@ -686,6 +686,14 @@ export const SERVER_FEATURES = {
   // shows. An older host drops `world` and refuses the call, so a page on
   // it offers no Show this now on a WorldForge entry.
   worldHandouts: true,
+  // A WorldForge secret told to some characters only: `characters` and `tell`
+  // on /world/secrets/[secretId]/reveal. An older host drops `characters`
+  // unread and tells the WHOLE party, so the picker waits for this flag, and
+  // for a host that has answered (SecretsView.tsx).
+  secretToldTo: true,
+  // `fromChapter` on a Timeline event. An older host drops it unread, so a
+  // chapter kept as an event would be offered again for ever.
+  chapterEvents: true,
   // Hidden things on the map (src/lib/dm/board-secrets.ts): the console's
   // "hidden" word on a fight's enemy lines, hidden props on a prepared map,
   // hidden pins on the region map. An older host reads "hidden" as part of

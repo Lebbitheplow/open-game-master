@@ -182,6 +182,18 @@ await test("a copy into another campaign tells nobody: the secret is untold ther
   assert.equal(getLoreEntry(entry.id).visibility, "party", "the source keeps its own");
 });
 
+await test("a Storyboard card holding a told entry's words is the GM's in a copy", async () => {
+  const { runContentImport } = await import("../src/lib/db/content-import.ts");
+  const { insertBeat } = await import("../src/lib/db/workshop-beats.ts");
+  const card = insertBeat(campaignId, { kind: "setting", title: told.title, body: told.body, links: {}, edges: [], x: 0, y: 0 });
+  assert.ok(!("error" in card), card.error);
+  const next = await openWorld({ gameSettings: { dmMode: "human" } });
+  const result = runContentImport({ sourceId: campaignId, campaignId: next.campaignId, selection: ["storyboard"], houseRulesMode: "replace" });
+  assert.ok(!("error" in result), result.error);
+  const made = listLoreEntries(next.campaignId).filter((row) => row.body.includes("sold the harbour codes"));
+  assert.deepEqual(made.map((row) => row.visibility), ["dm"], "the card came across as the new GM's to read");
+});
+
 await test("a save from the editor cannot take back who was told, and the secret's own switch opens the entry", async () => {
   // A page opened before the telling saves the secret as it knew it.
   world.signIn(seat.dm);
@@ -206,6 +218,51 @@ await test("a save from the editor cannot take back who was told, and the secret
   assert.equal(await reads(seat.lead, entry.id), false);
   const kept = keepToldFields({ secrets: [{ id: "s", toldTo: ["a"], revealedAs: "lore:x" }] }, { secrets: [{ id: "s", toldTo: ["a", "b"], revealedAs: "lore:x" }, { id: "new", toldTo: ["b"] }] });
   assert.deepEqual(kept.secrets, [{ id: "s", revealedAs: "lore:x", toldTo: ["a"] }, { id: "new" }], "nor can a save add to it");
+});
+
+await test("a save that never heard of the telling at all leaves the entry shut", async () => {
+  // The page was opened before the reveal, so its row names no entry either.
+  world.signIn(seat.dm);
+  const blind = getWorldDoc(campaignId).secrets.map((secret) => Object.fromEntries(Object.entries(secret).filter(([key]) => !["toldTo", "revealedAs", "revealedAt"].includes(key))));
+  assert.equal((await call(worldRoute, "PATCH", { secrets: blind }, { campaignId })).status, 200);
+  assert.deepEqual(secretOf("sec_codes").toldTo, [seat.sheet.id, seat.otherSheet.id]);
+  assert.equal(secretOf("sec_codes").revealedAs, `lore:${entry.id}`);
+  assert.ok(secretOf("sec_codes").revealedAt);
+  assert.equal(await reads(seat.lead, entry.id), false, "the entry did not open to the table");
+  assert.equal(await reads(seat.player, entry.id), true);
+});
+
+await test("the GM shows the told entry: the event names no secret to the seats that were not told", async () => {
+  const { handleShowHandout } = await import("../src/lib/dm/binder-tools.ts");
+  const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
+  const { subscribe } = await import("../src/lib/events.ts");
+  const { updateLoreEntry } = await import("../src/lib/db/lore.ts");
+  const sent = [];
+  const stop = subscribe(campaignId, (chunk) => sent.push(String(chunk)));
+  const readers = getLoreEntry(entry.id).audience;
+  assert.equal(readers.length, 2);
+  for (const args of [{ world: `lore:${entry.id}` }, { lore: entry.id }]) {
+    sent.length = 0;
+    const shown = handleShowHandout(getCampaignById(campaignId), { actor: "human_dm" }, JSON.stringify(args));
+    assert.equal(shown.ok, true, JSON.stringify(shown));
+    assert.equal(shown.shown, told.title, "whoever showed it is told what it was");
+    const event = sent.find((chunk) => chunk.includes("handout_shown"));
+    assert.ok(event, "the handout went out");
+    assert.ok(event.includes(`"loreId":"${entry.id}"`), "each seat reads it from the lore, which the server filters");
+    assert.ok(event.includes(`"audience":${JSON.stringify(readers)}`), event);
+    assert.doesNotMatch(event, /ledger|warden|harbour/i, "its title and words are the secret");
+  }
+  // Not canon: no player reads it in the lore, so it is not read out instead.
+  world.signIn(seat.dm);
+  const { updateWorldEntity } = await import("../src/lib/db/world-forge.ts");
+  updateWorldEntity(campaignId, `lore:${entry.id}`, { canon: "draft" });
+  sent.length = 0;
+  const draft = handleShowHandout(getCampaignById(campaignId), { actor: "human_dm" }, JSON.stringify({ world: `lore:${entry.id}` }));
+  assert.match(draft.error ?? "", /kept to some players/, JSON.stringify(draft));
+  assert.equal(sent.some((chunk) => chunk.includes("handout_shown")), false);
+  updateWorldEntity(campaignId, `lore:${entry.id}`, { canon: "canon" });
+  updateLoreEntry(entry.id, { visibility: "party" });
+  stop?.();
 });
 
 await test("telling the rest opens the same entry to the table and makes the secret the party's", async () => {
@@ -239,6 +296,51 @@ await test("only a secret some characters were told can be told to more", async 
   assert.equal(secretOf("sec_bell").partyKnows, true);
   assert.equal("toldTo" in secretOf("sec_bell"), false);
   assert.equal(whole.json.entry.audience ?? null, null);
+  // What the party knows is not then told to one of them in private.
+  const late = await reveal(seat.dm, "sec_bell", { ...told, characters: [seat.sheet.id] });
+  assert.equal(late.status, 409, JSON.stringify(late.json));
+  assert.equal(secretOf("sec_bell").partyKnows, true, "the party still knows it");
+  getDatabase().prepare(`INSERT INTO story_learned (campaign_id, revelation_id, title, learned_how, learned_at) VALUES (?, 'sec_ferry', 'T', '', ?)`).run(campaignId, new Date().toISOString());
+  assert.equal((await reveal(seat.dm, "sec_ferry", { ...told, characters: [seat.sheet.id] })).status, 409, "nor what it worked out in play");
+  getDatabase().prepare(`DELETE FROM story_learned WHERE campaign_id = ? AND revelation_id = 'sec_ferry'`).run(campaignId);
+});
+
+await test("an entry taken back to the GM is told again, and a told entry deleted leaves its secret editable", async () => {
+  const { deleteLoreEntry, updateLoreEntry } = await import("../src/lib/db/lore.ts");
+  const { docOps } = await import("../src/lib/worldforge/ops.ts");
+  world.signIn(seat.dm);
+  const add = { id: "sec_well", title: "The well is poisoned", subject: "", notes: "", knownBy: [], partyKnows: false };
+  assert.equal((await call(worldRoute, "PATCH", { secrets: [...getWorldDoc(campaignId).secrets, add] }, { campaignId })).status, 200);
+  const one = await reveal(seat.dm, "sec_well", { title: "The well", body: "Something is wrong with the water.", characters: [seat.sheet.id] });
+  assert.equal(one.status, 200, JSON.stringify(one.json));
+  const well = one.json.entry.id;
+  updateLoreEntry(well, { visibility: "dm" });
+  assert.equal((await reveal(seat.dm, "sec_well", { tell: [seat.leadSheet.id] })).status, 200);
+  assert.equal(await reads(seat.lead, well), true, "the character just told reads it");
+  assert.equal(await reads(seat.other, well), false, "and it opened to nobody else");
+  // The entry deleted from the lore, the secret is then edited in Secrets.
+  deleteLoreEntry(well);
+  world.signIn(seat.dm);
+  const seen = worldView(campaignId).doc;
+  const edited = { ...seen, secrets: seen.secrets.map((secret) => (secret.id === "sec_well" ? { ...secret, notes: "Cured at dawn." } : secret)) };
+  const saved = await call(worldRoute, "PATCH", { ops: docOps(seen, edited) }, { campaignId });
+  assert.equal(saved.status, 200, JSON.stringify(saved.json));
+  assert.deepEqual(saved.json.conflicts ?? [], [], "nobody else changed it");
+  assert.equal(secretOf("sec_well").notes, "Cured at dawn.");
+  world.signIn(seat.dm);
+  await call(worldRoute, "PATCH", { secrets: getWorldDoc(campaignId).secrets.filter((secret) => secret.id !== "sec_well") }, { campaignId });
+});
+
+await test("an import brought in again reports no clash over who was told", async () => {
+  const { mergeSliceRows } = await import("../src/lib/worldforge/import-merge.ts");
+  const row = { id: "s1", title: "T", subject: "", notes: "", knownBy: [], partyKnows: false };
+  const doc = emptyDoc();
+  mergeSliceRows(doc, "secrets", [{ ...row }], ["s1"], "src");
+  Object.assign(doc.secrets[0], { revealedAt: "2026-12-27T10:00:00.000Z", revealedAs: "lore:abc", toldTo: ["c1"] });
+  const again = mergeSliceRows(doc, "secrets", [{ ...row, notes: "New words" }], ["s1"], "src");
+  assert.deepEqual(again.conflicts, []);
+  assert.equal(doc.secrets[0].notes, "New words");
+  assert.deepEqual(doc.secrets[0].toldTo, ["c1"]);
 });
 
 await test("a told secret deleted leaves its entry to the GM, not to the table", async () => {

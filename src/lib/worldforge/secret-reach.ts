@@ -51,7 +51,9 @@ export function toldReaders(characterIds: readonly string[], characters: readonl
 // Who was told is the reveal's to write (src/lib/db/world-forge.ts
 // revealSecret, tellSecret), never an editor's save: a secret keeps the list
 // it had, whatever the save carried, so a page opened before the telling
-// cannot take it back or open the entry to the table.
+// cannot take it back or open the entry to the table. The entry it was told
+// in is kept with the list: a save that carried neither used to drop both,
+// and the entry, with nothing left to keep it to anyone, opened to everyone.
 export function keepToldFields<T extends { secrets: Secret[] }>(before: { secrets: Secret[] }, doc: T): T {
   const was = new Map(before.secrets.map((secret) => [secret.id, secret]));
   return {
@@ -59,8 +61,10 @@ export function keepToldFields<T extends { secrets: Secret[] }>(before: { secret
     secrets: doc.secrets.map((secret) => {
       const { toldTo: _sent, ...rest } = secret;
       void _sent;
-      const kept = was.get(secret.id)?.toldTo;
-      return kept?.length && secret.revealedAs === was.get(secret.id)?.revealedAs ? { ...rest, toldTo: kept } : rest;
+      const kept = was.get(secret.id);
+      return kept?.toldTo?.length && kept.revealedAs
+        ? { ...rest, ...(kept.revealedAt ? { revealedAt: kept.revealedAt } : {}), revealedAs: kept.revealedAs, toldTo: kept.toldTo }
+        : rest;
     }),
   };
 }

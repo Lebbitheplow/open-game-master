@@ -309,6 +309,8 @@ try {
       [{ from: mira, to: saltcoats }, "label", /how the first entry stands/],
       [{ from: mira, to: saltcoats, label: "serves", veracity: "rumoured" }, "veracity", /known, hidden, believed/],
       [{ from: mira, to: saltcoats, label: "member of" }, "label", /already holds that link/],
+      [{ from: mira, to: saltcoats, label: "x".repeat(61) }, "label", /60 characters at most/],
+      [{ from: mira, to: saltcoats, label: "serves", rank: "x".repeat(61) }, "rank", /60 characters at most/],
       [{ id: "l_missing", label: "serves" }, "id", /no link with that id/],
       [{ id: "../../x", label: "serves" }, "id", /row's id/],
     ];
@@ -366,6 +368,9 @@ try {
       [{ title: "x", when: { calendarId: "gregorian", yearNum: 1 } }, "when", /not one of this world's calendars\. Use one of tr \(Tide Reckoning\)/],
       [{ title: "x", when: { calendarId: "tr", yearNum: "four hundred" } }, "when", /as a number/],
       [{ title: "x", when: "412 TR" }, "when", /calendarId, yearNum/],
+      [{ title: "x".repeat(121) }, "title", /120 characters at most/],
+      [{ title: "x", era: "x".repeat(61) }, "era", /60 characters at most/],
+      [{ title: "x", body: "x".repeat(4001) }, "body", /4,000 characters at most/],
       [{ id: "ev_missing", title: "x" }, "id", /no event with that id/],
     ];
     for (const [args, field, wording] of refusals) {

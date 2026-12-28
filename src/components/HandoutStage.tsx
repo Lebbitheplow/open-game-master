@@ -92,6 +92,8 @@ export function HandoutStage({
     return null;
   }
   const style = handout.style;
+  // One kept to some readers travels without its title (publishHandout).
+  const title = (handout.audience && entry?.title) || handout.title;
   const image = handout.imagePath ?? entry?.imagePath ?? "";
   const body = [handout.body, loreId ? (entry?.writtenBody ?? entry?.body) : ""].filter(Boolean).join("\n\n");
   const roll = async (expression: string) => {
@@ -108,7 +110,7 @@ export function HandoutStage({
     <>
       {style === "parchment" ? <span className="found-stamp">Found</span> : null}
       <h2 className={cn("font-display", style === "notice" ? "text-center text-2xl uppercase tracking-[0.14em]" : "text-xl")}>
-        {handout.title}
+        {title}
       </h2>
       {image ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -130,14 +132,14 @@ export function HandoutStage({
   );
 
   return (
-    <div className="fixed inset-0 z-[55] flex items-center justify-center p-4 sm:p-8" role="dialog" aria-label={handout.title}>
+    <div className="fixed inset-0 z-[55] flex items-center justify-center p-4 sm:p-8" role="dialog" aria-label={title}>
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a click on the backdrop folds the handout away; Escape does the same from the keyboard (the keydown listener above) */}
       <div className="handout-scrim-in absolute inset-0 bg-stone-950/80" onClick={() => setFolded(handout.id)} />
       <div className={cn("handout-in relative max-h-[90vh] w-full overflow-y-auto", style === "image" ? "max-w-4xl" : "max-w-2xl")}>
         {style === "image" ? (
           image ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={image} alt={handout.title} className="mx-auto max-h-[80vh] rounded-lg object-contain shadow-elev-1" />
+            <img src={image} alt={title} className="mx-auto max-h-[80vh] rounded-lg object-contain shadow-elev-1" />
           ) : null
         ) : style === "parchment" ? (
           // The rollers overhang the paper, so the scroll keeps a gutter.

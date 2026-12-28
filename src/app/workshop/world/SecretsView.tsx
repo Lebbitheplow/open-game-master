@@ -68,7 +68,11 @@ export function SecretsView({
   const [told, setTold] = useState("");
   const byRef = useMemo(() => new Map(entities.map((entity) => [entity.ref, entity])), [entities]);
   // The clues that lead to each secret, on a host that keeps clues.
-  const clues = useSecretClues(campaignId, hostOffers(useCapabilities(), "storyPrep"));
+  const capabilities = useCapabilities();
+  const clues = useSecretClues(campaignId, hostOffers(capabilities, "storyPrep"));
+  // An older host would tell the whole party, so unlike other controls the
+  // picker is not offered while the host has yet to say it can.
+  const tellsSome = capabilities !== null && hostOffers(capabilities, "secretToldTo");
   const open = doc.secrets.filter((secret) => secretReach(secret) !== "party");
   const learned = doc.secrets.filter((secret) => secretReach(secret) === "party");
   const heroName = (id: string) => heroes.find((hero) => hero.id === id)?.name ?? "";
@@ -152,7 +156,7 @@ export function SecretsView({
             )}
           </div>
         ) : null}
-        {atTable && secretReach(secret) === "some" && secret.revealedAs && byRef.get(secret.revealedAs) ? (
+        {atTable && secretReach(secret) === "some" && secret.revealedAs?.startsWith("lore:") && byRef.get(secret.revealedAs) ? (
           <div className="mt-1.5 flex flex-wrap items-center gap-1" data-testid="secret-tell-more">
             <KitButton
               tone="small"
@@ -191,7 +195,8 @@ export function SecretsView({
           <RevealForm
             secret={secret}
             canShowHandouts={canShowHandouts}
-            heroes={heroes}
+            // What the party knows already is told to nobody in private.
+            heroes={tellsSome && !secret.partyKnows ? heroes : []}
             busy={api.saving}
             onCancel={() => setRevealing(null)}
             onReveal={async (words) => {
