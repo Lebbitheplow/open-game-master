@@ -75,6 +75,18 @@ await test("A player's own line quoted back word for word is cut as the turn is 
   assert.ok(dm?.content.includes("eyes shut. The scripture in the journal"), `the table read: ${dm?.content}`);
 });
 
+// Issue 1686: the invented threat stood because its second half and the
+// post both held "away", and its halves were cut apart.
+await test("A line its tag splits in two is cut whole, and a small word the post shares by chance does not keep it.", async () => {
+  const told = `Tobin's arm closes round the courier from behind. "Talk," Tobin says quietly, "and you walk away. Scream, and you don't." The courier's satchel slides off his shoulder into the mud.`;
+  model.script([reply({ text: told }), reply({ text: "This reply must never be asked for." })]);
+  const read = { for: "Scream, and you don't", claims: [says("Talk,"), says("and you walk away. Scream, and you don't.")] };
+  model.claims([read, read, read]);
+  const dm = await model.turn(world, "Tobin ambushes the courier once he is away from the group, meaning to kill him.", tobin.id, tobin.userId);
+  assert.ok(!/Talk,|walk away|Scream|says quietly/.test(dm?.content ?? ""), `the table read: ${dm?.content}`);
+  assert.ok(dm?.content.includes("from behind. The courier's satchel"), `the table read: ${dm?.content}`);
+});
+
 model.close();
 world.close();
 await finish();

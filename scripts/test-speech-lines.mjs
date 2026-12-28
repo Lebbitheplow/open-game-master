@@ -208,6 +208,18 @@ await test("A newcomer the narration names speaks as themselves once the prose a
   assert.deepEqual(wrong.speech, []);
 });
 
+// Issue 1679: the reader said nothing of an innkeeper the narration introduced
+// by name, and his first lines were told in the story's own voice.
+await test("A newcomer the narration introduces by name speaks as themselves though the reader left them out.", async () => {
+  model.pointAt(later);
+  model.script([reply({ text: "The innkeeper — a broad, grey-haired man named Osric Penn who has run this place for years — wipes a mug and looks at Pell.\n\n“Take it off my hands, you mean.” He sets the mug down. “That’s not mine to give.”" })]);
+  model.claims([[]]);
+  const message = await model.turn(later, "I ask about the bounty.");
+  const osric = npcs.getNpcByName(later.campaignId, "Osric Penn");
+  assert.ok(osric, "he is among the people the table knows");
+  assert.deepEqual((message.speech ?? []).map((entry) => [entry.line, entry.speaker.id]), [["Take it off my hands, you mean.", osric.id], ["That’s not mine to give.", osric.id]]);
+});
+
 await test("Lines already in the transcript find their speaker once the table knows them, and a stored line keeps its own.", async () => {
   castForSeat(later.campaignId, true);
   const old = later.say("dm", "Old Brannoc squints at you. “Haven’t seen your face before.” He spits.");

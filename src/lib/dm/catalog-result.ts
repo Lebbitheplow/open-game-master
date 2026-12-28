@@ -37,6 +37,9 @@ const QUIET = new Set([
   "halfOnSave", "saveAbility", "noSave", "ranged",
   // The lair's printed options, which the DM has just chosen among.
   "lairActions",
+  // What the narrator is told of a fight that ended; a person reads "The
+  // fight is over." (below).
+  "turnsOver",
 ]);
 
 // Sentences a handler writes for the narrator, shown as they are.

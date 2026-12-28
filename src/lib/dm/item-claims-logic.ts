@@ -569,7 +569,7 @@ function claimLine(claim: ItemClaim): string {
   // Coin told above what moved names both amounts: which is right is the
   // narrator's to say, and it cannot without them.
   const short = claim.moved !== undefined ? `, and the calls of this turn moved ${formatPrice(claim.moved)}` : "";
-  return `${claim.name} ${VERB[claim.change]} ${claim.qty && claim.qty > 1 ? `${claim.qty} ` : ""}${claim.item}${short} ("${claim.quote.slice(0, 160)}")`;
+  return `${claim.name} ${VERB[claim.change]} ${claim.qty && claim.qty > 1 ? `${claim.qty} ` : claim.again ? "another " : ""}${claim.item}${short} ("${claim.quote.slice(0, 160)}")`;
 }
 
 // The modify_gold that credits coin a character gained in the story: an

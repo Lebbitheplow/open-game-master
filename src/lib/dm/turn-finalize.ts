@@ -55,8 +55,8 @@ import { listPendingPlayerWhispers, markPlayerWhispersAnswered } from "@/lib/db/
 import { getCurrentLocation } from "@/lib/db/locations";
 import { advanceAfterTurn } from "@/lib/dm/encounter-tools";
 import { turnCallHolder } from "@/lib/dm/turn-call";
-import { withoutEchoedLines, withoutRetoldParagraphs } from "@/lib/dm/retold-logic";
-import { withoutWrongTurnCalls } from "@/lib/dm/turn-call-logic";
+import { withoutEchoedLines, withoutRetoldParagraphs, withoutScenesToldTwice } from "@/lib/dm/retold-logic";
+import { withoutTurnsAfterFight, withoutWrongTurnCalls } from "@/lib/dm/turn-call-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { fightNames, getActiveEncounter } from "@/lib/db/encounters";
 import { settleTableWait } from "@/lib/dm/table-wait";
@@ -158,19 +158,23 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   // Nor is a player's own line of this beat, copied out as a paragraph.
   // And whose move it is comes from the server: the narration's own turn
   // calls are held to the fight's pointer (turn-call-logic.ts).
-  const fighters = getActiveEncounter(campaignId) ? fightNames(campaignId, turn.createdAt) : [];
+  const fighting = Boolean(getActiveEncounter(campaignId));
+  const fighters = fighting ? fightNames(campaignId, turn.createdAt) : [];
+  // Who fought in a fight this turn ended: nobody has a turn left (issue 1689).
+  const endedFight = { names: fighting ? [] : fightNames(campaignId, turn.createdAt), language: campaignLanguage(campaignId) };
   const heldTurn = { names: fighters, holder: turnCallHolder(context.campaign, turn), language: campaignLanguage(campaignId) };
   // Nor a paragraph told again in another tense, nor a player's own line
-  // quoted back inside the reply (retold-logic.ts).
+  // quoted back inside the reply, nor a scene two calls of the turn both told
+  // (retold-logic.ts).
   const narrationParts = withoutRetoldParagraphs(withoutEchoedLines(withoutRepeatedParagraphs(withoutEarlierPassages(
     withoutPlayerEchoes(
-      tableNarrationParts(
+      withoutScenesToldTwice(tableNarrationParts(
         turn.narrationParts,
         fightNames(campaignId, turn.createdAt),
         campaignLanguage(campaignId),
         listSheets(campaignId).map((sheet) => sheet.name),
         tableSpelling(context.campaign),
-      ).map((part) => withoutWrongTurnCalls(part, heldTurn)).filter(Boolean),
+      )).map((part) => withoutTurnsAfterFight(withoutWrongTurnCalls(part, heldTurn), endedFight)).filter(Boolean),
       playerLinesSinceDm(campaignId).map((line) => line.content),
     ),
     recentGmNarrations(campaignId),

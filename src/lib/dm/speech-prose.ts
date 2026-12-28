@@ -234,13 +234,52 @@ export function sentencesOf(text: string): Sentence[] {
 export const LEAD = /^[\s"“”'‘’«»„*_(\[—–,:;-]+/u;
 
 export type Subject =
-  | { kind: "name"; speaker: Speaker; text: string; end: number }
+  | { kind: "name"; speaker: Speaker; text: string; end: number; gender?: GenderMark }
   | { kind: "pronoun"; text: string; end: number }
   | { kind: "other" }
   | { kind: "none" };
 
 export type Pointer = Extract<Subject, { kind: "name" | "pronoun" }>;
 export type Named = Extract<Subject, { kind: "name" }>;
+
+// Words that give someone's name after saying who they are: "a broad,
+// grey-haired man named Osric". The words up to the name open on an article and
+// hold no second one and no preposition, so "the innkeeper nods to a man named
+// Osric" is still about the innkeeper; "called" after "who" or "and" is
+// somebody calling out. English, like the pronouns.
+const ENGLISH_INTRODUCES = /^(?:an?|the|one)\s+((?:(?!(?:an?|the|to|at|of|with|from|by|for|on|in)\s)[\p{Ll}'’-]+,?\s+){1,8}?)(?:named|(?<!\b(?:who|that|which|and|has|had|have|then)\s+)called|known\s+as|by\s+the\s+name\s+of)\s+(?=\p{Lu})/iu;
+const ENGLISH_MAN = /\b(?:man|boy|lad|gentleman|fellow)\s*$/i;
+const ENGLISH_WOMAN = /\b(?:woman|girl|lass|lady|gentlewoman)\s*$/i;
+const ENGLISH_PERSON = /\b(?:person|youth|child|elf|half-elf|dwarf|halfling|gnome|human|orc|half-orc|goliath|tiefling|dragonborn|villager|stranger|traveller|traveler)\s*$/i;
+
+// The words that introduce a name, where a stretch of prose opens on them:
+// how long they run and what they call the person.
+function introducedAt(text: string): { length: number; gender: GenderMark; person: boolean } | null {
+  const found = ENGLISH_INTRODUCES.exec(text);
+  if (!found) {
+    return null;
+  }
+  const gender = ENGLISH_MAN.test(found[1]) ? "m" : ENGLISH_WOMAN.test(found[1]) ? "f" : "";
+  return { length: found[0].length, gender, person: gender !== "" || ENGLISH_PERSON.test(found[1]) };
+}
+
+// The people a passage introduces by name, outside its quotes: "a broad,
+// grey-haired man named Osric". A sword called Dawnbringer and a village named
+// Millbrook are introduced the same way, so only what the words call a person
+// counts. For someone nobody registered yet (issue 1679).
+export function introducedNames(text: string): string[] {
+  const prose = text.replace(QUOTE, " ");
+  const names = new Set<string>();
+  for (const article of prose.matchAll(/(?<!\p{L})(?:an?|the|one)\s/giu)) {
+    const rest = prose.slice(article.index);
+    const intro = introducedAt(rest);
+    const name = intro?.person ? /^\p{Lu}[\p{L}'’-]*(?:\s\p{Lu}[\p{L}'’-]*){0,3}/u.exec(rest.slice(intro.length))?.[0].replace(/['’]s$/u, "") : undefined;
+    if (name) {
+      names.add(name);
+    }
+  }
+  return [...names];
+}
 
 // Who a sentence is about: the known person or the pronoun it opens with
 // ("Marla looks up", "She smiles"), "other" when it opens with anybody or
@@ -288,7 +327,23 @@ export function subjectOf(sentence: string, reading: Reading, atStart = true): S
     }
     return { kind: "name", speaker: found.speaker, text: rest, end: found.end };
   };
-  const direct = at(text, atStart);
+  // "A stout man named Osric wipes a mug", and the same set off after who they
+  // are: "The innkeeper — a broad, grey-haired man named Osric who has run this
+  // place for twenty years — wipes a mug". Read as a sentence about nobody
+  // known, it left the innkeeper's first lines without a card (issue 1679).
+  const introduced = (body: string): Pointer | null => {
+    const head = /^[^,;:—–(]{1,40}?\s*[—–,(]\s*(?=(?:an?|the|one)\s)/iu.exec(body)?.[0] ?? "";
+    for (const lead of head && wordCount(head.replace(/[—–,(]\s*$/u, "")) <= 4 && !/\s\p{Lu}/u.test(head) ? ["", head] : [""]) {
+      const intro = introducedAt(body.slice(lead.length));
+      const rest = body.slice(lead.length + (intro?.length ?? 0));
+      const found = intro ? nameAt(rest, reading, false) : null;
+      if (intro && found && !/^['’]s(?!\p{L})/u.test(rest.slice(found.end))) {
+        return { kind: "name", speaker: found.speaker, text: rest, end: found.end, ...(intro.gender ? { gender: intro.gender } : {}) };
+      }
+    }
+    return null;
+  };
+  const direct = at(text, atStart) ?? (reading.englishPronouns ? introduced(text) : null);
   if (direct) {
     return direct;
   }

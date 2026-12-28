@@ -394,7 +394,10 @@ function compactSchema(value: unknown): unknown {
 export const COMPACT_OMITS: Record<string, string[]> = {
   // The creatures of the user's choice an area feature takes (Order's Demand,
   // Champion Challenge, Conquering Presence, Dreadful Aspect); without it, every foe in reach.
-  use_resource: ["targetEnemyIds"],
+  // And someone with no sheet a healing feature is used on (issue 1681): with
+  // it a shop turn's group no longer fitted the 16K core. The refusal of a
+  // use aimed at nobody names it, and the retry that sends it is read.
+  use_resource: ["targetEnemyIds", "onNpc"],
   // The monster an enemy rides (issue 1055), a field of each entry of the
   // list: the 16K core had under ten tokens to spare when it came (a shop
   // turn's group no longer fitted beside it), and a pair fielded at the

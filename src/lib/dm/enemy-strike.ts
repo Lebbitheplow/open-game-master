@@ -332,6 +332,6 @@ export function enemyStrikesEnemy(
     ...(notes.length ? { conditionEffects: notes } : {}),
     ...(last.dead ? { dead: true, note: `${target.displayName} is slain. You may now narrate its death.` } : {}),
     ...(last.down && !last.dead ? { down: true, note: String(last.note ?? `${target.displayName} falls.`) } : {}),
-    ...(last.encounterOver ? { encounterOver: true, outcome: last.outcome } : {}),
+    ...(last.encounterOver ? { encounterOver: true, outcome: last.outcome, ...(last.turnsOver ? { turnsOver: last.turnsOver } : {}) } : {}),
   };
 }

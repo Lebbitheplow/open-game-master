@@ -42,11 +42,24 @@ const ENGINE_WORDS = new RegExp(
     "\\bthe map (?:is|has been) (?:corrected|fixed|updated)\\b",
     "\\bthe scene follows those who\\b",
     "\\bholds the others for now\\b",
-    "\\bthe (?:server|engine) (?:has |had |already )?(?:resolved|rolled|recorded|tracked|enforced|applied|treats|blocks|records|tracks|enforces|resolves|applies)\\b",
+    "\\bthe (?:server|engine) (?:(?:has|had|will|would|is|was|can|must|going|to|already|now|then|just|also) ){0,3}(?:resolv|record|track|enforc|appl(?:y|ie)|treat|block)(?:e|ed|es|d|s|ing)?\\b",
+    "\\bthe (?:server|engine) (?:has |had |already )?rolled\\b",
+    // "The server will roll each save one at a time": the dice, never a
+    // serving girl's eyes or an engine down its track.
+    "\\bthe (?:server|engine) (?:(?:will|would|is|going|to|now|then|just|also) ){0,3}roll(?:s|ing)?\\b[^.!?\\n]{0,40}\\b(?:saves?|saving throws?|checks?|dice|die|d20|attacks?|damage|initiative)\\b",
+    // "The man's story is registered with the party" (issue 1681): what a
+    // call wrote down, told as a thing that happened in the room.
+    "\\b(?:is|are|was|were|been|gets?) (?:now |already )?(?:registered|logged|tracked|recorded) (?:with|for|to) the party\\b",
+    "\\b(?:is|are|was|were|been|gets?) (?:now |already )?(?:registered|logged|tracked|recorded|updated) (?:on|in) (?:the |his |her |their |your )?(?:character sheets?|sheets?|quest log|roster of npcs|npc list)\\b",
     "\\bthe game state\\b",
   ].join("|"),
   "i",
 );
+
+// The engine's words tacked on to a sentence of the story's own: "the wind
+// has the ridge, and the server will roll each save". The story keeps its half.
+const TACKED_ON = /^([\s\S]*?\S),?\s+(?:and|but|so|while|as|because)\s+(?=the (?:server|engine)\b)/i;
+const MIN_KEPT_WORDS = 4;
 
 const DASH = /\s*[\u2014\u2013]\s*/;
 const END = /[.!?]+["'”’)\]]*\s*$/;
@@ -59,7 +72,8 @@ function toldWithout(sentence: string): string {
   const parts = body.split(DASH);
   const kept = parts.filter((part) => !ENGINE_WORDS.test(part));
   if (!kept.length || kept.length === parts.length || !kept.join("").trim()) {
-    return tail;
+    const own = TACKED_ON.exec(body)?.[1] ?? "";
+    return own.split(/\s+/).length >= MIN_KEPT_WORDS && !ENGINE_WORDS.test(own) ? `${own.replace(/[,;:]+$/, "")}${END.exec(body)?.[0].trim() ?? "."}${tail}` : tail;
   }
   let told = kept.join(" \u2014 ").trim();
   if (ENGINE_WORDS.test(parts[0])) {

@@ -79,6 +79,7 @@ import { characterCallUnasked } from "@/lib/dm/player-word";
 import { ZONE_ARGS, zoneArgsSchema, zonePlacement } from "@/lib/dm/zone-args";
 import { castHealingSpell } from "@/lib/dm/heal-spell";
 import { NPC_CAST } from "@/lib/dm/cast-redirect";
+import { NPC_FEATURE, featureHelpsAnother, spendFeatureOnNpc } from "@/lib/dm/feature-on-npc";
 import { healPet } from "@/lib/dm/pet-heal";
 import { spendWardDice } from "@/lib/dm/ar-ws-bastion";
 import { listedCalls, listRefusal, oneCasting, PART_LISTS, partsResult, type OneCasting } from "@/lib/dm/action-parts-logic";
@@ -501,7 +502,8 @@ const argsSchema = z.object({
   storeInCharacterId: z.string().max(80).optional(),
   storedBy: z.string().max(80).optional(),
   // use_spell_slot: who a healing spell or a buff lands on when they have no
-  // sheet for heal or cast_buff to write to (issue 1568).
+  // sheet for heal or cast_buff to write to (issue 1568). use_resource: who a
+  // healing or bolstering feature is used on, the same way (issue 1681).
   onNpc: z.string().max(80).optional(),
   // use_spell_slot, internal: which cast tool is calling, and a check that
   // writes nothing (src/lib/dm/cast-guard.ts). Not in the tool schema.
@@ -1022,7 +1024,7 @@ function dmMutation(
   const sheet = resolve(args.characterId);
   if (!sheet) {
     const spellOnStranger = toolName === "heal" && Boolean(args.spell?.trim());
-    return { result: unknownSheetRef("characterId", args.characterId, sheets, spellOnStranger ? NPC_CAST : "") };
+    return { result: unknownSheetRef("characterId", args.characterId, sheets, spellOnStranger ? NPC_CAST : toolName === "heal" ? "A healing feature used on someone with no sheet (Lay on Hands) is use_resource with onNpc naming them." : "") };
   }
 
   switch (toolName) {
@@ -1641,8 +1643,9 @@ function dmMutation(
         return { result: actionDoor };
       }
       const target = args.targetCharacterId ? resolve(args.targetCharacterId) : sheet;
+      const helps = featureHelpsAnother(sheet, resourceName);
       if (!target) {
-        return { result: unknownSheetRef("targetCharacterId", args.targetCharacterId, sheets) };
+        return { result: unknownSheetRef("targetCharacterId", args.targetCharacterId, sheets, helps ? NPC_FEATURE : "") };
       }
       // An amount is a whole number of at least one; none at all means one.
       if (args.amount !== undefined && args.amount < 1) {
@@ -1651,6 +1654,16 @@ function dmMutation(
             error: `use_resource spends a whole number of uses or points, 1 or more; ${args.amount} is not a spend. Nothing was spent.`,
             retry: true,
           },
+        };
+      }
+      // One used on someone with no sheet (feature-on-npc.ts, issue 1681).
+      const onNpc = (args.onNpc ?? "").trim();
+      if (onNpc && !args.targetCharacterId) {
+        return {
+          result: spendFeatureOnNpc(campaign, turnId, sheet, resourceName, { onNpc, amount: args.amount, variant: args.variant, level: args.level }, { sheets, sheetsById }, {
+            record: (delta, patch) => audit(campaign, turnId, sheet, "use_resource", delta, reason || `${resourceName} on ${onNpc}`, patch),
+            publish: () => publishSheet(campaign, sheet.id),
+          }),
         };
       }
       // A feature aimed across a swallower's wall (Lay on Hands, Bardic
@@ -1665,7 +1678,7 @@ function dmMutation(
       // Hands healed the paladin instead, from the pool (audit 1116, A08).
       const healer = !args.targetCharacterId && args.targetEnemyId?.trim() ? characterHealNamed(sheet, resourceName) : null;
       if (healer) {
-        return { result: { error: `${healer} heals a character: pass their targetCharacterId from GAME STATE, or none for ${sheet.name}. It does not reach ${args.targetEnemyId}, and nobody else is healed in its place. Nothing was spent.`, retry: true } };
+        return { result: { error: `${healer} heals a character: pass their targetCharacterId from GAME STATE, or none for ${sheet.name}. It does not reach ${args.targetEnemyId}, and nobody else is healed in its place. ${NPC_FEATURE} Nothing was spent.`, retry: true } };
       }
       // Intimidating Presence, Holy Nimbus and Divine Intervention resolve in
       // the fight (src/lib/dm/combat-features.ts).
@@ -1809,7 +1822,10 @@ function dmMutation(
         { ...(args.x !== undefined && args.y !== undefined ? { square: { x: args.x, y: args.y } } : {}), ...(args.level !== undefined ? { slotLevel: args.level } : {}) },
       );
       if ("error" in outcome) {
-        return { result: outcome };
+        // Aimed at nobody, a healing feature is its user's own, and a paladin
+        // tending a traveller was told only that they were unhurt themselves:
+        // the story healed the traveller and the pool stayed full.
+        return { result: helps && !args.targetCharacterId ? { ...outcome, error: `${outcome.error} ${NPC_FEATURE}` } : outcome };
       }
       patchSheet(sheet.id, outcome.patch);
       // A Metamagic option paid rides the next spell cast (mt-srd-metamagic.ts).

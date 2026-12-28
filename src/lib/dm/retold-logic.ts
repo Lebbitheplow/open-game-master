@@ -45,19 +45,28 @@ export function stemsOf(text: string): string[] {
 // How much of two paragraphs is the same words, counted with their repeats
 // against the longer one: a short paragraph inside a long one is not it.
 function overlap(now: readonly string[], before: readonly string[]): number {
+  return shared(now, before) / Math.max(now.length, before.length);
+}
+
+// How much of `now` stands somewhere in `before`, however long that is.
+function contained(now: readonly string[], before: readonly string[]): number {
+  return shared(now, before) / Math.max(1, now.length);
+}
+
+function shared(now: readonly string[], before: readonly string[]): number {
   const left = new Map<string, number>();
   for (const word of before) {
     left.set(word, (left.get(word) ?? 0) + 1);
   }
-  let shared = 0;
+  let same = 0;
   for (const word of now) {
     const count = left.get(word) ?? 0;
     if (count > 0) {
-      shared += 1;
+      same += 1;
       left.set(word, count - 1);
     }
   }
-  return shared / Math.max(now.length, before.length);
+  return same;
 }
 
 // A paragraph shorter than this in longer words is a line, not a telling.
@@ -92,6 +101,36 @@ export function withoutRetoldParagraphs(parts: readonly string[], earlier: reado
   const before = parts.join("\n\n").trim();
   const after = kept.join("\n\n");
   return after !== before && kept.length && enoughLeft(before, after) ? kept : [...parts];
+}
+
+// The scene a turn told twice. A reply that moves the party tells the arrival
+// beside its calls, and the call that answers their results tells it all again
+// in other words: the ridge, the pines, the camp and the choice, twice over in
+// one message (issue 1684). No paragraph of it was an earlier paragraph, so
+// the check above and the one for pasted text both let it through.
+//
+// Read whole, the two are one telling: they share 0.61 of their longer words
+// against the longer of them, where no cut of any other narration of that
+// campaign into two shares more than 0.19. The later one stands, for it was
+// written knowing what the calls did; of the earlier, only a paragraph the
+// later never told is kept.
+const MIN_SCENE_STEMS = 40;
+const SAME_SCENE = 0.45;
+const OWN_PARAGRAPH = 0.4;
+
+export function withoutScenesToldTwice(parts: readonly string[]): string[] {
+  const stems = parts.map((part) => stemsOf(withoutRollMarkers(part)));
+  return parts.flatMap((part, at) => {
+    const again = stems.findIndex((later, index) => index > at && Math.min(later.length, stems[at].length) >= MIN_SCENE_STEMS && overlap(stems[at], later) >= SAME_SCENE);
+    if (again < 0) {
+      return [part];
+    }
+    const own = part.split(/\n{2,}/).filter((paragraph) => {
+      const mine = stemsOf(paragraph);
+      return mine.length >= MIN_STEMS && !ENDS_ON_QUESTION.test(paragraph.trim()) && contained(mine, stems[again]) < OWN_PARAGRAPH;
+    });
+    return own.length ? [own.join("\n\n")] : [];
+  });
 }
 
 // A player's own line of this beat quoted back inside the reply: "Tobin

@@ -88,19 +88,48 @@ function wrongCall(sentence: string, holder: string | null): boolean {
   return Boolean(named && holder && !sameOne(named, holder));
 }
 
-// `names`: the fight's combatants; none means no fight, and the text stands.
-// `holder`: the combatant whose turn it is as the narration is stored, by
-// name, or null when the pointer is about to move on (then only a question
-// and a recited order are cut).
-export function withoutWrongTurnCalls(text: string, input: { names: readonly string[]; holder: string | null; language: TableLanguage }): string {
-  if (input.language !== "english" || !input.names.length || !/\b(?:turn|move|order|go|next|up)\b/i.test(text)) {
+// What a fight that is over leaves nobody: a turn, or an action, a bonus
+// action or movement still to spend.
+const TURN_GOES_ON = /\bturn\s+(?:is|isn['’]t|was|has)\s*(?:still\s+)?(?:not\s+)?(?:yet\s+)?(?:over|done|finished|ended|going)\b/i;
+const STILL_HAS = /\b(?:still\s+(?:has|have|got)|has\s+still|(?:has|have)\b[^.!?\n]{0,40}\b(?:left|remaining|unspent)\b|(?:left|remaining)\s+(?:is|are))\b/i;
+const TURN_PARTS = /\b(?:(?:his|her|their|your|an?|the|one)\s+(?:bonus\s+)?(?:action|reaction)|bonus\s+action|(?:feet|foot)\s+of\s+movement|movement\s+(?:left|remaining))\b/i;
+
+// What a tool that ends the fight tells the narrator with it.
+export const TURNS_OVER = "The fight is over: nobody has a turn, an action or movement left to spend. Tell how it ended and what is before the party now.";
+
+// The same narration told as the fight ends. With the last foe down a
+// narrator closed on "Corwin's turn is not over yet — he still has his action
+// and thirty feet of movement" (issue 1689), and the player waited on a turn
+// the table no longer had. A sentence that hands somebody a turn, or counts
+// what is left of one, goes; the reply is never emptied for it. `names`: who
+// was in the fight that ended; none means none did, and the text stands.
+export function withoutTurnsAfterFight(text: string, input: { names: readonly string[]; language: TableLanguage }): string {
+  if (input.language !== "english" || !input.names.length || !/\b(?:turn|move|action|movement|order|next)\b/i.test(text)) {
     return text;
   }
+  const ofATurn = (sentence: string) => {
+    if (SPEECH_MARK.test(sentence)) {
+      return false;
+    }
+    const named = turnCalledFor(sentence);
+    return (
+      ASKS_WHOSE.test(sentence) ||
+      ORDER_TALK.test(sentence) ||
+      TURN_GOES_ON.test(sentence) ||
+      (STILL_HAS.test(sentence) && TURN_PARTS.test(sentence)) ||
+      Boolean(named && input.names.some((name) => sameOne(named, name)))
+    );
+  };
+  const kept = withoutSentencesThat(text, ofATurn);
+  return kept || text;
+}
+
+function withoutSentencesThat(text: string, goes: (sentence: string) => boolean): string {
   // A call set in bold goes with its marks, so no "**" is left on the page.
-  const unbolded = text.replace(/(\*\*|__)([^*_\n]{1,120})\1/g, (span, _mark, inner: string) => (wrongCall(inner, input.holder) ? "" : span));
+  const unbolded = text.replace(/(\*\*|__)([^*_\n]{1,120})\1/g, (span, _mark, inner: string) => (goes(inner) ? "" : span));
   let out = "";
   for (const piece of cutPieces(unbolded, SENTENCE)) {
-    out += wrongCall(piece.text, input.holder) ? (/\s*$/.exec(piece.text)?.[0] ?? "") : piece.text;
+    out += goes(piece.text) ? (/\s*$/.exec(piece.text)?.[0] ?? "") : piece.text;
   }
   if (out === text) {
     return text;
@@ -112,4 +141,15 @@ export function withoutWrongTurnCalls(text: string, input: { names: readonly str
     .replace(/[ \t]{2,}/g, " ")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
+}
+
+// `names`: the fight's combatants; none means no fight, and the text stands.
+// `holder`: the combatant whose turn it is as the narration is stored, by
+// name, or null when the pointer is about to move on (then only a question
+// and a recited order are cut).
+export function withoutWrongTurnCalls(text: string, input: { names: readonly string[]; holder: string | null; language: TableLanguage }): string {
+  if (input.language !== "english" || !input.names.length || !/\b(?:turn|move|order|go|next|up)\b/i.test(text)) {
+    return text;
+  }
+  return withoutSentencesThat(text, (sentence) => wrongCall(sentence, input.holder));
 }

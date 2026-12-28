@@ -310,6 +310,10 @@ export const SERVER_FEATURES = {
   // An older host strips it unread and answers that the spell needs another
   // tool, so it stays hidden there.
   castOnNpc: true,
+  // use_resource's `onNpc` (the console's "Used on someone with no sheet"):
+  // Lay on Hands on a villager spends the pool. An older host strips it
+  // unread and heals the paladin instead, so it stays hidden there.
+  featureOnNpc: true,
   // take_action's `petName` (the console's "Their familiar helps"): the
   // familiar takes the Help action. An older host strips it unread and the
   // character helps with their own action, so it stays hidden there.

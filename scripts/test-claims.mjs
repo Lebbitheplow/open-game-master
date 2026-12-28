@@ -864,6 +864,7 @@ await test("A settled deed is kept for a party character only, \"you\" being the
   assert.deepEqual(checkClaims([{ kind: "settled", actor: "you", skill: "stealth", quote }], two), [], "with two heroes \"you\" is no one in particular");
   assert.deepEqual(checkClaims([{ kind: "settled", actor: "the guard", skill: "stealth", quote }], context(text, kinds)), []);
   assert.deepEqual(checkClaims([{ kind: "settled", actor: mira.id, skill: "stealth", quote: "Do you slip past the last guard?" }], context(text, kinds)), [], "a question settles nothing");
+  assert.deepEqual(checkClaims([{ kind: "settled", actor: mira.id, skill: "attack", quote }], context(text, kinds)), [{ ...kept, skill: "attack" }], "and a blow struck out of a fight (issue 1687)");
   assert.deepEqual(checkClaims([{ kind: "settled", actor: mira.id, skill: "persuasion", quote }], context(text, kinds)), [], "only the body's own checks");
   assert.deepEqual(checkClaims([{ kind: "settled", actor: mira.id, skill: "stealth", quote }], context(text, ALL)), [], "not asked, not kept");
 });

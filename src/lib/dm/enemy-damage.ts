@@ -1,3 +1,4 @@
+import { TURNS_OVER } from "@/lib/dm/turn-call-logic";
 import { noteMarkFell } from "@/lib/dm/attack-marks";
 import { stillOnLine } from "@/lib/dm/fight-end-conditions-logic";
 import { feedItemGrowth } from "@/lib/dm/item-growth";
@@ -278,6 +279,9 @@ export function finishEncounter(
 
   return {
     encounterOver: true,
+    // The blow that ends a fight is most often struck in the middle of its
+    // striker's turn, and the narrator closed on what was left of it (issue 1689).
+    turnsOver: TURNS_OVER,
     ...(neverFought ? { stillStanding: neverFought } : {}),
     ...(stillOn ? { stillOn } : {}),
     ...(deathSaves.length ? { deathSaves } : {}),
