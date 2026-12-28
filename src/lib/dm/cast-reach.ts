@@ -57,11 +57,13 @@ export function spellReachProblem(input: {
   targetId: string;
   targetName: string;
   facts: SpellFacts | null;
+  // Dispel Magic, aimed at what seals the creature in (swallow.ts swallowCover).
+  dispels?: boolean;
 }): ToolError | null {
   // Asked of every spell that names its target, heal and cast_buff among
   // them: a Cure Wounds by touch from outside reached a hero inside a purple
   // worm, and a cleric inside healed an ally outside with Healing Word.
-  const inside = input.casterId === input.targetId ? null : swallowCoverBetween(input.casterId, input.targetId);
+  const inside = input.casterId === input.targetId ? null : swallowCoverBetween(input.casterId, input.targetId, input.dispels);
   if (inside) {
     return { error: `${inside} Nothing was spent.`, refused: "rules" };
   }

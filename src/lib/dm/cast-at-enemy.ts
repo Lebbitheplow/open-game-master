@@ -171,7 +171,9 @@ export function handleCastAtEnemy(
   }
   // Swallowed: from inside, only the creature that swallowed them; into one,
   // nothing from outside (swallow.ts).
-  const inside = swallowCover({ kind: "sheet", id: sheet.id }, { kind: isSheetFoe(enemy) ? "sheet" : "enemy", id: enemy.id });
+  // Dispel Magic reaches a sphere or a prison and ends it.
+  const dispels = Boolean(spellMechanicsFor({ spell: args.spell, userIds: spellAuthorsFor(campaign) })?.mech.dispel);
+  const inside = swallowCover({ kind: "sheet", id: sheet.id }, { kind: isSheetFoe(enemy) ? "sheet" : "enemy", id: enemy.id }, dispels);
   if (inside) {
     return { error: `${inside} Nothing was spent.`, refused: "rules" };
   }

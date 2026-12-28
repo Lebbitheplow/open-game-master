@@ -138,7 +138,7 @@ export function handleDispelMagic(
   let ward: string | null = null;
   if (encounter) {
     const near = { encounterId: encounter.id, casterId: caster.id, targetId: input.target.id, targetName: holder.name, facts: spellFactsFor(input.spell, authors) };
-    const reach = spellReachProblem({ ...near, casterName: caster.name });
+    const reach = spellReachProblem({ ...near, casterName: caster.name, dispels: true });
     if (reach) {
       return reach;
     }

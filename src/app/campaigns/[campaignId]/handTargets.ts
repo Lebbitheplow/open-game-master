@@ -54,7 +54,8 @@ export function handTargets(
   const sideOf = (id: string, kind: "sheet" | "enemy") => sides?.[id] ?? (kind === "sheet" ? "party" : "foe");
   const mine = selfId ? sideOf(selfId, "sheet") : "party";
   // One hurled through hell, banished or sealed away is no target: the engine
-  // refuses every attack and spell at it (condition-effect-queries.ts).
+  // refuses every attack and spell at it, an ally's heal too
+  // (condition-effect-queries.ts).
   const here = (conditions: string[]) => conditionUntargetable(conditions) === null;
   const enemyChips: HandTargetChip[] = enemies
     .filter((enemy) => enemy.status === "alive" && here(enemy.conditions) && sideOf(enemy.id, "enemy") !== mine)
@@ -100,7 +101,7 @@ export function handTargets(
       note: t("{hp}/{max} hp", { hp: entry.currentHp, max: effectiveMaxHp(entry) }),
     }));
   const party: HandTargetChip[] = living
-    .filter((entry) => entry.id === selfId || sideOf(entry.id, "sheet") === mine)
+    .filter((entry) => entry.id === selfId || (here(entry.conditions) && sideOf(entry.id, "sheet") === mine))
     .map((entry) => ({
       id: entry.id,
       name: entry.name,
