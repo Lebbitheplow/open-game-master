@@ -437,7 +437,7 @@ export function WorldForgePanel({
             {view === "ask" ? <AskView api={api} world={world} onOpen={open} /> : null}
             {view === "play" ? <SessionProposalsView campaignId={campaignId} api={api} world={world} onOpen={open} /> : null}
             {view === "web" ? <WebView world={world} focus={focus} onOpen={open} /> : null}
-            {view === "timeline" ? <TimelineView api={api} world={world} onOpen={open} openEvent={eventAsked} onOpenedEvent={eventOpened} /> : null}
+            {view === "timeline" ? <TimelineView api={api} world={world} onOpen={open} openEvent={eventAsked} onOpenedEvent={eventOpened} chaptersOf={atTable ? campaignId : undefined} /> : null}
             {view === "atlas" ? <AtlasView campaignId={campaignId} api={api} world={world} onOpen={open} onOpenPrep={openPrep} atTable={atTable} /> : null}
             {view === "secrets" ? <SecretsView campaignId={campaignId} api={api} world={world} onOpen={open} atTable={atTable} canShowHandouts={canShowHandouts} heroes={heroes} /> : null}
             {view === "stubs" ? <StubsView api={api} world={world} onOpen={open} /> : null}

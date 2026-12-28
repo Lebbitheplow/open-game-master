@@ -177,7 +177,20 @@ export function linkFingerprint(link: Pick<WorldLink, "from" | "to" | "label" | 
 }
 export type Folder = { id: string; name: string; parentId: string };
 export type Calendar = { id: string; name: string; abbrev: string; epochOffset: number; notes: string };
-export type WorldEvent = { id: string; title: string; body: string; era: string; when: YearValue; refs: string[]; canon: Canon };
+export type WorldEvent = {
+  id: string;
+  title: string;
+  body: string;
+  era: string;
+  when: YearValue;
+  refs: string[];
+  canon: Canon;
+  // The chapter of this campaign's story the event was kept from
+  // (src/lib/worldforge/chapter-band.ts): the Timeline's chapter band reads
+  // it, so a chapter is kept once. A chapter belongs to one campaign, so the
+  // mark stays behind when the world is copied or bundled (withoutChapterMarks).
+  fromChapter?: string;
+};
 export type Secret = {
   id: string;
   title: string;
@@ -643,7 +656,18 @@ const readers: { [K in Exclude<Slice, "entries" | "types">]: (value: unknown) =>
     const raw = rec(value);
     const title = str(raw.title, LIMITS.name);
     return title
-      ? { id: idOf(raw.id) || newId("ev"), title, body: str(raw.body, LIMITS.note), era: str(raw.era, 60), when: readYear(raw.when), refs: [...new Set(list(raw.refs, LIMITS.refs).map(ref).filter(Boolean))], canon: oneOf(raw.canon, CANON_STATES, "canon") }
+      ? {
+          id: idOf(raw.id) || newId("ev"),
+          title,
+          body: str(raw.body, LIMITS.note),
+          era: str(raw.era, 60),
+          when: readYear(raw.when),
+          refs: [...new Set(list(raw.refs, LIMITS.refs).map(ref).filter(Boolean))],
+          canon: oneOf(raw.canon, CANON_STATES, "canon"),
+          // An event written by hand has no such field, so its row reads
+          // as it always has.
+          ...(idOf(raw.fromChapter) ? { fromChapter: idOf(raw.fromChapter) } : {}),
+        }
       : null;
   },
   secrets: (value) => {
@@ -898,6 +922,21 @@ export function remapDoc(doc: WorldDoc, map: (ref: string) => string | null, cha
       const moved = { ...without(pin, "regionLink"), ref: one(pin.ref) };
       const link = pin.regionLink ? one(pin.regionLink) : "";
       return link && link === moved.ref ? { ...moved, regionLink: link } : moved;
+    }),
+  };
+}
+
+// A world on its way out of its campaign (a copy into another, a bundle):
+// which chapter an event was kept from names a chapter of the campaign it
+// leaves, and says nothing where it lands.
+export function withoutChapterMarks(doc: WorldDoc): WorldDoc {
+  if (!doc.events.some((event) => event.fromChapter)) return doc;
+  return {
+    ...doc,
+    events: doc.events.map((event) => {
+      const copy = { ...event };
+      delete copy.fromChapter;
+      return copy;
     }),
   };
 }

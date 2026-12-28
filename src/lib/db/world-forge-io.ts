@@ -16,7 +16,7 @@ import { FORGE_APPLY } from "@/lib/worldforge/forge-reading";
 import { appendLine } from "@/lib/worldforge/session-proposals-logic";
 import { accountInRow } from "@/lib/worldforge/account";
 import { firstSentence, readWorldForge, writeWorldForge, type ExportRecord, type WorldImport } from "@/lib/worldforge/format";
-import { GOD_TYPE_ID, LIMITS, LINK_LABELS, isPlaceBinding, newId, parseRef, readEntry, refOf, remapDoc, settleGodName, type Binding, type Entry, type PlaceBindingKind, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
+import { GOD_TYPE_ID, LIMITS, LINK_LABELS, isPlaceBinding, newId, parseRef, readEntry, refOf, remapDoc, settleGodName, withoutChapterMarks, type Binding, type Entry, type PlaceBindingKind, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
 import {
   IMPORT_SLICES,
   firstReadings,
@@ -516,7 +516,8 @@ export function copyWorldDoc(
   resolveRecord: (kind: PlaceBindingKind, id: string) => string | null = () => null,
 ): { count: number; conflicts: string[]; unbound: number } {
   const source = `campaign:${sourceId}`;
-  const sourceDoc = getWorldDoc(sourceId);
+  // Which chapter an event was kept from is the source campaign's own.
+  const sourceDoc = withoutChapterMarks(getWorldDoc(sourceId));
   const toCopy = (ref: string) => {
     const parsed = parseRef(ref);
     const copy = parsed ? resolve(parsed.shelf, parsed.id) : null;
