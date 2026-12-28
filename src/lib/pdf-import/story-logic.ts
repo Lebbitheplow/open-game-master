@@ -419,7 +419,9 @@ export function withStory(draft: Draft): Draft {
   for (const record of out.records) if (record.kind === "beat" && record.data.beatKind === "backstory" && record.data.order !== -2) record.data.order = -1;
   sortBeats(out.records);
 
-  if (!notes) out.premise = premiseOf(draft, scenes[0]?.section);
+  // Notes have no line to name them by: their opening is whatever the GM wrote
+  // down first, and a premise is on every player's screen.
+  out.premise = notes ? clipProse(plain(draft.pitch ?? ""), PREMISE_MAX) : premiseOf(draft, scenes[0]?.section);
   return out;
 }
 

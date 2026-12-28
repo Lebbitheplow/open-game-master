@@ -662,7 +662,7 @@ export function runContentImport(input: {
   // Without it a campaign made from an imported adventure opened blank, and
   // AI Story Setup, which fills a blank one, made up a premise of its own.
   const premise = source.description.trim();
-  if (premise && source.kind === "workshop" && campaign.kind !== "workshop" && !campaign.description.trim() && (["storyboard", "lore", "world"] as const).some((kind) => selected.has(kind))) {
+  if (premise && source.kind === "workshop" && campaign.kind !== "workshop" && !campaign.description.trim() && (["storyboard", "lore", "world"] as const).some((kind) => selected.has(kind)) && !toldToTheGm(sourceId, premise)) {
     updateCampaignInfo(campaignId, { description: premise.slice(0, CAMPAIGN_DESCRIPTION_MAX) });
   }
 
@@ -729,8 +729,8 @@ export function runContentImport(input: {
 // published book, whose places and background are full of what the players
 // are to find out.
 const SAME_WORDS = 120;
+const flat = (text: string) => text.replace(/\*\*|^> ?/gm, "").replace(/\s+/g, " ").trim();
 function loreReadingIn(sourceId: string, copyOf: (id: string) => string | null): BoardResolver["loreReading"] {
-  const flat = (text: string) => text.replace(/\*\*|^> ?/gm, "").replace(/\s+/g, " ").trim();
   let entries: Array<{ id: string; title: string; words: string; visibility: "party" | "dm" }> | null = null;
   const unsaid = privateSourceOf(sourceId) ? "dm" : "party";
   return (title, body) => {
@@ -740,6 +740,15 @@ function loreReadingIn(sourceId: string, copyOf: (id: string) => string | null):
     const named = same ?? entries.find((entry) => entry.title === textKey(title));
     return { visibility: named?.visibility ?? unsaid, here: Boolean(same && copyOf(same.id)) };
   };
+}
+
+// Whether a workshop's premise is a page the GM keeps to themselves. A book or
+// a folder of notes brought in by an older server left its opening words
+// there, as often as not its background; every player reads a campaign's
+// premise. Words the book reads aloud (its lines that start ">") are theirs.
+function toldToTheGm(sourceId: string, premise: string): boolean {
+  const words = flat(premise).slice(0, SAME_WORDS);
+  return listLoreEntries(sourceId).some((entry) => entry.visibility === "dm" && flat(entry.body.replace(/^>.*$/gm, "")).includes(words));
 }
 
 // The monster names this table's Cast and prepared fights use that resolve

@@ -113,8 +113,8 @@ await test("A premise gives nothing away: with nothing read aloud it names the a
   const story = [section(1, "Background", LONG.repeat(4)), section(2, "The Hall", LONG.repeat(3)), section(3, "The Vault", LONG.repeat(3))];
   const draft = withStory(drafted(story, { party: { size: 4, level: 3 } }));
   assert.equal(draft.premise, "The Test, an adventure for characters of level 3.");
-  const notes = withStory(drafted([section(1, "The Hall", LONG.repeat(3)), section(2, "The Vault", LONG.repeat(3))], { format: "notes", premise: "My world." }));
-  assert.deepEqual([beatsOf(notes).length, notes.premise], [0, "My world."]);
+  const notes = withStory(drafted([section(1, "The Hall", LONG.repeat(3)), section(2, "The Vault", LONG.repeat(3))], { format: "notes", premise: "The duke is the lich." }));
+  assert.deepEqual([beatsOf(notes).length, notes.premise], [0, ""], "a GM's first note is no premise");
 });
 
 await test("With the model's scenes the story still opens on what came before, and a creature's name set as a chapter is no card.", () => {
@@ -190,6 +190,25 @@ await test("The storyboard alone still keeps a book's background from the player
   insertBeat(own.id, { kind: "backstory", title: "The old war", body: "Everyone at the table knows how the old war ended at the bridge.", links: {}, edges: [], x: 0, y: 0 });
   runContentImport({ sourceId: own.id, campaignId: table.campaignId, selection: ["storyboard"], houseRulesMode: "replace" });
   assert.equal(listLoreEntries(table.campaignId).find((page) => page.title === "The old war").visibility, "party");
+});
+
+await test("A workshop whose description is a page the GM keeps gives a campaign no premise; words of its own, or read aloud, are one.", async () => {
+  // What an import left there before a premise was words the players may read.
+  const secret = "The duke has been dead for a year, and what sits on his throne is the lich he paid to save him.";
+  const aloud = "The bells of Cold Quay ring by themselves as your boat comes in, and nobody on the pier looks up.";
+  const premiseFrom = async (description) => {
+    const table = await openWorld({ status: "lobby", campaign: { description: "" } });
+    const old = createWorkshop(world.owner.id, { title: "Old import" });
+    updateCampaignInfo(old.id, { description });
+    insertLoreEntry({ campaignId: old.id, category: "history", title: "Opening", body: `**The duke.** ${secret}\n\n> ${aloud}`, tags: [], visibility: "dm" });
+    runContentImport({ sourceId: old.id, campaignId: table.campaignId, selection: ["lore"], houseRulesMode: "replace" });
+    const { description: premise } = getCampaignById(table.campaignId);
+    table.close();
+    return premise;
+  };
+  assert.equal(await premiseFrom(secret), "", "the background is on every player's screen");
+  assert.equal(await premiseFrom(aloud), aloud);
+  assert.equal(await premiseFrom("A cold harbour, a missing duke."), "A cold harbour, a missing duke.");
 });
 
 await test("Asked for the backstory, the GM has it: whole for the lead, only that there is one for a player or an answer the table reads.", async () => {
