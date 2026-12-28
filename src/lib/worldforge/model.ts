@@ -18,6 +18,7 @@
 // its caps, never as an exception.
 
 import { textKey } from "../language/text-logic.ts";
+import { saySlot } from "./say.ts";
 
 export const SHELVES = ["npc", "location", "faction", "lore"] as const;
 export type Shelf = (typeof SHELVES)[number];
@@ -97,6 +98,9 @@ export type Entry = {
   // creature's stat block in the Bestiary, an artifact's item in Homebrew.
   // A reference, never a copy: the record keeps its own store and rules.
   bindings: Binding[];
+  // How the entry's name is said, in the author's own words ("shoo-LAN"):
+  // one short line, absent while there is none (src/lib/worldforge/say.ts).
+  say?: string;
 };
 
 // A World entry's link to a playable record. The ref is the one the rest of
@@ -276,7 +280,7 @@ export function opensRealmValue(realmId: string): string {
 export type KeptValue = { theirs: unknown; mine?: unknown; taken?: true; reading?: string; landed?: "partly" | "not" };
 // The entry form's own values a reimport records (import-kept.ts); type
 // fields are recorded too, each as "fields.<id>".
-export const KEPT_KEYS = ["name", "tagline", "text", "article", "aliases", "tags", "typeId", "folderId", "canon", "hiddenTruth", "notes", "bindings"] as const;
+export const KEPT_KEYS = ["name", "tagline", "text", "article", "aliases", "tags", "typeId", "folderId", "canon", "hiddenTruth", "notes", "bindings", "say"] as const;
 export type Origin = { from: string; at: Record<string, string>; kept?: Record<string, KeptValue> };
 
 export type WorldDoc = {
@@ -585,6 +589,7 @@ export function readEntry(value: unknown): Entry {
     image: uploadedPath(raw.image),
     wfId: str(raw.wfId, 80),
     bindings: readBindings(raw.bindings),
+    ...saySlot(raw.say),
   };
 }
 

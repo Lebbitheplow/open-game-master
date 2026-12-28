@@ -3393,6 +3393,8 @@
     "Edit the link to {name}": "{name} bağlantısını düzenle",
     "Remove the link to {name}": "{name} bağlantısını kaldır",
     "Also called {list}": "Ayrıca {list} olarak anılır",
+    "How to say it": "Nasıl söylenir",
+    "Optional. Shown small under the name on the entry's own page, and told to the GM for when someone asks.": "İsteğe bağlı. Kaydın kendi sayfasında adın altında küçük olarak gösterilir ve biri sorarsa diye Oyun Yöneticisi'ne bildirilir.",
     "Paint a picture for this entry: a portrait, a vista, a sigil or an illustration by its type. It waits beside the current picture until you keep it.": "Bu kayıt için bir görsel boyayın: türüne göre bir portre, bir manzara, bir arma veya bir çizim. Siz saklayana kadar mevcut görselin yanında bekler.",
     "Queued": "Sırada",
     "Painting": "Boyanıyor",

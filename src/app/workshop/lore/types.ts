@@ -17,6 +17,9 @@ export type LoreEntryView = {
   audience?: string[] | null;
   attachmentPath?: string;
   style?: LoreStyle;
+  // How the title is said, where its WorldForge entry says
+  // (src/lib/worldforge/say.ts). Every reader of the entry is sent it.
+  say?: string;
   // The story's seat only (src/lib/dm/lore-keys-logic.ts).
   aliases?: string[];
   priority?: LorePriority;

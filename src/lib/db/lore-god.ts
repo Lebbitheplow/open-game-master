@@ -9,6 +9,7 @@ import { lorePictureText } from "@/lib/lore-picture-logic";
 import { findNamed, textKey } from "@/lib/language/text-logic";
 import { originKey } from "@/lib/worldforge/import-merge";
 import { olderText } from "@/lib/worldforge/account";
+import { sayOf } from "@/lib/worldforge/say";
 import { LIMITS, factionTypeFor, godType, isLoreDeity, newId, parseRef, readEntry, refOf, remapDoc, settleGodName, typeFor, type Entry, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
 
 // "Make this a god characters can worship": a lore entry about a god turned
@@ -181,6 +182,8 @@ export function godFromLore(campaignId: string, ref: string, join = ""): EntityR
       article,
       hiddenTruth,
       notes,
+      // A god already here keeps how its own name is said.
+      say: sayOf(before) || sayOf(entity.entry),
       fields: { ...carried, ...before.fields },
       aliases,
       tags: [],

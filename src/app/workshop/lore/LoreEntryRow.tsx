@@ -16,6 +16,7 @@ import { useShare } from "@/components/share/useShare";
 import { useShareCampaign } from "@/components/share/share-context";
 import { capitalized, handoutCard } from "@/lib/share/specs-logic";
 import { useT } from "@/lib/locale";
+import { SayLine } from "@/components/SayLine";
 
 // One entry in the campaign's binder list, and the "Mentioned in" line
 // under an opened entry (docs/vtt-parity-implementation-plan.md 5.4).
@@ -157,6 +158,7 @@ export function LoreEntryRow({
       {shareDialog}
       {expanded ? (
         <div className="reveal mt-2 space-y-2">
+          <SayLine say={entry.say} className="-mt-1.5 pl-9" />
           <LoreBody entry={entry} targets={targets} onLink={onLink} dmView={steersStory} campaignId={campaignId} />
           {entry.tags.length ? (
             <p className="reveal text-[11px] text-stone-500">{entry.tags.join(" · ")}</p>

@@ -2417,6 +2417,8 @@
     "Edit the link to {name}": "编辑指向 {name} 的链接",
     "Remove the link to {name}": "删除指向 {name} 的链接",
     "Also called {list}": "又名 {list}",
+    "How to say it": "读法",
+    "Optional. Shown small under the name on the entry's own page, and told to the GM for when someone asks.": "可选。在条目自己的页面上以小字显示在名称下方，并告知 GM，以便有人问起时回答。",
     "Paint a picture for this entry: a portrait, a vista, a sigil or an illustration by its type. It waits beside the current picture until you keep it.": "为此条目绘制一张图片：按其类型绘制肖像、远景、徽记或插图。在你保留它之前，它会放在当前图片旁边等待。",
     "Queued": "已排队",
     "Painting": "绘制中",

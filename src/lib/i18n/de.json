@@ -2417,6 +2417,8 @@
     "Edit the link to {name}": "Die Verknüpfung zu {name} bearbeiten",
     "Remove the link to {name}": "Die Verknüpfung zu {name} entfernen",
     "Also called {list}": "Auch genannt {list}",
+    "How to say it": "Aussprache",
+    "Optional. Shown small under the name on the entry's own page, and told to the GM for when someone asks.": "Optional. Steht klein unter dem Namen auf der eigenen Seite des Eintrags, und der Spielleiter erfährt es, falls jemand fragt.",
     "Paint a picture for this entry: a portrait, a vista, a sigil or an illustration by its type. It waits beside the current picture until you keep it.": "Male ein Bild für diesen Eintrag: ein Porträt, eine Aussicht, ein Siegel oder eine Illustration je nach Typ. Es wartet neben dem aktuellen Bild, bis du es behältst.",
     "Queued": "In der Warteschlange",
     "Painting": "Wird gemalt",

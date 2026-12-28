@@ -26,14 +26,18 @@ import type { PartyAtlas } from "./party-atlas.ts";
 import type { Secret } from "./model.ts";
 import type { PlaceStateKind } from "../world/place-state-logic.ts";
 
-export type PlayerLoreEntry = Omit<WorldLoreEntry, "priority" | "canon" | "unpublished" | "audience"> & { audience: null };
+// `say`: how the entry's title is said, where its WorldForge entry says
+// (say.ts). It goes with the entry a player may read and with nothing else:
+// the places, people and factions below are names in a list, not a page.
+type SaidLore = WorldLoreEntry & { say?: string };
+export type PlayerLoreEntry = Omit<SaidLore, "priority" | "canon" | "unpublished" | "audience"> & { audience: null };
 
 // The lore a player who was written nothing by name reads, each body with
 // its secret passages taken out and its passages in a language sealed, and how many entries were written for
 // named players only. A GM field (the priority, the canon state) is dropped:
 // it is the author's working, not the world.
 // `original`: how those passages look on the page (LoreReader).
-export function playerLore(entries: WorldLoreEntry[], original?: LoreReader["original"]): { entries: PlayerLoreEntry[]; forSome: number; heldBack: number } {
+export function playerLore(entries: SaidLore[], original?: LoreReader["original"]): { entries: PlayerLoreEntry[]; forSome: number; heldBack: number } {
   const shown: PlayerLoreEntry[] = [];
   let forSome = 0;
   for (const entry of entries) {
@@ -76,7 +80,7 @@ export type PlayerWorld = {
 };
 
 export function playerWorld(input: {
-  lore: WorldLoreEntry[];
+  lore: SaidLore[];
   original?: LoreReader["original"];
   places: Array<{ id: string; name: string; visited: boolean; isCurrent: boolean; hidden?: boolean; state?: PlayerPlaceState | null }>;
   factions: Array<{ id: string; name: string; blurb: string; attitude: string; hidden?: boolean }>;

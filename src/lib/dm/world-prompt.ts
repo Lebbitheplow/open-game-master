@@ -3,6 +3,7 @@ import { typeFor, type Canon, type WorldDoc } from "@/lib/worldforge/model";
 import { canonAdmits, canonLegend, canonTag, eventLine, pickEvents } from "@/lib/worldforge/canon";
 import { fieldLines } from "@/lib/worldforge/time";
 import { accountOf } from "@/lib/worldforge/account";
+import { SAY_RULE, sayNote } from "@/lib/worldforge/say";
 import { phraseOffsets, textKey } from "@/lib/language/text-logic";
 
 // What the AI DM is told from the table's WorldForge (src/lib/worldforge/
@@ -131,7 +132,7 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
     .sort((a, b) => b.score - a.score);
   const relevant = new Set(scored.map((row) => row.entity.ref));
 
-  const inPlay: string[] = [];
+  const inPlay: Array<{ line: string; said: boolean }> = [];
   for (const { entity } of scored.slice(0, RELEVANT_MAX)) {
     const article = accountOf(entity);
     const fields = fieldsLine(doc, entity);
@@ -149,7 +150,10 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
       entity.shelf !== "npc" && entity.entry.hiddenTruth ? `secretly: ${cut(entity.entry.hiddenTruth, 140)}` : "",
     ].filter(Boolean);
     if (parts.length) {
-      inPlay.push(`- ${entity.name}${status}: ${parts.join(" | ")}`);
+      // How the name is said goes with an entry given in full, and nowhere
+      // else in the note (src/lib/worldforge/say.ts).
+      const said = sayNote(entity.entry);
+      inPlay.push({ line: `- ${entity.name}${status}: ${[said, ...parts].filter(Boolean).join(" | ")}`, said: Boolean(said) });
       tagged.push(entity.entry.canon, ...picked.map((event) => event.canon));
     }
   }
@@ -200,7 +204,13 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
   if (legend) add(legend);
   if (inPlay.length) {
     add("From the world's WorldForge, about who and what is in play now (the article is what the world knows and may surface as the party learns it; anything marked secretly is the GM's):");
-    for (const line of inPlay) if (!add(line)) break;
+    // The rule for a line on how a name is said, only when one went in.
+    let said = false;
+    for (const row of inPlay) {
+      if (!add(row.line)) break;
+      said ||= row.said;
+    }
+    if (said) add(SAY_RULE);
   }
   if (lines.length) {
     add("From the world's WorldForge (GM-only; the party has not learned these, so let them surface through play and never state them outright):");

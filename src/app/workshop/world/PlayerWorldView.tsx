@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { LoreBody } from "@/app/workshop/lore/LoreFields";
 import type { PlayerWorld } from "@/lib/worldforge/player-view-logic";
+import { SayLine } from "@/components/SayLine";
 import { useT, useTp } from "@/lib/locale";
 import { placeStateLabel } from "@/app/campaigns/[campaignId]/PlaceStateChip";
 
@@ -66,7 +67,8 @@ export function PlayerWorldView({ campaignId, refreshKey }: { campaignId: string
                   {entry.title}
                 </button>
                 {open === entry.id ? (
-                  <div className="reveal border-t border-stone-800 px-2.5 py-2">
+                  <div className="reveal space-y-1 border-t border-stone-800 px-2.5 py-2">
+                    <SayLine say={entry.say} />
                     <LoreBody entry={entry} targets={[]} />
                   </div>
                 ) : null}
