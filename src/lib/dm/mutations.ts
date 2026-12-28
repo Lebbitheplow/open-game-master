@@ -404,7 +404,7 @@ export const mutationTools: ToolDef[] = [
     {
       action: { type: "string", enum: ["add", "remove"] },
       spell: { type: "string", description: "Exact spell name." },
-      from: { type: "string", enum: ["scroll", "book", "own"], description: "A wizard's copy: scroll (the server rolls the check), book (or a teacher), own (into a spare)." },
+      from: { type: "string", enum: ["scroll", "book", "own"], description: "A wizard's copy: scroll, book (or a teacher) or own (into a spare)." },
     },
     ["action", "spell"],
   ),

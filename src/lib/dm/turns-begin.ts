@@ -126,7 +126,9 @@ export function beginFirstTurns(campaign: Campaign, encounter: Encounter, enemie
   if (lostRound) {
     beginTurnsOf(campaign, encounter, { starting: withMounts(all), landing: null, handedOut: [], enemiesById, endedTurn: null, endedLines: [] });
   }
-  encounter.legendary.walked = ahead;
+  // Nobody walked past leaves no list, as a fight saved without one reads.
+  if (ahead.length) encounter.legendary.walked = ahead;
+  else delete encounter.legendary.walked;
   const starting = withMounts(all.slice(0, encounter.turnIndex + 1));
   // The ambushers ahead of nobody in the order act before the first turn too:
   // they are owed the round the party lost.

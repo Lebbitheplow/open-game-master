@@ -274,6 +274,8 @@ await test("It holds the same as the round turns over on the caster's turn", asy
   await layMap(world, field(20), { [mage.id]: { x: 2, y: 2 }, [goblin.id]: { x: 6, y: 2 } });
   const myTurn = () => world.encounter().order[world.encounter().turnIndex]?.characterId === mage.id;
   while (!myTurn()) nextRound(world);
+  // The goblin ahead of the mage has its first turn before the mage acts.
+  handOnDue(world);
   await bolt(world, mage, goblin, [15, 5]);
   const round = world.encounter().round;
   do nextRound(world); while (!myTurn());

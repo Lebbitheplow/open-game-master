@@ -146,12 +146,12 @@ export const pcAttackTool: ToolDef = {
               luck: {
                 type: "boolean",
                 description:
-                  "Lucky: spend a luck point for an extra d20 on this roll, the best kept. The server checks the feat and spends the point.",
+                  "Lucky: spend a luck point for an extra d20 on this roll, the best kept. The server spends the point.",
               },
               stunShot: {
                 type: "boolean",
                 description:
-                  "Stunning Sniper feat: stun on a ranged critical hit instead of doubling the damage. The player's choice before the roll; the server checks the feat.",
+                  "Stunning Sniper feat: stun on a ranged critical hit instead of doubling the damage. The player's choice before the roll.",
               },
               charged: {
                 type: "boolean",
@@ -161,7 +161,7 @@ export const pcAttackTool: ToolDef = {
               powerAttack: {
                 type: "boolean",
                 description:
-                  "The accuracy-for-damage trade: -5 to hit for +10 damage (Great Weapon Master, Sharpshooter). Great Weapon Master takes a heavy melee weapon, Sharpshooter a ranged one; Level Up's Powerful Attacker and Deadeye too. The player's choice before the roll; the server checks the feat and the weapon.",
+                  "The accuracy-for-damage trade: -5 to hit for +10 damage (Great Weapon Master, Sharpshooter). Great Weapon Master takes a heavy melee weapon, Sharpshooter a ranged one; Level Up's Powerful Attacker and Deadeye too. The player's choice before the roll.",
               },
               reckless: {
                 type: "boolean",
@@ -228,12 +228,12 @@ export const pcAttackTool: ToolDef = {
               },
               overchannel: {
                 type: "boolean",
-                description: "Overchannel on this spell attack, as on cast_at_enemy.",
+                description: "As on cast_at_enemy.",
               },
               maneuver: {
                 type: "string",
                 description:
-                  "A Battle Master maneuver riding this weapon attack, by name ('Trip Attack', 'Precision Attack'). Also 'Menacing Attack'. The server spends a Superiority Die and applies the die and the rider's save. Feinting Attack and Quick Toss take the bonus action; Grappling Strike keeps the die for the grapple after it. Parry, Riposte, Brace, Rally and Commander's Strike are not named here.",
+                  "A Battle Master maneuver riding this weapon attack, by name ('Trip Attack', 'Precision Attack', 'Menacing Attack'). The server spends a Superiority Die and applies the die and the rider's save. Feinting Attack and Quick Toss take the bonus action; Grappling Strike keeps the die for the grapple after it. Parry, Riposte, Brace, Rally and Commander's Strike are not named here.",
               },
             },
             required: ["targetEnemyId"],
