@@ -32,6 +32,7 @@ export function MentionedIn({
   entryId: string;
   onOpen: (target: LoreLinkTarget) => void;
 }) {
+  const t = useT();
   const [mentions, setMentions] = useState<LoreMention[] | null>(null);
   useEffect(() => {
     let cancelled = false;
@@ -52,7 +53,7 @@ export function MentionedIn({
   }
   return (
     <p className="flex flex-wrap items-center gap-1 text-[11px] text-stone-500">
-      Mentioned in
+      {t("Mentioned in")}
       {mentions.map((mention) => (
         <button
           key={`${mention.kind}-${mention.id}`}
@@ -109,8 +110,8 @@ export function LoreEntryRow({
   // The same doors the opened entry shows as buttons, for a right-click, a
   // long press or the kebab, so an entry can be pinned without opening it.
   const items: ContextMenuItem[] = [
-    { id: "read", label: expanded ? "Close" : "Read", glyph: "system-lore", onSelect: () => setExpanded((current) => !current) },
-    ...(onShow ? [{ id: "show", label: "Show this now", glyph: "tab-handout", onSelect: onShow }] : []),
+    { id: "read", label: expanded ? t("Close") : t("Read"), glyph: "system-lore", onSelect: () => setExpanded((current) => !current) },
+    ...(onShow ? [{ id: "show", label: t("Show this now"), glyph: "tab-handout", onSelect: onShow }] : []),
     ...(shareable
       ? [
           {
@@ -130,10 +131,10 @@ export function LoreEntryRow({
       : []),
     ...(steersStory
       ? [
-          { id: "edit", label: "Edit", glyph: "ui-edit", onSelect: onEdit },
-          { id: "pin", label: entry.pinned ? "Unpin" : "Pin", glyph: "ui-pin", onSelect: onPin },
-          { id: "duplicate", label: "Duplicate", glyph: "ui-duplicate", onSelect: onDuplicate },
-          { id: "delete", label: "Delete", glyph: "ui-delete", tone: "danger" as const, separated: true, onSelect: onDelete },
+          { id: "edit", label: t("Edit"), glyph: "ui-edit", onSelect: onEdit },
+          { id: "pin", label: entry.pinned ? t("Unpin") : t("Pin"), glyph: "ui-pin", onSelect: onPin },
+          { id: "duplicate", label: t("Duplicate"), glyph: "ui-duplicate", onSelect: onDuplicate },
+          { id: "delete", label: t("Delete"), glyph: "ui-delete", tone: "danger" as const, separated: true, onSelect: onDelete },
         ]
       : []),
   ];
@@ -172,7 +173,7 @@ export function LoreEntryRow({
               onClick={onShow}
               className={cn(ui.btnSecondary, "h-9")}
             >
-              <Presentation className="size-3.5" /> Show this now
+              <Presentation className="size-3.5" /> {t("Show this now")}
             </button>
           ) : null}
           {steersStory && onPictureChanged ? <LorePaint campaignId={campaignId} entry={entry} onPictureChanged={onPictureChanged} /> : null}
