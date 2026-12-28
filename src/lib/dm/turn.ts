@@ -2896,9 +2896,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     }
     failed = await narrateAfterToolLeak(context, turn, finalRepeated);
   }
-  // Still nothing: the reply a correction held back is the turn's story.
+  // Still nothing: the reply a correction held back is the turn's story,
+  // unless it was an earlier passage again, which the table never reads twice
+  // (narrateAfterToolLeak).
   const kept = withheld as { narration: string; read: PartRead | null } | null;
-  if (!failed && !turn.narrationParts.length && kept) {
+  if (!failed && !turn.narrationParts.length && kept && !repeatsEarlierNarration(kept.narration, earlierNarrations())) {
     console.warn(`[dm-turn] turn ${turn.id}: nothing was told after the correction; the narration it held back stands.`);
     turn.narrationParts.push(kept.narration);
     if (kept.read) {
@@ -3288,8 +3290,7 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
   }
   saveDmTurn(turn);
   resetDraftIfWithheld(campaignId, turn, shown, shownFrom);
-  // A copy of an earlier passage is asked for once more, told so; a second
-  // copy stops the turn for a retry.
+  // A copy of an earlier passage is asked for once more, told so.
   if (again && !repeated) {
     return narrateAfterToolLeak(context, turn, true, asked);
   }

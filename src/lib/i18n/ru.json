@@ -13,7 +13,6 @@
     "The party lead can send the GM back in from here.": "Ведущий группы может отсюда вернуть Мастера в игру.",
     "Could not restart that turn.": "Не удалось перезапустить этот ход.",
     "The model began repeating the same long passage, so generation was stopped. Retry the turn.": "Модель начала повторять один и тот же длинный отрывок, поэтому генерация остановлена. Повторите ход.",
-    "The Game Master repeated an earlier passage instead of narrating this turn, so it was stopped. Retry the turn.": "Мастер повторил прежний отрывок вместо того, чтобы описать этот ход, поэтому ход остановлен. Повторите ход.",
     "The model repeated its narration and this turn was stopped.": "Модель повторила своё повествование, и этот ход остановлен.",
     "the lead stopped this turn. Retry it, or send a new action.": "ведущий группы остановил этот ход. Повторите его или отправьте новое действие.",
     "the story was rewound while this turn was running.": "историю откатили назад, пока шёл этот ход.",

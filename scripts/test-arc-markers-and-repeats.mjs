@@ -189,6 +189,8 @@ const server = http.createServer((req, res) => {
       sse(res, []);
     } else if (reply === "loot") {
       sse(res, [{ content: LOOT }]);
+    } else if (reply === "loot-roll") {
+      sse(res, [{ content: `${LOOT}\n\n[roll:perception]` }]);
     } else if (reply === "journal") {
       sse(res, [{ content: JOURNAL_SCENE }]);
     } else if (reply === "ledger") {
@@ -331,6 +333,15 @@ await check("a rescue that copies twice is no error for the player: the copy is 
   assert.equal(result.dm.filter((m) => m.content === LOOT).length, 1, "the copy was never posted");
   assert.ok(!result.messages.some((m) => m.authorType === "system" && /repeated an earlier passage|ran into a problem/.test(m.content)), "no error banner for a repeat");
   assert.ok(result.dm.length > 4 && result.newest.trim().length > 0 && result.newest !== LOOT, `the table is answered: ${result.newest}`);
+});
+
+await check("a copy a correction held back is not posted either when the rescue copies too", async () => {
+  const result = await run("Held copy", ["loot-roll", "empty", "empty", "loot", "loot"]);
+  assert.ok(asked(result.requests[1], /wrote a roll as text/), "the first copy was held back for its written roll");
+  assert.equal(result.calls, 5, "no call beyond the rescue's second ask");
+  assert.equal(result.dm.length, 5, "the turn is answered");
+  assert.ok(!result.newest.includes("The key glints in the moonlight"), `got: ${result.newest}`);
+  assert.ok(result.newest.trim().length > 0, "with a line of its own");
 });
 
 await check("issue 942: a forced last call that copies an earlier passage gets the narration asked for anew", async () => {

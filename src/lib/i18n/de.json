@@ -13,7 +13,6 @@
     "The party lead can send the GM back in from here.": "Die Gruppenleitung kann den SL von hier aus weitermachen lassen.",
     "Could not restart that turn.": "Dieser Zug konnte nicht neu gestartet werden.",
     "The model began repeating the same long passage, so generation was stopped. Retry the turn.": "Das Modell hat begonnen, denselben langen Abschnitt zu wiederholen, deshalb wurde die Ausgabe gestoppt. Wiederhole den Zug.",
-    "The Game Master repeated an earlier passage instead of narrating this turn, so it was stopped. Retry the turn.": "Der Spielleiter hat einen früheren Abschnitt wiederholt, statt diesen Zug zu erzählen, deshalb wurde er gestoppt. Wiederhole den Zug.",
     "The model repeated its narration and this turn was stopped.": "Das Modell hat seine Erzählung wiederholt, deshalb wurde dieser Zug gestoppt.",
     "the lead stopped this turn. Retry it, or send a new action.": "die Gruppenleitung hat diesen Zug gestoppt. Wiederhole ihn oder sende eine neue Aktion.",
     "the story was rewound while this turn was running.": "die Geschichte wurde zurückgespult, während dieser Zug lief.",
