@@ -5,6 +5,7 @@
 // "Keep as an event" writes a draft event from the chapter's title and
 // summary and opens it for editing; saved, the chapter reads "Kept as an
 // event" and offers no second copy. A workshop's Timeline has no band.
+// "Open in Story" on a chapter turns to the Story tab with that chapter open.
 import { check, eventually, openPanelTab, untilStill } from "../lib.mjs";
 
 export default {
@@ -52,6 +53,41 @@ export default {
     const fits = await band.evaluate((node) => node.scrollWidth <= node.clientWidth + 1);
     check(fits, "the band fits its column");
     await t.shot("chapters");
+
+    // "Open in Story" turns to the Story tab's chapters with that chapter
+    // open, in view and holding the keyboard's place.
+    const second = rows.nth(1);
+    await second.scrollIntoViewIfNeeded();
+    check((await rows.locator('[data-testid="timeline-open-chapter"]').count()) === 3, "every chapter on the Timeline can be opened in Story");
+    await t.tap(second.locator('[data-testid="timeline-open-chapter"]'));
+    const cards = page.locator(`${root}li[data-chapter]:has(> button[aria-expanded])`).locator("visible=true");
+    const cardOf = (index) => page.locator(`${root}li[data-chapter="${index}"]:has(> button[aria-expanded])`).locator("visible=true").first();
+    await eventually(async () => (await cardOf(2).count()) === 1 && (await panel.count()) === 0, { timeoutMs: 30_000, label: "the Story tab's chapters in place of the World tab" });
+    const asked = cardOf(2);
+    await eventually(async () => /walked it to the drowned chapel/.test(await asked.innerText()), { label: "the asked chapter's summary, open" });
+    check((await asked.locator("> button[aria-expanded]").getAttribute("aria-expanded")) === "true", "the asked chapter says it is open");
+    check((await cards.count()) === 3 && (await page.locator(`${root}li[data-chapter] > button[aria-expanded="true"]`).locator("visible=true").count()) === 1, "and it is the only chapter opened");
+    check(!/harbourmaster of Brinehold|raised the gate alone/.test(await cards.evaluateAll((nodes) => nodes.map((node) => node.textContent).join(" "))), "the other chapters stay closed");
+    await untilStill(page);
+    const seen = await asked.evaluate((node) => {
+      const box = node.getBoundingClientRect();
+      const top = document.elementFromPoint(box.left + box.width / 2, box.top + 12);
+      return { inView: box.top >= 0 && box.top < window.innerHeight - 40, onTop: Boolean(top && node.contains(top)), held: node.contains(document.activeElement) && document.activeElement?.getAttribute("aria-expanded") === "true" };
+    });
+    check(seen.inView && seen.onTop, `the asked chapter is in view, under nothing: ${JSON.stringify(seen)}`);
+    check(seen.held, "the keyboard is on the chapter's own button");
+    await t.shot("opened-in-story");
+
+    // The ask is taken once: the Story tab opened again shows its list.
+    await openPanelTab(t, "world");
+    await eventually(() => panel.count(), { timeoutMs: 30_000, label: "the World tab again" });
+    await eventually(() => band.isVisible().catch(() => false), { timeoutMs: 30_000, label: "still on its Timeline" });
+    await openPanelTab(t, "story");
+    await eventually(async () => (await cards.count()) === 3, { timeoutMs: 30_000, label: "the Story tab's chapters again" });
+    check((await page.locator(`${root}li[data-chapter] > button[aria-expanded="true"]`).locator("visible=true").count()) === 0, "a later visit to the Story tab opens no chapter");
+    await openPanelTab(t, "world");
+    await eventually(() => band.isVisible().catch(() => false), { timeoutMs: 30_000, label: "the Timeline's chapters again" });
+    await eventually(async () => (await rows.count()) === 3, { label: "the three chapters again" });
 
     // Keep the first chapter: a draft event, open for editing.
     const first = rows.nth(0);

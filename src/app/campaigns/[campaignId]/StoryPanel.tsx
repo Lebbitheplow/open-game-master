@@ -9,7 +9,7 @@ import { ContextMenu, type ContextMenuItem } from "@/components/ui/ContextMenu";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { KitButton, LoadFailed, PanelError, panelField, PanelLoading, RowMenu } from "./PanelKit";
-import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useArcChanged } from "./arc-changed";
 import { cn } from "@/lib/cn";
 import { offerCorrectionReason } from "@/lib/correction-offer";
@@ -29,6 +29,7 @@ import { useT, useTp } from "@/lib/locale";
 import { useShare } from "@/components/share/useShare";
 import { useShareCampaign } from "@/components/share/share-context";
 import { chapterCard } from "@/lib/share/specs-logic";
+import { takeStoryChapterAsk, useStoryChapterAsked } from "@/app/workshop/world/table-place";
 
 // Confirmation for a chapter rewind (the server answered 409 with the
 // consequences). Rewinds are destructive: everything after the boundary is
@@ -110,13 +111,30 @@ function ChapterCard({
   chapter,
   steersStory,
   onRewind,
+  asked,
 }: {
   campaignId: string;
   chapter: Chapter;
   steersStory: boolean;
   onRewind?: () => void;
+  // Above zero when the World tab's Timeline asked for this chapter, and
+  // higher at each new ask: the card opens, comes into view and takes the
+  // keyboard's place.
+  asked: number;
 }) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(asked > 0);
+  const [seenAsk, setSeenAsk] = useState(asked);
+  if (asked !== seenAsk) {
+    setSeenAsk(asked);
+    if (asked) setExpanded(true);
+  }
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const button = toggle.current;
+    if (!asked || !button) return;
+    button.closest("li")?.scrollIntoView({ block: "start" });
+    button.focus({ preventScroll: true });
+  }, [asked]);
   const [editing, setEditing] = useState(false);
   const [title, setTitle] = useState(chapter.title);
   const [summary, setSummary] = useState(chapter.summary);
@@ -140,9 +158,10 @@ function ChapterCard({
   }
 
   return (
-    <li className="panel group rounded-lg p-2.5">
+    <li className="panel group scroll-mt-2 rounded-lg p-2.5" data-chapter={chapter.index}>
       {shareDialog}
       <button
+        ref={toggle}
         type="button"
         onClick={() => setExpanded((current) => !current)}
         aria-expanded={expanded}
@@ -971,6 +990,18 @@ export function StoryPanel({
   } | null>(null);
   const [rewindBusy, setRewindBusy] = useState(false);
   const [reading, setReading] = useState(false);
+  // The chapter the World tab's Timeline asked for (table-place.ts): taken as
+  // the panel is drawn, or as it is asked when the panel is on screen.
+  const [asked, setAsked] = useState<{ id: string; count: number } | null>(() => {
+    const id = takeStoryChapterAsk(campaignId);
+    return id ? { id, count: 1 } : null;
+  });
+  useStoryChapterAsked(
+    useCallback(() => {
+      const id = takeStoryChapterAsk(campaignId);
+      if (id) setAsked((current) => ({ id, count: (current?.count ?? 0) + 1 }));
+    }, [campaignId]),
+  );
   // The acts the table has been told about: names and recaps for the
   // headings between chapters (issue #31). Player-safe by construction.
   const [acts, setActs] = useState<PublicAct[]>([]);
@@ -1131,6 +1162,7 @@ export function StoryPanel({
                 campaignId={campaignId}
                 chapter={chapter}
                 steersStory={steersStory}
+                asked={asked?.id === chapter.id ? asked.count : 0}
                 onRewind={
                   steersStory && rewindable.includes(chapter.index)
                     ? () => void postRewind(chapter.index, false)

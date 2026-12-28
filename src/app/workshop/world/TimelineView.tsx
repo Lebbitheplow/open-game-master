@@ -26,7 +26,8 @@ const blankEvent = (calendarId: string): WorldEvent => ({ id: "", title: "", bod
 // the panel the ask was taken, so coming back to the Timeline later opens
 // nothing. `chaptersOf`: at a table, the campaign whose chapters close the
 // line.
-export function TimelineView({ api, world, onOpen, openEvent, onOpenedEvent, chaptersOf, chaptersKey }: { api: WorldApi; world: WorldState; onOpen: (ref: string) => void; openEvent?: string | null; onOpenedEvent?: () => void; chaptersOf?: string; chaptersKey?: string }) {
+// `onOpenChapter`: the way to one of those chapters in the Story tab.
+export function TimelineView({ api, world, onOpen, openEvent, onOpenedEvent, chaptersOf, chaptersKey, onOpenChapter }: { api: WorldApi; world: WorldState; onOpen: (ref: string) => void; openEvent?: string | null; onOpenedEvent?: () => void; chaptersOf?: string; chaptersKey?: string; onOpenChapter?: (chapterId: string) => void }) {
   const t = useT();
   const tp = useTp();
   const { doc, entities } = world;
@@ -153,7 +154,7 @@ export function TimelineView({ api, world, onOpen, openEvent, onOpenedEvent, cha
           );
         })}
       </ol>
-      {chaptersOf ? <TimelineChapters campaignId={chaptersOf} api={api} world={world} onOpenEvent={setEditing} refreshKey={chaptersKey} /> : null}
+      {chaptersOf ? <TimelineChapters campaignId={chaptersOf} api={api} world={world} onOpenEvent={setEditing} onOpenChapter={onOpenChapter} refreshKey={chaptersKey} /> : null}
     </div>
   );
 }

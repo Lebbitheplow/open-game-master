@@ -1,6 +1,6 @@
 "use client";
 
-import { BookmarkCheck, BookmarkPlus, ChevronDown } from "lucide-react";
+import { BookmarkCheck, BookmarkPlus, BookOpen, ChevronDown } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { KitButton } from "@/app/campaigns/[campaignId]/PanelKit";
@@ -16,7 +16,9 @@ import { useT, useTp } from "@/lib/locale";
 // everyone who sees a chapter here may keep it as an event. A workshop has no
 // chapters and never mounts it.
 // `refreshKey` changes when a chapter closes, gets its summary or is rewound.
-export function TimelineChapters({ campaignId, api, world, onOpenEvent, refreshKey }: { campaignId: string; api: WorldApi; world: WorldState; onOpenEvent: (event: WorldEvent) => void; refreshKey?: string }) {
+// `onOpenChapter` turns to the Story tab with that chapter open, on a table
+// whose layout can turn to it.
+export function TimelineChapters({ campaignId, api, world, onOpenEvent, onOpenChapter, refreshKey }: { campaignId: string; api: WorldApi; world: WorldState; onOpenEvent: (event: WorldEvent) => void; onOpenChapter?: (chapterId: string) => void; refreshKey?: string }) {
   const t = useT();
   const tp = useTp();
   const { doc } = world;
@@ -95,6 +97,7 @@ export function TimelineChapters({ campaignId, api, world, onOpenEvent, refreshK
                       <BookmarkPlus className="size-3.5" /> {t("Keep as an event")}
                     </KitButton>
                   )}
+                  {onOpenChapter ? <OpenChapterButton onOpen={() => onOpenChapter(row.id)} /> : null}
                 </div>
                 {shown && row.summary ? <p className="mt-1.5 whitespace-pre-wrap text-sm text-stone-300">{row.summary}</p> : null}
               </div>
@@ -103,5 +106,16 @@ export function TimelineChapters({ campaignId, api, world, onOpenEvent, refreshK
         })}
       </ol>
     </section>
+  );
+}
+
+// The way from a chapter on the Timeline to the same chapter in the Story
+// tab, where its highlights are and where it is edited or rewound to.
+function OpenChapterButton({ onOpen }: { onOpen: () => void }) {
+  const t = useT();
+  return (
+    <KitButton tone="small" className="shrink-0" onClick={onOpen} title={t("Open this chapter in Story, with its highlights and its summary")} data-testid="timeline-open-chapter">
+      <BookOpen className="size-3.5" /> {t("Open in Story")}
+    </KitButton>
   );
 }
