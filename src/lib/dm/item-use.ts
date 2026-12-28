@@ -232,11 +232,13 @@ export function chargedItemUse(
   if (!carried) {
     return null;
   }
-  // A Flame Tongue is lit and put out (kindle-item.ts).
-  if (gearDefOfRow(carried)?.weapon?.kindles) {
+  const rule = chargeRuleOf(carried);
+  // A Flame Tongue is lit and put out (kindle-item.ts). A workshop blade that
+  // burns and also has charges, spells or a power is lit when none is named.
+  const more = Boolean(rule || itemSpellsOfRow(carried).length || itemPowersOf(carried));
+  if (gearDefOfRow(carried)?.weapon?.kindles && !(more && (spell?.trim() || charges !== undefined))) {
     return kindleUse(campaign, turnId, sheet, carried, dryRun);
   }
-  const rule = chargeRuleOf(carried);
   // An item with no charges casts at will: the spell named, or the one spell
   // it has (an Elemental Gem's conjure elemental, a Hat of Disguise's
   // disguise self). One that casts several is asked which.

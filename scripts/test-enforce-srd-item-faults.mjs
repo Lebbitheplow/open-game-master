@@ -565,6 +565,18 @@ await test("Inside a Silence spell no command word sounds; outside it, it does."
   assert.match(hushed.error, /stands inside .*Silence/);
 });
 
+// A workshop copy as the catalog makes one, on the line that carries it.
+const { gearFromHomebrewData } = await import("../src/lib/homebrew/item-data.ts");
+const copyOf = (name, data, more = {}) => ({ name, slug: "homebrew:copy", qty: 1, ...more, gear: gearFromHomebrewData(name, { desc: "A copy.", itemKind: "magic_item", ...data }) });
+
+await test("A workshop copy of an item with a command word is as silent as the item it works as.", async () => {
+  const { commandWordProblem } = await import("../src/lib/dm/command-word.ts");
+  const bowl = copyOf("Tide Basin", { runsAs: "Bowl of Commanding Water Elementals" });
+  assert.equal(bowl.gear.runsAs, "Bowl of Commanding Water Elementals");
+  assert.match(commandWordProblem(sheet(), bowl, "Mira"), /command word/);
+  assert.equal(commandWordProblem(sheet(), copyOf("Tide Basin", {}), "Mira"), null);
+});
+
 // ---- Flame Tongue ----
 // "You can use a bonus action to speak this magic sword's command word,
 // causing flames to erupt from the blade ... The flames last until you use a
@@ -658,6 +670,23 @@ await test("Flame Tongue: the Hand deals its command word as a bonus action, shu
   assert.equal(rowOf("Flame Tongue").ablaze, true);
   assert.equal(kindleCard().name, "Put out Flame Tongue");
   assert.ok(kindleCard().disabled, "a second bonus action");
+});
+
+await test("A workshop blade that burns and has charges: its charges are spent when asked for, and with nothing named it is lit.", async () => {
+  await kit.endFight();
+  const blade = copyOf("Cinderfang", {
+    weapon: { category: "martial", kind: "melee", damage: "1d8 slashing", base: "Longsword" },
+    weaponRiders: { kindles: true, extra: [{ dice: "2d6", type: "fire" }] },
+    charges: { max: 3, regain: "all" },
+  }, { equipped: true });
+  const { chargedItemUse } = await import("../src/lib/dm/item-use.ts");
+  const bearer = { ...sheet(), equipment: [blade] };
+  const asked = (charges) => chargedItemUse(world.campaign(), "", bearer, "Cinderfang", charges, undefined, { dryRun: true });
+  assert.match(asked(4)?.error ?? "", /charge/, "four of three charges were not refused");
+  assert.equal(asked(undefined).ok, true);
+  // A plain Flame Tongue has none to spend: whatever is named, it is lit.
+  carry(TONGUE);
+  assert.equal((await use("Flame Tongue", { charges: 1 })).result.ablaze, true);
 });
 
 finish();
