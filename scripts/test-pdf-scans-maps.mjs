@@ -14,10 +14,12 @@ import { readPdfInNode } from "./lib/pdf-read-node.mjs";
 
 const world = await openWorld({ status: "lobby" });
 const load = (name) => import(`../src/lib/pdf-import/${name}.ts`);
-const { legible, mendNumbers, mendScans, mendScansWork, mendWords } = await load("scan-words-logic");
+const { legible, mendNumbers, mendScansWork, mendWords } = await load("scan-words-logic");
 const { vocabulary } = await load("vocabulary");
 const { mapLook } = await load("map-look-logic");
 const { describePictures, describePicturesWork } = await load("picture-kind-logic");
+const { finish } = await load("slices-logic");
+const mendScans = (pages, words) => finish(mendScansWork(pages, words));
 const { nameIn } = await load("map-name-logic");
 const { buildDraft } = await load("draft-logic");
 const { draftToBundle } = await load("bundle-logic");

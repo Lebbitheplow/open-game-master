@@ -1,7 +1,6 @@
 import { runningText } from "./coded-font-logic.ts";
 import type { ReadPage, Run } from "./reading.ts";
 import { segmentsOf, setApart, textOf } from "./runs-logic.ts";
-import { finish } from "./slices-logic.ts";
 
 // The words of a scanned page, as the program that read the scan spelled
 // them: "ld6" for a die, "Tbe" and "comer" for The and corner, and a line of
@@ -200,10 +199,6 @@ export function* mendScansWork(pages: ReadPage[], words: Vocabulary): Generator<
     out.push(isScanned(page) ? { ...page, runs: mendRuns(page.runs, either) } : page);
   }
   return out;
-}
-
-export function mendScans(pages: ReadPage[], words: Vocabulary): ReadPage[] {
-  return finish(mendScansWork(pages, words));
 }
 
 function mendRuns(runs: Run[], vocabulary: Vocabulary): Run[] {
