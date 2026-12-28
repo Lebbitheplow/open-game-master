@@ -12,17 +12,20 @@ const scenario = {
   viewports: ["phone"],
   async run(t) {
     const { page, root, ids } = t;
-    await t.open(`/campaigns/${ids.campaignId}`);
-    // The fight opens on the board; open it, wait for its Hand, then leave for
-    // the desk.
-    await openPanelTab(t, "battle");
-    await eventually(
-      () => page.locator(`${root}.board-hand-dock .hand`).count(),
-      { timeoutMs: 30_000, label: "the fight's board and its Hand" },
-    );
     const tableTab = page.locator(`${root}nav.cine-bottombar`).getByRole("button", { name: "Table", exact: true });
-    await eventually(() => tableTab.count(), { timeoutMs: 15_000, label: "the Table tab" });
-    await t.tap(tableTab);
+    const openDesk = async () => {
+      await t.open(`/campaigns/${ids.campaignId}`);
+      // The fight opens on the board; open it, wait for its Hand, then leave
+      // for the desk.
+      await openPanelTab(t, "battle");
+      await eventually(
+        () => page.locator(`${root}.board-hand-dock .hand`).count(),
+        { timeoutMs: 30_000, label: "the fight's board and its Hand" },
+      );
+      await eventually(() => tableTab.count(), { timeoutMs: 15_000, label: "the Table tab" });
+      await t.tap(tableTab);
+    };
+    await openDesk();
 
     const hand = page.locator(`${root}.session-compose-hand ${HAND}`).first();
     const head = hand.locator(".hand-head").first();
@@ -161,6 +164,10 @@ const scenario = {
       await eventually(async () => (await arrange.count()) === 0, { timeoutMs: 15_000, label: "the Hand's settings closed" });
       posted.length = 0;
 
+      // A card sent waits for the GM and cannot be sent twice, and nobody
+      // answers here: the table is opened afresh for the second.
+      await openDesk();
+      await eventually(async () => (await cards.count()) >= 3, { timeoutMs: 30_000, label: "the cards still out when the table is opened again" });
       await playDodge();
       await eventually(async () => (await hand.getAttribute("data-folded")) === "true", {
         timeoutMs: 20_000,
