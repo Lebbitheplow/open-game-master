@@ -30,7 +30,7 @@ process.env.DM_THINKING = "0";
 
 const { openWorld } = await import("./lib/enforce-world.mjs");
 const { suite } = await import("./lib/enforce-harness.mjs");
-const { fakeModel, reply } = await import("./lib/enforce-narrator.mjs");
+const { call, fakeModel, reply } = await import("./lib/enforce-narrator.mjs");
 const { toolUniverse, lintTool, keywordCensus, toolShape, everythingOn } = await import("./lib/sweep-modelio-tools.mjs");
 
 const { test, gap, finish } = suite("test-enforce-sweep-modelio-schema");
@@ -1003,6 +1003,106 @@ for (const table of TABLES) {
     assert.ok(added <= said + 16, `the line added ${added} tokens to the call; the line itself is ${said}`);
     assert.ok(spare >= 1_500, `with the line the call is ${told.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
+}
+// Everything the 0.51 pull requests put in the prompt, at one table: the rows
+// above measure each alone. A private secret and ties from both ends in
+// WorldForge, a leader of a faction, two Workshop languages at full length
+// spoken by who is here, and in the fight a prepared plan with its notes full
+// and its leader named, over creatures that also say how they fight (the
+// notes take that line's place). The trimmed set on 48K, the full set on
+// 64K, and the shop table on the compact set at the narration floor.
+{
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
+  const { insertFaction } = await import("../src/lib/db/factions.ts");
+  const { upsertNpc } = await import("../src/lib/db/npcs.ts");
+  const { getWorldDoc, revealSecret, saveWorldDoc } = await import("../src/lib/db/world-forge.ts");
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { fightNote, fightNoteLine, TEMPLATE_NOTES_MAX } = await import("../src/lib/dm/encounter-template-logic.ts");
+  const LONGEST = ["Rivermouth", "Saltmarsh"].map((word) => ({
+    name: `${word} trade tongue of the old ferries`.slice(0, 40).trim(),
+    speakers: "Ferry crews, toll keepers and the reed cutters who live along the lower river",
+    sound: 'Soft and rolling, with long vowels: "sela" is water, "orrun" is a boat, "venn" is thank you and "tasca" is a toll.',
+  }));
+  const spoken = LONGEST.map((language) => language.name);
+  const notes = "Skirmish from the treeline; never close with armoured foes; scatter when the shaman drops. ".repeat(10).slice(0, TEMPLATE_NOTES_MAX);
+  const measure = async (window, table) => {
+    process.env.OPENAI_COMPAT_CONTEXT = String(window);
+    const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...(table.fight ? everythingOn({ gameSettings: {} }).gameSettings : {}) } });
+    const { campaignId } = tableWorld;
+    const heroes = table.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+    const [mira, ivo] = ["Mira", "Ivo"].map((name) => upsertNpc({ campaignId, name, trait: "keeps the ferry and its tolls", location: "The ford" }));
+    const court = insertFaction(campaignId, { name: "The Reed Court", goal: "hold every crossing of the river" });
+    const link = (id, from, to, label) => ({ id, from, to, label, veracity: "hidden", oneway: false, rank: "" });
+    saveWorldDoc(campaignId, {
+      ...getWorldDoc(campaignId),
+      links: [link("l1", `npc:${mira.id}`, `npc:${ivo.id}`, "parent of"), link("l2", `npc:${mira.id}`, `faction:${court.id}`, "leads")],
+      secrets: [{ id: "s0", title: "Who paid for the ferry", subject: `npc:${mira.id}`, notes: "The toll buys the silence of the lower river.", knownBy: [`npc:${mira.id}`, `npc:${ivo.id}`], partyKnows: false }],
+    });
+    assert.ok(!("error" in revealSecret(campaignId, "s0", { title: "Who paid", body: "The Court did." }, [heroes[0].id])), "the secret was not told");
+    for (const { name, speakers, sound } of LONGEST) {
+      createHomebrew(tableWorld.owner.id, { kind: "language", name, data: { desc: "x".repeat(2_000), speakers, sound } });
+    }
+    getDatabase().prepare("UPDATE character_sheets SET proficiencies_json = json_set(proficiencies_json, '$.languages', json(?)) WHERE id = ?").run(JSON.stringify(spoken), heroes[0].id);
+    model.pointAt(tableWorld);
+    if (table.fight) {
+      await tableWorld.beginFight(table.fight, { heroFaces: { [heroes[0].id]: 20 } });
+      getDatabase()
+        .prepare("UPDATE encounter_enemies SET stat_json = json_set(stat_json, '$.languages', ?, '$.tactics', ?) WHERE encounter_id = ?")
+        .run(spoken.join(", "), "Shoots from the treeline and falls back until the party closes.", tableWorld.encounter().id);
+      applyTemplateExtras(tableWorld.campaign(), tableWorld.owner.id, insertEncounterTemplate({
+        campaignId, name: "The treeline", enemies: table.fight, battlefield: "",
+        map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+        notes, extras: { leader: { slot: 1 } }, createdByUserId: tableWorld.owner.id,
+      }));
+    }
+    // Two calls: what the first one's result adds must not have the second
+    // refused for room.
+    model.script([reply({ calls: [call("recall_story", { query: "the ferry" })] }), reply({ text: "The moment holds. What do you do?" })]);
+    // In the fight the goblins speak the languages; at the shop a line names them.
+    await model.turn(tableWorld, table.fight ? table.line : `${table.line} I ask Mira of it in ${spoken.join(" and in ")}.`, heroes[0].id, heroes[0].userId);
+    const first = model.requests.find((body) => Array.isArray(body.tools));
+    const turn = getDmTurn(getLatestDmTurnId(campaignId));
+    const inFight = Boolean(tableWorld.encounter());
+    const answered = model.requests.filter((body) => Array.isArray(body.tools)).length;
+    const sent = first ? first.messages.map((message) => String(message.content)).join("\n") : "";
+    const richest = turn?.contextTrace?.profile?.name === "compact"
+      ? names(turnModule.compactTurnTools(tableWorld.campaign(), inFight, false, turnModule.profileSignals(tableWorld.campaign(), listSheets(campaignId), inFight), turn.contextTrace.profile.intent).tools)
+      : [];
+    const told = ["Only Hero 1: Who paid for the ferry", "leads The Reed Court", "child of Mira", ...LONGEST.map((language) => `- ${language.name} (${language.speakers})`), ...(table.fight ? [fightNoteLine(fightNote(notes))] : [])];
+    const need = first ? requestTokens(first.messages, first.tools) : null;
+    tableWorld.close();
+    return {
+      profile: turn?.contextTrace?.profile?.name,
+      error: String(turn?.error ?? "").slice(0, 200),
+      need,
+      answered,
+      spare: need === null ? null : window - REPLY_FLOOR - need,
+      missing: told.filter((words) => !sent.includes(words)),
+      tacticsToo: sent.includes("Shoots from the treeline"),
+      shed: first ? richest.filter((name) => !names(first.tools).includes(name)) : [],
+    };
+  };
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  for (const [id, window, profile, table, floor] of [
+    ["lean-48k", windowFlag(48_000), "lean", busiest, 1_500],
+    ["full-64k", 64_000, "full", busiest, 3_000],
+    [`compact-${windowLabel(windowFlag(MIN_NARRATION_WINDOW)).toLowerCase()}-shop`, windowFlag(MIN_NARRATION_WINDOW), "compact", TABLES.find((table) => table.id === "shop-words-fighter-1"), COMPACT_SPARE],
+  ]) {
+    const all = await measure(window, table);
+    budgetLines.push(`${id}, every new text of 0.51 at one table: call ${all.need} tokens, ${all.spare} spare of ${window - REPLY_FLOOR}`);
+    budgetRows += 1;
+    await budgetRow(`budget:${id}:all-of-0-51`, () => {
+      assert.equal(all.profile, profile, `a ${window} window plays on the ${profile} profile: ${all.error}`);
+      assert.ok(all.need !== null, `the turn was refused for room: ${all.error}`);
+      assert.ok(all.answered >= 2 && !all.error, `the turn's second call was refused for room: ${all.error}`);
+      assert.deepEqual(all.missing, [], "the first call of the turn left out some of what the table holds");
+      assert.equal(all.tacticsToo, false, "how the creatures fight is told beside the plan's notes");
+      assert.deepEqual(all.shed, [], "the first call of the turn gave up tools its compact set offers");
+      assert.ok(all.spare >= floor, `the call is ${all.need} tokens: ${all.spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves, under ${floor}`);
+    });
+  }
 }
 model.close();
 process.env.OPENAI_COMPAT_CONTEXT = "16384";

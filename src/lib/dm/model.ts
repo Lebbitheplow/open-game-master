@@ -415,10 +415,10 @@ async function attempt(
   // An agent program keeps its own context (its CLI compacts it), so it is
   // measured but not fitted.
   if (route.provider !== "harness") {
-    const fit = fitRequest(messages as FitMessage[], {
+    const fitFor = (minOutputTokens: number) => fitRequest(messages as FitMessage[], {
       windowTokens: route.windowTokens,
       tools: options.tools,
-      minOutputTokens: Math.min(options.minOutputTokens ?? DEFAULT_MIN_OUTPUT[ledgerRole], Math.floor(route.windowTokens / 2)),
+      minOutputTokens: Math.min(minOutputTokens, Math.floor(route.windowTokens / 2)),
       maxOutputTokens: options.maxOutputTokens ?? Number.MAX_SAFE_INTEGER,
       history: options.fit?.history,
       protectFrom: options.fit?.protectFrom,
@@ -428,6 +428,13 @@ async function attempt(
       ...(exactCalibration !== undefined ? { calibrationIsExact: true } : {}),
       ...(countedTools !== null ? { toolTokens: countedTools } : {}),
     });
+    // The room a turn asks for its reply is what it would like to keep
+    // (turn-fit.ts turnMinOutputTokens). A busy fight whose prompt alone goes
+    // past it still has room to be answered in, and a shorter reply beats
+    // none: it is refused only under the least any call of its role keeps.
+    const wished = options.minOutputTokens ?? DEFAULT_MIN_OUTPUT[ledgerRole];
+    const first = fitFor(wished);
+    const fit = first.ok || wished <= DEFAULT_MIN_OUTPUT[ledgerRole] ? first : fitFor(DEFAULT_MIN_OUTPUT[ledgerRole]);
     if (!fit.ok && route.windowAssumed) {
       // Only a guess at the window: send what fitting made of it, uncapped,
       // as before any of this was measured. A server that really is this
