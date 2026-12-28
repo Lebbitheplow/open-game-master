@@ -67,7 +67,7 @@ export function studyFoes(campaign: Campaign, turn: DmTurn, sheet: CharacterShee
   spend();
   const check = rollCharacterCheck(campaign, sheet, { skill: "insight", dc: LEADER_DC }, checkSaid("search", { named: true }), turn);
   const outcome = studyOutcome(side, read, check.total);
-  const learned = readAfterStudy(outcome);
+  const learned = readAfterStudy(outcome, side);
   if (learned !== null) {
     keepRead(campaign, encounter.id, learned);
   }

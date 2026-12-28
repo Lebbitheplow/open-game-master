@@ -24,7 +24,7 @@ function test(name, fn) {
 const one = (id, patch = {}) => ({ id, name: id, cr: 0.25, standing: true, seen: true, kind: "humanoid", size: "Small", ...patch });
 const boss = (patch = {}) => one("boss", { cr: 1, ...patch });
 const band = (patch = {}) => [boss(patch), one("a"), one("b"), one("c")];
-const { READ_NOTHING, READ_NO_LEADER, LEADER_DC } = leader;
+const { READ_NOTHING, readNobody, LEADER_DC } = leader;
 
 test("the study adds no tool and no word to the action list: it is Search with Insight", () => {
   assert.ok(ACTIONS.includes("search"));
@@ -76,7 +76,7 @@ test("a leader that shows is known from the start; one that does not is known on
 test("the study is open on a group with nothing read, whether or not it has a leader", () => {
   assert.equal(leader.leaderFacts(band(), READ_NOTHING).open, true);
   assert.equal(leader.leaderFacts([one("a"), one("b"), one("c")], READ_NOTHING).open, true, "a side of equals: the card says nothing by being there");
-  assert.equal(leader.leaderFacts([one("a"), one("b")], READ_NO_LEADER).open, false, "read, and nobody leads it");
+  assert.equal(leader.leaderFacts([one("a"), one("b")], readNobody([one("a"), one("b")])).open, false, "read, and nobody leads it");
   // One creature alone, or one left standing, is no group to read.
   assert.equal(leader.leaderFacts([one("a")], READ_NOTHING).open, false);
   assert.equal(leader.leaderFacts([one("a"), one("b", { standing: false })], READ_NOTHING).open, false);
@@ -86,13 +86,18 @@ test("the study is open on a group with nothing read, whether or not it has a le
 
 test("a reading goes stale when the leader falls or another arrives", () => {
   // Read as leaderless, then a captain joins: worth another look.
+  const pair = readNobody([one("a"), one("b")]);
   const joined = [boss(), one("a"), one("b")];
-  assert.equal(leader.leaderFacts(joined, READ_NO_LEADER).open, true);
-  assert.equal(leader.leaderFacts(joined, READ_NO_LEADER).known, false);
+  assert.equal(leader.leaderFacts(joined, pair).open, true);
+  assert.equal(leader.leaderFacts(joined, pair).known, false);
+  // So is anyone who joins them in sight: coming back only for a leader, the
+  // card told the table that the newcomer was one.
+  assert.equal(leader.leaderFacts([one("a"), one("b"), one("c")], pair).open, true);
+  assert.equal(leader.leaderFacts([one("a"), one("b"), one("c", { seen: false })], pair).open, false, "one nobody can see says nothing");
   // Found, then it fell: the mark goes with it and the rest may be read again.
   const fell = band({ standing: false });
   assert.deepEqual(leader.leaderFacts(fell, "boss"), { leaderId: null, shows: false, known: false, open: true });
-  assert.equal(leader.leaderFacts(fell, READ_NO_LEADER).open, false);
+  assert.equal(leader.leaderFacts(fell, readNobody(fell)).open, false);
   // Found, then a bigger one of another kind joined: that one shows.
   const ogre = [one("ogre", { cr: 2, kind: "giant", size: "Large" }), ...band()];
   assert.deepEqual(leader.leaderFacts(ogre, "boss"), { leaderId: "ogre", shows: true, known: true, open: false });
@@ -109,7 +114,7 @@ test("a study is refused, with nothing spent, when there is nothing to learn", (
   assert.equal(leader.studyBar([one("a")], READ_NOTHING), "no_group");
   assert.equal(leader.studyBar(band({ size: "Medium" }), READ_NOTHING), "known");
   assert.equal(leader.studyBar(band(), "boss"), "known");
-  assert.equal(leader.studyBar([one("a"), one("b")], READ_NO_LEADER), "read_none");
+  assert.equal(leader.studyBar([one("a"), one("b")], readNobody([one("a"), one("b")])), "read_none");
   for (const bar of ["no_group", "known", "read_none"]) {
     const refusal = leader.studyRefusal("Kara", bar, "Goblin Boss");
     assert.equal(refusal.refused, "rules");
@@ -127,23 +132,30 @@ test("a study that meets the number finds the leader, or that there is none", ()
 });
 
 test("a study never gives away a leader the GM keeps off the board", () => {
+  // The check's card says it met the number, so the answer is the one a side
+  // with no leader gets: the same words, the same card gone from the Hand.
   const side = band({ seen: false });
+  const equals = [one("a"), one("b"), one("c")];
   const high = leader.studyOutcome(side, READ_NOTHING, 25);
-  assert.deepEqual(high, { found: "unclear" });
-  // The same words as a check that fell short, and nothing kept.
-  assert.equal(leader.studyNote("Kara", 25, high).replace("25", "N"), leader.studyNote("Kara", 3, { found: "unclear" }).replace("3", "N"));
-  assert.equal(leader.readAfterStudy(high), null);
+  assert.deepEqual(high, leader.studyOutcome(equals, READ_NOTHING, 25));
+  const read = leader.readAfterStudy(high, side);
+  assert.equal(read, leader.readAfterStudy(high, equals));
+  assert.equal(leader.leaderFacts(side, read).open, leader.leaderFacts(equals, read).open);
+  assert.equal(leader.leaderFacts(side, read).open, false);
+  // Once it steps out it is there to be found.
+  assert.equal(leader.leaderFacts(band(), read).open, true);
+  assert.deepEqual(leader.studyOutcome(band(), read, 25), { found: "leader", id: "boss", name: "boss" });
 });
 
 test("what a study leaves on the fight's row, and what its result says", () => {
-  assert.equal(leader.readAfterStudy({ found: "leader", id: "boss", name: "Goblin Boss" }), "boss");
-  assert.equal(leader.readAfterStudy({ found: "nobody" }), READ_NO_LEADER);
-  assert.equal(leader.readAfterStudy({ found: "unclear" }), null);
+  assert.equal(leader.readAfterStudy({ found: "leader", id: "boss", name: "Goblin Boss" }, band()), "boss");
+  assert.equal(leader.readAfterStudy({ found: "nobody" }, band()), "-4");
+  assert.equal(leader.readAfterStudy({ found: "unclear" }, band()), null);
   assert.equal(
     leader.studyNote("Kara", 14, { found: "leader", id: "boss", name: "Goblin Boss" }),
     "Kara studies the enemy: Insight 14 against DC 10. Goblin Boss leads them, and is now marked as the leader on the party's board.",
   );
-  assert.equal(leader.studyNote("Kara", 14, { found: "nobody" }), "Kara studies the enemy: Insight 14 against DC 10. Nobody leads them: they look to no one.");
+  assert.equal(leader.studyNote("Kara", 14, { found: "nobody" }), "Kara studies the enemy: Insight 14 against DC 10. Nobody in sight leads them.");
   assert.equal(leader.studyNote("Kara", 6, { found: "unclear" }), "Kara studies the enemy: Insight 6 against DC 10. Kara cannot tell who leads them, if anyone does. Name no leader.");
 });
 
