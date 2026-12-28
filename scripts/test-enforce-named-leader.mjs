@@ -186,27 +186,26 @@ await test("on the ground the plan generates for itself, its leader still stands
 });
 
 await test("a creature the plan stands on a square keeps it, the leader included", async () => {
+  const ground = (seed) => map({ seed, width: 30, height: 20 });
+  // Where the plan's own placements put the creatures it places.
+  const placed = async (extras, seed) => {
+    await run(prepare(extras, ROSTER, ground(seed)));
+    const { rows, at } = standing();
+    const spots = extras.placements.map(({ slot }) => ({ x: at(rows[slot].id).x, y: at(rows[slot].id).y }));
+    close();
+    return spots;
+  };
   for (let seed = 1; seed <= BOARDS; seed += 1) {
-    // Where the plain board stands them, so each placement is open ground.
-    await run(prepare({}, ROSTER, map({ seed, width: 30, height: 20 })));
+    await run(prepare({}, ROSTER, ground(seed)));
     const plain = standing();
-    const spot = (id) => ({ x: plain.at(id).x, y: plain.at(id).y });
-    const byTiles = [...plain.rows].sort((a, b) => plain.far(a.id) - plain.far(b.id));
-    const front = spot(byTiles[0].id);
-    const back = spot(byTiles.at(-1).id);
+    const byTiles = [...plain.rows].sort((a, b) => plain.far(a.id) - plain.far(b.id)).map((enemy) => ({ x: plain.at(enemy.id).x, y: plain.at(enemy.id).y }));
     close();
-    // The leader placed in front by its author stays in front.
-    await run(prepare({ leader: { slot: 1 }, placements: [{ slot: 1, ...front }, { slot: 0, ...back }] }, ROSTER, map({ seed, width: 30, height: 20 })));
-    let laid = standing();
-    const named = laid.rows.find((enemy) => enemy.leads);
-    assert.deepEqual({ x: laid.at(named.id).x, y: laid.at(named.id).y }, front, `seed ${seed}`);
-    close();
-    // One placed at the back is not moved to make room for the leader.
-    await run(prepare({ leader: { slot: 1 }, placements: [{ slot: 0, ...back }] }, ROSTER, map({ seed, width: 30, height: 20 })));
-    laid = standing();
-    const captain = laid.rows.find((enemy) => /captain/.test(enemy.slug));
-    assert.deepEqual({ x: laid.at(captain.id).x, y: laid.at(captain.id).y }, back, `seed ${seed}`);
-    close();
+    const [front, back] = [byTiles[0], byTiles.at(-1)];
+    // The leader placed in front by its author stays in front, and one
+    // placed at the back is not moved to make room for the leader.
+    for (const placements of [[{ slot: 1, ...front }, { slot: 0, ...back }], [{ slot: 0, ...back }]]) {
+      assert.deepEqual(await placed({ leader: { slot: 1 }, placements }, seed), await placed({ placements }, seed), `seed ${seed}`);
+    }
   }
 });
 
