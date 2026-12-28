@@ -134,6 +134,7 @@ export function WorldForgePanel({
   onCreate,
   refreshKey = 0,
   livingKey = 0,
+  chaptersKey,
   onOpenCodex,
 }: {
   campaignId: string;
@@ -157,6 +158,8 @@ export function WorldForgePanel({
   // At a table: bumped when a place's state or the news changed, and the
   // door to a person's or place's Codex entry (the Story tab).
   livingKey?: number;
+  // At a table: changes with its closed chapters, which end the Timeline.
+  chaptersKey?: string;
   onOpenCodex?: (ask: CodexAsk) => void;
 }) {
   const api = useWorld(campaignId);
@@ -437,7 +440,7 @@ export function WorldForgePanel({
             {view === "ask" ? <AskView api={api} world={world} onOpen={open} /> : null}
             {view === "play" ? <SessionProposalsView campaignId={campaignId} api={api} world={world} onOpen={open} /> : null}
             {view === "web" ? <WebView world={world} focus={focus} onOpen={open} /> : null}
-            {view === "timeline" ? <TimelineView api={api} world={world} onOpen={open} openEvent={eventAsked} onOpenedEvent={eventOpened} chaptersOf={atTable ? campaignId : undefined} /> : null}
+            {view === "timeline" ? <TimelineView api={api} world={world} onOpen={open} openEvent={eventAsked} onOpenedEvent={eventOpened} chaptersOf={atTable && hostOffers(capabilities, "chapterEvents") ? campaignId : undefined} chaptersKey={chaptersKey} /> : null}
             {view === "atlas" ? <AtlasView campaignId={campaignId} api={api} world={world} onOpen={open} onOpenPrep={openPrep} atTable={atTable} /> : null}
             {view === "secrets" ? <SecretsView campaignId={campaignId} api={api} world={world} onOpen={open} atTable={atTable} canShowHandouts={canShowHandouts} heroes={heroes} /> : null}
             {view === "stubs" ? <StubsView api={api} world={world} onOpen={open} /> : null}

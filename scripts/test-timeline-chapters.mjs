@@ -9,7 +9,8 @@
 //     and survives a ref remap inside the campaign;
 //   - it stays behind when the world leaves the campaign: a copy into
 //     another campaign, a workshop bundle, a WorldForge file;
-//   - the chapters route gives whoever runs the story what the band reads.
+//   - the chapters route gives whoever runs the story what the band reads,
+//     and says which chapter's summary is still being written.
 import assert from "node:assert/strict";
 import { call, seats } from "./lib/enforce-campaign.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
@@ -22,7 +23,7 @@ const seat = await seats(world);
 const { chapterBand, eventFromChapter } = await import("../src/lib/worldforge/chapter-band.ts");
 const { LIMITS, emptyDoc, pruneDoc, readDoc, readSlice, remapDoc, withoutChapterMarks } = await import("../src/lib/worldforge/model.ts");
 const { docOps, applyRowOps } = await import("../src/lib/worldforge/ops.ts");
-const { ensureOpenChapter, closeChapterRow, listChapters } = await import("../src/lib/db/chapters.ts");
+const { ensureOpenChapter, closeChapterRow, listChapters, setChapterUpkeep } = await import("../src/lib/db/chapters.ts");
 const { createWorkshop } = await import("../src/lib/db/workshops.ts");
 const { getWorldDoc } = await import("../src/lib/db/world-forge.ts");
 const { copyWorldDoc } = await import("../src/lib/db/world-forge-io.ts");
@@ -141,7 +142,25 @@ await test("the chapters route gives the story's lead what the band reads", asyn
   const answer = await call(chaptersRoute, "GET", undefined, { campaignId: id });
   assert.equal(answer.status, 200, JSON.stringify(answer.json));
   const rows = chapterBand(answer.json.chapters, getWorldDoc(id).events);
-  assert.deepEqual(rows, [{ id: closedId, index: 1, title: "The Road to Saltmarsh", when: "Greening 3, dusk", act: 1, summary: "They left the mill and reached the coast.", keptAs: null }]);
+  assert.deepEqual(rows, [{ id: closedId, index: 1, title: "The Road to Saltmarsh", when: "Greening 3, dusk", act: 1, summary: "They left the mill and reached the coast.", owed: false, keptAs: null }]);
+  assert.deepEqual(answer.json.summariesOwed, []);
+});
+
+await test("a chapter whose summary is still being written is not offered yet; one closed with none is", async () => {
+  // Sealed the way play seals it (src/lib/dm/chapter-upkeep.ts): a stand-in
+  // title, no summary, and the words owed.
+  const other = await openWorld({ gameSettings: { dmMode: "human" } });
+  other.signIn((await seats(other)).dm);
+  const sealed = closeChapterRow(ensureOpenChapter(other.campaignId).id, { title: "Chapter 1", summary: "", highlights: [], seqEnd: 10, clockLabel: "", act: 1, saga: 1, upkeep: "summary" }).closed;
+  const read = async () => {
+    const answer = await call(chaptersRoute, "GET", undefined, { campaignId: other.campaignId });
+    return chapterBand(answer.json.chapters, [], answer.json.summariesOwed)[0];
+  };
+  assert.equal((await read()).owed, true);
+  // Written, or summaries switched off at this table: nothing more is coming.
+  setChapterUpkeep(sealed.id, "arc");
+  assert.equal((await read()).owed, false);
+  world.signIn(seat.dm);
 });
 
 await test("keeping a chapter saves a draft event through the world's route, and the band then reads it as kept", async () => {

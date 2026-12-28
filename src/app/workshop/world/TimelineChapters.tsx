@@ -15,11 +15,13 @@ import { useT, useTp } from "@/lib/locale";
 // the World tab draws this, and only whoever runs the story has that tab, so
 // everyone who sees a chapter here may keep it as an event. A workshop has no
 // chapters and never mounts it.
-export function TimelineChapters({ campaignId, api, world, onOpenEvent }: { campaignId: string; api: WorldApi; world: WorldState; onOpenEvent: (event: WorldEvent) => void }) {
+// `refreshKey` changes when a chapter closes, gets its summary or is rewound.
+export function TimelineChapters({ campaignId, api, world, onOpenEvent, refreshKey }: { campaignId: string; api: WorldApi; world: WorldState; onOpenEvent: (event: WorldEvent) => void; refreshKey?: string }) {
   const t = useT();
   const tp = useTp();
   const { doc } = world;
   const [chapters, setChapters] = useState<BandChapter[]>([]);
+  const [owed, setOwed] = useState<string[]>([]);
   const [open, setOpen] = useState<string | null>(null);
   const [keeping, setKeeping] = useState<string | null>(null);
 
@@ -28,16 +30,18 @@ export function TimelineChapters({ campaignId, api, world, onOpenEvent }: { camp
     let cancelled = false;
     fetch(`/api/campaigns/${campaignId}/chapters`)
       .then((response) => (response.ok ? response.json() : null))
-      .then((payload: { chapters?: unknown } | null) => {
-        if (!cancelled && Array.isArray(payload?.chapters)) setChapters(payload.chapters as BandChapter[]);
+      .then((payload: { chapters?: unknown; summariesOwed?: unknown } | null) => {
+        if (cancelled || !Array.isArray(payload?.chapters)) return;
+        setChapters(payload.chapters as BandChapter[]);
+        setOwed(Array.isArray(payload.summariesOwed) ? (payload.summariesOwed as string[]) : []);
       })
       .catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [campaignId]);
+  }, [campaignId, refreshKey]);
 
-  const rows = useMemo(() => chapterBand(chapters, doc.events), [chapters, doc.events]);
+  const rows = useMemo(() => chapterBand(chapters, doc.events, owed), [chapters, doc.events, owed]);
   if (rows.length === 0) return null;
 
   const nameOf = (row: ChapterBandRow) => row.title || t("Chapter {n}", { n: row.index });
@@ -87,7 +91,7 @@ export function TimelineChapters({ campaignId, api, world, onOpenEvent }: { camp
                       <BookmarkCheck className="size-3.5" /> {t("Kept as an event")}
                     </KitButton>
                   ) : (
-                    <KitButton tone="small" className="shrink-0" onClick={() => void keep(row)} disabled={keeping !== null} busy={keeping === row.id} title={t("Write a draft event from this chapter's title and summary, then edit it")}>
+                    <KitButton tone="small" className="shrink-0" onClick={() => void keep(row)} disabled={keeping !== null || row.owed} busy={keeping === row.id} title={row.owed ? t("This chapter's summary is still being written. It can be kept once it is there.") : t("Write a draft event from this chapter's title and summary, then edit it")}>
                       <BookmarkPlus className="size-3.5" /> {t("Keep as an event")}
                     </KitButton>
                   )}

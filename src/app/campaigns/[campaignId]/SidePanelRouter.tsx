@@ -877,6 +877,7 @@ export function SidePanelRouter({
           heroes={sheets.filter((sheet) => !sheet.isCompanion).map((sheet) => ({ id: sheet.id, name: sheet.name }))}
           refreshKey={worldVersion + factionsVersion}
           livingKey={livingVersion}
+          chaptersKey={`${chapters.length}:${chapters.filter((chapter) => chapter.status === "closed" && chapter.summary).length}`}
           onOpenCodex={
             offersCodex && onOpenTab
               ? (ask) => {
