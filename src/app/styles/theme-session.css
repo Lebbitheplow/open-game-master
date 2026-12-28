@@ -355,3 +355,75 @@ html[data-theme-ornaments="true"][data-theme] .theme-table .cine-fight-board .bo
   html[data-theme-ornaments="true"][data-theme] .theme-table .session-well textarea { height: 2rem; padding-block: .25rem; }
   html[data-theme-ornaments="true"][data-theme] .theme-table .cine-desk [data-pill-group] { margin-bottom: .25rem; }
 }
+
+/* In a fight on a phone each strip around the story keeps to one row at
+   normal text: every row above or below the chronicle is a line the table
+   loses. The main element carries data-fight while the initiative round is
+   on (SessionView.tsx); a table without a fight, a tablet or a desktop is
+   untouched. The desk's side margin and the tabs' air mean the painted
+   frame's corners and rails stay clear of the words (phone-frame). */
+@media (max-width: 639px) {
+  /* Header: the way back, the cut title and the controls share one row. */
+  html:not([data-text-size="large"]) .theme-table[data-fight] header.cine-header {
+    display: flex; flex-wrap: nowrap; align-items: center; gap: 6px;
+    padding: calc(4px + env(safe-area-inset-top)) 8px 4px 12px;
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-heading { flex: 1 1 0; min-width: 0; overflow: hidden; padding-top: 3px; }
+  html:not([data-text-size="large"]) .theme-table[data-fight] :is(.session-title, .session-heading > p) {
+    display: block; max-width: 100%; min-width: 0; margin: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.2;
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-controls { flex: 0 0 auto; flex-wrap: nowrap; min-width: 0; max-width: none; gap: 6px; }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-cluster { flex-wrap: nowrap; min-width: 0; }
+  html:not([data-text-size="large"]) .theme-table[data-fight] :is(.session-controls .session-hbtn, .session-controls > button) {
+    flex: 0 0 auto; min-width: 40px; min-height: 40px;
+  }
+  /* Round: the glyph, the cut order and its buttons stay on one row. */
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-banner[data-tone="blood"]:not(.test-fight-banner) {
+    flex-wrap: nowrap; align-items: center; gap: 6px; margin-bottom: 4px;
+    padding: 4px 6px; font-size: 0.72rem;
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-banner[data-tone="blood"]:not(.test-fight-banner)
+    .session-banner-body > :is(.session-banner-title, span:last-child) {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-banner[data-tone="blood"]:not(.test-fight-banner)
+    .session-banner-body > span:last-child .opacity-60 {
+    opacity: 0.8;
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-banner[data-tone="blood"]:not(.test-fight-banner) .session-banner-actions {
+    flex: none; flex-wrap: nowrap; gap: 4px; width: auto;
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-banner[data-tone="blood"]:not(.test-fight-banner) .session-banner-actions > button {
+    height: 40px; padding: 0 8px; font-size: 0.72rem; white-space: nowrap;
+  }
+
+  /* Modes and box: the modes keep their words, and the box grows with the draft. */
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-desk { flex: 0 1 auto; min-height: 0; padding: 4px 12px; }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .cine-desk [data-tour="composer-modes"] { gap: 4px; margin-bottom: 4px; }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .cine-desk .session-mode {
+    flex: 1 1 auto; justify-content: center; height: 40px; gap: 4px; padding: 0 4px; font-size: 0.6875rem; white-space: nowrap;
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .cine-desk .session-mode > span[aria-hidden] {
+    width: 18px; height: 18px; flex: none;
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-well textarea {
+    flex: 1 1 auto; min-width: 0;
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-well textarea:placeholder-shown {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  @supports (field-sizing: content) {
+    html:not([data-text-size="large"]) .theme-table[data-fight] .session-well { flex-wrap: nowrap; gap: 6px; padding: 4px 6px; }
+    html:not([data-text-size="large"]) .theme-table[data-fight] .session-well textarea {
+      field-sizing: content; height: auto; min-height: 2.25rem; max-height: 7.5rem; padding: 4px 6px;
+    }
+  }
+
+  /* Tabs: one 62 px row with room for the icon and its word. */
+  html:not([data-text-size="large"]) .theme-table[data-fight] nav.cine-bottombar { padding: 2px 4px 4px; }
+  html:not([data-text-size="large"]) .theme-table[data-fight] nav.cine-bottombar > button { height: 3.25rem; gap: 2px; padding-block: 1px 5px; }
+  html:not([data-text-size="large"]) .theme-table[data-fight] nav.cine-bottombar :is(.rail-glyph, .tab-more-diamonds) { height: 28px; }
+  html:not([data-text-size="large"]) .theme-table[data-fight] nav.cine-bottombar .rail-glyph { width: 28px; }
+  html:not([data-text-size="large"]) .theme-table[data-fight] nav.cine-bottombar > button > .eyebrow { font-size: min(0.625rem, 2.9vw); line-height: 1.4; }
+}

@@ -1544,7 +1544,9 @@ export function SessionView({
     <EquipmentArtProvider genre={campaign.genre}>
     <GmDeskProvider value={gmDesk}>
     <TurnAnsweringProvider value={turnAnswering}>
+    {/* data-fight marks an initiative round: on a phone the styles then make room for the story. */}
     <main className="theme-table cine-stage flex h-dvh flex-col" data-session-view={sessionLayout ? shownStageView : undefined} data-side-board={boardInPanel ? "" : undefined}
+      data-fight={floor.mode === "initiative" ? "" : undefined}
       data-prep={prepOpen ? "" : undefined}
       data-addon-theme={sessionTheme ? "" : undefined}
       style={sessionTheme ? { "--session-surface": sessionTheme.surface, "--session-accent": sessionTheme.accent } as CSSProperties : undefined}>
