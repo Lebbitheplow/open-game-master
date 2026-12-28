@@ -159,6 +159,20 @@ await test("a silence is forgotten once its finding is gone, and the finding sho
   assert.ok(!stored(id).some((silence) => silence.kind === "empty-place"));
 });
 
+await test("a finding that changes stays left alone and says what it is now, and the longest id is brought back", async () => {
+  const { id, refs } = saltCoast("Changing");
+  await leaveAll(id);
+  assert.ok(updateWorldEntity(id, refs.maren, { fields: { f_born: year(130), f_died: year(90), f_species: "Human" } }).entity);
+  const seen = await call("GET", id);
+  assert.deepEqual(healthOf(seen).counts, { contradictions: 0, looseEnds: 0 }, "the same finding about the same entry is still left");
+  assert.equal(healthOf(seen).left.find((finding) => finding.kind === "dies-before-born").years, 40, "and the fold reads the dates as they are");
+  // Two refs make the longest id a silence has, longer than a row's own cap.
+  const parent = seen.doc.silences.find((silence) => silence.kind === "born-before-parent");
+  assert.ok(parent.id.length > 80, parent.id);
+  const back = await call("PATCH", id, { ops: docOps(seen.doc, { silences: seen.doc.silences.filter((silence) => silence !== parent) }) });
+  assert.deepEqual(healthOf(back).counts, { contradictions: 1, looseEnds: 0 });
+});
+
 await test("a copy into a table takes the silences along, on the copies' own refs", async () => {
   const { id, refs } = saltCoast("Copy out");
   await leaveAll(id);

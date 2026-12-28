@@ -18,7 +18,8 @@ import { useT, useTp } from "@/lib/locale";
 // (src/lib/worldforge/silence.ts): "Leave it" moves the row to the fold at
 // the foot of the list, out of every count, and "Bring back" returns it.
 // Everyone who reaches this view may edit the world (the world routes
-// answer story authority alone), so the two buttons are always offered.
+// answer story authority alone), so the two buttons are offered to all of
+// them, on a host that keeps the choice.
 
 // A world of 4,000 entries can have thousands of loose ends. Each kind shows
 // this many and offers the rest a step at a time, so the page stays quick
