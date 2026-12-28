@@ -23,17 +23,16 @@ async function walkBeside(rig, level, feetOff, feet) {
   const [foe] = await rig.fight(friend);
   rig.kit.place(foe.id, 15, 15);
   rig.kit.place(who.id, 5 - feetOff / 5, 5);
+  // The fight opened on the friend's turn, wherever the engine stood them: a
+  // start beside the paladin gave them the aura already. This turn's is what
+  // is asked, so that one goes.
+  rig.world.patch(friend.id, { conditions: [], conditionMeta: {} });
   rig.kit.giveTurn(friend.id);
   // giveTurn moves the pointer only; the engine starts a turn with the
   // pointer's turn-start hooks (condition-tick.ts startTurnConditions, as
   // advancePointer calls it), which is where "starts their turn within 5
   // feet" is read. Started here the same way.
   const { startTurnConditions } = await rig.load("lib/dm/condition-tick.ts");
-  // The fight's opening has already begun the friend's turn when the dice put
-  // them first, wherever the board had stood them: what that turn gave them
-  // is not this one's.
-  const { patchSheet } = await rig.load("lib/db/sheets.ts");
-  patchSheet(friend.id, { conditions: [], conditionMeta: {} });
   startTurnConditions(rig.world.campaign(), rig.world.encounter(), [friend.id]);
   // The player's own walk, as the board sends it.
   const route = await rig.world.route("campaigns/[campaignId]/battle-map/move");
