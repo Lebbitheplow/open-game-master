@@ -4,7 +4,7 @@ import { ui } from "@/lib/ui";
 import { PdfImportButton } from "@/app/workshop/pdf-import/PdfImportButton";
 import { BookOpenText, Download, HeartPulse, Hourglass, Lock, Map as MapIcon, MessageCircleQuestion, Network, PenLine, ScrollText, Shapes, Sparkles, Upload, Wand2 } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { workshopHref } from "@/lib/workshop/links";
 import { mayLeaveDrafts } from "@/app/workshop/unsaved";
@@ -172,6 +172,9 @@ export function WorldForgePanel({
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
+  // The event a World Health row asked the Timeline to open, until it has.
+  const [eventAsked, setEventAsked] = useState<string | null>(null);
+  const eventOpened = useCallback(() => setEventAsked(null), []);
   const [tablePlace, setTablePlace] = useState<Place>(() => (atTable ? readPlace(campaignId) : { view: "wiki", entry: null }));
   const askedView = atTable ? tablePlace.view : params.get("view");
   const chosenView: View = VIEWS.some((entry) => entry.value === askedView) ? (askedView as View) : "wiki";
@@ -429,11 +432,20 @@ export function WorldForgePanel({
             {view === "ask" ? <AskView api={api} world={world} onOpen={open} /> : null}
             {view === "play" ? <SessionProposalsView campaignId={campaignId} api={api} world={world} onOpen={open} /> : null}
             {view === "web" ? <WebView world={world} focus={focus} onOpen={open} /> : null}
-            {view === "timeline" ? <TimelineView api={api} world={world} onOpen={open} /> : null}
+            {view === "timeline" ? <TimelineView api={api} world={world} onOpen={open} openEvent={eventAsked} onOpenedEvent={eventOpened} /> : null}
             {view === "atlas" ? <AtlasView campaignId={campaignId} api={api} world={world} onOpen={open} onOpenPrep={openPrep} atTable={atTable} /> : null}
             {view === "secrets" ? <SecretsView campaignId={campaignId} api={api} world={world} onOpen={open} atTable={atTable} canShowHandouts={canShowHandouts} /> : null}
             {view === "stubs" ? <StubsView api={api} world={world} onOpen={open} /> : null}
-            {view === "health" && health ? <HealthView health={health} world={world} onOpen={open} onOpenSecrets={() => setView("secrets")} /> : null}
+            {view === "health" && health ? <HealthView
+                health={health}
+                world={world}
+                onOpen={open}
+                onOpenSecrets={() => setView("secrets")}
+                onOpenEvent={(id) => {
+                  setEventAsked(id);
+                  setView("timeline");
+                }}
+              /> : null}
             {view === "types" ? <TypesView api={api} world={world} /> : null}
             {api.error && !["wiki", "forge", "ask"].includes(view) ? <PanelError className="mt-2">{api.error}</PanelError> : null}
           </div>

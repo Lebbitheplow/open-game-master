@@ -1,6 +1,6 @@
 "use client";
 
-import { Lock } from "lucide-react";
+import { CalendarDays, Lock } from "lucide-react";
 import { useMemo, useState } from "react";
 import { KitButton } from "@/app/campaigns/[campaignId]/PanelKit";
 import type { Canon } from "@/lib/worldforge/model";
@@ -34,7 +34,9 @@ const HEADINGS: Record<HealthKind, (t: T) => string> = {
   "blank-fields": (t) => t("Entries with every field empty"),
 };
 
-export function HealthView({ health, world, onOpen, onOpenSecrets }: { health: WorldHealth; world: WorldState; onOpen: (ref: string) => void; onOpenSecrets: () => void }) {
+type Opens = { onOpen: (ref: string) => void; onOpenSecrets: () => void; onOpenEvent: (id: string) => void };
+
+export function HealthView({ health, world, ...opens }: { health: WorldHealth; world: WorldState } & Opens) {
   const t = useT();
   // One lookup for every row, made when the world changes.
   const entries = useMemo<Entries>(() => ({ doc: world.doc, byRef: new Map(world.entities.map((entity) => [entity.ref, entity])) }), [world]);
@@ -56,8 +58,7 @@ export function HealthView({ health, world, onOpen, onOpenSecrets }: { health: W
             empty={t("No contradictions.")}
             groups={health.contradictions}
             entries={entries}
-            onOpen={onOpen}
-            onOpenSecrets={onOpenSecrets}
+            {...opens}
           />
           <HealthList
             label={t("Loose ends")}
@@ -65,8 +66,7 @@ export function HealthView({ health, world, onOpen, onOpenSecrets }: { health: W
             empty={t("No loose ends.")}
             groups={health.looseEnds}
             entries={entries}
-            onOpen={onOpen}
-            onOpenSecrets={onOpenSecrets}
+            {...opens}
           />
         </>
       )}
@@ -80,17 +80,14 @@ function HealthList({
   empty,
   groups,
   entries,
-  onOpen,
-  onOpenSecrets,
+  ...opens
 }: {
   label: string;
   hint: string;
   empty: string;
   groups: HealthGroup[];
   entries: Entries;
-  onOpen: (ref: string) => void;
-  onOpenSecrets: () => void;
-}) {
+} & Opens) {
   const filled = groups.filter((group) => group.findings.length);
   const total = filled.reduce((sum, group) => sum + group.findings.length, 0);
   return (
@@ -101,13 +98,13 @@ function HealthList({
       <p className="text-[11px] text-stone-500">{hint}</p>
       {filled.length === 0 ? <p className="text-sm text-stone-400">{empty}</p> : null}
       {filled.map((group) => (
-        <HealthKindList key={group.kind} group={group} entries={entries} onOpen={onOpen} onOpenSecrets={onOpenSecrets} />
+        <HealthKindList key={group.kind} group={group} entries={entries} {...opens} />
       ))}
     </section>
   );
 }
 
-function HealthKindList({ group, entries, onOpen, onOpenSecrets }: { group: HealthGroup; entries: Entries; onOpen: (ref: string) => void; onOpenSecrets: () => void }) {
+function HealthKindList({ group, entries, ...opens }: { group: HealthGroup; entries: Entries } & Opens) {
   const t = useT();
   const [shown, setShown] = useState(STEP);
   const heading = HEADINGS[group.kind](t);
@@ -119,7 +116,7 @@ function HealthKindList({ group, entries, onOpen, onOpenSecrets }: { group: Heal
       </h4>
       <ul className="flex flex-col gap-1.5">
         {group.findings.slice(0, shown).map((finding) => (
-          <HealthRow key={finding.id} finding={finding} entries={entries} onOpen={onOpen} onOpenSecrets={onOpenSecrets} />
+          <HealthRow key={finding.id} finding={finding} entries={entries} {...opens} />
         ))}
       </ul>
       {rest > 0 ? (
@@ -141,7 +138,7 @@ function CanonTag({ canon }: { canon: Canon }) {
   );
 }
 
-function HealthRow({ finding, entries, onOpen, onOpenSecrets }: { finding: HealthFinding; entries: Entries; onOpen: (ref: string) => void; onOpenSecrets: () => void }) {
+function HealthRow({ finding, entries, onOpen, onOpenSecrets, onOpenEvent }: { finding: HealthFinding; entries: Entries } & Opens) {
   const t = useT();
   const tp = useTp();
   const entity = finding.entry ? entries.byRef.get(finding.entry.ref) : undefined;
@@ -181,6 +178,13 @@ function HealthRow({ finding, entries, onOpen, onOpenSecrets }: { finding: Healt
         {finding.event && finding.event.canon !== "canon" ? ` ${finding.event.canon === "draft" ? t("That event is a draft.") : t("That event is an alternate telling.")}` : ""}
         {finding.parent && finding.parent.canon !== "canon" ? ` ${finding.parent.canon === "draft" ? t("That parent is a draft.") : t("That parent is an alternate telling.")}` : ""}
       </p>
+      {/* The event the row names, opened for editing on the Timeline: the
+          date or the names put right there take the row off this list. */}
+      {finding.event ? (
+        <KitButton tone="link" onClick={() => onOpenEvent(finding.event!.id)} data-health-open="event">
+          <CalendarDays className="size-3.5" aria-hidden="true" /> {t("Open {name}", { name: finding.event.title })}
+        </KitButton>
+      ) : null}
       {finding.parent ? (
         <KitButton tone="link" onClick={() => onOpen(finding.parent!.ref)}>
           {t("Open {name}", { name: finding.parent.name })}
