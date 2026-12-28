@@ -43,6 +43,14 @@ try {
     assert.equal(logic.normalizeBaseUrl("http://127.0.0.1:8001/v1/chat/completions"), "http://127.0.0.1:8001/v1");
     assert.equal(logic.normalizeBaseUrl("https://openrouter.ai/api/v1/models"), "https://openrouter.ai/api/v1");
     assert.equal(logic.normalizeBaseUrl("   "), "");
+    // A hosted service's name typed alone goes over https, since the key goes
+    // with it; a home server or a port of its own stays on http.
+    assert.equal(logic.normalizeBaseUrl("api.example.com"), "https://api.example.com/v1");
+    assert.equal(logic.normalizeBaseUrl("api.example.com/openai/v1"), "https://api.example.com/openai/v1");
+    assert.equal(logic.normalizeBaseUrl("http://api.example.com"), "http://api.example.com/v1");
+    assert.equal(logic.normalizeBaseUrl("llm.example.com:8001"), "http://llm.example.com:8001/v1");
+    assert.equal(logic.normalizeBaseUrl("192.168.1.20"), "http://192.168.1.20/v1");
+    assert.equal(logic.normalizeBaseUrl("gamingpc"), "http://gamingpc/v1");
     assert.equal(logic.modelsUrl("http://box:1234"), "http://box:1234/v1/models");
   });
 
@@ -116,7 +124,6 @@ try {
 
   await test("a pasted key names its provider when it can", () => {
     assert.equal(logic.providerForKey("sk-or-v1-abcdef0123456789abcdef"), "openrouter");
-    assert.equal(logic.providerForKey("sk-tr-v1-abcdef0123456789abcdef"), "trustedrouter");
     assert.equal(logic.providerForKey("sk-proj-abcdefghijklmnop0123"), "openai");
     assert.equal(logic.providerForKey("sk-abcdefghijklmnopqrstu"), "openai");
     assert.equal(logic.providerForKey("gsk_whatever"), null);
@@ -130,8 +137,6 @@ try {
   await test("a pasted key moves the pick only away from a provider whose keys say whose they are", () => {
     assert.equal(logic.keySwitch("openai", "sk-or-v1-abcdef0123456789abcdef"), "openrouter");
     assert.equal(logic.keySwitch("openrouter", "sk-proj-abcdefghijklmnop0123"), "openai");
-    assert.equal(logic.keySwitch("openai", "sk-tr-v1-abcdef0123456789abcdef"), "trustedrouter");
-    assert.equal(logic.keySwitch("trustedrouter", "sk-tr-v1-abcdef0123456789abcdef"), null);
     assert.equal(logic.keySwitch("openai", "gsk_abcdefghijklmnop0123"), "groq");
     assert.equal(logic.keySwitch("openai", "sk-proj-abcdefghijklmnop0123"), null);
     assert.equal(logic.keySwitch("deepseek", "sk-abcdefghijklmnopqrstu"), null);
@@ -141,7 +146,6 @@ try {
   await test("a saved storyteller address reads back as its provider", () => {
     assert.equal(logic.storySourceForUrl("https://api.openai.com/v1"), "openai");
     assert.equal(logic.storySourceForUrl("https://openrouter.ai/api/v1"), "openrouter");
-    assert.equal(logic.storySourceForUrl("https://api.trustedrouter.com/v1"), "trustedrouter");
     assert.equal(logic.storySourceForUrl("https://api.groq.com/openai/v1"), "groq");
     assert.equal(logic.storySourceForUrl("https://api.deepseek.com/v1"), "deepseek");
     assert.equal(logic.storySourceForUrl("https://api.x.ai/v1"), "xai");

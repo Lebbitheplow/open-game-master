@@ -149,7 +149,7 @@ for (const [label, settings] of [
 {
   const { saveGlobalConfig } = await import("../src/lib/db/app-settings.ts");
   saveGlobalConfig({ sampling: { profile: "", story: { temperature: 0.8, top_k: 20, min_p: 0.05, repeat_penalty: 1.1 }, utility: { top_k: 20 } } });
-  for (const [label, base] of [["TrustedRouter", "https://api.trustedrouter.com/v1"], ["OpenRouter", "https://openrouter.ai/api/v1"], ["OpenAI", "https://api.openai.com/v1"]]) {
+  for (const [label, base] of [["OpenRouter", "https://openrouter.ai/api/v1"], ["OpenAI", "https://api.openai.com/v1"]]) {
     paths.length = 0;
     const settings = settingsFor(base, "some-model");
     const { slot, calls } = await turn(settings);
@@ -166,7 +166,7 @@ for (const [label, settings] of [
   }
   const { calls } = await turn(settingsFor(NAMED, "gpt-oss-20b"));
   assert.equal(calls[0].top_k, 20, "the local table's own samplers were not configured: the check proves nothing");
-  ok("a hosted service, TrustedRouter among them, gets no slot, no read-ahead, no llama-server question and no local field");
+  ok("a hosted service known by name gets no slot, no read-ahead, no llama-server question and no local field");
 }
 
 console.log(`${passed} checks passed`);
