@@ -838,8 +838,10 @@ html[data-effects="low"] .dice-tray-result-fresh[data-crit="nat1"] { animation: 
    and under the keyboard on every phone; a table without a fight could not
    even scroll to them. The dock and its panel step aside (display: contents),
    so their parts share the column with the story and the Hand: the Hand gives
-   way first, then the list of answers, and the question never does. The story
-   keeps about three lines. */
+   way first, down to its name as it does for a keyboard, then the list of
+   answers, and the question never does. The rest of the desk keeps its height:
+   when the desk gave way as one, the round and its End turn were cut in half.
+   The story keeps about three lines. */
 @media (max-width: 639px) {
   .cine-chat [data-ask-dock][data-open], .cine-chat [data-ask-dock][data-open] > div { display: contents; }
   .cine-chat [data-ask-dock][data-open] > button { flex: none; border-top: 1px solid var(--color-stone-900); }
@@ -847,7 +849,8 @@ html[data-effects="low"] .dice-tray-result-fresh[data-crit="nat1"] { animation: 
   .cine-chat [data-ask-dock][data-open] form { flex: none; }
   .cine-chat:has([data-ask-dock][data-open]) { overflow-x: hidden; overflow-y: auto; }
   .cine-chat:has([data-ask-dock][data-open]) > .session-transcript { min-height: 4.5rem; }
-  .cine-chat:has([data-ask-dock][data-open]) .session-desk { flex-shrink: 1000; }
+  .cine-chat:has([data-ask-dock][data-open]) .session-desk { flex-shrink: 0; }
+  .cine-chat:has([data-ask-dock][data-open]) .session-desk:has(.hand) > div > .session-compose-hand > .session-hand-host > .hand { max-height: 1.25rem; }
 }
 /* Too short for both boxes: the strips over the row (an offer), the round, the
    Hand and the message box stand down until Ask is closed. They stay mounted,
