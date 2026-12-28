@@ -685,6 +685,58 @@ await test("A creature back from the lower planes can be struck again", async ()
   assert.equal(out.ok, true, out.error);
 });
 
+const { patchEnemyConditions } = await import("../src/lib/db/encounters.ts");
+// Each held by the spell named, cast by the other side.
+const holdBoth = (t, friend, foe, condition, spell) => {
+  t.patch(friend, { conditions: [condition], conditionMeta: { [condition]: { spell, source: foe.id } } });
+  patchEnemyConditions(foe.id, [condition], { [condition]: { spell, source: friend.id } });
+};
+
+await test("Dispel Magic ends a sphere or a prison that stands on the board, and reaches nobody banished or in a maze", async () => {
+  for (const [condition, spell, ends] of [
+    ["enclosed", "Resilient Sphere", true],
+    ["imprisoned (burial)", "Imprisonment", true],
+    ["banished", "Banishment", false],
+    ["mazed", "Maze", false],
+  ]) {
+    const t = await rig.table();
+    const wizard = t.hero({ class: "wizard", level: 20, spells: ["Dispel Magic"], slotMax: [4, 3, 3, 3, 3, 2, 2, 1, 2] });
+    const friend = t.hero({ class: "fighter", level: 5 });
+    const [foe] = await t.fight([wizard, friend]);
+    holdBoth(t, friend, foe, condition, spell);
+    const cast = { characterId: wizard.id, spell: "Dispel Magic", level: 9 };
+    const onFriend = await t.invoke("cast_buff", { ...cast, targetCharacterIds: [friend.id] });
+    t.freshTurn();
+    const onFoe = await t.invoke("cast_at_enemy", { ...cast, targetEnemyId: foe.id });
+    for (const out of [onFriend, onFoe]) assert.equal(out.ok, ends, `${spell}: ${out.error ?? JSON.stringify(out.result)}`);
+    assert.deepEqual([t.has(friend, condition), t.foeHas(foe, condition)], [!ends, !ends], spell);
+    assert.equal(t.sheet(wizard).spellcasting.slots[9].used, ends ? 2 : 0, "a refused casting spends nothing");
+  }
+});
+
+await test("A creature that is away harms nobody here either, and two on the Ethereal Plane reach each other", async () => {
+  for (const condition of ["enclosed", "mazed", "ethereal"]) {
+    const t = await rig.table();
+    const who = t.hero({ class: "fighter", level: 5 });
+    const [foe] = await t.fight([who]);
+    t.kit.setEnemy(foe.id, { conditions: [condition] });
+    t.foesTurn(foe);
+    const breath = await t.invoke("aoe_damage", { casterEnemyId: foe.id, characterIds: [who.id], damage: "2d6", type: "fire", saveAbility: "dex", dc: 14, reason: "breath" }, [2, 3, 3]);
+    assert.equal(breath.ok, false, `${condition}: its breath came through`);
+    assert.equal(t.sheet(who).currentHp, 80, condition);
+  }
+  const t = await rig.table();
+  const cleric = t.hero({ class: "cleric", level: 9, spells: ["Healing Word"] });
+  const friend = t.hero({ class: "fighter", level: 5 });
+  await t.fight([cleric, friend]);
+  t.patch(friend, { currentHp: 20, conditions: ["ethereal"] });
+  const heal = () => t.invoke("heal", { characterId: friend.id, casterId: cleric.id, spell: "Healing Word", amount: 5 }, [4]);
+  assert.equal((await heal()).ok, false, "a heal crossed the planes");
+  t.patch(cleric, { conditions: ["ethereal"] });
+  const beside = await heal();
+  assert.equal(beside.ok, true, beside.error);
+});
+
 // ---- What starts a turn, on the first turn of a fight ----
 
 // A fight as the console opens it: `ahead` puts the foes' count before the
