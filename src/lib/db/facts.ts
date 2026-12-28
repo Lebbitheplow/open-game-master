@@ -5,6 +5,7 @@ import { noteFactionsHeard } from "@/lib/dm/factions-heard";
 import { realmTagFor } from "@/lib/realms/realm-here";
 import {
   classifyCandidate,
+  foundingFactKept,
   factVisibleTo,
   normalizeSubject,
   parseKnownBy,
@@ -324,11 +325,14 @@ export function recordExtractedFacts(
       // ("Kara lost the key" and "Kara means to return" are both true), and
       // the facts the call was shown, since it says itself which of those to
       // retire (src/lib/dm/fact-consolidation-logic.ts).
+      // And the subject's founding fact, who they are or where it lies,
+      // unless this one speaks of the same matter (fact-logic.ts).
+      const founding = foundingFactKept(candidate, existing);
       supersedeSubject(
         campaignId,
         candidate.category,
         normalizeSubject(candidate.subject),
-        [...(options.shownIds ?? []), ...inserted.map((fact) => fact.id)],
+        [...(options.shownIds ?? []), ...inserted.map((fact) => fact.id), ...(founding ? [founding] : [])],
       );
     }
     inserted.push(

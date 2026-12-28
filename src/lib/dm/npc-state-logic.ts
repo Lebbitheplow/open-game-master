@@ -36,6 +36,10 @@ export type NpcState = {
   disarmed: boolean;
   // What they carry that matters to the story; notes, not an inventory.
   carries: string[];
+  // Cowed by a threat (social_check intimidate that worked): who made it and
+  // where. They comply while the threat holds, which is while the party is
+  // still at that place; set only while it stands (npcCowedBy).
+  cowed?: { by: string; place: string };
 };
 
 export const DEFAULT_NPC_STATE: NpcState = { custody: "free", heldBy: "", restraint: "none", condition: "up", withParty: false, disarmed: false, carries: [] };
@@ -61,7 +65,10 @@ export function parseNpcState(raw: string | null | undefined): NpcState {
   }
   const record = value && typeof value === "object" ? (value as Record<string, unknown>) : {};
   const custody = oneOf(NPC_CUSTODY, record.custody, DEFAULT_NPC_STATE.custody);
+  const threat = record.cowed && typeof record.cowed === "object" ? (record.cowed as Record<string, unknown>) : null;
+  const cowed = threat && typeof threat.by === "string" && threat.by.trim() ? { by: threat.by.trim().slice(0, 80), place: typeof threat.place === "string" ? threat.place.trim().slice(0, 120) : "" } : null;
   return {
+    ...(cowed ? { cowed } : {}),
     custody,
     heldBy: custody === "captive" && typeof record.heldBy === "string" ? record.heldBy.trim().slice(0, 80) : "",
     restraint: oneOf(NPC_RESTRAINTS, record.restraint, DEFAULT_NPC_STATE.restraint),
@@ -81,7 +88,8 @@ export function isDefaultNpcState(state: NpcState): boolean {
     state.condition === DEFAULT_NPC_STATE.condition &&
     state.withParty === DEFAULT_NPC_STATE.withParty &&
     !state.disarmed &&
-    state.carries.length === 0
+    state.carries.length === 0 &&
+    !state.cowed
   );
 }
 
@@ -145,17 +153,38 @@ const CONDITION_WORDS: Record<NpcCondition, string> = { up: "", wounded: "wounde
 // The roster line's words for what is not the default ("prisoner of Mara,
 // in chains, wounded"), '' for a free, unbound, standing NPC so their line
 // reads exactly as before the sheet.
-export function npcStateWords(state: NpcState): string {
+//
+// `apart`: who of a split party they are with, when that is not the group the
+// scene is with. In a scene at another place the line still read "with the
+// party", and a storyteller put a guide who stood with the other three at
+// the lone hero's side too, then told the three she had gone (arc run
+// 2026-12-26).
+export function npcStateWords(state: NpcState, apart = ""): string {
   return [
     state.custody === "captive" ? `prisoner of ${state.heldBy}` : "",
     RESTRAINT_WORDS[state.restraint],
     CONDITION_WORDS[state.condition],
-    state.withParty ? "with the party" : "",
+    state.withParty ? (apart ? `with ${apart}, NOT IN THIS SCENE` : "with the party") : "",
     state.disarmed ? "disarmed" : "",
     state.carries.length ? `carries ${state.carries.join("; ")}` : "",
   ]
     .filter(Boolean)
     .join(", ");
+}
+
+// Who cows them now, or null: the threat holds while the party is where it
+// was made (a mark with no place holds until it is lifted). Intimidation
+// makes someone comply, never a friend, and only while the one who made the
+// threat is there to make it good (arc run 2026-12-26, F25).
+export function npcCowedBy(state: NpcState, partyPlace: string, samePlace: (a: string, b: string) => boolean): string | null {
+  if (!state.cowed) {
+    return null;
+  }
+  return !state.cowed.place || !partyPlace || samePlace(state.cowed.place, partyPlace) ? state.cowed.by : null;
+}
+
+export function cowedWords(by: string): string {
+  return `cowed by ${by}: complies while the threat holds, and is no friend for it`;
 }
 
 // Whether the roster keeps them near its head wherever the record puts them:

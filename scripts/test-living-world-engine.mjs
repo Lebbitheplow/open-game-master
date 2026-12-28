@@ -172,7 +172,11 @@ await test("arriving in a town hears its news and the latest from elsewhere, wit
   assert.ok(told.includes("Fairhaven"));
   assert.ok(told.includes("Greywater"), "word of the burning reached the town");
   const lines = listMessages(table.id).slice(before).map((message) => message.content);
-  assert.ok(lines.some((line) => /^Word reaches you in Fairhaven: \d+ pieces of news\.$/.test(line)), JSON.stringify(lines));
+  // The line tells the news it counts (the run of 2026-12-26 read "3 pieces
+  // of news" eleven times and not one piece).
+  const line = lines.find((entry) => /^Word reaches you in Fairhaven, \d+ pieces of news: /.test(entry));
+  assert.ok(line, JSON.stringify(lines));
+  assert.ok(heard.every((piece) => line.includes(piece)), line);
   // A walk inside the same town is no arrival.
   const inn = upsertCurrentLocation({ campaignId: table.id, name: "Fairhaven Inn" });
   getDatabase().prepare(`UPDATE locations SET parent_name = 'Fairhaven' WHERE id = ?`).run(inn.id);
@@ -261,6 +265,55 @@ await test("a rank's discount holds at a shop in a place its faction holds, once
   changePlace(market.id, { locationId: stonebridge.id, kind: "razed", faction: guild.id, by: "gm" });
   hearPlaces(market.id, ["Stonebridge"]);
   assert.equal(shopPerks(market.id, stall), null);
+});
+
+// The run of 2026-12-26: "Word reaches you in The Cut Passage: 3 pieces of
+// news" in a flooded tunnel, because the news was heard before the new room
+// was filed under its town and given its kind.
+await test("a new room under the town hears nothing; coming back up among people does, and the line tells it", async () => {
+  const { handleLocationCall } = await import("../src/lib/dm/turn-location.ts");
+  const { insertFact } = await import("../src/lib/db/facts.ts");
+  const { consumePendingSparks } = await import("../src/lib/dm/world-tick.ts");
+  const { setWorldTickJson, getWorldTickJson } = await import("../src/lib/db/campaigns.ts");
+  const lake = createCampaign(owner.id, { title: "The Bell Beneath", description: "", theme: "high-fantasy", maxPlayers: 4, startingLevel: 1, difficulty: "normal", gameSettings: { worldSimulation: true } });
+  const move = (args) => {
+    const result = handleLocationCall(getCampaignById(lake.id), "move_party", JSON.stringify(args), false);
+    assert.equal(result.error, undefined, String(result.error));
+    return result;
+  };
+  const words = () => listMessages(lake.id).map((message) => message.content).filter((content) => content.startsWith("Word reaches you"));
+  const news = (text) => insertFact({ campaignId: lake.id, category: "world", subject: "The Pulling Tide", fact: `Off-screen, "The Pulling Tide" advanced: ${text}`, knownBy: "dm", source: "simulation", news: true });
+  move({ name: "Harrowmere wharf", scene: "harbour", partOf: "Harrowmere", layoutDescription: "Tarred planks over black water." });
+  news("Three fishing boats fail to return.");
+  const down = move({ name: "The Undercroft", scene: "dungeon", partOf: "Harrowmere wharf", layoutDescription: "A vaulted undercroft, ankle-deep in lake water." });
+  assert.doesNotMatch(String(down.note), /Word the party hears/);
+  assert.deepEqual(words(), [], "news was told in the undercroft");
+  // A temple that belongs to no settlement, reached as a place of its own.
+  move({ name: "Chapel Antechamber", scene: "temple", partOf: "The Drowned Quarter", layoutDescription: "A low stone hall, its niches dark." });
+  assert.deepEqual(words(), [], "news was told in a drowned chapel");
+  // A world spark waits there too, and a surprise does not.
+  setWorldTickJson(lake.id, JSON.stringify({ sparks: [{ kind: "world", text: "Off-screen development: the fleet is lost." }, { kind: "surprise", text: "A small surprise." }] }));
+  assert.deepEqual(consumePendingSparks(lake.id).map((spark) => spark.kind), ["surprise"]);
+  assert.deepEqual(JSON.parse(getWorldTickJson(lake.id)).sparks.map((spark) => spark.kind), ["world"]);
+  // Back to the town's market: an arrival among people.
+  const up = move({ name: "Harrowmere market row", scene: "market", partOf: "Harrowmere", layoutDescription: "Nets on every fence." });
+  assert.match(String(up.note), /Word the party hears here \(the table has read it/);
+  assert.deepEqual(words(), ['Word reaches you in Harrowmere: "The Pulling Tide" advanced: Three fishing boats fail to return.']);
+  assert.deepEqual(consumePendingSparks(lake.id).map((spark) => spark.kind), ["world"]);
+  // Down and up again inside the town: what was written meanwhile is heard
+  // on the way up, though the town is the same one.
+  move({ name: "The Undercroft" });
+  news("Twelve townsfolk walk into the lake in a single night.");
+  assert.equal(words().length, 1);
+  move({ name: "Harrowmere market row" });
+  assert.equal(words().length, 2);
+  assert.match(words()[1], /Twelve townsfolk/);
+  // A walk across town hears only what is new since.
+  move({ name: "Harrowmere wharf" });
+  assert.equal(words().length, 2, "the wharf recited old news");
+  news("The lake retreats from the shore for an hour.");
+  move({ name: "Harrowmere market row" });
+  assert.match(words()[2] ?? "", /The lake retreats/);
 });
 
 console.log(`living world engine: ${passed} passed`);

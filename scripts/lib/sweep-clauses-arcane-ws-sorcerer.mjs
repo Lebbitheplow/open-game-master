@@ -105,7 +105,12 @@ export function probes(rig, shared) {
       world.patch(mind().id, { conditions: [], equipment: [{ name: "Dagger", qty: 1, equipped: true }, { name: "Shortsword", qty: 1, equipped: true }] });
       kit.freshTurn();
       const arms = await paid(mind(), () => call("aoe_damage", { casterCharacterId: mind().id, spell: "Arms of Hadar", enemyIds: [enemy.id] }, [1, 2, 2]));
+      // Nothing is put away for it: the points cast it with no gesture, so
+      // both blades stay in hand and the object interaction is unspent.
+      const inHand = sheet(mind()).equipment.filter((item) => item.equipped).map((item) => item.name);
+      const interaction = world.encounter().turnBudget?.interaction ?? null;
       world.patch(mind().id, { equipment: [] });
+      assert.deepEqual([inHand, interaction], [["Dagger", "Shortsword"], null], "[weapons in hand, object interaction] after a psionic casting with both hands full");
       assert.equal(arms.out.ok, true, `both hands full, Arms of Hadar (somatic): ${String(arms.out.error).slice(0, 160)}`);
       assert.deepEqual(arms.cost, [1, "no slot"]);
       // The costly material: Summon Aberration (400 gp) is the one psionic

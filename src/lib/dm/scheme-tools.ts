@@ -2,7 +2,7 @@ import { z } from "zod";
 import { campaignSeats, type Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getNpcByName } from "@/lib/db/npcs";
-import { getSheetById, listSheets } from "@/lib/db/sheets";
+import { listSheets } from "@/lib/db/sheets";
 import {
   getRelationship,
   listRelationships,
@@ -10,10 +10,6 @@ import {
   patchRelationship,
   type Relationship,
 } from "@/lib/db/relationships";
-import { resolveMonster } from "@/lib/bestiary";
-import type { EnemyStats } from "@/lib/bestiary/statblock";
-import { computeSheetDerived } from "@/lib/srd";
-import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import type { Opponent } from "@/lib/dm/roll-gates";
 import { deliverWhisper } from "@/lib/dm/whispers";
 import { openToAdvanceNames, romanceSafetyBlock } from "@/lib/dm/advance-logic";
@@ -22,7 +18,6 @@ import { addMemory, demoteRomance, friendshipTier, TIER_LABEL } from "@/lib/dm/r
 import {
   actLine,
   actRunning,
-  deceptionFromNature,
   exposeTo,
   MOTIVE_MAX,
   revealPretense,
@@ -43,6 +38,7 @@ import {
 import { unknownSheetRef } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolResult } from "@/lib/dm/tool-errors";
+import { trackedOpponent } from "@/lib/dm/tracked-opponent";
 import { fittedText } from "@/lib/dm/fitted-text";
 
 // Scheming NPCs (issue 501), the rim of src/lib/dm/scheme-logic.ts: the one
@@ -226,32 +222,13 @@ export function revealAct(campaign: Campaign, sheet: CharacterSheet, relationshi
 // ---- seeing through it ----
 
 // The tracked NPC an Insight's check_notice names (againstMonster set to
-// their name), as the opponent whose Deception sets the DC: their stat
-// block's when they have one, a lasting companion's own sheet's, else one
-// from their nature (scheme-logic.ts deceptionFromNature), so the same
-// person always lies equally well. Null when the name is no tracked NPC or
-// companion: the bestiary's stat block by that name answers instead.
+// their name), as the opponent whose Deception sets the DC: the one answer
+// every contest against a tracked person gets (tracked-opponent.ts), so the
+// same person lies equally well whichever tool asks. Null when the name is
+// no tracked NPC or companion: the bestiary's stat block by that name
+// answers instead.
 export function npcDeceiver(campaign: Campaign, rawName: string, sheets: CharacterSheet[]): Opponent | null {
-  const subject = resolveSubject(campaign, rawName, sheets);
-  if ("error" in subject) {
-    return null;
-  }
-  const companion = subject.kind === "companion" ? getSheetById(subject.id) : null;
-  if (companion?.isCompanion) {
-    return { name: subject.name, stats: liesWith(computeSheetDerived(companion).skills.deception ?? 0), conditions: [] };
-  }
-  const statBlock = subject.npc?.statBlock ?? "";
-  const monster = statBlock ? resolveMonster(statBlock, campaign.gameSettings, { userIds: spellAuthorsFor(campaign) }) : null;
-  if (monster) {
-    return { name: subject.name, stats: monster.stats, conditions: [] };
-  }
-  return { name: subject.name, stats: liesWith(deceptionFromNature(subject.personality)), conditions: [] };
-}
-
-// A block that lists one skill: all the contest reads of it
-// (src/lib/dm/roll-gates.ts creatureCheckMod).
-function liesWith(deception: number): EnemyStats {
-  return { skills: { deception } } as unknown as EnemyStats;
+  return trackedOpponent(campaign, rawName, sheets);
 }
 
 // Who beat the act: every running act this NPC keeps up is seen through by

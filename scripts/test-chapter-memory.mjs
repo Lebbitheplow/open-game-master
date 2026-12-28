@@ -128,7 +128,14 @@ const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { insertCampaignMessage, countMessages } = await import("../src/lib/db/messages.ts");
 const { insertCharacterEvent } = await import("../src/lib/db/character-events.ts");
 const { listChapters } = await import("../src/lib/db/chapters.ts");
-const { maybeCloseChapter } = await import("../src/lib/dm/chapter-close.ts");
+const { maybeCloseChapter: sealChapter } = await import("../src/lib/dm/chapter-close.ts");
+const { chapterUpkeepSettled } = await import("../src/lib/dm/chapter-upkeep.ts");
+// The close as these checks read it: the chapter sealed, and what is written
+// about it behind play (its summary, its facts, the arc's refresh) landed.
+const maybeCloseChapter = async (campaignId, signals) => {
+  await sealChapter(campaignId, signals);
+  await chapterUpkeepSettled(campaignId);
+};
 const { maybeCompactHistory } = await import("../src/lib/dm/compaction.ts");
 const { startDmTurn } = await import("../src/lib/dm/turn.ts");
 const { getDmTurn, getLatestDmTurnId } = await import("../src/lib/db/dm-turns.ts");

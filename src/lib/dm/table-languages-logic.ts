@@ -1,5 +1,6 @@
 import { languagesNamedIn } from "@/lib/homebrew/language-data";
 import { followsLanguage, type Listener } from "@/lib/language/understands-logic";
+import { blockText, type BlockParts } from "@/lib/dm/block-parts-logic";
 
 // What the GM is told of a language made in the workshop (issue #1609), and
 // when: only on a turn it bears on, because the newest lines name it or a
@@ -51,6 +52,12 @@ const spokenHere = (language: string, first: boolean) =>
     : ` Its lines the same way, as [${language}: ...].`;
 
 export function languagesBlock(inPlay: ReturnType<typeof languagesInPlay>, heroes: Array<Listener & { name: string }>): string {
+  const parts = languagesParts(inPlay, heroes);
+  return parts ? blockText(parts) : "";
+}
+
+// The same block as its heading and one entry a language.
+export function languagesParts(inPlay: ReturnType<typeof languagesInPlay>, heroes: Array<Listener & { name: string }>): BlockParts | null {
   let first = true;
   const lines = inPlay.map((language) => {
     const knows = heroes.filter((hero) => followsLanguage(hero, language.name)).map((hero) => hero.name);
@@ -60,5 +67,5 @@ export function languagesBlock(inPlay: ReturnType<typeof languagesInPlay>, heroe
     first = first && !sealed;
     return `- ${language.name}${language.speakers ? ` (${language.speakers})` : ""}${language.sound ? `, sounds like: ${language.sound}` : ""}${language.spokenBy.length ? `. Spoken here by ${listed(language.spokenBy)}` : ""}. Of the party, ${understood}.${note}`;
   });
-  return lines.length ? `Languages in play:\n${lines.join("\n")}` : "";
+  return lines.length ? { sections: [{ heading: "Languages in play:", entries: lines }] } : null;
 }

@@ -39,6 +39,41 @@ export const MANEUVER_RIDERS: Array<{ maneuver: string; condition: string; save:
 
 const NO_MANEUVER = new Set(["none", "no", "n/a", "null", "no maneuver"].map(textKey));
 
+// A rider named in another rider's field. Arc run F146 (and F: "a rider
+// named Reckless Attack went to maneuver, refused, retried"): the barbarian's
+// Reckless Attack was sent as `maneuver: "Reckless Attack"` and answered "No
+// maneuver called Reckless Attack is known. They have no maneuver picks",
+// which names no field to send it in. What was meant is plain, so it is
+// taken: a rider that has a flag of its own sets that flag, whichever of
+// `maneuver` or `feature` named it, and one the server applies by itself
+// (Sneak Attack, Rage's damage) asks for nothing.
+const FLAG_RIDERS: ReadonlyArray<{ names: readonly string[]; flag: "reckless" | "stunningStrike" | "powerAttack" | "nonlethal" }> = [
+  { names: ["reckless attack", "reckless"], flag: "reckless" },
+  { names: ["stunning strike"], flag: "stunningStrike" },
+  { names: ["great weapon master", "sharpshooter", "power attack"], flag: "powerAttack" },
+  { names: ["nonlethal", "non lethal", "knock out", "knockout"], flag: "nonlethal" },
+];
+const SERVER_RIDERS = new Set(["sneak attack", "rage", "divine strike", "extra attack", "brutal critical", "savage attacks", "improved critical"]);
+
+type RiderFields = { maneuver?: string; feature?: string; reckless?: boolean; stunningStrike?: boolean; powerAttack?: boolean; nonlethal?: boolean };
+
+export function ridersInTheirFields<T extends RiderFields>(args: T): T {
+  let out = args;
+  for (const field of ["maneuver", "feature"] as const) {
+    const named = textKey((out[field] ?? "").replace(/^maneuver:\s*/i, ""));
+    if (!named) {
+      continue;
+    }
+    const rider = FLAG_RIDERS.find((entry) => entry.names.includes(named));
+    if (rider) {
+      out = { ...out, [field]: undefined, [rider.flag]: true };
+    } else if (SERVER_RIDERS.has(named)) {
+      out = { ...out, [field]: undefined };
+    }
+  }
+  return out;
+}
+
 // A Battle Master maneuver named on the swing: known, with a Superiority Die
 // left, on a weapon attack. The pool is only looked at; the die is spent on
 // the roll for Precision Attack and on the hit for every other maneuver.
@@ -59,6 +94,10 @@ export function pickManeuver(
     .map((feature) => feature.name)
     .filter((name) => textKey(name).startsWith("maneuver"));
   const known = picks.some((name) => isNamed(name, asked));
+  // A paladin's smite has its own field too, and needs the slot it spends.
+  if (!known && ["divine smite", "smite"].includes(textKey(asked))) {
+    return { refused: { error: `Divine Smite is not a maneuver: send smite with the slot level to spend (smite: 1 for a 1st-level slot). Nothing was rolled.`, retry: true } };
+  }
   if (!known) {
     const theirs = picks.length ? ` Their maneuvers: ${picks.join(", ")}.` : " They have no maneuver picks.";
     // A maneuver the rules know that they did not pick rides an attack they

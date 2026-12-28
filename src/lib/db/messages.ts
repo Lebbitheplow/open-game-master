@@ -190,9 +190,12 @@ export function insertCampaignMessage(
       `
         INSERT INTO campaign_messages (
           id, campaign_id, seq, author_type, user_id, character_id, content,
-          image_request_json, location_id, dm_turn_id, speaker_json, intent_json, glyph, speech_json, shop_id, roll_ids_json, ritual_outcomes_json, spoken_json, original_content, original_locale, created_at
+          image_request_json, location_id, dm_turn_id, speaker_json, intent_json, glyph, speech_json, shop_id, roll_ids_json, ritual_outcomes_json, spoken_json, original_content, original_locale, created_at,
+          told_at_location_id
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+          -- Where the scene stood as the GM told this (schema/campaign-columns.ts).
+          CASE WHEN ? = 'dm' THEN (SELECT id FROM locations WHERE campaign_id = ? AND is_current = 1 LIMIT 1) END)
       `,
     )
     .run(
@@ -217,6 +220,8 @@ export function insertCampaignMessage(
       (input.authorType === "player" && input.original?.content) || null,
       (input.authorType === "player" && input.original?.locale) || null,
       nowIso(),
+      input.authorType,
+      input.campaignId,
     );
   touchCampaign(input.campaignId);
 

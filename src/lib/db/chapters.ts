@@ -153,6 +153,8 @@ export function closeChapterRow(
     clockLabel?: string;
     act?: number | null;
     saga?: number | null;
+    // What the chapter still owes of the work written behind play.
+    upkeep?: ChapterUpkeep;
   },
 ): { closed: Chapter; opened: Chapter } | null {
   const db = getDatabase();
@@ -167,7 +169,7 @@ export function closeChapterRow(
       `
         UPDATE chapters
         SET status = 'closed', title = ?, summary = ?, highlights_json = ?,
-            seq_end = ?, clock_label = ?, act = ?, saga = ?, updated_at = ?
+            seq_end = ?, clock_label = ?, act = ?, saga = ?, upkeep = ?, updated_at = ?
         WHERE id = ? AND status = 'open'
       `,
     ).run(
@@ -178,6 +180,7 @@ export function closeChapterRow(
       (input.clockLabel ?? "").slice(0, 120),
       input.act ?? null,
       input.saga ?? null,
+      input.upkeep ?? "",
       now,
       chapterId,
     );
@@ -191,6 +194,35 @@ export function closeChapterRow(
     ).run(nextId, chapter.campaignId, chapter.index + 1, input.seqEnd + 1, now, now);
   })();
   return { closed: getChapter(chapterId)!, opened: getChapter(nextId)! };
+}
+
+// ---- what a closed chapter still owes (src/lib/dm/chapter-upkeep.ts) ----
+//
+// A chapter is sealed the moment the story earns its close, and everything a
+// model writes about it follows behind play. The row says what is still
+// owed, so a restart or a rewind picks the work up where it stood. Kept off
+// the Chapter the table is sent: it is the server's own bookkeeping.
+export type ChapterUpkeep = "" | "summary" | "arc" | "kept";
+
+export function getChapterUpkeep(chapterId: string): ChapterUpkeep {
+  const row = getDatabase().prepare(`SELECT upkeep FROM chapters WHERE id = ?`).get(chapterId) as { upkeep: string | null } | undefined;
+  return row?.upkeep === "summary" || row?.upkeep === "arc" || row?.upkeep === "kept" ? row.upkeep : "";
+}
+
+export function setChapterUpkeep(chapterId: string, upkeep: ChapterUpkeep) {
+  getDatabase().prepare(`UPDATE chapters SET upkeep = ? WHERE id = ?`).run(upkeep, chapterId);
+}
+
+// The closed chapters with work still owed, oldest first.
+export function listChaptersOwed(campaignId: string): Array<{ chapter: Chapter; upkeep: "summary" | "arc" }> {
+  const rows = getDatabase()
+    .prepare(
+      `SELECT ${CHAPTER_COLUMNS}, upkeep FROM chapters
+       WHERE campaign_id = ? AND status = 'closed' AND upkeep IN ('summary', 'arc')
+       ORDER BY chapter_index ASC`,
+    )
+    .all(campaignId) as Array<ChapterRow & { upkeep: "summary" | "arc" }>;
+  return rows.map((row) => ({ chapter: mapChapter(row), upkeep: row.upkeep }));
 }
 
 // The act a chapter is in, stamped on the open chapter once the arc says

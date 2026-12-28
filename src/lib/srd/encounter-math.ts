@@ -200,3 +200,47 @@ export function encounterCeiling(
 ): number {
   return Math.round((CEILING_FACTORS[difficulty] ?? 1.25) * deadlyThreshold);
 }
+
+// The highest challenge rating that still fits under a ceiling: `count`
+// identical foes taking their own turns, beside whoever already stands in the
+// fight (`beside`, and `led` for mounts under a rider). Null when even the
+// weakest creature would not fit. The "too deadly" refusals name it (arc run
+// F181, F182): the saga's villain was sent at challenge 11, then 9, each
+// refused with an XP sum and no word of what would pass, and the turn ended
+// with no fight.
+export function highestCrThatFits(
+  partyLevels: number[],
+  ceiling: number,
+  options: { count?: number; beside?: number[]; led?: number[] } = {},
+): number | null {
+  const count = Math.max(1, options.count ?? 1);
+  let best: number | null = null;
+  for (const [cr] of CR_XP_PAIRS) {
+    const crs = [...(options.beside ?? []), ...new Array<number>(count).fill(cr)];
+    if (evaluateEncounter(partyLevels, crs, options.led ?? []).adjustedXp <= ceiling) {
+      best = cr;
+    }
+  }
+  return best;
+}
+
+const crWords = (cr: number) => (cr === 0.125 ? "1/8" : cr === 0.25 ? "1/4" : cr === 0.5 ? "1/2" : String(cr));
+
+// The same, as a refusal says it: what one foe may be, and what each of a
+// group of the size asked may be. `more`: the fight already holds foes, so
+// the numbers are for what arrives.
+export function fitWords(
+  partyLevels: number[],
+  ceiling: number,
+  options: { asked?: number; beside?: number[]; led?: number[] } = {},
+): string {
+  const room = { beside: options.beside, led: options.led };
+  const one = highestCrThatFits(partyLevels, ceiling, room);
+  if (one === null) {
+    return options.beside?.length ? " Nothing more fits beside those already in the fight." : "";
+  }
+  const group = Math.max(2, options.asked ?? 2);
+  const each = highestCrThatFits(partyLevels, ceiling, { ...room, count: group });
+  const arriving = options.beside?.length ? " more" : "";
+  return ` What fits: one${arriving} foe of challenge ${crWords(one)} at most${each === null ? "" : `, or ${group}${arriving} of challenge ${crWords(each)} each`}.`;
+}

@@ -375,7 +375,14 @@ export function grappleHandsProblem(sheet: Parameters<typeof handsBusy>[0] & { n
 // as an emblem), which makes the shield hand the hand for a material.
 const EMBLEM_BEARERS = new Set(["cleric", "paladin"]);
 
-export function componentProblem(sheet: Caster, facts: SpellFacts | null): ToolError | null {
+// `handsFree`: the hands are no obstacle to this casting. Outside a fight
+// nobody walks about with a drawn hammer and a raised shield, and a caster
+// who does just puts one away; in a fight a weapon goes back on the belt
+// with the turn's free object interaction, which the cast guard spends
+// (cast-guard.ts, weaponToStow below). Arc run F67, F81: Guidance was
+// refused on the stairs for a hammer and a shield, the action lost, and the
+// refusal pointed at the sheet.
+export function componentProblem(sheet: Caster, facts: SpellFacts | null, options: { handsFree?: boolean } = {}): ToolError | null {
   if (!facts) {
     return null;
   }
@@ -386,7 +393,7 @@ export function componentProblem(sheet: Caster, facts: SpellFacts | null): ToolE
   if (!facts.somatic && !facts.material) {
     return null;
   }
-  if (handsBusy(sheet) < 2) {
+  if (options.handsFree || handsBusy(sheet) < 2) {
     return null;
   }
   // War Caster frees the gestures only; a material is still handled by a
@@ -417,10 +424,20 @@ export function componentProblem(sheet: Caster, facts: SpellFacts | null): ToolE
 // cards both ask this, so a card is never shut on a component the cast does
 // not need: the Hand read the printed components, and shut every spell of a
 // level 20 druid with both hands full though Archdruid casts them.
-export function castComponents(sheet: Caster, facts: SpellFacts | null, grant: GrantedCast | null, extras?: SubclassExtras): { facts: SpellFacts | null; problem: ToolError | null } {
+export function castComponents(sheet: Caster, facts: SpellFacts | null, grant: GrantedCast | null, extras?: SubclassExtras, options: { handsFree?: boolean } = {}): { facts: SpellFacts | null; problem: ToolError | null } {
   const cast = componentsAsCast(sheet, facts, grant, extras);
   // A beast's body provides no material (mt-srd-druid.ts, Beast Spells).
-  return { facts: cast, problem: beastShapeMaterialProblem(sheet, cast) ?? componentProblem(sheet, cast) ?? focusRefusal(sheet, cast) };
+  return { facts: cast, problem: beastShapeMaterialProblem(sheet, cast) ?? componentProblem(sheet, cast, options) ?? focusRefusal(sheet, cast) };
+}
+
+// The weapon a caster with both hands full puts away to cast: the last
+// weapon row in hand, so beside a shield it is the weapon (a shield takes an
+// action to lower) and of two weapons the second. Null when a hand is free.
+export function weaponToStow(sheet: Pick<Caster, "equipment" | "proficiencies" | "class" | "level" | "features" | "classes" | "abilities" | "conditions">): EquipmentItem | null {
+  if (handsBusy(sheet) < 2) {
+    return null;
+  }
+  return sheet.equipment.findLast((item: EquipmentItem) => item.equipped === true && matchWeapon(item) !== null) ?? null;
 }
 
 // Silence around a caster (SRD 5.1: "Casting a spell that includes a verbal

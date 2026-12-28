@@ -36,6 +36,10 @@ import { answerItemLook, answerReader, isItemLook, isItemRead, isReaderRequest }
 // parts (party-split-logic.ts PARTING_PROMPT_START), spelled here so this
 // helper loads before src/.
 const PARTING_PROMPT_START = "You read what the players at a tabletop RPG table just said, and tell whether the party parts ways";
+// The read that asks a split party's words whether anyone has come back
+// together (party-rejoin-logic.ts REJOIN_PROMPT_START), spelled here as the
+// parting read's is.
+const REJOIN_PROMPT_START = "You read what the players at a tabletop RPG table just said, and tell whether characters who are apart come together";
 // The read of a turn for a pop scare (src/lib/dm/scare-judge.ts
 // SCARE_PROMPT_START), spelled here as the parting read's is.
 const SCARE_PROMPT_START = "You read one passage a horror tabletop game's narrator just told the players";
@@ -46,6 +50,19 @@ const SCARE_PROMPT_START = "You read one passage a horror tabletop game's narrat
 // The read of a player's words for whether they cast a spell the story told
 // with nothing behind it (src/lib/dm/cast-asked-logic.ts
 // CAST_ASKED_PROMPT_START), spelled here as the others are.
+// What a chapter's upkeep asks beside its summary (src/lib/dm/arc.ts): the
+// saga's plan and its opening act at a table with no arc, the arc's refresh
+// and the course check. Spelled here as the others are.
+const CHAPTER_WORK_PROMPTS = [
+  "You plot the secret story saga",
+  "You are writing the opening act of the secret story saga",
+  "You maintain the AI GM's secret story arc",
+  "You are checking the secret story plan",
+  "You condense one part of a chapter",
+];
+// The quest check at a chapter close (src/lib/dm/quest-check.ts
+// QUEST_CHECK_SYSTEM), spelled here as the others are.
+const QUEST_CHECK_PROMPT_START = "You keep the quest log of a D&D campaign true to its story";
 const CAST_ASKED_PROMPT_START = "You read what a tabletop RPG player wrote for their own character and tell whether they cast one spell";
 const RECAP_PART_START = "You condense one part of a tabletop RPG session";
 const RECAP_PARTY_START = "Write the recap of session ";
@@ -102,8 +119,10 @@ export function rawCall(name, raw) {
 }
 
 // One model reply: prose, tool calls, or both.
-export function reply({ text = "", calls = [] } = {}) {
-  return { text, calls };
+// `thinking` streams ahead of the text as the model's reasoning, and
+// `finish` is the reason the reply ended on ("length": cut at the output cap).
+export function reply({ text = "", calls = [], thinking = "", finish = "stop" } = {}) {
+  return { text, calls, ...(thinking ? { thinking } : {}), ...(finish !== "stop" ? { finish } : {}) };
 }
 
 // A call the backend fails instead of answering, as a server that falls over
@@ -196,9 +215,14 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
   const scareRequests = [];
   let recapScript = [];
   const recapRequests = [];
+  // model.chapterWork(): see the request handler.
+  let chapterWork = null;
+  const chapterRequests = [];
   let translator = null;
   const translationRequests = [];
   let partingGate = null;
+  let rejoinScript = [];
+  const rejoinRequests = [];
   const fallback = reply({ text: "The moment settles, and the table waits on the next move." });
 
   function sse(res, entry) {
@@ -210,6 +234,9 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
     }
     res.writeHead(200, { "Content-Type": "text/event-stream" });
     const deltas = [];
+    if (entry.thinking) {
+      deltas.push({ reasoning_content: entry.thinking });
+    }
     if (entry.text) {
       deltas.push({ content: entry.text });
     }
@@ -226,10 +253,10 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
     for (const delta of deltas) {
       res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta, finish_reason: null }] })}\n\n`);
     }
-    res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: "stop" }] })}\n\n`);
+    res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: entry.finish ?? "stop" }] })}\n\n`);
     if (slots) {
       // What a llama-server says it reused of the prompt.
-      const usage = { prompt_tokens: 30_000, completion_tokens: 20, prompt_tokens_details: { cached_tokens: slotState.cached } };
+      const usage = { prompt_tokens: slotState.prompt ?? 30_000, completion_tokens: 20, prompt_tokens_details: { cached_tokens: slotState.cached } };
       res.write(`data: ${JSON.stringify({ choices: [], usage })}\n\n`);
     }
     res.end("data: [DONE]\n\n");
@@ -405,6 +432,14 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
         res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: "{}" } }] }));
         return;
       }
+      // The quest check at a chapter close (src/lib/dm/quest-check.ts
+      // QUEST_CHECK_SYSTEM): nothing finished and no job taken, so a scripted
+      // turn's replies are never spent on it.
+      if (String(body.messages?.[0]?.content ?? "").startsWith(QUEST_CHECK_PROMPT_START)) {
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify({ done: [], taken: null }) } }] }));
+        return;
+      }
       // The session recap's reads: a default recap, unless the test says what
       // each read answers with model.recaps([...]) (text, or a failure()).
       if (isRecapRead(body)) {
@@ -471,6 +506,42 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
           res.writeHead(200, { "Content-Type": "application/json" });
           res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(partingScript.shift() ?? { who: [], done: false }) } }] }));
         });
+        return;
+      }
+      // A chapter's upkeep (src/lib/dm/chapter-upkeep.ts), once a test has
+      // asked for it with model.chapterWork(): its summary, and the story
+      // plan a table with no arc is asked for, are answered apart from the
+      // script. They run as steps behind play, so where they fall among a
+      // test's turns is not the test's to count.
+      if (chapterWork) {
+        const system = String(body.messages?.[0]?.content ?? "");
+        const answer = system.startsWith("You are closing a chapter of an ongoing")
+          ? chapterWork.summary
+          : CHAPTER_WORK_PROMPTS.some((start) => system.startsWith(start))
+            ? "{}"
+            : null;
+        if (answer !== null) {
+          chapterRequests.push(body);
+          const send = () => {
+            if (body.stream) {
+              sse(res, reply({ text: answer }));
+              return;
+            }
+            res.writeHead(200, { "Content-Type": "application/json" });
+            res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: answer } }] }));
+          };
+          // The summary waits on a hold a test set, as a slow model would.
+          Promise.resolve(answer === chapterWork.summary ? chapterWork.gate : null).then(send);
+          return;
+        }
+      }
+      // And the read of a split party's words for a coming together
+      // (src/lib/dm/party-rejoin.ts rejoinIfSaid): nobody has, unless the
+      // test says who with model.rejoin([...]).
+      if (String(body.messages?.[0]?.content ?? "").startsWith(REJOIN_PROMPT_START)) {
+        rejoinRequests.push(body);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(rejoinScript.shift() ?? { who: [] }) } }] }));
         return;
       }
       requests.push(body);
@@ -591,6 +662,13 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
       partingScript = [...entries];
       partingRequests.length = 0;
     },
+    // What the read of a split party's words answers, one per read:
+    // { who: [{ name, with, quote }] }.
+    rejoinRequests,
+    rejoin: (entries) => {
+      rejoinScript = [...entries];
+      rejoinRequests.length = 0;
+    },
     // The next parting read is held until release(): `reached` settles once
     // the turn is waiting on it, so a test can post while the turn opens.
     holdParting: () => {
@@ -615,6 +693,12 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
       set cached(tokens) {
         slotState.cached = tokens;
       },
+      // The prompt's size as the server reports it. A table's estimate is
+      // scaled to this figure (src/lib/dm/token-calibration.ts), so a test of
+      // a small window sets one a prompt of that window can have.
+      set prompt(tokens) {
+        slotState.prompt = tokens;
+      },
     },
     // What the claims reader answers, one list of claims per reader call,
     // or { for: "words", claims } for the read of the passage with those words.
@@ -630,6 +714,23 @@ export async function fakeModel({ slots = 0, counts = null, strict = true, noSlo
       requests.length = 0;
       globalThis.__odmReaderReplies?.clear();
       globalThis.__odmItemReadings?.clear();
+    },
+    // From here on a chapter's upkeep is answered apart from the script:
+    // its summary with `summary` (an object, sent as JSON), and the story
+    // plan and the arc's own reads with "{}". `hold: true` keeps the summary
+    // waiting, as a slow model would, until the release() it returns is
+    // called. chapterRequests holds what was asked.
+    chapterRequests,
+    chapterWork: ({ summary = { title: "A Chapter", summary: "The party went on.", highlights: [], facts: [] }, hold = false } = {}) => {
+      let release = () => {};
+      const gate = hold
+        ? new Promise((resolve) => {
+            release = resolve;
+          })
+        : null;
+      chapterWork = { summary: JSON.stringify(summary), gate };
+      chapterRequests.length = 0;
+      return { release };
     },
     // The world's campaign talks to this server, with no pictures to draw.
     pointAt: (world) => {

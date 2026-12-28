@@ -37,7 +37,7 @@ import { featSpellGrants } from "@/lib/srd/feat-spells";
 import { hpBonusPerLevelFor, retroactiveHp } from "@/lib/srd/hit-points";
 import { hpBonusPerLevel } from "@/lib/srd/race-id";
 import { featureHitPoints } from "@/lib/srd/trait-rules";
-import { bundledSubclassName, expertiseAllowed, expertiseSlotsFor, subclassLevelFor, THIEVES_TOOLS } from "@/lib/srd/features";
+import { canonicalSubclassName, expertiseAllowed, expertiseSlotsFor, subclassLevelFor, THIEVES_TOOLS } from "@/lib/srd/features";
 import { applyChoices } from "@/lib/srd/level-up";
 import { castingClassesOf } from "@/lib/srd/legality/spells";
 import { unmetPrerequisite } from "@/lib/srd/legality/features";
@@ -227,11 +227,13 @@ export function applySeatPicks(
       );
       continue;
     }
-    if (!context.subclassOffered(entry.id, wanted)) {
+    // The table's own name for it (features.ts canonicalSubclassName).
+    const named = canonicalSubclassName(entry.id, wanted, context.subclassExtras);
+    if (!context.subclassOffered(entry.id, named)) {
       problems.push(`${wanted} is not a subclass of the ${className}; pick one from that class's list.`);
       continue;
     }
-    entry.subclass = bundledSubclassName(entry.id, wanted) ?? wanted;
+    entry.subclass = named;
   }
 
   // ---- what a subclass picked here trains its hero in ----

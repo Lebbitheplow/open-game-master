@@ -30,7 +30,7 @@ register("./lib/register-alias.mjs", import.meta.url);
 const { DEFAULT_STORY_SETTINGS } = await import("../src/lib/defaults.ts");
 const { requestDmMessage, requestUtilityMessage } = await import("../src/lib/dm/model.ts");
 const { probeStoryWindow } = await import("../src/lib/dm/context-retrieval.ts");
-const { narratorKeepsPromptStart, readyTurnHead, turnHeadKey } = await import("../src/lib/dm/turn-warmup.ts");
+const { narratorKeepsPromptStart, takeTurnHead, turnHeadKey } = await import("../src/lib/dm/turn-warmup.ts");
 
 const NAMED = "http://127.0.0.1:18001/v1";
 const BLANK = "http://127.0.0.1:18002/v1";
@@ -87,7 +87,9 @@ async function turn(settings) {
   seen.length = 0;
   await probeStoryWindow(settings);
   const head = turnHeadKey(settings, "RULES", tools);
-  const slot = await readyTurnHead(settings, "campaign-x", head, true);
+  // As a turn's first call takes its slot (takeTurnHead): the first message
+  // keyed, and the slot that holds it made ready.
+  const { slot } = await takeTurnHead(settings, "campaign-x", rules, tools, { opens: true, pinned: true });
   const story = await requestDmMessage(settings, rules, { tools, thinking: true, ...(slot !== undefined ? { slot } : {}) });
   const utility = await requestUtilityMessage(settings, reader, { thinking: false, temperature: 0 });
   return { head, slot, story, utility, calls: [...seen] };

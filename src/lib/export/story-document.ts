@@ -199,6 +199,13 @@ export function storySection(
 ): ExportSection {
   const items: ExportItem[] = [];
   for (const chapter of chapters) {
+    // The open chapter with nothing to print under it (no summary yet, and
+    // no lines asked for or none told) was a heading over nothing, under an
+    // act heading of its own when it opened one (arc run 2026-12-26, F209).
+    const filled = (options.summaries && (chapter.highlights.length > 0 || chapter.summary.trim() !== "")) || chapter.transcript.length > 0;
+    if (chapter.status === "open" && !filled) {
+      continue;
+    }
     if (chapter.actHeading) {
       items.push({ level: 1, heading: chapter.actHeading, ...(options.summaries && chapter.actRecap ? { body: chapter.actRecap } : {}) });
     }

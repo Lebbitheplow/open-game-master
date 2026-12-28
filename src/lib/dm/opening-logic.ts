@@ -13,6 +13,7 @@
 // Pure, so scripts/test-opening.mjs imports it directly.
 import { breakDown, seasonOf, toInstant, type CalendarDefinition, type Instant, type Season } from "./calendar.ts";
 import { sunFor, type Sun } from "./sun-logic.ts";
+import { textKey } from "../language/text-logic.ts";
 
 export const OPENING_TIMES = ["dawn", "morning", "midday", "afternoon", "dusk", "evening", "night"] as const;
 export type OpeningTime = (typeof OPENING_TIMES)[number];
@@ -93,6 +94,30 @@ export function openingPlace(raw: unknown): string | null {
   return name;
 }
 
+// The spot with the town it lies in, as the map files them: the spot is a
+// part of the town, and the town a place of its own. The run of 2026-12-26
+// opened at "stone pier, Harrowmere", one place in lower case with no town
+// above it, so nothing the world keeps by town (its news, its people, its
+// shops) had a town to hang on until the GM's first move named one.
+// The town is the one the reply names (startTown), else the part after the
+// comma when the spot was written "spot, Town". A town named as its own spot
+// is a place of its own.
+export function openingSpot(rawPlace: unknown, rawTown: unknown): { place: string; town: string | null } | null {
+  const written = openingPlace(rawPlace);
+  if (!written) {
+    return null;
+  }
+  const capital = (name: string) => name.charAt(0).toUpperCase() + name.slice(1);
+  const same = (one: string, other: string) => textKey(one) === textKey(other);
+  let place = written;
+  let town = openingPlace(rawTown);
+  const comma = written.split(/\s*,\s*/u);
+  if (comma.length === 2 && comma[0].length >= 2 && comma[1].length >= 2 && (!town || same(town, comma[1]))) {
+    [place, town] = comma;
+  }
+  return { place: capital(place), town: town && !same(town, place) ? capital(town) : null };
+}
+
 // The moment the story opens at: the clock's own date, moved to the first
 // month of the season named and to the hour of the time named. A calendar
 // with no seasons (calendar.ts seasonOf) keeps its month.
@@ -116,6 +141,6 @@ export function openingInstant(calendar: CalendarDefinition, current: Instant, o
 }
 
 // What the setup pass is asked for, after its other fields.
-export const OPENING_FIELDS_SHAPE = `"startPlace": string, "season": "spring"|"summer"|"autumn"|"winter"|"", "timeOfDay": "dawn"|"morning"|"midday"|"afternoon"|"dusk"|"evening"|"night"|""`;
+export const OPENING_FIELDS_SHAPE = `"startPlace": string, "season": "spring"|"summer"|"autumn"|"winter"|"", "timeOfDay": "dawn"|"morning"|"midday"|"afternoon"|"dusk"|"evening"|"night"|"", "startTown": string`;
 export const OPENING_FIELDS_RULE =
-  " startPlace: the exact spot where openingScene puts the party, as a map would label it, two to five words and no sentence. season and timeOfDay: the season and the time of day the opening scene is set in, as the table's notes or your scene say; the empty string for one neither says.";
+  " startPlace: the exact spot where openingScene puts the party, as a map would label it, two to five words and no sentence. season and timeOfDay: the season and the time of day the opening scene is set in, as the table's notes or your scene say; the empty string for one neither says. startTown: the name of the village, town or city that spot lies in; the empty string when it lies in none.";

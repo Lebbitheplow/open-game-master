@@ -14,9 +14,10 @@
 // "Aldric" and "Alaric" are one typo apart and may well be two different
 // people, "Bruno the smith" is not "the smith", and quietly fusing two NPCs is
 // not something a table can easily undo. No title or role-word list decides
-// it, in any language: telling a title from a name needs a person.
+// it, in any language: telling a title from a name needs a person, or the
+// record's own words about them (sameUnderTitle below).
 
-import { searchKey, textKey } from "../language/text-logic.ts";
+import { commonWords, searchKey, textKey } from "../language/text-logic.ts";
 
 export type MatchTier = "exact" | "folded" | "containment" | "fuzzy";
 
@@ -149,6 +150,56 @@ export function matchEntity(name: string, known: string[]): EntityMatch | null {
     }
   }
   return best ? { name: best.name, tier: "fuzzy", needsConfirmation: true } : null;
+}
+
+// Whether two names are one person's, the longer being the shorter with a
+// title or a role beside it: "Ferryman Corl" for the tracked "Corl", "Corl
+// the ferryman", "Captain Marla" for "Marla". Told from the record, not from
+// a list of titles: each word the longer name adds must be one the record
+// uses, in lower case, of the person with the SHORTER name (`described`: what
+// it says they are, their trait and role). Corl's own line reads "a weathered
+// old ferryman", so the Ferryman is Corl. Nothing calls Corl young, so "Young
+// Corl" is somebody else; "Sabine" is in nobody's description as a common
+// word, so "Sabine Hollis" is not "Hollis"; and the description of the one
+// with the longer name proves nothing ("Young Corl: Corl's young son").
+//
+// The planner named a cast member "Ferryman Corl" after the table had met
+// "Corl", and the two became two rows, two faces and two people of the
+// export (arc run 2026-12-26, F207). A table whose language writes its nouns
+// with a capital gets no match here and stays where it was: a suggestion for
+// the lead.
+export function sameUnderTitle(a: { name: string; described: string }, b: { name: string; described: string }): boolean {
+  const [longer, shorter] = tokensOf(a.name).length >= tokensOf(b.name).length ? [a, b] : [b, a];
+  const long = tokensOf(longer.name);
+  const short = tokensOf(shorter.name);
+  if (!short.length || long.length <= short.length) {
+    return false;
+  }
+  const atEnd = short.every((token, index) => long[long.length - short.length + index] === token);
+  const atStart = short.every((token, index) => long[index] === token);
+  if (!atEnd && !atStart) {
+    return false;
+  }
+  const extra = atEnd ? long.slice(0, long.length - short.length) : long.slice(short.length);
+  const said = commonWords([shorter.described]);
+  return extra.every((token) => said.has(token));
+}
+
+// A person's name without the note in brackets after it that says they are
+// dead, and whether it carried one: "Maerin (deceased)" is Maerin, dead. A
+// planner wrote the note into a cast member's name, the name was all that
+// said so, and a reader of the export met a living woman called
+// "(deceased)" (arc run 2026-12-26, F206). Whether somebody is dead is the
+// record's to say in every language (npc-state-logic.ts condition); this
+// reads the English note as an extra beside it, so a table in another
+// language is where every table was: the name as written, and alive until
+// the record says otherwise.
+const DEAD_NOTE = /\s*[([]\s*(?:dead|deceased|late|slain|killed)\s*[)\]]\s*$/i;
+
+export function withoutDeadNote(name: string): { name: string; dead: boolean } {
+  const whole = name.trim();
+  const bare = whole.replace(DEAD_NOTE, "").trim();
+  return bare && bare !== whole ? { name: bare, dead: true } : { name: whole, dead: false };
 }
 
 // The alias list a canonical row should carry after absorbing a variant.

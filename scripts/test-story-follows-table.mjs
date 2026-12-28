@@ -229,7 +229,8 @@ function inAct1() {
   assert.doesNotMatch(render, /^Stakes:/m);
   assert.doesNotMatch(render, /^Finale:/m, "nor a finale that never came");
   assert.doesNotMatch(render, /Captain Ivry|Reliquary Echo/, "nor the bosses of acts nobody will play");
-  assert.match(render, /sooner than planned; a sequel saga will be planned at the chapter break/);
+  assert.match(render, /This saga is over, sooner than planned\. Play the aftermath/);
+  assert.match(render, /nothing new is planned unless the party lead asks for it\. Open no new hook/, "an ended saga rests: no sequel is promised");
   assert.match(render, /The \[skipped\] beats never happened/);
 
   const chained = applySagaChain(ended, sequelArc(), "");
@@ -520,13 +521,20 @@ const baseUrl = `http://127.0.0.1:${server.address().port}/v1`;
 
 const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign, getCampaignById, setCampaignStatus, setStoryArc, updateStorySettings, allocateSeq } = await import("../src/lib/db/campaigns.ts");
-const { createSheet } = await import("../src/lib/db/sheets.ts");
+const { createSheet, getSheetById } = await import("../src/lib/db/sheets.ts");
 const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { insertCampaignMessage, listMessagesPage } = await import("../src/lib/db/messages.ts");
 const { listChapters, ensureOpenChapter } = await import("../src/lib/db/chapters.ts");
 const { createEncounter, endEncounter, insertEnemy, patchEnemyHp } = await import("../src/lib/db/encounters.ts");
-const { maybeCloseChapter } = await import("../src/lib/dm/chapter-close.ts");
-const { generateStoryArc } = await import("../src/lib/dm/arc.ts");
+const { maybeCloseChapter: sealChapter } = await import("../src/lib/dm/chapter-close.ts");
+const { chapterUpkeepSettled } = await import("../src/lib/dm/chapter-upkeep.ts");
+// The close as these checks read it: the chapter sealed, and what is written
+// about it behind play (its summary, its facts, the arc's refresh) landed.
+const maybeCloseChapter = async (campaignId, signals) => {
+  await sealChapter(campaignId, signals);
+  await chapterUpkeepSettled(campaignId);
+};
+const { continueStory, generateStoryArc } = await import("../src/lib/dm/arc.ts");
 
 const lead = createUser(`lead${randomBytes(3).toString("hex")}`, "x", { isAdmin: true });
 function play(campaignId, sheetId, lines) {
@@ -574,8 +582,19 @@ try {
     script.course = { antagonist: "defeated", stakes: "settled", acts: [{ act: 2, state: "moot" }, { act: 3, state: "moot" }, { act: 4, state: "moot" }], note: "The party slew Vicar Osseth in the undercroft and stilled the heart." };
     await maybeCloseChapter(game.id, { beatCompleted: false, manual: true });
 
+    // The saga is over and the story rests: no sequel is plotted or told
+    // until the party lead says the story goes on (story-ending.ts).
+    const rested = game.arc();
+    assert.equal(rested.saga.sagaIndex, 1);
+    assert.match(rested.saga.concluded, /slew Vicar Osseth/);
+    assert.equal(typeof rested.saga.rest.since, "number", "the saga rests from the line it ended on");
+    assert.equal(sent("sequel").length + sent("opening").length, 0, "nothing is plotted by itself");
+    assert.match(notes(game.id).join("\n"), /Act I, "The Quiet Parish", comes to a close, and with it the saga of "The Drowned Crown"/);
+    assert.doesNotMatch(notes(game.id).join("\n"), /begins/, "and no new act is announced over the ending");
+    assert.equal(await continueStory(game.id), true, "the lead says the story goes on");
+
     const after = game.arc();
-    assert.equal(after.saga.sagaIndex, 2, "the sequel was plotted at that close, with three acts of the old saga unplayed");
+    assert.equal(after.saga.sagaIndex, 2, "the sequel is plotted then, with three acts of the old saga unplayed");
     assert.equal(after.saga.title, "The Salt Regency");
     assert.match(after.saga.priorSagas[0].resolution, /slew Vicar Osseth/);
     assert.match(after.antagonist, /Regent Halvard/);
@@ -602,7 +621,7 @@ try {
     assert.equal(sent("course").length, 0, "one chapter after a turn, the check is not asked");
     assert.equal(game.arc().saga.sagaIndex, 2);
     assert.equal(game.arc().beats.some((beat) => beat.status === "skipped"), false);
-    ok("the villain falls in act 1: the saga ends there, the sequel is plotted, and the table hears both");
+    ok("the villain falls in act 1: the saga ends there and rests, and the sequel is plotted when the lead says the story goes on");
   }
 
   // ---- an overtaken plan -------------------------------------------------------------
@@ -633,6 +652,10 @@ try {
     const told = notes(game.id).join("\n");
     assert.match(told, /Act I, "The Quiet Parish", comes to a close\./);
     assert.match(told, /Act II, "The Salt Marsh", begins\./);
+    // An act's end is a milestone (src/lib/dm/story-xp.ts): the chapter paid
+    // its 30, and the act brings the level 1 hero the rest of level 2.
+    assert.equal(getSheetById(game.sheetId).xp, 300, "act 1 behind them, the hero has the experience for level 2");
+    assert.match(told, /The act's end brings Bram the experience for a new level: level up from your sheet\./);
     assert.equal(listChapters(game.id).find((chapter) => chapter.status === "open").act, 2, "the chapter that opens is in the new act");
     ok("an overtaken plan: the rest of the saga is plotted again at that close, and the next act begins");
   }
@@ -651,6 +674,9 @@ try {
     assert.equal(sent("course").length, 1, "the check is one call");
     assert.equal(sent("replot").length + sent("sequel").length, 0);
     assert.equal(after.saga.turnedAt, undefined);
+    // No act ended: the chapter's own slice and nothing more.
+    assert.equal(getSheetById(game.sheetId).xp, 30);
+    assert.doesNotMatch(notes(game.id).join("\n"), /The act's end brings/);
     ok("a plan that still fits is annotated and otherwise left as written");
   }
 
@@ -680,7 +706,9 @@ try {
     const fell = /Foes killed in a fight this chapter that share a name with a boss the plan is still saving: Vicar Osseth Ascendant \(the saga's final boss\)/;
     assert.match(sent("course")[0].user, fell, "the check is told who fell");
     assert.match(sent("refresh")[0].user, fell, "and so is the refresh");
-    assert.equal(game.arc().saga.sagaIndex, 2);
+    assert.equal(game.arc().saga.sagaIndex, 1);
+    assert.match(game.arc().saga.concluded, /killed Vicar Osseth/, "the saga is concluded where the villain died");
+    assert.ok(game.arc().saga.rest, "and rests there");
     ok("the saga's villain dies in act 1: the chapter closes on it and the refresh is told who fell");
   }
 

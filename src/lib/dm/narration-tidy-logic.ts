@@ -6,6 +6,7 @@
 
 import { namesPattern, textKey } from "../language/text-logic.ts";
 import { withoutOocLabels } from "./ooc-question.ts";
+import { withoutEngineTalk } from "./engine-talk-logic.ts";
 import { cutPieces, emphasisSpans, enoughLeft, QUOTE, quotedText, setPiece, speechMarkLeft, UNSPOKEN_MARKS, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 import { ARC_MARKER, DM_TOOL_NAME_PATTERN, withoutRollMarkers, withoutWithdrawnPassage } from "./tool-text.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
@@ -367,9 +368,12 @@ export function createOrphanCloserFilter() {
 // lines, tool talk and fight bookkeeping the table never read.
 // `party` are the party's characters by name, for the label a reply may open
 // on (withoutLineLabels).
+// The engine's words in the story's voice go first of all, while an
+// out-of-character answer still carries its label (engine-talk-logic.ts): it
+// may well speak of the rules.
 export function tableNarrationParts(parts: readonly string[], names: readonly string[], language: TableLanguage, party: readonly string[] = [], spelling: { names: readonly string[]; written: readonly string[] } = { names: [], written: [] }): string[] {
   return withoutRepeatedSentences(
-    parts.map((part) => withoutOrphanClosers(withoutForeignScript(withoutTableSelfTalk(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutCompanionLabel(withoutOocLabels(withoutWithdrawnPassage(part))), party)), names, language)), language), language, [...names, ...party, ...spelling.names], spelling.written))),
+    parts.map((part) => withoutOrphanClosers(withoutForeignScript(withoutTableSelfTalk(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutCompanionLabel(withoutOocLabels(withoutEngineTalk(withoutWithdrawnPassage(part), language))), party)), names, language)), language), language, [...names, ...party, ...spelling.names], spelling.written))),
   );
 }
 

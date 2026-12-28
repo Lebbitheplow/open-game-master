@@ -147,6 +147,11 @@ export const SERVER_FEATURES = {
   // the "Last session" card, `sessionRecap` on the home list, and `href` on
   // a bell row. An older host shows none of them.
   sessionRecaps: true,
+  // The story can end (src/lib/dm/story-ending.ts): `storyEnding` in the
+  // table's snapshot and the `story_ending` event, POST
+  // /api/campaigns/[id]/arc/ending for the lead's answer, and `rest` on the
+  // arc's saga. An older host plans a sequel by itself and asks nobody.
+  storyEnding: true,
   // "Bring in a new hero" for a player whose heroes have all fallen: the
   // seat doors let them in at a table that plays one character each, and
   // GET /sheet answers the level the replacement joins at
@@ -247,6 +252,11 @@ export const SERVER_FEATURES = {
   // older host strips the field unread and stages everyone the console's
   // "Not at this fight" named, so it stays hidden there.
   fightAbsent: true,
+  // Who was ready before a fight began (start_encounter's readied, arc run
+  // F141) and a buff cast again while it runs (cast_buff's renew, F112): an
+  // older host strips both unread, so the console's fields stay hidden there.
+  fightReadied: true,
+  castRenew: true,
   // A fight with the party inside a building (issue 743): the console's two
   // questions. An older host drops start_encounter's building unread and opens
   // the fight on open ground, so they stay hidden there.
@@ -433,6 +443,10 @@ export const SERVER_FEATURES = {
   // move waits on a watcher. An older host never holds a move, so nothing is
   // drawn there.
   turnHold: true,
+  // A short line said out of turn in a fight (src/lib/dm/fight-aside-logic.ts):
+  // the actions route takes a Say from a hero whose turn it is not. An older
+  // host answers 409, so the composer keeps Say shut off the turn there.
+  fightAside: true,
   // The owed picks on a character sheet (issue #833): POST
   // /api/campaigns/[id]/sheet/owed makes a pick the character's levels
   // earned and no level-up offered (a dragon ancestor, a favored enemy, a
@@ -626,6 +640,16 @@ export const SERVER_FEATURES = {
   // /api/campaigns/[id]/party/stash. An older host answers it with a 404, and
   // its shared pack loses a wand's charges, so the row is not drawn there.
   partyStash: true,
+  // A story plan that could not be written, said on the arc card (the
+  // arc-run fixes): GET /api/campaigns/[id]/arc answers with `planning` and
+  // `plotting`, and its POST takes {"action": "plan_next"}. An older host
+  // reads that POST as "regenerate", which throws the arc away, so the card
+  // offers "Plan the next act now" only on a host that says this.
+  storyPlanStatus: true,
+  // A split party put back together by whoever steers the story (arc run
+  // 2026-12-26): POST /api/campaigns/[id]/party/gather. An older host
+  // answers it with a 404, so the banner that offers it is not drawn there.
+  partyGather: true,
   // The creators' tools: Adjust on an item or a spell (its data's `adjust`
   // and `adjustBase`, which an older host's save drops unread, so the picks
   // could not be taken off again), an entry's earlier versions

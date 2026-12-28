@@ -13,6 +13,7 @@
 // A person at the console keeps a free hand, as with every correction
 // (src/lib/dm/enemy-turn-order.ts is the same rule for enemies).
 
+import type { CampaignMessage } from "@/lib/db/messages";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getCampaignById } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
@@ -37,7 +38,7 @@ import { keptWordReading, readWords } from "@/lib/dm/player-word-read";
 import { LEAD_NOTE_PREFIX } from "@/lib/campaign-types";
 import { ENGLISH_ENDS_TURN, englishEndsTurn } from "@/lib/dm/claims-logic";
 import { onlyEndsTurn, turnEndInWords } from "@/lib/dm/turn-end-words-logic";
-import { words as wordsOf } from "@/lib/language/text-logic";
+import { textKey, words as wordsOf } from "@/lib/language/text-logic";
 
 // The character's own words since the DM last spoke, table talk and
 // reactions aside. A reaction card answers a hit in somebody else's turn
@@ -343,7 +344,10 @@ export function moveUnstated(campaignId: string, actor: Pick<DmTurn, "actor"> | 
   const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
   const said = lines.map((line) => ({ content: line.content, card: null }));
   const clock = getClock(campaignId);
-  if (clock.travelPace || clock.journey || ridingAboard(clock) || namesPlace(said, place, getCurrentLocation(campaignId)?.name ?? "")) {
+  const here = getCurrentLocation(campaignId)?.name ?? "";
+  // A move to the place the party stands in walks nobody anywhere: it is how
+  // a split party is put together again (party-split-logic.ts EVERYONE).
+  if (clock.travelPace || clock.journey || ridingAboard(clock) || (Boolean(here) && textKey(place) === textKey(here)) || namesPlace(said, place, here)) {
     return null;
   }
   const held = english ? statesNoGoing(said) : keptWordReading(campaign, lines.map((line) => line.content).join("\n\n"))?.moves === false;
@@ -471,6 +475,13 @@ export function lastNarration(campaignId: string): { content: string; createdAt:
   const messages = listRecentMessages(campaignId, 50);
   const last = messages[messages.findLastIndex(isNarration)];
   return last ? { content: last.content, createdAt: last.createdAt } : null;
+}
+
+// The character's player's own lines since the DM last spoke, each with the
+// card it came on: what a tool reads to tell whether the player asked for
+// what the call does (cast-buff.ts: a spell cast again).
+export function linesThisTurn(campaignId: string, characterId: string, until?: string): Array<{ content: string; intent?: CampaignMessage["intent"] | null }> {
+  return ownWordsSinceDm(campaignId, characterId, until).map((message) => ({ content: message.content, intent: message.intent ?? null }));
 }
 
 // What the character's player wrote since the DM last spoke, table talk

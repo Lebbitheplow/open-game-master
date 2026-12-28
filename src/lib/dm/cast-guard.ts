@@ -25,6 +25,11 @@
 // module reads the live state and writes the spend. It must not import
 // mutations.ts (which imports it).
 
+import { findingAnswer } from "@/lib/dm/finding-spells";
+import { tableNoteSeq } from "@/lib/dm/narration-slot";
+import { insertCampaignMessage } from "@/lib/db/messages";
+import { publishWithSeq } from "@/lib/events";
+import { ownBudget } from "@/lib/dm/gear-store";
 import { READING_THOUGHTS, isSuggestion, readsThoughts } from "@/lib/dm/read-thoughts";
 import { clearCastMarks, factsAsCast, settleTwin } from "@/lib/dm/mt-srd-metamagic";
 import { boonAtCast } from "@/lib/dm/ar-ws-lunar-boons";
@@ -67,10 +72,10 @@ import { concentratesAtSlot } from "@/lib/srd/spell-duration";
 import { conditionTurnShape } from "@/lib/srd/condition-effects";
 import { canAct } from "@/lib/dm/can-act";
 import { companionQuestionRefusal, heldByCompanion } from "@/lib/dm/companion-question";
-import { heldTurnRefusal } from "@/lib/dm/held-turn";
+import { heldTurnRefusal, ownTurnOf } from "@/lib/dm/held-turn";
 import { attacksAllowedFor, budgetFor, markReactionUsed, storeBudget } from "@/lib/dm/turn-budget";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
-import { droppedLine, setConcentration } from "@/lib/dm/concentration";
+import { breakConcentration, droppedLine, setConcentration } from "@/lib/dm/concentration";
 import { repeatSpell } from "@/lib/dm/cast-repeat";
 import { stormOverhead } from "@/lib/dm/cast-storm";
 import { beginWithSlotTool, castingRoundsOf, castingTimeWords, completedCastingOf, failLine } from "@/lib/dm/long-casting-logic";
@@ -94,8 +99,7 @@ import {
   MANTLE_OF_MAJESTY,
   type BonusCast,
   type OpenCast,
-  type SlotPlan,
-} from "@/lib/dm/cast-rules";
+  type SlotPlan, weaponToStow } from "@/lib/dm/cast-rules";
 import type { TurnBudget } from "@/lib/dm/action-budget";
 import { paidByManualTick } from "@/lib/dm/manual-ticks";
 import { reactionRefusal } from "@/lib/dm/reaction-gate";
@@ -363,6 +367,32 @@ function planTurn(
   return { kind: "free" };
 }
 
+// Stow and cast: the weapon leaves the hand on the sheet's rows, the table is
+// told, and the turn's one free object interaction is what it cost. Null
+// when the weapon is no longer in hand on those rows.
+function putAwayToCast(
+  campaign: Campaign,
+  sheet: CharacterSheet,
+  rows: CharacterSheet["equipment"],
+  stow: { name: string },
+  spell: string,
+): { equipment: CharacterSheet["equipment"]; stowed: string; interaction: NonNullable<TurnBudget["interaction"]> } | null {
+  const at = rows.findLastIndex((item) => item.equipped === true && item.name === stow.name);
+  if (at < 0) {
+    return null;
+  }
+  // Said to the table too: the sheet changes under the player's eyes, and
+  // some of the tools that cast copy only their own fields of the result.
+  const seq = tableNoteSeq(campaign.id);
+  const line = insertCampaignMessage({ campaignId: campaign.id, seq, authorType: "system", glyph: "system-party", content: `${sheet.name} puts ${stow.name} away to cast ${spell}.` });
+  publishWithSeq(campaign.id, seq, "message_added", { message: line });
+  return {
+    equipment: rows.map((item, index) => (index === at ? { ...item, equipped: false } : item)),
+    stowed: `${sheet.name} puts ${stow.name} away to free a hand for the spell: their free object interaction this turn. It is no longer in hand; drawing it again is next turn's interaction.`,
+    interaction: { what: stow.name, weapons: 1 },
+  };
+}
+
 // Casts a named spell for `sheet`, or spends a nameless slot. The sheet is
 // the fresh pre-cast state.
 export function castSpell(
@@ -615,11 +645,30 @@ export function castSpell(
   // invocation that says so, an Archdruid's druid spells without the voice,
   // the gestures or a free material (cast-rules.ts componentsAsCast).
   // The Hand's spell cards ask castComponents too (hand-spells.ts).
-  const made = castComponents(sheet, facts, grant, extras);
+  // Full hands never stop a spell outside a fight; in one, on the caster's
+  // own turn with the free object interaction unspent, a weapon is put away
+  // first (cast-rules.ts weaponToStow), at the spend below. A reaction has
+  // no object interaction, so its hands are as they are.
+  const asHeld = castComponents(sheet, facts, grant, extras, { handsFree: !inFight });
+  const handsOnly = inFight && asHeld.problem !== null && castComponents(sheet, facts, grant, extras, { handsFree: true }).problem === null;
+  // A spell cast into a bead or a ring is cast like any other (the Hand's
+  // Arcane Abeyance card stays open on the same terms, hand-spells.ts), and
+  // so is one whose casting is held across turns.
   // Sorcery points in place of the slot (Eyes of the Dark's Darkness, Psionic
   // Sorcery's spells: ar-ws-points-cast.ts says when they pay). A psionic
   // spell they pay for is cast with no component, so none is asked of it.
   const pointsOffer = input.ritual || input.storing ? null : pointsOfferFor(sheet, engine, facts, input.level);
+  // Nothing is put away for a casting that asks no hand as it stands: a
+  // psionic spell the points pay for with both hands full, as before the
+  // stow existed, and any spell while The Rite Completed lasts (below).
+  const noHandAsked =
+    (pointsOffer?.bare === true && pointsPayFirst(campaign.id, sheet, pointsOffer, asHeld, { inFight, units: input.units }) && !("error" in pointsPlan(sheet, name, pointsOffer))) ||
+    (riteCompleted(sheet) && !asHeld.facts?.material);
+  const stow =
+    handsOnly && !noHandAsked && !reactionTime && encounter && ownTurnOf(encounter, sheet.id) && !ownBudget(encounter, sheet)?.interaction
+      ? weaponToStow(sheet)
+      : null;
+  const made = stow ? castComponents(sheet, facts, grant, extras, { handsFree: true }) : asHeld;
   const byPoints = pointsPayFirst(campaign.id, sheet, pointsOffer, made, { inFight, units: input.units });
   const components = byPoints && pointsOffer?.bare ? { facts: bareFacts(facts), problem: null } : made;
   const castFacts = components.facts;
@@ -807,8 +856,15 @@ export function castSpell(
     if (swift) {
       spendSwiftRitual(campaign, sheet.id);
     }
-    const spent = turn.kind === "budget" ? { budget: turn.budget, ...(turn.note ? { note: turn.note } : {}) } : null;
-    return beginHeldCasting(campaign, turnId, sheet, encounter, spent, { name, facts, slotLevel, ritual: Boolean(input.ritual), rounds: holdRounds, ...(input.storing ? { storing: input.storing } : {}) });
+    // The weapon goes away as the casting begins: its gestures last as long
+    // as it does.
+    const away = stow ? putAwayToCast(campaign, sheet, sheet.equipment, stow, name) : null;
+    if (away) {
+      patchSheet(sheet.id, { equipment: away.equipment });
+    }
+    const spent = turn.kind === "budget" ? { budget: away ? { ...turn.budget, interaction: away.interaction } : turn.budget, ...(turn.note ? { note: turn.note } : {}) } : null;
+    const begun = beginHeldCasting(campaign, turnId, sheet, encounter, spent, { name, facts, slotLevel, ritual: Boolean(input.ritual), rounds: holdRounds, ...(input.storing ? { storing: input.storing } : {}) });
+    return away && !("error" in begun) ? { ...begun, stowed: away.stowed } : begun;
   }
 
   // ---- the spend: nothing below refuses ----
@@ -827,6 +883,14 @@ export function castSpell(
     patch.spellcasting = spellcastingAfter(sheet, slot);
   }
   Object.assign(patch, materialPatch(sheet, material, result));
+  const away = stow ? putAwayToCast(campaign, sheet, patch.equipment ?? sheet.equipment, stow, name) : null;
+  if (away) {
+    patch.equipment = away.equipment;
+    result.stowed = away.stowed;
+    if (turn.kind === "budget") {
+      turn.budget = { ...turn.budget, interaction: away.interaction };
+    }
+  }
   if (readFree) {
     const cleared = removeConditions(patch.conditions ?? sheet.conditions, (patch.conditionMeta ?? sheet.conditionMeta) as ConditionMetaMap, [READING_THOUGHTS]);
     patch.conditions = cleared.conditions;
@@ -1025,6 +1089,18 @@ export function castSpell(
     }
   }
 
+  // Cast anew, the spell a caster already concentrates on ends as the new
+  // casting begins. Left standing, the casting's own minutes on the clock (a
+  // ritual's ten) ran the first one out, and the table read "Detect Magic
+  // has run its course" straight after the ritual that cast it (arc run
+  // 2026-12-26, #83).
+  const takesMinutes = !completing && (Boolean(input.ritual) || typeof facts?.castingTime === "number");
+  if (takesMinutes && !input.storing && textKey(getSheetById(sheet.id)?.concentratingOn ?? "") === textKey(name)) {
+    if (breakConcentration(campaign, turnId, sheet.id, `${name} was cast again`)) {
+      result.droppedConcentration = droppedLine(name, name);
+    }
+  }
+
   // A completing casting's time went by in the fight's rounds, not on the clock.
   if (input.ritual && !completing) {
     // Ten minutes longer than the spell's own casting time, unless Awakened
@@ -1069,6 +1145,11 @@ export function castSpell(
   }
   // Contact Other Plane's toll on its caster (spell-self.ts).
   Object.assign(result, casterCost(campaign, sheet, engine, name));
+  // What a spell of finding tells its caster, and what the narration owes
+  // them for it: Detect Magic's schools (finding-spells.ts).
+  if (!input.storing) {
+    Object.assign(result, findingAnswer(campaign, engine, (spell) => spellSchoolFor(spell, authors)));
+  }
   // A travel spell leaves its passage for the next move_party, a ward or a
   // sanctuary (src/lib/dm/magic-passage.ts).
   if (!input.storing && (via === "slot" || via === "buff")) {

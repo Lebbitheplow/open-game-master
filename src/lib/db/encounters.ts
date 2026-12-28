@@ -139,6 +139,9 @@ export type Encounter = {
   // (src/lib/dm/foe-return.ts, issue #667). Null while it runs, and on a
   // fight that ended before it was kept.
   endedInstant: number | null;
+  // How it ended, in the words end_encounter's reason gave; "" when none
+  // were given, and on a fight the server closed itself.
+  endReason: string;
   // The place the party stood at when it began (locations.id); null at a
   // table with no place on record, and on a fight from before it was kept.
   locationId: string | null;
@@ -244,6 +247,7 @@ type EncounterRow = {
   legendary_json: string | null;
   summary_json: string | null;
   ended_instant?: number | null;
+  end_reason?: string | null;
   location_id?: string | null;
   turn_since?: number | null;
   created_at: string;
@@ -350,6 +354,7 @@ function mapEncounter(row: EncounterRow): Encounter {
     summary: row.summary,
     summaryCard: parseJson<EncounterSummary | null>(row.summary_json ?? "null", null),
     endedInstant: typeof row.ended_instant === "number" ? row.ended_instant : null,
+    endReason: row.end_reason ?? "",
     locationId: row.location_id || null,
     ...(typeof row.turn_since === "number" ? { turnSince: row.turn_since } : {}),
     createdAt: row.created_at,
@@ -478,6 +483,23 @@ export function getActiveEncounter(campaignId: string): Encounter | null {
     )
     .get(campaignId) as EncounterRow | undefined;
   return row ? mapEncounter(row) : null;
+}
+
+// The fight's ammunition tally alone, for a writer that holds no fresh copy
+// of the whole encounter (src/lib/dm/ally-thrown.ts marks a thrown weapon in
+// the middle of an attack, whose other steps save the turn's budget).
+export function setEncounterAmmoSpent(id: string, tally: Encounter["ammoSpent"]) {
+  getDatabase().prepare(`UPDATE encounters SET ammo_spent_json = ?, updated_at = ? WHERE id = ?`).run(JSON.stringify(tally), nowIso(), id);
+}
+
+// When the campaign's last fight ended, or null when it has had none: what
+// a roll is older or newer than (src/lib/dm/encounter-open.ts carryHides
+// reads a hide made since).
+export function getLastFightEndTime(campaignId: string): string | null {
+  const row = getDatabase()
+    .prepare(`SELECT updated_at FROM encounters WHERE campaign_id = ? AND status = 'ended' ORDER BY updated_at DESC LIMIT 1`)
+    .get(campaignId) as { updated_at?: string } | undefined;
+  return row?.updated_at ?? null;
 }
 
 // The fight that closed last, for a call that arrives after the server has
@@ -636,6 +658,14 @@ export function endEncounter(id: string, outcome: string, endedInstant?: number)
     .run(outcome.slice(0, 60), endedInstant ?? null, nowIso(), id);
 }
 
+// The story's words for how a fight ended, kept with it once it is over.
+export const END_REASON_MAX = 300;
+
+export function setEncounterEndReason(id: string, reason: string) {
+  keepRow("encounters", id);
+  getDatabase().prepare(`UPDATE encounters SET end_reason = ? WHERE id = ?`).run(reason.trim().slice(0, END_REASON_MAX), id);
+}
+
 // The size on a mount's block, for its rider's row.
 function pairSizeOf(mountId: string): { pairSize?: string } {
   const row = getDatabase().prepare(`SELECT stat_json FROM encounter_enemies WHERE id = ?`).get(mountId) as { stat_json?: string } | undefined;
@@ -758,6 +788,22 @@ export function slainFoeNames(campaignId: string, since: string): string[] {
       `SELECT enemy.display_name AS name FROM encounter_enemies enemy
        JOIN encounters fight ON fight.id = enemy.encounter_id
        WHERE fight.campaign_id = ? AND fight.kind = 'fight' AND fight.updated_at >= ? AND enemy.status = 'dead'`,
+    )
+    .all(campaignId, since) as Array<{ name: string }>;
+  return rows.map((row) => row.name);
+}
+
+// The foes of the fights that ended since `since` and were worth
+// experience, by the names they fought under: what a later award's reason is
+// read against, so a fight the server paid is not paid again under its foes'
+// names (src/lib/dm/story-xp.ts). An ally on the board is worth none and is
+// not among them.
+export function listPaidFoeNames(campaignId: string, since: string): string[] {
+  const rows = getDatabase()
+    .prepare(
+      `SELECT enemy.display_name AS name FROM encounter_enemies enemy
+       JOIN encounters fight ON fight.id = enemy.encounter_id
+       WHERE fight.campaign_id = ? AND fight.kind = 'fight' AND fight.status = 'ended' AND fight.updated_at >= ? AND enemy.xp > 0`,
     )
     .all(campaignId, since) as Array<{ name: string }>;
   return rows.map((row) => row.name);

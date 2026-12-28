@@ -54,6 +54,30 @@ test("beating the DC by 5 warms; missing by 5 sours; the middle holds", () => {
   assert.equal(middling.attitude, "indifferent");
 });
 
+// Arc run 2026-12-26, F25: a hero put both fists on an alderman's table,
+// rolled 20 against DC 15, and the alderman became "friendly".
+test("a threat that works makes them comply and never warms them; a decisive one is resented, and a decisive miss sours as any other", () => {
+  const cowed = resolveSocialCheck(20, "indifferent", "intimidation");
+  assert.equal(cowed.success, true);
+  assert.equal(cowed.complies, true);
+  assert.equal(cowed.resented, true);
+  assert.equal(cowed.shifted, false);
+  assert.equal(cowed.direction, null);
+  assert.equal(cowed.attitude, "indifferent");
+
+  const barely = resolveSocialCheck(15, "indifferent", "intimidation");
+  assert.deepEqual([barely.complies, barely.resented, barely.attitude], [true, false, "indifferent"]);
+
+  const called = resolveSocialCheck(9, "indifferent", "intimidation");
+  assert.deepEqual([called.success, called.complies, called.direction, called.attitude], [false, false, "down", "hostile"]);
+
+  // Words still warm, and only a threat complies.
+  for (const approach of ["persuasion", "deception"]) {
+    const won = resolveSocialCheck(20, "indifferent", approach);
+    assert.deepEqual([won.direction, won.attitude, won.complies, won.resented], ["up", "friendly", false, false], approach);
+  }
+});
+
 test("a decisive result at an end does not report a phantom shift", () => {
   const alreadyFriendly = resolveSocialCheck(30, "friendly");
   assert.equal(alreadyFriendly.shifted, false);

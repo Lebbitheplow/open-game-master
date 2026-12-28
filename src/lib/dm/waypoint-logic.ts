@@ -4,7 +4,7 @@
 // every branch; waypoint-tick.ts wraps this with the campaign and the
 // model.
 
-import type { ArcBeat, StoryArc, Waypoint, WaypointKind } from "./arc-logic.ts";
+import { completeBeat, currentAct, type ArcBeat, type StoryArc, type Waypoint, type WaypointKind } from "./arc-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { stems } from "../language/language.ts";
 
@@ -23,6 +23,136 @@ export function beatGated(beat: ArcBeat | null | undefined): boolean {
 export function activeBeat(arc: StoryArc): { beat: ArcBeat; number: number } | null {
   const index = arc.beats.findIndex((beat) => beat.status === "active");
   return index < 0 ? null : { beat: arc.beats[index], number: index + 1 };
+}
+
+// ---- the arc credits what happened, whenever it happened ----
+//
+// A table found the journal, read the letter and destroyed the guardian two
+// beats before the plan reached them (arc run of 2026-12-26). Only the
+// [NOW] beat's steps could tick, so the beats ahead stayed open, the GM was
+// told for hours that the journal was still to find, and it invented a
+// second one. The steps of every beat of the act in play still to settle
+// tick when the thing happens, and a beat whose steps are all ticked is
+// done, [NOW] or ahead.
+
+// The beats of the act in play that are not settled yet, in order: [NOW]
+// and the ones ahead of it. A later act's beats are not among them: its
+// plan is still a sketch, or prep nobody has reached.
+export function openActBeats(arc: StoryArc): Array<{ beat: ArcBeat; number: number }> {
+  const act = currentAct(arc);
+  return arc.beats.flatMap((beat, index) =>
+    beat.act === act && (beat.status === "active" || beat.status === "pending") ? [{ beat, number: index + 1 }] : [],
+  );
+}
+
+// A beat written with steps, every one of them ticked. A beat written with
+// none is settled the old way, by complete_beat or the yes/no judge.
+export function tickedOut(beat: ArcBeat | null | undefined): boolean {
+  return Boolean(beat?.waypoints?.length) && beat!.waypoints!.every((waypoint) => waypoint.done);
+}
+
+// Closes every beat of the act in play whose steps are all ticked, in order,
+// several at once when play ran ahead of the plan. Returns the arc and the
+// numbers closed (none, and the same arc, when nothing was ready).
+export function closeTickedBeats(arc: StoryArc): { arc: StoryArc; closed: number[] } {
+  let next = arc;
+  const closed: number[] = [];
+  for (const { beat, number } of openActBeats(arc)) {
+    if (!tickedOut(beat)) {
+      continue;
+    }
+    const advanced = completeBeat(next, number);
+    if (advanced) {
+      next = advanced.arc;
+      closed.push(number);
+    }
+  }
+  return { arc: next, closed };
+}
+
+// A piece of the act's play: one paragraph of one message, with who wrote it.
+export type RecordPassage = { seq: number; who: string; text: string };
+
+// A message cut into passages a judge can be handed: its paragraphs, and a
+// long paragraph in runs of whole sentences. `chars` bounds each.
+export function passagesOf(message: { seq: number; who: string; content: string }, chars = 420): RecordPassage[] {
+  const out: RecordPassage[] = [];
+  for (const paragraph of message.content.split(/\n+/)) {
+    const trimmed = paragraph.trim();
+    if (!trimmed) {
+      continue;
+    }
+    if (trimmed.length <= chars) {
+      out.push({ seq: message.seq, who: message.who, text: trimmed });
+      continue;
+    }
+    let run = "";
+    for (const sentence of trimmed.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) ?? [trimmed]) {
+      if (run && run.length + sentence.length > chars) {
+        out.push({ seq: message.seq, who: message.who, text: run.trim() });
+        run = "";
+      }
+      run += sentence;
+    }
+    if (run.trim()) {
+      out.push({ seq: message.seq, who: message.who, text: run.trim().slice(0, chars * 2) });
+    }
+  }
+  return out;
+}
+
+// For each step, the passages of the act's record that share most of its
+// words, best first: how a judge reads a whole act without being handed all
+// of it. Words are compared as stems in the table's language with its
+// function words dropped (src/lib/language), and a rare word counts for more
+// than one the whole act is full of, so "Maerin's last letter hidden inside
+// her own spellbook" finds the scene with the letter and the spellbook, not
+// every line that names Ilvane. A passage has to share two of the step's
+// words (one, for a step of a single word) to be offered at all.
+export function passagesForSteps(
+  steps: readonly string[],
+  record: readonly RecordPassage[],
+  language: TableLanguage,
+  perStep = 2,
+): RecordPassage[][] {
+  if (!steps.length || !record.length) {
+    return steps.map(() => []);
+  }
+  const stemmed = record.map((passage) => new Set(stems(passage.text, language)));
+  const seenIn = new Map<string, number>();
+  for (const set of stemmed) {
+    for (const stem of set) {
+      seenIn.set(stem, (seenIn.get(stem) ?? 0) + 1);
+    }
+  }
+  const weight = (stem: string) => Math.log(1 + record.length / (seenIn.get(stem) ?? 1));
+  return steps.map((step) => {
+    const wanted = [...new Set(stems(step, language))];
+    const needed = Math.min(2, wanted.length);
+    if (!needed) {
+      return [];
+    }
+    const scored: Array<{ at: number; score: number }> = [];
+    stemmed.forEach((set, at) => {
+      const shared = wanted.filter((stem) => set.has(stem));
+      if (shared.length >= needed) {
+        scored.push({ at, score: shared.reduce((sum, stem) => sum + weight(stem), 0) });
+      }
+    });
+    scored.sort((a, b) => b.score - a.score || record[a.at].seq - record[b.at].seq);
+    const picked: RecordPassage[] = [];
+    for (const { at } of scored) {
+      // One passage a message: two paragraphs of one scene say one thing.
+      if (picked.some((passage) => passage.seq === record[at].seq)) {
+        continue;
+      }
+      picked.push(record[at]);
+      if (picked.length >= perStep) {
+        break;
+      }
+    }
+    return picked;
+  });
 }
 
 // What a tool call says the party just did, in waypoint terms. Names are

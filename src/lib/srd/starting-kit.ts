@@ -212,19 +212,110 @@ export function resolveKit(
   return { items, choices: { options, picks }, problems };
 }
 
+type Carried = ReadonlyArray<{ name: string; qty?: number }>;
+
+// How many of each thing a sheet carries, by name.
+function carriedCounts(carried: Carried): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const item of carried) {
+    counts.set(textKey(item.name), (counts.get(textKey(item.name)) ?? 0) + Math.max(1, item.qty ?? 1));
+  }
+  return counts;
+}
+
+// The choices a sheet's own gear makes, for a request that made none. A
+// character posted without kitChoices (the API, an agent, a file) was read as
+// the book's first option on every line, so a Life cleric's chain mail and
+// warhammer, both options of the cleric's own kit, were bought gear: "costs
+// 90 gp beyond the starting kit" (arc run, F4). Each line takes the option
+// most of whose pieces the sheet carries, among those the character may take,
+// and the book's first when nothing on the line is carried or two fit alike;
+// an open slot takes a carried weapon that fits it. What one line takes is
+// not counted again for the next.
+export function kitChoicesFromGear(kit: ClassKit, carried: Carried, who: KitTraining): KitChoices {
+  const left = carriedCounts(carried);
+  const options: number[] = [];
+  const picks: string[] = [];
+  const fitting = (slot: KitSlot, taken: Set<string>) =>
+    slotChoices(slot).find((name) => (left.get(textKey(name)) ?? 0) > 0 && !taken.has(textKey(name)));
+  for (const line of kit.lines) {
+    let chosen = 0;
+    let most = 0;
+    line.options.forEach((option, index) => {
+      if (!optionAllowed(option, who)) {
+        return;
+      }
+      const taken = new Set<string>();
+      const slots = (option.slots ?? []).filter((slot) => {
+        const name = fitting(slot, taken);
+        if (name) {
+          taken.add(textKey(name));
+        }
+        return Boolean(name);
+      }).length;
+      const held = option.items.filter((item) => (left.get(textKey(item.name)) ?? 0) > 0).length + slots;
+      if (held > most) {
+        most = held;
+        chosen = index;
+      }
+    });
+    const option = line.options[chosen];
+    options.push(chosen);
+    for (const item of option.items) {
+      left.set(textKey(item.name), (left.get(textKey(item.name)) ?? 0) - item.qty);
+    }
+    for (const slot of option.slots ?? []) {
+      const name = fitting(slot, new Set()) ?? slot.default;
+      left.set(textKey(name), (left.get(textKey(name)) ?? 0) - 1);
+      picks.push(name);
+    }
+  }
+  return { options, picks };
+}
+
+// What to say when a new character's gear costs more than its purse and a
+// piece of it is an option of the class's own kit that the choices did not
+// take: which line, which option, and the value that takes it. The refusal
+// named a price and never the option it wanted (F4).
+export function kitOptionHints(kit: ClassKit, choices: KitChoices, carried: Carried, who: KitTraining, className = "class"): string[] {
+  const held = carriedCounts(carried);
+  const hints: string[] = [];
+  kit.lines.forEach((line, at) => {
+    const taken = line.options[choices.options[at] ?? 0] ?? line.options[0];
+    const given = new Set(taken.items.map((item) => textKey(item.name)));
+    line.options.forEach((option, index) => {
+      const piece = option === taken ? undefined : option.items.find((item) => (held.get(textKey(item.name)) ?? 0) > 0 && !given.has(textKey(item.name)));
+      if (!piece) {
+        return;
+      }
+      hints.push(
+        optionAllowed(option, who)
+          ? `${piece.name} is free as the ${className}'s starting equipment "${option.label}", in place of "${taken.label}": send kitChoices with options[${at}] set to ${index} to take it.`
+          : `${piece.name} is the ${className}'s starting equipment "${option.label}", which goes only to a character trained for it.`,
+      );
+    });
+  });
+  return hints;
+}
+
 // The kit a class starts with for a caller that holds a class row: its
 // table when it has one, and for a class no table describes (a content
 // pack's own) the weapons and armor its training suggests, as before.
+// `carried`: the gear of the sheet being judged, which answers the kit's
+// choices when the request sent none (kitChoicesFromGear).
 export function startingKitFor(
   klass: { id: string; armor: string[]; weapons: string[] },
   sent: Partial<KitChoices> | null | undefined,
   subclass = "",
   className?: string,
+  carried?: Carried,
 ): ResolvedKit & { tabled: boolean } {
   const kit = classKitFor(klass.id);
   if (kit) {
+    const who = { armor: klass.armor, weapons: klass.weapons, subclass };
+    const unanswered = !sent?.options?.length && !sent?.picks?.length;
     return {
-      ...resolveKit(kit, sent, { armor: klass.armor, weapons: klass.weapons, subclass }, className ?? klass.id),
+      ...resolveKit(kit, unanswered && carried?.length ? kitChoicesFromGear(kit, carried, who) : sent, who, className ?? klass.id),
       tabled: true,
     };
   }

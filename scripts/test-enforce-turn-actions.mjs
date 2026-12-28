@@ -361,7 +361,7 @@ await test("An improvised action is never a bonus action.", async () => {
 // line, never a player's words.
 const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
 const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
-const { unshownWords } = await import("../src/lib/dm/improvise-logic.ts");
+const { readScene, sceneRefusal } = await import("../src/lib/dm/improvise-logic.ts");
 const { allocateSeq, latestSeq } = await import("../src/lib/db/campaigns.ts");
 const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { claimNarrationSeq, narrationShown, takeNarrationSlot } = await import("../src/lib/dm/narration-slot.ts");
@@ -586,9 +586,102 @@ await test("The scene is the narration since the party came to this place, the a
 
 await test("Every table compares the scene's words by its own stems: corda finds corde, and a tenda no one narrated is not there.", () => {
   const riva = ["Il goblin si infila nella tenda mezza crollata; le corde di tensione sono tese ai tuoi piedi."];
-  assert.deepEqual(unshownWords("la corda della tenda", riva, "italian"), []);
-  assert.deepEqual(unshownWords("la tenda", ["Il goblin è sulla riva spoglia: solo fango e canne."], "italian"), ["tenda"]);
-  assert.deepEqual(unshownWords("the", riva, "english"), ["the"], "stop words alone name nothing");
+  const read = (quoted, narration, language) => readScene(quoted, { narration, carried: [], present: [], language });
+  assert.equal(read("la corda della tenda", riva, "italian").holds, true);
+  const bare = read("la tenda", ["Il goblin è sulla riva spoglia: solo fango e canne."], "italian");
+  assert.equal(bare.holds, false);
+  assert.deepEqual(bare.unshown, ["tenda"]);
+  const stop = read("the", riva, "english");
+  assert.equal(stop.holds, false, "stop words alone name nothing");
+  assert.deepEqual(stop.unshown, ["the"]);
+});
+
+// The arc run of 2026-12-26 (F162, F193): the two refusals the table lost its
+// best moments to, word for word, and the narration that had set them up.
+const NAVE = [
+  "The Dry Nave",
+  "Pip's turn. The tide-relic sits heavy at his back, and Tobin's shout still hangs in the water: the tag, the divers' tag. Ilvane kneels on Osseth's mark with the rite half-spoken, Guidance warm on her shoulder, and the Tidefather's faceless head swings toward the altar to listen to a prayer it does not know.",
+  "Twenty-five feet of movement, an arrow nocked, and a small brass tag that belongs to the people who went down long before the chapel sank.",
+];
+const SHINGLE = [
+  "Harrowmere waterfront",
+  "Pip closes in to look, and his hand finds a bulge beneath the thrall's ribs, a knot of cloth and metal sewn under the skin. A nest.",
+  "It is holding her too, and she is holding it. Neither of them gives. Pip is fifty feet back with his bow, Tobin twenty out, Ilvane further still.",
+];
+const NAVE_FOLK = ["Pip Tansy", "Ilvane Merrow", "Tobin Brackenhelm", "Grusha Ashtusk", "Vesh", "The Tidefather"];
+const SHINGLE_FOLK = ["Pip Tansy", "Ilvane Merrow", "Tobin Brackenhelm", "Grusha Ashtusk", "Vesh", "The thrall in Orsk's face"];
+const PIP_PACK = ["Rapier", "Shortbow", "Thieves' Tools", "tide-relic", "Crowbar", "Rope, Hempen (50 feet)"];
+
+await test("The scene holds the thing when the narration shows it or the character carries it: their own verbs, tools and manner are never asked for (the run's three refused climax calls).", () => {
+  const nave = (quoted) => readScene(quoted, { narration: NAVE, carried: PIP_PACK, present: NAVE_FOLK, language: "english" });
+  for (const quoted of [
+    "the tide-relic slammed onto Osseth's altar mark under Ilvane's hand while she reads the rite",
+    "Pip slams the tide-relic down on Osseth's altar mark, under Ilvane's hand, while she reads the rite",
+    "Pip skids in on his knees and slams the tide-relic down on Osseth's mark, under Ilvane's hand",
+  ]) {
+    const reading = nave(quoted);
+    assert.equal(reading.holds, true, `refused: ${quoted} (${JSON.stringify(reading)})`);
+    assert.ok(reading.held.some((word) => /tide-relic/.test(word)), "the relic is his own");
+  }
+  const thrall = readScene("thieves' tools worked into the nest under the pinned thrall's ribs to pull the brass anchor out", { narration: SHINGLE, carried: PIP_PACK, present: SHINGLE_FOLK, language: "english" });
+  assert.equal(thrall.holds, true, JSON.stringify(thrall));
+  assert.ok(thrall.shown.includes("nest") || thrall.shown.includes("ribs"), JSON.stringify(thrall));
+  // A thing named as a thing needs one word of it shown, whatever the model
+  // adds to it.
+  assert.equal(readScene("the heavy shelf", { narration: ["A shelf of jars leans beside the goblin."], carried: [], present: ["Goblin"], language: "english" }).holds, true);
+});
+
+await test("What must still be refused: a thing nobody narrated, whoever stands near it and whatever verb the narration happens to share.", () => {
+  const bank = ["The goblin stands in the open on the bare riverbank; around you there is nothing but mud and reeds.", "The goblin cuts at the air.", "It falls back a step."];
+  const read = (quoted, carried = []) => readScene(quoted, { narration: bank, carried, present: ["Brom", "Goblin"], language: "english" });
+  // The creature is there, and is not the thing used.
+  assert.equal(read("the chandelier above the goblin").holds, false);
+  assert.equal(read("the tent's guy ropes").holds, false);
+  // A sentence is not shown by one verb the narration also used.
+  const sentence = read("cuts the guy ropes so the tent falls on the goblin");
+  assert.equal(sentence.holds, false, JSON.stringify(sentence));
+  // Nor is the character's own name, or their body, a thing of the scene.
+  assert.equal(read("Brom's own forehead").holds, false);
+  const told = sceneRefusal(read("the tent's guy ropes"));
+  assert.match(told, /never shows "tent's", "guy", "ropes"/);
+  assert.match(told, /action is still theirs/);
+  assert.match(told, /pc_attack/);
+  // A refusal quotes the closest line the narration does have.
+  const far = readScene("the brazier by the gate", { narration: ["A crate stands by the gate."], carried: [], present: [], language: "english" });
+  assert.equal(far.holds, true, "one word of a short name is enough, by the ruling");
+  const none = sceneRefusal(readScene("the iron brazier", { narration: ["Stalls and crates crowd the market square."], carried: [], present: [], language: "english" }));
+  assert.ok(!none.includes("closest line"), none);
+  const quoted = sceneRefusal(readScene("swings from the chandelier chain to kick the brazier over", { narration: ["A brazier glows by the city gate."], carried: [], present: [], language: "english" }));
+  assert.match(quoted, /closest line it has: "A brazier glows by the city gate\."/);
+  assert.match(quoted, /it holds "brazier"/);
+});
+
+await test("With no scene the server reads the thing out of what the character attempts, and everything else the call lacks is asked for at once.", async () => {
+  const enemy = await stage(fighter);
+  world.say("dm", "A heavy shelf of jars leans right beside the goblin, at your elbow.");
+  world.say("player", "I topple the shelf onto the goblin.", fighter);
+  // No scene, no distance, no check: one refusal names both that are missing.
+  const bare = await aiAct(fighter, { reason: "topples the shelf of jars onto the goblin", targetEnemyId: enemy.id, condition: "prone" });
+  assert.equal(bare.ok, false);
+  assert.match(bare.error, /The scene holds what the action uses/);
+  assert.match(bare.error, /distanceFt/);
+  assert.match(bare.error, /skill or ability/);
+  assert.equal(budget()?.actionUsed ?? false, false);
+  world.dice(2, 15);
+  const out = await aiAct(fighter, { reason: "topples the shelf of jars onto the goblin", skill: "athletics", targetEnemyId: enemy.id, condition: "prone", distanceFt: 5 });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  assert.equal(budget().actionUsed, true);
+});
+
+await test("A thing the character carries is in their hands: it needs no word of narration and no distance.", async () => {
+  await stage(fighter);
+  world.say("dm", "The goblin snarls right in front of you.");
+  world.say("player", "I upend my bag of holding over its head to blind it.", fighter);
+  world.dice(15);
+  const out = await aiAct(fighter, { reason: "upends the bag over the goblin's head", scene: "his Bag of Holding", skill: "sleight_of_hand", difficulty: "easy" });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
 });
 
 await test("The scene is the GM's own lines however many table notes a long fight posts between them: the place's first description still counts.", async () => {

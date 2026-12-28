@@ -22,7 +22,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { liveStateFor } from "@/lib/dm/claims";
-import type { NarrationClaim } from "@/lib/dm/claims-logic";
+import { cutKeepingEnough, type NarrationClaim } from "@/lib/dm/claims-logic";
 import { fightEnded, fleeingFoes, UNSTARTED_FIGHT, unstartedFightNote } from "@/lib/dm/engine-boundary";
 import { insertFact, listActiveFacts, setFactStatus } from "@/lib/db/facts";
 import { normalizeSubject } from "@/lib/dm/fact-logic";
@@ -34,7 +34,7 @@ export type FightCall = { name: "end_encounter" | "enemy_flees"; args: Record<st
 // told; returns how many calls the engine took.
 export async function settleFightTold(
   campaign: Campaign,
-  turn: Pick<DmTurn, "id">,
+  turn: Pick<DmTurn, "id"> & Partial<Pick<DmTurn, "narrationParts">>,
   claims: readonly NarrationClaim[],
   run: (call: FightCall) => Promise<Record<string, unknown>>,
 ): Promise<number> {
@@ -56,6 +56,16 @@ export async function settleFightTold(
     const result = await run({ name: "enemy_flees", args: { enemyId: foe.enemyIds[0] } });
     if (failed(result)) {
       console.warn(`[fight-told] turn ${turn.id}: the story ran off ${foe.name} with no enemy_flees, and the engine kept it in the fight: ${String(result.error)}`);
+      // The foe stays on the board with its turn in the order, so the
+      // sentence that ran it off goes from what the table reads: "It retreats
+      // into the dark water below the stair, gone." stood, and on its next
+      // turn the thing that was gone struck (full arc run 2026-12-26). Cut
+      // only while enough of the story is left to read.
+      const cut = turn.narrationParts ? cutKeepingEnough(turn.narrationParts, [foe.quote]) : null;
+      if (turn.narrationParts && cut && cut.how !== "whole" && cut.parts.join("").trim()) {
+        turn.narrationParts.length = 0;
+        turn.narrationParts.push(...cut.parts);
+      }
     } else {
       gone += 1;
     }

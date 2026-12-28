@@ -2,17 +2,20 @@
 // out of character, instead of waiting for the next move anyone makes
 // (src/lib/dm/ooc-question.ts, answerOutOfCharacter in src/lib/dm/turn-open.ts).
 // Table talk naming neither still wakes nothing, and the answer spends
-// nothing a turn would: no tools, no turn row, no pointer moved in a fight.
+// nothing a turn would: no turn row, no pointer moved in a fight. It is
+// answered on its own whenever it comes, with nobody's move spent on it, and
+// it can put the record right with the tools that only change the record
+// (arc run 2026-12-26, #13 and #64).
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
-import { failure, fakeModel, reply } from "./lib/enforce-narrator.mjs";
+import { call, failure, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-ooc-at-dm");
 
-const { addressesDm, isNarration, oocQuestionPending, oocAnswer, OOC_ANSWER_INSTRUCTION, OOC_UNANSWERED_PREFIX, saidAloud } = await import(
-  "../src/lib/dm/ooc-question.ts"
-);
+const { addressesDm, isNarration, moveAwaitsTurn, oocQuestionKind, oocQuestionPending, oocAnswer, OOC_ANSWER_INSTRUCTION, OOC_PROMISE_PROMPT, OOC_RECORD_TOOLS, OOC_UNANSWERED_PREFIX, promisesChange, saidAloud, withinAnAnswer } =
+  await import("../src/lib/dm/ooc-question.ts");
+const { getDmTurn } = await import("../src/lib/db/dm-turns.ts");
 const { getLatestDmMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { setFloor } = await import("../src/lib/db/campaigns.ts");
 const { declaredThisTurn } = await import("../src/lib/dm/player-word.ts");
@@ -56,13 +59,28 @@ await test("Only table talk since the DM last spoke, one line naming the DM, mak
   assert.equal(oocQuestionPending([dm, chat, ask]), true);
   assert.equal(oocQuestionPending([ask]), true, "a question before the DM has ever spoken");
   assert.equal(oocQuestionPending([dm, chat]), false, "table talk not put to the DM");
-  assert.equal(oocQuestionPending([dm, ask, move]), false, "a move since makes it a real turn");
-  assert.equal(oocQuestionPending([dm, note, ask]), false, "an End Turn's note since makes it a real turn");
+  assert.equal(oocQuestionPending([dm, ask, move]), false, "a move since is owed its turn as well");
+  assert.equal(oocQuestionKind([dm, ask, move]), "answer_first", "and the question is answered first, on its own");
+  assert.equal(oocQuestionKind([dm, move, ask]), "answer_first");
   assert.equal(oocQuestionPending([ask, dm]), false, "already answered");
-  // A spotlight still waiting on others holds the moves already in, so a
-  // question among them is still only a question.
-  assert.equal(oocQuestionPending([dm, move, ask], { heldMoves: true }), true, "a held spotlight answer");
-  assert.equal(oocQuestionPending([dm, move, note, ask], { heldMoves: true }), false, "an End Turn's note is still a real turn");
+  assert.equal(oocQuestionKind([dm, move]), "none");
+  // A table note asks for no turn (arc run 2026-12-26: "The party is together
+  // again", a chapter closing or news stood between the GM's last line and
+  // the question, and five of eight questions became a story turn).
+  assert.equal(oocQuestionPending([dm, note, ask]), true, "a table note since is passed over");
+  assert.equal(oocQuestionPending([dm, { authorType: "system", content: 'Chapter 8, "The Thrall", comes to a close.' }, { authorType: "system", content: "The party is together again at Harrowmere waterfront." }, ask]), true);
+  // What does owe a turn is told by the caller: a whisper waiting, a fight whose turn passed to a foe.
+  assert.equal(oocQuestionKind([dm, note, ask], { turnOwed: true }), "answer_first");
+  // A spotlight still waiting on others, or a table still gathering its
+  // answers, holds the moves already in: a question among them is still only
+  // a question, and the round does not end on it.
+  assert.equal(oocQuestionPending([dm, move, ask], { heldMoves: true }), true, "a held move");
+  assert.equal(oocQuestionKind([dm, move, note, ask], { heldMoves: true }), "answer");
+  // A move posted before an answer is still owed its turn after it.
+  const answered = { authorType: "dm", content: "(ooc) About ten feet." };
+  assert.equal(moveAwaitsTurn([dm, move, ask, answered]), true);
+  assert.equal(moveAwaitsTurn([dm, ask, answered]), false);
+  assert.equal(oocQuestionKind([dm, move, ask, answered]), "none", "answered once");
   // A question that got no answer leaves a table note; asking again is
   // still only a question.
   const unanswered = { authorType: "system", content: `${OOC_UNANSWERED_PREFIX}. Ask again, or carry on.` };
@@ -123,7 +141,29 @@ await test("Table talk naming neither @GM nor @DM wakes nothing.", async () => {
   assert.equal(model.served(), 0, "plain table talk woke the DM");
 });
 
-await test("@GM gets an out-of-character answer at once: one call that may call no tool, written as table talk, with no turn row and nothing read aloud.", async () => {
+await test("An answer promises no change it does not make, and stays an answer: the words that give a promise away, the tools it may call, and where a long one is cut.", () => {
+  // The run's three answers that promised and changed nothing.
+  for (const promise of ["Both are in Ilvane's keeping. I'll add them to her sheet as story items shortly.", "That slot never needed spending; I'll have the server correct it back to Ilvane's L1 pool.", "Agreed, so I'll correct it now. Let me fix the map record first."]) {
+    assert.equal(promisesChange(promise), true, promise);
+  }
+  for (const plain of ["Yes, it's about ten feet. You can try it with an Athletics check when you act.", "I will say this much: the bell is under the chapel.", "Put back: the waterskin is on Pip's sheet again."]) {
+    assert.equal(promisesChange(plain), false, plain);
+  }
+  for (const tool of ["grant_item", "update_sheet", "tick_objective", "move_party", "modify_gold"]) {
+    assert.equal(OOC_RECORD_TOOLS.has(tool), true, tool);
+  }
+  for (const tool of ["request_roll", "start_encounter", "take_rest", "pass_time", "complete_beat", "request_player_input", "pc_attack", "social_check"]) {
+    assert.equal(OOC_RECORD_TOOLS.has(tool), false, tool);
+  }
+  // Turn 622eac: the answer went on into the last scene, which the next turn told again.
+  const slid = `Both quests are closed in the log. Now for the last scene of this story.\n\n${"Pip's list is full. He has written every name the lake took, each with the date they went in. ".repeat(12)}`;
+  const kept = withinAnAnswer(slid);
+  assert.ok(kept.startsWith("Both quests are closed in the log.") && kept.length <= 900, String(kept.length));
+  assert.ok(/[.!?]$/.test(kept), `cut inside a sentence: ${kept.slice(-60)}`);
+  assert.equal(withinAnAnswer("About ten feet."), "About ten feet.");
+});
+
+await test("@GM gets an out-of-character answer at once: one call, written as table talk, with no turn row and nothing read aloud.", async () => {
   const turnBefore = getLatestDmTurnId(world.campaignId);
   model.script([reply({ text: "Yes, it's about ten feet. You can try it with a Strength (Athletics) check when you act." })]);
   assert.equal(await act(world, userId, "@GM could I jump the gap to the far ledge?", "ooc"), 202);
@@ -132,7 +172,6 @@ await test("@GM gets an out-of-character answer at once: one call that may call 
   // The turn's tools stay in the prompt so a local narrator's cache holds
   // (src/lib/dm/turn-context.ts proseOnlyTools); the answer may call none of them.
   assert.ok(request.tools?.length, "the answer's prompt lost the turn's tools");
-  assert.equal(request.tool_choice, "none", "the answer could call a tool");
   assert.equal(request.messages.at(-1).content, OOC_ANSWER_INSTRUCTION);
   assert.match(JSON.stringify(request.messages), /could I jump the gap/);
   assert.deepEqual(said().at(-1), ["dm", "(ooc) Yes, it's about ten feet. You can try it with a Strength (Athletics) check when you act."]);
@@ -185,7 +224,7 @@ await test("A question while a spotlight waits on another player is answered, an
   model.script([reply({ text: "The post looks solid enough to hold one of you at a time." })]);
   assert.equal(await act(world, bramUser, "@DM would the post hold both of us?", "ooc"), 202);
   assert.equal(model.served(), 1);
-  assert.equal(model.requests[0].tool_choice, "none", "the question ran a real turn while the spotlight waited");
+  assert.equal(model.requests[0].messages.at(-1).content, OOC_ANSWER_INSTRUCTION, "the question ran a real turn while the spotlight waited");
   assert.match(said().at(-1)[1], /^\(ooc\) The post looks solid/);
   assert.equal(declaredThisTurn(world.campaignId, kara.id), true, "the answer took Kara's move from the turn");
   model.script([reply({ text: "Kara's rope snaps taut around the post, and Bram goes first." })]);
@@ -206,7 +245,7 @@ await test("A question the backend could not answer says so, and asking again is
   model.script([reply({ text: "It is, tied off on this side." })]);
   assert.equal(await act(world, userId, "@GM is the rope still there?", "ooc"), 202);
   assert.equal(model.served(), 1);
-  assert.equal(model.requests[0].tool_choice, "none", "asking again ran a real turn");
+  assert.equal(model.requests[0].messages.at(-1).content, OOC_ANSWER_INSTRUCTION, "asking again ran a real turn");
   assert.deepEqual(said().at(-1), ["dm", "(ooc) It is, tied off on this side."]);
 });
 
@@ -223,6 +262,83 @@ await test("@DM, the older mention, in a fight answers and moves nothing: the tu
   assert.equal(world.enemies()[0].currentHp, world.enemies()[0].maxHp);
   assert.match(said().at(-1)[1], /^\(ooc\) The goblin is about twenty feet off/);
 });
+
+// ---- arc run 2026-12-26: the record put right, and the round left alone ----
+
+{
+  const table = await openWorld({ gameSettings: { ttsEnabled: false, tableLanguage: "english" } });
+  const pip = table.addHero({ name: "Pip", class: "rogue", level: 2, equipment: [{ name: "Shortbow", qty: 1 }] });
+  const grusha = table.addHero({ name: "Grusha", class: "fighter", level: 2 });
+  const pipUser = table.sheet(pip.id).userId;
+  model.pointAt(table);
+  table.say("dm", "Vesh sets the waterskin down by the cold hearth and looks at the four of you.");
+  const lines = () => listRecentMessages(table.campaignId, 50).map((message) => [message.authorType, message.content]);
+  const carries = (name) => table.sheet(pip.id).equipment.some((line) => line.name === name);
+  const giveBack = () => call("grant_item", { characterId: pip.id, items: [{ item: "Waterskin", srdName: "Waterskin" }], reason: "taken back from Vesh, and missing from the sheet" });
+
+  await test("Seq 1022: \"my waterskin is gone from my sheet, can you put it back?\" is put back by the answer itself, under a turn of its own, and the answer says so.", async () => {
+    const turnBefore = getLatestDmTurnId(table.campaignId);
+    model.script([reply({ calls: [giveBack()] }), reply({ text: "Put back: the waterskin is on Pip's sheet again." })]);
+    assert.equal(await act(table, pipUser, "@GM Pip took his waterskin back from Vesh, but it's gone from my sheet. Can you put it back?", "ooc"), 202);
+    assert.equal(model.served(), 2);
+    assert.equal(model.requests[0].tool_choice, "auto", "the answer was offered no tool to put the record right with");
+    assert.ok(carries("Waterskin"), "the waterskin is still off the sheet");
+    assert.deepEqual(lines().at(-1), ["dm", "(ooc) Put back: the waterskin is on Pip's sheet again."]);
+    const stored = listRecentMessages(table.campaignId, 1)[0];
+    const turnId = getLatestDmTurnId(table.campaignId);
+    assert.notEqual(turnId, turnBefore, "the change was filed under no turn");
+    assert.equal(stored.dmTurnId, turnId, "the answer is not linked to the turn that made its change");
+    assert.equal(getDmTurn(turnId).status, "done");
+    assert.equal(getDmStatus(table.campaignId), "idle");
+    assert.equal(isNarration(stored), false, "an answer that changed the record reads as story");
+  });
+
+  await test("A tool that rolls dice or moves the story is refused in the answer, in words that say why, and nothing happens.", async () => {
+    const roll = call("request_roll", { kind: "skill_check", skill: "perception", characterId: pip.id, dc: 10, reason: "looking for the waterskin" });
+    model.script([reply({ calls: [roll, call("pass_time", { amount: 1, unit: "hours" })] }), reply({ text: "It is by the hearth, where Vesh set it down." })]);
+    assert.equal(await act(table, pipUser, "@GM where did the waterskin end up?", "ooc"), 202);
+    const answers = model.results(model.requests[1]).map((entry) => entry.result);
+    assert.equal(answers.length, 2);
+    for (const answer of answers) {
+      assert.equal(answer.refused, "rules", JSON.stringify(answer));
+      assert.match(answer.error, /out-of-character answer: only the record can be put right here\. Nothing happened\./);
+    }
+    assert.deepEqual(lines().at(-1), ["dm", "(ooc) It is by the hearth, where Vesh set it down."]);
+  });
+
+  await test("Seq 1740: an answer that promises a correction and calls nothing is asked once to make it or to say who can.", async () => {
+    model.script([reply({ text: "Good catch. I'll have the server put the crowbar back on Pip's sheet." }), reply({ calls: [call("grant_item", { characterId: pip.id, items: [{ item: "Crowbar", srdName: "Crowbar" }], reason: "handed back, and missing from the sheet" })] }), reply({ text: "Done: the crowbar is back on Pip's sheet." })]);
+    assert.equal(await act(table, pipUser, "@GM Grusha gave the crowbar back to me, can you fix my sheet?", "ooc"), 202);
+    assert.equal(model.served(), 3);
+    assert.equal(model.requests[1].messages.at(-1).content, OOC_PROMISE_PROMPT);
+    assert.ok(carries("Crowbar"), "the promised correction was never made");
+    assert.deepEqual(lines().at(-1), ["dm", "(ooc) Done: the crowbar is back on Pip's sheet."]);
+    assert.ok(!lines().some(([, content]) => content.includes("I'll have the server")), "the promise reached the table");
+  });
+
+  await test("Seq 3200: a table note between the GM's last line and the question does not make the question a story turn.", async () => {
+    table.say("dm", "The boat comes in easy, and Tobin helps Vesh down onto the shingle.");
+    table.say("system", "The party is together again at Harrowmere waterfront.");
+    model.script([reply({ text: "Both are marked done in the quest log." })]);
+    assert.equal(await act(table, pipUser, "@GM two housekeeping things: are the quests marked done?", "ooc"), 202);
+    assert.equal(model.served(), 1, "the question ran more than its answer");
+    assert.equal(model.requests[0].messages.at(-1).content, OOC_ANSWER_INSTRUCTION);
+    assert.deepEqual(lines().at(-1), ["dm", "(ooc) Both are marked done in the quest log."]);
+    assert.equal(getLatestDmMessage(table.campaignId)?.content, "The boat comes in easy, and Tobin helps Vesh down onto the shingle.", "the answer told a scene");
+  });
+
+  await test("Seq 81: a question asked with a move already in is answered first, on its own, and the move then gets its turn with the answer in front of it.", async () => {
+    table.say("player", "I plant my boots on the planks between the lake and the others.", grusha);
+    model.script([reply({ text: "Guidance needs a free hand, and Tobin's were full." }), reply({ text: "Grusha plants her boots on the planks, and the lake stirs once behind her." })]);
+    assert.equal(await act(table, pipUser, "@GM why was Guidance refused for Tobin?", "ooc"), 202);
+    assert.equal(model.served(), 2);
+    assert.equal(model.requests[0].messages.at(-1).content, OOC_ANSWER_INSTRUCTION, "the question was folded into a story turn");
+    assert.match(JSON.stringify(model.requests[1].messages), /Guidance needs a free hand/, "the turn does not have the answer in front of it");
+    assert.deepEqual(lines().slice(-2), [["dm", "(ooc) Guidance needs a free hand, and Tobin's were full."], ["dm", "Grusha plants her boots on the planks, and the lake stirs once behind her."]]);
+  });
+
+  table.close();
+}
 
 model.close();
 world.close();

@@ -1,3 +1,4 @@
+import { clockTimeOf, minutesUntil } from "@/lib/dm/scene-time-logic";
 import { turnLedger, writeTurnLedger } from "@/lib/dm/turn-marks";
 import { authoredPaceFactor } from "@/lib/srd/authored-effects";
 import { z } from "zod";
@@ -20,7 +21,7 @@ import {
   treasureTierForCr,
 } from "@/lib/srd/treasure";
 import type { ObjectMaterial, ObjectSize } from "@/lib/srd/objects";
-import { damageObject } from "@/lib/dm/object-damage";
+import { damageObject, type ObjectOdds } from "@/lib/dm/object-damage";
 import { CONVEYANCES, forcedMarchSaveDc, forcedMarchSpan, NORMAL_TRAVEL_HOURS, paceEffect, sailsThroughTheNight, travelLeg, vesselMph, type TravelPace } from "@/lib/srd/travel";
 import { tickWorldTimeskip } from "@/lib/dm/world-tick";
 import { pactMoment } from "@/lib/dm/pacts";
@@ -34,7 +35,7 @@ import { publishTitleCard } from "@/lib/dm/scene-state";
 import { handleApplyHazard } from "@/lib/dm/hazard-tools";
 import { describeWeather, weatherExposure, weatherTravelFactor } from "@/lib/srd/weather";
 import type { Weather } from "@/lib/scene/state";
-import { advance, ADVANCE_UNITS, describeDuration, describeInstant, restMinutes } from "@/lib/dm/calendar";
+import { advance, ADVANCE_UNITS, describeDuration, describeInstant, restMinutes, toldInstant } from "@/lib/dm/calendar";
 import { passRestingDays, restingDaysLine, restingDaysResult } from "@/lib/dm/rest-benefits";
 import { handleTakeRest } from "@/lib/dm/rest-tools";
 import { insertCampaignMessage } from "@/lib/db/messages";
@@ -145,7 +146,7 @@ export const worldTools: ToolDef[] = [
     function: {
       name: "damage_object",
       description:
-        "Resolve blows at an inanimate object (a door, a chest, a rope, a window) against the DMG object table: give its name, material and size, or an explicit ac and hp. Out of a fight, blows strikes again and again until it breaks. Objects are immune to poison and psychic damage. A Wall of Ice is struck a section at a time: name it 'Wall of Ice' and give the section, 10 feet each. The server uses a section's AC 12 and 30 HP, doubles fire, and when it breaks opens its squares and lays the frigid air. A net holding a creature is 'Net' (its ground id if two): 5 slashing frees it.",
+        "Resolve blows at an inanimate object (a door, a chest, a rope, a window) against the DMG object table: give its name, material and size, or an explicit ac and hp. Out of a fight a character strikes until it breaks; the time passes. Objects are immune to poison and psychic damage. A Wall of Ice is struck a section at a time: name it 'Wall of Ice' and give the section, 10 feet each. The server uses a section's AC 12 and 30 HP, doubles fire, and when it breaks opens its squares and lays the frigid air. A net holding a creature is 'Net' (its ground id if two): 5 slashing frees it.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -168,7 +169,7 @@ export const worldTools: ToolDef[] = [
             type: "integer",
             minimum: 1,
             maximum: MAX_BLOWS,
-            description: `Blows struck one after another out of a fight, stopping when it breaks; ${MAX_BLOWS} to strike until it does. Default: 1.`,
+            description: "1 for a single blow when something presses. Default: until it breaks, out of a fight.",
           },
           reason: { type: "string", description: "Short note on what is being broken." },
         },
@@ -233,7 +234,7 @@ export const worldTools: ToolDef[] = [
     function: {
       name: "pass_time",
       description:
-        "Move the in-world clock forward when nothing else accounts for the time (waiting out a storm, a long conversation); a night's sleep is take_rest. Pass all the time the story tells. Travel, rests and downtime already advance the clock themselves, so do not call it alongside them. Time only moves forward.",
+        "Move the in-world clock forward (waiting until an hour, hours of talk or work); a night's sleep is take_rest. Travel, rests and downtime move the clock themselves. Time only moves forward.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -244,11 +245,12 @@ export const worldTools: ToolDef[] = [
             enum: ["minutes", "hours", "days", "weeks"],
             description: "Unit of the amount. Default: 'hours'.",
           },
+          until: { type: "string", description: "Or the clock time to wait until: '23:00'." },
           water: WATER_PROPERTY,
           meal: MEAL_PROPERTY,
           reason: { type: "string", description: "Short note on what filled the time." },
         },
-        required: ["amount"],
+        required: [],
       },
     },
   },
@@ -472,6 +474,30 @@ export function handleRollTreasure(
 
 // A character's own attack against an object's AC, and damage the object
 // keeps between blows when it is named (src/lib/dm/object-damage.ts).
+//
+// Out of a fight, a character at a named object works until it breaks
+// (SRD 5.1, Objects: "given enough time and the right tools, characters can
+// destroy any destructible object"). One blow used to be the whole attempt
+// unless the call asked for more: a half-orc with a crowbar, no foe near and
+// all the time in the world, missed a small brass thing once (11 against AC
+// 19) and the table was told "the metal was not made to break" (arc run
+// 2026-12-26, F171). Now a few blows are rolled for real, and what is left
+// gives way after the time the rest of the work takes, which the clock
+// moves by. It fails outright only when the weapon cannot harm the object
+// at all (damage it is immune to, a threshold above the hardest blow, a net
+// that only a blade cuts). `blows` is the GM's way to say something presses:
+// 1 is a single blow. In a fight nothing changes: a blow a call, on a turn.
+
+// How many blows are rolled for real before the rest is told as time: more
+// than this drew a roll card each and decided nothing the time does not.
+const WORKED_BLOWS = 5;
+// A round a blow (SRD 5.1, The Order of Combat: a round is 6 seconds).
+const BLOW_SECONDS = 6;
+// The longest the work runs by itself. Past an hour it is the players'
+// choice to spend the day on it, so the GM is told how long it looks and
+// nothing more is struck.
+const WORK_MINUTES_MOST = 60;
+
 export function handleDamageObject(
   rawArguments: string,
   campaign: Campaign | null = null,
@@ -483,28 +509,46 @@ export function handleDamageObject(
   } catch {
     return damageObject(campaign, turn, rawArguments);
   }
-  if (typeof raw !== "object" || raw === null || Array.isArray(raw) || !("blows" in raw)) {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
     return damageObject(campaign, turn, rawArguments);
   }
-  const blows = z.coerce.number().int().min(1).max(MAX_BLOWS).safeParse(raw.blows);
+  const sent = raw as Record<string, unknown>;
+  const named = typeof sent.name === "string" && Boolean(sent.name.trim());
+  // With time to spare: a character, a named object, no fight, and no word
+  // from the GM that it is one blow.
+  const withTime = !("blows" in sent) && named && typeof sent.characterId === "string" && Boolean(sent.characterId.trim()) && campaign !== null && !getActiveEncounter(campaign.id);
+  if (!("blows" in sent) && !withTime) {
+    return damageObject(campaign, turn, rawArguments);
+  }
+  const blows = withTime ? { success: true as const, data: WORKED_BLOWS } : z.coerce.number().int().min(1).max(MAX_BLOWS).safeParse(sent.blows);
   if (!blows.success) {
     return { error: `blows is how many blows to strike, 1 to ${MAX_BLOWS}.`, retry: true };
   }
-  const blow = Object.fromEntries(Object.entries(raw).filter(([key]) => key !== "blows"));
+  const blow = Object.fromEntries(Object.entries(sent).filter(([key]) => key !== "blows"));
   if (blows.data === 1) {
     return damageObject(campaign, turn, JSON.stringify(blow));
   }
-  if (typeof blow.name !== "string" || !blow.name.trim()) {
+  if (!named) {
     return { error: "Several blows strike the same object: name it, so its damage adds up between them. Nothing was rolled.", retry: true };
   }
   if (campaign && getActiveEncounter(campaign.id)) {
     return { error: "In a fight each blow is one of the character's attacks: one blow a call, on their turn. Nothing was rolled.", retry: true };
   }
+  // What the blows can do at all, asked before the first is struck: a thing
+  // the weapon cannot harm is told so, with no roll card for a blow that
+  // could never count.
+  const odds = withTime ? damageObject(campaign, turn, JSON.stringify(blow), true) : null;
+  // An answer with no odds in it is the whole answer: the call was at fault,
+  // or the object is already broken and there is nothing to strike.
+  if (odds && !odds.odds) {
+    return odds;
+  }
+  const reading = (odds?.odds ?? null) as ObjectOdds | null;
   const struck: Record<string, unknown>[] = [];
   // Damage the object is immune to never adds up: one blow says so, and
   // nineteen more drew nineteen roll cards of nothing.
   let immune = false;
-  for (let count = 0; count < blows.data; count += 1) {
+  for (let count = 0; count < (reading && !reading.canHarm ? 1 : blows.data); count += 1) {
     const result = damageObject(campaign, turn, JSON.stringify(blow));
     struck.push(result);
     immune = result.immune === true;
@@ -516,17 +560,64 @@ export function handleDamageObject(
   if (typeof last.error === "string") {
     return struck.length === 1 ? last : { ...last, blows: struck };
   }
+  const kept = last.damageTaken !== undefined ? { damageTaken: last.damageTaken, hpLeft: last.hpLeft } : {};
+  if (!withTime || !campaign || !reading) {
+    return {
+      ok: true,
+      blows: struck,
+      broken: last.broken === true,
+      ...kept,
+      note:
+        last.broken === true
+          ? `It breaks on blow ${struck.length}. Narrate the blows and it giving way.`
+          : immune
+            ? "It is immune to that damage, so no blow of it can break it. Narrate it holding."
+            : `${struck.length} blows and it still stands. Narrate the effort.`,
+    };
+  }
+  if (!reading.canHarm) {
+    return {
+      ok: true,
+      blows: struck,
+      broken: false,
+      ...kept,
+      note: `No amount of this can break it: ${reading.why}. Narrate it holding, and that it will take another way (another tool, another kind of force, a key).`,
+    };
+  }
+  // The blows it would still take, by what one comes to on average.
+  const hpLeft = last.broken === true ? 0 : Number(last.hpLeft ?? reading.hpLeft);
+  const more = hpLeft > 0 ? Math.ceil(hpLeft / Math.max(reading.perBlow, 0.01)) : 0;
+  const minutes = Math.max(1, Math.ceil(((struck.length + more) * BLOW_SECONDS) / 60));
+  if (minutes > WORK_MINUTES_MOST) {
+    return {
+      ok: true,
+      blows: struck,
+      broken: false,
+      ...kept,
+      note: `It can be broken this way, but at this rate it is about ${describeDuration(minutes)} of work. Nothing more was struck and no time passed: tell the players how long it looks, and let them choose (pass_time for the hours, then strike again).`,
+    };
+  }
+  // What is left gives way: the same door the blows came through, so the
+  // board, a wall's section or a net is settled as a last blow settles it.
+  const gave = more > 0 ? damageObject(campaign, turn, JSON.stringify({ name: sent.name, section: sent.section, bound: sent.bound, damage: String(Math.max(hpLeft, Number(sent.threshold) || 0, 1) * 4), damageType: reading.type || "bludgeoning" })) : last;
+  // Blows that broke it as they were rolled took a few breaths, and no clock
+  // moves for those: only the work past them is time the table is told of.
+  const passed = more > 0 ? handlePassTime(campaign, turn?.id ?? "", JSON.stringify({ amount: minutes, unit: "minutes", reason: String(sent.reason ?? "").trim() || `breaking ${String(sent.name).trim()}` }), listSheets(campaign.id)) : null;
+  const clock = passed && typeof passed.error !== "string" ? { passed: passed.passed, now: passed.now } : {};
   return {
     ok: true,
     blows: struck,
-    broken: last.broken === true,
-    ...(last.damageTaken !== undefined ? { damageTaken: last.damageTaken, hpLeft: last.hpLeft } : {}),
+    broken: gave.broken === true,
+    damageTaken: gave.damageTaken,
+    hpLeft: gave.hpLeft,
+    ...(Array.isArray(gave.notes) && gave !== last ? { notes: gave.notes } : {}),
+    ...clock,
     note:
-      last.broken === true
-        ? `It breaks on blow ${struck.length}. Narrate the blows and it giving way.`
-        : immune
-          ? "It is immune to that damage, so no blow of it can break it. Narrate it holding."
-          : `${struck.length} blows and it still stands. Narrate the effort.`,
+      gave.broken !== true
+        ? `${struck.length} blows and it still stands. Narrate the effort.`
+        : more > 0
+          ? `With nothing pressing they keep at it, and it breaks after about ${describeDuration(minutes)} of work. Narrate the effort and it giving way${"now" in clock ? "; the clock has moved" : ""}.`
+          : `It breaks on blow ${struck.length}. Narrate the blows and it giving way.`,
   };
 }
 
@@ -575,8 +666,10 @@ function tableNote(campaign: Campaign, content: string) {
 }
 
 const passTimeSchema = z.object({
-  amount: z.coerce.number().int().min(1).max(10000),
+  amount: z.coerce.number().int().min(1).max(10000).optional(),
   unit: z.enum(ADVANCE_UNITS).default("hours"),
+  // A clock time to wait until, in place of an amount ("23:00").
+  until: fittedText(20).optional(),
   water: z.enum(["plenty", "half", "none"]).optional(),
   meal: mealArg.optional(),
   reason: fittedText(200).optional(),
@@ -607,10 +700,20 @@ export function handlePassTime(
   try {
     args = passTimeSchema.parse(JSON.parse(rawArguments || "{}"));
   } catch (error) {
-    const refused = badArguments(`Invalid arguments: pass_time needs an amount and a unit.`, error, rawArguments);
+    const refused = badArguments(`Invalid arguments: pass_time needs an amount and a unit, or until with a clock time.`, error, rawArguments);
     return { ...refused, error: `${refused.error}${mealRefused(rawArguments) ? ` ${MEAL_REFUSAL}` : ""}` };
   }
-  const span = advance(0, args.amount, args.unit);
+  // "Wait until 11 at night" is a clock time, and the sum to it is the
+  // server's: asked for hours, a storyteller told to wait until evening slept
+  // the party at once instead (arc run 2026-12-26, #27).
+  const untilMinute = args.until?.trim() ? clockTimeOf(args.until) : null;
+  if (args.until?.trim() && untilMinute === null) {
+    return { error: `pass_time's until is a clock time such as "23:00" or "6am"; "${args.until.trim()}" is not one. Send it again, or an amount and a unit. Nothing moved: the clock is as it was.`, retry: true };
+  }
+  if (untilMinute === null && args.amount === undefined) {
+    return { error: `pass_time needs an amount (with a unit), or until with a clock time such as "23:00". Nothing moved: the clock is as it was.`, retry: true };
+  }
+  const span = untilMinute !== null ? advance(0, minutesUntil(getClock(campaign.id).instant, untilMinute), "minutes") : advance(0, args.amount ?? 1, args.unit);
   if ("error" in span) {
     return span;
   }
@@ -869,10 +972,12 @@ function unaskedForcedMarch(
     return null;
   }
   const asked = marchesAsked.get(campaignId);
-  if (asked && asked.instant === before.instant && asked.turnId !== turn.id) {
+  // By told time (calendar.ts toldInstant): the minutes of the scene in
+  // which the players answered are not the clock having moved on.
+  if (asked && asked.instant === toldInstant(before) && asked.turnId !== turn.id) {
     return null;
   }
-  marchesAsked.set(campaignId, { instant: before.instant, turnId: turn.id });
+  marchesAsked.set(campaignId, { instant: toldInstant(before), turnId: turn.id });
   const left = Math.max(0, legHours - past);
   // With the day's 8 hours already marched there is no shorter leg to offer
   // ("stop after no more marching"). Naming a destination is not the choice,

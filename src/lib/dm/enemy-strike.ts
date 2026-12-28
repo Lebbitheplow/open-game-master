@@ -48,6 +48,7 @@ import { approachTarget, reachesThisTurn, spendEnemyAction, standUpIfProne } fro
 import { blowByType, sizedAttack } from "@/lib/dm/enemy-hit";
 import { alternativeBlow, attackNamed, enemyAttackProfile, pastRangedLimit, plannedSwings, swingMode, type EnemyAttackProfile } from "@/lib/dm/enemy-profile";
 import { critDamageExpression } from "@/lib/dm/encounter-logic";
+import { thrownWeaponUse } from "@/lib/dm/ally-thrown";
 import { publishFx, tokenPosition } from "@/lib/dm/fx";
 import { hasTrait } from "@/lib/dm/monster-abilities";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -78,6 +79,9 @@ export function enemyStrikesEnemy(
     bonus?: boolean;
     // The swing Haste's extra action buys (enemy-actions.ts).
     haste?: boolean;
+    // It attacks from where it stands and never walks in (an ally nobody
+    // played, encounter-tools.ts allyTurnUnplayed).
+    stay?: boolean;
     // One swing made with its reaction, off its turn (Infectious Fury's
     // forced attack, mt-fb-spend.ts): its action and its turn are untouched.
     reaction?: boolean;
@@ -122,7 +126,7 @@ export function enemyStrikesEnemy(
   const profiles = planned.map((attack) => enemyAttackProfile(attack, attacker.stats.traits ?? []));
   // A prone creature stands first, then walks into reach.
   const { enemy, stood } = standUpIfProne(encounter.id, attacker);
-  const spatial = approachTarget(campaign, encounter.id, enemy, target.id, leadProfile(profiles));
+  const spatial = approachTarget(campaign, encounter.id, enemy, target.id, leadProfile(profiles), input.stay ? { holder: enemy.displayName, trigger: "staying where it stands" } : null);
   if (spatial.blocked) {
     return spatial.blocked;
   }
@@ -189,6 +193,14 @@ export function enemyStrikesEnemy(
       continue;
     }
     shots += mode.ranged ? 1 : 0;
+    // A party ally's thrown weapon is out of its hands until taken back
+    // (ally-thrown.ts).
+    const thrown = thrownWeaponUse(encounter, enemy, plannedAttack, mode.ranged, { id: now.id, name: now.displayName });
+    if (thrown.skipped) {
+      swings.push({ attack: plannedAttack.name, skipped: thrown.skipped });
+      continue;
+    }
+    notes.push(...thrown.notes);
     const swung: EnemyAttack = alternativeBlow(plannedAttack, { ranged: mode.ranged, bloodied: enemy.currentHp <= enemy.maxHp / 2 });
     // The charge this hit would ride, and its extra dice (enemy-charge.ts).
     const charge = chargeForHit(getActiveEncounter(campaign.id), enemy, swung, ranFeet);

@@ -9,10 +9,12 @@
 // against stat block (src/lib/dm/enemy-strike.ts).
 
 import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
+import { blowWeightOf } from "@/lib/dm/blow-weight-logic";
 import { parleyHolds } from "@/lib/dm/genre-cc-a-fixer";
 import { endRageBound } from "@/lib/dm/rage-bound";
 import { paBlowResists } from "@/lib/dm/genre-b-post-apocalyptic-blows";
 import { hostileTo, resolveCombatant } from "@/lib/dm/combatant";
+import { thrownWeaponUse } from "@/lib/dm/ally-thrown";
 import { enemyStrikesEnemy } from "@/lib/dm/enemy-strike";
 import { lashOutTarget } from "@/lib/dm/confusion";
 
@@ -190,7 +192,10 @@ export function handleEnemyAttack(
   // Confusion's lash-out, a legendary strike) makes its first one instead of
   // being refused for want of a name (issue #666: a confused goblin with a
   // scimitar and a shortbow never lashed out).
-  engine: { anySide?: boolean; pickAttack?: boolean } = {},
+  // `stay`: it attacks from where it stands and never walks in (an ally
+  // nobody played, encounter-tools.ts allyTurnUnplayed): out of reach, the
+  // attack is refused with the stop a held ground gives.
+  engine: { anySide?: boolean; pickAttack?: boolean; stay?: boolean } = {},
 ): ToolResult {
   // An answer still waiting on the reaction to an earlier hit lands before
   // this attack: the attack is done after the hit, so a reaction's moment has
@@ -360,18 +365,22 @@ export function handleEnemyAttack(
     if (charmedBy(found.conditions, found.conditionMeta, aimed.id)) {
       return { error: `${found.displayName} is charmed by ${aimed.name} and cannot attack it.`, retry: true, stop: "target" };
     }
-    return enemyStrikesEnemy(campaign, turn, found, aimed.enemy, {
+    // The claim is held to the rule the character path holds
+    // (enemy-swing-odds.ts), and one set aside is said back with the strike.
+    const claim = claimedAdvantage({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: turn.actor === "ai" });
+    const struck = enemyStrikesEnemy(campaign, turn, found, aimed.enemy, {
       ...(args.attack ? { attack: args.attack } : {}),
-      // The claim is held to the rule the character path holds (enemy-swing-odds.ts).
-      advantage: claimedAdvantage({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: turn.actor === "ai" }).requested,
+      advantage: claim.requested,
       single: bonus || hasteSwing || Boolean(lash) || Boolean(swallowing) || conditionTurnShape(found.conditions).slowed,
       bonus,
       haste: hasteSwing,
       ...(swallowing ? { swallowing: { maxSize: swallowing.maxSize } } : {}),
       ...(args.charged ? { charged: true } : {}),
+      ...(engine.stay ? { stay: true } : {}),
       sheets,
       sheetsById,
     });
+    return claim.requested === "none" && claim.note && !("error" in struck) ? { ...struck, advantageNote: claim.note } : struck;
   }
   const aimedSheet = getSheetById(aimed.id);
   if (!aimedSheet) {
@@ -522,7 +531,7 @@ export function handleEnemyAttack(
   // refused when the target is still out of reach or range.
   // A decision point inside the enemy's turn (issue 264): while a
   // character holds a readied action, an enemy out of reach stays put.
-  const spatial = approachTarget(campaign, encounter.id, enemy, target.id, leadProfile(profiles), readiedHolder(campaign.id));
+  const spatial = approachTarget(campaign, encounter.id, enemy, target.id, leadProfile(profiles), engine.stay ? { holder: enemy.displayName, trigger: "staying where it stands" } : readiedHolder(campaign.id));
   if (spatial.blocked) {
     // Where the walk left it and what its walk drew: dropped here, the model
     // heard of neither though the token had moved (issue #666).
@@ -757,6 +766,14 @@ export function handleEnemyAttack(
     }
     shots += mode.ranged ? 1 : 0;
     const ranged = mode.ranged;
+    // A party ally's thrown weapon is out of its hands until taken back
+    // (ally-thrown.ts).
+    const thrown = thrownWeaponUse(encounter, enemy, plannedAttack, ranged, { id: target.id, name: target.name });
+    if (thrown.skipped) {
+      swings.push({ attack: attack.name, skipped: thrown.skipped });
+      return;
+    }
+    notes.push(...thrown.notes);
     bulwark = ranged ? bulwarkCoverRaise(encounter.id, enemy.id, target.id, cover) : 0;
     // What the block deals instead at half its hit points or at range (a
     // swarm's weaker bite, a spear thrown), from here on the swing's blow.
@@ -1122,12 +1139,23 @@ export function handleEnemyAttack(
     if (typeof applied.note === "string" && (applied.dead === true || typeof applied.dying === "string" || applied.knockedOut === true)) {
       fell = { note: applied.note, ...(applied.dead === true ? { dead: true as const } : {}) };
     }
+    // A feature that kept the target on their feet at 1 hit point (Death
+    // Ward, Undying Sentinel, Relentless Endurance, Relentless Rage:
+    // pc-damage.ts). The damage path said so and the swing dropped it, so
+    // the GM told a hero at 1 hit point with no word of why, and a use
+    // spent for the day went unsaid (arc run F105).
+    const heldUp = typeof applied.relentlessRage === "string"
+      ? applied.relentlessRage
+      : typeof applied.note === "string" && (applied.deathWard === true || applied.undyingSentinel === true || applied.relentlessEndurance === true || typeof applied.held === "string")
+        ? applied.note
+        : null;
     swings.push({
       attack: attack.name,
       rolled: hitOutcome.total,
       hit: true,
       ...(crit ? { crit: true } : {}),
       damage: taken,
+      ...(heldUp ? { heldUp } : {}),
       ...(typeof applied.resistance === "string" ? { resistance: applied.resistance } : {}),
       ...(byType ? { damageByType: byType } : {}),
       // A ridden steed struck on its own sheet and gone: its rider's fall
@@ -1165,6 +1193,7 @@ export function handleEnemyAttack(
     patchEnemyConditions(hider.id, hider.conditions.filter((entry) => !isConditionNamed(entry, "hidden")));
   }
   const names = [...new Set(planned.map((attack) => attack.name))];
+  const weight = dropped ? null : blowWeightOf(target.name, takenTotal, targetHp);
   // Set inside the routine's callback, where the checker cannot follow it.
   const landed = fell as { note: string; dead?: true } | null;
   return {
@@ -1181,6 +1210,9 @@ export function handleEnemyAttack(
     ...(totalDamage > 0 ? { totalDamage: takenTotal, damageType: [...damageTypes].join("/") } : {}),
     ...(notes.length ? { conditionEffects: notes } : {}),
     ...(targetHp ? { targetHp } : {}),
+    // How bad it was, in words (blow-weight-logic.ts): the figures above are
+    // never restated, and a hit told as a scratch took most of a hero.
+    ...(weight ? { weight } : {}),
     ...(landed ? { ...(dropped ? { dropped: true } : {}), ...landed } : dropped ? { dropped: true, note: `${target.name} falls to 0 HP.` } : {}),
     ...(answersLanded.length ? { answersLanded } : {}),
   };

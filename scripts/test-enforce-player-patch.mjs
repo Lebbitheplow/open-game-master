@@ -566,5 +566,75 @@ await test("a player is refused the correction route, for another player's sheet
   }
 });
 
+// Arc run, F19. A player who asks for more than the cosmetic fields is told to
+// ask whoever runs the story. That person, sending the same request with the
+// hero's characterId, was answered "That is not one of your characters": the
+// message named a door and the door was shut to the one it sent there.
+await test("the refusal says who adjusts the rest at this table and how, and that request then works for them", async () => {
+  const refused = await patch({ gold: 77 });
+  assert.equal(refused.status, 403);
+  assert.match(refused.json.error, /Ask the Game Master to adjust other stats/, "a person runs this table: the lead is a player here");
+  assert.ok(refused.json.error.includes(`"characterId": "${who.sheet.id}"`), refused.json.error);
+  const before = mine().gold;
+  world.signIn(who.dm);
+  const made = await call(route.sheet, "PATCH", { characterId: who.sheet.id, gold: 77, reason: "the purse was miscounted" }, params);
+  assert.equal(made.status, 200, JSON.stringify(made.json));
+  assert.equal(mine().gold, 77);
+  const [entry] = listRecentAudit(world.campaignId, 1);
+  assert.deepEqual([entry.kind, entry.actor, entry.reason, entry.characterId], ["lead_edit", "lead", "the purse was miscounted", who.sheet.id], "the same audit row the Adjust dialog writes");
+  world.patch(who.sheet.id, { gold: before });
+});
+
+await test("that door stays shut to everyone who does not run the story", async () => {
+  for (const user of [who.player, who.other, who.bare, who.lead, who.stranger]) {
+    const before = frozen(world.sheet(who.otherSheet.id));
+    world.signIn(user);
+    const response = await call(route.sheet, "PATCH", { characterId: who.otherSheet.id, gold: 5000 }, params);
+    assert.ok(user === who.other ? response.status === 403 : [403, 404].includes(response.status), `${user.username}: ${response.status}`);
+    assert.equal(frozen(world.sheet(who.otherSheet.id)), before, user.username);
+  }
+  // A hero of another table is no hero of this one, whoever asks.
+  const elsewhere = await openWorld();
+  const foreign = elsewhere.addHero({ name: "Foreigner" });
+  world.signIn(who.dm);
+  const reached = await call(route.sheet, "PATCH", { characterId: foreign.id, gold: 50 }, params);
+  assert.equal(reached.status, 404);
+  assert.equal(elsewhere.sheet(foreign.id).gold, 0);
+});
+
+await test("at a table the AI narrates the party lead makes the same correction, for another hero and for their own", async () => {
+  const table = await openWorld();
+  const leadHero = table.addHero({ name: "Lead's Own" });
+  const other = table.addHero({ name: "Tobin", class: "cleric" });
+  const at = { campaignId: table.campaignId };
+  // The player's refusal names the lead here.
+  table.signIn({ id: other.userId });
+  const refused = await call(route.sheet, "PATCH", { gold: 9 }, at);
+  assert.equal(refused.status, 403);
+  assert.match(refused.json.error, /Ask the party lead to adjust other stats/);
+  // The run's repair: the lead writes the subclass, and the sheet takes its
+  // full name and its training with it.
+  table.signIn(table.owner);
+  const fixed = await call(route.sheet, "PATCH", { characterId: other.id, subclass: "life", gold: 12, reason: "put right" }, at);
+  assert.equal(fixed.status, 200, JSON.stringify(fixed.json));
+  assert.equal(table.sheet(other.id).gold, 12);
+  assert.equal(table.sheet(other.id).subclass, "Life Domain");
+  assert.ok(table.sheet(other.id).proficiencies.armor.includes("heavy"), table.sheet(other.id).proficiencies.armor.join(", "));
+  // Their own hero with no characterId is a player's request, held to a
+  // player's rules; named, it is the correction the refusal describes.
+  const plain = await call(route.sheet, "PATCH", { gold: 31 }, at);
+  assert.equal(plain.status, 403, JSON.stringify(plain.json));
+  assert.ok(plain.json.error.includes(`"characterId": "${leadHero.id}"`), plain.json.error);
+  assert.equal(table.sheet(leadHero.id).gold, 0);
+  const own = await call(route.sheet, "PATCH", { characterId: leadHero.id, gold: 31 }, at);
+  assert.equal(own.status, 200, JSON.stringify(own.json));
+  assert.equal(table.sheet(leadHero.id).gold, 31);
+  assert.equal(listRecentAudit(table.campaignId, 1)[0].kind, "lead_edit", "the lead's own numbers are audited like anyone's");
+  // A cosmetic change of their own is still just that: no audit row.
+  const rows = listRecentAudit(table.campaignId, 50).length;
+  assert.equal((await call(route.sheet, "PATCH", { notes: "mine" }, at)).status, 200);
+  assert.equal(listRecentAudit(table.campaignId, 50).length, rows);
+});
+
 world.close();
 finish();

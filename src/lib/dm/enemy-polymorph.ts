@@ -140,6 +140,8 @@ export function castShapeAtEnemy(
     ...(cast.cost ? { cost: cast.cost } : {}),
     ...(cast.slot ? { slot: cast.slot } : {}),
     ...(cast.droppedConcentration ? { droppedConcentration: cast.droppedConcentration } : {}),
+    // A weapon put away to free a hand for the casting (cast-guard.ts).
+    ...(cast.stowed ? { stowed: cast.stowed } : {}),
   };
   // A ward around the target, or a creature the spell cannot change: the
   // spell is cast, and spent, and changes nothing.

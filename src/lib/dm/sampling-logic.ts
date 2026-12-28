@@ -202,6 +202,11 @@ const DROPPABLE_PARAMS = new Set([
   "max_completion_tokens",
   "max_output_tokens",
   "chat_template_kwargs",
+  // The cap on a call's thinking and the words that end it
+  // (src/lib/model-client.ts): a server that knows neither ignores them,
+  // one that validates its body names them.
+  "reasoning_budget_tokens",
+  "reasoning_budget_message",
   "stream_options",
   // Sent as "none" on the GPT-6 models whose tools need it; a model the
   // table is wrong about names it in its 400 and loses it here.
@@ -213,6 +218,12 @@ const DROPPABLE_PARAMS = new Set([
   // host that knows neither field still answers the turn.
   "user",
   "metadata",
+  // The reply's JSON Schema (model-client.ts jsonSchema), on Chat
+  // Completions and on the Responses route: a host or model without
+  // structured outputs, or one that will not take this schema, answers the
+  // call without it, and the caller's own parser still reads the reply.
+  "response_format",
+  "text",
 ]);
 
 // Pulls the offending field name out of a 4xx body so the caller can drop it
@@ -282,6 +293,11 @@ export function unsupportedParamFromError(body: string): string | null {
   }
 
   for (const candidate of candidates) {
+    // A refusal that names a place inside the schema
+    // ("response_format.json_schema.schema", "text.format.schema") gives up
+    // the whole field: its leaf is no field of the request.
+    if (candidate.startsWith("response_format.")) return "response_format";
+    if (candidate.startsWith("text.format")) return "text";
     // Nested paths ("body.temperature") reduce to their leaf.
     const name = candidate.split(".").pop() ?? candidate;
     if (DROPPABLE_PARAMS.has(name)) return name;

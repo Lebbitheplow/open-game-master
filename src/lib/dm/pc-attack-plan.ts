@@ -7,6 +7,7 @@
 // only looked at, and the budget is a copy until pc-attack.ts stores it.
 
 import { engineSituational } from "@/lib/dm/situational-auto";
+import { shotDistanceNote } from "@/lib/dm/shot-distance";
 import { silverTideRider } from "@/lib/dm/genre-cc-a-dark-fantasy";
 import { secondSneakKey } from "@/lib/dm/mt-mr-turn";
 import { luckPointsLeft } from "@/lib/srd/class-resources";
@@ -368,6 +369,12 @@ export function planPcAttack(input: {
   if (weaponAttack && atRange && geometry.spatials.longRange && shotIgnoresLongRange(sheet)) {
     featNotes.push("Sharpshooter: no disadvantage at long range");
     geometry = { ...geometry, spatials: { ...geometry.spatials, longRange: false } };
+  }
+  // Where the shooter stands, for the telling (shot-distance.ts): a shot told
+  // as a search of the foe's body put the story and the board 45 feet apart.
+  const shotFrom = atRange && !built.conjured ? shotDistanceNote(encounter.id, sheet, enemy) : null;
+  if (shotFrom) {
+    featNotes.push(shotFrom);
   }
   // The Oathbow's sworn enemy: no cover but total, no long-range
   // disadvantage, advantage and 3d6 below (oathbow.ts).

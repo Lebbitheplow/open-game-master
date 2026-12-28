@@ -1,3 +1,4 @@
+import { blowWeightAfter } from "@/lib/dm/blow-weight-logic";
 import { actionUsed, effectUsed, foeTarget, namedUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { canAct } from "@/lib/dm/can-act";
 import { sheetIntelligence, sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
@@ -325,6 +326,7 @@ function autoSpellAtPlayer(
   const parts = secondRolled !== null && cast.damageType && cast.secondType
     ? [{ amount: Math.max(0, outcome.total - secondRolled), type: cast.damageType }, { amount: secondRolled, type: cast.secondType }]
     : null;
+  const hpBefore = (getSheetById(sheet.id) ?? sheet).currentHp;
   const applied =
     dealt > 0 && parts
       ? applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { amount: dealt, parts, magical: true, spell: true, reason: source })
@@ -347,12 +349,15 @@ function autoSpellAtPlayer(
     ranged: true,
     source: "missile",
   });
+  const missileWeight = blowWeightAfter(sheet.name, hpBefore, applied);
   return {
     ...applied,
     ok: true,
     target: sheet.name,
     source,
     damage: dealt,
+    // How bad it was, in words, as an enemy's blow says it (blow-weight-logic.ts).
+    ...(missileWeight ? { weight: missileWeight } : {}),
     ...(shielded ? { shield: `Shield is up: ${sheet.name} takes no damage from ${spell}.` } : { note: `${spell} hits without a roll or a save.` }),
     ...(use?.corrections.length ? { corrected: use.corrections } : {}),
   };
@@ -691,6 +696,7 @@ function castAtPlayer(
       // so (acting-party.ts asPartOfAHit), since a hazard's save and a set
       // trap's reach this handler outside any counted call.
       const effect = openEffect(campaign.id, sheet.id);
+      const hpBefore = (getSheetById(sheet.id) ?? sheet).currentHp;
       const applied = disintegrates
         ? applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { amount: dealt, type: damageType, magical: true, disintegrate: true, reason })
         : typedParts
@@ -722,7 +728,11 @@ function castAtPlayer(
       effect.close({ raw: dealt, type: typedParts ? "" : (damageType ?? ""), by: caster.kind === "hazard" ? caster : effectSource(source) });
       // Thought Shield: the psychic damage a warlock took goes back to the caster.
       const back = thoughtShieldBack(campaign, turn, sheet, use?.enemy.id, { amount: dealt, type: typedParts ? undefined : damageType, parts: typedParts ?? undefined, flags: { magical: use?.magical === true, spell: Boolean(use?.spell ?? args.spell) } }, sheets, sheetsById);
-      Object.assign(base, { damage: dealt, ...applied, ...back });
+      // How bad it was, in words, as an enemy's blow says it
+      // (blow-weight-logic.ts): a spell's or a hazard's harm was told from
+      // figures alone, which the narrator is told never to restate.
+      const weight = blowWeightAfter(sheet.name, hpBefore, applied);
+      Object.assign(base, { damage: dealt, ...applied, ...back, ...(weight ? { weight } : {}) });
     } else {
       base.damage = 0;
     }

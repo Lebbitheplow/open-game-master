@@ -15,20 +15,33 @@
 // never competes with play: it runs as background work, and stops the moment
 // any table's turn calls the same narrator (a two-slot server shares one
 // cache, and two long prompts do not fit it together).
+//
+// After every turn the same request carries the rest of what the next turn
+// will open with: the game state as it stands and the transcript up to the
+// GM's last reply (src/lib/dm/turn-ahead.ts). The turn's first call then
+// reads the date, what the newest lines bring up and the lines themselves,
+// where it read everything behind the rules. Only for a narrator whose server
+// has shown it keeps a slot for the table (narratorKeepsTableSlot): every
+// other custom address is sent what it always was, the rules alone when they
+// change.
 import { settingHere } from "@/lib/realms/realm-here";
 import { campaignSeats, getCampaignById } from "@/lib/db/campaigns";
+import { campaignsWithTurnsSince } from "@/lib/db/dm-turns";
 import { listSheets } from "@/lib/db/sheets";
 import { createDmJobControl, runInDmJob, withJobStage, type DmJobControl } from "@/lib/dm/job-control";
 import { MODEL_STAGE_GRACE_MS } from "@/lib/dm/job-stage-logic";
 import { interactiveInFlight } from "@/lib/dm/inference-gate";
 import { requestDmMessage, storyRouteKey } from "@/lib/dm/model";
 import { turnRulesMessage } from "@/lib/dm/prompt";
-import { SNAPSHOT_ACTION_TIMEOUT_MS, keepPromptHead, keepsPromptSnapshots, notePromptReuse, promptHeadKey, readyPromptHead, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
+import { createHash } from "node:crypto";
+import { SNAPSHOT_ACTION_TIMEOUT_MS, askPromptSlots, keepPromptAhead, keepPromptHead, keepsPromptSlots, keepsPromptSnapshots, notePromptReuse, promptHeadKey, readyPromptHead, storySnapshotKey, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
+import { digestsOf, fightRulesOf, forgetTurnsAhead, lastAhead, noteSentAhead, opensOn, readAheadMarks, slotsAhead, storiesSaved, turnParted } from "@/lib/dm/turn-ahead";
+import { getDmStatus } from "@/lib/dm/status";
 import { relationshipRosterForPrompt } from "@/lib/dm/relationship-tools";
 import { endpointKind } from "@/lib/dm/sampling-logic";
 import { THIS_FIGHT_HEADING } from "@/lib/prompt-boundary";
 import { hasHumanDm } from "@/lib/dm/viewer";
-import { knownCustomModel, resolveCustomModel } from "@/lib/model-client";
+import { knownCustomModel, resolveCustomModel, type ChatMessage } from "@/lib/model-client";
 import { serverEnv } from "@/lib/server-env";
 import type { StorySettings } from "@/lib/types";
 
@@ -43,6 +56,10 @@ export type NextTurnCall = {
   wordsDecide: boolean;
   // The rules a steady tool list goes with (prompt.ts DmGameState).
   steadyRules?: boolean;
+  // The next turn's prompt as far as it is known, opening on `rules`, or
+  // null (src/lib/dm/turn-state.ts nextTurnPrefix). Handed in by the turn
+  // machinery, which reads the table; unset, only the rules are sent.
+  prefix?: (rules: string) => Promise<ChatMessage[] | null>;
 };
 
 // The longest a turn waits on a warm-up of its own first message: past it,
@@ -50,12 +67,34 @@ export type NextTurnCall = {
 const MAX_TURN_WAIT_MS = 180_000;
 const WATCH_MS = 250;
 
-type Warming = { key: string; control: DmJobControl; done: Promise<void>; awaited: boolean };
+// `mark`: what the request reads, so the same is not sent twice. `prefix`:
+// a digest of each message it reads, when it reads more than the rules.
+// `held`: the table's own turn is opening and its helper calls are out
+// (holdTurnWarmup). `reading`: the request has gone to the server; before
+// that it waits behind the calls players wait on and has read nothing.
+type Warming = { key: string; mark: string; prefix: string[] | null; routeKey: string; control: DmJobControl; done: Promise<void>; awaited: boolean; held: number; reading: boolean };
 
 declare global {
   var __odmTurnHeads: Map<string, string> | undefined;
   var __odmTurnWarmups: Map<string, Warming> | undefined;
+  var __odmAheadPreparing: Map<string, Promise<void>> | undefined;
 }
+
+// How long after a table's last turn it still counts as playing, for a table
+// still gathering: it is read ahead only while no other table plays.
+const OTHERS_PLAY_MS = 30 * 60_000;
+
+// The read-aheads being built, one at a time for a table: building one reads
+// the table and may wait on the lore's search.
+function preparing() {
+  return (globalThis.__odmAheadPreparing ??= new Map<string, Promise<void>>());
+}
+
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms).unref?.());
+
+// Closes a request sent ahead: the server's checkpoint stands where this
+// message starts, which is where the turn's moment will.
+const WAITING_NOTE = "(The table is reading. Wait for the players.)";
 
 // What each campaign's narrator last read as a turn's first message.
 function heads() {
@@ -101,11 +140,15 @@ function narratorAddress(settings: StorySettings): NarratorAddress {
 // went 2 minutes without progress while setting the scene" before its first
 // call (live table of 2026-12-12, two tables on a two-slot server just
 // restarted).
-export async function readyTurnHead(settings: StorySettings, campaignId: string, key: string, firstCall: boolean): Promise<number | undefined> {
+// `from.parted`: the call's prompt leaves what the narrator was sent ahead,
+// so a server that cannot go back has its rules put back first; left on the
+// slot it would read the whole prompt from its first token. `from.story`:
+// the table's story snapshot, when the call's prompt goes on from it.
+async function readyTurnHead(settings: StorySettings, campaignId: string, key: string, firstCall: boolean, from: { parted?: boolean; story?: string } = {}): Promise<number | undefined> {
   if (!narratorKeepsPromptStart(settings)) {
     return undefined;
   }
-  return onNarrator(SNAPSHOT_ACTION_TIMEOUT_MS + NARRATOR_ASKS_MS, () => readyPromptHead(narratorAddress(settings), campaignId, key, firstCall));
+  return onNarrator(SNAPSHOT_ACTION_TIMEOUT_MS + NARRATOR_ASKS_MS, () => readyPromptHead(narratorAddress(settings), campaignId, key, firstCall, from));
 }
 
 // What a call built on the turn's whole prompt is sent with: the slot it is
@@ -137,9 +180,15 @@ export async function takeTurnHead(
   }
   const key = turnHeadKey(settings, first.content, tools);
   const head: TurnHead = {};
-  await settleTurnWarmup(campaignId, key);
+  await settleTurnWarmup(campaignId, key, conversation);
+  const parted = opens && turnParted(campaignId);
   if (pinned) {
-    head.slot = await readyTurnHead(settings, campaignId, key, opens);
+    // Where the slot was taken since the read-ahead (a helper call on a
+    // server with one slot, another table, a restart), the story's file is
+    // put back when the prompt goes on from it, and the rules' otherwise.
+    const kept = opens ? storiesSaved().get(campaignId) : undefined;
+    const story = kept && kept.key === key && opensOn(conversation, kept.digests) ? storySnapshotKey(key, campaignId) : undefined;
+    head.slot = await readyTurnHead(settings, campaignId, key, opens, { ...(parted ? { parted } : {}), ...(story ? { story } : {}) });
     if (opens) {
       // The fight's rules, right after the rules.
       const second = conversation[1]?.content;
@@ -163,25 +212,63 @@ export function noteTurnReuse(
   }
 }
 
-// A turn's call went out with this first message: the narrator holds it now.
+// A turn's call went out with this first message: the narrator holds it now,
+// and what was read ahead has been built on.
 export function noteTurnHead(campaignId: string, key: string): void {
   heads().set(campaignId, key);
+  readAheadMarks().delete(campaignId);
+  slotsAhead().delete(campaignId);
 }
 
 // Called by a turn before its first call. A warm-up of the same first
 // message is waited for, since it is reading what the turn needs (up to a
-// bound); one of another is stopped, so it never holds the turn up.
-export async function settleTurnWarmup(campaignId: string, key: string): Promise<void> {
+// bound); one of another is stopped, so it never holds the turn up, and so
+// is a read-ahead the turn's prompt does not open on. One that has not begun
+// to read, because another table's call is before it on the narrator, is
+// stopped too: the turn would wait for a request that waits, and reads the
+// same itself once the narrator is free.
+export async function settleTurnWarmup(campaignId: string, key: string, conversation?: ReadonlyArray<{ role: string; content?: unknown }>): Promise<void> {
   const warming = warmups().get(campaignId);
   if (!warming) {
     return;
   }
-  if (warming.key !== key) {
+  if (warming.key !== key || (warming.prefix && conversation && !opensOn(conversation, warming.prefix))) {
     warming.control.controller.abort();
     return;
   }
   warming.awaited = true;
-  await onNarrator(MAX_TURN_WAIT_MS, () => Promise.race([warming.done, new Promise((resolve) => setTimeout(resolve, MAX_TURN_WAIT_MS).unref?.())]));
+  await onNarrator(MAX_TURN_WAIT_MS, async () => {
+    const until = Date.now() + MAX_TURN_WAIT_MS;
+    while (warmups().get(campaignId) === warming && Date.now() < until) {
+      if (!warming.reading && interactiveInFlight(warming.routeKey) > 0) {
+        warming.control.controller.abort();
+        return;
+      }
+      await Promise.race([warming.done, sleep(WATCH_MS)]);
+    }
+  });
+}
+
+// A turn of this table is opening and is about to make helper calls of its
+// own on the narrator (the read of the players' words for a parting, a
+// coming together). They must not stop the table's read-ahead as another
+// table's turn would: the turn waits for it a moment later (settleTurnWarmup)
+// and a player who answered while it was still reading would have had it
+// stopped by their own turn, which then read everything itself. Returns what
+// ends the hold.
+export function holdTurnWarmup(campaignId: string): () => void {
+  const warming = warmups().get(campaignId);
+  if (!warming) {
+    return () => {};
+  }
+  warming.held += 1;
+  let over = false;
+  return () => {
+    if (!over) {
+      over = true;
+      warming.held -= 1;
+    }
+  };
 }
 
 // Only a local OpenAI-compatible narrator (llama.cpp and its kind) keeps a
@@ -191,8 +278,43 @@ export function narratorKeepsPromptStart(settings: StorySettings): boolean {
   return settings.textProvider === "custom" && endpointKind(settings.customBaseUrl) === "local" && Boolean(narratorAddress(settings).model);
 }
 
+// Whether the narrator's server has shown, in what it answered when asked
+// about its slots, that it keeps a slot for the table's turns
+// (prompt-snapshot.ts askPromptSlots says what it must answer). The prompt
+// order with the state before the transcript and the date after it
+// (prompt.ts nowLast), the read-ahead after every turn and the story's
+// snapshot are for such a server alone. False until it was asked: a turn asks
+// before it builds its prompt (askNarratorSlots).
+export function narratorKeepsTableSlot(settings: StorySettings): boolean {
+  return narratorKeepsPromptStart(settings) && keepsPromptSlots(narratorAddress(settings));
+}
+
+// Asks the narrator's server about its slots when the answer is unknown or
+// old. Never throws: a server that does not answer keeps no slot.
+export async function askNarratorSlots(settings: StorySettings): Promise<void> {
+  if (!narratorKeepsPromptStart(settings)) {
+    return;
+  }
+  try {
+    await askPromptSlots(narratorAddress(settings));
+  } catch (error) {
+    console.warn("[dm] could not ask the narrator about its slots", error);
+  }
+}
+
 function warmable(settings: StorySettings, next: NextTurnCall): boolean {
   return narratorKeepsPromptStart(settings) && !next.wordsDecide;
+}
+
+// Whether another table on the same narrator took a turn in the last half
+// hour, read from the turns themselves: what the app remembers of it is gone
+// after a restart, with a table mid-session.
+function othersPlay(campaignId: string, settings: StorySettings): boolean {
+  const route = storyRouteKey(settings);
+  return campaignsWithTurnsSince(new Date(Date.now() - OTHERS_PLAY_MS).toISOString()).some((id) => {
+    const other = id === campaignId ? null : getCampaignById(id);
+    return Boolean(other && other.status === "active" && storyRouteKey(other.settings) === route);
+  });
 }
 
 // A turn's end is not the only time the next turn's first message changes.
@@ -264,37 +386,20 @@ function rulesNow(campaignId: string, steadyRules: boolean): string | null {
   });
 }
 
-// After a turn: sends the next turn's first message ahead when the narrator
-// does not hold it. Never throws and is never waited on.
-export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
-  // DM_TURN_WARMUP=0 sends nothing ahead (the test suites' scripted models
-  // answer requests in order, and a warm-up would take a turn's reply). A
-  // narrator that keeps prompt snapshots still has the first message a turn
-  // read saved, below.
-  const sendsNothing = serverEnv("DM_TURN_WARMUP") === "0";
+// Sends `prefix` (with none, the rules alone) ahead on the table's slot,
+// unless the narrator holds it or is reading it. Never throws.
+function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCall, rules: string, key: string, prefix: ChatMessage[] | null, sendsNothing: boolean): void {
   try {
-    const campaign = getCampaignById(campaignId);
-    if (!campaign || campaign.status !== "active" || hasHumanDm(campaignSeats(campaign))) {
-      return;
-    }
-    if (sendsNothing && !keepsPromptSnapshots(narratorAddress(campaign.settings))) {
-      return;
-    }
-    if (!warmable(campaign.settings, next)) {
-      return;
-    }
-    const rules = rulesNow(campaignId, next.steadyRules === true);
-    if (!rules) {
-      return;
-    }
     const { tools } = next;
-    const key = turnHeadKey(campaign.settings, rules, tools);
-    const address = narratorAddress(campaign.settings);
-    if (heads().get(campaignId) === key || warmups().get(campaignId)?.key === key) {
+    const address = narratorAddress(settings);
+    const held = heads().get(campaignId) === key;
+    const digests = prefix ? digestsOf(prefix) : null;
+    const mark = digests ? createHash("sha1").update(JSON.stringify([key, digests])).digest("hex") : key;
+    if (prefix ? readAheadMarks().get(campaignId) === mark || warmups().get(campaignId)?.mark === mark : held || warmups().get(campaignId)?.key === key) {
       // Held, and read by a turn's own call: a first message with no
       // snapshot yet is saved now, while the table reads, and a server that
       // forgets it has it put back.
-      if (heads().get(campaignId) === key) {
+      if (!prefix && held) {
         void keepPromptHead(address, campaignId, key);
       }
       return;
@@ -304,25 +409,61 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
     }
     warmups().get(campaignId)?.control.controller.abort();
     const control = createDmJobControl(campaignId, "work", () => {});
-    const routeKey = storyRouteKey(campaign.settings);
-    const entry: Warming = { key, control, done: Promise.resolve(), awaited: false };
-    // Another table's turn on the same narrator: this gives way at once.
+    const routeKey = storyRouteKey(settings);
+    const entry: Warming = { key, mark, prefix: digests, routeKey, control, done: Promise.resolve(), awaited: false, held: 0, reading: false };
+    // Another table's turn on the same narrator: this gives way at once. Not
+    // to the helper calls of its own table's opening turn (holdTurnWarmup).
     const watch = setInterval(() => {
-      if (!entry.awaited && interactiveInFlight(routeKey) > 0) {
+      if (!entry.awaited && !entry.held && interactiveInFlight(routeKey) > 0) {
         control.controller.abort();
       }
     }, WATCH_MS);
     watch.unref?.();
+    // Whether the state stands as it stood when the table was last read
+    // ahead: this prompt goes on from that one.
+    const before = lastAhead().get(campaignId);
+    const steady = Boolean(prefix && before && before.key === key && opensOn(prefix, before.digests));
+    // What the request reads once it is known whether the table has a slot
+    // of its own: without one (more tables at play than the server has slots
+    // for, or its slots left undriven) the state and the transcript would
+    // land wherever the server put them, so only the rules go, as they
+    // always did, and only when the narrator does not hold them.
+    let sent: ChatMessage[] | null = prefix;
     entry.done = runInDmJob(control, async () => {
       // A first message read before is restored from its snapshot, and the
-      // request below then reads next to nothing.
-      const slot = await readyPromptHead(address, campaignId, key);
+      // request below then reads next to nothing. Sent after a turn, the
+      // slot is asked for as a turn's first call asks: a server that lost
+      // its checkpoints in the turn has its snapshot put back first, and
+      // what this request reuses says whether it lost them.
+      const story = storiesSaved().get(campaignId);
+      const onStory = Boolean(prefix && story && story.key === key && opensOn(prefix, story.digests));
+      const onSlot = slotsAhead().get(campaignId);
+      const parted = Boolean(prefix) && !(onSlot && onSlot.key === key && opensOn(prefix ?? [], onSlot.digests));
+      slotsAhead().delete(campaignId);
+      const slot = await readyPromptHead(address, campaignId, key, Boolean(prefix) && held, {
+        ...(onStory ? { story: storySnapshotKey(key, campaignId) } : {}),
+        parted,
+      });
+      if (slot === undefined) {
+        sent = null;
+        if (prefix && held) {
+          return null;
+        }
+      }
+      // Behind a call a player waits on it reads nothing yet, and a turn
+      // that came to wait for it is told so (settleTurnWarmup).
+      const until = Date.now() + MAX_TURN_WAIT_MS / 2;
+      while (interactiveInFlight(routeKey) > 0 && !control.controller.signal.aborted && Date.now() < until) {
+        await sleep(WATCH_MS);
+      }
+      entry.reading = true;
+      const messages = [...(sent ?? [{ role: "system" as const, content: rules }]), { role: "user" as const, content: WAITING_NOTE }];
+      if (sent && digests) {
+        noteSentAhead(campaignId, digests);
+      }
       return requestDmMessage(
-        campaign.settings,
-        [
-          { role: "system", content: rules },
-          { role: "user", content: "(The table is reading. Wait for the players.)" },
-        ],
+        settings,
+        messages,
         {
           tools: [...tools],
           // The same thinking request a turn's first call makes, so the
@@ -331,16 +472,31 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
           maxOutputTokens: 1,
           background: true,
           turnAhead: true,
+          // Streamed as a turn's calls are, so what the server says it
+          // reused is read the way a turn's is.
+          ...(sent ? { onDelta: () => {} } : {}),
           meta: { task: "turn_warmup" },
           ...(slot !== undefined ? { slot } : {}),
         },
       );
     })
       .then(async (result) => {
-        if (!result.error) {
+        if (result && !result.error) {
           heads().set(campaignId, key);
-          // Kept before the turn's own call adds to the slot.
-          await keepPromptHead(address, campaignId, key, true);
+          if (sent && digests) {
+            readAheadMarks().set(campaignId, mark);
+            slotsAhead().set(campaignId, { key, digests });
+            lastAhead().set(campaignId, { key, digests });
+            const cached = result.usage?.cachedInputTokens;
+            notePromptReuse(address, campaignId, cached);
+            const read = result.usage?.inputTokens === undefined || cached === undefined ? undefined : result.usage.inputTokens - cached;
+            if ((await keepPromptAhead(address, campaignId, key, { readTokens: read, cachedTokens: cached, fight: fightRulesOf(sent), steady })) === "story") {
+              storiesSaved().set(campaignId, { key, digests });
+            }
+          } else {
+            // Kept before the turn's own call adds to the slot.
+            await keepPromptHead(address, campaignId, key, true);
+          }
         }
       })
       .catch((error) => {
@@ -353,6 +509,108 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
         }
       });
     warmups().set(campaignId, entry);
+  } catch (error) {
+    console.warn(`[dm] campaign ${campaignId}: could not send the next turn's warm-up`, error);
+  }
+}
+
+// After a turn: sends the next turn's first message ahead when the narrator
+// does not hold it, and with it, for a narrator whose server keeps a slot for
+// the table, the rest of what the next turn opens with. Never throws and is
+// never waited on.
+export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
+  // DM_TURN_WARMUP=0 sends nothing ahead (the test suites' scripted models
+  // answer requests in order, and a warm-up would take a turn's reply). A
+  // narrator that keeps prompt snapshots still has the first message a turn
+  // read saved, below.
+  const sendsNothing = serverEnv("DM_TURN_WARMUP") === "0";
+  try {
+    const campaign = getCampaignById(campaignId);
+    if (!campaign || (campaign.status !== "active" && campaign.status !== "lobby")) {
+      forgetTurnsAhead(campaignId);
+      return;
+    }
+    if (hasHumanDm(campaignSeats(campaign))) {
+      return;
+    }
+    const lobby = campaign.status === "lobby";
+    // A table still gathering (arc run, 2026-12-26: the opening turn's first
+    // call read 50,504 tokens of rules and tools, 109 seconds of the four
+    // minutes before the first line). The rules are known once the table
+    // has its settings, so they are read while the players choose heroes,
+    // once someone has one. The story's planners cannot run beside it: one
+    // card reads or writes.
+    if (lobby && (sendsNothing || !listSheets(campaignId).length)) {
+      return;
+    }
+    const address = narratorAddress(campaign.settings);
+    if (sendsNothing && !keepsPromptSnapshots(address)) {
+      return;
+    }
+    if (!warmable(campaign.settings, next)) {
+      return;
+    }
+    const rules = rulesNow(campaignId, next.steadyRules === true);
+    if (!rules) {
+      return;
+    }
+    const key = turnHeadKey(campaign.settings, rules, next.tools);
+    if (lobby) {
+      // The rules alone, never a table's state: one back in its lobby after
+      // play has none to read. Only on a server that puts prompts back (slot
+      // actions): the read takes a slot, and a table at play that finds its
+      // slot taken has its own back in seconds there. And only while no
+      // other table plays on this narrator.
+      const asking: Promise<void> = (preparing().get(campaignId) ?? Promise.resolve())
+        .then(() => askPromptSlots(address))
+        .then((kept) => {
+          const still = getCampaignById(campaignId);
+          if (kept && keepsPromptSnapshots(address) && still?.status === "lobby" && !othersPlay(campaignId, campaign.settings)) {
+            sendAhead(campaignId, campaign.settings, next, rules, key, null, false);
+          }
+        })
+        .catch((error) => {
+          console.warn(`[dm] campaign ${campaignId}: could not prepare the lobby's warm-up`, error);
+        })
+        .finally(() => {
+          if (preparing().get(campaignId) === asking) {
+            preparing().delete(campaignId);
+          }
+        });
+      preparing().set(campaignId, asking);
+      return;
+    }
+    // The rest of the next turn's prompt goes only to a server that has
+    // shown it keeps a slot for the table (narratorKeepsTableSlot). Any other
+    // custom address is sent what it always was: the rules, when they
+    // changed.
+    const build = keepsPromptSlots(address) ? next.prefix : undefined;
+    if (sendsNothing || !build) {
+      sendAhead(campaignId, campaign.settings, next, rules, key, null, sendsNothing);
+      return;
+    }
+    // The next turn's prompt as far as it is known, when a turn has run and
+    // its rules still hold; else the rules alone, as before a table's first
+    // turn. Building it reads the table, so one is built at a time, and a
+    // turn that began meanwhile is left alone: its own call reads what it
+    // needs, and a slot put back under it would have it read all of it.
+    const earlier = preparing().get(campaignId) ?? Promise.resolve();
+    const work: Promise<void> = earlier
+      .then(() => build(rules))
+      .then((prefix) => {
+        if (getDmStatus(campaignId) === "idle" && getCampaignById(campaignId)?.status === "active") {
+          sendAhead(campaignId, campaign.settings, next, rules, key, prefix, false);
+        }
+      })
+      .catch((error) => {
+        console.warn(`[dm] campaign ${campaignId}: could not prepare the next turn's warm-up`, error);
+      })
+      .finally(() => {
+        if (preparing().get(campaignId) === work) {
+          preparing().delete(campaignId);
+        }
+      });
+    preparing().set(campaignId, work);
   } catch (error) {
     console.warn(`[dm] campaign ${campaignId}: could not prepare the next turn's warm-up`, error);
   }

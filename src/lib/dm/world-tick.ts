@@ -13,14 +13,17 @@ import { listFactions } from "@/lib/db/factions";
 import { clampPower, factionsNamedBy } from "@/lib/dm/faction-logic";
 import { shiftFactionPower } from "@/lib/dm/faction-tools";
 import { dangerHere } from "@/lib/realms/realm-here";
-import { rungPlaceEffects } from "@/lib/dm/world-arc-logic";
+import { rungPlaceEffects, standsAtBrink, type WorldArc } from "@/lib/dm/world-arc-logic";
+import { sharesWord } from "@/lib/dm/npc-goal-logic";
+import type { Campaign } from "@/lib/db/campaigns";
 import { changePlace, revealPlace } from "@/lib/world/place-changes";
+import { wordReachesParty } from "@/lib/world/news";
 import {
   DEFAULT_TICK_CONFIG,
   dangerTickConfig,
-  drainSparks,
   pacedTickConfig,
   parseTickState,
+  takeSparks,
   tickWorld,
   tickWorldQuietly,
   timeskipDisturbance,
@@ -74,6 +77,16 @@ export function storyMarkFor(campaignId: string): StoryMark {
     place: getCurrentLocation(campaignId)?.id ?? "",
     fight: getActiveEncounter(campaignId)?.id ?? "",
   };
+}
+
+// Which world arcs hold at the brink (world-arc-logic.ts standsAtBrink): one
+// the party opposes, and the antagonist's own while the played story still
+// has a beat open. An arc is the antagonist's when its name or its driver
+// shares a word with the story arc's antagonist.
+function brinkHold(campaign: Campaign): (arc: WorldArc) => boolean {
+  const story = campaign.storyArc;
+  const open = Boolean(story?.beats.some((beat) => beat.status !== "done" && beat.status !== "skipped"));
+  return (arc) => standsAtBrink(arc, open && sharesWord(`${arc.name} ${arc.driver}`, story?.antagonist ?? "", campaign.gameSettings.tableLanguage));
 }
 
 function persistTickResult(campaignId: string, result: TickResult) {
@@ -138,7 +151,7 @@ export function tickWorldState(campaignId: string, options: { moved?: boolean; p
     const result = tickWorld(
       parseTickState(getWorldTickJson(campaignId)),
       campaign.storyArc?.worldArcs ?? [],
-      { inEncounter: Boolean(getActiveEncounter(campaignId)), moved: options.moved, peaked: options.peaked },
+      { inEncounter: Boolean(getActiveEncounter(campaignId)), moved: options.moved, peaked: options.peaked, holds: brinkHold(campaign) },
       Math.random,
       // The table's combat pace moves the encounter dice (issue #432), and
       // the realm the party is in scales them (issue 1352).
@@ -171,6 +184,7 @@ export function tickWorldTimeskip(campaignId: string, ticks: number, kind?: Time
       ticks,
       Math.random,
       pacedTickConfig(tickConfig(), campaign.gameSettings.combatPace),
+      brinkHold(campaign),
     );
     persistTickResult(campaignId, result);
     advanceNpcAgency(campaignId, "", { rounds: 1, tickPressureCounters: false });
@@ -182,8 +196,16 @@ export function tickWorldTimeskip(campaignId: string, ticks: number, kind?: Time
 
 // Pending sparks are consumed on read: the caller is about to put them in a
 // prompt, and a spark lost to a failed turn simply re-rolls later.
+// They wait out a fight where they are, unread: "work a small surprise into
+// the next scene" stood in the prompt of an ally's turn, and the model made
+// the surprise of her ("her body lunges on strings not her own", arc run
+// 2026-12-26, F79). The scene after the fight is the next scene.
 export function consumePendingSparks(campaignId: string): Spark[] {
   try {
+    const fight = getActiveEncounter(campaignId);
+    if (fight && fight.kind !== "scene") {
+      return [];
+    }
     const campaign = getCampaignById(campaignId);
     if (!campaign?.gameSettings.worldSimulation) {
       return [];
@@ -192,8 +214,11 @@ export function consumePendingSparks(campaignId: string): Spark[] {
     if (!state.sparks.length) {
       return [];
     }
-    setWorldTickJson(campaignId, JSON.stringify(drainSparks(state)));
-    return state.sparks;
+    const taken = takeSparks(state, wordReachesParty(campaignId));
+    if (taken.sparks.length) {
+      setWorldTickJson(campaignId, JSON.stringify(taken.state));
+    }
+    return taken.sparks;
   } catch {
     return [];
   }

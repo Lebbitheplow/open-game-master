@@ -27,6 +27,15 @@ export const THIS_ROUND_HEADING = "=== GAME STATE, THIS ROUND (authoritative; ne
 export const FIGHT_STATE_CUE =
   "What the table did since your last narration follows. Resolve it with your tools, then write the narration.";
 
+// Out of a fight, for the same narrator, the whole state stands before the
+// transcript, and this opens the few lines told after it, right before the
+// lines the turn answers (prompt.ts nowLast): the date and time, what is said
+// once, and what the table's newest lines bring up. It ends on FIGHT_STATE_CUE
+// too. Short on purpose: with the whole moment there the default local model
+// wrote about twice as much before answering a plain question (live test of
+// 2026-12-27).
+export const RIGHT_NOW_HEADING = "=== RIGHT NOW ===";
+
 // Opens a fight's own rules (src/lib/dm/prompt.ts fightRulesText). A chat
 // model reads them as a message of their own after the rules, and a turn whose
 // fight began mid-turn reads them after FIGHT_BEGUN_NOTE; the guard against a
@@ -61,4 +70,12 @@ export function splitAtRound(moment: string): { standing: string; round: string 
   }
   const standing = moment.slice(0, at).trimEnd();
   return { standing: standing === THIS_MOMENT_HEADING ? "" : standing, round: moment.slice(at) };
+}
+
+// The turn-to-turn part out of a fight, cut at RIGHT_NOW_HEADING: the state
+// as it stands, and the lines told after the transcript ("" when there are
+// none).
+export function splitAtNow(moment: string): { standing: string; now: string } {
+  const at = moment.indexOf(RIGHT_NOW_HEADING);
+  return at < 0 ? { standing: moment, now: "" } : { standing: moment.slice(0, at).trimEnd(), now: moment.slice(at) };
 }

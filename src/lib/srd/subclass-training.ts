@@ -23,7 +23,7 @@
 // place for, and are applied here. Pure.
 import { optionTraining } from "@/lib/srd/mt-fb-training";
 import type { Ability, Proficiencies } from "@/lib/schemas/sheet";
-import { classFeaturesFor, subclassFeatureDescription } from "@/lib/srd/features";
+import { canonicalSubclassName, classFeaturesFor, subclassFeatureDescription } from "@/lib/srd/features";
 import { applyFeatGrants, type FeatChoices, type FeatGrantVerdict } from "@/lib/srd/feat-grants";
 import { featGrantSpec, featGrantsAnything, type FeatGrantSpec } from "@/lib/srd/feat-grant-text";
 import { featSpellSpec } from "@/lib/srd/feat-spells";
@@ -359,7 +359,11 @@ export function subclassGrants(
 ): SubclassGrant[] {
   const grants: SubclassGrant[] = [];
   const seen = new Set<string>();
-  for (const entry of classes) {
+  // Each subclass by the table's own name, as the features below resolve it:
+  // the table of this file is keyed by that name, and a sheet may hold an
+  // alias or a short form ("life", "valor") the features already accept.
+  const named = classes.map((entry) => ({ ...entry, subclass: canonicalSubclassName(entry.id ?? "", entry.subclass ?? "", extras) }));
+  for (const entry of named) {
     // The class's own grants first, whatever its subclass.
     for (const row of CLASS_TABLE) {
       if (textKey(entry.id ?? "") === row.classId && entry.level >= row.level && !seen.has(key(row.classId, "", row.name))) {
@@ -403,10 +407,10 @@ export function subclassGrants(
   }
   // An authored feature's option that trains (Aspect of the Beast's Tiger:
   // src/lib/srd/mt-fb-training.ts), owed once the option is chosen.
-  for (const pick of features ? optionTraining(classes, features) : []) {
+  for (const pick of features ? optionTraining(named, features) : []) {
     grants.push({ name: pick.name, classId: pick.classId, subclass: pick.subclass, level: pick.level, spec: specOf({ pickSkills: pick.pickSkills, skillsFrom: pick.skillsFrom }), optional: true });
   }
-  const entries = classes.map((entry) => ({ id: entry.id, subclass: entry.subclass ?? "", level: entry.level }));
+  const entries = named.map((entry) => ({ id: entry.id, subclass: entry.subclass, level: entry.level }));
   for (const pick of features ? subclassChoiceTraining(entries, features, extras) : []) {
     grants.push({
       name: pick.name,

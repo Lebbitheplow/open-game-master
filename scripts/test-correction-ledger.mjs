@@ -493,7 +493,8 @@ await test("every writer records inside the fix's own transaction", () => {
   const root = path.join(import.meta.dirname, "..", "src");
   const writers = [
     "lib/sheet-undo.ts",
-    "app/api/campaigns/[campaignId]/sheets/[sheetId]/route.ts",
+    // The sheet correction, which both sheet routes reach.
+    "lib/dm/sheet-correction.ts",
     "lib/dm/narration-edit.ts",
     "lib/dm/dispute-settle.ts",
     "app/api/campaigns/[campaignId]/dm/enemy-hp/route.ts",

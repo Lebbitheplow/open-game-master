@@ -348,7 +348,12 @@ const SYNCED = {
 function builderEdit(level, klass) {
   const state = {
     name: SYNCED.name,
-    subclass: klass.id === SYNCED.class ? "battle-master" : "",
+    // By its alias, as an older builder and a file may send it: it is stored
+    // under the table's own name (src/lib/srd/features.ts
+    // canonicalSubclassName). An Echo Knight trains in nothing, so the edit
+    // owes no pick; a Battle Master sent this way is now asked for Student
+    // of War's tool, as one sent by its full name always was.
+    subclass: klass.id === SYNCED.class ? "echo-knight" : "",
     alignment: SYNCED.alignment,
     gender: "",
     appearance: "",
@@ -421,7 +426,7 @@ await test("a lobby edit keeps the progress the builder does not edit", async ()
   assert.equal(after.notes, SYNCED.notes);
   assert.equal(after.copper, 57);
   assert.deepEqual(after.classes, [
-    { id: "fighter", subclass: "battle-master", level: 3 },
+    { id: "fighter", subclass: "Echo Knight", level: 3 },
     { id: "wizard", subclass: "", level: 2 },
   ]);
   assert.deepEqual(after.hitDicePools, SYNCED.hitDicePools);
@@ -438,7 +443,7 @@ await test("a lobby edit at a lower level sheds multiclass levels as joining wou
   // Shed to one class, which a campaign sheet stores as no class list.
   assert.deepEqual(table.classes, []);
   assert.equal(table.class, "fighter");
-  assert.equal(table.subclass, "battle-master");
+  assert.equal(table.subclass, "Echo Knight");
   assert.equal(table.level, 3);
   assert.deepEqual(table.hitDicePools, adapted.hitDicePools);
   // Shed of its only casting class, it has that class's spells and slots no

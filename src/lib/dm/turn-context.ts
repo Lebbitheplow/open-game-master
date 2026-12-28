@@ -12,7 +12,7 @@ import { listSheets } from "@/lib/db/sheets";
 import { listNpcs } from "@/lib/db/npcs";
 import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { isOocAnswer } from "@/lib/dm/ooc-question";
+import { isNarration, isOocAnswer } from "@/lib/dm/ooc-question";
 import type { TurnLine } from "@/lib/dm/left-out-logic";
 import type { ParsedToolCall } from "@/lib/dm/rolls";
 import { collectExchanges } from "@/lib/dm/engine-boundary";
@@ -96,13 +96,11 @@ export function playerLinesSinceDm(campaignId: string): CampaignMessage[] {
   // Read as the scene reads them: a card played by someone elsewhere in a
   // split party is not this turn's to resolve (party-split-logic.ts).
   const recent = campaign ? sceneHistory(campaign, listRecentMessages(campaignId, 40)) : listRecentMessages(campaignId, 40);
-  let from = 0;
-  for (let index = recent.length - 1; index >= 0; index -= 1) {
-    if (recent[index].authorType === "dm") {
-      from = index + 1;
-      break;
-    }
-  }
+  // Since the GM last narrated, not since it last spoke: an out-of-character
+  // answer in the middle of a round is no reply to the moves posted before
+  // it, which are still this turn's (their cards, their asked checks, the
+  // lines the telling may not pass over).
+  const from = recent.findLastIndex((message) => isNarration(message)) + 1;
   return recent.slice(from).filter((message) => message.authorType === "player");
 }
 

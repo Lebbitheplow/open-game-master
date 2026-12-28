@@ -94,5 +94,54 @@ export default {
     await against.scrollIntoViewIfNeeded();
     await untilStill(page);
     await t.shot("spoke-against");
+
+    // ---- The split taken back (arc run 2026-12-26) ----
+    // A hero was once recorded as gone who had never left, and whoever
+    // steered the story could only ask the AI to put it right. While the
+    // party is split, a banner above the composer says who is elsewhere and
+    // offers the one remedy. On a phone the table is a tab of its own.
+    if (viewport === "phone") {
+      const tableTab = page.locator(`${root}nav.cine-bottombar`).getByRole("button", { name: "Table", exact: true });
+      if (await tableTab.count()) {
+        await t.tap(tableTab);
+        await untilStill(page);
+      }
+    }
+    const banner = page.locator(`${root}.session-banner`).filter({ has: page.locator("[data-split-party]") }).locator("visible=true").first();
+    await eventually(() => banner.count(), { timeoutMs: 30_000, label: "the split banner, for whoever steers the story" });
+    check(/The party is split up/i.test((await banner.textContent()) ?? ""), "the banner has a title in plain words");
+    check(/Ilse Marrow.* at /.test((await banner.locator("[data-split-party]").textContent()) ?? ""), `it says who is elsewhere, and where: ${await banner.locator("[data-split-party]").textContent()}`);
+    // It comes in like every banner above the composer (session.css).
+    check((await banner.evaluate((node) => getComputedStyle(node).animationName)) !== "none", "the banner animates in");
+    const gather = banner.getByRole("button", { name: "Bring the party together" });
+    check((await gather.count()) === 1, "a real button, named for what it does");
+    const size = await gather.boundingBox();
+    check(Boolean(size) && size.height >= (viewport === "phone" ? 40 : 32), `a button a finger can press (${size?.height}px)`);
+    // Reached with the Tab key, as a keyboard reaches it: a focus a script
+    // sets shows no ring after a tap.
+    await gather.focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    check(await gather.evaluate((node) => node === document.activeElement && node.matches(":focus-visible")), "reached by keyboard, with a focus ring");
+    await banner.scrollIntoViewIfNeeded();
+    await untilStill(page);
+    await t.shot("gather");
+    const mode = await page.evaluate(() => document.documentElement.dataset.theme ?? "");
+    await page.evaluate(() => (document.documentElement.dataset.theme = "light"));
+    await untilStill(page);
+    const paint = await gather.evaluate((node) => ({ color: getComputedStyle(node).color, background: getComputedStyle(node).backgroundColor }));
+    check(paint.color !== paint.background, `the button has ink on its ground in the day theme (${paint.color} on ${paint.background})`);
+    await t.shot("gather-day");
+    await page.evaluate((value) => (document.documentElement.dataset.theme = value), mode);
+    const gathered = page.waitForResponse((response) => response.url().endsWith("/party/gather") && response.request().method() === "POST", { timeout: 30_000 });
+    gathered.catch(() => {});
+    await page.keyboard.press("Enter");
+    const together = await gathered;
+    check(together.ok(), `the party was brought together: ${together.status()} ${await together.text()}`);
+    await eventually(async () => (await page.locator(`${root}[data-split-party]`).locator("visible=true").count()) === 0, { label: "the banner goes once nobody is elsewhere" });
+    await eventually(async () => /The Old Mill$/.test(((await sceneLine.textContent()) ?? "").trim()), { label: "the scene line names the place alone again, with nobody singled out" });
+    await eventually(() => page.getByText("The party is together again at The Old Mill.").locator("visible=true").count(), { label: "the table reads that the party is together again" });
+    await untilStill(page);
+    await t.shot("together");
   },
 };

@@ -19,6 +19,7 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
+import { conditionEndLine } from "@/lib/dm/condition-end-logic";
 import {
   endInstancesBoundTo,
   instanceIdentity,
@@ -94,7 +95,7 @@ function tickPet(campaign: Campaign, owner: CharacterSheet, pet: SheetPet, by: n
   let conditions = tick.conditions;
   let meta = tick.meta;
   for (const name of tick.expired) {
-    lines.push(`${pet.name} is no longer ${name} (the effect ran its course).`);
+    lines.push(conditionEndLine(pet.name, name, metaOf(pet)[name]));
   }
   // One effect, one save, as a character's (condition-tick.ts
   // tickSheetConditions): what one source laid with the same save ends on

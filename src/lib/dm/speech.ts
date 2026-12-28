@@ -36,15 +36,20 @@ import {
   quotedText,
   sentencesOf,
   speakerMatchers,
+  SPEECH_WINDOW_WORDS,
   strangerLines,
   subjectOf,
+  tagCarriesOn,
   tagOf,
-  wordCount,
   written,
   type Named,
   type Pointer,
   type Reading,
 } from "@/lib/dm/speech-prose";
+
+// How far a tag may run between the two halves of one split line
+// (speech-prose.ts tagCarriesOn), for the modules that read by it.
+export { SPEECH_WINDOW_WORDS };
 
 // `pc` is a character at the table (a player's, or an AI companion), and
 // `monster` a creature of the fight. `aliases` are other names the same
@@ -68,9 +73,6 @@ export type SpeechSegment = { kind: "prose"; text: string } | { kind: "speech"; 
 // edit keeps for every line it leaves unchanged. `how` is how it is said
 // (delivery-logic.ts), for the narration voices, when the claims reader told.
 export type SpokenLine = { line: string; speaker: Speaker; how?: Delivery };
-
-// How far a tag may run between the two halves of one split line.
-export const SPEECH_WINDOW_WORDS = 8;
 
 // A sentence that hands the floor straight to the line after it: a known
 // name, a word or two, and the comma or colon before the line ("Pike
@@ -311,8 +313,7 @@ export function attributeSpeech(
     // ("...," says Marla, "..." Pike spits). After a full stop the prose
     // around the line decides (whoSaid), the paragraph's voices with it.
     const between = text.slice(boundary, start);
-    const carriesOn: boolean =
-      previous !== null && /,\s*$/.test(between) && wordCount(between) <= SPEECH_WINDOW_WORDS && !between.includes("\n");
+    const carriesOn: boolean = previous !== null && tagCarriesOn(between);
     const found: Speaker | null = carriesOn ? previous : whoSaid(text, { start, end, words }, boundary, previous, context, oneVoice);
     boundary = end;
     previous = found;
@@ -460,6 +461,63 @@ export function quotedLines(text: string, lines: readonly SpokenLine[]): Array<{
   return [...text.matchAll(QUOTE)].map((match) => {
     const words = quotedText(match);
     return { start: match.index, end: match.index + match[0].length, words, spoken: byWords.get(words) ?? bySound.get(spokenKey(words)) };
+  });
+}
+
+// What each person said in a passage, a whole line at a time, in order. The
+// stored lines keep every quote where it stands, which is what the faces and
+// the voices read by; read as things said they were torn in two wherever a
+// tag splits a sentence, and a reader of the export had a townsman say "It's
+// done," and "I'm holding," as whole lines (arc run 2026-12-26, F211). Here
+// the two halves of a line its tag splits are one, and a line that ends on
+// the comma of its tag ("It's done," Corl says.) loses that comma.
+export function utterancesOf(text: string, lines: readonly SpokenLine[]): Array<{ line: string; speaker: Speaker }> {
+  const out: Array<{ line: string; speaker: Speaker }> = [];
+  let open: { line: string; speaker: Speaker; end: number } | null = null;
+  const close = () => {
+    if (open) {
+      out.push({ line: open.line.replace(/[,，]\s*$/u, "").trim(), speaker: open.speaker });
+      open = null;
+    }
+  };
+  for (const { start, end, words, spoken } of quotedLines(text, lines)) {
+    if (open && spoken && keyOf(spoken.speaker) === keyOf(open.speaker) && tagCarriesOn(text.slice(open.end, start))) {
+      open = { line: `${open.line.trimEnd()} ${words.trimStart()}`, speaker: open.speaker, end };
+      continue;
+    }
+    close();
+    if (spoken) {
+      open = { line: words, speaker: spoken.speaker, end };
+    }
+  }
+  close();
+  return out.filter((entry) => entry.line);
+}
+
+// The stored lines of a passage that it gives to a person it never names:
+// not by the name stored with the line, nor by any name `namesOf` knows them
+// by today. Every way a line finds its speaker starts from a name the
+// passage writes (the reader is only offered who it names, the structural
+// reading follows a name), so such a line was given by a reading that has
+// since been corrected: a hero's possessive read as the name of the mentor
+// named after her put four lines on a dead woman (arc run 2026-12-26, F206).
+// Only the lines of people of the world, and only those the passage holds:
+// a line of another take is judged by its own take.
+export function unnamedSpeakerLines(text: string, lines: readonly SpokenLine[], namesOf: (speaker: Speaker) => readonly string[]): SpokenLine[] {
+  const writes = (name: string): boolean => {
+    const [matcher] = speakerMatchers([{ kind: "npc", id: "", name }]);
+    return matcher !== undefined && [...text.matchAll(matcher.pattern)].some((found) => !matcher.short.has(textKey(found[0])) || /^\p{Lu}/u.test(found[0]));
+  };
+  const named = new Map<string, boolean>();
+  return lines.filter(({ line, speaker }) => {
+    if (speaker.kind !== "npc" || !text.includes(line)) {
+      return false;
+    }
+    const key = keyOf(speaker);
+    if (!named.has(key)) {
+      named.set(key, [speaker.name, ...namesOf(speaker)].some((name) => name.trim() !== "" && writes(name)));
+    }
+    return named.get(key) === false;
   });
 }
 

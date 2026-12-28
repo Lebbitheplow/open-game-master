@@ -32,7 +32,14 @@ const { createCampaign, setCampaignStatus, updateStorySettings, allocateSeq } = 
 const { insertCampaignMessage, listMessagesInSeqRange } = await import("../src/lib/db/messages.ts");
 const { insertFact, getFactById, retireFacts, recordExtractedFacts, listActiveFacts } = await import("../src/lib/db/facts.ts");
 const { factsOnFileFor } = await import("../src/lib/dm/fact-consolidation.ts");
-const { maybeCloseChapter } = await import("../src/lib/dm/chapter-close.ts");
+const { maybeCloseChapter: sealChapter } = await import("../src/lib/dm/chapter-close.ts");
+const { chapterUpkeepSettled } = await import("../src/lib/dm/chapter-upkeep.ts");
+// The close as these checks read it: the chapter sealed, and what is written
+// about it behind play (its summary, its facts, the arc's refresh) landed.
+const maybeCloseChapter = async (campaignId, signals) => {
+  await sealChapter(campaignId, signals);
+  await chapterUpkeepSettled(campaignId);
+};
 const { ensureOpenChapter } = await import("../src/lib/db/chapters.ts");
 const { removeTempDir } = await import("./lib/remove-temp-dir.mjs");
 
@@ -142,11 +149,15 @@ await test("one batch's facts on a subject all stay, while an earlier batch's fa
 await test("a fact shown to the extraction call is not superseded by subject; one not shown still is", () => {
   const shownTable = table("Shown");
   const [shownFact] = recordExtractedFacts(shownTable, [{ category: "party", subject: "Kara", fact: "Kara is sworn to the Grey Guard." }], "chapter");
-  const [unshown] = recordExtractedFacts(shownTable, [{ category: "npc", subject: "Maren", fact: "Maren rows the ferry." }], "chapter");
+  const [unshown] = recordExtractedFacts(shownTable, [{ category: "world", subject: "the ferry", fact: "The ferry runs at dawn and at dusk." }], "chapter");
+  // Who a person is outlasts the news about them (fact-logic.ts
+  // foundingFactKept): the fact that introduced Maren stands, shown or not.
+  const [founding] = recordExtractedFacts(shownTable, [{ category: "npc", subject: "Maren", fact: "Maren rows the ferry." }], "chapter");
   recordExtractedFacts(
     shownTable,
     [
       { category: "party", subject: "Kara", fact: "Kara means to return with rope and a lantern." },
+      { category: "world", subject: "the ferry", fact: "A storm holed the hull on the rocks below the weir." },
       { category: "npc", subject: "Maren", fact: "Maren waits at the landing every dawn." },
     ],
     "chapter",
@@ -154,6 +165,7 @@ await test("a fact shown to the extraction call is not superseded by subject; on
   );
   assert.equal(getFactById(shownFact.id).status, "active");
   assert.equal(getFactById(unshown.id).status, "superseded");
+  assert.equal(getFactById(founding.id).status, "active");
 });
 
 await test("a chapter close retires what its summary call replaces or lists, and nothing of another campaign", async () => {

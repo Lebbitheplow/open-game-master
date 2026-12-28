@@ -128,7 +128,7 @@ export { entersReachAt, leavesReachAt };
 // it (attack-light.ts sensesReaching, the rule every sight check reads).
 // `at` is the tile the leaver left the reach from (opportunity-strike.ts
 // opportunitySight).
-const unseenBy = (encounterId: string, viewer: { id: string; conditions: string[]; senses: Senses }, seen: { id: string; conditions: string[] }, at: XY) =>
+export const unseenBy = (encounterId: string, viewer: { id: string; conditions: string[]; senses: Senses }, seen: { id: string; conditions: string[] }, at: XY) =>
   Boolean(sightBlockedBy(viewer.conditions, seen.conditions, sensesReaching(encounterId, { refId: viewer.id, senses: viewer.senses }, { refId: seen.id, at })));
 
 // Dodge is lost with the dodger's speed (SRD 5.1, Dodge): a grappled or
@@ -148,7 +148,7 @@ export function withLiveDodge(conditions: string[]): string[] {
 // theirs while they wear it, read from the form's block). Before this a
 // pteranodon swooping off the fighter was struck as any walker was, and so
 // was a druid flying off as an owl.
-function fliesBy(mapId: string, refId: string): boolean {
+export function fliesBy(mapId: string, refId: string): boolean {
   if (getTokenByRef(mapId, refId)?.movement !== "fly") {
     return false;
   }

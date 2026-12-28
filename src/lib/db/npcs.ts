@@ -2,14 +2,14 @@ import { moveRelationshipsToSubject } from "@/lib/db/relationships";
 import { publishEphemeral } from "@/lib/events";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { byName } from "@/lib/language/text-logic";
-import { matchEntity, mergeAliases, normalizeName, type EntityMatch } from "@/lib/dm/entity-logic";
+import { matchEntity, mergeAliases, normalizeName, sameUnderTitle, withoutDeadNote, type EntityMatch } from "@/lib/dm/entity-logic";
 import { namesHeard } from "@/lib/dm/cast-logic";
 import { normalizeNpcVoice, type NpcDraft, type NpcVoice } from "@/lib/npcs/forge";
 import { isUploadedImagePath } from "@/lib/uploads";
 import { storedGender, type Gender } from "@/lib/gender";
 import { storedRace } from "@/lib/npc-race";
 import { attractionJson, keptAttraction, normalizeAttraction, type Attraction } from "@/lib/attraction";
-import { parseNpcState, serializeNpcState, type NpcState } from "@/lib/dm/npc-state-logic";
+import { DEFAULT_NPC_STATE, parseNpcState, serializeNpcState, type NpcState } from "@/lib/dm/npc-state-logic";
 import { knownBeforeColumn, parseKnownBefore, type KnownBefore } from "@/lib/dm/known-before-logic";
 import {
   parseBonds,
@@ -241,9 +241,14 @@ function liveSheetIds(campaignId: string): Set<string> {
 // (entity-logic.ts "folded"): "Emile" for the tracked "Émile" is a keyboard,
 // not a second person, and no table has both. It resolves here as a match,
 // so every tool acts on the one NPC and answers with the name as recorded.
-export function getNpcByName(campaignId: string, name: string): Npc | null {
-  const found = matchRoster(campaignId, name.trim());
-  return found && sameNpc(found.match) ? found.npc : null;
+//
+// So is a tracked name with a title or a role beside it, when the record's
+// own words say that is what the person is (entity-logic.ts sameUnderTitle):
+// "Ferryman Corl" for the tracked Corl, "a weathered old ferryman".
+// `described` is what the caller knows of the person it names (a trait it is
+// about to record, a planned role), read when theirs is the shorter name.
+export function getNpcByName(campaignId: string, name: string, described = ""): Npc | null {
+  return npcNamedIn(listNpcs(campaignId), name, described);
 }
 
 function sameNpc(match: EntityMatch): boolean {
@@ -252,14 +257,49 @@ function sameNpc(match: EntityMatch): boolean {
 
 // getNpcByName over a roster already read, for a reader that names many at
 // once (every figure on a board, src/lib/db/npc-faces.ts).
-export function npcNamedIn(npcs: Npc[], name: string): Npc | null {
+export function npcNamedIn(npcs: Npc[], name: string, described = ""): Npc | null {
   const found = matchRosterIn(npcs, name.trim());
-  return found && sameNpc(found.match) ? found.npc : null;
+  if (found && sameNpc(found.match)) {
+    return found.npc;
+  }
+  // "Maerin (deceased)" names Maerin (entity-logic.ts withoutDeadNote).
+  const told = withoutDeadNote(name);
+  if (told.dead) {
+    return npcNamedIn(npcs, told.name, described);
+  }
+  // One person only: a name two tracked people could both be is nobody's.
+  const titled = npcs.filter((npc) => [npc.name, ...npc.aliases].some((known) => sameUnderTitle({ name: name.trim(), described }, { name: known, described: describedAs(npc) })));
+  return titled.length === 1 ? titled[0] : null;
 }
 
-// The roster's best match for a name, across every name and alias.
-function matchRoster(campaignId: string, name: string): { npc: Npc; match: EntityMatch } | null {
-  return matchRosterIn(listNpcs(campaignId), name);
+// What the record says a person is, in its own words: what a title beside
+// their name is read against.
+export function describedAs(npc: Pick<Npc, "trait" | "role">): string {
+  return `${npc.trait} ${npc.role}`;
+}
+
+// Whether two tracked rows are one person by the record's own words: one
+// name is the other with a title beside it (sameUnderTitle). For a table
+// that already holds such a pair, which nothing merges unasked.
+export function sameTitledNpc(a: Npc, b: Npc): boolean {
+  return [a.name, ...a.aliases].some((mine) =>
+    [b.name, ...b.aliases].some((theirs) => sameUnderTitle({ name: mine, described: describedAs(a) }, { name: theirs, described: describedAs(b) })),
+  );
+}
+
+// Another name a tracked person answers to, kept with their row: the plan's
+// name for them, once the server has found they are the same person.
+export function rememberNpcAlias(npcId: string, alias: string): void {
+  const row = getDatabase().prepare(`SELECT campaign_id, name, aliases_json FROM npcs WHERE id = ?`).get(npcId) as { campaign_id: string; name: string; aliases_json: string } | undefined;
+  if (!row || normalizeName(alias) === normalizeName(row.name)) {
+    return;
+  }
+  const aliases = parseJson<string[]>(row.aliases_json, []);
+  const next = mergeAliases(aliases, alias);
+  if (next !== aliases) {
+    getDatabase().prepare(`UPDATE npcs SET aliases_json = ?, updated_at = ? WHERE id = ?`).run(JSON.stringify(next), nowIso(), npcId);
+    touchCast(row.campaign_id);
+  }
 }
 
 function matchRosterIn(npcs: Npc[], name: string): { npc: Npc; match: EntityMatch } | null {
@@ -268,7 +308,10 @@ function matchRosterIn(npcs: Npc[], name: string): { npc: Npc; match: EntityMatc
   // alias.
   const ownerByName = new Map<string, Npc>(npcs.map((npc) => [npc.name, npc]));
   for (const npc of npcs) {
-    for (const alias of npc.aliases) {
+    // A row recorded before the note was taken off at the door answers to
+    // its name without it as well.
+    const bare = withoutDeadNote(npc.name);
+    for (const alias of [...npc.aliases, ...(bare.dead ? [bare.name] : [])]) {
       if (!ownerByName.has(alias)) {
         ownerByName.set(alias, npc);
       }
@@ -284,7 +327,7 @@ function matchRosterIn(npcs: Npc[], name: string): { npc: Npc; match: EntityMatc
 // names it to the model, who knows whether the two are one person, so the
 // known name is used instead of a duplicate being registered.
 export function nearestNpcName(campaignId: string, name: string): string | null {
-  const found = matchRoster(campaignId, name.trim());
+  const found = matchRosterIn(listNpcs(campaignId), name.trim());
   return found && !sameNpc(found.match) ? found.npc.name : null;
 }
 
@@ -322,13 +365,18 @@ export function upsertNpc(input: {
 }): Npc {
   const db = getDatabase();
   const now = nowIso();
-  const existing = getNpcByName(input.campaignId, input.name);
+  // A note after the name that says they are dead is their condition as
+  // well (entity-logic.ts withoutDeadNote). The name is kept as the story
+  // wrote it, which is how the table knows; the record now says it too, so
+  // the roster reads "dead" and nobody fields them in a fight.
+  const told = withoutDeadNote(input.name);
+  const existing = getNpcByName(input.campaignId, input.name, input.trait ?? "");
   if (existing) {
     // Registering a known NPC under a new spelling records that spelling
     // rather than creating a second row. The canonical name never changes,
     // so nothing already written about them has to be rewritten.
     const aliases =
-      normalizeName(input.name) === normalizeName(existing.name)
+      normalizeName(told.name) === normalizeName(withoutDeadNote(existing.name).name)
         ? existing.aliases
         : mergeAliases(existing.aliases, input.name);
     const attraction = keptAttraction(existing.attraction, input.attraction);
@@ -347,6 +395,9 @@ export function upsertNpc(input: {
       now,
       existing.id,
     );
+    if (told.dead && existing.state.condition !== "dead") {
+      setNpcState(existing.id, { ...existing.state, condition: "dead" });
+    }
     touchCast(input.campaignId);
     return mapNpc(db.prepare(`SELECT * FROM npcs WHERE id = ?`).get(existing.id) as NpcRow);
   }
@@ -367,6 +418,9 @@ export function upsertNpc(input: {
     now,
     now,
   );
+  if (told.dead) {
+    setNpcState(id, { ...DEFAULT_NPC_STATE, condition: "dead" });
+  }
   touchCast(input.campaignId);
   return mapNpc(
     db.prepare(`SELECT * FROM npcs WHERE id = ?`).get(id) as NpcRow,

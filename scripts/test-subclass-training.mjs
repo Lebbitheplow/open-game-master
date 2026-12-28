@@ -274,6 +274,117 @@ await test("The boot resync repairs a Life Domain cleric already in play, and a 
   assert.ok(repaired.proficiencies.armor.includes("heavy"), "the library character was not repaired");
 });
 
+// Arc run, F17: a cleric posted with subclass "life" (an alias the door takes)
+// was granted the Life Domain's feature names and none of its training, so
+// he could not cast in his own kit's chain mail. The features read the name
+// loosely and the training table read the stored text. One name now: the
+// table's own, stored at every door and read by both.
+await test("A subclass by its alias or short name trains as its full name does.", () => {
+  const armorOf = (classId, subclass, level = 1) => training.subclassGrants([{ id: classId, subclass, level }]).flatMap((grant) => grant.spec.armor);
+  for (const spelling of ["Life Domain", "life", "Life", "life-domain", "LIFE DOMAIN"]) {
+    assert.deepEqual(armorOf("cleric", spelling), ["heavy"], spelling);
+  }
+  assert.deepEqual(armorOf("bard", "valor", 3).sort(), ["medium", "shields"], "College of Valor by its short name");
+  assert.equal(training.subclassGrants([{ id: "bard", subclass: "Lore", level: 3 }]).find((grant) => grant.subclass)?.spec.skills, 3);
+  // The Tiger's two skills hang off the subclass by name too (mt-fb-training.ts).
+  const tiger = training.subclassGrants([{ id: "barbarian", subclass: "totem warrior", level: 6 }], undefined, [{ name: "Aspect of the Beast (Tiger)" }]);
+  assert.ok(tiger.some((grant) => grant.name === "Aspect of the Beast (Tiger)"), "the option's training is owed under the short name");
+});
+
+await test("The table's own name is the one name for a subclass; half a name names none.", () => {
+  const name = features.canonicalSubclassName;
+  assert.equal(name("cleric", "life"), "Life Domain");
+  assert.equal(name("cleric", " Life Domain "), "Life Domain");
+  assert.equal(name("wizard", "Evocation"), "School of Evocation");
+  assert.equal(name("paladin", "devotion"), "Oath of Devotion");
+  assert.equal(name("fighter", "purple dragon knight"), "Banneret", "an alias");
+  assert.equal(name("paladin", "Oath"), "Oath", "part of a name is no subclass, and stays as written");
+  assert.equal(name("fighter", "Master"), "Master");
+  assert.equal(name("cleric", "Hearth Domain of my own"), "Hearth Domain of my own", "a name no table knows is kept");
+  assert.equal(name("rogue", ""), "");
+});
+
+await test("A cleric posted as 'life' is stored as the Life Domain and holds its heavy armor, at the table and in the library.", async () => {
+  const short = { ...CLERIC, name: "Tobin", subclass: "life" };
+  const seated = await creation.atTable(short);
+  assert.equal(seated.status, 201, seated.error);
+  assert.equal(seated.sheet.subclass, "Life Domain");
+  assert.ok(seated.sheet.proficiencies.armor.includes("heavy"), seated.sheet.proficiencies.armor.join(", "));
+  assert.equal(casterStateProblem(seated.sheet), null, "he still cannot cast in his kit's chain mail");
+  const made = await creation.throughLibrary(short, 1);
+  assert.equal(made.status, 201, made.error);
+  assert.equal(made.character.sheet.subclass, "Life Domain");
+  assert.equal(made.character.subclass, "Life Domain");
+  assert.equal(made.sheet.subclass, "Life Domain");
+  assert.ok(made.sheet.proficiencies.armor.includes("heavy"));
+});
+
+await test("A subclass the lead writes on a sheet is stored by its full name and brings its training.", async () => {
+  const world = creation.world;
+  const { patchSheet } = await import("../src/lib/db/sheets.ts");
+  const hero = world.addHero({ name: "Plain Cleric", class: "cleric", subclass: "", level: 1 });
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const before = { saves: ["wis", "cha"], skills: [], expertise: [], languages: ["Common"], tools: [], armor: ["light", "medium", "shields"], weapons: ["simple"] };
+  getDatabase().prepare(`UPDATE character_sheets SET proficiencies_json = ?, subclass = '' WHERE id = ?`).run(JSON.stringify(before), hero.id);
+  const patched = patchSheet(hero.id, { subclass: "life" });
+  assert.equal(patched.subclass, "Life Domain");
+  assert.ok(patched.features.some((feature) => feature.name === "Bonus Proficiency (heavy armor)"));
+  assert.deepEqual(patched.proficiencies.armor, ["light", "medium", "shields", "heavy"]);
+  assert.deepEqual(patched.proficiencies.weapons, ["simple"], "nothing else changed");
+  // A patch that names no subclass leaves the name alone.
+  assert.equal(patchSheet(hero.id, { notes: "kept" }).subclass, "Life Domain");
+});
+
+await test("The boot resync gives a sheet stored under a short name its full name and its training.", async () => {
+  const world = creation.world;
+  const hero = world.addHero({ name: "Short Cleric", class: "cleric", subclass: "Life Domain", level: 2 });
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const { resyncSheets } = await import("../src/lib/db/sheet-resync.ts");
+  const before = { saves: ["wis", "cha"], skills: [], expertise: [], languages: ["Common"], tools: [], armor: ["light", "medium", "shields"], weapons: ["simple"] };
+  // The run's row: the alias as typed, and no heavy armor.
+  getDatabase().prepare(`UPDATE character_sheets SET proficiencies_json = ?, subclass = 'life' WHERE id = ?`).run(JSON.stringify(before), hero.id);
+  const made = await creation.throughLibrary(CLERIC, 1);
+  const row = getDatabase().prepare(`SELECT sheet_json FROM library_characters WHERE id = ?`).get(made.character.id);
+  const stale = JSON.parse(row.sheet_json);
+  stale.proficiencies.armor = ["light", "medium", "shields"];
+  stale.subclass = "life";
+  getDatabase().prepare(`UPDATE library_characters SET sheet_json = ?, subclass = 'life' WHERE id = ?`).run(JSON.stringify(stale), made.character.id);
+  resyncSheets(getDatabase());
+  assert.equal(world.sheet(hero.id).subclass, "Life Domain");
+  assert.deepEqual(world.sheet(hero.id).proficiencies.armor, ["light", "medium", "shields", "heavy"]);
+  const repaired = getDatabase().prepare(`SELECT subclass, sheet_json FROM library_characters WHERE id = ?`).get(made.character.id);
+  assert.equal(repaired.subclass, "Life Domain");
+  assert.equal(JSON.parse(repaired.sheet_json).subclass, "Life Domain");
+  assert.ok(JSON.parse(repaired.sheet_json).proficiencies.armor.includes("heavy"), "the library character was not repaired");
+});
+
+await test("A level-up takes a subclass by its short name, and one that names the held subclass again is no second choice.", async () => {
+  const taken = buildLevelUp(bardAt2, levelRequest({ subclass: "lore", featChoices: keyedFeatChoices({ "Bonus Proficiencies (Lore)": { skills: ["arcana", "history", "stealth"] } }) }), await levelContext({ subclassOffered: (classId, name) => name === "College of Lore" }));
+  assert.ok(!("error" in taken), taken.error);
+  assert.equal(taken.patch.subclass ?? taken.patch.classes?.[0]?.subclass, "College of Lore");
+  const ranger = {
+    ...bardAt2, class: "ranger", subclass: "Gloom Stalker", level: 6, xp: 23000,
+    proficiencies: { ...bardAt2.proficiencies, saves: ["str", "dex"] },
+    features: features.populateFeatures([], "ranger", "Gloom Stalker", "human", 6),
+  };
+  const again = buildLevelUp(ranger, { level: 7, subclass: "gloom-stalker", maxHp: 60, currentHp: 60, hitDice: { die: "d10", total: 7, spent: 0 } }, await levelContext());
+  assert.ok(!("error" in again), again.error);
+});
+
+// The same split one field over: the door finds a class whatever its case,
+// and the feature tables are keyed by the id.
+await test("A hero posted under a class name in another case is stored under the class's id, with its class features.", async () => {
+  const seated = await creation.atTable({ ...LEGAL_FIGHTER, name: "Capital", class: "Fighter" });
+  assert.equal(seated.status, 201, seated.error);
+  assert.equal(seated.sheet.class, "fighter");
+  assert.ok(seated.sheet.features.some((feature) => feature.name === "Second Wind"), seated.sheet.features.map((feature) => feature.name).join(", "));
+  const { patchSheet } = await import("../src/lib/db/sheets.ts");
+  const hero = creation.world.addHero({ name: "Renamed", class: "fighter", level: 1 });
+  const patched = patchSheet(hero.id, { class: "Fighter" });
+  assert.equal(patched.class, "fighter");
+  assert.ok(patched.features.some((feature) => feature.name === "Second Wind"), "a class written in another case took the class features off");
+});
+
 await test("A03 A subclass language given 'or another if you already know it' becomes a pick of another for a character who speaks it (Path of the Giant's Giant, a Drakewarden's Draconic).", async () => {
   const subclassesJson = (await import("../src/lib/srd/subclasses.json", { with: { type: "json" } })).default;
   const problems = [];

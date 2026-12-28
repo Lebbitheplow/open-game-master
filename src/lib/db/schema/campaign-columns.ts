@@ -110,6 +110,10 @@ export function addCampaignColumns(db: SqliteDatabase) {
     // (src/lib/dm/scene-tracker-logic.ts). One at a time, like the active
     // encounter, so a column rather than a table.
     ["scene_tracker_json", `TEXT NOT NULL DEFAULT ''`],
+    // The last checks the table asked for, each with its task, DC and
+    // outcome (src/lib/dm/check-memory-logic.ts): what lets a repeated try
+    // keep its DC. '' reads as nothing remembered.
+    ["check_memory_json", `TEXT NOT NULL DEFAULT ''`],
     // What is playing: the ambience bed and music cue the table last set
     // (src/lib/ambience/logic.ts). '' reads as silence, which is what every
     // campaign that predates the sound library has.
@@ -155,6 +159,11 @@ export function addCampaignColumns(db: SqliteDatabase) {
     // before acts were tracked and on campaigns with no arc.
     ["act", `INTEGER`],
     ["saga", `INTEGER`],
+    // What a closed chapter still owes of the work written behind play
+    // (src/lib/dm/chapter-upkeep.ts): its summary and then the arc's
+    // refresh ('summary'), the refresh alone ('arc'), nothing with a rewind
+    // point taken before it landed ('kept'), or nothing ('').
+    ["upkeep", `TEXT NOT NULL DEFAULT ''`],
   ]);
 
   addColumns("users", [
@@ -464,6 +473,13 @@ export function addCampaignColumns(db: SqliteDatabase) {
     // narrator's takes stay beside it, so an edit never loses the original
     // (issue #460). Null when nobody has edited the message.
     ["edited_take", `INTEGER`],
+    // Where the party stood when a GM's passage was told (locations.id), on
+    // every passage. location_id links a passage to the place it moved the
+    // party to only where that place has a map to show under it, and the
+    // Codex read where people were seen from that link alone: at a table
+    // without map pictures, and wherever a person runs the story, nobody
+    // was ever seen anywhere (arc run 2026-12-26). NULL on older rows.
+    ["told_at_location_id", `TEXT`],
   ]);
 
   addColumns("dm_turns", [
