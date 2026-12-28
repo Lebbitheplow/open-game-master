@@ -21,13 +21,18 @@ export const LEADER_DC = 10;
 
 // What the party has read of the side, kept on the fight's row
 // (encounters.leader_read): nothing yet, the id of the creature they found
-// to lead it, or that they read the side and nobody leads it.
+// to lead it, or that they read the side and nobody in sight leads it, with
+// how many of it were in sight then. The count, so that anyone joining the
+// side in their sight makes it worth another look: asked again only when a
+// leader joined, the card coming back told them that one had.
 export const READ_NOTHING = "";
-export const READ_NO_LEADER = "-";
+export function readNobody(side: ReadonlyArray<Pick<LedCreature, "seen">>): string {
+  return `-${side.filter((creature) => creature.seen).length}`;
+}
 
 // One creature of the side as the rules here see it. `standing`: still in
 // the fight. `seen`: on the party's board, which a creature the GM keeps off
-// it is not. `kind` and `size` are its stat block's.
+// it is not.
 export type LedCreature = {
   id: string;
   name: string;
@@ -36,6 +41,7 @@ export type LedCreature = {
   leads?: boolean;
   standing: boolean;
   seen: boolean;
+  // As the table sees them (leader-side.ts tableKind).
   kind?: CreatureType | null;
   size?: string | null;
 };
@@ -93,9 +99,9 @@ export function leaderFacts(side: readonly LedCreature[], read: string): LeaderF
   const shows = leader ? leaderShows(leader, side.filter((creature) => creature.id !== leader.id)) : false;
   const known = leader !== null && leader.seen && (shows || read === leader.id);
   const group = side.filter((creature) => creature.standing && creature.seen).length >= 2;
-  // Read as it stands now: a leader that fell, or one that arrived since,
+  // Read as it stands now: a leader that fell, or anyone who arrived since,
   // makes the old reading stale and the side worth studying again.
-  const current = read !== READ_NOTHING && read === (leader ? leader.id : READ_NO_LEADER);
+  const current = read === readNobody(side) || (leader !== null && read === leader.id);
   return { leaderId: leader?.id ?? null, shows, known, open: group && !known && !current };
 }
 
@@ -120,15 +126,16 @@ export function studyRefusal(name: string, bar: StudyBar, leaderName: string | n
   const said: Record<StudyBar, string> = {
     no_group: `There is no group of enemies in sight for ${name} to study: picking out a leader needs two or more of them standing.`,
     known: `The party already knows who leads them${leaderName ? `: ${leaderName}` : ""}.`,
-    read_none: `The party has already read this side: nobody leads it.`,
+    read_none: `The party has already read this side: nobody in sight leads it.`,
   };
   return { error: `${said[bar]} Nothing was spent.`, refused: "rules" };
 }
 
-// What a study finds. A check under the number finds nothing, and neither
-// does one that met it when the leader is a creature the GM keeps off the
-// party's board: the hero is told the same either way, so the answer cannot
-// give away that someone unseen is there.
+// What a study finds. A check under the number finds nothing. One that met it
+// reads the creatures in sight, so a leader the GM keeps off the party's
+// board is answered as a side with none is: nobody in sight leads them. It
+// was answered as a check that fell short, beside a roll card that said
+// "success", which told the table that someone unseen was there.
 export type StudyFound = { found: "leader"; id: string; name: string } | { found: "nobody" } | { found: "unclear" };
 
 export function studyOutcome(side: readonly LedCreature[], read: string, total: number): StudyFound {
@@ -136,17 +143,14 @@ export function studyOutcome(side: readonly LedCreature[], read: string, total: 
     return { found: "unclear" };
   }
   const { leaderId } = leaderFacts(side, read);
-  const leader = side.find((creature) => creature.id === leaderId);
-  if (!leader) {
-    return { found: "nobody" };
-  }
-  return leader.seen ? { found: "leader", id: leader.id, name: leader.name } : { found: "unclear" };
+  const leader = side.find((creature) => creature.id === leaderId && creature.seen);
+  return leader ? { found: "leader", id: leader.id, name: leader.name } : { found: "nobody" };
 }
 
 // What the party has read once the study is done, for the fight's row. Null
 // when it learned nothing and the row keeps what it had.
-export function readAfterStudy(outcome: StudyFound): string | null {
-  return outcome.found === "leader" ? outcome.id : outcome.found === "nobody" ? READ_NO_LEADER : null;
+export function readAfterStudy(outcome: StudyFound, side: readonly LedCreature[]): string | null {
+  return outcome.found === "leader" ? outcome.id : outcome.found === "nobody" ? readNobody(side) : null;
 }
 
 // What the take_action call's result says of a study, for the GM to narrate.
@@ -156,7 +160,7 @@ export function studyNote(name: string, total: number, outcome: StudyFound): str
     case "leader":
       return `${rolled} ${outcome.name} leads them, and is now marked as the leader on the party's board.`;
     case "nobody":
-      return `${rolled} Nobody leads them: they look to no one.`;
+      return `${rolled} Nobody in sight leads them.`;
     case "unclear":
       return `${rolled} ${name} cannot tell who leads them, if anyone does. Name no leader.`;
   }

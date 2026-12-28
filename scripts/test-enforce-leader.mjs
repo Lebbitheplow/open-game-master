@@ -15,6 +15,8 @@ const world = await openWorld({ campaign: { maxPlayers: 4 } });
 const kit = await combatKit(world);
 const encounters = await import("../src/lib/db/encounters.ts");
 const maps = await import("../src/lib/db/battle-maps.ts");
+const npcs = await import("../src/lib/db/npcs.ts");
+const { getDatabase } = await import("../src/lib/db/core.ts");
 const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
 const { listLiveTurnChangeViews } = await import("../src/lib/db/turn-changes.ts");
 const { listSheets } = await import("../src/lib/db/sheets.ts");
@@ -22,7 +24,7 @@ const { listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { activePublicEncounter } = await import("../src/lib/db/encounter-view.ts");
 const { dispatchAdjudication } = await import("../src/lib/dm/invoke-dispatch.ts");
 const { autoActSkippedEnemies } = await import("../src/lib/dm/encounter-tools.ts");
-const { LEADER_DC, READ_NO_LEADER } = await import("../src/lib/dm/leader-logic.ts");
+const { LEADER_DC } = await import("../src/lib/dm/leader-logic.ts");
 const { RALLY_DC } = await import("../src/lib/dm/rally-logic.ts");
 
 // Wisdom 10 and no Insight: the die is the total, and a passive Perception
@@ -158,15 +160,15 @@ await test("a side of equals has no leader: the study says so, and is not asked 
   const out = await study();
   clearDice();
   assert.equal(out.ok, true, out.error);
-  assert.equal(out.result.note, `${hero.name} studies the enemy: Insight 14 against DC ${LEADER_DC}. Nobody leads them: they look to no one.`);
-  assert.equal(read(), READ_NO_LEADER);
+  assert.equal(out.result.note, `${hero.name} studies the enemy: Insight 14 against DC ${LEADER_DC}. Nobody in sight leads them.`);
+  assert.equal(read(), "-3");
   assert.equal(seen().leaderUnread, undefined);
   // Another hero, with their action whole: refused, and nothing spent.
   kit.freshTurn();
   diceLog();
   const again = await study();
   assert.equal(again.ok, false);
-  assert.equal(again.error, "The party has already read this side: nobody leads it. Nothing was spent.");
+  assert.equal(again.error, "The party has already read this side: nobody in sight leads it. Nothing was spent.");
   assert.equal(d20s(), 0, "no die for a refusal");
   assert.equal((await world.invoke("take_action", { characterId: hero.id, action: "dodge" })).ok, true, "the action is still theirs");
 });
@@ -222,11 +224,52 @@ await test("a leader the GM keeps off the board is marked for no player and foun
   clearDice();
   assert.equal(out.ok, true, out.error);
   assert.equal(out.result.leaderId, undefined);
-  assert.equal(out.result.note, `${hero.name} studies the enemy: Insight 20 against DC ${LEADER_DC}. ${hero.name} cannot tell who leads them, if anyone does. Name no leader.`);
-  assert.equal(read(), "", "nothing is kept, so it can be found once it steps out");
+  assert.equal(out.result.note, `${hero.name} studies the enemy: Insight 20 against DC ${LEADER_DC}. Nobody in sight leads them.`);
+  // The roll card says "success", so the answer and the Hand are what a side
+  // of three with no leader leaves: nothing tells the table someone is unseen.
+  assert.equal(read(), "-3");
+  assert.equal(seen().leaderUnread, undefined);
   // Shown again, it is as plain as it ever was.
   maps.setTokenHidden(kit.token(boss.id).id, false);
   assert.deepEqual(marked(seen()), [boss.id]);
+});
+
+await test("a hidden leader that does not show can be studied for once it steps out, and so can any newcomer", async () => {
+  for (const leads of [true, false]) {
+    const [late] = await stage(4, leads ? { 0: CAPTAIN } : {});
+    maps.setTokenHidden(kit.token(late.id).id, true);
+    dice(20);
+    assert.equal((await study()).ok, true);
+    clearDice();
+    assert.equal(seen().leaderUnread, undefined);
+    maps.setTokenHidden(kit.token(late.id).id, false);
+    assert.equal(seen().leaderUnread, true, leads ? "the captain" : "one more of the same: the card says nothing of which it is");
+    assert.deepEqual(marked(seen()), []);
+  }
+});
+
+await test("a leader met as a person does not show for what it is under the disguise until it is revealed", async () => {
+  // A vampire the table knows as Sister Anne, by the portrait in the Cast:
+  // "undead" is not what they see, so it is not marked out by its kind.
+  const [boss] = await stage(4, { 0: { stats: { ...CAPTAIN.stats, type: "undead" } } });
+  const anne = npcs.upsertNpc({ campaignId: world.campaignId, name: "Sister Anne", attitude: "friendly" });
+  npcs.setNpcPortrait(anne.id, "/uploads/anne.webp");
+  npcs.markNpcMet(anne.id);
+  getDatabase().prepare("UPDATE encounter_enemies SET slug = 'vampire', display_name = 'Sister Anne', npc_id = ? WHERE id = ?").run(anne.id, boss.id);
+  assert.equal(seen().enemies.find((enemy) => enemy.id === boss.id).type, "humanoid", "the list calls it a person");
+  assert.deepEqual(marked(seen()), []);
+  assert.equal(seen().leaderUnread, true);
+  assert.equal(run().enemies.find((enemy) => enemy.id === boss.id).leaderUnfound, true);
+  encounters.setEnemyRevealed(boss.id, true);
+  assert.deepEqual(marked(seen()), [boss.id], "seen for what it is, it stands out");
+});
+
+await test("a leader a spell holds in another form is not marked by the form", async () => {
+  const [boss] = await stage(4, { 0: CAPTAIN });
+  const own = kit.enemy(boss.id).stats;
+  kit.setEnemy(boss.id, { stats: { ...own, type: "beast", size: "Large", polymorphedFrom: { form: "Ox", spell: "Polymorph", stats: own, currentHp: 10, maxHp: 10 } } });
+  assert.deepEqual(marked(seen()), []);
+  assert.equal(seen().leaderUnread, true);
 });
 
 await test("when the leader falls its mark goes, and the rest may be read again", async () => {
@@ -246,7 +289,7 @@ await test("when the leader falls its mark goes, and the rest may be read again"
   const out = await study();
   clearDice();
   assert.equal(out.ok, true, out.error);
-  assert.match(out.result.note, /Nobody leads them: they look to no one\.$/);
+  assert.match(out.result.note, /Nobody in sight leads them\.$/);
   assert.equal(seen().leaderUnread, undefined);
 });
 

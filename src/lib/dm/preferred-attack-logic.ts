@@ -4,9 +4,9 @@
 // the attack when the storyteller names none, and a preference only changes
 // that pick. The model is told nothing and no call of its own is refused.
 //
-// Where an author says it: the one place that exists today, a prepared
-// fight's notes ("Tactics, what they want, when they run"), which go with
-// the fight since step 2. A creature prefers the attacks of its own block
+// Where an author says it: a prepared fight's notes ("Tactics, what they
+// want, when they run"), which go with the fight since step 2, and with none
+// a Workshop creature's own How it fights (tactics-logic.ts). A creature prefers the attacks of its own block
 // that the notes name, in the order they name them. No word of the notes is
 // read but those names, so a note in any language is read alike; a note that
 // names an attack to forbid it ("never the bows") is read as naming it, and

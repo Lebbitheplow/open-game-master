@@ -649,8 +649,8 @@ export function getEncounterNote(encounterId: string): string {
 }
 
 // What the party has read of who leads the enemy side (issue 1501, step 5,
-// src/lib/dm/leader-logic.ts): '' for nothing, an enemy's id, or '-' for a
-// side they read and found leaderless. Apart from saveEncounter for the
+// src/lib/dm/leader-logic.ts): '' for nothing, an enemy's id, or '-' and a
+// count for a side they read and found leaderless (readNobody). Apart from saveEncounter for the
 // reason setEncounterSides is.
 export function setEncounterLeaderRead(encounterId: string, read: string) {
   keepRow("encounters", encounterId);

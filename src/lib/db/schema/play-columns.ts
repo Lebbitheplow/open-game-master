@@ -69,8 +69,8 @@ export function addPlayColumns(db: SqliteDatabase) {
     ["prepared_note", `TEXT NOT NULL DEFAULT ''`],
     // What the party has read of who leads the enemy side (issue 1501, step
     // 5, src/lib/dm/leader-logic.ts): '' for nothing yet, the id of the
-    // creature they found to lead it, or '-' once they read the side and
-    // nobody leads it. On the fight's own row, so it ends and reverts with
+    // creature they found to lead it, or '-' and how many were in sight once
+    // they read the side and nobody leads it. On the fight's own row, so it ends and reverts with
     // the fight. Read and written only by getEncounterLeaderRead and
     // setEncounterLeaderRead, never by saveEncounter, so a handler holding a
     // stale Encounter cannot take back what a hero found.
