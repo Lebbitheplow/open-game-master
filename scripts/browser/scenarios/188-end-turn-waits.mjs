@@ -197,6 +197,54 @@ export default {
       await bothThemes("the banner's waiting End turn", `${root}.session-banner`, "banner-waiting", bannerNote);
       check((await snapshot()).encounter?.acting?.id === table.wren, "the turn is still Wren's");
 
+      // A phone's round strip is one row, its order cut short: the waiting
+      // line under it is read whole at every phone width, beside buttons as
+      // long as the reader's language makes them.
+      if (phone) {
+        const strip = page.locator(`${root}.session-banner[data-tone="blood"]`).locator("visible=true").first();
+        const line = strip.locator('.session-banner-body > [role="status"]').first();
+        const speak = (locale) =>
+          page.evaluate((value) => {
+            window.localStorage.setItem("odm.locale", value);
+            document.cookie = `odm_locale=${value}; path=/; max-age=3600; SameSite=Lax`;
+          }, locale);
+        try {
+          // The app keeps its page between screens, and its language with it.
+          for (const locale of t.app ? ["en"] : ["de", "es", "fr", "ru", "tr", "zh", "en"]) {
+            if (!t.app) {
+              await speak(locale);
+              await t.open(`/campaigns/${table.id}`);
+              await eventually(() => page.locator(`${root}nav.cine-bottombar button`).count(), { timeoutMs: 30_000, label: `the tabs in ${locale}` });
+              await t.tap(page.locator(`${root}nav.cine-bottombar button`).first());
+            }
+            await eventually(() => line.count(), { timeoutMs: 20_000, label: `the waiting line in ${locale}` });
+            for (const [width, height] of [[360, 640], [375, 667], [393, 852], [412, 892]]) {
+              await page.setViewportSize({ width, height });
+              await untilStill(page);
+              const seen = await strip.evaluate((node) => {
+                const box = (one) => {
+                  const { left, right, top, bottom, width: wide, height: tall } = one.getBoundingClientRect();
+                  return { left, right, top, bottom, wide, tall };
+                };
+                const note = node.querySelector('.session-banner-body > [role="status"]');
+                return {
+                  strip: box(node),
+                  note: { ...box(note), cut: note.scrollWidth > note.clientWidth + 1 || note.scrollHeight > note.clientHeight + 1, lines: Math.round(note.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(note).lineHeight)) },
+                  buttons: [...node.querySelectorAll(".session-banner-actions button")].map(box),
+                };
+              });
+              const where = `${width} px in ${locale}`;
+              check(!seen.note.cut && seen.note.left >= seen.strip.left && seen.note.right <= seen.strip.right + 0.5 && seen.note.bottom <= seen.strip.bottom + 0.5, `the waiting line is whole inside its strip at ${where} (${JSON.stringify(seen)})`);
+              check(seen.note.lines <= 3, `the waiting line keeps to three lines at ${where} (${seen.note.lines})`);
+              check(seen.buttons.length >= 1 && seen.buttons.every((one) => one.tall >= 39.5 && one.right <= seen.strip.right + 0.5 && one.bottom <= seen.note.top + 0.5), `the strip's buttons keep a finger's size and lie clear of the line at ${where} (${JSON.stringify(seen.buttons)})`);
+              if (width === 360) await t.shot(`banner-360-${locale}`);
+            }
+          }
+        } finally {
+          await page.setViewportSize({ width: 412, height: 892 });
+        }
+      }
+
       // ---- the narration lands: the controls open again by themselves ----
       await controlMoves();
       model.release();

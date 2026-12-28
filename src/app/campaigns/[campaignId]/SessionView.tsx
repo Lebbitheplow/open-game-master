@@ -1767,7 +1767,8 @@ export function SessionView({
                     sending={sending}
                     error={error}
                     inputBlocked={gate.inputBlocked || silenced}
-                    placeholder={silenced ? silencedPlaceholder : (heldPlaceholder ?? fallenPlaceholder ?? gate.placeholder)}
+                    placeholder={chroniclePlaceholder}
+                    placeholderExplains={chronicleBlocked || gate.asideOpen || Boolean(heldPlaceholder ?? fallenPlaceholder)}
                     maxChars={lineLimit}
                     dmStatus={dmStatus}
                     dmJob={state.dmJob}

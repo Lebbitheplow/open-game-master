@@ -29,8 +29,8 @@ export function useDocked(): boolean {
 }
 
 // The phone's width, where hand.css turns the fan into a rail. The desk's
-// Hand waits in one strip there and opens when it is asked (Hand.tsx, the
-// drawer), so the story above it keeps the room.
+// Hand folds into one strip there after a card (Hand.tsx, the drawer), so the
+// story above it has the room.
 const PHONE_QUERY = "(max-width: 639px)";
 
 function subscribePhone(callback: () => void) {

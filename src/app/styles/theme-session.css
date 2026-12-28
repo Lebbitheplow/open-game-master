@@ -378,13 +378,15 @@ html[data-theme-ornaments="true"][data-theme] .theme-table .cine-fight-board .bo
   html:not([data-text-size="large"]) .theme-table[data-fight] :is(.session-controls .session-hbtn, .session-controls > button) {
     flex: 0 0 auto; min-width: 40px; min-height: 40px;
   }
-  /* Round: the glyph, the cut order and its buttons stay on one row. */
+  /* Round: the glyph, the cut order and its buttons stay on one row. A line
+     that says why End turn waits or was refused (a status, an alert) is not
+     the order, and is read whole. */
   html:not([data-text-size="large"]) .theme-table[data-fight] .session-banner[data-tone="blood"]:not(.test-fight-banner) {
     flex-wrap: nowrap; align-items: center; gap: 6px; margin-bottom: 4px;
     padding: 4px 6px; font-size: 0.72rem;
   }
   html:not([data-text-size="large"]) .theme-table[data-fight] .session-banner[data-tone="blood"]:not(.test-fight-banner)
-    .session-banner-body > :is(.session-banner-title, span:last-child) {
+    .session-banner-body > :is(.session-banner-title, span:last-child:not([role])) {
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   html:not([data-text-size="large"]) .theme-table[data-fight] .session-banner[data-tone="blood"]:not(.test-fight-banner)
@@ -397,9 +399,23 @@ html[data-theme-ornaments="true"][data-theme] .theme-table .cine-fight-board .bo
   html:not([data-text-size="large"]) .theme-table[data-fight] .session-banner[data-tone="blood"]:not(.test-fight-banner) .session-banner-actions > button {
     height: 40px; padding: 0 8px; font-size: 0.72rem; white-space: nowrap;
   }
+  /* That line takes the strip's whole width under the row: beside the buttons,
+     whose words are twice as long in some languages, it was a tall column of
+     two words a line. Only a strip that has one grows. */
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-banner[data-tone="blood"]:not(.test-fight-banner):has(.session-banner-body > [role]) {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 6px;
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-banner[data-tone="blood"]:not(.test-fight-banner):has(.session-banner-body > [role]) > .session-banner-body { display: contents; }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-banner[data-tone="blood"]:not(.test-fight-banner):has(.session-banner-body > [role]) > :is(:first-child:not(.session-banner-body), .session-banner-actions) { grid-row: 1 / span 2; }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-banner[data-tone="blood"]:not(.test-fight-banner):has(.session-banner-body > [role]) .session-banner-body > :not([role]) { grid-column: 2; }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-banner[data-tone="blood"]:not(.test-fight-banner):has(.session-banner-body > [role]) .session-banner-body > .session-banner-title { grid-row: 1; align-self: end; }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-banner[data-tone="blood"]:not(.test-fight-banner):has(.session-banner-body > [role]) .session-banner-body > [role] { grid-column: 1 / -1; margin-top: 4px; }
 
-  /* Modes and box: the modes keep their words, and the box grows with the draft. */
-  html:not([data-text-size="large"]) .theme-table[data-fight] .session-desk { flex: 0 1 auto; min-height: 0; padding: 4px 12px; }
+  /* Modes and box: the modes keep their words, and the box grows with the
+     draft. How far the desk gives way is not said here: hand.css keeps room in
+     it for the modes and the box, and session.css has it go first while Ask is
+     open, and a rule this specific would undo both. */
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-desk { padding: 4px 12px; }
   html:not([data-text-size="large"]) .theme-table[data-fight] .cine-desk [data-tour="composer-modes"] { gap: 4px; margin-bottom: 4px; }
   html:not([data-text-size="large"]) .theme-table[data-fight] .cine-desk .session-mode {
     flex: 1 1 auto; justify-content: center; height: 40px; gap: 4px; padding: 0 4px; font-size: 0.6875rem; white-space: nowrap;
@@ -410,7 +426,9 @@ html[data-theme-ornaments="true"][data-theme] .theme-table .cine-fight-board .bo
   html:not([data-text-size="large"]) .theme-table[data-fight] .session-well textarea {
     flex: 1 1 auto; min-width: 0;
   }
-  html:not([data-text-size="large"]) .theme-table[data-fight] .session-well textarea:placeholder-shown {
+  /* The usual prompt is cut to its one row; a line that says why the box is
+     shut, or what may still be said, wraps and is read whole. */
+  html:not([data-text-size="large"]) .theme-table[data-fight] .session-well textarea:not([data-explains]):placeholder-shown {
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   @supports (field-sizing: content) {

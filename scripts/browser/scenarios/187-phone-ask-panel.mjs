@@ -26,6 +26,8 @@ export default {
     const story = page.locator(`${root}.cine-chat > .session-transcript`).first();
     const box = page.locator(`${root}[data-tour="composer-input"] textarea`).first();
     const bar = page.locator(`${root}nav.cine-bottombar`).first();
+    const cards = page.locator(`${root}.session-compose-hand .hand`).first();
+    const answers = dock.locator("[data-ask-list]").first();
 
     // Whole on the screen and under nothing, read at its top, middle and foot.
     const inReach = (locator) =>
@@ -66,6 +68,13 @@ export default {
             check(await shown(bar), `the tab bar stays without a keyboard at ${where}`);
             const room = await story.evaluate((node) => node.getBoundingClientRect().height);
             check(room >= STORY_FLOOR - 0.5, `the story keeps ${STORY_FLOOR} px beside Ask at ${where} (${Math.round(room)} px)`);
+          }
+          // The Hand gives way before the answers do: the fight's own one-row
+          // rules once took that order back, and both lost half.
+          if (id === ids.campaignId && height === 892) {
+            const left = await cards.evaluate((node) => node.getBoundingClientRect().height);
+            const cut = await answers.evaluate((node) => node.scrollHeight - node.clientHeight);
+            check(cut <= 1 || left <= 24, `the Hand is down to its name before the answers are cut at ${where} (${Math.round(left)} px of Hand, ${cut} px of answers cut)`);
           }
           if (width !== 320) await t.shot(`${id === ids.quietId ? "quiet" : "fight"}-${width}x${height}`);
 

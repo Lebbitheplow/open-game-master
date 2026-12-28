@@ -192,6 +192,22 @@ const scenario = {
       }
       await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
 
+      // On the smallest phone, with several strips over the box, the desk
+      // keeps room for the modes and the box (hand.css) and the column
+      // scrolls: with no floor the box ran on under the tab bar.
+      await page.setViewportSize({ width: 320, height: 568 });
+      await page.evaluate((scope) => {
+        const strip = document.createElement("div");
+        strip.dataset.probeStrip = "";
+        strip.style.cssText = "height: 140px; flex: none;";
+        document.querySelector(`${scope}.session-compose-support`).prepend(strip);
+      }, root);
+      await untilStill(page);
+      const desk = await boxOf(page.locator(`${root}.session-desk`).first(), "the desk at 320x568");
+      const crowded = await boxOf(well, "the box at 320x568");
+      check(crowded.bottom <= desk.bottom + TOLERANCE, `the box stays inside its desk at 320x568 (${round(crowded.bottom)} px, the desk ends at ${round(desk.bottom)})`);
+      await page.evaluate(() => document.querySelector("[data-probe-strip]")?.remove());
+
       // A table without a fight keeps the rows it had: the header still takes
       // its two rows of painted furniture.
       await page.setViewportSize({ width: 360, height: 640 });
