@@ -1,5 +1,6 @@
 import type { Block } from "./layout-logic.ts";
 import type { OutlineItem } from "./reading.ts";
+import { CONTENTS, fold, NUMBERED } from "./title-words-logic.ts";
 
 // The book as a tree of sections: every heading of levels 1 to 3 opens one,
 // and a section holds the blocks up to the next heading at its level or
@@ -23,7 +24,39 @@ export type Section = {
 };
 
 const clean = (text: string) => text.replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
-const key = (text: string) => clean(text).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const key = (text: string) => fold(clean(text));
+
+// The contents page sets every chapter's title as large as the chapter
+// does: read as headings, a book opens on a run of empty chapters with the
+// real ones' names. A title printed again on a later page is only listed
+// there. And "ENCOUNTER 1:" over "A GRIM DISCOVERY" is one title.
+export function tidyHeadings(blocks: Block[]): Block[] {
+  const lastPage = new Map<string, number>();
+  for (const block of blocks) if (block.kind === "heading") lastPage.set(key(block.text), block.page);
+  const out: Block[] = [];
+  let listing = 0;
+  for (const block of blocks) {
+    if (block.kind !== "heading") {
+      out.push(block);
+      continue;
+    }
+    if (block.level > 0 && CONTENTS.test(key(block.text))) listing = block.page;
+    // The number may stand on a line with the title ("Hostages 14").
+    const listed = listing === block.page && [key(block.text), key(block.text.replace(/[\s.\u2026]*\d+$/, ""))].some((name) => (lastPage.get(name) ?? 0) > block.page);
+    if (listed) {
+      out.push({ ...block, kind: "text", level: 0, bold: false });
+      continue;
+    }
+    const previous = out[out.length - 1];
+    const number = previous?.kind === "heading" && previous.page === block.page ? NUMBERED.exec(key(previous.text)) : null;
+    if (number && number[0] === key(previous.text) && !NUMBERED.test(key(block.text)) && block.size >= previous.size * 0.8 && Math.abs(block.y - previous.y) < previous.size * 4) {
+      out[out.length - 1] = { ...previous, text: `${clean(previous.text).replace(/[.:\s]+$/, "")}: ${clean(block.text)}`, level: Math.min(previous.level, block.level), h: block.y + block.h - previous.y };
+      continue;
+    }
+    out.push(block);
+  }
+  return out;
+}
 
 export function sectionsOf(blocks: Block[], outline: OutlineItem[] = []): Section[] {
   const outlineDepth = new Map<string, number>();

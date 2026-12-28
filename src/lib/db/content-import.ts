@@ -1,12 +1,13 @@
 import { getDatabase, parseJson } from "@/lib/db/core";
 import { secretsIn } from "@/lib/db/card-secrets";
-import { copyPrivateSource } from "@/lib/db/private-sources";
+import { copyPrivateSource, privateSourceOf } from "@/lib/db/private-sources";
+import { CAMPAIGN_DESCRIPTION_MAX } from "@/lib/campaign-types";
 import { byName, textKey } from "@/lib/language/text-logic";
 import { resolveMonster } from "@/lib/bestiary";
 import { tableAuthors } from "@/lib/db/homebrew";
 import { rosterMonsters } from "@/lib/db/workshop-bundle-shelf";
-import { getCampaignById, updateGameSettings, type Campaign } from "@/lib/db/campaigns";
-import { embedPendingLore, listLoreEntriesWithAttachments } from "@/lib/db/lore";
+import { getCampaignById, updateCampaignInfo, updateGameSettings, type Campaign } from "@/lib/db/campaigns";
+import { embedPendingLore, listLoreEntries, listLoreEntriesWithAttachments } from "@/lib/db/lore";
 import { getBeat, listBeats } from "@/lib/db/workshop-beats";
 import { arrivedSecrets, importStoryPrep } from "@/lib/db/story-import";
 import { compileBoard, summarizeCompile, type CompiledBoard } from "@/lib/workshop/board-compile";
@@ -530,6 +531,7 @@ export function runContentImport(input: {
       (selected.has("world") && secretsIn(sourceId).has(id)) ||
       arrivedSecrets(sourceId, campaignId).has(id) ||
       (common !== null && arrivedSecrets(common.id, campaignId).has(id)),
+    loreReading: loreReadingIn(sourceId, (id) => main.resolve("lore", id)),
   };
   let fights: ReturnType<typeof writeStoryboardRows>["fights"] = new Map();
 
@@ -656,6 +658,14 @@ export function runContentImport(input: {
   // book's privacy at the table it lands on (src/lib/db/private-sources.ts).
   if (counts.copied > 0) copyPrivateSource(sourceId, campaignId);
 
+  // The workshop's premise is the campaign's when the table wrote none.
+  // Without it a campaign made from an imported adventure opened blank, and
+  // AI Story Setup, which fills a blank one, made up a premise of its own.
+  const premise = source.description.trim();
+  if (premise && source.kind === "workshop" && campaign.kind !== "workshop" && !campaign.description.trim() && (["storyboard", "lore", "world"] as const).some((kind) => selected.has(kind))) {
+    updateCampaignInfo(campaignId, { description: premise.slice(0, CAMPAIGN_DESCRIPTION_MAX) });
+  }
+
   // A Cast member's stat block or a fight's monster that nothing at this
   // table answers to: the source table's homebrew is its authors', not this
   // table's (src/lib/content/scope.ts), so name what will not resolve here.
@@ -711,6 +721,24 @@ export function runContentImport(input: {
     ...(items.reused.length ? { itemsReused: items.reused } : {}),
     ...(spellsBrought.length ? { spellsBrought } : {}),
     ...(refs.notes.length ? { referenceNotes: refs.notes } : {}),
+  };
+}
+
+// How a storyboard card's words read at the target: as the source's own lore
+// entry holding them does, else the GM's alone when they come from a
+// published book, whose places and background are full of what the players
+// are to find out.
+const SAME_WORDS = 120;
+function loreReadingIn(sourceId: string, copyOf: (id: string) => string | null): BoardResolver["loreReading"] {
+  const flat = (text: string) => text.replace(/\*\*|^> ?/gm, "").replace(/\s+/g, " ").trim();
+  let entries: Array<{ id: string; title: string; words: string; visibility: "party" | "dm" }> | null = null;
+  const unsaid = privateSourceOf(sourceId) ? "dm" : "party";
+  return (title, body) => {
+    entries ??= listLoreEntries(sourceId).map((entry) => ({ id: entry.id, title: textKey(entry.title), words: flat(entry.body), visibility: entry.visibility }));
+    const words = flat(body).slice(0, SAME_WORDS);
+    const same = words.length >= 40 ? entries.find((entry) => entry.words.includes(words)) : undefined;
+    const named = same ?? entries.find((entry) => entry.title === textKey(title));
+    return { visibility: named?.visibility ?? unsaid, here: Boolean(same && copyOf(same.id)) };
   };
 }
 

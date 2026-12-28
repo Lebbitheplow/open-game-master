@@ -3,6 +3,7 @@ import type { Draft, DraftRecord, RecordKind } from "@/lib/pdf-import/draft-logi
 import { matchKey } from "@/lib/pdf-import/ai-logic";
 import { SYSTEM_LABELS } from "@/lib/pdf-import/foreign-statblock-logic";
 import type { MatchOption } from "@/lib/pdf-import/match-logic";
+import { otherTurn, type PictureTurn } from "@/lib/pdf-import/picture-turn-logic";
 import { speciesPortraits, takenRecords } from "@/lib/pdf-import/bundle-logic";
 
 // What the import screens are told: the row's progress, and in review the
@@ -38,6 +39,8 @@ export type RecordView = {
   from: DraftRecord["from"];
   summary: string;
   picture: string;
+  // The other thing its picture could be, for the review to offer.
+  turn?: PictureTurn;
 };
 
 export type ReviewView = {
@@ -47,6 +50,12 @@ export type ReviewView = {
   premise: string;
   party: Draft["party"];
   modelNote: string;
+  // Set when half the pages or more hold no words an import can read: a
+  // scan. A cover and a few full-page maps are any book's.
+  wordless?: { pages: number; of: number };
+  // Set when the book's fonts do not say which letters their shapes are: how
+  // many pages were read by the look of them, and how many lost some.
+  lettering?: { shapes: number; lost: number; of: number };
   modelUsed: boolean;
   // Pieces of the book the model could not read, which reading again asks
   // for once more.
@@ -167,20 +176,26 @@ export function reviewView(draft: Draft): ReviewView {
     premise: draft.premise,
     party: draft.party,
     modelNote: draft.model?.note ?? "",
+    ...(draft.wordless && draft.wordless.pages * 2 >= draft.wordless.of ? { wordless: draft.wordless } : {}),
+    ...(draft.lettering ? { lettering: draft.lettering } : {}),
     modelUsed: draft.model?.used ?? false,
     modelFailed: draft.model?.failed ?? 0,
-    records: draft.records.map((record) => ({
-      key: record.key,
-      kind: record.kind,
-      name: record.name,
-      pages: record.pages,
-      source: record.source,
-      check: [...record.check, ...((record.data.matchCheck as string[] | undefined) ?? [])],
-      include: record.include,
-      from: record.from,
-      summary: recordSummary(record),
-      picture: record.kind === "map" || record.kind === "art" ? str(record.data.picture) : record.kind === "species" ? str(faces.get(record.key)?.data.picture) : "",
-    })),
+    records: draft.records.map((record) => {
+      const turn = otherTurn(record);
+      return {
+        key: record.key,
+        kind: record.kind,
+        name: record.name,
+        pages: record.pages,
+        source: record.source,
+        check: [...record.check, ...((record.data.matchCheck as string[] | undefined) ?? [])],
+        include: record.include,
+        from: record.from,
+        summary: recordSummary(record),
+        picture: record.kind === "map" || record.kind === "art" ? str(record.data.picture) : record.kind === "species" ? str(faces.get(record.key)?.data.picture) : "",
+        ...(turn ? { turn } : {}),
+      };
+    }),
     links: draft.links?.length ?? 0,
     secrets: draft.secrets?.length ?? 0,
     matches: (draft.matches ?? []).map((ask) => ({
