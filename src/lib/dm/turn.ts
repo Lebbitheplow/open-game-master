@@ -101,6 +101,7 @@ import {
   arcBookkeepingPrompt,
   REPEAT_LOOKBACK,
   REPEATED_NARRATION_PROMPT,
+  freshPartOfRepeat,
   repeatsEarlierNarration,
   withoutOrphanClosers,
   withoutToolTalk,
@@ -3183,11 +3184,6 @@ const TOOLS_CLOSED_PROMPT =
 // again (issue 942): told so, the model narrates the new moment.
 const TOOLS_CLOSED_REPEAT_NOTE =
   " Your last reply repeated one of your earlier narrations almost word for word: this is a new moment, so answer the players' newest lines, tell only what is new since them, and never repeat an earlier passage.";
-// What the table reads when the rescue too was an earlier passage: the turn
-// stops with nothing posted and can be retried, rather than telling the
-// table a scene it already played (issue 942).
-const REPEATED_RESCUE_FAILURE = "The Game Master repeated an earlier passage instead of narrating this turn, so it was stopped. Retry the turn.";
-
 // Sent once a turn when a reply was only a plan. It was streamed, so it
 // does not claim the players never saw it, and it leaves the table's tone
 // to the system prompt. When the next call is the last one its tools are
@@ -3277,8 +3273,11 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
   // rather than the plan. There is no second rescue.
   const read = prose ? withoutOrphanClosers(withoutAsides(prose, await readAsides(campaign, sheets, turn, prose), campaign.gameSettings.tableLanguage)) : "";
   // An earlier passage said again is no narration of this turn (issue 942).
-  const again = Boolean(read) && repeatsEarlierNarration(read, recentGmNarrations(campaignId));
-  const narration = again ? "" : read;
+  const earlierPassages = recentGmNarrations(campaignId);
+  const again = Boolean(read) && repeatsEarlierNarration(read, earlierPassages);
+  // A second copy keeps what is new in it, if anything: the table is answered
+  // and never shown an error for a repeat (freshPartOfRepeat).
+  const narration = again ? (repeated ? freshPartOfRepeat(read, earlierPassages) : "") : read;
   if (!narration) {
     // Why the rescue left the turn empty, for whoever runs the server.
     console.warn(`[dm-turn] turn ${turn.id}: tools-closed narration empty (${error ? `error ${failure?.code ?? "?"}` : !prose ? "no prose" : !read ? "all asides" : "a repeat"}).`);
@@ -3295,8 +3294,10 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
     return narrateAfterToolLeak(context, turn, true, asked);
   }
   if (again) {
-    console.warn(`[dm-turn] the tools-closed narration repeated one of the last ${REPEAT_LOOKBACK} GM passages; the turn stops for a retry.`);
-    return REPEATED_RESCUE_FAILURE;
+    // Not an error: with nothing new in the copy the turn ends empty and the
+    // table reads the line its tools' results make (finalize: emptyTurnLine).
+    console.warn(`[dm-turn] the tools-closed narration repeated one of the last ${REPEAT_LOOKBACK} GM passages; ${narration ? "its new part stands" : "the turn is answered from what its tools did"}.`);
+    return "";
   }
   // Other rescue errors retain the existing empty-turn fallback. A stopped
   // repetition is different: the model produced a harmful partial stream,

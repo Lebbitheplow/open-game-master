@@ -29,7 +29,7 @@ register("./lib/register-alias.mjs", import.meta.url);
 
 const { ARC_MARKER } = await import("../src/lib/dm/tool-text.ts");
 const { withoutAsides } = await import("../src/lib/dm/claims-logic.ts");
-const { repeatsEarlierNarration, tableNarrationParts, withoutToolTalk } = await import("../src/lib/dm/narration-tidy-logic.ts");
+const { freshPartOfRepeat, repeatsEarlierNarration, tableNarrationParts, withoutToolTalk } = await import("../src/lib/dm/narration-tidy-logic.ts");
 const { createStreamingArtifactFilter } = await import("../src/lib/story-prompt.ts");
 const { customRollIsCheck } = await import("../src/lib/dm/rolls.ts");
 const { buildOneShotDirective } = await import("../src/lib/dm/director-logic.ts");
@@ -318,13 +318,19 @@ await check("issue 942: the tools-closed narration that copies an earlier passag
   assert.equal(result.dm.filter((m) => m.content === LOOT).length, 1, "the copy was never posted");
 });
 
-await check("issue 942: a rescue that copies twice stops the turn for a retry, with nothing posted", async () => {
+await check("freshPartOfRepeat keeps a new tail of a copy and nothing of a whole copy", () => {
+  const tail = "Du schließt die Tür der Scheune hinter dir ab, und der Riegel fällt mit einem dumpfen Klack in die Halterung, während draußen der Wind auffrischt.";
+  assert.equal(freshPartOfRepeat(LOOT, [LOOT]), "");
+  assert.equal(freshPartOfRepeat(`${LOOT}\n\n${tail}`, [LOOT]), tail);
+  assert.equal(freshPartOfRepeat(`${LOOT}\n\nKurz.`, [LOOT]), "");
+});
+
+await check("a rescue that copies twice is no error for the player: the copy is never posted and the table reads a plain line, the turn done", async () => {
   const result = await run("Rescue copies twice", ["empty", "empty", "loot", "loot"]);
   assert.equal(result.calls, 4, "one more ask, no loop");
   assert.equal(result.dm.filter((m) => m.content === LOOT).length, 1, "the copy was never posted");
-  const notice = result.messages.find((m) => m.authorType === "system" && /repeated an earlier passage/.test(m.content));
-  assert.ok(notice, "the table is told why");
-  assert.equal(getDmTurn(notice.dmTurnId)?.status, "failed", "the turn can be retried");
+  assert.ok(!result.messages.some((m) => m.authorType === "system" && /repeated an earlier passage|ran into a problem/.test(m.content)), "no error banner for a repeat");
+  assert.ok(result.dm.length > 4 && result.newest.trim().length > 0 && result.newest !== LOOT, `the table is answered: ${result.newest}`);
 });
 
 await check("issue 942: a forced last call that copies an earlier passage gets the narration asked for anew", async () => {

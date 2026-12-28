@@ -68,7 +68,6 @@ const WHOLE = [
   ["dm/turn-open.ts", "the narrator's server is not answering yet (it may still be loading). Press Retry once it is up."],
   ["dm/turn.ts", "The Game Master hit an internal error and had to stop this turn."],
   ["dm/turn.ts", "The Game Master could not reach the model backend."],
-  ["dm/turn.ts", "The Game Master repeated an earlier passage instead of narrating this turn, so it was stopped. Retry the turn."],
   ["dm/turn.ts", "The model repeated its narration and this turn was stopped."],
   ["dm/restart-recovery.ts", "The server restarted while the Game Master was working on this turn."],
   ["stream-repetition.ts", "The model began repeating the same long passage, so generation was stopped. Retry the turn."],
