@@ -223,7 +223,7 @@ await test("a save from the editor cannot take back who was told, and the secret
 await test("a save that never heard of the telling at all leaves the entry shut", async () => {
   // The page was opened before the reveal, so its row names no entry either.
   world.signIn(seat.dm);
-  const blind = getWorldDoc(campaignId).secrets.map(({ toldTo: _told, revealedAs: _as, revealedAt: _at, ...secret }) => secret);
+  const blind = getWorldDoc(campaignId).secrets.map((secret) => Object.fromEntries(Object.entries(secret).filter(([key]) => !["toldTo", "revealedAs", "revealedAt"].includes(key))));
   assert.equal((await call(worldRoute, "PATCH", { secrets: blind }, { campaignId })).status, 200);
   assert.deepEqual(secretOf("sec_codes").toldTo, [seat.sheet.id, seat.otherSheet.id]);
   assert.equal(secretOf("sec_codes").revealedAs, `lore:${entry.id}`);
@@ -335,7 +335,7 @@ await test("an import brought in again reports no clash over who was told", asyn
   const { mergeSliceRows } = await import("../src/lib/worldforge/import-merge.ts");
   const row = { id: "s1", title: "T", subject: "", notes: "", knownBy: [], partyKnows: false };
   const doc = emptyDoc();
-  mergeSliceRows(doc, "secrets", [row], ["s1"], "src");
+  mergeSliceRows(doc, "secrets", [{ ...row }], ["s1"], "src");
   Object.assign(doc.secrets[0], { revealedAt: "2026-12-27T10:00:00.000Z", revealedAs: "lore:abc", toldTo: ["c1"] });
   const again = mergeSliceRows(doc, "secrets", [{ ...row, notes: "New words" }], ["s1"], "src");
   assert.deepEqual(again.conflicts, []);
