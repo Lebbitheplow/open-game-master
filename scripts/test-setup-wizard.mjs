@@ -153,6 +153,12 @@ try {
       assert.equal(logic.normalizeBaseUrl(provider.baseUrl), provider.baseUrl, provider.id);
       assert.equal(logic.storySourceForUrl(provider.baseUrl), provider.id, provider.id);
     }
+    // The page where a key is made is linked as it is: no provider's link
+    // carries a tag that tells it who sent the reader.
+    for (const provider of logic.KEY_PROVIDERS.filter((entry) => entry.keyUrl)) {
+      const link = new URL(provider.keyUrl);
+      assert.equal(link.search + link.hash, "", provider.id);
+    }
     assert.equal(logic.KEY_PROVIDERS.at(-1).id, "other");
   });
 
