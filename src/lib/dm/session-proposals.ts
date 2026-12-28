@@ -12,6 +12,7 @@ import { recordsChanged } from "@/lib/workshop/record-events";
 import { rowHash } from "@/lib/worldforge/ops";
 import { AI_DRAFT_TAG } from "@/lib/provenance/provenance-logic";
 import { parseRef } from "@/lib/worldforge/model";
+import { secretReach } from "@/lib/worldforge/secret-reach";
 import {
   CHUNKS_MAX,
   appendNote,
@@ -39,7 +40,10 @@ function digestOf(campaignId: string): WorldDigest {
   return {
     entries: entities.map((entity) => ({ ref: entity.ref, name: entity.name, aliases: entity.aliases })),
     types: doc.types.map((type) => ({ id: type.id, name: type.name, shelf: type.shelf })),
-    secrets: doc.secrets.filter((secret) => !secret.partyKnows).map((secret) => ({ id: secret.id, title: secret.title })),
+    // One told to some characters is left out: they talk of it at the table,
+    // which reads as learned, and applying that would tell everyone. The
+    // Secrets view tells the rest when the GM means to.
+    secrets: doc.secrets.filter((secret) => secretReach(secret) === "none").map((secret) => ({ id: secret.id, title: secret.title })),
     factions: entities.filter((entity) => entity.shelf === "faction").map((entity) => entity.name),
   };
 }
@@ -202,6 +206,11 @@ export function applyProposals(campaign: Campaign, sessionNumber: number, edits:
       const secret = doc.secrets.find((entry) => entry.id === proposal.secretId);
       if (!secret) {
         report.failed.push({ id: proposal.id, why: "that secret is no longer in the world" });
+        continue;
+      }
+      // Told to some since the session was read.
+      if (secretReach(secret) === "some") {
+        report.failed.push({ id: proposal.id, why: "that secret was told to some characters only. Tell the rest of the party from Secrets" });
         continue;
       }
       const { conflicts } = patchWorldDoc(campaign.id, { ops: { secrets: { upsert: [{ row: { ...secret, partyKnows: true }, base: rowHash(secret) }], remove: [] } } });

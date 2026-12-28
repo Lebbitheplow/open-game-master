@@ -59,6 +59,10 @@ export default {
       await eventually(() => form.isVisible(), { label: "the reveal form" });
       const who = form.locator('[data-testid="secret-reveal-who"]');
       check((await who.getByRole("button", { name: "The whole party" }).getAttribute("aria-pressed")) === "true", "the whole party is told unless a character is picked");
+      for (const chip of await who.getByRole("button").all()) {
+        const size = await chip.boundingBox();
+        check(size && size.height >= 40, `a "Who learns it" chip is ${size?.height}px tall`);
+      }
       await t.tap(who.getByRole("button", { name: HERO }));
       check(/Only whoever plays Corin Vale/.test(await form.innerText()), "the form says who will read it");
       await form.getByLabel("What the party learns, as a title").fill(toldTitle);

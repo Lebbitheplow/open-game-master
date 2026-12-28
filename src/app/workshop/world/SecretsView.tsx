@@ -327,13 +327,13 @@ function RevealForm({
       {heroes.length ? (
         <div className="flex flex-wrap items-center gap-1" role="group" aria-label={t("Who learns it")} data-testid="secret-reveal-who">
           <span className="text-[11px] text-stone-400">{t("Who learns it")}</span>
-          <button type="button" aria-pressed={!only.length} onClick={() => setOnly([])} className={cn("pk-chip motion-press text-[11px]", !only.length ? PICKED : "text-stone-400")}>
+          <button type="button" aria-pressed={!only.length} onClick={() => setOnly([])} className={cn("pk-chip motion-press min-h-10 px-3 text-xs", !only.length ? PICKED : "text-stone-400")}>
             {!only.length ? <Check className="size-3" /> : <Users className="size-3" />} {t("The whole party")}
           </button>
           {heroes.map((hero) => {
             const on = only.includes(hero.id);
             return (
-              <button key={hero.id} type="button" aria-pressed={on} onClick={() => setOnly(on ? only.filter((id) => id !== hero.id) : [...only, hero.id])} className={cn("pk-chip motion-press text-[11px]", on ? PICKED : "text-stone-400")}>
+              <button key={hero.id} type="button" aria-pressed={on} onClick={() => setOnly(on ? only.filter((id) => id !== hero.id) : [...only, hero.id])} className={cn("pk-chip motion-press min-h-10 px-3 text-xs", on ? PICKED : "text-stone-400")}>
                 {on ? <Check className="size-3" /> : <UserRound className="size-3" />} {hero.name}
               </button>
             );
