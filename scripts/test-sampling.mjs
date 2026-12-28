@@ -157,6 +157,7 @@ check("vendor hosts are recognised", () => {
   assert.equal(endpointKind("https://api.openai.com/v1"), "openai");
   assert.equal(endpointKind("https://openrouter.ai/api/v1"), "openrouter");
   assert.equal(endpointKind("https://api.trustedrouter.com/v1"), "trustedrouter");
+  assert.equal(endpointKind("https://api.martllm.com/v1"), "martllm");
 });
 
 check("a vendor name in the path or a suffixed host is not that vendor", () => {
@@ -165,6 +166,7 @@ check("a vendor name in the path or a suffixed host is not that vendor", () => {
   assert.equal(endpointKind("https://api.openai.com.evil.test/v1"), "local");
   assert.equal(endpointKind("https://openrouter.ai.evil.test/v1"), "local");
   assert.equal(endpointKind("https://api.trustedrouter.com.evil.test/v1"), "local");
+  assert.equal(endpointKind("https://api.martllm.com.evil.test/v1"), "local");
 });
 
 check("openrouter.ai in a path, query or username is not OpenRouter", () => {
@@ -205,6 +207,13 @@ check("TrustedRouter gets the payload OpenRouter gets", () => {
   assert.deepEqual(describeEndpoint("https://api.trustedrouter.com/v1"), {
     ...describeEndpoint("https://openrouter.ai/api/v1"),
     kind: "trustedrouter",
+  });
+});
+
+check("MartLLM gets the payload OpenRouter gets", () => {
+  assert.deepEqual(describeEndpoint("https://api.martllm.com/v1"), {
+    ...describeEndpoint("https://openrouter.ai/api/v1"),
+    kind: "martllm",
   });
 });
 

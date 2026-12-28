@@ -2694,7 +2694,7 @@
     "lib/dm/rules-activation-logic.ts#partial": [["parse",1,"trigger keywords"]],
     "lib/dm/rules-logic.ts#partial": [["search",4,"house rules scored by keywords"],["pattern",3,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/dm/safety-lines-logic.ts#helper": [["search",1,"safety lines in narration"]],
-    "lib/dm/sampling-logic.ts#helper": [["key",3,"an endpoint's host"]],
+    "lib/dm/sampling-logic.ts#helper": [["key",4,"an endpoint's host"]],
     "lib/dm/sampling-logic.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/sampling-logic.ts#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
     "lib/dm/sampling-logic.ts#partial": [["pattern",4,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["key",8,"provider parameters and hosts"]],

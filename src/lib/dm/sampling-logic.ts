@@ -40,7 +40,7 @@ export const LOCAL_ONLY_PARAMS = ["top_k", "min_p", "repeat_penalty"] as const;
 // hardcoded behaviour those two backends already had, byte for byte. Only the
 // "openai" row is new. Keep it that way: a change to the local row changes
 // what the default llama-server install receives.
-export type EndpointKind = "openai" | "openrouter" | "trustedrouter" | "local";
+export type EndpointKind = "openai" | "openrouter" | "trustedrouter" | "martllm" | "local";
 
 export type EndpointCaps = {
   kind: EndpointKind;
@@ -80,6 +80,7 @@ export function endpointKind(baseUrl: string): EndpointKind {
   if (hostMatches(host, "openai.com")) return "openai";
   if (hostMatches(host, "openrouter.ai")) return "openrouter";
   if (hostMatches(host, "trustedrouter.com")) return "trustedrouter";
+  if (hostMatches(host, "martllm.com")) return "martllm";
   // Everything else is treated as a permissive server. That is the right
   // default for llama.cpp, LM Studio, vLLM, TabbyAPI, KoboldCpp and Ollama,
   // and a strict host ODM does not know by name is caught after the fact by
@@ -98,9 +99,9 @@ export function describeEndpoint(baseUrl: string): EndpointCaps {
       sendZeroPresencePenalty: false,
     };
   }
-  if (kind === "openrouter" || kind === "trustedrouter") {
-    // Unchanged from the hardcoded `allowLocalOnly: !isOpenRouter`. Both
-    // pass a call on to vendors that refuse the local-only samplers.
+  if (kind === "openrouter" || kind === "trustedrouter" || kind === "martllm") {
+    // Unchanged from the hardcoded `allowLocalOnly: !isOpenRouter`. All
+    // three pass a call on to vendors that refuse the local-only samplers.
     return {
       kind,
       allowLocalOnlySamplers: false,

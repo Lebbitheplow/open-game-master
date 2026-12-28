@@ -1582,7 +1582,7 @@ async function requestCustomMessageNow(
       headers["HTTP-Referer"] = serverEnv("OPENROUTER_APP_URL", "http://localhost:3000");
       headers["X-Title"] = serverEnv("OPENROUTER_APP_TITLE", "Open Game Master");
     }
-    if (caps.kind === "trustedrouter") {
+    if (caps.kind === "trustedrouter" || caps.kind === "martllm") {
       // The app's name and nothing about this server: no address is sent.
       headers["X-Title"] = "Open Game Master";
     }

@@ -380,11 +380,13 @@ test("a non-admin's patch loses its backend addresses and keys, nothing else", (
     await requestCustomMessage("https://openrouter.ai/api/v1", "m", "", [{ role: "user", content: "hi" }]);
     assert.equal(seen[0].auth, "Bearer sk-or-server", "OpenRouter itself still gets the key");
 
-    // TrustedRouter is told the app's name, and never OpenRouter's key.
+    // TrustedRouter and MartLLM are told the app's name, and never OpenRouter's key.
     seen.length = 0;
     await requestCustomMessage("https://api.trustedrouter.com/v1", "m", "", [{ role: "user", content: "hi" }]);
+    await requestCustomMessage("https://api.martllm.com/v1", "m", "", [{ role: "user", content: "hi" }]);
     await requestCustomMessage("https://llm.example.com/v1", "m", "", [{ role: "user", content: "hi" }]);
     assert.deepEqual(seen.map(({ auth, title }) => ({ auth, title })), [
+      { auth: "", title: "Open Game Master" },
       { auth: "", title: "Open Game Master" },
       { auth: "", title: undefined },
     ]);
