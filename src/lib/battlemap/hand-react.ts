@@ -13,7 +13,7 @@
 // Pure; scripts/test-hand-engine.mjs drives it.
 import { heldSituational, SITUATIONAL_AC } from "@/lib/srd/situational-bonus";
 import { zoneFeetKey } from "@/lib/battlemap/zone-feet";
-import { casterStateProblem, componentProblem, focusProblem } from "@/lib/dm/cast-rules";
+import { castComponents, casterStateProblem, grantedCastOf } from "@/lib/dm/cast-rules";
 import { catchProblem } from "@/lib/dm/mt-srd-monk";
 import { beforeFailedSave, deflectionCastProblem } from "@/lib/dm/ar-ws-deflection-mark";
 import type { PublicLastHit, PublicSave } from "@/lib/db/encounter-view";
@@ -176,14 +176,15 @@ function spellReaction(
     { type: "spell", rules: typeof rules === "function" ? rules(level) : rules, resource: free?.free ? free.line : slot ? slotLine(slot, t) : t("No slots"), icon: { kind: "spell", key: spell, family: null }, ...spellFace(spell, target), ...(target !== "none" && facts?.range.kind === "feet" ? { range: reachLabel(facts.range.feet, t) } : {}), ...answering(hit) },
   );
   const problem = (refusal: ToolError | null): Gate => (refusal ? { reason: refusal.error, spent: false } : null);
-  const fallen = droppedByThisHit(sheet, hit) && reactionTimingOf(published) === "answers";
+  const fallen = judgedAsStood(sheet, hit) && reactionTimingOf(published) === "answers";
   return gated(
     card,
     fallen ? stoodGate(sheet, turn, hit, t) : standingGate(sheet, turn, "reaction", t),
     problem(casterStateProblem(sheet)),
     // Arcane Deflection's price bars a reaction spell too (ar-ws-deflection-mark.ts).
     problem(deflectionCastProblem(sheet, spell, facts?.level)),
-    problem(componentProblem(sheet, facts) ?? focusProblem(sheet, facts)),
+    // Its components as this caster makes them (hand-spells.ts asks the same).
+    problem(castComponents(sheet, facts, grantedCastOf(sheet, spell, facts)).problem),
     free?.free || slot ? null : { reason: free?.spent ?? t("{name} has no spell slot left for {spell}.", { name: sheet.name, spell }), spent: true },
     costGate("reaction", turn, fallen ? asTheyStood(sheet, hit) : sheet, spell, t),
   );
@@ -212,7 +213,7 @@ function ringReactions(
   hit: PublicLastHit,
   idTail = "",
 ): HandCard[] {
-  const fallen = droppedByThisHit(sheet, hit) && reactionTimingOf(spell) === "answers";
+  const fallen = judgedAsStood(sheet, hit) && reactionTimingOf(spell) === "answers";
   const facts = bundledSpellFacts(spell);
   const slug = (name: string) => textKey(name).replace(/\s+/g, "-");
   return ringSpells(sheet)
@@ -377,7 +378,7 @@ export function reactionCards(
       aimedIntent({ card: "reaction", feature: name }, hit),
       { rules, ...(more.icon ? { icon: more.icon } : {}), ...(more.range ? { range: more.range } : {}), ...(more.pickWithin ? { pickWithin: more.pickWithin } : {}), ...(more.pickAny ? { pickAny: more.pickAny } : {}), ...(more.as ? { engineName: more.as.engineName, icon: { kind: "feature" as const, key: name, family: null } } : {}), ...(more.choice ? { choice: more.choice } : {}), ...answering(hit) },
     );
-    const fallen = more.fallen ?? (droppedByThisHit(sheet, hit) && reactionTimingOf(name) === "answers");
+    const fallen = more.fallen ?? (judgedAsStood(sheet, hit) && reactionTimingOf(name) === "answers");
     cards.push(
       gated(
         card,
@@ -681,8 +682,10 @@ function madeMentalSave(save: PublicSave): boolean {
 // it (src/lib/dm/reaction-gate.ts reactingSheet): open to one that very hit
 // dropped, and shut to one stunned or down before it. An older host sends no
 // standing, and the card is open as before.
-function droppedByThisHit(sheet: CharacterSheet, hit: PublicLastHit): boolean {
-  return hit.characterId === sheet.id && sheet.currentHp <= 0;
+// One it left up but held (a ghoul's paralysis, Shocking Grasp) is asked the
+// same way.
+function judgedAsStood(sheet: CharacterSheet, hit: PublicLastHit): boolean {
+  return hit.characterId === sheet.id && (sheet.currentHp <= 0 || Boolean(hit.stood?.up));
 }
 
 // The conditions that switch reactions off (slowed) are read as they stood

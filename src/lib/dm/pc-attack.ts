@@ -226,6 +226,10 @@ export const pcAttackTool: ToolDef = {
                 description:
                   "An attack-roll spell's slot level (Guiding Bolt, Scorching Ray); omit for the spell's own level. The server spends the slot. Each Eldritch Blast beam or Scorching Ray ray is its own entry in attacks, all from one casting.",
               },
+              overchannel: {
+                type: "boolean",
+                description: "Overchannel on this spell attack, as on cast_at_enemy.",
+              },
               maneuver: {
                 type: "string",
                 description:
@@ -309,6 +313,8 @@ export const pcAttackArgsSchema = z.object({
   // takes a strike the ki paid for even while the Attack action has a swing
   // left, so the player's one swing and then a flurry is that.
   flurryStrike: z.coerce.boolean().optional(),
+  // A wizard's Overchannel on an attack-roll spell (caster-features.ts).
+  overchannel: z.coerce.boolean().optional(),
   // Attack-roll spells: the slot level cast from.
   level: z.coerce.number().int().min(1).max(9).optional(),
 });

@@ -186,6 +186,14 @@ export function handleDispelMagic(
       lines.push(`${entry.spell} (level ${level}) ends.`);
       continue;
     }
+    // Imprisonment: "A dispel magic spell can end the spell only if it is cast
+    // as a 9th-level spell." No check makes up for a lower slot.
+    const least = spellMechanicsFor({ spell: entry.spell, userIds: authors })?.mech.dispelLevel ?? 0;
+    if (slotLevel < least) {
+      kept.push(...entry.conditions);
+      lines.push(`${entry.spell} holds: only a Dispel Magic cast from a slot of level ${least} ends it.`);
+      continue;
+    }
     const dc = 10 + level;
     // An ability check like any other (src/lib/dm/contest-roll.ts): Jack of
     // All Trades, Guidance, exhaustion, a held die and Lucky ride it.

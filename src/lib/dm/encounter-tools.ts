@@ -509,7 +509,7 @@ function handleStartEncounter(
   } else if (args.surprised === "party") {
     // Alert: a character with the feat cannot be surprised while conscious.
     encounter.surprisedIds = sheets
-      .filter((sheet) => !cannotBeSurprised(sheet, enemies))
+      .filter((sheet) => !cannotBeSurprised(getSheetById(sheet.id) ?? sheet, enemies))
       .map((sheet) => sheet.id);
   } else if (args.ambush) {
     // One lying knocked out lies in wait for nobody.

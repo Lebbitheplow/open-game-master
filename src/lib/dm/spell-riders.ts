@@ -15,6 +15,7 @@
 // Must not be imported by enemy-damage.ts or mutations.ts (it imports both
 // through its callers' paths).
 
+import { extendedMeta } from "@/lib/dm/mt-srd-metamagic-logic";
 import { saveSaid } from "@/lib/roll-parts";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { getDatabase } from "@/lib/db/core";
@@ -414,7 +415,7 @@ export function heatMetalGrip(
 // with its own meta (a duration to the end of its own turn, the spell's mark
 // for what comes at its turn's end). Returns what landed.
 export function layAreaConditions(
-  plan: { spell: string; caster: { id: string }; slotLevel: number | null; mech: SpellMech | null; conditions: string[] },
+  plan: { spell: string; caster: { id: string; conditions: readonly string[] }; slotLevel: number | null; mech: SpellMech | null; conditions: string[] },
   enemyId: string,
   save: { ability: SaveAbilityId; dc: number },
 ): string[] {
@@ -423,7 +424,9 @@ export function layAreaConditions(
     return [];
   }
   const source = { spell: plan.spell, casterId: plan.caster.id, slotLevel: plan.slotLevel };
-  const meta = conditionMetaFor(condition, {}, source, save, enemyId);
+  // Extended Spell paid for the cast doubles it, as on a character the area
+  // catches (aoe-damage.ts conditionMeta).
+  const meta = extendedMeta(plan.caster, conditionMetaFor(condition, {}, source, save, enemyId));
   const mark = turnEndMark(condition, source, enemyId);
   const entries: Array<[string, ConditionMeta]> = plan.conditions.map((name) => [name, meta]);
   return layOnEnemy(enemyId, mark ? [...entries, mark] : entries).filter((name) => name !== mark?.[0]);

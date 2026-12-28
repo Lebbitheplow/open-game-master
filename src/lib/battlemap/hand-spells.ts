@@ -6,6 +6,7 @@ import { cardMetamagic } from "@/lib/dm/mt-srd-metamagic-logic";
 import { takesTheDead } from "@/lib/srd/dead-targets";
 import { BEST_EFFORT_NOTE, BEST_EFFORT_SHORT } from "@/lib/content/reading-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { signatureCounter } from "@/lib/dm/slotless-casts-logic";
 import { pointsForCard } from "@/lib/dm/ar-ws-points-offer";
 import { holdsCantripAttack } from "@/lib/dm/ar-ws-cantrip-attack";
 import { deflectionCastProblem } from "@/lib/dm/ar-ws-deflection-mark";
@@ -13,6 +14,7 @@ import { translate, type Locale } from "@/lib/messages-logic";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
+import { targetUnits } from "@/lib/dm/cast-materials";
 import { bonusCastOf, castComponents, casterStateProblem, grantCastsFree, grantedCastOf, materialPlan, silenceRefusal, slotPlan, turnCharge } from "@/lib/dm/cast-rules";
 import { castingAbilityMod, healAdditions, healModifier } from "@/lib/dm/heal-bonus";
 import { spellAttackLines } from "@/lib/battlemap/hand-attack-lines";
@@ -377,8 +379,11 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   const bonus = damage && !heals && !beam && mech.damageType
     ? spellDamageRiders(sheet, { school: fact.school || bundledSpellSchool(name), damageType: mech.damageType, secondType: mech.secondType, level: fact.level, classes: facts?.classes?.map((entry) => textKey(entry)) })
     : null;
-  const typed = damage ? typedDice(damage, mech, bonus, t, locale) : "";
-  if (damage && bonus) {
+  // Rays each roll their own damage, and the bonus is one roll's
+  // (cast-bonus.ts): the card shows a ray's dice and says the bonus beside them.
+  const onOneRay = bonus && mech.attacks ? addFlat([...bonus.dice, ...bonus.diceSecond].join("+"), bonus.flat + bonus.flatSecond).replace(/^\+/, "") : "";
+  const typed = damage ? typedDice(damage, mech, onOneRay ? null : bonus, t, locale) : "";
+  if (damage && bonus && !onOneRay) {
     damage = addFlat([damage, ...bonus.dice, ...bonus.diceSecond].join("+"), bonus.flat + bonus.flatSecond);
   }
   // A spell attack carries what pc_attack adds to any attack its caster
@@ -449,7 +454,11 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // bonus-action spell rule.
   const problem = (refusal: ToolError | null, spent = false): Gate => (refusal ? { reason: refusal.error, spent } : null);
   const components = castComponents(sheet, facts, grantedCastOf(sheet, name, facts), undefined);
-  const material = materialPlan(sheet, facts, { inFight: true, slotLevel: slotLevel ?? fact.level });
+  // The material as this caster needs it, too: none for a feature that casts
+  // without it, whatever the spell prints.
+  // A component priced by the target's Hit Dice is asked for one here, before
+  // anyone is aimed at; the cast counts them.
+  const material = materialPlan(sheet, components.facts, { inFight: true, slotLevel: slotLevel ?? fact.level, ...targetUnits(components.facts, 1) });
   const slotRefusal =
     !stored && fact.level > 0 && !slot && !free?.free
       ? free?.spent
@@ -483,7 +492,6 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   const byPoints = stored || beam ? null : pointsForCard(sheet, engine, facts, slotLevel, { components: Boolean(components.problem) || hushed || "error" in material, slot: Boolean(slotRefusal && "error" in slotRefusal) });
   const bare = Boolean(byPoints?.bare);
   const melee = mech.resolution === "attack" && isMeleeSpellAttack(engine, spellReach.kind, fact.mech?.attack, spellReach.kind === "feet" ? spellReach.feet : undefined);
-  if (melee) notes.unshift(t("Melee spell attack: a creature beside you."));
   const metamagic = stored
     ? null
     : cardMetamagic(sheet, facts, {
@@ -491,8 +499,12 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
         slotLevel: slotLevel ?? null,
         rolls: Boolean(damage) && !heals,
         saves: Boolean(save) && Boolean(mech.area || mech.areaFeet),
+        forcesSave: Boolean(save),
+        type: mech.damageType,
         rounds: () => mech.buff?.rounds ?? mech.condition?.rounds ?? bakedSpellDuration(name),
       });
+  if (onOneRay) notes.unshift(t("The first ray that hits deals +{bonus} damage.", { bonus: onOneRay }));
+  if (melee && !metamagic?.range) notes.unshift(t("Melee spell attack: a creature beside you."));
   if (metamagic?.notes.length) notes.unshift(...metamagic.notes);
   if (stored) {
     notes.unshift(stored.item?.note ?? (stored.holds ? t("Out of {ring}, with no slot. It takes turns to cast: this begins it and holds your action each turn.", { ring: stored.ring }) : t("Out of {ring}, with no slot.", { ring: stored.ring })));
@@ -539,7 +551,8 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     save,
     // A touch spell is a melee spell attack with touch reach (the engine's
     // isMeleeSpellAttack): it previews and aims like a swing.
-    melee,
+    // Distant Spell paid for it: aimed as far as it now reaches.
+    melee: melee && !metamagic?.range,
     ...(melee && !metamagic?.range ? { range: t("Touch") } : {}),
     disabled: null,
     spent: false,
@@ -630,13 +643,18 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   );
 }
 
-// The free use a spell has this turn: a race's grant (its counter, or at
-// will) or a feat's free cast, while one is left, with the level it is cast
+// The free use a spell has this turn: a Signature Spell's, a race's grant (its
+// counter, or at will) or a feat's free cast, while one is left, with the level it is cast
 // at; `spent` says why a grant no slot can cast is out of uses. The Hand's
 // spell cards and its reaction cards (hand-react.ts) both read it, as the
 // cast guard spends it.
 export type FreeUse = { free: boolean; line: string; note?: string; spent?: string; castAt?: number };
 export function freeUseOf(sheet: CharacterSheet, name: string, facts: ReturnType<typeof bundledSpellFacts>, t: T = enT): FreeUse | null {
+  // A wizard's Signature Spell first, as the cast guard spends it: once until
+  // a short rest, at 3rd level.
+  if (signatureCounter(sheet, facts, undefined)) {
+    return { free: true, castAt: 3, line: t("Free {left}/{max}", { left: 1, max: 1 }), note: t("No slot: {left} of {max} free uses left until a {rest} rest.", { left: 1, max: 1, rest: t("short") }) };
+  }
   const grant = grantedCastOf(sheet, name, facts);
   if (grant?.slot === "free") {
     if (grantCastsFree(sheet, grant, facts, undefined)) {

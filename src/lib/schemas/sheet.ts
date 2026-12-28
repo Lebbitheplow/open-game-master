@@ -345,6 +345,9 @@ export const equipmentItemSchema = z.object({
     )
     .max(5)
     .optional(),
+  // The spells a wizard copied into this spare book out of their own
+  // (src/lib/dm/spare-book.ts). Absent on every other row.
+  copiedSpells: z.array(z.string().trim().min(1).max(80)).max(200).optional(),
   // A spell this item cast that is still running, with the numbers it was cast
   // with: its later effects use them, not the user's own
   // (src/lib/srd/item-cast-credit.ts runningItemSpell).

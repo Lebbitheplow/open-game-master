@@ -8,6 +8,7 @@
 // on the other side (a creature the party dominates) is struck stat block
 // against stat block (src/lib/dm/enemy-strike.ts).
 
+import { creatureDrinks, creatureSpellHit, creatureSplash } from "@/lib/dm/creature-spell-hit";
 import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { parleyHolds } from "@/lib/dm/genre-cc-a-fixer";
 import { endRageBound } from "@/lib/dm/rage-bound";
@@ -21,7 +22,7 @@ import { readiedHolder } from "@/lib/dm/readied-release";
 import { hitTraitDice } from "@/lib/dm/side-allies";
 import type { EncounterEnemy } from "@/lib/db/encounters";
 import { mirrorImageDecoy, sanctuaryRefusal } from "@/lib/dm/spell-defenses";
-import { castAbility, enfeebledBlow, measureRetort, spellRetort, spendEnemyRiders } from "@/lib/dm/spell-retort";
+import { castAbility, curseRider, enfeebledBlow, measureRetort, spellRetort, spendEnemyRiders } from "@/lib/dm/spell-retort";
 import { joinRetorts, riderMarkOf, type WaitingAnswer } from "@/lib/dm/retort-logic";
 import { z } from "zod";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -598,8 +599,9 @@ export function handleEnemyAttack(
   // to the target may have spent a character's reaction on this same row.
   // A spell's casting pays as a casting does (its slot, its action or the
   // legendary action that bought it), before the row is read.
-  if (cast) {
-    cast.use.commit();
+  const waits = cast?.use.commit();
+  if (waits) {
+    return waits;
   }
   const live = getActiveEncounter(campaign.id) ?? encounter;
   // An attack a legendary action bought is not a turn of the creature's,
@@ -652,7 +654,7 @@ export function handleEnemyAttack(
   const requested = () => claimedAdvantage({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: turn.actor === "ai" }).requested;
   // At the pet: its own AC, conditions, save and hit points (pet-strike.ts).
   if (args.targetPet) {
-    return strikePet({ campaign, turn, encounterId: encounter.id, enemy: standing, owner: target, petName: args.targetPet, swings: swingsBeside(`${target.name}'s ${args.targetPet}`), distance: spatial.distance, cover, requested: requested() });
+    return strikePet({ campaign, turn, encounterId: encounter.id, enemy: standing, owner: target, petName: args.targetPet, swings: swingsBeside(`${target.name}'s ${args.targetPet}`), distance: spatial.distance, cover, requested: requested(), ...(cast ? { use: cast.use } : {}) });
   }
   // At the mount: its own AC, hit points and Dodge (mount-combat.ts). The
   // rider's own wards and reactions answer attacks on the rider only.
@@ -857,11 +859,21 @@ export function handleEnemyAttack(
     const crit = (natCrit || (hit && odds.autoCrit)) && !wornArmorTurnsCrits(target.equipment ?? []) && !authored.noCrit;
     if (!hit) {
       hitLog.swing(hitOutcome, targetAc(), { hit: false, crit: false, raw: 0, advantage, ranged, attack: attack.name });
+      // Acid Arrow's miss still splashes its target (creature-spell-hit.ts).
+      const splash = cast ? creatureSplash(campaign, turn, cast.use, standing, attack, target) : null;
+      if (splash) {
+        totalDamage += splash.taken;
+        takenTotal += splash.taken;
+        damageTypes.add(attack.type);
+        targetHp = typeof splash.applied.hp === "string" ? splash.applied.hp : targetHp;
+        dropped ||= Boolean(splash.applied.dropped);
+      }
       swings.push({
         attack: attack.name,
         rolled: hitOutcome.total,
         hit: false,
         ...(hitOutcome.crit === "nat1" ? { fumble: true } : {}),
+        ...(splash ? { damage: splash.taken, halfOnMiss: true } : {}),
       });
       if (attackerPos && targetPos && !attackerPos.hidden) {
         publishFx(
@@ -928,6 +940,11 @@ export function handleEnemyAttack(
     const charge = chargeForHit(getActiveEncounter(campaign.id), standing, attack, ranFeet);
     if (charge) {
       attack = withChargeDice(attack, charge);
+    }
+    // Bestow Curse's necrotic on the creature that laid it (spell-retort.ts).
+    const cursedDie = curseRider(getSheetById(target.id) ?? target, standing.id);
+    if (cursedDie) {
+      attack = withChargeDice(attack, { extra: cursedDie });
     }
     // Enlarge/Reduce on the creature: its weapons grew or shrank with it
     // (enemy-hit.ts sizedAttack).
@@ -1091,11 +1108,14 @@ export function handleEnemyAttack(
     // A bite that may swallow ends the grapples its target holds: read first.
     const grips = attack.onHit?.swallow ? gripsHeldBy(campaign.id, target.id) : null;
     const onHit = resolveOnHit(campaign, turn, standing, attack, target.id, { sheets, sheetsById, dealt: { total: dealt, necrotic } });
+    // What the spell leaves on whom it hits (creature-spell-hit.ts).
+    const spelled = cast ? creatureSpellHit(campaign, turn, cast.use, target.id, sheets, sheetsById) : [];
+    const drunk = cast ? measureRetort(standing.id, () => creatureDrinks(campaign, cast.use, taken), (line) => (line ? [cast.use.name] : [])) : null;
     // What the rider laid on the target, kept with the swing: a reaction
     // that turns it into a miss takes it off (reaction-refund.ts), a swallow
     // with the grapples it ended (swallow.ts swallowMark).
     const ridden = getSheetById(target.id);
-    const own = Array.isArray(onHit?.riderCondition) ? (onHit.riderCondition as string[]) : [];
+    const own = [...(Array.isArray(onHit?.riderCondition) ? (onHit.riderCondition as string[]) : []), ...spelled];
     hitLog.laid(unridden && ridden ? (onHit?.swallowed ? swallowMark(campaign.id, unridden, ridden, target.id, grips, own) : riderMarkOf(unridden, ridden, own)) : null);
     // Charge, Pounce, Trampling Charge: the save the run and this hit force,
     // and a Pounce's bonus attack on a creature left prone (enemy-charge.ts).
@@ -1108,7 +1128,7 @@ export function handleEnemyAttack(
     const answered = measureRetort(standing.id, () => spellRetort(campaign, turn, standing, target.id, !ranged, spatial.distance === null || spatial.distance <= 1, sheets, sheetsById, struck.tempHp ?? 0, waits), (out) => out.by, (out) => out.shares);
     // Thought Shield's line with the spells': the GM never heard it here.
     const retort = [psychicBack.result.thoughtShield, answered.result.line].filter(Boolean).join(" ") || null;
-    hitLog.retort(joinRetorts(psychicBack.retort, answered.retort));
+    hitLog.retort(joinRetorts(joinRetorts(psychicBack.retort, drunk?.retort ?? null), answered.retort));
     hitLog.waiting([...(psychicBack.result.waiting ? [psychicBack.result.waiting] : []), ...answered.result.waiting]);
     if (typeof onHit?.targetHp === "string") {
       targetHp = onHit.targetHp;
@@ -1137,6 +1157,8 @@ export function handleEnemyAttack(
       // (steed-fall.ts), which the swing left out.
       ...(Array.isArray(applied.riderFall) ? { riderFall: applied.riderFall } : {}),
       ...(onHit ?? {}),
+      ...(spelled.length ? { riderCondition: own } : {}),
+      ...(drunk?.result ? { spellEffect: drunk.result } : {}),
       ...(charged.length ? { charge: charged } : {}),
       ...(retort ? { retort } : {}),
     });

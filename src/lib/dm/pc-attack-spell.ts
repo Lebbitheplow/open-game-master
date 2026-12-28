@@ -3,6 +3,10 @@
 // cast for real once the attack can no longer be refused. Split from
 // pc-attack.ts, which decides when each half runs.
 
+import { spellAuthorsFor } from "@/lib/dm/spell-authors";
+import { spellFactsFor } from "@/lib/content";
+import { overchannelProblem, payOverchannel } from "@/lib/dm/caster-features";
+import { castMarked, markCast, openCastMarked } from "@/lib/dm/cast-bonus";
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { magicImmunityNote } from "@/lib/dm/monster-traits";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -36,7 +40,7 @@ export function checkAttackSpell(input: {
   sheetsById: Map<string, CharacterSheet>;
 }):
   | { refused: ToolError }
-  | { castsSpell: boolean; spellSlotLevel: number | null; profile: AttackProfile; noEffect: string | null } {
+  | { castsSpell: boolean; spellSlotLevel: number | null; profile: AttackProfile; noEffect: string | null; overchannel: boolean } {
   const { campaign, turn, sheet, args, kind, sheets, sheetsById } = input;
   let profile = input.profile;
   const castsSpell = Boolean(args.spell?.trim()) && kind !== "granted";
@@ -68,6 +72,16 @@ export function checkAttackSpell(input: {
       profile = { ...profile, damageType: check.damageType };
     }
   }
+  // Overchannel: the casting's every attack deals its maximum damage, the
+  // later rays of one already overchanneled with it.
+  const facts = castsSpell ? spellFactsFor(args.spell!, spellAuthorsFor(campaign)) : null;
+  const overchannel = args.overchannel === true || (facts !== null && openCastMarked(campaign.id, sheet.id, facts.name, "overchannel"));
+  if (overchannel) {
+    const problem = overchannelProblem(sheet, facts, true);
+    if (problem) {
+      return { refused: { ...problem, error: `${problem.error} Nothing was spent.` } };
+    }
+  }
   // Limited Magic Immunity (the rakshasa): a spell of its level or lower is
   // cast and has no effect on it (src/lib/dm/monster-traits.ts).
   const live = castsSpell ? getActiveEncounter(campaign.id) : null;
@@ -76,7 +90,7 @@ export function checkAttackSpell(input: {
   if (kind === "spell") {
     profile = spellAttackReach(campaign, sheet, args.spell ?? "", profile, spellSlotLevel, input.creature);
   }
-  return { castsSpell, spellSlotLevel, profile, noEffect };
+  return { castsSpell, spellSlotLevel, profile, noEffect, overchannel };
 }
 
 // Checked above, so the cast goes through: the slot, the material, the
@@ -99,7 +113,7 @@ export function castAttackSpell(plan: AttackPlan): ToolError | null {
     sheets,
     sheetsById,
   ).result;
-  for (const line of [cast.slot, cast.cost, cast.shares, cast.continuing, cast.droppedConcentration, cast.metamagic, cast.awakenedSpellbook]) {
+  for (const line of [cast.slot, cast.cost, cast.shares, cast.continuing, cast.droppedConcentration, cast.counterspell, cast.metamagic, cast.awakenedSpellbook]) {
     if (typeof line === "string") {
       plan.context.notes.push(line);
     }
@@ -113,5 +127,18 @@ export function castAttackSpell(plan: AttackPlan): ToolError | null {
   }
   // Checked by the dry run, so a refusal now is a cast paid for and stopped
   // (a counter, Slow's hold): no roll follows it.
-  return typeof cast.error === "string" ? toolError(cast) : null;
+  if (typeof cast.error === "string") {
+    return toolError(cast);
+  }
+  // Paid once for the casting, whatever its attack rolls do.
+  const name = spellFactsFor(args.spell ?? "", spellAuthorsFor(campaign))?.name ?? "";
+  if (plan.overchannel && !(cast.continuing && castMarked(campaign.id, sheet.id, name, "overchannel"))) {
+    plan.context.notes.push(payOverchannel(campaign, turn, sheet.id, spellFactsFor(name, spellAuthorsFor(campaign))?.level ?? 1));
+    markCast(campaign.id, sheet.id, name, "overchannel");
+    const after = getActiveEncounter(campaign.id);
+    if (after) {
+      encounter.turnBudget = after.turnBudget;
+    }
+  }
+  return null;
 }

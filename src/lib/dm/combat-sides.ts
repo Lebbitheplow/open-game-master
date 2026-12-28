@@ -27,6 +27,7 @@
 // Must not import encounter-tools, turn.ts or mutations.ts: the engine's low
 // layers (summon-store) call in here.
 
+import { cannotBeSurprised } from "@/lib/dm/surprise-guard";
 import type { Campaign } from "@/lib/db/campaigns";
 
 import {
@@ -107,6 +108,11 @@ function surpriseFollowsSide(campaignId: string, id: string, side: CombatSide) {
   const sideSurprised = combatantsOf(campaignId, encounter).some(
     (other) => other.id !== id && other.side === side && encounter.surprisedIds.includes(other.id),
   );
+  // One who cannot be surprised (Foresight, Alert) is not, on either side.
+  const sheet = sideSurprised ? getSheetById(id) : null;
+  if (sheet && cannotBeSurprised(sheet, [])) {
+    return;
+  }
   const listed = encounter.surprisedIds.includes(id);
   if (sideSurprised === listed) {
     return;

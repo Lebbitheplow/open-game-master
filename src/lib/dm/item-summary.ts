@@ -123,6 +123,9 @@ export function magicItemLine(item: EquipmentItem, equipment: readonly Equipment
   if (isSpellStorer(item)) {
     parts.push(storedSpellsLine(item));
   }
+  if (item.copiedSpells?.length) {
+    parts.push(`a spare spellbook with copies of ${item.copiedSpells.join(", ")}`);
+  }
   const rule = chargeRuleOf(item);
   if (rule) {
     const most = chargeMax(rule);

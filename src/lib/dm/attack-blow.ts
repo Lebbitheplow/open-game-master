@@ -5,6 +5,7 @@
 // (pc-attack-resolve.ts); real dice reach it when the player's damage roll
 // lands (pc-attack-parked.ts).
 
+import { getSheetById } from "@/lib/db/sheets";
 import { woundOnHit } from "@/lib/dm/sword-wounding";
 import { tallyHit } from "@/lib/dm/ammo-tally";
 import { goreDrift } from "@/lib/dm/genre-gb-gore-drift";
@@ -125,6 +126,10 @@ function landSwing(
     ...(record.mageSlayer ? { concentrationDisadvantage: true } : {}),
     blow: record.blow ?? {},
   };
+  // Ray of Enfeeblement: "the target deals only half damage with weapon
+  // attacks that use Strength until the spell ends" (SRD 5.1), read as the
+  // blow lands, so both dice paths halve it.
+  const enfeebled = record.strength === true && (getSheetById(sheet.id) ?? sheet).conditions.includes("enfeebled");
   const land = (dealt: number, typed: DamageAsk["riders"], crit: boolean, critExtraDice: number, doubled = false) => {
     // A spell attack that hurt the creature: Power Surge reads it
     // (spell-damage-mark.ts). Both dice paths land here, so both mark.
@@ -132,7 +137,7 @@ function landSwing(
       markSpellDamage(campaign.id, sheet.id, enemy.id, record.spell);
     }
     return landRoll(roll.id, enemy.id, () =>
-      landBlow({ ...blowFlags, campaign, turn: scene.turn, encounter, enemy, sheets: scene.sheets, sheetsById: scene.sheetsById, profile, typedRiders: typed, damageOutcome, dealt, crit, critExtraDice, doubled }),
+      landBlow({ ...blowFlags, campaign, turn: scene.turn, encounter, enemy, sheets: scene.sheets, sheetsById: scene.sheetsById, profile, typedRiders: typed, damageOutcome, dealt, crit, critExtraDice, doubled, halved: enfeebled }),
     );
   };
   // Acid Arrow's miss: half of the spell's dice, under its own type alone.
@@ -147,7 +152,11 @@ function landSwing(
   // A penalty can bring a hit's damage to 0, never below it; Reduce's die
   // never below 1 ("this can't reduce the damage below 1", SRD 5.1), which a
   // reduced rogue's dagger did.
-  const dealt = Math.max(record.spell ? 0 : conditionDamageFloor(sheet.conditions), damageOutcome.total);
+  const rolled = Math.max(record.spell ? 0 : conditionDamageFloor(sheet.conditions), damageOutcome.total);
+  const dealt = enfeebled ? Math.floor(rolled / 2) : rolled;
+  if (enfeebled) {
+    notes.push("Enfeebled: a Strength weapon attack deals half damage");
+  }
   const hitLog = isSheetFoe(enemy) ? openLastHit(campaign.id, enemy.id) : null;
   emitAttackFx(campaign.id, attackStage(campaign.id, sheet, enemy), { hit: true, crit, ranged: record.ranged === true, damage: dealt, damageType: record.damageType ?? "", visibility });
   // Death Strike: a surprised creature's failed save doubles the blow.

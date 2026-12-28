@@ -12,6 +12,7 @@
 // a spell it carries (Heroism shared to it) and a paladin's aura over its
 // owner's square keep a condition off.
 
+import { laidBeside } from "@/lib/srd/spell-choice-extras";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getEnemy } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
@@ -118,7 +119,7 @@ function instancesFor(
       { spell: use.name, casterId: use.enemy.id, slotLevel: use.slotLevel },
       { ability: save.ability, dc: save.dc },
     );
-    const also = (use.spellCondition.also ?? []).filter((name) => textKey(name) !== textKey(condition));
+    const also = laidBeside(use.spellCondition, condition).filter((name) => textKey(name) !== textKey(condition));
     return [condition, ...also].map((name) => [name, spellEffect]);
   }
   const lasting = Boolean(use?.untilLongRest || use?.lasting);

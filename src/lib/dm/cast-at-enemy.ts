@@ -8,6 +8,10 @@
 // of cast-tools.ts, which re-exports it; this module imports mutations (for
 // the slot spend) and must never be imported by it.
 
+import { hitDiceOf } from "@/lib/bestiary/hit-points-logic";
+import { targetUnits } from "@/lib/dm/cast-materials";
+import { withstoodMark, withstoodProblem } from "@/lib/dm/spell-withstood";
+import { castMarked, markCast } from "@/lib/dm/cast-bonus";
 import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { heldActionNamed } from "@/lib/srd/workshop-actions";
 import { heldActionNumbers } from "@/lib/srd";
@@ -174,7 +178,10 @@ export function handleCastAtEnemy(
   if (isSheetFoe(enemy) && !hostileTo(encounter, { kind: "sheet", id: sheet.id }, { kind: "sheet", id: enemy.id })) {
     return { error: `${enemy.displayName} fights on ${sheet.name}'s side: cast_at_enemy does not aim at an ally. Nothing was spent.`, refused: "rules" };
   }
-  const barred = castBarred(campaign, turn.id, { characterId: sheet.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), via }, sheets, sheetsById);
+  // Imprisonment's component is priced by the Hit Dice of the creature it is
+  // cast at, which its own block or sheet tells.
+  const units = targetUnits(spellFactsFor(args.spell, spellAuthorsFor(campaign)), (isSheetFoe(enemy) ? sheetsById.get(enemy.id)?.level : undefined) ?? hitDiceOf(enemy.stats).count);
+  const barred = castBarred(campaign, turn.id, { characterId: sheet.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), ...(args.damageType ? { swapType: args.damageType } : {}), ...units, via }, sheets, sheetsById);
   if (barred) {
     return barred;
   }
@@ -381,6 +388,10 @@ export function handleCastAtEnemy(
   // already heats, wherever it is now. Neither is held to the range from the
   // caster a new casting is.
   const held = Boolean(mech?.repeat) && textKey(sheet.concentratingOn ?? "") === textKey(spellName);
+  const withstood = withstoodProblem(campaign, { spell: spellName, caster: sheet, target: { name: enemy.displayName, conditions: enemy.conditions, conditionMeta: enemy.conditionMeta }, holding: held });
+  if (withstood) {
+    return withstood;
+  }
   const zoneRow = zoneRowFor({ spell: spellName, ...(resolvedMech?.runsAs ?? facts?.runsAs ? { runsAs: resolvedMech?.runsAs ?? facts?.runsAs ?? undefined } : {}) });
   const zoneMove = held && mech?.repeat ? planZoneMove({ encounter, caster: sheet, spell: spellName, runsAs: resolvedMech?.runsAs ?? facts?.runsAs, repeatCost: mech.repeat, toward: { refId: enemy.id } }) : null;
   if (zoneMove && "refused" in zoneMove) {
@@ -433,6 +444,7 @@ export function handleCastAtEnemy(
       // A Scribe's damage type swap is the guard's to judge (ar-ws-awakened.ts).
       ...(args.damageType ? { swapType: args.damageType } : {}),
       ...(outsideFree ? { freeFits: false } : {}),
+      ...units,
       via,
       reason: (args.reason ?? "").slice(0, 200),
     }),
@@ -470,6 +482,8 @@ export function handleCastAtEnemy(
     ...(cast.cost ? { cost: cast.cost } : {}),
     ...(cast.slot ? { slot: cast.slot } : {}),
     ...(cast.repeat ? { repeat: cast.repeat } : {}),
+    // A creature's Counterspell that failed to stop it.
+    ...(cast.counterspell ? { counterspell: cast.counterspell } : {}),
     ...(cast.droppedConcentration ? { droppedConcentration: cast.droppedConcentration } : {}),
     ...(cast.shares ? { shares: cast.shares } : {}),
     ...(cast.continuing ? { continuing: cast.continuing } : {}),
@@ -481,7 +495,7 @@ export function handleCastAtEnemy(
   // within 5 feet of it or a later bonus action rams it (SRD 5.1, issue
   // 659). It rolled a save at its target as it was cast.
   if (zoneRow?.moves?.rams && !held) {
-    const laid = placeSpellZone(campaign, { spell: spellName, runsAs: resolvedMech?.runsAs ?? facts?.runsAs, caster: { kind: "pc", id: sheet.id, name: sheet.name }, slotLevel: slotLevel ?? null, dc, beside: enemy.id });
+    const laid = placeSpellZone(campaign, { spell: spellName, runsAs: resolvedMech?.runsAs ?? facts?.runsAs, caster: { kind: "pc", id: sheet.id, name: sheet.name }, slotLevel: slotLevel ?? null, dc, beside: enemy.id, paidBy: sheet });
     return {
       ok: true,
       ...base,
@@ -517,11 +531,14 @@ export function handleCastAtEnemy(
   // Overchannel: the dice at their maximum, and its price after the cast. The
   // dice stay written (landSpellDamage maximizes them) so a spell of two types
   // keeps both: collapsed to one number here, Ice Storm landed all as hail.
-  const overchannel = Boolean(args.overchannel && damageExpression);
+  // Darts sent out a call at a time are one overchanneled spell, paid once.
+  const channeling = Boolean(cast.continuing) && castMarked(campaign.id, sheet.id, spellName, "overchannel");
+  const overchannel = Boolean((args.overchannel || channeling) && damageExpression);
   // Their Power, Your Hands: the stigmata it pays for at its maximum (genre-a-casts.ts).
   const genreMaximum = Boolean(damageExpression) && genreCastsAtMaximum(sheet, spellLevel) !== null;
-  if (overchannel) {
+  if (overchannel && !channeling) {
     base.overchannel = payOverchannel(campaign, turn, sheet.id, spellLevel);
+    markCast(campaign.id, sheet.id, spellName, "overchannel");
   }
   // Reality Rend: the next damaging psionic at its maximum (genre-a-cyberpunk-spends.ts).
   const rend = damageExpression ? spendRealityRend(campaign, sheet) : null;
@@ -598,8 +615,9 @@ export function handleCastAtEnemy(
   const openShare = cast.continuing ? openAreaCast(getActiveEncounter(campaign.id) ?? encounter, sheet.id, spellName) : null;
   // A spell whose dice follow its target (Toll the Dead twinned at a wounded
   // creature and a whole one) rolls each creature its own: the first one's
-  // roll may be of another die, or hold dice this one does not take.
-  const ownDice = Boolean(scaled?.wounded || scaled?.bonus);
+  // roll may be of another die, or hold dice this one does not take. So do
+  // darts: two sent after one dealt that one's roll.
+  const ownDice = Boolean(scaled?.wounded || scaled?.bonus || mech?.darts);
   const sharedRoll = ownDice ? undefined : openShare?.roll;
   const sharedSecond = ownDice ? undefined : openShare?.rollSecond;
   const landed = damageExpression
@@ -711,6 +729,10 @@ export function handleCastAtEnemy(
   if (saved && main && !untouched) {
     base.note = `${enemy.displayName} resists: no ${main}.`;
   }
+  const leaves = saved && !base.dead && !base.encounterOver ? withstoodMark(campaign, spellName, sheet.id) : null;
+  if (leaves) {
+    layOnEnemy(enemy.id, [leaves]);
+  }
   // What a failed save leaves beyond damage and condition: a push, a
   // shrunken maximum, a lost action, Divine Word's tiers.
   const aftermath = afterEnemySave({
@@ -739,7 +761,7 @@ export function handleCastAtEnemy(
   // A held area that moves goes where the call took it, keeping its rounds
   // (src/lib/dm/zone-move.ts); one that does not stays where it is.
   const moved = zoneMove && "move" in zoneMove ? commitZoneMove(encounter, sheet, zoneMove.move) : null;
-  const zone = cast.continuing || zoneMove ? null : placeSpellZone(campaign, { spell: spellName, runsAs: resolvedMech?.runsAs ?? facts?.runsAs, caster: { kind: "pc", id: sheet.id, name: sheet.name }, slotLevel: slotLevel ?? null, dc, caught: [enemy.id], repeat: held, ...zonePlacement(args) });
+  const zone = cast.continuing || zoneMove ? null : placeSpellZone(campaign, { spell: spellName, runsAs: resolvedMech?.runsAs ?? facts?.runsAs, caster: { kind: "pc", id: sheet.id, name: sheet.name }, slotLevel: slotLevel ?? null, dc, caught: [enemy.id], repeat: held, ...(held ? {} : { paidBy: sheet }), ...zonePlacement(args) });
   // What the next call of this casting must agree with: who the area has
   // caught and its one roll; a recurring area's strike for this turn.
   recordAreaShare(campaign.id, sheet.id, spellName, enemy.id, landed?.rolled ?? null, landed?.rolledSecond ?? null);

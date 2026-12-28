@@ -571,7 +571,8 @@ export function hurtPet(
   campaign: Campaign,
   owner: CharacterSheet,
   pet: SheetPet,
-  input: { parts: Array<{ amount: number; type?: string }>; magical: boolean },
+  // `floor`: the hit points the blow leaves at the least (Harm's 1).
+  input: { parts: Array<{ amount: number; type?: string }>; magical: boolean; floor?: number },
 ): Record<string, unknown> & { ok: true } {
   // The record as it stands now: an area lands on several pets of one owner,
   // and each write must keep the others.
@@ -584,7 +585,8 @@ export function hurtPet(
   const adjusted = input.parts.map((part) =>
     damageAdjust(part.amount, part.type, petResistLine(campaign.id, sheet.id, current), current.immune ?? "", current.vulnerable ?? "", { magical: input.magical }),
   );
-  const dealt = adjusted.reduce((sum, entry) => sum + entry.amount, 0);
+  const whole = adjusted.reduce((sum, entry) => sum + entry.amount, 0);
+  const dealt = input.floor === undefined ? whole : Math.min(whole, Math.max(0, current.hp - input.floor));
   const types = input.parts.map((part) => part.type?.trim() ?? "").filter(Boolean);
   const typed = types.length ? { type: types.join(" and ") } : {};
   const notes = adjusted.map((entry) => entry.note).filter(Boolean);

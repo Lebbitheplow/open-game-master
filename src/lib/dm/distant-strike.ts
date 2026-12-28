@@ -4,6 +4,7 @@
 // teleports to that square first (pc-attack.ts asks this). Before this the
 // teleport was the GM's to make, and pc_attack refused a creature 15 feet
 // off. Nothing here refuses: a square or none.
+import { antimagicTravel } from "@/lib/dm/zone-rules";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { placeTeleported } from "@/lib/dm/teleport-place";
 import { listEnemies } from "@/lib/db/encounters";
@@ -26,7 +27,7 @@ export function distantStrikeSquare(encounterId: string, sheetId: string, enemyI
     return null;
   }
   const enemy = listEnemies(encounterId).find((entry) => entry.id === enemyId);
-  const squares = openSquaresBeside(encounterId, map, from, to, enemyFootprint(enemy)).filter((square) => tilesApart(from, { ...from, ...square }) <= TELEPORT_TILES);
+  const squares = openSquaresBeside(encounterId, map, from, to, enemyFootprint(enemy)).filter((square) => tilesApart(from, { ...from, ...square }) <= TELEPORT_TILES && !antimagicTravel(map, from, square));
   squares.sort((a, b) => tilesApart(from, { ...from, ...a }) - tilesApart(from, { ...from, ...b }));
   return squares[0] ?? null;
 }

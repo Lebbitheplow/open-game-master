@@ -14,6 +14,7 @@
 // tool runs for a character (heal-spell.ts castHealingSpell), and the hit
 // points land on the pet, never past its maximum.
 
+import { maxHpRiders, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { insertSheetAudit } from "@/lib/db/sheet-audit";
@@ -127,7 +128,9 @@ export function healPet(
   // The record as it stands after the casting (a slot spent, a minute
   // passed), with this pet's hit points raised to no more than its maximum.
   const fresh = getSheetById(owner.id) ?? owner;
-  const hp = Math.min(pet.maxHp, pet.hp + Math.min(amount, 300));
+  // A maximum Harm lowered holds what it can regain (creature-word.ts).
+  const maximum = Math.max(1, pet.maxHp - maxHpRiders(pet.conditions ?? [], pet.conditionMeta as ConditionMetaMap | undefined).drain);
+  const hp = Math.min(maximum, pet.hp + Math.min(amount, 300));
   const pets = fresh.pets.map((entry) => (entry.name === pet.name && entry.kind === pet.kind ? { ...entry, hp } : entry));
   const patch = { pets };
   const updated = patchSheet(fresh.id, patch);
@@ -149,7 +152,7 @@ export function healPet(
   return {
     ok: true,
     pet: pet.name,
-    hp: `${hp}/${pet.maxHp}`,
+    hp: `${hp}/${maximum}`,
     healed: hp - pet.hp,
     ...(note ? { spell: note } : {}),
     ...(pet.hp <= 0 ? { up: `${pet.name} is back on its feet.` } : {}),

@@ -7,8 +7,9 @@
 // Pure, so the Hand's preview and the engine's catch read the same squares:
 // src/lib/battlemap/hand-area.ts draws them, src/lib/dm/aoe-shape.ts
 // creaturesInBlast catches whoever stands on them.
-import type { TemplateSpec } from "@/lib/battlemap/template";
-import type { XY } from "@/lib/battlemap/types";
+import { cubeRun } from "@/lib/battlemap/area-cubes";
+import { templateTiles, type TemplateMap, type TemplateSpec } from "@/lib/battlemap/template";
+import { inBounds, sealsPassage, tileIndex, type XY } from "@/lib/battlemap/types";
 import { textKey } from "@/lib/language/text-logic";
 import { rangeFrom } from "@/lib/srd/spell-facts";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
@@ -21,7 +22,19 @@ export type AreaShape = {
   // The caster picks the creatures in it (Slow's six "of your choice",
   // Destructive Wave's "you choose"): their own side is spared.
   choose?: boolean;
+  // So many of these cubes, laid face to face as the caster wishes (Fire
+  // Storm's ten): area-cubes.ts.
+  cubes?: number;
 };
+
+const COUNTS = ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+
+// "Up to ten 10-foot cubes", each touching another: how many, or null.
+function cubesFromText(text: string): number | null {
+  const several = /\b(\w+) \d+-foot[- ]cubes\b/i.exec(text);
+  const count = several ? COUNTS.indexOf(several[1].toLowerCase()) + 2 : 1;
+  return count > 1 && /\b(?:adjacent|contiguous)\b/i.test(text) ? count : null;
+}
 
 // The area a spell or an ability's text prints: "a 20-foot-radius sphere",
 // "a 15-foot cone", "a line 100 feet long and 5 feet wide", "a 10-foot-radius,
@@ -45,7 +58,8 @@ export function areaShapeFromText(text: string, rangeText = ""): AreaShape | nul
   }
   const sized = /(\d+)-foot[- ](cube|cone|line|sphere|cylinder)/i.exec(all);
   if (sized) {
-    return { shape: sized[2].toLowerCase() as AreaShape["shape"], feet: Number(sized[1]), self: self || sized[2].toLowerCase() === "cone", ...choose };
+    const cubes = sized[2].toLowerCase() === "cube" ? cubesFromText(text) : null;
+    return { shape: sized[2].toLowerCase() as AreaShape["shape"], feet: Number(sized[1]), self: self || sized[2].toLowerCase() === "cone", ...choose, ...(cubes ? { cubes } : {}) };
   }
   const line = /\bline\s+(\d+)\s+feet\s+long/i.exec(all);
   if (line) {
@@ -72,6 +86,7 @@ export const SRD_AREAS: Record<string, AreaShape> = {
   "cone of cold": { shape: "cone", feet: 60, self: true },
   "flame strike": { shape: "cylinder", feet: 10, self: false },
   "circle of death": { shape: "sphere", feet: 60, self: false },
+  "fire storm": { shape: "cube", feet: 10, self: false, cubes: 10 },
   "delayed blast fireball": { shape: "sphere", feet: 20, self: false },
   "prismatic spray": { shape: "cone", feet: 60, self: true },
   sunburst: { shape: "sphere", feet: 60, self: false },
@@ -118,11 +133,15 @@ export function runsAsAreaShape(
 }
 
 // What the caster picks for a blast: the point a burst or a cube is centred
-// on, the way a cone, a line or a cube from the caster points, or nothing
+// on, the way a cone, a line or a cube from the caster points, the first
+// square and the last of a storm of cubes (picked as a wall is), or nothing
 // for a burst around the caster (Destructive Wave).
-export type BlastPick = "point" | "direction" | "none";
+export type BlastPick = "point" | "wall" | "direction" | "none";
 
 export function blastPickOf(area: AreaShape): BlastPick {
+  if (area.cubes && !area.self) {
+    return "wall";
+  }
   if (area.self) {
     return area.shape === "sphere" || area.shape === "cylinder" ? "none" : "direction";
   }
@@ -145,7 +164,7 @@ export function blastTemplate(area: AreaShape, place: { caster: XY | null; at?: 
   if (pick === "none") {
     return place.caster ? { shape, origin: place.caster, target: place.caster, sizeFeet: area.feet } : null;
   }
-  if (pick === "point") {
+  if (pick === "point" || pick === "wall") {
     const at = place.at;
     if (!at) return null;
     if (shape === "cube") {
@@ -179,6 +198,26 @@ export function blastTemplate(area: AreaShape, place: { caster: XY | null; at?: 
   return { shape, origin, target: { x: origin.x + step(dx), y: origin.y + step(dy) }, sizeFeet: area.feet };
 }
 
+// The squares one placement covers, or null while the pick does not fix it:
+// the template's, or every cube's of a storm of them.
+export function blastCells(map: TemplateMap, area: AreaShape, place: { caster: XY | null; at?: XY; toward?: XY }): number[] | null {
+  if (blastPickOf(area) !== "wall") {
+    const spec = blastTemplate(area, place);
+    return spec ? templateTiles(map, spec) : null;
+  }
+  if (!place.at || !area.cubes) return null;
+  const side = Math.max(1, Math.round(area.feet / 5));
+  const cells = new Set<number>();
+  for (const first of cubeRun(place.at, place.toward, area.cubes, side)) {
+    for (let y = first.y; y < first.y + side; y += 1) {
+      for (let x = first.x; x < first.x + side; x += 1) {
+        if (inBounds(map.width, map.height, x, y) && !sealsPassage(map.terrain[tileIndex(map.width, x, y)] ?? "#")) cells.add(tileIndex(map.width, x, y));
+      }
+    }
+  }
+  return [...cells];
+}
+
 // The template's measure in words, for the card and the aim bar.
 export function blastSummary(area: AreaShape): string {
   switch (area.shape) {
@@ -187,7 +226,7 @@ export function blastSummary(area: AreaShape): string {
     case "cylinder":
       return `${area.feet}-foot-radius cylinder`;
     case "cube":
-      return `${area.feet}-foot cube${area.self ? " from you" : ""}`;
+      return area.cubes ? `up to ${area.cubes} ${area.feet}-foot cubes side by side` : `${area.feet}-foot cube${area.self ? " from you" : ""}`;
     case "cone":
       return `${area.feet}-foot cone from you`;
     case "line":

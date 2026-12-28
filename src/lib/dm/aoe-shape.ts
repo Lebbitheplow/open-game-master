@@ -9,6 +9,7 @@
 // On the battle map only: a fight with no board is theatre of the mind, and
 // the DM's word places the area there.
 
+import { cubesReach } from "@/lib/battlemap/area-cubes";
 import { getEnemy } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, listStandings } from "@/lib/db/battle-maps";
 import { findSpellByName } from "@/lib/content";
@@ -20,7 +21,7 @@ import { layZone } from "@/lib/battlemap/zones";
 import { zoneRowFor, type ZoneNamed } from "@/lib/battlemap/zones-spells";
 import { tileIndex, type BattleToken, type XY } from "@/lib/battlemap/types";
 import type { ToolError } from "@/lib/dm/tool-errors";
-import { areaShapeFromText, authoredAreaShape, blastPickOf, blastTemplate, runsAsAreaShape, SRD_AREAS, type AreaShape } from "@/lib/battlemap/area-shape";
+import { areaShapeFromText, authoredAreaShape, blastCells, blastPickOf, blastTemplate, runsAsAreaShape, SRD_AREAS, type AreaShape } from "@/lib/battlemap/area-shape";
 import { normalizeSpellMech } from "@/lib/homebrew/gear";
 import { textKey } from "@/lib/language/text-logic";
 import { echoOwnerOf } from "@/lib/dm/mt-fb-echo";
@@ -94,6 +95,11 @@ function feetFromCaster(caster: Pick<BattleToken, "x" | "y" | "kind" | "refId">,
   return footprintDistance(caster, tokenFootprint(caster), at, 1) * FEET_PER_TILE;
 }
 
+const beyondRange = (label: string, at: XY, rangeFeet: number, casterName: string): ToolError => ({
+  error: `${label}'s point of origin (${at.x}, ${at.y}) is beyond its ${rangeFeet}-foot range from ${casterName}. Nothing was spent.`,
+  retry: true,
+});
+
 // Null when one placement of the area holds everyone named (or there is no
 // board to judge on); the refusal otherwise.
 export function areaProblem(input: {
@@ -138,6 +144,20 @@ export function areaProblem(input: {
     return placed.every((creature) => creature.cells.some((cell) => cells.has(cell)));
   };
   const reach = Math.max(1, Math.round(input.area.feet / FEET_PER_TILE));
+  // A storm of cubes laid as its caster wishes: from the square named toward
+  // the other when both are, else in any arrangement that reaches them all.
+  if (input.area.cubes && !input.area.self) {
+    if (caster && input.at && input.rangeFeet !== null && feetFromCaster(caster, input.at) > input.rangeFeet) {
+      return beyondRange(input.label, input.at, input.rangeFeet, input.casterName);
+    }
+    const run = input.at && input.toward ? new Set(blastCells(map, input.area, { caster: null, at: input.at, toward: input.toward })) : null;
+    const held = run
+      ? placed.every((creature) => creature.cells.some((cell) => run.has(cell)))
+      : cubesReach(map, [...placed.map((creature) => creature.cells), ...(input.at ? [[tileIndex(map.width, input.at.x, input.at.y)]] : [])], input.area.cubes, reach);
+    return held
+      ? null
+      : { error: `${input.label}'s ${input.area.cubes} cubes of ${input.area.feet} feet, each touching the next, cannot reach ${placed.map((creature) => creature.name).join(", ")}${run ? " from the first square to the second" : ""}. Name fewer creatures, or ones closer together. Nothing was spent.`, retry: true };
+  }
   const directions = (origin: XY): XY[] => {
     if (input.toward) return [input.toward];
     const aims = placed.map((creature) => creature.at);
@@ -158,7 +178,7 @@ export function areaProblem(input: {
     origins = around ? [{ x: caster.x, y: caster.y }] : casterSpace;
   } else if (input.at) {
     if (caster && input.rangeFeet !== null && feetFromCaster(caster, input.at) > input.rangeFeet) {
-      return { error: `${input.label}'s point of origin (${input.at.x}, ${input.at.y}) is beyond its ${input.rangeFeet}-foot range from ${input.casterName}. Nothing was spent.`, retry: true };
+      return beyondRange(input.label, input.at, input.rangeFeet, input.casterName);
     }
     origins = [input.at];
   } else {
@@ -214,19 +234,20 @@ export function creaturesInBlast(input: {
   const casterToken = tokens.find((token) => token.refId === input.casterId);
   const caster = casterToken ? { x: casterToken.x, y: casterToken.y } : null;
   const pick = blastPickOf(input.area);
-  if (!caster && (input.area.self || pick !== "point")) {
+  const placed = pick === "point" || pick === "wall";
+  if (!caster && (input.area.self || !placed)) {
     return null;
   }
-  if (pick === "point" && input.at && casterToken && input.rangeFeet !== null && feetFromCaster(casterToken, input.at) > input.rangeFeet) {
-    return { error: `${input.label}'s point of origin (${input.at.x}, ${input.at.y}) is beyond its ${input.rangeFeet}-foot range from ${input.casterName}. Nothing was spent.`, retry: true };
+  if (placed && input.at && casterToken && input.rangeFeet !== null && feetFromCaster(casterToken, input.at) > input.rangeFeet) {
+    return beyondRange(input.label, input.at, input.rangeFeet, input.casterName);
   }
-  const spec = blastTemplate(input.area, { caster, ...(input.at ? { at: input.at } : {}), ...(input.toward ? { toward: input.toward } : {}) });
-  if (!spec) {
-    const needs = pick === "point" ? "the square it is centred on (atX, atY)" : "the way it points (towardX, towardY)";
+  const cells = blastCells(map, input.area, { caster, ...(input.at ? { at: input.at } : {}), ...(input.toward ? { toward: input.toward } : {}) });
+  if (!cells) {
+    const needs = pick === "wall" ? "its first square (atX, atY) and the square it reaches to (towardX, towardY)" : pick === "point" ? "the square it is centred on (atX, atY)" : "the way it points (towardX, towardY)";
     return { error: `${input.label}'s ${input.area.feet}-foot ${input.area.shape} needs ${needs} to be laid on the battle map, or the creatures it catches in enemyIds and characterIds. Nothing was spent.`, retry: true };
   }
-  return standingIn(map.width, tokens, new Set(templateTiles(map, spec)), {
-    skip: input.area.self || pick !== "point" ? input.casterId : null,
+  return standingIn(map.width, tokens, new Set(cells), {
+    skip: input.area.self || !placed ? input.casterId : null,
     spareParty: Boolean(input.area.choose),
   });
 }

@@ -5,6 +5,7 @@
 // the board, the conditions, the effects and the settings are looked at,
 // nothing is written and nothing is refused.
 
+import { cursedAgainst } from "@/lib/dm/spell-retort";
 import { attackRollExtras } from "@/lib/dm/attack-roll-extras";
 import { whisperedNameHolds } from "@/lib/dm/genre-gh-names";
 import { bondRider } from "@/lib/dm/emboldening-bond";
@@ -274,6 +275,11 @@ export function attackSituation(input: {
   if (sunlit) {
     conditionContext.notes.push(`${sheet.name} is in direct sunlight (Sunlight Sensitivity): disadvantage`);
   }
+  // Bestow Curse on this character, by the creature they now attack.
+  const cursed = cursedAgainst(sheet, enemy.id);
+  if (cursed) {
+    conditionContext.notes.push(`${sheet.name} is cursed by ${enemy.displayName} (Bestow Curse): disadvantage on attack rolls against it`);
+  }
   if (smallWithHeavy) {
     conditionContext.notes.push(
       `${profile.weapon} is a heavy weapon and ${sheet.name} is Small: disadvantage`,
@@ -328,6 +334,7 @@ export function attackSituation(input: {
     ...(input.attackEffect.advantage ? ["advantage" as const] : []),
     ...(input.attackEffect.disadvantage ? ["disadvantage" as const] : []),
     ...(helped ? ["advantage" as const] : []),
+    ...(cursed ? ["disadvantage" as const] : []),
     ...(flanking ? ["advantage" as const] : []),
     ...(packTactics ? ["advantage" as const] : []),
     ...(groveler ? ["advantage" as const] : []),

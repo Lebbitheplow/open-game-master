@@ -4,6 +4,7 @@
 // module describes. Nothing is spent here and nothing is rolled: every
 // return is either a refusal or a profile.
 
+import { castTypeNow, openCastMarked } from "@/lib/dm/cast-bonus";
 import { heldActionNamed } from "@/lib/srd/workshop-actions";
 import { actionStrike } from "@/lib/srd/feature-actions";
 import { heldActionNumbers } from "@/lib/srd";
@@ -19,7 +20,7 @@ import { acBreakdownFor, computeSheetDerived, spellAbilityFor, spellAttackFor, t
 import { spellDamageFor, spellEngineName, spellFactsFor, spellMechanicsFor, spellSchoolFor, storedSpellAttack } from "@/lib/content";
 import { splitDamageExpression } from "@/lib/dm/aoe-parts";
 import type { DiceTarget } from "@/lib/srd/target-dice-logic";
-import { spellDamageRiders } from "@/lib/srd/spell-damage-riders";
+import { spellDamageRiders, withoutBonus } from "@/lib/srd/spell-damage-riders";
 import { isMeleeSpellAttack } from "@/lib/dm/spell-attack-riders";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { lastCastSlot } from "@/lib/dm/spell-effects";
@@ -300,7 +301,10 @@ export function buildAttackProfile(
     // sum used to land as the first type.
     const secondType = resolvedMech?.mech.secondType ?? scaled?.secondType;
     const [firstDice, secondDice] = splitDamageExpression(damageArg, secondType) ?? [];
-    const spellRiders = spellDamageRiders(sheet, { school: spellSchoolFor(spellName, sheetSpellAuthors(sheet)), damageType: mechDamageType || args.damageType, secondType, level: facts?.level ?? 0, classes: facts?.classes });
+    // One damage roll of a casting takes them: a later ray goes without.
+    const bonusOf = facts?.name ?? spellName;
+    const allRiders = spellDamageRiders(sheet, { school: spellSchoolFor(spellName, sheetSpellAuthors(sheet)), damageType: castTypeNow(campaignId, sheet, { spell: bonusOf, asked: args.damageType, own: mechDamageType || args.damageType }), secondType, level: facts?.level ?? 0, classes: facts?.classes });
+    const spellRiders = openCastMarked(campaignId, sheet.id, bonusOf, "bonus") ? withoutBonus(allRiders) : allRiders;
     // A rider's die is written beside the dice of the type that earned it:
     // the first type's after the first dice, the second's after the second,
     // so the second type's dice are read back from the end (damage-parts.ts)
@@ -379,7 +383,7 @@ export function buildAttackProfile(
       profile = { ...profile, damageExpression: `${profile.damageExpression}+${flatTotal}` };
     }
     if (spellRiders.notes.length) {
-      profile = { ...profile, riderNotes: [...profile.riderNotes, ...spellRiders.notes] };
+      profile = { ...profile, riderNotes: [...profile.riderNotes, ...spellRiders.notes], castBonus: bonusOf };
     }
   } else if (sheet.summon && !sheet.wildShape) {
     // A creature a spell made fights with its stat block (summon-rules.ts).

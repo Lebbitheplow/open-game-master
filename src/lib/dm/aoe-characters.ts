@@ -26,6 +26,7 @@ import { harmSource, UNNAMED_HARM } from "@/lib/roll-sources";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { handleSetCondition } from "@/lib/dm/set-condition";
+import { HEIGHTENED_LINE } from "@/lib/dm/mt-srd-metamagic-logic";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { afterEnemySave } from "@/lib/dm/spell-riders";
 import type { spellConditionMeta } from "@/lib/dm/spell-effects";
@@ -60,6 +61,8 @@ export function aoeOnCharacters(input: {
   sheetsById: Map<string, CharacterSheet>;
   // The cover each character has against the area's origin, for a DEX save.
   coverOf?: (refId: string) => number;
+  // The one creature Heightened Spell gives disadvantage (aoe-damage.ts).
+  heightenedId?: string | null;
   // The condition the caller named for an effect with no spell and no
   // creature (a net, a gas), with its rounds: aoe-damage.ts lays it on the
   // characters who failed, and the pets beside them take it the same way.
@@ -112,7 +115,7 @@ export function aoeOnCharacters(input: {
         school: input.spell ? spellSchoolFor(input.spell, spellAuthorsFor(campaign)) : null,
       }),
       enemyUse?.enemy ?? null,
-      null,
+      input.heightenedId === sheet.id ? { advantage: "disadvantage", reason: HEIGHTENED_LINE } : null,
       false,
       { cover: input.coverOf?.(sheet.id) ?? 0, ...(input.spell ? { area: input.spell } : {}) },
     );
@@ -155,6 +158,7 @@ export function aoeOnCharacters(input: {
       ...(careful ? { careful: `${plan?.caster.name}'s Careful Spell: they succeed on the save.` } : save.autoFailed ? { autoFailed: save.notes.join("; ") } : { save: save.total }),
       success,
       damage: damageTaken,
+      ...(input.heightenedId === sheet.id ? { heightened: HEIGHTENED_LINE } : {}),
       ...(evasion ? { evasion: success ? "no damage" : "half damage" } : {}),
       ...(bound.length ? { conditionApplied: bound.join(", ") } : {}),
       ...(refused.length ? { conditionRefused: refused.join(" ") } : {}),

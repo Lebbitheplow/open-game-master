@@ -96,7 +96,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { z } from "zod";
 import { zonesAfterMove } from "@/lib/dm/zone-triggers";
 import { recordMovesNear } from "@/lib/dm/move-near";
-import { zoneCoverBetween } from "@/lib/dm/zone-rules";
+import { antimagicTravel, zoneCoverBetween } from "@/lib/dm/zone-rules";
 import { longRangeTilesOf, pastNormalRange } from "@/lib/dm/attack-rules";
 import { dragLandings, draggedWords, enemyDrag, setDownDragged } from "@/lib/dm/drag-move";
 import { walkCostFactor } from "@/lib/dm/drag";
@@ -345,6 +345,13 @@ function unknownCombatant(map: BattleMap, name: string): ToolError {
   return { error: `No combatant on the battle map is called "${name}"; it holds ${listStandings(map.id).map((token) => token.name).join(", ")}.`, retry: true };
 }
 
+// Imprisonment's chains: "it can't move or be moved by any means until then".
+const CHAINED_IN_PLACE = "the chains of Imprisonment hold it where it stands";
+function chainedInPlace(refId: string): boolean {
+  const { conditions } = getEnemy(refId) ?? getSheetById(refId) ?? { conditions: [] };
+  return conditions.some((entry) => isConditionNamed(entry, "imprisoned (chaining)"));
+}
+
 // Whether `token` may teleport to (x, y): on the map, open floor, nobody
 // there, and within `rangeFeet` when one is given. Every teleport reads it
 // (handleTeleportToken, a counter's teleport taken with its reaction:
@@ -364,6 +371,13 @@ export function teleportSquareRefusal(map: BattleMap, token: BattleToken, x: num
   }
   if (occupiedTiles(map, listTokens(map.id), token).has(tileIndex(map.width, x, y))) {
     return { error: `(${x},${y}) is occupied by another combatant.`, retry: true };
+  }
+  if (chainedInPlace(token.refId)) {
+    return { error: `${token.name} cannot be moved: ${CHAINED_IN_PLACE}.`, refused: "rules" };
+  }
+  const suppressed = antimagicTravel(map, token, { x, y });
+  if (suppressed) {
+    return { error: suppressed, retry: true };
   }
   const distanceFeet = Math.max(Math.abs(x - token.x), Math.abs(y - token.y)) * TILE_FEET;
   if (rangeFeet !== null && distanceFeet > rangeFeet) {
@@ -1229,6 +1243,9 @@ export function pushTokenAway(
   if (!map || !pusher || !target) {
     return { moved: false, reason: "there is no battle map to move it on" };
   }
+  if (chainedInPlace(target.refId)) {
+    return { moved: false, reason: CHAINED_IN_PLACE };
+  }
   // Boiler Plate: an armored, conscious steam knight is not pushed
   // (src/lib/srd/genre-b-steampunk-moves.ts).
   const pushed = target.kind === "pc" ? getSheetById(target.refId) : null;
@@ -1297,6 +1314,9 @@ export function pullTokenToward(
   const target = map ? getTokenByRef(map.id, targetRef) : null;
   if (!map || !puller || !target) {
     return { moved: false, reason: "there is no battle map to move it on" };
+  }
+  if (chainedInPlace(target.refId)) {
+    return { moved: false, reason: CHAINED_IN_PLACE };
   }
   if (tilesApart(puller, target) <= 1) {
     return { moved: false, reason: "it is already beside them" };
