@@ -119,3 +119,77 @@ export function partyWebCount(input: { entries: readonly string[]; links: readon
 export function withPartyMark(link: WorldLink, on: boolean): WorldLink {
   return on ? { ...link, partyKnows: true } : withoutPartyMark(link);
 }
+
+// ---- What a player is sent ----
+
+// An entry the party knows, as their own web names it: its ref, and the name
+// their projection already gives it (a lore entry's title, a place's, a
+// faction's, a person's name). The shelf is read off the ref. Nothing else of
+// the entry travels: no type, picture, field or note of the GM's document.
+export type PartyEntry = { ref: string; name: string };
+// A link as a player reads it: PartyLink without the rank, which a faction's
+// own panel tells only the player it is about.
+export type PlayerLink = Pick<PartyLink, "id" | "from" | "to" | "label" | "oneway">;
+export type PartyWebAnswer = { entries: PartyEntry[]; links: PlayerLink[]; outlines: PartyOutline[]; ties: PartyTie[] };
+
+// The entries of a player's world with the names it gives them.
+export type PartyNamed = {
+  lore: { entries: ReadonlyArray<{ id: string; title: string }> };
+  places: ReadonlyArray<{ id: string; name: string }>;
+  factions: ReadonlyArray<{ id: string; name: string }>;
+  people: ReadonlyArray<{ id: string; name: string }>;
+};
+
+// The party's web as a player's own request is answered: partyWeb of the
+// world, with each known entry named from the players' projection and from
+// nowhere else. Built on the server; the document it is cut from never
+// travels (src/app/api/campaigns/[campaignId]/world/party-web/route.ts).
+export function partyWebAnswer(input: { entries: readonly string[]; links: readonly WorldLink[]; world: PartyNamed }): PartyWebAnswer {
+  const names = new Map<string, string>();
+  input.world.lore.entries.forEach((row) => names.set(refOf("lore", row.id), row.title));
+  input.world.places.forEach((row) => names.set(refOf("location", row.id), row.name));
+  input.world.factions.forEach((row) => names.set(refOf("faction", row.id), row.name));
+  input.world.people.forEach((row) => names.set(refOf("npc", row.id), row.name));
+  const web = partyWeb({ entries: input.entries, links: input.links, known: partyKnownRefs(input.world) });
+  return {
+    entries: web.entries.map((ref) => ({ ref, name: names.get(ref) ?? "" })),
+    links: web.links.map((link) => ({ id: link.id, from: link.from, to: link.to, label: link.label, oneway: link.oneway })),
+    outlines: web.outlines,
+    ties: web.ties,
+  };
+}
+
+// ---- How a party's web is drawn ----
+
+// The most blank rings one web draws.
+const RINGS_MAX = 60;
+// The entries the party knows that no link they know touches stand in rows
+// under the web, not in it: with nothing pulling them together a layout
+// throws them to its walls. So many in all; `more` counts the rest.
+const LOOSE_MAX = 24;
+
+// What to draw of a party's web, for the GM's switch and the players' own
+// view alike. `entries`: the known entries on show, in order (the whole web,
+// or the neighbourhood of the one it is centred on). `links`: the drawn
+// links among them. `whole`: not centred, so loose entries get their rows.
+export function partyDrawing(input: { entries: readonly string[]; links: ReadonlyArray<{ from: string; to: string }>; ties: readonly PartyTie[]; whole: boolean }): {
+  nodes: string[];
+  ties: PartyTie[];
+  loose: string[];
+  more: number;
+} {
+  const set = new Set(input.entries);
+  const reaching = input.ties.filter((tie) => set.has(tie.from));
+  const rings = [...new Set(reaching.map((tie) => tie.to))].slice(0, RINGS_MAX);
+  const ringed = new Set(rings);
+  const ties = reaching.filter((tie) => ringed.has(tie.to));
+  const tied = new Set([...input.links.filter((link) => set.has(link.from) && set.has(link.to)), ...ties].flatMap((edge) => [edge.from, edge.to]));
+  const untied = input.whole ? input.entries.filter((ref) => !tied.has(ref)) : [];
+  const apart = new Set(untied);
+  return {
+    nodes: [...input.entries.filter((ref) => !apart.has(ref)), ...rings],
+    ties,
+    loose: untied.slice(0, LOOSE_MAX),
+    more: Math.max(0, untied.length - LOOSE_MAX),
+  };
+}

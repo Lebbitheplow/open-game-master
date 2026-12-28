@@ -3,7 +3,7 @@
 import type { TableTimer } from "@/lib/dm/table-timer-logic";
 import { playingSheet, turnCharacterId, turnFromEncounter, turnHudBudget } from "@/lib/battlemap/hand-table";
 import { initiativeCharacter } from "@/lib/player-characters";
-import { BookMarked, BookOpen, CalendarClock, CalendarDays, Contact, Flag, Heart, History, KeyRound, ListChecks, Megaphone, Mic, ScrollText, ShoppingBag, Timer, Users } from "lucide-react";
+import { BookMarked, BookOpen, CalendarClock, CalendarDays, Contact, Flag, Heart, History, KeyRound, ListChecks, Megaphone, Mic, Network, ScrollText, ShoppingBag, Timer, Users } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { askCodexEntry, codexAsked, keepWorldEntry } from "@/app/workshop/world/table-place";
@@ -65,7 +65,7 @@ import { scaresOn } from "@/lib/dm/scare-logic";
 // behind its own Suspense, so a section's tabs stay put while it arrives.
 const {
   BattleMapPanel, BondsPanel, CodexPanel, ContextPanel, DmConsolePanel, DmInboxPanel, DmWhisperPanel, EventLog, FactionsPanel,
-  FactsPanel, LeadPanel, LorePanel, MapPanel, MarketPanel, NotesPanel, OverworldPanel, PartyAtlasPanel, PinsPanel, QuestsPanel,
+  FactsPanel, LeadPanel, LorePanel, MapPanel, MarketPanel, NotesPanel, OverworldPanel, PartyAtlasPanel, PartyWebPanel, PinsPanel, QuestsPanel,
   SessionSettings, SessionsPanel, SideChatPanel, StoryPanel, TimelinePanel, TranscriptPanel, WorldForgePanel, StoryCluesPanel, StoryClocksPanel, WorldNewsPanel,
 } = panels;
 
@@ -375,11 +375,17 @@ export function SidePanelRouter({
   // party has met is what a player who missed a session looks up first. An
   // older host has no codex route, so the section is left out there.
   const offersCodex = hostOffers(capabilities, "codex");
+  const offersPartyWeb = hostOffers(capabilities, "partyWebView");
+  // The lore entry the party's web asked the lore shelf to open.
+  const [loreAsk, setLoreAsk] = useState<string | null>(null);
   const storySubTabs: SubTabDef<StorySection>[] = [
     ["story", t("Chapters"), BookOpen],
     // Every ended session and its recap (src/lib/dm/session-recap.ts).
     ...(hostOffers(capabilities, "sessionRecaps") ? ([["sessions", t("Sessions", { context: "table.side.sessions" }), CalendarDays]] as SubTabDef<StorySection>[]) : []),
     ...(offersCodex ? ([["codex", t("Codex"), Contact]] as SubTabDef<StorySection>[]) : []),
+    // The web of what the party knows, for every seat (PartyWebPanel.tsx):
+    // an older host has no such route.
+    ...(offersPartyWeb ? ([["web", t("Web"), Network]] as SubTabDef<StorySection>[]) : []),
     ["quests", t("Quests"), ListChecks],
     // Word around town (the living world): every seat, on a host that keeps it.
     ...(hostOffers(capabilities, "livingWorld") ? ([["news", t("News", { context: "table.side.news" }), Megaphone]] as SubTabDef<StorySection>[]) : []),
@@ -773,8 +779,31 @@ export function SidePanelRouter({
                 steersStory={steersStory}
                 refreshFacts={refreshFacts}
               />
-              <LorePanel campaignId={campaignId} steersStory={steersStory} isDm={adjudicates} members={members} refreshKey={`${loreVersion}:${reading}`} picturesOn={Boolean(campaign?.settings?.imageGenerationEnabled)} />
+              <LorePanel campaignId={campaignId} steersStory={steersStory} isDm={adjudicates} members={members} openId={loreAsk} refreshKey={`${loreVersion}:${reading}`} picturesOn={Boolean(campaign?.settings?.imageGenerationEnabled)} />
             </div>
+          ) : storySection === "web" && offersPartyWeb ? (
+            <PartyWebPanel
+              campaignId={campaignId}
+              // Whatever moves what the party knows: a tie marked, lore
+              // shown, someone met, a faction heard of, a place reached.
+              refreshKey={`${worldVersion}:${codexVersion}:${loreVersion}:${factionsVersion}:${locations.map((location) => `${location.id}${Number(location.visited)}`).join("")}`}
+              codex={offersCodex}
+              tabs={Boolean(onOpenTab)}
+              onOpen={(target) => {
+                if (target.to === "codex") {
+                  askCodexEntry(campaignId, { kind: target.kind, id: target.id });
+                  setStorySection("codex");
+                } else if (target.to === "lore") {
+                  setLoreAsk(target.id);
+                  setStorySection("facts");
+                } else if (target.to === "factions") {
+                  setPartySection("factions");
+                  onOpenTab?.("party");
+                } else {
+                  onOpenTab?.("map");
+                }
+              }}
+            />
           ) : storySection === "codex" && offersCodex ? (
             <CodexPanel
               campaignId={campaignId}

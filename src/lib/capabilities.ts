@@ -830,6 +830,10 @@ export const SERVER_FEATURES = {
   // party-web.ts). An older host drops the mark unread, so the tick and the
   // switch on the Web view are left out there.
   partyWeb: true,
+  // The web of what the party knows as every seat's own view, Story > Web
+  // (/world/party-web, src/app/campaigns/[campaignId]/PartyWebPanel.tsx). An
+  // older host has no such route, so the section is left out there.
+  partyWebView: true,
   // Take out of the fight and its Undo (/encounter/take-out,
   // src/lib/dm/fight-removal.ts), with the creatures that can be put back in
   // the fight's `takenOut`. An older host has no such route, so its entries

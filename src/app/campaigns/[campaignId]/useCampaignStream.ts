@@ -1020,6 +1020,7 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
         case "world_updated":
         case "records_changed":
         case "party_atlas_updated":
+        case "party_web_updated":
           next.worldVersion = state.worldVersion + 1;
           return next;
         case "lore_updated":
@@ -1578,6 +1579,7 @@ const EPHEMERAL_EVENTS = [
   // The maps shown to the party changed. Contentless, to every seat: the
   // party's Atlas in the Map tab asks for its own view.
   "party_atlas_updated",
+  "party_web_updated",
   // Lore the table reads changed (a secret revealed to the party).
   // Contentless, to every seat: each lore list asks for its own view.
   "lore_updated",

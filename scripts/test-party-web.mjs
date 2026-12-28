@@ -290,7 +290,9 @@ await test("of the world's own routes, only the party's Atlas answers a member, 
     }
   };
   walk(root);
-  assert.deepEqual(open, ["atlas/party/route.ts"]);
+  // The party's web is the one that reads links, and what it may answer is
+  // scripts/test-party-web-players.mjs.
+  assert.deepEqual(open.sort(), ["atlas/party/route.ts", "party-web/route.ts"]);
   assert.equal(/\.links\b/.test(readFileSync(path.join(repo, "src/lib/worldforge/party-atlas.ts"), "utf8")), false);
 });
 

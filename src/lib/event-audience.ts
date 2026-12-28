@@ -162,6 +162,10 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // what players see did, and carrying nothing, so each seat asks for its
   // own view.
   party_atlas_updated: TABLE,
+  // The web of what the party knows changed (src/lib/db/player-world.ts):
+  // sent only when what players see did, and carrying nothing, so each seat
+  // asks for its own answer.
+  party_web_updated: TABLE,
   // Contentless pings (issue 1352): a realm's region map changed
   // ({ realmId }), or the list of realms and crossings did. Each seat
   // refetches through its own route, which shows a player only the realms
