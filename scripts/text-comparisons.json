@@ -1012,7 +1012,7 @@
     "app/workshop/world/PaintJobs.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/world/LinkEditor.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/world/TypesView.tsx#toLowerCase": [["display",1,"label shown"]],
-    "app/workshop/world/WebView.tsx#str-eq": [["key",5,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/workshop/world/WebView.tsx#str-eq": [["key",6,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/world/EntryList.tsx#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/world/WikiView.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/world/WikiView.tsx#toLowerCase": [["display",1,"label in a placeholder"]],

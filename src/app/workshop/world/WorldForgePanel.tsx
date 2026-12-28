@@ -14,6 +14,7 @@ import { useTourPrepare } from "@/lib/tours/prepare";
 import { useWorld } from "./useWorld";
 import { WikiView } from "./WikiView";
 import { WebView } from "./WebView";
+import { withPartyMark } from "@/lib/worldforge/party-web";
 import { TimelineView } from "./TimelineView";
 import { AtlasView } from "./AtlasView";
 import { SecretsView, type SecretHero } from "./SecretsView";
@@ -450,7 +451,7 @@ export function WorldForgePanel({
             {view === "forge" ? <ForgeView api={api} forge={forge} world={world} onOpen={open} /> : null}
             {view === "ask" ? <AskView api={api} world={world} onOpen={open} /> : null}
             {view === "play" ? <SessionProposalsView campaignId={campaignId} api={api} world={world} onOpen={open} /> : null}
-            {view === "web" ? <WebView world={world} focus={focus} onOpen={open} /> : null}
+            {view === "web" ? <WebView world={world} focus={focus} onOpen={open} partyOf={atTable && hostOffers(capabilities, "partyWeb") ? campaignId : undefined} refreshKey={refreshKey} onMark={(link, on) => void api.patch({ links: world.doc.links.map((row) => (row.id === link.id ? withPartyMark(row, on) : row)) })} /> : null}
             {view === "timeline" ? <TimelineView api={api} world={world} onOpen={open} openEvent={eventAsked} onOpenedEvent={eventOpened} chaptersOf={atTable && hostOffers(capabilities, "chapterEvents") ? campaignId : undefined} chaptersKey={chaptersKey} /> : null}
             {view === "atlas" ? <AtlasView campaignId={campaignId} api={api} world={world} onOpen={open} onOpenPrep={openPrep} atTable={atTable} /> : null}
             {view === "secrets" ? <SecretsView campaignId={campaignId} api={api} world={world} onOpen={open} atTable={atTable} canShowHandouts={canShowHandouts} heroes={heroes} /> : null}

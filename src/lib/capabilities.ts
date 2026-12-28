@@ -825,6 +825,11 @@ export const SERVER_FEATURES = {
   // worldforge/say.ts). An older host drops the field unread, so the
   // editor leaves its input out there.
   entrySay: true,
+  // "The party knows this" on a WorldForge link (WorldLink.partyKnows) and
+  // the web of what the party knows drawn from it (src/lib/worldforge/
+  // party-web.ts). An older host drops the mark unread, so the tick and the
+  // switch on the Web view are left out there.
+  partyWeb: true,
   // Take out of the fight and its Undo (/encounter/take-out,
   // src/lib/dm/fight-removal.ts), with the creatures that can be put back in
   // the fight's `takenOut`. An older host has no such route, so its entries

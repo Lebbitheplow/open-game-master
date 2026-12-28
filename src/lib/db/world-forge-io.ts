@@ -17,7 +17,7 @@ import { appendLine } from "@/lib/worldforge/session-proposals-logic";
 import { accountInRow } from "@/lib/worldforge/account";
 import { sayOf } from "@/lib/worldforge/say";
 import { firstSentence, readWorldForge, writeWorldForge, type ExportRecord, type WorldImport } from "@/lib/worldforge/format";
-import { GOD_TYPE_ID, LIMITS, LINK_LABELS, isPlaceBinding, newId, parseRef, readEntry, refOf, remapDoc, settleGodName, withoutChapterMarks, type Binding, type Entry, type PlaceBindingKind, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
+import { GOD_TYPE_ID, LIMITS, LINK_LABELS, isPlaceBinding, newId, parseRef, readEntry, refOf, remapDoc, settleGodName, withoutTableMarks, type Binding, type Entry, type PlaceBindingKind, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
 import {
   IMPORT_SLICES,
   firstReadings,
@@ -522,8 +522,9 @@ export function copyWorldDoc(
   resolveRecord: (kind: PlaceBindingKind, id: string) => string | null = () => null,
 ): { count: number; conflicts: string[]; unbound: number } {
   const source = `campaign:${sourceId}`;
-  // Which chapter an event was kept from is the source campaign's own.
-  const sourceDoc = withoutChapterMarks(getWorldDoc(sourceId));
+  // Which chapter an event was kept from is the source campaign's own, and
+  // so is which links its party has learned.
+  const sourceDoc = withoutTableMarks(getWorldDoc(sourceId));
   const toCopy = (ref: string) => {
     const parsed = parseRef(ref);
     const copy = parsed ? resolve(parsed.shelf, parsed.id) : null;
