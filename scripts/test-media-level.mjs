@@ -95,7 +95,9 @@ async function device({ kind, webAudio = true }) {
     Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
   }
   load += 1;
-  const levels = await import(`../src/lib/media-level.ts?device=${load}`);
+  // A whole address, not a template of a path: Vitest reads a template as a
+  // list of files, and one with a query names none of them.
+  const levels = await import(new URL(`../src/lib/media-level.ts?device=${load}`, import.meta.url).href);
   return { ...levels, log, session, element: () => new Element() };
 }
 
