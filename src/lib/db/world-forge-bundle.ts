@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { getWorldDoc, hasWorldDoc, saveWorldDoc } from "@/lib/db/world-forge";
 import { decodeBundleImage } from "@/lib/workshop/bundle";
+import { movedCompany } from "@/lib/worldforge/company";
 import { parseRef, readDoc, refOf, remapDoc, withoutChapterMarks, type Binding, type Shelf } from "@/lib/worldforge/model";
 import { recordMediaFile } from "@/lib/media-access";
 
@@ -49,7 +50,8 @@ export function worldForBundle(
       const image = entry.image ? inline(entry.image) : "";
       if (image) entryImages[ref] = image;
       const bindings = entry.bindings.map(portable).filter((binding): binding is Binding => binding !== null);
-      return [ref, { ...entry, image: "", bindings }];
+      // A company's creatures travel as a link to a stat block does.
+      return [ref, { ...entry, image: "", bindings, company: movedCompany(entry, (monster) => portable({ kind: "monster", ref: monster })?.ref ?? null) }];
     }),
   );
   return { doc: { ...doc, entries, maps: doc.maps.map((atlas) => ({ ...atlas, image: "" })) }, images, entryImages };
@@ -109,7 +111,12 @@ export function worldFromBundle(
     return binding.ref.startsWith("homebrew:") ? null : binding;
   };
   for (const [ref, entry] of Object.entries(doc.entries)) {
-    doc.entries[ref] = { ...entry, image: "", bindings: entry.bindings.map(landBinding).filter((binding): binding is Binding => binding !== null) };
+    doc.entries[ref] = {
+      ...entry,
+      image: "",
+      bindings: entry.bindings.map(landBinding).filter((binding): binding is Binding => binding !== null),
+      company: movedCompany(entry, (monster) => landBinding({ kind: "monster", ref: monster })?.ref ?? null),
+    };
   }
   for (const [bundleRef, url] of Object.entries(world.entryImages ?? {})) {
     const ref = land(bundleRef);

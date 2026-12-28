@@ -17,6 +17,7 @@ import { bundleRefOf, type OriginKind } from "@/lib/db/content-origins";
 import { getCommonWorkshop } from "@/lib/db/workshop-common";
 import { worldForBundle } from "@/lib/db/world-forge-bundle";
 import { getWorldDoc, hasWorldDoc } from "@/lib/db/world-forge";
+import { companyOf } from "@/lib/worldforge/company";
 import type { Binding } from "@/lib/worldforge/model";
 import { normalizeStock } from "@/lib/db/shops";
 import { clampMarkup } from "@/lib/dm/shop-logic";
@@ -364,7 +365,8 @@ export function exportWorkshopBundle(
 
   // What the World entries link to travels with them (src/lib/worldforge/model.ts Binding).
   const worldDoc = hasWorldDoc(workshopId) ? getWorldDoc(workshopId) : null;
-  const bound = worldDoc ? Object.values(worldDoc.entries).flatMap((entry) => entry.bindings) : [];
+  // A usual company's creatures are used as a linked stat block is.
+  const bound = worldDoc ? Object.values(worldDoc.entries).flatMap((entry): Binding[] => [...entry.bindings, ...companyOf(entry).map((row) => ({ kind: "monster" as const, ref: row.ref }))]) : [];
   const boundHomebrew = (kind: Binding["kind"]) =>
     bound.filter((binding) => binding.kind === kind && binding.ref.startsWith("homebrew:") && !binding.ref.startsWith("homebrew:@")).map((binding) => binding.ref.slice("homebrew:".length));
   const tableRows = allRows(`SELECT id, name, entries_json, no_replacement FROM roll_tables WHERE campaign_id = ?`, workshopId).sort(rowsByName);
@@ -410,7 +412,7 @@ export function exportWorkshopBundle(
       ...mapRows.map((row) => str(row.notes)),
       ...allRows(`SELECT notes FROM overworld_maps WHERE campaign_id = ?`, workshopId).map((row) => str(row.notes)),
       getHouseRulesText(workshopId),
-      ...(worldDoc ? Object.values(worldDoc.entries).map((entry) => stringsIn({ ...entry, bindings: [] }).join("\n")) : []),
+      ...(worldDoc ? Object.values(worldDoc.entries).map((entry) => stringsIn({ ...entry, bindings: [], company: [] }).join("\n")) : []),
     ],
   });
   const shelfById = new Map(listHomebrew(campaign.ownerUserId).map((entry) => [entry.id, entry]));

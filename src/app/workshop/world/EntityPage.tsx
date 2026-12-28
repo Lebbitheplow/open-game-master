@@ -21,6 +21,7 @@ import { EntityEditor } from "./EntityEditor";
 import { BoundRecords } from "./BoundRecords";
 import { PlaceBattleMaps, type OpenPrep } from "./PlaceBattleMaps";
 import { PlayFields } from "./PlayFields";
+import { UsualCompany } from "./UsualCompany";
 import { PlaceStanding } from "./PlaceStanding";
 import type { CodexAsk } from "./table-place";
 import type { OpenSystem } from "./WorldForgePanel";
@@ -454,6 +455,7 @@ export function EntityPage({
         loreOnly={entity.shelf === "lore" && type.loreCategory === "magic" && !entity.bound.some((record) => record.kind === "item" && record.found)}
         onOpenSystem={onOpenSystem}
       />
+      <UsualCompany campaignId={campaignId} entity={entity} api={api} />
       {entity.shelf === "location" && onOpenPrep ? <PlaceBattleMaps campaignId={campaignId} entity={entity} api={api} onOpenPrep={onOpenPrep} /> : null}
 
       {fieldLines(type, entity.entry, doc.calendars, true).length ? (

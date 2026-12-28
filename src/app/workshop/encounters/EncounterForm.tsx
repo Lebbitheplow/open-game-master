@@ -10,6 +10,7 @@ import { sceneOptions } from "@/lib/ambience/catalog";
 import { formatRoster, rosterSummary, TEMPLATE_HINT_MAX, TEMPLATE_NAME_MAX, TEMPLATE_NOTES_MAX } from "@/lib/dm/encounter-template-logic";
 import { MonsterRosterPicker } from "@/app/campaigns/[campaignId]/MonsterRosterPicker";
 import { EncounterExtras } from "@/app/workshop/encounters/EncounterExtras";
+import { FillFromFaction } from "@/app/workshop/encounters/FillFromFaction";
 import type { EncounterDraft, MapOption } from "@/app/workshop/encounters/types";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
@@ -95,6 +96,7 @@ export function EncounterForm({
           onChange={(enemies) => set({ enemies })}
         />
       </div>
+      <FillFromFaction campaignId={campaignId} value={value} onChange={onChange} />
       <textarea
         value={value.enemies}
         onChange={(event) => set({ enemies: event.target.value })}

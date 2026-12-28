@@ -825,6 +825,11 @@ export const SERVER_FEATURES = {
   // worldforge/say.ts). An older host drops the field unread, so the
   // editor leaves its input out there.
   entrySay: true,
+  // A faction's or a culture's usual company (`company` on a WorldForge
+  // entry, src/lib/worldforge/company.ts) and a prepared fight's "Fill from
+  // faction" (/dm/encounter-templates/company). An older host drops the
+  // field unread and has no such route, so neither is shown there.
+  usualCompany: true,
   // Take out of the fight and its Undo (/encounter/take-out,
   // src/lib/dm/fight-removal.ts), with the creatures that can be put back in
   // the fight's `takenOut`. An older host has no such route, so its entries

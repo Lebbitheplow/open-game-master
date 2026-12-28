@@ -1004,6 +1004,54 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `with the line the call is ${told.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// A faction's usual company (issue 1500, part 2): the same busiest table,
+// where a faction of the table's WorldForge lists the very creatures of the
+// fight as its usual company, each with a job and a size. The list is the
+// Workshop's alone: it fills a prepared fight's roster before play and is
+// read by nothing in a turn. So the call carries no word of it, and no tool
+// and no field for it.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { createWorldEntity, getWorldDoc, saveWorldDoc, worldView } = await import("../src/lib/db/world-forge.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  const made = createWorldEntity(tableWorld.campaignId, { typeId: "t_faction", name: "The Reed Clan" });
+  // Straight into the stored document, so the row measures the same list
+  // whatever pack is loaded: a job whose word no other part of a call uses.
+  const doc = getWorldDoc(tableWorld.campaignId);
+  const company = busiest.fight.map((row) => ({ ref: row.monster, job: "mounted", size: "many" }));
+  if (made.entity) {
+    doc.entries[made.entity.ref] = { ...doc.entries[made.entity.ref], company };
+    saveWorldDoc(tableWorld.campaignId, doc);
+  }
+  const kept = made.entity ? worldView(tableWorld.campaignId).entities.find((entry) => entry.ref === made.entity.ref)?.entry.company ?? [] : [];
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  // ("company" alone is the companions' own sentence in the system prompt,
+  // and the faction's name is the faction's own line, there with or without one.)
+  const said = sent.match(/usual company|mounted/gi) ?? [];
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /company|job/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  budgetLines.push(`48K trimmed, four heroes fighting a faction's usual company (${kept.length} kind listed, each with a job): call ${need} tokens, 0 of them for the company, ${spare} spare of ${window - REPLY_FLOOR}`);
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:usual-company", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.deepEqual(kept, company, "the faction of this table keeps the company the row measures");
+    assert.deepEqual(said, [], "no word of a usual company or its jobs is in the first call of the turn");
+    assert.deepEqual(fields, [], "the company is no tool and no field of one");
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 // Everything the 0.51 pull requests put in the prompt, at one table: the rows
 // above measure each alone. A private secret and ties from both ends in
 // WorldForge, a leader of a faction, two Workshop languages at full length
