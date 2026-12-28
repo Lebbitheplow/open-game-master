@@ -14,8 +14,10 @@ import type { EnemyUse } from "@/lib/dm/enemy-casting";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { layPetCondition } from "@/lib/dm/pet-condition-lay";
+import { castDamage, enemyAttacker } from "@/lib/dm/roll-card";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { spellAttackRider } from "@/lib/dm/spell-attack-riders";
+import { curseRider } from "@/lib/dm/spell-retort";
 import { layOnEnemy } from "@/lib/dm/spell-riders";
 import { untilTurnEnd } from "@/lib/dm/turn-end";
 import { regainBlockedBy } from "@/lib/dm/vitals-logic";
@@ -74,6 +76,14 @@ export function creatureSpellHitPet(campaign: Campaign, use: EnemyUse, owner: Ch
     ...(refused.length ? { riderRefused: refused.join(" ") } : {}),
     ...(rest && (landed.length || !entries.length) ? { riderForGm: `On ${pet.name}, the GM resolves ${use.name}: ${rest}.` } : {}),
   };
+}
+
+// Bestow Curse's necrotic die on a spell of the creature that laid it ("your
+// attacks and spells deal an extra 1d8 necrotic damage to the target"): one
+// more part of the same wound. Its spell attacks carry it in enemy-attack.ts.
+export function cursedPart(campaign: Campaign, turn: DmTurn, use: EnemyUse | null, target: CharacterSheet): { amount: number; type: string } | null {
+  const rider = use ? curseRider(getSheetById(target.id) ?? target, use.enemy.id) : null;
+  return use && rider ? { amount: castDamage(campaign, turn, enemyAttacker(use.enemy), "Bestow Curse", sheetTarget(target), rider).total, type: rider.type } : null;
 }
 
 // Vampiric Touch: "you regain hit points equal to half the amount of necrotic

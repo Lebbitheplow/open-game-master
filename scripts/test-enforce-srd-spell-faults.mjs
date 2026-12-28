@@ -505,6 +505,34 @@ await test("Bestow Curse's lost turn is played on a character: a Wisdom save as 
   assert.match(JSON.stringify(ok(await sameTurn("enemy_attack", { enemyId: foe.id, targetCharacterId: friend.id }, 18, 4, 5))), /necrotic/);
 });
 
+// "While the target is cursed, your attacks and spells deal an extra 1d8
+// necrotic damage to the target."
+await test("Bestow Curse's necrotic die rides a creature's spells at the character it cursed: a save, an area and Magic Missile", async () => {
+  const [foe, other] = await stage(2);
+  for (const caster of [foe, other]) foeCasts(caster, [["Sacred Flame", 0], ["Fireball", 3], ["Magic Missile", 1], ["Harm", 6]]);
+  const cast = async (from, tool, args, ...dice) => {
+    restore(friend);
+    world.patch(friend.id, { maxHp: 200, currentHp: 200, conditions: ["cursed (necrotic)"], conditionMeta: { "cursed (necrotic)": { spell: "Bestow Curse", source: foe.id } } });
+    kit.freshRound();
+    kit.enemyTurn(from.id);
+    world.dice(...dice);
+    const out = ok(await world.invoke(tool, { casterEnemyId: from.id, ...args }));
+    world.clearDice();
+    return { out, lost: 200 - sheetOf(friend).currentHp };
+  };
+  const flame = { characterId: friend.id, spell: "Sacred Flame" };
+  // A failed save, three d8 of fire, then the curse's d8.
+  assert.equal((await cast(foe, "cast_at_player", flame, 2, 1, 1, 1, 7)).lost, 10);
+  assert.equal((await cast(foe, "cast_at_player", flame, 20, 1, 1, 1, 7)).lost, 0, "a save that takes nothing takes none of it");
+  assert.equal((await cast(other, "cast_at_player", flame, 2, 1, 1, 1, 7)).lost, 3, "another creature's spell has no curse");
+  assert.equal((await cast(foe, "cast_at_player", { characterId: friend.id, spell: "Magic Missile" }, 1, 1, 1, 7)).lost, 13);
+  assert.equal((await cast(foe, "cast_at_player", { characterId: friend.id, spell: "Harm" }, 2, ...Array(14).fill(1), 7)).lost, 21);
+  const area = { characterIds: [friend.id, hero.id], spell: "Fireball" };
+  const { out, lost } = await cast(foe, "aoe_damage", area, ...Array(8).fill(1), 2, 7, 2);
+  assert.equal(lost, 15, JSON.stringify(out.results));
+  assert.equal(out.results.find((row) => row.target === hero.name).damage, 8, "whoever stands beside them is not cursed");
+});
+
 // "If the creature attempts to cast a spell with a casting time of 1 action,
 // roll a d20. On an 11 or higher, the spell doesn't take effect until the
 // creature's next turn, and the creature must use its action on that turn to
