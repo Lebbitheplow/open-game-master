@@ -97,6 +97,15 @@ export const QWEN3VL_8B: ComfyFile = {
   what: "the Qwen 3 VL 8B text encoder (models/text_encoders)",
 };
 
+export const QWEN35_9B: ComfyFile = {
+  folder: "text_encoders",
+  names: ["qwen3.5_9b_w4a8_gptq.safetensors", "qwen3.5_9b_int8_convrot.safetensors", "qwen3.5_9b_bf16.safetensors"],
+  family: /qwen[-_ ]?3\.5[-_ ]?9b/i,
+  url: `${HF}/Comfy-Org/MOSS-Image/resolve/main/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors`,
+  sizeGb: 7.34,
+  what: "the Qwen 3.5 9B text encoder (models/text_encoders)",
+};
+
 export const BYT5_GLYPH: ComfyFile = {
   folder: "text_encoders",
   names: ["byt5_small_glyphxl_fp16.safetensors"],
