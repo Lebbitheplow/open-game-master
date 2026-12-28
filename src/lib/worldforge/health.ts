@@ -1,4 +1,4 @@
-import { typeFor, type Canon, type Entry, type Shelf, type WorldDoc } from "./model.ts";
+import { LINK_MIRRORS, typeFor, type Canon, type Entry, type Shelf, type WorldDoc } from "./model.ts";
 import { absoluteYear, hasFieldValue, lifespan, lifespanIssue, sortEvents } from "./time.ts";
 import { family, linkInView } from "./web.ts";
 import { PLAY_WORDS } from "./play-fields.ts";
@@ -72,6 +72,11 @@ export type WorldHealth = {
 // They are the words play's own columns read (play-fields.ts).
 const RESIDENT_WORDS = new Set(PLAY_WORDS.home.map(textKey));
 const MEMBER_WORDS = new Set(PLAY_WORDS.faction.map(textKey));
+// Whoever leads a faction is one of its people, though no "member of" link
+// says so: the link may be written from the leader ("leads") or from the
+// faction ("led by", its mirror in model.ts LINK_MIRRORS).
+const LEADS = textKey("leads");
+const LED_BY = textKey(LINK_MIRRORS.leads);
 
 export function worldHealth(doc: Pick<WorldDoc, "types" | "links" | "calendars" | "events" | "secrets">, entities: readonly HealthEntity[]): WorldHealth {
   // Read once: every check below asks the same few things of every entry,
@@ -160,7 +165,8 @@ export function worldHealth(doc: Pick<WorldDoc, "types" | "links" | "calendars" 
     if (!live.has(link.from) || !live.has(link.to) || !linkInView(link, "truth")) continue;
     const label = textKey(link.label);
     if (RESIDENT_WORDS.has(label)) lived.add(link.to);
-    else if (MEMBER_WORDS.has(label)) joined.add(link.to);
+    else if (MEMBER_WORDS.has(label) || label === LEADS) joined.add(link.to);
+    else if (label === LED_BY) joined.add(link.from);
   }
   const homes = new Set<string>();
   const sides = new Set<string>();

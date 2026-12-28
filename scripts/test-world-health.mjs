@@ -180,6 +180,12 @@ test("a faction with no members: the link starts at the member", () => {
   });
   // The Wardens by a Cast member's faction column; a god has no members.
   assert.deepEqual(names(worldHealth(doc, cast), "empty-faction"), ["The Quiet Hand"]);
+  // Whoever leads a faction is one of its people, from whichever end the
+  // link was written; a leader the world only believes in is nobody.
+  const led = (links) => names(worldHealth(world({ links }), cast), "empty-faction");
+  assert.deepEqual(led([link("l1", "npc:a", "leads", "faction:f1")]), ["The Quiet Hand"]);
+  assert.deepEqual(led([link("l1", "faction:f1", "Led By", "npc:a")]), ["The Quiet Hand"]);
+  assert.deepEqual(led([link("l1", "npc:a", "leads", "faction:f1", { veracity: "believed" })]), ["The Quiet Hand", "The Tallow Crew"]);
 });
 
 test("a secret nobody keeps", () => {
