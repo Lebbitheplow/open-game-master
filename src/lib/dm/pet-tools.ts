@@ -443,7 +443,7 @@ export function handlePetAttack(
   notePetFight({ campaignId: campaign.id, ownerSheetId: sheet.id, petName: pet.name, encounterId: encounter.id });
 
   // The enemy's real AC today: a spell or an effect on it counts, and its cover.
-  const vsAc = enemyAcWithEffects(campaign.id, enemy) + board.cover;
+  const vsAc = enemyAcWithEffects(campaign.id, enemy, ranged) + board.cover;
   const struck = hitOutcome.crit !== "nat1" && (hitOutcome.crit === "nat20" || hitOutcome.total >= vsAc);
   // The creature's Parry or Shield, as a character's own swing meets it
   // (attack-swing.ts): a mage's Shield let a wolf's bite through.

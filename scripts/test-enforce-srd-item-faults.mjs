@@ -385,6 +385,35 @@ await test("Arrow-Catching Shield: an arrow meets 2 more AC than a blade does, f
   assert.match(magicItemLine({ name: "Arrow-Catching Shield", qty: 1, equipped: true, attuned: true }), /\+2 AC against ranged attacks/);
 });
 
+await test("Arrow-Catching Shield: every ranged attack meets the 2, whoever makes it: a hero shooting its bearer, a missile thrown back or turned onto them, a trap's darts.", async () => {
+  const { moveToSide } = await import("../src/lib/dm/combat-sides.ts");
+  const { acWithEffects, enemyAcWithEffects } = await import("../src/lib/dm/ac-effects.ts");
+  const { blowLandsOn } = await import("../src/lib/dm/redirect-target.ts");
+  const { getFoe } = await import("../src/lib/dm/sheet-foe.ts");
+  const shield = [inHand("Arrow-Catching Shield")];
+  await stage([{ name: "Longbow", qty: 1, equipped: true }, { name: "Longsword", qty: 1, equipped: false }]);
+  carry(shield, ally);
+  moveToSide(world.campaign(), ally.id, "foe");
+  kit.giveTurn(hero.id);
+  const ac = sheet(ally).ac;
+  const shot = await kit.swing(hero.id, ally.id, [ac - 1 - 2 - PB, 4], { weapon: "Longbow" });
+  assert.equal(shot.ok, true, shot.error);
+  assert.equal(shot.result.hit, false, JSON.stringify(shot.result).slice(0, 300));
+  const bearer = getFoe(ally.id);
+  assert.equal(enemyAcWithEffects(world.campaignId, bearer, true) - enemyAcWithEffects(world.campaignId, bearer), 2);
+  const taker = { kind: "sheet", id: ally.id, name: "Orin", sheet: sheet(ally) };
+  const turned = (ranged) => blowLandsOn(world.campaignId, taker, { total: ac + 1, crit: false }, null, ranged).lands;
+  assert.deepEqual([turned(false), turned(true)], [true, false]);
+  await kit.endFight();
+  carry(shield);
+  assert.equal(acWithEffects(world.campaignId, sheet(), null, true), sheet().ac + 2);
+  world.dice(...Array(4).fill(sheet().ac + 1 - 8));
+  const darts = await world.invoke("apply_hazard", { type: "trap", trap: "Poison Darts", characterIds: [hero.id], reason: "the plate gives" });
+  world.clearDice();
+  assert.equal(darts.ok, true, darts.error);
+  assert.equal(sheet().currentHp, 60, JSON.stringify(darts.result).slice(0, 400));
+});
+
 // ---- a kind nobody named ----
 // "There are six varieties of this belt, corresponding with and having rarity
 // according to the six kinds of true giants."

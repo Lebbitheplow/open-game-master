@@ -1194,7 +1194,7 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
       const settled = settle(ctx, hit.record, hit.record.swings.map((entry, at) => (at === hit.index ? { ...entry, hit: false, raw: 0 } : entry)), label);
       // The attack now targets that creature: its roll meets their AC.
       const swingerId = hit.record.attacker.kind === "enemy" ? hit.record.attacker.id : null;
-      const meets = blowLandsOn(ctx.campaign.id, target, swing, swingerId ? getEnemy(swingerId) : null);
+      const meets = blowLandsOn(ctx.campaign.id, target, swing, swingerId ? getEnemy(swingerId) : null, swing.ranged ?? hit.record.ranged);
       if (!meets.lands || swing.raw < 1) {
         publishEncounter(ctx.campaign.id);
         return { applied: `The attack turns onto ${target.name} and misses (${swing.total} against AC ${meets.ac}): ${settled.given} hit points come back to ${covered.name}.` };

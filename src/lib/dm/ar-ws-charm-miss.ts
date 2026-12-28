@@ -42,7 +42,7 @@ export function missedAttackOn(campaignId: string, characterId: string, key: str
 // Whether the roll that missed the wizard lands on the creature it turns
 // onto: a natural 1 misses anyone (SRD 5.1, Rolling 1 or 20).
 function meets(campaignId: string, taker: Combatant, swing: SwingRecord, record: LastHit): { ac: number; lands: boolean } {
-  const against = blowLandsOn(campaignId, taker, swing, attackOf(record, swing).attacker);
+  const against = blowLandsOn(campaignId, taker, swing, attackOf(record, swing).attacker, swing.ranged ?? record.ranged);
   return { ac: against.ac, lands: swing.natural !== 1 && against.lands };
 }
 
