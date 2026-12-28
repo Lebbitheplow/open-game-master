@@ -2,7 +2,8 @@
 // the screen (src/app/workshop/world/AskView.tsx). Kept apart from ask.ts so
 // the screen does not carry the search's stemmers. Pure.
 
-export type AskPart = "facts" | "article" | "hidden" | "event" | "secret";
+// "roster": every entry of a type the question names, by name (ask-reach.ts).
+export type AskPart = "facts" | "article" | "hidden" | "event" | "secret" | "roster";
 
 // The matches the budget left out: how many, and from what (the first few
 // names, and how many others).
@@ -11,7 +12,7 @@ export type AskOmitted = { count: number; names: string[]; others: number };
 // Where in its entry a passage comes from: "article, passage 4 of 9".
 export function partWords(part: AskPart, at: number, of: number): string {
   if (part === "article") return of > 1 ? `article, passage ${at} of ${of}` : "article";
-  return part === "facts" ? "facts" : part === "hidden" ? "hidden truth" : part === "event" ? "timeline event" : "secret";
+  return part === "facts" ? "facts" : part === "hidden" ? "hidden truth" : part === "event" ? "timeline event" : part === "roster" ? "every entry of this type" : "secret";
 }
 
 // "7 more matching passages were left out for space, from Mira Fenn,
