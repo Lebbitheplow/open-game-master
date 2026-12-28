@@ -448,7 +448,7 @@ export function WorldForgePanel({
             {view === "wiki" ? <WikiView campaignId={campaignId} api={api} world={world} focus={focus} onFocus={setFocus} onOpenSystem={onOpenSystem} onOpenPrep={openPrep} onCreate={onCreate} onDraftWorld={canWrite && !atTable ? () => setView("outline") : undefined} atTable={atTable} canWrite={canWrite} canPaint={canPaint} canShowHandouts={canShowHandouts} livingKey={livingKey} onOpenCodex={onOpenCodex} /> : null}
             {view === "outline" ? <OutlineView api={api} world={world} onOpen={open} onOpenSystem={onOpenSystem} /> : null}
             {view === "forge" ? <ForgeView api={api} forge={forge} world={world} onOpen={open} /> : null}
-            {view === "ask" ? <AskView api={api} world={world} onOpen={open} /> : null}
+            {view === "ask" ? <AskView api={api} forge={forge} world={world} onOpen={open} onForge={() => setView("forge")} /> : null}
             {view === "play" ? <SessionProposalsView campaignId={campaignId} api={api} world={world} onOpen={open} /> : null}
             {view === "web" ? <WebView world={world} focus={focus} onOpen={open} /> : null}
             {view === "timeline" ? <TimelineView api={api} world={world} onOpen={open} openEvent={eventAsked} onOpenedEvent={eventOpened} chaptersOf={atTable && hostOffers(capabilities, "chapterEvents") ? campaignId : undefined} chaptersKey={chaptersKey} /> : null}

@@ -3629,7 +3629,7 @@
     "lib/worldforge/account.ts#partial": [["authoring",2,"WorldForge records, types, stubs and links; every site read"],["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/worldforge/adapters.ts#keyed": [["authoring",2,"WorldForge records, types, stubs and links"]],
     "lib/worldforge/ask-words.ts#number": [["authoring",1,"WorldForge's Ask: citations (workshop and WorldForge authoring)"]],
-    "lib/worldforge/ask-words.ts#partial": [["authoring",1,"WorldForge's Ask: citations (workshop and WorldForge authoring)"]],
+    "lib/worldforge/ask-words.ts#partial": [["authoring",1,"WorldForge's Ask: citations (workshop and WorldForge authoring)"],["authoring",1,"where an answer's suggestions begin: the line the building prompt asks for, found once"]],
     "lib/worldforge/ask.ts#helper": [["authoring",1,"WorldForge's Ask: passages by ref and words (workshop and WorldForge authoring)"]],
     "lib/worldforge/ask.ts#keyed": [["authoring",1,"WorldForge's Ask: passages by ref and words (workshop and WorldForge authoring)"],["authoring",2,"whether a link's other end is an entry Ask reads, and the links that touch an entry, by its ref"]],
     "lib/worldforge/ask.ts#partial": [["authoring",4,"WorldForge's Ask: passages by ref and words (workshop and WorldForge authoring)"],["authoring",1,"a card's links from the other end, grouped by the link word as it is stored, as the entry's page groups them"],["authoring",1,"the links that touch the entry a card is for, by its ref"]],
