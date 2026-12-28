@@ -130,6 +130,8 @@ test("the table's line for a rally the engine played says who called and how it 
     "Hobgoblin Captain rallies its side. Goblin 1 and Goblin 3 turn back to fight. Goblin 2 keeps running.",
   );
   assert.equal(rally.rallyLine("Ogre", [{ name: "Goblin 1", total: null, back: false }]), "Ogre rallies its side. Goblin 1 keeps running.");
+  // A leader the party has not found is not named to them (issue 1501, step 5).
+  assert.equal(rally.rallyLine(null, [{ name: "Goblin 1", total: null, back: true }]), "A voice among the enemy calls its side back. Goblin 1 turns back to fight.");
 });
 
 test("the morale report names the leader who can rally, and only when someone broke and it held", () => {

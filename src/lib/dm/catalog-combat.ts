@@ -499,7 +499,9 @@ export const COMBAT_ADJUDICATIONS: CatalogEntry[] = [
         kind: "select",
         // An older host's Search takes these two and nothing else.
         options: SKILL_OPTIONS.map((option) => (SEARCH_SKILLS.has(option.value) ? option : { ...option, host: IMPROVISED })),
-        help: "Search: Perception or Investigation. Improvise: the character's check.",
+        // Insight with Search is the study of the enemy for its leader (issue
+        // 1501, step 5, leader.ts), what the Hand's Study card sends.
+        help: "Search: Perception or Investigation, or Insight in a fight to study the enemy for its leader. Improvise: the character's check.",
         onlyWhen: { field: "action", equals: ["search", "improvise"] },
         host: { feature: IMPROVISED, older: { label: "Search with", help: "Perception, or Investigation to reason it out." } },
       },

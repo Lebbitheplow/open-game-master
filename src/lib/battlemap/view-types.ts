@@ -76,6 +76,12 @@ export type PlayerMapView = {
     // "foe" for a character turned against the party, "party" for a
     // creature the party dominates. The rim follows it. Absent otherwise.
     side?: "party" | "foe";
+    // It leads the enemy side (issue 1501, step 5, src/lib/dm/leader-logic.ts):
+    // on a player's board once the party knows it, a leader plain to see or
+    // one they found; on the GM's always, with `leaderUnfound` while no
+    // player's board marks it.
+    leader?: true;
+    leaderUnfound?: true;
   }>;
   lights: Array<{ x: number; y: number; radius: number }>;
   reachable: number[];

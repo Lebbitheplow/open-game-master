@@ -508,6 +508,7 @@ const BASIC_RULE_KEY: Record<BasicActionId, string> = {
   dismount: "Off {mount}: half your speed.",
   mount: "Onto {mount}: half your speed.",
   wake: "An action: shake an ally within 5 ft out of Sleep or Hypnotic Pattern. They wake still prone.",
+  study: "An action: an Insight check, DC {dc}, to tell who leads the enemy. A success marks the leader for the whole party.",
 };
 
 // The basics' own words, keyed so a French reader's cards read like the
@@ -531,6 +532,7 @@ const BASIC_NAME_KEYS: Record<BasicActionId, string> = {
   dismount: "Dismount",
   mount: "Mount",
   wake: "Wake",
+  study: "Study",
 };
 
 function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders, board: HandOptions["board"], t: T = enT): HandCard[] {

@@ -27,6 +27,7 @@ import {
   budgetOf,
   costGate,
   gated,
+  signed,
   standingGate,
   type Gate,
   type HandCard,
@@ -36,6 +37,8 @@ import {
   type HandTurn,
 } from "@/lib/battlemap/hand-core";
 import type { HandGearAction } from "@/lib/battlemap/hand-intent";
+import { LEADER_DC } from "@/lib/dm/leader-logic";
+import { computeSheetDerived } from "@/lib/srd";
 
 // A pick of more than this many rows is cut to the first ones: the pills
 // sit in the aim bar, and a pack's whole contents is not a choice.
@@ -391,6 +394,32 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
         },
         standing,
         costGate("action", turn, sheet, "shaking them awake", t),
+      ),
+    );
+  }
+  // Study: only while the enemy in sight is a group the party has not read
+  // for a leader. The card is dealt whether or not there is one to find, so
+  // holding it tells nobody that there is (issue 1501, step 5,
+  // src/lib/dm/leader.ts). It aims at nothing: the study is of the group.
+  if (context.unreadFoes) {
+    const derived = computeSheetDerived(sheet);
+    cards.push(
+      gated(
+        {
+          ...BLANK,
+          id: "basic:study",
+          type: "basic",
+          name: t("Study"),
+          cost: "action",
+          dice: t("Insight {mod}", { mod: signed(derived.skills.insight ?? derived.abilityMods.wis) }),
+          roll: t("skill check"),
+          rules: t("An action: an Insight check, DC {dc}, to tell who leads the enemy. A success marks the leader for the whole party.", { dc: LEADER_DC }),
+          icon: { kind: "action", key: "search" },
+          target: "none",
+          intent: { card: "basic", action: "study" },
+        },
+        standing,
+        costGate("action", turn, sheet, "studying the enemy", t),
       ),
     );
   }
