@@ -6,7 +6,7 @@
 // party" then moves the secret to the learned list, in the same lore entry.
 // The quiet table's secrets and lore are put back as they were, since every
 // viewport and later scenario shares them.
-import { check, eventually, newContext, openPanelTab, settle, signIn, hydrated } from "../lib.mjs";
+import { check, eventually, newContext, openPanelTab, settle, signIn, hydrated, untilStill } from "../lib.mjs";
 
 const HERO = "Corin Vale";
 
@@ -59,6 +59,8 @@ export default {
       await eventually(() => form.isVisible(), { label: "the reveal form" });
       const who = form.locator('[data-testid="secret-reveal-who"]');
       check((await who.getByRole("button", { name: "The whole party" }).getAttribute("aria-pressed")) === "true", "the whole party is told unless a character is picked");
+      // Measured once the form has finished opening: it grows from 0.6.
+      await untilStill(page);
       for (const chip of await who.getByRole("button").all()) {
         const size = await chip.boundingBox();
         check(size && size.height >= 40, `a "Who learns it" chip is ${size?.height}px tall`);
