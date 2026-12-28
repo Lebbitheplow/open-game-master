@@ -441,6 +441,34 @@ async function turnBegins(who, ...dice) {
 // A creature that casts: what its block prints, with a list of its own.
 const foeCasts = (foe, spells, extra = {}) => kit.setEnemy(foe.id, { stats: { spellcasting: { ability: "wis", dc: 15, attack: 7, casterLevel: 11, slots: {}, spells: spells.map(([name, level]) => ({ name, level, perDay: 9 })), ...extra } } });
 
+// The points bought the spell that was cast, whatever became of it.
+await test("A countered spell uses up the Metamagic paid for it: the next one takes none of it", async () => {
+  const [foe, reader] = await stage(2);
+  foeCasts(reader, [["Counterspell", 3]], { spells: [{ name: "Counterspell", level: 3 }], slots: { 3: 3 } });
+  kit.setEnemy(reader.id, { stats: { spells: ["Counterspell"] } });
+  await pay("Heightened Spell");
+  const out = await sameTurn("aoe_damage", { casterCharacterId: sorcerer.id, spell: "Fireball", level: 3, enemyIds: [foe.id] }, ...Array(8).fill(3), 2, 2);
+  assert.match(String(out.error), /Counterspell/, JSON.stringify(out));
+  assert.deepEqual(sheetOf(sorcerer).conditions.filter((entry) => entry.startsWith("metamagic")), []);
+});
+
+await test("Metamagic paid for a spell Slow holds back is still on it when the next turn completes it", async () => {
+  const [foe] = await stage();
+  world.patch(sorcerer.id, { conditions: ["slowed"], conditionMeta: {} });
+  await pay("Heightened Spell");
+  const cast = { characterId: sorcerer.id, targetEnemyId: foe.id, spell: "Hold Person", level: 2 };
+  assert.match(String((await sameTurn("cast_at_enemy", cast, 15)).error), /Slow holds/);
+  const { round } = world.encounter();
+  kit.endTurn(sorcerer.userId);
+  while (world.encounter().order[world.encounter().turnIndex]?.characterId !== sorcerer.id) {
+    kit.endTurn(sheetOf({ id: world.encounter().order[world.encounter().turnIndex].characterId }).userId);
+  }
+  assert.equal(world.encounter().round, round + 1, "the round has gone by");
+  const done = ok(await sameTurn("cast_at_enemy", cast, 19, 2));
+  assert.equal(done.saved, false, `the 2 of two d20s is kept: ${JSON.stringify(done)}`);
+  assert.deepEqual(sheetOf(sorcerer).conditions, ["slowed"], "and used");
+});
+
 // "While cursed, the target must make a Wisdom saving throw at the start of
 // each of its turns. If it fails, it wastes its action that turn doing nothing."
 await test("Bestow Curse's lost turn is played on a character: a Wisdom save as each turn starts, the action gone on a failure", async () => {
