@@ -89,10 +89,10 @@ check("a sentence that tells the story as well keeps what it tells", () => {
     ["She is indifferent to them, guarded, and she has no reason yet to hand over a year of work.", "She is guarded, and she has no reason yet to hand over a year of work."],
     ["She is still hostile to the party as a whole — she has no reason to trust the people who came up out of the fog with blood on them — but she stands aside for Sarnivax.", "She has no reason to trust the people who came up out of the fog with blood on them — but she stands aside for Sarnivax."],
     ["Wren's wild shape is refused — a dire wolf is too big for a druid of her level.", "Wren's wild shape is refused."],
-    ["Pass without Trace did not take — the lattice opened and she climbed, but the spell was never cast.", "Pass without Trace did not take — the lattice opened and she climbed."],
-    ["The road runs flat and grey for the first hour of the march, and then the server of the day stops them: the clock stands at eight in the morning — a stretch of forced marching, with its toll on whoever's legs give first.", "The road runs flat and grey for the first hour of the march — a stretch of forced marching, with its toll on whoever's legs give first."],
-    ["The imp's sting never lands — Ledger drops from the dark, but the Warden is not within reach, and nothing was spent.", "The imp's sting never lands — Ledger drops from the dark, but the Warden is not within reach."],
-    ["Let me handle the travel (the table note says they've already rested — the arrival is mine to write), then resolve the attempts. The tower rises out of the haze.", "The tower rises out of the haze."],
+    ["Pass without Trace did not take \u2014 the lattice opened and she climbed, but the spell was never cast.", "Pass without Trace did not take \u2014 the lattice opened and she climbed."],
+    ["The road runs flat and grey for the first hour of the march, and then the server of the day stops them: the clock stands at eight in the morning \u2014 a stretch of forced marching, with its toll on whoever's legs give first.", "The road runs flat and grey for the first hour of the march \u2014 a stretch of forced marching, with its toll on whoever's legs give first."],
+    ["The imp's sting never lands \u2014 Ledger drops from the dark, but the Warden is not within reach, and nothing was spent.", "The imp's sting never lands \u2014 Ledger drops from the dark, but the Warden is not within reach."],
+    ["Let me handle the travel (the table note says they've already rested \u2014 the arrival is mine to write), then resolve the attempts. The tower rises out of the haze.", "The tower rises out of the haze."],
     ["**The party is split: Sarnivax in the tent; Isk in the passage under it.** What do they do?", "What do they do?"],
   ]) {
     assert.equal(tidy(told), left, told);
