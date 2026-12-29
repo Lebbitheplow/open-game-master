@@ -168,7 +168,9 @@ export type AttackRecord = PendingAttack & {
   extras?: {
     foeSlayer?: number;
     strokeOfLuck?: boolean;
-    openHand?: { choice: "prone" | "push" | "no reactions"; dc: number };
+    // `waits`: the hit only marks the turn, and the flurry's last strike at the
+    // creature carries the push out, hit or miss (attack-swing.ts).
+    openHand?: { choice: "prone" | "push" | "no reactions"; dc: number; waits?: boolean };
     hurl?: boolean;
     poison?: boolean;
     tempHp?: { amount: number; feature: string };

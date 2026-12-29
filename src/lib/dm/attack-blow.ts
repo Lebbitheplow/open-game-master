@@ -22,7 +22,7 @@ import type { RollResult } from "@/lib/dice";
 import type { RollVisibility } from "@/lib/battlemap/fx-plan";
 import { hurlThroughHell, HURL_THROUGH_HELL, openHandOnHit, poisonOnHit, spendFeatureUse } from "@/lib/dm/attack-onhit";
 import type { AttackRecord, DamageAsk } from "@/lib/dm/attack-record";
-import { attackStage, attackTurn, emitAttackFx, finishSwing, markAttackTurn, type SwingScene } from "@/lib/dm/attack-swing";
+import { attackStage, attackTurn, emitAttackFx, finishSwing, markAttackTurn, PUSH_OWED, type SwingScene } from "@/lib/dm/attack-swing";
 import { spellBombardment } from "@/lib/dm/ar-ws-bombardment";
 import { authoredOnHit } from "@/lib/dm/authored-hooks";
 import { steampunkHitMarks } from "@/lib/dm/genre-b-steampunk-hits";
@@ -383,7 +383,9 @@ function hitExtras(scene: SwingScene, record: AttackRecord, dead: boolean, over:
   if (charge.length) {
     out.charge = charge;
   }
-  if (extras.openHand) {
+  if (extras.openHand?.waits) {
+    markAttackTurn(campaign.id, record, `${PUSH_OWED}${enemy.id}`);
+  } else if (extras.openHand) {
     out.openHand = openHandOnHit(campaign, sheet.id, enemy.id, extras.openHand.choice, extras.openHand.dc);
   }
   if (extras.hurl && spendFeatureUse(campaign, sheet.id, HURL_THROUGH_HELL, "Hurl Through Hell")) {

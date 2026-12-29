@@ -2,7 +2,7 @@
 // calls it has made, the lines its players wrote and the narration before it.
 import type { DirectQuestion } from "@/lib/dm/direct-npc-question";
 import { saidAloud } from "@/lib/dm/ooc-question";
-import { getCampaignById, listMembers, type Campaign } from "@/lib/db/campaigns";
+import { listMembers, type Campaign } from "@/lib/db/campaigns";
 import { getDmTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { tableAuthors } from "@/lib/db/homebrew";
 import { languagesOnShelves } from "@/lib/language/table-dictionaries";
@@ -12,14 +12,14 @@ import { listSheets } from "@/lib/db/sheets";
 import { listNpcs } from "@/lib/db/npcs";
 import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { isNarration, isOocAnswer } from "@/lib/dm/ooc-question";
+import { isOocAnswer } from "@/lib/dm/ooc-question";
 import type { TurnLine } from "@/lib/dm/left-out-logic";
 import type { ParsedToolCall } from "@/lib/dm/rolls";
 import { collectExchanges } from "@/lib/dm/engine-boundary";
 import { REPEAT_LOOKBACK } from "@/lib/dm/narration-tidy-logic";
 import { companionQuestionOnly } from "@/lib/dm/dialogue-turn-logic";
 import type { TurnCall } from "@/lib/dm/intent-logic";
-import { elsewhereBySheet, sceneHistory } from "@/lib/dm/party-split";
+import { elsewhereBySheet } from "@/lib/dm/party-split";
 import { MUTATION_TOOL_NAMES } from "@/lib/dm/mutations";
 import { playerLinesSinceDm } from "@/lib/dm/player-lines";
 import { ENCOUNTER_TOOL_NAMES } from "@/lib/dm/encounter-tools";

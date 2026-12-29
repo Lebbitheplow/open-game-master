@@ -88,6 +88,29 @@ await test("A flurry that pushes makes both strikes before the creature is sent 
   assert.deepEqual(result.attacks.map((strike) => [Boolean(strike.hit), Boolean(strike.openHand)]), [[true, false], [true, false], [true, false], [true, true]], JSON.stringify(result).slice(0, 900));
 });
 
+await test("The push a flurry's first strike earned is carried out when the last one misses", async () => {
+  const at = (foe) => kit.token(foe.id).x;
+  const [foe] = await stage(isk);
+  await attack(isk, { attacks: [part(foe), part(foe)] });
+  const from = at(foe);
+  // A hit, its damage, a miss, and the creature's Strength save: 1 fails.
+  world.dice(15, 4, 2, 1);
+  const result = await attack(isk, { attacks: [part(foe, { ...FLURRY, openHand: "push" })] });
+  world.clearDice();
+  assert.deepEqual(result.attacks.map((strike) => strike.hit), [true, false], JSON.stringify(result).slice(0, 900));
+  assert.match(JSON.stringify(result.attacks[1]), /the strike before it hit: Open Hand Technique: .* is pushed 15 feet/);
+  assert.equal(Math.abs(at(foe) - from), 3, "three squares off");
+
+  // Neither hits: nobody is pushed.
+  const [still] = await stage(isk);
+  await attack(isk, { attacks: [part(still), part(still)] });
+  const stood = at(still);
+  world.dice(2, 2, 1);
+  await attack(isk, { attacks: [part(still, { ...FLURRY, openHand: "push" })] });
+  world.clearDice();
+  assert.equal(at(still), stood);
+});
+
 await test("A call in the flat shape makes both strikes too, and Stunning Strike asked of one is not spent on the other", async () => {
   const [foe] = await stage(isk);
   await attack(isk, { attacks: [part(foe), part(foe)] });
@@ -198,6 +221,28 @@ await test("Physical dice: a strike left over by a creature that fell is said in
   const answer = model.requests.flatMap((request) => request.messages).findLast((message) => message.role === "tool" && message.tool_call_id === sent.id);
   assert.match(answer.content, /1 Flurry of Blows strike paid for and not yet made/);
   assert.doesNotMatch(answer.content, /queuedBehindRoll/);
+});
+
+await test("Physical dice: a push waits for the last strike, and goes ahead when that one misses", async () => {
+  const submit = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
+  const [foe] = await stage(isk);
+  await attack(isk, { attacks: [part(foe), part(foe)] });
+  const from = kit.token(foe.id).x;
+  setMemberRealDice(world.campaignId, isk.userId, true);
+  await world.invoke("pc_attack", { characterId: isk.id, attacks: [part(foe, { ...FLURRY, openHand: "push" })] });
+  world.signIn({ id: isk.userId });
+  // The first strike hits and is given its damage, and nobody has moved yet.
+  for (const dice of [[18], [3]]) {
+    await callRoute(submit, "POST", { dice }, { campaignId: world.campaignId, pendingRollId: listOpenPendingRolls(world.campaignId)[0].id });
+    assert.equal(kit.token(foe.id).x, from);
+  }
+  // The second misses; the creature's Strength save is a 1.
+  world.dice(1);
+  await callRoute(submit, "POST", { dice: [2] }, { campaignId: world.campaignId, pendingRollId: listOpenPendingRolls(world.campaignId)[0].id });
+  world.clearDice();
+  setMemberRealDice(world.campaignId, isk.userId, false);
+  assert.equal(listOpenPendingRolls(world.campaignId).length, 0);
+  assert.equal(Math.abs(kit.token(foe.id).x - from), 3, "three squares off");
 });
 
 // ---- the Hand's card ---------------------------------------------------------

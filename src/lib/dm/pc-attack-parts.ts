@@ -174,7 +174,7 @@ function makeParts(
     }
     const before = getSheetById(sheetId);
     const waits = before && pushWaits(campaign, before, parts, at, (entry) => partKind(before, entry).kind);
-    const { result, notes } = resolve(waits ? { ...part, openHand: undefined } : part);
+    const { result, notes } = resolve(waits ? { ...part, pushWaits: true } : part);
     const copy = part[COPY_OF] === undefined ? {} : { [COPY_OF]: part[COPY_OF] };
     const failed = typeof result.error === "string";
     if (failed && part[COPY_OF] !== undefined) {

@@ -182,7 +182,7 @@ export type AttackExtras = {
   // Foe Slayer's bonus open to this attack (0 when none).
   foeSlayer: number;
   // Open Hand Technique on this Flurry of Blows strike, and its ki DC.
-  openHand: { choice: OpenHandChoice; dc: number } | null;
+  openHand: { choice: OpenHandChoice; dc: number; waits?: boolean } | null;
   // Hurl Through Hell on the hit.
   hurl: boolean;
   // The weapon carries a coat of basic poison.
@@ -921,7 +921,7 @@ export function planPcAttack(input: {
       strokeOfLuck: args.strokeOfLuck === true,
       foeSlayer: weaponAttack || kind === "spell" ? foeSlayerBonus(sheet, built.derived, enemy, budget?.oncePerTurn ?? null) : 0,
       openHand: args.openHand
-        ? { choice: args.openHand, dc: 8 + built.derived.proficiencyBonus + built.derived.abilityMods.wis }
+        ? { choice: args.openHand, dc: 8 + built.derived.proficiencyBonus + built.derived.abilityMods.wis, ...(args.pushWaits ? { waits: true } : {}) }
         : null,
       hurl: args.hurlThroughHell === true,
       // Stunning Sniper: a ranged critical hit stuns instead of doubling
