@@ -289,7 +289,7 @@ function finale(ticked = false) {
   assert.equal(jobAlreadyLogged({ title: "The Disappearances", goal: "Investigate the nightly disappearances at Harrowmere" }, log, "english"), true, "the same job under another title");
   assert.equal(jobAlreadyLogged({ title: "The Alderman's Contract", goal: "Stop the disappearances for Alderman Besskara: 50 gp a head, half paid now" }, log, "english"), false, "a contract with its price is a job of its own");
   assert.equal(jobAlreadyLogged({ title: "", goal: "" }, log, "english"), true, "a job with no words is never added");
-  assert.deepEqual(parseQuestCheck('{"done": [2], "taken": null}', 3), { done: [{ at: 1, quote: "" }], taken: null });
+  assert.deepEqual(parseQuestCheck('{"done": [2], "taken": null}', 3), { done: [{ at: 1, quote: "" }], taken: null, promised: [] });
   ok("the quest check lists the open steps, reads its answer strictly, and never adds a job the log already holds");
 }
 

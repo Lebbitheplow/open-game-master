@@ -45,7 +45,7 @@ await test("a search with a difficulty says whether it was met and what a miss m
   const [met] = await answersTo([["take_action", { characterId: ode.id, action: "search", skill: "perception", difficulty: "easy", reason: "tracks by the gate" }]]);
   world.clearDice();
   assert.equal(met.success, true);
-  assert.equal(met.means, undefined);
+  assert.match(met.means, /^A success: they find something\. State outright what it is and where/);
 });
 
 await test("a search with no difficulty is read against the ladder", async () => {

@@ -188,7 +188,7 @@ await test("the chapter's quest check reads a promise nobody wrote down, for a n
   const quest = { id: "q", title: "The Veydra Contract", status: "active", objectives, reward: null };
   assert.match(renderQuestSteps(questSteps([{ ...quest, reward: { copper: 10000, each: true, from: "Voss", paid: {} } }])), /^Quest: The Veydra Contract \(pays 100 gp each from Voss\)\n1\. /);
   const read = parseQuestCheck('{"done": [1], "taken": {"title": "Wolves", "goal": "Hunt them", "pay": "40 gp from Mira"}, "promised": [{"step": 2, "pay": "100 gp each from Voss"}, {"step": 9, "pay": "1 gp"}]}', 3);
-  assert.deepEqual(read, { done: [0], taken: { title: "Wolves", goal: "Hunt them", pay: "40 gp from Mira" }, promised: [{ step: 1, pay: "100 gp each from Voss" }] });
+  assert.deepEqual(read, { done: [{ at: 0, quote: "" }], taken: { title: "Wolves", goal: "Hunt them", pay: "40 gp from Mira" }, promised: [{ step: 1, pay: "100 gp each from Voss" }] });
   assert.deepEqual(parseQuestCheck('{"done": [], "taken": null}', 3), { done: [], taken: null, promised: [] });
 });
 
