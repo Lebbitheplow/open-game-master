@@ -56,6 +56,7 @@ import { castSummon } from "@/lib/dm/summon-cast";
 import { commandsUndead, commandUndead } from "@/lib/dm/undead-command";
 import { castFindFamiliar, isFindFamiliar } from "@/lib/dm/familiar-cast";
 import { castShapeAtEnemy, enemyShapeSpellFor } from "@/lib/dm/enemy-polymorph";
+import { makeRoom } from "@/lib/dm/mount-space";
 import { allyRowRefusal, allyRowsOf, layBuffOnRows } from "@/lib/dm/cast-buff-allies";
 import { unwillingResist } from "@/lib/dm/hostile-buffs";
 import { badArguments, holdingHint, invalidArguments, noneNamed, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
@@ -631,6 +632,7 @@ export function handleCastBuff(
         }),
       });
       if (shaped) {
+        makeRoom(campaign.id, target.id);
         publishPersisted(campaign.id, "sheet_updated", { sheet: shaped });
       }
     }

@@ -12,7 +12,7 @@ import type { StoredRoll } from "@/lib/db/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { ADVENTURE_BEGINS_NOTE, haltedTurnPrefix, LEAD_NOTE_PREFIX, openingSceneCue, type CampaignMember } from "@/lib/campaign-types";
 import { heldHandsOf } from "@/lib/dice/held-rolls";
-import { computeSheetDerived, findClass, findSkill, formatModifier, sheetSize, spellAbilityFor, spellSaveDcFor, speedFor, SRD_SKILLS } from "@/lib/srd";
+import { computeSheetDerived, findClass, findSkill, formatModifier, lineageSize, sheetSize, spellAbilityFor, spellSaveDcFor, speedFor, SRD_SKILLS } from "@/lib/srd";
 import { innateSpellsFor } from "@/lib/srd/racial-grants";
 import { attackSummary } from "@/lib/srd/creature-attacks";
 import { encumbranceFor } from "@/lib/srd/encumbrance";
@@ -897,7 +897,7 @@ function sheetLines(sheet: CharacterSheet, playedBy: string, options: DescribeSh
   const now = (...texts: string[]) => lines.push(...texts.map((text) => ({ text })));
   const stands = (text: string) => lines.push({ text, stands: true });
   stands(
-    `- ${sheet.name} (${sheetSize(sheet)} ${raceWords(sheet)} ${classLabel}) characterId=${sheet.id} played by ${playedBy}`,
+    `- ${sheet.name} (${sheet.summon ? sheetSize(sheet) : lineageSize(sheet)} ${raceWords(sheet)} ${classLabel}) characterId=${sheet.id} played by ${playedBy}`,
   );
   const customClass = findCustomClass(sheet.class);
   if (customClass) {

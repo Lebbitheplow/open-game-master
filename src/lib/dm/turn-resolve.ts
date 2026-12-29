@@ -1,5 +1,6 @@
 // One of the model's calls carried out: its arguments read, the gates asked,
 // the handler run, and the turn parked where a player's dice are owed.
+import { settleBoard } from "@/lib/dm/board-settle";
 import { saidAloud } from "@/lib/dm/ooc-question";
 import { parseJson } from "@/lib/db/core";
 import type { DmTurn } from "@/lib/db/dm-turns";
@@ -203,6 +204,7 @@ export async function resolveModelCall(
               toolCallId: toolCall.id ?? null,
             }).result,
           );
+    settleBoard(campaign.id);
     if (!("error" in result)) {
       turn.encounterCount += 1;
     }

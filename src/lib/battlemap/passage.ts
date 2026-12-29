@@ -155,6 +155,9 @@ export function pcMoveTraits(input: {
     ...earthen,
     ...equine,
     ...(input.mover.movement === "fly" ? { flies: true } : {}),
+    // A Large body (a mount's, a form's, a summoned wolf's) goes through a gap
+    // one size smaller at double cost, as a foe's does (enemy-move-traits.ts).
+    ...(input.footprintOf(input.mover) > 1 ? { squeeze: true } : {}),
     ...(input.anyGround || stride.anyGround ? { anyGround: true } : {}),
     passable: everything && input.drawnTerrain ? new Set([...spaces, ...objectTiles(input.drawnTerrain)]) : spaces,
   };

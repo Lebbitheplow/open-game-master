@@ -91,6 +91,7 @@ import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import { listMembers } from "@/lib/db/campaigns";
 import { listSheets } from "@/lib/db/sheets";
 import { landWaits } from "@/lib/dm/retort-wait";
+import { settleBoard } from "@/lib/dm/board-settle";
 
 const MUTATIONS = new Set<string>(MUTATION_TOOL_NAMES);
 const ENCOUNTERS = new Set<string>(ENCOUNTER_TOOL_NAMES);
@@ -135,6 +136,7 @@ export async function dispatchAdjudication(
   // A romance rung the call moves, up or down, is told to the table here,
   // at the one door the AI's turn and a person's console share (issue 640).
   const result = await watchRungs(context.campaign, name, () => dispatchCall(name, sentArguments, ready));
+  settleBoard(context.campaign.id);
   return landed.length ? { ...result, answersLanded: landed } : result;
 }
 

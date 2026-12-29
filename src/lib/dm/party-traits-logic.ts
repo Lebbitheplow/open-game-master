@@ -7,7 +7,17 @@
 import { keenSensesOf } from "@/lib/bestiary/enemy-numbers";
 import { hasTrait, type TraitFlag } from "@/lib/dm/monster-abilities";
 import { regenerationOf, type Regeneration } from "@/lib/dm/regeneration-text";
-import { blockTraitLines, type BlockWearer } from "@/lib/srd/block-traits";
+import { findShapeForm } from "@/lib/srd/beast-forms";
+import { traitSentences, type BlockWearer } from "@/lib/srd/block-traits";
+
+// The block's traits, each whole as it is printed.
+export function blockTraitLines(sheet: BlockWearer): string[] {
+  if (sheet.wildShape) {
+    return (sheet.wildShape.form ? findShapeForm(sheet.wildShape.form)?.traitLines : null) ?? [];
+  }
+  // Both: the table's lines are whole, the record's hold what its spell added.
+  return sheet.summon ? [...(findShapeForm(sheet.summon.form)?.traitLines ?? []), ...traitSentences(sheet.summon.traits)] : [];
+}
 
 export function partyTrait(sheet: BlockWearer, flag: TraitFlag): boolean {
   return hasTrait({ traits: blockTraitLines(sheet) }, flag);

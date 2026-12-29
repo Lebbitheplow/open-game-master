@@ -35,7 +35,7 @@ import {
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { findSpawnTiles } from "@/lib/battlemap/tactics";
 import { occupiedTiles } from "@/lib/battlemap/view";
-import { tokenFootprint } from "@/lib/dm/board-reach";
+import { characterFootprint, tokenFootprint } from "@/lib/dm/board-reach";
 import { nameArrivals } from "@/lib/dm/encounter-logic";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { recordTurnChange } from "@/lib/db/turn-changes";
@@ -238,7 +238,7 @@ function placeInFight(
 function standOnBoard(campaign: Campaign, map: BattleMap, caster: Pick<CharacterSheet, "id">, created: CharacterSheet[]) {
   const tokens = listStandings(map.id);
   const anchor = tokens.find((token) => token.refId === caster.id);
-  const spots = findSpawnTiles(
+  const near = (sizes: number[]) => findSpawnTiles(
     map.terrain,
     map.width,
     map.height,
@@ -248,7 +248,12 @@ function standOnBoard(campaign: Campaign, map: BattleMap, caster: Pick<Character
     created.length,
     anchor ? [{ x: anchor.x, y: anchor.y }] : tokens.filter((token) => token.kind === "pc").map((token) => ({ x: token.x, y: token.y })),
     tokens.filter((token) => token.kind === "enemy").map((token) => ({ x: token.x, y: token.y })),
+    sizes,
   );
+  // A Large creature arrives on four squares (board-reach.ts), and squeezed
+  // in on one where the board has no such room left.
+  const whole = near(created.map((sheet) => characterFootprint(sheet.id)));
+  const spots = whole.length < created.length ? near([]) : whole;
   created.forEach((sheet, index) => {
     const spot = spots[index];
     if (spot) {

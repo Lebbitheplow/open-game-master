@@ -152,6 +152,7 @@ import { openEffect } from "@/lib/dm/last-hit";
 import { harmSource, UNNAMED_HARM } from "@/lib/roll-sources";
 import { easeTrack, tracksPlayed } from "@/lib/dm/level-up-tracks";
 import { namedTrack } from "@/lib/srd/level-up-logic";
+import { makeRoom } from "@/lib/dm/mount-space";
 import { earnsExperience } from "@/lib/dm/story-xp-logic";
 
 
@@ -1835,6 +1836,9 @@ function dmMutation(
         return { result: outcome };
       }
       patchSheet(sheet.id, outcome.patch);
+      if (outcome.patch.wildShape) {
+        makeRoom(campaign.id, sheet.id);
+      }
       // A Metamagic option paid rides the next spell cast (mt-srd-metamagic.ts).
       markPaidOption(campaign, sheet.id, args.variant, { points: typeof outcome.result.spent === "number" ? outcome.result.spent : undefined, pool: counter?.id });
       Object.assign(outcome.result, holdConcentration(campaign, turnId, sheet.id, outcome));

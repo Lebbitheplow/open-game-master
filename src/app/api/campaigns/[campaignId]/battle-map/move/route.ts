@@ -58,6 +58,7 @@ import { swallowWalk } from "@/lib/dm/swallow";
 import { beginHeldTurnOf, enemiesAhead, heldTurnLine } from "@/lib/dm/held-turn";
 import { heldMoveLine } from "@/lib/dm/turn-hold";
 import { turnAllSpent } from "@/lib/dm/turn-spent";
+import { settleBoard } from "@/lib/dm/board-settle";
 import { endOwnTurn } from "@/lib/dm/encounter-tools";
 import { requestDmTurn } from "@/lib/dm/loop";
 
@@ -568,6 +569,7 @@ export async function POST(
     }
   }
   const fell = campaign ? settleDrops(campaign) : [];
+  settleBoard(campaignId);
   zoneEffects.push(...dragged, ...fell);
   // Fresh self view in the response saves the mover a follow-up fetch.
   const view = buildPlayerMapView(campaignId, user.id, { enemyNumbers: capsFor(context).enemyNumbers });

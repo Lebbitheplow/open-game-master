@@ -900,6 +900,10 @@ export const wildShapeSchema = z
     // shrugs off. Rows stored before these fields lack them and read as a
     // beast with none.
     type: z.string().trim().max(30).optional(),
+    // Its size, which is the space the token fills, and the names of its
+    // traits (src/lib/srd/block-traits.ts).
+    size: z.string().trim().max(12).optional(),
+    traitNames: z.array(z.string().trim().max(60)).max(12).optional(),
     cr: z.number().min(0).max(30).optional(),
     saves: z.array(z.enum(["str", "dex", "con", "int", "wis", "cha"])).max(6).optional(),
     // The skills its block lists with their printed bonuses, and its special
