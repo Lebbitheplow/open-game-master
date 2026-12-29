@@ -121,6 +121,7 @@ export default {
     await still();
     await t.shot("quest-pay-refused");
     await field.fill("30 gp each from Mira");
+    await eventually(async () => (await refused.count()) === 0, { label: "the answer gone once the words change" });
     await field.scrollIntoViewIfNeeded();
     await inBothThemes(form, "quest-form");
     await t.tap(add);
@@ -138,7 +139,7 @@ export default {
     const chip = sheet.getByText("Sealed glass jar with a thin blue flame inside", { exact: false }).first();
     await eventually(() => chip.count(), { label: "the jar on the sheet, by a name that ends where a name should" });
     await chip.scrollIntoViewIfNeeded();
-    await t.tap(chip);
+    await t.tap(sheet.getByRole("button", { name: "What is Sealed glass jar with a thin blue flame inside?" }));
     const whole = page.getByText("do not open before Veydra", { exact: false }).locator("visible=true").first();
     await eventually(() => whole.count(), { label: "the whole of what it says, opened from its chip" });
     await still();

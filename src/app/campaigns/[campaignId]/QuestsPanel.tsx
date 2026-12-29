@@ -173,7 +173,16 @@ export function QuestsPanel({ campaignId, steersStory, refreshKey, storyVersion 
           {offersPay ? (
             <label className="block text-xs text-stone-400">
               {t("Promised pay (optional)")}
-              <input value={pay} onChange={(event) => setPay(event.target.value)} maxLength={200} placeholder={t("50 gp each from Mira")} className={cn(panelField, "mt-1")} />
+              <input
+                value={pay}
+                onChange={(event) => {
+                  setPay(event.target.value);
+                  setAddError("");
+                }}
+                maxLength={200}
+                placeholder={t("50 gp each from Mira")}
+                className={cn(panelField, "mt-1")}
+              />
             </label>
           ) : null}
           {addError ? <p role="alert" className="text-xs text-rose-300">{addError}</p> : null}
