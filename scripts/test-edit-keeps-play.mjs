@@ -54,7 +54,7 @@ const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { abilitiesBlocker, buildBuilderResult } = await import("../src/app/characters/builder/submit.ts");
 const { translate } = await import("../src/lib/messages-logic.ts");
 const t = (key, vars) => translate("en", key, vars);
-const { asiSlotsTakenInPlay } = await import("../src/lib/srd/asi.ts");
+const { openedImprovements } = await import("../src/app/characters/builder/multiclassBuild.ts");
 
 // A URL, not a template literal: Vitest would read the literal as a one-level
 // glob, which the nested route paths below never match.
@@ -470,14 +470,29 @@ await test("editing a library sheet saved before multiclassing does not throw", 
 });
 
 await test("improvements a hero took in play are not asked for again", () => {
+  const str = { mode: "plus2", ability: "str" };
+  const con = { mode: "plus2", ability: "con" };
+  const wizard = (level) => [{ id: "wizard", level }];
   // Created at 1, levelled to 8 at the table: two slots earned, none recorded.
-  assert.deepEqual(asiSlotsTakenInPlay([4, 8], 0, 8), [true, true]);
+  assert.deepEqual(openedImprovements(wizard(8), wizard(8), []), { choices: [null, null], takenInPlay: [true, true] });
   // Built at 4 with its pick recorded, then levelled to 8 in play.
-  assert.deepEqual(asiSlotsTakenInPlay([4, 8], 1, 8), [false, true]);
+  assert.deepEqual(openedImprovements(wizard(8), wizard(8), [str]), { choices: [str, null], takenInPlay: [false, true] });
   // At a table above the level it reached, the new slot is still a pick.
-  assert.deepEqual(asiSlotsTakenInPlay([4, 8], 0, 5), [true, false]);
+  assert.deepEqual(openedImprovements(wizard(5), wizard(8), []), { choices: [null, null], takenInPlay: [true, false] });
   // A new character took nothing in play.
-  assert.deepEqual(asiSlotsTakenInPlay([4, 8], 0, 0), [false, false]);
+  assert.deepEqual(openedImprovements(wizard(1), wizard(8), []), { choices: [null, null], takenInPlay: [false, false] });
+  // At a table below it, the picks past the level stay for the level raised again.
+  assert.deepEqual(openedImprovements(wizard(8), wizard(5), [str, con]).choices, [str, con]);
+
+  // On a split each class's own level counts, not the character's (issue
+  // 1589). Fighter 4 recorded and rogue 4 in play: the fighter's 5th level
+  // asks for nothing, though the rogue's slot now falls at level 9.
+  const split = (fighter, rogue) => [{ id: "fighter", level: fighter }, { id: "rogue", level: rogue }];
+  assert.deepEqual(openedImprovements(split(4, 4), split(5, 4), [str]), { choices: [str, null], takenInPlay: [false, true] });
+  // Fighter 3, rogue 4 taken in play: the fighter's 4th is a new pick, before the rogue's.
+  assert.deepEqual(openedImprovements(split(3, 4), split(4, 4), []), { choices: [null, null], takenInPlay: [false, true] });
+  // Recorded, the rogue's pick stays the rogue's.
+  assert.deepEqual(openedImprovements(split(3, 4), split(4, 4), [con]), { choices: [null, con], takenInPlay: [false, false] });
 
   const derived = {
     abilities: PLAYED.abilities,

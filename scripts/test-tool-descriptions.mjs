@@ -11,7 +11,7 @@ import { openWorld } from "./lib/enforce-world.mjs";
 
 const world = await openWorld();
 const { compactTool, moreToolsTool, TOOL_GROUPS, COMPACT_OMITS } = await import("../src/lib/dm/tool-profiles.ts");
-const { dmTurnTools } = await import("../src/lib/dm/turn.ts");
+const { dmTurnTools } = await import("../src/lib/dm/turn-tools.ts");
 const { readCardTool } = await import("../src/lib/dm/prep-card-tool.ts");
 const { runPreparedEncounterTool } = await import("../src/lib/dm/prepared-encounter-tool.ts");
 const { completeBeatTool, recallStoryTool } = await import("../src/lib/dm/prompt.ts");

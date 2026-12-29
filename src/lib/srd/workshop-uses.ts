@@ -265,7 +265,7 @@ export function workshopUseName(id: string, holder: { features?: Array<{ name: s
 // ---- the table's workshop features with uses ----
 
 // A feature's uses at a table, with the entry it belongs to and the
-// feature's own name; the server registers the reader (src/lib/db/core.ts),
+// feature's own name; the server registers the reader (src/lib/db/sheet-resync.ts),
 // from the table's workshop species, classes, subclasses, feats and
 // backgrounds by the feature's lower-case name (src/lib/db/table-uses.ts).
 export type WorkshopUseEntry = { owner: EffectOwner; name: string; use: WorkshopUse };

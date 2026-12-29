@@ -19,6 +19,8 @@ import { withoutConjuredAtLongRest } from "@/lib/srd/ar-ws-conjured";
 import { attunementProblem } from "@/lib/srd/magic-items";
 import { rechargeAtLongRest } from "@/lib/srd/item-charge-rules";
 import type { CharacterSheet, FullPatchSheetInput, HitDicePool } from "@/lib/schemas/sheet";
+import { tracksEased } from "@/lib/srd/level-up-logic";
+import { hitDiceLeft } from "@/lib/srd/hit-dice-left";
 
 // Pure 5e rest math, database-free so scripts/test-rest-logic.mjs can
 // exercise it directly.
@@ -219,6 +221,14 @@ export function longRestPatch(
       patch.conditionMeta = restedMeta;
     }
   }
+  // Level Up's fatigue and strife ease a level each beside exhaustion, on the
+  // same terms: its own rule wants a haven and Supply, which a 5.1 table does
+  // not track, and needs neither for the first level.
+  const tracks = options.keepExhaustion ? null : tracksEased(patch.conditions ?? sheet.conditions);
+  if (tracks) {
+    patch.conditions = tracks.conditions;
+    patch.conditionMeta = pruneMeta(tracks.conditions, patch.conditionMeta ?? sheet.conditionMeta);
+  }
   // Coming back from the dead eases by one a night (src/lib/dm/ordeal.ts).
   const eased = easeOrdeal(patch.conditions ?? sheet.conditions);
   if (eased.join("|") !== (patch.conditions ?? sheet.conditions).join("|")) {
@@ -335,7 +345,7 @@ export function shortRestResourcePatch(sheet: CharacterSheet): FullPatchSheetInp
 // model does not specify: enough (by average die + CON) to climb above
 // half HP, bounded by what they have left.
 export function defaultShortRestDice(sheet: CharacterSheet, conMod: number): number {
-  const available = Math.max(0, sheet.hitDice.total - sheet.hitDice.spent);
+  const available = hitDiceLeft(sheet);
   const ceiling = effectiveMaxHp(sheet);
   if (!available || sheet.currentHp <= 0 || sheet.currentHp >= Math.ceil(ceiling / 2)) {
     return 0;
@@ -445,11 +455,11 @@ export function hitDiceHealing(
   return fromDice + extra;
 }
 
-// Attuning takes a short rest spent with the item (SRD 5.1, Attunement), so
-// a rest turns each item waiting as `attuning` into an attuned one, in pack
-// order, while the rules still allow it (three at most, one copy, who the
-// item names). One the rules no longer allow simply stops waiting. Null when
-// nothing waits.
+// Attuning takes "a short rest focused on only that item" (SRD 5.1,
+// Attunement), so a rest turns the first item waiting as `attuning` into an
+// attuned one, in pack order, and the others wait for a rest of their own.
+// One the rules no longer allow (three at most, one copy, who the item names)
+// simply stops waiting and takes no rest. Null when nothing waits.
 export function settleAttuning(sheet: CharacterSheet): FullPatchSheetInput | null {
   if (!sheet.equipment.some((item) => item.attuning)) {
     return null;
@@ -465,6 +475,9 @@ export function settleAttuning(sheet: CharacterSheet): FullPatchSheetInput | nul
     const { attuning: _pending, ...rest } = item;
     void _pending;
     pack = pack.map((entry, at) => (at === index ? (allowed ? { ...rest, attuned: true } : rest) : entry));
+    if (allowed) {
+      break;
+    }
   }
   return { equipment: pack };
 }

@@ -425,4 +425,18 @@ test("older lines brought in for a jump stay in seq order and survive the next l
   assert.equal(next.messages.at(-1).seq, 500);
 });
 
+test("a moved clock moves the campaign's own, which the header reads (issue 1607)", () => {
+  const calendar = { id: "generic", name: "Generic", months: [{ name: "Bloom", days: 30 }], weekdays: [] };
+  const held = campaignReducer(loaded, { type: "snapshot", payload: { lastSeq: 10, campaign: { id: "c1", title: "Kept", clock: { calendar, instant: 60 } } } });
+  const moved = campaignReducer(held, event("clock_changed", { clock: { calendar, instant: 540 }, move: { turnId: "t1" } }, 11));
+  assert.equal(moved.campaign.clock.instant, 540);
+  assert.equal(moved.campaign.title, "Kept");
+  assert.equal(moved.clockTurns.length, 1, "the event log still has the turn to revert");
+  // A revert puts the time back.
+  const back = campaignReducer(moved, event("clock_changed", { clock: { calendar, instant: 60 }, reverted: "t1" }, 12));
+  assert.equal(back.campaign.clock.instant, 60);
+  assert.equal(back.clockTurns.length, 0);
+  assert.equal(campaignReducer(held, event("clock_changed", {}, 11)).campaign.clock.instant, 60, "an event without a clock leaves it");
+});
+
 console.log(`\n${passed} campaign reducer tests passed.`);

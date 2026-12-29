@@ -3,7 +3,7 @@ import { compareNames } from "@/lib/language/text-logic";
 import { contactBlocked } from "@/lib/db/moderation";
 import { getUserByUsername, isCompanionUserId, type UserAvatar } from "@/lib/db/users";
 
-// Per-server friendships over the friends table (schema note in core.ts):
+// Per-server friendships over the friends table (schema note in src/lib/db/schema):
 // one row per pair, requester in user_id, and accepting flips 'pending' to
 // 'accepted' in place. Companions are unloginable sheet owners, never
 // people, so they can neither send nor receive requests.

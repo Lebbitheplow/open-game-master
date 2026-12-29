@@ -12,6 +12,8 @@ import { Tooltip } from "@/components/ui/Tooltip";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
+import type { CampaignClock } from "@/lib/dm/calendar";
+import { shortClockWords } from "@/lib/dm/calendar-words";
 import { headerButtonClass } from "@/app/campaigns/[campaignId]/headerButton";
 import { VoiceDock } from "@/app/campaigns/[campaignId]/VoiceDock";
 import { hostOffers, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
@@ -140,6 +142,7 @@ function HeaderAudioControl({
 export const SessionHeader = memo(function SessionHeader({
   title,
   scene,
+  clock,
   user,
   dice3d,
   onToggleDice3d,
@@ -162,6 +165,8 @@ export const SessionHeader = memo(function SessionHeader({
 }: {
   title: string;
   scene: string;
+  // The in-game date and time, at the head of the scene line (issue 1607).
+  clock: CampaignClock;
   user: AccountMenuUser;
   dice3d: boolean;
   onToggleDice3d: () => void;
@@ -209,6 +214,7 @@ export const SessionHeader = memo(function SessionHeader({
   exit?: HeaderExit;
 }) {
   const t = useT();
+  const now = shortClockWords(t, clock);
   const out = exit ?? ALL_CAMPAIGNS;
   // The way out's label: the caller's own, or the shared "All campaigns" for
   // the default door (ALL_CAMPAIGNS, whose English label lives in the menu).
@@ -239,6 +245,11 @@ export const SessionHeader = memo(function SessionHeader({
       <div className="session-heading min-w-0 flex-1">
         <h1 className="gold-title session-title font-display">{title}</h1>
         <p key={scene} className="live-in truncate font-serif text-xs italic text-stone-400">
+          {/* The time leads, so a long scene's name is what the line cuts
+              short. A phone has room for the part of the day alone. */}
+          <span data-clock="date" className="not-italic tabular-nums max-sm:hidden">{now.date}</span>
+          <span data-clock="part" className="inline-block not-italic first-letter:uppercase sm:hidden">{now.part}</span>
+          {" · "}
           {scene || t("The adventure unfolds")}
         </p>
       </div>

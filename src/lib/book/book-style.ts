@@ -1,3 +1,4 @@
+import { labelFences } from "../dm/lore-fences-logic.ts";
 import type { Flow } from "./book-flow.ts";
 import { proseBlocks, type FontName, type RGB, type Span } from "./book-type.ts";
 
@@ -41,7 +42,7 @@ export function pageOf(w: Writer, id: string): string {
 export function prose(w: Writer, text: string, options: { size?: number; color?: RGB; italic?: boolean; after?: number } = {}): void {
   const size = options.size ?? BODY;
   const leading = size * (LEADING / BODY);
-  for (const block of proseBlocks(text)) {
+  for (const block of proseBlocks(labelFences(text, w.t))) {
     const spans = block.marks.map((mark) =>
       span(mark.text, mark.bold ? "bold" : mark.italic || options.italic ? "italic" : "serif", size, options.color ?? INK),
     );

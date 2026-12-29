@@ -10419,8 +10419,8 @@
    "page": "glibness",
    "anchor": null,
    "heading": "Glibness",
-   "status": "narrated",
-   "evidence": "Utility: narration is its resolution (docs/rules-coverage.md, Narrated by design, the pure utility spells); the slot, legality and concentration are held. facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level, ritual, concentration, casting time, components, materials, range, duration)",
+   "status": "held",
+   "evidence": "buff: scripts/test-enforce-srd-spell-faults.mjs (a low d20 on a Charisma check counts as 15, on both dice paths); facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level, ritual, concentration, casting time, components, materials, range, duration)",
    "finding": null
   },
   {
@@ -10609,7 +10609,7 @@
    "anchor": null,
    "heading": "Wish",
    "status": "narrated",
-   "evidence": "Partly the GM's: Duplicating a spell of 8th level or lower casts that spell; any other effect, and the stress (2d10 necrotic per spell until a long rest, STR 3 for 2d4 days, a 33 percent chance of never casting Wish again), are the GM's. facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level,",
+   "evidence": "Partly the GM's: Duplicating a spell of 8th level or lower casts that spell; any other effect, and the stress (1d10 necrotic a level of each spell cast until a long rest, STR 3 for 2d4 days, a 33 percent chance of never casting Wish again), are the GM's. facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level,",
    "finding": null
   },
   {

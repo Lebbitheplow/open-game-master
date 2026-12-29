@@ -265,7 +265,9 @@ row("request_roll.save.in_fight", "request_roll", "fight", (c) => ({ characterId
 row("pc_attack.weapon", "pc_attack", "fight", (c) => ({ characterId: c.heroId, targetEnemyId: c.enemyId, weapon: "Longsword" }));
 row("pc_attack.spell", "pc_attack", "fight", (c) => ({ characterId: c.heroId, targetEnemyId: c.enemyId, spell: "Fire Bolt" }));
 row("cast_at_enemy.save_spell", "cast_at_enemy", "fight", (c) => ({ characterId: c.heroId, targetEnemyId: c.enemyId, spell: "Sacred Flame" }));
-row("damage_object.weapon", "damage_object", "out", (c) => ({ name: "a door", material: "wood", size: "medium", characterId: c.heroId, weapon: "Longsword", reason: "breaking in" }));
+// One blow (blows: 1): with time to spare a character works at an object
+// until it breaks, several attacks and the time between them in one call.
+row("damage_object.weapon", "damage_object", "out", (c) => ({ name: "a door", material: "wood", size: "medium", characterId: c.heroId, weapon: "Longsword", blows: 1, reason: "breaking in" }));
 row("opportunity.enemy_walks_off", "move_token", "fight-enemy-turn", (c) => ({ token: c.enemyId, x: 5, y: 12, reason: "it runs" }));
 // A creature fleeing the fight draws the same swing as its walk (enemy_flees, PR #930).
 row("opportunity.enemy_flees", "enemy_flees", "fight-enemy-turn", (c) => ({ enemyId: c.enemyId, reason: "it runs" }));
@@ -404,6 +406,7 @@ const KNOWN = {
 const REFUSED_OK = {
   "use_reaction.opportunity_attack": "the engine takes opportunity attacks itself on the board (reaction-tools.ts), so the tool refuses one: see opportunity.enemy_walks_off",
   "take_action.use_object": "a consumable goes through use_item",
+  "take_action.rally": "an enemy leader's action: a character sent it is told to send it with enemyId (action-tools.ts), and the saves it rolls are the enemies' own (test-enforce-rally.mjs)",
   "stabilize.spell": "the healer does not know Spare the Dying",
   "downtime.crafting": "the character has no tool proficiency",
   "relationship_beat.compliment": "a courtship beat before any courtship",
@@ -1069,6 +1072,7 @@ const SITES = {
   "lib/dm/encounter-spawn.ts#fieldedStats": "F a creature's hit dice, rolled for its hit points as it enters a fight (test-enforce-rolled-hit-points.mjs)",
   "lib/dm/advance-tick.ts#tickAdvances": "F d100",
   "lib/dm/regeneration-ring.ts#ringHeals": "F a Ring of Regeneration's d6 for every ten minutes the clock moves (test-audit1115-rests.mjs R06): the item's healing dice, not a throw of the wearer",
+  "lib/dm/level-up-tracks.ts#doomMeta": "F the 2d12 hours a Level Up doom takes (test-level-up-addon.mjs): the clock's dice, not a throw of the doomed",
   "lib/dm/mummy-rot.ts#mummyRotClock": "F the curse's daily 3d6 off the hit point maximum (test-enforce-mummy-rot.mjs): the disease's dice, not a throw of the cursed",
   "lib/dm/after-roll.ts#rerollD20s": "H an extra d20 on the after-the-roll card (Lucky, Chronal Shift)",
   "lib/dm/after-roll.ts#spendAfterRoll": "H the die or d20 a choice on the after-the-roll card adds",
@@ -1106,6 +1110,8 @@ const SITES = {
   "lib/dm/encounter-tools.ts#ensureInitiativeProgress": "H",
   // A foe's blow the Cloud Rune turned onto another creature, its damage rolled for them.
   "lib/dm/cloud-rune.ts#landTurnedBlow": "F",
+  // Half of a creature's Acid Arrow on a miss: its own damage dice.
+  "lib/dm/creature-spell-hit.ts#creatureSplash": "F",
   "lib/dm/enemy-attack.ts#handleEnemyAttack": "F", "lib/dm/enemy-fall.ts#enemyFalls": "F", "lib/dm/enemy-hit-rows.ts#resolveRowOnHit": "F",
   "lib/dm/enemy-hit.ts#resolveOnHit": "F", "lib/dm/enemy-strike.ts#enemyStrikesEnemy": "F",
   "lib/dm/feat-reactions.ts#lucky": "H the Lucky feat's d20 against an attacker", "lib/dm/feat-reactions.ts#reservesRecovery": "D a hit die",

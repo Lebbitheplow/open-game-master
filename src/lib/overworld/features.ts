@@ -1,8 +1,8 @@
+import { textKey } from "@/lib/language/text-logic";
 import type { XY } from "@/lib/overworld/logic";
 
 // The translator callers pass (the agoLabel pattern): the size names a UI
-// shows come out in the interface's language, while the records below stay
-// English for the protocol prose (describeFeatures feeds the DM's prompt).
+// shows come out in the interface's language.
 type T = (key: string, vars?: Record<string, string | number>) => string;
 
 // What is drawn OVER the region map: roads, rivers and borders as lists of
@@ -16,12 +16,6 @@ type T = (key: string, vars?: Record<string, string | number>) => string;
 
 export const PATH_KINDS = ["road", "river", "border"] as const;
 export type PathKind = (typeof PATH_KINDS)[number];
-
-export const PATH_KIND_LABELS: Record<PathKind, string> = {
-  road: "Road",
-  river: "River",
-  border: "Border",
-};
 
 export type OverworldPath = {
   id: string;
@@ -208,18 +202,6 @@ export function normalizeLabels(raw: unknown, width: number, height: number): Ov
   return labels;
 }
 
-// Length in tiles: the longest axis of each segment, so a diagonal counts
-// once, the way a party crossing it would.
-export function pathLength(path: Pick<OverworldPath, "points">): number {
-  let length = 0;
-  for (let index = 1; index < path.points.length; index += 1) {
-    const from = path.points[index - 1];
-    const to = path.points[index];
-    length += Math.max(Math.abs(to.x - from.x), Math.abs(to.y - from.y));
-  }
-  return length;
-}
-
 function distanceToSegment(point: XY, from: XY, to: XY): number {
   const dx = to.x - from.x;
   const dy = to.y - from.y;
@@ -256,19 +238,31 @@ export function featureAt(
   return null;
 }
 
-// Prose for the DM prompt and the panel's list: every named line and word
-// on the map, with how far a road runs.
-export function describeFeatures(paths: OverworldPath[], labels: OverworldLabel[]): string[] {
-  const lines: string[] = [];
+// The named lines and words close to a spot, nearest first, for the GM's
+// prompt (region-prompt-logic.ts). An unnamed line tells a storyteller
+// nothing they could say, so it is left out; one name is told once however
+// many pieces its line was drawn in.
+export function featuresNear(
+  paths: OverworldPath[],
+  labels: OverworldLabel[],
+  at: XY,
+  reach: number,
+): Array<{ kind: PathKind | "label"; name: string; tiles: number }> {
+  const found = new Map<string, { kind: PathKind | "label"; name: string; tiles: number }>();
+  const add = (kind: PathKind | "label", name: string, tiles: number) => {
+    const key = `${kind}:${textKey(name)}`;
+    const best = found.get(key);
+    if (name && tiles <= reach && (!best || tiles < best.tiles)) {
+      found.set(key, { kind, name, tiles });
+    }
+  };
   for (const path of paths) {
-    const name = path.label || `an unnamed ${path.kind}`;
-    const length = pathLength(path);
-    lines.push(
-      `${PATH_KIND_LABELS[path.kind]}: ${name}, ${length} tile${length === 1 ? "" : "s"} long.`,
-    );
+    for (let index = 1; index < path.points.length; index += 1) {
+      add(path.kind, path.label, distanceToSegment(at, path.points[index - 1], path.points[index]));
+    }
   }
   for (const label of labels) {
-    lines.push(`${label.size === "large" ? "Region" : "Place"} label: ${label.text}.`);
+    add("label", label.text, Math.hypot(label.x - at.x, label.y - at.y));
   }
-  return lines;
+  return [...found.values()].sort((a, b) => a.tiles - b.tiles);
 }

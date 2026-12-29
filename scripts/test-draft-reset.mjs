@@ -110,7 +110,7 @@ await test("A plan withheld after a kept call resets the draft to the earlier na
   const { resets, draft } = await draftTurn("I take the advance and climb the gorge wall.");
   assert.equal(model.served(), 3);
   assert.deepEqual(resets, [{ type: "dm_draft_reset", text: advance }]);
-  assert.equal(draft, `${advance}${arrival}`);
+  assert.equal(draft, `${advance}\n\n${arrival.trim()}`, "a second call's words open a paragraph, as in the finished passage");
 });
 
 await test("A fight announced in prose and sent back to start_encounter leaves the draft.", async () => {

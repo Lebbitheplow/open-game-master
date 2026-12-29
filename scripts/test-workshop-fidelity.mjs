@@ -41,7 +41,7 @@ const { extraSubclassOf } = await import("../src/lib/srd/subclass-tables.ts");
 const { packSubclassExtras } = await import("../src/lib/content/archetype-tables.ts");
 const { gearFromHomebrewData } = await import("../src/lib/homebrew/item-data.ts");
 const { resolveAttackWeapon, weaponAttackProfile } = await import("../src/lib/dm/attack-logic.ts");
-const { armorOfRow, wornArmorTurnsCrits, SRD_ARMOR } = await import("../src/lib/srd/armor.ts");
+const { armorOfRow, rangedAcBonus, wornArmorTurnsCrits, SRD_ARMOR } = await import("../src/lib/srd/armor.ts");
 const { SRD_WEAPONS } = await import("../src/lib/srd/weapons.ts");
 const { magicItemRiders, attunementProblem } = await import("../src/lib/srd/magic-items.ts");
 const { chargeRuleOf, itemPowersOf } = await import("../src/lib/srd/item-charge-rules.ts");
@@ -233,13 +233,15 @@ function engineView(row) {
     // what the suit does on a sheet.
     armor: armor && { ...armor, armor: { ...armor.armor, name: undefined, genres: undefined } },
     critProof: wornArmorTurnsCrits(equipment),
+    rangedAc: rangedAcBonus(equipment),
     // The riders that name their item (a save's advantage, an immunity's
-    // "because", a weapon rider's source) name the copy by its own name.
+    // "because", a weapon rider's source, a base AC's) name the copy by its own name.
     worn: {
       ...riders,
       sources: riders.sources.length,
       spellSaveAdvantage: riders.spellSaveAdvantage.length,
       conditionImmunities: riders.conditionImmunities.map((entry) => entry.condition),
+      acBases: riders.acBases.map((base) => ({ ...base, source: "ITEM" })),
       weaponRiders: riders.weaponRiders.map((rider) => ({ ...rider, source: "ITEM" })),
     },
     charges: chargeRuleOf(row),

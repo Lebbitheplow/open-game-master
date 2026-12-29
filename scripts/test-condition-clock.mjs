@@ -81,6 +81,19 @@ try {
     assert.match(latestSystemLine(), /Kara is no longer poisoned/);
   });
 
+  // Arc run 2026-12-26, #83: "Ilvane Merrow is no longer mage armor" and
+  // "Tobin Brackenhelm is no longer spiritual weapon" were posted to the table.
+  test("a condition named for its spell ends as the spell does, not as an adjective", () => {
+    afflict({ "mage armor": { rounds: 10, spell: "Mage Armor", source: sheet.id }, blessed: { rounds: 10, spell: "Bless", source: sheet.id } });
+    advanceClock(campaign.id, 2, "minutes");
+    assert.deepEqual(current().conditions, []);
+    const line = latestSystemLine();
+    assert.match(line, /Mage Armor ends on Kara/);
+    assert.doesNotMatch(line, /no longer mage armor/i);
+    // A condition with a word of its own keeps the adjective.
+    assert.match(line, /Kara is no longer blessed/);
+  });
+
   test("an untimed condition is left alone by the clock", () => {
     // Not prone: time out of a fight stands up whoever is awake and able to
     // move (condition-tick.ts tickClockConditions).

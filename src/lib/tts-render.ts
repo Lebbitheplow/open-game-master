@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { speechVoice, synthesizeSpeech, type TtsBackend } from "@/lib/tts-backend";
+import { speechVoice, synthesizeSpeech, type SpeechRequestOptions, type TtsBackend } from "@/lib/tts-backend";
 import type { SpeechRequest } from "@/lib/tts-segments";
 
 // How a passage's speech requests are run (issue 97). A passage with voices
@@ -65,13 +65,13 @@ const CLIP_CACHE_BYTES = 16 * 1024 * 1024;
 
 function clipKey(request: SpeechRequest, backend: TtsBackend): string {
   return createHash("sha1")
-    .update(`${backend.v1}\n${backend.model}\n${speechVoice(request.voice, backend)}\n${request.speed}\n${request.text}`)
+    .update(`${backend.v1}\n${backend.model}\n${speechVoice(request.voice, backend)}\n${request.speed}\n${request.how ?? ""}\n${request.text}`)
     .digest("hex");
 }
 
-export type Synthesize = (text: string, voice: string, speed: number, backend: TtsBackend) => Promise<Buffer>;
+export type Synthesize = (text: string, voice: string, speed: number, backend: TtsBackend, options?: SpeechRequestOptions) => Promise<Buffer>;
 
-function renderClip(request: SpeechRequest, backend: TtsBackend, limit: number, synthesize: Synthesize): Promise<Buffer> {
+function renderClip(request: SpeechRequest, backend: TtsBackend, limit: number, synthesize: Synthesize, onAudio: (part: Buffer) => void): Promise<Buffer> {
   const clips = (globalThis.__odmSpeechClips ??= { bytes: 0, byKey: new Map(), inFlight: new Map() });
   const key = clipKey(request, backend);
   const kept = clips.byKey.get(key);
@@ -85,7 +85,7 @@ function renderClip(request: SpeechRequest, backend: TtsBackend, limit: number, 
   if (running) {
     return running;
   }
-  const render = withSlot(limit, () => synthesize(request.text, request.voice, request.speed, backend))
+  const render = withSlot(limit, () => synthesize(request.text, request.voice, request.speed, backend, { onAudio, ...(request.how ? { how: request.how } : {}) }))
     .then((audio) => {
       clips.byKey.set(key, audio);
       clips.bytes += audio.length;
@@ -105,13 +105,15 @@ function renderClip(request: SpeechRequest, backend: TtsBackend, limit: number, 
   return render;
 }
 
-// Every request's audio, in order. `onClip` is called with each clip as soon
-// as it and all the clips before it exist. The first failure stops the
-// passage: nothing new is started, and the error is the caller's.
+// Every request's audio, in order. `onAudio` is handed the passage as it is
+// made, in the order it is heard: the clip being waited on part by part, for
+// a server that sends one before it is finished, and a clip behind it as
+// soon as every clip before it is done. The first failure stops the passage:
+// nothing new is started, and the error is the caller's.
 export async function renderSpeech(
   requests: SpeechRequest[],
   backend: TtsBackend,
-  onClip: (audio: Buffer, index: number) => void = () => undefined,
+  onAudio: (audio: Buffer) => void = () => undefined,
   options: { concurrency?: number; synthesize?: Synthesize } = {},
 ): Promise<Buffer[]> {
   const limit = options.concurrency ?? speechConcurrency();
@@ -126,8 +128,18 @@ export async function renderSpeech(
     // A clip that fails after the passage already gave up has no one left
     // to tell.
     promise.catch(() => undefined);
-    return { promise, resolve, reject };
+    // Parts of a clip behind the one being heard wait here for its place.
+    return { promise, resolve, reject, early: [] as Buffer[], begun: false };
   });
+  let hearing = 0;
+  const hear = (index: number, part: Buffer) => {
+    settled[index].begun = true;
+    if (index === hearing) {
+      onAudio(part);
+    } else {
+      settled[index].early.push(part);
+    }
+  };
   let next = 0;
   let failed = false;
   const worker = async () => {
@@ -135,7 +147,7 @@ export async function renderSpeech(
       const index = next;
       next += 1;
       try {
-        settled[index].resolve(await renderClip(requests[index], backend, limit, synthesize));
+        settled[index].resolve(await renderClip(requests[index], backend, limit, synthesize, (part) => hear(index, part)));
       } catch (error) {
         failed = true;
         settled[index].reject(error);
@@ -147,9 +159,17 @@ export async function renderSpeech(
   }
   const clips: Buffer[] = [];
   for (let index = 0; index < requests.length; index += 1) {
+    hearing = index;
+    for (const part of settled[index].early.splice(0)) {
+      onAudio(part);
+    }
     const audio = await settled[index].promise;
     clips.push(audio);
-    onClip(audio, index);
+    // A clip that came whole: one kept from before, or from a server that
+    // sends nothing until it is done.
+    if (!settled[index].begun) {
+      onAudio(audio);
+    }
   }
   return clips;
 }

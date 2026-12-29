@@ -275,7 +275,7 @@ export function StoryAiPanel({
   }
 
   const shell = shellHost();
-  const backendName = { openai: "OpenAI", openrouter: "OpenRouter", local: t("local model") }[
+  const backendName = { openai: "OpenAI", openrouter: "OpenRouter", trustedrouter: "TrustedRouter", local: t("local model") }[
     endpointKind(settings.customBaseUrl)
   ];
   const deviceStoryteller =

@@ -577,13 +577,17 @@ test("with no numeric ground truth a figure is not checked", () => {
   assert.deepEqual(rule([amount(30)], [bookkeepingOnly]), []);
 });
 
-test("two creatures sharing a name make every claim about it unattributable", () => {
+test("two creatures sharing a name make a blow on it unattributable, and a death only when one of them could be the one meant", () => {
   const goblinTwoHit = {
     ...attackHit,
     result: { ...attackHit.result, target: "Goblin 2", name: "Goblin 2", hp: "4/9" },
   };
   assert.deepEqual(rule([about("hit", "goblin")], [attackMissed, goblinTwoHit]), []);
-  assert.deepEqual(rule([about("dies", "goblin")], [attackMissed, goblinTwoHit]), []);
+  // Every goblin this turn's calls touched still stands, so whichever the
+  // prose means, it is not dead (the drowned sailors, below).
+  assert.deepEqual(kinds(rule([about("dies", "goblin")], [attackMissed, goblinTwoHit])), ["death"]);
+  const goblinTwoKilled = { ...attackHit, result: { ...attackHit.result, target: "Goblin 2", name: "Goblin 2", hp: "0/9", dead: true } };
+  assert.deepEqual(rule([about("dies", "goblin")], [attackMissed, goblinTwoKilled]), [], "one of them died: the claim may be that one");
 });
 
 test("a Multiattack whose swings disagree is never checked", () => {
@@ -813,6 +817,115 @@ test("an enemy's blow on the hero with no enemy call this turn is a blow the pro
   assert.match(prompt, /Never state a hit or a miss the server did not return, and never a figure\.$/);
   assert.match(unrolledDamagePrompt("Hit! 8 damage."), /Never state a hit or a miss the server did not return, and never a figure\.$/);
   assert.match(unrolledBlowPrompt("x"), /pc_attack/, "the foe's prompt is unchanged");
+});
+
+// ---------------------------------------------------------------------------
+// Foes that share a name (full arc run 2026-12-26: three drowned sailors)
+// ---------------------------------------------------------------------------
+
+const sailors = (third) => ({
+  enemies: [
+    { id: "s1", name: "Drowned Sailor 1", hp: 21, maxHp: 25, status: "alive" },
+    { id: "s2", name: "Drowned Sailor 2", hp: 0, maxHp: 25, status: "dead" },
+    { id: "s3", name: "Drowned Sailor 3", ...third },
+  ],
+});
+const arrowAt = (result) => [{ name: "pc_attack", args: { characterId: "pip", targetEnemyId: "s3", weapon: "Shortbow" }, result }];
+
+test("a death told of a shared name is ruled against the namesake this turn's calls touched", () => {
+  // Sailor 3 took the arrow and stands at 5; an older corpse shares its name.
+  const found = rule(
+    [{ kind: "dies", target: "drowned sailor", quote: "it folds into the silt, one last drag of net and hair, then stills" }],
+    arrowAt({ ok: true, name: "Drowned Sailor 3", hp: "5/25", hit: true, target: "Drowned Sailor 3", damage: 9 }),
+    sailors({ hp: 5, maxHp: 25, status: "alive" }),
+  );
+  assert.equal(found.length, 1);
+  assert.equal(found[0].kind, "death");
+  assert.match(found[0].detail, /Drowned Sailor 3 at 5\/25 HP is still up, but the narration kills one of them/);
+  assert.doesNotMatch(found[0].detail, /Drowned Sailor 1|Drowned Sailor 2/, "only the one the turn touched is named");
+});
+
+test("a drop told of a shared name is ruled the same way", () => {
+  const found = rule(
+    [{ kind: "downed", target: "drowned sailor", quote: "It staggers, half out of its mind with pain, and drops." }],
+    arrowAt({ ok: true, name: "Drowned Sailor 3", hp: "4/25", hit: true, target: "Drowned Sailor 3", damage: 7 }),
+    sailors({ hp: 4, maxHp: 25, status: "alive" }),
+  );
+  assert.equal(found.length, 1);
+  assert.match(found[0].detail, /but the narration drops one of them/);
+});
+
+test("the namesake this turn killed is told as dead with no contradiction", () => {
+  const found = rule(
+    [{ kind: "dies", target: "drowned sailor", quote: "The drowned sailor folds into the silt and does not rise again." }],
+    arrowAt({ ok: true, name: "Drowned Sailor 3", hp: "0/25", hit: true, dead: true, target: "Drowned Sailor 3", damage: 12 }),
+    sailors({ hp: 0, maxHp: 25, status: "dead" }),
+  );
+  assert.deepEqual(found, []);
+});
+
+test("on a turn that touched none of them, a death told of the name is told of the ones standing", () => {
+  // A corpse from an earlier turn does not stand in for its namesakes (the
+  // sprites of 2026-12-12): the prose tells of the living, and both stand.
+  const found = rule(
+    [{ kind: "dies", target: "drowned sailor", quote: "The drowned sailor folds into the silt and stills." }],
+    [],
+    sailors({ hp: 25, maxHp: 25, status: "alive" }),
+  );
+  assert.equal(found.length, 1);
+  assert.match(found[0].detail, /Drowned Sailor 1 at 21\/25 HP and Drowned Sailor 3 at 25\/25 HP are still up/);
+});
+
+test("with every namesake standing and none touched, a death told of the name contradicts", () => {
+  const live = { enemies: [
+    { id: "g1", name: "Goblin 1", hp: 7, maxHp: 7, status: "alive" },
+    { id: "g2", name: "Goblin 2", hp: 3, maxHp: 7, status: "alive" },
+  ] };
+  const found = rule([{ kind: "dies", target: "goblin", quote: "The goblin crumples, dead." }], [], live);
+  assert.equal(found.length, 1);
+  assert.match(found[0].detail, /Goblin 1 at 7\/7 HP and Goblin 2 at 3\/7 HP are still up/);
+});
+
+// ---------------------------------------------------------------------------
+// A grapple the prose breaks
+// ---------------------------------------------------------------------------
+
+const { brokenGrapples } = await import("../src/lib/dm/engine-boundary.ts");
+const thrallHeld = { enemies: [{ id: "t1", name: "The thrall in Orsk's face", hp: 13, maxHp: 27, status: "alive", heldBy: "Grusha Ashtusk" }] };
+
+test("a grapple told as broken while the board holds it is a contradiction", () => {
+  for (const sentence of [
+    "The thrall's hands come free of Grusha's grip in a burst of black water and barnacle.",
+    "The thing in Orsk's face strikes Grusha twice with its dagger, one cut opens a shallow wound, the second goes wide, then slips free of her grip and drops to the shingle.",
+    "Vesh's spear goes wide, and the thrall in Orsk's face staggers free of Grusha's grip, bleeding from Ilvane's bolt and still blackened.",
+  ]) {
+    const found = brokenGrapples(sentence, thrallHeld, "english");
+    assert.equal(found.length, 1, sentence);
+    assert.equal(found[0].kind, "hold");
+    assert.match(found[0].detail, /still grappled by Grusha Ashtusk on the board and no escape was rolled/);
+    assert.equal(found[0].clause, sentence);
+  }
+});
+
+test("a grapple that holds, a try and a denial break nothing", () => {
+  for (const sentence of [
+    "It cannot break loose easily, and it cannot reach anyone but her.",
+    "Grusha's hold is true, her axe still on its strap at her feet.",
+    "The thrall strains to pull free of Grusha's grip, legs buckling.",
+    "It is holding her too, and she is holding it.",
+    "Pip slips free of the crowd and comes up beside Grusha.".replace("of the crowd", "past the crowd"),
+    "\"It will slip free of Grusha's grip if she lets it,\" Vesh warns.",
+  ]) {
+    assert.deepEqual(brokenGrapples(sentence, thrallHeld, "english"), [], sentence);
+  }
+});
+
+test("no grapple on the board, or another table language, reads nothing", () => {
+  const free = { enemies: [{ id: "t1", name: "The thrall in Orsk's face", hp: 13, maxHp: 27, status: "alive" }] };
+  const told = "The thrall staggers free of Grusha's grip.";
+  assert.deepEqual(brokenGrapples(told, free, "english"), [], "an escape that was rolled took the hold off the board");
+  assert.deepEqual(brokenGrapples(told, null, "english"), []);
+  assert.deepEqual(brokenGrapples(told, thrallHeld, "german"), []);
 });
 
 console.log(`engine boundary: ${passed} tests passed`);

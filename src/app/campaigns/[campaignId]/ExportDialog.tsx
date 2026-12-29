@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, FileCode, FileText, FileType, Loader2, NotebookText, Printer, X, type LucideIcon } from "lucide-react";
+import { Braces, Download, FileCode, FileText, FileType, Loader2, NotebookText, Printer, X, type LucideIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Dialog } from "@/components/ui/Dialog";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { readLoad, readWrite } from "@/lib/load-state";
 import { useT } from "@/lib/locale";
 import { ui } from "@/lib/ui";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { KitButton, PanelError, TickMark } from "./PanelKit";
 
 // Export the story: one dialog for the whole campaign or one session, every
@@ -19,7 +20,7 @@ import { KitButton, PanelError, TickMark } from "./PanelKit";
 // player's copy holds only what they may see; the GM may take a GM's copy
 // with the secrets marked.
 
-type Format = "html" | "md" | "pdf" | "docx" | "odt";
+type Format = "html" | "md" | "pdf" | "docx" | "odt" | "json";
 type SectionRow = { id: string; title: string; hint: string; count: number };
 type JobView = {
   id: string;
@@ -42,6 +43,7 @@ const FORMATS: Array<{ format: Format; label: string; hint: string; icon: Lucide
   { format: "md", label: "Markdown", hint: "Plain text for notes apps and wikis", icon: NotebookText },
   { format: "docx", label: "Word (.docx)", hint: "To edit in Word", icon: FileText },
   { format: "odt", label: "OpenDocument (.odt)", hint: "To edit in LibreOffice", icon: FileType },
+  { format: "json", label: "Campaign data (.json)", hint: "Party, places and fights, for other programs", icon: Braces },
 ];
 
 // The last format chosen on this device: someone who always wants a PDF
@@ -110,6 +112,13 @@ export function ExportDialog({
     }
   }
 
+  // Campaign data is the whole campaign and picks no sections: one session
+  // leaves it out, and so does a host from before it.
+  const offersData = hostOffers(useCapabilities(), "campaignData") && scope === null;
+  const formats = FORMATS.filter((entry) => entry.format !== "json" || offersData);
+  const picked: Format = format === "json" && !offersData ? "html" : format;
+  const asData = picked === "json";
+
   // What each section holds for this reader, in this scope and copy.
   useEffect(() => {
     if (!open) return;
@@ -157,7 +166,7 @@ export function ExportDialog({
     if (!offer) return;
     const sections = offer.sections.filter((row) => row.count > 0 && !off.has(row.id)).map((row) => row.id);
     try {
-      window.localStorage.setItem(FORMAT_KEY, format);
+      window.localStorage.setItem(FORMAT_KEY, picked);
     } catch {
       // A private window keeps no choice; the default stands.
     }
@@ -167,7 +176,7 @@ export function ExportDialog({
       fetch(`/api/campaigns/${campaignId}/export/jobs`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ format, sections, session: scope, copy }),
+        body: JSON.stringify({ format: picked, sections, session: scope, copy }),
       }),
       t("The export did not start."),
     );
@@ -178,7 +187,7 @@ export function ExportDialog({
     downloaded.current = null;
     watched.current = outcome.payload.job.id;
     setJob(outcome.payload.job);
-  }, [campaignId, copy, format, off, offer, scope, t]);
+  }, [campaignId, copy, off, offer, picked, scope, t]);
 
   const cancel = useCallback(async () => {
     if (!job) return;
@@ -239,16 +248,16 @@ export function ExportDialog({
         <fieldset>
           <legend className="mb-1 text-xs text-stone-400">{t("Format")}</legend>
           <div role="radiogroup" aria-label={t("Format")} className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-            {FORMATS.map((entry) => (
+            {formats.map((entry) => (
               <button
                 key={entry.format}
                 type="button"
                 role="radio"
-                aria-checked={format === entry.format}
+                aria-checked={picked === entry.format}
                 onClick={() => setFormat(entry.format)}
                 className={cn(
                   "motion-press flex min-h-11 items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left transition-colors",
-                  format === entry.format ? "border-amber-400/70 bg-amber-400/10 text-amber-100" : "border-stone-700/60 text-stone-300 hover:border-stone-500",
+                  picked === entry.format ? "border-amber-400/70 bg-amber-400/10 text-amber-100" : "border-stone-700/60 text-stone-300 hover:border-stone-500",
                 )}
               >
                 <entry.icon className="size-4 shrink-0 text-amber-300/80" aria-hidden="true" />
@@ -261,46 +270,52 @@ export function ExportDialog({
           </div>
         </fieldset>
 
-        <fieldset>
-          <legend className="mb-1 text-xs text-stone-400">{t("What goes in")}</legend>
-          {!offer && !error ? (
-            <p className="flex items-center gap-1.5 text-xs text-stone-500">
-              <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> {t("Counting what there is...")}
-            </p>
-          ) : null}
-          <ul className="space-y-1">
-            {filled.map((row) => {
-              const checked = !off.has(row.id);
-              return (
-                <li key={row.id}>
-                  <button
-                    type="button"
-                    role="checkbox"
-                    aria-checked={checked}
-                    onClick={() =>
-                      setOff((current) => {
-                        const next = new Set(current);
-                        if (next.has(row.id)) next.delete(row.id);
-                        else next.add(row.id);
-                        return next;
-                      })
-                    }
-                    className="motion-press flex min-h-11 w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-stone-900/60"
-                  >
-                    <TickMark checked={checked} />
-                    <span className="min-w-0">
-                      <span className={cn("block text-sm", checked ? "text-stone-100" : "text-stone-500")}>
-                        {row.title} <span className="tabular-nums text-xs text-stone-500">{row.count}</span>
+        {asData ? (
+          <p className="text-xs text-stone-400">
+            {t("Holds the party, places, people, portraits, quests, fights and the times the party split up. Never players' names, notes or backstories.")}
+          </p>
+        ) : (
+          <fieldset>
+            <legend className="mb-1 text-xs text-stone-400">{t("What goes in")}</legend>
+            {!offer && !error ? (
+              <p className="flex items-center gap-1.5 text-xs text-stone-500">
+                <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> {t("Counting what there is...")}
+              </p>
+            ) : null}
+            <ul className="space-y-1">
+              {filled.map((row) => {
+                const checked = !off.has(row.id);
+                return (
+                  <li key={row.id}>
+                    <button
+                      type="button"
+                      role="checkbox"
+                      aria-checked={checked}
+                      onClick={() =>
+                        setOff((current) => {
+                          const next = new Set(current);
+                          if (next.has(row.id)) next.delete(row.id);
+                          else next.add(row.id);
+                          return next;
+                        })
+                      }
+                      className="motion-press flex min-h-11 w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-stone-900/60"
+                    >
+                      <TickMark checked={checked} />
+                      <span className="min-w-0">
+                        <span className={cn("block text-sm", checked ? "text-stone-100" : "text-stone-500")}>
+                          {row.title} <span className="tabular-nums text-xs text-stone-500">{row.count}</span>
+                        </span>
+                        <span className="block text-[11px] text-stone-500">{row.hint}</span>
                       </span>
-                      <span className="block text-[11px] text-stone-500">{row.hint}</span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          {empty.length ? <p className="mt-1 px-2 text-[11px] text-stone-500">{t("Nothing yet for: {list}.", { list: empty.map((row) => row.title).join(", ") })}</p> : null}
-        </fieldset>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            {empty.length ? <p className="mt-1 px-2 text-[11px] text-stone-500">{t("Nothing yet for: {list}.", { list: empty.map((row) => row.title).join(", ") })}</p> : null}
+          </fieldset>
+        )}
 
         {error ? <PanelError>{error}</PanelError> : null}
 
@@ -342,12 +357,12 @@ export function ExportDialog({
               <X className="size-3.5" /> {t("Stop")}
             </KitButton>
           ) : (
-            <button type="button" className={cn(ui.btnPrimary, "min-w-36")} disabled={!offer || !chosen.length} onClick={() => void start()}>
+            <button type="button" className={cn(ui.btnPrimary, "min-w-36")} disabled={!offer || (!asData && !chosen.length)} onClick={() => void start()}>
               <Download className="size-4" /> {job?.state === "done" ? t("Export again") : t("Export")}
             </button>
           )}
         </div>
-        {offer && !chosen.length ? <p className="text-right text-[11px] text-stone-500">{t("Tick at least one thing to put in.")}</p> : null}
+        {offer && !asData && !chosen.length ? <p className="text-right text-[11px] text-stone-500">{t("Tick at least one thing to put in.")}</p> : null}
       </div>
     </Dialog>
   );

@@ -20,7 +20,7 @@ import { suite } from "./lib/enforce-harness.mjs";
 const { test, finish } = suite("test-combatant-targets");
 const root = path.resolve(import.meta.dirname, "..");
 const world = await openWorld({ gameSettings: { ttsEnabled: false } });
-const { dmTurnTools } = await import("../src/lib/dm/turn.ts");
+const { dmTurnTools } = await import("../src/lib/dm/turn-tools.ts");
 const { TARGET_PARAMS, namesATarget } = await import("../src/lib/dm/combatant-targets.ts");
 
 // Every parameter path of every tool offered in a fight, nested ones as

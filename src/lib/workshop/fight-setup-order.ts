@@ -32,12 +32,13 @@ export function relockOrder(campaign: Campaign, totals: ReadonlyMap<string, numb
   encounter.turnBudget = null;
   // What the first lock's opening left behind belongs to that order: the
   // enemies it held due (holdForEnemies adds to them, never replaces), the
-  // turns it noted lost.
+  // turns it noted lost, the turn it held for them.
   encounter.legendary = {
     ...encounter.legendary,
     due: [],
     lost: [],
     walked: [],
+    turnStart: undefined,
     acted: undefined,
     handoff: undefined,
     rest: undefined,

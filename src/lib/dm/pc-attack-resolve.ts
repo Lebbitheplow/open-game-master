@@ -5,6 +5,8 @@
 // stages on a player's real dice. Split from pc-attack.ts, which has already
 // refused or paid for everything this rolls; nothing here refuses the attack.
 
+import { takeSeeking } from "@/lib/dm/mt-srd-metamagic";
+import { attackHits } from "@/lib/dm/after-roll-logic";
 import { tranceFloored } from "@/lib/dm/ar-ws-trance-floor";
 import { spendWhisperedName } from "@/lib/dm/genre-gh-names";
 import { noteShift, takeShift } from "@/lib/dm/chronal-shift";
@@ -13,7 +15,7 @@ import { settleAttackDie } from "@/lib/dm/forced-save";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { d20Expression, rollExpression, type RollResult } from "@/lib/dice";
 import type { RollVisibility } from "@/lib/battlemap/fx-plan";
-import { attacksLeft } from "@/lib/dm/action-budget";
+import { attacksLeft, pactSwingOnly } from "@/lib/dm/action-budget";
 import { attackRecord, recordTargetAc, type AttackRecord, type DamageAsk } from "@/lib/dm/attack-record";
 import { hitSwing, judgeSwing, missSwing, type SwingScene } from "@/lib/dm/attack-swing";
 import { landSwingBlow } from "@/lib/dm/attack-blow";
@@ -109,7 +111,14 @@ export function rollPcAttack(plan: AttackPlan, strike: Strike, mote: HeldMote | 
   const scene: SwingScene = { campaign, turn, sheet, enemy, sheets: plan.sheets, sheetsById: plan.sheetsById };
   // Notes written from here on; the plan's own ride the answer before them.
   const notes = context.notes;
-  const thrown = thrownForPlayer ?? shiftedThrow(plan, strike, recordTargetAc(campaign.id, record), record.critRange ?? 20);
+  let thrown = thrownForPlayer ?? shiftedThrow(plan, strike, recordTargetAc(campaign.id, record), record.critRange ?? 20);
+  // Seeking Spell paid before the cast, by a character whose rolls do not wait
+  // on a choice (mt-srd-metamagic.ts).
+  if (!thrownForPlayer && plan.kind === "spell" && !attackHits(thrown, recordTargetAc(campaign.id, record)) && takeSeeking(campaign, sheet.id)) {
+    const missed = thrown.total;
+    thrown = throwToHit(plan, strike);
+    notes.push(`Seeking Spell: the miss (${missed}) is rolled again for ${thrown.total}, and the new roll stands`);
+  }
   const hitOutcome = thrownForPlayer ? thrownForPlayer : settleAttackDie(campaign.id, sheet, thrown, recordTargetAc(campaign.id, record));
   if (hitOutcome !== thrown) {
     notes.push(`spends their Bardic Inspiration die on the miss: ${thrown.total} becomes ${hitOutcome.total}`);
@@ -142,7 +151,7 @@ export function rollPcAttack(plan: AttackPlan, strike: Strike, mote: HeldMote | 
     ...(budget && attacksLeft(budget) > 0 && budget.attacksMade > 0
       ? {
           attacksRemaining: attacksLeft(budget),
-          extraAttack: `${sheet.name} has ${attacksLeft(budget)} more attack${attacksLeft(budget) === 1 ? "" : "s"} this turn: one more entry each in pc_attack's attacks, before ending their turn.`,
+          extraAttack: `${sheet.name} has ${attacksLeft(budget)} more attack${attacksLeft(budget) === 1 ? "" : "s"} this turn${pactSwingOnly(budget) ? ", with the pact weapon" : ""}: one more entry each in pc_attack's attacks, before ending their turn.`,
         }
       : {}),
   });

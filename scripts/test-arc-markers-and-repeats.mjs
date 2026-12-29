@@ -29,7 +29,7 @@ register("./lib/register-alias.mjs", import.meta.url);
 
 const { ARC_MARKER } = await import("../src/lib/dm/tool-text.ts");
 const { withoutAsides } = await import("../src/lib/dm/claims-logic.ts");
-const { repeatsEarlierNarration, tableNarrationParts, withoutToolTalk } = await import("../src/lib/dm/narration-tidy-logic.ts");
+const { freshPartOfRepeat, repeatsEarlierNarration, tableNarrationParts, withoutToolTalk } = await import("../src/lib/dm/narration-tidy-logic.ts");
 const { createStreamingArtifactFilter } = await import("../src/lib/story-prompt.ts");
 const { customRollIsCheck } = await import("../src/lib/dm/rolls.ts");
 const { buildOneShotDirective } = await import("../src/lib/dm/director-logic.ts");
@@ -40,6 +40,7 @@ const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { insertCampaignMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const { getDmTurn } = await import("../src/lib/db/dm-turns.ts");
+const { DECIDE_NOW_NOTE } = await import("../src/lib/dm/model-tuning-logic.ts");
 const { startDmTurn, MAX_MODEL_CALLS } = await import("../src/lib/dm/turn.ts");
 
 let passed = 0;
@@ -65,6 +66,9 @@ const DEAL =
   "The survivor nods eagerly, relief washing over his face. He steps closer, still clutching his crude knife, his eyes scanning the shadows of the corridor. You hold the journal, feeling its worn cover beneath your fingers.";
 const NARRATION =
   "The journal's last pages are a list of names in a cramped hand, each one crossed out but the final three. A loose page slips free and drifts to the stone. What do you do?";
+
+// What a rescue adds after an earlier passage said again.
+const AFTER_LOOT = "Behind you the survivor stirs, and somewhere above the temple's old bell gives one dull note that no wind could have rung.";
 
 // Issue 1095's passage, as the table read it: the beat's end noted in bold
 // where the complete_beat call belonged, the secret plan's line word for word.
@@ -159,12 +163,16 @@ let script = [];
 let calls = 0;
 let requests = [];
 let sheetId = "";
-function sse(res, deltas) {
+// Varied, so the loop guard leaves it be: a thought that ran on, not one that
+// went round.
+const thought = (length, from = 0) =>
+  Array.from({ length }, (_, i) => `Thought ${from + i}: the ${["gate", "hinge", "rust", "draft", "drip", "stone", "moss", "key"][i]} matters ${(from + i) * 7} ways, and is it told before the roll or after? `).join("");
+function sse(res, deltas, finish = "stop") {
   res.writeHead(200, { "Content-Type": "text/event-stream" });
   for (const delta of deltas) {
     res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta, finish_reason: null }] })}\n\n`);
   }
-  res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: "stop" }] })}\n\n`);
+  res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: finish }] })}\n\n`);
   res.end("data: [DONE]\n\n");
 }
 const toolCall = (name, args) => ({
@@ -189,10 +197,18 @@ const server = http.createServer((req, res) => {
       sse(res, []);
     } else if (reply === "loot") {
       sse(res, [{ content: LOOT }]);
+    } else if (reply === "loot-roll") {
+      sse(res, [{ content: `${LOOT}\n\n[roll:perception]` }]);
     } else if (reply === "journal") {
       sse(res, [{ content: JOURNAL_SCENE }]);
     } else if (reply === "ledger") {
       sse(res, [{ content: LEDGER_SCENE }]);
+    } else if (reply === "loot-and-more") {
+      sse(res, [{ content: `${LOOT}\n\n${AFTER_LOOT}` }]);
+    } else if (reply === "cut-mid-thought") {
+      sse(res, [{ reasoning_content: thought(8) }], "length");
+    } else if (reply === "thinks-on") {
+      sse(res, Array.from({ length: 40 }, (_, i) => ({ reasoning_content: thought(8, i * 8) })));
     } else if (reply === "unknown-tool") {
       sse(res, [toolCall("dance_wildly", { style: "jig" })]);
     } else if (reply === "custom-dex") {
@@ -318,13 +334,66 @@ await check("issue 942: the tools-closed narration that copies an earlier passag
   assert.equal(result.dm.filter((m) => m.content === LOOT).length, 1, "the copy was never posted");
 });
 
-await check("issue 942: a rescue that copies twice stops the turn for a retry, with nothing posted", async () => {
+await check("freshPartOfRepeat keeps a new tail of a copy and nothing of a whole copy", () => {
+  const tail = "Du schließt die Tür der Scheune hinter dir ab, und der Riegel fällt mit einem dumpfen Klack in die Halterung, während draußen der Wind auffrischt.";
+  assert.equal(freshPartOfRepeat(LOOT, [LOOT]), "");
+  assert.equal(freshPartOfRepeat(`${LOOT}\n\n${tail}`, [LOOT]), tail);
+  assert.equal(freshPartOfRepeat(`${LOOT}\n\nKurz.`, [LOOT]), "");
+});
+
+await check("a rescue that copies twice is no error for the player: the copy is never posted and the table reads a plain line, the turn done", async () => {
   const result = await run("Rescue copies twice", ["empty", "empty", "loot", "loot"]);
   assert.equal(result.calls, 4, "one more ask, no loop");
   assert.equal(result.dm.filter((m) => m.content === LOOT).length, 1, "the copy was never posted");
-  const notice = result.messages.find((m) => m.authorType === "system" && /repeated an earlier passage/.test(m.content));
-  assert.ok(notice, "the table is told why");
-  assert.equal(getDmTurn(notice.dmTurnId)?.status, "failed", "the turn can be retried");
+  assert.ok(!result.messages.some((m) => m.authorType === "system" && /repeated an earlier passage|ran into a problem/.test(m.content)), "no error banner for a repeat");
+  assert.ok(result.dm.length > 4 && result.newest.trim().length > 0 && result.newest !== LOOT, `the table is answered: ${result.newest}`);
+});
+
+await check("a copy a correction held back is not posted either when the rescue copies too", async () => {
+  const result = await run("Held copy", ["loot-roll", "empty", "empty", "loot", "loot"]);
+  assert.ok(asked(result.requests[1], /wrote a roll as text/), "the first copy was held back for its written roll");
+  assert.equal(result.calls, 5, "no call beyond the rescue's second ask");
+  assert.equal(result.dm.length, 5, "the turn is answered");
+  assert.ok(!result.newest.includes("The key glints in the moonlight"), `got: ${result.newest}`);
+  assert.ok(result.newest.trim().length > 0, "with a line of its own");
+});
+
+// The rescue beside the first draft a correction held back and the thinking
+// cap: each has its own way to answer a turn that came back empty, and the
+// table reads one of them, once.
+const postedNow = (result) => result.dm.slice(4).map((m) => m.content).join("\n\n");
+const once = (whole, part) => assert.equal(whole.split(part).length - 1, 1, `not told once: ${part.slice(0, 40)}`);
+
+await check("a rescue that only copies leaves the held-back draft standing, once, with no call more", async () => {
+  const result = await run("Draft, then copies", ["journal", "empty", "empty", "loot", "loot"]);
+  assert.equal(result.calls, 5, "the held-back draft cost a call");
+  assert.equal(postedNow(result), JOURNAL_CLEAN, "the table does not read the draft, and only it");
+});
+
+await check("the new part of a rescue's second copy and the held-back draft are each told once, the copy never", async () => {
+  const result = await run("Draft, then a copy with more", ["journal", "empty", "empty", "loot", "loot-and-more"]);
+  assert.equal(result.calls, 5);
+  const posted = postedNow(result);
+  once(posted, AFTER_LOOT);
+  assert.ok(posted.split("With the journal secured").length <= 2, "the draft is told twice");
+  assert.ok(!posted.includes("You crouch beside the massive corpse"), "the copy was posted");
+});
+
+await check("a reply cut mid-thought, then a draft held back, then a rescue that copies: one narration, no call more than each asks", async () => {
+  const result = await run("Cap, draft, copy", ["cut-mid-thought", "journal", "empty", "loot", "narrate"]);
+  assert.equal(result.calls, 5);
+  const posted = postedNow(result);
+  once(posted, NARRATION);
+  assert.ok(posted.split("With the journal secured").length <= 2, "the draft is told twice");
+  assert.ok(!posted.includes("You crouch beside the massive corpse"), "the copy was posted");
+});
+
+await check("a rescue that thinks past the cap is cut and decides, and its copy is still asked for anew", async () => {
+  const result = await run("Rescue thinks on", ["empty", "empty", "thinks-on", "loot", "narrate"]);
+  assert.equal(postedNow(result), NARRATION);
+  assert.equal(result.calls, 5, "one ask for the thought, one for the copy");
+  assert.ok(asked(result.requests[4], /repeated one of your earlier narrations/), "the copy was not named");
+  assert.equal(result.requests[4].messages.filter((m) => m.content === DECIDE_NOW_NOTE).length, 1, "the note to decide is not there once");
 });
 
 await check("issue 942: a forced last call that copies an earlier passage gets the narration asked for anew", async () => {

@@ -535,6 +535,7 @@ export const PARTY_ADJUDICATIONS: CatalogEntry[] = [
       { name: "from", label: "A wizard copies it from", kind: "select", options: [
           { value: "scroll", label: "A spell scroll they carry" },
           { value: "book", label: "Another spellbook or a teacher" },
+          { value: "own", label: "Their own book, into a spare", host: "spareBook" },
         ],
         help: "From a scroll, the server rolls their Intelligence (Arcana) check against 10 + the spell's level, and the scroll is used up either way.",
         host: { feature: "scrollCopy" },

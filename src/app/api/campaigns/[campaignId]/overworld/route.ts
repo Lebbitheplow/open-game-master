@@ -29,9 +29,13 @@ import {
   setOverworldParty,
   setOverworldPaths,
   setOverworldPins,
+  paintOverworldKingdoms,
   paintOverworldTerrain,
+  restoreKingdomLand,
+  setOverworldKingdom,
 } from "@/lib/db/overworld";
 import { OVERWORLD_SIZE_LIMITS } from "@/lib/overworld/features";
+import { KINGDOM_LIMITS } from "@/lib/overworld/kingdoms";
 import { normalizeOverworldParams } from "@/lib/overworld/logic";
 import { isUploadedImagePath } from "@/lib/uploads";
 import {
@@ -136,6 +140,25 @@ const patchSchema = z.object({
     )
     .max(MAX_STROKES)
     .optional(),
+  // The kingdoms of the map (issue 1590, src/lib/overworld/kingdoms.ts): one
+  // made (no id) or renamed, one taken off, a brush pass over the land they
+  // hold ("." gives land up), and the land put back as an undo sends it.
+  kingdom: z.object({ id: z.string().length(1).optional(), name: z.string().trim().min(1).max(KINGDOM_LIMITS.nameLength) }).optional(),
+  dropKingdom: z.string().length(1).optional(),
+  kingdomStrokes: z
+    .array(
+      z.object({
+        x: z.number(),
+        y: z.number(),
+        kingdom: z.string().length(1),
+        radius: z.number().int().min(0).max(MAX_BRUSH_RADIUS).optional(),
+      }),
+    )
+    .max(MAX_STROKES)
+    .optional(),
+  // The stroke claims water as well as land.
+  kingdomSea: z.boolean().optional(),
+  kingdomGrid: z.string().max(OVERWORLD_SIZE_LIMITS.maxWidth * OVERWORLD_SIZE_LIMITS.maxHeight).optional(),
   // Places the DM knows about but the party has not reached: they render as
   // ghost markers until someone walks in.
   places: z
@@ -238,6 +261,20 @@ export async function PATCH(
   }
   if (patch.labels) {
     setOverworldLabels(campaignId, patch.labels, realmId);
+  }
+  const claims = [
+    patch.kingdom ? () => setOverworldKingdom(campaignId, patch.kingdom!, realmId) : null,
+    patch.dropKingdom ? () => setOverworldKingdom(campaignId, { drop: patch.dropKingdom! }, realmId) : null,
+    patch.kingdomStrokes?.length
+      ? () => paintOverworldKingdoms(campaignId, { strokes: patch.kingdomStrokes!, sea: patch.kingdomSea }, realmId)
+      : null,
+    patch.kingdomGrid !== undefined ? () => restoreKingdomLand(campaignId, patch.kingdomGrid!, realmId) : null,
+  ];
+  for (const claim of claims) {
+    const claimed = claim?.();
+    if (claimed && "error" in claimed) {
+      return Response.json({ error: claimed.error }, { status: 400 });
+    }
   }
   if (patch.places) {
     const added = patch.places.flatMap((place) => {

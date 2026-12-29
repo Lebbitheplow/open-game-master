@@ -43,7 +43,7 @@ export function LoreEntryActions({
         <HandoutDialog
           open
           onOpenChange={setHandout}
-          verdict={loreHandout(entry, entry.imagePath)}
+          verdict={loreHandout({ ...entry, body: entry.playerBody ?? entry.body }, entry.imagePath)}
           onShow={
             onShow
               ? () => {

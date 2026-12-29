@@ -12,6 +12,10 @@ import { suite } from "./lib/enforce-harness.mjs";
 import { aiEngine, call, fakeModel, reply, settleQueue } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-enforce-forced-march-asked");
+// The whole hours on the clock since `from`. A scene out of a fight takes a
+// few minutes by itself (src/lib/dm/scene-time.ts, arc run 2026-12-26 #27);
+// what these measure is the hours a march passed, or did not.
+const marched = (world, from) => Math.floor((getClock(world.campaignId).instant - from) / 60) * 60;
 const { getClock, setClockInstant } = await import("../src/lib/db/clock.ts");
 const model = await fakeModel();
 
@@ -41,7 +45,7 @@ await test("the AI's leg past 8 hours of marching today is refused and nothing m
   assert.match(refused.result.error, /forced march/);
   assert.match(refused.result.error, /marched 8 hours today/);
   assert.equal(refused.result.retry, true);
-  assert.equal(getClock(world.campaignId).instant, clock, "the clock did not move");
+  assert.equal(marched(world, clock), 0, "the clock did not move");
   assert.equal(world.sheet(kara.id).exhaustion ?? 0, 0, "no exhaustion");
   // The day's 8 hours are marched: the choice is to camp or to push on, with
   // no shorter leg between them.
@@ -65,7 +69,7 @@ await test("the same leg sent again in the reply is refused again, and marches o
   await model.turn(world, "Kara marschiert zurück zum Grenzposten.", kara.id, kara.userId);
   const again = model.results(model.requests[2]).at(-1);
   assert.match(String(again.result.error ?? ""), /forced march/, "the players have not been asked yet");
-  assert.equal(getClock(world.campaignId).instant, clock, "the clock did not move");
+  assert.equal(marched(world, clock), 0, "the clock did not move");
   model.script([
     reply({ calls: [call("travel", { hours: 2, pace: "normal", reason: "back to the outpost" })] }),
     reply({ text: "Kara presst weiter durch die Dämmerung." }),
@@ -76,7 +80,7 @@ await test("the same leg sent again in the reply is refused again, and marches o
   const [pushed] = model.results(model.requests[1]);
   assert.equal(pushed.result.ok, true, JSON.stringify(pushed.result));
   assert.equal(pushed.result.forcedMarch, true);
-  assert.equal(getClock(world.campaignId).instant, clock + 120, "the two hours passed");
+  assert.equal(marched(world, clock), 120, "the two hours passed");
 });
 
 // The answer is for the march as it stood: once the party camped or the
@@ -199,10 +203,10 @@ await test("after a failed save halts the march, the players' word to push on ma
   assert.equal(halted.result.hoursAsked, 3);
   assert.match(halted.result.note, /1 hour of the road is left/);
   assert.match(halted.result.note, /ask the players whether they camp \(take_rest\) or push on/);
-  assert.equal(getClock(world.campaignId).instant, clock + 120, "two hours were marched");
+  assert.equal(marched(world, clock), 120, "two hours were marched");
   assert.equal(world.sheet(kara.id).exhaustion, 1);
   assert.match(String(model.results(model.requests[2]).at(-1).result.error ?? ""), /forced march/, "the hour left, sent in the same reply, waits on the players");
-  assert.equal(getClock(world.campaignId).instant, clock + 120);
+  assert.equal(marched(world, clock), 120);
   // Their answer is their word: the hour left marches, unasked.
   model.script([reply({ calls: [call("travel", { hours: 1, pace: "normal" })] }), reply({ text: "Der Grenzposten kommt in Sicht." })]);
   world.dice(20);
@@ -210,7 +214,7 @@ await test("after a failed save halts the march, the players' word to push on ma
   world.clearDice();
   const [last] = model.results(model.requests[1]);
   assert.equal(last.result.ok, true, JSON.stringify(last.result));
-  assert.equal(getClock(world.campaignId).instant, clock + 180);
+  assert.equal(marched(world, clock), 180);
 });
 
 await test("a journey of days stops at the forced march a failed save halted, with no night camped", async () => {
@@ -225,7 +229,7 @@ await test("a journey of days stops at the forced march a failed save halted, wi
   assert.equal(journey.result.legs.length, 1);
   assert.equal(journey.result.nights.length, 0);
   assert.match(journey.result.note, /^The journey stopped on day 1 of 2: Forced march halted/);
-  assert.equal(getClock(world.campaignId).instant, clock + 60, "the one hour marched");
+  assert.equal(marched(world, clock), 60, "the one hour marched");
 });
 
 // A seat on its own dice: the leg parks on the player's save and is run
@@ -251,13 +255,13 @@ await test("a seat that rolls its own dice marches once its save lands", async (
   await ai.invoke("travel", { hours: 1, pace: "normal" });
   const [waiting] = listOpenPendingRolls(world.campaignId).filter((pending) => pending.userId === kara.userId && pending.parkedFor === "real_dice");
   assert.ok(waiting, "the ninth hour's save waits on the seat's own die");
-  assert.equal(getClock(world.campaignId).instant, clock, "nothing moves while it waits");
+  assert.equal(marched(world, clock), 0, "nothing moves while it waits");
   world.signIn({ id: kara.userId });
   const submit = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
   const landed = await route(submit, "POST", { dice: [15] }, { campaignId: world.campaignId, pendingRollId: waiting.id });
   assert.equal(landed.status, 200, JSON.stringify(landed.json));
   await settleQueue(world.campaignId);
-  assert.equal(getClock(world.campaignId).instant, clock + 60, "the hour was marched on the die the player rolled");
+  assert.equal(marched(world, clock), 60, "the hour was marched on the die the player rolled");
   assert.equal(world.sheet(kara.id).exhaustion ?? 0, 0);
 });
 

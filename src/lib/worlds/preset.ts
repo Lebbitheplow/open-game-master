@@ -15,7 +15,7 @@ import type { WorldPack } from "@/lib/worlds/types";
 // `realmFlavor` is the line a realm of several carries (issue 1352): what
 // the land the party stands in looks and feels like, set only while they are
 // there (settingInRealm below).
-export type SettingRef = { genre: string; worldPack?: string; realmFlavor?: string };
+export type SettingRef = { genre: string; worldPack?: string; realmFlavor?: string; levelUp?: boolean };
 
 // The setting of the realm the party stands in (issue 1352): a realm that
 // carries a world pack of its own plays in that pack, on the pack's own base

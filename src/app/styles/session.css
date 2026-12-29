@@ -264,6 +264,13 @@ button:hover > .rail-glyph { filter: none; opacity: 1; }
   background: linear-gradient(90deg, transparent, rgba(212, 171, 58, 0.35));
 }
 .session-sysline::after { scale: -1 1; }
+/* A system line arrives as the narration and the players' lines do: it is
+   how a purchase at the counter, a stash move or a turn passing reaches the
+   rest of the table, and it used to pop in with no motion at all. */
+.session-sysline { animation: fade-up var(--dur-move) var(--ease-settle) both; }
+@media (prefers-reduced-motion: reduce) {
+  .session-sysline { animation: none; }
+}
 
 /* The "Previously" recap that opens a session: a card at narration weight,
    upright and as bright as the story, where the faint italic of a system
@@ -824,4 +831,41 @@ html[data-effects="low"] .dice-tray-result-fresh[data-crit="nat1"] { animation: 
 .session-transcript {
   padding-top: var(--session-hold-clear-story, 0px);
   transition: padding-top var(--dur-move, 260ms) var(--ease-settle, ease-out);
+}
+
+/* Ask the GM open on a phone: the question box and Ask stay on the screen.
+   The panel never gave way, so on a short phone they lay under the tab bar,
+   and under the keyboard on every phone; a table without a fight could not
+   even scroll to them. The dock and its panel step aside (display: contents),
+   so their parts share the column with the story and the Hand: the Hand gives
+   way first, down to its name as it does for a keyboard, then the list of
+   answers, and the question never does. The rest of the desk keeps its height:
+   when the desk gave way as one, the round and its End turn were cut in half.
+   The story keeps about three lines. */
+@media (max-width: 639px) {
+  .cine-chat [data-ask-dock][data-open], .cine-chat [data-ask-dock][data-open] > div { display: contents; }
+  .cine-chat [data-ask-dock][data-open] > button { flex: none; border-top: 1px solid var(--color-stone-900); }
+  .cine-chat [data-ask-dock][data-open] [data-ask-list] { flex: 0 1 auto; min-height: 0; max-height: 11.75rem; overscroll-behavior: contain; }
+  .cine-chat [data-ask-dock][data-open] form { flex: none; }
+  .cine-chat:has([data-ask-dock][data-open]) { overflow-x: hidden; overflow-y: auto; }
+  .cine-chat:has([data-ask-dock][data-open]) > .session-transcript { min-height: 4.5rem; }
+  .cine-chat:has([data-ask-dock][data-open]) .session-desk { flex-shrink: 0; }
+  .cine-chat:has([data-ask-dock][data-open]) .session-desk:has(.hand) > div > .session-compose-hand > .session-hand-host > .hand { max-height: 1.25rem; }
+}
+/* Too short for both boxes: the strips over the row (an offer), the round, the
+   Hand and the message box stand down until Ask is closed. They stay mounted,
+   so a draft is kept. */
+@media (max-width: 639px) and (max-height: 799px) {
+  .cine-chat:has([data-ask-dock][data-open]) .session-desk,
+  .cine-chat .session-compose-support:has(> [data-ask-dock][data-open]) > :not([data-ask-dock]) { display: none; }
+}
+/* The smallest phones, and a keyboard over the question: the tab bar, then
+   the header, stand down too, as they do for the message box (hand.css). By the height alone, not the focus: a tap on a chip
+   must not move the page under the finger. */
+@media (max-width: 639px) and (max-height: 620px) {
+  .theme-table.cine-stage:has(.cine-chat [data-ask-dock][data-open]) .cine-bottombar { display: none; }
+  .cine-chat:has([data-ask-dock][data-open]) > .session-transcript { min-height: 0; }
+}
+@media (max-width: 639px) and (max-height: 500px) {
+  .theme-table.cine-stage:has(.cine-chat [data-ask-dock][data-open]) .cine-header { display: none; }
 }

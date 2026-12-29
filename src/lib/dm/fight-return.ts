@@ -160,7 +160,8 @@ export function putBackInFight(campaign: Campaign, enemyId: string): { name: str
     }
     standAgain(campaign, enemy, removal);
     const now = getActiveEncounter(campaign.id) ?? fight;
-    const seated = seatBack(now, enemyId, traces, entryFor(now, enemy, removal));
+    // The pass that walked past it is over once the pointer has moved on.
+    const seated = seatBack(now, enemyId, sameTurn ? traces : { ...traces, walked: undefined }, entryFor(now, enemy, removal));
     unseatLedMounts(seated);
     saveFight(seated);
     forgetRemoval(removal.id);

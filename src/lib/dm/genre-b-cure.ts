@@ -29,6 +29,7 @@ import { resolveFormula } from "@/lib/srd/authored-effects";
 import { holdsFeature } from "@/lib/srd/feature-names";
 import { spendHitDice } from "@/lib/dm/hit-dice";
 import type { Formula } from "@/lib/srd/authored-effects-types";
+import { hitDiceLeft } from "@/lib/srd/hit-dice-left";
 
 export type CureDoes = { kind: "cure"; ends: string[]; rangeFt: number; every?: boolean; exhaustion?: number };
 
@@ -120,8 +121,7 @@ export function genreDraught(ctx: SpendContext, does: DraughtDoes): ToolError | 
 // (src/lib/dm/hit-dice.ts spendHitDice), so a sheet with none left is refused
 // before the use is paid.
 export function genreHitDie(ctx: SpendContext): ToolError | { result: Record<string, unknown> } {
-  const left = Math.max(0, ctx.sheet.hitDice.total - ctx.sheet.hitDice.spent);
-  if (left < 1) {
+  if (hitDiceLeft(ctx.sheet) < 1) {
     return { error: `${ctx.sheet.name} has no hit dice left to spend; they come back with a long rest. Nothing was spent.`, refused: "rules" };
   }
   const out = spendHitDice({ campaign: ctx.campaign, turnId: ctx.turnId, sheetId: ctx.sheet.id, requested: 1, songDie: null, reason: ctx.spend.name, requestedBy: "dm" });

@@ -116,7 +116,7 @@ export function optionsForPending(
     const bought: AfterRollId[] = record.luck ? ["lucky"] : [];
     const ac = recordTargetAc(pending.campaignId, record);
     const critRange = record.critRange ?? 20;
-    const own = done.kept ? [] : afterAttackOptions(sheet, { outcome, ac, critRange, spent: [...spent, ...bought], reactionFree, melee: record.melee === true && record.ranged !== true, weapon: record.weaponAttack === true, wrathDice: rollsWrathDice(record.damageExpression, record.damageType, record.riders), swing: swingFacts(pending.campaignId, sheet, record) });
+    const own = done.kept ? [] : afterAttackOptions(sheet, { outcome, ac, critRange, spent: [...spent, ...bought], reactionFree, melee: record.melee === true && record.ranged !== true, weapon: record.weaponAttack === true, spell: record.kind === "spell", wrathDice: rollsWrathDice(record.damageExpression, record.damageType, record.riders), swing: swingFacts(pending.campaignId, sheet, record) });
     const allies = allyChoicesFor(pending.campaignId, sheet, { kind: "attack", outcome, ac, critRange, weapon: record.weaponAttack === true }, done);
     return [...own, ...allies];
   }
@@ -237,7 +237,7 @@ function payRow(campaign: Campaign, row: AfterRollRow, giver: CharacterSheet): b
     }
   } else if (row.cost === "channel_divinity") {
     if (!spendFeatureUse(campaign, giver.id, CHANNEL_DIVINITY, `Channel Divinity: ${row.feature}`, "player")) return false;
-  } else if (!spendFeatureUse(campaign, giver.id, row.counter!, row.feature, "player")) {
+  } else if (!spendFeatureUse(campaign, giver.id, row.counter!, row.feature, "player", row.price ?? 1)) {
     return false;
   }
   if (encounter) {

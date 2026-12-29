@@ -38,6 +38,7 @@ const NO_MAP: Row = {
   notes: "",
   paths_json: "[]",
   labels_json: "[]",
+  kingdoms_json: "",
   backdrop_path: "",
 };
 
@@ -216,7 +217,7 @@ function writeMap(campaignId: string, realmId: string, from: Row, anchors: strin
   getDatabase()
     .prepare(
       `UPDATE realms SET seed = ?, width = ?, height = ?, terrain = ?, anchors_json = ?, pins_json = ?, params_json = ?,
-         party_xy_json = '', notes = ?, paths_json = ?, labels_json = ?, backdrop_path = ?, updated_at = ?
+         party_xy_json = '', notes = ?, paths_json = ?, labels_json = ?, kingdoms_json = ?, backdrop_path = ?, updated_at = ?
        WHERE campaign_id = ? AND id = ?`,
     )
     .run(
@@ -230,6 +231,7 @@ function writeMap(campaignId: string, realmId: string, from: Row, anchors: strin
       String(from.notes ?? ""),
       String(from.paths_json ?? "[]"),
       String(from.labels_json ?? "[]"),
+      String(from.kingdoms_json ?? ""),
       // A file under public/uploads both campaigns read, as a prepared
       // map's backdrop travels.
       String(from.backdrop_path ?? ""),

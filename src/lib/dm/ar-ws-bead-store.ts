@@ -21,6 +21,7 @@ import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
 import { writeCharges } from "@/lib/dm/item-charges";
+import { rewriteStash } from "@/lib/dm/party-stash";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { EquipmentItem } from "@/lib/schemas/sheet";
 import { BEAD_MAX_LEVEL, BEAD_MINUTES, beadName, freeRowName, isBead, withoutFadedBeads } from "@/lib/srd/ar-ws-conjured";
@@ -73,5 +74,7 @@ export function fadeBeads(campaignId: string, now: number): string[] {
     patchSheetAudited(campaignId, sheet.id, { equipment: kept }, { kind: "use_item", reason: "an Arcane Abeyance bead's hour ran out", delta: { faded: gone } });
     faded.push(...gone.map((name) => `${sheet.name}: ${name}`));
   }
+  const spent = rewriteStash(campaignId, (row) => (withoutFadedBeads([row], now) ? null : row));
+  faded.push(...spent.map((row) => `The shared pack: ${row.name}`));
   return faded;
 }

@@ -73,6 +73,8 @@ import { boardHudGates } from "@/lib/battlemap/hand-hud";
 import { effectiveMaxHp } from "@/lib/dm/condition-logic";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import { TurnHoldNote, turnHeldLine, useTurnHeld } from "@/app/campaigns/[campaignId]/TurnHoldNote";
+import { TurnAnsweringNote, turnAnsweringLine, useTurnAnswering } from "@/app/campaigns/[campaignId]/TurnAnswering";
+import { TURN_END_RULE } from "@/lib/dm/turn-end-reason-logic";
 import type { CameraEvent, SceneState } from "@/lib/scene/state";
 import { SkyLayer } from "@/components/SkyLayer";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -134,13 +136,16 @@ const PING_MS = 2600;
 const NO_FX: FxEvent[] = [];
 const NOOP = () => {};
 // The turn's own buttons in the board's corner: End turn, and Undo move beside
-// it. A finger's height on a narrow board, the old size where there is room.
+// it. After a walk on a phone they ran from one edge of the map to the other,
+// over the squares a finger needs: there Undo is its arrow alone, a finger's
+// square, and the old size returns where the board is wide (@md).
 const TURN_BUTTON =
-  "motion-press min-h-10 rounded-lg border border-[rgba(107,99,148,0.5)] bg-[rgba(13,11,28,0.9)] px-3 py-1.5 text-[#e9e6f4] shadow-elev-1 hover:border-[rgba(212,171,58,0.6)] hover:text-[#f9ecc8] disabled:opacity-50 @md:min-h-0";
+  "motion-press size-10 shrink-0 justify-center rounded-lg border border-[rgba(107,99,148,0.5)] bg-[rgba(13,11,28,0.9)] p-0 text-[#e9e6f4] shadow-elev-1 hover:border-[rgba(212,171,58,0.6)] hover:text-[#f9ecc8] disabled:opacity-50 @md:size-auto @md:min-h-0 @md:px-3 @md:py-1.5";
 // End turn is the one gold button on a board: it is what a turn comes to, and
 // no card or banner beside the board repeats it (SessionView.tsx boardEndsTurn).
+// On a phone it breaks into two lines so the map stays in view.
 const END_TURN_BUTTON =
-  "board-endturn-key motion-press theme-key theme-key-primary min-h-10 rounded-lg border px-4 py-1.5 shadow-elev-2 disabled:opacity-50";
+  "board-endturn-key motion-press theme-key theme-key-primary min-h-10 shrink-0 rounded-lg border px-2 py-0.5 shadow-elev-2 disabled:opacity-50 @md:px-4 @md:py-1.5";
 
 // `refId` and `name` only when the token is a mounted pair's and the one
 // the dial is working on is the mount under its rider.
@@ -438,6 +443,8 @@ export function BattleMapPanel({
   const [endingTurn, setEndingTurn] = useState(false);
   // The End Turn is in and the move waits on a watcher's stop (turn-hold.ts).
   const turnHeld = useTurnHeld(encounter);
+  // The acting hero's own move is still with the GM (TurnAnswering.tsx).
+  const turnAnswering = useTurnAnswering(encounter?.acting?.id);
   const turnKey = view.turn ? `${view.turn.tokenId}:${view.turn.round}` : "";
   const [seenTurn, setSeenTurn] = useState(turnKey);
   const [bannerKey, setBannerKey] = useState<string | null>(null);
@@ -1386,7 +1393,7 @@ export function BattleMapPanel({
     hint: [hudHint ?? (handAim?.active ? t("Choose the card's target on the board or in your hand, then play the card.") : cameraLocked ? t("The DM is steering the view") : boardHintText(t, { canDirect, tool, teleporting: Boolean(teleporting), held: Boolean(held), liveOrigin: Boolean(liveOrigin), pointing, drawing, targeting: Boolean(targeting), canMove, moveAimed: Boolean(livePending), scene, budgetLeft: view.budgetLeft, hasToken: Boolean(view.myTokenId) })), moveModeHint(t, moveMode, view.moves), areaAim.hint].filter(Boolean).join("\n"),
     notices: [...moveNotes.notes.map(note => note.text), ...(fieldRoll ? [fieldRoll.label] : []), ...(handStatus?.notice ? [handStatus.notice] : []), ...(areaAim.caught.length ? [t("Area catches: {names}", { names: areaAim.caught.join(", ") })] : []), ...(liveMeasure?.caught.length ? [t("Measured: {names}", { names: liveMeasure.caught.map(entry => entry.name).join(", ") })] : [])], error, pending: busy || endingTurn || Boolean(handStatus?.sending),
     controls: prompt && tokensById.has(prompt.tokenId) ? [{ id: "prompt-submit", label: t("Apply"), disabled: null }, { id: "prompt-cancel", label: t("Cancel input"), disabled: null }] : [
-      ...(myTurn && !scene && !targeting ? [{ id: "end-turn" as const, label: t("End turn"), disabled: endingTurn ? t("Ending turn…") : turnHeld ? turnHeldLine(turnHeld, true, t) : null }] : []),
+      ...(myTurn && !scene && !targeting ? [{ id: "end-turn" as const, label: t("End turn"), disabled: endingTurn ? t("Ending turn…") : turnHeld ? turnHeldLine(turnHeld, true, t) : turnAnswering ? turnAnsweringLine(t) : null }] : []),
       ...(undoFeet !== null && !targeting ? [{ id: "undo-move" as const, label: t("Undo {feet} ft", { feet: undoFeet }), disabled: null }] : []),
       ...(!cameraLocked ? [{ id: "fit" as const, label: t("Fit board"), disabled: null }] : []),
       ...(canDirect ? [{ id: "camera-pull" as const, label: t("Bring everyone here"), disabled: null }, { id: "camera-lock" as const, label: t("Lock view"), disabled: null }, { id: "camera-free" as const, label: t("Free view"), disabled: null }] : []),
@@ -1799,6 +1806,15 @@ export function BattleMapPanel({
           // The maximum the engine heals to: exhaustion 4 halves it, an
           // Amulet of Health raises it (condition-logic.ts effectiveMaxHp).
           hp={mySheet ? { current: mySheet.currentHp, max: effectiveMaxHp(mySheet) } : null}
+          // The order above the board names the turn already, and the enlarged
+          // tabletop's title does not (its heading says the round), so it keeps
+          // the heading.
+          headed={!orderAbove || expanded}
+          // Above the board the order is not in the margin the pips and the
+          // plate step under, and only there does the GM's timer at the top
+          // centre push the HUD down.
+          crowded={!orderAbove}
+          timed={orderAbove && Boolean(tableTimer)}
         />
       ) : null}
       {!scene && bannerKey ? (
@@ -1830,7 +1846,7 @@ export function BattleMapPanel({
           a row along the bottom when a column would not fit (board.css). */}
       <div className="board-corner">
       {myTurn && !scene && !targeting ? (
-        <div data-native-board-occluder className="board-endturn absolute bottom-2 right-11 z-10 flex items-center gap-1.5">
+        <div data-native-board-occluder className="board-endturn absolute bottom-2 right-11 z-10 flex items-center gap-2 @md:gap-1.5">
           {/* Beside End turn, as a tactics game offers the step back before
               the unit acts: only while the last walk can be taken back. */}
           {undoFeet !== null ? (
@@ -1843,19 +1859,23 @@ export function BattleMapPanel({
               className={cn(TURN_BUTTON, "motion-pop inline-flex items-center gap-1.5")}
             >
               <Undo2 className="size-3.5" aria-hidden="true" />
-              <span className="board-undo-word block font-display text-[10px] font-semibold uppercase tracking-[0.16em]">{t("Undo move")}</span>
+              <span className="board-undo-word hidden font-display text-[10px] font-semibold uppercase tracking-[0.16em] @md:block">{t("Undo move")}</span>
             </button>
           ) : null}
           <button
             type="button"
             onClick={() => void endTurn()}
-            disabled={endingTurn || Boolean(turnHeld)}
-            aria-busy={turnHeld ? true : undefined}
+            disabled={endingTurn || Boolean(turnHeld) || turnAnswering}
+            aria-busy={turnHeld || turnAnswering ? true : undefined}
+            title={t(TURN_END_RULE)}
             className={END_TURN_BUTTON}
           >
-            <span className="block font-display text-xs font-semibold uppercase tracking-[0.12em]">{turnHeld ? t("Ending turn…") : t("End turn")}</span>
+            {/* Its longest word and no less than 6.2em: "Terminar turno" breaks
+                between its words, and the Chinese is not broken letter by letter. */}
+            <span className="block w-min min-w-[6.2em] text-center font-display text-(length:--text-caps) font-semibold uppercase leading-[1.2] tracking-[0.04em] @md:w-auto @md:min-w-0 @md:text-xs @md:leading-4 @md:tracking-[0.12em]">{turnHeld ? t("Ending turn…") : t("End turn")}</span>
           </button>
-          {turnHeld ? <TurnHoldNote held={turnHeld} mine className="max-w-56 rounded bg-black/60 px-2 py-1" /> : null}
+          {turnHeld ? <TurnHoldNote held={turnHeld} mine className="board-endturn-note min-w-0 max-w-56 rounded px-2 py-1" /> : null}
+          {turnAnswering && !turnHeld ? <TurnAnsweringNote className="board-endturn-note min-w-0 max-w-56 rounded px-2 py-1" /> : null}
         </div>
       ) : null}
       {/* Camera controls: corner buttons for everyone, the DM's pull and

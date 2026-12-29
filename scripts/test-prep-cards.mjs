@@ -32,7 +32,7 @@ const { listPrepCards } = await import("../src/lib/db/prep-cards.ts");
 const { handleReadCard } = await import("../src/lib/dm/prep-card-tool.ts");
 const { handleSearchLore } = await import("../src/lib/dm/lore-search.ts");
 const { buildDmMessages } = await import("../src/lib/dm/prompt.ts");
-const { dmTurnTools } = await import("../src/lib/dm/turn.ts");
+const { dmTurnTools } = await import("../src/lib/dm/turn-tools.ts");
 const { ARC_LIMITS } = await import("../src/lib/dm/arc-logic.ts");
 getDatabase();
 

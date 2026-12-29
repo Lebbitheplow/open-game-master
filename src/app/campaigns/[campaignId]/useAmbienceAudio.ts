@@ -6,6 +6,7 @@ import type { AmbienceState } from "@/lib/ambience/logic";
 import type { LoopPoints } from "@/lib/ambience/loop-points-logic";
 import { AmbiencePlayer, type AmbienceLayerName, type PlayerSnapshot } from "@/lib/ambience/player";
 import { registerOutput, releaseOutput } from "@/lib/audio-devices";
+import { armLevels, setMediaLevel } from "@/lib/media-level";
 import { AUDIO_PREF_FIELDS, hydrateAudioPrefs, writeAudioPref, type AudioPrefField } from "@/lib/audio-prefs";
 
 // Plays what the table is hearing, in this browser, at this listener's own
@@ -130,9 +131,11 @@ export function useAmbienceAudio(
 
   // One player per mount, ticking while mounted, gone at unmount.
   useEffect(() => {
+    armLevels();
     const player = new AmbiencePlayer({
       create: (url) => registerOutput(new Audio(url)),
       release: (audio) => releaseOutput(audio as HTMLAudioElement),
+      setLevel: (audio, level) => setMediaLevel(audio as HTMLAudioElement, level),
       now: () => performance.now(),
     });
     playerRef.current = player;

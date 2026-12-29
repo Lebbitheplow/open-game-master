@@ -192,10 +192,15 @@ through the same routes and checks as the workshop's editors
 | `odm_draft_roll_table` | A roll table, in the tables editor's shorthand | the tables route and its loop and count checks |
 | `odm_draft_lore` | A lore entry | the lore route |
 | `odm_draft_world_entry` | A WorldForge entry of any of the world's types | the WorldForge route |
+| `odm_draft_world_link` | A link between two WorldForge entries (new, or `id`) | the world's route, as a row operation |
+| `odm_draft_world_event` | An event on the world's Timeline (new, or `id`) | the world's route, as a row operation |
 
 `odm_workshop_drafts` (read) lists what a workshop holds of each kind, in
 the shape those tools send, and the world's types for a new WorldForge
-entry.
+entry. `what: links` lists the world's links, each end by ref and name, and
+`what: events` its Timeline with the calendars a year may count in; `about`
+(an entry's ref) narrows either to the rows that touch that entry. Each row
+carries a `base`, which an update sends back.
 
 The rules every call keeps:
 
@@ -218,6 +223,18 @@ The rules every call keeps:
   your bestiary, shelf, workshop or the books. A miss is refused with
   `retry: true`, the `field`, and the names that would do. Free text the
   editors keep free (a condition immunity, a resistance note) stays free.
+- **A link or an event the world would drop.** The world's route reads
+  each row through a floor that leaves out what it cannot read and says
+  nothing: a link whose end is no entry of the world, a row past the
+  world's cap. The editor never sends one, because it picks from the
+  world's entries. An agent's call is checked first
+  (`src/lib/agents/authoring-world-logic.ts`): both ends of a link and
+  every entry an event names must be entries of this world, an event's
+  calendar one of its calendars, and a link the world already holds (said
+  from either end, for the labels that read back) is refused with its id.
+  An update keeps the fields it does not send. A row another author changed
+  since it was read is refused by its `base`, which a shared workshop
+  requires.
 - **A draft, marked, never published.** A spell, item, feat or creature
   carries an AI-draft mark in its data (`provenance: {origin: "drafted",
   ai: true}`, the per-entry provenance shape), a roll table its own flag,
@@ -225,7 +242,11 @@ The rules every call keeps:
   where it is listed, and a later save from the editor keeps the mark. A
   new lore entry is the GM's alone, and a WorldForge entry is saved as a
   draft rather than canon, so the storyteller does not treat it as
-  established until you make it so. No tool shares, exports or publishes.
+  established until you make it so. A Timeline event is saved as a draft
+  the same way, and one you had made canon is a draft again after a tool
+  changes it. A link has no draft state: it is part of the workshop's world
+  once saved, and its answer says so instead of `aiDrafted`. No tool
+  shares, exports or publishes.
 - **Answers an agent acts on.** A save answers `{saved: {kind, id, name},
   aiDrafted: true, published: false}`. A refusal answers `{error, retry:
   true}` (fix the call: the field, when the editor named one, is in

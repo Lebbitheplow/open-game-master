@@ -10,22 +10,21 @@ import { dmQueuePausedFor, enqueueDmJob, onDmQueueDrained } from "@/lib/dm/queue
 import { listRecentMessages } from "@/lib/db/messages";
 import { getDmStatus, setDmStatus } from "@/lib/dm/status";
 import { settleTableWait, tableWaitTurnStarted, waitsForTable } from "@/lib/dm/table-wait";
-import { startDmTurn } from "@/lib/dm/turn";
+import { answersTableTalkOnly, startDmTurn } from "@/lib/dm/turn";
 import { hasHumanDm } from "@/lib/dm/viewer";
 import { lineAwaitsGm } from "@/lib/dm/ooc-question";
 import { registerDmWaker } from "@/lib/dm/wake";
 import { publishPersisted } from "@/lib/events";
 import { runsAiTurns } from "@/lib/workshop/kind";
 import { SESSION_REASON } from "@/lib/dm/session-hold-logic";
+import { requestedTurns } from "@/lib/dm/turn-requested";
 
 declare global {
-  var __odmTurnRequested: Set<string> | undefined;
   var __odmTurnOwedAfterDice: Set<string> | undefined;
 }
 
-function requested() {
-  return (globalThis.__odmTurnRequested ??= new Set<string>());
-}
+// Kept in turn-requested.ts, where End turn can ask it without the loop.
+const requested = requestedTurns;
 
 // The tables owed a turn once the turn parked on a player's dice is told.
 function owedAfterDice() {
@@ -139,7 +138,11 @@ export function requestDmTurn(campaignId: string): boolean {
     requested().delete(campaignId);
     // A table that waits for everyone opens its next window here, so a post
     // made while this turn writes counts for the next one.
-    tableWaitTurnStarted(campaignId, latestSeq(campaignId));
+    // A turn that only answers table talk put to the GM reads no move: the
+    // window stays, with the answers the table has already gathered in it.
+    if (!answersTableTalkOnly(campaignId)) {
+      tableWaitTurnStarted(campaignId, latestSeq(campaignId));
+    }
     await startDmTurn(campaignId);
   }, { kind: "turn" });
   return true;

@@ -45,6 +45,14 @@ export const CONDITION_OPTIONS: Option[] = CONDITION_VALUES.map((value) => ({
   label: titled(value),
 }));
 
+// The Level Up add-on's own (src/lib/srd/level-up-logic.ts), offered after
+// the SRD's only at a table that has it on.
+export const LEVEL_UP_CONDITION_OPTIONS: Option[] = optionsOf(["fatigue", "strife", "rattled", "doomed"]);
+
+export function conditionOptions(levelUp: boolean | undefined): Option[] {
+  return levelUp ? [...CONDITION_OPTIONS, ...LEVEL_UP_CONDITION_OPTIONS] : CONDITION_OPTIONS;
+}
+
 // src/lib/dm/hazard-tools.ts SEVERITY_ENUM.
 export const TRAP_SEVERITY_OPTIONS: Option[] = [
   { value: "setback", label: "Setback: a nuisance" },
@@ -139,6 +147,7 @@ export function conditionField(
     label,
     kind: "select",
     options: CONDITION_OPTIONS,
+    conditions: true,
     other: { label: "A story condition", placeholder: "cursed, marked, soaked" },
     ...extra,
   };

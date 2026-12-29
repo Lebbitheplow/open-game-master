@@ -9,7 +9,7 @@ import { z } from "zod";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getSheetById } from "@/lib/db/sheets";
 import type { DmTurn } from "@/lib/db/dm-turns";
-import { computeSheetDerived, SRD_SKILLS } from "@/lib/srd";
+import { computeSheetDerived, findSkill, SRD_SKILLS } from "@/lib/srd";
 import { dcForDifficulty, difficultyOfDc, normalizeDifficulty } from "@/lib/srd/dc";
 import { strictnessShift } from "@/lib/dm/safety-logic";
 import { resolveRollExpression, resolveSheetRef, rollsMade } from "@/lib/dm/rolls";
@@ -28,7 +28,7 @@ import { getActiveBattleMap } from "@/lib/battlemap/view";
 import { normalizeClock } from "@/lib/dm/calendar";
 import { getClock } from "@/lib/db/clock";
 import { lightHangsOnSense, sightPassiveShift, unawareReason } from "@/lib/dm/notice-logic";
-import { boardLightFor, lightForSheet, offBoardAmbient, rollerLight } from "@/lib/dm/place-light";
+import { boardLightFor, lightForSheet, lightOffers, offBoardAmbient, rollerLight } from "@/lib/dm/place-light";
 import { unlitLightNote } from "@/lib/dm/light-timers";
 import { dimLightSpares } from "@/lib/dm/dim-sight";
 import { contestOpponent, marchStealthProblem, rollContest } from "@/lib/dm/roll-gates";
@@ -41,6 +41,8 @@ import { deedUnasked, swayUnasked } from "@/lib/dm/player-word";
 import { companionCheckRefusal } from "@/lib/dm/companion-question";
 import { deedCheck, swaySkill } from "@/lib/dm/player-word-logic";
 import { npcDeceiver, seeThroughActs } from "@/lib/dm/scheme-tools";
+import { checkTask, ruleDc, settleCheck } from "@/lib/dm/check-memory";
+import { textKey } from "@/lib/language/text-logic";
 
 // Two exploration-pillar tools that were pure narration before: a group skill
 // check resolved by the 5e "half the group succeeds" rule, and a passive
@@ -239,15 +241,25 @@ export function handleGroupCheck(
   if (marching) {
     return marching;
   }
-  const dc = resolveDc(args.difficulty, args.dc, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard"));
-  if ("error" in dc) {
-    return dc;
+  const sent = resolveDc(args.difficulty, args.dc, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard"));
+  if ("error" in sent) {
+    return sent;
   }
   const targets = resolveTargets(args.characterIds, sheets, sheetsById);
   if (!targets.length) {
     return { error: "No valid characters for the group check; use characterIds from GAME STATE.", retry: true };
   }
   const kind = args.skill ? "skill_check" : "ability_check";
+  // A repeated try at the same task keeps its DC, for a group as for one
+  // character (check-memory.ts); a person at the console rules freely. The
+  // tool carries no field for what made a task harder (request_roll's
+  // `harder`): its definition rides the trimmed prompt, which has no room
+  // for one, and a group's task that changed is told as a new task in its
+  // reason.
+  const checked = { skill: args.skill ? (findSkill(textKey(args.skill).replace(/[\s-]+/g, "_"))?.id ?? args.skill) : null, ability: args.skill ? null : (args.ability ?? null) };
+  const task = checkTask(campaign, sheets.map((sheet) => sheet.name), checked, args.reason);
+  const ruling = turn.actor === "ai" ? ruleDc(campaign, task, sent.dc, undefined) : null;
+  const dc = ruling ? { dc: ruling.dc, label: difficultyOfDc(ruling.dc) } : sent;
   // A group's check is each participant's attempt, held to the words as
   // request_roll holds one character's (invoke-roll.ts): a question sways
   // no one and chooses no climb (issue 1189: "How do we get up there?" rolled
@@ -280,7 +292,7 @@ export function handleGroupCheck(
     const unlit = args.by === undefined ? targets.filter((sheet) => lightHangsOnSense(rollerLight(campaign.id, getSheetById(sheet.id) ?? sheet, args.seenIn), args.skill, Boolean(dimLightSpares(sheet)))) : [];
     if (unlit.length) {
       return {
-        error: `${unlit.map((sheet) => sheet.name).join(" and ")} ${unlit.length > 1 ? "stand" : "stands"} in dim light or darkness, which a check by sight reads. Name ${askedFields([{ field: "by", values: [...CHECK_SENSES] }])}, as the fiction is, and seenIn if what they look at lies in other light (a lit room seen from the dark), and send the check again. Nothing was rolled.`,
+        error: `${unlit.map((sheet) => sheet.name).join(" and ")} ${unlit.length > 1 ? "stand" : "stands"} in dim light or darkness, which a check by sight reads. Name ${askedFields([{ field: "by", values: [...CHECK_SENSES] }])}, as the fiction is, and seenIn if what they look at lies in other light (a lit room seen from the dark), and send the check again. Nothing was rolled.${lightOffers(campaign.id, unlit[0])}`,
         retry: true,
       };
     }
@@ -349,6 +361,8 @@ export function handleGroupCheck(
 
   const successes = results.filter((entry) => entry.success).length;
   const passed = successes * 2 >= results.length;
+  // What the miss means and costs, and the try put on record.
+  const means = settleCheck(campaign, turn.id, "", checked, task, { reason: args.reason ?? "", dc: dc.dc, success: passed, total: null, group: true });
   return {
     ok: true,
     check: args.skill ?? args.ability,
@@ -358,6 +372,8 @@ export function handleGroupCheck(
     total: results.length,
     passed,
     results,
+    ...(ruling?.kept ? { dcNote: `rolled at DC ${ruling.dc}, not the ${ruling.kept.sent} sent: this is the same task as before ("${ruling.kept.prior.reason}"), and a repeated try keeps its DC. A task that has changed is told as the new task it is in reason.` } : {}),
+    ...(means ? { means } : {}),
     note: passed
       ? `The group succeeds: ${successes} of ${results.length} made it, at least half. Narrate the shared success.`
       : `The group fails: only ${successes} of ${results.length} made it, short of half. Narrate the shared setback.`,
@@ -537,7 +553,7 @@ export function handleCheckNotice(
       countedOut += 1;
       continue;
     }
-    const seenBy = ambient ? lightForSheet(ambient, fresh) : boardLightFor(campaign.id, fresh);
+    const seenBy = ambient ? lightForSheet(ambient, fresh, campaign.id) : boardLightFor(campaign.id, fresh);
     const sight =
       sense === "perception"
         ? sightPassiveShift({

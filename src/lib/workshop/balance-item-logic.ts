@@ -116,6 +116,10 @@ export function readItem(data: Data, name = "", actionBaselines?: SpellBaselines
       case "ac_unarmored":
         acBonus += num(effect.amount);
         break;
+      // Read against 13, what a leather suit's wearer or a Mage Armor has.
+      case "ac_base":
+        acBonus += Math.max(0, num(effect.base) - 13);
+        break;
       case "save_bonus":
         saveBonus += num(effect.amount);
         break;
@@ -166,11 +170,11 @@ export function readItem(data: Data, name = "", actionBaselines?: SpellBaselines
   const read: ItemRead = {
     rarity: rarityOf(data.rarity),
     weaponBonus: num(weapon.bonus) + (bane ? num(bane.bonus) / 2 : 0),
-    armorBonus: num(armor.bonus) + (armor.critProof ? 1 : 0),
+    armorBonus: num(armor.bonus) + (armor.critProof ? 1 : 0) + num(armor.rangedAc) / 2,
     acBonus,
     saveBonus,
     extraDamage: Math.round(extraDamage * 10) / 10,
-    onHitConditions: list(weapon.onHit).length,
+    onHitConditions: list(weapon.onHit).length + (weapon.finish ? 1 : 0),
     resistances,
     immunities,
     abilityRaise,
@@ -292,7 +296,11 @@ export function buildItemBaselines(rows: Row[], source: string): ItemBaselines {
       attunement: shareOf(at.map((read) => read.attunement)),
     };
   }
-  const fit = fitLinear(reads.map(itemParts), reads.map((read) => RARITIES.indexOf(read.rarity!)), 1, true);
+  // A Staff of the Magi's rarity pays for its spells and hardly for its +2: in
+  // the fit, such rows pulled the weight of every weapon's bonus down until a
+  // plain +3 sword read as rare. They stay in the spreads above.
+  const fitted = reads.filter((read) => !(read.weaponBonus > 0 && read.spellLevel > 0));
+  const fit = fitLinear(fitted.map(itemParts), fitted.map((read) => RARITIES.indexOf(read.rarity!)), 1, true);
   return { source, rarities, fit };
 }
 

@@ -15,6 +15,7 @@ import { ChoiceOptionList } from "@/app/workshop/homebrew/ChoiceOptionList";
 import { withField } from "@/app/workshop/homebrew/SpeciesChoiceFields";
 import { addChip } from "@/app/workshop/kit";
 import type { Data } from "@/app/workshop/homebrew/draft";
+import { useTableLanguages } from "@/components/useTableLanguages";
 import { LANGUAGES } from "@/lib/workshop/pickers";
 import { SKILL_IDS } from "@/lib/homebrew/item-magic-schema";
 import { DAMAGE_TYPES, damageTypeWord } from "@/lib/dm/damage-logic";
@@ -129,6 +130,7 @@ function OptionSpells({ option, put }: { option: Data; put: (spells: Record<stri
 
 function OptionFields({ option, put }: { option: Data; put: (next: Data) => void }) {
   const t = useT();
+  const { languages } = useTableLanguages(LANGUAGES);
   const locale = useLocale();
   const field = (key: string, value: unknown) => put(withField(option, key, value));
   return (
@@ -162,7 +164,7 @@ function OptionFields({ option, put }: { option: Data; put: (next: Data) => void
       </div>
       <div className="col-span-2 space-y-1 sm:col-span-4">
         <span className="text-[11px] text-stone-400">{t("Languages it speaks")}</span>
-        <ChipList items={list(option.languages)} onChange={(next) => field("languages", next)} options={LANGUAGES} labelFor={(value) => workshopChoiceLabel(value, LANGUAGES, t.locale)} prompt={t("Add a language")} max={L.languages} />
+        <ChipList items={list(option.languages)} onChange={(next) => field("languages", next)} options={languages} labelFor={(value) => workshopChoiceLabel(value, LANGUAGES, t.locale)} prompt={t("Add a language")} max={L.languages} />
       </div>
       <OptionSpells option={option} put={(spells) => field("spells", spells)} />
     </>

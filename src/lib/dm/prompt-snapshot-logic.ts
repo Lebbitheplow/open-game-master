@@ -10,6 +10,13 @@
 // of the one nobody restores any more. A gpt-oss-20b snapshot of a 37K-token
 // prompt is 490 MB (BC-250, 2026-11-14), so about 3 GB in all.
 export const SNAPSHOT_FILES = 6;
+// And how many snapshots of a story it keeps beside them (prompt-snapshot.ts
+// keepPromptAhead): one a table at play, under names of their own, so a
+// story never writes over a table's rules. A story's file holds the rules,
+// the state and the transcript, 1.2 to 1.4 GB at 60K tokens. So a narrator
+// has at most eight files, a table at most three of them: its rules in and
+// out of a fight, and its story.
+export const STORY_FILES = 2;
 
 export type SnapshotEntry = {
   file: string;
@@ -22,6 +29,8 @@ export type SnapshotEntry = {
   clean?: boolean;
   // The fight's rules it holds after the first message (a hash), if any.
   fight?: string;
+  // A table's story, not a first message: one of the STORY_FILES.
+  story?: boolean;
 };
 
 // The slot a table's turns are pinned to. A server's last slot is left to
@@ -37,6 +46,51 @@ function turnSlots(total: number): number {
 
 export function turnSlotFor(totalSlots: number, ordinal: number): number {
   return Math.abs(Math.floor(ordinal)) % turnSlots(Math.floor(totalSlots));
+}
+
+// How long after its last turn a table still counts as playing, for a server
+// that saves no snapshots.
+export const TABLE_PLAYS_MS = 30 * 60_000;
+
+// The table's turn on a server that saves no snapshots: when each last played.
+export type TableTurn = { slot: number | null; at: number };
+
+// The slot a table's turns keep on a server that saves no snapshots, or null
+// when there are not enough. Nothing puts a prompt back there, so two tables
+// on one slot would each read their whole prompt every turn: every table that
+// plays has a slot of its own, with the last left to the helpers. With more
+// tables than that none is pinned, and the server chooses, which sends each
+// call to the slot that holds most of its prompt. Notes the turn in `tables`.
+export function tableTurnSlot(tables: Map<string, TableTurn>, table: string, totalSlots: number, now: number): number | null {
+  for (const [id, turn] of tables) {
+    if (now - turn.at > TABLE_PLAYS_MS) {
+      tables.delete(id);
+    }
+  }
+  tables.set(table, { slot: tables.get(table)?.slot ?? null, at: now });
+  if (tables.size > Math.floor(totalSlots) - 1) {
+    for (const turn of tables.values()) {
+      turn.slot = null;
+    }
+    return null;
+  }
+  const own = tables.get(table)!;
+  if (own.slot === null) {
+    const taken = new Set([...tables.values()].map((turn) => turn.slot));
+    own.slot = 0;
+    while (taken.has(own.slot)) {
+      own.slot += 1;
+    }
+  }
+  return own.slot;
+}
+
+// The server's own number for a slot chosen above, where no snapshot can put a
+// prompt back: counted from the last. llama-server's slots share one cache by
+// default, and when it is full the server empties the idle slot with the
+// lowest number, so that must be a helper's 3K and not a table's 50K.
+export function unsavedSlot(totalSlots: number, slot: number): number {
+  return Math.floor(totalSlots) - 1 - slot;
 }
 
 // Whether a snapshot can stand in for what a server forgot: one written while
@@ -59,7 +113,8 @@ export const LONG_HELPER_CHARS = 4_000;
 // change, but not the same ones: sent to one slot in turn, each read its own
 // again, 6 to 8 seconds apiece on a BC-250 and two or three a turn
 // (2026-12-22). With slots to spare, each first message keeps its own.
-export function helperSlotFor(totalSlots: number, first?: { key: string; chars: number }, holds?: ReadonlyMap<number, HelperHold>): number | null {
+// `turns`: how many slots the turns have, where that is not turnSlots's.
+export function helperSlotFor(totalSlots: number, first?: { key: string; chars: number }, holds?: ReadonlyMap<number, HelperHold>, turns?: number): number | null {
   const total = Math.floor(totalSlots);
   if (total < 2) {
     return null;
@@ -67,8 +122,11 @@ export function helperSlotFor(totalSlots: number, first?: { key: string; chars: 
   if (total < 3 || !first || first.chars < LONG_HELPER_CHARS) {
     return total - 1;
   }
-  const own = turnSlots(total);
+  const own = turns ?? turnSlots(total);
   const slots = Array.from({ length: total - 1 - own }, (_, index) => index + own);
+  if (!slots.length) {
+    return total - 1;
+  }
   return (
     slots.find((slot) => holds?.get(slot)?.key === first.key) ??
     slots.find((slot) => !holds?.has(slot)) ??
@@ -80,20 +138,24 @@ export function snapshotFileName(prefix: string, index: number): string {
   return `${prefix}-${index}.bin`;
 }
 
+export function storyFileName(prefix: string, index: number): string {
+  return `${prefix}-story-${index}.bin`;
+}
+
 // The file a first message is saved to: the one that already holds it, else
-// a name not used yet, else the one used longest ago.
-export function fileToWrite(entries: readonly SnapshotEntry[], key: string, prefix: string, files = SNAPSHOT_FILES): string {
+// a name not used yet, else the one used longest ago. A story (`story`) is
+// kept among the stories' own names and never takes a first message's file.
+export function fileToWrite(entries: readonly SnapshotEntry[], key: string, prefix: string, files = SNAPSHOT_FILES, story = false): string {
   const own = entries.find((entry) => entry.key === key);
   if (own) {
     return own.file;
   }
-  for (let index = 0; index < files; index += 1) {
-    const name = snapshotFileName(prefix, index);
-    if (!entries.some((entry) => entry.file === name)) {
-      return name;
-    }
+  const names = Array.from({ length: story ? STORY_FILES : files }, (_, index) => (story ? storyFileName(prefix, index) : snapshotFileName(prefix, index)));
+  const unused = names.find((name) => !entries.some((entry) => entry.file === name));
+  if (unused) {
+    return unused;
   }
-  return [...entries].sort((a, b) => a.at - b.at)[0].file;
+  return entries.filter((entry) => names.includes(entry.file)).sort((a, b) => a.at - b.at)[0].file;
 }
 
 // The entries after a file was written or restored: one entry per file and

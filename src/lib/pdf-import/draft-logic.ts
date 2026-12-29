@@ -1,14 +1,24 @@
+import { pictureRecords } from "./picture-records-logic.ts";
 import type { MatchAsk } from "./match-logic.ts";
 import type { Block } from "./layout-logic.ts";
 import { layoutWork } from "./layout-logic.ts";
+import { textKey } from "../language/text-logic.ts";
+import { withoutCoordinates } from "./map-grid-logic.ts";
 import { finish, finishSliced } from "./slices-logic.ts";
 import type { Reading } from "./reading.ts";
 import type { Licence } from "../provenance/provenance-logic.ts";
-import { descendants, sectionsOf, sectionText, type Section } from "./sections-logic.ts";
-import { findStatBlocks, type FoundStatBlock, type PrintedMonster } from "./statblock-text-logic.ts";
+import { bookTitle, titleCase } from "./book-title-logic.ts";
+import { partyOf, type Party } from "./party-logic.ts";
+import { findPeople, isNamedPerson } from "./people-logic.ts";
+import { descendants, sectionsOf, sectionText, tidyHeadings, type Section } from "./sections-logic.ts";
+import { findSites } from "./sites-logic.ts";
+import { findStatBlocks, type FoundStatBlock } from "./statblock-text-logic.ts";
+import { plainStatLines } from "./statblock-words-logic.ts";
 import { detectSystem, findCreatureTables, findForeignStatBlocks, type BookSystem } from "./foreign-statblock-logic.ts";
-import { areaTitle, findAreas, rollTableOf, titleAbove, type RollEntry } from "./tables-logic.ts";
-import type { GridGuess, PictureKind } from "./picture-logic.ts";
+import { areaLabel, rollTableOf, titleAbove, type RollEntry } from "./tables-logic.ts";
+import { ABOUT, fold } from "./title-words-logic.ts";
+import type { GridGuess } from "./grid-find-logic.ts";
+import type { PictureKind } from "./picture-kind-logic.ts";
 
 // What a book becomes before anyone has looked at it: a list of records,
 // each with the pages it came from, the words it was read from, and what
@@ -46,6 +56,13 @@ export type KeptPicture = {
   keys: Array<{ key: string; fx: number; fy: number }>;
   // Words printed near it (a caption, the heading above), for naming it.
   near: string;
+  // A map whose caption is about its squares ("12 x 12 grid. Entry F12"),
+  // which is no name for it, and the heading it stands under.
+  squares?: boolean;
+  title?: string;
+  // The title is the map's own (its caption, its page's heading, its
+  // bookmark), not the chapter's it is printed in.
+  named?: boolean;
 };
 
 export type Draft = {
@@ -60,7 +77,13 @@ export type Draft = {
   // SRD 5.1 terms either way (equivalents.ts).
   system?: BookSystem;
   premise: string;
-  party: { size: number; level: number; stated?: boolean; levelTo?: number } | null;
+  // The model's spoiler-free pitch, for the premise (story-logic.ts).
+  pitch?: string;
+  // Pages with no words on them, when the book has any (a scan).
+  wordless?: { pages: number; of: number };
+  // Pages whose fonts do not name their letters (story-logic.ts letteringOf).
+  lettering?: { shapes: number; lost: number; of: number };
+  party: Party | null;
   records: DraftRecord[];
   // Each section's words, in order, for the model pass and the binder.
   sections: Array<{ id: number; title: string; path: string[]; level: number; pageStart: number; pageEnd: number; text: string }>;
@@ -78,7 +101,7 @@ export type Draft = {
 };
 
 export const LORE_MAX = 20_000;
-const SOURCE_MAX = 1_200;
+export const SOURCE_MAX = 1_200;
 const LORE_LIMIT = 480;
 
 const plain = (text: string) => text.replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
@@ -105,27 +128,7 @@ export function loreCategory(title: string): string {
   return "other";
 }
 
-// "for four to six characters of 3rd level", "for 1st-level characters",
-// "levels 5-7": the party the book was written for.
-// The party a book is written for. The size is 4 when the book does not
-// say (a workshop needs one), and `stated` says whether it did; `levelTo`
-// is the top of a range ("levels 3 to 5").
-export function partyOf(text: string): { size: number; level: number; stated?: boolean; levelTo?: number } | null {
-  const words: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8 };
-  const level =
-    /\b(\d{1,2})(?:st|nd|rd|th)[-\s]level\s+(?:player\s+)?(?:characters|adventurers|heroes|party)\b/i.exec(text) ??
-    /\b(?:characters|adventurers|heroes|party)\s+of\s+(\d{1,2})(?:st|nd|rd|th)\s+level\b/i.exec(text) ??
-    /\bfor\s+(?:characters\s+of\s+)?levels?\s+(\d{1,2})\s*(?:[–—-]|to)\s*(\d{1,2})\b/i.exec(text);
-  if (!level) return null;
-  const value = Number(level[1]);
-  if (!value || value > 20) return null;
-  const size = /\b(?:for\s+)?(one|two|three|four|five|six|seven|eight|\d)\s+(?:to\s+\w+\s+)?(?:player\s+)?characters\b/i.exec(text);
-  const count = size ? (words[size[1].toLowerCase()] ?? Number(size[1])) : 4;
-  const top = Number(level[2]);
-  return { size: Math.min(10, Math.max(1, count || 4)), level: value, ...(size ? { stated: true } : {}), ...(top > value && top <= 20 ? { levelTo: top } : {}) };
-}
-
-function clip(text: string, max: number): string {
+export function clip(text: string, max: number): string {
   if (text.length <= max) return text;
   const cut = text.lastIndexOf("\n\n", max);
   return (cut > max * 0.6 ? text.slice(0, cut) : text.slice(0, max)).trim();
@@ -144,16 +147,6 @@ export function parts(text: string, max: number): string[] {
   }
   if (rest) out.push(rest);
   return out;
-}
-
-// Numbered paragraphs are rooms only when they read like rooms (walls,
-// doors, feet across) or a map is printed beside them; otherwise they are a
-// numbered list of steps.
-const ROOM_WORDS = /\b(room|chamber|hall|corridor|passage|door|doors|wall|walls|ceiling|floor|stairs|feet|ft\.|north|south|east|west|cave|cavern|alcove|vault|cell)\b/i;
-function looksLikeSite(texts: string[], pictures: KeptPicture[], section: Section): boolean {
-  if (pictures.some((picture) => picture.kind === "map" && picture.page >= section.pageStart - 1 && picture.page <= section.pageEnd + 1)) return true;
-  const roomy = texts.filter((text) => ROOM_WORDS.test(text)).length;
-  return roomy >= Math.max(2, Math.ceil(texts.length / 2));
 }
 
 const pagesOf = (blocks: Block[]) => [...new Set(blocks.map((block) => block.page))].sort((a, b) => a - b);
@@ -184,23 +177,8 @@ function monsterRecord(found: FoundStatBlock, used: Set<string>): DraftRecord {
 // the GM's lore and get no storyboard card.
 const FRONT_MATTER = /^(maps?|contents|table of contents|foreword|preface|credits|appendi(x|ces)\b|index|treasure|encounters?$|design notes|acknowledg|legal|licen[cs]e|about the|open game|ogl|introduction$|how to use)/i;
 
-// A stat block for a named person, not a kind of creature: a humanoid
-// whose name is a proper name ("Sister Garaele", not "Bandit Captain").
-const GENERIC = /\b(guard|captain|cultist|bandit|thug|priest|acolyte|mage|knight|noble|scout|spy|veteran|warrior|soldier|commoner|chief|leader|boss|champion|archer|assassin|berserker|druid|gladiator|merchant|sailor|pirate|apprentice|adept|fanatic|zombie|skeleton|hag|chieftain|shaman)\b/i;
-export function isNamedPerson(monster: PrintedMonster, printed = ""): boolean {
-  if (!/humanoid/i.test(monster.type)) return false;
-  // "Poachers" is a band, not a person.
-  const last = monster.name.trim().split(/\s+/).at(-1)?.toLowerCase() ?? "";
-  if (/[^s]s$/.test(last) && !/(us|is|ss)$/.test(last)) return false;
-  // A kind of creature is written of as "the goblin"; a person by name.
-  if (new RegExp(`\\bthe\\s+${monster.name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(printed)) return false;
-  const words = monster.name.split(/\s+/);
-  if (words.length > 4 || GENERIC.test(monster.name)) return false;
-  return words.every((word) => /^[A-Z][a-z'’-]+$/.test(word) || /^(of|the|de|von|van)$/.test(word));
-}
-
 export function* draftWork(reading: Reading, pictures: KeptPicture[]): Generator<void, Draft> {
-  const blocks = yield* layoutWork(reading.pages, reading.fonts);
+  const blocks = yield* layoutWork(reading.pages.map(withoutCoordinates), reading.fonts);
   return yield* draftFromBlocksWork(blocks, reading, pictures);
 }
 
@@ -217,7 +195,9 @@ export type DraftHead = Pick<Reading, "fileName" | "title" | "outline"> & {
 // Word document's, Markdown's or a notes archive's, read as text
 // (src/lib/doc-import/document-logic.ts). Everything after the layout is
 // the same for both.
-export function* draftFromBlocksWork(blocks: Block[], reading: DraftHead, pictures: KeptPicture[]): Generator<void, Draft> {
+export function* draftFromBlocksWork(printed: Block[], reading: DraftHead, pictures: KeptPicture[]): Generator<void, Draft> {
+  const blocks = tidyHeadings(printed);
+  const title = bookTitle(reading, blocks);
   const sections = sectionsOf(blocks, reading.outline);
   const system = detectSystem(blocks, reading.fileName);
   const records: DraftRecord[] = [];
@@ -240,13 +220,13 @@ export function* draftFromBlocksWork(blocks: Block[], reading: DraftHead, pictur
   const monsterSections = new Map<number, string[]>();
   for (const section of sections) {
     yield;
-    const run = section.heading ? [section.heading, ...section.blocks] : section.blocks;
+    const { blocks: run, from } = plainStatLines(section.heading ? [section.heading, ...section.blocks] : section.blocks);
     const tableRows = findCreatureTables(run);
     for (const found of [...findStatBlocks(run), ...findForeignStatBlocks(run, system), ...tableRows]) {
       const record = monsterRecord(found, usedKeys);
       records.push(record);
       // A creature table stays in the prose too: it is one block for many.
-      if (!tableRows.includes(found)) for (const block of found.blocks) lifted.set(block, `[Stat block: ${found.monster.name}]`);
+      if (!tableRows.includes(found)) for (const block of found.blocks) lifted.set(from.get(block) ?? block, `[Stat block: ${found.monster.name}]`);
       const list = monsterSections.get(section.id) ?? [];
       list.push(record.key);
       monsterSections.set(section.id, list);
@@ -254,7 +234,7 @@ export function* draftFromBlocksWork(blocks: Block[], reading: DraftHead, pictur
         records.push({
           key: uniqueKey(`npc:${slug(found.monster.name)}`),
           kind: "npc",
-          name: found.monster.name,
+          name: found.monster.name.replace(/\s*\([^)]*\)$/, ""),
           pages: record.pages,
           source: record.source,
           check: ["Read as a person from a named humanoid stat block; check who they are."],
@@ -289,47 +269,39 @@ export function* draftFromBlocksWork(blocks: Block[], reading: DraftHead, pictur
   }
 
   // Keyed areas: a site's numbered rooms as places, the site as their
-  // parent, each area's words as how it is laid out. A book prints a room's
-  // key either as a heading of its own (each room then a section under the
-  // site's) or as a bold run-in title inside the site's text; both count.
+  // parent, each area's words as how it is laid out (sites-logic.ts).
   const siteOfSection = new Map<number, string>();
   const areaSections = new Set<number>();
-  const childrenOf = new Map<number, Section[]>();
-  for (const child of sections) if (child.parent !== undefined && child.parent !== null) childrenOf.set(child.parent, [...(childrenOf.get(child.parent) ?? []), child]);
-  for (const section of sections) {
+  const roomAt = new Map<number, { key: string; name: string }>();
+  yield;
+  for (const site of findSites(sections, pictures.filter((picture) => picture.kind === "map"), title, lifted)) {
     yield;
-    const children = (childrenOf.get(section.id) ?? []).filter((child) => child.heading && areaTitle(child.heading));
-    const fromChildren = children.length >= 2 ? children.map((child) => ({ ...areaTitle(child.heading!)!, blocks: [child.heading!, ...child.blocks], page: child.pageStart, section: child.id })) : [];
-    const runIn = findAreas(section.blocks).map((area) => ({ ...area, section: -1 }));
-    const areas = [...fromChildren, ...runIn];
-    if (areas.length < 2 || !looksLikeSite(areas.map((area) => sectionText({ ...section, blocks: area.blocks }, lifted)), pictures, section)) continue;
-    for (const area of fromChildren) areaSections.add(area.section);
-    // The site is its section; rooms keyed in the book's opening pages, with
-    // no section of their own, are under the run-in title above them
-    // ("Rooms and Locations") or else the book itself.
-    const firstArea = section.blocks.indexOf(areas[0].blocks[0]);
-    const titleAbove = firstArea > 0 ? [...section.blocks.slice(0, firstArea)].reverse().find((block) => block.kind === "heading") : undefined;
-    const siteName = titleCase(section.id !== 0 ? section.title : titleAbove ? plain(titleAbove.text) : reading.title || withoutExtension(reading.fileName).replace(/[_-]+/g, " "));
-    const siteKey = uniqueKey(`location:${slug(siteName)}`);
-    siteOfSection.set(section.id, siteKey);
-    for (const child of children) siteOfSection.set(child.id, siteKey);
-    const own = section.blocks.filter((block) => !areaTitle(block));
-    records.push({
+    const { section } = site;
+    // A room with rooms of its own is the place it already is.
+    const room = roomAt.get(section.id);
+    const siteName = room?.name ?? site.name;
+    const siteKey = room?.key ?? uniqueKey(`location:${slug(siteName)}`);
+    for (const id of site.sections) if (!siteOfSection.has(id)) siteOfSection.set(id, siteKey);
+    for (const area of site.areas) if (area.section >= 0) areaSections.add(area.section);
+    const last = Math.max(section.pageEnd, ...site.areas.map((area) => area.page));
+    if (!room) records.push({
       key: siteKey,
       kind: "location",
-      name: siteName,
-      pages: [section.pageStart, section.pageEnd].filter((page, index, all) => all.indexOf(page) === index),
-      source: clip(sectionText({ ...section, blocks: own.slice(0, 6) }, lifted), SOURCE_MAX),
+      name: siteName.slice(0, 120),
+      pages: [section.pageStart, last].filter((page, index, all) => all.indexOf(page) === index),
+      source: clip(sectionText({ ...section, blocks: site.own.slice(0, 6) }, lifted), SOURCE_MAX),
       check: [],
       include: true,
       from: "book",
-      data: { layoutDescription: clip(sectionText({ ...section, blocks: own.slice(0, 8) }, lifted), 4_000), partOf: "", connections: [] },
+      data: { layoutDescription: clip(sectionText({ ...section, blocks: site.own.slice(0, 8) }, lifted), 4_000), partOf: "", connections: [] },
     });
-    for (const area of areas) {
+    for (const area of site.areas) {
       const text = sectionText({ ...section, blocks: area.blocks.slice(1) }, lifted) || sectionText({ ...section, blocks: area.blocks }, lifted).replace(/^\*\*[^*]+\*\*\s*/, "");
-      const name = `${area.key}. ${titleCase(area.name)}`.slice(0, 120);
+      const key = uniqueKey(`location:${slug(`${siteName}-${area.key}`)}`);
+      const name = areaLabel(area, titleCase(area.name));
+      if (area.section >= 0) roomAt.set(area.section, { key, name });
       records.push({
-        key: uniqueKey(`location:${slug(`${siteName}-${area.key}`)}`),
+        key,
         kind: "location",
         name,
         pages: pagesOf(area.blocks),
@@ -340,6 +312,19 @@ export function* draftFromBlocksWork(blocks: Block[], reading: DraftHead, pictur
         data: { layoutDescription: clip(text, 8_000), partOf: siteName, connections: [], areaKey: area.key, site: siteKey },
       });
     }
+  }
+
+  // The people the book gives a line or an entry of their own.
+  const cast = new Map(records.filter((record) => record.kind === "npc").map((record) => [textKey(record.name), record]));
+  yield;
+  for (const person of findPeople(sections)) {
+    const known = cast.get(textKey(person.name));
+    if (known) {
+      known.data = { ...person.data, ...known.data };
+      known.pages = [...new Set([...known.pages, ...person.pages])].sort((a, b) => a - b);
+      continue;
+    }
+    records.push({ key: uniqueKey(`npc:${slug(person.name)}`), kind: "npc", name: person.name.slice(0, 120), pages: person.pages, source: person.source, check: [], include: true, from: "book", data: person.data });
   }
 
   // Every section's words as the GM's lore: the book in the binder, found
@@ -372,46 +357,7 @@ export function* draftFromBlocksWork(blocks: Block[], reading: DraftHead, pictur
   }
   records.push(...(yield* mergeLore(loreCandidates, LORE_LIMIT)));
 
-  // Pictures: maps become battle maps (with their grid when one was found),
-  // the rest art, each under the section it was printed in.
-  const sectionAt = (page: number): Section | undefined =>
-    [...sections].reverse().find((section) => section.id !== 0 && section.pageStart <= page && section.pageEnd >= page) ?? sections.find((section) => section.pageStart <= page);
-  for (const picture of pictures) {
-    yield;
-    if (picture.kind === "backdrop") continue;
-    const section = sectionAt(picture.page);
-    const near = plain(picture.near).slice(0, 100);
-    if (picture.kind === "map") {
-      const name = (near || `${section?.title ?? "Map"}`).slice(0, 110);
-      const check: string[] = [];
-      if (!picture.grid) check.push("No grid was found on this picture; set the map's scale in the map editor.");
-      else if (picture.grid.confidence < 0.4) check.push("The grid size is a guess; check the map's scale in the map editor.");
-      const site = section ? (siteOfSection.get(section.id) ?? siteOfSection.get(section.parent ?? -1)) : undefined;
-      records.push({
-        key: uniqueKey(`map:${slug(name)}`),
-        kind: "map",
-        name: /map/i.test(name) ? name : `Map: ${name}`.slice(0, 120),
-        pages: [picture.page],
-        source: near,
-        check,
-        include: true,
-        from: "book",
-        data: { picture: picture.id, grid: picture.grid, keys: picture.keys, width: picture.width, height: picture.height, site: site ?? "" },
-      });
-    } else {
-      records.push({
-        key: uniqueKey(`art:${picture.id}`),
-        kind: "art",
-        name: (near || `Illustration, page ${picture.page}`).slice(0, 120),
-        pages: [picture.page],
-        source: near,
-        check: [],
-        include: true,
-        from: "book",
-        data: { picture: picture.id, section: section?.id ?? 0 },
-      });
-    }
-  }
+  yield* pictureRecords(pictures, { title, sections, records, siteOfSection, lifted, uniqueKey });
 
   // One storyboard card per chapter, in book order, each opening on the
   // chapter's first words and its first read-aloud text.
@@ -419,7 +365,7 @@ export function* draftFromBlocksWork(blocks: Block[], reading: DraftHead, pictur
   // subtitle are headings too, and no part of the story.
   const chapters: Array<{ chapter: Section; own: Section[] }> = [];
   for (const section of sections) {
-    if (section.level !== 1 || FRONT_MATTER.test(section.title.trim())) continue;
+    if (section.level !== 1 || FRONT_MATTER.test(section.title.trim()) || ABOUT.test(fold(section.title))) continue;
     yield;
     const own = [section, ...descendants(sections, section.id)];
     if (own.some((part) => part.blocks.some((block) => block.kind !== "heading" && plain(block.text).length >= 80))) chapters.push({ chapter: section, own });
@@ -445,15 +391,17 @@ export function* draftFromBlocksWork(blocks: Block[], reading: DraftHead, pictur
 
   // The cover and the first pages, headings included (a subtitle such as
   // "An adventure for four characters of 3rd level" is set as one).
-  const front = sectionsOut.slice(0, 5).map((section) => `${section.title}\n${section.text}`).join("\n\n");
+  const front = sectionsOut
+    .filter((section, index) => index < 5 || (index < 14 && section.pageStart <= 7))
+    .map((section) => `${section.title}\n${section.text}`).join("\n\n");
   // The opening words, without the quote marks read-aloud text carries.
   const firstText = plain((sectionsOut.find((section) => plain(section.text).length > 200)?.text ?? "").replace(/^> /gm, ""));
   return {
-    title: bookTitle(reading, blocks),
+    title,
     system,
     // (Without the places the layout lifted out: "[Stat block: X]".)
     premise: firstText.replace(/\s*\[(?:Stat block|Roll table): [^\]]*\]/g, "").trim().slice(0, 480),
-    party: partyOf(front),
+    party: partyOf(front, reading.fileName),
     records,
     sections: sectionsOut,
   };
@@ -470,56 +418,6 @@ export function buildDraftSliced(reading: Reading, pictures: KeptPicture[]): Pro
 
 export function buildDraftFromBlocksSliced(blocks: Block[], head: DraftHead): Promise<Draft> {
   return finishSliced(draftFromBlocksWork(blocks, head, []));
-}
-
-// A file's name without the kind it is ("Lost Mine.pdf", "notes.zip").
-export const withoutExtension = (fileName: string) => fileName.replace(/\.(pdf|docx|md|markdown|mdown|txt|zip)$/i, "");
-
-// The book's name: its own metadata, else the cover's biggest words when
-// they read as words (a scanned cover's text layer can spell "TALES FROM
-// THEYAWfflffGPORTAL"), else the file's name.
-function bookTitle(reading: DraftHead, blocks: Block[]): string {
-  const fromFile = withoutExtension(reading.fileName)
-    .replace(/[_-]+/g, " ")
-    .replace(/\s+v?\d+(\.\d+)+$/i, "")
-    .replace(/\s+/g, " ")
-    .trim();
-  const meta = plain(reading.title);
-  if (meta && readsAsWords(meta) && !/^(untitled|microsoft word|document)\b/i.test(meta)) return titleCase(meta);
-  // The cover's words, when they are the book's name: a file called
-  // "book.pdf" says nothing, and a cover heading that shares no word with a
-  // file's real name ("Maps" on page 2) is not its title.
-  const cover = coverTitle(blocks);
-  const fileWords = new Set(fromFile.toLowerCase().split(/\W+/).filter((word) => word.length > 3));
-  const shares = cover.toLowerCase().split(/\W+/).some((word) => fileWords.has(word));
-  const genericFile = fileWords.size === 0 || /^(book|adventure|module|scan|download|untitled)\b/i.test(fromFile);
-  if (cover && readsAsWords(cover) && (shares || genericFile)) return titleCase(cover);
-  return fromFile || titleCase(cover) || "Imported adventure";
-}
-
-function readsAsWords(text: string): boolean {
-  const words = text.split(/\s+/).filter(Boolean);
-  return words.length > 0 && words.every((word) => word.length <= 14 && !/[\ufb00-\ufb06]|[a-z][A-Z]{2}/.test(word));
-}
-
-// A title printed in capitals ("8. PRESSURE PLATE") in the case a record
-// is named in ("8. Pressure Plate"); anything already in mixed case is left.
-const SMALL_WORDS = new Set(["a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "with"]);
-export function titleCase(text: string): string {
-  const letters = text.replace(/[^A-Za-z]/g, "");
-  if (letters.length < 3 || letters !== letters.toUpperCase()) return text;
-  return text
-    .toLowerCase()
-    .split(/(\s+)/)
-    .map((word, index) => (index > 0 && SMALL_WORDS.has(word) ? word : word.replace(/^([("'\[]?)([a-z])/, (_, lead: string, first: string) => lead + first.toUpperCase())))
-    .join("");
-}
-
-// The biggest words on the first two pages: the cover's title.
-function coverTitle(blocks: Block[]): string {
-  const cover = blocks.filter((block) => block.page <= 2 && block.kind === "heading" && plain(block.text).length >= 3 && plain(block.text).length <= 80);
-  cover.sort((a, b) => b.size - a.size);
-  return plain(cover[0]?.text ?? "");
 }
 
 // Too many lore entries for one workshop: the smallest are folded into the

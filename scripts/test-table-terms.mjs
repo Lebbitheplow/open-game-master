@@ -141,7 +141,7 @@ const server = http.createServer((req, res) => {
       ["has finished the current act", "detail"],
       ["closing an act", "recap"],
       ["OFF-SCREEN side", "world"],
-      ["checking which steps of a D&D story beat", "judge"],
+      ["checking which steps of a D&D story", "judge"],
     ];
     const kind = kinds.find(([words]) => system.includes(words))?.[1] ?? "other";
     requests.push({ kind, system, user });
@@ -178,7 +178,14 @@ const { createSheet } = await import("../src/lib/db/sheets.ts");
 const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { ensureOpenChapter } = await import("../src/lib/db/chapters.ts");
-const { maybeCloseChapter } = await import("../src/lib/dm/chapter-close.ts");
+const { maybeCloseChapter: sealChapter } = await import("../src/lib/dm/chapter-close.ts");
+const { chapterUpkeepSettled } = await import("../src/lib/dm/chapter-upkeep.ts");
+// The close as these checks read it: the chapter sealed, and what is written
+// about it behind play (its summary, its facts, the arc's refresh) landed.
+const maybeCloseChapter = async (campaignId, signals) => {
+  await sealChapter(campaignId, signals);
+  await chapterUpkeepSettled(campaignId);
+};
 const { generateStoryArc } = await import("../src/lib/dm/arc.ts");
 const { judgeWaypoints } = await import("../src/lib/dm/waypoint-tick.ts");
 
@@ -227,9 +234,9 @@ try {
     const [planAsk] = sent("plan");
     assert.ok(planAsk, "the saga was plotted");
     assert.ok(planAsk.system.includes(TABLE_LIMITS_RULE), "the planner is told the premise bounds the plan");
-    assert.match(planAsk.system, /"boss": \{"name": string, "detail": string\}\|null/, "an act's boss may be null");
+    assert.match(planAsk.system, /"boss": \{"name": string, "detail": string, "kind": string\}\|null/, "an act's boss may be null");
     assert.match(planAsk.system, /or is null when the act builds to something other than a fight/);
-    assert.match(planAsk.system, /"finaleBoss": \{"name": string, "detail": string\}\|null/);
+    assert.match(planAsk.system, /"finaleBoss": \{"name": string, "detail": string, "kind": string\}\|null/);
     assert.match(planAsk.user, /^Premise: At Mera's herbalist shop/m);
     assert.match(planAsk.user, /give an act a boss only when its story turns on a fight/, "and the table's pace reaches it");
     const [openingAsk] = sent("opening");
@@ -285,7 +292,7 @@ try {
     play(judged.id, judged.sheetId, 4, ["I tell Garrick the shop is open to all, and he grumbles and steps aside.", "Garrick shrugs and lets you pass."]);
     requests.length = 0;
     script.judge = "[2]";
-    const ticked = await judgeWaypoints(judged.id, 1);
+    const ticked = await judgeWaypoints(judged.id);
     const [judgeAsk] = sent("judge");
     assert.ok(judgeAsk, "the judge was asked");
     assert.match(judgeAsk.system, /has also happened when the party settled them without a fight/, "the judge may credit a foe talked down");

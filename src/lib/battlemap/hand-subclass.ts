@@ -46,6 +46,7 @@ import {
   type HandTarget,
   type HandTurn,
   failedSaveGate,
+  rerollGate,
 } from "@/lib/battlemap/hand-core";
 import { mrCardGate } from "@/lib/battlemap/mt-mr-hand";
 import { textKey } from "@/lib/language/text-logic";
@@ -423,7 +424,7 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
     }
     return gated(
       card,
-      standingGate(sheet, turn, cost === "reaction" ? "reaction" : cost === "bonus" ? "bonus" : cost === "free" ? "free" : "action", t),
+      does.kind === "reroll_save" ? rerollGate(sheet, turn, t) : standingGate(sheet, turn, cost === "reaction" ? "reaction" : cost === "bonus" ? "bonus" : cost === "free" ? "free" : "action", t),
       poolGate,
       (aim.afterWeaponHit ?? spend.afterWeaponHit) && turn.myTurn && !(turn.marks ?? []).some((mark) => mark.startsWith(WEAPON_HIT))
         ? { reason: t("{name} rides a weapon hit: land one this turn first.", { name: spend.name }), spent: false }

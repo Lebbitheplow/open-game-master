@@ -40,7 +40,8 @@ const { createSheet } = await import("../src/lib/db/sheets.ts");
 const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { getDmTurn, getLatestDmTurnId } = await import("../src/lib/db/dm-turns.ts");
-const { startDmTurn, dmTurnToolTokens, dmTurnTools, dmTurnToolCatalogue, dmTurnTuning } = await import("../src/lib/dm/turn.ts");
+const { startDmTurn } = await import("../src/lib/dm/turn.ts");
+const { dmTurnToolTokens, dmTurnTools, dmTurnToolCatalogue, dmTurnTuning } = await import("../src/lib/dm/turn-tools.ts");
 const { toMcpTools } = await import("../src/lib/harness/render.ts");
 
 let mode = "narrate";

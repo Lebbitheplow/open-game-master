@@ -206,3 +206,66 @@ export function withoutCutSentences(text: string, cuts: ReadonlyMap<number, Sent
 export function setPiece(paragraph: string): boolean {
   return ONE_QUOTATION.test(paragraph) || emphasisBlock(paragraph);
 }
+
+// How much of a narration must stand after a cut that removes sentences the
+// reader called wrong: a third of it, or 120 characters, whichever is less.
+// One rule for every such cut (narration-guard.ts), so the table is never left
+// an empty or one-line answer where the model wrote several sentences
+// (play run K3#24: a hand-off claim quoted all three sentences of an answer
+// and the table read "no answer").
+export function enoughLeft(before: string, after: string): boolean {
+  return after.trim().length >= Math.min(120, Math.floor(before.trim().length / 3));
+}
+
+// A line written in brackets under a label ("[Reedspeech: "Wait. Go at
+// dusk."]", src/lib/language/spoken-logic.ts): where each opens and closes.
+// One never closed counts only where a quotation opens it, and runs to the end
+// of its paragraph.
+const BRACKET_LABEL = /\[(?!roll:)[^[\]\n:\uFF1A]{1,60}[:\uFF1A]/gu;
+
+export function labelledBrackets(text: string): Array<{ start: number; end: number }> {
+  const found: Array<{ start: number; end: number }> = [];
+  for (const label of text.matchAll(BRACKET_LABEL)) {
+    if (label.index < (found.at(-1)?.end ?? 0)) {
+      continue;
+    }
+    let at = label.index + label[0].length;
+    const inside = at;
+    for (let depth = 1; at < text.length && depth > 0; at += 1) {
+      depth += text[at] === "[" ? 1 : text[at] === "]" ? -1 : 0;
+      if (depth > 0 && at === text.length - 1) {
+        at = -2;
+        break;
+      }
+    }
+    if (at < 0) {
+      if (!/^\s*[“"«„»]/u.test(text.slice(inside, inside + 10))) {
+        continue;
+      }
+      const stop = text.indexOf("\n\n", inside);
+      at = stop < 0 ? text.length : stop;
+    }
+    found.push({ start: label.index, end: at });
+  }
+  return found;
+}
+
+// The sentences of a passage as `pattern` finds them, for a cut to choose
+// among, with a line in brackets never split: its first sentence cut alone
+// took the label with it, and what a creature said in a language of the world
+// stood on the page in plain words for everyone.
+export function cutPieces(text: string, pattern: RegExp): Array<{ index: number; text: string }> {
+  let pieces = [...text.matchAll(pattern)].map((match) => ({ index: match.index, text: match[0] }));
+  for (const { start, end } of text.includes("[") ? labelledBrackets(text) : []) {
+    const inside = pieces.filter((piece) => piece.index < end && piece.index + piece.text.length > start);
+    if (inside.length < 2) {
+      continue;
+    }
+    const from = inside[0].index;
+    const to = Math.max(end, inside[inside.length - 1].index + inside[inside.length - 1].text.length);
+    // What the last sentence says after the bracket is a sentence of its own.
+    const whole = text.slice(end, to).trim() ? [{ index: from, text: text.slice(from, end) }, { index: end, text: text.slice(end, to) }] : [{ index: from, text: text.slice(from, to) }];
+    pieces = [...pieces.filter((piece) => piece.index < from), ...whole, ...pieces.filter((piece) => piece.index >= to)];
+  }
+  return pieces;
+}

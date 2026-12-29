@@ -5,6 +5,8 @@ import { hasPaint, hasScene, paintRequestSchema, sceneRequestSchema } from "@/li
 import { getActiveBoard } from "@/lib/db/encounters";
 import { getBattleMapForEncounter } from "@/lib/db/battle-maps";
 import { paintStudioMap, setStudioScene } from "@/lib/dm/map-studio";
+import { engineLine } from "@/lib/i18n/engine-lines";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,20 +31,21 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
+  const t = requestT(request);
   const context = await requireDm(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success || (!hasPaint(parsed.data) && !hasScene(parsed.data))) {
-    return Response.json({ error: "Invalid brush strokes." }, { status: 400 });
+    return Response.json({ error: t("Invalid brush strokes.") }, { status: 400 });
   }
   const body = parsed.data;
 
   if (hasPaint(body)) {
     const stamp = body.stamp ? normalizeStamp(body.stamp) : null;
     if (body.stamp && !stamp) {
-      return Response.json({ error: "That is not a shape this map knows." }, { status: 400 });
+      return Response.json({ error: t("That is not a shape this map knows.") }, { status: 400 });
     }
     // A shape is clamped onto the board it lands on, so the board's size is
     // needed before the request can be normalized.
@@ -50,7 +53,7 @@ export async function POST(
     const live = board ? getBattleMapForEncounter(board.id) : null;
     const shape = body.shape && live ? normalizeShape(body.shape, live.width, live.height) : null;
     if (body.shape && live && !shape) {
-      return Response.json({ error: "That is not a shape this map knows." }, { status: 400 });
+      return Response.json({ error: t("That is not a shape this map knows.") }, { status: 400 });
     }
     const outcome = paintStudioMap(context.campaign, {
       strokes: body.strokes as Parameters<typeof paintStudioMap>[1]["strokes"],
@@ -59,7 +62,7 @@ export async function POST(
       replaceTerrain: body.replaceTerrain,
     });
     if ("error" in outcome) {
-      return Response.json({ error: outcome.error }, { status: 409 });
+      return Response.json({ error: engineLine(outcome.error, t) }, { status: 409 });
     }
   }
 
@@ -71,7 +74,7 @@ export async function POST(
       overlayPath: body.overlayPath,
     });
     if ("error" in outcome) {
-      return Response.json({ error: outcome.error }, { status: 409 });
+      return Response.json({ error: engineLine(outcome.error, t) }, { status: 409 });
     }
     return Response.json({ ok: true, door: outcome.door ?? null });
   }

@@ -27,7 +27,7 @@ export function ItemFlags({ item }: { item: EquipmentItem }) {
   const t = useT();
   const flags = [
     item.equipped ? (item.layered ? t("worn beside another (GM's call)") : t("worn")) : null,
-    item.attuned ? t("attuned") : item.attuning ? t("attunes at the next rest") : null,
+    item.attuned ? t("attuned") : item.attuning ? t("attuning") : null,
     item.identified === false ? t("unidentified") : null,
     item.charges !== undefined ? (item.charges === 1 ? t("1 charge") : t("{count} charges", { count: item.charges })) : null,
   ].filter((flag): flag is string => Boolean(flag));

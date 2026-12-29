@@ -70,7 +70,8 @@ export function transcriptLines(messages: Array<{ seq: number; authorType: strin
 }
 
 // The lines in chunks of at most `size` characters, a long line cut at a
-// sentence end where it can be.
+// sentence end where it can be, else between two words: a talk a machine
+// wrote down may have no full stop in it at all.
 export function chunkLines(lines: TranscriptLine[], size = CHUNK_CHARS): TranscriptLine[][] {
   const chunks: TranscriptLine[][] = [];
   let current: TranscriptLine[] = [];
@@ -91,7 +92,8 @@ export function chunkLines(lines: TranscriptLine[], size = CHUNK_CHARS): Transcr
     }
     let rest = line.text;
     while (rest.length > size) {
-      const cut = Math.max(rest.lastIndexOf(". ", size), Math.floor(size / 2));
+      const half = Math.floor(size / 2);
+      const cut = [rest.lastIndexOf(". ", size - 1), rest.lastIndexOf(" ", size - 1)].find((at) => at >= half) ?? size - 1;
       push({ ...line, text: rest.slice(0, cut + 1).trim() });
       rest = rest.slice(cut + 1).trim();
     }
@@ -393,6 +395,9 @@ export function fallbackProposals(lines: TranscriptLine[], world: WorldDigest, s
 // A note as it lands on the entry: after what is there, never in its
 // place, marked with the session it came from.
 export function appendNote(current: string, note: string, sessionNumber: number): string {
-  const line = `From session ${sessionNumber}: ${note.trim()}`;
-  return current.trim() ? `${current.trim()}\n\n${line}` : line;
+  return appendLine(current, `From session ${sessionNumber}: ${note.trim()}`);
+}
+
+export function appendLine(current: string, line: string): string {
+  return current.trim() ? `${current.trim()}\n\n${line.trim()}` : line.trim();
 }

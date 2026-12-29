@@ -3,7 +3,10 @@
 import { inlineExpression } from "@/lib/dm/inline-dice-logic";
 import { Dices } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { LanguagePassage } from "@/components/LanguagePassage";
+import { LanguageText } from "@/components/language-books";
 import { cn } from "@/lib/cn";
+import { loreParts, readings } from "@/lib/dm/lore-fences-logic";
 import { splitLoreLinks, type LoreLinkTarget, type LoreStyle } from "@/lib/dm/world-lore-logic";
 
 // The small markdown a world bible needs, rendered to React and never to
@@ -17,14 +20,29 @@ type Block =
   | { kind: "paragraph"; text: string }
   // A :::secret fence (docs/vtt-parity-implementation-plan.md 5.1): kept
   // for the DM seat, dropped for everyone else before this runs.
-  | { kind: "secret"; blocks: Block[] };
+  | { kind: "secret"; blocks: Block[] }
+  // A passage in a language (issue #1609): its words where this seat reads
+  // it, none where the server kept them back, and the original, how it looks
+  // on the page, where the language has a dictionary to write it with.
+  | { kind: "language"; language: string; blocks: Block[]; original: Block[] };
 
 function blocks(source: string): Block[] {
+  return loreParts(source).flatMap((part): Block[] => {
+    if (part.kind === "secret") return [{ kind: "secret", blocks: blocks(part.text) }];
+    if (part.kind === "language") {
+      const passage = readings(part.text);
+      return [{ kind: "language", language: part.language, blocks: blocks(passage.words), original: blocks(passage.original) }];
+    }
+    // An original outside any passage is only text.
+    return part.kind === "original" ? blocks(part.text) : textBlocks(part.text);
+  });
+}
+
+function textBlocks(source: string): Block[] {
   const out: Block[] = [];
-  const lines = source.replace(/\r\n/g, "\n").split("\n");
+  const lines = source.split("\n");
   let paragraph: string[] = [];
   let list: { ordered: boolean; items: string[] } | null = null;
-  let secret: string[] | null = null;
   const flush = () => {
     if (paragraph.length) {
       out.push({ kind: "paragraph", text: paragraph.join(" ") });
@@ -37,20 +55,6 @@ function blocks(source: string): Block[] {
   };
   for (const raw of lines) {
     const line = raw.trimEnd();
-    if (secret !== null) {
-      if (/^\s*:::\s*$/.test(line)) {
-        out.push({ kind: "secret", blocks: blocks(secret.join("\n")) });
-        secret = null;
-      } else {
-        secret.push(raw);
-      }
-      continue;
-    }
-    if (/^\s*:::secret\s*$/.test(line)) {
-      flush();
-      secret = [];
-      continue;
-    }
     const heading = /^(#{1,3})\s+(.+)$/.exec(line);
     const bullet = /^\s*[-*]\s+(.+)$/.exec(line);
     const numbered = /^\s*\d+[.)]\s+(.+)$/.exec(line);
@@ -83,10 +87,6 @@ function blocks(source: string): Block[] {
     paragraph.push(line.trim());
   }
   flush();
-  if (secret !== null) {
-    // An unclosed fence is still a secret to the end of the body.
-    out.push({ kind: "secret", blocks: blocks(secret.join("\n")) });
-  }
   return out;
 }
 
@@ -179,13 +179,13 @@ function inline(
       }
       const key = `t-${index}-${at}`;
       if (piece.startsWith("**") && piece.endsWith("**")) {
-        nodes.push(<strong key={key} className="text-stone-100">{piece.slice(2, -2)}</strong>);
+        nodes.push(<strong key={key} className="text-stone-100"><LanguageText text={piece.slice(2, -2)} /></strong>);
       } else if (piece.startsWith("*") && piece.endsWith("*")) {
-        nodes.push(<em key={key}>{piece.slice(1, -1)}</em>);
+        nodes.push(<em key={key}><LanguageText text={piece.slice(1, -1)} /></em>);
       } else if (piece.startsWith("`") && piece.endsWith("`")) {
         nodes.push(<code key={key} className="rounded bg-stone-900 px-1 text-[0.9em] text-amber-100">{piece.slice(1, -1)}</code>);
       } else {
-        nodes.push(piece);
+        nodes.push(<LanguageText key={key} text={piece} />);
       }
     });
   });
@@ -241,6 +241,13 @@ export function Markdown({
             <div className="space-y-1.5">{renderBlocks(block.blocks, `${key}-`)}</div>
           </div>
         );
+      }
+      if (block.kind === "language") {
+        const inside = (list: Block[], part: string) => (list.length ? renderBlocks(list, `${key}-${part}`) : null);
+        const words = inside(block.blocks, "");
+        // Keyed by whether it is open, so the words arrive with the reveal
+        // when a spell opens them.
+        return <LanguagePassage key={`${key}-${words === null}`} language={block.language} words={words} original={inside(block.original, "as-")} dmView={dmView} />;
       }
       if (block.kind === "heading") {
         const size = block.level === 1 ? "text-base" : block.level === 2 ? "text-sm" : "text-[13px]";

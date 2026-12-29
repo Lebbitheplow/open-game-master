@@ -13,10 +13,16 @@ import { textKey } from "../language/text-logic.ts";
 // becomes its catch-all, a link word that is not one of WorldForge's is
 // dropped, a link to a name nobody has is dropped, and the forge only ever
 // adds: a name the world already has is shown as there, never rewritten.
+// What the notes say about such an entry is offered as a note to put after
+// its own words, with the line that says it.
 
-export type ForgeEntity = { key: string; name: string; typeId: string; summary: string; aliases: string[]; hiddenTruth: string; existing: string };
+// `quote`: the first line of the notes that names it, "" when none does.
+export type ForgeEntity = { key: string; name: string; typeId: string; summary: string; aliases: string[]; hiddenTruth: string; existing: string; quote?: string };
 export type ForgeLink = { from: string; to: string; label: string };
-export type ForgePreview = { entities: ForgeEntity[]; links: ForgeLink[] };
+// Something the notes say about an entry the world has. `secret`: only the
+// game master is to know it, so it belongs to the hidden truth.
+export type ForgeNote = { key: string; ref: string; name: string; text: string; secret: boolean; quote: string };
+export type ForgePreview = { entities: ForgeEntity[]; links: ForgeLink[]; notes?: ForgeNote[] };
 
 type Raw = Record<string, unknown>;
 const rec = (value: unknown): Raw => (value && typeof value === "object" && !Array.isArray(value) ? (value as Raw) : {});
@@ -55,19 +61,29 @@ export function replyJson(raw: string): Raw | null {
 // `interview`: the text is a talk between the forge's interviewer and the
 // game master (interview.ts), not notes. Only the answers are the world: a
 // possibility a question raised and no answer took up was never decided.
-export function forgeMessages(text: string, types: WorldType[], known: string[], hint: string, interview = false) {
+// `notes`: also ask what is said of the things already listed. `about` is
+// what the world says so far of the entries this text names, so a note is
+// not what is written already. `found` is what the parts of a long text read
+// before this one listed (forge-reading.ts).
+export type ForgeAsk = { interview?: boolean; notes?: boolean; about?: string[]; found?: string[] };
+
+export function forgeMessages(text: string, types: WorldType[], known: string[], hint: string, { interview = false, notes = false, about = [], found = [] }: ForgeAsk = {}) {
   return [
     {
       role: "system" as const,
       content: [
         "You read a game master's notes about their tabletop world and list what in them deserves an encyclopedia entry: people, places, factions, objects, gods, peoples, anything with a proper name.",
-        'Reply with one JSON object and nothing else: {"entities":[{"name":"","type":"","summary":"","aliases":[],"hiddenTruth":""}],"links":[{"from":"","to":"","label":""}]}',
+        `Reply with one JSON object and nothing else: {"entities":[{"name":"","type":"","summary":"","aliases":[],"hiddenTruth":""}],"links":[{"from":"","to":"","label":""}]${notes ? ',"notes":[{"entry":"","note":"","secret":false,"quote":""}]' : ""}}`,
         `"type" is exactly one of: ${types.map((type) => type.name).join(", ")}.`,
         `"label" is exactly one of: ${LINK_LABELS.join(", ")}. Leave a relationship out rather than invent a word.`,
         '"summary" is one to three sentences in the world\'s own voice: never mention the notes, the game or the players.',
         '"hiddenTruth" only for what the notes say is secret, false or unknown to the world; otherwise "".',
         '"from" and "to" are names from your entities or from the names the world already has.',
         "List each thing once. Do not invent things the notes do not mention.",
+        notes
+          ? '"notes": one sentence, in the world\'s own voice, for each new thing these notes say about an entry the world already has or one listed from an earlier part. "entry" is its name; do not list it again under "entities". "secret" is true when the notes say it is secret or unknown to the world. "quote" is copied word for word from the notes. Leave out what the world already says.'
+          : "",
+        found.length ? "These notes are one part of a longer text. It may start or stop in the middle of something." : "",
         interview
           ? "These notes are an interview with the game master. Only what the game master answers is the world: something a question suggested is in the world only when an answer takes it up."
           : "",
@@ -79,6 +95,8 @@ export function forgeMessages(text: string, types: WorldType[], known: string[],
       role: "user" as const,
       content: [
         known.length ? `The world already has: ${known.slice(0, 200).join(", ")}.` : "",
+        about.length ? `What the world already says of the entries named here:\n${about.join("\n")}` : "",
+        found.length ? `Listed from earlier parts: ${found.slice(-200).join(", ")}.` : "",
         hint ? `The game master asks: ${hint}` : "",
         interview ? "The interview:" : "The notes:",
         text,
@@ -89,7 +107,9 @@ export function forgeMessages(text: string, types: WorldType[], known: string[],
   ];
 }
 
-export function readForgeReply(reply: Raw | null, doc: Pick<WorldDoc, "types">, named: Named[]): ForgePreview {
+// `from`: the number the first new row takes, so the parts of a long text
+// never give two rows one key.
+export function readForgeReply(reply: Raw | null, doc: Pick<WorldDoc, "types">, named: Named[], from = 0): ForgePreview {
   const byHandle = new Map<string, string>();
   for (const entry of named) for (const handle of [entry.name, ...entry.aliases]) byHandle.set(textKey(handle), entry.ref);
   const catchAll = doc.types.find((type) => textKey(type.name) === "other") ?? doc.types.find((type) => type.shelf === "lore") ?? doc.types[0];
@@ -103,7 +123,7 @@ export function readForgeReply(reply: Raw | null, doc: Pick<WorldDoc, "types">, 
     seen.add(low);
     const type = doc.types.find((entry) => textKey(entry.name) === textKey(str(row.type, 40))) ?? catchAll;
     entities.push({
-      key: `new:${entities.length}`,
+      key: `new:${from + entities.length}`,
       name,
       typeId: type.id,
       summary: str(row.summary, 2_000),
@@ -131,6 +151,25 @@ export function readForgeReply(reply: Raw | null, doc: Pick<WorldDoc, "types">, 
     links.push({ from, to, label });
   }
   return { entities, links };
+}
+
+// The notes in a reply, held to what the text shows: one about an entry
+// nobody has, or that no line of the text says, is dropped. `quoteFor` finds
+// the line (session-proposals-logic.ts findQuote).
+export function readForgeNotes(reply: Raw | null, named: Named[], quoteFor: (quote: string, names: string[]) => string): ForgeNote[] {
+  const byHandle = new Map<string, Named>();
+  for (const entry of named) for (const handle of [entry.name, ...entry.aliases]) if (!byHandle.has(textKey(handle))) byHandle.set(textKey(handle), entry);
+  const out: ForgeNote[] = [];
+  for (const raw of (Array.isArray(reply?.notes) ? reply!.notes : []).slice(0, 60)) {
+    const row = rec(raw);
+    const entry = byHandle.get(textKey(str(row.entry, 80)));
+    const text = str(row.note, 600);
+    if (!entry || !text) continue;
+    const quote = quoteFor(str(row.quote, 400), [entry.name, ...entry.aliases]);
+    if (!quote) continue;
+    out.push({ key: "", ref: entry.ref, name: entry.name, text, secret: row.secret === true, quote });
+  }
+  return out;
 }
 
 // ---- the world, in words a model can read ----
@@ -227,6 +266,9 @@ export type ForgeApplied = {
   made: Array<{ key: string; name: string; ref: string }>;
   failed: Array<{ key: string; name: string; error: string }>;
   linksLeft: Array<{ from: string; to: string; label: string; why: string }>;
+  // Absent from a host older than the forge's notes.
+  notes?: number;
+  notesLeft?: Array<{ name: string; why: string }>;
   stubsLeft: Array<{ name: string; why: string }>;
 };
 
@@ -242,13 +284,16 @@ export function forgeReport(applied: ForgeApplied): { lines: ReportLine[]; parti
   const added = [
     applied.created ? counted(applied.created, "entry", "entries") : "",
     applied.links ? counted(applied.links, "link", "links") : "",
+    applied.notes ? counted(applied.notes, "note", "notes") : "",
   ].filter(Boolean);
+  const list = added.length > 2 ? `${added.slice(0, -1).join(", ")} and ${added.at(-1)}` : added.join(" and ");
   const kept = applied.stubs ? `kept ${counted(applied.stubs, "name", "names")} to write` : "";
-  const first = added.length ? `Added ${added.join(" and ")}${kept ? `, and ${kept}` : ""}.` : kept ? `Only ${kept}.` : "Nothing was added.";
+  const first = added.length ? `Added ${list}${kept ? `, and ${kept}` : ""}.` : kept ? `Only ${kept}.` : "Nothing was added.";
   const lines: ReportLine[] = [{ text: first, left: false }];
   if (applied.made.length) lines.push({ text: `New: ${applied.made.map((row) => row.name).join(", ")}.`, left: false });
   if (applied.failed.length) lines.push({ text: `Not added: ${applied.failed.map((row) => `${row.name} (${bare(row.error)})`).join("; ")}.`, left: true });
   if (applied.linksLeft.length) lines.push({ text: `Links not added: ${applied.linksLeft.map((link) => `${link.from} ${link.label} ${link.to} (${link.why})`).join("; ")}.`, left: true });
+  if (applied.notesLeft?.length) lines.push({ text: `Notes not added: ${applied.notesLeft.map((note) => `${note.name} (${bare(note.why)})`).join("; ")}.`, left: true });
   if (applied.stubsLeft.length) lines.push({ text: `Names not kept to write: ${applied.stubsLeft.map((stub) => `${stub.name} (${stub.why})`).join("; ")}.`, left: true });
   return { lines, partial: lines.some((line) => line.left) };
 }

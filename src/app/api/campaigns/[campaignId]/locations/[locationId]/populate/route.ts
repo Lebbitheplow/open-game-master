@@ -30,5 +30,5 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   if ("error" in outcome) {
     return Response.json({ error: outcome.error }, { status: 409 });
   }
-  return Response.json({ ok: true, npcs: outcome.npcs, shops: outcome.shops, layout: outcome.settlement.layoutDescription, hook: outcome.settlement.hook });
+  return Response.json({ ok: true, place: outcome.place.name, npcs: outcome.npcs, shops: outcome.shops, layout: outcome.settlement.layoutDescription, hook: outcome.settlement.hook });
 }

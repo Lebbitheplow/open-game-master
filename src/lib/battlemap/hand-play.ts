@@ -129,15 +129,18 @@ export function aimUnseen(card: HandCard, aim: Pick<HandAim, "kind" | "sight"> |
 
 // The chips a raised card offers among those given: a sight-bound card leaves
 // out the creatures its holder cannot see (aimUnseen).
-export function seenChips<T extends Pick<HandAim, "kind" | "sight" | "conditions">>(card: HandCard, chips: T[]): T[] {
-  return card.sight || card.aimHolds ? chips.filter((chip) => !aimUnseen(card, chip) && !aimLacks(card, chip)) : chips;
+export function seenChips<T extends Pick<HandAim, "id" | "kind" | "sight" | "conditions">>(card: HandCard, chips: T[]): T[] {
+  return card.sight || card.aimHolds || card.aimAmong ? chips.filter((chip) => !aimUnseen(card, chip) && !aimLacks(card, chip)) : chips;
 }
 
 // Why a card that reaches only a creature holding a condition (HandCard.
 // aimHolds: Alter Memories' charmed creature) cannot be aimed at this one,
 // or null. The engine judges whose charm it is; the aim bar offers only the
 // creatures the board shows holding the condition at all.
-export function aimLacks(card: HandCard, aim: Pick<HandAim, "kind" | "conditions"> | null): string | null {
+export function aimLacks(card: HandCard, aim: Pick<HandAim, "id" | "kind" | "conditions"> | null): string | null {
+  if (card.aimAmong && aim?.kind === "enemy" && !card.aimAmong.includes(aim.id)) {
+    return `${card.name} does not reach that creature now.`;
+  }
   if (!card.aimHolds || aim?.kind !== "enemy") return null;
   return (aim.conditions ?? []).some((entry) => isConditionNamed(entry, card.aimHolds!)) ? null : `${card.name} reaches only a creature that is ${card.aimHolds}.`;
 }
@@ -432,6 +435,9 @@ export function composeSentence(
       case "hand":
         return `I hand my ${item} to ${who || "my ally"}.`;
       case "use":
+        if (card.id.startsWith("gear:kindle:")) {
+          return `I speak the command word of my ${item}.`;
+        }
         if (card.id === "gear:consume") {
           return aim && aim.kind !== "self" ? `I use my ${item} on ${who}.` : `I use my ${item}.`;
         }
@@ -479,6 +485,8 @@ export function composeSentence(
       return `I try to stabilize ${who || "my dying ally"}.`;
     case "wake":
       return `I shake ${who || "my ally"} awake.`;
+    case "study":
+      return "I study the enemy to tell who leads them.";
     case "dismount":
       return "I dismount.";
     case "mount": {
@@ -585,6 +593,9 @@ export function composeDisplaySentence(
       case "hand":
         return t("I hand my {item} to {who}.", { item, who: who || t("my ally") });
       case "use":
+        if (card.id.startsWith("gear:kindle:")) {
+          return t("I speak the command word of my {item}.", { item });
+        }
         if (card.id === "gear:consume") {
           return aim && aim.kind !== "self" ? t("I use my {item} on {who}.", { who, item }) : t("I use my {item}.", { item });
         }
@@ -634,6 +645,8 @@ export function composeDisplaySentence(
       return t("I try to stabilize {who}.", { who: who || t("my dying ally") });
     case "wake":
       return t("I shake {who} awake.", { who: who || t("my ally") });
+    case "study":
+      return t("I study the enemy to tell who leads them.");
     case "dismount":
       return t("I dismount.");
     case "mount": {

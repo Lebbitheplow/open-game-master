@@ -1,8 +1,11 @@
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { getCampaignById, setStoryArc } from "@/lib/db/campaigns";
-import { generateStoryArc } from "@/lib/dm/arc";
+import { generateStoryArc, planExhaustedArc } from "@/lib/dm/arc";
+import { planningFailure } from "@/lib/dm/arc-planning";
+import { getDmStatus } from "@/lib/dm/status";
 import { enqueueDmJob } from "@/lib/dm/queue";
+import { maybeCloseChapter } from "@/lib/dm/chapter-close";
 import {
   MAX_BEAT_TEXT,
   applyBeatEdit,
@@ -35,13 +38,27 @@ export async function GET(
   if (!campaign) {
     return Response.json({ error: t("Campaign not found.") }, { status: 404 });
   }
-  return Response.json({ arc: campaign.storyArc, dmOutline: campaign.dmOutline });
+  // `planning`: the last plan that could not be written, until one is
+  // (src/lib/dm/arc-planning.ts); `plotting`: one is being written now.
+  return Response.json({
+    arc: campaign.storyArc,
+    dmOutline: campaign.dmOutline,
+    planning: planningFailure(campaignId),
+    plotting: getDmStatus(campaignId) === "plotting_arc",
+  });
 }
 
 // Party lead: throw the arc away and generate a fresh one from the current
 // premise/outline. Runs on the DM queue so it never interleaves with a turn.
+//
+// With `{"action": "plan_next"}` nothing is thrown away: the act (or the
+// sequel) the story is waiting for is planned now, for a lead told that it
+// could not be (src/lib/dm/arc-planning.ts). No body is the regenerate it
+// always was, which is what a client from before this sends.
+const planSchema = z.object({ action: z.enum(["regenerate", "plan_next"]).default("regenerate") });
+
 export async function POST(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
@@ -49,7 +66,17 @@ export async function POST(
   if (isErrorResponse(context)) {
     return context;
   }
-  enqueueDmJob(campaignId, () => generateStoryArc(campaignId, { force: true }));
+  const parsed = planSchema.safeParse(await request.json().catch(() => ({})));
+  if (!parsed.success) {
+    return Response.json({ error: requestT(request)("Invalid request.") }, { status: 400 });
+  }
+  if (parsed.data.action === "plan_next") {
+    enqueueDmJob(campaignId, async () => {
+      await planExhaustedArc(campaignId);
+    });
+  } else {
+    enqueueDmJob(campaignId, () => generateStoryArc(campaignId, { force: true }));
+  }
   return Response.json({ ok: true }, { status: 202 });
 }
 
@@ -173,6 +200,13 @@ export async function PATCH(
 
   if (isEditError(result)) {
     return Response.json({ error: result.error }, { status });
+  }
+  // A step ticked by hand can be the last one a beat was waiting for, and a
+  // beat with every step ticked closes by itself (waypoint-logic.ts
+  // closeTickedBeats): it does so now, counted for the chapter as any beat
+  // is, instead of standing [NOW] and finished until the next turn ends.
+  if (parsed.data.op === "waypoint" && parsed.data.done) {
+    enqueueDmJob(campaignId, () => maybeCloseChapter(campaignId, { beatCompleted: false }));
   }
   return Response.json({ arc: result.arc });
 }

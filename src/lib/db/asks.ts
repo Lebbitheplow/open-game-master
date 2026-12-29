@@ -4,7 +4,7 @@ import { PLAN_SCOPE, type PlanProposal, type ProposalState, type StoredAskScope 
 import { readStoredProposals } from "@/lib/dm/ask-proposals-logic";
 
 // Storage for Ask: out-of-character questions to the DM and their grounded
-// answers. See the campaign_asks comment in core.ts for why these are not
+// answers. See the campaign_asks comment in src/lib/db/schema for why these are not
 // campaign_messages rows.
 //
 // PRIVACY mirrors dm_whispers: the SSE stream only ever carries a

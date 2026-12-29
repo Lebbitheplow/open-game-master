@@ -7,6 +7,7 @@
 // only looked at, and the budget is a copy until pc-attack.ts stores it.
 
 import { engineSituational } from "@/lib/dm/situational-auto";
+import { shotDistanceNote } from "@/lib/dm/shot-distance";
 import { silverTideRider } from "@/lib/dm/genre-cc-a-dark-fantasy";
 import { secondSneakKey } from "@/lib/dm/mt-mr-turn";
 import { luckPointsLeft } from "@/lib/srd/class-resources";
@@ -22,6 +23,7 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import type { Advantage } from "@/lib/dice";
 import { budgetApplies, spendAction, spendAttack, type TurnBudget } from "@/lib/dm/action-budget";
+import { pactWeaponAttack } from "@/lib/srd/pact-weapon";
 import type { AttackProfile } from "@/lib/dm/attack-logic";
 import { dualWields, isUndeadOrFiend, offHandProblem, slotFree, smiteDice } from "@/lib/dm/attack-rules";
 import { drawRow, gearKindOf, guessedRehand, handsFor, handsFullError, rehandLine, spendInteraction } from "@/lib/dm/gear-hands";
@@ -113,6 +115,8 @@ export type AttackPlan = {
   profile: AttackProfile;
   castsSpell: boolean;
   spellSlotLevel: number | null;
+  // Overchannel: the spell's dice land at their maximum (caster-features.ts).
+  overchannel: boolean;
   weaponAttack: boolean;
   ammo: AmmoSpend | null;
   // An Oathbow shot that swears its target, written once the shot is made
@@ -369,6 +373,12 @@ export function planPcAttack(input: {
     featNotes.push("Sharpshooter: no disadvantage at long range");
     geometry = { ...geometry, spatials: { ...geometry.spatials, longRange: false } };
   }
+  // Where the shooter stands, for the telling (shot-distance.ts): a shot told
+  // as a search of the foe's body put the story and the board 45 feet apart.
+  const shotFrom = atRange && !built.conjured ? shotDistanceNote(encounter.id, sheet, enemy) : null;
+  if (shotFrom) {
+    featNotes.push(shotFrom);
+  }
   // The Oathbow's sworn enemy: no cover but total, no long-range
   // disadvantage, advantage and 3d6 below (oathbow.ts).
   const oath = weaponAttack ? oathbowShot(sheet, profile, enemy.id, atRange) : null;
@@ -392,7 +402,7 @@ export function planPcAttack(input: {
   // attack) is paid for its own way.
   const optionRefused = (refused: ToolError): { refused: ToolError } => {
     if ("retry" in refused && budget && kind !== "spell" && !built.weaponSpell && !grantedBonusAction && !args.offHand && !args.bonusAttack && !args.hordeBreaker) {
-      const swing = spendAttack(budget, sheet.name, { unarmed: profile.weapon === "Unarmed strike" });
+      const swing = spendAttack(budget, sheet.name, { unarmed: profile.weapon === "Unarmed strike", pact: pactWeaponAttack(sheet, kind, profile) });
       if (!swing.ok) {
         return { refused: toolError(swing) };
       }
@@ -876,6 +886,7 @@ export function planPcAttack(input: {
     profile,
     castsSpell: spell.castsSpell,
     spellSlotLevel: spell.spellSlotLevel,
+    overchannel: spell.overchannel,
     missesBecause,
     weaponAttack,
     // Curving Shot's reroll is the same arrow.

@@ -1200,9 +1200,11 @@ html[data-theme="light"] .ts-below .ts-ghost:hover { background: var(--color-sto
   html[data-theme="light"] .cine-stage .cine-header .session-volume { background: #fbf6e9; border-color: rgba(138, 107, 28, 0.55); box-shadow: 0 8px 20px rgba(60, 40, 10, 0.25); }
 }
 /* With the ribbon lit, the banner over the composer says only the round
-   and holds its buttons; the order is read off the ribbon. */
+   and holds its buttons; the order is read off the ribbon. A line that says
+   why End turn waits or was refused (a status, an alert) is not the order and
+   stays: hidden with it, the button dimmed with no word of why. */
 @media (min-width: 1180px) {
-  .cine-stage:has(.cine-ribbon) .cine-desk .session-banner[data-tone="blood"] .session-banner-body > span.block { display: none; }
+  .cine-stage:has(.cine-ribbon) .cine-desk .session-banner[data-tone="blood"] .session-banner-body > span.block:not([role]) { display: none; }
 }
 .cine-stage .cine-header .session-hbtn-call { border-color: rgba(4, 120, 87, 0.7); }
 .cine-ribbon-slot { flex: 0 1 auto; align-items: center; justify-content: center; min-width: 0; padding: 0 0.75rem; }

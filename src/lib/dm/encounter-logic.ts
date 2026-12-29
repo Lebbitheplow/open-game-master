@@ -188,47 +188,6 @@ export function spliceIntoOrder(
   return { order: nextOrder, turnIndex: pointer };
 }
 
-// Target choice for the enemy auto-act fallback: the nearest living PC by
-// Chebyshev distance on the battle map, tie-break lowest AC, falling back to
-// the lowest-AC candidate when positions are unknown. Pure so the test
-// suite covers it; candidates are pre-filtered to living PCs.
-//
-// A creature it cannot see (hidden, invisible) is picked only when nobody it
-// can see is left: it would have to guess where they are (SRD 5.1).
-export function pickEnemyTarget(
-  attackerPosition: { x: number; y: number } | null,
-  candidates: Array<{ characterId: string; ac: number; position: { x: number; y: number } | null; unseen?: boolean }>,
-): string | null {
-  return rankEnemyTargets(attackerPosition, candidates)[0] ?? null;
-}
-
-// The same choice as a ranked list, best first: when the first cannot be
-// attacked (Sanctuary turns the creature away, it is charmed by them, they
-// stand on another plane), a turn the server plays takes the next, as the
-// rules tell it to choose a new target (issue #666).
-export function rankEnemyTargets(
-  attackerPosition: { x: number; y: number } | null,
-  candidates: Array<{ characterId: string; ac: number; position: { x: number; y: number } | null; unseen?: boolean }>,
-): string[] {
-  if (!candidates.length) {
-    return [];
-  }
-  const seen = candidates.filter((candidate) => !candidate.unseen);
-  const scored = (seen.length ? seen : candidates).map((candidate) => ({
-    characterId: candidate.characterId,
-    ac: candidate.ac,
-    distance:
-      attackerPosition && candidate.position
-        ? Math.max(
-            Math.abs(attackerPosition.x - candidate.position.x),
-            Math.abs(attackerPosition.y - candidate.position.y),
-          )
-        : Number.MAX_SAFE_INTEGER,
-  }));
-  scored.sort((a, b) => a.distance - b.distance || a.ac - b.ac);
-  return scored.map((entry) => entry.characterId);
-}
-
 export const ENCOUNTER_OUTCOMES = ["victory", "enemies_fled", "party_fled", "party_defeated", "truce"] as const;
 export type EncounterOutcome = (typeof ENCOUNTER_OUTCOMES)[number];
 

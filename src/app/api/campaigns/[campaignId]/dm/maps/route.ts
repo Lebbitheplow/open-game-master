@@ -13,6 +13,8 @@ import {
   libraryState,
 } from "@/lib/dm/map-library";
 import { onePageDungeonFileSchema } from "@/lib/battlemap/watabou";
+import { engineLine } from "@/lib/i18n/engine-lines";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -124,20 +126,21 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
+  const t = requestT(request);
   const context = await requirePrepAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid map." }, { status: 400 });
+    return Response.json({ error: t("Invalid map.") }, { status: 400 });
   }
   const body = parsed.data;
 
   if (body.do === "capture") {
     const outcome = captureBoardIntoLibrary(context.campaign, body.name);
     return "error" in outcome
-      ? Response.json({ error: outcome.error }, { status: 409 })
+      ? Response.json({ error: engineLine(outcome.error, t) }, { status: 409 })
       : Response.json({ ok: true, map: outcome.map });
   }
 
@@ -148,7 +151,7 @@ export async function POST(
       backdropPath: body.backdropPath,
     });
     return "error" in outcome
-      ? Response.json({ error: outcome.error }, { status: 422 })
+      ? Response.json({ error: engineLine(outcome.error, t) }, { status: 422 })
       : Response.json({ ok: true, map: outcome.map, notes: outcome.notes ?? [] });
   }
 
@@ -167,6 +170,6 @@ export async function POST(
     skin: body.skin ? { id: body.skin.id, bind: {} } : undefined,
   });
   return "error" in outcome
-    ? Response.json({ error: outcome.error }, { status: 400 })
+    ? Response.json({ error: engineLine(outcome.error, t) }, { status: 400 })
     : Response.json({ ok: true, map: outcome.map });
 }

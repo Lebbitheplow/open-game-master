@@ -120,11 +120,11 @@ export function ContentPick({
       </div>
       {failed ? (
         <p role="alert" className="reveal mt-1 rounded-lg border border-amber-900/50 bg-amber-950/20 px-3 py-1.5 text-[11px] text-amber-200/80">
-          Could not reach the server to search. Type again to retry.
+          {t("Could not reach the server to search. Type again to retry.")}
         </p>
       ) : open && !results.length && query.trim() && !loading ? (
         <p className="reveal mt-1 rounded-lg border border-stone-800 bg-stone-950/60 px-3 py-1.5 text-[11px] text-stone-500">
-          Nothing matched &quot;{query.trim()}&quot;. Try fewer letters.
+          {t('Nothing matched "{query}". Try fewer letters.', { query: query.trim() })}
         </p>
       ) : null}
       {open && results.length ? (

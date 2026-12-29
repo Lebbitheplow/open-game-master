@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpenText, Check, Eye, EyeOff, Lock, Megaphone, Pencil, Plus, Trash2, X } from "lucide-react";
+import { BookOpenText, Check, Eye, EyeOff, Lock, Megaphone, Pencil, Plus, Trash2, UserRound, Users, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -12,6 +12,7 @@ import { EntityAvatar, EntityPicker, typeOf } from "./world-ui";
 import { SecretClues, useSecretClues } from "./SecretClues";
 import { useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { secretReach, secretToldTo } from "@/lib/worldforge/secret-reach";
 
 // Secrets, after WorldForge's knowledge tracker, turned to the table: what
 // the secret is, whom it is about, who in the world keeps it, and whether
@@ -25,9 +26,18 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 // the record of when and where (world/secrets/[secretId]/reveal). The
 // secret's own notes and keepers stay here.
 //
+// It can also be told to some of the party's characters only: the same
+// form, with the characters picked. Whoever plays them reads the entry, the
+// party as a whole still does not know, and the card then offers the rest:
+// one more character, or everybody, which opens that same entry to the
+// table. Who was told is read through src/lib/worldforge/secret-reach.ts.
+//
 // A secret is also what the Secrets and clues panel calls a revelation: its
 // clues are written under it here (SecretClues.tsx) and "the party knows"
 // is the same answer in both places.
+
+// One of the party's own characters, whom a secret can be told to.
+export type SecretHero = { id: string; name: string };
 
 const blank = (): Secret => ({ id: "", title: "", subject: "", notes: "", knownBy: [], partyKnows: false });
 
@@ -38,6 +48,7 @@ export function SecretsView({
   onOpen,
   atTable = false,
   canShowHandouts = false,
+  heroes = [],
 }: {
   campaignId: string;
   api: WorldApi;
@@ -47,6 +58,8 @@ export function SecretsView({
   atTable?: boolean;
   // The DM seat, who may also put the revealed entry on every screen.
   canShowHandouts?: boolean;
+  // The party's own characters, at a table.
+  heroes?: SecretHero[];
 }) {
   const { doc, entities } = world;
   const t = useT();
@@ -55,9 +68,14 @@ export function SecretsView({
   const [told, setTold] = useState("");
   const byRef = useMemo(() => new Map(entities.map((entity) => [entity.ref, entity])), [entities]);
   // The clues that lead to each secret, on a host that keeps clues.
-  const clues = useSecretClues(campaignId, hostOffers(useCapabilities(), "storyPrep"));
-  const open = doc.secrets.filter((secret) => !secret.partyKnows);
-  const learned = doc.secrets.filter((secret) => secret.partyKnows);
+  const capabilities = useCapabilities();
+  const clues = useSecretClues(campaignId, hostOffers(capabilities, "storyPrep"));
+  // An older host would tell the whole party, so unlike other controls the
+  // picker is not offered while the host has yet to say it can.
+  const tellsSome = capabilities !== null && hostOffers(capabilities, "secretToldTo");
+  const open = doc.secrets.filter((secret) => secretReach(secret) !== "party");
+  const learned = doc.secrets.filter((secret) => secretReach(secret) === "party");
+  const heroName = (id: string) => heroes.find((hero) => hero.id === id)?.name ?? "";
 
   async function save(secret: Secret) {
     const id = secret.id || newId("sec");
@@ -124,7 +142,11 @@ export function SecretsView({
         ) : null}
         {secret.revealedAt ? (
           <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[11px] text-emerald-300/90" data-testid="secret-revealed">
-            <span>{t("Told to the party {date}", { date: new Date(secret.revealedAt).toLocaleDateString() })}</span>
+            <span>
+              {secretReach(secret) === "some"
+                ? t("Told to {names} only, {date}", { names: secretToldTo(secret).map(heroName).filter(Boolean).join(", ") || t("a character who has left"), date: new Date(secret.revealedAt).toLocaleDateString() })
+                : t("Told to the party {date}", { date: new Date(secret.revealedAt).toLocaleDateString() })}
+            </span>
             {secret.revealedAs && byRef.get(secret.revealedAs) ? (
               <button type="button" onClick={() => onOpen(secret.revealedAs!)} className="pk-chip motion-press text-[11px]" title={t("The lore entry the players read")}>
                 <BookOpenText className="size-3" /> {byRef.get(secret.revealedAs)!.name}
@@ -134,17 +156,58 @@ export function SecretsView({
             )}
           </div>
         ) : null}
+        {atTable && secretReach(secret) === "some" && secret.revealedAs?.startsWith("lore:") && byRef.get(secret.revealedAs) ? (
+          <div className="mt-1.5 flex flex-wrap items-center gap-1" data-testid="secret-tell-more">
+            <KitButton
+              tone="small"
+              busy={api.saving}
+              disabled={api.saving}
+              data-testid="secret-tell-rest"
+              title={t("The same lore entry opens to every player, and the secret is the party's")}
+              onClick={async () => {
+                const entry = await api.tell(secret.id, "party");
+                if (entry) setTold(t("The party can read \"{title}\" in their lore now{onScreens}.", { title: entry.title, onScreens: "" }));
+              }}
+            >
+              <Users className="size-3.5" /> {t("Tell the rest of the party")}
+            </KitButton>
+            {heroes
+              .filter((hero) => !secretToldTo(secret).includes(hero.id))
+              .map((hero) => (
+                <button
+                  key={hero.id}
+                  type="button"
+                  disabled={api.saving}
+                  className="pk-chip motion-press text-[11px]"
+                  data-testid="secret-tell-one"
+                  title={t("Tell {name} too", { name: hero.name })}
+                  onClick={async () => {
+                    const entry = await api.tell(secret.id, [hero.id]);
+                    if (entry) setTold(t("Only {names} can read \"{title}\" in their lore now.", { names: [...secretToldTo(secret).map(heroName).filter(Boolean), hero.name].join(", "), title: entry.title }));
+                  }}
+                >
+                  <Plus className="size-3" /> {hero.name}
+                </button>
+              ))}
+          </div>
+        ) : null}
         {revealing === secret.id ? (
           <RevealForm
             secret={secret}
             canShowHandouts={canShowHandouts}
+            // What the party knows already is told to nobody in private.
+            heroes={tellsSome && !secret.partyKnows ? heroes : []}
             busy={api.saving}
             onCancel={() => setRevealing(null)}
             onReveal={async (words) => {
               const entry = await api.reveal(secret.id, words);
               if (!entry) return;
               setRevealing(null);
-              setTold(t("The party can read \"{title}\" in their lore now{onScreens}.", { title: entry.title, onScreens: words.show ? t(", and it is on every screen") : "" }));
+              setTold(
+                words.characters.length
+                  ? t("Only {names} can read \"{title}\" in their lore now.", { names: words.characters.map(heroName).filter(Boolean).join(", "), title: entry.title })
+                  : t("The party can read \"{title}\" in their lore now{onScreens}.", { title: entry.title, onScreens: words.show ? t(", and it is on every screen") : "" }),
+              );
             }}
           />
         ) : null}
@@ -222,41 +285,71 @@ function SecretForm({ secret, world, onSave, onCancel }: { secret: Secret; world
   );
 }
 
+// A chip of the "Who learns it" row that is picked: a tick and a lit face, so
+// the choice reads without leaning on the border's colour alone.
+const PICKED = "border-amber-400 bg-amber-500/25 text-amber-50";
+
 // What the party is told: the players' own words for it, which can differ
 // from the notes kept here (those may say how it is meant to come out).
 // Nothing is sent until Reveal is pressed.
 function RevealForm({
   secret,
   canShowHandouts,
+  heroes,
   busy,
   onCancel,
   onReveal,
 }: {
   secret: Secret;
   canShowHandouts: boolean;
+  heroes: SecretHero[];
   busy: boolean;
   onCancel: () => void;
-  onReveal: (words: { title: string; body: string; show: boolean }) => void;
+  // `characters`: the ones told, or none for the whole party.
+  onReveal: (words: { title: string; body: string; show: boolean; characters: string[] }) => void;
 }) {
   const t = useT();
   const [title, setTitle] = useState(secret.title);
   const [body, setBody] = useState(secret.notes || secret.title);
   const [show, setShow] = useState(false);
+  const [only, setOnly] = useState<string[]>([]);
   const ready = Boolean(title.trim() && body.trim());
+  const names = heroes.filter((hero) => only.includes(hero.id)).map((hero) => hero.name).join(", ");
   return (
     <form
       className="motion-pop mt-2 flex flex-col gap-2 rounded-lg border border-amber-600/40 bg-amber-950/20 p-2.5"
       data-testid="secret-reveal-form"
       onSubmit={(event) => {
         event.preventDefault();
-        if (ready && !busy) onReveal({ title: title.trim(), body: body.trim(), show });
+        if (ready && !busy) onReveal({ title: title.trim(), body: body.trim(), show: show && !only.length, characters: only });
       }}
     >
-      <p className="text-xs text-amber-100/90">{t("Every player will read this in their lore. Write it as they learn it; the notes above stay yours.")}</p>
+      {heroes.length ? (
+        <div className="flex flex-wrap items-center gap-1" role="group" aria-label={t("Who learns it")} data-testid="secret-reveal-who">
+          <span className="text-[11px] text-stone-400">{t("Who learns it")}</span>
+          <button type="button" aria-pressed={!only.length} onClick={() => setOnly([])} className={cn("pk-chip motion-press min-h-10 px-3 text-xs", !only.length ? PICKED : "text-stone-400")}>
+            {!only.length ? <Check className="size-3" /> : <Users className="size-3" />} {t("The whole party")}
+          </button>
+          {heroes.map((hero) => {
+            const on = only.includes(hero.id);
+            return (
+              <button key={hero.id} type="button" aria-pressed={on} onClick={() => setOnly(on ? only.filter((id) => id !== hero.id) : [...only, hero.id])} className={cn("pk-chip motion-press min-h-10 px-3 text-xs", on ? PICKED : "text-stone-400")}>
+                {on ? <Check className="size-3" /> : <UserRound className="size-3" />} {hero.name}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+      <p className="text-xs text-amber-100/90">
+        {only.length
+          ? t("Only whoever plays {names} will read this in their lore, and the GM keeps it out of what the whole table reads. You can tell the rest later.", { names })
+          : t("Every player will read this in their lore. Write it as they learn it; the notes above stay yours.")}
+      </p>
       {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens because the author just asked to reveal this secret */}
       <input className={ui.input} aria-label={t("What the party learns, as a title")} maxLength={120} value={title} onChange={(event) => setTitle(event.target.value)} autoFocus />
       <textarea className={cn(ui.input, "min-h-20")} aria-label={t("What the party reads")} maxLength={4_000} value={body} onChange={(event) => setBody(event.target.value)} />
-      {canShowHandouts ? (
+      {/* A handout is for every screen; a secret for some is read in their lore. */}
+      {canShowHandouts && !only.length ? (
         <label className="flex items-center gap-2 text-xs text-stone-300">
           <input type="checkbox" checked={show} onChange={(event) => setShow(event.target.checked)} />
           {t("Show it on every screen now, as a handout")}
@@ -267,7 +360,7 @@ function RevealForm({
           <X className="size-3.5" /> {t("Cancel")}
         </KitButton>
         <KitButton tone="primary" type="submit" busy={busy} disabled={!ready || busy} data-testid="secret-reveal-confirm">
-          <Megaphone className="size-3.5" /> {t("Reveal to the party")}
+          <Megaphone className="size-3.5" /> {only.length ? t("Tell {names}", { names }) : t("Reveal to the party")}
         </KitButton>
       </div>
     </form>

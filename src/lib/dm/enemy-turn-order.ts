@@ -17,6 +17,25 @@ import { controlledMountRefusal } from "@/lib/dm/enemy-riders";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { AttackStop } from "@/lib/dm/turn-lines-logic";
 
+// The creature whose turn the server is playing right now. The close of a turn
+// takes the handoff (or the list of the enemies due) off the encounter before
+// it plays the ones left, and by then the pointer may have come round to a
+// character ahead of them: the server's own Dash, flight, Rally or Search was
+// refused as off its turn, and three broken goblins stood still with the
+// refusal read out to the table. Playing a turn is one synchronous call, so
+// nothing else runs while this is set.
+let playing: string | null = null;
+
+export function onItsOwnTurn<T>(enemyId: string, play: () => T): T {
+  const before = playing;
+  playing = enemyId;
+  try {
+    return play();
+  } finally {
+    playing = before;
+  }
+}
+
 export function enemyTurnRefusal(
   encounter: Encounter | null,
   enemy: Pick<EncounterEnemy, "id" | "displayName" | "status" | "ledBy">,
@@ -49,7 +68,7 @@ function offTurnRefusal(
   // (issue 1055, ruling 2: enemy-riders.ts), so it is asked of that slot.
   const turnOf = enemy.ledBy ?? enemy.id;
   const slot = encounter.order.findIndex((entry) => entry.kind === "enemy" && entry.enemyId === turnOf);
-  if (slot < 0 || slot < encounter.turnIndex) {
+  if (slot < 0 || slot < encounter.turnIndex || playing === turnOf) {
     return null;
   }
   const legendary = encounter.legendary;

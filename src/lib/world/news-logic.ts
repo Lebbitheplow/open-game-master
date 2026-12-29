@@ -1,4 +1,5 @@
-import { textKey } from "../language/text-logic.ts";
+import { asSentence, clipText, textKey } from "../language/text-logic.ts";
+import { GATHERING_SCENES, UNSETTLED_SCENES } from "../overworld/settlement.ts";
 
 // Word around town (the living world, Dec 2026): the news the party has
 // heard, and how word reaches them. Pure, so scripts/test-world-news.mjs
@@ -111,10 +112,75 @@ export function lately(items: readonly NewsItem[], names: readonly string[], lim
   return items.filter((item) => names.some((name) => sameName(item.subject, name))).slice(0, limit);
 }
 
-// The one chronicle line an arrival writes when the party heard something,
-// so the table sees that word reached them and where to read it.
-export function arrivalNewsLine(place: string, count: number): string {
-  return count === 1 ? `Word reaches you in ${place}: one piece of news.` : `Word reaches you in ${place}: ${count} pieces of news.`;
+// Where word from elsewhere can reach the party: among people who come and
+// go. The place's own kind, the kinds of every place of the settlement it
+// belongs to (its top place and all that place's parts), and whether a shop
+// stands anywhere in that settlement.
+export type NewsPlace = {
+  kind: string | null;
+  // The place is part of a bigger one.
+  isPart: boolean;
+  treeKinds: ReadonlyArray<string | null>;
+  treeHasShop: boolean;
+};
+
+// Underground, in the wild, at sea or in a ruin nobody brings news, whatever
+// town lies above. A street, a market, a harbour or a tavern has it. A
+// building (a temple, a keep) or a place nobody gave a kind has it when it
+// belongs to a settlement: some place of its tree is such a street, or a shop
+// stands there. A place of its own with no kind and nothing said about its
+// parts may be a town, so it has it, as before.
+export function wordReaches(place: NewsPlace): boolean {
+  if (place.kind && UNSETTLED_SCENES.includes(place.kind)) {
+    return false;
+  }
+  if (place.kind && GATHERING_SCENES.includes(place.kind)) {
+    return true;
+  }
+  if (place.treeHasShop || place.treeKinds.some((kind) => Boolean(kind) && GATHERING_SCENES.includes(kind as string))) {
+    return true;
+  }
+  return !place.kind && !place.isPart && !place.treeKinds.some(Boolean);
+}
+
+// How a move brings the party to the news. From another place of its own,
+// the party sees what happened here and, among people, hears the latest from
+// elsewhere. Inside one settlement, coming up from where no word reaches (its
+// cellars, its sewers) into its streets hears the latest too; a walk between
+// two of its peopled places hears only what is newer than the last news the
+// party heard, so the inn and the market do not each recite the backlog.
+export type NewsArrival = { local: boolean; elsewhere: "latest" | "fresh" | "none" };
+
+export function newsArrival(input: { sameSettlement: boolean; reachesHere: boolean; reachedBefore: boolean }): NewsArrival {
+  if (!input.sameSettlement) {
+    return { local: true, elsewhere: input.reachesHere ? "latest" : "none" };
+  }
+  if (!input.reachesHere) {
+    return { local: false, elsewhere: "none" };
+  }
+  return { local: false, elsewhere: input.reachedBefore ? "fresh" : "latest" };
+}
+
+// The untold news written after the party last heard any: what a walk inside
+// one settlement can still bring. All of it when the party has heard nothing
+// yet.
+export function freshNews(facts: readonly NewsFact[]): NewsFact[] {
+  const lastHeard = facts.reduce((latest, fact) => (fact.heardAt > latest ? fact.heardAt : latest), "");
+  return facts.filter((fact) => untoldNews(fact) && fact.createdAt > lastHeard);
+}
+
+// One piece as the table's line and the storyteller's note carry it.
+export function newsLineText(fact: string): string {
+  return asSentence(clipText(newsText(fact), 240));
+}
+
+// The one chronicle line an arrival writes when the party heard something:
+// the news itself, in its own words. A line that only counted ("3 pieces of
+// news") left the telling to the storyteller, who told none of it in a
+// flooded hall, and the players never read what the line promised.
+export function arrivalNewsLine(place: string, heard: readonly string[]): string {
+  const head = heard.length === 1 ? `Word reaches you in ${place}:` : `Word reaches you in ${place}, ${heard.length} pieces of news:`;
+  return `${head} ${heard.join(" ")}`;
 }
 
 // The table's line when the GM lets the party hear one piece: the news in

@@ -27,7 +27,7 @@ const rows = enemyRows(ADJUDICATIONS);
 
 const CHARACTERS_ONLY = "the engine's own answer: \"An enemy's take_action is dash, disengage, dodge or escape\"; its attacks are enemy_attack, its abilities cast_at_player or aoe_damage";
 const SKIP = Object.fromEntries(
-  ["hide", "help", "grapple", "shove", "ready", "search", "use_object", "pin", "improvise"].map((action) => [`take_action:enemy:${action}`, CHARACTERS_ONLY]),
+  ["hide", "help", "grapple", "shove", "ready", "use_object", "pin", "improvise"].map((action) => [`take_action:enemy:${action}`, CHARACTERS_ONLY]),
 );
 
 const BOTH = ["console", "ai"];

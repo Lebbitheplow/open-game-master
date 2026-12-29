@@ -73,7 +73,7 @@ async function phones(phonemize, text, accent) {
   return result.replaceAll("ʲ", "j").replaceAll("r", "ɹ").replaceAll("x", "k").replaceAll("ɬ", "l").trim();
 }
 
-async function speak({ input, parts, speed }) {
+async function speak({ input, parts, speed, raw }) {
   const { Tensor, phonemize, Mp3Encoder, vocab, model } = await engine;
   const accent = parts[0].id.startsWith("b") ? "en" : "en-us";
   const symbols = Array.from(await phones(phonemize, input, accent)).filter((c) => Object.hasOwn(vocab, c));
@@ -93,10 +93,15 @@ async function speak({ input, parts, speed }) {
       speed: new Tensor("float32", [speed], [1]),
     });
     const pcm = Int16Array.from(waveform.data, (v) => Math.round(32767 * Math.min(1, Math.max(-1, v))));
+    if (raw) {
+      buffers.push(Buffer.from(pcm.buffer));
+      continue;
+    }
     for (let i = 0; i < pcm.length; i += 1152) {
       buffers.push(encoder.encodeBuffer(pcm.subarray(i, i + 1152)));
     }
   }
+  if (raw) return Buffer.concat(buffers);
   buffers.push(encoder.flush());
   return Buffer.concat(buffers.map((chunk) => Buffer.from(chunk)));
 }
@@ -147,7 +152,7 @@ function createWorker(engine: Engine) {
 
 // Only one request owns the worker at a time. Release its model after an
 // idle spell so a paused table does not keep a second AI model in memory.
-function render(engine: Engine, input: string, voice: string, speed: number) {
+function render(engine: Engine, input: string, voice: string, speed: number, raw: boolean) {
   clearTimeout(engine.idle);
   const worker = engine.worker ??= createWorker(engine);
   return new Promise<Buffer>((resolve, reject) => {
@@ -178,14 +183,18 @@ function render(engine: Engine, input: string, voice: string, speed: number) {
     worker.once("message", done);
     worker.once("error", failed);
     worker.once("exit", failed);
-    worker.postMessage({ input, parts: kokoroParts(builtinVoice(voice)), speed });
+    worker.postMessage({ input, parts: kokoroParts(builtinVoice(voice)), speed, raw });
   });
 }
 
-export function speakKokoro(input: string, voice: string, speed: number) {
+// MP3, or with `raw` the samples themselves (mono, 16 bits, KOKORO_RATE) for
+// src/lib/speech-shape.ts to shape.
+export const KOKORO_RATE = 24_000;
+
+export function speakKokoro(input: string, voice: string, speed: number, raw = false) {
   if (!kokoroInstalled()) throw new Error("Download built-in Kokoro in Admin > Speech first.");
   const engine: Engine = globalThis.__odmKokoroEngine ??= { queue: Promise.resolve() };
-  const job = engine.queue.then(() => render(engine, input, voice, speed));
+  const job = engine.queue.then(() => render(engine, input, voice, speed, raw));
   engine.queue = job.then(() => {}, () => {});
   return job;
 }

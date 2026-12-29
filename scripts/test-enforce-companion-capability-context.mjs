@@ -34,7 +34,10 @@ async function cue(line, calls = []) {
 }
 
 try {
-  const start = getClock(world.campaignId).instant;
+  // Told time: the few minutes each scene takes by itself are not a cast
+  // (src/lib/dm/calendar.ts toldInstant; arc run 2026-12-26 #27).
+  const { toldInstant } = await import("../src/lib/dm/calendar.ts");
+  const start = toldInstant(getClock(world.campaignId));
   const addressed = await cue("„Ash, stimmt das mit den zehn Minuten? Kannst du selbst Magie entdecken wirken?“");
   assert.match(addressed, /\[Companion capability\] Ash cannot cast Detect Magic themselves, either normally or as a ritual/);
   assert.match(addressed, /Answer no; do not say they can prepare or cast it here/);
@@ -57,7 +60,7 @@ try {
   ]) {
     assert.doesNotMatch(await cue(skips), /\[Companion capability\]/, skips);
   }
-  assert.equal(getClock(world.campaignId).instant, start);
+  assert.equal(toldInstant(getClock(world.campaignId)), start);
   assert.deepEqual([rowan, ash].map((id) => world.sheet(id).spellcasting.slots[1].used), [0, 0]);
   assert.equal(listRecentRolls(world.campaignId).length, 0);
 } finally {

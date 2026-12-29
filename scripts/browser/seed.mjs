@@ -603,6 +603,60 @@ const nameTables = {};
 // Kara beside the player's Brann. The arc has a played beat, the beat in
 // play and two still ahead, for a proposal to reword, to skip and to be
 // refused on.
+// Two tables per viewport for a story plan that could not be written (the
+// arc-run fixes): one with no plan at all, and one whose first act is played
+// out with the next still a sketch. An AI narrates both and the lead steers
+// them; the scenario points them at a stand-in storyteller that answers with
+// no plan, and then with one.
+const arcPlanTables = {};
+{
+  const { normalizeStoryArc } = await import("../../src/lib/dm/arc-logic.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const make = (title) => {
+      const table = campaigns.createCampaign(world.owner.id, {
+        title,
+        description: "A fishing town on a cold black lake, and a bell that rings under it.",
+        theme: "high-fantasy",
+        maxPlayers: 6,
+        startingLevel: 3,
+        difficulty: "normal",
+        gameSettings: { ttsEnabled: false, campaignLength: "short" },
+      });
+      campaigns.setCampaignStatus(table.id, "active");
+      sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Grusha Ashtusk", class: "barbarian", level: 3 }));
+      return table;
+    };
+    const bare = make(`No Plan Table (${viewport})`);
+    const waiting = make(`Next Act Table (${viewport})`);
+    campaigns.setStoryArc(
+      waiting.id,
+      normalizeStoryArc({
+        premise: "A bell that should be silent has begun to ring beneath the black lake.",
+        antagonist: "The Tidefather, bound beneath the drowned chapel.",
+        acts: 1,
+        beats: [
+          { text: "The party arrives on the evening ferry.", status: "done", act: 1 },
+          { text: "The drowned undercroft is found beneath the ferry house.", status: "done", act: 1 },
+        ],
+        cast: [{ id: "np1", name: "Ferryman Corl", role: "old ferryman", agenda: "row one last passenger across", status: "active" }],
+        events: [{ id: "ev1", kind: "ally", name: "Corl rows them out", detail: "He knows the drowned streets", trigger: "the party asks", actHint: 1, status: "pending" }],
+        saga: {
+          title: "The Drowned Bell",
+          plannedActs: 2,
+          sketches: [
+            { act: 1, milestone: "The undercroft is found", title: "Water Walkers", status: "detailed" },
+            { act: 2, milestone: "The drowned quarter is crossed", title: "The Flooded Quarter", place: "The drowned old quarter", boss: { name: "The Wardenless", detail: "A skeletal automaton" }, status: "sketch" },
+          ],
+          finaleBoss: { name: "The Wardenless", detail: "A skeletal automaton" },
+          sagaIndex: 1,
+          priorSagas: [],
+        },
+      }),
+    );
+    arcPlanTables[viewport] = { bare: bare.id, waiting: waiting.id };
+  }
+}
+
 const planTables = {};
 {
   const { normalizeStoryArc } = await import("../../src/lib/dm/arc-logic.ts");
@@ -700,6 +754,30 @@ for (const viewport of ["desktop", "phone"]) {
   campaigns.setCampaignStatus(table.id, "active");
   sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Wren Ashford", class: "ranger", level: 3 }));
   loreDiceTables[viewport] = table.id;
+}
+
+// A table per viewport for a language with a dictionary (issue #1609,
+// 182-language-dictionary): the player's hero speaks the first of the two
+// languages the scenario makes, and not the second.
+const dictionaryTables = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(world.owner.id, {
+    title: `Reed Harbor Table (${viewport})`,
+    description: "A harbor where two tongues are written.",
+    theme: "high-fantasy",
+    maxPlayers: 6,
+    startingLevel: 3,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false, dmMode: "human" },
+  });
+  const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+  if (seated.error) {
+    throw new Error(`the player could not join ${table.title}: ${seated.error}`);
+  }
+  campaigns.setCampaignStatus(table.id, "active");
+  const hero = heroInput({ name: "Ilse Marrow", class: "ranger", level: 3 });
+  sheets.createSheet(table.id, player.id, 3, { ...hero, proficiencies: { ...hero.proficiencies, languages: ["Common", `Reedspeech ${viewport}`] } });
+  dictionaryTables[viewport] = table.id;
 }
 
 // A table per viewport for the DM's Stop (issue 383): its turn runs against
@@ -911,6 +989,9 @@ const marketTable = campaigns.createCampaign(world.owner.id, {
 campaigns.setCampaignStatus(marketTable.id, "active");
 const marketHero = sheets.createSheet(marketTable.id, world.owner.id, 3, heroInput({ name: "Wren Ashby", class: "fighter", level: 3 }));
 const marketSecond = sheets.createSheet(marketTable.id, world.owner.id, 3, heroInput({ name: "Tamsin Ashby", class: "rogue", level: 3 }));
+// Coin for the counter: the scenario buys one thing in each viewport, and
+// the purchase leaves its line in the chat.
+sheets.patchSheet(marketHero.id, { gold: 400, copper: 0 });
 {
   const { upsertCurrentLocation } = await import("../../src/lib/db/locations.ts");
   const { handleOpenShop } = await import("../../src/lib/dm/shop-tools.ts");
@@ -1074,6 +1155,39 @@ const realmTables = {};
     createCrossing(table.id, { kind: "sea", fromRealm: "", toRealm: ashlands.id, fromPlace: "Saltmarsh Quay", toPlace: "Cinder Harbour", miles: 420, known: true });
     createCrossing(table.id, { kind: "portal", fromRealm: "", toRealm: deep.id, fromPlace: "Millbrook", toPlace: "Glass Spire", requirement: "a shard of moon glass", known: false });
     realmTables[viewport] = { id: table.id, ashlands: ashlands.id, deep: deep.id, quay: getLocationByName(table.id, "Saltmarsh Quay").id };
+  }
+}
+
+// Issue 1590: a table with two towns on one map for the kingdoms scenario to
+// draw borders round, and a seated player to read them. One per viewport: the
+// scenario ends by reading an Azgaar map over the region.
+const KINGDOMS_TITLE = "Kingdoms Table";
+const kingdomTables = {};
+{
+  const { upsertCurrentLocation, insertKnownLocation, getLocationByName } = await import("../../src/lib/db/locations.ts");
+  const { regenerateOverworld, setOverworldAnchor } = await import("../../src/lib/db/overworld.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `${KINGDOMS_TITLE} (${viewport})`,
+      description: "Two towns and a border between them.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const joined = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in joined) {
+      throw new Error(`could not seat the player at ${KINGDOMS_TITLE}: ${joined.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Orla Fenn", class: "ranger", level: 3 }));
+    insertKnownLocation({ campaignId: table.id, name: "Redfort", layoutDescription: "A border keep.", realmId: "" });
+    upsertCurrentLocation({ campaignId: table.id, name: "Harrowgate", layoutDescription: "A market town.", connections: ["Redfort"], realmId: "" });
+    regenerateOverworld(table.id, { seed: 1590, realmId: "" });
+    setOverworldAnchor(table.id, getLocationByName(table.id, "Harrowgate").id, { x: 40, y: 34 });
+    setOverworldAnchor(table.id, getLocationByName(table.id, "Redfort").id, { x: 56, y: 34 });
+    kingdomTables[viewport] = table.id;
   }
 }
 
@@ -1410,6 +1524,8 @@ const gmTools = {};
     }
     const encounter = encounterRows.getActiveEncounter(table.id);
     gmTools[viewport] = { id: table.id, hero: hero.id, goblins: encounterRows.listEnemies(encounter.id).map((enemy) => enemy.id) };
+    // The first goblin's nerve has failed, for the GM to see and to steady.
+    encounterRows.setEnemyBroken(gmTools[viewport].goblins[0], true);
   }
 }
 
@@ -4782,6 +4898,48 @@ const codexTables = {};
   }
 }
 
+// The party stash (issue 1593): the lead's hero carries a stack, a wand and
+// coin, the shared pack and the common purse already hold something, and the
+// other player's hero is down, so their window is only to be looked at. One
+// per viewport, because the scenario moves things.
+const stashTables = {};
+{
+  const { updateParty } = await import("../../src/lib/db/party.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `The Shared Wagon (${viewport})`,
+      description: "A party that keeps its rope in one place.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the stash table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const wren = sheets.createSheet(table.id, world.owner.id, 3, heroInput({
+      name: "Wren Ashby",
+      class: "ranger",
+      level: 3,
+      gold: 12,
+      equipment: [
+        { name: "Torch", qty: 10, weight: 1, tags: [] },
+        { name: "Wand of Magic Missiles", qty: 1, weight: 1, tags: [], charges: 3 },
+        { name: "Rope, hempen (50 feet)", qty: 2, weight: 10, tags: [] },
+        { name: "Tent, two-person", qty: 1, weight: 20, tags: [] },
+      ],
+    }));
+    const tamsin = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Tamsin Holt", class: "fighter", level: 3, gold: 3, equipment: [{ name: "Longsword", qty: 1, weight: 3, tags: ["weapon"] }] }));
+    sheets.patchSheet(tamsin.id, { currentHp: 0 });
+    updateParty(table.id, (party) => ({ ...party, copper: 4200, inventory: [{ name: "Potion of Healing", qty: 3, weight: 0.5, tags: [] }, { name: "Crowbar", qty: 1, weight: 5, tags: [] }] }));
+    messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content: "The wagon creaks to a halt at the edge of the pines." });
+    stashTables[viewport] = { id: table.id, title: `The Shared Wagon (${viewport})`, wren: wren.id };
+  }
+}
+
 // A campaign a person runs that plays at a kitchen table or on Discord and
 // keeps its sessions here (the session-upload scenario): the owner holds the
 // GM seat, one player has a hero, and nothing has been played in the page,
@@ -5301,6 +5459,49 @@ for (const viewport of ["desktop", "phone"]) {
   clockTables[viewport] = { id: table.id, hero: hero.id, heroName: hero.name };
 }
 
+// The campaign's chapters on its world's Timeline (timeline-chapters
+// scenario): a table the lead runs with the AI, three chapters closed over
+// two acts (the second closed with no date), a fourth open, and a world with
+// one calendar and one dated event. One per viewport, since the scenario
+// keeps a chapter as an event.
+const chapterLineTables = {};
+{
+  const chapterRows = await import("../../src/lib/db/chapters.ts");
+  const worldRows = await import("../../src/lib/db/world-forge.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Chapter Line (${viewport})`,
+      description: "A salt road with three chapters behind it.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Odalys Brine", class: "cleric", level: 3 }));
+    const narrate = (content) =>
+      messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content }).seq;
+    const closed = [
+      { act: 1, title: "The Salt Gate", clockLabel: "Day 2 of Harvestmoon, dusk", summary: "Odalys reached the Salt Gate as the tide bell rang and found the gatewardens gone. She raised the gate alone and let the last caravan through before the water came." },
+      { act: 1, title: "Low Water", clockLabel: "", summary: "With the tide out, the old causeway showed. Odalys walked it to the drowned chapel and brought back the warden's ledger." },
+      { act: 2, title: "The Warden's Ledger", clockLabel: "Day 9 of Harvestmoon, midnight", summary: "The ledger named the buyer of the gate's keys: the harbourmaster of Brinehold. Odalys read it aloud in the square, and the town shut its doors to her.\n\nShe left by the north road before dawn." },
+    ];
+    for (const entry of closed) {
+      narrate(`${entry.title} begins.`);
+      const seqEnd = narrate("The road waits to see what Odalys does next.");
+      chapterRows.closeChapterRow(chapterRows.ensureOpenChapter(table.id).id, { title: entry.title, summary: entry.summary, highlights: [], seqEnd, clockLabel: entry.clockLabel, act: entry.act, saga: 1 });
+    }
+    chapterRows.setChapterAct(chapterRows.ensureOpenChapter(table.id).id, 2, 1);
+    narrate("The north road climbs out of the salt flats.");
+    const doc = worldRows.getWorldDoc(table.id);
+    doc.calendars = [{ id: "cal_tides", name: "Reckoning of Tides", abbrev: "RT", epochOffset: 0, notes: "" }];
+    doc.events = [{ id: "ev_gate", title: "The Salt Gate is raised", body: "Brinehold walls off the tide.", era: "", when: { calendarId: "cal_tides", yearNum: 212, year: "" }, refs: [], canon: "canon" }];
+    worldRows.saveWorldDoc(table.id, doc);
+    chapterLineTables[viewport] = { id: table.id };
+  }
+}
+
 // The 2026-11-15 rules audit's new GM console fields and a pet's conditions
 // on the party panel (139-console-audit-fields), one table per viewport the
 // lead runs: a wizard whose cat lies restrained under a weighted net, in a
@@ -5347,6 +5548,70 @@ const auditFields = {};
       throw new Error(`the audit fields table's cat is not restrained: ${JSON.stringify(soot ?? null)}`);
     }
     auditFields[viewport] = { id: table.id, hero: hero.id, heroName: hero.name, pet: soot.name };
+  }
+}
+
+// The fight rules pass's line at the table (187-console-fight-rules), one
+// table per viewport: a cleric with hammer and shield in hand leads off a
+// fight with a goblin and casts Guidance, so the hammer goes away with the
+// free object interaction and the chat says so. The scenario only reads it.
+const fightRules = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const { dice, clearDice } = await import("../lib/enforce-world.mjs");
+  const { cleric } = await import("../lib/enforce-spells.mjs");
+  const { TRAINED } = await import("../lib/enforce-combat.mjs");
+  const messages = await import("../../src/lib/db/messages.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Fight Rules Table (${viewport})`,
+      description: "A cleric with full hands and a goblin on the stair.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    // Seated in the lobby: a table in play turns a newcomer away.
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the fight rules table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const hero = sheets.createSheet(
+      table.id,
+      player.id,
+      3,
+      heroInput(
+        cleric(3, {
+          name: "Tobin",
+          maxHp: 24,
+          proficiencies: TRAINED,
+          equipment: [
+            { name: "Warhammer", qty: 1, equipped: true },
+            { name: "Shield", qty: 1, equipped: true },
+            { name: "Chain Mail", qty: 1, equipped: true },
+          ],
+        }),
+      ),
+    );
+    const run = async (name, args) => {
+      const result = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, { name, args });
+      if (!result.ok) {
+        throw new Error(`the fight rules table's ${name} failed: ${result.error}`);
+      }
+    };
+    // The goblin's initiative, then the cleric's: he leads off.
+    clearDice();
+    dice(1, 20);
+    await run("start_encounter", { enemies: [{ monster: "goblin", count: 1 }] });
+    clearDice();
+    await run("cast_buff", { characterId: hero.id, spell: "Guidance", targetCharacterIds: [hero.id] });
+    const line = `${hero.name} puts Warhammer away to cast Guidance.`;
+    if (!messages.listAllMessages(table.id).some((message) => message.authorType === "system" && message.content === line)) {
+      throw new Error(`the fight rules table's chat lacks "${line}"`);
+    }
+    fightRules[viewport] = { id: table.id, hero: hero.id, heroName: hero.name, line };
   }
 }
 
@@ -6174,6 +6439,23 @@ const bench2Titles = {};
     turnOf(table, maren.id);
     bench2.mountCard[viewport] = { id: table.id, rider: maps.getTokenByRef(board.id, maren.id).id, steed: { id: steed.id, name: steed.name } };
   }
+  // find-leader (184): a fighter on her own turn at a table the player runs,
+  // facing three bandits and the captain who leads them and looks like one
+  // of them (issue 1501, step 5). The Hand deals Study, and playing it marks
+  // the captain, so each viewport has a table of its own.
+  bench2.findLeader = {};
+  for (const viewport of ["desktop", "phone"]) {
+    const table = tableFor(`Find the Leader Table (${viewport})`, player, world.owner);
+    const sera = sheets.createSheet(table.id, world.owner.id, 5, heroInput({ name: "Sera Quill", class: "fighter", level: 5, maxHp: 44, abilities: { wis: 20 } }));
+    // Insight +11: the study's DC 10 cannot be missed, so the scenario needs
+    // no set die (only a test fight's table may script one).
+    sheets.patchSheet(sera.id, { proficiencies: { ...sera.proficiencies, skills: [...new Set([...sera.proficiencies.skills, "insight"])], expertise: ["insight"] } });
+    const { rows, place } = await fightAt(table, player, [{ monster: "bandit", count: 3 }, { monster: "bandit-captain", count: 1 }]);
+    const captain = named(rows, "bandit-captain");
+    [[sera.id, -3, 0], [named(rows, "bandit", 0).id, 2, -1], [named(rows, "bandit", 1).id, 2, 1], [named(rows, "bandit", 2).id, 3, 0], [captain.id, 4, 0]].forEach(([refId, dx, dy]) => place(refId, dx, dy));
+    turnOf(table, sera.id);
+    bench2.findLeader[viewport] = { id: table.id, hero: sera.id, captain: { id: captain.id, name: captain.displayName } };
+  }
   // autofail-line (153): a human on an unlit board, asked by the AI GM for a
   // Perception check by sight, fails it with no dice, and the engine's own
   // line says so where the card would have been. One table per viewport.
@@ -6196,7 +6478,34 @@ const bench2Titles = {};
     if (!peek.ok || !(peek.result?.autoFailed ?? peek.autoFailed)) {
       throw new Error(`Wren's look in the dark did not fail outright: ${JSON.stringify(peek).slice(0, 300)}`);
     }
+    // The storyteller's failure for the dark, with no light named for what is
+    // looked at, waits for the end of its turn (invoke-roll.ts holdAutoFail):
+    // the same check may come again and roll. This turn ends here, standing
+    // by it, and the line is told as a turn's end tells it.
+    const { postHeldAutoFails } = await import("../../src/lib/dm/invoke-roll.ts");
+    if (postHeldAutoFails(turn.id) !== 1) {
+      throw new Error("Wren's failure in the dark was not told as her turn ended");
+    }
     bench2.autofail[viewport] = { id: table.id, name: wren.name };
+  }
+  // act-milestone-line (190): an act has just ended at a table the AI
+  // narrates, and its end brought both heroes the experience for a level
+  // (src/lib/dm/story-xp.ts). The table reads so under the act's close, as
+  // arc.ts announceActs tells it. One table per viewport.
+  bench2.actMilestone = {};
+  for (const viewport of ["desktop", "phone"]) {
+    const table = tableFor(`Act's End Table (${viewport})`, world.owner, player, { dmMode: "ai" });
+    const grusha = sheets.createSheet(table.id, world.owner.id, 5, heroInput({ name: "Grusha Ashtusk", class: "barbarian", level: 5, maxHp: 55 }));
+    const pip = sheets.createSheet(table.id, player.id, 5, heroInput({ name: "Pip Tansy", class: "rogue", level: 5, maxHp: 33 }));
+    const { awardActMilestone } = await import("../../src/lib/dm/story-xp.ts");
+    const line = awardActMilestone(table.id, 1, 1);
+    if (!line || ![grusha, pip].every((hero) => sheets.getSheetById(hero.id).xp >= 14_000)) {
+      throw new Error(`the act's end did not bring both heroes to level 6: ${line}`);
+    }
+    for (const content of ['Act I, "What the Water Remembered", comes to a close. You traced the drowned bell to the undercroft below the ferry house, and came back up with its name.', line]) {
+      messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "system", glyph: "cue-bell", content });
+    }
+    bench2.actMilestone[viewport] = { id: table.id, line };
   }
   // hand-share (140): the turn of a companion the lead commands, on the
   // lead's own board. On a short board the turn's heading gives way, and the
@@ -6672,7 +6981,279 @@ const intentTables = {};
   }
 }
 
+// The story at its end (src/lib/dm/story-ending.ts): a saga played out and
+// at rest, with the lead asked whether it stops here or goes on. One table a
+// viewport, since the lead's answer settles the question for good.
+const storyEndTables = {};
+{
+  const arcLogic = await import("../../src/lib/dm/arc-logic.ts");
+  const events = await import("../../src/lib/events.ts");
+  const SAGA = "The Drowned Bell of Harrowmere";
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `The Bell Beneath (${viewport})`,
+      description: "A drowned bell rang under the lake, and the party bound what rang it.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Ilvane", class: "wizard", level: 3 }));
+    campaigns.setStoryArc(
+      table.id,
+      arcLogic.restSaga(
+        arcLogic.normalizeStoryArc({
+          premise: "A drowned bell rings beneath the lake, and each night it rings somebody walks into the water.",
+          antagonist: "The thing bound under the bell.",
+          beats: [
+            { text: "The party finds the way down to the drowned chapel.", status: "done", act: 1 },
+            { text: "The party binds what rang the bell at the altar.", status: "done", act: 1 },
+          ],
+          saga: {
+            title: SAGA,
+            plannedActs: 1,
+            sagaIndex: 1,
+            sketches: [{ act: 1, title: "The Tidefather Rises", milestone: "The party settles the fate of what rang the bell.", boss: null, allies: [], hooks: [], status: "done" }],
+            finaleBoss: null,
+            priorSagas: [],
+          },
+        }),
+        0,
+      ),
+    );
+    for (const [author, content] of [
+      ["dm", "The last sigil lights, a single unbroken thread of pale gold, and the bell is silent."],
+      ["dm", "Corl's boat waits at the broken doors. Across the water, Harrowmere's lamps are being lit."],
+    ]) {
+      messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: author, userId: null, characterId: null, content });
+    }
+    events.publishPersisted(table.id, "story_ending", { sagaIndex: 1, state: "asked", storyEnding: { saga: SAGA, sagaIndex: 1 } });
+    storyEndTables[viewport] = { id: table.id, saga: SAGA };
+  }
+}
+
+// The fights of the arc run's fixes (PR 1643), per viewport. Each holds the
+// lead's Wren Hale, the player's Corin Vale and a goblin that outlasts the
+// scenario, on an open board:
+//   wait   the AI's table on Wren's turn: End turn waits while the GM answers
+//          her own move (188-end-turn-waits, which holds the reply open);
+//   word   the AI's table on Wren's turn: her player's "I end my turn" ends
+//          it once the narration is in, and the table reads why;
+//   spent  a person's table on Wren's turn with her action and bonus action
+//          used and one square of movement left: the walk that spends it ends
+//          the turn, and the table reads why (191-turn-end-reason);
+//   aside  the AI's table on Corin's turn: Wren can still say a short line;
+//   down   the same with Wren at 0 hit points, who says nothing
+//          (189-say-out-of-turn);
+//   board  a person's table whose place has a layout: the fight's board holds
+//          what it names, each with its label (192-place-board).
+const FLOW_TITLE = "Fight Flow";
+const FLOW_LAYOUT =
+  "A long reading room of black brick. A heavy desk stands in the middle of the floor, and the door they came through is at the near end. A pool of still water has gathered in the east corner, and shelves line the far wall.";
+const flowTables = {};
+{
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const { initiativeFloorFor } = await import("../../src/lib/dm/encounter-tools.ts");
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const { freshBudget } = await import("../../src/lib/dm/action-budget.ts");
+  const { pcMoveBudget } = await import("../../src/lib/battlemap/view.ts");
+  const { upsertCurrentLocation } = await import("../../src/lib/db/locations.ts");
+  const fielded = async (viewport, part, { human = false, first = "wren", layout = "", told }) => {
+    const title = `${FLOW_TITLE} (${viewport}, ${part})`;
+    // A person's table is the player's to run, with the lead a player at it.
+    const owner = human ? player : world.owner;
+    const guest = human ? world.owner : player;
+    const table = campaigns.createCampaign(owner.id, {
+      title,
+      description: "A goblin, two fighters and whose turn it is.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, ...(human ? { dmMode: "human" } : {}) },
+    });
+    const seated = campaigns.joinByInviteCode(guest.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) throw new Error(`could not seat the second player at ${title}: ${seated.error}`);
+    campaigns.setCampaignStatus(table.id, "active");
+    const wren = sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Wren Hale", class: "fighter", level: 3 }));
+    const corin = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Corin Vale", class: "fighter", level: 3 }));
+    if (layout) {
+      upsertCurrentLocation({ campaignId: table.id, name: "The Scriptorium", layoutDescription: layout });
+    }
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: owner.id }, { name: "start_encounter", args: { enemies: [{ monster: "goblin", count: 1 }] } });
+    if (!started.ok) throw new Error(`the fight of ${title} did not start: ${started.error}`);
+    await keepOpeningRolls(table.id);
+    const encounter = encounterRows.getActiveEncounter(table.id);
+    const board = maps.getBattleMapForEncounter(encounter.id);
+    const [goblin] = encounterRows.listEnemies(encounter.id);
+    getDatabase().prepare("UPDATE encounter_enemies SET max_hp = 200, current_hp = 200 WHERE id = ?").run(goblin.id);
+    if (!layout) {
+      if (board.width < 9 || board.height < 7) throw new Error(`the board of ${title} is too small: ${board.width}x${board.height}`);
+      maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+      getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
+      // Apart, so no walk here leaves anyone's reach.
+      const at = { [wren.id]: [2, 3], [corin.id]: [2, 5], [goblin.id]: [7, 4] };
+      for (const token of maps.listTokens(board.id)) {
+        const [x, y] = at[token.refId] ?? [0, 0];
+        maps.moveToken(token.id, x, y, 0);
+      }
+    }
+    const row = (id) => encounter.order.find((entry) => (entry.kind === "pc" ? entry.characterId : entry.enemyId) === id);
+    const heroes = first === "wren" ? [row(wren.id), row(corin.id)] : [row(corin.id), row(wren.id)];
+    const order = [...heroes, row(goblin.id)];
+    if (order.some((entry) => !entry)) throw new Error(`the order of ${title} is missing a combatant`);
+    encounterRows.saveEncounter({ ...encounterRows.getActiveEncounter(table.id), order, orderReady: true, round: Math.max(1, encounter.round), turnIndex: 0, turnBudget: null, legendary: { ...encounter.legendary, due: [] } });
+    campaigns.setFloor(table.id, initiativeFloorFor(table.id) ?? { mode: "open" });
+    messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content: told });
+    return { id: table.id, title, wren: wren.id, corin: corin.id, goblin: goblin.id, board: board.id };
+  };
+  for (const viewport of ["desktop", "phone"]) {
+    const wait = await fielded(viewport, "wait", { told: "The goblin backs toward the well, knife low. It is Wren's turn." });
+    const word = await fielded(viewport, "word", { told: "The goblin spits in the dust and waits. It is Wren's turn." });
+    const spent = await fielded(viewport, "spent", { human: true, told: "Wren's blade has already rung off the goblin's buckler this turn." });
+    {
+      // Her action and bonus action are used, and all of her movement but one square.
+      const encounter = encounterRows.getActiveEncounter(spent.id);
+      encounterRows.saveEncounter({ ...encounter, turnBudget: { ...freshBudget({ ownerId: spent.wren, round: encounter.round }), actionUsed: true, bonusUsed: true, attacksMade: 1 } });
+      const token = maps.getTokenByRef(spent.board, spent.wren);
+      const sheet = sheets.getSheetById(spent.wren);
+      const left = () => pcMoveBudget(spent.id, encounterRows.getActiveEncounter(spent.id), maps.getBattleMapForEncounter(encounter.id), sheet, maps.getTokenByRef(spent.board, spent.wren));
+      maps.moveToken(token.id, token.x, token.y, left().fullTiles - 1);
+      if (left().tiles !== 1) throw new Error(`the spent table leaves Wren ${left().tiles} squares, not one`);
+      spent.step = { x: token.x + 1, y: token.y };
+    }
+    const aside = await fielded(viewport, "aside", { first: "corin", told: "The goblin circles Corin, looking for an opening. It is Corin's turn." });
+    const down = await fielded(viewport, "down", { first: "corin", told: "Wren lies still in the dust. It is Corin's turn." });
+    sheets.patchSheet(down.wren, { currentHp: 0, conditions: ["unconscious", "prone"] });
+    const board = await fielded(viewport, "board", { human: true, layout: FLOW_LAYOUT, told: "Something heavy drags itself toward the door of the scriptorium." });
+    const dressed = maps.getBattleMapForEncounter(encounterRows.getActiveEncounter(board.id).id);
+    board.labels = dressed.labels.map((label) => label.text);
+    // The heroes have walked the room: a player is shown a label only where
+    // their hero has been, and which squares a fresh board shows is the seed's.
+    const everySquare = new Set(Array.from({ length: dressed.width * dressed.height }, (_, index) => index));
+    for (const hero of [board.wren, board.corin]) {
+      maps.mergeExplored(dressed.id, hero, everySquare, dressed.width * dressed.height);
+    }
+    for (const label of ["Desk", "Door", "Pool", "Shelves"]) {
+      if (!board.labels.includes(label)) throw new Error(`the board table's place put no ${label} on its board (${board.labels.join(", ")})`);
+    }
+    flowTables[viewport] = { wait, word, spent, aside, down, board };
+  }
+}
+
+// The world behind the party (193-town-word-and-shops, PR 1648): a shop
+// opened in a town, a walk down into its cellars, a piece of news written
+// meanwhile, and the party back up at the town's wharf. The arrival tells
+// the news in the chat, and the town's shop is at hand from the wharf, a
+// part of the town, though not from the cellars under it. One table a viewport, so each reads
+// a chat of its own.
+const townWordTables = {};
+{
+  const { handleLocationCall } = await import("../../src/lib/dm/turn-location.ts");
+  const { handleOpenShop } = await import("../../src/lib/dm/shop-tools.ts");
+  const { insertFact } = await import("../../src/lib/db/facts.ts");
+  const { getCurrentLocation } = await import("../../src/lib/db/locations.ts");
+  const { listShops, listShopsAt } = await import("../../src/lib/db/shops.ts");
+  const TOWN = "Saltmere";
+  const SHOP = "The Tarred Knot";
+  const NEWS = "Three fishing boats fail to return.";
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Harbour Word (${viewport})`,
+      description: "A harbour town where word travels faster than boats.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Wren Hale", class: "fighter", level: 3 }));
+    const move = (args) => {
+      const out = handleLocationCall(campaigns.getCampaignById(table.id), "move_party", JSON.stringify(args), false);
+      if (out.error) throw new Error(`the party of ${table.title} could not move: ${out.error}`);
+    };
+    const tell = (content) => messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content });
+    move({ name: TOWN, scene: "town", layoutDescription: "Slate roofs crowd down to a grey harbour, nets on every fence." });
+    tell("Saltmere smells of tar and smoked eel. A chandler's door stands open under a sign of knotted rope.");
+    const opened = handleOpenShop(campaigns.getCampaignById(table.id), JSON.stringify({ name: SHOP, kind: "general", size: "town" }));
+    if (!opened.ok) throw new Error(`could not open ${SHOP}: ${JSON.stringify(opened)}`);
+    move({ name: "The Salt Cellars", scene: "dungeon", partOf: TOWN, layoutDescription: "Low vaults of grey brick, stacked with salt barrels." });
+    const below = getCurrentLocation(table.id);
+    if (listShopsAt(table.id, below.id, below.name).length) {
+      throw new Error(`${table.title}: a shop is at hand in the cellars`);
+    }
+    insertFact({ campaignId: table.id, category: "world", subject: "The Grey Fleet", fact: `Off-screen, "The Grey Fleet" advanced: ${NEWS.replace(/\.$/, "")}`, knownBy: "dm", source: "simulation", news: true });
+    move({ name: `${TOWN} wharf`, scene: "harbour", partOf: TOWN, layoutDescription: "Tarred planks over black water, gulls on every post." });
+    tell("Up in the daylight again, the wharf is loud with gulls, and a knot of fishwives talks low by the nets.");
+    // What the scenario stands on: the shop in the town, the party at its
+    // wharf, the shop at hand from there, and the news told in the chat.
+    const here = getCurrentLocation(table.id);
+    const shop = listShops(table.id).find((entry) => entry.name === SHOP);
+    if (!here || here.name !== `${TOWN} wharf` || !shop || shop.locationId === here.id) {
+      throw new Error(`${table.title}: the party is at ${here?.name} and the shop at ${shop?.locationId}`);
+    }
+    if (!listShopsAt(table.id, here.id, here.name).some((entry) => entry.id === shop.id)) {
+      throw new Error(`${table.title}: ${SHOP} is not at hand from ${here.name}`);
+    }
+    const word = messages.listRecentMessages(table.id, 30).filter((message) => message.content.startsWith(`Word reaches you in ${TOWN}`));
+    if (word.length !== 1 || !word[0].content.includes(NEWS)) {
+      throw new Error(`${table.title}: the arrival's line is ${JSON.stringify(word.map((message) => message.content))}`);
+    }
+    townWordTables[viewport] = { id: table.id, town: TOWN, shop: SHOP, news: NEWS };
+  }
+}
+
+// The arc card's long heading (194-arc-card-heading): a story plan with
+// planned events, whose heading "Planned events (may never fire)" is wider
+// than the narrow desktop panel. One table a viewport.
+const arcCardTables = {};
+{
+  const arcLogic = await import("../../src/lib/dm/arc-logic.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Arc Card (${viewport})`,
+      description: "A drowned bell rings under the lake.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Ilvane", class: "wizard", level: 3 }));
+    const arc = arcLogic.normalizeStoryArc({
+      premise: "A drowned bell rings beneath the lake, and each night it rings somebody walks into the water.",
+      stakes: "When the ward breaks, the lake takes the shore.",
+      antagonist: "The thing bound under the bell.",
+      finale: "In the drowned chapel the party must choose.",
+      beats: [
+        { text: "The party arrives on the evening ferry.", status: "done", act: 1 },
+        { text: "The residue on the lake points above the old chapel.", status: "active", act: 1 },
+        { text: "Three drowned corpses drag swimmers under.", status: "pending", act: 1 },
+      ],
+      events: [
+        { id: "ev1", kind: "ally", name: "Ferryman Corl", detail: "He rows the party out over the old quarter", trigger: "the first time the party asks for a boat", actHint: 1, status: "pending" },
+        { id: "ev2", kind: "twist", name: "The bell answers", detail: "The bell rings back when its name is spoken", trigger: "someone says the name aloud near the water", actHint: 1, status: "pending" },
+      ],
+    });
+    if (!arc || arc.events.filter((event) => event.status === "pending").length !== 2) {
+      throw new Error(`the arc of ${table.title} holds no planned events: ${JSON.stringify(arc?.events)}`);
+    }
+    campaigns.setStoryArc(table.id, arc);
+    messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content: "The ferry noses in against the pier, and the lake behind it is very still." });
+    arcCardTables[viewport] = { id: table.id };
+  }
+}
+
 const ids = {
+  storyEndTables,
+  flowTables,
+  townWordTables,
+  arcCardTables,
   intentTables,
   canyonTables,
   partsTables,
@@ -6682,7 +7263,10 @@ const ids = {
   lentTables,
   leaveTables,
   clockTables,
+  // The campaign's chapters on the world's Timeline, one table per viewport.
+  chapterLineTables,
   auditFields,
+  fightRules,
   audit1116,
   resolveTables,
   ringTables,
@@ -6692,6 +7276,7 @@ const ids = {
   fromPlay,
   transcriptTables,
   codexTables,
+  stashTables,
   elsewhere,
   sharedIn,
   recapReady,
@@ -6828,12 +7413,16 @@ const ids = {
   knownTables,
   romanceTables,
   loreDiceTables,
+  dictionaryTables,
   nameTables,
   planTables,
+  arcPlanTables,
   pacts: pactTables,
   pip: pip.id,
   // Issue 548's made-up world, one table per viewport.
   regionTables,
+  // Issue 1590's two towns, one table per viewport.
+  kingdomTables,
   // Issue 1352's three realms, one table per viewport.
   realmTables,
   // Issue 643's courting companion with a scene due, one per viewport.
@@ -6871,7 +7460,9 @@ const ids = {
     ...Object.fromEntries(Object.entries(lentTables).map(([viewport, table]) => [table.id, `${LENT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(leaveTables).flatMap(([viewport, table]) => [[table.id, `${LEAVE_TITLE} (${viewport})`], [table.guest.id, `${LEAVE_GUEST_TITLE} (${viewport})`]])),
     ...Object.fromEntries(Object.entries(clockTables).map(([viewport, table]) => [table.id, `Clock Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(chapterLineTables).map(([viewport, table]) => [table.id, `Chapter Line (${viewport})`])),
     ...Object.fromEntries(Object.entries(auditFields).map(([viewport, table]) => [table.id, `Audit Fields Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(fightRules).map(([viewport, table]) => [table.id, `Fight Rules Table (${viewport})`])),
     ...audit1116Titles,
     ...Object.fromEntries(Object.entries(resolveTables).map(([viewport, table]) => [table.id, `${RESOLVE_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(ringTables).flatMap(([viewport, table]) => [[table.id, `Ring Table (${viewport})`], [table.study, `Ring Study (${viewport})`]])),
@@ -6919,6 +7510,7 @@ const ids = {
     [quiet.id]: QUIET_TITLE,
     [marketTable.id]: MARKET_TITLE,
     ...Object.fromEntries(Object.entries(regionTables).map(([viewport, id]) => [id, `${REGION_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(kingdomTables).map(([viewport, id]) => [id, `${KINGDOMS_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(realmTables).map(([viewport, table]) => [table.id, `${REALMS_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(romancePace).map(([viewport, table]) => [table.id, `${ROMANCE_PACE_TITLE} (${viewport})`])),
     [prepared.id]: PREP_TITLE,
@@ -6931,6 +7523,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(romanceTables).map(([viewport, table]) => [table.id, `Romance Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(nameTables).map(([key, id]) => [id, key.endsWith("Gm") ? `Names GM Table (${key.slice(0, -2)})` : `Names Table (${key})`])),
     ...Object.fromEntries(Object.entries(planTables).map(([viewport, id]) => [id, `Plan Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(arcPlanTables).flatMap(([viewport, tables]) => [[tables.bare, `No Plan Table (${viewport})`], [tables.waiting, `Next Act Table (${viewport})`]])),
     ...Object.fromEntries(Object.entries(stopTables).map(([viewport, id]) => [id, `Stop Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(questTables).map(([viewport, table]) => [table.id, `Quest Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(wardrobe).map(([viewport, id]) => [id, `Wardrobe (${viewport})`])),
@@ -6952,6 +7545,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(formTables).map(([viewport, table]) => [table.id, `Form Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(enemyMoves).map(([viewport, table]) => [table.id, `Enemy Moves Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(dominate).flatMap(([viewport, table]) => [[table.id, `Dominate Table (${viewport})`], [table.heldId, `Held Table (${viewport})`]])),
+    ...Object.fromEntries(Object.values(flowTables).flatMap((parts) => Object.values(parts).map((table) => [table.id, table.title]))),
   },
   systemLine,
   oocQuestion,

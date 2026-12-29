@@ -35,6 +35,21 @@ const ac = (input) =>
     ...input,
   }).ac;
 
+// Issue 1598's neighbours: the pack's armor from another document, by the
+// slug the pack gives it or its name alone. All but the Kite Shield gave the
+// wearer no AC at all.
+test("the content pack's own armor is worn as armor", () => {
+  const worn = (...names) => computeArmorClass({ equipment: names.map((name) => ({ name, equipped: true })), armorProfs: ["light", "medium", "heavy", "shields"], dexMod: 3, abilityMods: mods, strength: 16, unarmored: null });
+  assert.equal(worn("Kite shield").ac, 15);
+  assert.equal(worn("Manica").ac, 14);
+  assert.equal(worn("Kite shield", "Manica").ac, 15, "one shield at a time, the better");
+  assert.equal(worn("Brigandine").ac, 16);
+  assert.equal(worn("Silk-Backed Coin Mail").ac, 16);
+  assert.equal(worn("Stonesteel").ac, 19, "heavy armor takes no Dexterity, whatever the pack's row says");
+  assert.equal(worn("Stonesteel").stealthDisadvantage, true);
+  assert.equal(computeArmorClass({ equipment: [{ name: "Acier-pierre", slug: "stonesteel", srdName: "Stonesteel", equipped: true }], armorProfs: ["heavy"], dexMod: 0, abilityMods: mods, strength: 14, unarmored: null }).speedPenalty, 10);
+});
+
 test("matches armor by its whole name, past a bonus", () => {
   assert.equal(armorNamed("Plate")?.name, "Plate");
   assert.equal(armorNamed("plate armor")?.name, "Plate");

@@ -3,7 +3,7 @@ import { getUserByUsername, isCompanionUserId } from "@/lib/db/users";
 import { contactBlocked } from "@/lib/db/moderation";
 import { inviteProblem, workshopRole, type CoauthorRow, type CoauthorStatus, type WorkshopRole } from "@/lib/workshop/coauthors-logic";
 
-// Workshop co-authors (schema note in core.ts). An owner invites another
+// Workshop co-authors (schema note in src/lib/db/schema). An owner invites another
 // account by name; the invite waits for that person's answer. Accepted, the
 // co-author is also seated as an ordinary member of the workshop's campaigns
 // row, so every campaign route that already admits the workshop's DM seat

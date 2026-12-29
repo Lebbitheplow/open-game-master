@@ -4,6 +4,8 @@
 // while the board has the keyboard. The button pops in, is named for screen
 // readers, and leaves once nothing is left to take back. Tavi ends on the
 // square he started on, so the scenarios after this one find him there.
+// On a phone both buttons keep to the board's corner, under a board whose head
+// says whose turn it is, instead of running from one side of the map to the other.
 import { axeViolations, check, eventually, openPanelTab, untilStill, upTo } from "../lib.mjs";
 
 const STEPS = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
@@ -88,6 +90,36 @@ export default {
     await undo.evaluate((node) => Promise.all(node.getAnimations().map((animation) => animation.finished)));
     const box = await undo.boundingBox();
     check(Boolean(box && box.height >= (viewport === "phone" ? 39.5 : 26)), `a finger's height on a phone (${box?.height})`);
+    if (viewport === "phone") {
+      // One row at the map's foot: Undo is its arrow, End turn two words.
+      // The top edge is left to the order above the board.
+      const measured = await page.evaluate((scope) => {
+        const shown = (selector) => [...document.querySelectorAll(`${scope}${selector}`)].find((node) => node.getClientRects().length) ?? null;
+        const view = shown(".board-view");
+        const turn = view?.querySelector(".board-turn-hud") ?? null;
+        const endturn = view?.querySelector(".board-endturn") ?? null;
+        if (!view || !turn || !endturn) return null;
+        const board = view.getBoundingClientRect();
+        const hud = turn.getBoundingClientRect();
+        const eyebrow = turn.querySelector(".board-eyebrow");
+        return {
+          board: board.width,
+          row: endturn.getBoundingClientRect().width,
+          buttons: [...endturn.querySelectorAll("button")].map((node) => ({ width: node.getBoundingClientRect().width, height: node.getBoundingClientRect().height })),
+          top: hud.top - board.top,
+          bottom: hud.bottom - board.top,
+          eyebrow: Boolean(eyebrow && getComputedStyle(eyebrow).display !== "none"),
+        };
+      }, root);
+      const px = (value) => Math.round(value * 10) / 10;
+      check(Boolean(measured), "the turn's corner and plate stand on the board");
+      check(measured.row <= measured.board / 2, `the turn's buttons take half the board at most (${px(measured.row)} of ${px(measured.board)} px)`);
+      for (const { width, height } of measured.buttons) check(width >= 39.5 && height >= 39.5, `every turn button is a finger's target (${px(width)} by ${px(height)} px)`);
+      check(measured.top >= -0.5 && measured.bottom <= 40, `the turn's HUD stays in the board's first 40 px (${px(measured.top)} to ${px(measured.bottom)} px)`);
+      check(!measured.eyebrow, "the board's heading gives way to the one above it");
+      const heading = (await page.locator(`${root}.board-head-title`).locator("visible=true").first().textContent()) ?? "";
+      check(/Tavi/.test(heading), `the row above the board still says whose turn it is (${heading.trim()})`);
+    }
     const violations = await axeViolations(page, `${root}.board-endturn`);
     const serious = violations.filter((violation) => violation.impact === "serious" || violation.impact === "critical");
     check(!serious.length, `axe finds nothing serious beside End turn (${serious.map((violation) => violation.id).join(", ")})`);

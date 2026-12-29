@@ -196,7 +196,7 @@ export const SRD_EFFECT_ROWS: Record<string, SpellMech> = {
   },
   "pass without trace": {
     resolution: "buff",
-    buff: { condition: "pass without trace", target: "allies", rounds: HOUR },
+    buff: { condition: "pass without trace", target: "allies", rounds: HOUR, withinFeet: 30 },
   },
   "warding bond": {
     resolution: "buff",
@@ -223,7 +223,7 @@ export const SRD_EFFECT_ROWS: Record<string, SpellMech> = {
   },
   "holy aura": {
     resolution: "buff",
-    buff: { condition: "holy aura", target: "allies", rounds: MINUTE },
+    buff: { condition: "holy aura", target: "allies", rounds: MINUTE, withinFeet: 30 },
   },
   "fire shield": {
     resolution: "buff",

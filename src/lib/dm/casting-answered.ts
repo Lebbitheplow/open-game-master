@@ -17,6 +17,7 @@ import { enemyActedThisRound } from "@/lib/dm/can-act";
 import { spendEnemyAction } from "@/lib/dm/enemy-approach";
 import { findMonsterSpell, slotFor, spellUsesLeft, spendSlot, spendSpellUse, type AbilityLedger } from "@/lib/dm/monster-abilities";
 import { boughtByLegendary } from "@/lib/dm/enemy-casting";
+import { endHeldCast, heldBySlow } from "@/lib/dm/slow-cast";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { swallowCoverError } from "@/lib/dm/swallow";
 import { textKey } from "@/lib/language/text-logic";
@@ -31,6 +32,8 @@ export type Counter = {
   // action, bonus action, reaction or legendary cantrip it costs.
   spend: (ledger: AbilityLedger | undefined) => AbilityLedger | undefined;
   timing: "action" | "bonus" | "reaction" | "legendary";
+  // A casting Slow held back on its last turn, answered as it is completed.
+  completes?: boolean;
 };
 
 // Everything that can refuse a Counterspell, before the slot is spent: the
@@ -113,7 +116,12 @@ export function checkCasting(
   }
   let level = own;
   let spend: Counter["spend"] = (next) => next;
-  if (listed?.perDay) {
+  // One that Slow held back paid its slot or use as it was cast: answered as
+  // it is completed, it paid a second, or was refused for having none left.
+  const held = heldBySlow(enemy, facts?.name ?? wanted);
+  if (held) {
+    level = held.slotLevel ?? own;
+  } else if (listed?.perDay) {
     if (spellUsesLeft(ledger, listed) <= 0) {
       return { error: `${enemy.displayName} has no use of ${wanted} left today; it cannot be casting it. Nothing was spent.`, refused: "rules" };
     }
@@ -126,7 +134,7 @@ export function checkCasting(
     level = slot;
     spend = (next) => spendSlot(next, slot);
   }
-  return { enemy, spell: wanted, level, spend, timing };
+  return { enemy, spell: wanted, level, spend, timing, ...(held ? { completes: true } : {}) };
 }
 
 // See Invisibility, True Seeing or a truesight sense lets a caster see an
@@ -164,6 +172,9 @@ export function wasteCasting(campaignId: string, counter: Counter) {
     }
     live.legendary.abilities = abilities;
   saveEncounter(live);
+  if (counter.completes) {
+    endHeldCast(counter.enemy.id);
+  }
 }
 
 // What the lost cast cost the creature, in words.

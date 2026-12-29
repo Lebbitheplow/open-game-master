@@ -154,6 +154,17 @@ test("a character's words stay in the script and split PCM samples become MP3", 
   assert.equal(connections.length, before + 2);
 });
 
+test("a whispered line is asked for in the instructions, never in the words", async () => {
+  reply = (send) => { send(delta(pcm)); send(done("completed")); };
+  await synthesizeSpeech("Behind you.", "marin", 1, backend);
+  const plain = requests.at(-2).session.instructions;
+  await synthesizeSpeech("Behind you.", "marin", 1, backend, { how: "whisper" });
+  const directed = requests.at(-2).session.instructions;
+  assert.ok(directed.startsWith(plain) && /whisper/.test(directed.slice(plain.length)));
+  assert.doesNotMatch(plain, /whisper/);
+  assert.equal(requests.at(-1).response.input[0].content[0].text, "Behind you.");
+});
+
 test("old voices share a cached take until the default changes", async () => {
   const before = connections.length;
   reply = (send) => { send(delta(pcm)); send(done("completed")); };

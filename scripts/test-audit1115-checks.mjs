@@ -308,9 +308,11 @@ await test("K08: a check by sight reads the light on what is looked at, where th
   await kit.endFight();
   const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
   const { dispatchAdjudication } = await import("../src/lib/dm/invoke-dispatch.ts");
+  const { postHeldAutoFails } = await import("../src/lib/dm/invoke-roll.ts");
+  let turn = null;
   const ai = (name, args, actor) => {
     world.say("player", "I peer through the gap.", actor);
-    const turn = createDmTurn(world.campaignId, []);
+    turn = createDmTurn(world.campaignId, []);
     const sheets = world.sheets();
     return dispatchAdjudication(name, JSON.stringify(args), { campaign: world.campaign(), turn, sheets, sheetsById: new Map(sheets.map((sheet) => [sheet.id, sheet])), realDiceUserIds: new Set() });
   };
@@ -326,8 +328,13 @@ await test("K08: a check by sight reads the light on what is looked at, where th
   assert.match(blind.result?.note ?? blind.note ?? "", /seenIn/, "the model is told it may name the light of what is looked at");
   // No dice, so no card: the table is shown the check and why it failed,
   // where it saw nothing at all and took it for the GM refusing to roll.
+  // Shown as the turn ends, not at once: the storyteller often sends this
+  // very check again with seenIn, and the table then read a failure and a
+  // success for one look (arc run 2026-12-26, #18).
   const { listRecentMessages } = await import("../src/lib/db/messages.ts");
   const lines = () => listRecentMessages(world.campaignId, 20).filter((message) => message.authorType === "system");
+  assert.doesNotMatch(lines().at(-1)?.content ?? "", /fails automatically/, "the failure is told before the turn has ended");
+  assert.equal(postHeldAutoFails(turn.id), 1, "the turn's end tells the failure it stood by");
   const shown = lines().at(-1);
   assert.match(shown?.content ?? "", /'s Perception check fails automatically, with no dice to roll: darkness/, `the table sees the failure: ${shown?.content}`);
   // A roll behind the screen leaves nothing at the table.

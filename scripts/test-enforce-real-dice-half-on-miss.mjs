@@ -17,7 +17,7 @@ const { patchEnemyHp } = await import("../src/lib/db/encounters.ts");
 const { getPendingRoll, listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
 const { getRoll } = await import("../src/lib/db/rolls.ts");
 const { guardOutcomes, ruleClaims } = await import("../src/lib/dm/engine-boundary.ts");
-const { pendingRollAnswer } = await import("../src/lib/dm/turn.ts");
+const { pendingRollAnswer } = await import("../src/lib/dm/turn-roll-answers.ts");
 const submitRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
 
 // Spell attacks at +6, so a d20 of 7 is a 13 against the dummy's AC 13.

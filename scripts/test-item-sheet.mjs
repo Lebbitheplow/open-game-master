@@ -103,6 +103,46 @@ test("a shield merges its stat row with the prose row", () => {
   assert.match(sheet.description, /carried in one hand/);
 });
 
+// Issue 1598: Tome of Heroes files its shields with a base of 11 plus
+// Dexterity, and the card printed "11 + Dex +2" as the Kite Shield's bonus.
+const packArmor = (name, category, base_ac, more = {}) => ({
+  name,
+  slug: name.toLowerCase().replace(/[^a-z]+/g, "-"),
+  category,
+  base_ac,
+  plus_dex_mod: true,
+  plus_max: 0,
+  plus_flat_mod: 0,
+  ac_string: `${base_ac} + Dex modifier${more.plus_flat_mod ? ` +${more.plus_flat_mod}` : ""}`,
+  strength_requirement: 0,
+  cost: "15 gp",
+  weight: "",
+  stealth_disadvantage: false,
+  ...more,
+});
+
+test("another document's shield shows the bonus it adds, never a base AC", () => {
+  const kite = buildItemSheet("Kite shield", [packArmor("Kite shield", "Shield", 11, { plus_flat_mod: 2 })]);
+  assert.equal(kite.armor.ac, "+2");
+  assert.equal(kite.armor.shield, true);
+  assert.equal(kite.armor.dex, null);
+  assert.equal(kite.type, "Shield");
+  const manica = buildItemSheet("Manica", [packArmor("Manica", "Shield", 11, { plus_flat_mod: 1 })]);
+  assert.equal(manica.armor.ac, "+1");
+  assert.equal(manica.weight, null, "no source gives its weight");
+  // One the armor engine has no suit for reads its own row the same way.
+  const unknown = buildItemSheet("Pavise of Glass", [packArmor("Pavise of Glass", "Shield", 11, { plus_flat_mod: 3 })]);
+  assert.equal(unknown.armor.ac, "+3");
+  assert.equal(buildItemSheet("Tower", [packArmor("Tower", "Shield", 2, { ac_string: "2" })]).armor.ac, "+2");
+});
+
+test("another document's heavy armor adds no Dexterity, as the engine wears it", () => {
+  const sheet = buildItemSheet("Stonesteel", [packArmor("Stonesteel", "Heavy Armor", 19, { strength_requirement: 16, stealth_disadvantage: true })]);
+  assert.equal(sheet.armor.ac, "19");
+  assert.match(sheet.armor.dex, /does not add/);
+  assert.equal(sheet.armor.strength, 16);
+});
+
 test("a +1 weapon with no row of its own reads the SRD weapon and the bonus", () => {
   const sheet = buildItemSheet("+1 Longsword", []);
   assert.equal(sheet.bonus, 1);

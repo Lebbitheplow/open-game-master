@@ -11,9 +11,11 @@ import { speciesPictureFor, type SpeciesPictures } from "@/lib/homebrew/species-
 import type { Ability } from "@/lib/schemas/sheet";
 import { canonicalRaceId, srdRaceFor } from "@/lib/content/race-options";
 import { nameSearch, textKey } from "@/lib/language/text-logic";
-import { SRD_SKILLS } from "@/lib/srd";
+import { contentName } from "@/lib/content/names";
+import { toolLabel } from "@/lib/srd/tool-choices";
+import { skillLabel, SRD_SKILLS } from "@/lib/srd";
 import { ABILITY_NAMES } from "@/lib/srd/legality/types";
-import { pluralOf } from "@/lib/messages-logic";
+import { pluralOf, type Locale } from "@/lib/messages-logic";
 
 const BASE = "/assets/placeholders";
 
@@ -305,7 +307,11 @@ export function asiChoiceChip(entry: Pick<LineageEntry, "asiChoice" | "variants"
 const COUNT_WORD: Record<number, string> = { 1: "One", 2: "Two", 3: "Three", 4: "Four" };
 export const countWord = (count: number) => COUNT_WORD[count] ?? String(count);
 
-type Translate = (key: string, vars?: Record<string, string | number>) => string;
+type Translate = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale };
+
+function cantripListName(list: string, t?: Translate): string {
+  return t?.locale === "zh" ? contentName("classes", list, t.locale) : list;
+}
 
 // A count's sentence in the reader's language: the one/other pair the
 // catalogs keep (pluralOf), or, with no translator, the test-pinned English.
@@ -328,7 +334,9 @@ export function lineageChoices(entry: LineageEntry, t?: Translate): string[] {
   if (entry.asiChoice) {
     out.push(
       entry.asiChoice.amounts
-        ? `${countWord(entry.asiChoice.count)} abilities to raise, by ${entry.asiChoice.amounts.join(" and ")}`
+        ? t?.locale === "zh"
+          ? t("{count} abilities to raise, by {amounts}", { count: entry.asiChoice.count, amounts: entry.asiChoice.amounts.join("、") })
+          : `${countWord(entry.asiChoice.count)} abilities to raise, by ${entry.asiChoice.amounts.join(" and ")}`
         : plural(
             "One ability to raise by {amount}",
             "{count} abilities to raise by {amount}",
@@ -362,7 +370,7 @@ export function lineageChoices(entry: LineageEntry, t?: Translate): string[] {
       plural(
         "One {list} cantrip",
         "{count} {list} cantrips",
-        { count: entry.cantripChoice.count, list: entry.cantripChoice.list },
+        { count: entry.cantripChoice.count, list: cantripListName(entry.cantripChoice.list, t) },
         `${countWord(entry.cantripChoice.count)} ${entry.cantripChoice.list} ${entry.cantripChoice.count === 1 ? "cantrip" : "cantrips"}`,
       ),
     );
@@ -418,14 +426,16 @@ export function parseTrait(line: string, entry: LineageEntry, t?: Translate): Pa
       body: plural(
         "One {list} cantrip of your choice, asked for on this step.",
         "{count} {list} cantrips of your choice, asked for on this step.",
-        { count, list },
+        { count, list: cantripListName(list, t) },
         `${countWord(count)} ${list} ${count === 1 ? "cantrip" : "cantrips"} of your choice, asked for on this step.`,
       ),
     };
   }
   if (/skill/i.test(text) && entry.skillChoice) {
     const { count, from } = entry.skillChoice;
-    const names = from?.length ? from.map((id) => SRD_SKILLS.find((skill) => skill.id === id)?.name ?? id).join(", ") : "";
+    const names = t?.locale === "zh"
+      ? from?.map((id) => skillLabel(id, "zh")).join("、")
+      : from?.map((id) => SRD_SKILLS.find((skill) => skill.id === id)?.name ?? id).join(", ");
     const among = names
       ? say(" from {list}", { list: names }, ` from ${names}`)
       : "";
@@ -441,7 +451,7 @@ export function parseTrait(line: string, entry: LineageEntry, t?: Translate): Pa
   if (/tool/i.test(text) && entry.toolChoice) {
     return {
       head: text,
-      body: say("One of {tools}, asked for on this step.", { tools: entry.toolChoice.from.join(", ") }, `One of ${entry.toolChoice.from.join(", ")}, asked for on this step.`),
+      body: say("One of {tools}, asked for on this step.", { tools: t?.locale === "zh" ? entry.toolChoice.from.map((name) => toolLabel(name, t)).join("、") : entry.toolChoice.from.join(", ") }, `One of ${entry.toolChoice.from.join(", ")}, asked for on this step.`),
     };
   }
   return { head: text, body: null };

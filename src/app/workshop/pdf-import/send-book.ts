@@ -1,7 +1,6 @@
 "use client";
 
 import { PAGES_PER_BATCH, type ReadPage } from "@/lib/pdf-import/reading";
-import { furnitureIds, mapPagesOf } from "@/lib/pdf-import/picture-logic";
 import type { ImportView } from "@/lib/pdf-import/view";
 import { translate } from "@/lib/messages-logic";
 
@@ -98,22 +97,28 @@ export async function sendBook(
       batch = [];
       await withRetries(() => call(t, `/api/pdf-imports/${id}/pages`, { method: "POST", body: JSON.stringify({ fonts: book.fonts, pages: sending }) }));
     };
-    for (let n = 1; n <= book.head.pageCount; n += 1) {
-      if (options.signal.cancelled) throw new Error(t("Stopped."));
-      const page = await book.readPage(n);
+    const send = async (page: ReadPage) => {
       // Only what the picture pass needs stays in memory past its batch: the
       // pictures, and how many words the page has (a scan under many words
       // is the page itself, not a picture).
       pages.push({ ...page, runs: page.runs.slice(0, 60) });
       batch.push(page);
       if (batch.length >= PAGES_PER_BATCH) await flush();
+    };
+    for (let n = 1; n <= book.head.pageCount; n += 1) {
+      if (options.signal.cancelled) throw new Error(t("Stopped."));
+      const page = await book.readPage(n);
+      if (page) await send(page);
       options.onProgress({ phase: "pages", done: n, total: book.head.pageCount });
     }
+    // Pages whose fonts do not name their letters wait for the whole book.
+    for (const page of await book.heldPages()) await send(page);
     await flush();
+    pages.sort((a, b) => a.n - b.n);
 
     // Ornaments repeated on every page and specks are left behind here, so
     // a book's borders never cross the network.
-    const furniture = furnitureIds(pages, mapPagesOf(book.head.outline));
+    const furniture = reader.furnitureIds(pages, reader.mapPagesOf(book.head.outline));
     const kept = pages.flatMap((page) => page.pictures.filter((picture) => !furniture.has(picture.id)).map((picture) => ({ page, picture })));
     let sent = 0;
     for (const { page, picture } of kept) {
@@ -123,15 +128,14 @@ export async function sendBook(
       // its grid is looked for while the pixels are at hand. Which ones are
       // maps the server decides from the words around them.
       const big = true;
-      const of = picture.of ? page.pictures.find((candidate) => candidate.id === picture.of) : undefined;
-      const encoded = await book.encodePicture(page.n, picture, big, of);
+      const encoded = await book.encodePicture(page.n, picture, big);
       sent += 1;
       if (!encoded) continue;
       try {
         await withRetries(() =>
           call(t, `/api/pdf-imports/${id}/pictures`, {
             method: "POST",
-            body: JSON.stringify({ picture, page: page.n, width: encoded.width, height: encoded.height, grid: encoded.grid, dataUrl: encoded.dataUrl }),
+            body: JSON.stringify({ picture, page: page.n, width: encoded.width, height: encoded.height, grid: encoded.grid, look: encoded.look, dataUrl: encoded.dataUrl }),
           }),
         );
       } catch (error) {

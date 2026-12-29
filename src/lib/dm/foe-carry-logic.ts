@@ -22,6 +22,7 @@ import { namesExhaustion, STABLE_WAKE_HOURS_MAX } from "@/lib/dm/vitals-logic";
 import { enemyExhaustion, enemyHpCap } from "@/lib/dm/monster-abilities";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { healthState } from "@/lib/bestiary/health";
+import { trackOf } from "@/lib/srd/level-up-logic";
 
 export const LONG_REST_MINUTES = 8 * 60;
 // One long rest in 24 hours (SRD 5.1, Resting).
@@ -141,6 +142,14 @@ export function carryConditions(
       const left = enemyExhaustion([name]) - rests;
       if (left > 0) {
         kept.push(`exhaustion ${left}`);
+      }
+      continue;
+    }
+    // Fatigue and strife ease a level with each, as a hero's do.
+    const held = trackOf(name);
+    if (held) {
+      if (held.level > rests) {
+        kept.push(`${held.track} ${held.level - rests}`);
       }
       continue;
     }

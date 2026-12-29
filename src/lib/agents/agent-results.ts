@@ -6,6 +6,7 @@
 // seat may do. A result is made smaller as JSON instead: lists lose entries,
 // long text is clipped, and the result says what was left out and which tool
 // reads the rest.
+import { hear, type HeardWords } from "@/lib/language/spoken-logic";
 
 export const MAX_RESULT_CHARS = 60_000;
 
@@ -121,6 +122,7 @@ type Message = {
   content?: string;
   speaker?: { name?: string } | null;
   createdAt?: string;
+  heard?: HeardWords[];
 };
 
 // One transcript line the way an agent reads it: who said it and what, with
@@ -138,7 +140,8 @@ function agentMessage(message: Message, names: Record<string, string>): JsonObje
     from,
     ...(message.characterId ? { characterId: message.characterId } : {}),
     ...(message.authorType === "player" && message.userId ? { userId: message.userId } : {}),
-    content: message.content ?? "",
+    // A line their hero follows reads as its words (spoken-logic.ts).
+    content: hear(message.content ?? "", message.heard),
     at: message.createdAt ?? "",
   };
 }

@@ -102,7 +102,11 @@ const scenario = {
     // Pip holds at least the silver and copper raised above.
     const pipSilver = trade.getByRole("button", { name: "Raise Silver Pip Thistle gives" });
     await eventually(() => pipSilver.count(), { label: "a silver stepper for what Pip gives" });
-    check(await trade.getByRole("button", { name: "Raise Copper Kell Brand gives" }).count(), "and a copper stepper for what Kell gives");
+    check(await trade.getByRole("button", { name: "Raise Copper Pip Thistle gives" }).count(), "and a copper stepper beside it");
+    // Kell's purse is empty, and steppers that stop at 0 would be six dead
+    // buttons: his side says what he holds and offers no coin (issue #1593).
+    check(!(await trade.getByRole("button", { name: /^Raise \w+ Kell Brand gives$/ }).count()), "and no stepper for Kell's empty purse");
+    check(await trade.getByText(/^Coin, of 0/).count(), "which his side says is empty");
     await pipSilver.scrollIntoViewIfNeeded();
     if (t.viewport === "phone") {
       const box = await pipSilver.locator("xpath=..").boundingBox();

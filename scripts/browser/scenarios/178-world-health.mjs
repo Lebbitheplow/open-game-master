@@ -6,11 +6,16 @@
 // nothing filled in than one page of the list shows. The World's rail offers
 // "World health" with the number of contradictions on it. The view lists
 // each problem under its kind with the entry as a button, tags the draft,
-// shows the long kind a step at a time, opens Secrets from a secret's row
-// and an entry from its own. A date put right takes its row off the list,
-// and an empty world reads as clean. The list passes axe in the night and
-// day themes, and on a phone it does not scroll sideways and its entry
-// buttons are a finger tall.
+// shows the long kind a step at a time, opens Secrets from a secret's row,
+// an entry from its own, and from an event's row that one event on the
+// Timeline, ready to edit. A date put right takes its row off the list,
+// and an empty world reads as clean. "Leave it" on a row moves it to the
+// "Left alone" fold at the foot of the list and out of the rail's count,
+// the choice is still there after a reload, "Bring back" returns the row,
+// and a silence is forgotten with its finding: the same mistake made again
+// is listed again. The list passes axe in the night and day themes, with
+// the fold open too, and on a phone it does not scroll sideways and its
+// entry buttons are a finger tall.
 import { axeViolations, check, eventually, untilStill } from "../lib.mjs";
 
 async function inTheme(page, theme) {
@@ -55,7 +60,10 @@ export default {
       const patched = await api.patch(`${campaign}/world`, {
         data: {
           links: [{ id: "l_parent", from: maren.ref, to: kit.ref, label: "parent of", veracity: "known", oneway: false, rank: "" }],
-          events: [{ id: "ev_founding", title: "The founding", body: "", era: "", when: year(60), refs: [kit.ref], canon: "canon" }],
+          events: [
+            { id: "ev_founding", title: "The founding", body: "", era: "", when: year(60), refs: [kit.ref], canon: "canon" },
+            { id: "ev_fair", title: "The harvest fair", body: "", era: "", when: year(100), refs: [kit.ref], canon: "canon" },
+          ],
           secrets: [{ id: "sec_codes", title: "The warden sold the codes", subject: "", notes: "", knownBy: [], partyKnows: false }],
         },
       });
@@ -144,6 +152,88 @@ export default {
       await kind("unkept-secret").getByRole("button", { name: "Open Secrets" }).click();
       await eventually(async () => (await t.url()).searchParams.get("view") === "secrets", { label: "Secrets opening from a secret's row" });
 
+      // An event's row opens that event on the Timeline, its form open in
+      // its place on the line; the other event stays a row.
+      await t.open(`/workshop/${id}?system=world&view=health`);
+      await view.waitFor({ timeout: 30_000 });
+      const openEvent = kind("event-outside-life").getByRole("button", { name: "Open The founding", exact: true });
+      if (t.viewport === "phone") {
+        const box = await openEvent.boundingBox();
+        check(box && box.height >= 40, `an event's "Open" is ${box?.height}px tall on a phone`);
+      }
+      await openEvent.focus();
+      await page.keyboard.press("Enter");
+      await eventually(async () => (await t.url()).searchParams.get("view") === "timeline", { label: "the Timeline opening from an event's row" });
+      const what = page.locator(`${root}input[aria-label="What happened"]`).locator("visible=true");
+      await what.waitFor({ timeout: 30_000 });
+      check((await what.count()) === 1 && (await what.inputValue()) === "The founding", `the event's own form is open: ${await what.inputValue()}`);
+      check(await what.evaluate((element) => element === document.activeElement), "the keyboard is in the opened event's form");
+      const line = page.locator(`${root}ol[aria-label="Timeline"]`).locator("visible=true");
+      check((await line.getByText("The harvest fair", { exact: true }).count()) === 1, "the other event is still a row on the line");
+      await t.shot("event-opened");
+      // The ask is spent: leaving the Timeline and coming back opens nothing.
+      await page.locator(`${root}[data-tour="world-view-health"]`).locator("visible=true").click();
+      await view.waitFor({ timeout: 30_000 });
+      await page.locator(`${root}[data-tour="world-view-timeline"]`).locator("visible=true").click();
+      await line.waitFor({ timeout: 30_000 });
+      check((await page.locator(`${root}input[aria-label="What happened"]`).locator("visible=true").count()) === 0, "coming back to the Timeline opens no form");
+
+      // Leave it: the row moves to the fold at the foot, and out of the count.
+      await t.open(`/workshop/${id}?system=world&view=health`);
+      await view.waitFor({ timeout: 30_000 });
+      const left = view.locator('[data-testid="world-health-left"]');
+      const leftSays = async () => ((await left.locator("summary").textContent().catch(() => "")) ?? "").trim();
+      const leaveFirst = (name) => kind(name).locator("li").first().getByRole("button", { name: "Leave it", exact: true });
+      check((await left.count()) === 0, "nothing is left alone yet, so there is no fold");
+      // The buttons wait for the host to say it keeps the choice.
+      await leaveFirst("dies-before-born").waitFor({ timeout: 30_000 });
+      check((await view.getByRole("button", { name: "Leave it", exact: true }).count()) === 3 + 1 + 1 + 1 + 50, "every row offers to be left");
+      if (t.viewport === "phone") {
+        const box = await leaveFirst("dies-before-born").boundingBox();
+        check(box && box.height >= 40, `"Leave it" is ${box?.height}px tall on a phone`);
+      }
+      await leaveFirst("dies-before-born").click();
+      await eventually(async () => (await leftSays()) === "Left alone (1)", { label: `the fold counting one: ${await leftSays()}` });
+      await eventually(async () => /World health\s*2$/i.test(((await cell.textContent()) ?? "").trim()), { label: `the rail not counting a contradiction left alone: ${await cell.textContent()}` });
+      check((await kind("dies-before-born").count()) === 0, "the row left alone is out of its list, and its kind with it");
+      check(/Contradictions\s*2/.test((await contradictions.getByRole("heading", { name: /Contradictions/ }).textContent()) ?? ""), "the list's own count is of what is shown");
+      await leaveFirst("empty-place").click();
+      await eventually(async () => (await leftSays()) === "Left alone (2)", { label: `the fold counting two: ${await leftSays()}` });
+      check(!(await left.locator("li").first().isVisible()), "the fold starts closed");
+
+      // Still left alone after the world is read again, for anyone who edits it.
+      await t.open(`/workshop/${id}?system=world&view=health`);
+      await view.waitFor({ timeout: 30_000 });
+      await eventually(async () => (await leftSays()) === "Left alone (2)", { label: `the fold after a reload: ${await leftSays()}` });
+      await eventually(async () => /World health\s*2$/i.test(((await cell.textContent()) ?? "").trim()), { label: `the rail after a reload: ${await cell.textContent()}` });
+      const summary = left.locator("summary");
+      await summary.scrollIntoViewIfNeeded();
+      await summary.focus();
+      await page.keyboard.press("Enter");
+      await eventually(async () => (await left.locator("li").count()) === 2 && (await left.locator("li").first().isVisible()), { label: "the fold opening from the keyboard" });
+      const leftText = ((await left.textContent()) ?? "").replace(/\s+/g, " ");
+      check(/Dies 30 years before being born\./.test(leftText) && /Nobody lives here and nothing is located here\./.test(leftText), `the fold says what each one is: ${leftText}`);
+      check(new RegExp(`Maren ${stamp}`).test(leftText) && new RegExp(`Gullhaven ${stamp}`).test(leftText), "the fold names the entries, each still a door to its own");
+      await left.locator("li").last().scrollIntoViewIfNeeded();
+      for (const theme of ["dark", "light"]) {
+        await inTheme(page, theme);
+        const found = await axeViolations(page, `${root}[data-testid="world-health"]`);
+        check(!found.length, `axe on the open fold by ${theme === "dark" ? "night" : "day"}: ${found.map((violation) => `${violation.id}: ${violation.help}`).join("; ").slice(0, 400)}`);
+        await t.shot(`left-alone-${theme}`);
+      }
+      await inTheme(page, "dark");
+      if (t.viewport === "phone") {
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        check(overflow <= 1, `the open fold scrolls sideways on a phone by ${overflow}px`);
+        const box = await left.getByRole("button", { name: "Bring back", exact: true }).first().boundingBox();
+        check(box && box.height >= 40, `"Bring back" is ${box?.height}px tall on a phone`);
+      }
+
+      // Bring back: the town is a loose end again.
+      await left.locator("li").filter({ hasText: `Gullhaven ${stamp}` }).getByRole("button", { name: "Bring back", exact: true }).click();
+      await eventually(async () => (await leftSays()) === "Left alone (1)", { label: `the fold after bringing one back: ${await leftSays()}` });
+      await eventually(async () => (await kind("empty-place").locator("li").count()) === 1, { label: "the town back among the loose ends" });
+
       // The date put right: the row is gone, and the rail counts one fewer.
       const fixed = await api.patch(`${campaign}/world/entities/${encodeURIComponent(maren.ref)}`, { data: { fields: { f_born: year(40), f_died: year(90) } } });
       check(fixed.ok(), `Maren's birth was put right (${fixed.status()})`);
@@ -152,6 +242,16 @@ export default {
       await eventually(async () => (await contradictions.locator("li").count()) === 1, { label: "the fixed rows leaving the list" });
       check((await kind("dies-before-born").count()) === 0 && (await kind("born-before-parent").count()) === 0, "a kind with nothing left is not drawn");
       await eventually(async () => /World health\s*1$/i.test(((await cell.textContent()) ?? "").trim()), { label: `the rail counting one contradiction: ${await cell.textContent()}` });
+      // Maren's silence went with her finding: the fold is gone, and the
+      // same mistake made again is a contradiction again, not one left alone.
+      check((await left.count()) === 0, "a silence is forgotten once its finding is gone");
+      const broken = await api.patch(`${campaign}/world/entities/${encodeURIComponent(maren.ref)}`, { data: { fields: { f_born: year(120), f_died: year(90) } } });
+      check(broken.ok(), `Maren's birth was put wrong again (${broken.status()})`);
+      await t.open(`/workshop/${id}?system=world&view=health`);
+      await view.waitFor({ timeout: 30_000 });
+      await eventually(async () => (await kind("dies-before-born").locator("li").count()) === 1, { label: "the mistake made again is listed again" });
+      check((await left.count()) === 0, "and it is not left alone");
+      await eventually(async () => /World health\s*3$/i.test(((await cell.textContent()) ?? "").trim()), { label: `the rail counting it again: ${await cell.textContent()}` });
 
       // A world with nothing in it is clean.
       await t.open(`/workshop/${bare}?system=world&view=health`);

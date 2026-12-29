@@ -42,6 +42,9 @@ import { commandPet, drakeSummonCost, essenceChoice } from "@/lib/dm/pet-command
 import { petResistLine, petUnderwaterSwing } from "@/lib/dm/pet-underwater";
 import { petAttackBoard, spendMarksAgainst } from "@/lib/dm/pet-attack-board";
 import { fallFromPet, ridesPet } from "@/lib/dm/pet-mount";
+import { investedDc, investedFamiliar } from "@/lib/dm/chain-master";
+import { liesProne, petGone } from "@/lib/dm/pet-spared";
+import { getMounts } from "@/lib/db/mounts";
 import { dismissFamiliar, pocketed } from "@/lib/dm/pet-pocket";
 import { notePetFight } from "@/lib/db/sanctuary";
 
@@ -440,7 +443,7 @@ export function handlePetAttack(
   notePetFight({ campaignId: campaign.id, ownerSheetId: sheet.id, petName: pet.name, encounterId: encounter.id });
 
   // The enemy's real AC today: a spell or an effect on it counts, and its cover.
-  const vsAc = enemyAcWithEffects(campaign.id, enemy) + board.cover;
+  const vsAc = enemyAcWithEffects(campaign.id, enemy, ranged) + board.cover;
   const struck = hitOutcome.crit !== "nat1" && (hitOutcome.crit === "nat20" || hitOutcome.total >= vsAc);
   // The creature's Parry or Shield, as a character's own swing meets it
   // (attack-swing.ts): a mage's Shield let a wolf's bite through.
@@ -483,7 +486,7 @@ export function handlePetAttack(
   });
   // Exceptional Training (Beast Master 7): the companion's attacks count as
   // magical against resistance.
-  const magical = activeAuthored(sheet, "pet_magical").some(({ effect }) => effect.pets.includes(pet.kind));
+  const magical = activeAuthored(sheet, "pet_magical").some(({ effect }) => effect.pets.includes(pet.kind)) || investedFamiliar(sheet, pet);
   // Each damage type of the blow meets the creature's resistances on its own
   // (a flying snake's bite: 1 piercing and 3d4 poison).
   const profile = naturalAttackProfile(swung, { weapon: `${pet.name} ${attack.name}`, note: `${pet.name}'s own attack` });
@@ -515,7 +518,8 @@ export function handlePetAttack(
         attack: `${pet.name}'s ${attack.name}`,
         used: actionUsed(attack, `${pet.name}'s ${attack.name}`),
         enemyId: enemy.id,
-        onHit: attack.onHit,
+        // An invested familiar's own effects ask its warlock's DC.
+        onHit: { ...attack.onHit, dc: investedDc(sheet, pet, attack.onHit.dc) },
       })
     : [];
   // The charge is spent on this hit (a kill too); its save, push and pounce.
@@ -567,7 +571,8 @@ export function hurtPet(
   campaign: Campaign,
   owner: CharacterSheet,
   pet: SheetPet,
-  input: { parts: Array<{ amount: number; type?: string }>; magical: boolean },
+  // `floor`: the hit points the blow leaves at the least (Harm's 1).
+  input: { parts: Array<{ amount: number; type?: string }>; magical: boolean; floor?: number },
 ): Record<string, unknown> & { ok: true } {
   // The record as it stands now: an area lands on several pets of one owner,
   // and each write must keep the others.
@@ -580,7 +585,8 @@ export function hurtPet(
   const adjusted = input.parts.map((part) =>
     damageAdjust(part.amount, part.type, petResistLine(campaign.id, sheet.id, current), current.immune ?? "", current.vulnerable ?? "", { magical: input.magical }),
   );
-  const dealt = adjusted.reduce((sum, entry) => sum + entry.amount, 0);
+  const whole = adjusted.reduce((sum, entry) => sum + entry.amount, 0);
+  const dealt = input.floor === undefined ? whole : Math.min(whole, Math.max(0, current.hp - input.floor));
   const types = input.parts.map((part) => part.type?.trim() ?? "").filter(Boolean);
   const typed = types.length ? { type: types.join(" and ") } : {};
   const notes = adjusted.map((entry) => entry.note).filter(Boolean);
@@ -591,10 +597,16 @@ export function hurtPet(
   // gone, until the ranger summons it again.
   if (hp <= 0 && current.kind === "drake") {
     // Its rider comes down with it (pet-mount.ts).
-    const ridden = ridesPet(campaign.id, sheet.id, current);
+    const mount = ridesPet(campaign.id, sheet.id, current) ? getMounts(campaign.id)[sheet.id] : null;
     patchSheet(sheet.id, { pets: others });
     publishSheet(campaign, sheet.id);
-    const fall = ridden ? fallFromPet(campaign, sheet.id) : null;
+    const fall = mount ? fallFromPet(campaign, sheet.id) : null;
+    // Resistance to this damage would have left it standing: its ranger's
+    // reaction still answers it (pet-spared.ts).
+    const gone = petGone(current, dealt, mount ? { mount, prone: liesProne(sheet.conditions), fall } : undefined);
+    if (gone) {
+      recordTrigger(campaign.id, { kind: "pet_damage", characterId: sheet.id, forcer: { id: sheet.id, name: sheet.name }, petName: current.name, damage: { amount: dealt, type: types.join(" and ") }, gone });
+    }
     return { ok: true, pet: current.name, damage: dealt, ...typed, ...defended, vanished: `${current.name} drops to 0 hit points and is gone. ${sheet.name} can summon it again (summon_pet).`, ...(fall ? { fall } : {}) };
   }
   if (hp <= 0 && current.kind === "familiar") {

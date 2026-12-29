@@ -3,7 +3,7 @@ import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import type { CampaignMessage } from "@/lib/db/messages";
 import { listRecentMessages } from "@/lib/db/messages";
 import { buildTurnRetrieval } from "@/lib/dm/context-retrieval";
-import { dmTurnToolTokens } from "@/lib/dm/turn";
+import { dmTurnToolTokens } from "@/lib/dm/turn-tools";
 import { clipText } from "@/lib/language/text-logic";
 import { isStageEnabled } from "@/lib/dm/stages";
 

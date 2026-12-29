@@ -64,8 +64,18 @@ await test("A gain and an amount of money are asked about once more, each on its
   assert.equal(logic.needsSecondLook(gain), true);
   assert.equal(logic.needsSecondLook(coin), true);
   assert.equal(logic.needsSecondLook({ ...coin, change: "gains" }), true);
-  assert.equal(logic.needsSecondLook({ ...gain, change: "gives", item: "Rations (1 day)", carried: true }), false, "a carried thing is held to the pack that holds it");
-  assert.equal(logic.needsSecondLook({ ...gain, change: "uses", item: "Potion of Healing", carried: true }), false);
+  assert.equal(logic.needsSecondLook({ ...gain, change: "gives", item: "Rations (1 day)", carried: true }), true, "a carried thing handed on is asked about too");
+  assert.equal(logic.needsSecondLook({ ...gain, change: "loses", item: "Rope, hempen (50 feet)", carried: true }), true);
+  assert.equal(logic.needsSecondLook({ ...gain, change: "uses", item: "Potion of Healing", carried: true }), false, "a thing used up is held to the pack that holds it");
+  // The third question, for a carried thing: has the hero parted with it.
+  const parted = logic.secondLookRequest({ ...gain, change: "gives", item: "Waterskin", carried: true }, "Pip: I offer her a bit of dried fish and my waterskin.", "She takes the fish, does not drink, and sets both down.");
+  assert.ok(parted.startsWith(logic.ITEM_LOOK_STARTS[2]));
+  assert.match(parted, /Say whether Jason has parted with that thing when the narration ends\./);
+  assert.match(parted, /\{"parted":"yes"\|"no"\}/);
+  assert.match(parted, /set it down or left it lying where they can take it up again/);
+  assert.match(parted, /Thing: Waterskin\nCharacter: Jason/);
+  assert.equal(logic.secondLookAnswer('{"parted":"no"}'), false);
+  assert.equal(logic.secondLookAnswer('{"parted":"yes"}'), true);
   const taken = logic.secondLookRequest({ ...gain, qty: 2 }, "Jason: What does he want for it?", "The pedlar holds the lantern out.");
   assert.ok(taken.startsWith(logic.ITEM_LOOK_STARTS[0]), "the harness and the reader both know it by its first line");
   assert.match(taken, /Say whether Jason has that thing in their keeping when the narration ends\./);
@@ -153,6 +163,39 @@ await test("A claim is recorded by a call of the turn that moved that thing that
   assert.equal(logic.unrecordedItems([given], [ok("handle_item", { characterId: "j", action: "equip", item: "Rations (1 day)" })]).length, 1);
   // The same hand-off read in two parts of the narration is one.
   assert.equal(logic.unrecordedItems([given, claim({ quote: "the ration is hers" })], []).length, 1);
+});
+
+// The arc run of 2026-12-26 (F113): the narration counted out thirty-eight
+// gold where modify_gold had paid 28, and the read's "38 gp" was called
+// recorded because coin had moved the same way.
+await test("Coin told as gained above what the turn's calls moved is open, with what did move; an amount the narration also tells, a sale, a hoard and coin told in full are not.", () => {
+  const PURSE = "Inside it: a purse of coins, thirty-eight gold pieces, still dry. He does not count it aloud. He just pockets it.";
+  const told = (text) => ({ text, language: "english" });
+  const gain = (item, copper) => ({ kind: "item", character: "j", name: "Jason", change: "gains", item, copper, quote: "He just pockets it" });
+  const paid = (delta) => ok("modify_gold", { characterId: "j", delta });
+  const [open] = logic.unrecordedItems([gain("38 gp", 3800)], [paid(28)], undefined, told(PURSE));
+  assert.equal(open?.moved, 2800, "the run's own slip");
+  assert.match(logic.unrecordedItemsPrompt([open]), /Jason gains 38 gp, and the calls of this turn moved 28 gp/);
+  assert.match(logic.unrecordedItemsPrompt([open]), /the purse holds what the calls moved: tell that amount, or, if the amount told is the right one, move the rest with modify_gold/);
+  assert.match(logic.itemNote([open]), /Jason gains 38 gp, and the calls of this turn moved 28 gp/);
+  // The engine never credits such a claim by itself: the purse would hold both.
+  assert.equal(logic.foundCoin({ ...open, confirmed: true }, { told: PURSE, language: "english", purse: 0 }), null);
+  // Must not trip.
+  assert.deepEqual(logic.unrecordedItems([gain("38 gp", 3800)], [paid(38)], undefined, told(PURSE)), [], "told as moved");
+  assert.deepEqual(logic.unrecordedItems([gain("38 gp", 3800)], [paid(28)], undefined, told(PURSE.replace("thirty-eight gold pieces", "twenty-eight gold of the thirty-eight owed"))), [], "the amount moved is told too");
+  const HALF = "Fifty gold a head for the job, half now. Four purses grow heavier on the table: twenty-five gold each, counted out.";
+  assert.deepEqual(logic.unrecordedItems([gain("50 gp", 5000)], [paid(25)], undefined, told(HALF)), [], "a price named beside the half that was paid");
+  assert.deepEqual(logic.unrecordedItems([gain("6 pp", 6000)], [ok("modify_gold", { characterId: "j", coins: "+60 gp" })], undefined, told("Six platinum, by weight.")), [], "the same worth in another coin");
+  assert.deepEqual(logic.unrecordedItems([gain("38 gp", 3800)], [ok("roll_treasure", { cr: 2 })], undefined, told(PURSE)), [], "a hoard rolled names no amount to hold it to");
+  assert.deepEqual(logic.unrecordedItems([gain("38 gp", 3800)], [ok("purchase", { characterId: "j", action: "sell", item: "Longsword" })], undefined, told(PURSE)), [], "nor a sale");
+  assert.deepEqual(logic.unrecordedItems([gain("38 gp", 3800)], [paid(28)]), [], "and with no narration to hold it to, as before");
+  // Written in digits or in words, in the table's language or English.
+  for (const [text, value] of [["thirty-eight gold", 38], ["thirty eight gold", 38], ["38 gold", 38], ["a hundred and five", 105], ["six platinum", 6], ["twenty gold", 20]]) {
+    assert.equal(logic.writesNumber(text, value, "english"), true, text);
+  }
+  assert.equal(logic.writesNumber("fünfzig Gold", 50, "german"), true);
+  assert.equal(logic.writesNumber("thirty-eight gold", 28, "english"), false);
+  assert.equal(logic.writesNumber("eight gold", 38, "english"), false);
 });
 
 // Audit of 2026-12-06, A8: a turn that called take_rest, travel, pass_time or
@@ -754,15 +797,16 @@ await test("Issue 1317: a stall's goods bought in prose alone are one purchase, 
   const paid = { kind: "item", who: jason.id, change: "gives", item: "5 gp", said: true, quote: "Bea takes your five gold" };
   const wraps = { kind: "item", who: jason.id, change: "gains", item: "silverleaf wrap", qty: 2, quote: "folds both silverleaf wraps" };
   const buy = (entry) => call("purchase", { characterId: jason.id, action: "buy", items: [{ item: "Silverleaf wrap", qty: 2, price: 2.5, ...entry }] });
-  model.script([reply({ text: sold }), reply({ calls: [buy({})] }), reply({ calls: [buy({ tags: [] })] }), reply({ text: sold.replace("scrap", "square") })]);
-  model.items([[paid, wraps], [paid, wraps], [paid, wraps], [paid, wraps]]);
+  // The goods are on no list: their price is all the purchase needs, and it
+  // goes through on the first call (it was once asked for tags first).
+  model.script([reply({ text: sold }), reply({ calls: [buy({})] }), reply({ text: sold.replace("scrap", "square") })]);
+  model.items([[paid, wraps], [paid, wraps], [paid, wraps]]);
   await model.turn(world, "I buy both fresh silverleaf wraps from Bea for five gold in all, as agreed.", jason.id, jason.userId);
   const sentBack = asked().find((text) => /no tool moved this turn/.test(text)) ?? "";
   assert.match(sentBack, /Jason hands over 5 gp/, "the coin is the narrator's to settle, not paid by the engine alone");
   assert.match(sentBack, /purchase for a sale or a buy, the goods and the coin in one call/);
-  const refusal = model.requests.flatMap((request) => request.messages).filter((message) => message.role === "tool").map((message) => String(message.content)).find((text) => /No item the game knows has that name/.test(text)) ?? "";
-  assert.match(refusal, /tags naming what it is \(tags \[\] when none fits\) and price, the gold each agreed, in this same purchase/, refusal);
-  assert.doesNotMatch(refusal, /modify_gold/, "never sent to split the coin from the goods");
+  const answers = model.requests.flatMap((request) => request.messages).filter((message) => message.role === "tool").map((message) => String(message.content));
+  assert.ok(!answers.some((text) => /"error"/.test(text)), `the purchase was sent back: ${answers.join(" | ").slice(0, 300)}`);
   assert.equal(world.sheet(jason.id).gold, 7, "five gold paid, once");
   assert.equal(pack("Silverleaf wrap"), 2, "and both wraps in the pack");
   assert.equal(notes().length, 0);
@@ -777,6 +821,97 @@ await test("A thing a player only asked about stays in the pack: the narrator is
   await model.turn(world, '"Mira, would you want one of my rations?"', jason.id, jason.userId);
   assert.equal(pack("Rations (1 day)"), 10, "a ration left the pack on a question");
   assert.ok(asked().some((text) => /Jason hands over Rations \(1 day\)/.test(text)), "the narrator was not asked whether it changed hands");
+});
+
+// The arc run of 2026-12-26. F63: a waterskin offered with a bit of fish and
+// set down again was read as given, and the server took it from the pack by
+// itself. F95: a rope and a hammer set down by a door were read as lost, and
+// the narrator was sent back for a round.
+await test("A kept thing leaves a pack by the server's own hand only when a second look says the hero has parted with it; a ration handed over is still taken with no call more.", async () => {
+  fresh();
+  const offered = `She takes the fish, does not drink, and sets both down. "I have no map. I have a route, and I will trade it."${LONG}`;
+  const skin = { kind: "item", who: jason.id, change: "gives", item: "i3", said: true, quote: "She takes the fish, does not drink, and sets both down" };
+  model.script([reply({ text: offered })]);
+  model.items([[skin], [skin]]);
+  model.looks([false]);
+  await model.turn(world, "I offer her a bit of dried fish and my waterskin.", jason.id, jason.userId);
+  assert.equal(pack("Waterskin"), 1, "an offer set down again is no gift");
+  assert.equal(model.lookRequests.length, 1);
+  assert.match(String(model.lookRequests[0].messages[1].content), /^Ask: parted\n[\s\S]*Thing: Waterskin\nCharacter: Jason/);
+  assert.equal(model.requests.length, 1, "and the narrator was not sent back");
+  assert.equal(notes().length, 0);
+  // Kept by the other, it leaves the pack as before.
+  fresh();
+  const kept = `She drinks deep, wipes her mouth, and slings your waterskin over her own shoulder without a word of thanks.${LONG}`;
+  const gone = { ...skin, quote: "slings your waterskin over her own shoulder" };
+  model.script([reply({ text: kept })]);
+  model.items([[gone], [gone]]);
+  model.looks([true]);
+  await model.turn(world, "I hand her my waterskin and tell her to keep it.", jason.id, jason.userId);
+  assert.equal(pack("Waterskin"), 0);
+});
+
+await test("Gear set down and kept, read as lost, sends the narrator nowhere once the second look says it is still theirs.", async () => {
+  fresh();
+  const laid = `The fighter's sword and his waterskin go across the threshold, laid by the door where the lamp can see them.${LONG}`;
+  const lost = (item) => ({ kind: "item", who: jason.id, change: "loses", item, said: false, quote: "The fighter's sword and his waterskin go across the threshold" });
+  model.script([reply({ text: laid })]);
+  model.items([[lost("i1"), lost("i3")], [lost("i1"), lost("i3")]]);
+  model.looks([false, false]);
+  const message = await model.turn(world, "I set my things down by the door and sit.", jason.id, jason.userId);
+  assert.equal(model.requests.length, 1, "one narrator call: no correction round");
+  assert.ok(!asked().some((text) => /no tool moved this turn/.test(text)));
+  assert.match(message?.content ?? "", /go across the threshold/);
+  assert.equal(pack("Longsword"), 1);
+  assert.equal(pack("Waterskin"), 1);
+  assert.equal(notes().length, 0);
+});
+
+await test("Coin told above what the call paid sends the narrator back with both amounts (the run's thirty-eight gold for 28), and the moment is told again with the amount that moved.", async () => {
+  fresh();
+  const purse = (amount) => `Behind one of the drowned shelves Jason finds a hidden compartment. Inside it: a purse of coins, ${amount} gold pieces, still dry. He just pockets it.${LONG}`;
+  const gain = (item) => ({ kind: "item", who: jason.id, change: "gains", item, said: false, quote: "He just pockets it" });
+  model.script([
+    reply({ calls: [call("modify_gold", { characterId: jason.id, delta: 28, reason: "A purse wedged behind the pulped ledgers" })] }),
+    reply({ text: purse("thirty-eight") }),
+    reply({ text: purse("twenty-eight") }),
+  ]);
+  model.items([[gain("38 gp")], [gain("28 gp")], [gain("28 gp")]]);
+  const message = await model.turn(world, "I feel along the drowned shelves for hidden compartments.", jason.id, jason.userId);
+  const sentBack = asked().find((text) => /no tool moved this turn/.test(text)) ?? "";
+  assert.match(sentBack, /Jason gains 38 gp, and the calls of this turn moved 28 gp/);
+  assert.match(message?.content ?? "", /twenty-eight gold pieces/);
+  assert.equal(world.sheet(jason.id).gold, 40, "paid once: twelve and the twenty-eight");
+  assert.equal(notes().length, 0);
+  // The call's answer says what moved, in the words to tell it by.
+  const answers = model.requests.flatMap((request) => request.messages).filter((entry) => entry.role === "tool").map((entry) => String(entry.content));
+  assert.ok(answers.some((text) => /"moved":"\+28 gp"/.test(text)), answers.join(" | ").slice(0, 300));
+});
+
+await test("The same find is not paid twice: a second gain that names what the last one named is asked about once, and another sum from another source goes through with additional (the run's purse counted and paid again).", async () => {
+  fresh();
+  const pay = (args) => call("modify_gold", { characterId: jason.id, ...args });
+  model.script([reply({ calls: [pay({ delta: 28, reason: "Coins from a hidden compartment behind the drowned shelves" })] }), reply({ text: `A shallow slot behind the shelf gives up a dry purse.${LONG}` })]);
+  model.items([[], []]);
+  await model.turn(world, "I feel along the drowned shelves for hidden compartments.", jason.id, jason.userId);
+  assert.equal(world.sheet(jason.id).gold, 40);
+  const again = pay({ coins: "+6 pp", reason: "The hidden compartment behind the drowned shelves: six platinum pieces, somebody's savings for a way out" });
+  model.script([reply({ calls: [again] }), reply({ text: `Jason counts the coins properly this time and keeps an eye on the stairs.${LONG}` })]);
+  model.items([[], []]);
+  await model.turn(world, "\"Six platinum. Somebody down here was saving up to leave.\" I count it properly this time and keep an eye on the stairs.", jason.id, jason.userId);
+  assert.equal(world.sheet(jason.id).gold, 40, "counting a purse pays nothing");
+  const refusal = model.requests.flatMap((request) => request.messages).filter((entry) => entry.role === "tool").map((entry) => String(entry.content)).find((text) => /already paid for this/.test(text)) ?? "";
+  assert.match(refusal, /28 gp/);
+  assert.match(refusal, /additional true/);
+  // Must not trip: another find, and a second sum the GM says is one.
+  model.script([reply({ calls: [pay({ delta: 5, reason: "The ferryman pays for the crossing guard duty" })] }), reply({ text: `The ferryman counts five gold into Jason's palm at the far bank.${LONG}` })]);
+  model.items([[], []]);
+  await model.turn(world, "I hold out my hand for the fare we agreed.", jason.id, jason.userId);
+  assert.equal(world.sheet(jason.id).gold, 45);
+  model.script([reply({ calls: [pay({ delta: 3, reason: "More coins loose in the hidden compartment behind the drowned shelves", additional: true })] }), reply({ text: `Three more coins had slipped behind the slot's back board, and Jason works them free.${LONG}` })]);
+  model.items([[], []]);
+  await model.turn(world, "I reach right to the back of the compartment in case anything slid down.", jason.id, jason.userId);
+  assert.equal(world.sheet(jason.id).gold, 48);
 });
 
 await test("With the table's outcome check off nothing is read, and nothing moves.", async () => {
@@ -816,6 +951,20 @@ await test("In a fight the exchange is read only when a player's own words name 
   assert.ok(model.itemRequests.length >= 1, "the exchange was read");
   assert.equal(pack("Potion of Healing"), 1, "one potion drunk");
   assert.ok(world.sheet(jason.id).currentHp > 12, `healed (${world.sheet(jason.id).currentHp})`);
+  // A story item the narration names is read too, whatever the player wrote
+  // (the run's relic that sank into an altar and stayed in the pack); told
+  // as used up, it is the narrator's to take.
+  world.patch(jason.id, { equipment: [...world.sheet(jason.id).equipment, { name: "tide-relic", qty: 1 }] });
+  kit.giveTurn(jason.id);
+  const before = model.itemRequests.length;
+  const sunk = { kind: "item", who: jason.id, change: "loses", item: "tide-relic", said: false, quote: "the tide-relic sinks into the mark like a key into a lock, and the mark drinks it" };
+  const sinks = `The word lands, and the tide-relic sinks into the mark like a key into a lock, and the mark drinks it.${LONG}`;
+  model.script([reply({ text: sinks }), reply({ calls: [call("remove_item", { characterId: jason.id, item: "tide-relic", reason: "the mark drinks it" })] }), reply({ text: sinks.replace("drinks", "swallows") })]);
+  model.items([[sunk], [sunk], [sunk]]);
+  model.looks([true]);
+  await model.turn(world, "I hold my ground beside the altar and shout the last line.", jason.id, jason.userId);
+  assert.ok(model.itemRequests.length > before, "a fight's narration that names a carried story item is read");
+  assert.equal(pack("tide-relic"), 0, "and the relic is out of the pack");
   await kit.endFight();
 });
 

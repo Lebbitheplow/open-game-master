@@ -98,7 +98,7 @@ export const HALTED = "halted";
 export const GROVELING = "groveling";
 
 // What a creature under one of these may still do on that turn.
-export type HeldAct = "attack" | "use" | "dash" | "disengage" | "dodge" | "escape" | "wake";
+export type HeldAct = "attack" | "use" | "dash" | "disengage" | "dodge" | "escape" | "wake" | "rally" | "search";
 
 const DUTIES: Record<string, { word: string; duty: string; moves: boolean }> = {
   [APPROACHING]: { word: "approach", duty: "it moves toward its caster by the most direct route, and its turn ends once within 5 feet", moves: true },
@@ -115,6 +115,8 @@ const ACT_WORDS: Record<HeldAct, string> = {
   dodge: "Dodge",
   escape: "escape attempt",
   wake: "shake to wake a sleeper",
+  rally: "rally",
+  search: "Search",
 };
 
 // The refusal for an act a creature's turn is spent away from (issue #621):

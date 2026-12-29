@@ -354,6 +354,12 @@ export function isRealtimeNarrationModel(id: string): boolean {
   return /^gpt-realtime(?:-(?:mini|\d+(?:\.\d+)?))*$/.test(id);
 }
 
+// Kokoro by any server's name for it. Its voices take no direction, so a
+// whispered line is shaped after it is read (src/lib/tts-backend.ts).
+export function isKokoroModelId(id: string): boolean {
+  return /kokoro/i.test(id);
+}
+
 // A speech model by its name, for the speech pickers: only what is shown
 // first, with every listed model one click away, and never what is sent.
 export function isSpeechModelId(id: string, role: "narration" | "dictation"): boolean {

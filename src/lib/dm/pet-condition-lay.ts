@@ -12,6 +12,7 @@
 // a spell it carries (Heroism shared to it) and a paladin's aura over its
 // owner's square keep a condition off.
 
+import { laidBeside } from "@/lib/srd/spell-choice-extras";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getEnemy } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
@@ -28,6 +29,8 @@ import { namesExhaustion } from "@/lib/dm/vitals-logic";
 import { conditionGrantedImmunity } from "@/lib/srd/condition-effect-queries";
 import type { CharacterSheet, SheetPet } from "@/lib/schemas/sheet";
 import { textKey } from "@/lib/language/text-logic";
+import { tracksPlayed } from "@/lib/dm/level-up-tracks";
+import { isLevelUpCondition, namedTrack } from "@/lib/srd/level-up-logic";
 
 // The record as it stands now: several conditions land in one call.
 function petNow(owner: CharacterSheet, pet: SheetPet): { sheet: CharacterSheet; pet: SheetPet | null } {
@@ -72,6 +75,9 @@ export function layPetCondition(campaign: Campaign, owner: CharacterSheet, pet: 
   if (namesExhaustion(name)) {
     return { error: `${pet.name}'s record keeps no exhaustion levels; the GM narrates what it does to the creature.`, refused: "rules" };
   }
+  if (isLevelUpCondition(name) || (tracksPlayed(campaign) && namedTrack(name))) {
+    return { error: `${pet.name}'s record keeps no fatigue or strife; the GM narrates what it does to the creature.`, refused: "rules" };
+  }
   const immune = petConditionImmunity(campaign, now.sheet, now.pet, name, lay.magical, lay.sourceEnemyId);
   if (immune) {
     return { error: `${pet.name} cannot be ${name}: ${immune}.`, refused: "rules" };
@@ -113,7 +119,7 @@ function instancesFor(
       { spell: use.name, casterId: use.enemy.id, slotLevel: use.slotLevel },
       { ability: save.ability, dc: save.dc },
     );
-    const also = (use.spellCondition.also ?? []).filter((name) => textKey(name) !== textKey(condition));
+    const also = laidBeside(use.spellCondition, condition).filter((name) => textKey(name) !== textKey(condition));
     return [condition, ...also].map((name) => [name, spellEffect]);
   }
   const lasting = Boolean(use?.untilLongRest || use?.lasting);

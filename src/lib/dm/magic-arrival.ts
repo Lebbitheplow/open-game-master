@@ -36,7 +36,7 @@ import {
 // spell may reach, how many may go with it, a Forbiddance in the way, and for
 // Teleport the familiarity table's d100, rolled by the server, with a
 // mishap's 3d10 force dealt through the damage path and the table rolled
-// again, as written. The move itself is the ordinary one (src/lib/dm/turn.ts
+// again, as written. The move itself is the ordinary one (src/lib/dm/turn-location.ts
 // handleLocationCall), to the place the spell lands at, with the one
 // crossing credit another realm asks for.
 
@@ -309,7 +309,7 @@ export function afterArrival(campaign: Campaign, placeName: string, sheets: Char
 // is settled by the passage first (a person at the console moves the party
 // where they say), the credit is taken back if the move itself fails, and
 // every arrival is counted. `move` is the ordinary move
-// (src/lib/dm/turn.ts handleLocationCall), handed in so this module does not
+// (src/lib/dm/turn-location.ts handleLocationCall), handed in so this module does not
 // reach back into the turn loop.
 export function moveWithSpell(campaign: Campaign, rawArguments: string, party: Sheets, byAi: boolean, move: (raw: string) => ToolResult, hurt: Hurt): ToolResult {
   const passage = byAi ? passageMove(campaign, rawArguments, party, hurt) : null;

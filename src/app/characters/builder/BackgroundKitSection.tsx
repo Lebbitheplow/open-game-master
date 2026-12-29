@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { contentName } from "@/lib/content/names";
 import { useT } from "@/lib/locale";
 import { contentSlug } from "@/lib/help";
 import type { BackgroundKit } from "@/lib/srd/gear-choices";
@@ -28,6 +29,7 @@ export default function BackgroundKitSection({
 }) {
   const captionId = useId();
   const t = useT();
+  const itemLabel = (name: string) => t.locale === "zh" ? contentName("items", name, t.locale) : name;
   if (!kit.choices.length && !kit.toolLines.length) {
     return null;
   }
@@ -40,13 +42,13 @@ export default function BackgroundKitSection({
         const taken = choice.alternatives[choice.chosen];
         return (
           <div key={choice.line} className="space-y-1.5">
-            <div role="group" aria-label={`${backgroundName} kit choice ${index + 1}`} className="flex flex-wrap gap-1.5">
+            <div role="group" aria-label={t("{background} kit choice {n}", { background: backgroundName, n: index + 1 })} className="flex flex-wrap gap-1.5">
               {choice.alternatives.map((alternative, at) => (
                 <PickPill
                   key={alternative.label}
                   selected={choice.chosen === at}
                   onClick={() => onPick(index, alternative.label)}
-                  label={alternative.label}
+                  label={itemLabel(alternative.label)}
                   info={{
                     reference: {
                       kind: "items",
@@ -55,14 +57,14 @@ export default function BackgroundKitSection({
                     },
                   }}
                 >
-                  <span className="text-stone-500">({LETTERS[at]})</span> {alternative.label}
+                  <span className="text-stone-500">({LETTERS[at]})</span> {itemLabel(alternative.label)}
                 </PickPill>
               ))}
             </div>
             {taken?.options ? (
               <div key={`${index}-${choice.chosen}`} className="reveal grid gap-1.5 sm:grid-cols-2">
                 <div>
-                  <span id={`${captionId}-${index}`} className="mb-1 block text-sm text-stone-400">{t("Which {label}", { label: taken.label.toLowerCase() })}</span>
+                  <span id={`${captionId}-${index}`} className="mb-1 block text-sm text-stone-400">{t("Which {label}", { label: itemLabel(taken.label).toLowerCase() })}</span>
                   <OptionPicker
                     labelledBy={`${captionId}-${index}`}
                     value={taken.items[0]?.name ?? ""}
@@ -73,7 +75,7 @@ export default function BackgroundKitSection({
                         label: null,
                         options: taken.options.map((name) => ({
                           id: name,
-                          name,
+                          name: itemLabel(name),
                           meta: "",
                           reference: { kind: "items" as const, slug: contentSlug(name), name },
                         })),
@@ -88,12 +90,12 @@ export default function BackgroundKitSection({
       })}
       {kit.toolLines.map((entry) => (
         <p key={entry.line} className="flex flex-wrap items-center gap-1 text-xs text-stone-300">
-          <span className="text-stone-500">{entry.line}:</span>
+          <span className="text-stone-500">{itemLabel(entry.line)}:</span>
           {entry.item ? (
             <>
-              <span className="text-amber-200">{entry.item}</span>
+              <span className="text-amber-200">{itemLabel(entry.item)}</span>
               <InfoButton
-                label={entry.item}
+                label={itemLabel(entry.item)}
                 reference={{ kind: "items", slug: contentSlug(entry.item), name: entry.item }}
               />
               <span className="text-stone-500">{t("from your tool proficiency")}</span>

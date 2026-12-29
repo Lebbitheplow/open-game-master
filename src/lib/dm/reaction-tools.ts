@@ -57,6 +57,7 @@ import { mantleMove } from "@/lib/dm/ar-wbf-bard-mantle";
 import { reactionPatch, settleLastHit } from "@/lib/dm/reaction-refund";
 import { unseenRefusal } from "@/lib/dm/authored-saves";
 import { asReaction, lateReaction } from "@/lib/dm/held-turn";
+import { landingGivesWay } from "@/lib/dm/pet-spared";
 import { authoredReaction } from "@/lib/dm/authored-reactions";
 import { mysteryReaction } from "@/lib/dm/genre-b-mystery-reactions";
 import { freeAuthoredReaction } from "@/lib/dm/authored-reactions-more";
@@ -81,6 +82,7 @@ import { channelOptions } from "@/lib/dm/option-costs";
 import { grantCastsFree, grantedCastOf, spellHeldProblem, spentSlotRefusal } from "@/lib/dm/cast-rules";
 import { takeItemCast } from "@/lib/srd/item-cast-credit";
 import { subclassNamed } from "@/lib/srd/subclass-name";
+import { cutDamageRoll } from "@/lib/dm/cutting-damage";
 import { infusionReaction } from "@/lib/dm/infusion-reactions";
 
 const useReactionSchema = z.object({
@@ -263,7 +265,7 @@ function throwBack(ctx: Ctx, record: LastHit, monkLevel: number): Record<string,
   const bonus = derived.abilityMods.dex + derived.proficiencyBonus;
   const thrower: RollAttacker = { kind: "sheet", id: sheet.id, name: sheet.name };
   const hitRoll = wordedCard(campaign, ctx.turn, sheet.id, "attack", featureParts("Caught missile", foeTarget(enemy)), tranceFloored(sheet, d20Expression(bonus, apart !== null && apart > 4 ? "disadvantage" : "none")), thrower);
-  const ac = enemyAcWithEffects(campaign.id, enemy);
+  const ac = enemyAcWithEffects(campaign.id, enemy, true);
   const hit = hitRoll.crit !== "nat1" && (hitRoll.crit === "nat20" || hitRoll.total >= ac);
   if (!hit) {
     return { rolled: hitRoll.total, vsAc: ac, hit: false, ki: "1 ki spent" };
@@ -292,36 +294,39 @@ function cuttingWords(ctx: Ctx): ToolResult {
   }
   const target = allyOf(ctx) ?? sheet;
   // The hit the prompt names (heaviestHit): the die once went off a
-  // multiattack's last hit while the card offered its heaviest.
+  // multiattack's last hit while the card offered its heaviest. "A damage
+  // roll" need follow no attack: a creature's spell or breath that hurt them
+  // through a save is answered by its damage alone (cutting-damage.ts).
   const record = freshLastHit(
     campaign.id,
     target.id,
-    (hit) => hit.source === "attack" && attackerFoeId(hit) !== null && !answeredBy(hit, answerKey("cutting words", sheet.id)) && heaviestHit(hit.swings) >= 0,
+    (hit) => (hit.source === "attack" ? attackerFoeId(hit) !== null : hit.dealer !== undefined) && !answeredBy(hit, answerKey("cutting words", sheet.id)) && heaviestHit(hit.swings) >= 0,
     (hit) => heaviestRaw(hit),
   );
   const index = record ? heaviestHit(record.swings) : -1;
   if (!record || index < 0) {
-    return noHit(target.name, "Cutting Words", `an attack that hit ${target.name}`);
+    return noHit(target.name, "Cutting Words", `an attack that hit ${target.name} or a creature's damage roll that hurt them`);
   }
+  const maker = record.dealer ? { kind: "enemy" as const, id: record.dealer.id, name: record.dealer.name } : record.attacker;
   // The attacker has to be within 60 feet of the bard.
-  const apart = encounter && record.attacker.id ? tilesBetween(encounter.id, sheet.id, record.attacker.id) : null;
+  const apart = encounter && maker.id ? tilesBetween(encounter.id, sheet.id, maker.id) : null;
   if (apart !== null && apart > 12) {
     return {
-      error: `${record.attacker.name} is ${apart * 5} ft from ${sheet.name}; Cutting Words reaches a creature within 60 ft. Nothing was spent.`,
+      error: `${maker.name} is ${apart * 5} ft from ${sheet.name}; Cutting Words reaches a creature within 60 ft. Nothing was spent.`,
       refused: "rules",
     };
   }
   // "A creature that you can see" makes the roll.
-  const unseen = unseenRefusal(encounter?.id, sheet, record.attacker, "Cutting Words");
+  const unseen = unseenRefusal(encounter?.id, sheet, maker, "Cutting Words");
   if (unseen) return unseen;
   // "The creature is immune if it can't hear you or if it's immune to being
   // charmed" (mt-srd-reach.ts).
-  const immune = cuttingWordsImmunity(record.attacker.id ? getFoe(record.attacker.id) : null);
+  const immune = cuttingWordsImmunity(maker.id ? getFoe(maker.id) : null);
   if (immune) {
-    return { error: `${record.attacker.name} ${immune}, so Cutting Words does nothing to it. Nothing was spent.`, refused: "rules" };
+    return { error: `${maker.name} ${immune}, so Cutting Words does nothing to it. Nothing was spent.`, refused: "rules" };
   }
   // The words reach no creature across a swallower's wall (swallow.ts).
-  const walled = record.attacker.id ? swallowCoverError(sheet.id, record.attacker.id) : null;
+  const walled = maker.id ? swallowCoverError(sheet.id, maker.id) : null;
   if (walled) {
     return walled;
   }
@@ -332,6 +337,15 @@ function cuttingWords(ctx: Ctx): ToolResult {
   }, "Cutting Words: a Bardic Inspiration die");
   const dieExpression = bardDie(sheet);
   const die = wordedCard(campaign, ctx.turn, sheet.id, "custom", ownDieParts("Cutting Words", sheetTarget(sheet)), dieExpression, null).total;
+  if (record.dealer) {
+    return {
+      ok: true,
+      reaction: "Cutting Words",
+      spent: `${SPENT(sheet.name)} One Bardic Inspiration die is spent.`,
+      rolled: `${dieExpression}: ${die}`,
+      ...cutDamageRoll(ctx, record, die, answerKey("cutting words", sheet.id)),
+    };
+  }
   const swing = record.swings[index];
   // Off the attack roll when that turns the hit into a miss (a natural 20
   // hits whatever the total), otherwise off the damage.
@@ -730,7 +744,10 @@ function useReaction(
   // acting combatant's turn budget. Both sides of the table share
   // encounter.reactionsUsed; a combatant's entry leaves it as their own turn
   // starts (advancePointer).
-  if (encounter && (encounter.reactionsUsed.includes(sheet.id) || reactedLate(campaign.id, encounter, sheet.id))) {
+  // The rider of a drake that fell spent it landing on their feet: sparing the
+  // drake undoes the fall, and takes that reaction (pet-spared.ts).
+  const landing = landingGivesWay(campaign.id, sheet, feature);
+  if (encounter && !landing && (encounter.reactionsUsed.includes(sheet.id) || reactedLate(campaign.id, encounter, sheet.id))) {
     return {
       error: `${sheet.name} has already used their reaction; it comes back at the start of their next turn. ${feature} does not happen.`,
       refused: "rules",

@@ -87,8 +87,12 @@ export function tokenGlyphs(tokens: BattleToken[]): Map<string, string> {
 // The ranges from one square to other tokens, grouped by the names the
 // Combatants legend gives them, so a list reads the same whoever moved:
 // "Enemies: Goblin 30 ft; Goblin 2 ADJACENT (melee range, 5 ft). PCs: Brom 20 ft."
-const DISTANCE_GROUPS: Array<[string, TokenKind[]]> = [
+// "Allies" are the enemy rows that stand with the party of their own will
+// (src/lib/dm/combatant.ts allyRowIds): listed under "Enemies", a friend at a
+// hero's elbow read as a foe in melee range (arc run 2026-12-26, F79).
+const DISTANCE_GROUPS: Array<[string, TokenKind[], "ally"?]> = [
   ["Enemies", ["enemy"]],
+  ["Allies", ["enemy"], "ally"],
   ["PCs", ["pc"]],
   ["Others", ["npc", "prop"]],
 ];
@@ -105,10 +109,11 @@ export function describeDistances(
   from: { x: number; y: number; footprint?: Footprint },
   others: BattleToken[],
   footprintOf: FootprintOf = () => 1,
+  allies: ReadonlySet<string> = new Set(),
 ): string {
-  return DISTANCE_GROUPS.flatMap(([label, kinds]) => {
+  return DISTANCE_GROUPS.flatMap(([label, kinds, only]) => {
     const entries = others
-      .filter((other) => kinds.includes(other.kind))
+      .filter((other) => kinds.includes(other.kind) && (other.kind !== "enemy" || allies.has(other.refId) === (only === "ally")))
       .map((other) => {
         const tilesApart = footprintDistance(from, from.footprint ?? 1, other, footprintOf(other));
         return `${other.name} ${tilesApart <= 1 ? "ADJACENT (melee range, 5 ft)" : `${tilesApart * 5} ft`}`;
@@ -125,6 +130,8 @@ export function serializeMapForPrompt(
   tokens: BattleToken[],
   statuses?: Map<string, string>,
   footprintOf: FootprintOf = () => 1,
+  // The enemy rows on the party's side of their own will: named allies.
+  allies: ReadonlySet<string> = new Set(),
 ): string {
   const glyphs = tokenGlyphs(tokens);
   const grid = map.terrain.split("");
@@ -161,7 +168,7 @@ export function serializeMapForPrompt(
     const glyph = glyphs.get(token.id) ?? "?";
     const ref = token.kind === "enemy" ? ` [enemyId=${token.refId}]` : "";
     const status = statuses?.get(token.refId);
-    return `${glyph}=${token.name} (${token.kind === "pc" ? "PC" : "enemy"})${ref} at (${token.x},${token.y})${status ? ` [${status}]` : ""}`;
+    return `${glyph}=${token.name} (${token.kind === "pc" ? "PC" : allies.has(token.refId) ? "ally" : "enemy"})${ref} at (${token.x},${token.y})${status ? ` [${status}]` : ""}`;
   });
   lines.push(`Combatants: ${tokenLines.join("; ")}`);
 
@@ -172,7 +179,7 @@ export function serializeMapForPrompt(
   const enemyTokens = tokens.filter((token) => token.kind === "enemy");
   if (pcTokens.length && (enemyTokens.length || pcTokens.length > 1)) {
     const rows = pcTokens.map(
-      (pc) => `- ${pc.name}: ${describeDistances(pc, [...enemyTokens, ...pcTokens.filter((other) => other.id !== pc.id)], footprintOf)}`,
+      (pc) => `- ${pc.name}: ${describeDistances(pc, [...enemyTokens, ...pcTokens.filter((other) => other.id !== pc.id)], footprintOf, allies)}`,
     );
     lines.push(`Distances (authoritative; do not re-count tiles):\n${rows.join("\n")}`);
   }

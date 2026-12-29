@@ -1,5 +1,7 @@
 import { finish } from "./slices-logic.ts";
 import type { Box, ReadFont, ReadPage, Run } from "./reading.ts";
+import { readsAsProse, segmentsOf, setApart, startsList, textOf, withDropCaps, withoutShadows, type Segment } from "./runs-logic.ts";
+import { fold, STAT_LISTS } from "./title-words-logic.ts";
 
 // A book's pages in reading order: runs become lines, lines become
 // paragraphs, and each paragraph knows whether it is a heading (and how
@@ -28,14 +30,6 @@ export type Block = {
   y: number;
   w: number;
   h: number;
-};
-
-type Segment = {
-  runs: Run[];
-  x: number;
-  right: number;
-  y: number;
-  size: number;
 };
 
 type Line = {
@@ -74,13 +68,23 @@ export function bodySize(pages: ReadPage[]): number {
   return best;
 }
 
+// Where a running head or foot is looked for when it repeats at one height.
+const HEAD = 0.15;
+const FOOT = 0.85;
+
 const furnitureKey = (text: string) => text.replace(/\d+/g, "#").replace(/\s+/g, " ").trim().toLowerCase();
 
 function* furnitureWork(pages: ReadPage[]): Generator<void, Set<string>> {
   const seen = new Map<string, Set<number>>();
+  // A running title set further in than the margin, always at one height.
+  const level = new Map<string, Array<{ y: number; page: number }>>();
   for (const page of pages) {
     yield;
     for (const segment of segmentsOf(page.runs)) {
+      if (segment.y <= page.h * HEAD || segment.y >= page.h * FOOT) {
+        const words = furnitureKey(textOf(segment.runs));
+        if (words.length >= 4 && words.length <= 90) level.set(words, [...(level.get(words) ?? []), { y: segment.y, page: page.n }]);
+      }
       if (segment.y > page.h * 0.08 && segment.y < page.h * 0.93) continue;
       const key = `${segment.y < page.h / 2 ? "t" : "b"}:${furnitureKey(textOf(segment.runs))}`;
       const pagesWith = seen.get(key) ?? new Set<number>();
@@ -92,71 +96,23 @@ function* furnitureWork(pages: ReadPage[]): Generator<void, Set<string>> {
   for (const [key, pagesWith] of seen) {
     if (pagesWith.size >= Math.min(3, Math.max(2, Math.ceil(pages.length / 4)))) out.add(key);
   }
+  for (const [words, places] of level) {
+    // (At that height only: a chapter's own title says the same words.)
+    for (const { y } of places) {
+      const beside = new Set(places.filter((other) => Math.abs(other.y - y) <= 3).map((other) => other.page)).size;
+      if (beside >= Math.max(4, Math.ceil(pages.length / 4))) out.add(`r${Math.round(y)}:${words}`);
+    }
+  }
   return out;
 }
 
 function isFurniture(page: ReadPage, segment: Segment, furniture: Set<string>): boolean {
-  if (segment.y > page.h * 0.08 && segment.y < page.h * 0.93) return false;
+  if (segment.y > page.h * HEAD && segment.y < page.h * FOOT) return false;
   const text = textOf(segment.runs).trim();
+  if (furniture.has(`r${Math.round(segment.y)}:${furnitureKey(text)}`)) return true;
+  if (segment.y > page.h * 0.08 && segment.y < page.h * 0.93) return false;
   if (/^(page\s+)?\d{1,4}$/i.test(text)) return true;
   return furniture.has(`${segment.y < page.h / 2 ? "t" : "b"}:${furnitureKey(text)}`);
-}
-
-// Runs on one baseline that touch become a segment; a wide gap (a column's
-// gutter, a table's cell break) starts another.
-function segmentsOf(runs: Run[]): Segment[] {
-  const sorted = [...runs].sort((a, b) => a.y - b.y || a.x - b.x);
-  const rows: Run[][] = [];
-  for (const run of sorted) {
-    const row = rows[rows.length - 1];
-    if (row && Math.abs(row[0].y - run.y) <= Math.max(1.5, Math.min(row[0].z, run.z) * 0.35)) row.push(run);
-    else rows.push([run]);
-  }
-  const out: Segment[] = [];
-  for (const row of rows) {
-    row.sort((a, b) => a.x - b.x);
-    let current: Run[] = [];
-    let right = -Infinity;
-    for (const run of row) {
-      const gap = run.x - right;
-      if (current.length && gap > Math.max(run.z * 1.2, 9)) {
-        out.push(segmentFrom(current));
-        current = [];
-      }
-      current.push(run);
-      right = Math.max(right, run.x + run.w);
-    }
-    if (current.length) out.push(segmentFrom(current));
-  }
-  return out;
-}
-
-function segmentFrom(runs: Run[]): Segment {
-  const x = Math.min(...runs.map((run) => run.x));
-  const right = Math.max(...runs.map((run) => run.x + run.w));
-  const y = runs.reduce((sum, run) => sum + run.y, 0) / runs.length;
-  let size = 0;
-  let longest = -1;
-  for (const run of runs) {
-    if (run.s.length > longest) {
-      longest = run.s.length;
-      size = run.z;
-    }
-  }
-  return { runs, x, right, y, size };
-}
-
-function textOf(runs: Run[]): string {
-  let out = "";
-  let right = -Infinity;
-  for (const run of runs) {
-    const gap = run.x - right;
-    if (out && gap > run.z * 0.15 && !out.endsWith(" ") && !run.s.startsWith(" ")) out += " ";
-    out += run.s;
-    right = run.x + run.w;
-  }
-  // Soft hyphens and the odd hyphen pair a typesetter leaves behind.
-  return out.replace(/\u00ad/g, "").replace(/-\u2010|\u2010/g, "-").replace(/\s+/g, " ").trim();
 }
 
 // Tinted panels that hold text: not white, not the page's own backdrop, not
@@ -226,7 +182,8 @@ function columnsOf(segments: Segment[]): Array<[number, number]> {
 
 function lineFrom(cells: Segment[], fonts: ReadFont[], panels: Box[]): Line {
   const runs = cells.flatMap((cell) => cell.runs);
-  const text = cells.map((cell) => textOf(cell.runs)).join(" ").trim();
+  const apart = setApart(runs);
+  const text = cells.map((cell) => textOf(cell.runs, apart)).join(" ").trim();
   let boldChars = 0;
   let italicChars = 0;
   let total = 0;
@@ -255,7 +212,7 @@ function lineFrom(cells: Segment[], fonts: ReadFont[], panels: Box[]): Line {
   const bySize = new Map<number, number>();
   for (const run of runs) bySize.set(round1(run.z), (bySize.get(round1(run.z)) ?? 0) + run.s.length);
   const size = [...bySize.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? cells[0].size;
-  const letters = text.replace(/[^A-Za-z]/g, "");
+  const letters = text.replace(/[^\p{L}]/gu, "");
   return {
     cells,
     x,
@@ -267,7 +224,7 @@ function lineFrom(cells: Segment[], fonts: ReadFont[], panels: Box[]): Line {
     italic: total > 0 && italicChars / total >= 0.6,
     lead,
     box: panelOf(panels, (x + right) / 2, y - size / 3),
-    allCaps: letters.length >= 3 && letters === letters.toUpperCase(),
+    allCaps: letters.length >= 4 && letters === letters.toUpperCase() && letters !== letters.toLowerCase(),
   };
 }
 
@@ -316,8 +273,6 @@ function orderedLines(page: ReadPage, fonts: ReadFont[], furniture: Set<string>)
   return out;
 }
 
-const STATBLOCK_WORDS = /^(actions|reactions|bonus actions|legendary actions|lair actions|regional effects|mythic actions)$/i;
-
 // The heading sizes of the book, biggest first: each distinct size set
 // clearly above the body is a level.
 function headingLevels(lines: Array<Line & { page: number }>, body: number): Map<number, number> {
@@ -339,18 +294,24 @@ function headingLevels(lines: Array<Line & { page: number }>, body: number): Map
   const out = new Map<number, number>();
   // A run of many big sizes collapses into three levels.
   ranked.forEach((size, index) => out.set(size, Math.min(3, index + 1)));
-  for (const size of cover) out.set(size, 1);
+  // A dungeon that opens the book has its rooms' titles there alone too: one
+  // smaller than a chapter's stands under it.
+  for (const size of cover) out.set(size, Math.min(3, 1 + ranked.filter((other) => other > size).length));
   return out;
 }
+
+// (Two are a title in a script that writes a word in one or two signs.)
+const enoughLetters = (text: string) => (text.match(/\p{L}/gu) ?? []).length >= (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(text) ? 2 : 3);
 
 function isHeadingLine(line: Line, body: number): boolean {
   // A scan's text layer reads specks and drop capitals as letters: a
   // heading has at least three of them.
-  if (line.text.length > 120 || (line.text.match(/[A-Za-z]/g) ?? []).length < 3) return false;
+  if (line.text.length > 120 || !enoughLetters(line.text)) return false;
   if (line.size >= body * 1.18) return true;
   // A run-in title at body size: bold throughout, short, not a sentence.
   if (line.bold && !line.lead && line.text.length <= 70 && !/[.,;:]$/.test(line.text) && line.cells.length === 1) return true;
-  return false;
+  // Or in capitals on a line of its own, whatever its weight: "DEVELOPMENT".
+  return line.allCaps && line.text.length <= 60 && line.size >= body * 0.9 && /^[\p{Lu}\d][\p{Lu}\d\s:'\u2019&,()-]+$/u.test(line.text) && !/[,-]$/.test(line.text) && !/^(?:STR|FUE|FOR|ST\u00c4|\u0421\u0418\u041b)\b/.test(line.text) && line.cells.length === 1;
 }
 
 // Rows that line up in cells: three or more lines in a row with two or
@@ -362,8 +323,15 @@ function tableRun(lines: Line[], from: number): number {
   return end;
 }
 
-export function* layoutWork(pages: ReadPage[], fonts: ReadFont[]): Generator<void, Block[]> {
+export function* layoutWork(printed: ReadPage[], fonts: ReadFont[]): Generator<void, Block[]> {
+  const pages: ReadPage[] = [];
+  for (const page of printed) {
+    pages.push({ ...page, runs: withoutShadows(page.runs) });
+    yield;
+  }
   const body = bodySize(pages);
+  const words = new Set(pages.flatMap((page) => page.runs.flatMap((run) => run.s.toLowerCase().match(/\p{L}+/gu) ?? [])));
+  for (const page of pages) page.runs = withDropCaps(page.runs, body, words);
   const furniture = yield* furnitureWork(pages);
   const perPage: Array<{ page: ReadPage; lines: Line[] }> = [];
   for (const page of pages) {
@@ -380,8 +348,14 @@ export function* layoutWork(pages: ReadPage[], fonts: ReadFont[]): Generator<voi
     let index = 0;
     let open: { block: Block; last: Line } | null = null;
     const close = () => {
-      if (open) blocks.push(open.block);
+      const done = open as { block: Block; last: Line } | null;
       open = null;
+      if (!done) return;
+      if (done.block.kind === "heading" && (done.block.size >= body * 1.18 || done.block.text.length > 120) && readsAsProse(done.block.text)) {
+        const { box } = done.last;
+        Object.assign(done.block, { kind: box >= 0 ? "boxed" : "text", level: 0, ...(box >= 0 ? { box } : {}) });
+      }
+      blocks.push(done.block);
     };
     while (index < lines.length) {
       const line = lines[index];
@@ -408,7 +382,7 @@ export function* layoutWork(pages: ReadPage[], fonts: ReadFont[]): Generator<voi
         index = tableEnd;
         continue;
       }
-      const heading = isHeadingLine(line, body) && !STATBLOCK_WORDS.test(line.text);
+      const heading = isHeadingLine(line, body) && !STAT_LISTS.test(fold(line.text));
       const kind: BlockKind = heading ? "heading" : line.box >= 0 ? "boxed" : "text";
       const level = heading ? (line.size >= body * 1.18 ? (levels.get(Math.round(line.size)) ?? 3) : 4) : 0;
       const current = open as { block: Block; last: Line } | null;
@@ -417,7 +391,11 @@ export function* layoutWork(pages: ReadPage[], fonts: ReadFont[]): Generator<voi
         const gap = line.y - previous.y;
         const leading = Math.max(previous.size, line.size) * 1.65;
         const sameKind = current.block.kind === kind && current.block.level === level && (kind !== "boxed" || current.block.box === line.box);
-        const indented = line.x > previous.x + line.size * 0.8 && previous.x <= current.block.x + 1;
+        // A list's lines hang under its first word, and a title of two lines
+        // is often centred: neither starts a paragraph by standing in.
+        const listed = startsList(current.block.text);
+        const indented = kind !== "heading" && !listed && line.x > previous.x + line.size * 0.8 && previous.x <= current.block.x + 1;
+        const listEnds = listed && previous.x > current.block.x + 1 && line.x < previous.x - line.size * 0.4;
         // A bold label opens a new paragraph: "Mace.", "Treasure:", and a
         // key in brackets ("(2)") or numbered ("2.").
         const startsLabel = Boolean(line.lead) && (/[.:]$/.test(line.lead) || /^\(?[A-Z]{0,2}\d{1,3}[a-z]?\)?$/.test(line.lead.trim()));
@@ -427,6 +405,8 @@ export function* layoutWork(pages: ReadPage[], fonts: ReadFont[]): Generator<voi
           gap <= leading &&
           Math.abs(line.size - previous.size) < 0.6 &&
           !indented &&
+          !listEnds &&
+          !startsList(line.text) &&
           (kind === "heading" || !startsLabel) &&
           // A stat block's labels ("Armor Class", "Hit Points") each open a line.
           !(line.lead && /^(armor class|hit points|speed|saving throws|skills|senses|languages|challenge|damage|condition)/i.test(line.lead));

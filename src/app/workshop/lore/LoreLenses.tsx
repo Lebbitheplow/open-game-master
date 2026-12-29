@@ -10,6 +10,7 @@ import { LoreBody } from "@/app/workshop/lore/LoreFields";
 import { StorytellerSees } from "@/app/workshop/lore/StorytellerSees";
 import { CATEGORY_LABELS, type LoreEntryView } from "@/app/workshop/lore/types";
 import type { LoreLinkTarget } from "@/lib/dm/world-lore-logic";
+import { SayLine } from "@/components/SayLine";
 import { useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
@@ -28,7 +29,7 @@ export function LoreLenses({
   campaignId: string;
   steersStory: boolean;
   targets: LoreLinkTarget[];
-  refreshKey: number;
+  refreshKey: number | string;
   children: ReactNode;
 }) {
   const t = useT();
@@ -68,7 +69,7 @@ export function LoreLenses({
 
 type PlayerAnswer = { entries: LoreEntryView[]; forSome: number; heldBack: number };
 
-function PlayerLore({ campaignId, targets, refreshKey }: { campaignId: string; targets: LoreLinkTarget[]; refreshKey: number }) {
+function PlayerLore({ campaignId, targets, refreshKey }: { campaignId: string; targets: LoreLinkTarget[]; refreshKey: number | string }) {
   const t = useT();
   const [answer, setAnswer] = useState<PlayerAnswer | null>(null);
   const [error, setError] = useState("");
@@ -121,7 +122,8 @@ function PlayerLore({ campaignId, targets, refreshKey }: { campaignId: string; t
                 <span className="text-[11px] text-stone-500">{t(CATEGORY_LABELS[entry.category])}</span>
               </button>
               {open === entry.id ? (
-                <div className="reveal border-t border-stone-800 px-2.5 py-2">
+                <div className="reveal space-y-1 border-t border-stone-800 px-2.5 py-2">
+                  <SayLine say={entry.say} />
                   <LoreBody entry={entry} targets={targets} />
                 </div>
               ) : null}

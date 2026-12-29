@@ -9,6 +9,7 @@
 // Pure: the Hand imports it.
 import { holdsMoteDie } from "@/lib/dm/after-roll-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import type { SaveAbilityId } from "@/lib/srd/condition-effect-types";
 import { conditionRollRiders, type ConditionRollRiders } from "@/lib/srd/condition-effects";
 import type { BondRider } from "@/lib/dm/emboldening-bond-logic";
 import { tunedAttackDie } from "@/lib/srd/genre-b-steampunk-attacks";
@@ -34,9 +35,11 @@ function heldInspiration(conditions: string[]): { condition: string; die: string
 export function attackRollExtras(
   sheet: Pick<CharacterSheet, "conditions" | "conditionMeta"> & Partial<Pick<CharacterSheet, "class" | "classes" | "features">>,
   bond: BondRider | null = null,
-  swing?: { base?: string | null },
+  swing?: { base?: string | null; ability?: SaveAbilityId | null },
+  // The ability a spell attack is made with; a weapon's is on `swing`.
+  castWith?: SaveAbilityId | null,
 ): ConditionRollRiders {
-  const riders = conditionRollRiders(sheet.conditions, "attack");
+  const riders = conditionRollRiders(sheet.conditions, "attack", castWith ?? swing?.ability ?? undefined);
   if (bond) {
     riders.diceSuffix += `+${bond.dice}`;
     riders.notes.push(bond.note);

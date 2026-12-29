@@ -15,7 +15,7 @@ import { useSoftKeyboard } from "@/app/campaigns/[campaignId]/useSoftKeyboard";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { FloorBanners } from "@/app/campaigns/[campaignId]/FloorBanners";
 import { SideNotice } from "@/app/campaigns/[campaignId]/SideBadge";
-import { ElsewhereNotice } from "@/app/campaigns/[campaignId]/ElsewhereBadge";
+import { ElsewhereNotice, SplitPartyBanner } from "@/app/campaigns/[campaignId]/ElsewhereBadge";
 import type { PartyState } from "@/lib/dm/party-logic";
 import { TableWaitBanner } from "@/app/campaigns/[campaignId]/TableWaitBanner";
 import { Hand as CombatHand } from "@/app/campaigns/[campaignId]/Hand";
@@ -86,6 +86,8 @@ function ComposerInner({
   error,
   inputBlocked,
   placeholder,
+  placeholderExplains,
+  maxChars: lineLimit,
   dmStatus,
   dmJob,
   pendingRolls,
@@ -156,6 +158,13 @@ function ComposerInner({
   error: string;
   inputBlocked: boolean;
   placeholder: string;
+  // The placeholder says why the box is shut or what may still be said, and
+  // is not only a prompt: a phone's one-row box shows it whole
+  // (theme-session.css).
+  placeholderExplains?: boolean;
+  // A limit shorter than the mode's own: a line said out of turn in a fight
+  // (SessionView's lineLimit). Absent, the mode's limit stands.
+  maxChars?: number;
   dmStatus: CampaignState["dmStatus"];
   dmJob: CampaignState["dmJob"];
   pendingRolls: CampaignState["pendingRolls"];
@@ -349,7 +358,7 @@ function ComposerInner({
   // a draft nears it, and a draft over it is held here, marked, rather than
   // refused after the send or cut short on the server (issue 207).
   const noteId = useId();
-  const maxChars = composerLimit(kind, leadPrivate);
+  const maxChars = lineLimit ?? composerLimit(kind, leadPrivate);
   const length = textLength(input);
   const tooLong = length > maxChars;
   // Typing @ offers the table's names (issue 650): the party, the people
@@ -451,6 +460,7 @@ function ComposerInner({
         />
         <SideNotice encounter={encounter ?? null} sheets={sheets} meUserId={meUserId} />
         <ElsewhereNotice party={party} sheets={sheets} meUserId={meUserId} />
+        <SplitPartyBanner campaignId={campaignId} party={party} sheets={sheets} steersStory={steersStory} />
         {floor.mode === "open" && dmStatus === "idle" ? (
           <TableWaitBanner
             campaignId={campaignId}
@@ -512,6 +522,7 @@ function ComposerInner({
             meUserId={meUserId}
             encounter={hand.encounter}
             leaving={hand.leaving}
+            inDesk={!handSlot}
             floor={floor}
             inputBlocked={inputBlocked}
             blockedReason={placeholder}
@@ -651,9 +662,12 @@ function ComposerInner({
             rows={2}
             disabled={inputBlocked}
             placeholder={placeholder}
+            data-explains={placeholderExplains || undefined}
             aria-describedby={noteId}
             aria-invalid={tooLong || undefined}
-            className="flex-1 resize-none bg-transparent px-2 py-1.5 text-sm text-stone-200 outline-none disabled:opacity-50"
+            // The box dims and lights with a movement when a mode opens or
+            // shuts it (Say off the turn in a fight, OOC under a held floor).
+            className="flex-1 resize-none bg-transparent px-2 py-1.5 text-sm text-stone-200 outline-none transition-opacity duration-150 disabled:opacity-50"
           />
           {onXCard ? (
             <Tooltip content={t("X-card: pause the table without saying why. Nobody is told who pressed it.")}>

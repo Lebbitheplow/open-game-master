@@ -1,0 +1,107 @@
+// What a check's result means, said with the result. Pure.
+//
+// A check answered "success: false" and one fixed sentence. What a failure
+// means was left to the narrator, and a full campaign's narrator told failed
+// checks as successes (an Insight of 6 against 15 "tells her exactly what is
+// hidden"), as certainty ("no trigger, no wire, no pressure plate" after a
+// failed search for traps), as a hint ("his instincts itch: something about
+// the door is wrong"), and at no price at all (a group that failed its swim
+// "coughs once"); the same lore question was asked four times, each miss
+// ending in "the gap stays a gap" (arc run 2026-12-26, F26, F57, F60, F69,
+// F72, F124, F127). So the answer now says, by the kind of check:
+//   - what a miss gives (nothing of what a success would have told) and
+//     what it must not be told as;
+//   - that a deed's miss costs something, and the tools that apply a price;
+//   - when the same question has been missed before, that it is not asked
+//     again and the story goes on at a price or by another door;
+//   - and for a check sent with no difficulty, where the total falls.
+
+import { DIFFICULTY_TIERS, dcForDifficulty } from "@/lib/srd/dc";
+
+type Family = "lore" | "search" | "read" | "sway" | "deed";
+
+// Each skill's family. A check with a tool, or a bare Strength, Dexterity or
+// Constitution check, is a deed; a bare Intelligence check is lore, a bare
+// Wisdom check a search, a bare Charisma check a sway.
+const SKILL_FAMILY: Record<string, Family> = {
+  arcana: "lore",
+  history: "lore",
+  nature: "lore",
+  religion: "lore",
+  medicine: "lore",
+  investigation: "search",
+  perception: "search",
+  survival: "search",
+  insight: "read",
+  persuasion: "sway",
+  deception: "sway",
+  intimidation: "sway",
+  performance: "sway",
+  athletics: "deed",
+  acrobatics: "deed",
+  stealth: "deed",
+  sleight_of_hand: "deed",
+  animal_handling: "deed",
+};
+const ABILITY_FAMILY: Record<string, Family> = { str: "deed", dex: "deed", con: "deed", int: "lore", wis: "search", cha: "sway" };
+
+export function checkFamily(check: { skill?: string | null; ability?: string | null; tool?: string | null }): Family {
+  if (check.tool) {
+    return "deed";
+  }
+  return (check.skill ? SKILL_FAMILY[check.skill] : undefined) ?? ABILITY_FAMILY[check.ability ?? ""] ?? "deed";
+}
+
+const PRICE = "Name the price and apply it with its tool (apply_hazard or apply_damage for harm, pass_time for time lost, remove_item for a thing lost, set_condition for a state)";
+
+const MISS: Record<Family, string> = {
+  lore: "A miss: they do not learn it. Tell nothing a success would have told, not as a hunch either; say what is plain without the roll, and where the answer might be had.",
+  search: "A miss: they find nothing, which is not the same as nothing being there. Never tell the place as clear or safe (\"no trap\", \"nobody near\"), and give no hint of what was missed.",
+  read: "A miss: they cannot read this person. Do not tell what is hidden, and do not have the person give it away in the same breath.",
+  sway: "A miss: the person is not moved. Show their answer, in words or in what they do.",
+  deed: `A miss costs something now: seen or heard, time or footing lost, hurt, a thing broken or dropped. ${PRICE}, and tell it; never narrate the attempt as having worked.`,
+};
+
+// A group that failed its swim "coughed once" and went on unharmed (F57).
+const GROUP_MISS = `A failed group check costs the group something now: harm, exhaustion, time or gear lost, or a worse place to stand on the far side. ${PRICE}, and tell it. They may still get where they were going, not unscathed.`;
+
+// The story does not stop on a check.
+const THROUGH = "The story does not stop here: they get through at a price (time, a resource, harm, a complication, an enemy forewarned) or another way opens now. Say which.";
+
+// What the result means, for the note the GM narrates from. `missesBefore`:
+// how many times running this question was missed before this roll.
+// `guardsBeat`: the check stands in the way of the story's current beat.
+export function outcomeMeans(input: {
+  check: { skill?: string | null; ability?: string | null; tool?: string | null };
+  success: boolean;
+  missesBefore: number;
+  guardsBeat: boolean;
+  // A group's check: what a deed's miss costs falls on the group.
+  group?: boolean;
+}): string | null {
+  if (input.success) {
+    return null;
+  }
+  const family = checkFamily(input.check);
+  const said = [input.group && family === "deed" ? GROUP_MISS : MISS[family]];
+  if (input.missesBefore >= 2) {
+    said.push(`This is miss ${input.missesBefore + 1} at the same question: it is not rolled again. ${THROUGH}`);
+  } else if (input.guardsBeat) {
+    said.push(`This check stands in the way of the story's current beat, and a miss must not close it. ${THROUGH}`);
+  } else if (input.missesBefore === 1) {
+    said.push("This is the second miss at the same question: do not ask for the same check again unless something has changed. Offer another way.");
+  }
+  return said.join(" ");
+}
+
+
+// A check sent with no difficulty cannot fail, and the narrator judged the
+// number as it liked (22 of one campaign's 80 checks). The total is read
+// against the ladder, so the telling is held to what it beats.
+export function ladderReading(total: number, shift = 0): string {
+  const rungs = DIFFICULTY_TIERS.map((tier) => ({ tier, dc: dcForDifficulty(tier, shift) }));
+  const met = rungs.filter((rung) => total >= rung.dc).at(-1);
+  const next = rungs.find((rung) => total < rung.dc);
+  const label = (rung: { tier: string; dc: number }) => `${rung.tier.replaceAll("_", " ")} (DC ${rung.dc})`;
+  return `No difficulty was set, so judge the total against the ladder: ${total} ${met ? `meets ${label(met)}` : "meets nothing on it"}${next ? ` and falls short of ${label(next)}` : ""}. Decide how hard the task is and narrate what that gives; next time send difficulty with the roll.`;
+}

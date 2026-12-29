@@ -13,7 +13,9 @@ import { badArguments, noneNamed, type ToolError, type ToolResult } from "@/lib/
 import { textKey } from "@/lib/language/text-logic";
 import { fittedText } from "@/lib/dm/fitted-text";
 import { worldView } from "@/lib/db/world-forge";
+import { parseRef } from "@/lib/worldforge/model";
 import { handoutWords, worldHandoutOf } from "@/lib/book/card-logic";
+import { whoReads } from "@/lib/dm/lore-reader";
 
 // The binder's tools (docs/vtt-parity-implementation-plan.md sections 5.2
 // and 5.7): put a handout in front of the table and take it away again,
@@ -155,7 +157,8 @@ export function handleShowHandout(campaign: Campaign, turn: DmTurn | null, rawAr
       style: entry.style === "plain" ? (entry.imagePath && !entry.body.trim() ? "image" : "parchment") : entry.style,
       audience: entry.visibility === "dm" ? [] : entry.audience,
     });
-    return { ok: true, shown: entry.title, handoutId: handout.id };
+    const reads = whoReads(campaign.id, entry.body);
+    return { ok: true, shown: entry.title, handoutId: handout.id, ...(reads ? { note: reads } : {}) };
   }
   if (args.imagePath) {
     if (!isUploadedImagePath(args.imagePath)) {
@@ -193,15 +196,26 @@ function showWorldEntry(campaignId: string, ref: string, caption: string | undef
     return { error: verdict.refused, retry: true };
   }
   const image = entity.portrait && isUploadedImagePath(entity.portrait) ? entity.portrait : "";
+  // A lore entry with a passage in a language is handed over by its id, so
+  // each seat is sent its own reading of it; words that go to everybody at
+  // once can only seal it for them all. A draft has no reading of its own.
+  const lore = entity.shelf === "lore" ? getLoreEntry(parseRef(ref)?.id ?? "") : null;
+  const entry = entity.entry.canon === "canon" ? lore : null;
+  // An entry kept to some players (a secret told to one character) is shown
+  // to them alone, by its id: its words sent to the table would tell it.
+  if (lore?.audience && !entry) {
+    return { error: "That entry is kept to some players and is not canon yet, so nobody at the table can read it. Make it canon first.", retry: true };
+  }
+  const reads = entry ? whoReads(campaignId, entry.body) : null;
   const handout = publishHandout(campaignId, {
     ...(image ? { imagePath: image } : {}),
     title: entity.name,
-    body: handoutWords(verdict.card),
+    ...(entry?.audience ? { loreId: entry.id } : entry && reads ? { loreId: entry.id, body: handoutWords(verdict.card.kind === "handout" ? { ...verdict.card, body: "" } : verdict.card) } : { body: handoutWords(verdict.card) }),
     ...(caption ? { caption } : {}),
     style: "parchment",
-    audience: null,
+    audience: entry?.audience ?? null,
   });
-  return { ok: true, shown: entity.name, handoutId: handout.id };
+  return { ok: true, shown: entity.name, handoutId: handout.id, ...(reads ? { note: reads } : {}) };
 }
 
 export function handleDismissHandout(campaign: Campaign, rawArguments: string): Record<string, unknown> {

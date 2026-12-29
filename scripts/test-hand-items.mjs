@@ -161,9 +161,11 @@ await test("The card greys with the engine's own reason: not attuned, barred fro
   assert.match(cardNamed(mage, "Wand of Web: Web", offTurn).disabled, /Goblin|turn/);
 });
 
-await test("A fighter with an item that casts with its user's own numbers greys rather than paying for a cast the spell's tool refuses", async () => {
+await test("A fighter with an item that casts with its user's own numbers casts at 8 + proficiency, as the item's rules give one with no spellcasting ability", async () => {
   await stage(brute, [wand("Ring of Shooting Stars", { equipped: true })]);
-  assert.match(cardNamed(brute, "Ring of Shooting Stars: Faerie Fire").disabled, /its user's own spell numbers, and Brute has none/);
+  const fire = cardNamed(brute, "Ring of Shooting Stars: Faerie Fire");
+  assert.equal(fire.disabled, null, fire.disabled);
+  assert.equal(fire.save.dc, 8 + 3);
   assert.equal(cardNamed(brute, "Ring of Shooting Stars: Light").disabled, null, "a spell with no numbers to read is open");
 });
 

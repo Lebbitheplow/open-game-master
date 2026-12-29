@@ -7,7 +7,7 @@
 import { footprintDistance, footprintSide, type Footprint } from "@/lib/battlemap/footprint";
 import { holdsFeat } from "@/lib/srd/feat-effects";
 
-import type { TurnBudget } from "@/lib/dm/action-budget";
+import { oneActOnly, type TurnBudget } from "@/lib/dm/action-budget";
 import type { AttackProfile } from "@/lib/dm/attack-logic";
 import { matchResource } from "@/lib/srd/class-resources";
 import { matchWeapon } from "@/lib/srd/weapons";
@@ -185,7 +185,7 @@ export function earnedBonusSwing(input: {
   martialArtsReady: boolean;
 }): string | null {
   const { budget } = input;
-  if (budget.bonusUsed || budget.slowed || budget.attacksMade < 1 || budget.castThisAction) {
+  if (budget.bonusUsed || oneActOnly(budget) || budget.attacksMade < 1 || budget.castThisAction) {
     return null;
   }
   const offHands = input.equipment.filter((item) => {

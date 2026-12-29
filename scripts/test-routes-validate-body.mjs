@@ -28,6 +28,10 @@ const ALREADY_PARSED = new Map([
     "the same manifest through the same exportWorkshopBundle and bundleManifestSchema as dm/bundle",
   ],
   [
+    "campaigns/[campaignId]/sheets/[sheetId]/route.ts",
+    "the correction is the whole body, and correctSheet parses it with fullPatchSheetSchema (src/lib/dm/sheet-correction.ts): the one function PATCH /sheet reaches too when whoever runs the story names a hero there",
+  ],
+  [
     "profile/campaign-defaults/route.ts",
     "validateDefaultsWrite (src/lib/campaign-defaults.ts) refuses any key but version and settings, and parses each setting with the campaign creator's own zod schema for it",
   ],

@@ -150,7 +150,7 @@ await test("request_roll offers damageType, so a damage roll the engine applies 
 });
 
 await test("Every tool the rules name is one the turn offers, and every other snake_case word is one of the tools' own arguments.", async () => {
-  const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn.ts");
+  const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn-tools.ts");
   const catalogue = dmTurnToolCatalogue(world.campaign(), true, false);
   const tools = new Set(catalogue.map((entry) => entry.function.name));
   const argumentWords = new Set();
@@ -205,7 +205,7 @@ await test("GAME STATE lists each carried magic item with its worn and attuned s
 // built system text and the offered tool schemas, so a later edit that brings
 // back a stale instruction, or drops the one the engine relies on, fails here.
 
-const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn.ts");
+const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn-tools.ts");
 const { companionRules } = await import("../src/lib/dm/prompt.ts");
 
 function offeredTools() {

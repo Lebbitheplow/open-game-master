@@ -14,7 +14,7 @@ import os from "node:os";
 import path from "node:path";
 import { hasPack, openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
-import { adventurePdf, gridMap, MAP_CELL } from "./lib/pdf-fixture.mjs";
+import { adventurePdf, gridMap, MAP_CELL, PRINTED_MAPS, printedGridPdf } from "./lib/pdf-fixture.mjs";
 import { readPdfInNode } from "./lib/pdf-read-node.mjs";
 
 const { test, finish } = suite("test-pdf-import");
@@ -74,8 +74,12 @@ const world = await openWorld();
 const { layoutBlocks } = await import("../src/lib/pdf-import/layout-logic.ts");
 const { sectionsOf } = await import("../src/lib/pdf-import/sections-logic.ts");
 const { findStatBlocks } = await import("../src/lib/pdf-import/statblock-text-logic.ts");
-const { furnitureIds, describePictures, detectGrid, gridFit, averageHash } = await import("../src/lib/pdf-import/picture-logic.ts");
-const { buildDraft, partyOf } = await import("../src/lib/pdf-import/draft-logic.ts");
+const { furnitureIds, averageHash } = await import("../src/lib/pdf-import/picture-logic.ts");
+const { describePictures } = await import("../src/lib/pdf-import/picture-kind-logic.ts");
+const { detectGrid, gridFit } = await import("../src/lib/pdf-import/grid-find-logic.ts");
+const { buildDraft, draftFromBlocksWork } = await import("../src/lib/pdf-import/draft-logic.ts");
+const { partyOf } = await import("../src/lib/pdf-import/party-logic.ts");
+const { finish: finishWork } = await import("../src/lib/pdf-import/slices-logic.ts");
 const { chunkChars, chunksOf, readChunkReply, mergeFindings, matchKey } = await import("../src/lib/pdf-import/ai-logic.ts");
 const { draftToBundle, takenRecords } = await import("../src/lib/pdf-import/bundle-logic.ts");
 const { startImportJob, resumeIfStranded, answerKey } = await import("../src/lib/pdf-import/job.ts");
@@ -238,11 +242,85 @@ await test("The draft becomes a bundle the bundle import's own schema takes, lin
   assert.equal(data.tables[0].entries[0].text, "Two hungry wolves");
 });
 
+// ---- squares printed on the page, not in the picture ----
+
+const { edgeCoordinates, ruledGrid, rulesOfPath, captionGrid, boardSquares, saysSquares } = await import("../src/lib/pdf-import/map-grid-logic.ts");
+const { withStory } = await import("../src/lib/pdf-import/story-logic.ts");
+const printed = await readPdfInNode(await printedGridPdf(), { fileName: "bell-under-the-ice.pdf" });
+const uploadsOf = (reading) => reading.pages.flatMap((page) => page.pictures.map((picture) => ({ picture, page: page.n, width: 1_000, height: Math.round((1_000 * picture.ph) / picture.pw), grid: { cell: 16.1, offsetX: 15.9, offsetY: 4.9, confidence: 0.3 } })));
+
+await test("Squares ruled over a picture, lettered along its edges or given in its caption make it a map of exactly those squares, under its place's name.", () => {
+  const draft = withStory(buildDraft(printed, describePictures(printed.pages, uploadsOf(printed))));
+  const of = (kind) => draft.records.filter((record) => record.kind === kind);
+  assert.deepEqual(of("map").map((record) => record.name), PRINTED_MAPS.map((map) => `Map: ${map.title}`));
+  assert.deepEqual(of("art").map((record) => record.name), ["The ferryman"], "a numbered list beside a picture made it a map");
+  assert.ok(of("map").every((record) => !record.check.length), "an exact grid was called a guess");
+  const data = workshopBundleSchema.parse(draftToBundle(draft, "bell.pdf", () => ""));
+  // Ten feet a printed square is two of the board's.
+  assert.deepEqual(data.maps.map((map) => [map.width, map.height]), [[12, 12], [12, 12], [16, 16], [14, 14]]);
+  for (const map of data.maps) assert.deepEqual({ ...map.backdropTransform }, { offsetX: 0, offsetY: 0, scale: 1, opacity: 1 });
+  assert.deepEqual(data.maps[0].labels.map(({ x, y, text, dmOnly }) => [text, x, y, dmOnly]), [["Entry", 5, 11, true], ["Ferryman", 3, 6, true], ["Bell rope", 5, 2, true], ["Way out", 0, 0, true]]);
+  assert.deepEqual(data.maps[1].labels.map(({ x, y, text }) => [text, x, y]), [["Entry", 0, 11], ["The bell", 11, 0]]);
+  assert.match(data.maps[0].notes, /5 ft\. per square \| North is up/);
+  // Each is the map of the place it stands under, and its scene is set there.
+  for (const { title: name } of PRINTED_MAPS) {
+    const place = data.locations.find((location) => location.name === name);
+    assert.equal(data.maps[place?.map]?.name, `Map: ${name}`);
+    assert.match(place.layoutDescription, /comes in from the south/);
+    assert.equal(of("beat").find((record) => record.name === name)?.data.place, name);
+  }
+  assert.ok(!of("beat").some((record) => /setup|choice/i.test(record.name)), "a place's small titles were read as scenes");
+  // The letters along the edges are the map's, not a paragraph.
+  assert.ok(!draft.sections.some((section) => section.pageStart >= 2 && section.pageStart <= 5 && /\bA B\b|^1$|^12$/m.test(section.text)));
+  // Titles are told apart in any alphabet, and one may run over two lines.
+  const line = (text, more) => ({ page: 1, kind: "text", level: 0, text, size: 10, bold: false, italic: false, x: 0, y: 0, w: 100, h: 10, ...more });
+  const [bridge, cave] = ["\u0421\u0442\u0430\u0440\u044b\u0439 \u043c\u043e\u0441\u0442", "\u041b\u0435\u0434\u044f\u043d\u0430\u044f \u043f\u0435\u0449\u0435\u0440\u0430"];
+  const page = [bridge, cave].flatMap((title) => [line(title, { kind: "heading", level: 1, size: 20 }), line(`${title}: the ice sings here.`)]);
+  const drawn = [cave.split(" ")[1], bridge].map((title, id) => ({ id: `p1i${id}`, page: 1, kind: "map", width: 900, height: 900, grid: null, keys: [], near: "12 x 12 grid", squares: true, title }));
+  const typed = finishWork(draftFromBlocksWork(page, { fileName: "x.pdf", title: "X", outline: [] }, drawn)).records;
+  const [first, second] = typed.filter((record) => record.kind === "map").map((record) => typed.find((place) => place.key === record.data.site));
+  assert.deepEqual([first.name, second.name], [cave, bridge]);
+  // A model that names the place again adds to it, map and all.
+  const merged = mergeFindings(draft, [{ chunk: { index: 0, title: "x", path: [], pages: [2, 2], text: "" }, found: readChunkReply('{"places":[{"name":"The Ferry Landing","description":"Rotten boards."}]}') }]);
+  const again = draftToBundle(merged, "bell.pdf", () => "");
+  const [landing, ...others] = again.locations.filter((location) => location.name === "The Ferry Landing");
+  assert.equal(others.length, 0);
+  assert.equal(again.maps[landing.map].name, "Map: The Ferry Landing");
+  assert.match(landing.layoutDescription, /Rotten boards/);
+});
+
+await test("A printed grid needs both ways, evenly spaced: borders, a table's rules, a clipped line and an uneven row are none.", () => {
+  const picture = { x: 100, y: 100, w: 200, h: 100 };
+  const rules = (upright, marks, from, to) => marks.map((at) => ({ upright, at, from, to }));
+  const across = rules(true, [120, 140, 160, 180, 220, 240, 260, 280], 100, 200);
+  // A line may be missing under a wall, and the picture's border unruled.
+  assert.deepEqual(ruledGrid(picture, [...across, ...rules(false, [120, 140, 160, 180], 100, 300)]), { cell: 20, x: 0, y: 0 });
+  assert.deepEqual(ruledGrid(picture, [...rules(true, [110, 130, 150, 170, 190], 90, 210), ...rules(false, [105, 125, 145, 165, 185], 90, 310)]), { cell: 20, x: 10, y: 5 });
+  assert.equal(ruledGrid(picture, across), null);
+  assert.equal(ruledGrid(picture, [...across, ...rules(false, [120, 150, 180], 100, 300)]), null);
+  assert.equal(ruledGrid(picture, [...across, ...rules(false, [104, 131, 143, 188], 100, 300)]), null);
+  assert.equal(ruledGrid(picture, [...across, ...rules(false, [120, 140, 160, 180], 100, 150)]), null, "short strokes made a grid");
+  // Rectangles, curves and closings of a path; a broken one stops.
+  const out = [];
+  rulesOfPath([0, 0, 0, 1, 50, 0, 1, 50, 40, 1, 0, 40, 4, 0, 5, 5, 2, 1, 1, 2, 2, 9, 9, 1, 9, 60, 7, 1], (x, y) => [x, y], out);
+  assert.deepEqual(out.map((rule) => [rule.upright, rule.at]), [[false, 0], [true, 50], [false, 40], [true, 0], [true, 9]]);
+  const run = (s, x, y) => ({ s, x: x - 2, y: y + 3, w: 4, z: 9, f: 0 });
+  const top = ["A", "B", "C", "D", "E"].map((s, at) => run(s, 120 + at * 40, 92));
+  const side = (step) => ["1", "2", "3", "4", "5"].map((s, at) => run(s, 90, 105 + at * step));
+  assert.equal(edgeCoordinates({ runs: [...top, ...side(20)] }, picture), null, "oblong squares passed for a grid");
+  assert.equal(edgeCoordinates({ runs: [...top, ...side(40)] }, { ...picture, h: 200 })?.runs.length, 10);
+  assert.deepEqual(captionGrid("20 by 10 squares", picture), { cell: 10, x: 0, y: 0 });
+  assert.equal(captionGrid("12 x 12 grid", picture), null, "a size the picture does not have was believed");
+  assert.deepEqual(["5 ft. per square", "1 square = 10 feet", "10-foot squares", "Each square is 10 feet across"].map(boardSquares), [1, 2, 1, 2]);
+  for (const words of ["A room 20 by 30 feet", "Mother Reed", "Map 1: The Sunken Mill", "The square at noon"]) assert.ok(!saysSquares(words), words);
+});
+
 await test("A model's answer is coerced: an unnamed person, an item with no words and a link to oneself are dropped; a known room is merged, not doubled.", () => {
-  const found = readChunkReply('Sure!\n```json\n{"npcs":[{"name":"a guard"},{"name":"Mother Reed","gender":"witch","attitude":"furious"}],"items":[{"name":"x"}],"links":[{"from":"A","to":"a","label":"self"}],"places":[{"name":"Cellar","description":"Wet."}]}\n```');
-  assert.deepEqual(found.npcs.map((npc) => npc.name), ["Mother Reed"]);
-  assert.equal(found.npcs[0].gender, "");
-  assert.equal(found.npcs[0].attitude, "indifferent");
+  const found = readChunkReply('Sure!\n```json\n{"npcs":[{"name":"a guard"},{"name":"The guard"},{"name":"The Whisperer"},{"name":"Mother Reed","gender":"witch","attitude":"furious"}],"items":[{"name":"x"}],"links":[{"from":"A","to":"a","label":"self"}],"places":[{"name":"Cellar","description":"Wet."},{"name":"the woods"},{"name":"The mountain trail"}]}\n```');
+  assert.deepEqual(found.npcs.map((npc) => npc.name), ["The Whisperer", "Mother Reed"]);
+  assert.deepEqual(found.places.map((place) => place.name), ["Cellar", "The mountain trail"], "a place headed The something was dropped as nobody's name");
+  assert.equal(found.npcs[1].gender, "");
+  assert.equal(found.npcs[1].attitude, "indifferent");
   assert.equal(found.items.length, 0);
   assert.equal(found.links.length, 0);
   assert.equal(readChunkReply("I could not read that."), null);

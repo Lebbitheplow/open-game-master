@@ -6,6 +6,8 @@ import { placeHiddenFromPlayers } from "@/lib/overworld/place-visibility";
 import { recordsChanged } from "@/lib/workshop/record-events";
 import { ALL_PLAY_FIELDS, type PlayField } from "@/lib/worldforge/play-fields";
 import { z } from "zod";
+import { engineLine } from "@/lib/i18n/engine-lines";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,23 +22,24 @@ const playSchema = z.object({ field: z.string().optional(), link: z.string().opt
 // becomes the bigger place the region map files the place under.
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string; ref: string }> }) {
   const { campaignId, ref } = await params;
+  const t = requestT(request);
   const context = await requireStoryAuthority(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = playSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Name a faction or a home, and the link to use." }, { status: 400 });
+    return Response.json({ error: t("Name a faction or a home, and the link to use.") }, { status: 400 });
   }
   const raw = parsed.data;
   const field = raw.field as PlayField;
   const link = typeof raw.link === "string" ? raw.link.slice(0, 80) : "";
   if (!ALL_PLAY_FIELDS.includes(field) || !link) {
-    return Response.json({ error: "Name a faction or a home, and the link to use." }, { status: 400 });
+    return Response.json({ error: t("Name a faction or a home, and the link to use.") }, { status: 400 });
   }
   const result = applyPlayLink(campaignId, ref.includes("%") ? decodeURIComponent(ref) : ref, field, link, raw.truth === true);
   if ("error" in result) {
-    return Response.json({ error: result.error }, { status: result.status ?? 400 });
+    return Response.json({ error: engineLine(result.error, t) }, { status: result.status ?? 400 });
   }
   publishEphemeral(campaignId, "world_updated", { at: Date.now() });
   if (field === "parent") {

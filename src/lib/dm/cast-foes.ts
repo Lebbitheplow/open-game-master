@@ -14,6 +14,7 @@ import { getCurrentLocation } from "@/lib/db/locations";
 import { listNpcs, type Npc } from "@/lib/db/npcs";
 import { synthesizeStats } from "@/lib/bestiary/synthesize";
 import { personIsHere, standInCr } from "@/lib/dm/cast-foes-logic";
+import { plannedFoeStats } from "@/lib/dm/planned-foes-logic";
 import type { ResolvedEnemyRequest } from "@/lib/dm/encounter-spawn";
 import { holdingHint, type ToolError } from "@/lib/dm/tool-errors";
 import { findNamed, namesHolding, textKey } from "@/lib/language/text-logic";
@@ -59,13 +60,25 @@ export function fitStandIns(campaign: Pick<Campaign, "difficulty">, levels: read
     campaign.difficulty,
   );
   for (const entry of fitted) {
-    entry.stats = synthesizeStats(cr);
+    // A foe the story's plan names is made as the plan describes it, and
+    // never above the challenge the GM asked for it.
+    const planned = entry.planned;
+    entry.stats = planned ? plannedFoeStats(planned.foe, Math.min(cr, planned.asked ?? cr), planned.seed) : synthesizeStats(cr);
   }
 }
 
 // What a result says of one fielded so, on their row.
-export function fittedLine(entry: Pick<ResolvedEnemyRequest, "fitted" | "stats"> | undefined): { fitted?: string } {
-  return entry?.fitted ? { fitted: `No stat block of their own: they fight at challenge ${entry.stats.cr}, fitted to this party.` } : {};
+export function fittedLine(entry: Pick<ResolvedEnemyRequest, "fitted" | "stats" | "planned"> | undefined): { fitted?: string } {
+  if (!entry?.fitted) {
+    return {};
+  }
+  if (entry.planned) {
+    const asked = entry.planned.asked;
+    return {
+      fitted: `The story's own foe, made for this fight: challenge ${entry.stats.cr}, fitted to this party${asked !== undefined && asked > entry.stats.cr ? ` (challenge ${asked} would be too deadly for them)` : ""}. Its attacks and defences are on its row.`,
+    };
+  }
+  return { fitted: `No stat block of their own: they fight at challenge ${entry.stats.cr}, fitted to this party.` };
 }
 
 // The people of the Cast somebody took out of this fight by hand

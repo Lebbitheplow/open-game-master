@@ -39,6 +39,7 @@ import { tilesBetween } from "@/lib/dm/attack-spatial";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { SaveAbilityId } from "@/lib/srd/condition-effects";
 import { castRedirect } from "@/lib/dm/cast-redirect";
+import { CAST_ON_THEMSELF, selfSpellRefusal } from "@/lib/dm/self-spell";
 import { overchannelProblem, payOverchannel, sculptedIds } from "@/lib/dm/caster-features";
 import { carefulIds, factsAsCast } from "@/lib/dm/mt-srd-metamagic";
 import { maximumOf } from "@/lib/dm/heal-spell";
@@ -81,6 +82,8 @@ export type AoeSpellPlan = {
   slotLevel: number | null;
   noSave: boolean;
   corrections: string[];
+  // A creature's Counterspell that failed to stop the casting.
+  counterspell?: string;
   // Characters an evoker's Sculpt Spells spares (src/lib/dm/caster-features.ts).
   sculpted: string[];
   // Characters a sorcerer's Careful Spell protects: they succeed on the save
@@ -143,7 +146,7 @@ export function planAoeSpell(
   if (mech && mech.resolution !== "save" && mech.resolution !== "auto") {
     return { error: `${castRedirect(resolved, "save")?.error ?? `${name} is not resolved with aoe_damage.`} Nothing was spent.`, retry: true };
   }
-  const barred = castBarred(campaign, turn.id, { characterId: caster.id, spell: input.spell, ...(input.level ? { level: input.level } : {}), via: "aoe" }, sheets, sheetsById);
+  const barred = castBarred(campaign, turn.id, { characterId: caster.id, spell: input.spell, ...(input.level ? { level: input.level } : {}), ...(input.type ? { swapType: input.type } : {}), via: "aoe" }, sheets, sheetsById);
   if (barred) {
     return barred;
   }
@@ -155,6 +158,12 @@ export function planAoeSpell(
   const unheld = !mech && !facts ? spellHeldProblem(caster, input.spell, null) : null;
   if (unheld) {
     return { ...unheld, error: `${unheld.error} Nothing was spent.` };
+  }
+  // A Self spell catches nobody but its caster (self-spell.ts).
+  const others = input.enemies.length > 0 || input.characters.some((entry) => entry.id !== caster.id);
+  const alone = others ? selfSpellRefusal(caster.name, name, authors, CAST_ON_THEMSELF) : null;
+  if (alone) {
+    return alone;
   }
   if (mech?.resolution !== "auto" && !mech?.save && !input.saveAbility) {
     return { error: `The server does not know which save ${name} forces; send saveAbility (and dc) with it. Nothing was spent.`, retry: true };
@@ -404,6 +413,7 @@ export function planAoeSpell(
     slotLevel,
     noSave: mech?.resolution === "auto" || Boolean(condition?.noInitialSave),
     corrections,
+    ...(typeof cast.counterspell === "string" ? { counterspell: cast.counterspell } : {}),
     sculpted: sculptedIds(
       caster,
       spellSchoolFor(input.spell, authors),

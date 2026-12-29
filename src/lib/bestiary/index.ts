@@ -302,7 +302,7 @@ export function resolveMonster(
   // A published monster of exactly this name, then the table's own monster
   // of exactly this name, and only then the search's nearest published one:
   // a hand-built "Brassbound Tidewarden" is not whatever the search finds first.
-  const searched = searchMonsters({ q: trimmed, limit: 5 });
+  const searched = searchMonsters({ q: trimmed, limit: 5, levelUp: setting.levelUp });
   const exact = searched.find((entry) => textKey(entry.name) === textKey(trimmed));
   const own = authors.length && !(exact && exact.source === "open5e") ? findTableMonster(authors, trimmed) : null;
   if (own) {

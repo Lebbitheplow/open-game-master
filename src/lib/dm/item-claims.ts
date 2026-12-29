@@ -11,6 +11,7 @@ import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { readerSystem } from "@/lib/dm/claims-logic";
 import { collectExchanges, type GuardMessage } from "@/lib/dm/engine-boundary";
 import { gearKindOf } from "@/lib/dm/gear-hands";
+import { lootLookedOnly } from "@/lib/dm/player-word";
 import { askReader, lastReaderOpening } from "@/lib/dm/reader-call";
 import { normalizeSubject } from "@/lib/dm/fact-logic";
 import {
@@ -38,6 +39,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { SRD_SKILLS } from "@/lib/srd";
 import { purseCopper } from "@/lib/srd/currency";
 import { lineNamed } from "@/lib/srd/item-row";
+import { isPlainStoryItem } from "@/lib/dm/mutation-math";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
 
 // The database and model half of the item claims (issue 1097; the read's
@@ -82,7 +84,15 @@ export function carriedRefs(sheets: readonly CharacterSheet[]): Map<string, { ch
 // connected agent program narrates: with no helper model set, a read goes
 // through the program and starts one (party-split.ts readParting keeps off it
 // for the same reason), so it is made only on a player's own word.
-export function itemsReadable(campaign: Campaign, sheets: readonly CharacterSheet[], words: readonly ExchangeWords[]): boolean {
+//
+// `narration`: the passage about to be read. In a fight it is read too when
+// it names a story item one of the party carries (a line no list knows: the
+// relic, the letter, the key), by its whole name: such a thing is no weapon
+// the prose swings in every line, and a climax is where the story uses it
+// up. On the arc run of 2026-12-26 a relic "sinks into Osseth's mark ... and
+// the mark drinks it" as the last fight ended, and stayed in the pack (F210).
+// Never for an agent program's narration, where a read starts the program.
+export function itemsReadable(campaign: Campaign, sheets: readonly CharacterSheet[], words: readonly ExchangeWords[], narration = ""): boolean {
   const party = sheets.filter((sheet) => !sheet.summon);
   if (!campaign.gameSettings.narrationGuard || !party.length) {
     return false;
@@ -91,6 +101,9 @@ export function itemsReadable(campaign: Campaign, sheets: readonly CharacterShee
     return true;
   }
   const language = campaign.gameSettings.tableLanguage;
+  if (narration && campaign.settings.textProvider !== "harness" && party.some((sheet) => sheet.equipment.some((line) => isPlainStoryItem(line) && wordsName(narration, line.name, language)))) {
+    return true;
+  }
   const locale = localeOfTableLanguage(language);
   // A potion, a scroll or food is named by its kind alone ("I drink my
   // potion"), and at a French table by the catalog's own name for the line
@@ -235,7 +248,9 @@ export async function standingClaims(
   const stands: ItemClaim[] = [];
   let asked = 0;
   for (const claim of input.claims) {
-    if (!needsSecondLook(claim) || !input.text.trim()) {
+    // Coin a call paid in another amount was paid: the amounts are what is
+    // open, and no look settles those.
+    if (!needsSecondLook(claim) || claim.moved !== undefined || !input.text.trim()) {
       stands.push(claim);
       continue;
     }
@@ -309,6 +324,9 @@ export function openItems(
     claims: readonly ItemClaim[];
     // The calls of a reply being read, which have not answered yet.
     pending?: readonly ItemCall[];
+    // The narration the claims were read in: an amount of coin told is held
+    // to what the calls moved (item-claims-logic.ts unrecordedItems).
+    told?: string;
   },
 ): OpenItems {
   const open: OpenItems = { settled: [], owed: [] };
@@ -322,7 +340,12 @@ export function openItems(
     const line = pack[lineNamed(pack, claim.item)];
     return Boolean(line) && isProvision(line);
   };
-  const unrecorded = unrecordedItems(input.claims, [...callsOf(input.turn?.conversation ?? []), ...(input.pending ?? [])], eaten);
+  const unrecorded = unrecordedItems(
+    input.claims,
+    [...callsOf(input.turn?.conversation ?? []), ...(input.pending ?? [])],
+    eaten,
+    input.told ? { text: input.told, language: campaign.gameSettings.tableLanguage } : null,
+  );
   if (!unrecorded.length) {
     return open;
   }
@@ -407,10 +430,24 @@ export async function settleItemClaims(
   const open = openItems(campaign, input);
   const looked = input.look ? await input.look(open.owed) : [...open.owed];
   let applied = 0;
+  // A thing that is kept (a waterskin, a journal, a tool: anything not eaten,
+  // drunk or read) leaves a pack by the server's own hand only when a second
+  // look says the hero has parted with it. Read once, a waterskin offered
+  // and set down again was taken from its owner (arc run 2026-12-26, F63).
+  // What is used up goes as it always did, with no call more: a ration handed
+  // over is issue 1097's own case.
+  const kept = (claim: ItemClaim) => {
+    const pack = getSheetById(claim.character)?.equipment ?? [];
+    const line = pack[lineNamed(pack, claim.item)];
+    return claim.change === "gives" && claim.copper === undefined && Boolean(line) && !isUsedUp(line);
+  };
+  const weighed = open.settled.filter(({ claim }) => kept(claim)).map(({ claim }) => claim);
+  const parted = input.look && weighed.length ? await input.look(weighed) : weighed;
+  const settled = open.settled.filter(({ claim }) => !weighed.includes(claim) || parted.some((stands) => stands.character === claim.character && stands.item === claim.item && stands.change === claim.change));
   // What a player's own words declared goes first: coin one hero counts out
   // to another is credited below only once it has left the giver's purse.
   const refused: ItemClaim[] = [];
-  for (const { claim, call } of open.settled) {
+  for (const { claim, call } of settled) {
     const result = input.run ? await input.run(call) : null;
     if (result && typeof result.error !== "string") {
       applied += 1;
@@ -428,11 +465,15 @@ export async function settleItemClaims(
   // is still in their purse: "Arin hands Bela ten gold" is read as Arin's
   // payment and Bela's gain, and crediting the gain alone made ten gold out
   // of nothing.
+  // Nor for words that only counted a purse or looked at something, which the
+  // narrator's own modify_gold is refused for (player-word.ts lookedOnly): a
+  // count told as coin found is a note for the GM and pays nothing.
+  const counted = input.turn !== null && lootLookedOnly(campaign.id, input.turn) !== null;
   const trade = tradeHalves(open.owed);
   const unpaid = (claim: ItemClaim) => [...looked, ...refused].some((other) => other.character !== claim.character && other.copper !== undefined && other.change !== "gains");
   const left: ItemClaim[] = [];
   for (const claim of looked) {
-    const sheet = input.unasked && input.run && input.told !== undefined && !trade.has(claim) && !unpaid(claim) ? getSheetById(claim.character) : null;
+    const sheet = input.unasked && input.run && input.told !== undefined && !counted && !trade.has(claim) && !unpaid(claim) ? getSheetById(claim.character) : null;
     const call = sheet ? foundCoin(claim, { told: input.told ?? "", language: campaign.gameSettings.tableLanguage, purse: purseCopper(sheet) }) : null;
     const result = call && input.run ? await input.run(call) : null;
     if (result && typeof result.error !== "string") {

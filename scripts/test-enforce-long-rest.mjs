@@ -260,11 +260,17 @@ await test("A character cannot benefit from more than one long rest in a 24-hour
   // last rest ended.
   table.patch(fighter.id, { currentHp: 3, hitDice: { die: "d10", total: 5, spent: 5 } });
   setUsed(table, fighter.id, { second_wind: 1, action_surge: 1 });
-  await longRest(table);
+  const again = await longRest(table);
   const sheet = table.sheet(fighter.id);
+  // None of a long rest's benefits: no hit points back, no hit dice back.
+  assert.deepEqual(again.result.rested, []);
   assert.equal(sheet.currentHp, 3);
   assert.equal(sheet.hitDice.spent, 5);
-  assert.equal(sheet.resources.action_surge.used, 1);
+  // The hours are a short rest all the same (arc run 2026-12-26, #28): what
+  // an hour's rest gives back is back.
+  assert.equal(sheet.resources.action_surge.used, 0, "eight hours in bed gave not even a short rest");
+  assert.equal(sheet.resources.second_wind.used, 0);
+  assert.match(again.result.shortRestInstead ?? "", /too soon for another long rest/);
 });
 
 await test("Concentration lasts no longer than the spell: when a spell's duration ends, the caster is no longer concentrating on it.", async () => {
@@ -303,7 +309,10 @@ await test("the day is measured from the end of one long rest to the end of the 
   assert.deepEqual(early.result.rested, []);
   assert.match(early.result.unaffected, /less than 24 hours ago/);
   assert.equal(clockOf(table), ended + 16 * 60 - 1 + 8 * 60, "the rest took its hours");
-  assert.equal(table.sheet(fighter.id).currentHp, 3);
+  // A short rest's hit dice, spent by the server for a hero with no player
+  // at the table: some hit points, never the long rest's full count.
+  assert.ok(table.sheet(fighter.id).currentHp < 44, "a rest too soon restored every hit point");
+  assert.match(early.result.longRestFrom ?? "", /A long rest begun from now on will count for them/);
   assert.equal(table.campaign().clock.longRests[fighter.id], ended, "a rest without benefit starts no new day");
 
   // The boundary itself: a rest ending exactly a day after the last one
@@ -436,7 +445,7 @@ await test("under the heroic variant the hour-long rest still comes once a day",
   table.patch(fighter.id, { currentHp: 3 });
   const again = await longRest(table);
   assert.deepEqual([again.ok, again.result?.rested], [true, []], "a second rest within the day gave its benefits");
-  assert.equal(table.sheet(fighter.id).currentHp, 3);
+  assert.ok(table.sheet(fighter.id).currentHp < 44, "a second rest within the day restored every hit point");
   await table.invoke("pass_time", { amount: 22, unit: "hours" });
   assert.equal((await longRest(table)).ok, true);
   assert.equal(table.sheet(fighter.id).currentHp, 44);

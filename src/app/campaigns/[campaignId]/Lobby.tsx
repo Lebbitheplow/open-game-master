@@ -43,6 +43,7 @@ import { EmbeddingLanguageNotice } from "@/app/campaigns/[campaignId]/EmbeddingL
 import { StreamInterruptedNotice } from "@/app/campaigns/[campaignId]/SessionBanner";
 import { revealSettingsRow } from "@/app/campaigns/[campaignId]/reveal-settings-row";
 import { seesEmbeddingWarning } from "@/lib/embedding-language-logic";
+import { readingKey } from "@/lib/language/understands-logic";
 import { StorySetupNotice } from "@/components/StorySetupNotice";
 import {
   storySetupKeptKey,
@@ -677,7 +678,7 @@ export function Lobby({
             />
             {/* Brought-in lore and house rules show at once: both panels
                 fetch their own, so they read again when prep lands. */}
-            <LorePanel campaignId={campaign.id} steersStory={steersStory} isDm={adjudicates} refreshKey={state.loreVersion + state.prepVersion} picturesOn={Boolean(campaign.settings?.imageGenerationEnabled)} />
+            <LorePanel campaignId={campaign.id} steersStory={steersStory} isDm={adjudicates} refreshKey={`${state.loreVersion + state.prepVersion}:${readingKey(sheets, me.id)}`} picturesOn={Boolean(campaign.settings?.imageGenerationEnabled)} />
             {/* Prep keeps happening after session one, so the import is not only
                 a creation-time step. Gated on story authority rather than on the
                 lead, because in a human-DM campaign the lead is a player and the

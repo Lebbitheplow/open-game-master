@@ -1,5 +1,5 @@
 import { isErrorResponse, requireStoryAuthority, requireMember } from "@/lib/campaign-api";
-import { ensureOpenChapter, listChapters } from "@/lib/db/chapters";
+import { ensureOpenChapter, listChapters, listChaptersOwed } from "@/lib/db/chapters";
 import { listRewindableChapters } from "@/lib/db/snapshots";
 import { countMessagesUpToSeq } from "@/lib/db/messages";
 import { latestSeq } from "@/lib/db/campaigns";
@@ -32,6 +32,9 @@ export async function GET(
     openMessageCount,
     // Chapters the lead may rewind to (a boundary snapshot exists).
     rewindableChapters: listRewindableChapters(campaignId),
+    // Closed chapters whose title and summary are still being written behind
+    // play (src/lib/dm/chapter-upkeep.ts).
+    summariesOwed: listChaptersOwed(campaignId).filter((owed) => owed.upkeep === "summary").map((owed) => owed.chapter.id),
   });
 }
 

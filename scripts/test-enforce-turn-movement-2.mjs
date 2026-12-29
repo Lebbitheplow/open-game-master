@@ -115,6 +115,12 @@ await test("A typed move away from the goblin the character grapples lets it go;
   kit.place(goblin.id, 5, 4);
   kit.setEnemy(goblin.id, { conditions: ["grappled"], conditionMeta: { grappled: { source: kara.id } } });
   say("player", "Kara lets the goblin go and backs off 20 feet.", kara);
+  // Leaving the goblin's reach draws its opportunity attack, so the GM's move
+  // for a player's hero is asked about once and made when sent again
+  // (provoking-move-logic.ts).
+  const asked = await ai.invoke("move_token", { token: kara.id, x: 0, y: 4 });
+  assert.match(asked.error ?? "", /leaves the reach of Goblin .*send the same move_token again and it is made\.$/);
+  assert.deepEqual(at(kara.id), [4, 4], "the move was made before it was asked about");
   const away = await ai.invoke("move_token", { token: kara.id, x: 0, y: 4 });
   assert.equal(away.ok, true, away.error);
   assert.equal(kit.enemy(goblin.id).conditions.includes("grappled"), false, "the grapple held across 20 feet");
@@ -124,6 +130,8 @@ await test("A typed move away from the goblin the character grapples lets it go;
   kit.place(held.id, 5, 4);
   kit.setEnemy(held.id, { conditions: ["grappled"], conditionMeta: { grappled: { source: kara.id } } });
   say("player", "Kara drags the goblin 10 feet west.", kara);
+  // The goblin comes along, so the walk leaves no reach of its own and is
+  // made without the question.
   const dragged = await ai.invoke("move_token", { token: kara.id, x: 2, y: 4, drag: true });
   assert.equal(dragged.ok, true, dragged.error);
   assert.deepEqual(at(kara.id), [2, 4]);

@@ -28,7 +28,7 @@ const { listOpenItemProposals } = await import("../src/lib/db/item-proposals.ts"
 const { getBattleMapForEncounter, getTokenByRef, listTokens } = await import("../src/lib/db/battle-maps.ts");
 const { occupiedTiles } = await import("../src/lib/battlemap/view.ts");
 const { reachableTiles } = await import("../src/lib/battlemap/movement.ts");
-const turnModule = await import("../src/lib/dm/turn.ts");
+const turnModule = await import("../src/lib/dm/turn-tools.ts");
 const { RETIRED_TOOLS, RENAMED_ARGS, mergedCall, mergedCallText, engineCall, acceptsCall } = await import("../src/lib/dm/tool-merge-logic.ts");
 const { ADJUDICATION_NAMES } = await import("../src/lib/dm/invoke-catalog.ts");
 

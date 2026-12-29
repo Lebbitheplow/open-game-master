@@ -58,6 +58,8 @@ function afterRollText(option: { id: string; label: string; note: string; by?: s
     }
     case "master_duelist":
       return { label: t("Master Duelist: roll again with advantage"), note: t("Spend your use of Master Duelist: roll this attack again with advantage, and the new roll stands.") };
+    case "seeking_spell":
+      return { label: t("Seeking Spell: roll it again"), note: t("Spend 2 sorcery points: roll this spell attack again, and the new roll stands.") };
     case "favored_by_the_gods": {
       const dice = option.label.match(/(\d+d\d+)/)?.[1] ?? "2d4";
       const m = option.note.match(/to this ([^.]+)\./);

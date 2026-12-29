@@ -5,8 +5,8 @@
 //     die to the bard's own next ability check ("peerless skill (dX)", spent
 //     by that check in src/lib/dm/rolls.ts).
 //   - Quivering Palm (Way of the Open Hand 17): 3 ki after the monk's
-//     unarmed strike sets the vibrations in a creature they attacked this
-//     turn; the monk's action ends them later: a CON save against the ki DC,
+//     unarmed strike sets the vibrations in a creature it hit this turn
+//     (src/lib/dm/unarmed-hit.ts); the monk's action ends them later: a CON save against the ki DC,
 //     0 hit points on a failure and 10d10 necrotic on a success.
 //   - Elemental Affinity's resistance, Dragon Wings and Draconic Presence
 //     (Draconic Bloodline 6, 14, 18): src/lib/dm/draconic-spends.ts.
@@ -38,6 +38,8 @@ import { priceTheAction, publishSheet } from "@/lib/dm/combat-features";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
 import { toolError, type ToolResult } from "@/lib/dm/tool-errors";
+import { QUIVERING, QUIVERING_KI } from "@/lib/dm/quivering-logic";
+import { hitUnarmedThisTurn } from "@/lib/dm/unarmed-hit";
 import { spentSlotRefusal } from "@/lib/dm/cast-rules";
 import { textKey } from "@/lib/language/text-logic";
 import { draconicPresence, dragonWings, elementalAffinityResistance } from "@/lib/dm/draconic-spends";
@@ -137,7 +139,6 @@ function peerlessSkill(campaign: Campaign, sheet: CharacterSheet): ToolResult {
 
 // ---- Quivering Palm ----
 
-export const QUIVERING = "quivering palm";
 
 // A day of six-second rounds: the vibrations "last for a number of days equal
 // to your monk level".
@@ -176,14 +177,13 @@ function quiveringPalm(campaign: Campaign, turnId: string, sheet: CharacterSheet
     return { ok: true, resource: "Quivering Palm", cost: "no action", applied: `${sheet.name} lets the vibrations in ${enemy.displayName} fade harmlessly: no save, no damage.` };
   }
   if (!set) {
-    const struck = encounter.targets?.round === encounter.round ? (encounter.targets.pairs[sheet.id] ?? []) : [];
-    if (!struck.includes(enemy.id)) {
-      return { error: `Quivering Palm sets its vibrations with an unarmed strike that hits; ${sheet.name} has not struck ${enemy.displayName} this turn. Nothing was spent.`, refused: "rules" };
+    if (!hitUnarmedThisTurn(encounter, sheet.id, enemy.id)) {
+      return { error: `Quivering Palm sets its vibrations with an unarmed strike that hits; ${sheet.name} has not hit ${enemy.displayName} with one this turn. Nothing was spent.`, refused: "rules" };
     }
-    if (poolLeft(sheet, "ki") < 3) {
+    if (poolLeft(sheet, "ki") < QUIVERING_KI) {
       return { error: `${sheet.name} needs 3 ki for Quivering Palm. Nothing was spent.`, refused: "rules" };
     }
-    spendPool(campaign, sheet, "ki", 3);
+    spendPool(campaign, sheet, "ki", QUIVERING_KI);
     // "You can have only one creature under the effect of this feature at a
     // time": ending the earlier ones harmlessly takes no action, so setting
     // new vibrations does it.

@@ -15,7 +15,7 @@ process.env.DB_ENCRYPTION_KEY = randomBytes(32).toString("hex");
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { disputeRefusal, disputeTranscriptLine, tallyEarly, tallyVotes } = await import("../src/lib/dm/dispute-logic.ts");
+const { dcNamedIn, disputeRefusal, disputeTranscriptLine, standingCheckLine, tallyEarly, tallyVotes } = await import("../src/lib/dm/dispute-logic.ts");
 const { castVote, getDispute, insertDispute, listOpenDisputes, openDisputeForMessage, openVote, publicDispute, settleDispute } =
   await import("../src/lib/db/disputes.ts");
 const { createUser } = await import("../src/lib/db/users.ts");
@@ -69,6 +69,26 @@ test("the transcript line says who objected, how it was settled, and what the na
   );
   assert.match(disputeTranscriptLine({ status: "overruled", raisedBy: "Kara", reason: "", byVote: true }), /^Kara disputed the last ruling\. The table voted: the ruling is overruled\. Treat it as never having happened/);
   assert.equal(disputeTranscriptLine({ status: "withdrawn", raisedBy: "Kara", reason: "x", byVote: false }), "Kara withdrew their dispute of the last ruling.");
+});
+
+// Arc run 2026-12-26, F195: the table overruled a DC, and the check was
+// rolled afresh as a bare d20. The dice of an overruled ruling stand.
+test("an overruled ruling keeps the dice rolled under it, judged at the DC the table named", () => {
+  assert.equal(dcNamedIn("The rite was DC 20 three times, and 24 beats it."), 20);
+  assert.equal(dcNamedIn("dc 15 is what a locked door is"), 15);
+  assert.equal(dcNamedIn("It was DC 20, now it is DC 25?"), null, "two DCs named: the table's is not known");
+  assert.equal(dcNamedIn("That is not how grappling works."), null);
+  assert.equal(dcNamedIn("ADC 20 is no DC"), null);
+  const kept = { who: "Ilvane Merrow", check: "Arcana check", total: 24, rolledAt: 25, judgedAt: 20 };
+  assert.equal(standingCheckLine(kept), "Ilvane Merrow's Arcana check of 24 is judged against DC 20: a success.");
+  assert.equal(standingCheckLine({ ...kept, total: 19 }), "Ilvane Merrow's Arcana check of 19 is judged against DC 20: a failure.");
+  assert.equal(standingCheckLine({ ...kept, judgedAt: null }), "Ilvane Merrow's Arcana check of 24 (rolled against DC 25) is kept.");
+  assert.equal(
+    disputeTranscriptLine({ status: "overruled", raisedBy: "Ilvane's player", reason: "It was DC 20 before", byVote: true, checks: [kept] }),
+    'Ilvane\'s player disputed the last ruling: "It was DC 20 before". The table voted: the ruling is overruled, and the dice rolled under it stand. Ilvane Merrow\'s Arcana check of 24 is judged against DC 20: a success. Tell that moment again from them, and do not roll them again; the steerer may revert the turn.',
+  );
+  // With no check rolled, the line is what it was.
+  assert.match(disputeTranscriptLine({ status: "overruled", raisedBy: "Kara", reason: "", byVote: true, checks: [] }), /Treat it as never having happened/);
 });
 
 test("the record: raise, open a vote on a fixed roll, cast, settle, and the two events are declared", () => {

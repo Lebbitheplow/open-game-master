@@ -195,7 +195,7 @@ export default function ReferencePage() {
       // terms alone sit in every catalog, and Spanish or German put a
       // translated name over an English paragraph.
       const reads = hasMessage(t.locale, entry.short);
-      const term = french && entry.fr ? entry.fr : reads ? t(entry.term) : entry.term;
+      const term = french && entry.fr ? entry.fr : reads ? t(entry.term, t.locale === "zh" ? { context: "rulebook.quick" } : undefined) : entry.term;
       const short = french && entry.shortFr ? entry.shortFr : reads ? t(entry.short) : entry.short;
       if (sourceMatches && !sourceMatches.has(entry) && found(term, short) === null) return [];
       const long = french && entry.longFr ? entry.longFr : reads && entry.long ? t(entry.long) : entry.long;

@@ -3,7 +3,9 @@
 import { ImageOff, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { stripToolText } from "@/lib/dm/tool-text";
-import { cardsOf, segmentsOf, type Speaker, type SpokenLine } from "@/lib/dm/speech";
+import { segmentsOf, type Speaker, type SpokenLine } from "@/lib/dm/speech";
+import { cardsOf, partOpensOnSpace } from "@/lib/dm/speech-cards";
+import { useDialogueStyle } from "@/lib/dialogue-style";
 import type { CastMember } from "@/lib/dm/cast";
 import { speakerFaces } from "@/lib/speaker-faces";
 import { SpeechLine } from "@/app/campaigns/[campaignId]/SpeechLine";
@@ -101,7 +103,55 @@ export function RolledNote({ content, rollIds, glyph, rollsById, sheetsById }: {
   );
 }
 
-export function DmContent({ content, rollsById, sheetsById, cast = [], lines, speaker }: {
+// A stretch of a passage: its prose, and a card for each line somebody
+// speaks, or all of it as written where the reader asked for that
+// (dialogue-style.ts). The draft is drawn by this too, so a passage looks the
+// same while it streams as once it is kept.
+function PassageText({ text, lines, cast, sheetsById, caret = false }: {
+  text: string;
+  lines: readonly SpokenLine[];
+  cast: CastMember[];
+  sheetsById: ReadonlyMap<string, TranscriptSheet>;
+  // The words are still coming.
+  caret?: boolean;
+}) {
+  const asWritten = useDialogueStyle() === "prose";
+  // A creature's line is voiced but stays in the narration here: the
+  // transcript gives a face only to the cast and the characters.
+  const faced = asWritten ? [] : lines.filter((entry) => entry.speaker.kind !== "monster");
+  const cards = cardsOf(segmentsOf(text.trim(), faced));
+  return (
+    <div className="space-y-2">
+      {cards.map((card, at) => {
+        const tip = caret && at === cards.length - 1 ? <span className="stream-caret" aria-hidden="true" /> : null;
+        // A character speaks with their portrait, else the painted plate for
+        // their class and race (speakerFaces). Unlike their own lines
+        // (PlayerMessage), the player's avatar is not among them: it stands for
+        // the player, and the narration shows the character.
+        return card.kind === "speech" ? (
+          <SpeechLine key={at} speaker={card.speaker} cast={cast} faces={speakerFaces(card.speaker, sheetsById)}>
+            {/* The narration of the line's own sentence stays in it, set
+                upright and quieter than the words (cardsOf). */}
+            {card.parts.map((piece, step) => (
+              <span key={step} className={piece.kind === "tag" ? "speech-tag not-italic text-stone-300" : undefined}>
+                {step > 0 && partOpensOnSpace(piece.text) ? " " : null}
+                <Prose text={piece.text} />
+              </span>
+            ))}
+            {tip}
+          </SpeechLine>
+        ) : (
+          <p key={at} data-words="" className="whitespace-pre-wrap text-pretty font-serif text-base leading-relaxed text-stone-100">
+            <Prose text={card.text.trim()} />
+            {tip}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
+export function DmContent({ content, rollsById, sheetsById, cast = [], lines, speaker, caret = false }: {
   content: string;
   rollsById: Map<string, StoredRoll>;
   sheetsById: ReadonlyMap<string, TranscriptSheet>;
@@ -112,9 +162,12 @@ export function DmContent({ content, rollsById, sheetsById, cast = [], lines, sp
   lines: readonly SpokenLine[];
   // The whole passage spoken as one person.
   speaker?: Speaker;
+  // The passage is still streaming.
+  caret?: boolean;
 }) {
   // Older messages may still carry leaked "[request_roll ...]" tool text;
   // never render it.
+  const asWritten = useDialogueStyle() === "prose";
   const cleaned = stripToolText(content);
   const parts: Array<{ kind: "text"; text: string } | { kind: "roll"; roll: StoredRoll }> = [];
   let lastIndex = 0;
@@ -132,14 +185,9 @@ export function DmContent({ content, rollsById, sheetsById, cast = [], lines, sp
     parts.push({ kind: "text", text: cleaned.slice(lastIndex) });
   }
 
-  // A creature's line is voiced but stays in the narration here: the
-  // transcript gives a face only to the cast and the characters.
-  const faced = lines.filter((entry) => entry.speaker.kind !== "monster");
-  // A character speaks with their portrait, else the painted plate for their
-  // class and race (speakerFaces). Unlike their own lines (PlayerMessage),
-  // the player's avatar is not among them: it stands for the player, and the
-  // narration shows the character.
-  if (speaker) {
+  // Spoken as one person outright: the passage's heading names them, so as
+  // written it needs no card of theirs.
+  if (speaker && !asWritten) {
     return (
       <div className="narration space-y-2">
         {parts.map((part, index) =>
@@ -158,26 +206,7 @@ export function DmContent({ content, rollsById, sheetsById, cast = [], lines, sp
     <div className="narration space-y-2">
       {parts.map((part, index) =>
         part.kind === "text" ? (
-          <div key={index} className="space-y-2">
-            {cardsOf(segmentsOf(part.text.trim(), faced)).map((card, at) =>
-              card.kind === "speech" ? (
-                <SpeechLine key={at} speaker={card.speaker} cast={cast} faces={speakerFaces(card.speaker, sheetsById)}>
-                  {/* The tag that split the line stays in it, set upright
-                      and quieter than the words (cardsOf). */}
-                  {card.parts.map((piece, step) => (
-                    <span key={step} className={piece.kind === "tag" ? "speech-tag not-italic text-stone-400" : undefined}>
-                      {step > 0 ? " " : null}
-                      <Prose text={piece.text} />
-                    </span>
-                  ))}
-                </SpeechLine>
-              ) : (
-                <p key={at} className="whitespace-pre-wrap text-pretty font-serif text-base leading-relaxed text-stone-100">
-                  <Prose text={card.text.trim()} />
-                </p>
-              ),
-            )}
-          </div>
+          <PassageText key={index} text={part.text} lines={lines} cast={cast} sheetsById={sheetsById} caret={caret && index === parts.length - 1} />
         ) : (
           <RollCard
             key={index}

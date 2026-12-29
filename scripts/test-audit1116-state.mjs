@@ -66,7 +66,7 @@ await test("V03: GAME STATE gives an enemy the AC the attacks are rolled against
   await kit.endFight();
   world.addHero({ class: "fighter", level: 3, proficiencies: { ...TRAINED } });
   await kit.fight(1);
-  const { buildEncounterState } = await import("../src/lib/dm/turn.ts");
+  const { buildEncounterState } = await import("../src/lib/dm/turn-encounter-state.ts");
   const { enemyAcWithEffects } = await import("../src/lib/dm/ac-effects.ts");
   const { publicEncounter } = await import("../src/lib/db/encounter-view.ts");
   const [foe] = world.enemies();
@@ -239,7 +239,7 @@ await test("V09: exhaustion 6 reads as death in GAME STATE and on the sheet's ta
 // on an attack an unconscious hero cannot make.
 await test("V10: a hero dropped mid-turn owes no swing, and GAME STATE's turn line offers them nothing", async () => {
   await kit.endFight();
-  const { buildEncounterState } = await import("../src/lib/dm/turn.ts");
+  const { buildEncounterState } = await import("../src/lib/dm/turn-encounter-state.ts");
   const { turnStillOwes } = await import("../src/lib/dm/turn-budget.ts");
   const hero = world.addHero({ class: "fighter", level: 5, maxHp: 20, proficiencies: { ...TRAINED } });
   await kit.fight(1);

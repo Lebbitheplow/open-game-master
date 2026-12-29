@@ -6,7 +6,7 @@ import type { XY } from "@/lib/overworld/logic";
 // filed once by the name rule (src/lib/overworld/places.ts parentsByName):
 // "Duskleaf Shrine Root Cellar" under "Duskleaf Shrine", unless its dot
 // already stands far from the shrine's. Run by the migration that adds the
-// column (src/lib/db/core.ts), so an upgraded campaign's map folds its rooms
+// column (src/lib/db/schema), so an upgraded campaign's map folds its rooms
 // the way a new one's does; the browser seed runs it on the tables it
 // builds the old way. Takes the handle rather than opening one, since the
 // migration runs while the database is still being opened.

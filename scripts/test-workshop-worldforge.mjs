@@ -228,6 +228,22 @@ await test("The AI DM is told the hidden truths, ties and secrets, marked as its
   assert.match(learned, /secrets the party has learned[^\n]*\n- Learned: Ivo is the leak/, "a secret the party learned was forgotten");
 });
 
+await test("The AI DM is told a tie written from the other end in words that read: turned round where they have a mirror, said whole where they have none, and once.", () => {
+  const note = () => worldForPrompt(world.campaignId).npcNotes.get(worldView(world.campaignId).entities.find((entry) => entry.name.startsWith("Mira Fenn")).name);
+  // Ivo is "mentor of" Mira, written on Ivo: no mirror, so said whole.
+  assert.match(note(), /Ivo Brannock mentor of Mira Fenn/, "a tie with no mirror was not said as a sentence ending on the entry");
+  assert.doesNotMatch(note(), / is [^;|]* them/, "a tie from the other end still reads \"X is <words> them\"");
+  const { doc, entities } = worldView(world.campaignId);
+  const ivo = entities.find((entry) => entry.name === "Ivo Brannock").ref;
+  const mira = entities.find((entry) => entry.name.startsWith("Mira Fenn")).ref;
+  const link = (id, label) => ({ id, from: ivo, to: mira, label, veracity: "known", oneway: false, rank: "" });
+  // Mira is already "rival of" Ivo; the same tie written on Ivo too is one tie.
+  patchWorldDoc(world.campaignId, { links: [...doc.links, link("l_both", "rival of"), link("l_parent", "parent of")] });
+  assert.equal(note().match(/rival of/g).length, 1, "a tie written from both ends was said twice");
+  assert.match(note(), /child of Ivo Brannock/, "a mirrored tie was not turned round");
+  patchWorldDoc(world.campaignId, { links: doc.links });
+});
+
 await test("An entry the newest messages name is in play, found by Unicode letters in any language.", () => {
   const made = (name, article) => createWorldEntity(world.campaignId, { typeId: "t_other", name, article });
   made("Éclat", "A shard of the drowned moon.");

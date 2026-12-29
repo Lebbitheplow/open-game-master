@@ -42,7 +42,7 @@ const WRITABLE: Record<string, readonly string[]> = {
   world_facts: ["subject", "fact"],
   quests: ["title", "objectives_json"],
   chapters: ["title", "summary", "highlights_json"],
-  campaign_messages: ["content", "speech_json", "speaker_json", "variants_json"],
+  campaign_messages: ["content", "speech_json", "speaker_json", "variants_json", "spoken_json"],
   dm_beats: ["body"],
   scene_chunks: ["text"],
   session_recaps: ["party_json", "gm_json"],
@@ -194,14 +194,15 @@ function cellsFor(campaignId: string, subject: Subject, viewer: RenameViewer): R
   // What the story said: the GM's and the system's lines (a player's own
   // words stay theirs), the GM's written beats, and the memory index's copy
   // of the transcript, so recall finds the new name.
-  for (const row of rows<{ id: string; seq: number; content: string; speech_json: string | null; speaker_json: string | null; variants_json: string | null }>(
-    `SELECT id, seq, content, speech_json, speaker_json, variants_json FROM campaign_messages WHERE campaign_id = ? AND author_type IN ('dm', 'system') ORDER BY seq`,
+  for (const row of rows<{ id: string; seq: number; content: string; speech_json: string | null; speaker_json: string | null; variants_json: string | null; spoken_json: string | null }>(
+    `SELECT id, seq, content, speech_json, speaker_json, variants_json, spoken_json FROM campaign_messages WHERE campaign_id = ? AND author_type IN ('dm', 'system') ORDER BY seq`,
     campaignId,
   )) {
     add("story", "campaign_messages", row.id, "content", row.content, "");
     add("story", "campaign_messages", row.id, "speech_json", row.speech_json, "", true);
     add("story", "campaign_messages", row.id, "speaker_json", row.speaker_json, "", true);
     add("story", "campaign_messages", row.id, "variants_json", row.variants_json, "", true);
+    add("story", "campaign_messages", row.id, "spoken_json", row.spoken_json, "", true);
   }
   for (const row of rows<{ id: string; body: string }>(`SELECT id, body FROM dm_beats WHERE campaign_id = ?`, campaignId)) {
     add("story", "dm_beats", row.id, "body", row.body, "");

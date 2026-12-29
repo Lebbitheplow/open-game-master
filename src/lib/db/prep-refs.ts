@@ -1,5 +1,6 @@
 import { getDatabase, parseJson } from "@/lib/db/core";
 import { textKey } from "@/lib/language/text-logic";
+import { renameFencedLanguage } from "@/lib/dm/lore-fences-logic";
 import { fightLine } from "@/lib/dm/encounter-template-logic";
 import { storedRace } from "@/lib/npc-race";
 
@@ -7,7 +8,8 @@ import { storedRace } from "@/lib/npc-race";
 // or a Homebrew item by NAME, rewritten under a new name in one pass: a Cast
 // member's stat block, a prepared fight's roster and its reinforcement
 // waves, a roll-table row that is a
-// monster or an item, a shop's shelf line.
+// monster or an item, a shop's shelf line, and the language a lore passage
+// is written in.
 //
 // Three callers: a bundle whose monsters or items arrived renamed beside the
 // importer's own (src/lib/db/workshop-bundle-shelf.ts), a campaign import
@@ -18,7 +20,7 @@ import { storedRace } from "@/lib/npc-race";
 // a shelf line went on naming the old entry, or a different one of that name.
 
 // Old name (any spelling textKey folds together) to the new one.
-export type PrepRenames = { monster?: Map<string, string>; item?: Map<string, string> };
+export type PrepRenames = { monster?: Map<string, string>; item?: Map<string, string>; language?: Map<string, string> };
 
 const renamed = (map: Map<string, string> | undefined, name: unknown): string | null =>
   typeof name === "string" && map ? (map.get(textKey(name)) ?? null) : null;
@@ -48,17 +50,29 @@ function renamedLine(map: Map<string, string>, line: unknown): string | null {
 
 // The rows an import just wrote, when only those may change: the target's
 // own rows that name a monster of that name meant their own.
-export type PrepRows = { npcs?: string[]; encounters?: string[]; tables?: string[]; shops?: string[]; maps?: string[] };
+export type PrepRows = { npcs?: string[]; encounters?: string[]; tables?: string[]; shops?: string[]; maps?: string[]; lore?: string[] };
 
 // Rewrites one campaign's prep; returns how many rows changed.
 export function renamePrepRefs(campaignId: string, renames: PrepRenames, only?: PrepRows): number {
-  const { monster, item } = renames;
-  if (!monster?.size && !item?.size) {
+  const { monster, item, language } = renames;
+  if (!monster?.size && !item?.size && !language?.size) {
     return 0;
   }
   const db = getDatabase();
   const allowed = (kind: keyof PrepRows, id: string) => !only || (only[kind] ?? []).includes(id);
   let changed = 0;
+  if (language?.size) {
+    // A lore passage is fenced in the language it is written in
+    // (src/lib/dm/lore-fences-logic.ts): on the old name, nobody read it.
+    const entries = (db.prepare(`SELECT id, body FROM lore_entries WHERE campaign_id = ?`).all(campaignId) as Array<{ id: string; body: string }>).filter((row) => allowed("lore", row.id));
+    for (const entry of entries) {
+      const body = renameFencedLanguage(entry.body, (name) => renamed(language, name));
+      if (body !== null) {
+        db.prepare(`UPDATE lore_entries SET body = ? WHERE id = ?`).run(body, entry.id);
+        changed += 1;
+      }
+    }
+  }
   if (monster?.size) {
     // Matched in code: SQLite's lower() folds ASCII only.
     const npcs = (db.prepare(`SELECT id, stat_block FROM npcs WHERE campaign_id = ? AND stat_block <> ''`).all(campaignId) as Array<{ id: string; stat_block: string }>).filter((row) => allowed("npcs", row.id));

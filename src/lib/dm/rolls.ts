@@ -1,4 +1,5 @@
 import type { LentRoll } from "@/lib/srd/genre-a-lent";
+import { GLIB_NOTE, glibFloor } from "@/lib/srd/glib-tongue";
 import { juryRigged } from "@/lib/dm/genre-cc-a-fixer";
 import { listedAgainst, named } from "@/lib/dm/roll-about";
 import { LUCK_SPEND, computeAbilityScore, INSPIRATION_SPEND, toolProficiencyBonus } from "@/lib/dm/roll-riders";
@@ -27,7 +28,9 @@ import {
 import { strengthCheckFloor } from "@/lib/srd/trait-rules";
 import { rollFeatureRiders } from "@/lib/dm/roll-feature-riders";
 import type { RollArgs } from "@/lib/dm/roll-args";
-import { DM_TOOL_NAME_PATTERN, invokeToolCallRegex, toolTextRegex, withoutIdArguments, withoutServerLines, xmlToolCallRegex } from "@/lib/dm/tool-text";
+import { DM_TOOL_NAME_PATTERN, invokeToolCallRegex, toolTextRegex, withoutIdArguments, withoutServerLines, withoutTokenCalls, xmlToolCallRegex } from "@/lib/dm/tool-text";
+import { findTokenCalls } from "@/lib/dm/token-calls";
+import { MORE_TOOLS } from "@/lib/dm/tool-profiles";
 import { acBreakdownFor, computeSheetDerived, findSkill, SRD_SKILLS } from "@/lib/srd";
 import { CALCULATED_ANSWER, calculatedAnswer } from "@/lib/dm/genre-gb-calculated";
 import { squash, withoutSentences, type NarrationClaim } from "@/lib/dm/claims-logic";
@@ -145,17 +148,23 @@ const INVOKE_TEXT_TOOLS: ReadonlySet<string> = new Set(["request_player_input"])
 // are stripped but never dispatched. A JSON body inside <tool_call>
 // ({"name":...,"arguments":{...}}, the older Qwen dialect) is also accepted.
 // The Anthropic-style dialect is parsed here too, under INVOKE_TEXT_TOOLS.
-export function salvageXmlToolCalls(text: string): {
+// So is a call in control tokens (token-calls.ts, issue 1581), Gemma's own
+// format as this one is Qwen's, so any known tool runs from it.
+export function salvageXmlToolCalls(reply: string): {
   text: string;
   calls: ParsedToolCall[];
 } {
-  if (!text || (!/<\/?(?:tool_call|function[=>]|parameter=)/i.test(text) && !invokeToolCallRegex().test(text))) {
+  const tokenCalls = reply ? findTokenCalls(reply) : [];
+  const text = reply ? withoutTokenCalls(reply) : reply;
+  if (text === reply && (!text || (!/<\/?(?:tool_call|function[=>]|parameter=)/i.test(text) && !invokeToolCallRegex().test(text)))) {
     return { text, calls: [] };
   }
   const calls: ParsedToolCall[] = [];
 
   const addCall = (name: string, args: Record<string, unknown>) => {
-    if (!KNOWN_TOOL_NAMES.has(name)) {
+    // more_tools opens the rest of a small window's tools. It is no tool of
+    // the game's, so the names a story is searched for do not hold it.
+    if (!KNOWN_TOOL_NAMES.has(name) && name !== MORE_TOOLS) {
       return;
     }
     calls.push({
@@ -164,6 +173,12 @@ export function salvageXmlToolCalls(text: string): {
       rawArguments: JSON.stringify(args),
     });
   };
+
+  for (const call of tokenCalls) {
+    if (call.args) {
+      addCall(call.tool, call.args);
+    }
+  }
 
   const parseFunctionBlocks = (block: string) => {
     const functionRe = /<function=([^>\s]+)>([\s\S]*?)(?:<\/function>|$)/gi;
@@ -807,7 +822,7 @@ function resolveUnfloored(
     ...(exhaustion.note ? [exhaustion.note] : []),
     ...riders.inspirationNotes,
     ...effects.notes,
-    ...(helped ? ["spends the Help their ally gave them: advantage"] : []),
+    ...(helped ? [extras?.helper ? `with ${extras.helper.name}'s help: advantage (the Help they gave is spent)` : "spends the Help their ally gave them: advantage"] : []),
     ...(untrainedHelper ? [`${untrainedHelper}'s Help gives nothing here: they are not trained with ${args.tool}`] : []),
     ...riders.notes,
     ...(bond ? [bond.note] : []),
@@ -893,7 +908,7 @@ function resolveUnfloored(
     // Silver Tongue, Ear for Deceit: a skill's own floor (authored-effects-more.ts).
     // Starry Form's Dragon: a floor on every Intelligence and Wisdom check.
     // Ear for Deceit's floor holds only on a check about a lie (args.about).
-    const floor = Math.max(reliable ? 10 : 0, mightFloor ?? 0, authoredCheckFloor(sheet, skill.id, checkAbility, named(args.about)), calculated ? 20 : 0);
+    const floor = Math.max(reliable ? 10 : 0, mightFloor ?? 0, authoredCheckFloor(sheet, skill.id, checkAbility, named(args.about)), glibFloor(sheet, checkAbility), calculated ? 20 : 0);
     // Reroll (Lucky) comes before floor (Reliable Talent): the 1 is rerolled,
     // then the surviving face is raised to 10 if still low.
     const d20Mods = `${lucky ? "r1" : ""}${floor > 1 ? `f${floor}` : ""}`;
@@ -907,6 +922,7 @@ function resolveUnfloored(
       ...(sightRot ? [`sight rot: -${sightRot} on a check that relies on sight`] : []),
       ...(checkAbility !== skill.ability ? [`a ${checkAbility.toUpperCase()} (${skill.name}) check: ${checkAbility.toUpperCase()} in place of ${skill.ability.toUpperCase()}, the skill's proficiency kept`] : []),
       ...(reliable ? ["Reliable Talent: a d20 face below 10 counts as 10"] : []),
+      ...(glibFloor(sheet, checkAbility) ? [GLIB_NOTE] : []),
       ...(calculated ? ["Difference Engine Mind: the calculated answer, the d20 counted as a 20"] : []),
       ...(armorStealth ? ["their armor imposes disadvantage on Stealth"] : []),
       ...(featRider ? [featRider.note] : []),
@@ -999,12 +1015,14 @@ function resolveUnfloored(
     // with among them. Only skill checks read it, so a rogue's thieves'
     // tools check on a 2 stayed a 2.
     const reliable = Boolean(tool) && Boolean((defense as { reliableTalent?: boolean }).reliableTalent);
-    const floor = Math.max(reliable ? 10 : 0, mightFloor ?? 0);
+    const glib = args.kind === "ability_check" ? glibFloor(sheet, args.ability) : 0;
+    const floor = Math.max(reliable ? 10 : 0, mightFloor ?? 0, glib);
     const abilityNotes = [
       ...(conditionNotes ?? []),
       ...(halfBonus && !tool ? [`half proficiency on ability checks: +${halfBonus}`] : []),
       ...(tool ? [tool.note] : []),
       ...(reliable ? ["Reliable Talent: a d20 face below 10 counts as 10"] : []),
+      ...(glib ? [GLIB_NOTE] : []),
       ...(auraBonus && extras?.saveNote ? [extras.saveNote] : []),
       ...(extras?.effectNote ? [extras.effectNote] : []),
       ...(mightFloor ? ["Indomitable Might: the check totals at least their Strength score"] : []),

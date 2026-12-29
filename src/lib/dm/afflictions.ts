@@ -16,7 +16,7 @@ import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
-import { effectiveMaxHp, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
+import { MAX_HP_DRAIN, effectiveMaxHp, instancesOf, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { withoutSourceOf } from "@/lib/dm/affliction-instances-logic";
 import { settleOnDamage } from "@/lib/dm/spell-effects";
 import { dieParts, dieSaid, diseaseUsed, effectUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
@@ -688,7 +688,7 @@ export function afflictionsAtCombatStart(campaign: Campaign, turnId: string): st
 // that came some other way is not taken for madness.
 export function afflictionConditionsFor(
   campaignId: string,
-  sheet: Pick<CharacterSheet, "id" | "conditions">,
+  sheet: Pick<CharacterSheet, "id" | "conditions"> & Partial<Pick<CharacterSheet, "conditionMeta">>,
   word: string,
 ): string[] {
   const records = liveAfflictions(campaignId, sheet);
@@ -701,5 +701,8 @@ export function afflictionConditionsFor(
           ? madnessConditions("indefinite")
           : [];
   const wanted = new Set(names.map(textKey));
-  return sheet.conditions.filter((entry) => wanted.has(textKey(entry)));
+  // Harm: "Any effect that removes a disease allows a creature's hit point
+  // maximum to return to normal before that time passes."
+  const harmed = (entry: string) => word === "disease" && MAX_HP_DRAIN.test(entry.trim()) && instancesOf((sheet.conditionMeta as ConditionMetaMap | undefined)?.[entry]).some((held) => textKey(held.spell ?? "") === "harm");
+  return sheet.conditions.filter((entry) => wanted.has(textKey(entry)) || harmed(entry));
 }

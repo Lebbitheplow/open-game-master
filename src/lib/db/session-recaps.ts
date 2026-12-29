@@ -10,7 +10,7 @@ import {
   type SeatRecap,
 } from "@/lib/dm/session-recap-logic";
 
-// The session recaps as stored (tables in src/lib/db/core.ts). Thin: the job
+// The session recaps as stored (tables in src/lib/db/schema). Thin: the job
 // that writes them is src/lib/dm/session-recap.ts, and who may read which
 // part is decided there.
 

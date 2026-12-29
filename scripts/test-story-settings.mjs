@@ -18,12 +18,12 @@ register("./lib/register-alias.mjs", import.meta.url);
 const { maskStorySettings, normalizeSettings, scrubStorySettings, withoutAdminOnlyFields } = await import(
   "../src/lib/db/settings.ts"
 );
-const { saveGlobalConfig } = await import("../src/lib/db/app-settings.ts");
+const { getGlobalConfig, saveGlobalConfig } = await import("../src/lib/db/app-settings.ts");
 const { closeDatabaseForRestore } = await import("../src/lib/db/core.ts");
-const { storyContextTokens, utilityContextTokens, localContextTokens } = await import("../src/lib/model-client.ts");
+const { backendKeyFor, storyContextTokens, utilityContextTokens, localContextTokens } = await import("../src/lib/model-client.ts");
 const { DEFAULT_STORY_SETTINGS } = await import("../src/lib/defaults.ts");
 const { createUser } = await import("../src/lib/db/users.ts");
-const { createCampaign, getCampaignById, publicCampaign, updateStorySettings } = await import(
+const { createCampaign, getCampaignById, publicCampaign, storedStorySettings, updateStorySettings } = await import(
   "../src/lib/db/campaigns.ts"
 );
 
@@ -291,6 +291,36 @@ test("only an admin's campaign runs on its own backend address", () => {
   assert.equal(maskStorySettings(run, admin).serverManaged, false);
 });
 
+// Issue 1605: the admin moved the server to another provider and model and
+// cleared the campaign's fields, as the panel says to ("Blank fields fall
+// back to the server's settings"). The blank address stayed blank, so every
+// turn, Ask and Suggest stopped at "No backend URL set" and the table read
+// "The model is unavailable" while the home page said the GM was awake.
+test("an admin's campaign with a blank address runs on the server's", () => {
+  const admin = createUser("blank-admin", "x", { isAdmin: true });
+  const input = { title: "T", description: "", theme: "", maxPlayers: 4, startingLevel: 1, difficulty: "normal" };
+  const mine = createCampaign(admin.id, input);
+  const before = getGlobalConfig().text;
+  try {
+    // Cleared while the server has a provider: the blank has to be saved as a
+    // blank, or the campaign is pinned to the address the server has today.
+    saveGlobalConfig({ text: { provider: "custom", customBaseUrl: "http://10.0.0.6:8080/v1", customModel: "old-model", customApiKey: "sk-old" } });
+    updateStorySettings(mine.id, { textProvider: "custom", customBaseUrl: "", customModel: "", customApiKey: "" });
+    assert.equal(getCampaignById(mine.id).settings.customBaseUrl, "http://10.0.0.6:8080/v1");
+    updateStorySettings(mine.id, { proseSize: "large" });
+    assert.equal(storedStorySettings(mine.id).customBaseUrl, "", "saving another setting pinned the address");
+    saveGlobalConfig({ text: { provider: "custom", customBaseUrl: "http://10.0.0.7:8080/v1", customModel: "new-model", customApiKey: "sk-admin" } });
+    const settings = getCampaignById(mine.id).settings;
+    assert.equal(settings.customBaseUrl, "http://10.0.0.7:8080/v1", "a blank address did not fall back to the server's");
+    assert.equal(backendKeyFor(settings.customBaseUrl), "sk-admin", "the server's key does not reach the server's own address");
+    // An address the admin typed for this campaign is still its own.
+    updateStorySettings(mine.id, { customBaseUrl: "http://10.0.0.5:8080/v1" });
+    assert.equal(getCampaignById(mine.id).settings.customBaseUrl, "http://10.0.0.5:8080/v1");
+  } finally {
+    saveGlobalConfig({ text: before });
+  }
+});
+
 // Boot used to retarget any campaign on Ollama's OpenAI-compatible port
 // (:11434/v1) at llama-server on :8001, a move this development machine
 // made once; for everyone else it pointed a working campaign at a port
@@ -324,7 +354,7 @@ test("a non-admin's patch loses its backend addresses and keys, nothing else", (
   const realFetch = globalThis.fetch;
   const seen = [];
   globalThis.fetch = async (url, init) => {
-    seen.push({ url: String(url), auth: init?.headers?.Authorization ?? "" });
+    seen.push({ url: String(url), auth: init?.headers?.Authorization ?? "", title: init?.headers?.["X-Title"] });
     return new Response("{}", { status: 500 });
   };
   process.env.OPENROUTER_API_KEY = "sk-or-server";
@@ -349,6 +379,15 @@ test("a non-admin's patch loses its backend addresses and keys, nothing else", (
     seen.length = 0;
     await requestCustomMessage("https://openrouter.ai/api/v1", "m", "", [{ role: "user", content: "hi" }]);
     assert.equal(seen[0].auth, "Bearer sk-or-server", "OpenRouter itself still gets the key");
+
+    // TrustedRouter is told the app's name, and never OpenRouter's key.
+    seen.length = 0;
+    await requestCustomMessage("https://api.trustedrouter.com/v1", "m", "", [{ role: "user", content: "hi" }]);
+    await requestCustomMessage("https://llm.example.com/v1", "m", "", [{ role: "user", content: "hi" }]);
+    assert.deepEqual(seen.map(({ auth, title }) => ({ auth, title })), [
+      { auth: "", title: "Open Game Master" },
+      { auth: "", title: undefined },
+    ]);
     passed += 1;
   } finally {
     globalThis.fetch = realFetch;

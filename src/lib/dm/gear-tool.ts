@@ -46,7 +46,7 @@ import { storeBudget } from "@/lib/dm/turn-budget";
 import { gearPatch, implicitlyWorn } from "@/lib/dm/usage-rules";
 import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
 import { acBreakdownFor } from "@/lib/srd";
-import { cursedHold } from "@/lib/srd/cursed-items";
+import { cannotDoff, cannotDoffText, cursedHold } from "@/lib/srd/cursed-items";
 import { capacityProblem } from "@/lib/dm/load-rules";
 
 export { describeGround } from "@/lib/dm/gear-ground";
@@ -183,6 +183,9 @@ export function handleItemCall(
   const cursed = action === "drop" || action === "hand" ? cursedHold(sheet, row) : null;
   if (cursed) {
     return refuse(cursed);
+  }
+  if (action === "unequip" && cannotDoff(row, sheet.equipment)) {
+    return refuse(cannotDoffText(sheet.name, row.name));
   }
   switch (action) {
     case "equip":

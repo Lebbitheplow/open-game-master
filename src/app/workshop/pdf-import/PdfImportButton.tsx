@@ -8,6 +8,7 @@ import { ui } from "@/lib/ui";
 import { navigateTo } from "@/lib/navigation";
 import { hostOffers, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
 import type { MatchOption } from "@/lib/pdf-import/match-logic";
+import type { PictureTurn } from "@/lib/pdf-import/picture-turn-logic";
 import type { ImportView, ReviewView } from "@/lib/pdf-import/view";
 import type { MatchChoice } from "./PdfMatches";
 import { PdfReview } from "@/app/workshop/pdf-import/PdfReview";
@@ -88,6 +89,7 @@ export function PdfImportButton({
   const signal = useRef({ cancelled: false });
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [matchError, setMatchError] = useState("");
+  const [turnError, setTurnError] = useState("");
   const chosen = useRef(0);
   const [open, setOpen] = useState<ImportView[]>([]);
   const [continueId, setContinueId] = useState("");
@@ -220,6 +222,20 @@ export function PdfImportButton({
       if (mine === chosen.current) setPhase({ kind: "review", item: data.import, review: data.review, srd });
     } catch (thrown) {
       if (mine === chosen.current) setMatchError(thrown instanceof Error ? thrown.message : t("That match could not be saved. Try it again."));
+    }
+  }
+
+  // A picture taken for the wrong thing, saved as it is put right.
+  async function turn(item: ImportView, srd: MatchOption[], key: string, to: PictureTurn): Promise<boolean> {
+    const mine = ++chosen.current;
+    setTurnError("");
+    try {
+      const data = await json<{ import: ImportView; review: ReviewView }>(t, `/api/pdf-imports/${item.id}`, { method: "PATCH", body: JSON.stringify({ pictures: { [key]: to } }) });
+      if (mine === chosen.current) setPhase({ kind: "review", item: data.import, review: data.review, srd });
+      return true;
+    } catch (thrown) {
+      setTurnError(thrown instanceof Error ? thrown.message : t("That picture could not be changed. Try it again."));
+      return false;
     }
   }
 
@@ -360,6 +376,8 @@ export function PdfImportButton({
           matchError={matchError}
           srd={phase.srd}
           onChoose={(choices) => void choose(phase.item, phase.srd, choices)}
+          turnError={turnError}
+          onTurn={(key, to) => turn(phase.item, phase.srd, key, to)}
           onReread={() =>
             void json<{ import: ImportView }>(t, `/api/pdf-imports/${phase.item.id}`, { method: "POST", body: JSON.stringify({ action: "start" }) })
               .then((data) => follow(data.import))

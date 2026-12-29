@@ -55,6 +55,7 @@ test("a party entry publishes a persisted handout with its audience and style", 
   assert.ok(event.includes('"style":"parchment"'));
   assert.ok(event.includes('"audience":["u1"]'));
   assert.ok(event.includes('"caption":"Found under the door"'));
+  assert.ok(!event.includes("Marla"), "the event reaches every seat, so its title stays in the entry only its readers are sent");
   assert.ok(/^id: \d+/m.test(event), "persisted, so a late joiner replays it");
 });
 

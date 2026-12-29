@@ -1,6 +1,8 @@
 "use client";
 
 import { EnhancementFields } from "@/app/workshop/homebrew/EnhancementFields";
+import { LanguageFields } from "@/app/workshop/homebrew/LanguageFields";
+import { LANGUAGE_NAME_MAX } from "@/lib/schemas/sheet";
 import { useState, type ReactNode } from "react";
 import { AlertTriangle, BookOpen, Copy, FileOutput, Info, Loader2, OctagonX, Trash2 } from "lucide-react";
 import { RulebookDialog } from "@/components/rulebook/RulebookDialog";
@@ -133,6 +135,8 @@ export function HomebrewEditor({
   // data says (a catalog copy), else, for a new blank one, made here.
   const provenance = (draft.data.provenance as Provenance | undefined) ?? provenanceOf(draft.data) ?? (isNew ? madeHere() : null);
   const findings = draftFindings(draft, variantRules, isNew ? undefined : savedName);
+  // A sheet holds a language by its name, in the letters a sheet keeps.
+  const nameMax = draft.kind === "language" ? LANGUAGE_NAME_MAX : 80;
   const refused = findings.some((finding) => finding.level === "error");
   const setData = (data: HomebrewDraft["data"]) => onDraft({ ...draft, data });
   // The rulebook page a finding measures against, open over the draft.
@@ -140,7 +144,7 @@ export function HomebrewEditor({
 
   return (
     <PublishedReading.Provider value={sourceReading}><div className="space-y-3">
-      {draft.kind !== "option_pool" && draft.kind !== "enhancement" ? (
+      {draft.kind !== "option_pool" && draft.kind !== "enhancement" && draft.kind !== "language" ? (
         <>
           <div data-tour="homebrew-start">
             <SectionHead title={t("Start from the books")} glyph="tab-reference" />
@@ -155,13 +159,13 @@ export function HomebrewEditor({
         </>
       ) : null}
 
-      <SectionHead title={({ "item": t("The item"), "spell": t("The spell"), "feat": t("The feat"), "background": t("The background"), "race": t("The species"), "class": t("The class"), "archetype": t("The subclass"), "hazard": t("The hazard"), "option_pool": t("The option pool"), "enhancement": t("The enhancement") } as Record<string, string>)[draft.kind] ?? String(KIND_SINGULAR[draft.kind])} glyph={KIND_GLYPHS[draft.kind]} className="mb-0" />
+      <SectionHead title={({ "item": t("The item"), "spell": t("The spell"), "feat": t("The feat"), "background": t("The background"), "race": t("The species"), "class": t("The class"), "archetype": t("The subclass"), "hazard": t("The hazard"), "option_pool": t("The option pool"), "enhancement": t("The enhancement"), "language": t("The language") } as Record<string, string>)[draft.kind] ?? String(KIND_SINGULAR[draft.kind])} glyph={KIND_GLYPHS[draft.kind]} className="mb-0" />
       <TextField
         label={t("Name")}
         value={draft.name}
-        onChange={(name) => onDraft({ ...draft, name: name.slice(0, 80) })}
-        placeholder={t("What this {kind} is called", { kind: ({ "item": t("item"), "spell": t("spell"), "feat": t("feat"), "background": t("background"), "race": t("species"), "class": t("class"), "archetype": t("subclass"), "hazard": t("hazard"), "option_pool": t("option pool"), "enhancement": t("enhancement") } as Record<string, string>)[draft.kind] ?? String(KIND_SINGULAR[draft.kind]) })}
-        maxLength={80}
+        onChange={(name) => onDraft({ ...draft, name: name.slice(0, nameMax) })}
+        placeholder={t("What this {kind} is called", { kind: ({ "item": t("item"), "spell": t("spell"), "feat": t("feat"), "background": t("background"), "race": t("species"), "class": t("class"), "archetype": t("subclass"), "hazard": t("hazard"), "option_pool": t("option pool"), "enhancement": t("enhancement"), "language": t("language") } as Record<string, string>)[draft.kind] ?? String(KIND_SINGULAR[draft.kind]) })}
+        maxLength={nameMax}
       />
       {hostOffers(capabilities, "entryProvenance") ? <ProvenanceLine provenance={provenance} onChange={(next) => setData({ ...draft.data, provenance: next })} /> : null}
 
@@ -184,7 +188,8 @@ export function HomebrewEditor({
         <OptionPoolFields data={draft.data} set={(patch) => setData({ ...draft.data, ...patch })} name={draft.name} entryId={entryId} shelf={shelf} />
       ) : null}
       {draft.kind === "enhancement" ? <EnhancementFields data={draft.data} onChange={setData} /> : null}
-      {draft.kind !== "item" && draft.kind !== "spell" && draft.kind !== "hazard" && draft.kind !== "class" && draft.kind !== "option_pool" && draft.kind !== "enhancement" ? (
+      {draft.kind === "language" ? <LanguageFields data={draft.data} onChange={setData} /> : null}
+      {draft.kind !== "item" && draft.kind !== "spell" && draft.kind !== "hazard" && draft.kind !== "class" && draft.kind !== "option_pool" && draft.kind !== "enhancement" && draft.kind !== "language" ? (
         <OptionFields kind={draft.kind} data={draft.data} onChange={setData} workshopClasses={workshopClasses} pools={poolsOf(shelf)} />
       ) : null}
 

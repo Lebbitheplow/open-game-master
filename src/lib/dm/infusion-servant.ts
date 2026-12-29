@@ -17,13 +17,14 @@ import { randomUUID } from "node:crypto";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getBattleMapForEncounter, getTokenByRef, squaresStoodIn } from "@/lib/db/battle-maps";
 import { getActiveEncounter } from "@/lib/db/encounters";
+import { getParty } from "@/lib/db/party";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { priceTheAction } from "@/lib/dm/combat-features";
 import { planFeatureMove } from "@/lib/dm/feature-move";
 import { summonRecord } from "@/lib/dm/summon-rules";
 import { removeSummon, spawnSummons, summonsOf } from "@/lib/dm/summon-store";
 import type { ToolResult } from "@/lib/dm/tool-errors";
-import type { CharacterSheet } from "@/lib/schemas/sheet";
+import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
 import { computeSheetDerived } from "@/lib/srd";
 import { infusionOf, infusionWorn } from "@/lib/srd/infusions";
 import type { SummonForm } from "@/lib/srd/summon-forms";
@@ -53,7 +54,8 @@ export function homunculusForm(artificer: CharacterSheet): SummonForm {
 
 // Whether the artificer's Homunculus Servant is laid in a gem anywhere.
 function heartLaid(campaignId: string, artificerId: string): boolean {
-  return listSheets(campaignId).some((sheet) => sheet.equipment.some((row) => row.infusion?.by === artificerId && infusionOf(row)?.def.name === HOMUNCULUS));
+  const heart = (row: Pick<EquipmentItem, "name" | "infusion">) => row.infusion?.by === artificerId && infusionOf(row)?.def.name === HOMUNCULUS;
+  return listSheets(campaignId).some((sheet) => sheet.equipment.some(heart)) || getParty(campaignId).inventory.some(heart);
 }
 
 // The homunculus its gem's infusion has just made: the one before goes.

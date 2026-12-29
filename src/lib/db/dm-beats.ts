@@ -4,7 +4,7 @@ import type { BeatKind, BeatSource } from "@/lib/dm/beat-logic";
 // DM beats: the story a person told at the table and then wrote down.
 //
 // The text itself lives in campaign_messages, which is what every memory
-// engine reads (see the dm_beats comment in core.ts). These rows are the
+// engine reads (see the dm_beats comment in src/lib/db/schema). These rows are the
 // provenance around it.
 
 export type DmBeat = {

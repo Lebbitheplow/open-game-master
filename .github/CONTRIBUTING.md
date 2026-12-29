@@ -72,6 +72,13 @@ something else.
 
 - **Names.** Files are kebab-case, React components PascalCase, events and
   DM tool names snake_case.
+- **Names in the data layer** (`src/lib/db/`). A function's first word says
+  what it does to the row: `get` reads one (null when it is not there), `list`
+  reads several, `insert` adds a row, `update` changes the fields it is
+  given, `set` writes one value or state, `delete` removes the row, and
+  `save` writes a whole record whether or not it was there. Older functions
+  also say `create`, `patch`, `upsert`, `remove` or `forget`; leave them as
+  they are and name new ones from this list.
 - **Pure logic in `*-logic.ts`.** Rules, parsing and decisions live in
   modules with no database, network or model call, so a test imports them
   directly. The file that reads the database or calls the model sits beside
@@ -106,6 +113,9 @@ artwork, the addon framework, settings and controls, releases.
    kind (above). It refuses in the order
    [tool-errors.ts](../src/lib/dm/tool-errors.ts) describes:
    `scripts/test-check-order.mjs` holds every family to it.
+   Every field in the definition is one the handler's schema names:
+   `scripts/test-tool-fields-read.mjs` sends each and fails on one nothing
+   reads.
 2. Add it to the adjudication catalog (`src/lib/dm/catalog-*.ts`) so a human
    GM can do from the console what the AI GM does with the tool.
    `scripts/test-invoke-catalog.mjs` fails until you do.
@@ -134,6 +144,27 @@ artwork, the addon framework, settings and controls, releases.
    and show the control only when `hostOffers(useCapabilities(), "flag")`
    says the host has it. An older server then hides the control instead of
    breaking it.
+
+### A speech server or voice engine
+
+Narration already streams as it is made, gives each character a voice, and
+whispers and shouts the lines that call for it. A server that answers
+OpenAI's `/v1/audio/speech` works today with no new code: pick
+**OpenAI-compatible server** in **Admin > Speech**
+([docs/media-setup.md](../docs/media-setup.md#any-openai-compatible-speech-server)).
+So a new engine is not a new backend here:
+
+- An engine with an API of its own belongs behind a small bridge that answers
+  `/v1/audio/speech`, kept outside this repository. Every backend in it has to
+  keep working through each change to narration, on every platform.
+- If a compatible server does not work, open an issue with what it was sent and
+  what it answered. The fix goes in the one shared path,
+  [tts-backend.ts](../src/lib/tts-backend.ts), so every such server gets it.
+- How a line is said is a delivery stored beside the line
+  ([delivery-logic.ts](../src/lib/dm/delivery-logic.ts)). An engine's tags
+  (`[whisper]`) never go in the story's text: they would show in the
+  transcript, the chronicle and the exports, and a tag inside a line's
+  quotation marks hides who is speaking.
 
 ### A translation
 

@@ -19,13 +19,14 @@
 // held) holds the events of the fight; one is open in the turn it happened, and
 // a turn's end stays open into the next turn until its creature does anything.
 // A save a player rolled at the GM's request is put to the foe whose turn it
-// is (recordRequestedSave); on a character's own turn it has no forcer.
+// is (requested-save.ts); on a character's own turn it has no forcer.
 import { randomUUID } from "node:crypto";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { getActiveEncounter, listEnemies, orderEntryId, turnKey, type Encounter, type OrderEntry } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { getSheetById } from "@/lib/db/sheets";
-import { textKey } from "@/lib/language/text-logic";
+import type { SheetPet } from "@/lib/schemas/sheet";
+import type { MountState } from "@/lib/srd/mounts";
 
 const db = () => getDatabase();
 
@@ -53,6 +54,11 @@ export type TriggerKind =
   | "teleport"
   | "damaged";
 
+// A pet its damage took, as it stood before, with its owner's seat on it:
+// `wasProne`, whether the rider lay prone already; `landed`, whether landing
+// on their feet took their reaction (pet-spared.ts).
+export type PetGone = { pet: SheetPet; mount?: MountState; wasProne?: boolean; landed?: boolean };
+
 // One trigger. `characterId` is the character it befell (who saved, whose pet
 // was hurt, who surged); `forcer` the creature that did it (forced the save,
 // cast, died, ended its turn). Records written before `kind` are saves made.
@@ -75,6 +81,8 @@ export type LastSave = {
   // Kind "damaged": damage with no hit and no save to carry it.
   damage?: { amount: number; type: string; spell?: boolean; spared?: number };
   petName?: string;
+  // The pet this damage took, when half of it would not have (pet-spared.ts).
+  gone?: PetGone;
   // A death: the creature's type ("humanoid", "beast"), and who struck it.
   creatureType?: string;
   killerId?: string | null;
@@ -219,26 +227,6 @@ export function recordSave(campaignId: string, characterId: string, ability: Sav
   append(campaignId, { kind: "save", characterId, ability, forcer, success, ...(against ? { against } : {}), ...(dc !== undefined ? { dc } : {}) });
 }
 
-// A save the GM asked a player to roll (request_roll, invoke-roll.ts), made
-// or failed: request_roll names no creature, so in a fight the save is put to
-// the creature whose turn it is when that is a foe's (its spell or its
-// ability forced it). On a character's own turn there is no forcer to name,
-// and the save is kept by nobody, as one with no forcer always was.
-export function recordRequestedSave(campaignId: string, characterId: string, ability: string | undefined, success: boolean) {
-  const encounter = getActiveEncounter(campaignId);
-  const current = encounter && (encounter.kind ?? "fight") === "fight" ? upNow(encounter) : null;
-  const key = textKey(ability ?? "").slice(0, 3) as SaveAbility;
-  if (!encounter || !current || current.kind === "pc" || !["str", "dex", "con", "int", "wis", "cha"].includes(key)) {
-    return;
-  }
-  const id = orderEntryId(current);
-  const enemy = listEnemies(encounter.id).find((entry) => entry.id === id);
-  if (!enemy) {
-    return;
-  }
-  recordSave(campaignId, characterId, key, { id: enemy.id, name: enemy.displayName }, success);
-}
-
 // The damage the creature that forced a save dealt through it (cast-at-player.ts),
 // put on that save: Hellish Rebuke answers "being damaged by a creature", and a
 // spell's failed save leaves no hit record.
@@ -288,7 +276,7 @@ export function markSaveTurned(campaignId: string, id: string) {
 export type RecordedKind = "death" | "turn_end" | "cast" | "pet_damage" | "steadied" | "echo_destroyed" | "inspired_success" | "moved_near" | "heal_roll" | "teleport" | "damaged";
 export function recordTrigger(
   campaignId: string,
-  record: { kind: RecordedKind; characterId?: string; forcer: Ref } & Partial<Pick<LastSave, "damage" | "petName" | "creatureType" | "killerId" | "square" | "spell" | "level" | "targets" | "enemy" | "how" | "fromFeet" | "feet" | "rollId" | "hpBefore">>,
+  record: { kind: RecordedKind; characterId?: string; forcer: Ref } & Partial<Pick<LastSave, "damage" | "petName" | "gone" | "creatureType" | "killerId" | "square" | "spell" | "level" | "targets" | "enemy" | "how" | "fromFeet" | "feet" | "rollId" | "hpBefore">>,
   turn?: string,
 ): LastSave | null {
   return append(campaignId, { ability: "con", characterId: "", ...record }, turn);

@@ -226,6 +226,7 @@ export const NUMBERED_CONDITION_EFFECTS: ConditionEffectRow[] = [
     id: "banished",
     match: ["banished"],
     summary: "Banishment: gone to a harmless demiplane, incapacitated; it cannot be targeted and returns when the spell ends early.",
+    untargetable: true,
   },
   {
     // Laid beside Hypnotic Pattern's charm and incapacitation, ended with

@@ -3,7 +3,7 @@ import type { EffectOwner } from "@/lib/srd/workshop-effects";
 
 // Where the table's workshop feature actions are kept for the readers in
 // src/lib/srd/workshop-actions.ts: the server's reader of the table's
-// authors' entries (registered by src/lib/db/core.ts) and, in the browser,
+// authors' entries (registered by src/lib/db/sheet-resync.ts) and, in the browser,
 // the campaign snapshot's `featureActions`. Its own module, with types
 // alone from the rest, because the campaign stream registers the snapshot
 // on every campaign page while only the table page reads the actions, and
@@ -27,7 +27,7 @@ export function registerBrowserFeatureActions(table: Record<string, FeatureActio
 
 // A workshop item's actions as its gear carries them. The server checks them
 // whole (feature-actions-check.ts readFeatureActions, registered by
-// src/lib/db/core.ts); the browser reads what the server already checked
+// src/lib/db/sheet-resync.ts); the browser reads what the server already checked
 // and sent, keeping only what has an action's shape.
 let gearReader: ((raw: unknown) => FeatureAction[]) | null = null;
 

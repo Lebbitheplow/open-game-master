@@ -18,6 +18,24 @@ const panelCanvases = (page, root) =>
       .reduce((n, board) => n + board.querySelectorAll("canvas[data-painted-map]").length, 0);
   }, root);
 
+// Issue 1599: Safari paints HTML inside an SVG over everything the SVG draws
+// after it, so the picture hid every figure on an iPad and an iPhone. It lies
+// under the drawing instead, as a layer of the page, and fills it exactly.
+const pictureLies = (page, selector) =>
+  page.locator(selector).first().evaluate((canvas) => {
+    const svg = canvas.closest('[aria-label^="Board view"]').querySelector('svg[aria-label="Battle map"]');
+    const picture = canvas.getBoundingClientRect();
+    const drawing = svg.getBoundingClientRect();
+    const edges = ["left", "top", "right", "bottom"].map((edge) => Math.abs(picture[edge] - drawing[edge]));
+    return {
+      inside: Boolean(canvas.closest("svg")),
+      under: Boolean(canvas.compareDocumentPosition(svg) & Node.DOCUMENT_POSITION_FOLLOWING) && getComputedStyle(svg).position === "relative",
+      clear: getComputedStyle(svg).backgroundColor === "rgba(0, 0, 0, 0)",
+      off: Math.max(...edges),
+      figures: svg.querySelectorAll(".token-figure").length,
+    };
+  });
+
 export default {
   name: "board-enlarged",
   viewports: ["desktop", "phone"],
@@ -35,6 +53,10 @@ export default {
       await t.tap(page.locator(`${root}[aria-label="Enlarge battle map"]`).locator("visible=true").first());
       await eventually(() => page.locator(DIALOG_CANVAS).count(), { label: `the painted board in the enlarged view (open ${round})` });
       check((await panelCanvases(page, root)) === 0, "while the enlarged view is open, the panel's board draws its plain cells (the one canvas is in the dialog)");
+      const lies = await pictureLies(page, DIALOG_CANVAS);
+      check(!lies.inside && lies.under && lies.clear, `the painted picture lies under the drawing, not inside it (${JSON.stringify(lies)})`);
+      check(lies.off < 3, `and fills it to the edge (${lies.off.toFixed(1)}px off)`);
+      check(lies.figures > 0, "with the figures drawn over it");
       // Canvas ownership above is the check. The documentary picture can
       // fast-forward the decorative frame glint instead of waiting for a
       // compositor animation to settle on a loaded headless runner.

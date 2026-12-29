@@ -21,6 +21,7 @@ import {
   type OpenAiToolRoute,
 } from "@/lib/dm/sampling-logic";
 import {
+  customChatEndpoint,
   customResponsesEndpoint,
   readResponsesReply,
   responsesPayload,
@@ -52,7 +53,7 @@ import { currentUsageScope } from "@/lib/usage/scope";
 import { apiSpeedEligibility } from "@/lib/speed-tier";
 import { noteSpeed } from "@/lib/speed-status";
 import { DEFAULT_LOCAL_CONTEXT_TOKENS, knownLocalContextWindow, knownLocalModelParams } from "@/lib/text-models";
-import { SMALL_MODEL_PARAMS } from "@/lib/dm/model-tuning-logic";
+import { DECIDE_NOW_MESSAGE, DECIDE_NOW_NOTE, SMALL_MODEL_PARAMS, thinkingBudgetChars, thinkingBudgetTokens } from "@/lib/dm/model-tuning-logic";
 import { catalogContextWindow, hostedCatalogModel, hostedContextWindow } from "@/lib/model-registry/catalog";
 import { ollamaModelInfo, soleListedModel, soleModelListing } from "@/lib/model-registry/discovery";
 import { harnessConfig, harnessContextTokens } from "@/lib/harness/status";
@@ -145,6 +146,10 @@ export type UpstreamResult = {
   // own: a narration-only reply that began looping, cut after its first copy
   // (src/lib/stream-repetition.ts).
   finishReason?: string;
+  // The reply is the second ask: the first thought past its budget, was cut
+  // and asked again without thinking, DECIDE_NOW_NOTE last. A turn keeps
+  // the note in its conversation, where the server read it.
+  decidedNow?: true;
   // What the backend said the call cost, for the usage ledger
   // (src/lib/usage/ledger.ts); absent when it said nothing.
   usage?: UpstreamUsage;
@@ -197,15 +202,27 @@ export type ChatRequestOptions = {
   // would make the server read the whole prompt again.
   reasoningEffort?: "low";
   // The most reasoning this call may stream, in characters, before it is cut
-  // and the same call asked again without thinking. Unset, no limit: the
-  // server's own budget (llama-server --reasoning-budget) applies. Ollama has
-  // none, and Qwen3.5 9B there thought 18,700 characters to the reply cap
-  // and wrote nothing.
+  // and the same call asked again without thinking, told to decide. Unset,
+  // the cap every call has (model-tuning-logic.ts THINKING_BUDGET_TOKENS).
+  // Ollama has no budget of its own, and Qwen3.5 9B there thought 18,700
+  // characters to the reply cap and wrote nothing.
   reasoningBudgetChars?: number;
+  // The second ask of a call whose thought was cut: it is not cut again.
+  decidesNow?: true;
   // The most this call's reply may run to: what the window leaves after the
   // prompt (src/lib/dm/request-fit.ts), or what the task needs. The backend's
   // own cap still applies when it is smaller. Unset keeps that cap alone.
   maxOutputTokens?: number;
+  // The shape the reply must have, as a JSON Schema, for a call answered in
+  // JSON with no tools (the arc's planners, src/lib/dm/arc-schemas.ts). A
+  // planner's reply that was almost JSON made an act with no ending (full
+  // campaign run, 2026-12-26); a backend that takes a schema cannot write
+  // one. Sent the way each backend takes it: response_format on Chat
+  // Completions (llama.cpp turns it into a grammar), text.format on the
+  // Responses route, format on Ollama; an agent program gets none. A backend
+  // that refuses the field is asked again without it, and never sent it
+  // again while the server runs. `name`: letters, digits and underscores.
+  jsonSchema?: { name: string; schema: Record<string, unknown> };
   // What the call is for and where it sits, for the usage record
   // (src/lib/usage/model-calls.ts): "turn", "claims", "compaction"... Never
   // sent to the backend.
@@ -242,7 +259,7 @@ export type ChatRequestOptions = {
     catalogue?: readonly unknown[];
     turn?: boolean;
     // The turn's own conversation, when the call sends it with messages of
-    // its own after it (the table-language reminder, a tools-closed prompt).
+    // its own after it (a tools-closed prompt).
     // The bridge finds and releases the program by this array, and reads
     // what follows it as this call's alone: keyed on the per-call copy, each
     // call after the first started another program (issue 1308).
@@ -1017,8 +1034,30 @@ function afterReasoningLoop(options: ChatRequestOptions): ChatRequestOptions | n
 // The same call asked again without thinking, once its reasoning ran past
 // the budget: an answer decided at once beats none after minutes.
 function withoutThinking(options: ChatRequestOptions): ChatRequestOptions {
-  console.warn("[model] the reasoning ran past its budget; the call is asked again without thinking");
-  return { ...options, thinking: false, reasoningBudgetChars: undefined };
+  console.warn("[model] the reasoning ran past its budget; the call is asked again without thinking, told to decide now");
+  return { ...options, thinking: false, reasoningBudgetChars: undefined, decidesNow: true };
+}
+
+// The messages of that second ask: the note last, so the prompt the server
+// read holds up to it.
+function toldToDecide<T extends { role: string; content: unknown }>(messages: T[]): T[] {
+  return [...messages, { role: "user", content: DECIDE_NOW_NOTE } as T];
+}
+
+function decided<T extends UpstreamResult>(result: T): T {
+  return result.error ? result : { ...result, decidedNow: true };
+}
+
+// How far a call's streamed thought may run: its own budget, else the one
+// every call on the table's own hardware has (`local`). A hosted backend
+// meters its own reasoning, and a thought cut there is paid for twice. The
+// second ask of a cut call is not cut again, so a backend that thinks
+// whatever it is told still answers.
+function reasoningCap(options: ChatRequestOptions, local: boolean): number | undefined {
+  if (options.decidesNow) {
+    return undefined;
+  }
+  return options.reasoningBudgetChars ?? (local ? thinkingBudgetChars(serverEnv("DM_THINKING_BUDGET")) || undefined : undefined);
 }
 
 // A reply that arrived whole cannot be stopped early, but one that may only
@@ -1107,17 +1146,6 @@ function stripImageParts(messages: ChatMessage[]): ChatMessage[] {
   return messages.map((message) => (typeof message.content === "string" ? message : { ...message, content: textOf(message.content) }));
 }
 const PICTURES_REFUSED = /image input|mmproj|image_url|vision/i;
-
-// Where a backend's chat completions are, from the address someone typed:
-// the endpoint itself, a versioned base (".../v1") or a bare host
-// ("http://127.0.0.1:8080"), with or without slashes after it.
-export function customChatEndpoint(baseUrl: string): string {
-  const base = baseUrl.trim().replace(/\/+$/, "");
-  if (base.endsWith("/chat/completions")) {
-    return base;
-  }
-  return `${base}${/\/v\d+$/.test(base) ? "" : "/v1"}/chat/completions`;
-}
 
 // The request both backends are sent: a JSON body, posted.
 function jsonPost(payload: unknown, signal: AbortSignal, headers: Record<string, string> = {}): RequestInit {
@@ -1403,6 +1431,7 @@ async function requestCustomMessageNow(
   });
   const facts = templateFacts.get(routeKey);
   const steadyThinking = Boolean(tools?.length) && facts?.thinkingLeads === true;
+  const thinkingBudget = options.thinking === true ? thinkingBudgetTokens(serverEnv("DM_THINKING_BUDGET")) : 0;
   const requestPayload: Record<string, unknown> = viaResponses
     ? responsesPayload({
         model: resolvedModel,
@@ -1441,12 +1470,32 @@ async function requestCustomMessageNow(
             ? { chat_template_kwargs: { enable_thinking: true }, ...(options.thinking === true ? {} : { reasoning_budget_tokens: 0 }) }
             : { chat_template_kwargs: { enable_thinking: options.thinking === true } }
           : {}),
+        // A call that thinks is given a budget, with the words that end the
+        // thought: a server that takes it (llama-server) goes on to the
+        // answer in the same call, nothing read again. Only where the
+        // template has a thinking switch: one that thinks by effort is held
+        // by its effort, and its server's own budget is left as its owner
+        // set it.
+        ...(caps.allowTemplateKwargs && thinkingBudget > 0 && reasoningKnobs.get(routeKey) === "switch"
+          ? { reasoning_budget_tokens: thinkingBudget, reasoning_budget_message: DECIDE_NOW_MESSAGE }
+          : {}),
         // The last chunk of a stream carries the token counts only when
         // asked (OpenAI, llama-server, vLLM, LM Studio and OpenRouter all
         // honour it); a backend that rejects the field names it in its 400
         // and the retry drops it (DROPPABLE_PARAMS).
         ...(onDelta ? { stream: true, stream_options: { include_usage: true } } : {}),
       };
+
+  // The reply's shape, where the call gave one. Never beside tools: a call
+  // that may call a tool is not all JSON.
+  if (options.jsonSchema && !tools?.length) {
+    const { name, schema } = options.jsonSchema;
+    if (viaResponses) {
+      requestPayload.text = { format: { type: "json_schema", name, schema, strict: true } };
+    } else {
+      requestPayload.response_format = { type: "json_schema", json_schema: { name, schema, strict: true } };
+    }
+  }
 
   if (!viaResponses) {
     // The output cap, under whichever name this backend takes. Dropping
@@ -1521,7 +1570,7 @@ async function requestCustomMessageNow(
   const requestTimeout = createRequestTimeout(timeoutMs);
   const shown: StreamShown = { any: false };
   const guardedDelta = guardStreamDelta(onDelta, requestTimeout.cancel, shown);
-  const guardedReasoning = guardReasoningDelta(Boolean(onDelta), requestTimeout.cancel, shown, options.reasoningBudgetChars);
+  const guardedReasoning = guardReasoningDelta(Boolean(onDelta), requestTimeout.cancel, shown, reasoningCap(options, caps.kind === "local"));
   let upstream: Response;
   try {
     const headers: Record<string, string> = {};
@@ -1532,6 +1581,10 @@ async function requestCustomMessageNow(
       // OpenRouter credits a request to the app these two headers name.
       headers["HTTP-Referer"] = serverEnv("OPENROUTER_APP_URL", "http://localhost:3000");
       headers["X-Title"] = serverEnv("OPENROUTER_APP_TITLE", "Open Game Master");
+    }
+    if (caps.kind === "trustedrouter") {
+      // The app's name and nothing about this server: no address is sent.
+      headers["X-Title"] = "Open Game Master";
     }
     upstream = await fetchBackend(endpoint, jsonPost(requestPayload, requestTimeout.signal, headers));
   } catch (error) {
@@ -1640,7 +1693,12 @@ async function requestCustomMessageNow(
     // host that refuses presence_penalty and chat_template_kwargs answered
     // before they were sent, and spending the last drops on them left it
     // refusing every turn after.
-    const offending = unsupportedParamFromError(text);
+    // A schema the backend would not take, said in its own words rather
+    // than by naming the field (llama.cpp: "JSON schema conversion failed",
+    // a grammar that will not parse): the same drop.
+    const schemaField = viaResponses ? "text" : "response_format";
+    const schemaRefused = requestPayload[schemaField] !== undefined && !dropped.has(schemaField) && /response_format|json[_ ]schema|grammar/i.test(text.slice(0, 4000));
+    const offending = unsupportedParamFromError(text) ?? (schemaRefused ? schemaField : null);
     const cappedDrops = [...dropped].filter((field) => !ATTRIBUTION_PARAMS.has(field)).length;
     if (offending && !dropped.has(offending) && (ATTRIBUTION_PARAMS.has(offending) || cappedDrops < 3)) {
       console.warn(
@@ -1745,7 +1803,7 @@ async function requestCustomMessageNow(
       };
       return onDelta ? result : cutWholeReply(result, options);
     } catch (error) {
-      if (error instanceof ReasoningBudgetError) return requestCustomMessageNow(baseUrl, model, apiKey, messages, withoutThinking(options));
+      if (error instanceof ReasoningBudgetError) return decided(await requestCustomMessageNow(baseUrl, model, apiKey, toldToDecide(messages), withoutThinking(options)));
       if (error instanceof ReasoningLoopError) {
         const again = afterReasoningLoop(options);
         return again ? requestCustomMessageNow(baseUrl, model, apiKey, messages, again) : repeatedStreamResult(new StreamRepetitionError(null), options);
@@ -1818,7 +1876,7 @@ async function requestCustomMessageNow(
         }
       }, noteJobProgress);
     } catch (error) {
-      if (error instanceof ReasoningBudgetError) return requestCustomMessageNow(baseUrl, model, apiKey, messages, withoutThinking(options));
+      if (error instanceof ReasoningBudgetError) return decided(await requestCustomMessageNow(baseUrl, model, apiKey, toldToDecide(messages), withoutThinking(options)));
       if (error instanceof ReasoningLoopError) {
         const again = afterReasoningLoop(options);
         return again ? requestCustomMessageNow(baseUrl, model, apiKey, messages, again) : repeatedStreamResult(new StreamRepetitionError(null), options);
@@ -1959,13 +2017,16 @@ async function requestLocalMessageNow(
 
   if (tools?.length) {
     requestPayload.tools = tools;
+  } else if (options.jsonSchema) {
+    // Ollama's structured outputs: the schema itself is the format.
+    requestPayload.format = options.jsonSchema.schema;
   }
 
   const timeoutMs = resolveTextTimeoutMs(options.timeoutMs, "LOCAL_TEXT_TIMEOUT_MS", TEXT_TIMEOUT_MS.local);
   const requestTimeout = createRequestTimeout(timeoutMs);
   const shown: StreamShown = { any: false };
   const guardedDelta = guardStreamDelta(onDelta, requestTimeout.cancel, shown);
-  const guardedReasoning = guardReasoningDelta(Boolean(onDelta), requestTimeout.cancel, shown, options.reasoningBudgetChars);
+  const guardedReasoning = guardReasoningDelta(Boolean(onDelta), requestTimeout.cancel, shown, reasoningCap(options, true));
   let upstream: Response;
   try {
     upstream = await fetchBackend(`${baseUrl}/api/chat`, jsonPost(requestPayload, requestTimeout.signal));
@@ -1995,6 +2056,12 @@ async function requestLocalMessageNow(
     // Some local models lack a tool-call template; retry the turn without tools.
     if (tools?.length && /does not support tools/i.test(text)) {
       return requestLocalMessage(model, messages, { ...options, tools: undefined });
+    }
+
+    // An Ollama from before structured outputs takes only the word "json"
+    // there and refuses a schema: the call goes again as it always went.
+    if (requestPayload.format !== undefined && /format|schema/i.test(text.slice(0, 4000))) {
+      return requestLocalMessage(model, messages, { ...options, jsonSchema: undefined });
     }
 
     // A model with no thinking channel refuses the think field: asked again
@@ -2047,7 +2114,7 @@ async function requestLocalMessageNow(
         localUsage = ollamaUsage(record) ?? localUsage;
       }, noteJobProgress);
     } catch (error) {
-      if (error instanceof ReasoningBudgetError) return requestLocalMessageNow(requestedModel, messages, withoutThinking(options));
+      if (error instanceof ReasoningBudgetError) return decided(await requestLocalMessageNow(requestedModel, toldToDecide(messages), withoutThinking(options)));
       if (error instanceof ReasoningLoopError) {
         const again = afterReasoningLoop(options);
         return again ? requestLocalMessageNow(requestedModel, messages, again) : repeatedStreamResult(new StreamRepetitionError(null), options);

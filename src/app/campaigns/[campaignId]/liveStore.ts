@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { mergeLines, normalizeSpokenLines, type SpokenLine } from "@/lib/dm/speech";
 
 // The two fastest-moving values on the table, kept outside the campaign
 // reducer. A narration flush lands every 75 ms while the DM talks and the
@@ -46,6 +47,11 @@ export function createValueStore<T>(initial: T): ValueStore<T> {
 export type VoiceSpeaking = { userId: string; at: number } | null;
 
 export const dmDraftStore = createValueStore("");
+// Who speaks the draft's quoted lines, as far as its words have said (the
+// `lines` of dm_delta, src/lib/dm/draft-speech.ts). An older server sends
+// none, and its draft reads as plain prose until the passage lands.
+const NO_LINES: readonly SpokenLine[] = [];
+export const dmDraftLinesStore = createValueStore<readonly SpokenLine[]>(NO_LINES);
 // The seq the streaming passage will be written at, once a player's message
 // arrived while it was on screen (src/lib/dm/narration-slot.ts, issue 68):
 // the draft bubble sits there, above that reply, instead of below it. Null
@@ -53,9 +59,23 @@ export const dmDraftStore = createValueStore("");
 export const dmDraftSeqStore = createValueStore<number | null>(null);
 export const voiceSpeakingStore = createValueStore<VoiceSpeaking>(null);
 
-export function appendDmDraft(text: string) {
+// The dice cards of the turn so far, and where in the draft they stand: before
+// the words of the call that tells them (the `rolls` of dm_delta).
+export type DraftRolls = { at: number; ids: readonly string[] };
+export const dmDraftRollsStore = createValueStore<DraftRolls | null>(null);
+
+export function appendDmDraft(text: string, lines?: unknown, rolls?: unknown) {
+  const spoken = normalizeSpokenLines(lines);
+  if (spoken.length) {
+    dmDraftLinesStore.set(mergeLines(dmDraftLinesStore.get(), spoken));
+  }
+  const ids = Array.isArray(rolls) ? rolls.filter((id): id is string => typeof id === "string") : [];
+  if (ids.length) {
+    dmDraftRollsStore.set({ at: dmDraftStore.get().length, ids });
+  }
   if (text) {
-    dmDraftStore.set(dmDraftStore.get() + text);
+    // A page opened mid-turn joins at the next call's paragraph break.
+    dmDraftStore.set(dmDraftStore.get() ? dmDraftStore.get() + text : text.trimStart());
   }
 }
 
@@ -63,11 +83,15 @@ export function appendDmDraft(text: string) {
 // dm_draft_reset): the draft becomes the narration it kept, possibly none.
 // Where the passage will be written is unchanged.
 export function replaceDmDraft(text: string) {
+  // The next call's words bring the cards again.
+  dmDraftRollsStore.set(null);
   dmDraftStore.set(text);
 }
 
 export function clearDmDraft() {
   dmDraftStore.set("");
+  dmDraftLinesStore.set(NO_LINES);
+  dmDraftRollsStore.set(null);
   dmDraftSeqStore.set(null);
 }
 
@@ -79,8 +103,46 @@ export function setVoiceSpeaking(speaking: VoiceSpeaking) {
   voiceSpeakingStore.set(speaking);
 }
 
+// The passage that took the draft's place. Its words were already on screen,
+// so its row stands where the draft stood instead of fading in over it.
+let landedMessageId = "";
+
+export function wasStreamed(messageId: string): boolean {
+  return messageId === landedMessageId;
+}
+
+// Told just before words on screen are drawn again (the draft becoming its
+// message, a passage finding a speaker or its translation), while the page
+// still shows them as they were: the transcript notes where the reader is
+// (useReadingPlace.ts). `landing` is the message the draft becomes, if it does.
+const redrawListeners = new Set<(landing: string) => void>();
+
+export function onPassageRedraw(listener: (landing: string) => void): () => void {
+  redrawListeners.add(listener);
+  return () => {
+    redrawListeners.delete(listener);
+  };
+}
+
+export function announcePassageRedraw(landing = "") {
+  for (const listener of redrawListeners) {
+    listener(landing);
+  }
+}
+
+export function landDmDraft(messageId: string) {
+  if (dmDraftStore.get().trim()) {
+    landedMessageId = messageId;
+    announcePassageRedraw(messageId);
+  }
+  clearDmDraft();
+}
+
 export function resetLiveStores() {
+  landedMessageId = "";
   dmDraftStore.set("");
+  dmDraftLinesStore.set(NO_LINES);
+  dmDraftRollsStore.set(null);
   dmDraftSeqStore.set(null);
   voiceSpeakingStore.set(null);
 }
@@ -92,6 +154,26 @@ const serverSpeaking = (): VoiceSpeaking => null;
 // The DM's passage as it streams in. Empty between turns.
 export function useDmDraft(): string {
   return useSyncExternalStore(dmDraftStore.subscribe, dmDraftStore.get, serverDraft);
+}
+
+const serverDraftLines = (): readonly SpokenLine[] => NO_LINES;
+
+// Who speaks the lines of it so far.
+export function useDmDraftLines(): readonly SpokenLine[] {
+  return useSyncExternalStore(dmDraftLinesStore.subscribe, dmDraftLinesStore.get, serverDraftLines);
+}
+
+const serverDraftRolls = (): DraftRolls | null => null;
+
+// The draft as the passage it becomes, its dice cards marked where they stand.
+export function useDmDraftContent(): string {
+  const text = useDmDraft();
+  const rolls = useSyncExternalStore(dmDraftRollsStore.subscribe, dmDraftRollsStore.get, serverDraftRolls);
+  if (!text || !rolls) {
+    return text;
+  }
+  const marks = rolls.ids.map((id) => `[roll:${id}]`).join("\n");
+  return `${text.slice(0, rolls.at)}\n\n${marks}\n\n${text.slice(rolls.at)}`.trimStart();
 }
 
 // Where the streaming passage sits in the transcript; null for the bottom.

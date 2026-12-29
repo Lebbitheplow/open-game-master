@@ -149,6 +149,9 @@ export const worldPackSchema = z.object({
   // The sky the world mostly lives under (src/lib/srd/weather.ts CLIMATES).
   // Absent means the base genre's.
   climate: packClimateSchema.optional(),
+  // A world built on Level Up Advanced 5e starts its campaigns with the Level
+  // Up add-on on (createCampaign); the table can still switch it off.
+  levelUp: z.boolean().optional(),
   // The lands of a world of more than one (issue 1352,
   // src/lib/worlds/pack-realms.ts): the first is where a campaign starts,
   // the rest wait undiscovered. Empty for a world of one land.

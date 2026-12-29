@@ -182,6 +182,17 @@ export type SpellMech = {
     // The condition's name carries the slot's bonus (Magic Weapon: +1, +2
     // from a 4th level slot, +3 from a 6th): [slot level, variant] pairs.
     bySlot?: Array<[number, string]>;
+    // The caster is one of those it reaches, named or not (Wind Walk: "you
+    // and up to ten willing creatures"), and counts among `targets`.
+    withCaster?: boolean;
+    // A spell of range Self that picks its creatures around the caster (Holy
+    // Aura, Pass without Trace: "within 30 feet of you"): how far, asked as
+    // it is cast and not after.
+    withinFeet?: number;
+    // "This spell immediately ends if you cast it again before its duration
+    // ends" (Foresight): a new casting takes the earlier one off whoever
+    // holds it.
+    onlyLatest?: boolean;
   };
   aura?: SpellAura;
   // Dice the prose cannot be read for (a garbled upcast line): the base
@@ -238,6 +249,12 @@ export type SpellMech = {
   // Flaming Sphere), or nothing of the caster's (Moonbeam, Cloudkill: it
   // happens on the creature's turn).
   repeat?: "action" | "bonus" | "free";
+  // A creature that saved against the casting is not its target again
+  // (Eyebite): src/lib/dm/spell-withstood.ts.
+  sparesSaved?: boolean;
+  // The lowest slot a Dispel Magic ends the spell from, with no check that
+  // could do it for a lower one (Imprisonment: 9th): src/lib/dm/dispel.ts.
+  dispelLevel?: number;
   // What that later effect deals by itself, whatever slot the spell was cast
   // from, with no attack roll (Witch Bolt's beam): src/lib/dm/witch-bolt.ts.
   repeatDice?: string;

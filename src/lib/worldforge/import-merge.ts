@@ -1,5 +1,6 @@
 import { LIMITS, newId, type Entry, type Origin, type WorldDoc, type YearValue } from "./model";
 import { textKey } from "../language/text-logic";
+import { joinSilences, moveSilences, type Silence } from "./silence";
 
 // A world brought in again: a WorldForge file imported a second time, or a
 // workshop copied into a campaign again. Audit findings WF-03 and WF-04.
@@ -36,6 +37,7 @@ const VALUE_WORDS: Record<string, string> = {
   note: "note",
   article: "article",
   hiddenTruth: "hidden truth",
+  say: "line on how to say the name",
   canon: "canon setting",
   typeId: "type",
   folderId: "folder",
@@ -205,6 +207,16 @@ export function remapIds(incoming: Pick<WorldDoc, ImportSlice>, plan: IdPlan): P
   };
 }
 
+// The World Health silences an import brings (silence.ts), added to the
+// document's own. `incoming` already names this world's entries (remapDoc);
+// the event or secret one is about is moved to the id the plan gave that
+// row here. They are added and never taken away: one this world left is
+// its own choice, and one about a finding this world does not have is
+// forgotten the next time the world is read (src/lib/db/world-forge.ts).
+export function mergeSilences(doc: WorldDoc, incoming: readonly Silence[], plan: IdPlan) {
+  doc.silences = joinSilences(doc.silences, moveSilences(incoming, (ref) => ref, (slice, id) => plan[slice].get(id) ?? null), LIMITS.silences);
+}
+
 // An entry's folder and the calendars its year fields count in, moved.
 export function remapEntryIds(entry: Entry, plan: IdPlan): Entry {
   const fields = Object.fromEntries(
@@ -219,8 +231,8 @@ export function remapEntryIds(entry: Entry, plan: IdPlan): Entry {
 // realm whose Region it opens are this campaign's own
 // (src/lib/db/atlas-region.ts; realm ids mean nothing in another campaign):
 // a new row brings them, and a later import neither compares nor
-// overwrites them.
-const LOCAL_ONLY = new Set(["id", "role", "regionRealm", "frame", "regionLink", "opensRealm"]);
+// overwrites them. So are the characters a secret was told to.
+const LOCAL_ONLY = new Set(["id", "role", "regionRealm", "frame", "regionLink", "opensRealm", "toldTo"]);
 const withoutId = (row: Row): Record<string, unknown> => Object.fromEntries(Object.entries(row).filter(([key]) => !LOCAL_ONLY.has(key)));
 
 export type RowMerge = { added: number; updated: number; conflicts: string[]; pending: Array<{ origin: string; key: string; source: string }> };
@@ -244,6 +256,12 @@ export function mergeSliceRows(doc: WorldDoc, slice: ImportSlice, rows: Row[], s
       return;
     }
     const mine = withoutId(own[at]);
+    // When and in which entry a secret was told is this table's own play too:
+    // beside an import that has told nobody it is no clash to report.
+    if (!values.revealedAs) {
+      delete mine.revealedAt;
+      delete mine.revealedAs;
+    }
     const prior = origins[key]?.from === from ? origins[key] : undefined;
     const merged = mergeValues(prior, mine, values);
     if (Object.keys(merged.take).length) {

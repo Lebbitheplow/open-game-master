@@ -43,7 +43,8 @@ globalThis.__odmEmbedderPromise = Promise.resolve((texts) =>
 
 const reopening = process.argv[2] === "--reopen";
 
-const { getDatabase, nowIso, repairWorkshopDmSeats } = await import("../src/lib/db/core.ts");
+const { getDatabase, nowIso } = await import("../src/lib/db/core.ts");
+const { repairWorkshopDmSeats } = await import("../src/lib/db/schema/backfills.ts");
 const db = getDatabase();
 
 // ---- child mode: the upgrade path ----

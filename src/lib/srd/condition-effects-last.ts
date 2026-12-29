@@ -32,6 +32,16 @@ export const LAST_CONDITION_EFFECTS: ConditionEffectRow[] = [
     seesInvisible: true,
   },
   {
+    id: "comprehend_languages",
+    match: ["comprehend languages"],
+    summary: "Comprehend Languages: they understand any language they hear and read any they touch, but speak only their own.",
+  },
+  {
+    id: "tongues",
+    match: ["tongues"],
+    summary: "Tongues: they understand any language they hear, and any creature that knows a language understands them.",
+  },
+  {
     id: "true_seeing",
     match: ["true seeing"],
     summary: "True Seeing: truesight 120 feet: they see invisible creatures and into magical darkness.",
@@ -60,6 +70,18 @@ export const LAST_CONDITION_EFFECTS: ConditionEffectRow[] = [
     noAction: true,
     noAttacks: true,
     noCasting: true,
+  },
+  {
+    id: "imprisoned_chaining",
+    match: ["imprisoned (chaining)"],
+    summary: "Imprisonment (chaining): chains hold it where it stands; it cannot move or be moved by any means until the spell ends.",
+    noMove: true,
+  },
+  {
+    id: "imprisoned_slumber",
+    match: ["imprisoned (slumber)"],
+    summary: "Imprisonment (slumber): asleep, and it cannot be awoken until the spell ends.",
+    noAction: true,
   },
   {
     id: "insane_contact",

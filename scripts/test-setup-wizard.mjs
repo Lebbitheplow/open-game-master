@@ -116,6 +116,7 @@ try {
 
   await test("a pasted key names its provider when it can", () => {
     assert.equal(logic.providerForKey("sk-or-v1-abcdef0123456789abcdef"), "openrouter");
+    assert.equal(logic.providerForKey("sk-tr-v1-abcdef0123456789abcdef"), "trustedrouter");
     assert.equal(logic.providerForKey("sk-proj-abcdefghijklmnop0123"), "openai");
     assert.equal(logic.providerForKey("sk-abcdefghijklmnopqrstu"), "openai");
     assert.equal(logic.providerForKey("gsk_whatever"), null);
@@ -129,6 +130,8 @@ try {
   await test("a pasted key moves the pick only away from a provider whose keys say whose they are", () => {
     assert.equal(logic.keySwitch("openai", "sk-or-v1-abcdef0123456789abcdef"), "openrouter");
     assert.equal(logic.keySwitch("openrouter", "sk-proj-abcdefghijklmnop0123"), "openai");
+    assert.equal(logic.keySwitch("openai", "sk-tr-v1-abcdef0123456789abcdef"), "trustedrouter");
+    assert.equal(logic.keySwitch("trustedrouter", "sk-tr-v1-abcdef0123456789abcdef"), null);
     assert.equal(logic.keySwitch("openai", "gsk_abcdefghijklmnop0123"), "groq");
     assert.equal(logic.keySwitch("openai", "sk-proj-abcdefghijklmnop0123"), null);
     assert.equal(logic.keySwitch("deepseek", "sk-abcdefghijklmnopqrstu"), null);
@@ -138,6 +141,7 @@ try {
   await test("a saved storyteller address reads back as its provider", () => {
     assert.equal(logic.storySourceForUrl("https://api.openai.com/v1"), "openai");
     assert.equal(logic.storySourceForUrl("https://openrouter.ai/api/v1"), "openrouter");
+    assert.equal(logic.storySourceForUrl("https://api.trustedrouter.com/v1"), "trustedrouter");
     assert.equal(logic.storySourceForUrl("https://api.groq.com/openai/v1"), "groq");
     assert.equal(logic.storySourceForUrl("https://api.deepseek.com/v1"), "deepseek");
     assert.equal(logic.storySourceForUrl("https://api.x.ai/v1"), "xai");
@@ -148,6 +152,12 @@ try {
     for (const provider of logic.KEY_PROVIDERS.filter((entry) => entry.baseUrl)) {
       assert.equal(logic.normalizeBaseUrl(provider.baseUrl), provider.baseUrl, provider.id);
       assert.equal(logic.storySourceForUrl(provider.baseUrl), provider.id, provider.id);
+    }
+    // The page where a key is made is linked as it is: no provider's link
+    // carries a tag that tells it who sent the reader.
+    for (const provider of logic.KEY_PROVIDERS.filter((entry) => entry.keyUrl)) {
+      const link = new URL(provider.keyUrl);
+      assert.equal(link.search + link.hash, "", provider.id);
     }
     assert.equal(logic.KEY_PROVIDERS.at(-1).id, "other");
   });

@@ -15,8 +15,9 @@ import { rowIcon } from "@/app/workshop/kit";
 import { LoadFailed, PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
 import { readLoad, readWrite, useLoadStatus } from "@/lib/load-state";
 import { DraftPregensCard } from "@/app/workshop/party/DraftPregens";
+import type { ClassEntry } from "@/lib/schemas/sheet";
 import type { TargetParty } from "@/lib/workshop/kind";
-import { classDisplayNameFor, speciesNameFor } from "@/lib/characters/class-words";
+import { classAndSubclassWords, classDisplayNameFor, speciesNameFor } from "@/lib/characters/class-words";
 import { useLocale, useT } from "@/lib/locale";
 import type { Locale } from "@/lib/messages-logic";
 import { translate } from "@/lib/messages-logic";
@@ -37,6 +38,7 @@ type Pregen = {
   subclass: string;
   background: string;
   level: number;
+  sheet?: { classes?: ClassEntry[] };
   // Ticked: players joining a table made from this workshop may take it.
   offered?: boolean;
   // Drafted by the AI DM and not edited since (src/lib/dm/pregen-draft.ts).
@@ -60,14 +62,13 @@ const faceOf = (character: Pregen) => ({
 // name, as the table's cards read them — in the reader's language where the
 // official-name maps carry it; the row printed their ids.
 export function describePregen(
-  character: Pick<Pregen, "level" | "race" | "class" | "subclass">,
+  character: Pick<Pregen, "level" | "race" | "class" | "subclass" | "sheet">,
   t?: (key: string, vars?: Record<string, string | number>) => string,
   locale: Locale = "en",
 ): string {
-  const parts = [speciesNameFor(character, locale), classDisplayNameFor(character.class, locale)];
-  if (character.subclass) {
-    parts.push(`(${character.subclass})`);
-  }
+  // With more than one class, each one's levels and its own subclass.
+  const calling = classAndSubclassWords({ ...character, classes: character.sheet?.classes }, (id) => classDisplayNameFor(id, locale));
+  const parts = [speciesNameFor(character, locale), calling];
   const say = t ?? ((key: string, vars?: Record<string, string | number>) => translate("en", key, vars));
   return say("Level {level} {parts}", { level: character.level, parts: parts.filter(Boolean).join(" ") });
 }

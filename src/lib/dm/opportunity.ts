@@ -8,7 +8,7 @@ import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { getActiveEncounter, getEnemy, listEnemies, saveEncounter } from "@/lib/db/encounters";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
-import { sideOf } from "@/lib/dm/combatant";
+import { nerveBroken, sideOf } from "@/lib/dm/combatant";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { enemiesStrikeWalker } from "@/lib/dm/opportunity-sides";
 import { echoTokens } from "@/lib/dm/mt-fb-echo";
@@ -128,7 +128,7 @@ export { entersReachAt, leavesReachAt };
 // it (attack-light.ts sensesReaching, the rule every sight check reads).
 // `at` is the tile the leaver left the reach from (opportunity-strike.ts
 // opportunitySight).
-const unseenBy = (encounterId: string, viewer: { id: string; conditions: string[]; senses: Senses }, seen: { id: string; conditions: string[] }, at: XY) =>
+export const unseenBy = (encounterId: string, viewer: { id: string; conditions: string[]; senses: Senses }, seen: { id: string; conditions: string[] }, at: XY) =>
   Boolean(sightBlockedBy(viewer.conditions, seen.conditions, sensesReaching(encounterId, { refId: viewer.id, senses: viewer.senses }, { refId: seen.id, at })));
 
 // Dodge is lost with the dodger's speed (SRD 5.1, Dodge): a grappled or
@@ -148,7 +148,7 @@ export function withLiveDodge(conditions: string[]): string[] {
 // theirs while they wear it, read from the form's block). Before this a
 // pteranodon swooping off the fighter was struck as any walker was, and so
 // was a druid flying off as an owl.
-function fliesBy(mapId: string, refId: string): boolean {
+export function fliesBy(mapId: string, refId: string): boolean {
   if (getTokenByRef(mapId, refId)?.movement !== "fly") {
     return false;
   }
@@ -204,6 +204,12 @@ export function resolveOpportunityAttacks(
     // A controlled mount makes no attack, an opportunity attack included
     // (issue 1055, ruling 2: enemy-riders.ts). Its rider still strikes.
     if (enemy.ledBy) {
+      continue;
+    }
+    // Its nerve broke: it runs or yields, and swings at nobody who walks
+    // away. The SRD's own creature that can only run, a turned one, has no
+    // reactions either.
+    if (nerveBroken(encounter, enemy)) {
       continue;
     }
     // The reacting side must be able to react (Shocking Grasp and Slow take
@@ -313,7 +319,7 @@ export function resolveOpportunityAttacks(
       targetAlert: holdsFeat(sheet, "Alert"),
     });
     const light = lightOnAttack(sight, { attacker: enemy.displayName, target: sheet.name });
-    const own = enemyOpportunityRiders(campaign.id, enemy);
+    const own = enemyOpportunityRiders(campaign.id, enemy, attack);
     // Pack Tactics, as on its own turn (enemy-swing-odds.ts): an ally of the
     // creature, up and able, within 5 feet of the leaver where it left the
     // reach (SRD 5.1). The reaction's swing never read it, so a wolf beside

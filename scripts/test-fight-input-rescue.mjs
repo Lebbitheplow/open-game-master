@@ -216,7 +216,7 @@ console.log("ok: question naming no player's character -> narrated after 2 calls
 
 // The last call is sent with toolChoice "none"; a server that answers it with
 // a tool call anyway gets one more call, told that tools are closed. The
-// turn's tools stay in that call's prompt (src/lib/dm/turn.ts
+// turn's tools stay in that call's prompt (src/lib/dm/turn-context.ts
 // proseOnlyTools): a local narrator that read the prompt without them would
 // read it all again, and again on the next turn.
 const leak = await run("Tool call on the last call", Array(MAX_MODEL_CALLS).fill("ask"), { fight: false });

@@ -217,19 +217,21 @@ await test("Dark One's Own Luck: a check or a save, from a Fiend warlock's own u
   assert.equal(world.sheet(warlock.id).resources.dark_ones_own_luck.used, 1);
 });
 
-await test("A seat an agent plays rolls as it always did: it has no card to press.", async () => {
+await test("A seat an agent plays has no card to press: its held die is spent only on a roll it can carry.", async () => {
   const { createConnectionGrant } = await import("../src/lib/agents/grants.ts");
   const agent = world.addUser("agent");
   const seat = world.addHero({ user: agent, class: "fighter", level: 5, proficiencies: TRAINED });
   world.patch(seat.id, { conditions: ["bardic inspiration (d8)"] });
   const made = createConnectionGrant({ userId: agent.id, name: "seat", scopes: ["play"], campaignId: world.campaignId });
   assert.ok(!("error" in made), made.error);
-  world.dice(3, 6);
-  const out = await check({ characterId: seat.id });
-  world.clearDice();
-  assert.equal(out.ok, true, out.error);
-  assert.equal(open().length, 0);
-  assert.ok(!world.sheet(seat.id).conditions.includes("bardic inspiration (d8)"), "the die rides the roll, as it did");
+  for (const [faces, kept] of [[[3], true], [[19], true], [[12, 6], false]]) {
+    world.dice(...faces);
+    const out = await check({ characterId: seat.id });
+    world.clearDice();
+    assert.equal(out.ok, true, out.error);
+    assert.equal(open().length, 0);
+    assert.equal(world.sheet(seat.id).conditions.includes("bardic inspiration (d8)"), kept, `a d20 of ${faces[0]}`);
+  }
 });
 
 await test("A grant that cannot play is no agent in the seat: its person still gets the pause.", async () => {
@@ -411,7 +413,7 @@ await test("A halfling's Lucky trait holds no luck points, and a stored counter 
   assert.ok(sheet.features.some((feature) => feature.source === "race" && /^lucky/i.test(feature.name)), "the trait is on the sheet");
   assert.equal(sheet.resources.luck_points, undefined, "no points from the trait: this was the bug");
   // A row written before the fix keeps its counter until the boot resync,
-  // which drops it (src/lib/db/core.ts reads populateResources).
+  // which drops it (src/lib/db/sheet-resync.ts reads populateResources).
   const resynced = populateResources(sheet.features, 5, {}, { ...sheet.resources, luck_points: { max: 3, used: 1 } }, undefined, []);
   assert.equal(resynced.luck_points, undefined);
   assert.equal(populateResources(sheet.features, 5, {}, {}, undefined, ["Lucky"]).luck_points?.max, 3, "the feat still holds three");

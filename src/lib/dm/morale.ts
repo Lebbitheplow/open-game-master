@@ -17,11 +17,12 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getEncounter, getEnemy, listEnemies, setEnemyBroken, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { normalizeCreatureType } from "@/lib/bestiary/creature-type";
-import { sideOf, standingOn } from "@/lib/dm/combatant";
+import { foeRows, nerveBroken, standingOn } from "@/lib/dm/combatant";
 import { immuneToCondition } from "@/lib/dm/damage-logic";
 import { rollEnemySave } from "@/lib/dm/forced-save";
 import { isDefeated } from "@/lib/dm/knockout";
 import { moraleReport, moraleTest, sideBroken, type MoraleCreature } from "@/lib/dm/morale-logic";
+import { rallyLeader } from "@/lib/dm/rally-logic";
 import { saveSaid } from "@/lib/roll-parts";
 import { serverEnv } from "@/lib/server-env";
 import { isConditionNamed } from "@/lib/srd/feature-names";
@@ -45,6 +46,7 @@ const asCreature = (enemy: EncounterEnemy): MoraleCreature => ({
   maxHp: enemy.maxHp,
   standing: !isDefeated(enemy),
   broken: enemy.broken === true,
+  leads: enemy.leads === true,
   kind: normalizeCreatureType(enemy.stats.type),
   intelligence: enemy.stats.abilities?.int ?? null,
   fearless: immuneToCondition(enemy, "frightened"),
@@ -52,11 +54,10 @@ const asCreature = (enemy: EncounterEnemy): MoraleCreature => ({
 });
 
 // The side whose nerve is tested together: every enemy row fighting against
-// the party, fallen ones included. Not the ones fighting for the party (a
-// creature it dominates, an NPC at its side), and not a mount its rider
-// steers, which has no turn and no will of its own in the fight.
+// the party, fallen ones included (combatant.ts foeRows says who is left
+// out).
 export function moraleSide(encounter: Pick<Encounter, "id" | "sides">): EncounterEnemy[] {
-  return listEnemies(encounter.id).filter((enemy) => !enemy.ledBy && sideOf(encounter, "enemy", enemy.id, enemy) === "foe");
+  return foeRows(encounter, listEnemies(encounter.id));
 }
 
 // After a blow has landed on `struck` (each creature as it stood before): the
@@ -88,7 +89,12 @@ export function moraleAfterBlow(campaign: Campaign, turn: DmTurn, encounter: Enc
     }
     return [{ name: enemy.displayName, total: save.total, broke: !save.success }];
   });
-  return moraleReport(test, rolled, everyFoeBroken(encounter));
+  // Read again: the leader may be one of those who just rolled. One asleep
+  // calls nobody back, so it is not named.
+  const side = moraleSide(encounter).map(asCreature);
+  const leaderId = rallyLeader(side);
+  const rallier = side.find((creature) => creature.id === leaderId && !creature.asleep);
+  return moraleReport(test, rolled, everyFoeBroken(encounter), rallier?.name ?? null);
 }
 
 // Whether every enemy still standing against the party has broken. Not while
@@ -96,13 +102,6 @@ export function moraleAfterBlow(campaign: Campaign, turn: DmTurn, encounter: Enc
 // nerve the engine tests, and the GM was told to end a fight it was still in.
 export function everyFoeBroken(encounter: Encounter): boolean {
   return !standingOn(encounter.campaignId, encounter, "foe").some((foe) => foe.kind === "sheet") && sideBroken(moraleSide(encounter).map(asCreature));
-}
-
-// Whether a creature runs for its broken nerve. One a spell has since turned
-// to the party's side does as its new master bids: it was refused every
-// attack ordered of it, and ran from its own allies' enemies.
-export function nerveBroken(encounter: Pick<Encounter, "id" | "sides"> | null, enemy: EncounterEnemy): boolean {
-  return enemy.broken === true && Boolean(encounter) && sideOf(encounter!, "enemy", enemy.id, enemy) === "foe";
 }
 
 // The refusal of an attack, a spell or an ability by a creature whose nerve

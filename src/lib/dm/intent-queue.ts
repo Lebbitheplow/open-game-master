@@ -24,6 +24,9 @@ type MessageLike = {
   characterId: string | null;
   content: string;
   cardResolvedAt?: string;
+  // A line said out of turn in a fight (fight-aside-logic.ts) is nothing to
+  // adjudicate: it never joins the GM's list.
+  intent?: { aside?: boolean } | null;
 };
 
 export function queuedIntents(messages: MessageLike[], beatMessageIds: Iterable<string>): QueuedIntent[] {
@@ -39,6 +42,7 @@ export function queuedIntents(messages: MessageLike[], beatMessageIds: Iterable<
         message.authorType === "player" &&
         message.seq > answered &&
         !message.cardResolvedAt &&
+        !message.intent?.aside &&
         !message.content.startsWith("(ooc) "),
     )
     .sort((a, b) => a.seq - b.seq)

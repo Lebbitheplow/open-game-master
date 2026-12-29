@@ -69,7 +69,7 @@ function mapCorrection(row: CorrectionRow): TurnCorrection {
 }
 
 // A person narrates at this table (src/lib/dm/viewer.ts hasHumanDm, read
-// from the row as src/lib/db/core.ts reads it at boot).
+// from the row as src/lib/db/sheet-resync.ts reads it at boot).
 export function personRunsCampaign(campaignId: string): boolean {
   const row = getDatabase()
     .prepare(`SELECT human_dm_user_id, game_settings_json FROM campaigns WHERE id = ?`)

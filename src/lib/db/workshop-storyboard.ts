@@ -46,6 +46,9 @@ export type BoardResolver = {
   // Whether the WorldForge secret a card uses comes with this import or is
   // here already.
   secretHere: (id: string) => boolean;
+  // Who may read a place or history card's words here, and whether the
+  // source's own lore entry with those words is here already.
+  loreReading: (title: string, body: string) => { visibility: "party" | "dm"; here: boolean };
 };
 
 // The fight each fight card became, by id. The waypoints that name it read
@@ -158,13 +161,17 @@ export function writeStoryboardRows(
     ).map((row) => textKey(row.title)),
   );
   for (const entry of compiled.lore) {
-    if (!resolver.compiled("board-lore", entry.cardId)) {
+    // An imported book files its background as the GM's lore and as a card:
+    // the entry that came along is the one kept, and a card of words the
+    // players may not read never becomes a page they can.
+    const reading = resolver.loreReading(entry.title, entry.body);
+    if (!reading.here && !resolver.compiled("board-lore", entry.cardId)) {
       const id = crypto.randomUUID();
       db.prepare(
         `INSERT INTO lore_entries
-           (id, campaign_id, category, title, body, tags_json, pinned, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, '["storyboard"]', 0, ?, ?)`,
-      ).run(id, campaignId, entry.category, dedupeName(entry.title, loreTaken), entry.body, now, now);
+           (id, campaign_id, category, title, body, tags_json, pinned, visibility, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, '["storyboard"]', ?, ?, ?, ?)`,
+      ).run(id, campaignId, entry.category, dedupeName(entry.title, loreTaken), entry.body, reading.visibility === "dm" && entry.category === "history" ? 1 : 0, reading.visibility, now, now);
       resolver.record("board-lore", id, entry.cardId);
       written += 1;
     }

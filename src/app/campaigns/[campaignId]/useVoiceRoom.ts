@@ -23,6 +23,7 @@ import {
   type MicMode,
 } from "@/app/campaigns/[campaignId]/useVoicePrefs";
 import { openMic, registerOutput, releaseOutput, withMicGain } from "@/lib/audio-devices";
+import { armLevels, setVoiceLevel } from "@/lib/media-level";
 import { micOpen } from "@/lib/voice/turn-logic";
 import { startTranscriptCapture } from "@/app/campaigns/[campaignId]/transcript-capture";
 
@@ -46,11 +47,19 @@ function applyVolumes(
 ) {
   for (const [userId, element] of elements) {
     const peer = prefs.peers[userId] ?? DEFAULT_PEER_VOLUME;
-    element.volume = effectiveVolume(gains[userId] ?? 1, peer, prefs);
-    // volume alone would already silence them, but muted carries the intent
-    // separately, so a slider that happens to sit at zero and a deliberate
-    // mute stay distinguishable to the browser's own tab-audio indicator.
-    element.muted = silenced(peer, prefs.deafened);
+    // The level alone would already silence them, but the mute carries the
+    // intent separately, so a slider that happens to sit at zero and a
+    // deliberate mute stay distinguishable to the browser's own tab-audio
+    // indicator.
+    setVoiceLevel(element, effectiveVolume(gains[userId] ?? 1, peer, prefs), silenced(peer, prefs.deafened));
+  }
+}
+
+// The element a newer one for the same person replaces.
+function retireVoice(element: HTMLAudioElement | undefined) {
+  if (element) {
+    element.pause();
+    releaseOutput(element);
   }
 }
 
@@ -204,17 +213,16 @@ export function useVoiceRoom(
       // quiet on their first word.
       const prefs = readVolumePrefs();
       const peer = prefs.peers[params.producerUserId] ?? DEFAULT_PEER_VOLUME;
-      element.volume = effectiveVolume(
-        gainsRef.current[params.producerUserId] ?? 1,
-        peer,
-        prefs,
-      );
-      element.muted = silenced(peer, prefs.deafened);
       element.srcObject = new MediaStream([consumer.track]);
+      setVoiceLevel(
+        element,
+        effectiveVolume(gainsRef.current[params.producerUserId] ?? 1, peer, prefs),
+        silenced(peer, prefs.deafened),
+      );
       // A rejected autoplay would otherwise surface as an unhandled rejection;
       // the user gesture that opened the call normally satisfies the policy.
       void element.play().catch(() => {});
-      audioElementsRef.current.get(params.producerUserId)?.pause();
+      retireVoice(audioElementsRef.current.get(params.producerUserId));
       audioElementsRef.current.set(params.producerUserId, element);
       resumed.push(params.id);
     }
@@ -313,11 +321,10 @@ export function useVoiceRoom(
     element.autoplay = true;
     const prefs = readVolumePrefs();
     const peer = prefs.peers[userId] ?? DEFAULT_PEER_VOLUME;
-    element.volume = effectiveVolume(gainsRef.current[userId] ?? 1, peer, prefs);
-    element.muted = silenced(peer, prefs.deafened);
     element.srcObject = new MediaStream([track]);
+    setVoiceLevel(element, effectiveVolume(gainsRef.current[userId] ?? 1, peer, prefs), silenced(peer, prefs.deafened));
     void element.play().catch(() => {});
-    audioElementsRef.current.get(userId)?.pause();
+    retireVoice(audioElementsRef.current.get(userId));
     audioElementsRef.current.set(userId, element);
   }, []);
 
@@ -524,6 +531,7 @@ export function useVoiceRoom(
     if (joinedRef.current || status === "connecting") {
       return;
     }
+    armLevels();
     const blocked = micBlockReason();
     if (blocked) {
       setError(micBlockMessage(blocked));

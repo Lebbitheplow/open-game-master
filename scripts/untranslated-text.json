@@ -438,37 +438,12 @@
       "No such prepared encounter.",
       "Say how many heroes, their level and how hard the fight should be."
     ],
-    "app/api/campaigns/[campaignId]/dm/enemy-hp/route.ts": [
-      "Name the enemy and the hit points it now has.",
-      "That enemy is not in the fight running now."
-    ],
     "app/api/campaigns/[campaignId]/dm/initiative/route.ts": [
       "That is not an edit the order takes."
     ],
     "app/api/campaigns/[campaignId]/dm/invoke/route.ts": [
       "Pick an action to run.",
       "The adventure has not started yet."
-    ],
-    "app/api/campaigns/[campaignId]/dm/map-studio/paint/route.ts": [
-      "Invalid brush strokes.",
-      "That is not a shape this map knows.",
-      "That is not a shape this map knows."
-    ],
-    "app/api/campaigns/[campaignId]/dm/map-studio/route.ts": [
-      "Invalid map settings."
-    ],
-    "app/api/campaigns/[campaignId]/dm/maps/[mapId]/route.ts": [
-      "A workshop has no table to put a map on. Draw a prepared fight on it, then test that fight from Encounters.",
-      "Invalid map edit.",
-      "Invalid request.",
-      "That is not a shape this map knows.",
-      "That is not a shape this map knows.",
-      "That map is not in this library.",
-      "That map is not in this library.",
-      "That map is not in this library."
-    ],
-    "app/api/campaigns/[campaignId]/dm/maps/route.ts": [
-      "Invalid map."
     ],
     "app/api/campaigns/[campaignId]/dm/messages/[messageId]/image/route.ts": [
       "Only a GM passage can carry a picture.",
@@ -653,21 +628,9 @@
       "Say which die to roll.",
       "That entry has no die there to roll."
     ],
-    "app/api/campaigns/[campaignId]/lore/[entryId]/route.ts": [
-      "Invalid lore entry.",
-      "Lore entry not found.",
-      "Not an uploaded PDF.",
-      "Not an uploaded file."
-    ],
     "app/api/campaigns/[campaignId]/lore/preview/route.ts": [
       "Pick a turn, or write a line the players might say.",
       "That turn is no longer in the recent transcript. Pick another."
-    ],
-    "app/api/campaigns/[campaignId]/lore/route.ts": [
-      "Invalid lore entry.",
-      "Invalid lore entry.",
-      "Not an uploaded PDF.",
-      "Not an uploaded file."
     ],
     "app/api/campaigns/[campaignId]/members/me/route.ts": [
       "Invalid member update.",
@@ -731,7 +694,6 @@
       "There is no such realm in this campaign."
     ],
     "app/api/campaigns/[campaignId]/overworld/import/route.ts": [
-      "Hand over one or more GeoJSON files.",
       "There is no such realm in this campaign."
     ],
     "app/api/campaigns/[campaignId]/overworld/preview/route.ts": [
@@ -991,7 +953,6 @@
       "A level-up names the next level, {…}.",
       "No character passes level 20.",
       "Only a companion's portrait can be changed from here.",
-      "Only portrait, notes, backstory, personality, and hopes for the story can be changed here outside of a level-up. Ask the party lead to adjust other stats.",
       "{…} is already level {…}. {…}"
     ],
     "app/api/campaigns/[campaignId]/sheet/spells/route.ts": [
@@ -1170,10 +1131,6 @@
       "Only the Game Master can choose that voice.",
       "Pick a voice."
     ],
-    "app/api/campaigns/[campaignId]/world/ai/route.ts": [
-      "Only a person or a place in the Codex is painted from it.",
-      "That request is not one WorldForge knows."
-    ],
     "app/api/campaigns/[campaignId]/world/atlas/delete/route.ts": [
       "Name the map, pin or region.",
       "Name the map, pin or region."
@@ -1192,43 +1149,10 @@
       "Name the delete to undo.",
       "Name the delete to undo."
     ],
-    "app/api/campaigns/[campaignId]/world/bindings/route.ts": [
-      "Name a kind and a record.",
-      "Name a kind and a record.",
-      "Name a kind and a record."
-    ],
-    "app/api/campaigns/[campaignId]/world/entities/[ref]/battle-maps/route.ts": [
-      "No monster by that name at this table.",
-      "No such place in this world.",
-      "Only a place has battle maps and encounters.",
-      "That battle map is not one of this place's."
-    ],
     "app/api/campaigns/[campaignId]/world/entities/[ref]/encounter/route.ts": [
       "No such encounter here.",
       "No such entry or monster.",
       "That stat block is not linked to this entry."
-    ],
-    "app/api/campaigns/[campaignId]/world/entities/[ref]/kept/route.ts": [
-      "No such entry.",
-      "Say which value and what to do with it."
-    ],
-    "app/api/campaigns/[campaignId]/world/entities/[ref]/paint/route.ts": [
-      "No such entry.",
-      "No such entry.",
-      "No such picture for this entry.",
-      "That is not something Paint can do."
-    ],
-    "app/api/campaigns/[campaignId]/world/entities/[ref]/play/route.ts": [
-      "Name a faction or a home, and the link to use.",
-      "Name a faction or a home, and the link to use."
-    ],
-    "app/api/campaigns/[campaignId]/world/entities/[ref]/route.ts": [
-      "Expected the entry's fields to change.",
-      "No such entry.",
-      "No such entry."
-    ],
-    "app/api/campaigns/[campaignId]/world/entities/route.ts": [
-      "Expected the new entry's fields."
     ],
     "app/api/campaigns/[campaignId]/world/import/route.ts": [
       "That file is empty or too large.",
@@ -1254,12 +1178,6 @@
     ],
     "app/api/campaigns/[campaignId]/world/route.ts": [
       "Expected the slices to change."
-    ],
-    "app/api/campaigns/[campaignId]/world/secrets/[secretId]/reveal/route.ts": [
-      "A workshop has no party to tell. Reveal it from a campaign's World tab.",
-      "Only the Game Master can put a handout on every screen.",
-      "Write what the party learns: a title and the words they will read.",
-      "Write what the party learns: a title and the words they will read."
     ],
     "app/api/campaigns/join/cover/[code]/route.ts": [
       "Invalid invite code.",
@@ -2066,29 +1984,8 @@
       "Passive perception",
       "Skills"
     ],
-    "app/characters/[characterId]/edit/page.tsx": [
-      "Could not reach the server.",
-      "Deleting...",
-      "Discard this copy",
-      "{…} was not deleted. Check the connection and try again."
-    ],
     "app/characters/[characterId]/ready/page.tsx": [
-      "Portrait of {…}",
-      "{…}, placeholder portrait"
-    ],
-    "app/characters/builder/BackgroundKitSection.tsx": [
-      "{…} kit choice {…}"
-    ],
-    "app/characters/builder/CatalogBrowser.tsx": [
-      ". Search by name above for the rest.",
-      "Showing the first"
-    ],
-    "app/characters/builder/ContentPicker.tsx": [
-      "Could not reach the server to search. Type again to retry.",
-      "The content pack is not installed on this server, so there is nothing to search or browse. Whoever runs it can install it with: node scripts/import-open5e.mjs"
-    ],
-    "app/characters/builder/EquipmentSection.tsx": [
-      "Roll starting wealth ("
+      "Portrait of {…}"
     ],
     "app/characters/builder/LevelUpSheet.tsx": [
       "to"
@@ -2099,38 +1996,18 @@
     ],
     "app/characters/builder/RacialChoicesSection.tsx": [
       "Ability",
-      "Ability increase {…} (+{…})",
-      "Choose a skill or tool...",
-      "Choose a skill or tool...",
       "Choose a weapon...",
       "Expertise",
-      "Expertise: a skill or tool you are proficient in, its proficiency bonus doubled",
       "Skill",
       "Skill",
-      "Skill or tool proficiency {…}",
-      "Weapon proficiencies (",
-      "Weapon proficiency {…}",
       "increases ({…} to {…})",
-      "of your choice)",
-      "of your choice, in any mix)",
-      "or tool proficiencies (",
       "{…} abilities of your choice"
     ],
     "app/characters/builder/steps/BackgroundPanel.tsx": [
       "Skill"
     ],
-    "app/characters/builder/steps/ClassChoices.tsx": [
-      "Tap the info button on any one to read the spell.",
-      "asks for this. Each option gives your character what its card says.",
-      "{…} (pick 1)"
-    ],
     "app/characters/builder/steps/IdentityStep.tsx": [
       "Thornwick Ashvale"
-    ],
-    "app/characters/builder/steps/SpellsGearStep.tsx": [
-      "Swapped {…} out for {…}.",
-      "Your subclass's Spellcasting teaches {…}: choose it as one of your cantrips, then {…} if there is room.",
-      "{…} teaches one spell of level {…}, and {…} is yours. Remove it to choose {…}."
     ],
     "app/characters/new/page.tsx": [
       "Could not reach the server."
@@ -2432,36 +2309,6 @@
       "whole world",
       "{…} of the world"
     ],
-    "components/AboutDialog.tsx": [
-      ". This server runs",
-      "About",
-      "Asking the server...",
-      "Build",
-      "Built",
-      "Check again",
-      "Checked for updates",
-      "Commit",
-      "Copied",
-      "Copy details for a bug report",
-      "Copy these details",
-      "Could not ask this server what it is running.",
-      "Could not reach GitHub to look for a newer release.",
-      "Newer than the latest {…} ({…}).",
-      "Release notes",
-      "Report a problem",
-      "Something not working? Tell whoever runs this server.",
-      "This is the server you are connected to. The app's own version is in App settings.",
-      "This server does not look for new releases (ODM_UPDATE_CHECK is off).",
-      "This world runs inside the app, so it is updated by updating the app (App settings).",
-      "Up to date: {…} is the latest {…}.",
-      "Updating is done by whoever runs this server.",
-      "What is new in",
-      "beta",
-      "is out",
-      "on",
-      "release",
-      "stable release"
-    ],
     "components/AssistantLink.tsx": [
       "ChatGPT, Claude, Grok or Meta Muse (add as a custom connector, no sign-in)",
       "It keeps working when this world is shared again at a new address, and answers whenever it is shared.",
@@ -2546,9 +2393,7 @@
       "· server"
     ],
     "components/rulebook/RulebookContents.tsx": [
-      "(“SRD 5.1”) by Wizards of the Coast LLC, licensed under",
-      "CC-BY-4.0",
-      "This work includes material taken from the"
+      "CC-BY-4.0"
     ],
     "components/sheet/LoadBreakdown.tsx": [
       "{…}{…} lb"
@@ -2575,19 +2420,6 @@
       "Narrated",
       "Partly by hand"
     ],
-    "components/ui/Book.tsx": [
-      "Close the book",
-      "Earlier",
-      "Empty",
-      "Later",
-      "Nothing is written here yet.",
-      "{…} of {…}"
-    ],
-    "components/ui/ContentPick.tsx": [
-      "\". Try fewer letters.",
-      "Could not reach the server to search. Type again to retry.",
-      "Nothing matched \""
-    ],
     "components/ui/DateTimePicker.tsx": [
       "Hour"
     ],
@@ -2600,11 +2432,6 @@
     "components/ui/HotkeyOverlay.tsx": [
       "Every key has a button on screen; on a phone the buttons are the way in."
     ],
-    "components/ui/ImageLightbox.tsx": [
-      "Close image",
-      "Download image",
-      "Enlarge image: {…}"
-    ],
     "components/ui/Markdown.tsx": [
       "Nothing by this name yet",
       "Only the GM reads this",
@@ -2615,11 +2442,6 @@
     ],
     "components/ui/PromptDialog.tsx": [
       "Cancel"
-    ],
-    "components/ui/SelectionBar.tsx": [
-      "Clear selection",
-      "Selected: {…}",
-      "{…} selected"
     ],
     "components/ui/Sheet.tsx": [
       "Close"

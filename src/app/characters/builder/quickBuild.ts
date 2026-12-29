@@ -597,13 +597,28 @@ export function fillRound(ctx: FillContext): FillRound {
     }
   }
   const pickLevel = subclassLevelFor(klass.id);
-  // At the first class's own levels; a class taken after it picks its own
-  // subclass by hand (the quick build stays single-class, backlog F9).
+  // At the first class's own levels. A class taken after it picks its own
+  // subclass by hand in the whole build (the quick build stays single-class,
+  // backlog F9); the level-up sheet, which names it, has it filled below.
   if (pickLevel !== null && (derived.primaryLevel ?? derived.effectiveLevel) >= pickLevel && !fields.subclass.trim() && wants("subclass")) {
     const pick = (ctx.subclasses ?? []).find(Boolean) ?? subclassNamesFor(klass.id)[0];
     if (pick) {
       patch.subclass = pick;
       note("subclass", pick);
+    }
+  }
+  if (ctx.only?.includes("multiclass")) {
+    const picked: string[] = [];
+    const extraClasses = (fields.extraClasses ?? []).map((entry) => {
+      const reached = subclassLevelFor(entry.classId);
+      const pick = reached !== null && entry.level >= reached && !entry.subclass.trim() ? subclassNamesFor(entry.classId)[0] : undefined;
+      if (!pick) return entry;
+      picked.push(pick);
+      return { ...entry, subclass: pick };
+    });
+    if (picked.length) {
+      patch.extraClasses = extraClasses;
+      note("multiclass", picked.join(", "), ctx.t("Subclass"));
     }
   }
   // What the subclass's training leaves open (a Lore bard's three skills).

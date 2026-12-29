@@ -98,14 +98,16 @@ await test("The AI's enemy acts on its own turn: before the pointer reaches it, 
 });
 
 await test("The backstop's enemy picks a character it can see over a hidden one", async () => {
-  const { pickEnemyTarget } = await import("../src/lib/dm/encounter-logic.ts");
-  const picked = pickEnemyTarget({ x: 0, y: 0 }, [
-    { characterId: "near-hidden", ac: 10, position: { x: 1, y: 0 }, unseen: true },
-    { characterId: "far-seen", ac: 18, position: { x: 4, y: 0 } },
+  // The one ranking every turn the server plays asks (src/lib/dm/intent.ts).
+  const { rankAims } = await import("../src/lib/dm/intent.ts");
+  const goblin = { stats: { speed: "30 ft.", attacks: [] }, conditions: [] };
+  const [picked] = rankAims(goblin, { x: 0, y: 0 }, [
+    { id: "near-hidden", ac: 10, at: { x: 1, y: 0 }, unseen: true },
+    { id: "far-seen", ac: 18, at: { x: 4, y: 0 } },
   ]);
-  assert.equal(picked, "far-seen");
-  const onlyHidden = pickEnemyTarget({ x: 0, y: 0 }, [{ characterId: "near-hidden", ac: 10, position: { x: 1, y: 0 }, unseen: true }]);
-  assert.equal(onlyHidden, "near-hidden");
+  assert.equal(picked.id, "far-seen");
+  const [onlyHidden] = rankAims(goblin, { x: 0, y: 0 }, [{ id: "near-hidden", ac: 10, at: { x: 1, y: 0 }, unseen: true }]);
+  assert.equal(onlyHidden.id, "near-hidden");
 });
 
 // ---- "Play the rest for me" at a person's table ----

@@ -13,6 +13,7 @@ import { list, sub } from "@/app/workshop/homebrew/MechGroup";
 import { ChoiceOptionList } from "@/app/workshop/homebrew/ChoiceOptionList";
 import { addChip, rowIcon } from "@/app/workshop/kit";
 import type { Data } from "@/app/workshop/homebrew/draft";
+import { useTableLanguages } from "@/components/useTableLanguages";
 import { LANGUAGES, TOOL_PROFICIENCIES } from "@/lib/workshop/pickers";
 import { SKILL_IDS } from "@/lib/homebrew/item-magic-schema";
 import { DAMAGE_TYPES, damageTypeWord } from "@/lib/dm/damage-logic";
@@ -137,6 +138,7 @@ function Increases({ option, put }: { option: Data; put: (asi: Data | undefined)
 
 function OptionFields({ option, put, spells, speeds }: { option: Data; put: (next: Data) => void; spells: boolean; speeds: boolean }) {
   const t = useT();
+  const { languages } = useTableLanguages(LANGUAGES);
   const locale = useLocale();
   const field = (key: string, value: unknown) => put(withField(option, key, value));
   const optionName = String(option.name ?? "").trim() || t("this option");
@@ -180,7 +182,7 @@ function OptionFields({ option, put, spells, speeds }: { option: Data; put: (nex
       </div>
       <div className="col-span-2 space-y-1">
         <span className="text-[11px] text-stone-400">{t("Languages it speaks")}</span>
-        <ChipList items={list(option.languages)} onChange={(next) => field("languages", next)} options={LANGUAGES} labelFor={(value) => workshopChoiceLabel(value, LANGUAGES, t.locale)} prompt={t("Add a language")} max={L.languages} />
+        <ChipList items={list(option.languages)} onChange={(next) => field("languages", next)} options={languages} labelFor={(value) => workshopChoiceLabel(value, LANGUAGES, t.locale)} prompt={t("Add a language")} max={L.languages} />
       </div>
       <SelectField
         label={t("Breath weapon")}

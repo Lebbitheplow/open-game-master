@@ -2,6 +2,8 @@
 
 import { Copy, Link2, Move, Pencil, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { interpolate } from "@/lib/i18n/translate";
+import { useT } from "@/lib/locale";
 
 // The compact action bar above a selected object (docs/vtt-parity-
 // implementation-plan.md section 10.1): Edit, Move, Duplicate, Delete, and
@@ -28,6 +30,8 @@ export function SelectionBar({
   onClear: () => void;
   className?: string;
 }) {
+  const reader = useT();
+  const t = reader.locale === "zh" ? reader : interpolate;
   const buttons: Array<{ action: SelectionAction; label: string; icon: typeof Move; tone?: "danger" }> = [
     { action: "edit", label: "Edit", icon: Pencil },
     { action: "move", label: moving ? "Tap the new tile" : "Move", icon: Move },
@@ -39,14 +43,14 @@ export function SelectionBar({
   return (
     <div
       role="toolbar"
-      aria-label={`Selected: ${title}`}
+      aria-label={t("Selected: {title}", { title })}
       className={cn(
         "fx-pop flex flex-wrap items-center gap-1 rounded-lg border border-amber-700/60 bg-stone-950/95 px-2 py-1 shadow-elev-2",
         className,
       )}
     >
       <span className="mr-1 max-w-[12rem] truncate text-[11px] text-amber-200">
-        {count > 1 ? `${count} selected` : title}
+        {count > 1 ? t("{count} selected", { count }) : title}
       </span>
       {buttons
         .filter((button) => actions.includes(button.action))
@@ -68,14 +72,14 @@ export function SelectionBar({
               )}
             >
               <Icon className="size-3.5" />
-              <span className="hidden sm:inline">{button.label}</span>
+              <span className="hidden sm:inline">{t(button.label)}</span>
             </button>
           );
         })}
       <button
         type="button"
         onClick={onClear}
-        aria-label="Clear selection"
+        aria-label={t("Clear selection")}
         className="ml-auto flex size-10 items-center justify-center rounded-md text-stone-500 hover:text-stone-200"
       >
         <X className="size-3.5" />

@@ -117,7 +117,7 @@ export const SPECIES_SPEED_KEY = "\u0000species speeds";
 // ---- the table's workshop features with effects ----
 
 // The server reads the table's authors' entries (src/lib/db/table-uses.ts,
-// registered by src/lib/db/core.ts); the browser is handed the same in the
+// registered by src/lib/db/sheet-resync.ts); the browser is handed the same in the
 // campaign snapshot (`featureEffects`), one table at a time.
 let effectsReader: ((campaignId: string) => FeatureEffectTable) | null = null;
 const browserTables = new Map<string, FeatureEffectTable>();

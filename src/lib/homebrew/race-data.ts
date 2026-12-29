@@ -5,6 +5,7 @@ import { checkSpeciesSpells } from "@/lib/content/species-spells";
 import { speciesHoldsTrait } from "@/lib/srd/race-id";
 import { checkWorkshopUse } from "@/lib/srd/workshop-uses";
 import { readSpeciesSpeeds } from "@/lib/homebrew/species-speeds";
+import { LANGUAGE_NAME_MAX } from "@/lib/schemas/sheet";
 import { textKey } from "@/lib/language/text-logic";
 import { hasSpeciesPictures, readSpeciesPictures, SPECIES_APPEARANCE_MAX } from "@/lib/homebrew/species-pictures-logic";
 
@@ -72,12 +73,12 @@ export function normalizeRaceData(source: Raw, data: Raw & { desc: string }): { 
   // feet (src/lib/homebrew/species-speeds.ts).
   data.speed = { walk: clamp((source.speed as Raw | undefined)?.walk ?? source.speed, 5, 120, 30), ...readSpeciesSpeeds(source.speed) };
   // A list is the structured form (["Common", "Elvish"]); text is parsed.
-  const languageList = words(source.languages, 12, 30);
+  const languageList = words(source.languages, 12, LANGUAGE_NAME_MAX);
   data.languages = languageList ?? text(source.languages, 300);
   const bonus = clamp(source.bonusLanguages, 0, 4, 0);
   if (bonus) data.bonusLanguages = bonus;
   const languageChoice = (source.languageChoice ?? null) as Raw | null;
-  const languageFrom = words(languageChoice?.from, 12, 30);
+  const languageFrom = words(languageChoice?.from, 12, LANGUAGE_NAME_MAX);
   if (languageChoice && languageFrom) data.languageChoice = { count: clamp(languageChoice.count, 1, 3, 1), from: languageFrom };
   data.vision = text(source.vision, 120);
   data.asi = asiRows(source.asi);

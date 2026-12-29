@@ -2,9 +2,10 @@ import { seatHolds } from "@/lib/dice/held-rolls";
 import type { Campaign } from "@/lib/db/campaigns";
 import { cannotBeSurprised } from "@/lib/dm/surprise-guard";
 import { canSurprise } from "@/lib/dm/genre-b-surprise";
-import type { EncounterEnemy } from "@/lib/db/encounters";
+import { getLastFightEndTime, type EncounterEnemy } from "@/lib/db/encounters";
 import { recordRoll } from "@/lib/dm/roll-record";
-import { getSheetById } from "@/lib/db/sheets";
+import { getSheetById, patchSheet } from "@/lib/db/sheets";
+import { publishPersisted } from "@/lib/events";
 import { d20Expression } from "@/lib/dice";
 import { watchfulPassivePerception } from "@/lib/bestiary/enemy-numbers";
 import { passiveScore } from "@/lib/dm/check-tools";
@@ -16,7 +17,12 @@ import { initiativeWaits, rollCharacterD20 } from "@/lib/dm/character-roll";
 import { resolveRollExpression, type RollArgs } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { wordedDmRoll } from "@/lib/dm/roll-card";
-import { getRoll } from "@/lib/db/rolls";
+import { getRoll, latestRoll } from "@/lib/db/rolls";
+import { listRecentMessages } from "@/lib/db/messages";
+import { addSheetCondition } from "@/lib/dm/action-common";
+import { HIDDEN } from "@/lib/dm/combat-actions";
+import { isNarration } from "@/lib/dm/ooc-question";
+import { READY_FOR_THE_FIGHT } from "@/lib/srd/condition-effects";
 import { checkParts, checkSaid, foeCheckParts, initiativeParts, rollDecidesSurprise, rollSkill, saidCheckParts } from "@/lib/roll-parts";
 
 // What happens as a fight opens (SRD 5.1, Combat Step by Step): who is
@@ -222,4 +228,93 @@ export function rollOpeningInitiative(
     rolled.push(`${sheet.name} ${roll.total}`);
   }
   return { rolled, waiting, note };
+}
+
+// ---- what a hero did before the fight ----
+
+// How old a Stealth check from before the fight may be and still be the hide
+// the hero is in: no more than this many narrations back.
+const HIDE_NARRATIONS = 2;
+
+// A hide made before the fight carries into it (arc run F41, F184): Pip hid
+// behind the shelves with a Stealth of 17, the fight opened on the next
+// turn, and his first shot was rolled as from plain sight, with no advantage
+// and no Sneak Attack. Only the Hide action of a fight laid the `hidden`
+// state the attack reads. A hero whose latest roll is a Stealth check of
+// this scene that beats every foe's passive Perception starts hidden, as the
+// Hide action would leave them (combat-actions.ts hide). One the foes
+// surprised was not lying hidden, and one who rolled anything since, or
+// whose check was made in the last fight, or who let two narrations pass,
+// has moved on from the hiding place.
+// Returns a line for each, for the GM.
+export function carryHides(campaign: Campaign, foes: EncounterEnemy[], sheets: CharacterSheet[], surprisedIds: readonly string[]): string[] {
+  const watchers = foes.filter((enemy) => enemy.status === "alive");
+  if (!watchers.length) {
+    return [];
+  }
+  // A Keen sense sharpens the watch: +5 (statblock.ts watchfulPassivePerception).
+  const sharpest = Math.max(...watchers.map((enemy) => watchfulPassivePerception(enemy.stats)));
+  const narrations = listRecentMessages(campaign.id, 60).filter(isNarration);
+  // A Stealth check of an earlier fight (a contest with a foe, the Hide
+  // action) is that fight's, not a hiding place taken since.
+  const lastFight = Date.parse(getLastFightEndTime(campaign.id) ?? "") || 0;
+  const lines: string[] = [];
+  for (const stale of sheets) {
+    const sheet = getSheetById(stale.id) ?? stale;
+    if (sheet.currentHp <= 0 || surprisedIds.includes(sheet.id) || sheet.conditions.some((entry) => entry.toLowerCase() === HIDDEN)) {
+      continue;
+    }
+    const last = latestRoll(campaign.id, 80, (roll) => roll.characterId === sheet.id);
+    if (!last || last.kind !== "skill_check" || !rollSkill(last, ["stealth"]) || last.total < sharpest) {
+      continue;
+    }
+    const rolledAt = Date.parse(last.createdAt);
+    if (rolledAt <= lastFight) {
+      continue;
+    }
+    if (narrations.filter((line) => Date.parse(line.createdAt) > rolledAt).length > HIDE_NARRATIONS) {
+      continue;
+    }
+    addSheetCondition(campaign, sheet, HIDDEN, { rounds: 10 }, undefined, last.total);
+    lines.push(`${sheet.name} starts the fight hidden: their Stealth of ${last.total} from before it beats the foes' passive Perception (${sharpest}). Their first attack has advantage and reveals them; the server applies both.`);
+  }
+  return lines;
+}
+
+// A hero who was ready before the fight began (a shot readied on the door, a
+// weapon aimed) rolls initiative with advantage (arc run F141; the condition's
+// row in condition-effects.ts says why this and not the Ready action). Laid
+// before any initiative is rolled, so the server's roll, a player's own dice
+// and a roll the GM asks for later all read it, and their card says so. It
+// ends as their first turn starts. Nobody surprised was ready.
+// `named`: those the call names. One who took Ready before the fight
+// (object-actions.ts readyAction) holds the condition already and is told
+// with them. Returns everyone ready as the fight opens.
+export function readyForTheFight(campaign: Campaign, named: CharacterSheet[], surprisedIds: readonly string[], party: CharacterSheet[] = named): string[] {
+  const ready = new Set<string>();
+  const holds = (sheet: CharacterSheet) => sheet.conditions.some((entry) => entry.toLowerCase() === READY_FOR_THE_FIGHT);
+  for (const stale of named) {
+    const sheet = getSheetById(stale.id) ?? stale;
+    if (sheet.currentHp <= 0 || surprisedIds.includes(sheet.id)) {
+      continue;
+    }
+    addSheetCondition(campaign, sheet, READY_FOR_THE_FIGHT, { untilTurnOf: sheet.id }, "ready before the fight began");
+    ready.add(sheet.name);
+  }
+  for (const stale of party) {
+    const sheet = getSheetById(stale.id) ?? stale;
+    if (!holds(sheet)) {
+      continue;
+    }
+    if (sheet.currentHp <= 0 || surprisedIds.includes(sheet.id)) {
+      // Caught off guard after all: the readiness is gone with the surprise.
+      const cleared = patchSheet(sheet.id, { conditions: sheet.conditions.filter((entry) => entry.toLowerCase() !== READY_FOR_THE_FIGHT) });
+      if (cleared) {
+        publishPersisted(campaign.id, "sheet_updated", { sheet: cleared });
+      }
+      continue;
+    }
+    ready.add(sheet.name);
+  }
+  return [...ready];
 }

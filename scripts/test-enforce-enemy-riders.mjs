@@ -27,7 +27,7 @@ const { listTokens, resetTurnBudgets } = await import("../src/lib/db/battle-maps
 const { saveEncounter } = await import("../src/lib/db/encounters.ts");
 const { partPair } = await import("../src/lib/dm/enemy-riders.ts");
 const { parseFightRoster } = await import("../src/lib/dm/encounter-template-logic.ts");
-const { buildEncounterState } = await import("../src/lib/dm/turn.ts");
+const { buildEncounterState } = await import("../src/lib/dm/turn-encounter-state.ts");
 const { buildPlayerMapView, footprintLookup, occupiedTiles } = await import("../src/lib/battlemap/view.ts");
 
 const HERO = () => caster("paladin", "cha", [], [], 5, { speed: 30 });

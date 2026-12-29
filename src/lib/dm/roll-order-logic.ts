@@ -11,8 +11,13 @@
 // (item-claims-logic.ts handOffsBesideRolls). The story's own record waits the
 // same way: a call that says where the party is, what happened, how an NPC
 // stands, what was earned or how far a quest has come, sent after the roll in
-// the same reply, is told nothing changed and is sent again once the narrator
-// has read the result.
+// the same reply, waits for the roll. Once every deciding roll of the reply
+// has come back a success the server runs it itself, in the order sent
+// (rollPassed, turn.ts): refused whatever the dice said, a milestone for one
+// hero beside another's Insight check took three sendings, and a found
+// journal was given up on (arc run 2026-12-26, turns e34339 and 848909). When
+// a roll failed, was refused or is still in a player's hand, the call is told
+// nothing changed and is sent again once the narrator has read the result.
 //
 // Only what comes after the roll waits. Sent before it, a call is what the
 // roll happens in: the party arrives, then looks around.
@@ -80,3 +85,21 @@ export function callsAfterRoll(calls: readonly SentCall[], onRoster: (name: stri
   });
   return held;
 }
+
+// Whether a deciding roll's answer says the thing came off: a check that met
+// its DC, a social roll that swayed, a group that passed. Anything else (a
+// failure, a refusal, a result with no pass or fail in it, a roll still in a
+// player's hand) is not a pass.
+export function rollPassed(result: Record<string, unknown> | null | undefined): boolean {
+  if (!result || typeof result.error === "string") {
+    return false;
+  }
+  return result.success === true || result.passed === true;
+}
+
+// The places in a reply of the rolls a held call waits on: every call whose
+// result can turn a hand-off or the story's record down.
+export function decidingRolls(calls: readonly SentCall[]): number[] {
+  return calls.flatMap((call, at) => (decidesHandOff(call) ? [at] : []));
+}
+

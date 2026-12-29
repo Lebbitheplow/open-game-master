@@ -878,7 +878,7 @@ async function playRun(runNumber) {
       await startDmTurn(campaign.id);
       await settleRolls(campaign.id);
       // A reply owed to a group the scene was not with follows as a turn of
-      // its own, queued as this one ended (src/lib/dm/turn.ts sceneOwesReply).
+      // its own, queued as this one ended (src/lib/dm/turn-finalize.ts sceneOwesReply).
       await drainQueue(campaign.id);
     } catch (error) {
       thrown = error instanceof Error ? error.message : String(error);

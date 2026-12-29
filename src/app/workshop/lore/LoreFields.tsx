@@ -142,7 +142,7 @@ export function LoreBody({
   dmView = false,
   campaignId,
 }: {
-  entry: Pick<LoreEntryView, "body" | "imagePath" | "title" | "style" | "attachmentPath"> & Partial<Pick<LoreEntryView, "id" | "rolled">>;
+  entry: Pick<LoreEntryView, "body" | "imagePath" | "title" | "style" | "attachmentPath"> & Partial<Pick<LoreEntryView, "id" | "rolled" | "writtenBody">>;
   targets: LoreLinkTarget[];
   onLink?: (target: LoreLinkTarget) => void;
   dmView?: boolean;
@@ -176,7 +176,7 @@ export function LoreBody({
           className="max-h-80 w-full rounded-lg border border-stone-800 object-contain"
         />
       ) : null}
-      <Markdown source={entry.body} targets={targets} onLink={onLink} style={entry.style ?? "plain"} dmView={dmView} onRoll={roll} totals={entry.rolled} />
+      <Markdown source={entry.writtenBody ?? entry.body} targets={targets} onLink={onLink} style={entry.style ?? "plain"} dmView={dmView} onRoll={roll} totals={entry.rolled} />
       {entry.attachmentPath ? (
         // The PDF's pages in the browser's own viewer (section 5.3). The apps
         // have none to frame it in (the Android WebView draws no PDFs, and

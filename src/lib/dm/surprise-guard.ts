@@ -10,7 +10,7 @@
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { oneWithTheRuins } from "@/lib/dm/genre-gb-ruins";
 import { holdsFeat } from "@/lib/srd/feat-effects";
-import { holdsFeature } from "@/lib/srd/feature-names";
+import { holdsFeature, isConditionNamed } from "@/lib/srd/feature-names";
 import { optionFeatureName } from "@/lib/srd/options";
 import { infusionWorn } from "@/lib/srd/infusions";
 import { wearsWorkingItem } from "@/lib/srd/magic-items";
@@ -38,6 +38,10 @@ export function cannotBeSurprised(sheet: CharacterSheet, foes: readonly LyingInW
   // An Ioun Stone of Awareness orbiting its attuned owner (SRD 5.1: "You
   // can't be surprised while this dark blue rhomboid orbits your head").
   if (holdsFeat(sheet, "Alert") || holdsFeature(sheet, optionFeatureName("rune", "Storm Rune")) || infusionWorn(sheet.equipment ?? [], "Helm of Awareness") || wearsWorkingItem(sheet.equipment ?? [], sheet, IOUN_AWARENESS)) {
+    return true;
+  }
+  // Foresight: "the target can't be surprised" (SRD 5.1).
+  if (sheet.conditions.some((entry) => isConditionNamed(entry, "foresight"))) {
     return true;
   }
   return activeAuthored(sheet, "no_surprise").some(({ effect }) => {

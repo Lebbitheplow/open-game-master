@@ -6,7 +6,7 @@ import { useMemo as useReactMemo, type DependencyList } from "react";
 import { starterSpellsFor } from "@/lib/help";
 import type { Ability, AbilityScores, AsiChoice, ClassEntry, EquipmentItem } from "@/lib/schemas/sheet";
 import { acBreakdownFor, computeSheetDerived } from "@/lib/srd";
-import { applyAsiChoices, asiLevelsFor, asiSlotsTakenInPlay } from "@/lib/srd/asi";
+import { applyAsiChoices, asiLevelsFor } from "@/lib/srd/asi";
 import type { HpMethod } from "@/lib/srd/hit-points";
 import { reachesPrimalChampion, withPrimalChampion } from "@/lib/srd/trait-rules";
 import { racialFeatCount } from "@/lib/srd/race-id";
@@ -300,8 +300,7 @@ export function useBuilderDerived({
   klass: ClassOption | undefined;
   background: BackgroundOption | undefined;
   // The classes taken after the first (extraClassRows). Absent for a single
-  // class, and for the doors that build one (the library's Level up, the AI
-  // DM's drafted pregens).
+  // class, and for the door that builds one (the AI DM's drafted pregens).
   extras?: ExtraClassRow[];
   fixedLevel?: number;
   rules?: TableRules;
@@ -318,7 +317,7 @@ export function useBuilderDerived({
     level, scores, racialAsi, asiChoices, chosenSkills, expertisePicks, bonusLanguages,
     racialSkills, racialTool, racialWeapons, racialTraining, racialExpertise, backgroundSkills, backgroundGearPicks, hpOverride, acOverride, equipment, removedAutoNames,
     toolPicks, repeatSkills,
-    subclass, optionPicks, spells, cantrips, bookPrepared, keepsStoredGear, asiRecorded, asiReachedLevel,
+    subclass, optionPicks, spells, cantrips, bookPrepared, keepsStoredGear, asiTaken,
   } = state;
 
   const effectiveLevel = fixedLevel ?? level;
@@ -352,8 +351,8 @@ export function useBuilderDerived({
   // Slots an edited character took in play: resolved, and worth nothing
   // here, since the stored scores already include them.
   const asiTakenInPlay = useMemo(
-    () => asiSlotsTakenInPlay(asiSlotLevels, asiRecorded, asiReachedLevel),
-    [asiSlotLevels, asiRecorded, asiReachedLevel],
+    () => asiSlotLevels.map((_, index) => asiTaken[index] ?? false),
+    [asiSlotLevels, asiTaken],
   );
 
   // The race's bumps by ability: the fixed ones and those of the player's

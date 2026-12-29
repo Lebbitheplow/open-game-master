@@ -5,6 +5,7 @@ import type { PublicEncounter } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { effectiveAcFor } from "@/lib/srd";
 import { featureAdvantage, type EdgeClock } from "@/lib/battlemap/hand-edge";
+import { conditionUntargetable } from "@/lib/srd/condition-effect-queries";
 import { translate } from "@/lib/messages-logic";
 
 // Split from Hand.tsx, which offers these chips on the aim bar.
@@ -52,8 +53,12 @@ export function handTargets(
   };
   const sideOf = (id: string, kind: "sheet" | "enemy") => sides?.[id] ?? (kind === "sheet" ? "party" : "foe");
   const mine = selfId ? sideOf(selfId, "sheet") : "party";
+  // One hurled through hell, banished or sealed away is no target: the engine
+  // refuses every attack and spell at it, an ally's heal too
+  // (condition-effect-queries.ts).
+  const here = (conditions: string[]) => conditionUntargetable(conditions) === null;
   const enemyChips: HandTargetChip[] = enemies
-    .filter((enemy) => enemy.status === "alive" && sideOf(enemy.id, "enemy") !== mine)
+    .filter((enemy) => enemy.status === "alive" && here(enemy.conditions) && sideOf(enemy.id, "enemy") !== mine)
     .map((enemy) => ({
       id: enemy.id,
       name: enemy.name,
@@ -84,7 +89,7 @@ export function handTargets(
   const living = sheets.filter((entry) => !entry.deathSaves?.dead);
   // Characters on the other side, struck as foes are (src/lib/dm/sheet-foe.ts).
   const sheetFoes: HandTargetChip[] = living
-    .filter((entry) => entry.id !== selfId && sideOf(entry.id, "sheet") !== mine)
+    .filter((entry) => entry.id !== selfId && here(entry.conditions) && sideOf(entry.id, "sheet") !== mine)
     .map((entry) => ({
       id: entry.id,
       name: entry.name,
@@ -96,7 +101,7 @@ export function handTargets(
       note: t("{hp}/{max} hp", { hp: entry.currentHp, max: effectiveMaxHp(entry) }),
     }));
   const party: HandTargetChip[] = living
-    .filter((entry) => entry.id === selfId || sideOf(entry.id, "sheet") === mine)
+    .filter((entry) => entry.id === selfId || (here(entry.conditions) && sideOf(entry.id, "sheet") === mine))
     .map((entry) => ({
       id: entry.id,
       name: entry.name,

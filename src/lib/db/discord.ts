@@ -2,7 +2,7 @@ import { getDatabase, nowIso } from "@/lib/db/core";
 import { parseWebhookUrl, readDiscordLink, type DiscordLastPost, type DiscordLink } from "@/lib/discord/discord-logic";
 import type { RecapPostState } from "@/lib/discord/recap-post-logic";
 
-// A campaign's Discord channel (campaigns.discord_json, src/lib/db/core.ts).
+// A campaign's Discord channel (campaigns.discord_json, src/lib/db/schema).
 // The webhook address is a password to the channel: it is read here and in
 // the routes that post, never put on the Campaign the table is sent, and
 // never answered to anyone, not even the GM who pasted it.

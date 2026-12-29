@@ -1,4 +1,5 @@
 import { parseFightSetup, portableSetup } from "@/lib/workshop/fight-setup-logic";
+import { loreStanding } from "@/lib/db/world-publication";
 import { normalizeFactionKind, normalizeRanks, normalizeValues } from "@/lib/dm/faction-ranks-logic";
 import { storyForBundle } from "@/lib/db/workshop-bundle-story";
 import { privateSourceOf, privateSourceOfEntries } from "@/lib/db/private-sources";
@@ -229,13 +230,13 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
     left: { ...IDENTITY, carry: "days toward a weekly tick are the source's own calendar", filled_at: "the moment of import, for a clock that arrives full", sort: "the order they arrive in" },
   },
   overworld_maps: {
-    carried: ["seed", "width", "height", "terrain", "anchors_json", "pins_json", "params_json", "notes", "paths_json", "labels_json", "backdrop_path"],
+    carried: ["seed", "width", "height", "terrain", "anchors_json", "pins_json", "params_json", "notes", "paths_json", "labels_json", "kingdoms_json", "backdrop_path"],
     left: { campaign_id: "the new workshop", created_at: "now", updated_at: "now", party_xy_json: "where the party stood is play" },
   },
   // Every land but home, with its own region map (issue 1352,
   // src/lib/db/workshop-bundle-realms.ts). The id travels as the realm's ref.
   realms: {
-    carried: ["id", "name", "kind", "parent_id", "climate", "danger", "flavor", "discovered", "seed", "width", "height", "terrain", "anchors_json", "pins_json", "params_json", "notes", "paths_json", "labels_json", "backdrop_path"],
+    carried: ["id", "name", "kind", "parent_id", "climate", "danger", "flavor", "discovered", "seed", "width", "height", "terrain", "anchors_json", "pins_json", "params_json", "notes", "paths_json", "labels_json", "kingdoms_json", "backdrop_path"],
     left: {
       campaign_id: "the new workshop",
       created_at: "now",
@@ -350,6 +351,7 @@ export function exportWorkshopBundle(
       : [];
   });
 
+  const toldLore = loreStanding(workshopId).told;
   const loreRows = allRows(
     `SELECT id, category, title, body, tags_json, pinned, visibility, image_path, style, realm_id, priority FROM lore_entries WHERE campaign_id = ? ORDER BY created_at, rowid`,
     workshopId,
@@ -427,7 +429,9 @@ export function exportWorkshopBundle(
       title: str(row.title),
       body: str(row.body),
       tags: parseJson<string[]>(str(row.tags_json, "[]"), []),
-      visibility: str(row.visibility) === "dm" ? ("dm" as const) : ("party" as const),
+      // An entry only some characters were told in is no party's elsewhere:
+      // the characters stay behind (src/lib/worldforge/model.ts remapDoc).
+      visibility: str(row.visibility) === "dm" || toldLore.has(str(row.id)) ? ("dm" as const) : ("party" as const),
       pinned: Number(row.pinned) === 1,
       image: loadImage(row.image_path, budget),
       // How it is dressed (docs/vtt-parity-implementation-plan.md 5.6).

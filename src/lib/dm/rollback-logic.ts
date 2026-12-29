@@ -70,6 +70,9 @@ export const CAMPAIGN_SNAPSHOT_COLUMNS = [
   "clock_json",
   // Structured scene checks are part of the chapter's rewindable state.
   "scene_tracker_json",
+  // So are the tries a task has had (src/lib/dm/check-memory-logic.ts): a
+  // chapter unwound forgets the misses made in it.
+  "check_memory_json",
 ] as const;
 
 // A snapshot taken before a table or a column joined the lists above does

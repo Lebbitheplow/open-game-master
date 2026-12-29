@@ -1,3 +1,4 @@
+import { keptThroughRewrite, numbersIn } from "@/lib/dm/draft-keep-logic";
 import { withLanguage } from "@/lib/dm/table-language-logic";
 import { noteTurnCall, turnCallOptions } from "@/lib/dm/turn-fit";
 import { buildLinePrompt } from "@/lib/dm/safety-logic";
@@ -10,20 +11,29 @@ import { requestDmMessage } from "@/lib/dm/model";
 import { extractStoryText } from "@/lib/story-prompt";
 import { stripToolText } from "@/lib/dm/tool-text";
 import {
+  brokenGrapples,
   buildCorrectionPrompt,
   fightStartOwed,
   guardOutcomes,
+  movedParty,
   ruleClaims,
+  unmovedArrival,
   type Contradiction,
   type ResolvedOutcomes,
 } from "@/lib/dm/engine-boundary";
-import { claimKindsFor, englishOwnTurn, withoutSentences, type ClaimKind, type NarrationClaim, type PartRead, type RitualReadingHint } from "@/lib/dm/claims-logic";
-import { hasQuotedLine, type SpokenLine } from "@/lib/dm/speech";
+import { claimKindsFor, cutKeepingEnough, englishOwnTurn, withoutSentences, type ClaimKind, type NarrationClaim, type PartRead, type RitualReadingHint } from "@/lib/dm/claims-logic";
+import { enoughLeft } from "@/lib/dm/quote-logic";
+import { hasQuotedLine, spokenClaim, type SpokenLine } from "@/lib/dm/speech";
 import { castInWords } from "@/lib/dm/cast-words-logic";
 import { contentName } from "@/lib/content/names";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
+import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 import { guardGate, liveStateFor, readClaims, readMissedDeeds, turnOverFor } from "@/lib/dm/claims";
 import { exchangeWords } from "@/lib/dm/story-moves";
+import { lostBrackets } from "@/lib/language/spoken-words";
+import { noteUnmovedArrival } from "@/lib/dm/arrival-told";
+import { elsewhereBySheet, partingOwed } from "@/lib/dm/party-split";
+import { getCurrentLocation } from "@/lib/db/locations";
 import type { GuardKind, GuardOutcome, GuardReport } from "@/lib/narrator-quality";
 
 // The DB/model rim of the engine-boundary guard. The ruling lives in
@@ -81,7 +91,7 @@ async function readNarration(
   parts: readonly string[],
   partReads: ReadonlyMap<string, PartRead>,
   ritual?: RitualReadingHint,
-): Promise<{ contradictions: Contradiction[]; lines: SpokenLine[]; keptQuotes: string[]; deeds: DeedClaim[]; bonds: BondClaim[]; fight: FightClaim[]; unread: boolean }> {
+): Promise<{ contradictions: Contradiction[]; lines: SpokenLine[]; keptQuotes: string[]; deeds: DeedClaim[]; bonds: BondClaim[]; fight: FightClaim[]; arrival: ArrivalClaim | null; unread: boolean }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const kinds = guardKinds(campaign, outcomes, sheets);
   const waiting = turnOverFor(campaign.id, turn);
@@ -130,6 +140,20 @@ async function readNarration(
   if (!readFailed) {
     read.push(...(await readMissedDeeds(campaign, sheets, { label: `turn ${turn.id}`, text: unread.join("\n\n"), kinds: readKinds, claims: read, outcomes, words })));
   }
+  // An arrival told with nothing moving the party, on the parts no read in
+  // the loop was asked it of: the turn's last reply, which no correction can
+  // follow, and what was told after the one correction was spent. One narrow
+  // read, made only then; the next turn's GM reads a note for it
+  // (arrival-told.ts). Never in a fight, beside a move, or while the party is
+  // apart, where each scene has its own place.
+  const here =
+    !outcomes.liveFight && !movedParty(turn.conversation) && !partingOwed(campaign) && !elsewhereBySheet(campaign.id, sheets).size
+      ? getCurrentLocation(campaign.id)?.name
+      : undefined;
+  const unreadForArrival = here ? parts.filter((part) => !partReads.get(part)?.kinds.includes("arrived")) : [];
+  const arrivals = unreadForArrival.length
+    ? await readClaims(campaign, { label: `turn ${turn.id}`, text: unreadForArrival.join("\n\n"), kinds: ["arrived"], outcomes, sheets, location: here })
+    : [];
   // Words that tell the waiting character the turn is theirs ("It is your
   // turn.") hand nothing on and stay in the story (claims-logic.ts
   // englishOwnTurn).
@@ -141,11 +165,16 @@ async function readNarration(
   // The actual end-turn tools/control and the player's own words are handled
   // by the engine; narration is only checked and corrected here.
   return {
-    contradictions: ruleClaims(
-      claims.filter((claim) => kinds.includes(claim.kind) && claim.kind !== "deed"),
-      outcomes,
-    ),
-    lines: claims.flatMap((claim) => (claim.kind === "speaker" ? [{ line: claim.line, speaker: claim.speaker }] : [])),
+    contradictions: [
+      ...ruleClaims(
+        claims.filter((claim) => kinds.includes(claim.kind) && claim.kind !== "deed"),
+        outcomes,
+      ),
+      // A grapple the prose breaks while the board holds it: read from the
+      // words, since the reader has no claim for it.
+      ...(campaign.gameSettings.narrationGuard ? brokenGrapples(parts.join("\n\n"), liveStateFor(campaign.id), campaign.gameSettings.tableLanguage) : []),
+    ],
+    lines: claims.flatMap((claim) => (claim.kind === "speaker" ? [spokenClaim(claim)] : [])),
     keptQuotes: waiting ? claims.flatMap((claim) => (claim.kind === "turn_over" ? [claim.quote] : [])) : [],
     // A deed is no contradiction: the turn notes the ones nothing recorded
     // (src/lib/dm/deed-claims.ts).
@@ -153,6 +182,7 @@ async function readNarration(
     fight: claims.flatMap((claim) => (claim.kind === "fight_end" || claim.kind === "flees" || (claim.kind === "fight_start" && fightKinds.includes("fight_start")) ? [claim] : [])),
     // And the romantic moves and kindnesses (src/lib/dm/story-moves-settle.ts).
     bonds: claims.flatMap((claim) => (claim.kind === "bond" ? [claim] : [])),
+    arrival: here ? unmovedArrival(arrivals) : null,
     unread: failedRead && kinds.length > 0,
   };
 }
@@ -173,9 +203,18 @@ function cutHandOff(turn: DmTurn, quotes: readonly string[]): void {
   if (!quotes.length) {
     return;
   }
-  const parts = turn.narrationParts.map((part) => withoutSentences(part, quotes).trim()).filter(Boolean);
+  // A claim may quote the whole answer: the table still gets it, less the
+  // hand-off's own sentence, never an empty reply (claims-logic.ts
+  // cutKeepingEnough).
+  const cut = cutKeepingEnough(turn.narrationParts, quotes);
+  if (!cut) {
+    return;
+  }
+  if (cut.how !== "all") {
+    console.warn(`[engine-boundary] turn ${turn.id}: the hand-off claim quoted most of the answer; ${cut.how === "last" ? "cut only its last sentence" : "kept the narration whole"}`);
+  }
   turn.narrationParts.length = 0;
-  turn.narrationParts.push(...parts);
+  turn.narrationParts.push(...cut.parts);
 }
 
 // What the server did with a spell the prose cast for nothing (castSlotless):
@@ -202,6 +241,7 @@ function kindsOf(contradictions: readonly Contradiction[], crossed: readonly str
 }
 
 type DeedClaim = Extract<NarrationClaim, { kind: "deed" }>;
+type ArrivalClaim = Extract<NarrationClaim, { kind: "arrived" }>;
 type FightClaim = Extract<NarrationClaim, { kind: "fight_start" | "fight_end" | "flees" }>;
 type BondClaim = Extract<NarrationClaim, { kind: "bond" }>;
 
@@ -220,12 +260,50 @@ function cutContradictions(turn: DmTurn, contradictions: readonly Contradiction[
   const before = turn.narrationParts.join("\n\n").trim();
   const parts = turn.narrationParts.map((part) => withoutSentences(part, quotes).trim()).filter(Boolean);
   const after = parts.join("\n\n");
-  if (after === before || after.length < Math.min(120, Math.floor(before.length / 3))) {
+  if (after === before || !enoughLeft(before, after)) {
     return;
   }
   turn.narrationParts.length = 0;
   turn.narrationParts.push(...parts);
   console.warn(`[engine-boundary] turn ${turn.id}: cut the sentences the correction left contradicting (${summary})`);
+}
+
+// How long the turn's model calls may have taken before a rewrite is only made
+// when a cut cannot do its work. The table's reply should take at most about a
+// minute; a rewrite begun after this runs past it. Only the calls count: the
+// turn also waits on the players' own dice.
+export const REWRITE_BUDGET_MS = 30_000;
+
+export function rewriteFits(turn: Pick<DmTurn, "contextTrace">): boolean {
+  const worked = (turn.contextTrace?.calls ?? []).reduce((sum, call) => sum + (call.durationMs ?? 0), 0);
+  return worked <= REWRITE_BUDGET_MS;
+}
+
+// The narration with every contradiction cut out of it, or null when a cut
+// does not mend it: a contradiction that quotes no sentence of it (a card
+// that goes back to its player), one the cut does not find, or less than half
+// the story left.
+function cutWhole(turn: DmTurn, contradictions: readonly Contradiction[]): string[] | null {
+  const before = turn.narrationParts.join("\n\n").trim();
+  if (contradictions.some((entry) => !entry.clause || withoutSentences(before, [entry.clause]) === withoutSentences(before, []))) {
+    return null;
+  }
+  const quotes = contradictions.map((entry) => entry.clause);
+  const parts = turn.narrationParts.map((part) => withoutSentences(part, quotes).trim()).filter(Boolean);
+  return parts.join("\n\n").length * 2 >= before.length ? parts : null;
+}
+
+// When no rewrite got rid of a line the table drew, the sentences that cross
+// it are cut, as far as any of the story is left. They stood before.
+function cutCrossed(turn: DmTurn, lines: string[], language: TableLanguage): void {
+  const parts = turn.narrationParts
+    .map((part) => withoutSentences(part, (part.match(/[^.!?\n]+[.!?]*/g) ?? []).filter((sentence) => lineViolations(sentence, lines, language).length > 0)).trim())
+    .filter(Boolean);
+  if (parts.length && parts.join("\n\n") !== turn.narrationParts.join("\n\n").trim()) {
+    turn.narrationParts.length = 0;
+    turn.narrationParts.push(...parts);
+    console.warn(`[engine-boundary] turn ${turn.id}: cut the sentences that crossed a line the table drew`);
+  }
 }
 
 export async function enforceEngineBoundary(
@@ -235,7 +313,7 @@ export async function enforceEngineBoundary(
   // What each kept reply was read for, by its persisted text.
   partReads: ReadonlyMap<string, PartRead>,
   // The tools the turn's calls were sent, kept in the rewrite's prompt so a
-  // local narrator's cache holds (src/lib/dm/turn.ts proseOnlyTools).
+  // local narrator's cache holds (src/lib/dm/turn-context.ts proseOnlyTools).
   tools: readonly unknown[] = [],
   // The cards from the Hand no call carried out, which go back to their
   // players (issue 570, intent-logic.ts returnedCardNote): the story must not
@@ -249,6 +327,7 @@ export async function enforceEngineBoundary(
   ritual?: RitualReadingHint,
 ): Promise<GuardedNarration> {
   if (!turn.narrationParts.join("\n\n").trim()) {
+    noteUnmovedArrival(campaign, turn, null);
     return { spoken: [], deeds: [], guard: { outcome: "none", kinds: [] } };
   }
   // A line crossed is refused the same way a hit written on a miss is
@@ -257,6 +336,7 @@ export async function enforceEngineBoundary(
   const lines = campaign.gameSettings.safety?.lines ?? [];
   const read = await readNarration(campaign, turn, sheets, turn.narrationParts, partReads, ritual);
   const { lines: spoken, deeds, bonds, unread } = read;
+  noteUnmovedArrival(campaign, turn, read.arrival);
   cutHandOff(turn, read.keptQuotes);
   // What the table will read, and what a rewrite is asked to mend.
   const narration = turn.narrationParts.join("\n\n").trim();
@@ -269,6 +349,9 @@ export async function enforceEngineBoundary(
   // nothing (a utility spell, a buff on oneself) stands as the prose told
   // it, and a refusal is told instead of the spell.
   let castNow = false;
+  // Whether a contradiction's fix has something to tell (what the spell's own
+  // roll decided, why it was refused): a cut would leave it untold.
+  let owesTelling = false;
   const contradictions: Contradiction[] = [];
   for (const entry of read.contradictions) {
     const cast = entry.kind === "spell" && entry.cast && castSlotless ? await castSlotless(entry.cast) : null;
@@ -286,6 +369,7 @@ export async function enforceEngineBoundary(
     }
     castNow = true;
     const { caster, spell } = entry.cast;
+    owesTelling ||= "refused" in cast || Boolean(cast.ritual) || Boolean(cast.rolled);
     if ("refused" in cast) {
       contradictions.push({ kind: "spell", clause: entry.clause, detail: `${caster} could not cast ${spell}: ${cast.refused.replace(/\.$/, "")}. The narration must tell that instead of the spell taking effect` });
     } else if (cast.ritual) {
@@ -305,6 +389,21 @@ export async function enforceEngineBoundary(
   }
 
   const summary = [...contradictions.map((entry) => entry.detail), ...crossed.map((line) => `line crossed: ${line}`)].join("; ");
+
+  // A turn that has already run past its time takes no further model call for
+  // a rewrite when cutting the contradicting sentences mends the story by
+  // itself: the table gets its reply now. A rewrite is a whole new generation,
+  // 20 to 60 seconds on a local model. One is still made for what a cut cannot
+  // mend (cutWhole), and always for a line the table drew.
+  if (!crossed.length && !owesTelling && !rewriteFits(turn)) {
+    const cut = cutWhole(turn, contradictions);
+    if (cut) {
+      turn.narrationParts.length = 0;
+      turn.narrationParts.push(...cut);
+      console.warn(`[engine-boundary] turn ${turn.id}: past the time a rewrite may start; cut the contradicting sentences instead (${summary})`);
+      return kept("cut_late");
+    }
+  }
 
   // The narration is echoed back explicitly: a turn that ended on a pure
   // narration call never pushed that assistant message into the conversation,
@@ -337,6 +436,7 @@ export async function enforceEngineBoundary(
   if (error) {
     console.warn(`[engine-boundary] turn ${turn.id}: correction call failed (${summary})`);
     cutContradictions(turn, contradictions, summary);
+    cutCrossed(turn, lines, campaign.gameSettings.tableLanguage);
     return kept("call_failed");
   }
 
@@ -351,26 +451,48 @@ export async function enforceEngineBoundary(
       `[engine-boundary] turn ${turn.id}: correction came back too short to use (${summary})`,
     );
     cutContradictions(turn, contradictions, summary);
+    cutCrossed(turn, lines, campaign.gameSettings.tableLanguage);
     return kept("kept_short");
   }
   // A rewrite is only an improvement if it actually removes contradictions. A
   // model that swapped one wrong claim for another keeps its original text,
   // which at least the table already saw streaming.
-  const { contradictions: remaining, lines: respoken, keptQuotes: rekept, fight: refight } = await readNarration(campaign, turn, sheets, [corrected], new Map());
+  const retold = await readNarration(campaign, turn, sheets, [corrected], new Map());
+  const { contradictions: remaining, lines: respoken, keptQuotes: rekept, fight: refight } = retold;
   const stillCrossed = lineViolations(corrected, lines, campaign.gameSettings.tableLanguage);
-  if (remaining.length + stillCrossed.length >= contradictions.length + crossed.length) {
+  // Nor is one that tells in plain prose what a line said in brackets, which
+  // only the heroes who follow its language are shown (spoken-words.ts).
+  if (remaining.length + stillCrossed.length >= contradictions.length + crossed.length || lostBrackets(campaign.id, narration, corrected)) {
     console.warn(
       `[engine-boundary] turn ${turn.id}: correction did not resolve the contradiction (${summary})`,
     );
     cutContradictions(turn, contradictions, summary);
+    cutCrossed(turn, lines, campaign.gameSettings.tableLanguage);
     return kept("kept_unresolved");
   }
+  // What the story that stands shows of deeds, romantic moves and kindnesses:
+  // a killing the rewrite took out is noted against nobody, and a kindness it
+  // still tells is recorded. A reading that failed leaves the first one's.
+  const told = retold.unread ? { deeds, bonds } : { deeds: retold.deeds, bonds: retold.bonds };
+  // The rewrite is what stands: an arrival it no longer tells is owed no note.
+  noteUnmovedArrival(campaign, turn, retold.arrival);
   // finalize() renders the turn's dice cards between the last narration part
   // and the ones before it, so a multi-part turn keeps that shape: the rewrite
   // splits back at its final paragraph break rather than collapsing to one
   // block and pushing every roll card above the whole message.
   const multiPart = turn.narrationParts.length > 1;
-  const paragraphs = corrected.split(/\n{2,}/).map((part) => part.trim()).filter(Boolean);
+  // A rewrite is one more correction round, and lost story the way the
+  // others did (arc run 2026-12-26, #8): what the first telling held before
+  // the first thing found wrong, where the rewrite does not tell it again,
+  // stays in front of it (draft-keep-logic.ts), with the lines it speaks.
+  const results = turn.conversation.flatMap((entry) => (entry.role === "tool" && typeof entry.content === "string" ? [entry.content] : []));
+  const whole = crossed.length ? corrected : keptThroughRewrite(narration, corrected, contradictions.map((entry) => entry.clause), numbersIn(results));
+  const keptText = whole.slice(0, whole.length - corrected.length);
+  const allSpoken = keptText ? [...spoken.filter((entry) => keptText.includes(entry.line)), ...respoken] : respoken;
+  if (keptText) {
+    console.warn(`[engine-boundary] turn ${turn.id}: kept ${keptText.trim().length} characters of the first telling that the rewrite did not tell again`);
+  }
+  const paragraphs = whole.split(/\n{2,}/).map((part) => part.trim()).filter(Boolean);
   turn.narrationParts.length = 0;
   if (multiPart && paragraphs.length > 1) {
     turn.narrationParts.push(
@@ -378,9 +500,9 @@ export async function enforceEngineBoundary(
       paragraphs[paragraphs.length - 1],
     );
     cutHandOff(turn, rekept);
-    return { spoken: respoken, deeds, fight: refight, guard: { outcome: "rewritten", kinds: found } };
+    return { spoken: allSpoken, ...told, fight: refight, guard: { outcome: "rewritten", kinds: found } };
   }
-  turn.narrationParts.push(corrected);
+  turn.narrationParts.push(whole);
   cutHandOff(turn, rekept);
-  return { spoken: respoken, deeds, fight: refight, guard: { outcome: "rewritten", kinds: found } };
+  return { spoken: allSpoken, ...told, fight: refight, guard: { outcome: "rewritten", kinds: found } };
 }

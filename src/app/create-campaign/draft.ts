@@ -70,6 +70,9 @@ export type CampaignDraft = {
   relationships: GameSettings["relationships"];
   romance: GameSettings["romance"];
   variantRules: GameSettings["variantRules"];
+  // Not asked here: it comes from the personal defaults alone, and is
+  // switched on in the campaign's own Rules panel (issue #1586).
+  levelUp: boolean;
   houseRules: string;
   loreDrafts: LoreDraft[];
   // Prep built in a workshop, brought in right after the row exists.
@@ -138,6 +141,7 @@ export const DEFAULT_DRAFT: CampaignDraft = {
     supplies: false,
     restVariant: "standard",
   },
+  levelUp: false,
   houseRules: "",
   loreDrafts: [],
   contentImport: EMPTY_SELECTION,

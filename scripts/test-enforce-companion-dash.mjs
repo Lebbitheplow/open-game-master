@@ -25,6 +25,8 @@ const { createDmTurn, getDmTurn } = await import("../src/lib/db/dm-turns.ts");
 const tools = await import("../src/lib/dm/encounter-tools.ts");
 const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
 const { directCardCall } = await import("../src/lib/dm/intent-logic.ts");
+// Loaded first: the loop registers the real waker as it loads, over this one.
+await import("../src/lib/dm/loop.ts");
 const { registerDmWaker } = await import("../src/lib/dm/wake.ts");
 const { tilesApart } = await import("../src/lib/dm/board-reach.ts");
 

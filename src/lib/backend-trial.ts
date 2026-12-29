@@ -20,6 +20,7 @@ import {
 } from "@/lib/dm/prompt";
 import { restTools } from "@/lib/dm/rest-tools";
 import { extractToolCalls, salvageXmlToolCalls, type ParsedToolCall } from "@/lib/dm/rolls";
+import { stripToolText } from "@/lib/dm/tool-text";
 import { shopTools } from "@/lib/dm/shop-tools";
 import { socialTools } from "@/lib/dm/social-tools";
 import { compactTool, type ToolDefLike } from "@/lib/dm/tool-profiles";
@@ -255,7 +256,7 @@ export async function runBackendTrial(input: { settings: StorySettings; timeoutM
   };
   let last = await narrate({ tools, toolChoice: "none" });
   let leaked = false;
-  if (!last.error && !narrated.trim() && callsIn(last, tools).calls.length) {
+  if (!last.error && !stripToolText(narrated).trim() && callsIn(last, tools).calls.length) {
     leaked = true;
     last = await narrate({});
   }
@@ -263,7 +264,7 @@ export async function runBackendTrial(input: { settings: StorySettings; timeoutM
     const error = await errorText(last);
     return result(toolTurn, { ok: false, detail: error }, error);
   }
-  const text = extractStoryText(narrated.trim() || extractReplyText(last.message?.content)).trim();
+  const text = stripToolText(extractStoryText(narrated.trim() || extractReplyText(last.message?.content))).trim();
   if (!text) {
     return result(toolTurn, {
       ok: false,

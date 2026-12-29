@@ -28,7 +28,7 @@
 // utility model (src/lib/dm/player-word-read.ts) and handed in as `read`.
 
 import { englishEndsTurn } from "@/lib/dm/claims-logic";
-import { containsPhrase, phraseOffsets, textKey } from "@/lib/language/text-logic";
+import { containsPhrase, phraseOffsets, textKey, words } from "@/lib/language/text-logic";
 import { asksForCheck } from "@/lib/dm/asked-check-logic";
 import { withoutRefused } from "@/lib/dm/turned-down-logic";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
@@ -45,7 +45,7 @@ export type WordLine = {
 // `declines`: they turn an action down, and `ends`: they end the turn, read
 // as englishDeclines and englishEndsTurn read English (absent from a reply
 // that left them out: then neither is said).
-export type WordReading = { acts: boolean; holds: boolean; declines?: boolean; ends?: boolean };
+export type WordReading = { acts: boolean; holds: boolean; declines?: boolean; ends?: boolean; looks?: boolean; moves?: boolean };
 
 export type PlayerWord = {
   // Any own line since the DM last spoke.
@@ -558,6 +558,113 @@ const ASKS_LEAVE_TO_USE = new RegExp(
 // the player's own choice and spends as before.
 export function onlyAskedAbout(lines: readonly Pick<WordLine, "content" | "card">[], english: boolean): boolean {
   return onlyAsked(lines, english) && !lines.some((line) => ASKS_LEAVE_TO_USE.test(line.content));
+}
+
+// A line that only looks: "I look at the hole.", "I examine the door closely."
+// The verbs name seeing alone: searching, checking or touching can find or
+// move something, so they are left out. Any "and"/"then"/comma after the look
+// that goes on to another verb makes it more than a look, so the line must
+// hold no more than the look and what it looks at. "Look for" and "look
+// through" are a search, and "look to buy" is a wish to do it.
+const LOOK_LINE =
+  /^(?:(?:ok|okay|so|now|then)[,\s]+)?(?:i|we)\s+(?:(?:also|just|carefully|closely|quickly|slowly|first)\s+)?(?:look|peer|peek|glance|gaze|stare|examine|inspect|study|observe|watch)(?:s|ed)?\b(?:(?!\b(?:for|through|and|then|before|after|while|so|but|to(?!\s+(?:see|the|my|our|his|her|its|their|a|an)\b))\b|[,;])[^.!?\n])*[.!]?$/i;
+
+// A look at the thing itself ("I look at the hole."), and not under, behind or
+// around something, where a character may find what lies there.
+const LOOK_AT = /\b(?:(?:look|peer|peek|glance|gaze|stare)(?:s|ed)?\s+(?:(?:closely|carefully|intently)\s+)?at|examine|inspect|study|observe|watch)/i;
+
+// Counting or checking what one already holds changes nothing ("I count my
+// gold.", "We check our purse."): a look at the character's own things, with
+// the same limit as LOOK_LINE: nothing after it that goes on to do more.
+const COUNT_LINE =
+  /^(?:(?:ok|okay|so|now|then)[,\s]+)?(?:i|we)\s+(?:(?:also|just|carefully|quickly|first)\s+)?(?:count|recount|tally|check|inventory|take stock of)(?:s|ed)?\s+(?:(?:my|our|the|all (?:my|our))\s+)?(?:[\p{L}'’-]+\s+)?(?:gold|coins?|money|silver|copper|purses?|pouch(?:es)?|packs?|bags?|backpacks?|satchels?|inventory|supplies|rations|gear|equipment|belongings|wealth|funds)\b(?:(?!\b(?:and|then|before|after|while|so|but)\b|[,;])[^.!?\n])*[.!]?$/iu;
+
+// The same asked as a question ("How much gold do I have?", "What is in my
+// pack?").
+const COUNT_QUESTION =
+  /\bhow (?:much|many)\b[^?]*\b(?:(?:i|we)\s+(?:still\s+)?(?:have|got|hold|carry|own)|(?:have|am|are)\s+(?:i|we)\s+(?:still\s+)?(?:got|left|holding|carrying))\b|\bwhat(?:['’]s| is| do (?:i|we) have) in (?:my|our)\b/i;
+
+// A search of the place where the party stands ("I search the camp."): it
+// finds, it does not travel. Any word of going leaves it out.
+const SEARCH_LINE =
+  /^(?:(?:ok|okay|so|now|then)[,\s]+)?(?:i|we)\s+(?:(?:also|just|carefully|closely|quickly|slowly|first|all)\s+)?(?:search|rummage|ransack|scour|comb|loot|rifle|forage)(?:s|ed)?\b(?:(?!\b(?:and|then|before|after|while|so|but)\b|[,;])[^.!?\n])*[.!]?$/i;
+const GOING_WORD = /\b(?:go|goes|going|walk|walks|head|heads|heading|move|moves|moving|enter|enters|leave|leaves|travel|travels|run|runs|ride|rides|follow|follows|climb|climbs|into|toward|towards|onward|ahead|out of|down the|up the)\b/i;
+
+// Whether the players' lines since the GM spoke say nothing of going anywhere:
+// every one only looks, counts what it holds or searches where the party
+// stands (play test r32: "Ich durchsuche das Lager" had the AI move the
+// party). Conservative on purpose, English only; another language is the
+// reader's `moves`. A card, or no line, is not this.
+export function statesNoGoing(lines: readonly Pick<WordLine, "content" | "card">[]): boolean {
+  return (
+    lines.length > 0 &&
+    lines.every((line) => {
+      const text = line.content.trim();
+      return !line.card && (LOOK_LINE.test(text) || COUNT_LINE.test(text) || (SEARCH_LINE.test(text) && !GOING_WORD.test(text)));
+    })
+  );
+}
+
+// Whether the players' own words name the place a move_party goes to: "We
+// search the forest" from the camp is a trip to the forest, whatever its verb.
+// A word the place the party stands in has too says nothing.
+export function namesPlace(lines: readonly Pick<WordLine, "content">[], name: string, here: string): boolean {
+  const keys = (text: string) => words(text).map(textKey);
+  const known = new Set(keys(here));
+  const named = keys(name).filter((word, at, all) => (word.length > 3 || at === all.length - 1) && !known.has(word));
+  const said = new Set(lines.flatMap((line) => keys(line.content)));
+  return named.some((word) => said.has(word));
+}
+
+// The answer to a move_party sent while no line says the party goes.
+export function movedUnstatedRefusal(): string {
+  return "No player line since the GM last spoke says the party goes or arrives anywhere: they only looked, asked or searched where they stand, so the party did not move. Describe what the characters find where they stand, then stop: move only when a player says they go.";
+}
+
+// Whether every line since the GM spoke only looks, asks or listens, with no
+// Hand card: "Ich schaue mir das Loch an" is seen from what the characters
+// see, and the GM describes it without using, giving, taking or moving
+// anything. A table in another language is read by the utility model's
+// reading (acts false), which player-word.ts passes in.
+export function onlyLooks(lines: readonly Pick<WordLine, "content" | "card">[], english: boolean, readLooks = false): boolean {
+  if (!lines.length || lines.some((line) => line.card || ASKS_LEAVE_TO_USE.test(line.content))) {
+    return false;
+  }
+  if (!english) {
+    return onlyAsked(lines, english) || readLooks;
+  }
+  return lines.every((line) => LOOK_LINE.test(line.content.trim()) || COUNT_LINE.test(line.content.trim()) || (onlyAsksOrListens(line.content, english) && !asksForCheck(line.content)));
+}
+
+// Whether every line only looks at something or counts what the character
+// already holds, so it finds nothing. "I look under the bench." may. A question is not this unless it asks for that count: "What
+// is the reward?" may be answered with the purse, and "What do we find on
+// them?" asks for the loot.
+export function onlyLooksOver(lines: readonly Pick<WordLine, "content" | "card">[], english: boolean, readLooks = false): boolean {
+  if (!onlyLooks(lines, english, readLooks)) {
+    return false;
+  }
+  return english
+    ? lines.every(({ content }) => {
+        const text = content.trim();
+        return COUNT_LINE.test(text) || COUNT_QUESTION.test(text) || (LOOK_LINE.test(text) && LOOK_AT.test(text));
+      })
+    : readLooks && !lines.some((line) => /[?？؟]/.test(line.content));
+}
+
+// The answer to a state change sent for a line that only looks. `loss`: the
+// call takes something from the character, which the world may do to someone
+// who only looks (a cutpurse, a tax), so it stands when it is sent again.
+export function lookedOnlyRefusal(name: string, loss = false): string {
+  if (loss) {
+    return `${name}'s player only looked or asked, and nothing in it has ${name} give, pay or use anything, so nothing was changed. Describe what ${name} sees from where they stand, then stop and let the player choose. Only if someone takes it from ${name} against their will (a theft, a seizure), send it again with a reason that says who, and it will stand.`;
+  }
+  return `${name}'s player only looked or asked, and nothing in it has ${name} take, use, give, climb or move anything, so nothing was changed. Describe what ${name} sees from where they stand, then stop and let the player choose. Do not narrate ${name} doing more.`;
+}
+
+// The answer to a hoard or purse rolled for words that only look or count.
+export function lookedLootRefusal(): string {
+  return "The players only looked at something or counted what they already hold since the GM last spoke, so nothing was found and no coin or loot was paid: counting a purse changes nothing in it. Answer what they see or what they carry, then stop. Treasure is rolled when the players actually take or find it.";
 }
 
 // The answer to a spend sent for a question.

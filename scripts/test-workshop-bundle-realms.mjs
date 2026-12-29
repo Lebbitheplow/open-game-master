@@ -18,7 +18,7 @@ const { insertKnownLocation, listLocations } = await import("../src/lib/db/locat
 const { insertLoreEntry } = await import("../src/lib/db/lore.ts");
 const { insertFaction } = await import("../src/lib/db/factions.ts");
 const { createCrossing, createRealm, listCrossings, listRealms, updateRealm } = await import("../src/lib/db/realms.ts");
-const { getOverworld, setOverworldBackdrop, setOverworldNotes } = await import("../src/lib/db/overworld.ts");
+const { getOverworld, paintOverworldKingdoms, setOverworldBackdrop, setOverworldKingdom, setOverworldNotes } = await import("../src/lib/db/overworld.ts");
 const { exportWorkshopBundle, importWorkshopBundle } = await import("../src/lib/db/workshop-bundle.ts");
 const { readBundle, pickBundleKinds, bundleImageCount, bundleDependencies } = await import("../src/lib/workshop/bundle.ts");
 
@@ -46,6 +46,12 @@ assert.ok(isleMap.anchors[quay.id], "the isle's map anchors its own place");
 const backdrop = upload(`realm-isle-${Date.now()}.png`);
 setOverworldBackdrop(shop, backdrop, isle.id);
 setOverworldNotes(shop, "Reefs to the north.", isle.id);
+// Kingdoms on both lands (issue 1590), the isle's holding water too.
+for (const [name, realmId] of [["Vell", ""], ["The Ash Throne", isle.id]]) {
+  setOverworldKingdom(shop, { name }, realmId);
+  const painted = paintOverworldKingdoms(shop, { strokes: [{ x: 4, y: 4, kingdom: "A", radius: 2 }], sea: true }, realmId);
+  assert.ok(!("error" in painted), painted.error);
+}
 const route = createCrossing(shop, { kind: "sea", fromRealm: "", toRealm: isle.id, fromPlace: "Port Vael", toPlace: "Cinder Quay", miles: 140, known: true });
 assert.ok(!("error" in route), route.error);
 const lore = insertLoreEntry({ campaignId: shop, category: "history", title: "The burning", body: "The isles burned once.", tags: [] });
@@ -135,6 +141,20 @@ await test("A bundle written before realms imports as it always did: one map, ev
   const home = getOverworld(result.workshopId);
   assert.equal(home.width, bundle.overworld.width);
   assert.equal(home.terrain, bundle.overworld.terrain, "the old bundle's map is the home map");
+});
+
+await test("Each land's kingdoms arrive with their names and their land, and a bundle without any has none.", () => {
+  const result = importWorkshopBundle(owner, readBundle(text).bundle);
+  for (const realmId of ["", isle.id]) {
+    const sent = getOverworld(shop, realmId).kingdoms;
+    assert.ok(sent.grid.includes("A"), "the author's map holds the land");
+    assert.deepEqual(getOverworld(result.workshopId, realmId).kingdoms, sent);
+  }
+  const old = JSON.parse(text);
+  delete old.overworld.kingdoms;
+  const read = readBundle(JSON.stringify(old));
+  assert.ok(!("error" in read), read.error);
+  assert.deepEqual(getOverworld(importWorkshopBundle(owner, read.bundle).workshopId).kingdoms, { list: [], grid: "" });
 });
 
 // Issue 1502. The importer held terrain to the six letters the region map

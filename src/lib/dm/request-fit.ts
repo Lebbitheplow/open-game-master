@@ -108,6 +108,9 @@ export type FitOptions = {
   // Above 1 when the backend has reported more tokens than the estimate
   // counted (src/lib/dm/token-calibration.ts); the estimate is scaled by it.
   calibration?: number;
+  // The calibration is the backend's own exact count of this very request,
+  // not a learned ratio: it may be under 1 (the estimate ran high).
+  calibrationIsExact?: boolean;
   // What `tools` cost by the backend's own count (src/lib/dm/tool-cost.ts):
   // taken as it stands, never scaled, since it is no estimate. Absent, the
   // tools are estimated from their JSON and scaled like the messages.
@@ -213,7 +216,7 @@ function clipTo(message: FitMessage, tokens: number, floorChars: number): FitMes
 }
 
 export function fitRequest(input: readonly FitMessage[], options: FitOptions): FitResult {
-  const calibration = Math.max(1, options.calibration ?? 1);
+  const calibration = Math.max(options.calibrationIsExact ? 0.5 : 1, options.calibration ?? 1);
   const window = Math.max(0, Math.floor(options.windowTokens));
   // A call that asks for a short reply needs no more room than it asks for.
   const maxOutput = Math.max(0, Math.floor(options.maxOutputTokens));

@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { compareNames, findNamed, textKey } from "@/lib/language/text-logic";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
+import { listLocations } from "@/lib/db/locations";
+import { placeTree } from "@/lib/overworld/places";
+import { UNSETTLED_SCENES } from "@/lib/overworld/settlement";
 import {
   clampMarkup,
   haggledIds,
@@ -136,9 +139,40 @@ export function shopStandsAt(
   return key !== "" && key === textKey(place.name);
 }
 
-// The shops at a place, by the rule above.
+// The places whose shops are at hand from a place: itself and every bigger
+// place it is part of. A town's shops stand in the town, and the party at
+// its wharf or its market row is in the town. Not from a part of it that is
+// underground or wild (a cellar under the ferry house, the sewers): nobody
+// keeps a counter there, and the way up is a move.
+export function placesAtHand(campaignId: string, place: { id: string; name: string }): Array<{ id: string; name: string }> {
+  const places = listLocations(campaignId);
+  const own = places.find((entry) => entry.id === place.id);
+  const kind = own?.ambience?.bed;
+  if (!own || (kind && UNSETTLED_SCENES.includes(kind))) {
+    return [place];
+  }
+  const tree = placeTree(places);
+  const chain = [{ id: own.id, name: own.name }];
+  for (let parent = tree.parentOf.get(own.id); parent && !chain.some((entry) => entry.id === parent); parent = tree.parentOf.get(parent)) {
+    const above = places.find((entry) => entry.id === parent);
+    if (!above) {
+      break;
+    }
+    chain.push({ id: above.id, name: above.name });
+  }
+  return chain;
+}
+
+// Whether a shop can be traded at from where the party stands: it stands
+// there, or at a bigger place that spot is part of.
+export function shopAtHand(campaignId: string, shop: Pick<Shop, "locationId" | "locationName">, here: { id: string; name: string } | null): boolean {
+  return here ? placesAtHand(campaignId, here).some((place) => shopStandsAt(shop, place)) : shopStandsAt(shop, null);
+}
+
+// The shops at hand from a place, by the rules above.
 export function listShopsAt(campaignId: string, locationId: string, locationName: string): Shop[] {
-  return listShops(campaignId).filter((shop) => shopStandsAt(shop, { id: locationId, name: locationName }));
+  const at = placesAtHand(campaignId, { id: locationId, name: locationName });
+  return listShops(campaignId).filter((shop) => at.some((place) => shopStandsAt(shop, place)));
 }
 
 export function getShop(shopId: string): Shop | null {

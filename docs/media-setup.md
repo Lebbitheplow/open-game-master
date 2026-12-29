@@ -178,6 +178,83 @@ local server such as Speaches or openedai-speech. In **Admin > Speech**:
 Press **Test narration** before you save. Campaigns pick from the voices the server
 lists, or type a custom one.
 
+#### Phonon: no GPU, fifteen languages
+
+[Phonon](https://github.com/gradium-ai/xn-ptts) is a small speech engine that
+runs on the CPU and comes with an OpenAI-compatible server. It speaks languages
+Kokoro does not, German, Dutch, Polish, Swedish and Korean among them.
+
+1. **Start the service.** In English:
+
+   ```bash
+   docker run -d --name phonon -p 8880:8880 \
+     -e PTTS_LANG=en -e PTTS_QUANT=q8 -e PTTS_IGNORE_SPEED=true \
+     ghcr.io/gradium-ai/ptts-openai-server:latest
+   ```
+
+   One container speaks one language. For another, name the language and its
+   model, here Spanish:
+
+   ```bash
+   docker run -d --name phonon -p 8880:8880 \
+     -e PTTS_LANG=es -e PTTS_MODEL=hf://gradium/phonon-40m-es -e HF_TOKEN=<your token> \
+     -e PTTS_QUANT=q8 -e PTTS_IGNORE_SPEED=true \
+     ghcr.io/gradium-ai/ptts-openai-server:latest
+   ```
+
+   These models are for non-commercial use (CC BY-NC 4.0). Hugging Face hands
+   one out once you have accepted its terms on
+   [its page](https://huggingface.co/gradium/phonon-40m-es), which is what the
+   token is for. The English one above is Apache 2.0 and needs no token.
+
+   The first start downloads the model and its voices, and the server answers
+   once they are loaded. Kokoro-FastAPI uses port 8880 too: with both on one
+   machine, give this one another, such as `-p 8881:8880`.
+
+2. **Point the server at it**, as above: **OpenAI-compatible server**, the
+   base URL `http://127.0.0.1:8880/v1` (in Docker:
+   `http://host.docker.internal:8880/v1`), and no key. **Model** can stay
+   blank, since the server lists only one. Pick a **Default voice**, because
+   a campaign that still names a Kokoro voice is read in that one.
+
+Two things differ from Kokoro. The voices have one pace: `PTTS_IGNORE_SPEED`
+keeps a narrator or a character with another pace from being refused, and is
+read at the normal one. And whispers, shouts and moods are read in the ordinary
+voice, since the server ignores the request's `instructions`. For voices of your
+own, see the
+[server's guide](https://github.com/gradium-ai/xn-ptts/blob/main/ptts-openai-server/README.md).
+
+### Whispers, shouts and other deliveries
+
+A line is said the way the story says it is. "Behind you," she whispers, is
+whispered, and a shout is shouted. There is nothing to switch on and nothing to
+type into the story: the server works it out from the words around the line and
+keeps it beside the line, so no stage direction ever shows in the transcript, the
+chronicle or an export.
+
+What you hear depends on the voice engine:
+
+- **Kokoro, built in or its own server**, cannot act. The host makes its whispers
+  and shouts from its ordinary voice: a whisper has the voice taken out of it, a
+  shout is raised in pitch as well as loudness. They are an effect, not a
+  performance, and other moods are read in the ordinary voice. This uses the
+  260 KB MP3 encoder that comes with built-in Kokoro, fetched once on first use. A
+  host that cannot fetch it reads the line in the ordinary voice.
+- **An OpenAI-compatible server** is told how to say the line in the request's
+  `instructions` field: whispered, soft, shouted, laughing, in tears, angry or
+  afraid. How well it does so is up to the engine. A server that refuses the field
+  is asked again without it.
+- **Realtime** is told the same in its reading instructions.
+
+Whispers and shouts are found in every table language, in a human GM's narration
+as much as the AI's. The other moods need the AI that reads the narration.
+
+### When the voice starts
+
+The table hears a passage as it is made, starting from the first sound the speech
+server sends. A server that answers in pieces, as Kokoro-FastAPI does, starts
+sooner than one that sends a clip only when it is finished. This is always on.
+
 ### Migrating OpenAI narration to Realtime
 
 OpenAI [retires its Speech API models on January 6, 2027](https://developers.openai.com/api/docs/guides/text-to-speech).

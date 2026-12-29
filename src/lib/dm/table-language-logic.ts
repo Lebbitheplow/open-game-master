@@ -13,12 +13,16 @@
 import { TABLE_LANGUAGE_NAMES, type TableLanguage } from "../schemas/game-settings-options.ts";
 import { tableReadsMetres } from "../i18n/distance.ts";
 
+// What the directive opens with, by which the turn's own copies of it are told
+// from the notes the table's play put in the conversation.
+const LANGUAGE_OPENING = "TABLE LANGUAGE: ";
+
 export function languageDirective(language: TableLanguage): string {
   if (language === "english") {
     return "";
   }
   const name = TABLE_LANGUAGE_NAMES[language].english;
-  return `TABLE LANGUAGE: The players read ${name}. Write everything they will read in ${name}: narration, dialogue, and any new text you put in a tool argument or a reply field (a name you invent, a summary, a reason, a note). Never translate what the game matches exactly: names it already knows (characters, spells, items, conditions, creatures, skills), copied as the game writes them, or by their English rules name if it has not listed them yet; and every listed value and JSON key, written exactly as listed. If unsure whether the game matches a name, use English. In narration, call things by their ${name} names.${tableReadsMetres(language) ? ` ${METRES}` : ""}`;
+  return `${LANGUAGE_OPENING}The players read ${name}. Write everything they will read in ${name}: narration, dialogue, and any new text you put in a tool argument or a reply field (a name you invent, a summary, a reason, a note). Never translate what the game matches exactly: names it already knows (characters, spells, items, conditions, creatures, skills), copied as the game writes them, or by their English rules name if it has not listed them yet; and every listed value and JSON key, written exactly as listed. If unsure whether the game matches a name, use English. In narration, call things by their ${name} names.${tableReadsMetres(language) ? ` ${METRES}` : ""}`;
 }
 
 // A table whose rulebook counts in metres hears them (issue 1493): the
@@ -31,4 +35,26 @@ const METRES = "Say distances in metres, as this language's rulebook does: 1.5 m
 export function withLanguage(system: string, language: TableLanguage): string {
   const directive = languageDirective(language);
   return directive ? `${system}\n\n${directive}` : system;
+}
+
+// What a turn's next call ends on, or nothing when it already does. The first
+// call has the directive whole; it stays in the conversation, so the calls
+// after it are only reminded: whole each time, it put about 230 tokens on the
+// prompt for every tool a turn called, and none of a turn's own messages can
+// be dropped to make room on a small window.
+export function languageNoteFor(conversation: readonly { role?: string; content?: unknown }[], language: TableLanguage): string {
+  const directive = languageDirective(language);
+  const last = conversation.at(-1);
+  if (!directive || (last && isLanguageNote(last))) {
+    return "";
+  }
+  return conversation.some((message) => isLanguageNote(message) && message.content === directive)
+    ? `${LANGUAGE_OPENING}Everything the players will read is in ${TABLE_LANGUAGE_NAMES[language].english}, as said above.`
+    : directive;
+}
+
+// The directive, or the reminder of it, as a message of a turn's conversation
+// (turn.ts): each call of the turn has one last.
+export function isLanguageNote(message: { role?: string; content?: unknown }): boolean {
+  return message.role === "user" && typeof message.content === "string" && message.content.startsWith(LANGUAGE_OPENING);
 }

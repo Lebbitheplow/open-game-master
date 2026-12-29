@@ -57,7 +57,7 @@ type LibraryCharacter = {
   updatedAt: string;
   portraitStatus?: "queued" | "generating" | "failed" | null;
   campaigns?: CharacterAssignment[];
-  sheet?: { portrait?: { url: string } | null; gender?: string; classes?: Array<{ id: string; level: number }> };
+  sheet?: { portrait?: { url: string } | null; gender?: string; classes?: Array<{ id: string; level: number; subclass?: string }> };
 };
 
 function portraitPending(character: LibraryCharacter) {
@@ -68,7 +68,7 @@ function portraitPending(character: LibraryCharacter) {
 // never resolves the job.
 const PORTRAIT_POLL_LIMIT = 240;
 
-import { classWordsAfterLevel } from "@/lib/characters/class-words";
+import { classWordsAfterLevel, isSplit } from "@/lib/characters/class-words";
 
 function titleCase(value: string) {
   return value.replace(/[-_]/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
@@ -483,9 +483,12 @@ function CharacterCard({
   const locale = useLocale();
   // The subclass reads in the reader's language where the maps carry it; a
   // miss keeps the stored string, cased the way the card has shown it.
-  const subclassShown = character.subclass
-    ? subclassName(character.class, character.subclass, locale)
-    : "";
+  // A split names each class's, in the order the pill names the classes.
+  const subclassShown = isSplit({ classes: character.sheet?.classes })
+    ? (character.sheet?.classes ?? []).flatMap((entry) => (entry.subclass ? [subclassName(entry.id, entry.subclass, locale)] : [])).join(", ")
+    : character.subclass
+      ? subclassName(character.class, character.subclass, locale)
+      : "";
   // Everything the card can do, once: the kebab in its corner, a right-click
   // and a long press all raise this list.
   const menu: ContextMenuItem[] = [
@@ -534,7 +537,7 @@ function CharacterCard({
         </div>
         <p className="mt-2 text-sm text-stone-400">
           {contentName("species", character.raceLabel ?? titleCase(character.race), locale)}
-          {subclassShown ? ` (${subclassShown === character.subclass ? character.subclass : subclassShown})` : ""}
+          {subclassShown ? ` (${subclassShown})` : ""}
         </p>
         {character.background ? (
           <p className="reveal text-xs text-stone-500">

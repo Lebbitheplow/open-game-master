@@ -4,7 +4,9 @@
 // within 60 feet of you (if you control multiple creatures, you can command
 // any or all of them at the same time, issuing the same command to each
 // one). ... If you issue no commands, the creature only defends itself
-// against hostile creatures." Create Undead says the same within 120 feet.
+// against hostile creatures. Once given an order, the creature continues to
+// follow it until its task is complete." Create Undead says the same within
+// 120 feet.
 //
 // Before this the command was charged nowhere: the undead attacked on their
 // group's turn at no cost to the caster, ordered or not.
@@ -12,19 +14,22 @@
 // The command rides the spell's own tool (cast_buff, the spell with variant
 // "command", cast-buff.ts), as Heat Metal's and Spiritual Weapon's later
 // bonus actions ride theirs: no slot, the caster's bonus action, and every
-// creature of the spell within reach is under orders until the caster's next
-// turn starts. One not under orders attacks, on its own turn, only a creature
+// creature of the spell within reach is under orders from then on. In a fight
+// the task is the fight, so the orders end with it (endOrders, called where a
+// fight settles). One not under orders attacks, on its own turn, only a creature
 // that has attacked it in this fight or stands within 5 feet of it
 // (pc-attack-gate.ts asks uncommandedRefusal). Off the board the distance is
 // the GM's, as every reach check's is.
 
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
-import { getSheetById } from "@/lib/db/sheets";
+import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
 import { attackedBy } from "@/lib/db/rolls";
+import { publishPersisted } from "@/lib/events";
 import { spendAction } from "@/lib/dm/action-budget";
 import { addSheetCondition } from "@/lib/dm/action-common";
 import { withinFeet } from "@/lib/dm/authored-saves";
+import { removeConditions } from "@/lib/dm/condition-logic";
 import { canAct } from "@/lib/dm/can-act";
 import { heldTurnRefusal } from "@/lib/dm/held-turn";
 import { summonsOf } from "@/lib/dm/summon-store";
@@ -80,7 +85,7 @@ export function commandUndead(campaign: Campaign, caster: CharacterSheet, spell:
     economy = `Commanding them used ${caster.name}'s bonus action.`;
   }
   for (const sheet of near) {
-    addSheetCondition(campaign, getSheetById(sheet.id) ?? sheet, UNDER_ORDERS, { untilTurnOf: caster.id }, caster.id);
+    addSheetCondition(campaign, getSheetById(sheet.id) ?? sheet, UNDER_ORDERS, null, caster.id);
   }
   const beyond = made.length - near.length;
   return {
@@ -88,7 +93,7 @@ export function commandUndead(campaign: Campaign, caster: CharacterSheet, spell:
     spell: castAs,
     commanded: near.map((sheet) => sheet.name),
     economy,
-    note: `${near.map((sheet) => sheet.name).join(", ")} follow${near.length === 1 ? "s" : ""} ${caster.name}'s command until ${caster.name}'s next turn: each acts on its own turn with pc_attack.${beyond ? ` ${beyond} more ${beyond === 1 ? "is" : "are"} beyond ${feet} feet and only defend${beyond === 1 ? "s" : ""} itself.` : ""}`,
+    note: `${near.map((sheet) => sheet.name).join(", ")} follow${near.length === 1 ? "s" : ""} ${caster.name}'s command until its task is done or a new one is given, with no bonus action to repeat it: each acts on its own turn with pc_attack.${beyond ? ` ${beyond} more ${beyond === 1 ? "is" : "are"} beyond ${feet} feet and only defend${beyond === 1 ? "s" : ""} itself.` : ""}`,
   };
 }
 
@@ -106,4 +111,18 @@ export function uncommandedRefusal(campaignId: string, encounterId: string, shee
     error: `${sheet.name} has no command from ${caster}, and an undead left without one only defends itself: it attacks a creature that has attacked it or stands within 5 feet of it, and ${foe.displayName} has done neither. ${caster} commands it with a bonus action on their own turn (cast_buff, spell "${sheet.summon.spell}", variant "command"). Nothing was spent.`,
     refused: "rules",
   };
+}
+
+// The fight is over, and with it the orders given for it.
+export function endOrders(campaign: Campaign): void {
+  for (const sheet of listSheets(campaign.id)) {
+    if (!sheet.summon || !underOrders(sheet)) {
+      continue;
+    }
+    const { conditions, meta } = removeConditions(sheet.conditions, sheet.conditionMeta, [UNDER_ORDERS]);
+    const updated = patchSheet(sheet.id, { conditions, conditionMeta: meta });
+    if (updated) {
+      publishPersisted(campaign.id, "sheet_updated", { sheet: updated });
+    }
+  }
 }

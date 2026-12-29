@@ -3,7 +3,7 @@ import type { ChatMessage } from "@/lib/model-client";
 
 // The turns still open when a turn began to keep which roll cards it has
 // answered (dm_turns.answered_pending_ids_json, issue #915), filed once by
-// the migration that adds the column (src/lib/db/core.ts).
+// the migration that adds the column (src/lib/db/schema).
 //
 // Until then a card's roll joined its turn's cards as the turn handed it to
 // the model, so "on the turn" was the mark that the card had been answered.
@@ -71,13 +71,13 @@ export function fileAnsweredRollCards(db: SqliteDatabase) {
 }
 
 // The held cards of the turns still open when a turn began to list those it
-// has answered too (issue #1073), filed once (src/lib/db/core.ts, under an
+// has answered too (issue #1073), filed once (src/lib/db/schema, under an
 // app_settings marker).
 //
 // Until then a card that held its whole call (src/lib/dm/held-call.ts) was
 // on no list: the turn took it for answered when its conversation held a tool
 // answer of the call's id. The turn now reads its list alone
-// (src/lib/dm/turn.ts answerLandedCards), so a turn open across the upgrade
+// (src/lib/dm/turn-roll-answers.ts answerLandedCards), so a turn open across the upgrade
 // is read the old way one last time, and a held card it had answered is
 // marked. Left unmarked, the turn's next resume or retry handed the model a
 // second answer to the same call.

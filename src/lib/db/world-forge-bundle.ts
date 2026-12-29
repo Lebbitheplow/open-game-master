@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { getWorldDoc, hasWorldDoc, saveWorldDoc } from "@/lib/db/world-forge";
 import { decodeBundleImage } from "@/lib/workshop/bundle";
-import { parseRef, readDoc, refOf, remapDoc, type Binding, type Shelf } from "@/lib/worldforge/model";
+import { parseRef, readDoc, refOf, remapDoc, withoutChapterMarks, type Binding, type Shelf } from "@/lib/worldforge/model";
 import { recordMediaFile } from "@/lib/media-access";
 
 // A workshop's WorldForge inside a workshop bundle. A bundle carries its
@@ -30,7 +30,7 @@ export function worldForBundle(
   const at = Object.fromEntries(
     Object.entries(order).map(([shelf, ids]) => [shelf, new Map(ids.map((id, index) => [id, index]))]),
   ) as Record<Shelf, Map<string, number>>;
-  const doc = remapDoc(getWorldDoc(workshopId), (ref) => {
+  const doc = remapDoc(withoutChapterMarks(getWorldDoc(workshopId)), (ref) => {
     const parsed = parseRef(ref);
     const index = parsed ? at[parsed.shelf].get(parsed.id) : undefined;
     return parsed && index !== undefined ? refOf(parsed.shelf, `#${index}`) : null;

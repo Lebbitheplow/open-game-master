@@ -19,6 +19,7 @@
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
+import { d20Faces } from "./lib/enforce-combat.mjs";
 import { BROM } from "./lib/sweep-doors.mjs";
 
 const { test, gap, finish } = suite("test-enforce-sweep-doors-openings");
@@ -29,6 +30,7 @@ const turns = await import("../src/lib/db/dm-turns.ts");
 const maps = await import("../src/lib/db/battle-maps.ts");
 const templates = await import("../src/lib/db/encounter-templates.ts");
 const { listSheets } = await import("../src/lib/db/sheets.ts");
+const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
 const tools = await import("../src/lib/dm/encounter-tools.ts");
 
@@ -176,6 +178,17 @@ const OPTIONS = {
     value: () => "enemies",
     took: (t, encounter) => t.world.enemies().length > 0 && t.world.enemies().every((enemy) => encounter.surprisedIds.includes(enemy.id)),
     says: "both goblins are surprised (surprisedIds)",
+  },
+  readied: {
+    // Arc run F141: who was ready before the fight began rolls initiative
+    // with advantage, by a condition laid as the fight opens.
+    value: (t) => [t.kara.id],
+    // It ends as her first turn begins, which is at once when she wins: the
+    // initiative it was spent on threw two dice.
+    took: (t) =>
+      t.world.sheet(t.kara.id).conditions.includes("ready for the fight") ||
+      listRecentRolls(t.world.campaignId, 20).some((roll) => roll.kind === "initiative" && roll.characterId === t.kara.id && d20Faces(roll).length === 2),
+    says: "Kara is ready for the fight (the condition on her sheet, or the advantage it gave her initiative)",
   },
   scene: {
     value: () => "cave",

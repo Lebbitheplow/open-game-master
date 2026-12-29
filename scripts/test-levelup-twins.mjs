@@ -106,6 +106,27 @@ await test("An entry built on strife is not offered for play, and the reference 
   assert.deepEqual(searchItems({ q: "dice of the gambler", unoffered: true })[0]?.needs, ["expertise dice"]);
 });
 
+await test("A table with the Level Up add-on is offered what strife and fatigue build, and still not what an expertise die does.", () => {
+  assert.deepEqual(names(searchMonsters({ q: "wyrmling", levelUp: true })), ["menagerie/earth-dragon-wyrmling-a5e"]);
+  assert.deepEqual(names(searchItems({ q: "dice of the gambler", levelUp: true })), []);
+  assert.deepEqual(names(searchMonsters({ q: "goblin", levelUp: true })), ["wotc-srd/goblin"], "the SRD's goblin still answers the name");
+  assert.equal(resolveMonster("Earth Dragon Wyrmling", { genre: "high_fantasy" }), null, "a table without it fields none by name");
+  const block = resolveMonster("Earth Dragon Wyrmling", { genre: "high_fantasy", levelUp: true });
+  assert.deepEqual(block?.stats.specials?.[0]?.strain, [{ name: "strife", levels: 1 }], "the breath's strife is read from its text");
+});
+
+await test("The add-on's switch is shown where the pack has a Level Up book.", async () => {
+  const { levelUpInstalled } = await import("../src/lib/content/levelup.ts");
+  assert.equal(levelUpInstalled(), true);
+});
+
+await test("One a hero holds already is read and priced by its own name, offered here or not.", async () => {
+  const { magicItemLine } = await import("../src/lib/dm/item-summary.ts");
+  const { packMagicValue } = await import("../src/lib/dm/trade-value.ts");
+  assert.match(magicItemLine({ name: "Dice of the Gambler", qty: 1 }) ?? "", /gambling checks/);
+  assert.equal(packMagicValue("Dice of the Gambler")?.rarity, "uncommon", "a shop takes it for ordinary gear");
+});
+
 await test("A ley line rider is labeled but still offered: the GM places the ley lines.", () => {
   const found = searchMonsters({ q: "ley wisp" });
   assert.deepEqual(names(found), ["tob2/ley-wisp"]);
@@ -115,9 +136,10 @@ await test("A ley line rider is labeled but still offered: the GM places the ley
 await test("The label says what an entry uses and what that means at this table.", () => {
   assert.equal(logic.needsLabel(["strife"]), "Uses strife");
   assert.equal(logic.needsLabel(["fatigue", "expertise dice", "ley lines"]), "Uses fatigue, expertise dice and ley lines");
-  assert.match(logic.needsNote(["strife"]), /^Level Up Advanced 5e's strife is a rule this game does not play\. It is not offered for play here/);
+  assert.match(logic.needsNote(["strife"]), /^Level Up Advanced 5e's strife is played where a campaign has the Level Up add-on on\. Without it this is not offered for play/);
+  assert.match(logic.needsNote(["expertise dice"]), /^Level Up Advanced 5e's expertise dice is a rule this game does not play\. It is not offered for play here/);
   assert.match(logic.needsNote(["ley lines"]), /Deep Magic: the GM decides where they run\. The GM plays that part\./);
-  assert.match(logic.needsNote(["strife", "fatigue"]), /^Level Up Advanced 5e's strife and fatigue are rules this game does not play/);
+  assert.match(logic.needsNote(["strife", "fatigue"]), /^Level Up Advanced 5e's strife and fatigue are played where a campaign has the Level Up add-on on\./);
   assert.equal(logic.needsLabel([]), null);
   assert.equal(logic.offeredInPlay(["bloodied", "ley lines"]), true);
   assert.equal(logic.offeredInPlay(["bloodied", "rattled"]), false);

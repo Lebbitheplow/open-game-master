@@ -14,9 +14,17 @@ import {
   type ReadingHead,
   type ReadPage,
 } from "@/lib/pdf-import/reading";
-import { averageHash, detectGrid, mapPagesOf, pixelSpread, type GridGuess } from "@/lib/pdf-import/picture-logic";
+import { detectGrid, type GridGuess } from "@/lib/pdf-import/grid-find-logic";
+import { LOOK_EDGE, mapLook } from "@/lib/pdf-import/map-look-logic";
+import { averageHash, mapPagesOf, pixelSpread } from "@/lib/pdf-import/picture-logic";
 import { readPageFrom, type TextItem } from "@/lib/pdf-import/page-read-logic";
+import { codedBook, type ShapeDrawer } from "@/lib/pdf-import/coded-text-logic";
+import { drawInk, KNOWN_FACES, knownLetters, PAD_HEIGHT, PAD_WIDTH } from "@/lib/pdf-import/glyph-ink";
 import { answeringWorker } from "@/lib/pdf-import/worker-start-logic";
+
+// The rules for which pictures are worth sending come with the reader, so a
+// page that only offers the import does not load them (send-book.ts).
+export { furnitureIds, mapPagesOf } from "@/lib/pdf-import/picture-logic";
 
 // Reading an adventure PDF in the page with pdf.js. The page, not the
 // server, reads the book: the same code then runs on the website and in the
@@ -86,8 +94,9 @@ export function loadPdfJs(): Promise<PdfJs> {
 export class PdfRefusal extends Error {}
 
 // A picture ready to send: its data URL, its size as sent, and the grid
-// found on it (in the sent picture's pixels), if one was looked for.
-export type EncodedPicture = { dataUrl: string; width: number; height: number; grid: GridGuess | null };
+// found on it (in the sent picture's pixels), if one was looked for, and how
+// much it looks like a map.
+export type EncodedPicture = { dataUrl: string; width: number; height: number; grid: GridGuess | null; look: number | null };
 
 // One open book: its pages are read in order, then the pictures kept are
 // drawn again, one by one, for upload.
@@ -95,9 +104,11 @@ export type OpenedBook = {
   doc: PDFDocumentProxy;
   head: ReadingHead;
   fonts: ReadFont[];
-  readPage: (pageNumber: number) => Promise<ReadPage>;
-  // `of`: the scanned page picture a cut-out part (picture.of) comes from.
-  encodePicture: (pageNumber: number, picture: Picture, findGrid: boolean, of?: Picture) => Promise<EncodedPicture | null>;
+  // Null for a page held back until the whole book has been read, because a
+  // font on it does not name its letters: heldPages gives those at the end.
+  readPage: (pageNumber: number) => Promise<ReadPage | null>;
+  heldPages: () => Promise<ReadPage[]>;
+  encodePicture: (pageNumber: number, picture: Picture, findGrid: boolean) => Promise<EncodedPicture | null>;
   close: () => Promise<void>;
 };
 
@@ -190,12 +201,14 @@ export async function openBook(file: File): Promise<OpenedBook> {
   };
 
   const mapPages = mapPagesOf(head.outline);
+  const lettering = codedBook();
   return {
     doc,
     head,
     fonts,
-    readPage: (pageNumber) => readOnePage(lib, doc, pageNumber, fontOf, pictureObjects, mapPages.has(pageNumber)),
-    encodePicture: (pageNumber, picture, findGrid, of) => encodeOnePicture(lib, doc, pageNumber, picture, pictureObjects, findGrid, of),
+    readPage: (pageNumber) => readOnePage(lib, doc, pageNumber, fontOf, pictureObjects, lettering, mapPages.has(pageNumber)),
+    heldPages: () => mendPages(lettering),
+    encodePicture: (pageNumber, picture, findGrid) => encodeOnePicture(lib, doc, pageNumber, picture, pictureObjects, findGrid),
     close: async () => {
       await task.destroy().catch(() => undefined);
     },
@@ -237,8 +250,9 @@ async function readOnePage(
   pageNumber: number,
   fontOf: (name: string) => number,
   pictureObjects: Map<string, { objId: string; common: boolean; paint: number }>,
+  lettering: ReturnType<typeof codedBook>,
   mapPage = false,
-): Promise<ReadPage> {
+): Promise<ReadPage | null> {
   const page = await doc.getPage(pageNumber);
   try {
     const viewport = page.getViewport({ scale: 1 });
@@ -247,16 +261,20 @@ async function readOnePage(
     const content = await page.getTextContent();
     const styles = content.styles as Record<string, { fontFamily?: string }>;
     await fontsReady(page, content.items.flatMap((item) => ("fontName" in item && typeof item.fontName === "string" ? [item.fontName] : [])));
-    return readPageFrom({
-      pageNumber,
+    const textItems = content.items.filter((item) => "str" in item) as unknown as TextItem[];
+    const frame = {
       width: viewport.width,
       height: viewport.height,
-      toPage: (x, y) => viewport.convertToViewportPoint(x, y) as [number, number],
+      toPage: (x: number, y: number) => viewport.convertToViewportPoint(x, y) as [number, number],
+      fontName: (id: string) => fontNameOf(page, id, styles),
+      fontIndex: fontOf,
+    };
+    const read = readPageFrom({
+      ...frame,
+      pageNumber,
       ops,
       codes: lib.OPS,
-      textItems: content.items.filter((item) => "str" in item) as unknown as TextItem[],
-      fontName: (id) => fontNameOf(page, id, styles),
-      fontIndex: fontOf,
+      textItems,
       image: (objId) => imageObject(page, objId),
       inlineImage: (args) => (args && typeof args === "object" ? (args as PdfImage) : null),
       hash: (objId) => {
@@ -266,8 +284,48 @@ async function readOnePage(
       remember: (pictureId, objId, paint) => pictureObjects.set(pictureId, { objId, common: objId.startsWith("g_"), paint }),
       mapPage,
     });
+    return lettering.take(read, textItems, ops, lib.OPS, frame) ? null : read;
   } finally {
     page.cleanup();
+  }
+}
+
+// The held pages, their letters told by their shapes. pdf.js has loaded the
+// book's fonts into the page under their own ids by now; the typefaces they
+// are compared with are the app's, loaded for this alone and let go after.
+async function mendPages(lettering: ReturnType<typeof codedBook>): Promise<ReadPage[]> {
+  const canvas = document.createElement("canvas");
+  canvas.width = PAD_WIDTH;
+  canvas.height = PAD_HEIGHT;
+  const pen = canvas.getContext("2d", { willReadFrequently: true });
+  const loaded = new Set([...document.fonts].filter((face) => face.status === "loaded").map((face) => face.family.replace(/^["']|["']$/g, "")));
+  const faces: FontFace[] = [];
+  const loadFaces = async () => {
+    await Promise.all(
+      KNOWN_FACES.map(async ({ file, family }) => {
+        try {
+          const response = await fetch(file);
+          if (!response.ok) throw new Error(String(response.status));
+          const face = await new FontFace(family, await response.arrayBuffer()).load();
+          document.fonts.add(face);
+          faces.push(face);
+        } catch (error) {
+          console.warn(`[pdf-import] ${file} could not be loaded to compare letters with`, error);
+        }
+      }),
+    );
+  };
+  const drawer: ShapeDrawer = {
+    ready: loadFaces,
+    canDraw: (font) => pen !== null && faces.length > 0 && loaded.has(font),
+    ink: (font, shape) => (pen ? drawInk(pen, font, shape) : null),
+    known: () => (pen ? knownLetters(pen, KNOWN_FACES.filter(({ family }) => faces.some((face) => face.family.replace(/^["']|["']$/g, "") === family))) : []),
+  };
+  try {
+    // A breath between fonts, so the progress bar and the page stay alive.
+    return await lettering.mend(drawer, () => new Promise((resolve) => setTimeout(resolve, 0)));
+  } finally {
+    for (const face of faces) document.fonts.delete(face);
   }
 }
 
@@ -439,6 +497,10 @@ async function canvasDataUrl(canvas: HTMLCanvasElement): Promise<{ dataUrl: stri
   return null;
 }
 
+// A part of a page is drawn at no more than this many pixels a point: the
+// tiles of a small map hold no more than that.
+const MOST_DRAWN_SCALE = 6;
+
 // The grid on a picture, looked for at no more than 1,024 pixels a side (a
 // grid line survives that) and given back in the picture's own pixels.
 function gridOf(canvas: HTMLCanvasElement): GridGuess | null {
@@ -452,6 +514,19 @@ function gridOf(canvas: HTMLCanvasElement): GridGuess | null {
   return { cell: found.cell / scale, offsetX: found.offsetX / scale, offsetY: found.offsetY / scale, confidence: found.confidence };
 }
 
+// How much a picture looks like a map (map-look-logic.ts), measured small.
+function lookOf(canvas: HTMLCanvasElement): number | null {
+  const size = fitted(canvas.width, canvas.height, LOOK_EDGE);
+  const probe = document.createElement("canvas");
+  probe.width = size.width;
+  probe.height = size.height;
+  const context = probe.getContext("2d");
+  if (!context) return null;
+  context.imageSmoothingQuality = "high";
+  context.drawImage(canvas, 0, 0, size.width, size.height);
+  return mapLook(pixelsOf(probe), size.width, size.height);
+}
+
 async function encodeOnePicture(
   lib: PdfJs,
   doc: PDFDocumentProxy,
@@ -459,35 +534,17 @@ async function encodeOnePicture(
   picture: Picture,
   pictureObjects: Map<string, { objId: string; common: boolean; paint: number }>,
   findGrid: boolean,
-  of?: Picture,
 ): Promise<EncodedPicture | null> {
   const page = await doc.getPage(pageNumber);
   try {
     let canvas: HTMLCanvasElement | null = null;
-    if (picture.of && of) {
-      // A part of a scanned page: that page's picture, cut to the part.
-      const known = pictureObjects.get(of.id);
-      const ops = await page.getOperatorList();
-      await picturesReady(page, ops, lib.OPS.paintImageXObject);
-      const image = known ? imageObject(page, paintedId(ops, lib.OPS.paintImageXObject, known.paint) ?? known.objId) : null;
-      if (!image || !of.w || !of.h) return null;
-      const sx = ((picture.x - of.x) / of.w) * image.width;
-      const sy = ((picture.y - of.y) / of.h) * image.height;
-      const sw = (picture.w / of.w) * image.width;
-      const sh = (picture.h / of.h) * image.height;
-      const whole = drawImage(image, image.width, image.height);
-      const size = fitted(sw, sh, IMPORT_IMAGE_MAX_EDGE);
+    if (picture.drawn) {
+      // The whole page, or the part of it the picture fills.
+      const scale = Math.min(IMPORT_IMAGE_MAX_EDGE / Math.max(picture.w, picture.h), MOST_DRAWN_SCALE);
+      const viewport = page.getViewport({ scale, offsetX: -picture.x * scale, offsetY: -picture.y * scale });
       canvas = document.createElement("canvas");
-      canvas.width = size.width;
-      canvas.height = size.height;
-      canvas.getContext("2d")?.drawImage(whole, sx, sy, sw, sh, 0, 0, size.width, size.height);
-    } else if (picture.drawn) {
-      const base = page.getViewport({ scale: 1 });
-      const scale = IMPORT_IMAGE_MAX_EDGE / Math.max(base.width, base.height);
-      const viewport = page.getViewport({ scale });
-      canvas = document.createElement("canvas");
-      canvas.width = Math.round(viewport.width);
-      canvas.height = Math.round(viewport.height);
+      canvas.width = Math.round(picture.w * scale);
+      canvas.height = Math.round(picture.h * scale);
       const context = canvas.getContext("2d");
       if (!context) return null;
       await page.render({ canvasContext: context, canvas, viewport, annotationMode: lib.AnnotationMode.DISABLE }).promise;
@@ -501,7 +558,7 @@ async function encodeOnePicture(
       canvas = drawImage(image, size.width, size.height);
     }
     // Blank paper (a scan's empty column, a page left white) is no picture.
-    if (picture.scan || picture.of) {
+    if (picture.scan) {
       const probe = document.createElement("canvas");
       probe.width = 32;
       probe.height = 32;
@@ -510,7 +567,7 @@ async function encodeOnePicture(
     }
     const encoded = await canvasDataUrl(canvas);
     if (!encoded) return null;
-    return { dataUrl: encoded.dataUrl, width: encoded.canvas.width, height: encoded.canvas.height, grid: findGrid ? gridOf(encoded.canvas) : null };
+    return { dataUrl: encoded.dataUrl, width: encoded.canvas.width, height: encoded.canvas.height, grid: findGrid ? gridOf(encoded.canvas) : null, look: lookOf(encoded.canvas) };
   } finally {
     page.cleanup();
   }

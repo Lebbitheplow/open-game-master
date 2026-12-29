@@ -244,7 +244,7 @@ await test("strictBooleanArgs turns the words true and false into booleans, leav
     tags: ["true"],
   });
   const fs = await import("node:fs");
-  const turn = fs.readFileSync(new URL("../src/lib/dm/turn.ts", import.meta.url), "utf8");
+  const turn = fs.readFileSync(new URL("../src/lib/dm/turn-resolve.ts", import.meta.url), "utf8");
   // The turn loop coerces the call before it routes it (issue #471).
   assert.match(turn, /routeToolCall\(campaign, toolCall\.name, strictBooleanArgs\(toolCall\.rawArguments\)\)/);
 });

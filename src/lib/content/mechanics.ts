@@ -116,6 +116,16 @@ function looksLikeLanguage(token: string): boolean {
   return /^[A-Z][A-Za-z'\u2019-]*(?:\s+[A-Z][A-Za-z'\u2019-]*)*$/.test(cleaned) && !/^(You|Your|The|They|It)$/.test(cleaned);
 }
 
+// An entry of a written-out list. It was picked or typed as a language, so
+// its spelling is its author's: "Tongue of the Reeds", "Thieves' cant" and a
+// name in another script are languages, and were dropped for not being
+// capitalised words alone. Only the words of a pick still to be made ("one of
+// your choice", which an older importer wrote into the list) and a sense with
+// a range ("telepathy 60 ft") are not.
+function isListedLanguage(entry: string): boolean {
+  return looksLikeLanguage(entry) || (/\p{L}/u.test(entry) && !/\d|\b(?:choice|choose|any|languages?)\b/i.test(entry));
+}
+
 function languageTokens(text: string): string[] {
   return text
     .split(/,|\band\b|\bor\b|;/)
@@ -447,7 +457,7 @@ export function raceMechanics(data: Record<string, unknown>): RaceMechanics {
   const listedChoice = data.languageChoice as { count?: unknown; from?: unknown } | undefined;
   const grant: LanguageGrant = Array.isArray(data.languages)
     ? {
-        languages: (data.languages as unknown[]).map(String).filter((entry) => looksLikeLanguage(entry)).map(canonicalLanguage),
+        languages: (data.languages as unknown[]).map(String).filter(isListedLanguage).map(canonicalLanguage),
         bonusLanguages: Number(data.bonusLanguages ?? 0) || 0,
         // A pick from a short list, written out (a workshop species copied
         // from one whose prose said "your choice of Common or Undercommon").
