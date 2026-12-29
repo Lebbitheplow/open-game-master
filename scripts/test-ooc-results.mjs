@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { combatKit } from "./lib/enforce-combat.mjs";
-import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
+import { failure, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-ooc-results");
 const { changeWords, readTakeBack, resultsBlock } = await import("../src/lib/dm/ooc-results-logic.ts");
@@ -47,6 +47,8 @@ await test("The mark is read off its own line in any dress, and never reaches th
   assert.deepEqual(readTakeBack("**TAKE BACK: r2, R3**\n\nBoth were wrong."), { marks: ["R2", "R3"], text: "Both were wrong." });
   assert.deepEqual(readTakeBack("I can't take back what the bolt did."), { marks: [], text: "I can't take back what the bolt did." });
   assert.deepEqual(readTakeBack("TAKE BACK: nothing\nThat stands."), { marks: [], text: "That stands." });
+  assert.deepEqual(readTakeBack("You are right, so TAKE BACK: R2 and R3. Both darts missed."), { marks: ["R2", "R3"], text: "You are right, so. Both darts missed." });
+  assert.deepEqual(readTakeBack("Take back your sword first, then ask again."), { marks: [], text: "Take back your sword first, then ask again." });
   assert.equal(resultsBlock([]), "", "nothing to take back adds nothing");
   assert.equal(
     changeWords({ currentHp: 21, conditions: [], equipment: [{ name: "Torch", qty: 2 }], gold: 5, spellcasting: { slots: { 1: { used: 0 } } } }, { currentHp: 9, conditions: ["prone"], equipment: [{ name: "Torch", qty: 1 }], gold: 5, spellcasting: { slots: { 1: { used: 1 } } } }),
@@ -102,6 +104,22 @@ await test("A bolt the GM agrees was wrong is given back, by the GM's own answer
   assert.equal(hp(wren.id), wrenAt, "only the one result went back");
   assert.equal(lastLine(), "(ooc) The bolt never reached you: Isk has those 12 hit points back.");
   assert.equal(listRecentAudit(world.campaignId, 1)[0].actor, "dm", "the log says the GM put it back");
+});
+
+await test("An answer that names the mark again beside its words is the answer: nothing goes back twice, and nobody is told it did not.", async () => {
+  const full = hp(isk.id);
+  await hurt(isk.id, 3, "a stray splinter");
+  const mark = markOf(/^Isk: a stray splinter/);
+  model.script([reply({ text: `TAKE BACK: ${mark}` }), reply({ text: `TAKE BACK: ${mark}\nIsk has those 3 hit points back.` })]);
+  await ask("@GM the splinters flew the other way.");
+  assert.equal(model.requests.length, 2, "the second answer is posted as it stands");
+  assert.equal(hp(isk.id), full);
+  assert.equal(lastLine(), "(ooc) Isk has those 3 hit points back.");
+  await hurt(isk.id, 2, "a second splinter");
+  model.script([reply({ text: `TAKE BACK: ${markOf(/^Isk: a second splinter/)}` }), failure(500)]);
+  await ask("@GM and that one as well.");
+  assert.equal(hp(isk.id), full);
+  assert.match(lastLine(), /^\(ooc\) Taken back: Isk: a second splinter/, "a backend that falls over still leaves the table told");
 });
 
 await test("A turn's prompt carries none of it.", async () => {
