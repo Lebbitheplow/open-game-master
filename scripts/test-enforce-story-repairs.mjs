@@ -158,7 +158,7 @@ await test("A foe told as held when nothing holds it goes back for one correctio
   world.close();
 });
 
-await test("A spell nobody asked a hero to cast is refused once, sent again it stands, and asked for it is cast at once.", async () => {
+await test("A spell nobody asked a hero to cast is refused once, sent again it stands, and asked for or said yes to it is cast at once.", async () => {
   const caster = { ability: "wis", cantrips: ["Guidance"], known: [], prepared: [], slots: {}, spellbook: [] };
   const { world, heroes: [wren, ode] } = await table([{ name: "Wren", class: "druid", level: 3, spellcasting: caster }, { name: "Ode", class: "rogue", level: 3 }]);
   const guide = (reason = "a hand on Ode's shoulder") => call("cast_buff", { characterId: wren.id, spell: "Guidance", targetCharacterIds: [ode.id], reason });
@@ -173,6 +173,9 @@ await test("A spell nobody asked a hero to cast is refused once, sent again it s
   model.script([reply({ calls: [guide()] }), reply({ text: "Ode feels it settle again, light as a moth." })]);
   await model.turn(world, "I cast Guidance on Ode.", wren.id, wren.userId);
   assert.equal(results(1)[0].error, undefined, JSON.stringify(results(1)[0]));
+  model.script([reply({ calls: [guide()] }), reply({ text: "The warmth settles on Ode once more." })]);
+  await model.turn(world, "Yes, do it.", wren.id, wren.userId);
+  assert.equal(results(1)[0].error, undefined, "a yes to the GM's offer was refused");
   world.close();
 });
 

@@ -8,8 +8,9 @@
 // Refused once a turn for each spell. Words that ask for magic without naming
 // it ("I pray over her wounds") are the model's to read, so a call sent again
 // with them as its reason stands (the same call word for word is answered as
-// any repeat is: refused-calls-logic.ts sameCallAnswer); a player who wrote nothing since the GM spoke is not this either,
-// since the scene may have been carried on for them.
+// any repeat is: refused-calls-logic.ts sameCallAnswer). A player who wrote
+// nothing since the GM spoke is not this either, since the scene may have been
+// carried on for them.
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter } from "@/lib/db/encounters";
@@ -17,10 +18,13 @@ import { aiPlaysSheet } from "@/lib/dm/companion-command";
 import { spellNamesAt } from "@/lib/dm/cast-asked";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { playerLinesSinceDm } from "@/lib/dm/turn-context";
-import { containsPhrase, textKey } from "@/lib/language/text-logic";
+import { containsPhrase, textKey, words } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 const ASKS_FOR_MAGIC = /(?<!\p{L})(?:cast|spell|magic|heal|bless|pray|prayer|chant|ritual|conjur|summon|enchant|incant|invoke|mend|cure)\p{L}*/iu;
+
+// "Yes, do it." answers what the GM just offered, a spell as much as anything.
+const SHORT_ANSWER = 5;
 
 export function castUnasked(campaign: Campaign, turn: Pick<DmTurn, "actor" | "conversation" | "createdAt">, sheet: CharacterSheet | undefined, spell: string): ToolError | null {
   const fight = getActiveEncounter(campaign.id);
@@ -30,7 +34,7 @@ export function castUnasked(campaign: Campaign, turn: Pick<DmTurn, "actor" | "co
   const lines = playerLinesSinceDm(campaign.id).filter((line) => Date.parse(line.createdAt) <= Date.parse(turn.createdAt));
   const own = lines.filter((line) => line.characterId === sheet.id);
   const names = spellNamesAt(campaign, spell);
-  if (!own.length || own.some((line) => line.intent || ASKS_FOR_MAGIC.test(line.content)) || lines.some((line) => (line.intent?.spell && textKey(line.intent.spell) === textKey(spell)) || names.some((name) => containsPhrase(line.content, name)))) {
+  if (!own.length || own.some((line) => line.intent || words(line.content).length <= SHORT_ANSWER || ASKS_FOR_MAGIC.test(line.content)) || lines.some((line) => (line.intent?.spell && textKey(line.intent.spell) === textKey(spell)) || names.some((name) => containsPhrase(line.content, name)))) {
     return null;
   }
   const refusal = `${sheet.name}'s player did not ask for ${spell}, so it was not cast and nothing was spent.`;
