@@ -165,6 +165,7 @@
     "lib/db/workshop-snapshots.ts#str-list": [["key",2,"the workshop's table names and the reasons a safety copy is taken, ODM's own keys stored with each copy"]],
     "lib/db/record-versions.ts#str-list": [["key",1,"the four record kinds a version is kept for, ODM's own keys stored with each version"]],
     "lib/dm/leader-stand-logic.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/lead-ways-logic.ts#str-list": [["key",3,"the answers an author can give of how a side is led (plain or found, front or behind, break, next or hold), ODM's own keys stored with a block or a fight"]],
     "lib/dm/lore-keys-logic.ts#str-list": [["english-extra",3,"the opening articles of the table's languages, taken off a title to make a second key (\"The Ashen Guild\" is also found as \"an Ashen Guild agent\"); the title itself stays a key, so an article missing here costs only that second key"]],
     "lib/workshop/save-conflict-logic.ts#toLowerCase": [["display",1,"an entry field's own camelCase key put in words for the side-by-side compare, shown, never compared"]],
     "lib/workshop/save-conflict-logic.ts#toUpperCase": [["display",1,"the first letter of that field key's label, shown, never compared"]],

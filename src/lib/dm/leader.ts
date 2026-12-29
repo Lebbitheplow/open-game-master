@@ -35,7 +35,7 @@ import {
   studyOutcome,
   studyRefusal,
 } from "@/lib/dm/leader-logic";
-import { ledSide, partyLeaderFacts } from "@/lib/dm/leader-side";
+import { ledSide, ledWays, partyLeaderFacts } from "@/lib/dm/leader-side";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { silenceAround } from "@/lib/dm/zone-rules";
 import { checkSaid } from "@/lib/roll-parts";
@@ -57,16 +57,18 @@ export function studyFoes(campaign: Campaign, turn: DmTurn, sheet: CharacterShee
   if (!encounter || (encounter.kind ?? "fight") !== "fight") {
     return { error: "Search is a Perception or an Investigation check. With Insight it studies the enemy for its leader, which needs a fight. Nothing was spent.", retry: true };
   }
-  const side = ledSide(encounter, listEnemies(encounter.id), hiddenNow(encounter.id));
+  const rows = listEnemies(encounter.id);
+  const side = ledSide(encounter, rows, hiddenNow(encounter.id));
+  const ways = ledWays(encounter, rows);
   const read = getEncounterLeaderRead(encounter.id);
-  const bar = studyBar(side, read);
+  const bar = studyBar(side, read, ways);
   if (bar) {
-    const { leaderId } = leaderFacts(side, read);
+    const { leaderId } = leaderFacts(side, read, ways);
     return studyRefusal(sheet.name, bar, side.find((creature) => creature.id === leaderId)?.name ?? null);
   }
   spend();
   const check = rollCharacterCheck(campaign, sheet, { skill: "insight", dc: LEADER_DC }, checkSaid("search", { named: true }), turn);
-  const outcome = studyOutcome(side, read, check.total);
+  const outcome = studyOutcome(side, read, check.total, ways);
   const learned = readAfterStudy(outcome, side);
   if (learned !== null) {
     keepRead(campaign, encounter.id, learned);
@@ -103,8 +105,9 @@ function listener(campaign: Campaign, stale: CharacterSheet) {
 // leader was known already, is kept off the party's board, or the caller is
 // an officer a person running the table named, who leads nobody here.
 export function noticeRally(campaign: Campaign, encounter: Encounter, rallier: EncounterEnemy): { note: string; known: boolean } | null {
-  const side = ledSide(encounter, listEnemies(encounter.id), hiddenNow(encounter.id));
-  const facts = leaderFacts(side, getEncounterLeaderRead(encounter.id));
+  const rows = listEnemies(encounter.id);
+  const side = ledSide(encounter, rows, hiddenNow(encounter.id));
+  const facts = leaderFacts(side, getEncounterLeaderRead(encounter.id), ledWays(encounter, rows));
   const leader = side.find((creature) => creature.id === facts.leaderId);
   if (!leader || leader.id !== rallier.id || facts.known || !leader.seen) {
     return null;

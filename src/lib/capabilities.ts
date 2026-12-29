@@ -716,6 +716,10 @@ export const SERVER_FEATURES = {
   // clockInstant (src/lib/worldforge/chapter-dates.ts). An older host has
   // neither, so the Timeline's control for it waits for this flag.
   chapterDates: true,
+  // How a side is led, as its author says (src/lib/dm/lead-ways-logic.ts):
+  // `leadWays` on a Workshop monster's block and on a prepared fight's plan.
+  // An older host drops both unread, so the pickers wait for this flag.
+  leadWays: true,
   // Hidden things on the map (src/lib/dm/board-secrets.ts): the console's
   // "hidden" word on a fight's enemy lines, hidden props on a prepared map,
   // hidden pins on the region map. An older host reads "hidden" as part of

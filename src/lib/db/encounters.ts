@@ -25,6 +25,7 @@ import { pickedGender } from "@/lib/actor-sex-logic";
 import { drainedBlock } from "@/lib/srd/creature-drain-logic";
 import { keepNew, keepRow } from "@/lib/db/turn-rows";
 import { isCompanyJob, type CompanyJob } from "@/lib/worldforge/company";
+import { leadWays, saysLeadWays, type LeadWays } from "@/lib/dm/lead-ways-logic";
 
 // Server-authoritative combat state. Enemy HP lives here and changes ONLY
 // through the encounter tools; the AI DM narrates from tool results, never
@@ -671,6 +672,31 @@ export function getEncounterLeaderRead(encounterId: string): string {
     | { leader_read?: string | null }
     | undefined;
   return row?.leader_read ?? "";
+}
+
+// How the enemy side is led, as its prepared fight said (issue 1500, step
+// 4, src/lib/dm/lead-ways-logic.ts): the answers as JSON, or '' for a fight
+// that says none. Apart from saveEncounter for the reason setEncounterSides
+// is.
+export function setEncounterLeadWays(encounterId: string, ways: LeadWays) {
+  keepRow("encounters", encounterId);
+  getDatabase()
+    .prepare(`UPDATE encounters SET lead_ways = ?, updated_at = ? WHERE id = ?`)
+    .run(saysLeadWays(ways) ? JSON.stringify(leadWays(ways)) : "", nowIso(), encounterId);
+}
+
+export function getEncounterLeadWays(encounterId: string): LeadWays {
+  const row = getDatabase().prepare(`SELECT lead_ways FROM encounters WHERE id = ?`).get(encounterId) as
+    | { lead_ways?: string | null }
+    | undefined;
+  if (!row?.lead_ways) {
+    return {};
+  }
+  try {
+    return leadWays(JSON.parse(row.lead_ways));
+  } catch {
+    return {};
+  }
 }
 
 export function setEncounterSummary(encounterId: string, summary: EncounterSummary, line: string) {

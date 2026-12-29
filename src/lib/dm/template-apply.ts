@@ -3,7 +3,7 @@ import { deployPreparedMap } from "@/lib/dm/map-library";
 import { applyStudioMap } from "@/lib/dm/map-studio";
 import type { EncounterTemplate } from "@/lib/db/encounter-templates";
 import { allocateSeq } from "@/lib/db/campaigns";
-import { getActiveEncounter, nameEnemyLeader, patchEnemyIdentity, setEncounterNote, type EncounterEnemy } from "@/lib/db/encounters";
+import { getActiveEncounter, nameEnemyLeader, patchEnemyIdentity, setEncounterLeadWays, setEncounterNote, type EncounterEnemy } from "@/lib/db/encounters";
 import {
   getBattleMapForEncounter,
   getTokenByRef,
@@ -102,6 +102,11 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
         setEnemyJob(enemy.id, job);
       }
     }
+  // How the side is led (issue 1500, step 4): kept on the fight's row, where
+  // the engine reads it before the leader's own block (lead-ways.ts). Before
+  // the board work below, which stands the leader where this says.
+  if (encounter && extras.leadWays) {
+    setEncounterLeadWays(encounter.id, extras.leadWays);
   }
   if (encounter && hasBoardWork) {
     const map = getBattleMapForEncounter(encounter.id);

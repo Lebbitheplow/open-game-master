@@ -7,6 +7,7 @@
 // Pure: no database and no dice, so scripts/test-morale-logic.mjs loads it
 // directly.
 import type { CreatureType } from "@/lib/bestiary/creature-type";
+import type { LeadFalls } from "@/lib/dm/lead-ways-logic";
 
 // The save a tested creature makes: Wisdom against a flat 10, and against 15
 // when the test is the leader falling ("harder when the leader has just
@@ -99,6 +100,32 @@ export function leaderOf(side: ReadonlyArray<Pick<MoraleCreature, "id" | "cr" | 
   return leader;
 }
 
+// The creature that leads the side now. As fielded (leaderOf) unless the
+// side's author said the next one takes over when its leader falls (issue
+// 1500, lead-ways-logic.ts): then, once the fielded leader is down or gone,
+// the strongest still standing leads, and the first of them as the side was
+// fielded where several are as strong. Read off who stands, so nothing has
+// to remember that a leader fell, and the one after that takes over in its
+// turn. A side that had no leader to begin with gains none.
+export function leaderNow(
+  side: ReadonlyArray<Pick<MoraleCreature, "id" | "cr" | "leads" | "standing">>,
+  falls?: LeadFalls,
+): string | null {
+  const fielded = leaderOf(side);
+  if (falls !== "next" || fielded === null || side.some((creature) => creature.id === fielded && creature.standing)) {
+    return fielded;
+  }
+  let next: string | null = null;
+  let top = Number.NEGATIVE_INFINITY;
+  for (const creature of side) {
+    if (creature.standing && creature.cr > top) {
+      top = creature.cr;
+      next = creature.id;
+    }
+  }
+  return next;
+}
+
 // One creature a blow landed on, as it stood before.
 export type Struck = { id: string; hpBefore: number; stoodBefore: boolean };
 
@@ -112,10 +139,15 @@ export type Struck = { id: string; hpBefore: number; stoodBefore: boolean };
 //   - the leader went from standing to down (the harder save);
 //   - these falls are what takes the fallen to half the side;
 //   - the only one left standing crossed the badly-hurt line.
+// `falls`: what the side does when its leader falls, where its author said
+// (lead-ways-logic.ts). Left unsaid, and for "break", the leader's fall is
+// the harder save. For "next" and "hold" it is a fall like any other: it
+// tests nobody for itself, and counts toward half the side as the rest do.
 // Null when nothing tested them, or nobody is left who could break.
 export function moraleTest(
   side: readonly MoraleCreature[],
   struck: readonly Struck[],
+  falls?: LeadFalls,
 ): MoraleTest | null {
   const standing = side.filter((creature) => creature.standing);
   if (!standing.length) {
@@ -123,9 +155,10 @@ export function moraleTest(
   }
   const before = new Map(struck.map((entry) => [entry.id, entry]));
   const fell = side.filter((creature) => !creature.standing && before.get(creature.id)?.stoodBefore === true);
-  const leader = leaderOf(side);
+  // Who led as the blow fell: with "next", one who took over earlier.
+  const leader = leaderNow(side.map((creature) => ({ ...creature, standing: before.get(creature.id)?.stoodBefore ?? creature.standing })), falls);
   let cause: MoraleTest["cause"] | null = null;
-  if (fell.some((creature) => creature.id === leader)) {
+  if ((falls ?? "break") === "break" && fell.some((creature) => creature.id === leader)) {
     cause = "leader";
   } else if (fell.length && side.length >= 2) {
     const down = side.length - standing.length;

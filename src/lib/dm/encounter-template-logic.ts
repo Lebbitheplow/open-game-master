@@ -10,6 +10,7 @@
 import { textKey } from "../language/text-logic.ts";
 import { describeFightEvent, normalizeFightEvents, type FightEvent } from "./fight-event-logic.ts";
 import { isCompanyJob, type CompanyJob } from "../worldforge/company.ts";
+import { leadWays, saysLeadWays, type LeadWays } from "./lead-ways-logic.ts";
 
 export type TemplateEnemy = { monster: string; count: number };
 
@@ -498,6 +499,10 @@ export type TemplateExtras = {
   // for "as usual": the strongest. Under `slot`, so a fight refitted to a
   // party renumbers it with the rest (workshop/fit-fight-logic.ts remapExtras).
   leader: { slot: number } | null;
+  // How the side is led, where the author says (lead-ways-logic.ts): whether
+  // its leader is plain to see, where it stands, what the rest do when it
+  // falls. Left out when none is said: "as usual for its kind".
+  leadWays?: LeadWays;
   // What the fight is worth, in the DM's words: coin, items, a table to roll.
   rewards: string;
   // "When the shaman drops, the wolves flee." One line each.
@@ -646,6 +651,8 @@ export function normalizeTemplateExtras(
     hidden,
     overrides: [...overrides.values()].sort((a, b) => a.slot - b.slot),
     leader: leaderSlot === null ? null : { slot: leaderSlot },
+    // One creature leads nobody, so a roster of one says nothing of it.
+    ...(slotCount > 1 && saysLeadWays(leadWays(source.leadWays)) ? { leadWays: leadWays(source.leadWays) } : {}),
     rewards: typeof source.rewards === "string" ? source.rewards.trim().slice(0, EXTRAS_LIMITS.rewards) : "",
     phases: (Array.isArray(source.phases) ? source.phases : [])
       .map((line) => (typeof line === "string" ? line.trim().slice(0, EXTRAS_LIMITS.phaseText) : ""))
