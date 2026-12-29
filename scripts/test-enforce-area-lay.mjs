@@ -77,6 +77,14 @@ await test("A Fireball at a soldier beside a friend is laid so the friend is out
   assert.match(said(out), new RegExp(`${enemies[1].displayName} stands in`));
 });
 
+await test("A Fireball at one goblin of a pack with no square is centred on it and takes the pack, not shaved down to the one named.", async () => {
+  const { world, sheets, enemies } = await board([WIZARD, SARN], { 0: { x: 1, y: 4 }, 1: { x: 1, y: 8 }, e0: { x: 14, y: 4 }, e1: { x: 15, y: 4 }, e2: { x: 14, y: 5 }, e3: { x: 16, y: 4 } }, { count: 4 });
+  const out = await world.invoke("aoe_damage", { casterCharacterId: sheets[0].id, spell: "Fireball", level: 3, enemyIds: [enemies[0].id] });
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual(struck(out), names(enemies));
+  assert.match(said(out), /caught too/);
+});
+
 await test("A cone that cannot reach its foe without burning a friend asks the player first; named with the foe, the friend burns.", async () => {
   const { world, sheets, enemies: [foe] } = await board([WIZARD, SARN], { 0: { x: 3, y: 4 }, 1: { x: 4, y: 4 }, e0: { x: 5, y: 4 } });
   const args = { casterCharacterId: sheets[0].id, spell: "Burning Hands", level: 1, enemyIds: [foe.id] };

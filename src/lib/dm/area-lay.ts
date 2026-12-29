@@ -9,8 +9,9 @@
 //     a friend nobody named would burn and a placement beside it holds the
 //     same foes without them, that one is used;
 //   - with none picked, the area goes where it holds everyone named, or every
-//     foe named when it cannot hold the friends as well, with as few other
-//     creatures in it as the squares allow;
+//     foe named when it cannot hold the friends as well: centred on the first
+//     of them, or as near to that as keeps it off a friend. Another foe beside
+//     them is caught as at any table, never aimed around;
 //   - an area that misses the foes it names is refused, and so is one that
 //     can only be laid over a friend nobody named: that is the player's call.
 //
@@ -137,8 +138,7 @@ export function layPlayersArea(input: {
     const far = (at: XY) => Math.hypot(at.x - near.x, at.y - near.y);
     return out.sort((a, b) => far(a) - far(b)).map((at) => ({ at }));
   };
-  // The placement that holds them all with the fewest friends in it, then
-  // the fewest other creatures.
+  // The placement that holds them all with the fewest friends in it.
   const best = (wanted: Named[], near?: XY): Caught | null => {
     let found: { caught: Caught; cost: number } | null = null;
     for (const place of placements(tokenOf(wanted[0].id)!, near)) {
@@ -146,7 +146,7 @@ export function layPlayersArea(input: {
       if (!caught || !holds(caught, wanted)) continue;
       const extra = strangers(caught);
       const keptOut = friends.filter((entry) => !wanted.includes(entry) && caught.ids.has(entry.id)).length;
-      const cost = (extra.friends.length * 100 + keptOut) * 100 + extra.foes.length;
+      const cost = extra.friends.length * 100 + keptOut;
       if (!found || cost < found.cost) found = { caught, cost };
       if (!cost) break;
     }
