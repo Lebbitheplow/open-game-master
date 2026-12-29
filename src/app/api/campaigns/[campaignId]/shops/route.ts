@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { hasPrepAuthority, isErrorResponse, requireMember, requirePrepAuthority, steersStory } from "@/lib/campaign-api";
 import { getHeroPlace } from "@/lib/db/hero-place";
-import { listLocations } from "@/lib/db/locations";
+import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import { listNpcs } from "@/lib/db/npcs";
 import { insertShop, listShops, normalizeStock, shopRefProblem, shopAtHand, stockLineSchema } from "@/lib/db/shops";
 import { SIZE_MARKUP, stockFromPool } from "@/lib/dm/shop-logic";
@@ -41,7 +41,9 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
     shops: shops
       .map((shop) => ({ ...shopView(shop, prep, viewerId), standsHere: shopAtHand(campaignId, shop, here) }))
       .sort((a, b) => Number(b.standsHere) - Number(a.standsHere)),
-    here: here ? { id: here.id, name: here.name } : null,
+    // apart: the viewer's hero is not where the scene is, so what the panel
+    // says of a place is said of them and not of the party.
+    here: here ? { id: here.id, name: here.name, apart: here.id !== getCurrentLocation(campaignId)?.id } : null,
     places: dm ? listLocations(campaignId).map((location) => ({ id: location.id, name: location.name })) : [],
     // Who may keep a shop: the cast, for the prep holder's editor.
     keepers: prep ? listNpcs(campaignId).filter((npc) => !npc.archived).map((npc) => ({ id: npc.id, name: npc.name })) : [],

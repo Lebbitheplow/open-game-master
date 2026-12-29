@@ -837,6 +837,62 @@ const questTables = {};
   }
 }
 
+// A table per viewport whose party is split (shops-and-pay): the lead's Ode
+// stands at the Salt Market while the scene is at the Temple Square, with a
+// shop at each. A finished quest still owes its pay, Ode carries a jar whose
+// words are longer than a name, and the act's treasure has just been left.
+const payTables = {};
+{
+  const { insertShop } = await import("../../src/lib/db/shops.ts");
+  const { insertQuest } = await import("../../src/lib/db/quests.ts");
+  const { upsertCurrentLocation, insertKnownLocation } = await import("../../src/lib/db/locations.ts");
+  const { getParty, setParty } = await import("../../src/lib/db/party.ts");
+  const { createDmTurn, saveDmTurn } = await import("../../src/lib/db/dm-turns.ts");
+  const { leaveActHoard } = await import("../../src/lib/dm/hoard.ts");
+  const { namedThing } = await import("../../src/lib/schemas/sheet.ts");
+  const other = world.addUser("paid");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Pay Table (${viewport})`,
+      description: "A salt town with two counters.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const seated = campaigns.joinByInviteCode(other.id, campaigns.getCampaignById(table.id).inviteCode);
+    if (seated.error) {
+      throw new Error(`the second player could not join ${table.title}: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const jar = namedThing("Sealed glass jar with a thin blue flame inside, labelled in a quartermaster's hand: do not open before Veydra");
+    const ode = sheets.createSheet(table.id, world.owner.id, 3, { ...heroInput({ name: "Ode", class: "wizard", level: 3 }), gold: 40, equipment: [{ name: "Quarterstaff", qty: 1 }, { ...jar, qty: 1 }] });
+    const isk = sheets.createSheet(table.id, other.id, 3, { ...heroInput({ name: "Isk", class: "fighter", level: 3 }), gold: 10 });
+    const market = insertKnownLocation({ campaignId: table.id, name: "Salt Market" });
+    const square = upsertCurrentLocation({ campaignId: table.id, name: "Temple Square" });
+    insertShop(table.id, { name: "The Glasswright's Stall", locationId: market.id, locationName: market.name, kind: "curiosities", markup: 1, stock: [{ itemName: "Glass Bottle", qty: 6, priceCp: 200, note: "" }, { itemName: "Hooded Lantern", qty: 2, priceCp: 500, note: "" }] });
+    insertShop(table.id, { name: "Temple Candles", locationId: square.id, locationName: square.name, kind: "general", markup: 1, stock: [{ itemName: "Candle", qty: 20, priceCp: 1, note: "" }] });
+    const quest = insertQuest({ campaignId: table.id, title: "The Dusk-Road Contract", objectives: [{ id: "o1", text: "Walk the lamps to Veydra", done: true }], status: "done", reward: { copper: 5000, each: true, from: "Lamp-Warden Voss", paid: {} } });
+    campaigns.setStoryArc(table.id, {
+      premise: "The Waste wakes.",
+      stakes: "All water.",
+      acts: 2,
+      beats: [
+        { act: 1, text: "Open the cistern.", status: "active" },
+        { act: 2, text: "Face the Curator.", status: "pending" },
+      ],
+    });
+    const turn = createDmTurn(table.id, [], "ai");
+    if (!leaveActHoard(table.id, turn.id)) {
+      throw new Error("the pay table's treasure was not left");
+    }
+    saveDmTurn({ ...turn, status: "done" });
+    setParty(table.id, { ...getParty(table.id), away: [{ place: market.name, ids: [ode.id], heard: campaigns.allocateSeq(table.id), left: 0 }] });
+    payTables[viewport] = { id: table.id, ode: ode.id, isk: isk.id, quest: quest.id };
+  }
+}
+
 // A table per viewport for the wardrobe (issues 411 and 412): the lead's
 // netrunner, a genre class whose features explain themselves only once the
 // cyberpunk catalog has been fetched, wears one magic cloak and carries a
@@ -7374,6 +7430,7 @@ const ids = {
   closing,
   stopTables,
   questTables,
+  payTables,
   wardrobe,
   tackTables,
   spotlightTables,
@@ -7526,6 +7583,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(arcPlanTables).flatMap(([viewport, tables]) => [[tables.bare, `No Plan Table (${viewport})`], [tables.waiting, `Next Act Table (${viewport})`]])),
     ...Object.fromEntries(Object.entries(stopTables).map(([viewport, id]) => [id, `Stop Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(questTables).map(([viewport, table]) => [table.id, `Quest Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(payTables).map(([viewport, table]) => [table.id, `Pay Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(wardrobe).map(([viewport, id]) => [id, `Wardrobe (${viewport})`])),
     ...Object.fromEntries(Object.entries(tackTables).map(([viewport, id]) => [id, `Tack (${viewport})`])),
     ...Object.fromEntries(Object.entries(spotlightTables).map(([viewport, id]) => [id, `${SPOTLIGHT_TITLE} (${viewport})`])),

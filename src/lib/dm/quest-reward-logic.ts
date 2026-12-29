@@ -6,12 +6,12 @@
 // The promise now stands on the quest: how much, for each hero or for all of
 // them together, and who promised it. What has been paid is counted beside it,
 // so a sum is paid once, and pay for a job the party took is the party's.
-// This is the counting; src/lib/dm/quest-reward.ts moves the coin.
+// This is the counting, which the quest log on the page reads too;
+// quest-pay-reason-logic.ts says which quest a payment is for, and
+// src/lib/dm/quest-reward.ts moves the coin.
 //
 // Pure, so scripts/test-enforce-quest-pay.mjs loads it directly.
 
-import { stems } from "../language/language.ts";
-import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { DENOMINATION_COPPER, formatPrice } from "../srd/currency.ts";
 
 export type QuestReward = {
@@ -139,30 +139,4 @@ export function evenShares(payments: ReadonlyMap<string, number>, heroIds: reado
 // The promise in the words a prompt or a tool answer uses.
 export function rewardText(reward: Pick<QuestReward, "copper" | "each" | "from">): string {
   return `${formatPrice(reward.copper)}${reward.each ? " each" : " to share"}${reward.from ? ` from ${reward.from}` : ""}`;
-}
-
-type Named = { title: string; objectives: ReadonlyArray<{ text: string }>; reward?: QuestReward | null };
-
-// How surely the reason given for a coin names a quest as what it pays for.
-// By its title, whole ("the Veydra contract's promised pay"), or by a word of
-// its title or its giver and two more of its own ("the Dusk-Road contract's
-// pay, handed over at the lamp-warden's table"). 0 when it does not: loot,
-// a sale and a wager name no quest.
-export function paysFor(reason: string, quest: Named, language: TableLanguage): number {
-  // "Lamp-warden" and "Dusk-Road" are the words they are made of here: one
-  // reason writes the hyphen, the next does not.
-  const wordsOf = (text: string) => stems(text.replace(/(?<=\p{L})[-\u2010\u2011](?=\p{L})/gu, " "), language);
-  const why = new Set(wordsOf(reason));
-  const title = [...new Set(wordsOf(quest.title))];
-  if (!why.size || !title.length) {
-    return 0;
-  }
-  const inTitle = title.filter((stem) => why.has(stem)).length;
-  const giver = wordsOf(quest.reward?.from ?? "").filter((stem) => why.has(stem)).length;
-  const all = new Set([...title, ...wordsOf(`${quest.reward?.from ?? ""} ${quest.objectives.map((objective) => objective.text).join(" ")}`)]);
-  const shared = [...all].filter((stem) => why.has(stem)).length;
-  if (inTitle === title.length) {
-    return 10 + shared;
-  }
-  return inTitle + giver > 0 && shared >= 3 ? shared : 0;
 }

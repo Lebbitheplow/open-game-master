@@ -62,20 +62,20 @@ export const binderTools: ToolDef[] = [
     function: {
       name: "set_quest",
       description:
-        "Write or update a quest in the party's log: a title, its objectives as short lines, and a status. Call it when the party takes on a task the arc did not already list.",
+        "Write or update a quest in the party's log, when they take on a task the arc does not list.",
       parameters: {
         type: "object",
         additionalProperties: false,
         properties: {
           quest: { type: "string", description: "The quest to change, by its title in GAME STATE; omit to add one." },
-          title: { type: "string", description: "What the quest is called; a new quest needs it." },
+          title: { type: "string", description: "A new quest needs it." },
           objectives: {
             type: "array",
             items: { type: "string" },
             description: "The steps, one line each. Replaces the list; a step restated word for word keeps its tick.",
           },
           status: { type: "string", enum: ["active", "done", "failed"], description: "Default: 'active'." },
-          reward: { type: "string", description: "Coin promised: '50 gp each from Mira', or '200 gp from Mira' to share." },
+          reward: { type: "string", description: "Coin promised: '50 gp each from Mira'. Shared without 'each'." },
         },
         required: [],
       },

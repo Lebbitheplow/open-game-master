@@ -9,7 +9,8 @@ import { suite } from "./lib/enforce-harness.mjs";
 import { aiEngine, call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-enforce-quest-pay");
-const { readReward, rewardDue, evenShares, paysFor, rewardText, withPaid, PAID_BEFORE } = await import("../src/lib/dm/quest-reward-logic.ts");
+const { readReward, rewardDue, evenShares, rewardText, withPaid, PAID_BEFORE } = await import("../src/lib/dm/quest-reward-logic.ts");
+const { paysFor } = await import("../src/lib/dm/quest-pay-reason-logic.ts");
 const { copyQuests, insertQuest, listQuests } = await import("../src/lib/db/quests.ts");
 const { renderQuestsForPrompt } = await import("../src/lib/dm/quest-logic.ts");
 const { parseQuestCheck, questSteps, renderQuestSteps } = await import("../src/lib/dm/quest-check-logic.ts");
