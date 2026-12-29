@@ -248,11 +248,16 @@ export function FactsPanel({
   campaignId,
   facts,
   steersStory,
+  seesGmSide = steersStory,
   refreshFacts,
 }: {
   campaignId: string;
   facts: WorldFact[];
   steersStory: boolean;
+  // Whether the GM's secrets are this seat's to open (issue 1688): a lead
+  // who plays unspoiled still writes and corrects the facts the party
+  // knows, and is offered no peek the server would refuse.
+  seesGmSide?: boolean;
   refreshFacts: () => Promise<void>;
 }) {
   const t = useT();
@@ -336,7 +341,7 @@ export function FactsPanel({
         <EmptyState size="sm" art="board" title={`${t("Nothing recorded yet. The GM writes durable facts here as chapters close")}${steersStory ? t(", or pin one yourself above") : ""}.`} />
       ) : null}
 
-      {steersStory ? (
+      {seesGmSide ? (
         <div className="reveal space-y-1.5">
           <KitButton tone="link" onClick={toggleSecrets} aria-expanded={Boolean(secrets)}>
             {secrets ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}

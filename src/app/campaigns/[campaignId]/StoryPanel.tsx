@@ -953,10 +953,15 @@ export function StoryPanel({
   campaignId,
   chapters: tableChapters,
   steersStory,
+  seesGmSide = steersStory,
 }: {
   campaignId: string;
   chapters: Chapter[];
   steersStory: boolean;
+  // The arc, the cast's review and the GM's copy are the GM's side; closing
+  // and rewinding a chapter are controls, and stay with steersStory for a
+  // lead who plays unspoiled (issue 1688).
+  seesGmSide?: boolean;
 }) {
   const t = useT();
   const [closing, setClosing] = useState(false);
@@ -1054,8 +1059,8 @@ export function StoryPanel({
   if (!closed.length && !open) {
     return (
       <div className="space-y-2">
-        {steersStory ? <ArcCard campaignId={campaignId} /> : null}
-        {steersStory ? <NpcReviewCard campaignId={campaignId} /> : null}
+        {seesGmSide ? <ArcCard campaignId={campaignId} /> : null}
+        {seesGmSide ? <NpcReviewCard campaignId={campaignId} /> : null}
         {loadError ? (
           <LoadFailed error={loadError} onRetry={() => setReloads((current) => current + 1)} />
         ) : loaded ? (
@@ -1077,9 +1082,9 @@ export function StoryPanel({
 
   return (
     <div className="space-y-2">
-      {steersStory ? <ArcCard campaignId={campaignId} /> : null}
-      {steersStory ? <NpcReviewCard campaignId={campaignId} /> : null}
-      <ExportMenu campaignId={campaignId} steersStory={steersStory} />
+      {seesGmSide ? <ArcCard campaignId={campaignId} /> : null}
+      {seesGmSide ? <NpcReviewCard campaignId={campaignId} /> : null}
+      <ExportMenu campaignId={campaignId} steersStory={seesGmSide} />
       {closed.length ? (
         <KitButton tone="secondary" onClick={() => setReading(true)} title={t("Read the closed chapters as a book, one spread each")} className="h-10 w-full border-amber-500/50 text-amber-100">
           <GameIcon icon={{ kind: "glyph", key: "tab-story" }} size="size-6" /> {t("Open the chronicle")}

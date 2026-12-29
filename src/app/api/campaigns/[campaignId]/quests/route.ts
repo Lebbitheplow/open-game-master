@@ -1,4 +1,4 @@
-import { isErrorResponse, requireMember, requireStoryAuthority, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireMember, requireStoryAuthority, seesGmSide } from "@/lib/campaign-api";
 import { insertQuest, listQuests } from "@/lib/db/quests";
 import { normalizeObjectives, normalizeQuestStatus, questsVisibleTo } from "@/lib/dm/quest-logic";
 import { questForView } from "@/lib/dm/quest-reward";
@@ -21,7 +21,7 @@ export async function GET(
   if (isErrorResponse(context)) {
     return context;
   }
-  return Response.json({ quests: questsVisibleTo(listQuests(campaignId), steersStory(context)).map(questForView) });
+  return Response.json({ quests: questsVisibleTo(listQuests(campaignId), seesGmSide(context)).map(questForView) });
 }
 
 export async function POST(

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requirePrepAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requirePrepSight } from "@/lib/campaign-api";
 import { getTemplateSetup, insertEncounterTemplate, listEncounterTemplates } from "@/lib/db/encounter-templates";
 import { describeFightSetup } from "@/lib/workshop/fight-setup-logic";
 import {
@@ -67,7 +67,7 @@ export async function GET(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requirePrepAuthority(campaignId, request);
+  const context = await requirePrepSight(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -81,7 +81,7 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requirePrepAuthority(campaignId, request);
+  const context = await requirePrepSight(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

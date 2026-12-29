@@ -322,6 +322,17 @@ test("a change of who holds authority reads the snapshot again (audit WA-11)", (
   assert.equal(reloadsSnapshot("dm_seat_changed", { seat: "dm", userId: null }), true, "handed to the AI: the old DM loses the tools");
   assert.equal(reloadsSnapshot("dm_seat_changed", { seat: "assistant", userId: null }), true, "a co-DM removed");
   assert.equal(reloadsSnapshot("campaign_updated", { leadUserId: "u3" }), true, "the lead handed on");
+  // The lead's "play unspoiled" switch moved (issue 1688): their caps, cast,
+  // places and rolls are another answer now, and nobody else's are.
+  const openLead = { role: "lead", steersStory: true, secretStory: true };
+  const unspoiledLead = { role: "lead", steersStory: true, secretStory: false };
+  const player = { role: "player", steersStory: false, secretStory: false };
+  assert.equal(reloadsSnapshot("campaign_updated", { gameSettings: { playUnspoiled: true } }, openLead), true, "turned on: the lead reads again");
+  assert.equal(reloadsSnapshot("campaign_updated", { gameSettings: { playUnspoiled: false } }, unspoiledLead), true, "turned off: the lead reads again");
+  assert.equal(reloadsSnapshot("campaign_updated", { gameSettings: { playUnspoiled: true } }, unspoiledLead), false, "another setting saved while it is on");
+  assert.equal(reloadsSnapshot("campaign_updated", { gameSettings: { playUnspoiled: false } }, openLead), false, "another setting saved while it is off");
+  assert.equal(reloadsSnapshot("campaign_updated", { gameSettings: { playUnspoiled: true } }, player), false, "a player's view does not move");
+  assert.equal(reloadsSnapshot("campaign_updated", { gameSettings: { playUnspoiled: true } }), false, "a caller with no seat");
   assert.equal(reloadsSnapshot("campaign_updated", { cover: null }), false);
   assert.equal(reloadsSnapshot("campaign_rewound", {}), true);
   assert.equal(reloadsSnapshot("prep_imported", {}), true);

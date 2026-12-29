@@ -37,6 +37,15 @@ export const gameSettingsSchema = z.object({
   // parts the DM delegates. The seat itself (which member is the DM) lives
   // on the campaign row; this is only the mode.
   dmMode: z.enum(DM_MODES).default("ai"),
+  // The lead of an AI-run table plays their own campaign unspoiled (issue
+  // 1688): they keep the controls that keep the table running and are sent
+  // what any other player is, so the news, the cast not met, the world's
+  // secrets and a roll made for the GM stay a surprise. Read in one place,
+  // campaignSeats (src/lib/db/campaigns.ts) into viewer.ts's secretStory.
+  // It means nothing once a person runs or steers the table: that person
+  // reads everything. Off here so a campaign from before the switch keeps
+  // the view it had; a new AI-run campaign starts with it on (createCampaign).
+  playUnspoiled: z.boolean().default(false),
   // What "assisted" actually hands over, one capability at a time. Read
   // through delegated() in src/lib/dm/delegation.ts, which ignores all three
   // outside assisted mode, so a table that switches to "human" gets a silent
@@ -454,6 +463,16 @@ export function lastingCompanionBlock(
     };
   }
   return null;
+}
+
+// Whether a table being created starts unspoiled (issue 1688): as its
+// creator said, and where they said nothing, on at a table the AI runs and
+// off anywhere a person holds the secrets. `sent` is the create's own
+// gameSettings before any default is filled in, since a filled default
+// cannot be told from a choice.
+export function unspoiledAtCreation(sent: unknown, dmMode: GameSettings["dmMode"]): boolean {
+  const named = typeof sent === "object" && sent !== null ? (sent as { playUnspoiled?: unknown }).playUnspoiled : undefined;
+  return typeof named === "boolean" ? named : dmMode === "ai";
 }
 
 export function normalizeGameSettings(raw: unknown): GameSettings {

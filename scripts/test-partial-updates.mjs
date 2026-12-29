@@ -213,14 +213,16 @@ await test("a campaign created with empty settings still gets every default", as
   // (issue 275): on where a speech server is named, off where speech is
   // switched off. Pinned both ways, so the answer does not depend on
   // whether the machine running this has a Kokoro on its default port.
+  // Play unspoiled is the other (issue 1688): on for a new table the AI
+  // runs, though the schema default, which existing tables read, is off.
   const speech = getGlobalConfig().speech;
   try {
     saveGlobalConfig({ speech: { ttsProvider: "kokoro", kokoroUrl: "http://127.0.0.1:1" } });
     const campaignId = await newCampaign({});
-    assert.deepEqual(getCampaignById(campaignId).gameSettings, gameSettingsSchema.parse({}));
+    assert.deepEqual(getCampaignById(campaignId).gameSettings, { ...gameSettingsSchema.parse({}), playUnspoiled: true });
     saveGlobalConfig({ speech: { ttsProvider: "off" } });
     const silent = await newCampaign({});
-    assert.deepEqual(getCampaignById(silent).gameSettings, { ...gameSettingsSchema.parse({}), ttsEnabled: false });
+    assert.deepEqual(getCampaignById(silent).gameSettings, { ...gameSettingsSchema.parse({}), ttsEnabled: false, playUnspoiled: true });
   } finally {
     saveGlobalConfig({ speech });
   }

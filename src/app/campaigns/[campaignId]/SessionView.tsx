@@ -1450,6 +1450,7 @@ export function SessionView({
     members: state.members,
     meUserId: me.id,
     steersStory,
+    seesGmSide: caps.secretStory,
     adjudicates: caps.adjudicates,
     dmCover: campaign.dmCover,
     messages: state.messages,
@@ -1924,6 +1925,7 @@ export function SessionView({
         audience={secretAudience({
           dmSeat: caps.adjudicates,
           steersStory: caps.steersStory,
+          leadReads: caps.secretStory || !campaign.gameSettings?.playUnspoiled,
           aiTable: campaign.gameSettings?.dmMode === "ai" || campaign.gameSettings?.dmMode === "steered",
         })}
       />

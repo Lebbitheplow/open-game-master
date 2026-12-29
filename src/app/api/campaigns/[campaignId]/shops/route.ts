@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { hasPrepAuthority, isErrorResponse, requireMember, requirePrepAuthority, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireMember, requirePrepSight, seesGmSide, seesPrep } from "@/lib/campaign-api";
 import { getHeroPlace } from "@/lib/db/hero-place";
 import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import { listNpcs } from "@/lib/db/npcs";
@@ -30,8 +30,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
   // where the scene is (src/lib/db/hero-place.ts).
   const viewerId = getSheetForUser(campaignId, context.user.id)?.id ?? null;
   const here = getHeroPlace(campaignId, viewerId);
-  const dm = steersStory(context);
-  const prep = hasPrepAuthority(context);
+  const dm = seesGmSide(context);
+  const prep = seesPrep(context);
   const shops = dm ? listShops(campaignId) : listShops(campaignId).filter((shop) => shopAtHand(campaignId, shop, here));
   return Response.json({
     // standsHere: whether the shop is where the viewer's hero is now, which is where
@@ -70,7 +70,7 @@ const createSchema = z.object({
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requirePrepAuthority(campaignId, request);
+  const context = await requirePrepSight(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

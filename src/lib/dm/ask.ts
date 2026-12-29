@@ -243,7 +243,7 @@ function mechanicalRecord(campaignId: string, ownedCharacterIds: string[]): stri
     );
   }
   const names = new Map(sheets.map((sheet) => [sheet.id, sheet.name]));
-  const rolls = listRollsVisibleTo(campaignId, { adjudicates: false, steersStory: false }, ownedCharacterIds, RECENT_ROLLS).filter(
+  const rolls = listRollsVisibleTo(campaignId, { adjudicates: false, secretStory: false }, ownedCharacterIds, RECENT_ROLLS).filter(
     (roll) => roll.total !== null,
   );
   evidence.push(
@@ -552,7 +552,7 @@ export async function runAsk(
   const recentBudget = Math.round(recentBudgetChars(contextTokens) * (plan ? PLAN_RECENT_SHARE : 1));
   const owned = sheet ? [sheet.id] : [];
   const planning = plan ? planReading(request.campaignId, caps, owned) : null;
-  const evidence = await assembleEvidence({ ...request, question }, owned, recentBudget, planning?.evidence ?? [], plan || (caps.steersStory && !request.forTable));
+  const evidence = await assembleEvidence({ ...request, question }, owned, recentBudget, planning?.evidence ?? [], plan || (caps.secretStory && !request.forTable));
 
   const messages: ChatMessage[] = [
     { role: "system", content: withLanguage(plan ? PLAN_SYSTEM : ASK_SYSTEM, campaign.gameSettings.tableLanguage) },

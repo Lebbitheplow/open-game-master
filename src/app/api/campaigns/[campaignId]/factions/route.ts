@@ -1,4 +1,4 @@
-import { isErrorResponse, requireMember, requireStoryAuthority, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireMember, requireStoryAuthority, seesGmSide } from "@/lib/campaign-api";
 import { insertFaction, listFactions } from "@/lib/db/factions";
 import { saysOf } from "@/lib/db/world-forge";
 import { withSay } from "@/lib/worldforge/say";
@@ -29,7 +29,7 @@ export async function GET(
   if (isErrorResponse(context)) {
     return context;
   }
-  const dm = steersStory(context);
+  const dm = seesGmSide(context);
   const party = getParty(campaignId);
   const npcs = listNpcs(campaignId).filter((npc) => !npc.archived);
   const sheets = listSheets(campaignId).filter((sheet) => !sheet.isCompanion);
