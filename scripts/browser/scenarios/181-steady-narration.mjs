@@ -143,10 +143,14 @@ export default {
       });
       const row = log.locator(`[data-message-id="${id}"]`);
       await row.waitFor({ state: "attached", timeout: 10_000 });
-      const suggest = page.locator(`${root}[data-suggest-ask]`).locator("visible=true");
-      await eventually(() => suggest.count(), { label: "Suggest back in its place" });
-      const boxAfter = await boxHeight();
-      check(Math.abs(boxAfter - boxBefore) <= 1, `the message box is as tall with Suggest as with the GM's status (${boxBefore} and ${boxAfter})`);
+      // The apps read the host's answer before the stand-in above was in place
+      // and keep it for half a minute: the website speaks for both.
+      if (!app) {
+        const suggest = page.locator(`${root}[data-suggest-ask]`).locator("visible=true");
+        await eventually(() => suggest.count(), { label: "Suggest back in its place" });
+        const boxAfter = await boxHeight();
+        check(Math.abs(boxAfter - boxBefore) <= 1, `the message box is as tall with Suggest as with the GM's status (${boxBefore} and ${boxAfter})`);
+      }
       const entrance = await row.locator(".session-dm").evaluate((el) => getComputedStyle(el).animationName);
       await sleep(900);
       const tops = await page.evaluate(() => {
