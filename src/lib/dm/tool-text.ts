@@ -118,6 +118,8 @@ const SYSTEM_OPENINGS = [
   "A spell a player named is not on their sheet",
   "Direct instruction from the party lead",
   "Narrate this moment again",
+  // ooc-results-logic.ts takenBackPrompt.
+  "On the results named: ",
   // refused-calls-logic.ts undoneLine.
   "Not done this turn",
   // ooc-question.ts: an out-of-character answer that promised a change and

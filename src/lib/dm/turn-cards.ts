@@ -12,6 +12,7 @@ import { cardMoment } from "@/lib/dm/intent-check";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { playerLinesSinceDm, turnRolls, type TurnContext } from "@/lib/dm/turn-context";
+import { typedFeatureCall } from "@/lib/dm/typed-features";
 
 // A card's spell mechanics when the content knows them: the resolution names
 // the spell's tool and tells a slot spent from a spell cast; the area keeps a
@@ -105,6 +106,11 @@ type DirectCard = { messageId: string; index: number; name: string; args: Record
 export function directCards(context: TurnContext): DirectCard[] {
   const authors = spellAuthorsFor(context.campaign);
   return playerLinesSinceDm(context.campaign.id).flatMap((message) => {
+    // A limited feature used in plain words is a card in all but the tap.
+    const typed = typedFeatureCall(context, message);
+    if (typed) {
+      return [{ messageId: message.id, index: 0, ...typed }];
+    }
     if (!message.intent || !message.characterId || message.cardResolvedAt || message.cardReturned) {
       return [];
     }

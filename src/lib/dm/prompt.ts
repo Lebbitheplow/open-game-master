@@ -102,7 +102,7 @@ import {
   type ContextTrace,
 } from "@/lib/dm/context-budget";
 import type { ChatMessage } from "@/lib/model-client";
-import { describeIntent } from "@/lib/dm/intent-logic";
+import { describeIntent, ENGINE_RESOLVED } from "@/lib/dm/intent-logic";
 import { withoutServerLines } from "@/lib/dm/tool-text";
 import { withoutWrittenCalls } from "@/lib/dm/written-calls";
 import { describeEquipmentItem } from "@/lib/dm/equipment-line";
@@ -2590,7 +2590,11 @@ export function buildDmMessages(
     const card =
       message.authorType === "player" && message.intent
         ? `\n${describeIntent(message.intent, message.characterId, { resolved: (state.engineCardIds?.has(message.id) ?? false) || Boolean(message.cardResolvedAt), returned: Boolean(message.cardReturned) })}`
-        : "";
+        : // A limited feature the player typed, which the engine spent
+          // (typed-feature-logic.ts): said on this line alone, this turn alone.
+          message.authorType === "player" && state.engineCardIds?.has(message.id)
+          ? `\n[Their feature. ${ENGINE_RESOLVED}`
+          : "";
     return { message, id: message.id, seq: message.seq, text: `${content}${card}`, gm: message.authorType === "dm" };
   });
   const uncovered = cutCoveredHistory(rendered, state.summaryCoveredSeq ?? null);

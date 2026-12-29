@@ -114,6 +114,7 @@ export function handleLocationCall(
   let peopled: string | null = null;
   // What the party heard walking in (src/lib/world/news.ts), told once here.
   let heardNews: string[] = [];
+  let seenHere: string[] = [];
   // The places this call made, and the one the party set out from, for
   // where a new place lands on the region map.
   const madeIds: string[] = [];
@@ -293,6 +294,7 @@ export function handleLocationCall(
     setOutFrom,
     distance,
     hasBearing: Boolean(direction || distance),
+    kind: scene ?? (location.ambience?.bed || null),
   });
   location = filed.location ?? location;
   const filedNote = filed.note;
@@ -351,7 +353,7 @@ export function handleLocationCall(
     // where people come and go, hears the news (src/lib/world/news.ts). The
     // table reads it in its own line; the storyteller gets it below.
     if (!cutTo) {
-      heardNews = hearNewsOnArrival(campaign, location, previousId);
+      ({ news: heardNews, seen: seenHere } = hearNewsOnArrival(campaign, location, previousId));
     }
   }
 
@@ -392,6 +394,7 @@ export function handleLocationCall(
       (carried ? ` ${carried} thing(s) lying aboard came along and lie here now.` : "") +
       (split ? ` ${split}` : "") +
       (oneScene ? ` ${oneScene}` : "") +
+      (seenHere.length ? ` What has become of this place since they knew it, for them to see: ${seenHere.join(" ")}` : "") +
       (heardNews.length ? ` Word the party hears here (the table has read it; let the people of the place speak of it, without reading it out again): ${heardNews.join(" ")}` : "") +
       sceneNote,
     // Consumed by advance() as the chapter-break and inline-map signals,

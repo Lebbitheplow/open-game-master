@@ -35,6 +35,8 @@ import { dismissCompanion } from "@/lib/dm/companion-dismissal";
 import { getActiveEncounter, listEnemies } from "@/lib/db/encounters";
 import { ENCOUNTER_NAMES, linesOf, MUTATION_NAMES, type TurnContext } from "@/lib/dm/turn-context";
 import { ROLL_RESULT_NOTE } from "@/lib/dm/turn-roll-answers";
+import { directCardKey } from "@/lib/dm/turn-cards";
+import { alreadySpent } from "@/lib/dm/typed-features";
 import { modelCallArguments, oneCastingCall } from "@/lib/dm/turn-tools";
 
 // Marks a call that parked for a player's physical dice: its tool result
@@ -71,6 +73,11 @@ export async function answerModelCall(
       party: context.sheets,
       enemies: fight ? listEnemies(fight.id).filter((enemy) => enemy.status === "alive").map((enemy) => ({ id: enemy.id, name: enemy.displayName })) : [],
     });
+  }
+  // A feature the engine spent for the player's own words, called again.
+  const spent = toolCall.name === "use_resource" && !toolCall.engine && !directCardKey(toolCall.id) ? alreadySpent(context, turn.conversation, toolCall.rawArguments) : null;
+  if (spent) {
+    return spent;
   }
   let result: ToolResult;
   try {

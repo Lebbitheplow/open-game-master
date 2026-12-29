@@ -14,7 +14,7 @@ import { listSheets } from "@/lib/db/sheets";
 import { guardOutcomes } from "@/lib/dm/engine-boundary";
 import { liveStateFor, readClaims, speakerRoster } from "@/lib/dm/claims";
 import { commonWords, textKey } from "@/lib/language/text-logic";
-import { attributeSpeech, confirmedNewcomer, hasQuotedLine, linesOf, mergeLines, spokenClaim, storedSpeaker, taggedLines, unlistedSpeakerLines, type Speaker, type SpokenLine } from "@/lib/dm/speech";
+import { attributeSpeech, confirmedNewcomer, hasQuotedLine, linesOf, linesTheWordsSettle, mergeLines, spokenClaim, storedSpeaker, taggedLines, unlistedSpeakerLines, type Speaker, type SpokenLine } from "@/lib/dm/speech";
 import { keyOf } from "@/lib/dm/speech-prose";
 import { withoutSpokenMarks } from "@/lib/language/spoken-logic";
 
@@ -182,6 +182,12 @@ export function modelTextLines(campaign: Table, written: string, read: readonly 
     }
     return [{ line, speaker: sheet ? { kind: "pc", id: sheet.id, name: sheet.name } : storedSpeaker(speaker) }];
   }).filter((entry) => entry.speaker.proposed || !guessed(entry));
+  // Where the paragraph names one of two people of the world, it is theirs.
+  const settledByWords = reading ? linesTheWordsSettle(text, resolved.filter((entry) => !entry.speaker.proposed), reading.speakers, reading.options) : new Map<string, Speaker>();
+  const given = resolved.map((entry) => {
+    const speaker = settledByWords.get(entry.line);
+    return speaker ? { ...entry, speaker: storedSpeaker(speaker) } : entry;
+  });
   // A confirmed newcomer's other lines, the ones the prose carries on to them
   // ("...," says Tomas. He nods. "..."), read with them known, so every line
   // of theirs lands with their face and voice.
@@ -193,7 +199,7 @@ export function modelTextLines(campaign: Table, written: string, read: readonly 
   const stored = seated(
     campaign,
     mergeLines(
-      mergeLines(resolved, theirs.map((entry) => ({ line: entry.line, speaker: { ...entry.speaker, proposed: true } }))),
+      mergeLines(given, theirs.map((entry) => ({ line: entry.line, speaker: { ...entry.speaker, proposed: true } }))),
       modelWordLines(campaign, text, reading ?? undefined),
     ),
   );

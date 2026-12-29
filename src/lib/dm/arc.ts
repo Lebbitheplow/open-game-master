@@ -93,6 +93,7 @@ import { requestDmMessage, storyRouteKey } from "@/lib/dm/model";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { setDmStatus } from "@/lib/dm/status";
 import { renderWorldArcsForPrompt } from "@/lib/dm/world-arc-logic";
+import { settleActEnd } from "@/lib/dm/story-settled";
 import { ensureWorldArcs } from "@/lib/dm/world-arc";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { partyStoryOf, partyStoryPlannerBlock } from "@/lib/dm/party-story";
@@ -1717,6 +1718,8 @@ async function announceActs(
         ? `Act ${numeral}${named} comes to a close, and with it the saga of "${ended.sagaTitle}". ${written.recap}`
         : `Act ${numeral}${named} comes to a close. ${written.recap}`,
     );
+    // What the act was about is settled off stage as well (story-settled.ts).
+    next = settleActEnd(campaignId, before, next, ended.sagaEnded);
     // An act's end is a milestone: each hero is brought to the level the
     // story's pace calls for by now (src/lib/dm/story-xp.ts). A short story
     // paid a third of a level an act, and met its finale at the level it

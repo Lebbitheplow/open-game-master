@@ -14,6 +14,7 @@ import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { combatKit } from "./lib/enforce-combat.mjs";
+import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-story-xp");
 const logic = await import("../src/lib/dm/story-xp-logic.ts");
@@ -166,6 +167,7 @@ function nextChapter() {
 async function wonFight() {
   await kit.endFight();
   await kit.fight(2);
+  getDatabase().prepare(`UPDATE encounter_enemies SET status = 'dead', current_hp = 0 WHERE id = ?`).run(world.enemies()[0].id);
   const ended = await world.invoke("end_encounter", { outcome: "victory" });
   assert.equal(ended.ok, true, ended.error);
   return Number(/(\d+) XP each/.exec(String(ended.result.xpAwarded ?? ""))?.[1] ?? 0);
@@ -214,7 +216,14 @@ await test("A fight the server paid is not paid again under its foes' names, in 
   // The run's wording: no fight word, not the share's amount, only the foes.
   const again = await aiTurn()("party_award", { characterIds: both, xp: share + 60, reason: "The two goblins at the ford, and whoever sent them" });
   assert.equal(again.ok, false);
-  assert.equal(again.retry, true, JSON.stringify(again));
+  // Nothing else is in the call, so there is nothing to send again (arc run
+  // 2026-12-28: told "retry", the run sent one fight's experience four times).
+  assert.equal(again.refused, "rules", JSON.stringify(again));
+  assert.equal(again.retry, undefined);
+  const { lastFightBlock } = await import("../src/lib/dm/foe-return.ts");
+  assert.match(lastFightBlock(world.campaign(), false), /^Fell in the last fight \(GM only; XP paid\): /);
+  const withGold = await aiTurn()("party_award", { characterIds: both, xp: share, gold: 5, reason: "The goblins' purse" });
+  assert.equal(withGold.retry, true, "its gold is still to give");
   assert.match(again.error, /^The fight with Goblin was already paid by the server as it ended \(\d+ XP each, "encounter victory"\)/);
   assert.match(again.error, /with a reason that names that and not the foe/);
   assert.equal(xp(), before);
@@ -224,7 +233,7 @@ await test("A fight the server paid is not paid again under its foes' names, in 
   getDatabase().prepare(`UPDATE chapters SET created_at = ? WHERE campaign_id = ? AND status = 'open'`).run(new Date(Date.now() - 50 * 60 * 1000).toISOString(), world.campaignId);
   nextChapter();
   const late = await aiTurn()("party_award", { characterIds: both, xp: 40, reason: "the goblins are dead" });
-  assert.equal(late.retry, true, JSON.stringify(late));
+  assert.equal(late.refused, "rules", JSON.stringify(late));
   assert.equal(xp(), before);
   const deed = await aiTurn()("party_award", { characterIds: both, xp: 40, reason: "The ford is open to the carters again" });
   assert.equal(deed.ok, true, deed.error);
@@ -233,6 +242,28 @@ await test("A fight the server paid is not paid again under its foes' names, in 
   nextChapter();
   const old = await aiTurn()("party_award", { characterIds: both, xp: 30, reason: "A goblin child returned to its warren" });
   assert.equal(old.ok, true, old.error);
+});
+
+await test("A paid fight's experience sent beside a roll is told it is paid, not to send it again once the roll is known.", async () => {
+  const model = await fakeModel();
+  const table = await openWorld({ gameSettings: { ttsEnabled: false } });
+  model.pointAt(table);
+  const tableKit = await combatKit(table);
+  const pip = table.addHero({ name: "Pip", class: "rogue", level: 3 });
+  ensureOpenChapter(table.campaignId);
+  await tableKit.fight(2);
+  assert.equal((await table.invoke("end_encounter", { outcome: "victory" })).ok, true);
+  const before = table.sheet(pip.id).xp;
+  const roll = call("request_roll", { characterIds: [pip.id], kind: "skill", skill: "investigation", dc: 12, reason: "Searching the goblins' packs" });
+  const award = call("party_award", { characterIds: [pip.id], xp: 40, reason: "Two goblins beaten at the ford" });
+  model.script([reply({ calls: [roll, award] }), reply({ text: "The packs hold string and a heel of bread." })]);
+  await model.turn(table, "I search the goblins' packs for anything useful.", pip.id, pip.userId);
+  const answers = model.requests.flatMap((request) => request.messages).filter((message) => message.role === "tool" && message.tool_call_id === award.id).map((message) => JSON.parse(message.content));
+  assert.ok(answers.length, "the award was answered");
+  assert.match(answers[0].error, /already (?:paid|awarded) by the server/);
+  assert.equal(answers[0].refused, "rules");
+  assert.equal(table.sheet(pip.id).xp, before);
+  model.close();
 });
 
 await test("A person at the console awards what they mean to: no ceiling, no reading of the reason.", async () => {

@@ -533,6 +533,8 @@ function drawFirst(intent: MessageIntent): string {
   return isStoredCast(intent) ? `use_item with item=${intent.item} and spell=${intent.spell}, then ` : "";
 }
 
+export const ENGINE_RESOLVED = "The engine has resolved it: its call and result are in this conversation. Narrate from that result and do not call the tool again.]";
+
 // The line the model reads under the player's words. For a card the engine
 // resolved before the model was asked (turn.ts directCards), the line says
 // so instead of asking for the call: the call and its result stand above in
@@ -549,7 +551,7 @@ export function describeIntent(intent: MessageIntent, characterId: string | null
   }
   const card = `[Card played${who}: ${what(intent)}${describeHandExtras(intent)}.`;
   if (options.resolved) {
-    return `${card} The engine has resolved it: its call and result are in this conversation. Narrate from that result and do not call the tool again.]`;
+    return `${card} ${ENGINE_RESOLVED}`;
   }
   // A card given back (a halted turn's, once the fight moved on: issue 931)
   // asked for its tool here, and a later turn rolled it again.

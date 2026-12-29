@@ -1,6 +1,7 @@
 import { textKey } from "@/lib/language/text-logic";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { parseNpcState, partyFollowers } from "@/lib/dm/npc-state-logic";
+import { samePlaceName } from "@/lib/overworld/place-name-logic";
 import { placeTree } from "@/lib/overworld/places";
 import type { GeneratedImage } from "@/lib/types";
 
@@ -123,7 +124,15 @@ export function getLocationByName(campaignId: string, name: string): CampaignLoc
     ...places.map((location) => ({ name: location.name, location })),
     ...places.flatMap((location) => location.aliases.map((alias) => ({ name: alias, location }))),
   ];
-  return names.find((entry) => textKey(entry.name) === wanted)?.location ?? null;
+  const exact = names.find((entry) => textKey(entry.name) === wanted)?.location;
+  if (exact || !wanted) {
+    return exact ?? null;
+  }
+  // Then by a name that only leaves out, or adds, what kind of place it is
+  // (place-name-logic.ts): "the third lamp" is the "Tower of the Third Lamp" on
+  // record. One place only.
+  const loose = [...new Set(names.filter((entry) => samePlaceName(entry.name, name)).map((entry) => entry.location))];
+  return loose.length === 1 ? loose[0] : null;
 }
 
 export function listLocations(campaignId: string): CampaignLocation[] {

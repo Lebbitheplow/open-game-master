@@ -64,7 +64,7 @@ import { gearFromHomebrewData } from "@/lib/homebrew/item-data";
 import { unrevealedLine } from "@/lib/dm/mutation-math";
 import { enemyHoldsItem } from "@/lib/dm/gear-ground";
 import { listAuditSince } from "@/lib/db/sheet-audit";
-import { storyAwardGate } from "@/lib/dm/story-xp";
+import { foePaidAlready, storyAwardGate } from "@/lib/dm/story-xp";
 import { textKey } from "@/lib/language/text-logic";
 import { stems } from "@/lib/language/language";
 import { conditionUsed, effectUsed, foeTarget, healingOnParts, keptTarget, namedUsed, rollAbility, rollSkill, saveSaid, sheetTarget, thrownSaid, unnamedTarget, unseenTarget, type RollTarget } from "@/lib/roll-parts";
@@ -301,6 +301,16 @@ const FIGHT_SHARE = /^encounter (?:victory$|ended: )/;
 const SHARES_ASKED = 64;
 const sharesAsked = new Set<string>();
 
+// Whether an award the reply sent beside a roll is for a fight already paid: no
+// roll's result makes that one due, so it is answered as paid at once and not
+// "send it again" with the calls that wait on the roll (turn.ts).
+export function awardAlreadyPaid(ctx: GateContext, name: string, args: Record<string, unknown>): boolean {
+  if (name !== "award_xp" && name !== "party_award") {
+    return false;
+  }
+  return FIGHT_WORDS.test(String(args.reason ?? "")) ? Boolean(fightXpTwice(ctx, name, args)) : Boolean(foePaidAlready(ctx, name, args));
+}
+
 function fightXpTwice(ctx: GateContext, name: string, args: Record<string, unknown>): ToolError | null {
   const ids = new Set(Array.isArray(args.characterIds) ? args.characterIds.map(String) : []);
   const amount = Number(args.xp ?? args.amount ?? 0);
@@ -319,10 +329,11 @@ function fightXpTwice(ctx: GateContext, name: string, args: Record<string, unkno
   // and nothing said to send it again.
   const spoils = name === "party_award" && (Number(args.gold) || (typeof args.item === "string" && args.item.trim())) ? " Nothing in this call was handed out: send party_award again without xp to give its gold and its item." : "";
   if (FIGHT_WORDS.test(String(args.reason ?? ""))) {
-    return {
-      error: `${told} Do not award it again: narrate it. Award XP only for something other than the fight (a quest, a deed), with a reason that names that and not the fight.${spoils}`,
-      retry: true,
-    };
+    const error = `${told} Do not award it again: narrate it. Award XP only for something other than the fight (a quest, a deed), with a reason that names that and not the fight.${spoils}`;
+    // A call with nothing else in it is over, not one to mend: answered
+    // "retry", the same fight's experience was sent again reworded, reply
+    // after reply (arc run 2026-12-28, #69).
+    return spoils ? { error, retry: true } : { error, refused: "rules" };
   }
   if (!shared.some((entry) => Number(entry.delta.amount ?? 0) === amount) || sharesAsked.has(last.id)) {
     return null;

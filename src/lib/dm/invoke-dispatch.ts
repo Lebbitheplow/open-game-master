@@ -55,6 +55,7 @@ import {
   marchAskedIn,
 } from "@/lib/dm/world-tools";
 import { roadCastHeld, takeBackRoadCasts } from "@/lib/dm/journey-casts";
+import { onTheWay } from "@/lib/dm/way-there";
 import { handleSendWhisper } from "@/lib/dm/whispers";
 import {
   handleDismissHandout,
@@ -315,10 +316,11 @@ function engineCall(
     case "roll_treasure":
       return handleRollTreasure(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById);
     case "travel": {
-      const travelled = handleTravel(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById);
-      if (typeof travelled.error === "string" && (travelled.refused || marchAskedIn(campaign.id, turn.id))) {
-        return { ...travelled, error: `${travelled.error}${takeBackRoadCasts(campaign, turn, sceneSheets(campaign.id, sheets))}` };
+      const set = handleTravel(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById);
+      if (typeof set.error === "string" && (set.refused || marchAskedIn(campaign.id, turn.id))) {
+        return { ...set, error: `${set.error}${takeBackRoadCasts(campaign, turn, sceneSheets(campaign.id, sheets))}` };
       }
+      const travelled = onTheWay(campaign.id, rawArguments, set);
       // A crossing that reached the far shore lands the party there itself
       // (issue 1352): the arrival is the server's, through the same gated
       // move a move_party call makes, so a small model that forgets the

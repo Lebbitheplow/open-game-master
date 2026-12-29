@@ -185,8 +185,10 @@ test("a fight's state counts who is still in it and says the list is the whole f
 test("once a fight is over, GAME STATE names who fell in it, a rout by its first few", () => {
   const line = lastFightLine(["Bandit Soldier 1", "Bandit Soldier 2"]);
   assert.match(line, /^Fell in the last fight \(GM only\): Bandit Soldier 1, Bandit Soldier 2\. Whoever else the story showed there was never in that fight/);
-  assert.match(lastFightLine(["A", "B", "C"], 2), /: A, B and 1 more\. /);
+  assert.match(lastFightLine(["A", "B", "C"], { shown: 2 }), /: A, B and 1 more\. /);
   assert.equal(lastFightLine([]), "");
+  // Arc run 2026-12-28, #69: its experience was sent again reply after reply.
+  assert.match(lastFightLine(["Bandit Soldier 1"], { paid: true }), /^Fell in the last fight \(GM only; XP paid\): Bandit Soldier 1\. /);
 });
 
 console.log(`test-foe-carry: ${passed} passed`);

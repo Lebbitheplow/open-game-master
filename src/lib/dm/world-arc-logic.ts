@@ -106,6 +106,15 @@ export function normalizeRungPlaces(raw: unknown, rungCount: number): RungPlace[
   return out;
 }
 
+// Whether a thread's driver is one of these people: the driver is written as
+// a name, with what they are after a comma or in a clause of its own ("Varn
+// Holst, the last Warden"). A company that outlives its leader ("the cult of
+// Varn Holst") is not the person.
+export function drivenBy(arc: Pick<WorldArc, "driver">, names: readonly string[]): boolean {
+  const driver = textKey(arc.driver.split(/[,;:(]|\s[\u2013\u2014-]\s/u)[0] ?? "");
+  return Boolean(driver) && names.some((name) => textKey(name) === driver);
+}
+
 // The effects of the rung an arc has just reached.
 export function rungPlaceEffects(arc: WorldArc): RungPlace[] {
   // An arc built by hand in a test or an older store may carry none.

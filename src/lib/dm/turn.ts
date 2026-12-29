@@ -156,6 +156,7 @@ import { rejoinIfSaid } from "@/lib/dm/party-rejoin";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { recordDeclaredDeeds, settleStoryMoves } from "@/lib/dm/story-moves-settle";
 import { itemsReadable, openItems, readItemMoves, settleItemClaims, standingClaims } from "@/lib/dm/item-claims";
+import { awardAlreadyPaid } from "@/lib/dm/ai-gate";
 import { salesInPieces } from "@/lib/dm/sale-pieces";
 import { coinBesidePurchases, handOffsBesideRolls, type WaitingCall, rollDecides, rollingBeat, unrecordedItemsPrompt } from "@/lib/dm/item-claims-logic";
 import { callsAfterRoll, heldForRoll, rollPassed, waitsForRoll } from "@/lib/dm/roll-order-logic";
@@ -1793,14 +1794,16 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // held call ticks no waypoint. Read under the names the engine reads.
     const heldAfterRoll = new Map<object, WaitingCall>();
     const whoIs = (value: string) => resolveSheetRef(value, sheets, sheetsById)?.id ?? null;
-    for (const [at, held] of callsAfterRoll(
-      toolCalls.map((toolCall) => {
-        const merged = mergedCallText(toolCall.name, toolCall.rawArguments);
-        return { name: merged.name, args: argsObject(merged.rawArguments) };
-      }),
-      (name) => Boolean(getNpcByName(campaignId, name)),
-      whoIs,
-    )) {
+    const sentCalls = toolCalls.map((toolCall) => {
+      const merged = mergedCallText(toolCall.name, toolCall.rawArguments);
+      return { name: merged.name, args: argsObject(merged.rawArguments) };
+    });
+    for (const [at, held] of callsAfterRoll(sentCalls, (name) => Boolean(getNpcByName(campaignId, name)), whoIs)) {
+      // An award for a fight already paid waits on no roll: its own answer
+      // says so, where "send it again then" had it sent again.
+      if (awardAlreadyPaid({ campaign, turn, sheetsById }, sentCalls[at].name, sentCalls[at].args)) {
+        continue;
+      }
       heldAfterRoll.set(toolCalls[at], held);
       refused.add(toolCalls[at]);
     }

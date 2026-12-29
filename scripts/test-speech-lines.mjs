@@ -338,6 +338,40 @@ await test("A person's prose is read from its words: structure at every table, p
   assert.deepEqual(personLines(english.campaign(), "No one speaks."), []);
 });
 
+await test("A paragraph that names one person keeps their lines from another the reader guessed, and a stranger's second line stays the stranger's.", async () => {
+  const table = await openWorld({ gameSettings: { ttsEnabled: false } });
+  const hero = table.addHero({ name: "Sarnivax", class: "fighter", level: 3 });
+  const thessaly = npcs.upsertNpc({ campaignId: table.campaignId, name: "Thessaly", gender: "Female" });
+  const ibbeth = npcs.upsertNpc({ campaignId: table.campaignId, name: "Ibbeth", gender: "Female" });
+  const quill = npcs.upsertNpc({ campaignId: table.campaignId, name: "Mother Quill", gender: "Female" });
+  model.pointAt(table);
+  const told = async (text, claims) => {
+    model.script([reply({ text })]);
+    model.claims([claims.map(([ref, quote]) => ({ kind: "speaker", ref, quote }))]);
+    return said(await model.turn(table, "I listen.", hero.id));
+  };
+  // The run's own passages (arc run 2026-12-28, #78).
+  assert.deepEqual(
+    await told(
+      'Thessaly watches the tiefling not write what she knows, and her jaw sets a little. "You asked me what the lamp did when it went," she says, and she is looking at Sarnivax now, not Ibbeth. "I will tell you the rest of it."',
+      [[ibbeth.id, "You asked me what the lamp did"], [ibbeth.id, "I will tell you the rest of it"]],
+    ),
+    ["Thessaly: You asked me what the lamp did when it went,", "Thessaly: I will tell you the rest of it."],
+  );
+  assert.deepEqual(
+    await told('The keeper waits, hands folded on the cloth. "Well?" she says. "What does a jar like yours cost?"', [[quill.id, "What does a jar like yours cost"]]),
+    [],
+    "the keeper's second line is not a teacher's who is elsewhere",
+  );
+  // The reader's word stands where the paragraph names its person too.
+  assert.deepEqual(
+    await told('Thessaly looks at Ibbeth. "I will tell you," she says.', [[ibbeth.id, "I will tell you"]]),
+    ["Ibbeth: I will tell you,"],
+  );
+  model.pointAt(world);
+  table.close();
+});
+
 await test("A narrated passage spoken as one person has no lines of anyone's; an agent's keeps the reader's; a person's is read from its words.", () => {
   const text = "«Sedetevi», dice Marla.";
   const read = [{ line: "Sedetevi", speaker: { kind: "npc", id: "x", name: "Someone" } }];

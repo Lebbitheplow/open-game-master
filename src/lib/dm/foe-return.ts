@@ -11,6 +11,8 @@ import { getClock } from "@/lib/db/clock";
 import { getEncounter, getEnemy, listEnemies, type EncounterEnemy } from "@/lib/db/encounters";
 import { latestAppearance, survivorsOfLastFight } from "@/lib/db/foe-history";
 import { dormantOf } from "@/lib/db/level-up-switch";
+import { listAuditSince } from "@/lib/db/sheet-audit";
+import { FIGHT_SHARE } from "@/lib/dm/story-xp-logic";
 import { carriedState, foesAboutLine, lastFightLine, lyingKnockedOut, namesSurvivor, owedXp } from "@/lib/dm/foe-carry-logic";
 import type { AbilityLedger } from "@/lib/dm/monster-abilities";
 import { unknownRef, type ToolError } from "@/lib/dm/tool-errors";
@@ -177,6 +179,11 @@ export function foesAboutBlock(campaign: Campaign, inFight: boolean): string {
   );
 }
 
+// Whether the server paid the fight's experience as it ended.
+function fightPaid(campaignId: string, fight: { createdAt: string }): boolean {
+  return listAuditSince(campaignId, fight.createdAt).some((entry) => entry.kind === "award_xp" && !entry.revertedAt && FIGHT_SHARE.test(entry.reason));
+}
+
 // GAME STATE's line on who fell in the last fight, for the same day of world
 // time its survivors are listed (issue #1094). Not while another fight runs:
 // that one's own list says who is in it.
@@ -195,5 +202,6 @@ export function lastFightBlock(campaign: Campaign, inFight: boolean): string {
     listEnemies(last.encounter.id)
       .filter((enemy) => enemy.status === "dead")
       .map((enemy) => enemy.displayName),
+    { paid: fightPaid(campaign.id, last.encounter) },
   );
 }

@@ -6,15 +6,19 @@
 import assert from "node:assert/strict";
 import {
   FUZZY_THRESHOLD,
+  givesName,
   levenshtein,
   matchEntity,
   mergeAliases,
   nameSimilarity,
   normalizeName,
+  sameByStoryTitle,
   sameUnderTitle,
   tokensOf,
+  underEpithet,
   withoutDeadNote,
 } from "../src/lib/dm/entity-logic.ts";
+import { commonWords } from "../src/lib/language/text-logic.ts";
 
 let passed = 0;
 function test(name, fn) {
@@ -174,6 +178,49 @@ test("a tracked name with a title beside it is the same person when the record c
   // Another language reads the same way where it writes common nouns small.
   assert.ok(sameUnderTitle({ name: "Il traghettatore Corl", described: "" }, { name: "Corl", described: "il vecchio traghettatore del lago" }));
   assert.ok(!sameUnderTitle({ name: "Fährmann Corl", described: "" }, { name: "Corl", described: "Ein alter Fährmann am See" }), "nouns with capitals: left to the lead, as before");
+});
+
+test("a whole name with where they belong after it is the same person, and a bare first name is not enough", () => {
+  assert.ok(underEpithet("Sergeant Thessaly of the Third Lamp", "Sergeant Thessaly"));
+  assert.ok(underEpithet("Hessa Thorn of the Cartography Guild", "Hessa Thorn"));
+  assert.ok(sameUnderTitle({ name: "Hessa Thorn", described: "" }, { name: "Hessa Thorn of the Cartography Guild", described: "" }));
+  assert.ok(underEpithet("Marla Venn von der Mühle", "Marla Venn"));
+  for (const [longer, shorter] of [
+    ["Mother Quill's Student", "Mother Quill"],
+    ["Bruno the smith", "Bruno"],
+    ["Uomo armato del mulino", "Uomo armato"],
+    ["The Guard of the East Gate", "The Guard"],
+    ["Sabine Hollis Marrow", "Sabine Hollis"],
+    ["Hessa Thornwood of the Guild", "Hessa Thorn"],
+  ]) {
+    assert.ok(!underEpithet(longer, shorter), `${longer} / ${shorter}`);
+  }
+});
+
+test("a title the story says as a common word names the same person, unless a line about either tells them apart", () => {
+  const common = commonWords(["The captain signs the order. A young drover counts the mother of all storms, and the sergeant nods where the reeds and the reed grow."]);
+  const same = (tracked, said, trackedLine = "", saidLine = "") => sameByStoryTitle({ name: tracked, described: trackedLine }, { name: said, described: saidLine }, common);
+  assert.ok(same("Captain Ibbeth", "Ibbeth", "Former garrison commander of the Third Lamp; signs everything in her own hand"));
+  assert.ok(same("Sergeant Thessaly", "Thessaly", "", "keeps the holdout banner lit"));
+  assert.ok(same("Ibbeth", "Captain Ibbeth"), "nothing known of the one with the bare name");
+  assert.ok(!same("Corl", "Young Corl", "a weathered old ferryman"), "a described Corl is not the young one");
+  assert.ok(!same("Young Corl", "Corl", "Corl's young son, who walked into the water"));
+  assert.ok(!same("Sabine Hollis", "Hollis"), "no common word");
+  assert.ok(!same("Mother Quill's Student", "Mother Quill"));
+  assert.ok(!same("Brother Reed", "Reed"), "a common word is no name");
+});
+
+test("somebody gives their own name in so many words, and nobody else's", () => {
+  const said = "My name is Cael. Cael Ordry,";
+  assert.ok(givesName(said, "Cael"));
+  assert.ok(givesName(said, "Cael Ordry"));
+  assert.ok(givesName("I'm Tamsin Roe, and you are late.", "Tamsin Roe"));
+  assert.ok(givesName("Ich heiße Jorin. Setzt euch.", "Jorin"));
+  assert.ok(givesName("Je m’appelle Élodie.", "Élodie"));
+  assert.ok(!givesName("I am looking for Cael Ordry.", "Cael Ordry"));
+  assert.ok(!givesName("I am Cael Ordry's sister.", "Cael Ordry"));
+  assert.ok(!givesName("His name was Cael Ordry.", "Cael Ordry"));
+  assert.ok(!givesName("I am tired,", "Cael"));
 });
 
 test("a note after a name that says they are dead is their condition, never part of the name", () => {
