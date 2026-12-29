@@ -107,6 +107,7 @@ const moveSchema = z.object({
 // The player's familiar or companion sent to a square: what movePet says, with
 // the walk kept for Undo when nothing answered it, as their own is.
 function sendPet(
+  t: ReturnType<typeof requestT>,
   campaign: NonNullable<ReturnType<typeof getCampaignById>>,
   context: Exclude<Awaited<ReturnType<typeof requireMember>>, Response>,
   encounter: NonNullable<ReturnType<typeof getActiveBoard>>,
@@ -120,7 +121,7 @@ function sendPet(
   const before = sightOf(look());
   const sent = token ? movePet(campaign, encounter, map, { token: token.id, x: to.x, y: to.y }) : null;
   if (!token || !sent) {
-    return Response.json({ error: "That creature is not on this board, or is not yours to send." }, { status: 404 });
+    return Response.json({ error: t("That creature is not on this board, or is not yours to send.") }, { status: 404 });
   }
   if (typeof sent.error === "string") {
     return Response.json({ error: sent.error }, { status: 409 });
@@ -255,7 +256,7 @@ export async function POST(
     return Response.json({ error: t("Invalid destination.") }, { status: 400 });
   }
   if (parsed.data.pet && campaign) {
-    return sendPet(campaign, context, encounter, map, sheet, parsed.data.pet, parsed.data);
+    return sendPet(t, campaign, context, encounter, map, sheet, parsed.data.pet, parsed.data);
   }
   // Where the walk is headed; an unseen wall on the way stops it short.
   let { x, y } = parsed.data;
