@@ -137,6 +137,18 @@ export function retireFacts(campaignId: string, ids: string[]): number {
   return getDatabase().transaction(() => ids.reduce((count, id) => count + retire.run(now, campaignId, id).changes, 0))();
 }
 
+// News no longer true to what the table has played (news-logic.ts newsStands),
+// or overtaken before anyone heard it: it is never told and leaves the record.
+// Only what the party has not heard.
+export function retireUntoldNews(campaignId: string, ids: readonly string[]): number {
+  const retire = getDatabase().prepare(
+    `UPDATE world_facts SET status = 'retired', updated_at = ?
+     WHERE campaign_id = ? AND id = ? AND news = 1 AND known_by = 'dm' AND pinned = 0`,
+  );
+  const now = nowIso();
+  return getDatabase().transaction(() => ids.reduce((count, id) => count + retire.run(now, campaignId, id).changes, 0))();
+}
+
 // Facts a member may see, per known_by scoping. DM secrets only surface
 // when the lead explicitly requests them; the storyteller's own only for the
 // storyteller tier (src/lib/dm/viewer.ts), never for the lead.

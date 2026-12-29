@@ -168,6 +168,22 @@ export function goalIsStorys(goalText: string, language: TableLanguage, core: re
   return goal.filter((stem) => widerStems.has(stem)).length >= 2;
 }
 
+// Whether a goal is one the table has played: a passage the person spoke in
+// holds at least half of what the goal names (two words at the least, all of
+// a goal with fewer), their own name aside. What came of it there is the
+// scene's, so no die says off screen that they "achieved" it: the run read
+// that a widower had re-cut a lamp's binding right after he had refused to at
+// the table (arc run 2026-12-28, #11).
+export function goalOnStage(goalText: string, language: TableLanguage, passages: readonly string[], names: readonly string[]): boolean {
+  const own = stemsOf(names, language);
+  const goal = [...goalTerms(goalText, language).keys()].filter((stem) => !own.has(stem));
+  const enough = Math.min(goal.length, Math.max(2, Math.ceil(goal.length / 2)));
+  return enough > 0 && passages.some((passage) => {
+    const said = stemsOf([passage], language);
+    return goal.filter((stem) => said.has(stem)).length >= enough;
+  });
+}
+
 // Whether two texts share a word that carries meaning: how a world thread is
 // known for the antagonist's own (src/lib/dm/world-tick.ts).
 export function sharesWord(text: string, other: string, language: TableLanguage): boolean {

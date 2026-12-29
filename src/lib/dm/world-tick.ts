@@ -5,10 +5,11 @@ import {
   setWorldTickJson,
 } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
-import { getCurrentLocation } from "@/lib/db/locations";
+import { getCurrentLocation, getLocationByName } from "@/lib/db/locations";
 import { recordExtractedFacts } from "@/lib/db/facts";
 import { publishEphemeral } from "@/lib/events";
 import { advanceNpcAgency } from "@/lib/dm/npc-agency";
+import { settleDriverless } from "@/lib/dm/story-settled";
 import { listFactions } from "@/lib/db/factions";
 import { clampPower, factionsNamedBy } from "@/lib/dm/faction-logic";
 import { shiftFactionPower } from "@/lib/dm/faction-tools";
@@ -16,7 +17,7 @@ import { dangerHere } from "@/lib/realms/realm-here";
 import { rungPlaceEffects, standsAtBrink, type WorldArc } from "@/lib/dm/world-arc-logic";
 import { sharesWord } from "@/lib/dm/npc-goal-logic";
 import type { Campaign } from "@/lib/db/campaigns";
-import { changePlace, revealPlace } from "@/lib/world/place-changes";
+import { changePlace, partyIsAt, revealPlace } from "@/lib/world/place-changes";
 import { wordReachesParty } from "@/lib/world/news";
 import {
   DEFAULT_TICK_CONFIG,
@@ -89,6 +90,20 @@ function brinkHold(campaign: Campaign): (arc: WorldArc) => boolean {
   return (arc) => standsAtBrink(arc, open && sharesWord(`${arc.name} ${arc.driver}`, story?.antagonist ?? "", campaign.gameSettings.tableLanguage));
 }
 
+// The threads as they stand before the dice: one whose driver is dead is over
+// and stored so (story-settled.ts), and climbs no further.
+function runningThreads(campaign: Campaign): WorldArc[] {
+  const story = campaign.storyArc;
+  if (!story) {
+    return [];
+  }
+  const threads = settleDriverless(campaign.id, story.worldArcs);
+  if (threads.some((thread, at) => thread.status !== story.worldArcs[at].status)) {
+    setStoryArc(campaign.id, { ...story, worldArcs: threads });
+  }
+  return threads;
+}
+
 function persistTickResult(campaignId: string, result: TickResult) {
   const campaign = getCampaignById(campaignId);
   if (campaign?.storyArc && result.reachedRungs.length) {
@@ -120,7 +135,10 @@ function persistTickResult(campaignId: string, result: TickResult) {
         if (effect.reveal) {
           revealPlace(campaignId, effect.place);
         }
-        if (effect.state) {
+        // Not under the party's feet: what becomes of the place they stand in
+        // is the played scene's to say.
+        const there = getLocationByName(campaignId, effect.place);
+        if (effect.state && !(there && partyIsAt(campaignId, there))) {
           changePlace(campaignId, { place: effect.place, kind: effect.state, faction: effect.faction, why: reached.rung, by: "arc" });
         }
       }
@@ -150,7 +168,7 @@ export function tickWorldState(campaignId: string, options: { moved?: boolean; p
     }
     const result = tickWorld(
       parseTickState(getWorldTickJson(campaignId)),
-      campaign.storyArc?.worldArcs ?? [],
+      runningThreads(campaign),
       { inEncounter: Boolean(getActiveEncounter(campaignId)), moved: options.moved, peaked: options.peaked, holds: brinkHold(campaign) },
       Math.random,
       // The table's combat pace moves the encounter dice (issue #432), and
@@ -180,7 +198,7 @@ export function tickWorldTimeskip(campaignId: string, ticks: number, kind?: Time
     }
     const result = tickWorldQuietly(
       parseTickState(getWorldTickJson(campaignId)),
-      campaign.storyArc?.worldArcs ?? [],
+      runningThreads(campaign),
       ticks,
       Math.random,
       pacedTickConfig(tickConfig(), campaign.gameSettings.combatPace),
