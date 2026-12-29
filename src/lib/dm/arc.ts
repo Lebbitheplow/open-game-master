@@ -77,7 +77,9 @@ import {
 } from "@/lib/dm/arc-logic";
 import { beatGated, lastBeat, markReady, openWaypoints, tickWaypoints } from "@/lib/dm/waypoint-logic";
 import { settleRefreshClaims } from "@/lib/dm/beat-judge";
-import { awaitingAnswer, playersSpokeSince } from "@/lib/dm/story-evidence";
+import { awaitingAnswer, passageLines, playersSpokeSince, playSince } from "@/lib/dm/story-evidence";
+import { greatestFight, recordBlock } from "@/lib/dm/recap-record-logic";
+import { stretchRecord, trueToRecord } from "@/lib/dm/recap-record";
 import { judgeWaypoints } from "@/lib/dm/waypoint-tick";
 import { publishTitleCard } from "@/lib/dm/scene-state";
 import { insertCampaignMessage } from "@/lib/db/messages";
@@ -1744,7 +1746,7 @@ export function publishActEndCard(campaignId: string, act: number, title: string
   });
 }
 
-const ACT_RECAP_SYSTEM = `You are closing an act of an ongoing D&D 5e campaign for the PLAYERS. Return STRICT JSON only, no code fences, shaped: {"title": string, "recap": string}. title: an evocative, spoiler-free name for the act that just ended, two to five words, no surrounding quotes. recap: two to four sentences in the past tense, addressed to the party as "you", covering only what the party witnessed and did: never hidden plans, secret motives, or what lies ahead.`;
+const ACT_RECAP_SYSTEM = `You are closing an act of an ongoing D&D 5e campaign for the PLAYERS. Return STRICT JSON only, no code fences, shaped: {"title": string, "recap": string}. title: an evocative, spoiler-free name for the act that just ended, two to five words, no surrounding quotes. recap: two to four sentences in the past tense, addressed to the party as "you", covering only what the party witnessed and did, as the chapters tell it: who was where, and who found, freed, fought or killed whom, exactly as it is there. Tell the act's biggest fight when it had one. Never hidden plans, secret motives, or what lies ahead.`;
 
 // One small call per act. Any failure falls back to the chapters' own
 // highlights so the card and the log never wait on the model.
@@ -1787,6 +1789,14 @@ async function writeActRecap(
     )
     .join("\n\n")
     .slice(-12_000);
+  // The act's stretch of play, and what the server recorded of it.
+  const from = pool[0].seqStart;
+  const to = pool.at(-1)!.seqEnd ?? latestSeq(campaignId);
+  const told = playSince(campaignId, from, to);
+  const ends = listMessagesInSeqRange(campaignId, from, to).filter((message) => message.authorType !== "system");
+  const record = stretchRecord(campaignId, { seq: from, at: ends[0]?.createdAt ?? pool[0].createdAt }, { seq: to, at: ends.at(-1)?.createdAt ?? "" });
+  const fights = greatestFight(record.fights);
+  const known = [recordBlock({ ...record, fights }), `Its chapters:\n${source}`].filter(Boolean).join("\n\n");
   try {
     const { message, error } = await trackUtilityCall(campaignId, "act", () =>
       requestUtilityMessage(
@@ -1797,7 +1807,7 @@ async function writeActRecap(
             role: "user",
             content: `Act ${romanNumeral(ended.act)}${ended.title ? ` ("${ended.title}")` : ""} has just ended.${
               ended.resolution ? ` How it ended: ${ended.resolution}` : ""
-            }\n\nIts chapters:\n${source}`,
+            }\n\n${known}`,
           },
         ],
         { meta: { task: "act_recap" }, timeoutMs: arcTextTimeoutMs() },
@@ -1809,6 +1819,15 @@ async function writeActRecap(
     const parsed = parseActRecapJson(
       stripReasoningArtifacts(typeof message?.content === "string" ? message.content : ""),
     );
+    if (parsed.recap) {
+      const lines = passageLines(parsed.recap.match(/[^.!?。]+[.!?。]+/g)?.slice(0, 6) ?? [parsed.recap], told, campaign, { passageChars: 500, totalChars: 4_000, perStep: 2 });
+      parsed.recap = await trueToRecord(campaign, parsed.recap, {
+        owed: fights,
+        sources: [known, ended.title, ended.resolution, ...told.map((line) => line.content), ...listSheets(campaignId).map((sheet) => sheet.name)].join("\n"),
+        passages: `${known.slice(-5_000)}${lines.length ? `\n\nPassages of the play:\n${lines.join("\n")}` : ""}`,
+        proofread: true,
+      });
+    }
     // The act keeps the name its card opened with: a table was welcomed to
     // "The Halfway Cistern" and told "The Singer in the Jars" had ended.
     return { title: fallback.title || parsed.title, recap: parsed.recap || fallback.recap };

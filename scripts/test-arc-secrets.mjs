@@ -89,7 +89,7 @@ const glassWaste = (more = {}) =>
 
   const turn = renderArcPrompt(arc, undefined, { play: { met: [] } }).text;
   assert.match(turn, /^Antagonist \(KEEP FOR ACT 3: until then heard of, never met\): Captain Ibbeth/m);
-  assert.match(turn, /^- Captain Ibbeth of the Third Lamp \(KEEP FOR ACT 3: until then heard of, never met\), Former garrison commander/m);
+  assert.match(turn, /^- Captain Ibbeth of the Third Lamp \(KEEP FOR ACT 3\), Former garrison commander/m);
   assert.match(turn, /^- Hessa Thorn of the Cartography Guild, Surveyor/m);
   assert.match(turn, /^Act 3 \(ahead, sketch only\): The party confronts Captain Ibbeth/m, "the next act is there to be led up to");
   assert.doesNotMatch(turn, /^Act 4|^Act 5|^Finale|Convergence|Curator Ascendant/m, "what waits behind it, and the finale, a GM has not read and cannot let slip");

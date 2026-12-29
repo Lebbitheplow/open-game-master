@@ -67,7 +67,7 @@ function claimsIn(value: unknown, count: number): StepClaim[] {
 }
 
 // Every whole JSON list or object standing in a reply, outermost first.
-function jsonValues(text: string): unknown[] {
+export function jsonValues(text: string): unknown[] {
   const found: unknown[] = [];
   for (let start = 0; start < text.length; start += 1) {
     if (text[start] !== "[" && text[start] !== "{") {

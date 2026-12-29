@@ -3075,9 +3075,16 @@ export function renderArcPrompt(
   // antagonist left to play: naming them every turn is how a GM kept
   // steering at a villain the party had already beaten.
   const endedEarly = saga?.concluded ?? "";
+  // What the mark means is said the first time it stands.
+  let meaning = ": until then heard of, never met";
   const kept = (person: string) => {
     const act = options.play ? keptForAct(arc, person, options.play.met) : null;
-    return act ? ` (KEEP FOR ACT ${act}: until then heard of, never met)` : "";
+    if (!act) {
+      return "";
+    }
+    const mark = ` (KEEP FOR ACT ${act}${meaning})`;
+    meaning = "";
+    return mark;
   };
   if (endedEarly) {
     lines.push(`The party ended this saga's central conflict ahead of the plan: ${endedEarly}`);
