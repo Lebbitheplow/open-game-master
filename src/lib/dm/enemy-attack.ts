@@ -507,8 +507,14 @@ export function handleEnemyAttack(
   const preferred = !named && !lash ? preferredSwing(encounter, found, target.id, actionAttacks, reaches) : null;
   // The one swing the server picks when it plays the turn: a lash-out's is
   // a melee attack (SRD 5.1, Confusion), any other its first.
+  // Nobody named one and its routine cannot get to the target this turn: the
+  // bow it holds, as the server's own play of the turn shoots it
+  // (backstopAttack). The attack was refused, the GM told of a creature
+  // holding still, and the server then shot from the crossbow it knew about.
+  const shoots = !named && !preferred && !single && !engine.stay ? backstopAttack(campaign, encounter.id, found, target.id) : undefined;
   const picked =
     preferred ??
+    (shoots ? attackNamed(actionAttacks, shoots) : null) ??
     (!named && single && engine.pickAttack && actionAttacks.length > 1
       ? (lash ? actionAttacks.find((attack) => enemyAttackProfile(attack, found.stats.traits ?? []).melee) : null) ?? actionAttacks[0]
       : null);
@@ -545,8 +551,13 @@ export function handleEnemyAttack(
   if (spatial.blocked) {
     // Where the walk left it and what its walk drew: dropped here, the model
     // heard of neither though the token had moved (issue #666).
+    // The attack asked for cannot get there and one it holds can, from where
+    // the walk left it: named, so the turn is played now and not told as a
+    // creature that waits.
+    const instead = !engine.stay && !single && spatial.blocked.stop === "reach" ? backstopAttack(campaign, encounter.id, enemy, target.id) : undefined;
     return {
       ...spatial.blocked,
+      ...(instead ? { error: spatial.blocked.error.replace(/ Use a ranged option.*$/, ` Its ${instead} reaches them from there: call enemy_attack again with attack "${instead}" before you tell its turn.`) } : {}),
       ...(spatial.movedTo ? { movedTo: spatial.movedTo } : {}),
       ...(spatial.opportunityAttacks?.length ? { opportunityAttacks: spatial.opportunityAttacks } : {}),
     };

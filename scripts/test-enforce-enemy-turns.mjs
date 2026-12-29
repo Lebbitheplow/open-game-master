@@ -176,6 +176,51 @@ await test("Played for the lead, a prone enemy that could walk into melee standi
   assert.deepEqual([kit.token(enemy.id).x, kit.token(enemy.id).y], [8, 2]);
 });
 
+// The GM's own call for the same enemy. "The guard holds still", said the story
+// of one refused for being out of reach, and then the server shot from the
+// crossbow the refusal never mentioned.
+async function gmAttacks(at, args, attacks = ARCHER) {
+  const [enemy] = await stage();
+  kit.setEnemy(enemy.id, { stats: { attacks } });
+  kit.place(scout.id, 2, 2);
+  kit.place(watcher.id, 2, 0);
+  kit.place(enemy.id, ...at);
+  world.dice(15, 3, 15, 3);
+  const out = await world.invoke("enemy_attack", { enemyId: enemy.id, targetCharacterId: scout.id, ...args });
+  world.clearDice();
+  return { enemy, out };
+}
+
+await test("The GM's attack with no weapon named shoots when no walk reaches the target in melee.", async () => {
+  const { enemy, out } = await gmAttacks([11, 2], {});
+  assert.equal(out.ok, true, out.error);
+  assert.equal(out.result.attack, "Shortbow");
+  assert.deepEqual([kit.token(enemy.id).x, kit.token(enemy.id).y], [11, 2], "it walked up for nothing");
+});
+
+await test("The GM's attack with no weapon named still walks in when it can get there.", async () => {
+  const { out } = await gmAttacks([6, 2], {});
+  assert.equal(out.ok, true, out.error);
+  assert.equal(out.result.attack, "Scimitar");
+});
+
+await test("A melee attack named out of reach is refused with the ranged one that does reach, and that call works.", async () => {
+  const { enemy, out } = await gmAttacks([13, 2], { attack: "Scimitar" });
+  assert.equal(out.ok, false);
+  assert.match(out.error, /cannot reach them this turn/);
+  assert.match(out.error, /Shortbow reaches them from there: call enemy_attack again with attack "Shortbow"/);
+  world.dice(15, 15, 3);
+  const shot = await world.invoke("enemy_attack", { enemyId: enemy.id, targetCharacterId: scout.id, attack: "Shortbow" });
+  world.clearDice();
+  assert.equal(shot.ok, true, shot.error);
+});
+
+await test("With nothing that reaches, the refusal names no weapon.", async () => {
+  const { out } = await gmAttacks([13, 2], { attack: "Scimitar" }, [ARCHER[0]]);
+  assert.equal(out.ok, false);
+  assert.match(out.error, /Use a ranged option, a different target, or another action\.$/);
+});
+
 // A thug (SRD 5.1): "The thug makes two melee attacks", with its Mace; its
 // Heavy Crossbow, at 100/400 ft., is no part of them and has the Loading
 // property.
