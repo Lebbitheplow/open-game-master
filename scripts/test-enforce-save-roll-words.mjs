@@ -463,10 +463,11 @@ await test("a character's natural attack whose hit asks a save of a creature: th
   });
   assert.equal(byPet.made[2].detail, "Goblin: CON save vs Rex's Bite");
 
-  // The druid's turn: the form's bite through pc_attack. The d20, the bite's
-  // two d4s, the goblin's d20, the poison's d4.
+  // The druid's turn: the form's bite through pc_attack. The d20 and the one
+  // its Pack Tactics adds (Aria stands beside the goblin), the bite's two d4s,
+  // the goblin's d20, the poison's d4.
   kit.giveTurn(druid.id);
-  const byForm = await rolled(world, [15, 2, 2, 1, 2], () => kit.attack(druid.id, goblin.id, { weapon: "Bite" }));
+  const byForm = await rolled(world, [15, 4, 2, 2, 1, 2], () => kit.attack(druid.id, goblin.id, { weapon: "Bite" }));
   assert.deepEqual(kinds(byForm.made), ["attack", "damage", "saving_throw", "damage"]);
   holdsSave(byForm.made[2], {
     before: `${goblin.displayName}: ${"con".toUpperCase()} save vs ${"Wolf Bite"}`,

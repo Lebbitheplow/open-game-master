@@ -1131,7 +1131,7 @@ const SITES = {
   "lib/dm/regional-marks.ts#settleRegionalMarks": "F the days a creature's regional effects take to fade",
   "lib/dm/object-damage.ts#damageObject": "F the damage the GM names for an object, which no character's roll dealt",
   "lib/dm/opportunity-sides.ts#enemiesStrikeWalker": "F", "lib/dm/opportunity.ts#resolveOpportunityAttacks": "F",
-  "lib/dm/opportunity-pets.ts#strikePetsOnWalk": "F",
+  "lib/dm/opportunity-pets.ts#strikePetOnWalk": "F",
   "lib/dm/pet-strike.ts#strikePet": "F", "lib/dm/pet-strike.ts#landRider": "F",
   "lib/dm/pc-attack-resolve.ts#throwToHit": "H",
   "lib/dm/pet-tools.ts#handlePetAttack": "H a bound creature's attack, which its player rolls",

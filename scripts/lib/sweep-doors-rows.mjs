@@ -131,7 +131,8 @@ export function heroRows(catalog) {
         setMount(t.world.campaignId, t.wren.id, up.state);
         t.kit.freshTurn();
         if (t.kit.token(t.wren.id)) {
-          t.kit.place(t.wren.id, 3, 5, 0);
+          // Horse and rider take four squares, clear of the hero beside them.
+          t.kit.place(t.wren.id, 2, 5, 0);
         }
       },
       args: (t) => ({ characterId: t.wren.id, cause: "voluntary" }),
