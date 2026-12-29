@@ -112,6 +112,18 @@ test("a weapon takes the place of the block's weapon of its own kind, and of not
   assert.deepEqual(names(kitFor(block({ attacks: [scimitar], tactics: "Spears and slings." }))), ["Spear"]);
 });
 
+test("a versatile weapon a block prints both ways is a plain weapon, and is swapped like one", () => {
+  // SRD 5.1, Hobgoblin and Guard: every longsword and spear of the books prints its two-handed blow.
+  const longsword = parseAttack({ name: "Longsword", desc: "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 5 (1d8 + 1) slashing damage, or 6 (1d10 + 1) slashing damage if used with two hands." });
+  const spear = parseAttack({ name: "Spear", desc: "Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d6 + 1) piercing damage, or 5 (1d8 + 1) piercing damage if used with two hands to make a melee attack." });
+  assert.ok(longsword.onHit && spear.onHit);
+  assert.equal(attackReplaced([longsword], weapon("Club")), longsword);
+  assert.equal(attackReplaced([spear], weapon("Mace")), spear);
+  assert.equal(withKitWeapon(block({ attacks: [longsword] }), weapon("Club")).attacks[0].damage, "1d4+1");
+  // One that does more besides is still the creature's own.
+  assert.equal(attackReplaced([{ ...longsword, onHit: { ...longsword.onHit, condition: "poisoned" } }], weapon("Club")), null);
+});
+
 test("a copy handed a weapon keeps its own bonus and modifier, its other attacks, and a routine that named the old one", () => {
   const goblin = block({ attacksPerTurn: 2, routines: [[{ attack: "Scimitar", count: 2 }], [{ attack: "Shortbow", count: 2 }]], tactics: "Spears." });
   const armed = withKitWeapon(goblin, weapon("Spear"));

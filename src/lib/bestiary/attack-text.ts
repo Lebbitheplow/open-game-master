@@ -156,6 +156,13 @@ const SHAKE_AWAKE = /\bshake (?:the target|it|them) awake\b/i;
 // veteran asked the storyteller to deal damage again (arc run 2026-12-28, #93).
 const TWO_HANDED_BLOW = /^or \d+ .*\b(?:(?:two|both) hands|two-handed)\b/i;
 
+// Whether a versatile weapon's two-handed blow is all a hit says beside its
+// damage, so the attack is the plain weapon in one hand.
+export function onlyTwoHanded(rider: OnHitRider): boolean {
+  const { manual, ...rest } = rider;
+  return Object.keys(rest).length === 0 && Boolean(manual?.length) && manual!.every((sentence) => TWO_HANDED_BLOW.test(sentence));
+}
+
 // What a hit leaves to the GM, as its tool result says it. The sentence that
 // tells how a sleeper is shaken awake is said only when this hit put someone
 // to sleep, and as what is left to do: a sprite's arrow told the narrator

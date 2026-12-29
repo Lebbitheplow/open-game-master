@@ -28,6 +28,7 @@
 // scripts/test-kit-logic.mjs drives this directly.
 import type { EnemyAttack, EnemyStats, RoutineStep } from "@/lib/bestiary/statblock";
 import { parseAttack, type RawAttackRow } from "@/lib/bestiary/attack-parse";
+import { onlyTwoHanded } from "@/lib/bestiary/attack-text";
 import { phraseOffsets, textKey } from "@/lib/language/text-logic";
 import { pluralForms } from "@/lib/srd/name-forms";
 import { SRD_WEAPONS, weaponNamed, type SrdWeapon } from "@/lib/srd/weapons";
@@ -72,13 +73,14 @@ export function kitNamed(text: string, attacks: ReadonlyArray<Pick<EnemyAttack, 
 
 // The attack of a block a drawn weapon takes the place of: the first that
 // is itself a weapon of the table, of the same kind (a thrown weapon is in
-// the hand), and does nothing but its die and modifier. Null when the block
+// the hand), and does nothing but its die and modifier (the two-handed blow
+// a versatile weapon prints beside it is the same weapon). Null when the block
 // has none: a wolf is handed no spear.
 export function attackReplaced<Attack extends EnemyAttack>(attacks: readonly Attack[], weapon: Pick<SrdWeapon, "kind">): Attack | null {
   return (
     attacks.find((attack) => {
       const own = weaponNamed(bareName(attack.name));
-      const plain = !attack.riders?.length && !attack.onHit && !attack.alternatives?.length && !attack.magical && !attack.spellAttack && !attack.bonusAction;
+      const plain = !attack.riders?.length && (!attack.onHit || onlyTwoHanded(attack.onHit)) && !attack.alternatives?.length && !attack.magical && !attack.spellAttack && !attack.bonusAction;
       return own !== null && own.kind === weapon.kind && plain && flatModifier(attack.damage) !== null;
     }) ?? null
   );
