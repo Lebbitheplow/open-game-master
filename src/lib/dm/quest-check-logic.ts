@@ -9,11 +9,17 @@
 // check asks one small question at each chapter close: which of the open
 // steps has the story finished, and did the party take on a job that is on
 // no log?
+//
+// It answered with numbers, and each act's close swept quests shut that
+// nobody had finished: a caravan's thirty people still in their glass, a
+// surveyor's trail not yet walked (full campaign of 2026-12-28). It answers
+// with the words of the story now, and the server looks them up.
 
 import { stems } from "../language/language.ts";
 import { textKey } from "../language/text-logic.ts";
 import { parseJsonLeniently } from "./lenient-json.ts";
 import type { Quest } from "./quest-logic.ts";
+import { parseClaims, type StepClaim } from "./story-evidence-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 
 // One open step as the model is shown it: the number it answers with, and
@@ -61,8 +67,8 @@ export function renderQuestSteps(steps: readonly QuestStep[]): string {
 }
 
 export type QuestCheck = {
-  // 0-based indexes into the steps shown.
-  done: number[];
+  // The steps claimed finished, each with the words of the play given for it.
+  done: StepClaim[];
   // A job the party took on that is on no log, or null.
   taken: { title: string; goal: string } | null;
 };
@@ -70,25 +76,24 @@ export type QuestCheck = {
 const TITLE_MAX = 120;
 const GOAL_MAX = 240;
 
-// The reply: {"done": [numbers], "taken": {"title", "goal"} | null}. A bare
-// list of numbers is read as done. Anything else is nothing done and nothing
-// taken, so a model that cannot answer changes no quest.
+// The reply: {"done": [{"step", "quote"}], "taken": {"title", "goal"} | null}.
+// Bare numbers are read as done with no words to show for it, which finishes
+// nothing (story-evidence-logic.ts). Anything else is nothing done and
+// nothing taken, so a model that cannot answer changes no quest.
 export function parseQuestCheck(raw: string, stepCount: number): QuestCheck {
-  const none: QuestCheck = { done: [], taken: null };
   const cleaned = raw.replace(/```[a-z]*/gi, "").trim();
-  // A bare list of numbers ("[2]", "[1, 3]") is the steps done.
-  const bare = /^\[[\d,\s]*\]$/.test(cleaned) ? (cleaned.match(/\d+/g) ?? []).map(Number) : null;
-  const parsed = bare ?? (parseJsonLeniently(cleaned) as unknown);
-  const record = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : null;
-  const numbers = Array.isArray(parsed) ? parsed : Array.isArray(record?.done) ? (record?.done as unknown[]) : [];
-  const done = [...new Set(numbers.map((entry) => Number(entry)).filter((n) => Number.isInteger(n) && n >= 1 && n <= stepCount))].map((n) => n - 1);
-  const job = record?.taken && typeof record.taken === "object" ? (record.taken as Record<string, unknown>) : null;
+  if (cleaned.startsWith("[")) {
+    return { done: parseClaims(cleaned, stepCount), taken: null };
+  }
+  const parsed = parseJsonLeniently(cleaned) as unknown;
+  if (!parsed || typeof parsed !== "object") {
+    return { done: [], taken: null };
+  }
+  const record = parsed as Record<string, unknown>;
+  const job = record.taken && typeof record.taken === "object" ? (record.taken as Record<string, unknown>) : null;
   const title = typeof job?.title === "string" ? job.title.trim().slice(0, TITLE_MAX) : "";
   const goal = typeof job?.goal === "string" ? job.goal.trim().slice(0, GOAL_MAX) : "";
-  if (!record && !Array.isArray(parsed)) {
-    return none;
-  }
-  return { done, taken: title && goal ? { title, goal } : null };
+  return { done: Array.isArray(record.done) ? parseClaims(JSON.stringify(record.done), stepCount) : [], taken: title && goal ? { title, goal } : null };
 }
 
 // Whether the log already holds the job, open or settled: by its title, or

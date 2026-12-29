@@ -50,6 +50,10 @@ export type ArcBeat = {
   // checklist under [NOW]. A beat without them is gated by nothing and
   // completes the old way.
   waypoints?: Waypoint[];
+  // On the saga's last beat: the line of the story by which everything in it
+  // had been told. The beat closes once the players have posted after it
+  // (waypoint-logic.ts lastBeat), so a story never ends over their heads.
+  readyAt?: number;
   // The storyboard card this beat was compiled from (issue #301), so the
   // card's full text stays reachable (read_card) after the line was cut to
   // BEAT_CAP. Absent on beats a model wrote.
@@ -870,6 +874,9 @@ export function normalizeStoryArc(raw: unknown): StoryArc | null {
     const waypoints = normalizeWaypoints(fields?.waypoints);
     if (waypoints.length) {
       beat.waypoints = waypoints;
+    }
+    if (typeof fields?.readyAt === "number" && fields.readyAt >= 0 && beat.status !== "done") {
+      beat.readyAt = Math.floor(fields.readyAt);
     }
     const cardId = str(fields?.cardId, 64);
     if (cardId) {

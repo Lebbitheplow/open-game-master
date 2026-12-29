@@ -18,6 +18,8 @@ register("./lib/register-alias.mjs", import.meta.url);
 const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign, getCampaignById, setStoryArc } = await import("../src/lib/db/campaigns.ts");
 const { insertQuest } = await import("../src/lib/db/quests.ts");
+const { insertKnownLocation, upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
+const { upsertNpc } = await import("../src/lib/db/npcs.ts");
 const { normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
 const { tickWaypointsFromCalls } = await import("../src/lib/dm/waypoint-tick.ts");
 const { handleCompleteBeat } = await import("../src/lib/dm/arc.ts");
@@ -186,6 +188,34 @@ try {
     test("an accepted call tagged with its step ticks it, whatever the name", () => {
       assert.deepEqual(ticked, ["Reach the Drowned Cathedral of Vael"]);
       assert.deepEqual(open(), ["Speak with Brisca Hale about the safe path"]);
+    });
+  })();
+  // A place written down is not a place reached, and a person registered at a
+  // post three days off has not been spoken with.
+  setStoryArc(
+    campaign.id,
+    normalizeStoryArc({
+      premise: "The lamps have gone out.",
+      beats: [
+        { text: "The dark tower.", status: "active", act: 1, waypoints: [{ kind: "place", text: "Tower of the Second Lamp" }, { kind: "npc", text: "Captain Ibbeth" }] },
+        { text: "The road on.", status: "pending", act: 1 },
+      ],
+    }),
+  );
+  upsertCurrentLocation({ campaignId: campaign.id, name: "Veydra" });
+  insertKnownLocation({ campaignId: campaign.id, name: "Tower of the Second Lamp" });
+  const ibbeth = upsertNpc({ campaignId: campaign.id, name: "Captain Ibbeth", location: "Tower of the Second Lamp" });
+  const described = [
+    { name: "update_location", rawArguments: '{"name":"Tower of the Second Lamp","layoutDescription":"A dark tower on the flats."}' },
+    { name: "set_npc", rawArguments: '{"name":"Captain Ibbeth","attitude":"hostile"}' },
+  ];
+  await (async () => {
+    assert.deepEqual(await tickWaypointsFromCalls(campaign.id, described, { accepted: new Set(described) }), []);
+    upsertCurrentLocation({ campaignId: campaign.id, name: "Tower of the Second Lamp" });
+    const ticked = await tickWaypointsFromCalls(campaign.id, described, { accepted: new Set(described) });
+    test("a place described from afar and a person registered elsewhere tick nothing until the party is there", () => {
+      assert.ok(ibbeth);
+      assert.deepEqual(ticked, ["Tower of the Second Lamp", "Captain Ibbeth"]);
     });
   })();
 } finally {

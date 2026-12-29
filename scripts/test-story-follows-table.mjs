@@ -700,6 +700,9 @@ try {
     patchEnemyHp(vicar.id, 0, "dead");
     endEncounter(fight.id, "victory");
     requests.length = 0;
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    assert.equal(closed(game.id), 0, "the fight has only just ended: what it came to is the players' to say first");
+    play(game.id, game.sheetId, 2);
     script.course = { antagonist: "defeated", stakes: "settled", note: "The party killed Vicar Osseth at the heart." };
     await maybeCloseChapter(game.id, { beatCompleted: false });
     assert.equal(closed(game.id), 1, "the villain's death closes the chapter, with the [NOW] beat still open");
