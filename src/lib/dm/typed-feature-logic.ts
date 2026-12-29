@@ -89,6 +89,13 @@ const SPOKEN: Partial<Record<TableLanguage, { uses: string; unsettled: string }>
 };
 const whole = (source: string) => new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(?:${source})(?![\\p{L}\\p{M}\\p{N}])`, "iu");
 
+// Whether a sentence says when, whether or who, and not that it is done now:
+// "If he comes at me I use Wild Shape".
+export function unsettled(sentence: string, language: TableLanguage): boolean {
+  const words = SPOKEN[language];
+  return language === "english" ? UNSETTLED.test(sentence) : Boolean(words) && whole(words!.unsettled).test(sentence);
+}
+
 export type TypedCounter = { def: ResourceDef; names: readonly string[] };
 
 // The one counter the line plainly spends, or null. Two features in one line

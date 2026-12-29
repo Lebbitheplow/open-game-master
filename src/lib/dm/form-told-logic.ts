@@ -11,7 +11,10 @@
 
 import { declaringWords } from "@/lib/dm/player-word-logic";
 import { saysName } from "@/lib/dm/slotless-cast-logic";
+import { unsettled } from "@/lib/dm/typed-feature-logic";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
+
+const SENTENCE = /[^.!?\n]+[.!?]*/g;
 
 // Two beasts named in one line ("not a rat, a wolf"; "wolf or bear?") leave
 // the choice open, but "dire wolf" names no wolf: longer names are taken out
@@ -32,7 +35,9 @@ export function formNamed(words: string, forms: readonly string[], language: Tab
 // Wild Shape is called at this table. `forms`: every beast's name, so one out
 // of reach is told apart; `open`: those this druid may take now.
 export function formAsked(lines: readonly string[], input: { feature: readonly string[]; forms: readonly string[]; open: ReadonlySet<string>; language: TableLanguage }): string | null {
-  const words = declaringWords(lines, input.language);
+  // "If he comes at me I use Wild Shape into a wolf" waits for him.
+  const now = lines.map((line) => (line.match(SENTENCE) ?? []).filter((sentence) => !unsettled(sentence, input.language)).join(" "));
+  const words = declaringWords(now, input.language);
   if (!input.feature.some((name) => saysName(words, name, input.language))) {
     return null;
   }
@@ -41,7 +46,6 @@ export function formAsked(lines: readonly string[], input: { feature: readonly s
 }
 
 const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const SENTENCE = /[^.!?\n]+[.!?]*/g;
 // What a sentence says of a shape that is being left, wished for or refused,
 // not worn.
 const LEAVING = /\b(?:out of|from|sheds?|shedding|leaves?|leaving|no longer|back (?:in)?to (?:her|his|their|its) own|would|could|might|may|can|if|as if|like|not|never|n['’]t|remembers?|recalls?|once|instead of becoming)\b/i;
