@@ -32,6 +32,7 @@ import { isValidExpression } from "@/lib/dice";
 import { spellFactsFor, spellMechanicsFor } from "@/lib/content";
 import { contentName } from "@/lib/content/names";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
+import { castUnasked } from "@/lib/dm/cast-unasked";
 import { slotRedirect } from "@/lib/dm/cast-redirect";
 import { castSpell } from "@/lib/dm/cast-guard";
 import { spellHeldProblem } from "@/lib/dm/cast-rules";
@@ -82,6 +83,8 @@ export type GateContext = {
 export type GateOutcome = { args: string } | { result: ToolResult };
 
 const SAVE_ABILITIES = new Set(["str", "dex", "con", "int", "wis", "cha"]);
+
+const CASTING = new Set(["cast_buff", "cast_at_enemy", "cast_area", "use_spell_slot"]);
 
 const NUMBER_TOOLS = new Set(["apply_damage", "heal", "damage_enemy", "split_damage", "damage_pet"]);
 
@@ -137,6 +140,14 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     const looked = ref ? lookedOnly(ctx.campaign.id, ctx.turn, resolveSheetRef(ref, [...ctx.sheetsById.values()], ctx.sheetsById) ?? null, changeOf(name, args)) : null;
     if (looked) {
       return { result: looked };
+    }
+  }
+  // Nor does a hero cast what nobody asked for (cast-unasked.ts).
+  if (CASTING.has(name) && typeof args.spell === "string") {
+    const caster = String((typeof args.casterId === "string" ? args.casterId : args.characterId) ?? "");
+    const unasked = castUnasked(ctx.campaign, ctx.turn, resolveSheetRef(caster, [...ctx.sheetsById.values()], ctx.sheetsById) ?? undefined, args.spell);
+    if (unasked) {
+      return { result: unasked };
     }
   }
   switch (name) {
