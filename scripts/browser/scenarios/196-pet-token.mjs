@@ -6,7 +6,9 @@
 // from her card, which the figure then goes by.
 import { axeViolations, check, eventually, openPanelTab, untilStill, upTo } from "../lib.mjs";
 
-const IMP = '[src*="/monster/imp.webp"], [href*="/monster/imp.webp"]';
+const IMP = 'image[href*="/monster/imp"]';
+// The apps draw a figure's picture from an object URL, which names nothing.
+const APP_PICTURE = 'image[href^="blob:"]';
 
 export default {
   name: "pet-token",
@@ -43,7 +45,7 @@ export default {
     const figure = page.locator(`${root}[data-token-id="${pet.tokenId}"]`).locator("visible=true").first();
     await eventually(() => figure.count(), { timeoutMs: 30_000, label: "the imp's figure on the board" });
     await eventually(async () => (await page.getByText(/^roll initiative$/i).locator("visible=true").count()) === 0, { timeoutMs: 30_000, label: "the fight's opening card gone" });
-    check((await figure.evaluate((node, art) => node.querySelectorAll(art).length, IMP)) > 0, "the imp's figure shows the imp's picture");
+    await eventually(() => figure.evaluate((node, art) => node.querySelectorAll(art).length, app ? APP_PICTURE : IMP), { label: "the imp's picture on its figure" });
 
     // Who walks: a named group of two, a finger high, worked by the keyboard.
     const group = page.getByRole("radiogroup", { name: "Who moves" }).locator("visible=true").first();

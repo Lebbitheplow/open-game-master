@@ -56,6 +56,8 @@ await test("A familiar bound in a fight has a token beside its owner, flying if 
   assert.ok(token, "no token");
   assert.equal(token.name, "Ledger");
   assert.equal(token.movement, "fly");
+  const landed = await at.world.invoke("set_movement", { token: "Ledger", movement: "walk" });
+  assert.match(landed.error ?? "", /flies while it is able to/, "the answer says it landed, and it did not");
   assert.equal(apart(token, tokenOf(at.world, at.ode.id)), 1);
   at.world.patch(at.ode.id, { pets: [{ ...at.pet(), pocketed: true }] });
   settleBoard(at.world.campaignId);

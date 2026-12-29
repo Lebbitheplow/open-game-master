@@ -565,6 +565,11 @@ export function handleSetMovement(
   if (token.movement === args.movement) {
     return { ok: true, name: token.name, movement: args.movement, note: "Already so." };
   }
+  // A pet's figure flies while the pet can and walks while it cannot
+  // (pet-token.ts), so another way of going would not last the call.
+  if (isPetToken(token)) {
+    return { error: `${token.name} ${token.movement === "fly" ? "flies while it is able to, and comes down when it cannot" : "goes on foot, having no way to fly just now"}: the board sees to that by itself. Nothing changed.`, refused: "rules" };
+  }
   if (turn?.actor === "ai" && args.movement === "fly" && flightOf(board.id, token) === null) {
     return {
       error: `${token.name} has no flying speed, so they cannot take to the air: a creature flies with a flying speed (the Fly spell, wings, a flying Wild Shape form, a stat block's fly). Nothing changed.`,
