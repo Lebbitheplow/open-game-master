@@ -1,11 +1,11 @@
-import { justRested } from "@/lib/db/clock";
+import { inShortRestWindow, justRested } from "@/lib/db/clock";
 import { listRecentAudit } from "@/lib/db/sheet-audit";
 import { currentTurnId } from "@/lib/dm/job-control";
 import { breathAugment } from "@/lib/dm/mt-mr-dragon";
 import { rollsCanWait } from "@/lib/dm/after-roll";
 import { genreCounterHeal, genreStimTemp } from "@/lib/dm/genre-a-heals";
 import { healDiceFloor } from "@/lib/dm/genre-a-cyberpunk-programs";
-import { recoverSlotLevels, regainedLine } from "@/lib/dm/genre-a-slots";
+import { regainedLine, slotsBackFrom } from "@/lib/dm/genre-a-slots";
 import type { Campaign } from "@/lib/db/campaigns";
 import { shadowInvisibility, shadowLightProblem } from "@/lib/dm/one-with-shadows";
 import { getSheetById } from "@/lib/db/sheets";
@@ -1053,9 +1053,11 @@ export function computeUseResource(
     case "recover_slots": {
       // Overmind, The Tomb Provides: the spend gives the slots back itself
       // (src/lib/dm/genre-a-slots.ts), or is refused with nothing spent.
-      if (def.effect.now) {
+      // So does one that belongs to a short rest, inside the rest just taken:
+      // its player was offered it there (rest-tools.ts applySlotRecovery).
+      if (def.effect.now || inShortRestWindow(campaign.id, sheet.id) || justRested(campaign.id, sheet.id)) {
         const budget = def.effect.levels(fxLevel, derived.abilityMods);
-        const back = sheet.spellcasting ? recoverSlotLevels(sheet.spellcasting.slots, budget, { maxLevel: def.effect.maxLevel, most: def.effect.most }) : null;
+        const back = slotsBackFrom(def, sheet);
         if (!back?.regained.length || !sheet.spellcasting) {
           return { error: `${sheet.name} has no spent spell slot ${def.displayName} can give back with ${budget} slot level${budget === 1 ? "" : "s"}. Nothing was spent.`, refused: "rules" };
         }

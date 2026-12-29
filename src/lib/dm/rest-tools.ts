@@ -9,7 +9,7 @@ import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { publishWithSeq } from "@/lib/events";
 import { computeSheetDerived } from "@/lib/srd";
-import { rechargeOf, resourceDef, resourceLevel } from "@/lib/srd/class-resources";
+import { rechargeOf, resourceDef } from "@/lib/srd/class-resources";
 import {
   defaultShortRestDice,
   settleAttuning,
@@ -26,8 +26,11 @@ import { advanceClock, getClock, inShortRestWindow, openShortRestWindow, recordR
 import { meanwhileMinutes, spendMeanwhile } from "@/lib/dm/party-split";
 import { getDmTurn } from "@/lib/db/dm-turns";
 import { claimWindowRestDice, partyChefDie, partySongOfRestDie, playerChoosesHitDice, spendHitDice, windowRestDice } from "@/lib/dm/hit-dice";
+import { healCeiling } from "@/lib/dm/afflictions";
+import { hitDiceLeft } from "@/lib/srd/hit-dice-left";
+import { aiPlaysSheet } from "@/lib/dm/companion-command";
 import { declaredThisTurn, firstWordThisTurnAt, lastNarration, wordsThisTurn } from "@/lib/dm/player-word";
-import { asksAboutHitDice, hitDiceInWords } from "@/lib/dm/hit-dice-words-logic";
+import { asksAboutHitDice, asksForRecovery, hitDiceInWords } from "@/lib/dm/hit-dice-words-logic";
 import { playerIdOf } from "@/lib/lent-character-logic";
 import { listAuditSince } from "@/lib/db/sheet-audit";
 import { MEAL_PROPERTY, MEAL_REFUSAL, mealArg, mealRefused } from "@/lib/dm/supplies-logic";
@@ -45,7 +48,7 @@ import { NIGHTMARE_REST } from "@/lib/dm/nightmare-curse-logic";
 import { argumentsRefusal, type ToolResult } from "@/lib/dm/tool-errors";
 import { fittedText } from "@/lib/dm/fitted-text";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
-import { recoverSlotLevels, regainedLine } from "@/lib/dm/genre-a-slots";
+import { regainedLine, slotsBackFrom } from "@/lib/dm/genre-a-slots";
 import { talkingCure } from "@/lib/dm/genre-b-mystery-rest";
 
 // The rest engine: short rests spend hit dice with real server rolls, long
@@ -555,7 +558,7 @@ function breakOffRest(campaign: Campaign, sheets: CharacterSheet[], minutes: num
 // What a short rest gave, as the tool's result tells it: who still chooses
 // their hit dice, what came back and from which feature.
 function shortRestGainsResult(gains: ShortRestGains): Record<string, unknown> {
-  const { results, waiting, leftToPlayers, refilled, recovered, resilience, songDie, chefDie } = gains;
+  const { results, waiting, leftToPlayers, refilled, recovered, offered, resilience, songDie, chefDie } = gains;
   return {
     ...(waiting.length
       ? {
@@ -579,6 +582,7 @@ function shortRestGainsResult(gains: ShortRestGains): Record<string, unknown> {
         }
       : {}),
     ...(recovered.length ? { slotsRecovered: recovered, slotsRecoveredNote: "The rest used these features itself: do not call use_resource for them." } : {}),
+    ...(offered.length ? { recoveryOffered: offered, recoveryOfferedNote: "Once a day, and theirs to keep for later: ask whether they use it on this rest. On a yes send use_resource for it, which gives the slots back inside this rest." } : {}),
     ...(resilience.length ? { restTempHp: resilience } : {}),
   };
 }
@@ -589,6 +593,8 @@ type ShortRestGains = {
   leftToPlayers: string[];
   refilled: string[];
   recovered: string[];
+  // A once-a-day recovery left to the player whose character has it.
+  offered: string[];
   resilience: string[];
   restless: Set<string>;
   songDie: ReturnType<typeof partySongOfRestDie>;
@@ -726,7 +732,10 @@ function giveShortRest(
   }
   // Still to choose: whoever has spent nothing yet. One who has may spend
   // more on their sheet while the window is open.
-  const waiting = unspent.filter((sheet) => !spoken.has(sheet.id));
+  // Nor is anyone asked who has nothing to choose: at full hit points or with
+  // no die left (arc run 2026-12-28, #32: a party at full health was asked
+  // how many hit dice each of them spends).
+  const waiting = unspent.filter((sheet) => !spoken.has(sheet.id) && hitDiceLeft(sheet) > 0 && sheet.currentHp < healCeiling(campaign.id, sheet));
   recordRestEnds(campaign.id, standing.map((sheet) => sheet.id));
   // Short-recharge resources (Ki, Second Wind, Action Surge...) refill for
   // everyone, hit dice spent or not.
@@ -750,11 +759,11 @@ function giveShortRest(
   }
   // Arcane Recovery / Natural Recovery: a wizard or druid gets slots back on
   // a short rest, once per day, spending the tracked use.
-  const recovered = applySlotRecovery(campaign, turnId, benefiting, reason);
+  const { recovered, offered } = applySlotRecovery(campaign, turnId, benefiting, reason);
   // Talking Cure: an alienist counsels a companion through the rest (genre-b-mystery-rest.ts).
   const resilience = [...authoredRestTempHp(campaign, benefiting.map((sheet) => sheet.id)), ...talkingCure(campaign, turnId, benefiting.map((sheet) => sheet.id))];
 
-  return { results, waiting, leftToPlayers, refilled, recovered, resilience, restless, songDie, chefDie };
+  return { results, waiting, leftToPlayers, refilled, recovered, offered, resilience, restless, songDie, chefDie };
 }
 
 
@@ -789,19 +798,26 @@ function settleAttunements(
 
 // Arcane Recovery and Natural Recovery: returns expended slots totalling
 // half the character's level, lowest slots first and never 6th or higher,
-// spending the once-per-day use.
+// spending the once-per-day use. "You can choose expended spell slots to
+// recover" (SRD 5.1): a player at the table chooses, in their words this turn
+// or afterwards by use_resource; an hour's breather used to spend the day's
+// one use on a single 1st-level slot (arc run 2026-12-28, #32). The rest uses
+// it by itself for a character with no player here, and always for a counter
+// that comes back with every short rest, which costs them nothing.
 function applySlotRecovery(
   campaign: Campaign,
   turnId: string,
   sheets: CharacterSheet[],
   reason: string,
-): string[] {
+): { recovered: string[]; offered: string[] } {
   const recovered: string[] = [];
+  const offered: string[] = [];
   for (const stale of sheets) {
     const sheet = getSheetById(stale.id);
     if (!sheet?.spellcasting || sheet.deathSaves?.dead) {
       continue;
     }
+    const theirs = playerChoosesHitDice(campaign.id, sheet) && !aiPlaysSheet(campaign, sheet);
     // Every counter whose effect returns slots on a short rest: Arcane and
     // Natural Recovery, The Net Remembers, Nanite Reserve (genre-a-slots.ts).
     let live = sheet;
@@ -811,15 +827,17 @@ function applySlotRecovery(
       if (!state || state.used >= state.max || !def || def.effect.kind !== "recover_slots" || def.effect.now || !live.spellcasting) {
         continue;
       }
-      // Multiclass: Arcane/Natural Recovery reads the wizard/druid levels.
-      const budget = def.effect.levels(resourceLevel(def, live), computeSheetDerived(live).abilityMods);
-      const back = recoverSlotLevels(live.spellcasting.slots, budget, { maxLevel: def.effect.maxLevel, most: def.effect.most });
-      if (!back.regained.length) {
+      const back = slotsBackFrom(def, live);
+      if (!back?.regained.length) {
         continue;
       }
       // A counter that comes back on a short rest (Psi Font's "on a short
       // rest", every one) is given back by the very rest that spends it.
       const everyRest = rechargeOf(def, live) === "short";
+      if (!everyRest && theirs && !asksForRecovery(wordsThisTurn(campaign.id, live.id), def.displayName)) {
+        offered.push(`${sheet.name} (${def.displayName}): would give back ${regainedLine(back.regained)}`);
+        continue;
+      }
       const patch = {
         spellcasting: { ...live.spellcasting, slots: back.slots },
         resources: { ...live.resources, [id]: { max: state.max, used: everyRest ? state.used : state.used + 1 } },
@@ -829,5 +847,5 @@ function applySlotRecovery(
       recovered.push(`${sheet.name} (${def.displayName}): ${regainedLine(back.regained)}`);
     }
   }
-  return recovered;
+  return { recovered, offered };
 }

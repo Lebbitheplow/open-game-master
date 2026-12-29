@@ -154,6 +154,74 @@ await test("a person running the table rests the party when they say so", async 
   assert.equal(now() - before, 480);
 });
 
+// #32: an hour's breather spent the druid's one recovery of the day on a
+// 1st-level slot, and asked a party at full health for hit dice.
+const { asksForRecovery } = await import("../src/lib/dm/hit-dice-words-logic.ts");
+const { subscribe } = await import("../src/lib/events.ts");
+
+await test("a player's words for the once-a-day recovery, and for keeping it", () => {
+  for (const yes of ["Ilvane studies her spellbook to recover a slot.", "I use Arcane Recovery.", "We rest an hour. Arcane Recovery while we do, please.", "She wants to get two spell slots back."]) {
+    assert.equal(asksForRecovery(yes, "Arcane Recovery"), true, yes);
+  }
+  for (const no of ["We take an hour on the wall.", "I'll save Arcane Recovery for tonight.", "I don't use my Arcane Recovery yet.", "Can I use Arcane Recovery now?", "I get my breath back."]) {
+    assert.equal(asksForRecovery(no, "Arcane Recovery"), false, no);
+  }
+});
+
+const player = world.addUser("ibbeth");
+const ibbeth = world.addHero({
+  user: player, name: "Ibbeth", class: "wizard", level: 5, maxHp: 27, race: "human",
+  spellcasting: { ability: "int", cantrips: [], known: [], prepared: [], slots: { 1: { max: 4, used: 1 }, 2: { max: 3, used: 0 }, 3: { max: 2, used: 0 } } },
+  resources: { arcane_recovery: { max: 1, used: 0 } },
+});
+const spendFirst = (used, more = {}) => world.patch(ibbeth.id, { resources: { arcane_recovery: { max: 1, used: 0 } }, spellcasting: { ...world.sheet(ibbeth.id).spellcasting, slots: { 1: { max: 4, used } } }, ...more });
+const slotsUsed = () => world.sheet(ibbeth.id).spellcasting.slots["1"].used;
+const recoveryUsed = () => world.sheet(ibbeth.id).resources.arcane_recovery.used;
+const leave = subscribe(world.campaignId, () => {}, player.id);
+
+await test("a short rest offers the once-a-day recovery to the player at the table, and their yes spends it inside that rest", async () => {
+  await world.invoke("pass_time", { amount: 1, unit: "days" });
+  // The day in camp gave everything back: a slot gone since.
+  spendFirst(1);
+  const rest = await world.invoke("take_rest", { kind: "short" });
+  assert.equal(rest.ok, true, rest.error);
+  assert.equal(slotsUsed(), 1, "nothing was spent for them");
+  assert.equal(recoveryUsed(), 0);
+  assert.match(String(rest.result.recoveryOffered), /Ibbeth \(Arcane Recovery\): would give back level 1/);
+  assert.match(rest.result.recoveryOfferedNote, /use_resource/);
+  assert.equal(rest.result.choosing, undefined, "a hero at full hit points is asked for no hit dice");
+  const before = now();
+  const used = await world.invoke("use_resource", { characterId: ibbeth.id, resource: "Arcane Recovery" });
+  assert.equal(used.ok, true, used.error);
+  assert.match(used.result.regained, /regains spell slots: level 1/);
+  assert.equal(slotsUsed(), 0);
+  assert.equal(recoveryUsed(), 1);
+  assert.equal(now(), before, "no second hour");
+});
+
+await test("a hurt hero is still asked, and past the rest the recovery waits for the next one", async () => {
+  spendFirst(2, { currentHp: 9 });
+  const rest = await world.invoke("take_rest", { kind: "short" });
+  assert.deepEqual(rest.result.choosing, ["Ibbeth"]);
+  await world.invoke("pass_time", { amount: 2, unit: "hours" });
+  const late = await world.invoke("use_resource", { characterId: ibbeth.id, resource: "Arcane Recovery" });
+  assert.equal(late.ok, false);
+  assert.match(late.error, /part of a short rest/);
+  assert.equal(recoveryUsed(), 0);
+});
+
+await test("asked for in the post that calls the rest, the rest spends it; with nobody at the table it spends it too", async () => {
+  model.script([reply({ calls: [call("take_rest", { kind: "short" })] }), reply({ text: "An hour over the book." })]);
+  await model.turn(world, "We take an hour. Ibbeth studies the book to recover a slot.", ibbeth.id, player.id);
+  const rest = model.results(model.requests[1])[0]?.result;
+  assert.match(String(rest?.slotsRecovered), /Ibbeth \(Arcane Recovery\)/, JSON.stringify(rest));
+  assert.equal(recoveryUsed(), 1);
+  leave();
+  spendFirst(2);
+  const alone = await world.invoke("take_rest", { kind: "short" });
+  assert.match(String(alone.result.slotsRecovered), /Ibbeth \(Arcane Recovery\)/, JSON.stringify(alone.result));
+});
+
 model.close();
 world.close();
 finish();
