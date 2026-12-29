@@ -374,7 +374,9 @@ most twenty seconds).
 `.ogg`, `.opus`, `.m4a` and `.wav` all work) and rescan from the admin panel
 or run `npm run fetch-ambience -- --manifest`. It is never overwritten, it is
 credited as locally supplied, and it stays out of the pack: the licence is
-then yours to stand behind. A track cut to loop (most game soundtracks are)
+then yours to stand behind. A file of your own under a room's name is taken
+for a song, so it goes quiet while the scene's music plays and comes back
+after; the shipped room tones play on under the music. A track cut to loop (most game soundtracks are)
 can say where: `LOOPSTART` with `LOOPLENGTH` or `LOOPEND`, in samples, as Ogg
 or Opus comments or mp3 ID3 `TXXX` tags, or a WAV's `smpl` loop. Whenever the
 track repeats, the first lap plays the intro and every later one jumps from

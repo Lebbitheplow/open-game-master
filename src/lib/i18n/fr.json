@@ -7174,6 +7174,7 @@
     "Held: the scene will not change this on its own.": "Maintenu : la scène ne changera pas ce son d’elle-même.",
     "No audio for this cue on this server": "Aucun fichier audio pour ce déclencheur sonore sur ce serveur",
     "Nothing is playing here.": "Rien ne joue ici.",
+    "Silent while the music plays": "En silence tant que la musique joue",
     "Next {layer} take": "Prise suivante ({layer})",
     "Repeat": "Répéter",
     "on repeat": "en boucle",

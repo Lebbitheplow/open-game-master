@@ -7204,6 +7204,7 @@
     "Held: the scene will not change this on its own.": "Fixiert: Die Szene ändert das nicht von selbst.",
     "No audio for this cue on this server": "Kein Audio für diesen Hinweis auf diesem Server",
     "Nothing is playing here.": "Hier läuft nichts.",
+    "Silent while the music plays": "Stumm, solange die Musik läuft",
     "Next {layer} take": "Nächste {layer}-Version",
     "Repeat": "Wiederholen",
     "on repeat": "in Dauerschleife",

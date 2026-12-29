@@ -7790,6 +7790,7 @@
     "Held: the scene will not change this on its own.": "Sabit: sahne bunu kendiliğinden değiştirmez.",
     "No audio for this cue on this server": "Bu sunucuda bu işaret için ses yok",
     "Nothing is playing here.": "Burada şu an bir şey çalmıyor.",
+    "Silent while the music plays": "Müzik çalarken sessiz",
     "Next {layer} take": "Sonraki {layer} sürümü",
     "Repeat": "Tekrarla",
     "on repeat": "tekrarlanıyor",
