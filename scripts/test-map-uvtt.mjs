@@ -144,6 +144,144 @@ test("a map with no doors says nothing about doors", () => {
   assert.ok(!map.notes.some((note) => /doors/i.test(note)));
 });
 
+// ---- openings, which the file lists apart from its walls ----
+
+const rows = (map) => Array.from({ length: map.height }, (_, y) => map.terrain.slice(y * map.width, (y + 1) * map.width));
+const portal = (a, b, closed = true) => ({ position: point((a.x + b.x) / 2, (a.y + b.y) / 2), bounds: [a, b], closed });
+
+// Every tile a creature can come to from (x, y), stepping diagonally as the
+// engine lets it, through open ground and whatever else `through` names.
+function reach(map, x, y, through = "") {
+  const seen = new Set();
+  const queue = [[x, y]];
+  while (queue.length) {
+    const [cx, cy] = queue.pop();
+    const key = `${cx},${cy}`;
+    if (seen.has(key) || !(TERRAIN.floor + through).includes(tileAt(map.terrain, map.width, cx, cy))) continue;
+    seen.add(key);
+    for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) queue.push([cx + dx, cy + dy]);
+  }
+  return seen;
+}
+
+// A house as Dungeon Alchemist draws one: off the grid, each wall its own
+// line, a gap in them for the door in the south wall and the window in the
+// east, and a yard around it.
+const HOUSE = file(
+  { x: 12, y: 11 },
+  [
+    [point(3.1, 2.9), point(8.05, 2.9)],
+    [point(8.05, 2.9), point(8.05, 4.1)],
+    [point(8.05, 5.2), point(8.05, 7.1)],
+    [point(8.05, 7.1), point(6.2, 7.1)],
+    [point(5.1, 7.1), point(3.1, 7.1)],
+    [point(3.1, 7.1), point(3.1, 2.9)],
+  ],
+  { portals: [portal(point(5.1, 7.1), point(6.2, 7.1)), portal(point(8.05, 4.1), point(8.05, 5.2), false)] },
+);
+
+test("a house with a door to the outside is a house in a yard, not refused as open air", () => {
+  const { map, error } = parseUvtt(HOUSE);
+  assert.ok(!error, error);
+  assert.deepEqual(rows(map), [
+    "############",
+    "#..........#",
+    "#.#######..#",
+    "#.#.....#..#",
+    "#.#.....|..#",
+    "#.#.....#..#",
+    "#.#.....#..#",
+    "#.###+###..#",
+    "#..........#",
+    "#..........#",
+    "############",
+  ]);
+  // The rooms keep the size they were drawn, and the door is the only way in.
+  assert.ok(!reach(map, 1, 1).has("5,5"), "a creature got into the house without the door");
+  assert.ok(reach(map, 1, 1, TERRAIN.door).has("5,5"), "the door does not lead in");
+  assert.ok(map.notes.some((note) => /1 window came across/.test(note)));
+  assert.ok(!map.notes.some((note) => /did not land/.test(note)));
+});
+
+// Two rooms and one thin wall between them, a door in it.
+const THIN = [
+  [point(1, 1), point(10, 1), point(10, 6), point(1, 6), point(1, 1)],
+  [point(5, 1), point(5, 3)],
+  [point(5, 4), point(5, 6)],
+];
+
+test("a wall drawn between two rooms stands, and the door in it is a door", () => {
+  const { map } = parseUvtt(file({ x: 11, y: 7 }, THIN, { portals: [portal(point(5, 3), point(5, 4))] }));
+  // The deeper room gives the row of tiles the wall needs.
+  assert.deepEqual(rows(map).slice(1, 6), ["#....#....#", "#....#....#", "#....+....#", "#....#....#", "#....#....#"]);
+  assert.ok(!reach(map, 1, 1).has("8,3"));
+  assert.ok(reach(map, 1, 1, TERRAIN.door).has("8,3"));
+});
+
+test("a passage one tile wide is not closed by the thin walls on both sides of it", () => {
+  const walls = [
+    [point(1, 1), point(10, 1), point(10, 7), point(1, 7), point(1, 1)],
+    [point(1, 3), point(10, 3)],
+    [point(1, 4), point(10, 4)],
+  ];
+  const { map } = parseUvtt(file({ x: 11, y: 8 }, walls));
+  assert.equal(rows(map)[3], "#.........#", "the passage closed up");
+  assert.ok(!reach(map, 1, 3).has("5,1") && !reach(map, 1, 3).has("5,5"), "a wall beside the passage is missing");
+});
+
+test("a wall between two passages one tile wide is left out and reported", () => {
+  const walls = [
+    [point(1, 1), point(10, 1), point(10, 3), point(1, 3), point(1, 1)],
+    [point(1, 2), point(10, 2)],
+  ];
+  const { map } = parseUvtt(file({ x: 11, y: 5 }, walls));
+  assert.deepEqual(rows(map).slice(1, 3), ["#.........#", "#.........#"]);
+  assert.ok(map.notes.some((note) => /9 squares of wall stood between two passages/.test(note)));
+});
+
+test("an outline drawn at a slant stays closed", () => {
+  // Each line used to block only the grid lines it crossed and none it ran
+  // along, so a wall a hair off level let everything through.
+  const cave = [[point(2.2, 1.7), point(9.4, 2.4), point(8.7, 7.3), point(1.6, 6.8), point(2.2, 1.7)]];
+  const { map, error } = parseUvtt(file({ x: 12, y: 9 }, cave));
+  assert.ok(!error, error);
+  assert.equal(tileAt(map.terrain, map.width, 5, 4), TERRAIN.floor);
+  assert.equal(tileAt(map.terrain, map.width, 10, 4), TERRAIN.wall);
+  assert.ok(!map.notes.some((note) => /outside the walls is open/i.test(note)));
+});
+
+test("rocks outlined in a field are solid and the field is not", () => {
+  const rock = (x, y, size) => [point(x, y), point(x + size, y), point(x + size, y + size), point(x, y + size), point(x, y)];
+  const { map } = parseUvtt(file({ x: 14, y: 9 }, [rock(2, 2, 3), rock(8, 2, 2), rock(7, 5, 3)]));
+  assert.equal(tileAt(map.terrain, map.width, 3, 3), TERRAIN.wall);
+  assert.equal(tileAt(map.terrain, map.width, 8, 6), TERRAIN.wall);
+  assert.equal(tileAt(map.terrain, map.width, 6, 4), TERRAIN.floor);
+  assert.ok(reach(map, 1, 1).has("12,7"));
+});
+
+test("a pillar in a hall is solid, and a larger room with no way in keeps its floor", () => {
+  const hall = [point(1, 1), point(13, 1), point(13, 8), point(1, 8), point(1, 1)];
+  const pillar = [point(3, 3), point(4, 3), point(4, 4), point(3, 4), point(3, 3)];
+  const secret = [point(8, 3), point(11, 3), point(11, 6), point(8, 6), point(8, 3)];
+  const { map } = parseUvtt(file({ x: 14, y: 9 }, [hall, pillar, secret]));
+  assert.equal(rows(map)[3].slice(1, 6), "..#..", "the pillar took more than its own tile");
+  assert.equal(tileAt(map.terrain, map.width, 9, 4), TERRAIN.floor, "the secret room was filled in");
+  assert.ok(!reach(map, 1, 1).has("9,4"));
+});
+
+test("a door off the edge of the map opens no ground, and is reported", () => {
+  const walls = [[point(4, 7), point(1, 7), point(1, 1), point(9, 1), point(9, 7), point(5, 7)]];
+  const { map } = parseUvtt(file({ x: 10, y: 8 }, walls, { portals: [portal(point(4, 7), point(5, 7))] }));
+  assert.ok(!map.notes.some((note) => /outside the walls is open/i.test(note)));
+  assert.ok(map.notes.some((note) => /1 of 1 doors did not land/.test(note)));
+});
+
+test("portals that are not portals are ignored", () => {
+  for (const portals of [null, {}, "x", [null, 7, {}, { bounds: "x" }, { bounds: [point(1, 1)] }, { bounds: [point(1, 1), point(NaN, 2)] }]]) {
+    assert.ok(!room({ portals }).error, JSON.stringify(portals));
+  }
+});
+
 // ---- what the DM is told ----
 
 test("the import always says the walls are the ones in the file", () => {
@@ -208,13 +346,13 @@ test("a file with no wall geometry is refused", () => {
   assert.match(parseUvtt(file({ x: 10, y: 8 }, [])).error, /nothing to stop anyone/i);
 });
 
-test("walls that enclose nothing are refused with what to do instead", () => {
-  // A drawing whose walls do not close would flood from outside to every
-  // tile and hand back a solid slab, which is worse than a refusal.
-  const stray = [[point(1, 1), point(3, 1)]];
-  const result = parseUvtt(file({ x: 10, y: 8 }, stray));
-  assert.match(result.error, /do not enclose/i);
-  assert.match(result.error, /paint the walls/i);
+test("walls that enclose nothing stand in open ground instead of being refused", () => {
+  // A fence across a field. This was refused: the flood from outside reached
+  // every tile, and every one of them would have been rock.
+  const { map, error } = parseUvtt(file({ x: 10, y: 8 }, [[point(3, 4), point(7, 4)]]));
+  assert.ok(!error, error);
+  assert.deepEqual(rows(map).slice(1, 7), ["#........#", "#........#", "#..####..#", "#........#", "#........#", "#........#"]);
+  assert.ok(map.notes.some((note) => /outside the walls is open/i.test(note)));
 });
 
 test("a map larger than this engine runs is refused by size, not truncated", () => {
