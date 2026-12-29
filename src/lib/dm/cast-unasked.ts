@@ -11,11 +11,14 @@
 // any repeat is: refused-calls-logic.ts sameCallAnswer). A player who wrote
 // nothing since the GM spoke is not this either, since the scene may have been
 // carried on for them.
+import { spellFactsFor } from "@/lib/content";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
 import { spellNamesAt } from "@/lib/dm/cast-asked";
+import { spellHeldProblem } from "@/lib/dm/cast-rules";
+import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { playerLinesSinceDm } from "@/lib/dm/turn-context";
 import { containsPhrase, textKey, words } from "@/lib/language/text-logic";
@@ -29,6 +32,12 @@ const SHORT_ANSWER = 5;
 export function castUnasked(campaign: Campaign, turn: Pick<DmTurn, "actor" | "conversation" | "createdAt">, sheet: CharacterSheet | undefined, spell: string): ToolError | null {
   const fight = getActiveEncounter(campaign.id);
   if (turn.actor !== "ai" || !sheet || !spell.trim() || campaign.gameSettings.tableLanguage !== "english" || aiPlaysSheet(campaign, sheet) || (fight && fight.kind !== "scene")) {
+    return null;
+  }
+  // A feature sent as a spell, and a spell the hero does not have, have a more
+  // useful answer of their own.
+  const facts = spellFactsFor(spell, spellAuthorsFor(campaign));
+  if (!facts || spellHeldProblem(sheet, spell, facts)) {
     return null;
   }
   const lines = playerLinesSinceDm(campaign.id).filter((line) => Date.parse(line.createdAt) <= Date.parse(turn.createdAt));

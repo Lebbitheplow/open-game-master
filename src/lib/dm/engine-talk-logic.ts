@@ -47,7 +47,9 @@ const ENGINE_WORDS = new RegExp(
     // The next group is from the full arc run of 2026-12-28 (#64, #71): the
     // GM's working notes, the sheet's and the rulebook's words, and a turn
     // order read out as one.
-    "^[\\s*_]*(?:now,? )?let me (?!know\\b)\\p{L}+",
+    // The GM's own chores only: a letter in the story says "Let me have it, or
+    // the river takes the town."
+    "^[\\s*_]*(?:now,? )?let me (?:check|resolve|roll|process|verify|update|tick|record|apply|handle|set up|advance the|place (?:them|the (?:party|tokens?|foes|enem\\p{L}+)))\\b",
     "^[\\s*_]*(?:the fight is paid|now,? (?:for )?the aftermath|the table is reading|the party is split)(?=[.:!]|$)",
     "\\bon (?:her|his|their|the|your) spell list\\b",
     "\\bhas no such spell\\b",

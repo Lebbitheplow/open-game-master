@@ -100,6 +100,7 @@ check("story that only sounds like a note stays", () => {
   for (const told of [
     "The ferryman runs a finger down the page: her name is not on the list.",
     "\"Let me through,\" Ode says, and the sentry does not move.",
+    "Let me have it, or the river takes the town.",
     "The innkeeper is friendly to them, and to anyone else with coin.",
     "She saves her strength for the climb.",
     "It is too soon to say whether the fever has broken.",

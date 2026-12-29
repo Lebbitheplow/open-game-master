@@ -66,5 +66,5 @@ export const unheldLine = (campaign: Campaign, { name, spell }: UnheldSpell) => 
 
 export function unheldNote(spells: readonly UnheldSpell[]): string {
   const each = spells.map(({ name, spell }) => `${name} does not have ${spell}`).join("; ");
-  return `[System] ${each}. The table has been told so and nothing is spent. Do not cast it and do not explain it in the story: tell what comes of the rest of what they did, or of what they do without it.`;
+  return `[System] A spell a player named is not on their sheet: ${each}. The table has been told so and nothing is spent. Do not cast it and do not explain it in the story: tell what comes of the rest of what they did, or of what they do without it.`;
 }
