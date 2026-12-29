@@ -1,0 +1,39 @@
+import { z } from "zod";
+import { moveAnswered, moveHello, servedMove } from "@/lib/ops/world-move";
+import { WorldArchiveError } from "@/lib/ops/world-archive";
+import { requestT } from "@/lib/request-locale";
+import { isDeviceWorld } from "@/lib/server-env";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const answerSchema = z.object({ action: z.enum(["done", "release"]) });
+
+// The old device's side of a move to another device
+// (src/lib/ops/world-move.ts), asked by the new device's own server. There
+// is no login here: the proof only somebody with the code can work out is
+// the login, and there is nothing to find unless a move is on.
+function served(request: Request) {
+  if (!isDeviceWorld()) return { ok: false as const, status: 404, error: requestT(request)("Not found.") };
+  return servedMove(request.headers.get("x-move-proof"), request.headers.get("x-move-receiver"));
+}
+
+export async function GET(request: Request) {
+  const move = served(request);
+  if (!move.ok) return Response.json({ error: move.error }, { status: move.status });
+  return Response.json(moveHello(move), { headers: { "Cache-Control": "no-store" } });
+}
+
+export async function POST(request: Request) {
+  const move = served(request);
+  if (!move.ok) return Response.json({ error: move.error }, { status: move.status });
+  const parsed = answerSchema.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) return Response.json({ error: requestT(request)("Unknown action.") }, { status: 400 });
+  try {
+    moveAnswered(move, parsed.data.action);
+    return Response.json({ ok: true });
+  } catch (error) {
+    if (error instanceof WorldArchiveError) return Response.json({ error: error.message }, { status: error.status });
+    throw error;
+  }
+}
