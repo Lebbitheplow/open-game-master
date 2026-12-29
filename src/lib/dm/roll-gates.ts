@@ -128,7 +128,8 @@ export function creatureCheckMod(stats: EnemyStats, skill: string | null, abilit
   return ability === "dex" ? stats.dexMod ?? 0 : 0;
 }
 
-export type Opponent = { name: string; stats: EnemyStats; conditions: string[]; enemyId?: string; sheetId?: string };
+// `own`: the block is theirs, not one lent to somebody with none.
+export type Opponent = { name: string; stats: EnemyStats; conditions: string[]; enemyId?: string; sheetId?: string; own?: true };
 
 // The creature a contest names: an enemy of the running fight, or out of one
 // a monster by name from the bestiary, or a person the story tracks.
@@ -151,14 +152,14 @@ export function contestOpponent(
   }
   const monster = resolveMonster(ref.monster ?? "", campaign.gameSettings, { userIds: spellAuthorsFor(campaign) });
   if (monster) {
-    return { name: monster.reskinName ?? monster.baseName, stats: monster.stats, conditions: [] };
+    return { name: monster.reskinName ?? monster.baseName, stats: monster.stats, conditions: [], own: true };
   }
   // A foe the story's plan names answers as the creature made for it: the
   // same one start_encounter fields by that name, so a contest before the
   // fight is rolled against what the party will meet (planned-foes.ts).
   const planned = plannedOpponent(campaign, ref.monster ?? "");
   if (planned) {
-    return { name: planned.name, stats: planned.stats, conditions: [] };
+    return { name: planned.name, stats: planned.stats, conditions: [], own: true };
   }
   // Someone the story tracks is rolled as the person they are, with or
   // without a stat block of their own (tracked-opponent.ts).

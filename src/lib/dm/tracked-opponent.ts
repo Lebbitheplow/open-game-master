@@ -46,7 +46,7 @@ export function trackedOpponent(campaign: Campaign, rawName: string, sheets: Cha
   const authors = { userIds: spellAuthorsFor(campaign) };
   const own = subject.npc?.statBlock ? resolveMonster(subject.npc.statBlock, campaign.gameSettings, authors) : null;
   if (own) {
-    return { name: subject.name, stats: own.stats, conditions: [] };
+    return { name: subject.name, stats: own.stats, conditions: [], own: true };
   }
   const ordinary = (subject.npc?.role ? resolveMonster(subject.npc.role, campaign.gameSettings, authors) : null) ?? resolveMonster(ORDINARY_PERSON_BLOCK, campaign.gameSettings, authors);
   const stats = (ordinary?.stats ?? {}) as EnemyStats;

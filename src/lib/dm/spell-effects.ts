@@ -191,18 +191,18 @@ export function lastCastSlot(characterId: string, spell: string): number | null 
   return typeof level === "number" ? level : null;
 }
 
-// What that trail wrote of the casting, or null.
+// What that trail wrote of the casting, with the turn it was made in, or null.
 export function lastCastOf(characterId: string, spell: string): Record<string, unknown> | null {
   const rows = getDatabase()
     .prepare(
-      `SELECT delta_json FROM sheet_audit WHERE character_id = ? AND kind = 'use_spell_slot' ORDER BY seq DESC LIMIT 60`,
+      `SELECT delta_json, turn_id FROM sheet_audit WHERE character_id = ? AND kind = 'use_spell_slot' ORDER BY seq DESC LIMIT 60`,
     )
-    .all(characterId) as Array<{ delta_json: string }>;
+    .all(characterId) as Array<{ delta_json: string; turn_id: string | null }>;
   const wanted = textKey(spell);
   for (const row of rows) {
     const delta = parseJson<Record<string, unknown>>(row.delta_json, {});
     if (typeof delta.spell === "string" && textKey(delta.spell) === wanted) {
-      return delta;
+      return { ...delta, turnId: row.turn_id };
     }
   }
   return null;
