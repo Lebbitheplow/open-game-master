@@ -708,6 +708,9 @@ await test("At a table that waits for everyone a restart keeps the wait: the lin
   const ago = (minutes) => new Date(Date.now() - minutes * 60_000).toISOString();
   getDatabase().prepare(`UPDATE campaign_messages SET created_at = ? WHERE campaign_id = ?`).run(ago(20), world.campaignId);
   getDatabase().prepare(`UPDATE character_sheets SET created_at = ? WHERE campaign_id = ?`).run(ago(30), world.campaignId);
+  // The chapel's turn began before both, as it did: its row says which lines
+  // it read (table-wait.ts rememberWhatWasRead).
+  getDatabase().prepare(`UPDATE dm_turns SET created_at = ? WHERE campaign_id = ?`).run(ago(21), world.campaignId);
   await restart();
   await settleQueue(world.campaignId);
   ropeAnswered(world, model);

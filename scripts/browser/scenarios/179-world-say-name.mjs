@@ -71,7 +71,7 @@ export default {
       await eventually(() => input.count(), { label: "the editor's input" });
       check((await input.inputValue()) === "shoo-LAN reach", `the input opens with the entry's line: ${await input.inputValue()}`);
       check((await input.getAttribute("maxlength")) === "80", "the input stops at the line's length");
-      const labelled = page.locator(`${root}label`, { has: input }).first();
+      const labelled = page.locator(`${root}label`, { has: page.locator("[data-testid=\"entry-say-input\"]") }).locator("visible=true").first();
       check(/How to say it/i.test((await labelled.innerText()) ?? ""), `the input is labelled: ${await labelled.innerText()}`);
       check(/Optional\./.test((await labelled.innerText()) ?? ""), "and says it is optional");
       await input.fill("  SHYOO-lahn reach  ");
