@@ -156,13 +156,12 @@ export function contestOpponent(
   // A foe the story's plan names answers as the creature made for it: the
   // same one start_encounter fields by that name, so a contest before the
   // fight is rolled against what the party will meet (planned-foes.ts).
-  const planned = plannedOpponent(campaign, ref.monster ?? "");
-  if (planned) {
-    return { name: planned.name, stats: planned.stats, conditions: [] };
-  }
   // Someone the story tracks is rolled as the person they are, with or
-  // without a stat block of their own (tracked-opponent.ts).
-  return trackedOpponent(campaign, ref.monster ?? "") ?? unknownOpponent(campaign, ref.monster ?? "");
+  // without a stat block of their own (tracked-opponent.ts), which reads the
+  // plan's block too: one the plan and the Cast both know answers with both.
+  const tracked = trackedOpponent(campaign, ref.monster ?? "");
+  const planned = tracked ? null : plannedOpponent(campaign, ref.monster ?? "");
+  return tracked ?? (planned ? { name: planned.name, stats: planned.stats, conditions: [] } : unknownOpponent(campaign, ref.monster ?? ""));
 }
 
 export type ContestRoll = { name: string; skill: string; total: number; dc: number; answering: boolean };

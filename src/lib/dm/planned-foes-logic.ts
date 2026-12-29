@@ -1,8 +1,9 @@
 import { fnv1a, mulberry32 } from "@/lib/battlemap/generate";
-import { assembleCreature, ideaType, rollPicks, type DraftInput } from "@/lib/bestiary/creature-draft-logic";
+import { assembleCreature, ideaType, namedKind, rollPicks, statedKind, type DraftInput } from "@/lib/bestiary/creature-draft-logic";
+import { crRowIndex, expectedFor } from "@/lib/bestiary/derive-cr";
 import type { CreatureType } from "@/lib/bestiary/creature-type";
 import type { EnemyStats } from "@/lib/bestiary/statblock";
-import { nameTerms, type StoryArc } from "@/lib/dm/arc-logic";
+import { antagonistName, nameTerms, type StoryArc } from "@/lib/dm/arc-logic";
 import { lexicalMatch } from "@/lib/dm/waypoint-logic";
 import { containsPhrase, textKey } from "@/lib/language/text-logic";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
@@ -31,10 +32,14 @@ export type PlannedFoe = {
   boss: boolean;
   // The planner's pick, when it made one (arc-logic.ts PlannedBoss).
   kind?: CreatureType;
+  // The story's antagonist, known by name and purpose alone.
+  antagonist?: true;
 };
 
 // Every foe the plan still names: the bosses of acts not yet played out, the
-// final boss, and the fight steps still open on the act in play.
+// final boss, the antagonist, and the fight steps still open on the act in
+// play. The antagonist from the first scene, boss of an act or not: the
+// party may cross words or blades with them at any time.
 export function plannedFoes(arc: StoryArc): PlannedFoe[] {
   const foes: PlannedFoe[] = [];
   const add = (foe: PlannedFoe) => {
@@ -51,6 +56,10 @@ export function plannedFoes(arc: StoryArc): PlannedFoe[] {
     }
     if (saga.finaleBoss) {
       add({ name: saga.finaleBoss.name, detail: saga.finaleBoss.detail, boss: true, ...(saga.finaleBoss.kind ? { kind: saga.finaleBoss.kind } : {}) });
+    }
+    const villain = antagonistName(arc.antagonist ?? "");
+    if (villain && !foes.some((foe) => nameTerms(foe.name).some((term) => nameTerms(villain).includes(term)))) {
+      add({ name: villain, detail: arc.antagonist, boss: true, antagonist: true });
     }
   }
   const now = arc.beats.find((beat) => beat.status === "active")?.act;
@@ -84,13 +93,38 @@ export function plannedFoeNamed(arc: StoryArc, ref: string, language: TableLangu
   );
 }
 
+// The kinds a hero can hold a conversation with, and so be lied to by.
+const TALKERS: ReadonlySet<CreatureType> = new Set(["aberration", "celestial", "dragon", "fey", "fiend", "giant", "humanoid", "undead"]);
+
+// What a boss is trained in, at its challenge: the proficiency of the rating
+// and an ability a published villain of it would have (a bandit captain's
+// Deception +4 at challenge 2, a vampire's Charisma +4 at 13). A drafted
+// block had no skills at all, so the story's own liar rolled Deception +0.
+function bossSkills(kind: CreatureType, cr: number): Record<string, number> {
+  const bonus = expectedFor(cr).prof + Math.min(4, 2 + Math.floor(cr / 5));
+  const skills = TALKERS.has(kind) ? ["deception", "insight", "intimidation", "perception", "persuasion"] : ["intimidation", "perception"];
+  return Object.fromEntries(skills.map((skill) => [skill, bonus]));
+}
+
+// What kind of creature the plan's foe is: what its description says it is,
+// then the planner's pick, then what its words suggest. One that says
+// nothing is a monstrosity, the kind that promises least; the antagonist of
+// a story, named with no more than a purpose, is a person.
+export function plannedKind(foe: PlannedFoe): CreatureType {
+  // The antagonist's line opens with the name, and says who they are after.
+  const said = foe.detail.toLowerCase().startsWith(foe.name.toLowerCase()) ? foe.detail.slice(foe.name.length).replace(/^[\s,;:(\u2013\u2014-]+/, "") : foe.detail;
+  if (foe.antagonist) {
+    return statedKind(said) ?? namedKind(foe.name) ?? "humanoid";
+  }
+  return statedKind(said) ?? foe.kind ?? ideaType(`${foe.name}. ${foe.detail}`) ?? "monstrosity";
+}
+
 // The creature made for a planned foe at a challenge. `seed`: the campaign,
-// so two tables' Wardenless are not one creature. With no pick from the
-// planner its kind is read from the plan's own words for it, and one that
-// says nothing is a monstrosity, the kind that promises least.
+// so two tables' Wardenless are not one creature.
 export function plannedFoeStats(foe: PlannedFoe, cr: number, seed: string): EnemyStats {
   const idea = `${foe.name}. ${foe.detail}`.replace(/\s+/g, " ").trim().slice(0, 300);
-  const input: DraftInput = { idea, cr, role: foe.boss ? "boss" : "standard", environment: "any", type: foe.kind ?? ideaType(idea) ?? "monstrosity" };
+  const input: DraftInput = { idea, cr, role: foe.boss ? "boss" : "standard", environment: "any", type: plannedKind(foe), trained: false };
   const rng = mulberry32(fnv1a(`${seed}|${textKey(foe.name)}|${input.type}`));
-  return assembleCreature(rollPicks(input, rng), input).draft.stats;
+  const stats = assembleCreature(rollPicks(input, rng), input).draft.stats;
+  return foe.boss && crRowIndex(cr) > 0 ? { ...stats, skills: { ...bossSkills(plannedKind(foe), cr), ...stats.skills } } : stats;
 }

@@ -46,7 +46,7 @@ import { plannedEntry } from "@/lib/dm/planned-foes";
 import type { PlannedFoe } from "@/lib/dm/planned-foes-logic";
 import { fightingParty, keepThePeople, MAX_COMBATANTS, partyLevelsFor } from "@/lib/dm/party-budget";
 import { atTheFight } from "@/lib/dm/fight-away-logic";
-import { arrivalsFor, returningRow, survivorNamed, unknownReturning } from "@/lib/dm/foe-return";
+import { arrivalsFor, minutesSinceFight, returningRow, STILL_ABOUT_MINUTES, survivorNamed, unknownReturning } from "@/lib/dm/foe-return";
 import { initLegendaryPools } from "@/lib/dm/legendary-tools";
 import { isDefeated } from "@/lib/dm/knockout";
 import { linkPairs, mountSizeProblem, onOwnToken, takingOwnTurn } from "@/lib/dm/enemy-riders";
@@ -401,7 +401,8 @@ function castStandIn(campaignId: string, cast: readonly Npc[], request: EnemyReq
   }
   const last = lastAppearanceOfNpc(campaignId, npc.id);
   if (last) {
-    return { ...carriedEntry(latestAppearance(last.id) ?? last), npcId: npc.id };
+    const row = latestAppearance(last.id) ?? last;
+    return { ...(grownSince(campaignId, row) ?? carriedEntry(row)), npcId: npc.id };
   }
   const campaign = fieldsByName(npc) && npc.attitude === "hostile" ? getCampaignById(campaignId) : null;
   if (!campaign) {
@@ -412,6 +413,19 @@ function castStandIn(campaignId: string, cast: readonly Npc[], request: EnemyReq
   const entry: ResolvedEnemyRequest = { slug: "custom", name: request.name?.trim() || npc.name, stats: synthesizeStats(0), npcId: npc.id, fitted: true, ...(planned ? { planned } : {}) };
   fitStandIns(campaign, partyLevelsFor(campaign), [entry]);
   return entry;
+}
+
+// The story's own boss, back a day or more after an earlier fight: made again
+// for the party as it stands now. Their row froze them at the challenge of
+// that day, so an antagonist met at 2nd level, or who had stood beside the
+// party as one of its guards, fought the last act as they were then. Sooner
+// than that they come back hurt, as the fight left them (foe-return.ts).
+function grownSince(campaignId: string, row: EncounterEnemy): ResolvedEnemyRequest | null {
+  if (row.status === "dead" || (minutesSinceFight(campaignId, row) ?? 0) < STILL_ABOUT_MINUTES) {
+    return null;
+  }
+  const now = plannedEntry(campaignId, { monster: row.displayName });
+  return now?.planned?.foe.boss && now.stats.cr > row.cr ? now : null;
 }
 
 // A creature from an earlier fight, fighting as that row had it: its block,

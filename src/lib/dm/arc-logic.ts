@@ -728,6 +728,19 @@ function normalizeBoss(raw: unknown): PlannedBoss | null {
   return { name, detail: str(record.detail, FIELD_CAP), ...(kind ? { kind } : {}) };
 }
 
+// A planned boss as a chapter's revision leaves it. The refresh answers
+// "unchanged" for what it keeps, and that word used to replace the planned
+// description, with a kind it guessed beside it: the last act's glass warden
+// was fielded as a humanoid (arc run of 2026-12-28).
+export function revisedBoss(planned: PlannedBoss | null, revised: PlannedBoss | null): PlannedBoss | null {
+  if (!planned || !revised || textKey(planned.name) !== textKey(revised.name)) {
+    return revised && isKept(revised.detail) ? { ...revised, detail: "" } : revised;
+  }
+  return isKept(revised.detail) ? planned : { ...revised, ...(revised.kind ?? planned.kind ? { kind: revised.kind ?? planned.kind } : {}) };
+}
+
+const isKept = (detail: string) => !detail.trim() || textKey(detail) === "unchanged";
+
 const SKETCH_STATUSES: ActSketch["status"][] = ["sketch", "detailed", "done"];
 
 function normalizeSketch(raw: unknown): ActSketch | null {
@@ -2071,7 +2084,7 @@ export function applyArcDelta(arc: StoryArc, delta: ArcDelta): StoryArc {
         sketch.milestone = update.milestone;
       }
       if (update.boss !== undefined) {
-        sketch.boss = update.boss;
+        sketch.boss = revisedBoss(sketch.boss, update.boss);
       }
       if (update.allies) {
         sketch.allies = update.allies;

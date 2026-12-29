@@ -52,6 +52,12 @@ function minutesSince(endedInstant: number | null, now: number): number {
   return endedInstant === null ? Number.POSITIVE_INFINITY : Math.max(0, now - endedInstant);
 }
 
+// World time since the fight a row stood in, or null while it still runs.
+export function minutesSinceFight(campaignId: string, row: Pick<EncounterEnemy, "encounterId">): number | null {
+  const fight = getEncounter(row.encounterId);
+  return fight && fight.status !== "active" ? minutesSince(fight.endedInstant, getClock(campaignId).instant) : null;
+}
+
 // The survivors of the last fight a name alone may bring back: within a
 // day of world time of that fight.
 function nameableSurvivors(campaignId: string): EncounterEnemy[] {
