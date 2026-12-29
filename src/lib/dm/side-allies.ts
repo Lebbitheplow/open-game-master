@@ -15,6 +15,7 @@ import type { XY } from "@/lib/battlemap/sight-lines";
 import type { CombatantKind } from "@/lib/dm/combat-sides-logic";
 import { combatantDefeated, combatantsOf, sideOf } from "@/lib/dm/combatant";
 import { incapacitatedBy } from "@/lib/dm/condition-logic";
+import { catchesSurprised } from "@/lib/dm/first-strike";
 import { martialAdvantageDice, surpriseAttackDice } from "@/lib/dm/monster-traits";
 
 // Whether an ally of the attacker, up and able, stands within 5 feet of the
@@ -49,7 +50,7 @@ export function allyBeside(encounterId: string, attacker: { kind: CombatantKind;
 // incapacitated, once a turn) and Surprise Attack (a hit on a creature it
 // surprised, in the first round). Whatever the target is.
 export function hitTraitDice(
-  encounter: { id: string; round: number; surprisedIds: string[] },
+  encounter: Parameters<typeof catchesSurprised>[0] & { id: string },
   enemy: { id: string; stats: { traits?: string[] } },
   targetId: string,
   attack: { spellAttack?: boolean },
@@ -63,7 +64,9 @@ export function hitTraitDice(
     martial = true;
   }
   const surprise = surpriseAttackDice(enemy.stats);
-  if (surprise && encounter.round === 1 && encounter.surprisedIds.includes(targetId)) {
+  // The round a wholly surprised party lost is played after the order opened
+  // on round 2 (first-strike.ts): the ambush of a whole party dealt none.
+  if (surprise && catchesSurprised(encounter, enemy.id, targetId)) {
     dice.push(surprise);
   }
   return { dice, martial };

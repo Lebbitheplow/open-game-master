@@ -70,7 +70,8 @@ import { preferredSwing } from "@/lib/dm/preferred-attack";
 import { alternativeBlow, attackNamed, charmedBy, enemyAttackProfile, pastRangedLimit, plannedSwings, swingMode, type EnemyAttackProfile } from "@/lib/dm/enemy-profile";
 import { publishFx, tokenPosition } from "@/lib/dm/fx";
 import { hasTrait, multiattackAbilities } from "@/lib/dm/monster-abilities";
-import { enemySwingOdds, hasFeatureNamed } from "@/lib/dm/enemy-swing-odds";
+import { creatureTraitOdds, enemySwingOdds, hasFeatureNamed } from "@/lib/dm/enemy-swing-odds";
+import { creatureClaim } from "@/lib/dm/first-strike";
 import { openLastHit } from "@/lib/dm/last-hit";
 import { authoredAfterHit } from "@/lib/dm/authored-hooks";
 import { authoredWardSave } from "@/lib/dm/ar-wbf-warlock-ward";
@@ -85,7 +86,7 @@ import { swimsFrom } from "@/lib/battlemap/types";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { badArguments, invalidArguments, noneNamed, toolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
-import { ADVANTAGE_SOURCES, claimedAdvantage } from "@/lib/dm/pc-attack-options";
+import { ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
 import { unknownSheetRef } from "@/lib/dm/rolls";
 import { mountTargetProblem, strikeMount } from "@/lib/dm/mount-combat";
 import { petTargetProblem, strikePet } from "@/lib/dm/pet-strike";
@@ -369,7 +370,7 @@ export function handleEnemyAttack(
     }
     // The claim is held to the rule the character path holds
     // (enemy-swing-odds.ts), and one set aside is said back with the strike.
-    const claim = claimedAdvantage({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: turn.actor === "ai" });
+    const claim = creatureClaim({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: turn.actor === "ai", attacker: found, targetName: aimed.name, ...creatureTraitOdds(campaign.id, encounter.id, found, aimed) });
     const struck = enemyStrikesEnemy(campaign, turn, found, aimed.enemy, {
       ...(args.attack ? { attack: args.attack } : {}),
       advantage: claim.requested,
@@ -680,10 +681,17 @@ export function handleEnemyAttack(
       return { attack: blow, ranged: mode.ranged, ...(water?.disadvantage && water.note ? { underwater: water.note } : {}) };
     });
   };
-  const requested = () => claimedAdvantage({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: turn.actor === "ai" }).requested;
+  // The advantage a call at the pet or the mount claims, and what the
+  // creature's own traits give (enemy-swing-odds.ts creatureTraitOdds): both
+  // stand in their owner's place.
+  const claimBeside = () => {
+    const own = creatureTraitOdds(campaign.id, encounter.id, standing, target);
+    const claim = creatureClaim({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: turn.actor === "ai", attacker: standing, targetName: target.name, ...own });
+    return { requested: claim.requested, own: { ...own, notes: [...(claim.requested === "none" && claim.note ? [claim.note] : []), ...own.notes] } };
+  };
   // At the pet: its own AC, conditions, save and hit points (pet-strike.ts).
   if (args.targetPet) {
-    return strikePet({ campaign, turn, encounterId: encounter.id, enemy: standing, owner: target, petName: args.targetPet, swings: swingsBeside(`${target.name}'s ${args.targetPet}`), distance: spatial.distance, cover, requested: requested(), ...(cast ? { use: cast.use } : {}) });
+    return strikePet({ campaign, turn, encounterId: encounter.id, enemy: standing, owner: target, petName: args.targetPet, swings: swingsBeside(`${target.name}'s ${args.targetPet}`), distance: spatial.distance, cover, ...claimBeside(), ...(cast ? { use: cast.use } : {}) });
   }
   // At the mount: its own AC, hit points and Dodge (mount-combat.ts). The
   // rider's own wards and reactions answer attacks on the rider only.
@@ -697,7 +705,7 @@ export function handleEnemyAttack(
       swings: swingsBeside(`${target.name}'s mount`),
       distance: spatial.distance,
       cover,
-      requested: requested(),
+      ...claimBeside(),
       sheets,
       sheetsById,
     });

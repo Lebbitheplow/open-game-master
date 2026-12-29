@@ -158,6 +158,8 @@ export function strikeMount(input: {
   distance: number | null;
   cover: number;
   requested: AdvantageState;
+  // What the creature's own traits give (enemy-swing-odds.ts creatureTraitOdds).
+  own?: { sources: AdvantageState[]; notes: string[]; crit: boolean };
   sheets: CharacterSheet[];
   sheetsById: Map<string, CharacterSheet>;
 }): ToolResult {
@@ -167,7 +169,7 @@ export function strikeMount(input: {
   // Class, its Dodge, its immunity, its 0 (pet-mount.ts).
   const drake = mountedPet(getSheetById(rider.id) ?? rider, mount);
   if (drake) {
-    return strikePet({ campaign, turn, encounterId: input.encounterId, enemy, owner: rider, petName: drake.name, swings: input.swings, distance: input.distance, cover: input.cover, requested: input.requested });
+    return strikePet({ campaign, turn, encounterId: input.encounterId, enemy, owner: rider, petName: drake.name, swings: input.swings, distance: input.distance, cover: input.cover, requested: input.requested, ...(input.own ? { own: input.own } : {}) });
   }
   const vitals = mount ? mountVitals(mount) : null;
   if (!mount || !vitals) {
@@ -212,6 +214,7 @@ export function strikeMount(input: {
       attackerType: enemy.stats.type,
       targetSeesAttacker: sight?.targetSees !== false,
     });
+    context.notes.push(...(input.own?.notes ?? []));
     // The creature's own state, as its swing at the rider reads it (Bane's
     // d4 off, Bless's on, Vicious Mockery's one disadvantage, exhaustion,
     // sunlight) and the effects on it: the swing at the mount read none.
@@ -221,6 +224,7 @@ export function strikeMount(input: {
       ...context.sources,
       ...light.sources,
       ...own.sources,
+      ...(input.own?.sources ?? []),
       ...(effect.advantage ? ["advantage" as const] : []),
       ...(effect.disadvantage || swing.underwater ? ["disadvantage" as const] : []),
     ]);
@@ -245,7 +249,7 @@ export function strikeMount(input: {
       rows.push({ attack: attack.name, rolled: toHit.total, vsAc: ac, hit: false, ...(swing.underwater ? { situation: swing.underwater } : {}) });
       continue;
     }
-    const crit = toHit.crit === "nat20" || context.autoCrit;
+    const crit = toHit.crit === "nat20" || context.autoCrit || input.own?.crit === true;
     const variants = campaign.gameSettings.variantRules;
     const damage = rollExpression(
       crit ? critDamageExpression(attack.damage, 0, { powerfulCritical: variants.powerfulCritical, multiplyNumeric: variants.criticalDamageMods }) : attack.damage,

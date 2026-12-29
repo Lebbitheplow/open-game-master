@@ -14,6 +14,9 @@
 //   - Surprise Attack (the bugbear, the doppelganger): a hit on a creature
 //     it surprised, in the first round, deals the extra dice it prints.
 //
+//   - Ambusher and Assassinate (the doppelganger, the assassin): advantage for
+//     striking first, read by first-strike.ts.
+//
 //   - Charge, Pounce and Trampling Charge (the boar, the lion, the
 //     triceratops): read whole by charge-logic.ts and played on the hit by
 //     enemy-charge.ts.
@@ -21,6 +24,7 @@
 // Pure: no I/O. Traits are stored as "Name. text" or "Name: text" lines.
 
 import { playsCharge } from "@/lib/dm/charge-logic";
+import { firstStrikeTrait } from "@/lib/dm/first-strike";
 
 type Traits = { traits?: string[] };
 
@@ -95,7 +99,7 @@ export function surpriseAttackDice(stats: Traits): string | null {
 // The names the engine resolves itself, by trait name at the start of a
 // line. Anything else on the block is the DM's to apply by hand.
 const ENGINE_READS = [
-  /^magic resistance\b/i, /^pack tactics\b/i, /^nimble escape\b/i, /^sunlight (?:sensitivity|weakness|hypersensitivity)\b/i,
+  /^magic resistance\b/i, /^pack (?:tactics|hunter)\b/i, /^nimble escape\b/i, /^sunlight (?:sensitivity|weakness|hypersensitivity)\b/i,
   /^undead fortitude\b/i, /^(?:[a-z'-]+ )?regeneration\b/i, /^magic weapons?\b/i, /^legendary resistance\b/i,
   /^spellcasting\b/i, /^innate spellcasting\b/i, /^keen (?:sight|hearing|smell|senses|scent)/i,
   /^(?:acid|cold|fire|force|lightning|necrotic|poison|psychic|radiant|thunder) absorption\b/i,
@@ -110,7 +114,7 @@ const ENGINE_READS = [
 export function manualTraits(stats: Traits & { fullTraits?: string[] }): string[] {
   return (stats.fullTraits?.length ? stats.fullTraits : stats.traits ?? [])
     .map((entry) => entry.trim())
-    .filter((entry) => entry && !ENGINE_READS.some((pattern) => pattern.test(entry)) && !playsCharge(entry))
+    .filter((entry) => entry && !ENGINE_READS.some((pattern) => pattern.test(entry)) && !playsCharge(entry) && !firstStrikeTrait({ traits: [entry] }))
     .map((entry) => (/^(?:(?:reaction|bonus action|legendary action|lair action|action)s?:\s*)?([^.:(]{2,60}?)(?:\s*\([^)]*\))?\s*[.:]/i.exec(entry)?.[1] ?? entry.slice(0, 40)).trim())
     .filter((name, index, list) => list.indexOf(name) === index);
 }
