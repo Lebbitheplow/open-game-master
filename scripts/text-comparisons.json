@@ -2733,6 +2733,7 @@
     "lib/ops/world-move-logic.ts#re-word": [["key",1,"a private network address (protocol)"]],
     "lib/ops/world-move-logic.ts#[a-z]": [["key",2,"the shape of an app's own id and key"]],
     "lib/ops/world-move-logic.ts#str-eq": [["key",3,"how a campaign stands on the other device, the move's own words"]],
+    "lib/ops/world-move.ts#str-eq": [["key",1,"a disk's own error code"]],
     "lib/ops/world-move.ts#str-list": [["key",1,"the move's own states"]],
     "lib/overworld/azgaar.ts#re-word": [["english-source",1,"Azgaar's own English river type names (the generator's export)"]],
     "lib/overworld/azgaar.ts#str-eq": [["key",6,"GeoJSON feature types (protocol)"],["key",1,"Azgaar burg type id (protocol)"]],
