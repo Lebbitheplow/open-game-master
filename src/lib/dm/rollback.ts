@@ -1,3 +1,4 @@
+import { forgetKeptState } from "@/lib/dm/kept-state";
 import { sweepAwayFromRestored } from "@/lib/db/departures";
 import { getDatabase, nowIso } from "@/lib/db/core";
 import { forgetCampaignItemCasts } from "@/lib/db/item-cast-credits";
@@ -287,6 +288,9 @@ function rollbackNow(
 
   deleteBoundarySnapshotsAfter(campaignId, targetChapterIndex);
   resetChapterMemory(campaignId);
+  // The next prompt tells the state as it stands again, not as what changed
+  // since the turns this undid (kept-state.ts).
+  forgetKeptState(campaignId);
   tableWaitRewound(campaignId);
   setDmStatus(campaignId, "idle");
 

@@ -208,8 +208,9 @@ A hybrid model (Qwen3.5, 3.6 and 4) can only go back to a checkpoint made while 
 prompt was read, and llama-server throws a slot's oldest away first: the one at the
 end of the rules. Its default keeps enough of them. A machine short of memory that
 keeps few (`--ctx-checkpoints`; 63 MB each on Qwen4 35B) loses that one in a turn of
-several calls, and the next turn reads everything again. The app notices, once, and
-from then on puts the rules back from a snapshot after each turn, so such a server
+several calls, and the next turn reads everything again. The app notices, once (it asks
+how much was kept, and stops the request when that is nothing and it has a snapshot to
+put back), and from then on puts the rules back from a snapshot after each turn, so such a server
 wants `--slot-save-path` too. What held on the BC-250 with Qwen4 35B at IQ2_XXS is
 [the 16 GB command](#the-16-gb-tier-qwen4-35b-a3b); more slots or more checkpoints
 ran it out of memory.
@@ -234,12 +235,15 @@ reply), asking for one token. The server's checkpoint then stands where the turn
 first call goes on from, so that call reads the date, what the players' newest lines
 bring up and the lines themselves: a few hundred tokens where it read 7,500 to 24,000
 on a recorded campaign. A turn that changed the state (a hero hurt, a purchase, a step
-of the plan met) has the state and the transcript read again by this request, behind
-play, and not by the next turn. For a server that loses checkpoints the snapshot is
-put back before the read-ahead, and a second one, of the story, is written after a
-read-ahead that had more than 4,000 tokens to read while the state stood as it did a
-turn before (a run of talk, about one turn in five), so the turns that follow go on
-from it; a turn whose prompt opens on what that file holds has it put back before
+of the plan met) leaves it standing as the narrator read it: the lines that changed are
+told after the transcript, under a heading that says they hold over the state above.
+Once they pass 700 tokens, when a chapter's close or a long evening has the transcript
+begin on another line, and when a fight begins or ends, the state is written afresh and
+read again by this request, behind play. Over the 237 prompts sent ahead in a recorded
+campaign that is 0.6 million tokens to read in place of 2.4 million. For a server that
+loses checkpoints the snapshot is put back before the read-ahead, and a second one, of
+the story, is written after a read-ahead that had more than 4,000 tokens to read (about
+one turn in five), so the turns that follow go on from it; a turn whose prompt opens on what that file holds has it put back before
 its first call, after a restart or another table's turn. A table still in its
 lobby has its rules read once a hero sits at it, on a server with
 `--slot-save-path` and while no other table on that server has played in the last

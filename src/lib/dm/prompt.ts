@@ -49,7 +49,8 @@ import { ARC_TURNING_HEADING, renderArcPrompt, renderedOpenSubArcs } from "@/lib
 import type { ArcTrace } from "@/lib/dm/arc-relevance";
 import type { LoreTrace } from "@/lib/dm/world-lore-logic";
 import { renderWorldArcsForPrompt } from "@/lib/dm/world-arc-logic";
-import { renderFactsForPrompt, sceneFacts, type FactLike } from "@/lib/dm/fact-logic";
+import { CHANGED_HEADING, stateChanges, type KeptState, type StateSections } from "@/lib/dm/kept-state-logic";
+import { factLine, renderFactsForPrompt, sceneFacts, type FactLike } from "@/lib/dm/fact-logic";
 import { companionCapabilityCue } from "@/lib/dm/companion-question";
 import { FIGHT_STATE_CUE, MOMENT_INSTRUCTION, RIGHT_NOW_HEADING, splitAtMoment, splitAtNow, splitAtRound, THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_ROUND_HEADING, THIS_TURN_HEADING } from "@/lib/prompt-boundary";
 import { phraseVarietyNote, repeatedPhrase } from "@/lib/dm/text-repair-logic";
@@ -357,6 +358,15 @@ export type DmGameState = {
   // cut where the prompt sent ahead cut it. Every other narrator, any other
   // custom address among them, reads the prompt as it always did.
   readAhead?: boolean;
+  // The state this table's narrator last read whole, when it is read ahead
+  // (kept-state.ts), and how many tokens of changes may be told beside it
+  // before the state is written afresh. Unset or null, it is written afresh.
+  keptState?: { state: KeptState; changesTokens: number } | null;
+  // Written by buildDmMessages: the state this prompt stands on, for the next
+  // to stand on. Unset where the prompt is not one that is read ahead.
+  stateRead?: Omit<KeptState, "forTable">;
+  // Written by buildGameStateBlock for such a prompt: the block in its parts.
+  stateParts?: StateParts;
   // The blocks the table's last lines pick from, as they are whatever is
   // said (src/lib/dm/turn-state.ts): the pinned lore, the house rules that
   // always ride, what the world says of where the party stands, the languages
@@ -1238,6 +1248,59 @@ function nowLast(state: DmGameState): boolean {
 // conversation and a private message at once reaches 1,500.
 const AFTER_TRANSCRIPT_SHARE_TOKENS = 2_048;
 
+// The game state in its parts: what stands before the transcript, and what is
+// told after it, the round of a fight or the lines of right now.
+type StateParts = {
+  standing: StateSections;
+  moment: StateSections;
+  after: readonly string[];
+  fight: boolean;
+  // Whether an entry the lists no longer show has stopped being true.
+  untrue: (entry: string, heading: string) => boolean;
+};
+
+function stateText({ standing, moment, after, fight }: Pick<StateParts, "standing" | "moment" | "after" | "fight">): string {
+  return [
+    ...standing,
+    THIS_MOMENT_HEADING,
+    ...moment,
+    ...(fight ? [THIS_ROUND_HEADING, ...after, END_OF_STATE] : [END_OF_STATE, RIGHT_NOW_HEADING, ...after]),
+  ].join("\n\n");
+}
+
+const END_OF_STATE = "=== END GAME STATE ===";
+
+// The state as the narrator last read it, with what changed since told after
+// the transcript: the prompt it holds then goes on being the start of this
+// one. Null when nothing is kept, or too much changed for it.
+function stateOnKept(parts: StateParts, kept: DmGameState["keptState"]): string | null {
+  if (!kept || kept.state.fight !== parts.fight) {
+    return null;
+  }
+  const { standing, moment } = kept.state;
+  const changes = stateChanges([...standing, ...moment], [...parts.standing, ...parts.moment], parts.untrue);
+  const told = changes.length ? [CHANGED_HEADING, ...changes].join("\n\n") : "";
+  if (estimateTokens(told) > kept.changesTokens) {
+    return null;
+  }
+  return stateText({ standing, moment, fight: parts.fight, after: told ? [told, ...parts.after] : parts.after });
+}
+
+// What a list of the state may leave out though it still holds (a fact past
+// the sheet's room, someone far away), told from what holds no longer: a fact
+// struck or rewritten, an NPC taken off the roll.
+function untrueEntry(state: DmGameState): StateParts["untrue"] {
+  const firstLine = (text: string) => text.split("\n", 1)[0];
+  const facts = new Set((state.facts ?? []).flatMap((fact) => [firstLine(factLine(fact)), firstLine(`- ${fact.subject}: ${fact.fact}`)]));
+  const people = (state.npcs ?? []).map((npc) => `- ${npc.name}: `);
+  return (entry, heading) => {
+    if (heading.startsWith("Tracked NPCs")) {
+      return entry.startsWith("- ") && !people.some((name) => entry.startsWith(name));
+    }
+    return /^(?:Established facts|GM-only facts|On file about)/.test(heading) && !facts.has(entry);
+  };
+}
+
 export function buildGameStateBlock(state: DmGameState, playerText = ""): string {
   const { campaign, members, sheets, recentRolls, storySummary } = state;
   const usernamesById = new Map(members.map((member) => [member.userId, member.username]));
@@ -1805,7 +1868,16 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     );
   }
   if (state.facts?.length) {
-    const rendered = renderFactsForPrompt(state.facts);
+    // The engine's own notes on the last turn (what it refused, a gift no
+    // tool recorded) last one exchange. Before the transcript each came and
+    // went with a turn and had everything behind it read again both times, so
+    // a narrator that is read ahead is told them after it.
+    const lastTurns = state.readAhead && (fightLast || nowApart) ? state.facts.filter((fact) => fact.passing) : [];
+    const rendered = renderFactsForPrompt(lastTurns.length ? state.facts.filter((fact) => !fact.passing) : state.facts);
+    const passingNotes = renderFactsForPrompt(lastTurns).dmOnly;
+    if (passingNotes) {
+      once.push(`GM-only facts (players do not know these; never state them outright):\n${passingNotes}`);
+    }
     if (rendered.party) {
       sections.push(
         `Established facts (server-tracked canon; never contradict these):\n${rendered.party}`,
@@ -2045,14 +2117,14 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   if (work) {
     sections.push(work);
   }
-  return [
-    ...sections,
-    THIS_MOMENT_HEADING,
-    ...(fightLast ? [...outlasting, THIS_ROUND_HEADING] : []),
-    ...moment,
-    "=== END GAME STATE ===",
-    ...(nowApart ? [RIGHT_NOW_HEADING, ...now] : []),
-  ].join("\n\n");
+  if (fightLast || nowApart) {
+    const parts: StateParts = { standing: sections, ...(fightLast ? { moment: outlasting, after: moment } : { moment, after: now }), fight: fightLast, untrue: untrueEntry(state) };
+    if (state.readAhead && !state.ruleContext) {
+      state.stateParts = parts;
+    }
+    return stateText(parts);
+  }
+  return [...sections, THIS_MOMENT_HEADING, ...moment, END_OF_STATE].join("\n\n");
 }
 
 function tableHazardLine(campaignId: string): string {
@@ -2602,8 +2674,7 @@ export function buildDmMessages(
   const { dmSystem, fightRules } = turnRuleParts(state);
   const whisperRules = state.pendingPlayerWhispers?.length ? PLAYER_WHISPER_RULES : "";
   const playerText = history.findLast((message) => message.authorType === "player")?.content;
-  const gameStateBlock = buildGameStateBlock(state, playerText);
-  const systemParts = [dmSystem, fightRules, whisperRules, gameStateBlock].filter(Boolean);
+  const freshState = buildGameStateBlock(state, playerText);
 
   // The transcript takes its share of the window plus what the rules, the
   // game state and the director's note left of theirs, up to a ceiling
@@ -2620,12 +2691,16 @@ export function buildDmMessages(
   const roundLast = fightStateLast(state);
   const nowApart = nowLast(state);
   const onceTokens = estimateTokens(state.directorBlock ?? "") + estimateTokens(capability);
-  const fixedTokens = estimateTokens(systemParts.join("\n\n")) + onceTokens;
+  const partsWith = (gameStateBlock: string) => [dmSystem, fightRules, whisperRules, gameStateBlock].filter(Boolean);
   // With the fight told last the transcript is kept from turn to turn, as
   // long as it begins on the same line: a transcript at its allowance lost
   // its oldest line every turn and was read again whole for it.
-  let fitted: ReturnType<typeof fitHistory>;
-  if (state.readAhead && (roundLast || nowApart)) {
+  const fittedBeside = (gameStateBlock: string): ReturnType<typeof fitHistory> => {
+    const fixedTokens = estimateTokens(partsWith(gameStateBlock).join("\n\n")) + onceTokens;
+    if (!(state.readAhead && (roundLast || nowApart))) {
+      const historyAllowance = historyAllowanceTokens(state.contextLimitTokens, fixedTokens);
+      return fitHistory(uncovered.kept, historyAllowance, roundLast ? { roomTokens: usableTokens(state.contextLimitTokens) - fixedTokens } : undefined);
+    }
     // A narrator that is read ahead: the cut must fall where the prompt sent
     // ahead of this turn put it, and that prompt had neither the players'
     // new lines nor what only this turn says. So the cut is taken on the
@@ -2639,14 +2714,25 @@ export function buildDmMessages(
     const before = said ? estimateTokens([dmSystem, fightRules, said.standing].filter(Boolean).join("\n\n")) : 0;
     const cutFixed = said ? before + AFTER_TRANSCRIPT_SHARE_TOKENS : fixedTokens;
     const fitFixed = said ? before + estimateTokens([whisperRules, said.now].filter(Boolean).join("\n\n")) + onceTokens : fixedTokens;
-    fitted = fitHistoryAhead(uncovered.kept, historyAllowanceTokens(state.contextLimitTokens, cutFixed), {
+    return fitHistoryAhead(uncovered.kept, historyAllowanceTokens(state.contextLimitTokens, cutFixed), {
       cutTokens: usable - cutFixed,
       fitTokens: usable - fitFixed,
       settled: uncovered.kept.findLastIndex((entry) => entry.gm) + 1,
     });
-  } else {
-    const historyAllowance = historyAllowanceTokens(state.contextLimitTokens, fixedTokens);
-    fitted = fitHistory(uncovered.kept, historyAllowance, roundLast ? { roomTokens: usableTokens(state.contextLimitTokens) - fixedTokens } : undefined);
+  };
+  const beginsAt = (cut: ReturnType<typeof fitHistory>) => `${cut.kept[0]?.id ?? ""} ${historyGapNote(cut.dropped, state.summaryCoveredSeq != null)}`;
+  // The state as the narrator last read it, with what changed since told after
+  // the transcript, as long as that is short and the transcript still begins
+  // where it did (stateOnKept). Else the state is written afresh.
+  const onKept = state.stateParts ? stateOnKept(state.stateParts, state.keptState) : null;
+  const keptFit = onKept === null ? null : fittedBeside(onKept);
+  const keeps = keptFit !== null && beginsAt(keptFit) === state.keptState?.state.transcriptFrom;
+  const gameStateBlock = keeps && onKept !== null ? onKept : freshState;
+  const fitted = keeps && keptFit ? keptFit : fittedBeside(freshState);
+  const systemParts = partsWith(gameStateBlock);
+  if (state.stateParts) {
+    const { standing, moment: standingMoment, fight } = state.stateParts;
+    state.stateRead = keeps ? state.keptState!.state : { standing, moment: standingMoment, fight, transcriptFrom: beginsAt(fitted) };
   }
   const keptText = new Map(fitted.kept.map((entry) => [entry.id, entry.text]));
   // Lines no summary covers that were left out: said at the head of the

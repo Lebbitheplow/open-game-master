@@ -239,6 +239,19 @@ async function chapter(options = {}) {
   return { world, hero, freeze, rewind };
 }
 
+// The narrator is told what changed since it last read the state whole
+// (src/lib/dm/kept-state.ts): after a rewind that would be the undone turns'
+// state with a list of corrections.
+await test("a rewind has the narrator told the state afresh, not as changes to the undone one", async () => {
+  const { keepState, keptStateOf } = await import("../src/lib/dm/kept-state.ts");
+  const { world, freeze, rewind } = await chapter();
+  freeze();
+  world.say("dm", "The bridge falls.");
+  keepState(world.campaignId, { standing: ["Current scene: the fallen bridge"], moment: [], fight: false, transcriptFrom: "", forTable: false });
+  await rewind();
+  assert.equal(keptStateOf(world.campaignId), null);
+});
+
 await test("a rewind puts the sheet back whole and takes the audit trail with it", async () => {
   const { world, hero, freeze, rewind } = await chapter();
   freeze();
