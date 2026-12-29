@@ -89,6 +89,13 @@ const SPOKEN = /["“”„«»]/u;
 const MIN_QUESTION_WORDS = 3;
 // A question this short that ends a passage is the GM's "What do you do?".
 const CLOSING_WORDS = 14;
+// The question the turn ends on asked in other words shares a word with it
+// besides the one that asks ("What does Isk do?", "What does the party do?").
+// "Whose boots are these, so far from the road?" is the story's own.
+function sameAsk(one: string, other: string): boolean {
+  const rest = new Set(textKey(other).split(" ").slice(1));
+  return textKey(one).split(" ").slice(1).some((word) => rest.has(word));
+}
 const wordCount = (text: string) => textKey(text).split(" ").filter(Boolean).length;
 
 // The questions put to the table, each asked once and last: "What does the
@@ -96,7 +103,8 @@ const wordCount = (text: string) => textKey(text).split(" ").filter(Boolean).len
 // a call ended on a question that the passage after it had already answered.
 // Only the GM's own questions: somebody in the story may ask a thing twice.
 export function withQuestionsOnce(parts: readonly string[]): string[] {
-  const lastAsks = ASKS.test(parts.at(-1)?.trim() ?? "");
+  const last = parts.at(-1)?.trim() ?? "";
+  const lastAsk = ASKS.test(last) ? (cutPieces(last, PIECE).at(-1)?.text.trim() ?? "") : "";
   const seen = new Set<string>();
   const kept = [...parts].reverse().map((text, back) => {
     const spoken = [...text.matchAll(QUOTE)].map((match) => [match.index, match.index + match[0].length]);
@@ -109,7 +117,7 @@ export function withQuestionsOnce(parts: readonly string[]): string[] {
         continue;
       }
       const key = textKey(said);
-      const closes = back > 0 && lastAsks && wordCount(said) <= CLOSING_WORDS && !text.slice(piece.index + piece.text.length).trim();
+      const closes = back > 0 && wordCount(said) <= CLOSING_WORDS && sameAsk(said, lastAsk) && !text.slice(piece.index + piece.text.length).trim();
       if (seen.has(key) || closes) {
         out = `${out.slice(0, piece.index)}${out.slice(piece.index + piece.text.length)}`;
       }

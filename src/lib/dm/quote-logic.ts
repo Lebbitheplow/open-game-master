@@ -275,8 +275,14 @@ export function cutPieces(text: string, pattern: RegExp): Array<{ index: number;
 // lost the blow and kept a stagger from nothing, at the head of its paragraph
 // (full arc run 2026-12-28, #4). It goes with the sentence it leaned on. The
 // table languages' he, she and they; a paragraph that opened on one of them
-// before the cut keeps it.
-const LEANS = /^[\s"'“”„«»*_]*(?:he|she|they|it|his|her|their|its|er|sie|es|sein\p{L}*|ihr\p{L}*|il|elle|ils|elles|lui|lei|ella|él|ellos|ellas|ele|ela|eles|elas)(?![\p{L}'’])/iu;
+// before the cut keeps it, and so does a sentence long enough to tell more
+// than how the blow was taken. Words that point at nobody stay as well: "It is
+// raining", "Il y a une porte au nord", and the "Ihr steht vor dem Tor" a
+// German table is spoken to with. Read with its capitals, which tell that
+// "Ihr" from "Ihr Schwert".
+const LEANS =
+  /^[\s"'“”„«»*_]*(?:He|She|They|It(?! (?:is|was|takes|took|rains|snows|smells|seems|feels|grows))|His|Her|Their|Its|Er|Sie|Sein\p{Ll}*(?= \p{Lu})|Ihr\p{Ll}*(?= \p{Lu})|Il(?! (?:y a|pleut|neige|fait|est (?:tard|temps|l['’]heure)))|Elle|Ils|Elles|Lui|Lei|Ella|Él|Ellos|Ellas|Ele|Ela|Eles|Elas)(?![\p{L}'’])/u;
+const LEANS_WORDS = 14;
 const FIRST_SENTENCE = /^[^.!?…\n]+[.!?…]+["'”’“«»)\]*_]*\s*/u;
 
 export function withoutOrphans(before: string, after: string): string {
@@ -288,7 +294,7 @@ export function withoutOrphans(before: string, after: string): string {
     .split(/\n{2,}/)
     .map((paragraph) => {
       const first = FIRST_SENTENCE.exec(paragraph.trim())?.[0] ?? "";
-      return first && LEANS.test(first) && !opened.has(first.trim()) ? paragraph.trim().slice(first.length) : paragraph;
+      return first && LEANS.test(first) && first.trim().split(/\s+/).length <= LEANS_WORDS && !opened.has(first.trim()) ? paragraph.trim().slice(first.length) : paragraph;
     })
     .filter((paragraph) => paragraph.trim())
     .join("\n\n");

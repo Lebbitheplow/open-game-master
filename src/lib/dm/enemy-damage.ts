@@ -29,6 +29,7 @@ import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events
 import { closeFallenFoes } from "@/lib/dm/party-bonds";
 import { searchesTheField } from "@/lib/srd/ammunition";
 import { leaveSpoils } from "@/lib/dm/hoard";
+import { prizeLine } from "@/lib/dm/kit-logic";
 import { recoverAmmo } from "@/lib/dm/ammo-tally";
 import { alliesTakeBack } from "@/lib/dm/ally-thrown";
 import { clearSpellConditionsByName } from "@/lib/dm/concentration";
@@ -278,6 +279,12 @@ export function finishEncounter(
   // What the beaten leave behind, already on the sheets (hoard.ts, #39).
   const treasure = leaveSpoils(campaign, turn, encounter, outcome, listEnemies(encounter.id).filter((enemy) => !allies.has(enemy.id)), earners);
 
+  // And the best weapon of a scavenged kit, if its holder is beaten and the
+  // party holds the field (kit-logic.ts, issue 1500).
+  const prize = searchesTheField(outcome)
+    ? prizeLine(listEnemies(encounter.id).filter((enemy) => (enemy.status === "dead" || isKnockedOut(enemy)) && !allies.has(enemy.id)))
+    : null;
+
   // What still holds each hero, as the sheets stand now: a foe's end reads
   // as the end of what it did (fight-end-conditions-logic.ts).
   const stillOn = stillOnLine(party.map((sheet) => getSheetById(sheet.id) ?? sheet).filter((sheet) => !sheet.deathSaves?.dead).map((sheet) => ({ name: sheet.name, conditions: sheet.conditions })));
@@ -327,6 +334,7 @@ export function finishEncounter(
     ...(castingsFinished.length ? { castingsFinished: castingsFinished.join(" ") } : {}),
     ...(xpEach > 0 ? { xpAwarded: `${xpEach} XP each` } : {}),
     ...(treasure ? { treasure } : {}),
+    ...(prize ? { prize } : {}),
     ...(typeof xpResult.levelUpAvailable !== "undefined"
       ? { levelUpAvailable: xpResult.levelUpAvailable }
       : {}),

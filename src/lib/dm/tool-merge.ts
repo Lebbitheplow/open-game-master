@@ -4,6 +4,8 @@
 // retired names and the pure routing; this adds the purchase, whose shop is
 // the table's to know.
 import type { Campaign } from "@/lib/db/campaigns";
+import { listSheets } from "@/lib/db/sheets";
+import { petInOwnersPlace } from "@/lib/dm/pet-on-board";
 import { tradeCall } from "@/lib/dm/shop-tools";
 import { engineCall, mergedCall, type EngineCall, type ToolArgs } from "@/lib/dm/tool-merge-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
@@ -11,7 +13,8 @@ import type { ToolError } from "@/lib/dm/tool-errors";
 // A call by any name, offered or retired, as the engine action that runs it
 // and that action's arguments.
 export function routeCall(campaign: Campaign, name: string, args: ToolArgs): EngineCall | ToolError {
-  const merged = mergedCall(name, args);
+  const sent = mergedCall(name, args);
+  const merged = { ...sent, args: petInOwnersPlace(sent.name, sent.args, () => listSheets(campaign.id)) };
   return merged.name === "purchase" ? tradeCall(campaign, merged.args) : engineCall(merged.name, merged.args);
 }
 

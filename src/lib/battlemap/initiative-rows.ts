@@ -6,6 +6,7 @@
 //
 // Pure: the public encounter's order in, indexes and labels out;
 // scripts/test-hand-engine.mjs drives it.
+import { unnumbered } from "@/lib/dm/encounter-logic";
 import { translate } from "@/lib/messages-logic";
 
 export type OrderRow = { id: string; name: string; reflex?: boolean; extra?: string };
@@ -82,4 +83,17 @@ export function extraTurnTagT(
 
 export function extraTurnTag(row: { reflex?: boolean; extra?: string }): { short: string; title: string } | null {
   return extraTurnTagT((key) => translate("en", key), row);
+}
+
+// The word or two a combatant goes by under its face in the cinematic
+// ribbon. "Salt-Glass Husk 2" keeps its number, and so does "Ash Raider 3,
+// spear", whose weapon its row spells out; "Thane Ordwin" keeps his first
+// name.
+export function ribbonName(name: string): string {
+  const { base, number } = unnumbered(name);
+  const words = base.split(/\s+/);
+  if (number !== null) {
+    return `${words[words.length - 1]} ${number}`;
+  }
+  return base.length <= 8 ? base : words[0];
 }

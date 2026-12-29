@@ -82,7 +82,10 @@ type Holder = { conditions: string[]; meta: ConditionMetaMap };
 //     and the next creature to walk in can be caught (SRD 5.1). A buff on the
 //     caster (Spirit Guardians) is its own record and ends with it;
 //   - a spell its caster uses again on a later turn (Eyebite, Sunbeam), or one
-//     whose next round is not the first one's (Storm of Vengeance).
+//     whose next round is not the first one's (Storm of Vengeance);
+//   - a spell whose condition is not all it holds: Mislead's double walks on
+//     when its caster shows themselves, and Branding Smite's mark stays on the
+//     creature struck after the blow has spent the smite (SRD 5.1).
 function nothingLeft(campaign: Campaign, casterId: string, spell: string, held: Holder[]): boolean {
   const resolved = spellMechanicsFor({ spell, userIds: spellAuthorsFor(campaign) });
   const places = placesOf(resolved?.mech);
@@ -100,7 +103,7 @@ function nothingLeft(campaign: Campaign, casterId: string, spell: string, held: 
   );
 }
 
-const GOES_ON = new Set(["storm of vengeance"].map(textKey));
+const GOES_ON = new Set(["storm of vengeance", "mislead", "branding smite"].map(textKey));
 
 // Every condition on the board with its metadata, so each caster counts only
 // what their own casting holds (a condition records its spell and caster,

@@ -30,11 +30,17 @@ const ROAD_LAST: readonly string[] = ["road", "highway", "highroad", "causeway",
 const ROAD_COMPOUND: readonly string[] = ["strasse", "weg"];
 const ROAD_FIRST: readonly string[] = ["route", "chemin", "camino", "carretera", "calzada", "ruta", "strada", "estrada", "caminho", "дорога", "тракт", "road", "weg", "strasse"];
 const ROAD_TO: readonly string[] = ["to", "from", "of", "nach", "naar", "van", "von"];
+// A house beside a road or on it is no road: "The Inn on the Road", "Gasthof am
+// Weg".
+const BESIDE: readonly string[] = ["on", "by", "at", "near", "beside", "off", "am", "an", "bei", "aan", "op", "bij", "у", "на"];
 const FIRST_AS_LAST: readonly string[] = ["road", "weg", "strasse"];
 
 export function isRoadName(name: string): boolean {
   const words = textKey(name).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   const last = words.at(-1) ?? "";
+  if (words.slice(1, -1).some((word) => BESIDE.includes(word))) {
+    return false;
+  }
   if (ROAD_LAST.includes(last) || ROAD_COMPOUND.some((word) => last.length > word.length + 2 && last.endsWith(word))) {
     return true;
   }

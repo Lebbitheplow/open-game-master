@@ -14,8 +14,9 @@
 import { stems } from "../language/language.ts";
 import { containsPhrase, textKey } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
+import { unnumbered } from "./encounter-logic.ts";
 import { parseJsonLeniently } from "./lenient-json.ts";
-import { findQuote, jsonValues } from "./story-evidence-logic.ts";
+import { findQuote, jsonValues, mendCopiedLines } from "./story-evidence-logic.ts";
 
 export type RecordedFight = {
   // The foes as the board named them, one entry each.
@@ -25,7 +26,8 @@ export type RecordedFight = {
   fled: number;
 };
 
-const kindOf = (name: string) => name.trim().replace(/\s*#?\d+$/, "");
+// "Ash Raider 3, spear" is an Ash Raider.
+export const kindOf = (name: string) => unnumbered(name).base;
 
 // "Converted Garrison Soldier (5), Dire Wolf"
 export function foeList(foes: readonly string[]): string {
@@ -109,7 +111,7 @@ export type RecapFault = { wrong: string; shown: string };
 // A checker's findings that hold: the words it objects to stand in the text,
 // and the words it goes by stand in what the text was written from.
 export function parseRecapFaults(raw: string, text: string, sources: string): RecapFault[] {
-  const value = jsonValues(raw).at(-1);
+  const value = jsonValues(mendCopiedLines(raw)).at(-1);
   const line = (content: string) => [{ seq: 0, who: "GM" as const, content }];
   return (Array.isArray(value) ? value : []).flatMap((entry) => {
     const fields = entry && typeof entry === "object" ? (entry as Record<string, unknown>) : {};

@@ -4,7 +4,7 @@ import type { DeclaredIntent } from "@/lib/db/encounter-intents";
 import type { CombatSide } from "@/lib/dm/combat-sides-logic";
 import type { LegendaryState } from "@/lib/dm/legendary-logic";
 import { textKey } from "@/lib/language/text-logic";
-import { spliceIntoOrder } from "@/lib/dm/encounter-logic";
+import { spliceIntoOrder, unnumbered } from "@/lib/dm/encounter-logic";
 import { turnColumns } from "@/lib/dm/turn-rows-logic";
 
 // "Take out of the fight", the pure half (src/lib/dm/fight-removal.ts writes
@@ -321,14 +321,20 @@ export function patchKeptRows(kept: readonly KeptRow[], reverted: readonly KeptR
 
 // A name the fight has given to somebody else since: the next number free.
 export function freeName(name: string, taken: readonly string[]): string {
-  const used = new Set(taken.map(textKey));
-  if (!used.has(textKey(name))) {
+  // The weapon a copy shows is no part of what tells it apart ("Raider 2,
+  // spear" and "Raider 2, club" are both Raider 2), and stays on its name.
+  const bare = (each: string) => {
+    const { base, number } = unnumbered(each);
+    return textKey(number === null ? base : `${base} ${number}`);
+  };
+  const used = new Set(taken.map(bare));
+  if (!used.has(bare(name))) {
     return name;
   }
-  const base = name.replace(/\s+\d+$/, "");
+  const { base, kit } = unnumbered(name);
   for (let number = 2; ; number += 1) {
     if (!used.has(textKey(`${base} ${number}`))) {
-      return `${base} ${number}`;
+      return `${base} ${number}${kit ? `, ${kit}` : ""}`;
     }
   }
 }

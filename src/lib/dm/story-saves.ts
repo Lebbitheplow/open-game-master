@@ -18,6 +18,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
 import { getDmTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy } from "@/lib/db/encounters";
+import { getNpcByName } from "@/lib/db/npcs";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { d20Expression, rollExpression } from "@/lib/dice";
 import { breakConcentration } from "@/lib/dm/concentration";
@@ -180,6 +181,12 @@ export function storyCastOf(campaign: Campaign, sheet: CharacterSheet, spell: st
   const foes = encounter ? names.flatMap((name) => resolveTargetFoe(campaign.id, encounter, name)?.displayName ?? []) : [];
   if (foes.length && mech?.resolution === "save") {
     return { error: `${foes.join(" and ")} ${foes.length === 1 ? "is" : "are"} in the fight: cast it with cast_at_enemy, and the server rolls the save there. Nothing was spent.`, retry: true };
+  }
+  // The dead choose nothing and save against nothing: a spell that asks a save
+  // takes a creature, and a corpse is an object (SRD 5.1).
+  const dead = names.filter((name) => getNpcByName(campaign.id, name)?.state.condition === "dead");
+  if (dead.length) {
+    return { error: `${dead.join(" and ")} ${dead.length === 1 ? "is" : "are"} dead, and ${name} takes living creatures. Nothing was spent.`, refused: "rules" };
   }
   const people = onNpc ? names.map((name) => personNamed(campaign, name)) : everyoneHere(campaign);
   if (mech?.targetTypes?.length && onNpc) {

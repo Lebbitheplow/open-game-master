@@ -57,6 +57,10 @@ describe("a question to the table", () => {
     assert.equal(first, "The column is scattered, not broken.");
     assert.ok(last.endsWith("What does he make of it?"));
   });
+  test("a question the story asks itself stays, whatever the turn ends on", () => {
+    const parts = ["Fresh prints cross the ash. Whose boots are these, so far from the road?", "The door is barred from inside. What do you do?"];
+    assert.deepEqual(withQuestionsOnce(parts), parts);
+  });
   test("one that is still open stays when nothing after it asks", () => {
     const parts = ["The lamp gutters. What does Ode do?", "The wind comes up off the glass."];
     assert.deepEqual(withQuestionsOnce(parts), parts);
@@ -74,6 +78,17 @@ describe("a cut takes the sentence that leaned on it", () => {
   test("a stagger from a blow that is gone goes too", () => {
     const before = "The veteran's blade bites into Isk's arm. He staggers back, bleeding. Behind him the fog closes.";
     assert.equal(withoutOrphans(before, "He staggers back, bleeding. Behind him the fog closes."), "Behind him the fog closes.");
+  });
+  test("a sentence that points at nobody, or tells more than how the blow was taken, stays", () => {
+    for (const next of [
+      "It is raining again.",
+      "Ihr steht vor dem offenen Tor.",
+      "Il y a une porte au nord.",
+      "She points at the north door, which stands open on a stair going down, and says the captain went that way an hour ago.",
+    ]) {
+      assert.equal(withoutOrphans(`The veteran's blade bites into Isk's arm. ${next} The fog closes.`, `${next} The fog closes.`), `${next} The fog closes.`);
+    }
+    assert.equal(withoutOrphans("Die Klinge trifft Isk. Ihr Schwert sinkt. Der Nebel kommt.", "Ihr Schwert sinkt. Der Nebel kommt."), "Der Nebel kommt.");
   });
   test("a paragraph that opened on a pronoun of its own keeps it, and nothing changes without a cut", () => {
     const before = "The gate shuts.\n\nShe waits. The veteran's blade bites into Isk's arm.";

@@ -29,10 +29,12 @@ const { dispatchAdjudication } = await import("../src/lib/dm/invoke-dispatch.ts"
 const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
 const { listSheets } = await import("../src/lib/db/sheets.ts");
 const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
-const { endEncounter, listEnemies } = await import("../src/lib/db/encounters.ts");
+const { endEncounter, listEnemies, patchEnemyHp } = await import("../src/lib/db/encounters.ts");
 const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/battle-maps.ts");
 const { createHomebrewMonster } = await import("../src/lib/bestiary/homebrew-monsters.ts");
 const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
+const { subscribe } = await import("../src/lib/events.ts");
+const { autoEndOnVictory } = await import("../src/lib/dm/enemy-damage.ts");
 const { unnumbered } = await import("../src/lib/dm/encounter-logic.ts");
 const { weaponNamed } = await import("../src/lib/srd/weapons.ts");
 
@@ -147,6 +149,52 @@ await test("the storyteller names the copy it sees, with or without its weapon, 
   assert.notEqual(old.attack, "Scimitar", JSON.stringify(old).slice(0, 300));
 });
 
+await test("a player's line, the board and a hidden copy's secret go by the name without the weapon too", async () => {
+  await start([{ monster: "Ash Raider", count: 3 }]);
+  const [first, second] = side();
+  const { base, number } = unnumbered(second.displayName);
+  const short = `${base} ${number}`;
+  const hero = listSheets(world.campaignId)[0];
+  // Turning the walk down and naming the foe is a turn taken, as it is for a
+  // foe that shows no weapon.
+  world.say("dm", "Who does it fall to?");
+  world.say("player", `I won't move, longsword on ${short}.`, hero);
+  const { playerWord } = await import("../src/lib/dm/player-word.ts");
+  assert.equal(playerWord(world.campaignId, hero.id).declares, true, JSON.stringify(playerWord(world.campaignId, hero.id)));
+  kit.openField();
+  const { handleTeleportToken } = await import("../src/lib/dm/map-tools.ts");
+  const { sheets, sheetsById } = context();
+  const jumped = handleTeleportToken(world.campaign(), JSON.stringify({ token: short, x: 6, y: 8 }), sheets, sheetsById);
+  assert.ok(!jumped.error, `${short} is on the board and could not be moved: ${jumped.error}`);
+  assert.deepEqual([kit.token(second.id).x, kit.token(second.id).y], [6, 8]);
+  // Hidden from the table, it is not named by either name.
+  const { setTokenHidden } = await import("../src/lib/db/battle-maps.ts");
+  const { hiddenFromSeat } = await import("../src/lib/table-delivery.ts");
+  setTokenHidden(kit.token(second.id).id, true);
+  const now = new Date(Date.now() + 1000).toISOString();
+  const seen = JSON.stringify(hiddenFromSeat(world.campaignId, false, [{ type: "text", content: `${short} waits in the reeds. ${second.displayName} draws breath.`, createdAt: now }]));
+  assert.ok(!seen.includes(short), `the table reads of the hidden copy: ${seen}`);
+  const shown = JSON.stringify(hiddenFromSeat(world.campaignId, false, [{ type: "text", content: `${first.displayName} shouts.`, createdAt: now }]));
+  assert.ok(shown.includes(first.displayName), shown);
+});
+
+await test("a spear lying in the scene is a thing to use, though a copy that shows a spear is in the fight", async () => {
+  await start([{ monster: "Ash Raider", count: 6 }]);
+  const armed = side().find((enemy) => enemy.stats.kit.weapon === "Spear");
+  assert.ok(armed);
+  kit.openField();
+  const hero = listSheets(world.campaignId).find((sheet) => sheet.name === "Sword");
+  kit.place(hero.id, 9, 4);
+  kit.place(armed.id, 10, 4);
+  const { order } = world.encounter();
+  kit.saveEncounter({ ...world.encounter(), order: [...order.filter((entry) => entry.characterId === hero.id), ...order.filter((entry) => entry.characterId !== hero.id)] });
+  kit.giveTurn(hero.id);
+  world.say("dm", "A broken spear juts from the mud at your feet.");
+  world.say("player", "I kick the broken spear up into its face.", hero);
+  const out = await call("take_action", { characterId: hero.id, action: "improvise", scene: "the spear", targetEnemyId: armed.id, reason: "kicks the spear into its face", skill: "athletics", damage: "1d10", damageType: "piercing", distanceFt: 5 });
+  assert.equal(out.ok, true, out.error);
+});
+
 await test("reinforcements draw their own, and those already fighting keep what they hold", async () => {
   await start([{ monster: "Ash Raider", count: 2 }]);
   const before = new Map(side().map((enemy) => [enemy.id, enemy.displayName]));
@@ -184,6 +232,64 @@ await test("a prepared fight's named leader holds the prize, whoever the lot gav
     assert.deepEqual(world.encounter().order.filter((entry) => entry.kind === "enemy").map((entry) => entry.name).sort(), raiders.map((enemy) => enemy.displayName).sort());
     close();
   }
+});
+
+await test("the storyteller and every screen are told the copies as the plan left them, not as the lots fell", async () => {
+  const seen = [];
+  const stop = subscribe(world.campaignId, (chunk) => seen.push(chunk), world.owner.id);
+  try {
+    for (let round = 0; round < 5; round += 1) {
+      const template = insertEncounterTemplate({
+        campaignId: world.campaignId,
+        name: `Named ${round}`,
+        enemies: [{ monster: "Ash Raider", count: 4 }],
+        battlefield: "",
+        map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+        notes: "",
+        extras: { leader: { slot: 1 }, ...(round === 4 ? { overrides: [{ slot: 0, name: "Red Mara", hp: 30 }] } : {}) },
+        createdByUserId: world.owner.id,
+      });
+      const ran = await call("run_prepared_encounter", { name: template.name });
+      const rows = side();
+      assert.deepEqual(ran.enemies.map((row) => [row.enemyId, row.name, row.hp]), rows.map((enemy) => [enemy.id, enemy.displayName, `${enemy.currentHp}/${enemy.maxHp}`]), `round ${round}`);
+      const last = seen.filter((chunk) => /^event: encounter_updated$/m.test(chunk)).at(-1);
+      for (const enemy of rows) {
+        assert.ok(last.includes(JSON.stringify(enemy.displayName)), `round ${round}: a screen was never told of ${enemy.displayName}`);
+      }
+      close();
+    }
+  } finally {
+    stop();
+  }
+});
+
+const prizeHolder = () => side().find((enemy) => enemy.stats.kit?.prize);
+await test("the fight won, the storyteller is told of the prize lying with the fallen, however the fight ended", async () => {
+  await start([{ monster: "Ash Raider", count: 3 }]);
+  const holder = prizeHolder();
+  const { base, number } = unnumbered(holder.displayName);
+  // Called off by the storyteller with the others standing: only the fallen's arms are there to take.
+  patchEnemyHp(holder.id, 0, "dead");
+  const ended = await call("end_encounter", { outcome: "enemies_fled" });
+  assert.match(ended.prize ?? "", new RegExp(`^Among the fallen: ${base} ${number}'s longsword,.*grant_item`), JSON.stringify(ended).slice(0, 400));
+  // Won by the last blow, with nobody calling end_encounter.
+  await start([{ monster: "Ash Raider", count: 2 }]);
+  side().forEach((enemy) => patchEnemyHp(enemy.id, 0, "dead"));
+  const { campaign, turn, sheets, sheetsById } = context();
+  assert.match(autoEndOnVictory(campaign, turn, world.encounter(), sheets, sheetsById).prize ?? "", /'s longsword/);
+});
+
+await test("a prize that got away, or a field the party left, is nobody's to find", async () => {
+  await start([{ monster: "Ash Raider", count: 3 }]);
+  const holder = prizeHolder();
+  side().filter((enemy) => enemy.id !== holder.id).forEach((enemy) => patchEnemyHp(enemy.id, 0, "dead"));
+  assert.equal((await call("end_encounter", { outcome: "enemies_fled" })).prize, undefined);
+  await start([{ monster: "Ash Raider", count: 3 }]);
+  patchEnemyHp(prizeHolder().id, 0, "dead");
+  assert.equal((await call("end_encounter", { outcome: "party_fled" })).prize, undefined);
+  await start([{ monster: "Plain Raider", count: 2 }]);
+  side().forEach((enemy) => patchEnemyHp(enemy.id, 0, "dead"));
+  assert.equal((await call("end_encounter", { outcome: "victory" })).prize, undefined);
 });
 
 await test("the storyteller is told nothing new: no field of the fight's result names the kit", async () => {

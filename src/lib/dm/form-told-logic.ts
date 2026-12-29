@@ -11,7 +11,10 @@
 
 import { declaringWords } from "@/lib/dm/player-word-logic";
 import { saysName } from "@/lib/dm/slotless-cast-logic";
+import { unsettled } from "@/lib/dm/typed-feature-logic";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
+
+const SENTENCE = /[^.!?\n]+[.!?]*/g;
 
 // Two beasts named in one line ("not a rat, a wolf"; "wolf or bear?") leave
 // the choice open, but "dire wolf" names no wolf: longer names are taken out
@@ -32,7 +35,9 @@ export function formNamed(words: string, forms: readonly string[], language: Tab
 // Wild Shape is called at this table. `forms`: every beast's name, so one out
 // of reach is told apart; `open`: those this druid may take now.
 export function formAsked(lines: readonly string[], input: { feature: readonly string[]; forms: readonly string[]; open: ReadonlySet<string>; language: TableLanguage }): string | null {
-  const words = declaringWords(lines, input.language);
+  // "If he comes at me I use Wild Shape into a wolf" waits for him.
+  const now = lines.map((line) => (line.match(SENTENCE) ?? []).filter((sentence) => !unsettled(sentence, input.language)).join(" "));
+  const words = declaringWords(now, input.language);
   if (!input.feature.some((name) => saysName(words, name, input.language))) {
     return null;
   }
@@ -41,13 +46,16 @@ export function formAsked(lines: readonly string[], input: { feature: readonly s
 }
 
 const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const SENTENCE = /[^.!?\n]+[.!?]*/g;
 // What a sentence says of a shape that is being left, wished for or refused,
 // not worn.
 const LEAVING = /\b(?:out of|from|sheds?|shedding|leaves?|leaving|no longer|back (?:in)?to (?:her|his|their|its) own|would|could|might|may|can|if|as if|like|not|never|n['’]t|remembers?|recalls?|once|instead of becoming)\b/i;
 
 // Someone else's clause begun before the change.
 const OTHERS = /(?:\b(?:as|while|when|where|until|and|but|before|after)|[;,:])\s+(?:the|an?|his|her|their|its|\p{Lu}\p{L}+)\b/u;
+// Somebody else changed by them, between the verb and "into": "Wren turns the
+// goblin into a wolf" is her Polymorph. "Folds her body into" is her own.
+const SOMEBODY = /\b(?:him|her|it|them|the|an?|one|another|each|his|their|its)\b(?!\s+(?:own\s+)?(?:body|shape|form|frame|limbs|bones|skin|flesh)\b)/iu;
+const NAMED = /\s\p{Lu}/u;
 
 // Where a reply has one of these druids in a beast's shape: who, which beast,
 // and the sentence. English only: the shapes of the phrase are English ones.
@@ -75,7 +83,8 @@ export function formTold(narration: string, druids: readonly { id: string; name:
     // before it: "Wren steps back as the witch turns into a wolf".
     const before = change ? sentence.slice(0, change.index) : "";
     const at = named ? before.search(new RegExp(`\\b${escaped(who.name)}\\b`, "iu")) : 0;
-    const turned = change && at >= 0 && !OTHERS.test(before.slice(at + (named ? who.name.length : 0))) ? change : null;
+    const between = change ? change[0].slice(0, Math.max(0, change[0].search(/\binto\b/iu))) : "";
+    const turned = change && !SOMEBODY.test(between) && !NAMED.test(between) && at >= 0 && !OTHERS.test(before.slice(at + (named ? who.name.length : 0))) ? change : null;
     const hit = own ?? paws ?? turned;
     if (!hit || (LEAVING.test(sentence.slice(0, hit.index + hit[0].length)) && !(turned && /\binstead\b/i.test(turned[0])))) {
       continue;

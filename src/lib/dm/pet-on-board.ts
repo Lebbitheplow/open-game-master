@@ -32,6 +32,43 @@ export function petNamedOn(sheets: readonly CharacterSheet[], wanted: string): s
   return owner ? petRef(owner.id, ref) : null;
 }
 
+// Whether the argument door (arg-coerce.ts doorArgs) lets a pet's name through
+// a list of character ids: an area's, whose handler (aoe-damage.ts) reads it.
+export const petInArea = (tool: string, key: string, ref: string, sheets: readonly CharacterSheet[]): boolean =>
+  tool === "aoe_damage" && key === "characterIds" && petNamedOn(sheets, ref) !== null;
+
+// The tools whose call says "this character's pet" with a field of its own.
+// The two condition tools tell the storyteller of none: the pet's name alone
+// says it, and is written here.
+const PET_FIELD: Readonly<Record<string, readonly [who: string, pet: string]>> = {
+  apply_damage: ["characterId", "petName"],
+  cast_at_player: ["characterId", "petName"],
+  clear_condition: ["characterId", "petName"],
+  enemy_attack: ["targetCharacterId", "targetPet"],
+  heal: ["characterId", "petName"],
+  pet_attack: ["characterId", "petName"],
+  request_roll: ["characterId", "petName"],
+  set_condition: ["characterId", "petName"],
+  take_action: ["characterId", "petName"],
+};
+
+// A call that names a pet where its owner goes, read as the owner and their
+// pet: the board shows it as a figure with a name of its own, and "Ledger"
+// attacked, hurt or healed was answered with a list of the heroes.
+export function petInOwnersPlace(tool: string, args: Record<string, unknown>, sheets: () => readonly CharacterSheet[]): Record<string, unknown> {
+  const [who, pet] = PET_FIELD[tool] ?? [];
+  const said = who ? args[who] : undefined;
+  if (!who || !pet || typeof said !== "string" || !said.trim() || args[pet]) {
+    return args;
+  }
+  const party = sheets();
+  if (party.some((sheet) => sheet.id === said.trim() || textKey(sheet.name) === textKey(said))) {
+    return args;
+  }
+  const found = petOfRef(petNamedOn(party, said) ?? "");
+  return found ? { ...args, [who]: found.owner.id, [pet]: found.pet.name } : args;
+}
+
 // Its bond's own size (a drake grown by Bond of Fang and Scale), else its
 // form's: a dire wolf fills four squares at its ranger's side as at a foe's.
 export const petSize = (pet: Pick<SheetPet, "size" | "form">): string => (pet.size ?? findShapeForm(pet.form)?.size ?? "Medium").toLowerCase();

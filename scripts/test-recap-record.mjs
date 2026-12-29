@@ -58,6 +58,7 @@ const PLAY = "The converted garrison soldiers break from the fires and come at t
   ]), RECAP2, CHAPTER4);
   assert.deepEqual(found.map((fault) => fault.wrong), ["You pulled Captain Ibbeth from the jars"], "both quotes have to stand where they are said to");
   assert.deepEqual(parseRecapFaults("[]", RECAP2, CHAPTER4), []);
+  assert.equal(parseRecapFaults('[{"wrong": "she says "it is done" and leaves", "shown": "she says "not yet" and stays"}]', 'At dawn she says "it is done" and leaves.', 'At dawn she says "not yet" and stays.').length, 1, "speech copied with its marks unescaped");
   assert.deepEqual(parseRecapFaults("The recap is fine.", RECAP2, CHAPTER4), []);
   assert.match(correctionLines([YARD], found, ["Brother Aldwin"]), /^- Missing: A fight of 6 rounds[^\n]*\n- Wrong: "You pulled Captain Ibbeth from the jars"\. What happened: "found Captain Ibbeth alive[^\n]*\n- Wrong: Brother Aldwin\./);
   assert.equal(withoutFaults(RECAP2, found), "Underneath the Halfway Cistern you bound every voice in the chamber with a truth-oath, and Sennar Vok spoke plainly.");

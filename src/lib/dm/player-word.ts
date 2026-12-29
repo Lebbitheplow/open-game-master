@@ -13,6 +13,7 @@
 // A person at the console keeps a free hand, as with every correction
 // (src/lib/dm/enemy-turn-order.ts is the same rule for enemies).
 
+import { calledNames } from "@/lib/dm/encounter-logic";
 import type { CampaignMessage } from "@/lib/db/messages";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getCampaignById } from "@/lib/db/campaigns";
@@ -143,7 +144,7 @@ export function playerWord(campaignId: string, characterId: string, until?: stri
   const fight = encounter && encounter.kind !== "scene" ? encounter : null;
   const sheet = getSheetById(characterId);
   const names = [
-    ...(fight ? listEnemies(fight.id).filter((enemy) => enemy.status === "alive").map((enemy) => enemy.displayName) : []),
+    ...(fight ? listEnemies(fight.id).filter((enemy) => enemy.status === "alive").flatMap((enemy) => calledNames(enemy.displayName)) : []),
     ...(sheet?.spellcasting ? [...sheet.spellcasting.prepared, ...sheet.spellcasting.known, ...sheet.spellcasting.cantrips] : []),
   ];
   const text = lines.filter((line) => !line.intent?.card).map((line) => line.content).join("\n\n");

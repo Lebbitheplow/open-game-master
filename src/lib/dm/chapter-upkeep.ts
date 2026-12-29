@@ -40,7 +40,7 @@ import {
   spanTokensFor,
   transcriptBudgetTokens,
 } from "@/lib/dm/chapter-summary-logic";
-import { recordBlock, type StretchRecord } from "@/lib/dm/recap-record-logic";
+import { kindOf, recordBlock, type StretchRecord } from "@/lib/dm/recap-record-logic";
 import { fightTold, stretchRecord, trueToRecord } from "@/lib/dm/recap-record";
 import { passageLines, playSince } from "@/lib/dm/story-evidence";
 import { stripMilestoneBlock } from "@/lib/dm/compaction";
@@ -175,7 +175,7 @@ async function writeChapterSummary(
   const parsed = parseChapterJson(reply, chapter.index);
   if (parsed.summary.trim()) {
     const told = playSince(campaignId, chapter.seqStart, seqEnd);
-    const foes = [...new Set(record.fights.flatMap((fight) => fight.foes.map((foe) => foe.replace(/\s*\d+$/, ""))))];
+    const foes = [...new Set(record.fights.flatMap((fight) => fight.foes.map(kindOf)))];
     const passages = passageLines(foes, told.filter((line) => line.who === "GM"), campaign, { passageChars: 500, totalChars: 5_000, perStep: 4 });
     parsed.summary = await trueToRecord(campaign, parsed.summary, {
       owed: record.fights,

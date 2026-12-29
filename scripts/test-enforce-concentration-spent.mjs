@@ -65,6 +65,22 @@ await test("The last held creature's death ends it; one of two dying does not.",
   assert.equal(keeps(world, sheets[0].id), null);
 });
 
+await test("What outlasts its first blow holds on: Mislead's double after its bard is seen, Branding Smite's glow after the hit.", async () => {
+  for (const [who, spell, level] of [[{ name: "Lark", ...caster("bard", "cha", ["Mislead"], [], 17) }, "Mislead", 5], [{ name: "Aldis", ...caster("paladin", "cha", ["Branding Smite"], [], 17) }, "Branding Smite", 2]]) {
+    const { world, sheets, enemies } = await table([who], 1, { ac: 5, maxHp: 100, currentHp: 100 });
+    const cast = await world.invoke("cast_buff", { characterId: sheets[0].id, spell, level });
+    assert.equal(cast.ok, true, cast.error);
+    world.clearDice();
+    holdTurn(world, sheets[0].id);
+    world.dice(15, 1, 1, 1);
+    const hit = await world.invoke("pc_attack", { characterId: sheets[0].id, targetEnemyId: enemies[0].id, weapon: "Unarmed Strike" });
+    world.clearDice();
+    assert.equal(hit.ok, true, hit.error);
+    assert.deepEqual(world.sheet(sheets[0].id).conditions, [], `${spell}'s own mark is spent by the blow`);
+    assert.equal(keeps(world, sheets[0].id), spell);
+  }
+});
+
 await test("One casting shared out a creature a call keeps its concentration while a share is left to spend.", async () => {
   const { world, sheets, enemies } = await table([WIZARD], 2, HUMAN);
   world.dice(20, 1);

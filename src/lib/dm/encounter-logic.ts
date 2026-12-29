@@ -353,6 +353,13 @@ export function copyNamed(displayName: string, wanted: string): boolean {
   return Boolean(kit) && textKey(number === null ? base : `${base} ${number}`) === wanted;
 }
 
+// Every name a creature is called by, its whole name first: a copy that shows
+// its weapon is "Goblin 3" too, in a player's line, the narration and a call.
+export function calledNames(displayName: string): [string, ...string[]] {
+  const { base, number, kit } = unnumbered(displayName);
+  return kit ? [displayName, number === null ? base : `${base} ${number}`] : [displayName];
+}
+
 // Names for combatants joining ones already there (issue 98). Creatures of
 // one kind are numbered as one run however they arrived: two Hunters and a
 // third who comes later are Hunter 1, 2 and 3, not "Hunter 1", "Hunter 2"

@@ -380,7 +380,9 @@ await test("aoe_damage by a character's spell: one damage roll \"on\" every crea
 
   // The priest's turn: Flame Strike, whose dice are of two types. 4d6 fire,
   // 4d6 radiant, then the creature's d20 and the character's. Each roll says
-  // its type, which tells the two apart: "Flame Strike (fire) on ...".
+  // its type, which tells the two apart: "Flame Strike (fire) on ...". The orc
+  // has walked off: beside the goblin the cylinder would hold it too.
+  kit.place(orc.id, 14, 2);
   kit.giveTurn(priest.id);
   const strike = await rolled(world, [...new Array(4).fill(2), ...new Array(4).fill(5), 1, 1], () => world.invoke("aoe_damage", { casterCharacterId: priest.id, spell: "Flame Strike", level: 5, enemyIds: [goblin.id], characterIds: [aria.id] }));
   assert.deepEqual(kinds(strike.made), ["damage", "damage", "saving_throw", "saving_throw"]);

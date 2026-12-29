@@ -37,6 +37,7 @@ import { doorArgs, type DoorField } from "@/lib/dm/arg-coerce";
 import { mendedArguments } from "@/lib/dm/known-ids";
 import { sideAllyInList } from "@/lib/dm/cast-buff-allies";
 import { namesEveryone } from "@/lib/dm/party-split-logic";
+import { petInArea } from "@/lib/dm/pet-on-board";
 import { listSheets } from "@/lib/db/sheets";
 import { ownTurnOf } from "@/lib/dm/held-turn";
 import { generateImageTool } from "@/lib/image-tool";
@@ -685,7 +686,7 @@ export function modelCallArguments(
   return doorArgs(mendedArguments(campaign.id, rawArguments, sheets), {
     ...toolFields(campaign, name),
     sheets,
-    alsoNames: (key, ref, args) => sideAllyInList(campaign.id, name, key, ref, args) || namesEveryone(name, key, ref),
+    alsoNames: (key, ref, args) => sideAllyInList(campaign.id, name, key, ref, args) || petInArea(name, key, ref, sheets) || namesEveryone(name, key, ref),
     whoseTurn: actor ? `It is ${actor.name}'s turn.` : "",
     unlisted: name === "cast_buff" ? NPC_CAST : "",
   });

@@ -352,12 +352,15 @@ const STATED_KINDS: ReadonlyArray<[ReadonlySet<string>, CreatureType]> = [
 ];
 // Where the noun ends and what is said of it begins.
 const NOUN_ENDS = /[,;:.()]|\s[-\u2013\u2014]\s|\b(?:of|from|by|in|on|at|with|without|who|whose|which|that|made|built|grown|bound|sworn|to|for|and)\b/i;
+// What a kind did to the subject, which is no kind of its own: a demon-haunted
+// duchess, a vampire-bitten squire.
+const DONE_TO = /\p{L}+-\p{L}*(?:ed|bitten|born|bound|ridden|stricken|sworn)(?!\p{L})/giu;
 // What follows the kind and is a person all the same: a demon hunter, a
 // dragon cultist. A knight or a captain who is undead stays undead.
 const PERSON_OF = new Set(["hunter", "slayer", "cultist", "priest", "priestess", "worshipper", "summoner", "master", "mistress", "keeper", "tamer", "rider", "binder", "maker", "scholar"]);
 
 export function statedKind(description: string): CreatureType | null {
-  const noun = description.trim().split(NOUN_ENDS)[0].toLowerCase().split(/[^\p{L}]+/u).filter(Boolean);
+  const noun = description.replace(DONE_TO, " ").trim().split(NOUN_ENDS)[0].toLowerCase().split(/[^\p{L}]+/u).filter(Boolean);
   if (noun.some((word) => PERSON_OF.has(word))) {
     return null;
   }
