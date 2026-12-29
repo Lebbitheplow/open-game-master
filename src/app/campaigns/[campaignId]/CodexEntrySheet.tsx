@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Sheet } from "@/components/ui/Sheet";
 import { cn } from "@/lib/cn";
 import { readLoad, readWrite } from "@/lib/load-state";
+import { SayLine } from "@/components/SayLine";
 import { useT } from "@/lib/locale";
 import type { CodexDetail, CodexLink } from "@/lib/codex/codex";
 import type { CodexKind } from "@/lib/codex/codex-logic";
@@ -171,6 +172,7 @@ export function CodexEntrySheet({
                 className={cn("shrink-0 border border-amber-500/30 object-cover", shown.kind === "person" ? "size-20 rounded-full" : "h-20 w-32 rounded-lg")}
               />
               <div className="min-w-0 space-y-1">
+                <SayLine say={shown.say} />
                 <p className="text-xs text-stone-400">
                   {shown.kind === "person" ? t("Person") : t("Place")}
                   {shown.subtitle ? ` · ${shown.kind === "place" ? t("Part of {place}", { place: shown.subtitle }) : shown.subtitle}` : ""}

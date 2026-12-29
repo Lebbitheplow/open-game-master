@@ -343,7 +343,7 @@ export function applyApproval(approval: number, delta: number): number {
 
 // The old per-character NPC bond was a -3..+3 score; this is the conversion
 // the one-time backfill uses so an existing grudge or friendship arrives on
-// the new meter at the tier it always meant (src/lib/db/core.ts).
+// the new meter at the tier it always meant (src/lib/db/schema).
 export function approvalFromBond(score: number): number {
   return Math.max(APPROVAL_MIN, Math.min(APPROVAL_MAX, Math.round(score) * 15));
 }

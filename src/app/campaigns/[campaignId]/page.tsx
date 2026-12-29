@@ -11,6 +11,8 @@ import { Suspense, lazy, use, useCallback, useEffect, type ComponentProps } from
 import { useCampaignStream, type CampaignState } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import { ContentScopeProvider } from "@/lib/content-scope";
 import { StoryLanguageProvider } from "@/app/campaigns/[campaignId]/story-language";
+import { LanguageBooksProvider } from "@/components/language-books";
+import { readingKey } from "@/lib/language/understands-logic";
 import { CalendarReadingProvider } from "@/lib/dm/calendar-reading";
 import { useCoversBackdrop } from "@/lib/backdrop-cover";
 import { pushView, replaceView } from "@/lib/navigation";
@@ -124,7 +126,7 @@ export default function CampaignPage({
   // Every content request made at this table is its own (src/lib/content-scope.tsx).
   return (
     <ContentScopeProvider campaignId={campaignId}>
-      <CalendarReadingProvider calendar={state.campaign?.clock.calendar}><StoryLanguageProvider state={state}>
+      <CalendarReadingProvider calendar={state.campaign?.clock.calendar}><StoryLanguageProvider state={state}><LanguageBooksProvider campaignId={campaignId} reading={readingKey(state.sheets, state.me.id)}>
       {state.clockNotices.length ? (
         <Suspense fallback={null}>
           <ClockNotices campaignId={campaignId} notices={state.clockNotices} onDismiss={dismissClockNotice} />
@@ -150,7 +152,7 @@ export default function CampaignPage({
           }}
         />
       </Suspense>
-      </StoryLanguageProvider></CalendarReadingProvider></ContentScopeProvider>
+      </LanguageBooksProvider></StoryLanguageProvider></CalendarReadingProvider></ContentScopeProvider>
   );
 }
 

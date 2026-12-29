@@ -18,7 +18,7 @@ const { insertKnownLocation, listLocations } = await import("../src/lib/db/locat
 const { insertLoreEntry } = await import("../src/lib/db/lore.ts");
 const { insertFaction } = await import("../src/lib/db/factions.ts");
 const { createCrossing, createRealm, listCrossings, listRealms } = await import("../src/lib/db/realms.ts");
-const { getOverworld } = await import("../src/lib/db/overworld.ts");
+const { getOverworld, paintOverworldKingdoms, setOverworldKingdom } = await import("../src/lib/db/overworld.ts");
 const { planContentImport, runContentImport } = await import("../src/lib/db/content-import.ts");
 const { drawsFrom } = await import("../src/lib/db/campaign-workshops.ts");
 
@@ -38,6 +38,11 @@ const deep = createRealm(shopB, { name: "The Glass Deep", kind: "plane", discove
 insertKnownLocation({ campaignId: shopB, name: "The Mirror Gate", realmId: deep.id });
 const mapB = getOverworld(shopB);
 getOverworld(shopB, deep.id);
+// A kingdom on each land of B (issue 1590); A has none.
+for (const [name, realmId] of [["The Salt Crown", ""], ["The Mirror Court", deep.id]]) {
+  setOverworldKingdom(shopB, { name }, realmId);
+  paintOverworldKingdoms(shopB, { strokes: [{ x: 5, y: 5, kingdom: "A", radius: 2 }], sea: true }, realmId);
+}
 createCrossing(shopB, { kind: "portal", fromRealm: "", toRealm: deep.id, fromPlace: "Saltreach", toPlace: "The Mirror Gate", requirement: "a shard of the glass" });
 insertLoreEntry({ campaignId: shopB, category: "history", title: "The tide war", body: "Everyone on the coast remembers it.", tags: [] });
 const deepLore = insertLoreEntry({ campaignId: shopB, category: "magic", title: "Reflections", body: "In the Deep, a reflection walks on its own.", tags: [] });
@@ -88,6 +93,9 @@ await test("Imported, it lands beside the first: the home map is untouched and t
   assert.equal(deepHere?.kind, "plane");
   assert.equal(places.find((place) => place.name === "The Mirror Gate")?.realmId, deep.id);
   assert.ok(getOverworld(table, deep.id).terrain, "the plane's map came too");
+  assert.deepEqual(coastMap.kingdoms, getOverworld(shopB).kingdoms, "the coast keeps its kingdoms");
+  assert.equal(getOverworld(table, deep.id).kingdoms.list[0]?.name, "The Mirror Court");
+  assert.equal(getOverworld(table).kingdoms.grid, "", "the first land gained no kingdom");
   const ways = listCrossings(table);
   assert.equal(ways.length, 1);
   assert.deepEqual([ways[0].kind, ways[0].fromRealm, ways[0].toRealm, ways[0].requirement], ["portal", coast.id, deep.id, "a shard of the glass"]);

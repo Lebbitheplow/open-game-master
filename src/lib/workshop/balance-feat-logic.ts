@@ -57,6 +57,7 @@ function wordBenefits(desc: string): number {
 const EFFECT_WORTH: Record<string, (effect: Data) => number> = {
   ac_bonus: (effect) => 0.7 * Number(effect.amount ?? 1),
   ac_unarmored: (effect) => 0.5 * Number(effect.amount ?? 1),
+  ac_base: (effect) => 0.5 * Math.max(0, Number(effect.base ?? 13) - 13),
   save_bonus: (effect) => 0.5 * Number(effect.amount ?? 1),
   resistance: (effect) => 0.35 * (Array.isArray(effect.types) ? effect.types.length : 1),
   immunity: (effect) => 0.6 * (Array.isArray(effect.types) ? effect.types.length : 1),

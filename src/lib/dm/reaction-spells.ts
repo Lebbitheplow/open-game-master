@@ -316,6 +316,8 @@ export function reactionSpell(ctx: Ctx, spellName: string): ToolResult {
     reaction: spellName,
     spent,
     ...(cast.droppedConcentration ? { droppedConcentration: cast.droppedConcentration } : {}),
+    // A weapon put away to free a hand for the casting (cast-guard.ts).
+    ...(cast.stowed ? { stowed: cast.stowed } : {}),
     note: `${spellName} is cast; its effect is the spell's text.`,
   };
 }

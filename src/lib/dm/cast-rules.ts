@@ -201,6 +201,14 @@ export function grantedCastOf(sheet: Caster, spell: string, facts: SpellFacts | 
   // the free use never was). The class's slots cast it once the use is gone.
   const grant = grantedCastFor(grantSheet(sheet), names);
   const uses = grant ? grantUses(sheet.resources, grant) : null;
+  if (grant?.slot === "free" && !uses && !grant.ritualOnly && !grant.note && (facts?.level ?? 0) > 0) {
+    // "at will, without expending a spell slot": an invocation's spell the
+    // warlock has on a list as well (a multiclass wizard's mage armor) cost
+    // them a slot every time. "On yourself" holds the free casting alone: the
+    // slot still casts it on anyone.
+    const { selfOnly, ...free } = grant;
+    return { ...free, slotsToo: true, ...(selfOnly ? { freeLimit: { selfOnly: true, words: "on themselves" } } : {}) };
+  }
   return grant?.slot === "free" && uses && uses.left > 0 ? { ...grant, slotsToo: true } : null;
 }
 
@@ -346,7 +354,7 @@ export function casterStateProblem(sheet: Caster): ToolError | null {
 
 // ---- components ----
 
-const MUTE = ["silenced", "gagged", "muted"];
+export const MUTE = ["silenced", "gagged", "muted"];
 
 // How many of the caster's two hands are busy. A hand is busy when it holds
 // the shield the character wears or a weapon marked as equipped on the sheet.
@@ -375,7 +383,14 @@ export function grappleHandsProblem(sheet: Parameters<typeof handsBusy>[0] & { n
 // as an emblem), which makes the shield hand the hand for a material.
 const EMBLEM_BEARERS = new Set(["cleric", "paladin"]);
 
-export function componentProblem(sheet: Caster, facts: SpellFacts | null): ToolError | null {
+// `handsFree`: the hands are no obstacle to this casting. Outside a fight
+// nobody walks about with a drawn hammer and a raised shield, and a caster
+// who does just puts one away; in a fight a weapon goes back on the belt
+// with the turn's free object interaction, which the cast guard spends
+// (cast-guard.ts, weaponToStow below). Arc run F67, F81: Guidance was
+// refused on the stairs for a hammer and a shield, the action lost, and the
+// refusal pointed at the sheet.
+export function componentProblem(sheet: Caster, facts: SpellFacts | null, options: { handsFree?: boolean } = {}): ToolError | null {
   if (!facts) {
     return null;
   }
@@ -386,7 +401,7 @@ export function componentProblem(sheet: Caster, facts: SpellFacts | null): ToolE
   if (!facts.somatic && !facts.material) {
     return null;
   }
-  if (handsBusy(sheet) < 2) {
+  if (options.handsFree || handsBusy(sheet) < 2) {
     return null;
   }
   // War Caster frees the gestures only; a material is still handled by a
@@ -417,10 +432,20 @@ export function componentProblem(sheet: Caster, facts: SpellFacts | null): ToolE
 // cards both ask this, so a card is never shut on a component the cast does
 // not need: the Hand read the printed components, and shut every spell of a
 // level 20 druid with both hands full though Archdruid casts them.
-export function castComponents(sheet: Caster, facts: SpellFacts | null, grant: GrantedCast | null, extras?: SubclassExtras): { facts: SpellFacts | null; problem: ToolError | null } {
+export function castComponents(sheet: Caster, facts: SpellFacts | null, grant: GrantedCast | null, extras?: SubclassExtras, options: { handsFree?: boolean } = {}): { facts: SpellFacts | null; problem: ToolError | null } {
   const cast = componentsAsCast(sheet, facts, grant, extras);
   // A beast's body provides no material (mt-srd-druid.ts, Beast Spells).
-  return { facts: cast, problem: beastShapeMaterialProblem(sheet, cast) ?? componentProblem(sheet, cast) ?? focusRefusal(sheet, cast) };
+  return { facts: cast, problem: beastShapeMaterialProblem(sheet, cast) ?? componentProblem(sheet, cast, options) ?? focusRefusal(sheet, cast) };
+}
+
+// The weapon a caster with both hands full puts away to cast: the last
+// weapon row in hand, so beside a shield it is the weapon (a shield takes an
+// action to lower) and of two weapons the second. Null when a hand is free.
+export function weaponToStow(sheet: Pick<Caster, "equipment" | "proficiencies" | "class" | "level" | "features" | "classes" | "abilities" | "conditions">): EquipmentItem | null {
+  if (handsBusy(sheet) < 2) {
+    return null;
+  }
+  return sheet.equipment.findLast((item: EquipmentItem) => item.equipped === true && matchWeapon(item) !== null) ?? null;
 }
 
 // Silence around a caster (SRD 5.1: "Casting a spell that includes a verbal
@@ -673,13 +698,15 @@ const SHARES = "cast-shares";
 // dice. One an item paid for names the item (a Ring of Spell Storing's Scorching
 // Ray): its later rays are no casting of the holder's own (cast-guard.ts).
 // `rollSecond` is how much of that roll a two-type spell's second type is, so
-// a later creature's resistance meets the same split.
-export type OpenCast = { spell: string; slotLevel: number | null; left: number; caught?: string[]; roll?: number; item?: string; rollSecond?: number };
+// a later creature's resistance meets the same split. `damageType` is the type
+// the casting was given in place of the spell's own (Transmuted Spell, Awakened
+// Spellbook), dealt by its later rays too.
+export type OpenCast = { spell: string; slotLevel: number | null; left: number; caught?: string[]; roll?: number; item?: string; rollSecond?: number; damageType?: string };
 
 export function openCastOf(budget: TurnBudget | null, spell: string): OpenCast | null {
   const wanted = textKey(spell);
   for (const entry of budget?.oncePerTurn ?? []) {
-    const [tag, name, slot, left, caught, roll, item, rollSecond] = entry.split("|");
+    const [tag, name, slot, left, caught, roll, item, rollSecond, damageType] = entry.split("|");
     if (tag === SHARES && name === wanted && Number(left) > 0) {
       return {
         spell: wanted,
@@ -689,6 +716,7 @@ export function openCastOf(budget: TurnBudget | null, spell: string): OpenCast |
         ...(roll && roll !== "-" ? { roll: Number(roll) } : {}),
         ...(item ? { item } : {}),
         ...(rollSecond ? { rollSecond: Number(rollSecond) } : {}),
+        ...(damageType ? { damageType } : {}),
       };
     }
   }
@@ -705,7 +733,7 @@ export function withOpenCast(budget: TurnBudget, open: OpenCast): TurnBudget {
     ...budget,
     oncePerTurn:
       open.left > 0
-        ? [...kept, [SHARES, wanted, open.slotLevel ?? "-", open.left, (open.caught ?? []).join(","), open.roll ?? "-", ...(open.item || open.rollSecond !== undefined ? [(open.item ?? "").replace(/\|/g, "")] : []), ...(open.rollSecond !== undefined ? [open.rollSecond] : [])].join("|")]
+        ? [...kept, [SHARES, wanted, open.slotLevel ?? "-", open.left, (open.caught ?? []).join(","), open.roll ?? "-", (open.item ?? "").replace(/\|/g, ""), open.rollSecond ?? "", open.damageType ?? ""].join("|").replace(/\|+$/, "")]
         : kept,
   };
 }

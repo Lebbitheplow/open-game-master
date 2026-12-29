@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import type { CampaignMessage } from "@/lib/db/messages";
 import { odmLocaleHeaders, useT } from "@/lib/locale";
+import { hear } from "@/lib/language/spoken-logic";
 import { isStoryText, shownWords, translatedLines, type ShownWords } from "@/lib/story-language-logic";
 import { useStorySeat, useTranslationStage } from "@/app/campaigns/[campaignId]/story-language";
 
@@ -18,6 +19,10 @@ export type Shown = {
   // `text` is the table's own words: what the GM's memory, a lore check and
   // an edit go by.
   isTable: boolean;
+  // What may be read by the whole table of `text`: the same, but for a line
+  // said in a language only some of the heroes follow
+  // (src/lib/language/spoken-logic.ts). What is shared goes by it.
+  open: string;
   words: ShownWords;
   turned: boolean;
   turn: () => void;
@@ -29,10 +34,12 @@ export function useShownWords(message: CampaignMessage): Shown {
   const [turned, setTurned] = useState(false);
   const words = shownWords(message, { locale, userId });
   const now = turned && words.other ? words.other : words;
-  const isTable = now.version === "table";
+  const text = hear(now.text, message.heard);
+  const isTable = now.version === "table" && text === now.text;
   return {
-    text: now.text,
-    lines: isTable ? message.speech : translatedLines(message.content, now.text, message.speech ?? []),
+    text,
+    open: now.text,
+    lines: isTable ? message.speech : translatedLines(message.content, text, message.speech ?? []),
     isTable,
     words,
     turned: turned && Boolean(words.other),
@@ -47,8 +54,8 @@ export function useShownMessages(messages: CampaignMessage[]): CampaignMessage[]
   return useMemo(
     () =>
       messages.map((message) => {
-        const { text } = shownWords(message, { locale, userId });
-        return text === message.content ? message : { ...message, content: text };
+        const text = hear(shownWords(message, { locale, userId }).text, message.heard);
+        return text === message.content ? message : { ...message, content: text, speech: translatedLines(message.content, text, message.speech ?? []) };
       }),
     [messages, locale, userId],
   );

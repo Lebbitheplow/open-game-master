@@ -57,6 +57,10 @@ export type SpellZone = {
   // where its caster chose strikes from there on the casting turn; one the
   // server placed may still be set down beside the target (issue 659).
   named?: boolean;
+  // Heightened Spell paid for an area that caught nobody as it was cast: the
+  // first creature to save against it does so at disadvantage
+  // (src/lib/dm/mt-srd-metamagic.ts), and the area holds it no more.
+  heightened?: boolean;
   // A trap the GM set on the board (src/lib/dm/set-traps.ts): no player's
   // board draws it until a character notices it.
   hidden?: boolean;
@@ -132,6 +136,7 @@ export function normalizeSpellZones(raw: unknown, width: number, height: number)
       ...(int(source.dealt) ? { dealt: int(source.dealt) as number } : {}),
       ...(Object.keys(struck).length ? { struck } : {}),
       ...(source.named === true ? { named: true } : {}),
+      ...(source.heightened === true ? { heightened: true } : {}),
       ...(source.hidden === true ? { hidden: true } : {}),
       ...(typeof source.seenThroughBy === "string" && source.seenThroughBy ? { seenThroughBy: source.seenThroughBy.slice(0, 80) } : {}),
     });

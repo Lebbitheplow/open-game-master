@@ -9,8 +9,10 @@ import { featFactsFor, spellFactsFor, subclassIsOffered } from "@/lib/characters
 import { matchGear } from "@/lib/srd/adventuring-gear";
 import { normalizeHomebrewData } from "@/lib/homebrew/gear";
 import { renamerOf, renameSheetRefs, type SheetRefKind, type SheetRenamer } from "@/lib/homebrew/sheet-refs";
-import { renameHomebrewDataRefs, renameMonsterStatsSpells } from "@/lib/homebrew/data-refs";
+import { renameHomebrewDataRefs, renameMonsterStatsLanguages, renameMonsterStatsSpells } from "@/lib/homebrew/data-refs";
+import { isPublishedLanguage } from "@/lib/homebrew/language-data";
 import { renamePrepRefs } from "@/lib/db/prep-refs";
+import { renameSpokenLanguage } from "@/lib/language/spoken-words";
 import { textKey } from "@/lib/language/text-logic";
 import { zoneKey } from "@/lib/battlemap/zones-spells";
 import { SET_TRAP } from "@/lib/battlemap/zones-gear";
@@ -37,7 +39,8 @@ import { renameSummoned } from "@/lib/homebrew/feature-action-data";
 //     ahead of them in that order keeps one of that name, which answered
 //     there first;
 //   - the author's own entries that name it (a subclass's spells, an item's
-//     spells, a monster's spells, a background's kit).
+//     spells, a monster's spells, a background's kit, the languages any of
+//     them speaks).
 //
 // A name the books publish is never carried: the published entry answered
 // to it all along, and it still does.
@@ -47,7 +50,7 @@ export type RenameCarried = { characters: number; entries: number; prep: number 
 const NOTHING: RenameCarried = { characters: 0, entries: 0, prep: 0 };
 
 const sheetKind = (kind: HomebrewEntry["kind"]): SheetRefKind | null =>
-  kind === "archetype" || kind === "spell" || kind === "feat" || kind === "item" ? kind : kind === "hazard" ? "item" : null;
+  kind === "archetype" || kind === "spell" || kind === "feat" || kind === "item" || kind === "language" ? kind : kind === "hazard" ? "item" : null;
 
 // Whether the books answer to the old name before any workshop entry does.
 function published(entry: HomebrewEntry, name: string, settings: GameSettings | null): boolean {
@@ -60,6 +63,8 @@ function published(entry: HomebrewEntry, name: string, settings: GameSettings | 
       return subclassIsOffered(String(entry.data.classSlug ?? ""), name);
     case "item":
       return isPublishedGearName(name) || matchGear(name) !== null;
+    case "language":
+      return isPublishedLanguage(name);
     case "monster":
       return resolveMonster(name, settings ?? ({} as GameSettings)) !== null;
     default:
@@ -129,6 +134,7 @@ function carrySheets(campaignId: string, rename: SheetRenamer, entry: HomebrewEn
       equipment: json("equipment_json", []),
       featChoices: json("feat_choices_json", undefined),
       extraFeats: json("extra_feats_json", undefined),
+      proficiencies: json("proficiencies_json", undefined),
       concentratingOn: typeof row.concentrating_on === "string" ? row.concentrating_on : null,
     };
     const out = renameSheetRefs(sheet, rename);
@@ -154,6 +160,9 @@ function carrySheets(campaignId: string, rename: SheetRenamer, entry: HomebrewEn
       nowIso(),
       String(row.id),
     );
+    if (entry.kind === "language" && next.proficiencies) {
+      db.prepare(`UPDATE character_sheets SET proficiencies_json = ? WHERE id = ?`).run(JSON.stringify(next.proficiencies), String(row.id));
+    }
     if (meta.changed) db.prepare(`UPDATE character_sheets SET condition_meta_json = ? WHERE id = ?`).run(JSON.stringify(meta.value), String(row.id));
     if (summon.changed) db.prepare(`UPDATE character_sheets SET summon_json = ? WHERE id = ?`).run(JSON.stringify(summon.value), String(row.id));
     changedIds.push(String(row.id));
@@ -237,14 +246,14 @@ function carry(userId: string, before: HomebrewEntry, to: string): { carried: Re
 
   // The author's own entries that name it.
   let classesCarried = false;
-  if ((before.kind === "spell" || before.kind === "item") && answeredFor([userId], userId, before, from)) {
+  if ((before.kind === "spell" || before.kind === "item" || (before.kind === "language" && !published(before, from, null))) && answeredFor([userId], userId, before, from)) {
     const rename2 = renamerOf([{ kind: before.kind, from, to }]);
     for (const other of listHomebrew(userId, undefined, { archived: true })) {
       if (other.id === before.id) continue;
       const out =
         other.kind === "monster"
           ? (() => {
-              const stats = renameMonsterStatsSpells(other.data.stats, rename2);
+              const stats = before.kind === "language" ? renameMonsterStatsLanguages(other.data.stats, [{ from, to }]) : renameMonsterStatsSpells(other.data.stats, rename2);
               return { data: stats.changed ? { ...other.data, stats: stats.stats } : other.data, changed: stats.changed };
             })()
           : renameHomebrewDataRefs(other.kind, other.data, rename2);
@@ -287,8 +296,11 @@ function carry(userId: string, before: HomebrewEntry, to: string): { carried: Re
         carried.characters += 1;
       }
     }
-    if (before.kind === "monster" || before.kind === "item") {
+    if (before.kind === "monster" || before.kind === "item" || before.kind === "language") {
       carried.prep += renamePrepRefs(table.id, { [before.kind]: new Map([[textKey(from), to]]) });
+    }
+    if (before.kind === "language") {
+      renameSpokenLanguage(table.id, from, to);
     }
     if (before.kind === "hazard") {
       carried.prep += carrySetTraps(table.id, from, to) + carryEnemyTrapHolds(table.id, from, to);

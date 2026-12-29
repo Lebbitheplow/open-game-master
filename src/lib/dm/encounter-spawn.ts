@@ -25,7 +25,8 @@ import { storedRace } from "@/lib/npc-race";
 import { GENDERS, type Gender } from "@/lib/gender";
 import { pickedGender } from "@/lib/actor-sex-logic";
 import { synthesizeStats } from "@/lib/bestiary/synthesize";
-import { encounterCeiling, evaluateEncounter } from "@/lib/srd/encounter-math";
+import { madeUpFoeStats } from "@/lib/bestiary/made-up-foe";
+import { encounterCeiling, evaluateEncounter, fitWords } from "@/lib/srd/encounter-math";
 import { nameArrivals, spliceIntoOrder, unnumbered } from "@/lib/dm/encounter-logic";
 import { findSpawnTiles } from "@/lib/battlemap/tactics";
 import { occupiedTiles } from "@/lib/battlemap/view";
@@ -41,6 +42,8 @@ import { argumentsRefusal, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { fieldSheetFoes, sheetFoesByName, type SheetFoe, type SheetFoeEntry } from "@/lib/dm/sheet-foes";
 import { castMemberNamed, fieldsByName, fitStandIns, fittedLine, unknownMonsterRefusal } from "@/lib/dm/cast-foes";
+import { plannedEntry } from "@/lib/dm/planned-foes";
+import type { PlannedFoe } from "@/lib/dm/planned-foes-logic";
 import { fightingParty, keepThePeople, MAX_COMBATANTS, partyLevelsFor } from "@/lib/dm/party-budget";
 import { atTheFight } from "@/lib/dm/fight-away-logic";
 import { arrivalsFor, returningRow, survivorNamed, unknownReturning } from "@/lib/dm/foe-return";
@@ -132,6 +135,10 @@ export type ResolvedEnemyRequest = {
   // A Cast NPC with no stat block, at a challenge fitted to the party
   // (cast-foes.ts fitStandIns).
   fitted?: true;
+  // A foe the story's plan names (planned-foes.ts), fitted the same way and
+  // made as the creature the plan describes. `asked`: the challenge the GM
+  // sent for it, which it never fights above.
+  planned?: { foe: PlannedFoe; seed: string; asked?: number };
 };
 
 // The rider whose initiative each row takes, by index: a controlled mount
@@ -289,7 +296,17 @@ export function resolveEnemyRequests(
     if (!match && request.cr === undefined) {
       const standIn = campaignId ? castStandIn(campaignId, everyone, request) : null;
       if (!standIn) {
-        return { unknownMonster: request.monster };
+        // A foe the story's plan names fights as the creature made for it
+        // (planned-foes.ts): "The Wardenless" was an unknown monster, and
+        // the plan's own villain could not be fielded by its name.
+        const planned = campaignId ? plannedEntry(campaignId, request) : null;
+        if (!planned) {
+          return { unknownMonster: request.monster };
+        }
+        for (let index = 0; index < count; index += 1) {
+          field({ ...planned, group, ...toldLook(request) }, request, group);
+        }
+        continue;
       }
       // One person, whatever the count, as below.
       if (!resolved.some((entry) => entry.npcId === standIn.npcId)) {
@@ -297,7 +314,20 @@ export function resolveEnemyRequests(
       }
       continue;
     }
-    const stats = match ? match.stats : synthesizeStats(request.cr ?? 0.5);
+    // The plan's foe sent with a challenge of the GM's own guessing: the
+    // saga's villain went in at 11, then 9, was refused as too deadly both
+    // times, and fought as a renamed elemental. It is made for this party
+    // instead, never above the challenge asked.
+    const guessed = !match && !npc && campaignId ? plannedEntry(campaignId, request) : null;
+    if (guessed) {
+      for (let index = 0; index < count; index += 1) {
+        field({ ...guessed, group, ...toldLook(request) }, request, group);
+      }
+      continue;
+    }
+    // A name the bestiary does not know, with a rating: what its name says it
+    // is decides its kind (made-up-foe.ts).
+    const stats = match ? match.stats : madeUpFoeStats(request.cr ?? 0.5, `${request.monster} ${request.name ?? ""}`);
     const displayName =
       request.name?.trim() || match?.reskinName || match?.baseName || request.monster.trim();
     if (npc && campaignId) {
@@ -377,7 +407,9 @@ function castStandIn(campaignId: string, cast: readonly Npc[], request: EnemyReq
   if (!campaign) {
     return null;
   }
-  const entry: ResolvedEnemyRequest = { slug: "custom", name: request.name?.trim() || npc.name, stats: synthesizeStats(0), npcId: npc.id, fitted: true };
+  // One the plan names as a foe is made as the plan describes them.
+  const planned = plannedEntry(campaignId, { monster: npc.name })?.planned;
+  const entry: ResolvedEnemyRequest = { slug: "custom", name: request.name?.trim() || npc.name, stats: synthesizeStats(0), npcId: npc.id, fitted: true, ...(planned ? { planned } : {}) };
   fitStandIns(campaign, partyLevelsFor(campaign), [entry]);
   return entry;
 }
@@ -584,7 +616,7 @@ export function handleAddEnemies(
   const ceiling = encounterCeiling(campaign.difficulty, evaluation.thresholds.deadly);
   if (evaluation.adjustedXp > ceiling) {
     return {
-      error: `Too deadly: with these reinforcements the adjusted XP is ${evaluation.adjustedXp} vs an allowed ceiling of ${ceiling}. Add fewer or weaker enemies.${keepThePeople(campaign, partyLevels, arrivingStanding, standing.length > 0)}`,
+      error: `Too deadly: with these reinforcements the adjusted XP is ${evaluation.adjustedXp} vs an allowed ceiling of ${ceiling}. Add fewer or weaker enemies.${fitWords(partyLevels, ceiling, { asked: arrivingStanding.filter((entry) => !entry.led).length, beside: takingOwnTurn(standing).map((enemy) => enemy.cr), led: standing.filter((enemy) => enemy.ledBy).map((enemy) => enemy.cr) })}${keepThePeople(campaign, partyLevels, arrivingStanding, standing.length > 0)}`,
       retry: true,
     };
   }

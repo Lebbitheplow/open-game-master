@@ -52,6 +52,7 @@ import { hasHumanDm, partySlotCount } from "@/lib/dm/viewer";
 import { useT } from "@/lib/locale";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { MarketRequest } from "@/lib/dm/table-tabs";
+import { readingKey } from "@/lib/language/understands-logic";
 import type { LeadPanel as LeadPanelComponent } from "@/app/campaigns/[campaignId]/LeadPanel";
 import type { SessionSettings as SessionSettingsComponent } from "@/app/campaigns/[campaignId]/SessionSettings";
 import { PanelLoading, panels } from "@/app/campaigns/[campaignId]/side-panel-loaders";
@@ -442,6 +443,9 @@ export function SidePanelRouter({
       : speakersIn(segmentsOf(latest.content, latest.speech.filter((entry) => entry.speaker.kind === "npc")));
     return { speakers, cast, messageId: latest.id };
   }, [campaign?.gameSettings?.presentation, messages, cast]);
+  // A page written in a language is read again when this player's hero
+  // comes to read it, or no longer does.
+  const reading = readingKey(sheets, meUserId);
   const partySize = partySlotCount(
     dmSeats,
     members.map((member) => member.userId),
@@ -470,6 +474,7 @@ export function SidePanelRouter({
           powerfulCritical: campaign?.gameSettings?.variantRules?.powerfulCritical ?? false,
           criticalDamageMods: campaign?.gameSettings?.variantRules?.criticalDamageMods ?? false,
           supplies: campaign?.gameSettings?.variantRules?.supplies ?? false,
+          levelUp: campaign?.gameSettings?.levelUp ?? false,
           // Not a variant rule, but read like one by the console's forms: the
           // Illustrate form's scare fields only where a scare can land.
           popScares: campaign?.settings ? scaresOn(campaign.settings, campaign.gameSettings?.safety?.boundaries) : false,
@@ -559,6 +564,7 @@ export function SidePanelRouter({
                 goneRefreshKey={relationshipsVersion}
                 party={campaign?.party}
                 arrangesFormation={isLead || adjudicates}
+                runsTable={adjudicates}
                 partyStory={
                   campaign?.gameSettings
                     ? {
@@ -767,13 +773,13 @@ export function SidePanelRouter({
                 steersStory={steersStory}
                 refreshFacts={refreshFacts}
               />
-              <LorePanel campaignId={campaignId} steersStory={steersStory} isDm={adjudicates} members={members} refreshKey={loreVersion} picturesOn={Boolean(campaign?.settings?.imageGenerationEnabled)} />
+              <LorePanel campaignId={campaignId} steersStory={steersStory} isDm={adjudicates} members={members} refreshKey={`${loreVersion}:${reading}`} picturesOn={Boolean(campaign?.settings?.imageGenerationEnabled)} />
             </div>
           ) : storySection === "codex" && offersCodex ? (
             <CodexPanel
               campaignId={campaignId}
               steersStory={steersStory}
-              refreshKey={`${codexVersion}:${loreVersion}:${relationshipsVersion}:${facts.length}:${chapters.length}:${locations.length}`}
+              refreshKey={`${codexVersion}:${loreVersion}:${reading}:${relationshipsVersion}:${facts.length}:${chapters.length}:${locations.length}`}
               picturesOn={Boolean(campaign?.settings?.imageGenerationEnabled)}
               // The World tab is the story's seat alone, on a table whose
               // layout can turn to it.
@@ -868,8 +874,10 @@ export function SidePanelRouter({
           campaignId={campaignId}
           at="table"
           canShowHandouts={adjudicates}
+          heroes={sheets.filter((sheet) => !sheet.isCompanion).map((sheet) => ({ id: sheet.id, name: sheet.name }))}
           refreshKey={worldVersion + factionsVersion}
           livingKey={livingVersion}
+          chaptersKey={`${chapters.length}:${chapters.filter((chapter) => chapter.status === "closed" && chapter.summary).length}`}
           onOpenCodex={
             offersCodex && onOpenTab
               ? (ask) => {

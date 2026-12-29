@@ -47,7 +47,7 @@ function isMagicItem(name: string): boolean {
     return true;
   }
   const wanted = textKey(bare);
-  return searchItems({ q: bare, kind: "magic_item", limit: 8 }).some((item) => {
+  return searchItems({ q: bare, kind: "magic_item", limit: 8, unoffered: true }).some((item) => {
     const known = textKey(item.name);
     return known === wanted || wanted.startsWith(`${known} (`) || wanted.startsWith(`${known},`);
   });
@@ -65,7 +65,7 @@ function packItemsNamed(bare: string): ReturnType<typeof searchItems> {
   }
   const found: ReturnType<typeof searchItems> = [];
   for (let offset = 0; offset < PAGE * 10; offset += PAGE) {
-    const page = searchItems({ q: bare, limit: PAGE, offset });
+    const page = searchItems({ q: bare, limit: PAGE, offset, unoffered: true });
     found.push(...page.filter((item) => textKey(item.name) === wanted));
     if (page.length < PAGE) {
       break;

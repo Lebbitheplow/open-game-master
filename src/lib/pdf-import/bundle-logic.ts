@@ -2,7 +2,7 @@ import { matchKey } from "./ai-logic.ts";
 import { importedProvenance } from "../provenance/provenance-logic.ts";
 import { DOCUMENT_FORMAT_LABELS } from "../doc-import/document-logic.ts";
 import type { Draft, DraftRecord } from "./draft-logic.ts";
-import { gridFit, type GridGuess } from "./picture-logic.ts";
+import { gridFit, type GridGuess } from "./grid-find-logic.ts";
 
 // A reviewed draft as a workshop bundle (src/lib/workshop/bundle-schema.ts),
 // so an import goes through the very checks a bundle file does and lands
@@ -159,7 +159,7 @@ export function draftToBundle(draft: Draft, fileName: string, picture: PictureLo
     }
     return {
       name: cut(record.name, 120),
-      notes: cut(`From page ${record.pages.join(", ")} of ${fileName}.`, 4_000),
+      notes: cut([`From page ${record.pages.join(", ")} of ${fileName}.`, str(record.data.caption)].filter(Boolean).join("\n\n"), 4_000),
       tags: ["imported"],
       width: fit.width,
       height: fit.height,
@@ -173,9 +173,13 @@ export function draftToBundle(draft: Draft, fileName: string, picture: PictureLo
     };
   });
   const mapRecords = of("map");
-  const mapIndexForSite = (siteKey: string) => {
-    const at = mapRecords.findIndex((record) => siteKey && str(record.data.site) === siteKey);
-    return at >= 0 ? at : null;
+  // A place's own map first, then the one of its part of the site, then the
+  // site's.
+  const mapIndexFor = (place: DraftRecord) => {
+    const site = str(place.data.site) || place.key;
+    const whole = mapRecords.findIndex((record) => str(record.data.site) === site && !record.data.rooms);
+    const tries = [mapRecords.findIndex((record) => str(record.data.site) === place.key && !record.data.rooms), mapRecords.findIndex((record) => strings(record.data.rooms).includes(place.key)), whole, mapRecords.findIndex((record) => str(record.data.site) === site)];
+    return tries.find((at) => at >= 0) ?? null;
   };
 
   const locationRecords = of("location");
@@ -183,7 +187,7 @@ export function draftToBundle(draft: Draft, fileName: string, picture: PictureLo
     name: cut(record.name, 120),
     layoutDescription: cut(str(record.data.layoutDescription), 8_000),
     connections: strings(record.data.connections).map((name) => cut(name, 120)).slice(0, 40),
-    map: mapIndexForSite(str(record.data.site) || record.key),
+    map: mapIndexFor(record),
     partOf: str(record.data.partOf) ? cut(str(record.data.partOf), 120) : null,
     ref: "",
   }));
@@ -291,7 +295,8 @@ export function draftToBundle(draft: Draft, fileName: string, picture: PictureLo
       body: str(record.data.body),
       tags: strings(record.data.tags).slice(0, 20),
       visibility: record.data.visibility === "party" ? "party" : "dm",
-      pinned: false,
+      // The backstory (story-logic.ts).
+      pinned: record.data.pinned === true,
       style: "plain",
       image: image ? picture(str(image.data.picture)) : "",
     };

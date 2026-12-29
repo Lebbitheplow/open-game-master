@@ -1,5 +1,6 @@
 import type { NpcDraft } from "@/lib/npcs/forge";
 import type { RollTableEntry } from "@/lib/dm/roll-table-logic";
+import { textKey } from "../language/text-logic.ts";
 
 // The settlement generator (docs/vtt-parity-implementation-plan.md 12.1):
 // pure and seeded. From a size, a terrain and a genre it writes a place the
@@ -95,6 +96,40 @@ const VILLAGE_TERRAIN: Readonly<Record<string, SettlementTerrain>> = {
   desert: "desert",
 };
 
+// The kinds where people come and go, so word from elsewhere arrives with
+// them (src/lib/world/news-logic.ts): a settlement's streets and its common
+// rooms. A temple, a keep or a library may stand in a town or alone under a
+// lake, so those say nothing by themselves. The run of 2026-12-26 heard the
+// fishing fleet's news in a drowned chapel filed as a temple.
+export const GATHERING_SCENES: readonly string[] = ["town", "city", "market", "crowd", "harbour", "tavern", "tavern_quiet"];
+
+// The kinds that are one building: a settlement may hold it, and it is never
+// a settlement by itself (settlementSeat below).
+export const BUILDING_SCENES: readonly string[] = ["tavern", "tavern_quiet", "temple", "keep", "castle_hall", "library", "forge", "prison", "arcane"];
+
+// Where a settlement is built (the generate_settlement tool, the console's
+// Populate, the world simulation's own peopling): on the bigger place the
+// spot is part of, never on the spot. The run of 2026-12-26 asked for the
+// town's shops while standing in a widow's house, and the house became "a
+// town of some hundreds of roofs along a shingle harbour" with a smith who
+// had gone missing from it. A place of its own that is one building has no
+// town on record to build on, and says so.
+export type SeatPlace = { id: string; kind: string | null; parentId: string | null };
+
+export function settlementSeat(placeId: string, places: readonly SeatPlace[]): { seatId: string } | { building: string } {
+  const byId = new Map(places.map((place) => [place.id, place]));
+  let at = byId.get(placeId);
+  // Bounded by the count, should a loop ever be stored.
+  for (let step = 0; at?.parentId && byId.has(at.parentId) && step <= places.length; step += 1) {
+    at = byId.get(at.parentId);
+  }
+  if (at && at.id !== placeId) {
+    return { seatId: at.id };
+  }
+  const kind = byId.get(placeId)?.kind ?? null;
+  return kind && BUILDING_SCENES.includes(kind) ? { building: kind } : { seatId: placeId };
+}
+
 export function villageTerrainOf(scene: string | null | undefined): SettlementTerrain | null {
   return (scene && VILLAGE_TERRAIN[scene]) || null;
 }
@@ -187,6 +222,9 @@ const ROLES_BY_SIZE: Record<SettlementSize, string[]> = {
   city: ["innkeeper", "smith", "priest", "merchant", "guard", "noble", "scholar", "thief"],
 };
 
+// Every role a settlement may draw.
+export const SETTLEMENT_ROLES: readonly string[] = [...new Set(Object.values(ROLES_BY_SIZE).flat())];
+
 // The SRD 5.1 stat block each townsfolk fights with (Appendix B, Nonplayer
 // Characters), so a brawl with the guard is a fight with a Guard.
 const STAT_BLOCKS: Record<string, string> = {
@@ -215,7 +253,13 @@ const TRAITS: Record<string, string[]> = {
   thief: ["runs the honest-looking stall", "fences for the whole district", "knows the sewers by name"],
 };
 
-const ATTITUDES = ["indifferent", "indifferent", "friendly", "hostile"] as const;
+// Townsfolk take strangers as they come: mostly indifferent, some friendly.
+// One in three settlements has a single person who is hostile for reasons of
+// their own, and never one who keeps the inn or a shop. A quarter of every
+// draw was hostile before, and a fishing town met the party with four of
+// seven against it for no reason anyone could tell (run of 2026-12-26).
+const ATTITUDES = ["indifferent", "indifferent", "indifferent", "friendly"] as const;
+const KEEPER_ROLES: readonly string[] = ["innkeeper", "smith", "merchant"];
 
 const LAYOUTS: Record<SettlementTerrain, string[]> = {
   plains: ["{name} sits where two cart roads cross, a {size} of {roofs} around a well and a green."],
@@ -276,7 +320,20 @@ const SHOP_KINDS_BY_SIZE: Record<SettlementSize, SettlementShop["kind"][]> = {
   city: ["general", "smith", "apothecary", "outfitter", "curiosities"],
 };
 
-export function generateSettlement(input: { name?: string; size?: unknown; terrain?: unknown; genre?: string; seed?: number }): Settlement {
+// `taken`: the names already borne at the table (the heroes, the cast, the
+// people the story plans): nobody new takes one, or any part of one, so a
+// keeper is never "Tobin Marrow" beside the hero Tobin. `filled`: roles
+// someone on the cast already has in this settlement, by their name: the town
+// gets no second priest, and the smith it has keeps the smithy.
+export function generateSettlement(input: {
+  name?: string;
+  size?: unknown;
+  terrain?: unknown;
+  genre?: string;
+  seed?: number;
+  taken?: readonly string[];
+  filled?: ReadonlyArray<{ role: string; name: string }>;
+}): Settlement {
   const size = normalizeSettlementSize(input.size);
   const terrain = normalizeSettlementTerrain(input.terrain);
   const genre = input.genre ?? "high_fantasy";
@@ -284,35 +341,57 @@ export function generateSettlement(input: { name?: string; size?: unknown; terra
   const name = (input.name ?? "").trim() || placeName(random, genre);
   const landmark = pick(random, LANDMARKS);
   const landmark2 = pick(random, LANDMARKS.filter((entry) => entry !== landmark));
+  const filled = new Map((input.filled ?? []).map((entry) => [entry.role, entry.name]));
   const roles = ROLES_BY_SIZE[size];
-  const npcs: NpcDraft[] = roles.map((role) => ({
-    name: personName(random, genre),
-    voice: null,
-    factionId: "",
-    aliases: [],
-    attitude: pick(random, ATTITUDES),
-    trait: pick(random, TRAITS[role] ?? TRAITS.farmer),
-    location: name,
-    role,
-    gender: "",
-    personality: null,
-    goals: {},
-    relations: [],
-    statBlock: STAT_BLOCKS[role] ?? "commoner",
-  }));
   // Two people who share a name is a slip the seed can make; nobody at the
-  // table should have to tell them apart.
+  // table should have to tell them apart, and a family name is shared only
+  // when the pool runs out.
+  const takenParts = new Set((input.taken ?? []).flatMap((entry) => entry.split(/\s+/u)).filter((entry) => entry.length > 2).map(textKey));
   const seen = new Set<string>();
-  for (const npc of npcs) {
-    while (seen.has(npc.name)) {
-      npc.name = personName(random, genre);
+  const used = new Set<string>();
+  const draw = (): string => {
+    let drawn = personName(random, genre);
+    for (let attempt = 0; attempt < 60; attempt += 1) {
+      const [first, last = ""] = drawn.split(" ");
+      const clash = seen.has(drawn) || takenParts.has(textKey(first)) || takenParts.has(textKey(last));
+      // Three Hestas and three of the Hollis family in a town of seven read
+      // as a slip: a first or a family name comes round again only when the
+      // draws keep landing on used ones.
+      if (!clash && (attempt >= 20 || (!used.has(first) && !used.has(last)))) {
+        break;
+      }
+      drawn = personName(random, genre);
     }
-    seen.add(npc.name);
+    seen.add(drawn);
+    for (const piece of drawn.split(" ")) used.add(piece);
+    return drawn;
+  };
+  const npcs: NpcDraft[] = roles
+    .filter((role) => !filled.has(role))
+    .map((role) => ({
+      name: draw(),
+      voice: null,
+      factionId: "",
+      aliases: [],
+      attitude: pick(random, ATTITUDES),
+      trait: pick(random, TRAITS[role] ?? TRAITS.farmer),
+      location: name,
+      role,
+      gender: "",
+      personality: null,
+      goals: {},
+      relations: [],
+      statBlock: STAT_BLOCKS[role] ?? "commoner",
+    }));
+  const grudging = npcs.filter((npc) => !KEEPER_ROLES.includes(npc.role));
+  if (grudging.length && random() < 1 / 3) {
+    pick(random, grudging).attitude = "hostile";
   }
   const shopSize: SettlementShop["size"] = size === "thorp" ? "hamlet" : size;
   const shops: SettlementShop[] = SHOP_KINDS_BY_SIZE[size].map((kind) => {
-    const keeper = kind === "smith" ? npcs.find((npc) => npc.role === "smith") : kind === "general" ? npcs.find((npc) => npc.role === "merchant") ?? npcs.find((npc) => npc.role === "innkeeper") : null;
-    const keeperName = keeper?.name ?? personName(random, genre);
+    const keeps = kind === "smith" ? ["smith"] : kind === "general" ? ["merchant", "innkeeper"] : [];
+    const keeper = keeps.flatMap((role) => filled.get(role) ?? npcs.find((npc) => npc.role === role)?.name ?? [])[0];
+    const keeperName = keeper ?? draw();
     const prefix = fill(pick(random, SHOP_NAMES), { keeper: keeperName.split(" ")[0] });
     return { name: `${prefix} ${pick(random, SHOP_NOUNS[kind])}`, kind, size: shopSize, keeper: keeperName };
   });

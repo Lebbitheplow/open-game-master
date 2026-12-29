@@ -236,6 +236,8 @@ export async function runPaths(suiteName, kinds) {
     reckless: { hero: "barbarian", ...weaponCase("Greataxe"), args: { weapon: "Greataxe", reckless: true } },
     smite: { hero: "paladin", ...weaponCase("Longsword"), args: { weapon: "Longsword", smite: 1 } },
     stunningStrike: { hero: "monk", ...weaponCase("Quarterstaff"), args: { weapon: "Quarterstaff", stunningStrike: true } },
+    // An evoker's second level spell at its maximum: no damage die on any path.
+    overchannel: { hero: "mage", label: "an overchanneled ray", ranged: true, args: { spell: "Scorching Ray", level: 2, overchannel: true }, sheetPatch: { spellcasting: { ...BASE.mage.spellcasting, prepared: ["Scorching Ray"], known: ["Scorching Ray"] }, features: [...BASE.mage.features, { name: "Overchannel", source: "subclass" }] } },
     damage: { hero: "fighter", label: "a named blow", args: { weapon: "Longsword", damage: "2d6+1", damageType: "fire" }, sheetPatch: { equipment: gearFor("Longsword") } },
     // A shot that names its magic arrow: the +1 on the roll and the damage on
     // every path (rules audit 2026-11-16, G18).

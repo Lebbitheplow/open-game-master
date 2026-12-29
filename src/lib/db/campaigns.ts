@@ -4,6 +4,7 @@ import { clearDeparture, getDeparture, restoreSeat } from "@/lib/db/departures";
 import { diceFlagsOf, readDiceChoices, type DiceChoices } from "@/lib/dice/held-rolls";
 import { normalizeSettings, scrubStorySettings } from "@/lib/db/settings";
 import { configuredDefaultStorySettings } from "@/lib/runtime-defaults";
+import { sameAddress } from "@/lib/server-backend-follow-logic";
 import { normalizeGameSettings, type GameSettings, type TableLanguage } from "@/lib/schemas/game-settings";
 import { normalizeCampaignKind, type CampaignKind } from "@/lib/workshop/kind";
 import type {
@@ -24,6 +25,7 @@ import { packFor } from "@/lib/worlds/preset";
 import { seedPackRealms } from "@/lib/db/pack-realms";
 import { closeStreamsForCampaign } from "@/lib/live-streams";
 import { dropDmQueue } from "@/lib/dm/queue";
+import { forgetTurnsAhead } from "@/lib/dm/turn-ahead";
 import { forgetDiceTable } from "@/lib/db/dice-scripts";
 import { publicParty, type PartyState } from "@/lib/dm/party-logic";
 import { hiddenFactionIds } from "@/lib/db/factions";
@@ -328,7 +330,9 @@ export function createCampaign(
   const db = getDatabase();
   const id = crypto.randomUUID();
   const now = nowIso();
-  const gameSettings = normalizeGameSettings(input.gameSettings ?? {});
+  const chosen = normalizeGameSettings(input.gameSettings ?? {});
+  // A world pack built on Level Up brings its rules with it.
+  const gameSettings = chosen.worldPack && packFor(chosen)?.levelUp ? { ...chosen, levelUp: true } : chosen;
   // Creating a human-DM campaign seats the creator as the DM. Nothing else
   // would make sense: they chose to run it, and an empty seat would leave the
   // table with neither a narrator nor a way to appoint one.
@@ -475,6 +479,8 @@ export function deleteCampaign(campaignId: string) {
   // and turns still waiting for it are not run against rows that are gone.
   closeStreamsForCampaign(campaignId);
   dropDmQueue(campaignId);
+  // And what was noted of the prompts sent ahead of its turns.
+  forgetTurnsAhead(campaignId);
 }
 
 export function listCampaignsForUser(userId: string): CampaignSummary[] {
@@ -733,6 +739,12 @@ export function setCampaignStatus(campaignId: string, status: CampaignStatus) {
   getDatabase()
     .prepare(`UPDATE campaigns SET status = ?, updated_at = ? WHERE id = ?`)
     .run(status, nowIso(), campaignId);
+  // A table that ended or went back to its lobby is no longer read ahead of
+  // its turns, and nothing noted of them outlives its play
+  // (src/lib/dm/turn-ahead.ts).
+  if (status !== "active") {
+    forgetTurnsAhead(campaignId);
+  }
 }
 
 export function updateGameSettings(
@@ -750,6 +762,21 @@ export function updateGameSettings(
   return merged;
 }
 
+// A campaign's settings as its row keeps them: a blank address or checkpoint
+// stays blank (src/lib/db/settings.ts forStorage), where getCampaignById
+// reads it as the server's. For whatever writes the row or copies it.
+export function storedStorySettings(campaignId: string): StorySettings | null {
+  const row = getDatabase()
+    .prepare(
+      `SELECT c.settings_json, u.is_admin AS owner_is_admin
+         FROM campaigns c LEFT JOIN users u ON u.id = c.owner_user_id WHERE c.id = ?`,
+    )
+    .get(campaignId) as { settings_json: string; owner_is_admin: number | null } | undefined;
+  return row
+    ? normalizeSettings(parseJson(row.settings_json, {}), { ownerIsAdmin: Number(row.owner_is_admin ?? 0) === 1, forStorage: true })
+    : null;
+}
+
 // The story authority's per-campaign AI settings edit. Merged through
 // normalizeSettings so a stale or hand-rolled client cannot persist an
 // invalid enum, while an empty string survives as the recorded way to clear
@@ -758,11 +785,26 @@ export function updateStorySettings(
   campaignId: string,
   patch: Partial<StorySettings>,
 ): StorySettings | null {
-  const campaign = getCampaignById(campaignId);
-  if (!campaign) {
+  const stored = storedStorySettings(campaignId);
+  if (!stored) {
     return null;
   }
-  const merged = normalizeSettings({ ...campaign.settings, ...patch });
+  const merged = normalizeSettings({ ...stored, ...patch }, { forStorage: true });
+  // Blanking a campaign's own address puts it on the server's. The key typed
+  // for the old one must not be sent there, and the model picked on it, with
+  // a helper that ran beside it, names nothing there (issue 1605). The panel
+  // saves one field at a time, so what this same save says itself stands.
+  const server = configuredDefaultStorySettings();
+  if (stored.customBaseUrl && !merged.customBaseUrl && !sameAddress(stored.customBaseUrl, server.customBaseUrl)) {
+    merged.customApiKey = patch.customApiKey ? merged.customApiKey : "";
+    merged.customModel = patch.customModel ? merged.customModel : "";
+    if (merged.utilityProvider === "custom" && merged.utilityModel && !merged.utilityBaseUrl && !patch.utilityModel) {
+      merged.utilityProvider = server.utilityProvider;
+      merged.utilityModel = server.utilityModel;
+      merged.utilityBaseUrl = server.utilityBaseUrl;
+      merged.utilityApiKey = "";
+    }
+  }
   getDatabase()
     .prepare(`UPDATE campaigns SET settings_json = ?, updated_at = ? WHERE id = ?`)
     .run(JSON.stringify(merged), nowIso(), campaignId);

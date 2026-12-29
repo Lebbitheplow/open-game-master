@@ -1,5 +1,5 @@
 // A server start re-derives every character sheet while the database is
-// still opening (src/lib/db/core.ts resyncSheets). The rules it runs read
+// still opening (src/lib/db/sheet-resync.ts resyncSheets). The rules it runs read
 // the workshop: a workshop species' row for its size, traits and spells, a
 // workshop class's table for its features. Issue #1129: the species read
 // asked getDatabase for the database that was still opening, which opened

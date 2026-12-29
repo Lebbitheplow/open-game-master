@@ -14,8 +14,9 @@ import { listSheets } from "@/lib/db/sheets";
 import { guardOutcomes } from "@/lib/dm/engine-boundary";
 import { liveStateFor, readClaims, speakerRoster } from "@/lib/dm/claims";
 import { commonWords, textKey } from "@/lib/language/text-logic";
-import { attributeSpeech, confirmedNewcomer, hasQuotedLine, linesOf, mergeLines, storedSpeaker, unlistedSpeakerLines, type Speaker, type SpokenLine } from "@/lib/dm/speech";
+import { attributeSpeech, confirmedNewcomer, hasQuotedLine, linesOf, mergeLines, spokenClaim, storedSpeaker, taggedLines, unlistedSpeakerLines, type Speaker, type SpokenLine } from "@/lib/dm/speech";
 import { keyOf } from "@/lib/dm/speech-prose";
+import { withoutSpokenMarks } from "@/lib/language/spoken-logic";
 
 // How many of the latest messages commonWords reads: a fixed window, so its
 // cost never grows with the campaign.
@@ -40,6 +41,7 @@ export function structuralReading(campaign: Table) {
     .map((message) => message.content);
   return {
     speakers: [...speakerRoster(campaign.id, sheets, creatures, [], campaign.storyArc ?? null).values()],
+    companions: new Set(sheets.filter((sheet) => sheet.isCompanion).map((sheet) => sheet.id)),
     options: { common: commonWords(recent), englishPronouns: campaign.gameSettings.tableLanguage === "english" },
   };
 }
@@ -76,7 +78,21 @@ export function readLines(campaign: Table, text: string, reading?: StructuralRea
     return [];
   }
   const { speakers, options } = reading ?? structuralReading(campaign);
-  return linesOf(attributeSpeech(text, speakers, options));
+  return linesOf(attributeSpeech(withoutSpokenMarks(text), speakers, options));
+}
+
+// The lines of model-written text its words alone settle: a party character is
+// given none on the structure, which nearly always meant whoever they were
+// talking to (modelTextLines below), except an AI companion, who does speak,
+// where the line's own tag names them. What the draft shows as it streams
+// (draft-speech.ts) and what stands in for a line the reader left out are the
+// same reading, so the passage keeps the cards it was read with (issue 1612).
+export function modelWordLines(campaign: Table, text: string, reading: StructuralReading = structuralReading(campaign)): SpokenLine[] {
+  if (!hasQuotedLine(text)) {
+    return [];
+  }
+  const companions = taggedLines(withoutSpokenMarks(text), reading.speakers, reading.options).filter((entry) => reading.companions.has(entry.speaker.id));
+  return mergeLines(companions, readLines(campaign, text, reading).filter((entry) => entry.speaker.kind !== "pc"));
 }
 
 // Person-written text: the human DM's narration, a beat, an edit, an
@@ -102,7 +118,7 @@ export async function modelLines(campaign: Campaign, text: string, label: string
   return modelTextLines(
     campaign,
     text,
-    claims.flatMap((claim) => (claim.kind === "speaker" ? [{ line: claim.line, speaker: claim.speaker }] : [])),
+    claims.flatMap((claim) => (claim.kind === "speaker" ? [spokenClaim(claim)] : [])),
   );
 }
 
@@ -119,7 +135,8 @@ export async function modelLines(campaign: Campaign, text: string, label: string
 // who does speak, needs no such check. A speaker the reply itself registered
 // had no row when it was read, and is found by name now that its tools have
 // run.
-export function modelTextLines(campaign: Table, text: string, read: readonly SpokenLine[]): SpokenLine[] {
+export function modelTextLines(campaign: Table, written: string, read: readonly SpokenLine[]): SpokenLine[] {
+  const text = withoutSpokenMarks(written);
   const sheets = listSheets(campaign.id);
   // Seated once, below, so nobody is registered for a line the reader gave
   // to someone else.
@@ -173,13 +190,19 @@ export function modelTextLines(campaign: Table, text: string, read: readonly Spo
     reading && newcomers.length
       ? linesOf(attributeSpeech(text, [...reading.speakers, ...newcomers], reading.options)).filter((entry) => newcomers.some((newcomer) => textKey(newcomer.name) === textKey(entry.speaker.name)))
       : [];
-  return seated(
+  const stored = seated(
     campaign,
     mergeLines(
       mergeLines(resolved, theirs.map((entry) => ({ line: entry.line, speaker: { ...entry.speaker, proposed: true } }))),
-      fromWords.filter((entry) => entry.speaker.kind !== "pc"),
+      modelWordLines(campaign, text, reading ?? undefined),
     ),
   );
+  // How the reader heard each line said, whoever the checks above gave it to.
+  const told = new Map(read.map((entry) => [entry.line, entry.how]));
+  return stored.map((entry) => {
+    const how = told.get(entry.line);
+    return how ? { ...entry, how } : entry;
+  });
 }
 
 // The lines of a passage the human DM or an agent program narrates: none

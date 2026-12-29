@@ -18,6 +18,8 @@ try{
  const prose=quote+" "+other;
  const claim={kind:"item",who:hero.id,change:"gives",item,qty:1,quote};
  model.items([[claim],[claim]]);
+ // The words are read once for the look-only gate (player-word.ts lookedOnly).
+ model.words([{acts:true,holds:false,looks:false}]);
  model.script([reply({calls:[tool("remove_item",{characterId:hero.id,item,qty:1,reason:"Ida erhält den Wurfpfeil"})]}),reply({text:prose})]);
  w.signIn(w.owner);
  const r=await call(await w.route("campaigns/[campaignId]/actions"),"POST",{kind:"do",characterId:hero.id,content:"Ich gehe zu Ida an den Anleger. Den Wurfpfeil habe ich bei mir."},{campaignId:w.campaignId});

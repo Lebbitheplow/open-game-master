@@ -32,7 +32,7 @@ delete process.env.OPENAI_COMPAT_CONTEXT;
 register("./lib/register-alias.mjs", import.meta.url);
 
 // ---- fake backends -------------------------------------------------------------
-const seen = { chat: [], ollama: [] };
+const seen = { chat: [], ollama: [], counted: [] };
 // Per model: "ok", "fail" (500), a window it refuses past ("n_ctx:4096"), or
 // a tokenizer that counts more than the app's estimate against its window
 // ("counts:1.25:16384", llama-server's refusal with its own count;
@@ -156,6 +156,22 @@ const server = http.createServer((req, res) => {
       res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ model_info: {} }));
       return;
     }
+    // A llama-server that counts its own prompts (src/lib/dm/tool-cost.ts):
+    // the render is the messages' text, a token is four characters.
+    if (req.url.startsWith("/props") && req.headers.authorization === "Bearer exact-key") {
+      res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ default_generation_settings: { n_ctx: 8_000 } }));
+      return;
+    }
+    if (req.url === "/apply-template") {
+      seen.counted.push("/apply-template");
+      res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ prompt: body.messages.map((message) => message.content).join("\n") }));
+      return;
+    }
+    if (req.url === "/tokenize") {
+      seen.counted.push("/tokenize");
+      res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ tokens: Array.from({ length: Math.ceil(body.content.length / 4) }, () => 1) }));
+      return;
+    }
     // A keyed llama-server router: /props answers only with the key.
     if (req.url.startsWith("/props")) {
       seen.props = [...(seen.props ?? []), req.headers.authorization ?? ""];
@@ -178,8 +194,9 @@ const { listTurnModelCalls, summarizeModelCalls } = await import("../src/lib/usa
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { learnContextWindow, forgetContextWindows, contextOverflowWindow, storyContextTokens, probeCustomContextWindow } = await import("../src/lib/model-client.ts");
 const { asInteractive } = await import("../src/lib/dm/inference-gate.ts");
-const { calibrationFor, resetCalibration } = await import("../src/lib/dm/token-calibration.ts");
+const { calibrationFor, noteRefusedInput, resetCalibration } = await import("../src/lib/dm/token-calibration.ts");
 const { requestTokens } = await import("../src/lib/dm/request-fit.ts");
+const { DECIDE_NOW_NOTE, THINKING_BUDGET_TOKENS } = await import("../src/lib/dm/model-tuning-logic.ts");
 
 const words = (tokens) => "word ".repeat(Math.ceil((tokens * 4) / 5)).trim();
 const settings = (over = {}) => ({
@@ -475,6 +492,35 @@ const lastCalls = (n) =>
   console.log("ok: a refusal that names the window already fitted to teaches the token estimate, and the call is fitted once more");
 }
 
+// ---- 4b2. a learned ratio that is too high does not refuse a request the server counts to fit ------
+{
+  delete process.env.OPENAI_COMPAT_CONTEXT;
+  forgetContextWindows();
+  resetCalibration();
+  const exactSettings = (model) => settings({ customModel: model, customApiKey: "exact-key" });
+  const key = `custom|${base}/v1|exact`;
+  assert.equal(await probeCustomContextWindow(`${base}/v1`, "exact-key", "exact"), 8_000, "the server reports its window");
+  const big = [{ role: "system", content: words(5_000) }, { role: "user", content: "I open the door." }];
+  // The ratio was pushed to the cap (a refusal, an odd call) and the real prompt is what was estimated.
+  noteRefusedInput(key, 10_000, 40_000);
+  assert.equal(calibrationFor(key), 1.6);
+  seen.chat.length = 0;
+  seen.counted.length = 0;
+  const result = await requestDmMessage(exactSettings("exact"), big, { meta: { task: "turn" } });
+  assert.ok(!result.error, `the request went out: ${result.error?.status}`);
+  assert.equal(seen.chat.length, 1);
+  assert.equal(seen.chat[0].messages[0].content, big[0].content, "nothing was cut for a ratio the server's count disproves");
+  assert.ok(seen.counted.filter((path) => path === "/apply-template").length <= 1, `one render for the request: ${seen.counted}`);
+  assert.ok(calibrationFor(key) < 1.1, `the exact count corrected the ratio (${calibrationFor(key)})`);
+  // A request clearly under budget is never counted.
+  seen.counted.length = 0;
+  resetCalibration();
+  const small = [{ role: "system", content: words(500) }, { role: "user", content: "I open the door." }];
+  assert.ok(!(await requestDmMessage(exactSettings("exact"), small, { meta: { task: "turn" } })).error);
+  assert.equal(seen.counted.length, 0, "no render, no count");
+  console.log("ok: the server's exact count beats a learned ratio before a request is cut or refused for size");
+}
+
 // ---- 4c. the lines a turn's earlier calls left out ride on its later calls -----------
 {
   process.env.OPENAI_COMPAT_CONTEXT = "65536";
@@ -590,6 +636,30 @@ const lastCalls = (n) =>
   });
   assert.deepEqual(seen.ollama.map((body) => body.think), [true, false], "cut, then asked again without thinking");
   assert.equal(budgeted.message?.content, "A short reply.");
+  // The second ask is told to decide, the note last, and the reply says it
+  // was the second: a turn keeps the note where the server read it.
+  assert.equal(seen.ollama[1].messages.at(-1).content, DECIDE_NOW_NOTE);
+  assert.ok(!seen.ollama[0].messages.some((message) => message.content === DECIDE_NOW_NOTE));
+  assert.equal(budgeted.decidedNow, true);
+  // Every call on the table's own hardware has a cap (arc run, 2026-12-26:
+  // 67,000 characters of thought, 362 seconds, nothing said). This thought
+  // of 9,000 characters is under it, and over one set to 600 tokens.
+  const think = () =>
+    requestDmMessage(local, [{ role: "system", content: "Rules." }, { role: "user", content: "Think at length." }], { tools, toolChoice: "auto", thinking: true, onDelta: () => {}, meta: { task: "turn" } });
+  seen.ollama.length = 0;
+  const under = await think();
+  assert.deepEqual(seen.ollama.map((body) => body.think), [true], "a thought under the cap was cut");
+  assert.equal(under.decidedNow, undefined);
+  seen.ollama.length = 0;
+  process.env.DM_THINKING_BUDGET = "600";
+  const over = await think();
+  assert.deepEqual(seen.ollama.map((body) => body.think), [true, false], "a thought past the cap ran on");
+  assert.equal(over.decidedNow, true);
+  seen.ollama.length = 0;
+  process.env.DM_THINKING_BUDGET = "0";
+  await think();
+  assert.deepEqual(seen.ollama.map((body) => body.think), [true], "no cap was asked for, and the thought was cut");
+  delete process.env.DM_THINKING_BUDGET;
   delete process.env.LOCAL_TEXT_CONTEXT;
   console.log("ok: Ollama gets the thinking request, closed tools, the fitted cap, and reports length");
 }
@@ -763,6 +833,8 @@ const lastCalls = (n) =>
       const send = (value) => res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify(value));
       const body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString("utf8")) : {};
       const leads = req.url.includes("/leads/");
+      // A template that thinks by effort and has no switch (gpt-oss's).
+      if (req.url.includes("/effort/") && req.url.includes("/props")) return send({ n_ctx: 65_536, chat_template: "<|start|>system Reasoning: {{ reasoning_effort }}" });
       if (req.url.includes("/props")) return send({ n_ctx: 65_536, chat_template: "{% if enable_thinking %}...{% endif %}<tool_call>" });
       if (req.url.endsWith("/apply-template")) {
         const on = body.chat_template_kwargs?.enable_thinking;
@@ -786,11 +858,27 @@ const lastCalls = (n) =>
     return bodies.at(-1);
   };
   forgetContextWindows();
-  for (const kind of ["leads", "tail"]) await probeCustomContextWindow(at(kind), "", `narrator-${kind}`);
+  for (const kind of ["leads", "tail", "effort"]) await probeCustomContextWindow(at(kind), "", `narrator-${kind}`);
 
   const thinks = await ask("leads", { tools, toolChoice: "auto", thinking: true });
   assert.equal(thinks.chat_template_kwargs.enable_thinking, true);
-  assert.equal(thinks.reasoning_budget_tokens, undefined, "a call that thinks has no budget put on it");
+  // A call that thinks is given the budget every call has, and the words the
+  // server ends the thought with, so it answers in the same call.
+  assert.equal(thinks.reasoning_budget_tokens, THINKING_BUDGET_TOKENS, "a call that thinks was given no budget");
+  assert.match(thinks.reasoning_budget_message, /decide now/i);
+  const tailThinks = await ask("tail", { tools, toolChoice: "auto", thinking: true });
+  assert.equal(tailThinks.reasoning_budget_tokens, THINKING_BUDGET_TOKENS, "the budget goes with any template that has a thinking switch");
+  process.env.DM_THINKING_BUDGET = "1024";
+  assert.equal((await ask("leads", { tools, toolChoice: "auto", thinking: true })).reasoning_budget_tokens, 1024, "the server's owner asked for another budget");
+  process.env.DM_THINKING_BUDGET = "0";
+  const free = await ask("leads", { tools, toolChoice: "auto", thinking: true });
+  assert.equal(free.reasoning_budget_tokens, undefined, "no cap was asked for");
+  assert.equal(free.reasoning_budget_message, undefined);
+  delete process.env.DM_THINKING_BUDGET;
+  // A template that thinks by effort is held by its effort: the budget its
+  // server was started with is not replaced.
+  const byEffort = await ask("effort", { tools, toolChoice: "auto", thinking: true });
+  assert.equal(byEffort.reasoning_budget_tokens, undefined, "a server's own budget was replaced on a template with no switch");
   assert.equal(thinks.logit_bias, undefined, "a call that may use a tool is not kept from one");
   const tells = await ask("leads", { tools, toolChoice: "none", thinking: false });
   assert.equal(tells.chat_template_kwargs.enable_thinking, true, "the prompt opens as the turn's other calls had it");

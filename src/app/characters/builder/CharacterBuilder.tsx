@@ -223,6 +223,7 @@ function CharacterBuilderForm({
   initial,
   initialLevel,
   startLevel,
+  levelClass,
   levelNote,
   submitLabel,
   onSubmit,
@@ -257,6 +258,9 @@ function CharacterBuilderForm({
   // Open a stored character this many levels up ("Level up" in the library),
   // or a new one at this level when the door knows it (door.ts).
   startLevel?: number;
+  // The class of a stored character that takes those levels, when it has
+  // more than one (the level-up sheet's choice).
+  levelClass?: string;
   // Where that level came from, said under the level select.
   levelNote?: string;
   submitLabel: string;
@@ -311,7 +315,7 @@ function CharacterBuilderForm({
     ...(initial?.feats ?? []),
     ...(initial?.asiChoices ?? []).flatMap((choice) => (choice.mode === "feat" ? [choice.feat] : [])),
   ]);
-  const state = useBuilderState({ initial, initialFeatDescs, initialLevel, fixedLevel, startLevel, races, classes, backgrounds, rowsLoaded: loaded });
+  const state = useBuilderState({ initial, initialFeatDescs, initialLevel, fixedLevel, startLevel, levelClass, races, classes, backgrounds, rowsLoaded: loaded });
   // No stand-in for a race, class or background the player has not chosen:
   // the first row used to be shown as if picked ("Continue as Aarakocra"),
   // so the step's own race gate could never hold, and an untouched

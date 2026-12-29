@@ -17,7 +17,8 @@ process.env.SQLITE_DB_PATH = path.join(dir, "test.sqlite");
 process.env.DB_ENCRYPTION_KEY = randomBytes(32).toString("hex");
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { getDatabase, sheetResyncFingerprint } = await import("../src/lib/db/core.ts");
+const { getDatabase } = await import("../src/lib/db/core.ts");
+const { sheetResyncFingerprint } = await import("../src/lib/db/sheet-resync.ts");
 const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign } = await import("../src/lib/db/campaigns.ts");
 const { createSheet } = await import("../src/lib/db/sheets.ts");

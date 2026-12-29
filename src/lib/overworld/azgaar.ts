@@ -7,16 +7,27 @@ import {
   type OverworldSize,
   type PathKind,
 } from "@/lib/overworld/features";
+import {
+  EMPTY_KINGDOMS,
+  KINGDOM_LIMITS,
+  NO_KINGDOM,
+  nameKingdom,
+  normalizeKingdoms,
+  type OverworldKingdoms,
+} from "@/lib/overworld/kingdoms";
+import { readMapJson } from "@/lib/overworld/azgaar-json";
 import { textKey } from "@/lib/language/text-logic";
 
 // Reading a map made in Azgaar's Fantasy Map Generator into the region grid
 // (docs/workshop-parity-audit.md phase 15).
 //
-// Azgaar exports its map as GeoJSON files: one of cells (polygons with a
-// height and a biome), one of burgs (points with names), one of rivers and
-// one of routes (lines). Any of them can be handed here together; each
-// feature is told apart by its geometry and what its properties carry,
-// which is why one file or four make no difference.
+// Two ways in. The full JSON export is the whole map in one file and the only
+// one with the towns' and the kingdoms' names (azgaar-json.ts). The GeoJSON
+// exports are one file each: cells (polygons with a height, a biome and the
+// number of the state that holds them), rivers and routes (lines), and
+// markers (points). Any of them can be handed here together; each feature is
+// told apart by its geometry and what its properties carry, which is why one
+// file or four make no difference.
 //
 // The cells are rasterized to tiles by nearest centroid. That loses the
 // polygon edges, which at 96 by 72 tiles were never going to survive
@@ -31,17 +42,21 @@ export const AZGAAR_LIMITS = {
   maxPlaces: 60,
 } as const;
 
-type Feature = {
+export type Feature = {
   type?: unknown;
   geometry?: { type?: unknown; coordinates?: unknown } | null;
   properties?: Record<string, unknown> | null;
 };
 
-type Cell = { x: number; y: number; height: number; biome: number };
-type Extent = { minX: number; minY: number; maxX: number; maxY: number };
-type Found = { cells: Cell[]; burgs: Burg[]; lines: Line[]; extent: Extent };
-type Burg = { x: number; y: number; name: string; capital: boolean; type: string; population: number };
-type Line = { kind: PathKind; label: string; points: Array<[number, number]>; length: number };
+// `state` is Azgaar's number for the kingdom that holds the cell: 0 for land
+// nobody holds, null from a file that says nothing of it.
+export type Cell = { x: number; y: number; height: number; biome: number; state: number | null };
+export type Extent = { minX: number; minY: number; maxX: number; maxY: number };
+export type State = { name: string; color: string };
+export type Found = { cells: Cell[]; burgs: Burg[]; lines: Line[]; states: Map<number, State>; extent: Extent };
+export type Burg = { x: number; y: number; name: string; capital: boolean; type: string; population: number; state: number };
+// A trail gives way to a road when there are more lines than the map holds.
+export type Line = { kind: PathKind; label: string; points: Array<[number, number]>; length: number; trail?: boolean };
 
 export type AzgaarPlace = { name: string; blurb: string; at: XY };
 
@@ -51,7 +66,10 @@ export type AzgaarImport = {
   terrain: string;
   paths: OverworldPath[];
   places: AzgaarPlace[];
-  summary: { cells: number; burgs: number; rivers: number; routes: number };
+  // Null from a file that says nothing of who holds the land.
+  kingdoms: OverworldKingdoms | null;
+  // `unnamed` counts the kingdoms whose land came without a name.
+  summary: { cells: number; burgs: number; rivers: number; routes: number; kingdoms: number; unnamed: number };
 };
 
 // Visits every [x, y] pair inside a GeoJSON coordinates value, however
@@ -99,24 +117,26 @@ function rings(coords: unknown, into: Array<Array<[number, number]>>) {
   }
 }
 
-function extend(extent: Extent, x: number, y: number) {
+export function extend(extent: Extent, x: number, y: number) {
   extent.minX = Math.min(extent.minX, x);
   extent.minY = Math.min(extent.minY, y);
   extent.maxX = Math.max(extent.maxX, x);
   extent.maxY = Math.max(extent.maxY, y);
 }
 
-function num(value: unknown): number | null {
+export function num(value: unknown): number | null {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
 
-function featuresOf(text: string): Feature[] | null {
-  let parsed: unknown;
+function parseText(text: unknown): unknown {
   try {
-    parsed = JSON.parse(text);
+    return typeof text === "string" ? JSON.parse(text) : null;
   } catch {
     return null;
   }
+}
+
+function featuresOf(parsed: unknown): Feature[] | null {
   const source = (parsed ?? {}) as { type?: unknown; features?: unknown };
   if (Array.isArray(source.features)) {
     return source.features as Feature[];
@@ -197,6 +217,7 @@ function classify(features: Feature[], into: Found) {
           y: sumY / count,
           height: num(props.height) ?? 0,
           biome: num(props.biome) ?? -1,
+          state: num(props.state),
         });
       }
       continue;
@@ -214,8 +235,11 @@ function classify(features: Feature[], into: Found) {
           y,
           name: props.name.trim().slice(0, 80),
           capital: Boolean(props.capital),
-          type: typeof props.type === "string" ? props.type : "",
+          // A marker (a volcano, a ruin) is a point with a name too, and its
+          // type is no kind of town.
+          type: typeof props.type === "string" && !("icon" in props) ? props.type : "",
           population: num(props.population) ?? 0,
+          state: num(props.state) ?? 0,
         });
       }
       continue;
@@ -259,6 +283,7 @@ function lineOf(props: Record<string, unknown>, coordinates: unknown): Line | nu
     label: typeof props.name === "string" ? props.name.trim() : "",
     points,
     length: num(props.length) ?? points.length,
+    trail: group.includes("trail"),
   };
 }
 
@@ -268,7 +293,7 @@ export function importAzgaar(
   fallback: OverworldSize,
 ): AzgaarImport | { error: string } {
   if (!Array.isArray(texts) || texts.length === 0 || texts.length > AZGAAR_LIMITS.maxFiles) {
-    return { error: `Hand over one to ${AZGAAR_LIMITS.maxFiles} GeoJSON files.` };
+    return { error: `Hand over one to ${AZGAAR_LIMITS.maxFiles} files.` };
   }
   const chars = texts.reduce((sum, text) => sum + (typeof text === "string" ? text.length : 0), 0);
   if (chars > AZGAAR_LIMITS.maxChars) {
@@ -278,19 +303,27 @@ export function importAzgaar(
     cells: [],
     burgs: [],
     lines: [],
+    states: new Map(),
     extent: { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity },
   };
-  for (const text of texts) {
-    const features = typeof text === "string" ? featuresOf(text) : null;
+  const docs = texts.map(parseText);
+  // A whole map in one file needs none of the others: read with it, every
+  // cell and river would come twice.
+  const whole = docs.find((doc) => readMapJson(doc, null, 0) === "whole");
+  for (const doc of whole ? [whole] : docs) {
+    if (readMapJson(doc, found, AZGAAR_LIMITS.maxCells)) {
+      continue;
+    }
+    const features = featuresOf(doc);
     if (!features) {
-      return { error: "One of those files is not GeoJSON." };
+      return { error: "One of those files is not a Fantasy Map Generator export." };
     }
     classify(features, found);
   }
   if (found.cells.length === 0) {
     return {
       error:
-        "No cells in those files. In Fantasy Map Generator, export the Cells as GeoJSON and pick that file, with the burgs, rivers and routes files alongside if you have them.",
+        "No land in those files. In Fantasy Map Generator, export the map to JSON with all its data (the full export) and pick that file. The Cells GeoJSON works too, with the rivers and routes files alongside.",
     };
   }
 
@@ -336,6 +369,8 @@ export function importAzgaar(
   const all = [...buckets.values()].flat();
   const reach = Math.max(2, Math.ceil(Math.sqrt((width * height) / found.cells.length)) + 1);
   const tiles: string[] = [];
+  // The state that holds each tile; the sea is nobody's.
+  const held: number[] = [];
   for (let y = 0; y < height; y += 1) {
     for (let x = 0; x < width; x += 1) {
       let best: Cell | null = null;
@@ -361,12 +396,16 @@ export function importAzgaar(
         all.forEach(consider);
       }
       const chosen = best as Cell | null;
-      tiles.push(chosen ? tileForCell(chosen.height, chosen.biome) : "w");
+      const tile = chosen ? tileForCell(chosen.height, chosen.biome) : "w";
+      tiles.push(tile);
+      held.push(chosen && tile !== "w" ? (chosen.state ?? 0) : 0);
     }
   }
 
   // Roads first, then the longest rivers, inside the path ceiling.
-  const roads = found.lines.filter((line) => line.kind === "road");
+  const roads = found.lines
+    .filter((line) => line.kind === "road")
+    .sort((a, b) => Number(a.trail ?? false) - Number(b.trail ?? false) || b.length - a.length);
   const rivers = found.lines
     .filter((line) => line.kind === "river")
     .sort((a, b) => b.length - a.length);
@@ -393,7 +432,7 @@ export function importAzgaar(
     places.push({
       name: burg.name,
       blurb: burg.capital
-        ? "A capital."
+        ? capitalBlurb(found.states.get(burg.state)?.name)
         : burg.type && burg.type.toLowerCase() !== "generic"
           ? `A ${burg.type.toLowerCase()} settlement.`
           : "",
@@ -404,17 +443,66 @@ export function importAzgaar(
     }
   }
 
+  const kingdoms = kingdomsFrom(found, held, width, height);
   return {
     width,
     height,
     terrain: tiles.join(""),
     paths,
     places,
+    kingdoms: kingdoms?.kingdoms ?? null,
     summary: {
       cells: found.cells.length,
       burgs: found.burgs.length,
       rivers: rivers.length,
       routes: roads.length,
+      kingdoms: kingdoms?.kingdoms.list.length ?? 0,
+      unnamed: kingdoms?.unnamed ?? 0,
     },
   };
+}
+
+function capitalBlurb(state: string | undefined): string {
+  return state ? `The capital of ${state}.` : "A capital.";
+}
+
+// The states as kingdoms, the widest first, so the ones past the ceiling are
+// the smallest. The Cells GeoJSON numbers its states and names none of them:
+// those come out as "Kingdom 1" and are counted, so the screen can say where
+// the names are.
+function kingdomsFrom(
+  found: Found,
+  held: number[],
+  width: number,
+  height: number,
+): { kingdoms: OverworldKingdoms; unnamed: number } | null {
+  if (!found.cells.some((cell) => cell.state !== null)) {
+    return null;
+  }
+  const tiles = new Map<number, number>();
+  for (const state of held) {
+    if (state > 0) {
+      tiles.set(state, (tiles.get(state) ?? 0) + 1);
+    }
+  }
+  const widest = [...tiles].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, KINGDOM_LIMITS.count);
+  let kingdoms: OverworldKingdoms = EMPTY_KINGDOMS;
+  let unnamed = 0;
+  const idOf = new Map<number, string>();
+  for (const [state] of widest) {
+    const known = found.states.get(state);
+    unnamed += known?.name ? 0 : 1;
+    const next = nameKingdom(kingdoms, { name: known?.name || `Kingdom ${unnamed}` });
+    const made = next?.list[next.list.length - 1];
+    if (!next || !made) {
+      break;
+    }
+    kingdoms = next;
+    idOf.set(state, made.id);
+    if (known?.color) {
+      made.color = known.color;
+    }
+  }
+  const grid = held.map((state) => idOf.get(state) ?? NO_KINGDOM).join("");
+  return { kingdoms: normalizeKingdoms({ list: kingdoms.list, grid }, width, height), unnamed };
 }

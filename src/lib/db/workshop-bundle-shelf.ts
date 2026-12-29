@@ -3,7 +3,9 @@ import { getDatabase } from "@/lib/db/core";
 import { isWorkshopClassId, workshopClassId } from "@/lib/homebrew/class-data";
 import { renameSheetRefs, sheetRefNames, type SheetRenamer } from "@/lib/homebrew/sheet-refs";
 import { withoutAdjust } from "@/lib/workshop/adjust-recipe-logic";
-import { homebrewDataRefs, monsterStatsSpells, renameHomebrewDataRefs, renameMonsterStatsSpells } from "@/lib/homebrew/data-refs";
+import { homebrewDataRefs, monsterStatsLanguages, monsterStatsSpells, renameHomebrewDataRefs, renameMonsterStatsLanguages, renameMonsterStatsSpells } from "@/lib/homebrew/data-refs";
+import { languagesNamedIn } from "@/lib/homebrew/language-data";
+import { LANGUAGE_NAME_MAX } from "@/lib/schemas/sheet";
 import { renamePrepRefs } from "@/lib/db/prep-refs";
 import { createHomebrew, isPublishedGearName, listHomebrew, updateHomebrew, type HomebrewEntry } from "@/lib/db/homebrew";
 import { spellFactsFor } from "@/lib/characters/catalog";
@@ -211,6 +213,7 @@ export function shelfForBundle(input: {
   const keepMonsters = input.scope === "used" ? monsters.filter(usedMonster) : monsters;
 
   // What the rows name, by kind.
+  const ownLanguages = homebrew.filter((entry) => entry.kind === "language").map((entry) => entry.name);
   const pregens = input.sheets.map(sheetUses);
   const wanted = {
     spell: new Set([...pregens.flatMap((pregen) => pregen.names.spell), ...keepMonsters.flatMap((monster) => monsterStatsSpells(monster.draft.stats))].map(textKey)),
@@ -218,6 +221,14 @@ export function shelfForBundle(input: {
       [...pregens.flatMap((pregen) => pregen.names.item), ...tableRefs.filter((ref) => ref.kind === "item").map((ref) => ref.name), ...(input.stock ?? [])].map(textKey),
     ),
     feat: new Set(pregens.flatMap((pregen) => pregen.names.feat).map(textKey)),
+    // A monster's languages are a line of words, so the shelf's own names are
+    // looked for in it.
+    language: new Set(
+      [
+        ...pregens.flatMap((pregen) => pregen.names.language),
+        ...keepMonsters.flatMap((monster) => languagesNamedIn(monsterStatsLanguages(monster.draft.stats), ownLanguages)),
+      ].map(textKey),
+    ),
     archetype: new Set(pregens.flatMap((pregen) => pregen.names.archetype.map((entry) => entry.name)).map(textKey)),
   };
   const ids = new Set([...pregens.flatMap((pregen) => pregen.ids), ...(input.boundIds ?? [])]);
@@ -239,6 +250,7 @@ export function shelfForBundle(input: {
     const named = homebrewDataRefs(entry.kind, entry.data);
     for (const spell of named.spell) keep(byName("spell", spell));
     for (const item of named.item) keep(byName("item", item));
+    for (const language of named.language) keep(byName("language", language));
     // A kept subclass of a workshop class brings its class along, and a kept
     // class its other subclasses: a pregen below the subclass level still
     // has the choice to make on the other side.
@@ -335,9 +347,10 @@ export function freeName(taken: Set<string>, name: string, bundleName: string, m
 // Kinds land in this order, so an entry that names another lands after it
 // and names it as it is called here: spells before the subclasses, items and
 // monsters that cast them, items before the backgrounds that hand them out,
-// classes before their subclasses.
+// classes before their subclasses, and languages before everything that
+// speaks them.
 // Option pools before the classes and subclasses that teach them.
-const ARRIVAL_ORDER: HomebrewEntry["kind"][] = ["spell", "item", "feat", "race", "background", "hazard", "option_pool", "class", "archetype"];
+const ARRIVAL_ORDER: HomebrewEntry["kind"][] = ["language", "spell", "item", "feat", "race", "background", "hazard", "option_pool", "class", "archetype"];
 
 export type ShelfLanding = ShelfArrival & {
   entryFor: (kind: string, name: string) => string | null;
@@ -364,6 +377,9 @@ export function writeShelfArrivals(userId: string, workshopId: string, bundle: W
   let copied = 0;
   // kind:textKey(name in the bundle) -> the name it has here.
   const renames = new Map<string, string>();
+  // The languages that landed under another name, as the bundle spells them:
+  // a monster's line of languages is words, not a list of names.
+  const languages: Array<{ from: string; to: string }> = [];
   const asHere: SheetRenamer = (kind, name) => renames.get(`${kind}:${textKey(name)}`) ?? name;
 
   // Where each monster and entry of the bundle landed: "<kind>:<name>" to its id here.
@@ -429,9 +445,10 @@ export function writeShelfArrivals(userId: string, workshopId: string, bundle: W
       continue;
     }
     const taken = names.get(entry.kind) ?? new Set<string>();
-    const name = held ? freeName(taken, entry.name, bundleName) : entry.name;
+    const name = held ? freeName(taken, entry.name, bundleName, entry.kind === "language" ? LANGUAGE_NAME_MAX : undefined) : entry.name;
     if (held) {
       renames.set(key, name);
+      if (entry.kind === "language") languages.push({ from: entry.name, to: name });
       renamed.push(`${label(entry.kind, entry.name)} is "${name}" here: your own ${entry.name} has other rules.`);
     }
     const created = createHomebrew(userId, { kind: entry.kind, name, data: normalized.data });
@@ -453,7 +470,7 @@ export function writeShelfArrivals(userId: string, workshopId: string, bundle: W
   const mine = new Map(listHomebrewMonsters(userId).map((monster) => [textKey(monster.draft.name), monster]));
   const monsterNames = new Set(mine.keys());
   for (const monster of bundle.monsters) {
-    const stats = renameMonsterStatsSpells(monster.stats, asHere).stats;
+    const stats = renameMonsterStatsLanguages(renameMonsterStatsSpells(monster.stats, asHere).stats, languages).stats;
     const draft = draftFromData(monster.name, { desc: monster.desc, stats, extraDamagePerRound: monster.extraDamagePerRound });
     const held = mine.get(textKey(monster.name));
     if (held && stable(held.draft.stats) === stable(draft.stats)) {
@@ -471,11 +488,11 @@ export function writeShelfArrivals(userId: string, workshopId: string, bundle: W
     copied += 1;
   }
 
-  // The new workshop's Cast, fights, roll tables and shelves point at the
-  // monsters and items as they are called here.
-  const prep = (kind: "monster" | "item") =>
+  // The new workshop's Cast, fights, roll tables, shelves and lore point at
+  // the monsters, items and languages as they are called here.
+  const prep = (kind: "monster" | "item" | "language") =>
     [...renames].filter(([key]) => key.startsWith(`${kind}:`)).map(([key, to]) => [key.slice(kind.length + 1), to] as const);
-  renamePrepRefs(workshopId, { monster: new Map(prep("monster")), item: new Map(prep("item")) });
+  renamePrepRefs(workshopId, { monster: new Map(prep("monster")), item: new Map(prep("item")), language: new Map(prep("language")) });
 
   return {
     copied,

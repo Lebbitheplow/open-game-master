@@ -32,6 +32,7 @@ import { zoneRowFor } from "@/lib/battlemap/zones-spells";
 import type { SpellFacts } from "@/lib/srd/spell-facts";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { silenceRefusal } from "@/lib/dm/cast-rules";
+import { isConditionNamed } from "@/lib/srd/feature-names";
 import { sheetCreatureType } from "@/lib/dm/summon-rules";
 import { withWallOfMuscle } from "@/lib/dm/genre-b-mystery-wall";
 import { withHoldTheLine } from "@/lib/dm/genre-b-steampunk-hold";
@@ -279,6 +280,35 @@ export function reachThroughProblem(encounterId: string, attackerRef: string, ta
   const shell = zonesOf(map).find((zone) => zoneRowFor(zone)?.barsLiving && zone.casterId !== attackerRef && zone.cells.includes(a) !== zone.cells.includes(b));
   return shell
     ? { error: `${shell.casterName ? `${shell.casterName}'s ` : ""}Antilife Shell stands between them: ${attackerName} cannot reach through it with a melee attack. It may attack at range, cast, or take another action.`, retry: true }
+    : null;
+}
+
+// Imprisonment's chains: "it can't move or be moved by any means until then".
+export const CHAINED_IN_PLACE = "the chains of Imprisonment hold it where it stands";
+export function chainedInPlace(refId: string): boolean {
+  const { conditions } = getEnemy(refId) ?? getSheetById(refId) ?? { conditions: [] };
+  return conditions.some((entry) => isConditionNamed(entry, "imprisoned (chaining)"));
+}
+
+// "Teleportation and planar travel fail to work in the sphere, whether the
+// sphere is the destination or the departure point for such magical travel"
+// (SRD 5.1, Antimagic Field): why a teleport from one square to the other
+// fails, or null. Every door that places a teleported token asks it before
+// anything is paid (map-tools.ts teleportSquareRefusal, feature-move.ts,
+// ar-ws-transposition.ts, mt-fb-echo.ts, distant-strike.ts, protective-bond.ts).
+// A swap or a carried friend names its creature by its token, so one held by
+// Imprisonment's chains stays where it is too.
+type Mover = XY & { refId?: string; name?: string };
+export function antimagicTravel(map: BattleMap, from: Mover, to: Mover): string | null {
+  const chained = [from, to].find((at) => at.refId && chainedInPlace(at.refId));
+  if (chained) {
+    return `${chained.name} cannot be moved: ${CHAINED_IN_PLACE}.`;
+  }
+  const inField = (at: XY) => zonesOf(map).find((zone) => zoneRowFor(zone)?.antimagic && zone.cells.includes(tileIndex(map.width, at.x, at.y)));
+  const left = inField(from);
+  const field = left ?? inField(to);
+  return field
+    ? `(${left ? `${from.x},${from.y}` : `${to.x},${to.y}`}) is inside ${field.casterName ? `${field.casterName}'s ` : ""}Antimagic Field, and no teleport works into it or out of it.`
     : null;
 }
 

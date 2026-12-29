@@ -1,7 +1,7 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import { getCampaignById } from "@/lib/db/campaigns";
 import { getTranslation, saveTranslation, setStoryReader, storyReaders, translationsOf } from "@/lib/db/message-translations";
-import { getCampaignMessage, listRecentMessages, type CampaignMessage } from "@/lib/db/messages";
+import { getCampaignMessage, listRecentMessages, spokenWordsOf, type CampaignMessage } from "@/lib/db/messages";
 import { listLocations } from "@/lib/db/locations";
 import { listSheets } from "@/lib/db/sheets";
 import { contentName } from "@/lib/content/names";
@@ -165,9 +165,12 @@ const SPELL_NAMES = (spellManifest as { spells: Array<{ n: string }> }).spells.m
 async function translate(
   campaign: Campaign,
   text: string,
-  options: { target: Locale | null; from: string | null; kind: "narration" | "player"; background: boolean; timeoutMs: number; attempts: number },
+  options: { target: Locale | null; from: string | null; kind: "narration" | "player"; background: boolean; timeoutMs: number; attempts: number; kept?: readonly string[] },
 ): Promise<string | null> {
-  const masked = maskText(text);
+  const masked = maskText(text, options.kept);
+  if (!/\p{L}/u.test(masked.text)) {
+    return text;
+  }
   const target = options.target ?? { table: campaign.gameSettings.tableLanguage };
   const messages = translationMessages(masked, { language: targetName(target), from: options.from }, glossaryFor(campaign, masked.text, options.target), options.kind);
   for (let attempt = 0; attempt < options.attempts; attempt += 1) {
@@ -248,6 +251,7 @@ async function makeTranslation(campaign: Campaign, message: CampaignMessage, loc
     background: await helperSharesLocalNarrator(campaign.settings),
     timeoutMs: NARRATION_TIMEOUT_MS,
     attempts: ATTEMPTS,
+    kept: (spokenWordsOf([message]).get(messageId) ?? []).map((line) => line.shown),
   });
   const now = getCampaignMessage(messageId);
   if (!now || contentHash(sourceOf(now)) !== hash) {

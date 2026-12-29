@@ -52,6 +52,9 @@ import { badArguments, toolError, type ToolError, type ToolResult } from "@/lib/
 import { hasDestination, planActionWalk, walkActionPlan, type ActionWalk } from "@/lib/dm/action-walk";
 import { fittedText } from "@/lib/dm/fitted-text";
 import { shakeAwake } from "@/lib/dm/shake-awake";
+import { studyFoes } from "@/lib/dm/leader";
+import { conditionBlocksDash } from "@/lib/srd/condition-effect-queries";
+import { hitDiceLeft } from "@/lib/srd/hit-dice-left";
 
 // The rest of a 5e turn: the actions that are not attacks or spells, plus
 // reactions. Dodge, Dash, Disengage, Hide, Help, Grapple, and Shove all had
@@ -143,10 +146,10 @@ export const actionTools: ToolDef[] = [
             type: "string",
             description: "Use an Object only: a carried object (consumables are use_item). Manacles or Thieves' Tools on a target bind, unlock or pick; captors out of a fight send Manacles and targetCharacterId alone.",
           },
-          scene: { type: "string", description: "Improvise (required): the thing used, in the narration's words." },
+          scene: { type: "string", description: "Improvise: the thing used, in the narration's words." },
           enemyId: {
             type: "string",
-            description: "The enemy taking Dash, Disengage, Dodge, Escape or Wake: exact enemyId from GAME STATE. Omit characterId; with Manacles it binds targetCharacterId.",
+            description: "An enemy's Dash, Disengage, Dodge, Escape, Wake, Search or Rally: its exact enemyId from GAME STATE. Omit characterId; with Manacles it binds targetCharacterId.",
           },
           toward: { type: "string", description: "Dash or Disengage: who to move beside (id or name); the server walks them there." },
           spell: {
@@ -350,6 +353,13 @@ function enemyActionAndWalk(
   return { ...acted, ...walkActionPlan(campaign, turn, late, sheets, sheetsById) };
 }
 
+// What a character sent "rally" is told. The word is in the one action list
+// both kinds of creature share, so the model can send it for the wrong one.
+const RALLY_IS_AN_ENEMYS = {
+  error: "Rally is an enemy leader's action, calling its broken side back: send it with enemyId on that leader's turn, not characterId. Nothing was spent.",
+  retry: true,
+} as const;
+
 export function handleTakeAction(
   campaign: Campaign,
   turn: DmTurn,
@@ -398,6 +408,12 @@ export function handleTakeAction(
   // The familiar's own Help, not its owner's (familiar-help.ts).
   if (args.petName) {
     return familiarAction(campaign, sheet, { petName: args.petName, action: args.action, targetCharacterId: args.targetCharacterId, targetEnemyId: args.targetEnemyId });
+  }
+  // An enemy leader's alone (issue 1501, rally.ts): a character has no broken
+  // side to call back, so the call is sent again for the leader. Said before
+  // anything is asked of the character's own turn.
+  if (args.action === "rally") {
+    return RALLY_IS_AN_ENEMYS;
   }
   const encounter = getActiveEncounter(campaign.id);
   // Revelation in Flesh's slip out of a grapple or a nonmagical restraint: 5
@@ -521,6 +537,10 @@ export function handleTakeAction(
       if (inFight && slowedSpeed(sheet) === 0) {
         return { error: `${sheet.name}'s speed is 0, so a Dash goes nowhere. Nothing was spent.`, refused: "rules" };
       }
+      const worn = conditionBlocksDash(sheet.conditions);
+      if (worn) {
+        return { error: `${sheet.name} is at ${worn} and cannot Dash. Nothing was spent.`, refused: "rules" };
+      }
       // Each Dash adds the speed again, so a second one (Cunning Action,
       // Action Surge) is never a spend that buys nothing.
       spend(price.budget ? { dashed: true, dashes: dashCount(price.budget) + 1 } : { dashed: true });
@@ -586,6 +606,11 @@ export function handleTakeAction(
       return readyAction(campaign, sheet, args.trigger, inFight, { spend: () => spend() }, args.readied ?? "attack");
     case "search": {
       const skill = args.skill ?? "perception";
+      // With Insight, the hero studies the enemy for its leader (issue 1501,
+      // step 5, leader.ts): what the Hand's Study card sends.
+      if (skill === "insight") {
+        return studyFoes(campaign, turn, sheet, encounter, () => spend());
+      }
       if (skill !== "perception" && skill !== "investigation") {
         return { error: `Search is a Perception or an Investigation check, not ${skill}. Nothing was spent.`, retry: true };
       }
@@ -611,6 +636,9 @@ export function handleTakeAction(
       return pin(campaign, turn, sheet, encounter, args.targetEnemyId, () => spend());
     case "wake":
       return shakeAwake(campaign, sheet, args, sheets, sheetsById, () => spend());
+    case "rally":
+      // Turned away above, before this character's turn was asked anything.
+      return RALLY_IS_AN_ENEMYS;
     case "improvise":
       return improviseAction(
         campaign,
@@ -654,8 +682,7 @@ function dwarvenFortitude(campaign: Campaign, turn: DmTurn, sheet: CharacterShee
   if (!holdsFeat(sheet, "Dwarven Fortitude") || sheet.currentHp <= 0 || sheet.currentHp >= sheet.maxHp) {
     return null;
   }
-  const left = (sheet.hitDice?.total ?? 0) - (sheet.hitDice?.spent ?? 0);
-  if (left <= 0) {
+  if (!sheet.hitDice || hitDiceLeft(sheet) < 1) {
     return null;
   }
   const out = spendHitDice({ campaign, turnId: turn.id, sheetId: sheet.id, requested: 1, songDie: null, reason: "Dwarven Fortitude", requestedBy: "dm" });

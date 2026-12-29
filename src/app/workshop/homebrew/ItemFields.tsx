@@ -192,7 +192,7 @@ function ArmorBlock({ armor, onChange }: { armor: Armor; onChange: (next: Armor)
           options={SRD_ARMOR.map((entry) => ({
             value: entry.name,
             label: entry.name,
-            hint: t("AC {ac}", { ac: entry.baseAc }),
+            hint: entry.category === "shield" ? t("+{bonus} AC", { bonus: entry.baseAc }) : t("AC {ac}", { ac: entry.baseAc }),
             icon: { kind: "item" as const, key: entry.name, family: "item-armor" },
           }))}
           onChange={(name) => {

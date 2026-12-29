@@ -1,6 +1,8 @@
 import { replyJson } from "../worldforge/forge.ts";
 import { textKey } from "../language/text-logic.ts";
 import { slug, type Draft, type DraftRecord, type RecordKind } from "./draft-logic.ts";
+import { fullerName, samePerson, samePlace } from "./same-name-logic.ts";
+import { areaOf } from "./tables-logic.ts";
 
 // The model's half of an import: the book cut into pieces that fit the
 // model's window, what each piece is asked, and the answer read back as
@@ -77,7 +79,10 @@ const SYSTEM = [
   '"scenes": [{"title", "kind" ("hook", "event", "encounter", "setting", "secret", "npc_moment" or "backstory"), "summary" (what happens and what the heroes can do), "place", "npc"}]',
   '"secrets": [{"title", "about" (the person, place or faction it is about), "notes", "knownBy" (names of people who know it)}]',
   '"links": [{"from", "to", "label" (a few words: "serves", "rival of", "member of", "lives in", "guards")}]',
+  'What happened before the adventure begins (its background or backstory) is a scene of kind "backstory", told in full in its summary.',
+  'One more key, "pitch": one string, two or three sentences the players may read before play: where the heroes are and why they set out. No secret, no twist, no villain they have not heard of. "" when these pages do not say how the adventure opens.',
   "Only named people go in npcs (not \"a guard\"). Only places with a name go in places. Creatures in encounters are named as their stat block is titled, one kind of creature per entry (\"Kobold\" with count 6, not \"6 kobolds\").",
+  "Write every name, description, summary and pitch in the language the pages are written in. The keys and the listed choices (\"hook\", \"hostile\", \"Medium\") stay in English as given here.",
   "The book may be written for any game (5th edition, an older edition, Old-School Essentials, Pathfinder): report what it says; the import turns it into SRD 5.1 terms.",
 ].join("\n");
 
@@ -132,20 +137,26 @@ export type ChunkFindings = {
   scenes: Array<Record<string, unknown>>;
   secrets: Array<Record<string, unknown>>;
   links: Array<{ from: string; to: string; label: string }>;
+  // What the players may be told before play; absent from a reply read
+  // before it was asked for.
+  pitch?: string;
 };
 
 export const NO_FINDINGS: ChunkFindings = { npcs: [], places: [], factions: [], items: [], encounters: [], scenes: [], secrets: [], links: [] };
 
-const NAME_WORDS = /^(a|an|the|some|several|two|three|four|five|many)\s/i;
+// "a guard", "the villagers": somebody, not a name. "The Whisperer" is one,
+// and so is a place headed "The mountain trail".
+const NAME_WORDS = /^(?:a|an|some|several|two|three|four|five|many)\s/i;
+const nameless = (name: string, place: boolean) => NAME_WORDS.test(name) || /^the\s/.test(name) || (!place && /^the\s/i.test(name) && !/^\S+\s\p{Lu}/u.test(name));
 
 // One answer, coerced to what a workshop could hold. Null when the answer
 // is not JSON at all (asked again, once, by the job).
 export function readChunkReply(raw: string): ChunkFindings | null {
   const parsed = replyJson(raw) as Record<string, unknown> | null;
   if (!parsed) return null;
-  const named = (item: Record<string, unknown>) => {
+  const named = (item: Record<string, unknown>, place = false) => {
     const name = nameOf(item.name ?? item.title, 120);
-    return name && !NAME_WORDS.test(name) ? name : "";
+    return name && !nameless(name, place) ? name : "";
   };
   return {
     npcs: list(parsed.npcs)
@@ -165,7 +176,7 @@ export function readChunkReply(raw: string): ChunkFindings | null {
       }))
       .filter((item) => item.name),
     places: list(parsed.places)
-      .map((item) => ({ name: named(item), description: str(item.description, 4_000), partOf: str(item.partOf, 120), connections: names(item.connections, 20) }))
+      .map((item) => ({ name: named(item, true), description: str(item.description, 4_000), partOf: str(item.partOf, 120), connections: names(item.connections, 20) }))
       .filter((item) => item.name),
     factions: list(parsed.factions)
       .map((item) => ({
@@ -228,6 +239,7 @@ export function readChunkReply(raw: string): ChunkFindings | null {
     links: list(parsed.links, 30)
       .map((item) => ({ from: str(item.from, 120), to: str(item.to, 120), label: str(item.label, 40) || "linked to" }))
       .filter((item) => item.from && item.to && textKey(item.from) !== textKey(item.to)),
+    pitch: nameOf(parsed.pitch, 600),
   };
 }
 
@@ -246,10 +258,10 @@ function abilityIncreases(value: unknown): Record<string, number> {
 
 // ---- merging into the draft ----
 
-// The name a record is matched by: "12. Throne Room" and "Throne Room" are
-// one place; "The Red Wizard" and "Red Wizard" one person.
+// The name a record is matched by: "12. Throne Room", "Area 12: Throne Room"
+// and "Throne Room" are one place; "The Red Wizard" and "Red Wizard" one person.
 export function matchKey(name: string): string {
-  return textKey(name.replace(/^[A-Z]{0,2}\d{1,3}[a-z]?\.\s+/, "").replace(/^the\s+/i, ""));
+  return textKey((areaOf(name)?.name ?? name.replace(/^[A-Z]{0,2}\d{1,3}[a-z]?\.\s+/, "")).replace(/^the\s+/i, ""));
 }
 
 const join = (a: unknown, b: unknown, max: number) => {
@@ -270,8 +282,11 @@ export function mergeFindings(draft: Draft, findings: Array<{ chunk: Chunk; foun
   const used = new Set(records.map((record) => record.key));
   for (const record of records) index.set(keyOf(record.kind, record.name), record);
   const upsert = (kind: RecordKind, name: string, pages: number[], source: string, data: Record<string, unknown>, merge: (record: DraftRecord) => void) => {
-    const existing = index.get(keyOf(kind, name));
+    const alike = () => records.filter((record) => record.kind === kind);
+    const existing = index.get(keyOf(kind, name)) ?? (kind === "npc" ? samePerson(name, alike()) : kind === "location" ? samePlace(name, alike()) : null);
     if (existing) {
+      if (kind === "npc" && existing.from === "model") existing.name = fullerName(existing.name, name);
+      index.set(keyOf(kind, name), existing);
       merge(existing);
       existing.pages = [...new Set([...existing.pages, ...pages])].sort((a, b) => a - b);
       return existing;
@@ -350,14 +365,32 @@ export function mergeFindings(draft: Draft, findings: Array<{ chunk: Chunk; foun
         record.data.body = join(record.data.body, scene.summary, 4_000);
         if (!record.data.place && scene.place) record.data.place = scene.place;
         if (!record.data.npc && scene.npc) record.data.npc = scene.npc;
+        if (record.from === "book" && record.data.beatKind === "setting" && ["event", "encounter", "npc_moment"].includes(String(scene.kind))) record.data.beatKind = scene.kind;
       });
     }
     links.push(...found.links);
     secrets.push(...found.secrets);
   }
-  // The chapter cards stay as the story's headings, the model's scenes
-  // between them in book order.
-  return { ...draft, records, links: dedupeLinks([...(draft.links ?? []), ...links]), secrets: [...(draft.secrets ?? []), ...secrets] };
+  tieNames(records);
+  // The first piece that says how the adventure opens is its opening pages.
+  const pitch = findings.map(({ found }) => found.pitch ?? "").find((text) => text.length >= 40) ?? draft.pitch;
+  return { ...draft, ...(pitch ? { pitch } : {}), records, links: dedupeLinks([...(draft.links ?? []), ...links]), secrets: [...(draft.secrets ?? []), ...secrets] };
+}
+
+// Where a scene is set and who is in it, by the names the records have: the
+// model says "Area 9: Stalagmite Cave, the caves" and "Neeno, the thugs".
+function tieNames(records: DraftRecord[]): void {
+  const places = records.filter((record) => record.kind === "location");
+  const people = records.filter((record) => record.kind === "npc");
+  for (const record of records) {
+    const field = record.kind === "location" ? "partOf" : record.kind === "npc" ? "location" : record.kind === "beat" || record.kind === "encounter" ? "place" : "";
+    const place = field ? str(record.data[field], 120) : "";
+    if (place) record.data[field] = samePlace(place, places.filter((other) => other !== record))?.name ?? place;
+    if (record.kind !== "beat") continue;
+    const who = str(record.data.npc, 120);
+    const known = who.split(/[,;]\s+|\s+(?:and|&)\s+/).map((name) => people.find((person) => matchKey(person.name) === matchKey(name)) ?? samePerson(name, people));
+    if (who) record.data.npc = known.find(Boolean)?.name ?? who;
+  }
 }
 
 function dedupeLinks(links: Array<{ from: string; to: string; label: string }>) {

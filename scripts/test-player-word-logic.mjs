@@ -437,9 +437,9 @@ assert.equal(onlySpoke([{ content: '"Und jetzt?"', card: null }, { content: "Ich
 assert.match(spokenDeedRefusal(["Arin"]), /^Arin's player only spoke in character/);
 assert.match(spokenDeedRefusal(["Arin", "Borin"]), /^Arin and Borin's players only spoke in character/);
 
-assert.deepEqual(parseWordReading('{"acts":false,"holds":true}'), { acts: false, holds: true, declines: false, ends: false });
-assert.deepEqual(parseWordReading('Sure: {"acts": true, "holds": false} done'), { acts: true, holds: false, declines: false, ends: false });
-assert.deepEqual(parseWordReading('{"acts":false,"holds":false,"declines":true,"ends":true}'), { acts: false, holds: false, declines: true, ends: true });
+assert.deepEqual(parseWordReading('{"acts":false,"holds":true}'), { acts: false, holds: true, declines: false, ends: false, looks: false });
+assert.deepEqual(parseWordReading('Sure: {"acts": true, "holds": false} done'), { acts: true, holds: false, declines: false, ends: false, looks: false });
+assert.deepEqual(parseWordReading('{"acts":false,"holds":false,"declines":true,"ends":true}'), { acts: false, holds: false, declines: true, ends: true, looks: false });
 assert.equal(parseWordReading('{"acts":"yes"}'), null);
 assert.equal(parseWordReading("no json"), null);
 

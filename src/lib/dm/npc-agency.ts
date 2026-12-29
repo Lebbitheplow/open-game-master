@@ -1,4 +1,5 @@
-import { campaignLanguage } from "@/lib/db/campaigns";
+import { campaignLanguage, getCampaignById } from "@/lib/db/campaigns";
+import { listSheets } from "@/lib/db/sheets";
 import { listLocations } from "@/lib/db/locations";
 import { getNpcById, listNpcs, patchNpcAgency, setNpcArchived, setNpcPlace, type Npc } from "@/lib/db/npcs";
 import { listFactions } from "@/lib/db/factions";
@@ -13,7 +14,7 @@ import {
   shiftRelation,
   tickPressure,
 } from "@/lib/dm/npc-logic";
-import { detectGoalCollisions } from "@/lib/dm/npc-goal-logic";
+import { detectGoalCollisions, goalIsStorys, rivalryNote, rivalrySettled } from "@/lib/dm/npc-goal-logic";
 import { avengingRound } from "@/lib/dm/companion-revenge";
 import { agendaRounds } from "@/lib/dm/companion-agenda";
 import { isAvengeGoal } from "@/lib/dm/departure-logic";
@@ -55,6 +56,17 @@ export function advanceNpcAgency(
   }
   const facts: FactCandidate[] = [];
   const holders: Array<{ npc: Npc; goalText: string }> = [];
+  // What the story is called and who it is against, and what it says more
+  // widely: a goal that is the story's own is not won off screen while a
+  // beat is still open, and a word of the story is nobody's prize
+  // (src/lib/dm/npc-goal-logic.ts goalIsStorys, detectGoalCollisions).
+  const language = campaignLanguage(campaignId);
+  const campaign = getCampaignById(campaignId);
+  const story = campaign?.storyArc ?? null;
+  const threads = (story?.worldArcs ?? []).filter((thread) => thread.status !== "resolved");
+  const storyCore = [campaign?.title ?? "", story?.antagonist ?? "", ...threads.map((thread) => thread.name)].filter(Boolean);
+  const storyWider = [campaign?.description ?? "", story?.premise ?? "", story?.stakes ?? "", ...threads.flatMap((thread) => [thread.driver, ...thread.rungs])].filter(Boolean);
+  const storyOpen = Boolean(story?.beats.some((beat) => beat.status !== "done" && beat.status !== "skipped"));
 
   for (const npc of npcs) {
     let goals = npc.agency.goals;
@@ -63,12 +75,17 @@ export function advanceNpcAgency(
         ? npc.agency.pressure
         : tickPressure(npc.agency.pressure, transcript.includes(textKey(npc.name)));
 
+    // The story's own question is settled at the table: such a goal climbs
+    // to one step short and waits there. Not a departed companion's revenge,
+    // whose last round is their return.
+    const waitsOnStory = Boolean(goals.session) && storyOpen && !isAvengeGoal(npc.name, goals.session!.text) && goalIsStorys(goals.session!.text, language, storyCore, storyWider);
     for (let round = 0; round < rounds && goals.session; round += 1) {
-      const result = advanceSessionGoal(
+      const rolled = advanceSessionGoal(
         goals.session,
         npc.agency.personality,
         rollExpression("1d20").total,
       );
+      const result = waitsOnStory && rolled.completed ? { ...rolled, completed: false, goal: { ...rolled.goal, progress: Math.max(0, rolled.goal.target - 1) } } : rolled;
       // A companion who left to gather help against the party (issue 503):
       // each round leaves a rumour, and the last one cues their return.
       facts.push(...avengingRound(campaignId, npc, { completed: result.completed, goal: result.goal }));
@@ -125,12 +142,29 @@ export function advanceNpcAgency(
     ...listLocations(campaignId).flatMap((location) => [location.name, location.parentName ?? ""]),
     ...npcs.map((npc) => npc.location),
   ].filter(Boolean);
+  // The people of the cast and the heroes, and the story itself: no word of
+  // theirs is a prize.
+  const backdrop = [
+    ...npcs.flatMap((npc) => [npc.name, ...npc.aliases]),
+    ...listSheets(campaignId).map((sheet) => sheet.name),
+    ...(story?.cast ?? []).map((entry) => entry.name),
+    ...storyCore,
+    ...storyWider,
+  ];
   const collisions = detectGoalCollisions(
     holders.map((holder) => ({ name: holder.npc.name, goalText: holder.goalText })),
-    campaignLanguage(campaignId),
+    language,
     pool,
     places,
-  ).slice(0, 2);
+    backdrop,
+  )
+    // One outcome per rivalry: a pair that has one for this stake is done.
+    .filter((collision) => {
+      const a = holders.find((holder) => holder.npc.name === collision.a);
+      const b = holders.find((holder) => holder.npc.name === collision.b);
+      return Boolean(a && b) && !rivalrySettled(a!.npc.agency.relations, b!.npc.name, collision.over, language) && !rivalrySettled(b!.npc.agency.relations, a!.npc.name, collision.over, language);
+    })
+    .slice(0, 2);
   for (const collision of collisions) {
     const a = holders.find((holder) => holder.npc.name === collision.a);
     const b = holders.find((holder) => holder.npc.name === collision.b);
@@ -149,17 +183,17 @@ export function advanceNpcAgency(
       fact: `Off-screen, ${winner.name} outmaneuvered ${loser.name} in their rivalry over "${collision.over}"; ${loser.name} lost ground and resents it.`,
     });
     patchNpcAgency(loser.id, {
-      relations: shiftRelation(loser.agency.relations, winner.name, -1, "outmaneuvered"),
+      relations: shiftRelation(loser.agency.relations, winner.name, -1, rivalryNote("lost", collision.over)),
     });
     patchNpcAgency(winner.id, {
-      relations: shiftRelation(winner.agency.relations, loser.name, -1, "rival"),
+      relations: shiftRelation(winner.agency.relations, loser.name, -1, rivalryNote("won", collision.over)),
     });
   }
 
   // People change sides (the living world): their faction fell, they bear a
   // grudge against one of its own, or what they want fits another faction
   // better. On dice, at most one a pass (src/lib/dm/npc-allegiance-logic.ts).
-  for (const change of changeSides(campaignId, campaignLanguage(campaignId))) {
+  for (const change of changeSides(campaignId, language)) {
     facts.push({ category: "npc", subject: change.npcName, fact: sideChangeFact(change) });
   }
 

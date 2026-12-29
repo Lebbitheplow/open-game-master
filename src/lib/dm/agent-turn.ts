@@ -21,11 +21,12 @@ import type { ClaimKind } from "@/lib/dm/claims-logic";
 import { castUntold, guardKinds } from "@/lib/dm/narration-guard";
 import { castAsked } from "@/lib/dm/cast-asked";
 import { AGENT_MARK } from "@/lib/dm/agent-mark";
-import { hasQuotedLine, type SpokenLine } from "@/lib/dm/speech";
+import { hasQuotedLine, spokenClaim, type SpokenLine } from "@/lib/dm/speech";
 import { modelTextLines } from "@/lib/dm/speech-lines";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { exchangeWords } from "@/lib/dm/story-moves";
 import { settleStoryMoves } from "@/lib/dm/story-moves-settle";
+import { withOpenQuotes } from "@/lib/language/spoken-words";
 import { itemsReadable, readItemMoves, settleItemClaims } from "@/lib/dm/item-claims";
 
 // Every request an agent program sends carries this header
@@ -126,7 +127,7 @@ export async function readAgentNarration(
   const lines = modelTextLines(
     campaign,
     narration,
-    claims.flatMap((claim) => (claim.kind === "speaker" ? [{ line: claim.line, speaker: claim.speaker }] : [])),
+    claims.flatMap((claim) => (claim.kind === "speaker" ? [spokenClaim(claim)] : [])),
   );
   // A cast the reader filed for a passage with no word of casting is no cast
   // (narration-guard.ts castUntold), as for the storyteller: the refusal's
@@ -147,8 +148,10 @@ export async function readAgentNarration(
     // recorded is noted for the agent, as for the storyteller (issue 503,
     // which this read dropped), and so is a romantic move or a kindness,
     // which the engine records where the player declared it (issue 641).
-    noteUnrecordedDeeds(campaign, turn?.conversation ?? [], claims.flatMap((claim) => (claim.kind === "deed" ? [claim] : [])));
-    settleStoryMoves(campaign, { turn, sheets, claims, record: turn !== null });
+    // Neither quotes the words of a line said in a language of the world.
+    const open = withOpenQuotes(campaign.id, narration, claims.flatMap((claim) => (claim.kind === "deed" || claim.kind === "bond" ? [claim] : [])));
+    noteUnrecordedDeeds(campaign, turn?.conversation ?? [], open.flatMap((claim) => (claim.kind === "deed" ? [claim] : [])));
+    settleStoryMoves(campaign, { turn, sheets, claims: open, record: turn !== null });
     // And a thing or money it moved that no adjudication recorded (issue
     // 1097): the program is the GM, so it is told, never done for it.
     const said = exchangeWords(campaign.id, sheets);

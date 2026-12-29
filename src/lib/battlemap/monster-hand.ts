@@ -9,6 +9,7 @@ import { monsterAttackIcon } from "@/lib/battlemap/attack-art";
 import { enemyRefusalLine } from "@/lib/battlemap/enemy-refusal-words";
 import { translate, type Locale } from "@/lib/messages-logic";
 import { pluralOf } from "@/lib/messages-logic";
+import { conditionBlocksDash } from "@/lib/srd/condition-effect-queries";
 
 // The DM's hand: a monster's turn as cards (issue #108). A person running
 // the table used to play every goblin through the console's form; the
@@ -160,6 +161,8 @@ function moveCards(t: Translator, enemy: MonsterHandEnemy, actions: PublicEnemyA
     const disabled =
       move === "dash" && movement.speedFeet === 0
         ? t("{name}'s speed is 0 right now.", { name: enemy.name })
+        : move === "dash" && conditionBlocksDash(enemy.conditions ?? [])
+          ? t("{name} is too fatigued to Dash.", { name: enemy.name })
         : move === "disengage" && movement.disengaged
           ? t("{name} already Disengaged this turn.", { name: enemy.name })
           : move === "disengage"

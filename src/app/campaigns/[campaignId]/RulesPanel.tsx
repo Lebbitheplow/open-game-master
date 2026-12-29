@@ -13,6 +13,7 @@ import { Tooltip } from "@/components/ui/Tooltip";
 import { KitButton, LoadFailed, panelField, PanelLoading } from "./PanelKit";
 import { CalendarSection } from "@/app/campaigns/[campaignId]/CalendarSection";
 import type { GameSettings } from "@/lib/schemas/game-settings";
+import { LevelUpSwitch } from "./LevelUpSwitch";
 
 type RuleChunkView = {
   id: string;
@@ -172,6 +173,8 @@ export function RulesPanel({
   const [chunks, setChunks] = useState<RuleChunkView[]>([]);
   const [saving, setSaving] = useState(false);
   const [settingsBusy, setSettingsBusy] = useState(false);
+  // The server says whether the Level Up add-on has anything to bring here.
+  const [levelUpOffered, setLevelUpOffered] = useState(false);
   // A refused change says why, instead of the switch quietly snapping back.
   const [settingsError, setSettingsError] = useState("");
   // The switches show the change at once and settle on the server's answer.
@@ -196,13 +199,14 @@ export function RulesPanel({
 
   useEffect(() => {
     let cancelled = false;
-    readLoad<{ text?: unknown; chunks?: unknown }>(t, fetch(`/api/campaigns/${campaignId}/rules`), t("The house rules")).then((outcome) => {
+    readLoad<{ text?: unknown; chunks?: unknown; levelUpOffered?: unknown }>(t, fetch(`/api/campaigns/${campaignId}/rules`), t("The house rules")).then((outcome) => {
       if (cancelled) {
         return;
       }
       settle(outcome);
       const data = outcome.payload;
       if (data) {
+        setLevelUpOffered(data.levelUpOffered === true);
         const kept = String(data.text ?? "");
         // Read again after a bring-in: text the server did not change leaves
         // a draft being typed alone.
@@ -319,6 +323,7 @@ export function RulesPanel({
                 {settingsError}
               </p>
             ) : null}
+            {levelUpOffered || settings.levelUp ? <LevelUpSwitch campaignId={campaignId} on={settings.levelUp ?? false} onSettingsChanged={onSettingsChanged} /> : null}
           </div>
         ) : (
           <p className="text-xs leading-5 text-stone-400">
@@ -327,6 +332,7 @@ export function RulesPanel({
                 (toggle) => ({ "flanking": t("Flanking", { context: "table.rules.variant.flanking.label" }), "criticalFumbles": t("Critical fumbles (narrated)"), "encumbrance": t("Encumbrance"), "lingeringInjuries": t("Lingering injuries (narrated)"), "powerfulCritical": t("Powerful critical"), "criticalDamageMods": t("Crit damage mods"), "ammunition": t("Ammunition"), "supplies": t("Food and water") } as Record<string, string>)[toggle.key] ?? String(toggle.key),
               ),
               ...(variant.restVariant !== "standard" ? [({ "standard": t("Standard rests (1h short, 8h long)"), "gritty": t("Gritty realism (8h short, 7-day long)"), "heroic": t("Heroic (5min short, 1h long)"), "tip": t("How long short and long rests take at this table. The GM's rest tool follows it.") } as Record<string, string>)[variant.restVariant] ?? String(variant.restVariant)] : []),
+              ...(settings.levelUp ? [t("Level Up add-on")] : []),
             ].join(" · ") || t("No variant rules in effect.")}
           </p>
         )}

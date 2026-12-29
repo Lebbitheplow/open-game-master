@@ -26,6 +26,8 @@ const { createSheet, markSheetAsCompanion, setCompanionCommander } = await impor
 const { createDmTurn, getDmTurn } = await import("../src/lib/db/dm-turns.ts");
 const tools = await import("../src/lib/dm/encounter-tools.ts");
 const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
+// Loaded first: the loop registers the real waker as it loads, over this one.
+await import("../src/lib/dm/loop.ts");
 const { registerDmWaker } = await import("../src/lib/dm/wake.ts");
 
 registerDmWaker(() => {});

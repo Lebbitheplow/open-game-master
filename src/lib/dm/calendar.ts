@@ -401,6 +401,11 @@ export function describeDuration(minutes: number): string {
 export type CampaignClock = {
   calendar: CalendarDefinition;
   instant: Instant;
+  // The minutes the clock has moved by itself (a scene's few minutes, a walk
+  // between places: src/lib/dm/scene-time.ts) since time was last told by a
+  // rest, a journey, pass_time or the GM's own hand. Whatever asks "has time
+  // passed since?" reads toldInstant, so those minutes are not taken for it.
+  byItself?: number;
   // The sky, rolled by src/lib/dm/sky.ts when the clock crosses a dawn or a
   // long leg passes; null until the first roll (src/lib/srd/weather.ts).
   weather: Weather | null;
@@ -417,6 +422,16 @@ export type CampaignClock = {
   // reverts the form when it passes (src/lib/db/clock.ts).
   shapeEnds?: Record<string, Instant>;
 } & MarchState & BetweenState;
+
+// Where the clock stood when time was last told: its instant less the
+// minutes it has since moved by itself. "No time has passed since the rest
+// ended" (a choice made as a rest ends), "since the players were asked about
+// the forced march", "since the leg ridden aboard ended" all mean told time:
+// read against the bare instant, the two minutes of the scene in which the
+// question was asked made every answer come too late.
+export function toldInstant(clock: Pick<CampaignClock, "instant" | "byItself">): Instant {
+  return clock.instant - (clock.byItself ?? 0);
+}
 
 // A character benefits from one long rest in any 24 hours (SRD 5.1, Long
 // Rest), measured from the end of one to the end of the next: a party that
@@ -537,6 +552,7 @@ export function normalizeClock(raw: unknown): CampaignClock {
   return {
     calendar,
     instant: clampInstant(Number(record.instant) || 0),
+    ...(Number(record.byItself) > 0 ? { byItself: Math.min(clampInstant(Number(record.instant) || 0), Math.round(Number(record.byItself))) } : {}),
     weather: normalizeWeather(record.weather),
     ...(longRests ? { longRests } : {}),
     ...(restEnds ? { restEnds } : {}),

@@ -43,7 +43,7 @@ export type NpcRelation = { npcName: string; score: number; note?: string };
 // SUPERSEDED by the relationships table (src/lib/dm/relationship-logic.ts):
 // how an NPC feels about one character now lives on the approval meter. This
 // type and its parser survive only so the one-time backfill in
-// src/lib/db/core.ts can still read the old column.
+// src/lib/db/schema can still read the old column.
 export type NpcBond = { characterId: string; score: number };
 export type NpcPressure = { ignored: number; engaged: number };
 

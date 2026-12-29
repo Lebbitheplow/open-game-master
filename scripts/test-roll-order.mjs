@@ -32,6 +32,18 @@ const { getNpcByName } = await import("../src/lib/db/npcs.ts");
 
 // ---- the rule ----
 
+await test("A deciding roll passed only when its answer says so: a failure, a refusal, an answer with no pass in it and a roll not yet made are no pass.", () => {
+  assert.equal(logic.rollPassed({ ok: true, total: 17, dc: 15, success: true }), true);
+  assert.equal(logic.rollPassed({ passed: true, results: [] }), true, "a group check");
+  assert.equal(logic.rollPassed({ ok: true, total: 9, dc: 15, success: false }), false);
+  assert.equal(logic.rollPassed({ error: "No stat block.", retry: true }), false);
+  assert.equal(logic.rollPassed({ ok: true, npc: "Vesh", attitude: "friendly" }), false, "a reaction roll has no pass or fail");
+  assert.equal(logic.rollPassed({ ok: true, total: 14 }), false, "a roll with no DC decides nothing by itself");
+  assert.equal(logic.rollPassed(undefined), false);
+  const calls = [{ name: "grant_item", args: {} }, { name: "request_roll", args: { kind: "skill_check" } }, { name: "record_event", args: {} }, { name: "social_check", args: {} }, { name: "relationship_beat", args: { beat: "helped" } }];
+  assert.deepEqual(logic.decidingRolls(calls), [1, 3]);
+});
+
 await test("What comes after a check, a social roll or a charming beat waits; what comes before it, or beside a passive check, initiative or a deed, runs.", () => {
   const held = (calls, roster = ["Vault Guard"]) => [...logic.callsAfterRoll(calls, (name) => roster.includes(name)).keys()];
   const roll = { name: "request_roll", args: { kind: "skill_check", skill: "stealth" } };
@@ -115,18 +127,64 @@ await test("The audit's reply: a failed Stealth roll leaves the party where it s
   assert.equal(model.served(), 2, "holding the calls cost a model call");
 });
 
-await test("Sent again once the result is read, the same calls run.", async () => {
+await test("Sent again once a failed result is read, the same calls run.", async () => {
   model.script([
-    reply({ text: "Kaia slips past the guards into the vault.", calls: [stealth(), arrive("Inner Vault"), call("award_xp", { characterIds: [kaia.id], amount: 50, reason: "sneaking past the guards" })] }),
-    reply({ calls: [arrive("Inner Vault"), call("award_xp", { characterIds: [kaia.id], amount: 50, reason: "sneaking past the guards" })] }),
-    reply({ text: "The vault door sighs shut behind Kaia, and the guards' dice rattle on." }),
+    reply({ text: "Kaia slips past the guards into the vault.", calls: [stealth(), arrive("Guard Post")] }),
+    reply({ calls: [arrive("Guard Post")] }),
+    reply({ text: "Seen, Kaia is marched to the guard post." }),
   ]);
   model.claims([]);
-  world.dice(19);
+  world.dice(2);
   await model.turn(world, "I try again, slower this time.", kaia.id, kaia.userId);
   world.clearDice();
+  assert.equal(place(), "Guard Post");
+});
+
+// The arc run of 2026-12-26: eight calls were refused for standing beside a
+// roll that then passed, or that had nothing to do with them. The server now
+// waits for the dice itself.
+await test("A roll that passes carries what was sent after it, in the order sent, with no call of the model spent on sending it again.", async () => {
+  const sent = [
+    stealth(),
+    arrive("Inner Vault"),
+    call("record_event", { characterId: kaia.id, kind: "achievement", summary: "Kaia slipped past the vault guards unseen." }),
+    call("award_xp", { characterIds: [kaia.id], amount: 50, reason: "sneaking past the guards" }),
+  ];
+  model.script([reply({ text: "Kaia slips past the guards into the vault.", calls: sent }), reply({ text: "The vault door sighs shut behind Kaia, and the guards' dice rattle on." })]);
+  model.claims([]);
+  world.dice(19);
+  await model.turn(world, "I try once more, slower this time.", kaia.id, kaia.userId);
+  world.clearDice();
+  const told = answers(model.requests[1]);
+  assert.equal(told.get(sent[0].id)?.success, true, "the Stealth roll was made and passed");
+  for (const ran of sent.slice(1)) {
+    assert.equal(told.get(ran.id)?.error, undefined, `${ran.name}: ${JSON.stringify(told.get(ran.id)).slice(0, 200)}`);
+  }
   assert.equal(place(), "Inner Vault");
   assert.equal(xp(), 50);
+  assert.equal(model.served(), 2, "the calls were sent a second time");
+});
+
+await test("A thing found, sent before the check that reads it, is granted once the check passes (turn dbac6c) and held when it fails.", async () => {
+  const find = () => call("grant_item", { characterId: kaia.id, items: [{ item: "a water-stained ledger", tags: [] }], reason: "found in the vault's hidden shelf" });
+  const read = () => call("request_roll", { kind: "skill_check", skill: "investigation", characterId: kaia.id, dc: 12, by: "none", reason: "reading the ledger's margin notes" });
+  const has = () => world.sheet(kaia.id).equipment.some((line) => /water-stained ledger/i.test(line.name));
+  let sent = [find(), read()];
+  model.script([reply({ calls: sent }), reply({ text: "The margins give nothing up." })]);
+  model.claims([]);
+  world.dice(2);
+  await model.turn(world, "I take the ledger and read its margins.", kaia.id, kaia.userId);
+  world.clearDice();
+  assert.match(String(answers(model.requests[1]).get(sent[0].id)?.error), /^Nothing changed: grant_item was sent in the same reply as request_roll/);
+  assert.equal(has(), false, "the find was granted on a failed check");
+  sent = [find(), read()];
+  model.script([reply({ calls: sent }), reply({ text: "The margins name a second key." })]);
+  model.claims([]);
+  world.dice(18);
+  await model.turn(world, "I read it again by the lamp.", kaia.id, kaia.userId);
+  world.clearDice();
+  assert.equal(answers(model.requests[1]).get(sent[0].id)?.error, undefined, JSON.stringify([...answers(model.requests[1]).values()]).slice(0, 900));
+  assert.equal(has(), true, "the find was not granted though the check passed");
 });
 
 await test("Sent before the roll, an arrival runs: the party arrives, then listens.", async () => {

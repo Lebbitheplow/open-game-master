@@ -502,6 +502,41 @@ export function setLocationLinks(
   }
 }
 
+// What points at a place by name or by id, let go before the place itself is
+// deleted (src/lib/db/world-forge.ts deleteWorldEntity): its name wherever
+// another place lists it as a way out, and the lines of the transcript that
+// linked its map. For a place that was never part of the story (one a
+// mistaken split made, src/lib/dm/party-split.ts); the caller has checked
+// that nothing stands on it. False when it is the place the party is at, or
+// gone.
+export function unlinkLocation(campaignId: string, locationId: string): boolean {
+  const location = getLocation(locationId);
+  if (!location || location.campaignId !== campaignId || location.isCurrent) {
+    return false;
+  }
+  const db = getDatabase();
+  const now = nowIso();
+  db.transaction(() => {
+    for (const other of listLocations(campaignId)) {
+      if (other.id !== locationId && other.connections.some((name) => textKey(name) === textKey(location.name))) {
+        db.prepare(`UPDATE locations SET connections_json = ?, updated_at = ? WHERE id = ?`).run(
+          JSON.stringify(other.connections.filter((name) => textKey(name) !== textKey(location.name))),
+          now,
+          other.id,
+        );
+      }
+    }
+    db.prepare(`UPDATE campaign_messages SET location_id = NULL WHERE campaign_id = ? AND location_id = ?`).run(campaignId, locationId);
+    // And where a passage says the scene stood as it was told
+    // (schema/campaign-columns.ts told_at_location_id): the Codex and the
+    // export pass over an id that names no place, but a row should not keep
+    // pointing at one that is gone.
+    db.prepare(`UPDATE campaign_messages SET told_at_location_id = NULL WHERE campaign_id = ? AND told_at_location_id = ?`).run(campaignId, locationId);
+    db.prepare(`UPDATE dm_turns SET location_id = NULL WHERE campaign_id = ? AND location_id = ?`).run(campaignId, locationId);
+  })();
+  return true;
+}
+
 // A generated place's description, written only when the place had none
 // (docs/vtt-parity-implementation-plan.md 12.1).
 export function setLocationLayout(locationId: string, layoutDescription: string): CampaignLocation | null {

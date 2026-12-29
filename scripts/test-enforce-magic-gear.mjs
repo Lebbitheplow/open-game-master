@@ -151,8 +151,8 @@ const setDummyType = async (type) => {
   getDatabase().prepare(`UPDATE encounter_enemies SET stat_json = ? WHERE id = ?`).run(JSON.stringify({ ...enemy.stats, type }), enemy.id);
 };
 
-await test("An attuned Flame Tongue hits as a longsword and adds 2d6 fire to every hit.", async () => {
-  carry([{ name: "Flame Tongue", qty: 1, attuned: true }]);
+await test("An attuned Flame Tongue, lit, hits as a longsword and adds 2d6 fire to every hit.", async () => {
+  carry([{ name: "Flame Tongue", qty: 1, attuned: true, ablaze: true }]);
   const swing = await kit.swing(hero.id, { weapon: "Flame Tongue" }, 12, 5, 3, 4);
   assert.equal(swing.ok, true, swing.error);
   assert.equal(swing.result.rolled, 12 + abilityMod(16) + PB);

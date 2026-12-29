@@ -26,7 +26,7 @@ import { recordUsage } from "@/lib/usage/ledger";
 import { recordModelCall, type ModelCallOutcome } from "@/lib/usage/model-calls";
 import { fitRequest, requestTokens, toolDefinitionTokens, type FitMessage } from "@/lib/dm/request-fit";
 import { calibrationFor, noteRefusedInput, noteReportedInput } from "@/lib/dm/token-calibration";
-import { measureToolTokens, measuredToolTokens } from "@/lib/dm/tool-cost";
+import { measureRequestTokens, measureToolTokens, measuredToolTokens } from "@/lib/dm/tool-cost";
 import { slotForOtherCall } from "@/lib/dm/prompt-snapshot";
 import { asInteractive, waitForInteractive } from "@/lib/dm/inference-gate";
 import { duringStorytellerCall, storytellerHost, waitForPictures } from "@/lib/gpu-share";
@@ -253,7 +253,10 @@ function routeIsPaid(route: Pick<Route, "provider" | "baseUrl" | "apiKey">): boo
 // model's window of its server): a page load reads the table around it.
 export function helperCost(campaignId: string, settings: StorySettings): HelperCost {
   const own = Boolean((settings.utilityModel ?? "").trim());
-  if (!own && !utilityOnAgentProgram(settings) && !storyConfigured(settings)) {
+  // A blank model is the server's (knownCustomModel), so a table that names
+  // none has a storyteller all the same.
+  const story = { ...settings, customModel: knownCustomModel(settings.customBaseUrl, settings.customModel) };
+  if (!own && !utilityOnAgentProgram(settings) && !storyConfigured(story)) {
     return "none";
   }
   const paid = utilityOnAgentProgram(settings)
@@ -346,6 +349,10 @@ function send(route: Route, messages: ChatMessage[], options: ChatRequestOptions
   return requestCustomMessage(route.baseUrl, route.model, route.apiKey, messages, { ...options, role: route.backendRole });
 }
 
+// A request estimated at this share of its budget or more is counted by the
+// server itself before it is fitted (when the server can).
+const NEAR_BUDGET = 0.9;
+
 // One attempt on one route: sized, gated, sent, measured.
 async function attempt(
   route: Route,
@@ -382,21 +389,52 @@ async function attempt(
   const sizedToolTokens = countedTools ?? Math.ceil(toolTokens * calibration);
   let sent = messages;
   let sizing: CallSizing | undefined;
+  // A request that comes near its budget, on a server that counts, is
+  // counted exactly before anything is dropped or refused for size: the
+  // learned ratio is only an estimate, and a request cut or refused by a
+  // wrong one loses story for nothing. One render and one count, and none for
+  // a request clearly under budget. What the server then counts is the
+  // ratio this request is fitted by; if it is wrong anyway the server's own
+  // refusal is handled below as ever.
+  let exactCalibration: number | undefined;
+  if (route.provider === "custom") {
+    const minOutput = Math.min(options.minOutputTokens ?? DEFAULT_MIN_OUTPUT[ledgerRole], Math.floor(route.windowTokens / 2));
+    const budget = route.windowTokens - minOutput;
+    const plain = requestTokens(messages as FitMessage[], countedTools === null ? options.tools : undefined);
+    const estimated = Math.ceil(plain * calibration) + (countedTools ?? 0);
+    if (estimated >= budget * NEAR_BUDGET) {
+      const exact = await measureRequestTokens({ baseUrl: route.baseUrl, apiKey: route.apiKey, model: served }, messages, options.tools);
+      const exactMessages = exact === null ? null : exact - (countedTools ?? 0);
+      if (exactMessages !== null && exactMessages > 0) {
+        exactCalibration = exactMessages / plain;
+        // What the server counted is a real report, for the next requests too.
+        noteReportedInput(route.key, plain, exactMessages);
+      }
+    }
+  }
   // An agent program keeps its own context (its CLI compacts it), so it is
   // measured but not fitted.
   if (route.provider !== "harness") {
-    const fit = fitRequest(messages as FitMessage[], {
+    const fitFor = (minOutputTokens: number) => fitRequest(messages as FitMessage[], {
       windowTokens: route.windowTokens,
       tools: options.tools,
-      minOutputTokens: Math.min(options.minOutputTokens ?? DEFAULT_MIN_OUTPUT[ledgerRole], Math.floor(route.windowTokens / 2)),
+      minOutputTokens: Math.min(minOutputTokens, Math.floor(route.windowTokens / 2)),
       maxOutputTokens: options.maxOutputTokens ?? Number.MAX_SAFE_INTEGER,
       history: options.fit?.history,
       protectFrom: options.fit?.protectFrom,
       alreadyDropped: options.fit?.dropped,
       dropHeadroomTokens: options.fit?.headroomTokens,
-      calibration,
+      calibration: exactCalibration ?? calibration,
+      ...(exactCalibration !== undefined ? { calibrationIsExact: true } : {}),
       ...(countedTools !== null ? { toolTokens: countedTools } : {}),
     });
+    // The room a turn asks for its reply is what it would like to keep
+    // (turn-fit.ts turnMinOutputTokens). A busy fight whose prompt alone goes
+    // past it still has room to be answered in, and a shorter reply beats
+    // none: it is refused only under the least any call of its role keeps.
+    const wished = options.minOutputTokens ?? DEFAULT_MIN_OUTPUT[ledgerRole];
+    const first = fitFor(wished);
+    const fit = first.ok || wished <= DEFAULT_MIN_OUTPUT[ledgerRole] ? first : fitFor(DEFAULT_MIN_OUTPUT[ledgerRole]);
     if (!fit.ok && route.windowAssumed) {
       // Only a guess at the window: send what fitting made of it, uncapped,
       // as before any of this was measured. A server that really is this

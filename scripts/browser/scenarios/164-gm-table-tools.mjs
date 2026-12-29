@@ -5,7 +5,8 @@
 // the standby screen covers the player's board and the TV view but not the
 // GM's; the TV view runs the turn order along its foot with the turn under way
 // lit and breathing, leaves a creature the GM hid off it, and draws the timer
-// as the setting's clock. Checked with axe by night and by day.
+// as the setting's clock. A goblin whose nerve broke is marked on its row, and
+// Steady it gives the nerve back. Checked with axe by night and by day.
 import { axeViolations, check, eventually, newContext, signIn, untilStill } from "../lib.mjs";
 
 export default {
@@ -67,8 +68,23 @@ export default {
         const found = await axeViolations(page, "[data-gm-tracker]");
         check(!found.length, `the tracker passes axe (${theme}): ${found.map((violation) => violation.id).join(", ")}`);
       }
-      await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
       await t.shot("tracker-day-checked");
+      await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
+
+      // The goblin whose nerve broke: marked, and steadied with one press.
+      const shaken = tracker.locator(`[data-tracker-stats="${table.goblins[0]}"] [data-broken]`);
+      await eventually(() => shaken.count(), { label: "the broken goblin's mark" });
+      check((await tracker.locator("[data-broken]").count()) === 1, "only the one whose nerve failed is marked");
+      await shaken.scrollIntoViewIfNeeded();
+      await untilStill(page);
+      await t.shot("tracker-broken");
+      const steady = shaken.getByRole("button", { name: /^Steady .+: it fights on$/ });
+      const box = await steady.boundingBox();
+      check(viewport !== "phone" || box.height >= 40, `the Steady button is a finger's size on a phone (${box.height}px)`);
+      await t.tap(steady);
+      await eventually(async () => (await tracker.locator("[data-broken]").count()) === 0, { label: "the mark gone once steadied" });
+      const goblin = (await snapshot()).encounter.enemies.find((enemy) => enemy.id === table.goblins[0]);
+      check(goblin && !goblin.broken, "the goblin has its nerve again");
       await page.keyboard.press("Escape");
 
       // A player's board: the standby screen over it, then the timer on it.

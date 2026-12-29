@@ -64,6 +64,7 @@ import { isSecretActionBody, secretActionResponse } from "@/lib/dm/secret-action
 import { answerReactionStopWithCard } from "@/lib/dm/reaction-stop";
 import { answerWatch } from "@/lib/dm/foresight-release";
 import { lineForTable } from "@/lib/dm/story-translation";
+import { ASIDE_INTENT, ASIDE_MAX_CHARS, asideProblem } from "@/lib/dm/fight-aside-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -143,7 +144,7 @@ function kindOfIntent(intent: MessageIntent): ActKind {
     // A shield's action, a draw's object interaction or a free drop: the
     // tool charges the right one; here only whether they may act at all.
     case "gear":
-      return intent.action === "use" ? "action" : "free";
+      return intent.action === "use" ? (intent.bonus ? "bonus" : "action") : "free";
   }
 }
 
@@ -440,6 +441,48 @@ export async function POST(
   // The GM playing a companion's turn holds that turn: the floor names the
   // companion, not them.
   if (!reactionOffTurn && !(playsCompanion && kind !== "ooc") && !canAct(floor, user.id, kind)) {
+    // A short line said out of turn in a fight (fight-aside-logic.ts): shown
+    // to the table, spending nothing, waking no GM turn of its own. While the
+    // fight's turns run only: a hold the lead or the storyteller keeps for
+    // talk is not somebody else's turn.
+    const encounterNow = getActiveEncounter(campaignId);
+    const turnsRunning = floor.mode === "initiative" || (floor.mode === "hold" && combatOwnsFloor(floor) && (encounterNow?.legendary.due?.length ?? 0) > 0);
+    if (kind === "say" && !parsed.data.intent && !parsed.data.reaction && turnsRunning && encounterNow) {
+      if (heroFell(acting)) {
+        return Response.json({ error: fallenRefusal(t, acting.name), floor }, { status: 409 });
+      }
+      const problem = asideProblem({
+        inFight: encounterNow.order.some((entry) => entry.kind === "pc" && entry.characterId === acting.id) && !encounterNow.awayIds.includes(acting.id),
+        currentHp: acting.currentHp,
+        conditions: acting.conditions,
+        length: textLength(line.content),
+      });
+      if (problem) {
+        const error =
+          problem === "long"
+            ? t("A line said out of turn is a short one: up to {max} characters, and this one has {length}. Shorten it, or say the rest on {name}'s turn.", { max: formatCount(ASIDE_MAX_CHARS, t.locale), length: formatCount(textLength(line.content), t.locale), name: acting.name })
+            : problem === "not_in_fight"
+              ? t("{name} is not in this fight. Use OOC for table talk.", { name: acting.name })
+              : problem === "down"
+                ? t("{name} is at 0 HP and cannot speak. Use OOC for table talk.", { name: acting.name })
+                : t("{name} cannot speak right now. Use OOC for table talk.", { name: acting.name });
+        return Response.json({ error, floor, ...(problem === "long" ? { maxChars: ASIDE_MAX_CHARS } : {}) }, { status: 409 });
+      }
+      claimNarrationSeq(campaignId);
+      const seq = allocateSeq(campaignId);
+      const said = insertCampaignMessage({
+        campaignId,
+        seq,
+        authorType: "player",
+        userId: user.id,
+        characterId: acting.id,
+        content: spokenLine(line.content),
+        original: line.original ? { content: spokenLine(line.original.content), locale: line.original.locale } : null,
+        intent: { ...ASIDE_INTENT },
+      });
+      publishWithSeq(campaignId, seq, "message_added", { message: said });
+      return Response.json({ messageId: said.id, aside: true }, { status: 202 });
+    }
     if (floor.mode === "hold") {
       // The enemies hold the floor only while some are still owed a turn
       // (src/lib/dm/enemies-due.ts); a hold over a fight with none due is

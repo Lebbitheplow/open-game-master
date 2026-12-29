@@ -253,8 +253,8 @@ export const SYSTEM_TOURS: Record<string, TourStep[]> = {
       id: "modes",
       title: "The modes",
       titleFr: "Les modes",
-      body: "Add a pin, place the party, move a place, paint terrain, draw a road, river or border, write a label, or erase. Pick a mode, then tap the map.",
-      bodyFr: "Ajouter un point, placer le groupe, déplacer un lieu, peindre le terrain, tracer une route, une rivière ou une frontière, écrire une étiquette, ou effacer. Choisis un mode, puis touche la carte.",
+      body: "Add a pin, place the party, move a place, paint terrain, claim land for a kingdom, draw a road, river or border, write a label, or erase. Pick a mode, then tap the map.",
+      bodyFr: "Ajouter un point, placer le groupe, déplacer un lieu, peindre le terrain, donner des terres à un État, tracer une route, une rivière ou une frontière, écrire une étiquette, ou effacer. Choisis un mode, puis touche la carte.",
       anchors: ["region-modes"],
     },
     {

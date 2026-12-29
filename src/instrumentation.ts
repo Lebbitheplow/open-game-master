@@ -65,6 +65,16 @@ export async function register() {
         console.error("[content] could not open the content pack", error);
       }
 
+      // The text or picture server may have been changed in the environment
+      // while the server was down: the campaigns that were on the old one
+      // come along (src/lib/server-backend-follow.ts).
+      try {
+        const { followServerBackends } = await import("@/lib/server-backend-follow");
+        followServerBackends();
+      } catch (error) {
+        console.error("[settings] could not move the campaigns to the server's new backend", error);
+      }
+
       // What the last process held in memory and a restart took from the
       // DM, put right from the database before the first request
       // (src/lib/dm/restart-recovery.ts). A failure must not stop the server.
@@ -157,6 +167,13 @@ export async function register() {
       void import("@/lib/dm/lore-attachments")
         .then(({ rereadRulesAttachments }) => rereadRulesAttachments())
         .catch((error) => console.error("[lore] rules PDF re-read failed", error));
+
+      // A library that came from an older release's sound pack gets the
+      // sounds added since (src/lib/ambience/top-up.ts). Left running: a
+      // server with no way out to the internet starts all the same.
+      void Promise.all([import("@/lib/ambience/top-up"), import("../package.json")])
+        .then(([{ topUpAmbience }, { default: { version } }]) => topUpAmbience(version))
+        .catch((error) => console.error("[ambience] the new sounds could not be fetched; the next start tries again", error));
     }
   }
 }

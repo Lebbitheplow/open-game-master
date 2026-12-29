@@ -110,7 +110,13 @@ await test("A commanded companion's order after its spell walks it on the same t
 
   world.say("player", "Tamsin walks back.", world.sheet(tamsin.id));
   const next = createDmTurn(world.campaignId, [], "ai");
-  const walk = await invokeEngine(world.campaign(), { kind: "ai", turnId: next.id }, { name: "move_token", args: { token: tamsin.id, x: 2, y: 2 } });
+  // The walk leaves both goblins' reach: a companion its player commands is
+  // asked about once, as a hero is, and walks when the move is sent again
+  // (provoking-move-logic.ts).
+  const move = { name: "move_token", args: { token: tamsin.id, x: 2, y: 2 } };
+  const asked = await invokeEngine(world.campaign(), { kind: "ai", turnId: next.id }, move);
+  assert.match(asked.error ?? "", /leaves the reach of Goblin 1 .* and Goblin 2 .*send the same move_token again and it is made\.$/);
+  const walk = await invokeEngine(world.campaign(), { kind: "ai", turnId: next.id }, move);
   assert.equal(walk.ok, true, walk.error);
 });
 

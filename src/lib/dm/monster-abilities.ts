@@ -4,6 +4,7 @@ import { REGENERATION_NAME } from "@/lib/dm/regeneration-text";
 import { parseSaveEffect, type SaveEffect } from "@/lib/dm/save-effect";
 import { woundHeldHp } from "@/lib/dm/sword-wounding-logic";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
+import { trackLevel } from "@/lib/srd/level-up-logic";
 
 // A monster's special actions as numbers the engine runs (SRD 5.1,
 // Monsters): the save, DC and dice an ability prints, whether it recharges
@@ -379,6 +380,14 @@ export function enemyExhaustion(conditions: string[]): number {
     }
   }
   return 0;
+}
+
+// Whether what wears a creature down puts its ability checks at disadvantage:
+// a level of exhaustion for every ability, and at a table with the Level Up
+// add-on fatigue 2 for the body's and strife 1 for the mind's.
+export function wornOnChecks(conditions: string[], ability: string): boolean {
+  const mind = ability === "int" || ability === "wis" || ability === "cha";
+  return enemyExhaustion(conditions) >= 1 || (mind ? trackLevel(conditions, "strife") >= 1 : trackLevel(conditions, "fatigue") >= 2);
 }
 
 // A creature's walking tiles after its exhaustion: halved from level 2,

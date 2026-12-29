@@ -14,6 +14,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { attackGate, attacksAllowed, costGate, standingGate, type Gate, type HandTurn } from "@/lib/battlemap/hand-core";
 import { spellNames } from "@/lib/battlemap/hand-spell-names";
 import { turnFromEncounter, type FloorView } from "@/lib/battlemap/hand-table";
+import { thirstingBladeAttacks } from "@/lib/srd/pact-weapon";
 import { autoLoaderOpen } from "@/lib/srd/genre-b-steampunk-attacks";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
@@ -27,7 +28,7 @@ export function hudGates(sheet: CharacterSheet, turn: HandTurn, t: T = enT): Rec
   const action = (name: string, shown: string) => first(standingGate(sheet, turn, "action", t), costGate("action", turn, sheet, name, t, shown));
   const casting = casterStateProblem(sheet);
   return {
-    attack: first(standingGate(sheet, turn, "attack", t), attackGate(turn, attacksAllowed(sheet, turn) + autoLoaderOpen(sheet, null, turn.marks ?? []), sheet, {}, t)),
+    attack: first(standingGate(sheet, turn, "attack", t), attackGate(turn, attacksAllowed(sheet, turn) + autoLoaderOpen(sheet, null, turn.marks ?? []), sheet, { pact: thirstingBladeAttacks(sheet) > 0 }, t)),
     cast: spellNames(sheet).length
       ? first(standingGate(sheet, turn, "cast", t), casting ? { reason: castRefusalLine(casting.error, t, (t as { locale?: Locale }).locale ?? "en"), spent: false } : null)
       : t("{name} has no spells to cast.", { name: sheet.name }),

@@ -178,6 +178,14 @@ test("a row for everyone in the order, with what the GM needs of each", () => {
   assert.equal(slot.hp, null, "a slot of the GM's own has no stat block");
 });
 
+test("a creature whose nerve broke is marked while it stands, and only when the server says so", () => {
+  const withNerve = (over) => trackerRows({ ...encounter, enemies: [{ ...encounter.enemies[0], ...over }] }, [sheet()])[1];
+  assert.equal(withNerve({ broken: true }).broken, true);
+  assert.equal(withNerve({}).broken, undefined);
+  assert.equal(withNerve({ broken: true, status: "dead" }).broken, undefined, "the fallen have no nerve to steady");
+  assert.equal(trackerRows(encounter, [sheet()])[0].broken, undefined);
+});
+
 test("death saves show while a character is at 0, and not once they are dead", () => {
   const dying = trackerRows(encounter, [sheet({ currentHp: 0, deathSaves: { successes: 1, failures: 2, stable: false, dead: false } })])[0];
   assert.deepEqual(dying.dying, { successes: 1, failures: 2, stable: false });

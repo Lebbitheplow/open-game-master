@@ -16,6 +16,7 @@
 //   - the settle points (rage-bound.ts) and the turn's end (turn-end.ts)
 //     destroy it.
 
+import { antimagicTravel } from "@/lib/dm/zone-rules";
 import { getBattleMapForEncounter, getTokenByRef, insertToken, listTokens, moveToken, removeTokenByRef, type BattleMap } from "@/lib/db/battle-maps";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
@@ -265,6 +266,10 @@ function swap(ctx: SpendContext): Resolution {
     return refuse(`Swapping places with the echo costs 15 feet of movement, and ${sheet.name} has ${left * FEET} feet left this turn.`);
   }
   const from = { x: knight.x, y: knight.y };
+  const suppressed = antimagicTravel(board.map, knight, echo);
+  if (suppressed) {
+    return refuse(suppressed);
+  }
   // A teleport: nothing is walked, so nothing along the way is provoked.
   moveToken(knight.id, echo.x, echo.y, knight.movedThisRound + SWAP_TILES);
   moveToken(echo.id, from.x, from.y, echo.movedThisRound);

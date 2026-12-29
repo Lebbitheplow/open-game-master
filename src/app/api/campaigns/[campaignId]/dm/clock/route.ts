@@ -88,7 +88,6 @@ export async function POST(
     if ("error" in moved) {
       return Response.json({ error: moved.error }, { status: 409 });
     }
-    publishPersisted(campaignId, "clock_changed", { clock: moved.clock });
     // A companion's ultimatum whose deadline this passed is the breaking
     // point now, not at the GM's next console call (issue 615): what the
     // server has them do, said back the way a console call says it.

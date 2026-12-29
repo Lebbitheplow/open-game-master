@@ -25,7 +25,8 @@ import { suite } from "./lib/enforce-harness.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
 
 const { test, finish } = suite("test-enforce-pop-scare-turn");
-const { startDmTurn, dmTurnTools } = await import("../src/lib/dm/turn.ts");
+const { startDmTurn } = await import("../src/lib/dm/turn.ts");
+const { dmTurnTools } = await import("../src/lib/dm/turn-tools.ts");
 const { updateStorySettings } = await import("../src/lib/db/campaigns.ts");
 const { listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { subscribe } = await import("../src/lib/events.ts");

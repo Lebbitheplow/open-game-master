@@ -18,6 +18,8 @@
 // its caps, never as an exception.
 
 import { textKey } from "../language/text-logic.ts";
+import { SILENCE_REFS_MAX, moveSilences, silenceOf, type Silence } from "./silence.ts";
+import { saySlot } from "./say.ts";
 
 export const SHELVES = ["npc", "location", "faction", "lore"] as const;
 export type Shelf = (typeof SHELVES)[number];
@@ -97,6 +99,9 @@ export type Entry = {
   // creature's stat block in the Bestiary, an artifact's item in Homebrew.
   // A reference, never a copy: the record keeps its own store and rules.
   bindings: Binding[];
+  // How the entry's name is said, in the author's own words ("shoo-LAN"):
+  // one short line, absent while there is none (src/lib/worldforge/say.ts).
+  say?: string;
 };
 
 // A World entry's link to a playable record. The ref is the one the rest of
@@ -177,7 +182,20 @@ export function linkFingerprint(link: Pick<WorldLink, "from" | "to" | "label" | 
 }
 export type Folder = { id: string; name: string; parentId: string };
 export type Calendar = { id: string; name: string; abbrev: string; epochOffset: number; notes: string };
-export type WorldEvent = { id: string; title: string; body: string; era: string; when: YearValue; refs: string[]; canon: Canon };
+export type WorldEvent = {
+  id: string;
+  title: string;
+  body: string;
+  era: string;
+  when: YearValue;
+  refs: string[];
+  canon: Canon;
+  // The chapter of this campaign's story the event was kept from
+  // (src/lib/worldforge/chapter-band.ts): the Timeline's chapter band reads
+  // it, so a chapter is kept once. A chapter belongs to one campaign, so the
+  // mark stays behind when the world is copied or bundled (withoutChapterMarks).
+  fromChapter?: string;
+};
 export type Secret = {
   id: string;
   title: string;
@@ -191,6 +209,13 @@ export type Secret = {
   // came along (remapDoc), and a file never carries them.
   revealedAt?: string;
   revealedAs?: string;
+  // The player characters (sheet ids) the reveal was told to, while the rest
+  // of the party has not learned it: the entry in `revealedAs` is then read
+  // only by whoever plays them (src/lib/worldforge/secret-reach.ts). Absent
+  // for a secret told to nobody, or to the whole party. A copy keeps it only
+  // while that entry and those characters came along, and a file never
+  // carries it.
+  toldTo?: string[];
 };
 export type Stub = { id: string; name: string; note: string; source: "scan" | "manual" | "import"; status: "open" | "dismissed" };
 export type XY = { x: number; y: number };
@@ -276,7 +301,7 @@ export function opensRealmValue(realmId: string): string {
 export type KeptValue = { theirs: unknown; mine?: unknown; taken?: true; reading?: string; landed?: "partly" | "not" };
 // The entry form's own values a reimport records (import-kept.ts); type
 // fields are recorded too, each as "fields.<id>".
-export const KEPT_KEYS = ["name", "tagline", "text", "article", "aliases", "tags", "typeId", "folderId", "canon", "hiddenTruth", "notes", "bindings"] as const;
+export const KEPT_KEYS = ["name", "tagline", "text", "article", "aliases", "tags", "typeId", "folderId", "canon", "hiddenTruth", "notes", "bindings", "say"] as const;
 export type Origin = { from: string; at: Record<string, string>; kept?: Record<string, KeptValue> };
 
 export type WorldDoc = {
@@ -294,11 +319,13 @@ export type WorldDoc = {
   stubs: Stub[];
   maps: AtlasMap[];
   pins: Pin[];
+  // World Health findings the author chose to leave (silence.ts).
+  silences: Silence[];
   // Keyed "<slice>/<id>", or "entries/<ref>". Absent until an import.
   origins?: Record<string, Origin>;
 };
 
-export const SLICES = ["types", "entries", "links", "folders", "calendars", "events", "secrets", "stubs", "maps", "pins"] as const;
+export const SLICES = ["types", "entries", "links", "folders", "calendars", "events", "secrets", "stubs", "maps", "pins", "silences"] as const;
 export type Slice = (typeof SLICES)[number];
 
 export const LIMITS = {
@@ -314,9 +341,15 @@ export const LIMITS = {
   stubs: 1_000,
   maps: 100,
   pins: 3_000,
+  // Findings left alone. Each is forgotten once its finding is gone, so
+  // this is only ever reached by leaving that many findings standing.
+  silences: 2_000,
   regions: 100,
   points: 200,
   refs: 40,
+  // The characters one secret is told to: a lore entry's own cap on named
+  // readers (src/lib/dm/world-lore-logic.ts LORE_AUDIENCE_MAX).
+  toldTo: 12,
   name: 120,
   // The article holds what a lore entry's own body does
   // (src/lib/dm/world-lore-logic.ts LORE_BODY_MAX), so a long entry makes
@@ -326,10 +359,13 @@ export const LIMITS = {
 } as const;
 
 // Link words WorldForge offers. The family four and the chain-of-command four
-// build the family tree and the chart; "member of" carries a rank.
+// build the family tree and the chart; "member of" carries a rank. Who
+// heads a thing is said from either end: a person "leads" a faction or
+// "rules" a realm, and the faction's or the realm's own page says "led by"
+// or "ruled by".
 export const LINK_LABELS = [
   "allied with", "enemy of", "friend of", "rival of", "loves", "fears", "serves", "mentor of",
-  "member of", "rules", "lives in", "located in", "worships", "guards", "seeks", "created", "destroyed",
+  "member of", "leads", "led by", "rules", "ruled by", "lives in", "located in", "worships", "guards", "seeks", "created", "destroyed",
   "parent of", "child of", "spouse of", "sibling of", "descended from",
   "superior of", "reports to", "liege of", "vassal of",
 ] as const;
@@ -347,6 +383,10 @@ export const LINK_MIRRORS: Readonly<Record<string, string>> = {
   "reports to": "superior of",
   "liege of": "vassal of",
   "vassal of": "liege of",
+  leads: "led by",
+  "led by": "leads",
+  rules: "ruled by",
+  "ruled by": "rules",
   "allied with": "allied with",
   "enemy of": "enemy of",
   "friend of": "friend of",
@@ -450,7 +490,7 @@ export function settleGodName(types: WorldType[]): WorldType[] {
 }
 
 export function emptyDoc(): WorldDoc {
-  return { version: 3, types: defaultTypes(), entries: {}, links: [], folders: [], calendars: [], events: [], secrets: [], stubs: [], maps: [], pins: [] };
+  return { version: 3, types: defaultTypes(), entries: {}, links: [], folders: [], calendars: [], events: [], secrets: [], stubs: [], maps: [], pins: [], silences: [] };
 }
 
 // ---- refs ----
@@ -489,6 +529,7 @@ const oneOf = <T extends string>(value: unknown, options: readonly T[], fallback
 const idOf = (value: unknown) => str(value, 80).replace(/[^\w:.-]/g, "");
 const ref = (value: unknown) => (parseRef(value) ? (value as string) : "");
 const readRevealedAt = (value: unknown) => (typeof value === "string" && value.length <= 40 && Number.isFinite(Date.parse(value)) ? value : "");
+const readToldTo = (value: unknown) => [...new Set(list(value, LIMITS.toldTo).map(idOf).filter(Boolean))];
 const color = (value: unknown, fallback = "#7a6e54") => (typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value) ? value : fallback);
 const uniqueById = <T extends { id: string }>(rows: T[]): T[] => {
   const seen = new Set<string>();
@@ -585,6 +626,7 @@ export function readEntry(value: unknown): Entry {
     image: uploadedPath(raw.image),
     wfId: str(raw.wfId, 80),
     bindings: readBindings(raw.bindings),
+    ...saySlot(raw.say),
   };
 }
 
@@ -625,7 +667,18 @@ const readers: { [K in Exclude<Slice, "entries" | "types">]: (value: unknown) =>
     const raw = rec(value);
     const title = str(raw.title, LIMITS.name);
     return title
-      ? { id: idOf(raw.id) || newId("ev"), title, body: str(raw.body, LIMITS.note), era: str(raw.era, 60), when: readYear(raw.when), refs: [...new Set(list(raw.refs, LIMITS.refs).map(ref).filter(Boolean))], canon: oneOf(raw.canon, CANON_STATES, "canon") }
+      ? {
+          id: idOf(raw.id) || newId("ev"),
+          title,
+          body: str(raw.body, LIMITS.note),
+          era: str(raw.era, 60),
+          when: readYear(raw.when),
+          refs: [...new Set(list(raw.refs, LIMITS.refs).map(ref).filter(Boolean))],
+          canon: oneOf(raw.canon, CANON_STATES, "canon"),
+          // An event written by hand has no such field, so its row reads
+          // as it always has.
+          ...(idOf(raw.fromChapter) ? { fromChapter: idOf(raw.fromChapter) } : {}),
+        }
       : null;
   },
   secrets: (value) => {
@@ -644,6 +697,9 @@ const readers: { [K in Exclude<Slice, "entries" | "types">]: (value: unknown) =>
           // neither field, so its row reads as it always has.
           ...(readRevealedAt(raw.revealedAt) ? { revealedAt: readRevealedAt(raw.revealedAt) } : {}),
           ...(ref(raw.revealedAs) ? { revealedAs: ref(raw.revealedAs) } : {}),
+          // Told to some characters only where there is an entry they read
+          // it in; without one nobody was told anything.
+          ...(ref(raw.revealedAs) && readToldTo(raw.toldTo).length ? { toldTo: readToldTo(raw.toldTo) } : {}),
         }
       : null;
   },
@@ -692,6 +748,12 @@ const readers: { [K in Exclude<Slice, "entries" | "types">]: (value: unknown) =>
     // Bound for a place, and only for the place the pin still names.
     const link = ref(raw.regionLink);
     return link && link === pin.ref && parseRef(link)?.shelf === "location" ? { ...pin, regionLink: link } : pin;
+  },
+  // Kept only when whole: a ref that names no entry drops the silence
+  // rather than leaving one about fewer entries than its kind names.
+  silences: (value) => {
+    const raw = rec(value);
+    return Array.isArray(raw.refs) ? silenceOf(raw.kind, list(raw.refs, SILENCE_REFS_MAX + 1).map(ref), idOf(raw.row)) : null;
   },
 };
 
@@ -840,7 +902,11 @@ export function factionTypeFor(doc: Pick<WorldDoc, "types">, entry: Pick<Entry, 
 // Every ref in the document rewritten through `map`; a ref that maps to
 // nothing is dropped along with whatever only it held up (a link, a pin's
 // binding, a knower). For copies into a campaign and bundles out of one.
-export function remapDoc(doc: WorldDoc, map: (ref: string) => string | null): WorldDoc {
+// `character` does the same for the player characters a secret was told to
+// (Secret.toldTo). They are a table's own, so a copy that names none drops
+// them, and with them the record of that telling: at another table nobody
+// has been told yet.
+export function remapDoc(doc: WorldDoc, map: (ref: string) => string | null, character: (id: string) => string | null = () => null): WorldDoc {
   const one = (value: string) => (value ? map(value) ?? "" : "");
   const many = (values: string[]) => [...new Set(values.map(one).filter(Boolean))];
   const entries: Record<string, Entry> = {};
@@ -858,15 +924,37 @@ export function remapDoc(doc: WorldDoc, map: (ref: string) => string | null): Wo
     }),
     events: doc.events.map((event) => ({ ...event, refs: many(event.refs) })),
     secrets: doc.secrets.map((secret) => {
-      const { revealedAs, ...rest } = secret;
+      const { revealedAs, revealedAt, toldTo, ...rest } = secret;
       const told = revealedAs ? one(revealedAs) : "";
-      return { ...rest, subject: one(secret.subject), knownBy: many(secret.knownBy), ...(told ? { revealedAs: told } : {}) };
+      const moved = { ...rest, subject: one(secret.subject), knownBy: many(secret.knownBy) };
+      const characters = told ? [...new Set((toldTo ?? []).map(character).filter((id): id is string => Boolean(id)))] : [];
+      // At its own table the list stays while the party knows the secret:
+      // that switch may be turned back, and those characters still know it.
+      if (characters.length) return { ...moved, ...(revealedAt ? { revealedAt } : {}), revealedAs: told, toldTo: characters };
+      if (toldTo?.length && !secret.partyKnows) return moved;
+      return { ...moved, ...(revealedAt ? { revealedAt } : {}), ...(told ? { revealedAs: told } : {}) };
     }),
     maps: doc.maps.map((atlas) => ({ ...atlas, regions: atlas.regions.map((region) => ({ ...region, ref: one(region.ref) })) })),
     pins: doc.pins.map((pin) => {
       const moved = { ...without(pin, "regionLink"), ref: one(pin.ref) };
       const link = pin.regionLink ? one(pin.regionLink) : "";
       return link && link === moved.ref ? { ...moved, regionLink: link } : moved;
+    }),
+    silences: moveSilences(doc.silences, map),
+  };
+}
+
+// A world on its way out of its campaign (a copy into another, a bundle):
+// which chapter an event was kept from names a chapter of the campaign it
+// leaves, and says nothing where it lands.
+export function withoutChapterMarks(doc: WorldDoc): WorldDoc {
+  if (!doc.events.some((event) => event.fromChapter)) return doc;
+  return {
+    ...doc,
+    events: doc.events.map((event) => {
+      const copy = { ...event };
+      delete copy.fromChapter;
+      return copy;
     }),
   };
 }
@@ -875,5 +963,5 @@ export function remapDoc(doc: WorldDoc, map: (ref: string) => string | null): Wo
 // links on either side, a pin's binding. Records deleted in the Cast or the
 // Lore panel leave their WorldForge half behind until the next save.
 export function pruneDoc(doc: WorldDoc, live: Set<string>): WorldDoc {
-  return remapDoc(doc, (value) => (live.has(value) ? value : null));
+  return remapDoc(doc, (value) => (live.has(value) ? value : null), (id) => id);
 }

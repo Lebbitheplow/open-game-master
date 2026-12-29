@@ -119,3 +119,21 @@ export function turnEndInWords(text: string, language: string): boolean | null {
   }
   return named || !(words.turn.test(text) || ENGLISH_TURN.test(text)) ? false : null;
 }
+
+// Whether the words end the turn and say nothing else ("I end my turn.",
+// "Ok, dann beende ich meinen Zug."): there is no deed in them to rule on, so
+// the server ends the turn itself. `english` is claims-logic.ts
+// ENGLISH_ENDS_TURN, read at every table as above. False for a phrasing or a
+// language the lists do not hold: that one goes to the GM's tools.
+const BESIDE_AN_END = word("i|i['’]ll|will|ok|okay|okey|well|so|then|and|now|just|alright|please|ich|ja|nun|gut|dann|und|jetzt|also|damit|bitte|je|j['’]ai|bon|puis|et|alors|maintenant|donc|yo|pues|bueno|entonces|y|ahora|vale|ya");
+export function onlyEndsTurn(text: string, language: string, english: RegExp): boolean {
+  const left = [english, ...(WORDS[language]?.ends ?? [])].reduce((rest, pattern) => rest.replace(pattern, " "), text);
+  return left !== text && (left.match(/[\p{L}\p{N}'’]+/gu) ?? []).every((entry) => BESIDE_AN_END.test(entry));
+}
+
+// The send-back for a fight turn its player declared and ended in words that
+// the reply told with no call (turn.ts): the move, the attack and the end
+// are the engine's, and only a call makes them.
+export function declaredTurnPrompt(name: string): string {
+  return `[System] ${name}'s player declared what ${name} does and said the turn ends, but your reply called no tool, so nothing happened: no move, no attack, and it is still ${name}'s turn. Resolve with the tools now only what the player declared, in their order, then call end_turn for ${name}. Tell nothing the tools did not do.`;
+}

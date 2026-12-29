@@ -71,6 +71,23 @@ export function dateWords(t: T, calendar: CalendarDefinition, instant: Instant):
   return date.weekday ? t("{weekday}, {date}", { weekday: date.weekday, date: said }) : said;
 }
 
+// The clock at a glance, for the line under the campaign's title (issue 1607):
+// "Bloom 12, 14:30". The weekday, the year and the sky stay with the Timeline
+// and the Calendar panel, which have the room. `part` is the part of the day
+// alone, for a phone, where the date would push the scene out of the line.
+export function shortClockWords(t: T, { calendar, instant }: CampaignClock): { date: string; part: string } {
+  const date = breakDown(calendar, instant);
+  const time = formatClock(date);
+  const name = calendarNameWords(t, calendar, "month", date.monthName);
+  // A translated month takes the form it has inside a date (Russian's
+  // genitive); a name the table wrote is shown as saved.
+  const month = name === date.monthName ? name : t(date.monthName, { context: "calendar.dateMonth" });
+  return {
+    date: calendar.months.length === 1 ? t("Day {day}, {time}", { day: date.day, time }) : t("{month} {day}, {time}", { month, day: date.day, time }),
+    part: t(dayPart(date.hour), { context: "calendar.dayPart" }),
+  };
+}
+
 // describeInstant, through the catalog: the date, the part of the day, the
 // season, then a festival and a full or new moon when there is one.
 export function clockWords(t: T, { calendar, instant }: CampaignClock): string {

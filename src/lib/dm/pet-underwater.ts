@@ -12,6 +12,8 @@ import { findTableMonster } from "@/lib/bestiary/homebrew-monsters";
 import type { EnemyAttack } from "@/lib/bestiary/statblock";
 import { swimsFrom } from "@/lib/battlemap/types";
 import type { Campaign } from "@/lib/db/campaigns";
+import { getSheetById } from "@/lib/db/sheets";
+import { investedFamiliar } from "@/lib/dm/chain-master";
 import type { EncounterEnemy } from "@/lib/db/encounters";
 import type { SheetPet } from "@/lib/schemas/sheet";
 import { findShapeForm } from "@/lib/srd/beast-forms";
@@ -44,7 +46,7 @@ export function petUnderwaterSwing(
   if (!isImmersed(campaign.id, petPlaceOf({ id: ownerId }))) {
     return null;
   }
-  return underwaterSwing({ weapon: swing.attack, base: weaponNamed(swing.attack)?.name, melee: !swing.ranged, swims: petSwims(campaign, pet), beyondNormal: swing.beyondNormal });
+  return underwaterSwing({ weapon: swing.attack, base: weaponNamed(swing.attack)?.name, melee: !swing.ranged, swims: petSwims(campaign, pet) || investedFamiliar(getSheetById(ownerId), pet), beyondNormal: swing.beyondNormal });
 }
 
 // A creature's swing from the water at a pet or a mount, as enemy_attack's

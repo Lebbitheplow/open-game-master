@@ -10,14 +10,19 @@ import { aspectOfBytes, importBridge } from "@/lib/db/atlas-region";
 import { admitUpload, type UploadAccount, type UploadRefusal } from "@/lib/upload-budget";
 import { decodeBundleImage, encodeBundleImage, type BundleImage } from "@/lib/workshop/bundle";
 import { isUploadedImagePath } from "@/lib/uploads";
-import { createRecord, getWorldDoc, nextEntry, saveWorldDoc, worldEntities, worldView, writeRecord, type WorldEntity } from "@/lib/db/world-forge";
+import { createRecord, getWorldDoc, nextEntry, saveWorldDoc, updateWorldEntity, worldEntities, worldView, writeRecord, type WorldEntity } from "@/lib/db/world-forge";
 import type { ForgeApplied } from "@/lib/worldforge/forge";
+import { FORGE_APPLY } from "@/lib/worldforge/forge-reading";
+import { appendLine } from "@/lib/worldforge/session-proposals-logic";
+import { accountInRow } from "@/lib/worldforge/account";
+import { sayOf } from "@/lib/worldforge/say";
 import { firstSentence, readWorldForge, writeWorldForge, type ExportRecord, type WorldImport } from "@/lib/worldforge/format";
-import { GOD_TYPE_ID, LIMITS, LINK_LABELS, isPlaceBinding, newId, parseRef, readEntry, refOf, remapDoc, settleGodName, type Binding, type Entry, type PlaceBindingKind, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
+import { GOD_TYPE_ID, LIMITS, LINK_LABELS, isPlaceBinding, newId, parseRef, readEntry, refOf, remapDoc, settleGodName, withoutChapterMarks, type Binding, type Entry, type PlaceBindingKind, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
 import {
   IMPORT_SLICES,
   firstReadings,
   hashOf,
+  mergeSilences,
   mergeSliceRows,
   mergeValues,
   originFrom,
@@ -131,6 +136,7 @@ function overlayValues(entry: Entry): Values {
     article: entry.article,
     hiddenTruth: entry.hiddenTruth,
     notes: entry.notes,
+    say: sayOf(entry),
     aliases: entry.aliases,
     tags: entry.tags,
     image: entry.image,
@@ -154,6 +160,7 @@ function recordValues(entity: WorldEntity): Values {
     article: entity.entry.article,
     hiddenTruth: entity.entry.hiddenTruth,
     notes: entity.entry.notes,
+    say: sayOf(entity.entry),
     ...fieldValues(entity.entry.fields),
     ...(entity.shelf === "lore" ? { dmOnly: entity.table.visibility === "dm" } : {}),
     ...(entity.shelf === "faction" ? { dmOnly: entity.table.unheard === true, god: entity.table.god === true } : {}),
@@ -180,7 +187,7 @@ function entryPatch(entry: Entry | undefined, take: Values, portrait: string | u
   const own = entry ?? readEntry({});
   const fields = applyOverlay(own, Object.fromEntries(Object.entries(take).filter(([key]) => key.startsWith("fields.")))).fields;
   const picked = Object.fromEntries(
-    (["typeId", "folderId", "canon", "article", "hiddenTruth", "notes", "aliases", "tags"] as const).filter((key) => key in take).map((key) => [key, take[key]]),
+    (["typeId", "folderId", "canon", "article", "hiddenTruth", "notes", "say", "aliases", "tags"] as const).filter((key) => key in take).map((key) => [key, take[key]]),
   );
   return { ...picked, ...(portrait !== undefined ? { portrait } : {}), fields };
 }
@@ -299,6 +306,7 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
           article: entry.article,
           hiddenTruth: entry.hiddenTruth,
           notes: entry.notes,
+          say: sayOf(entry),
           ...fieldValues(entry.fields),
           ...(record.shelf === "lore" || record.shelf === "faction" ? { dmOnly: Boolean(record.dmOnly) } : {}),
           ...(record.shelf === "faction" ? { god: Boolean(record.god) } : {}),
@@ -374,6 +382,7 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
       const rows = mergeSlices(doc, moved, mapped, source, LATER_SLICES, (atlas) => ({ ...atlas, image: artUrl.get(atlas.id) ? `src:${hashOf(artUrl.get(atlas.id))}` : "" }));
       doc.maps = doc.maps.map((atlas) => (atlas.image.startsWith("src:") ? { ...atlas, image: saveImage(artBytes.get(atlas.id) ?? null, written) } : atlas));
       settle(doc, [...firstRows.pending, ...rows.pending], (origin, key) => rowValue(doc, origin, key));
+      mergeSilences(doc, mapped.silences, plan);
       conflicts.push(...merged.conflicts, ...firstRows.conflicts, ...rows.conflicts);
 
       // The file's scenes, as storyboard cards in each story's order, each
@@ -513,7 +522,8 @@ export function copyWorldDoc(
   resolveRecord: (kind: PlaceBindingKind, id: string) => string | null = () => null,
 ): { count: number; conflicts: string[]; unbound: number } {
   const source = `campaign:${sourceId}`;
-  const sourceDoc = getWorldDoc(sourceId);
+  // Which chapter an event was kept from is the source campaign's own.
+  const sourceDoc = withoutChapterMarks(getWorldDoc(sourceId));
   const toCopy = (ref: string) => {
     const parsed = parseRef(ref);
     const copy = parsed ? resolve(parsed.shelf, parsed.id) : null;
@@ -586,6 +596,7 @@ export function copyWorldDoc(
     return shownHere.has(atlas.id) ? { ...rest, party: "shown" as const } : rest;
   });
   settle(target, [...firstRows.pending, ...rows.pending], (origin, value) => rowValue(target, origin, value));
+  mergeSilences(target, mapped.silences, plan);
   saveWorldDoc(targetId, target);
   // What this source's earlier imports kept and the author has not settled
   // yet is said again beside this import's own clashes, in the same words,
@@ -637,7 +648,7 @@ export function keptNotes(campaignId: string): string[] {
 // world outline (src/lib/dm/world-outline.ts) makes its entries one at a
 // time through this same door, and its links once both ends exist.
 
-export function applyForge(campaignId: string, input: { entities: unknown; links: unknown; stubs: unknown }): ForgeApplied {
+export function applyForge(campaignId: string, input: { entities: unknown; links: unknown; stubs: unknown; notes?: unknown }): ForgeApplied {
   const doc = getWorldDoc(campaignId);
   const present = worldEntities(campaignId, doc);
   const live = new Set(present.map((entity) => entity.ref));
@@ -646,7 +657,7 @@ export function applyForge(campaignId: string, input: { entities: unknown; links
   const made: ForgeApplied["made"] = [];
   const failed: ForgeApplied["failed"] = [];
   const text = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
-  for (const raw of (Array.isArray(input.entities) ? input.entities : []).slice(0, 60)) {
+  for (const raw of (Array.isArray(input.entities) ? input.entities : []).slice(0, FORGE_APPLY.entities)) {
     const row = (raw ?? {}) as Record<string, unknown>;
     const key = text(row.key, 20);
     const name = text(row.name, 80);
@@ -678,7 +689,7 @@ export function applyForge(campaignId: string, input: { entities: unknown; links
   const known = new Set(doc.links.map((link) => `${link.from}|${link.to}|${link.label}`));
   const linksLeft: ForgeApplied["linksLeft"] = [];
   let linked = 0;
-  for (const raw of (Array.isArray(input.links) ? input.links : []).slice(0, 120)) {
+  for (const raw of (Array.isArray(input.links) ? input.links : []).slice(0, FORGE_APPLY.links)) {
     const row = (raw ?? {}) as Record<string, unknown>;
     const fromKey = text(row.from, 120);
     const toKey = text(row.to, 120);
@@ -711,7 +722,7 @@ export function applyForge(campaignId: string, input: { entities: unknown; links
   const stubNames = new Set(doc.stubs.map((stub) => textKey(stub.name)));
   const stubsLeft: ForgeApplied["stubsLeft"] = [];
   let stubs = 0;
-  for (const raw of (Array.isArray(input.stubs) ? input.stubs : []).slice(0, 60)) {
+  for (const raw of (Array.isArray(input.stubs) ? input.stubs : []).slice(0, FORGE_APPLY.stubs)) {
     const name = text(raw, 120);
     if (!name) continue;
     if (stubNames.has(textKey(name))) {
@@ -727,9 +738,37 @@ export function applyForge(campaignId: string, input: { entities: unknown; links
     stubs += 1;
   }
   saveWorldDoc(campaignId, doc);
+  // Notes go through the entry's own save, one by one, after its own words
+  // (its hidden truth's, for a secret): nothing written there is replaced,
+  // and "Earlier versions" keeps the entry as it was. One the entry has no
+  // room for is refused here, where a save would cut it short.
+  const notesLeft: NonNullable<ForgeApplied["notesLeft"]> = [];
+  let noted = 0;
+  for (const raw of (Array.isArray(input.notes) ? input.notes : []).slice(0, FORGE_APPLY.notes)) {
+    const row = (raw ?? {}) as Record<string, unknown>;
+    const ref = text(row.ref, 120);
+    const words = text(row.text, 600);
+    if (!words) continue;
+    const entity = worldView(campaignId).entities.find((entry) => entry.ref === ref);
+    if (!entity) {
+      notesLeft.push({ name: text(row.name, 80) || "an entry", why: "it is no longer in the world" });
+      continue;
+    }
+    const key = row.secret === true ? "hiddenTruth" : accountInRow(entity.shelf) ? "text" : "article";
+    const next = appendLine(key === "text" ? entity.text : entity.entry[key], words);
+    if (next.length > (key === "hiddenTruth" ? LIMITS.note : LIMITS.article)) {
+      notesLeft.push({ name: entity.name, why: "its text has no room left" });
+      continue;
+    }
+    const written = updateWorldEntity(campaignId, ref, { [key]: next });
+    if ("error" in written) notesLeft.push({ name: entity.name, why: written.error });
+    else noted += 1;
+  }
   return {
     created: made.length,
     links: linked,
+    notes: noted,
+    notesLeft,
     stubs,
     skipped: failed.map((row) => `${row.name}: ${row.error}`),
     made,

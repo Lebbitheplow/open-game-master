@@ -1,12 +1,13 @@
 "use client";
 
 import { Slider } from "@/components/ui/Slider";
+import { useDialogueStyle, writeDialogueStyle, type DialogueStyle } from "@/lib/dialogue-style";
 import { useT } from "@/lib/locale";
 import { autoMotion, useMotionChoice, useOsReducesMotion, writeMotionChoice, type MotionChoice } from "@/lib/effects-mode";
 import { UI_SCALE_MAX, UI_SCALE_MIN, useThemePrefs, writeLettering, writeUiScale, type Lettering } from "@/lib/theme-mode";
 
-// How this device draws the app, whatever the theme: text size, motion and
-// the reading font. One block, shown wherever the theme is picked (Settings,
+// How this device draws the app, whatever the theme: text size, motion, the
+// reading font and how the story shows who is speaking. One block, shown wherever the theme is picked (Settings,
 // the theme panel at the table, the apps' own Settings), so a reader who
 // cannot read the table never has to leave it to fix that. Every choice is
 // kept on this device and starts from a default that needs no visit here.
@@ -23,10 +24,16 @@ const LETTERING: Array<{ id: Lettering; label: string; context: string }> = [
   { id: "plain", label: "Plain", context: "display.lettering.plain" },
 ];
 
+const DIALOGUE: Array<{ id: DialogueStyle; label: string; context: string }> = [
+  { id: "cards", label: "Speaker cards", context: "display.dialogue.cards" },
+  { id: "prose", label: "As written", context: "display.dialogue.prose" },
+];
+
 export function DisplayOptions() {
   const t = useT();
   const { scale, lettering } = useThemePrefs();
   const motion = useMotionChoice();
+  const dialogue = useDialogueStyle();
   const deviceStill = useOsReducesMotion();
   const percent = (value: number) => `${Math.round(value * 100)}%`;
 
@@ -103,6 +110,22 @@ export function DisplayOptions() {
           {lettering === "plain"
             ? t("Titles and the story use the plain letters of the rest of the app.")
             : t("Engraved capitals for titles and a book face for the story. Plain uses simpler letters everywhere.")}
+        </p>
+      </div>
+
+      <div className="display-option">
+        <span className="display-option-label" id="display-dialogue-label">{t("Dialogue in the story")}</span>
+        <div className="appearance-brightness display-choices" role="group" aria-labelledby="display-dialogue-label">
+          {DIALOGUE.map((entry) => (
+            <button type="button" key={entry.id} aria-pressed={dialogue === entry.id} onClick={() => writeDialogueStyle(entry.id)}>
+              {t(entry.label, { context: entry.context })}
+            </button>
+          ))}
+        </div>
+        <p className="appearance-note" aria-live="polite">
+          {dialogue === "prose"
+            ? t("The GM's story reads as plain prose, with its quotation marks and no faces beside it.")
+            : t("What somebody says in the GM's story gets their face and name beside it.")}
         </p>
       </div>
     </div>

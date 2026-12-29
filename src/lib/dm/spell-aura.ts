@@ -368,8 +368,9 @@ function confusionRoll(campaign: Campaign, encounter: Encounter, who: { kind: "s
     : wordedCard(campaign, null, who.id, "custom", ownDieParts(spellUsed("Confusion"), hitterTarget(who)), "1d10", null).total;
   const lost = roll === 1 ? "wandering" : roll <= 6 ? "halted" : null;
   if (lost && !holder.conditions.includes(lost)) {
-    // Until the end of this turn (src/lib/dm/turn-end.ts reads the mark).
-    const next: ConditionMetaMap = { ...meta, [lost]: { spell: entry.spell, source: entry.source, untilTurnEndOf: who.id } };
+    // Until the end of this turn, which has begun (src/lib/dm/turn-end.ts reads
+    // the mark): without `turnBegun` it waited for the next one and took that too.
+    const next: ConditionMetaMap = { ...meta, [lost]: { spell: entry.spell, source: entry.source, untilTurnEndOf: who.id, turnBegun: true } };
     if (who.kind === "enemy") {
       patchEnemyConditions(who.id, [...holder.conditions, lost], next);
     } else {
@@ -394,20 +395,53 @@ function confusionRoll(campaign: Campaign, encounter: Encounter, who: { kind: "s
 function curseOfWill(campaign: Campaign, enemy: EncounterEnemy, lines: string[]) {
   const meta = enemy.conditionMeta as ConditionMetaMap;
   const entry = meta["cursed (will)"];
-  const caster = entry?.source ? getSheetById(entry.source) : null;
+  const caster = entry?.source ? (getSheetById(entry.source) ?? getEnemy(entry.source)) : null;
   if (!enemy.conditions.includes("cursed (will)") || !caster) {
     return;
   }
-  const dc = spellSaveDcFor(caster, "Bestow Curse") ?? 13;
+  const dc = curseDc(caster);
   const save = rollEnemySave(campaign.id, enemy, "wis", dc, { magical: true, record: { save: saveSaid("against", "Bestow Curse") } });
   if (save.success || enemy.conditions.includes("dazed")) {
     return;
   }
   patchEnemyConditions(enemy.id, [...enemy.conditions, "dazed"], {
     ...meta,
-    dazed: { spell: entry?.spell ?? "Bestow Curse", source: caster.id, untilTurnEndOf: enemy.id },
+    dazed: { spell: entry?.spell ?? "Bestow Curse", source: caster.id, untilTurnEndOf: enemy.id, turnBegun: true },
   });
   lines.push(`${enemy.displayName} fails its WIS save against Bestow Curse and wastes its action.`);
+}
+
+// The DC the curse's saves are made against: a character's for the spell, or
+// the one a creature's own spellcasting prints.
+function curseDc(caster: CharacterSheet | EncounterEnemy): number {
+  return ("stats" in caster ? caster.stats.spellcasting?.dc : spellSaveDcFor(caster, "Bestow Curse")) ?? 13;
+}
+
+// The same curse on a character, whoever laid it: their own save as their turn
+// starts, and the action of the turn that has begun lost on a failure.
+function characterCurseOfWill(campaign: Campaign, sheet: CharacterSheet, lines: string[]) {
+  const entry = (sheet.conditionMeta as ConditionMetaMap)["cursed (will)"];
+  const caster = entry?.source ? (getSheetById(entry.source) ?? getEnemy(entry.source)) : null;
+  if (!sheet.conditions.includes("cursed (will)") || !caster || sheet.currentHp <= 0) {
+    return;
+  }
+  const turn = openStandInTurn(campaign.id);
+  try {
+    const save = rollCharacterSave(campaign, turn, sheet, "wis", curseDc(caster), saveSaid("against", "Bestow Curse"), { magical: true }, "stats" in caster ? caster : null);
+    const live = getSheetById(sheet.id) ?? sheet;
+    if (save.success || live.conditions.includes("dazed")) {
+      return;
+    }
+    const dazed = { spell: entry?.spell ?? "Bestow Curse", source: caster.id, untilTurnEndOf: sheet.id, turnBegun: true };
+    patchSheetAudited(campaign.id, sheet.id, { conditions: [...live.conditions, "dazed"], conditionMeta: { ...(live.conditionMeta as ConditionMetaMap), dazed } }, {
+      kind: "set_condition",
+      reason: "Bestow Curse, as their turn starts",
+      delta: { condition: "dazed" },
+    });
+    lines.push(`${sheet.name} fails their WIS save against Bestow Curse and wastes their action.`);
+  } finally {
+    closeStandInTurn(turn);
+  }
 }
 
 // Regenerate: 1 hit point at the start of each of the target's turns while
@@ -469,6 +503,7 @@ export function spellTurnStart(campaign: Campaign, encounter: Encounter, combata
       if (standing && standing.currentHp > 0) {
         confusionRoll(campaign, encounter, { kind: "sheet", id, name: standing.name }, lines);
       }
+      characterCurseOfWill(campaign, getSheetById(id) ?? sheet, lines);
       heroism(campaign, getSheetById(id) ?? sheet);
       characterTurnStartDamage(campaign, getSheetById(id) ?? sheet, lines);
       regenerate(campaign, getSheetById(id) ?? sheet);

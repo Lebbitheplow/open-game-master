@@ -18,10 +18,11 @@ export type PictureBudget = { remaining: number; skipped: number };
 
 const publicPath = (url: string) => path.join(/*turbopackIgnore: true*/ process.cwd(), "public", ...url.replace(/^\//, "").split("/"));
 
-// One stored face as a data URL: its 1024-pixel copy when one was made (a
+// One stored face as a data URL (the caller has checked the path is one of
+// ours, src/lib/uploads.ts isUploadedImagePath): its 1024-pixel copy when one was made (a
 // painted face is a 1 MB PNG, its copy a tenth of that), else the original;
 // "" when it cannot travel (gone, too big, the budget spent).
-function travellingPicture(url: string, budget: PictureBudget): string {
+export function travellingPicture(url: string, budget: PictureBudget): string {
   const file = publicPath(url);
   const smaller = path.join(path.dirname(file), variantFileName(path.basename(file), 1024));
   let encoded = "";

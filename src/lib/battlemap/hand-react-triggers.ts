@@ -171,7 +171,7 @@ export function triggerCards(
         const left = !pool || !("id" in pool) || (sheet.resources[pool.id]?.max ?? 0) - (sheet.resources[pool.id]?.used ?? 0) >= (pool.amount ?? 1);
         const petSpec: TriggerSpec = { on: [{ kind: "pet_damage" }], what: t("damage your {bond} has just taken", { bond: does.bond }) };
         for (const event of left ? openFor(petSpec, events, context(triggerKey(textKey(reaction.name), sheet.id))).slice(-1) : []) {
-          cards.push(card(sheet, turn, { id: reaction.name, name: reaction.name, cost: "reaction", spec: petSpec, event: { ...event, creatureId: null, creatureName: event.petName ?? does.bond }, intent: { card: "reaction", feature: reaction.name, variant: event.petName ?? does.bond }, rules: t("Resistance to the damage your {bond} just took: half of it comes back.", { bond: does.bond }), resource: "" }, t));
+          cards.push(card(sheet, event.landed ? { ...turn, reactionUsed: false } : turn, { id: reaction.name, name: reaction.name, cost: "reaction", spec: petSpec, event: { ...event, creatureId: null, creatureName: event.petName ?? does.bond }, intent: { card: "reaction", feature: reaction.name, variant: event.petName ?? does.bond }, rules: t("Resistance to the damage your {bond} just took: half of it comes back.", { bond: does.bond }), resource: "" }, t));
         }
       }
       const spec = triggerSpecFor(reaction.name, { gateCondition: reaction.gate?.condition });

@@ -13,7 +13,8 @@ import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 const { test, finish } = suite("test-turn-runs-every-tool");
 const world = await openWorld({ gameSettings: { ttsEnabled: false } });
 const kit = await combatKit(world);
-const { dmTurnTools, TURN_RUN_NAMES } = await import("../src/lib/dm/turn.ts");
+const { dmTurnTools } = await import("../src/lib/dm/turn-tools.ts");
+const { TURN_RUN_NAMES } = await import("../src/lib/dm/turn.ts");
 
 const names = (inFight) =>
   dmTurnTools(world.campaign(), inFight, true, false).map((tool) => tool.function?.name ?? tool.name);

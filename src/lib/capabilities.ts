@@ -147,6 +147,11 @@ export const SERVER_FEATURES = {
   // the "Last session" card, `sessionRecap` on the home list, and `href` on
   // a bell row. An older host shows none of them.
   sessionRecaps: true,
+  // The story can end (src/lib/dm/story-ending.ts): `storyEnding` in the
+  // table's snapshot and the `story_ending` event, POST
+  // /api/campaigns/[id]/arc/ending for the lead's answer, and `rest` on the
+  // arc's saga. An older host plans a sequel by itself and asks nobody.
+  storyEnding: true,
   // "Bring in a new hero" for a player whose heroes have all fallen: the
   // seat doors let them in at a table that plays one character each, and
   // GET /sheet answers the level the replacement joins at
@@ -173,6 +178,10 @@ export const SERVER_FEATURES = {
   // sends a Fireball's square, which an older host could not catch anyone
   // in, so its blasts stay aimed at one enemy there.
   handBlasts: true,
+  // Fire Storm's ten cubes, laid from one square to another. An older host
+  // catches one cube's creatures and drops the second square, so the card
+  // lays that one cube there (hand-area.ts areaForHost).
+  cubeStorms: true,
   // A casting shared out among creatures in the Hand (issue 570): the
   // message's `shares`, which an older host drops and resolves as the aimed
   // creature alone, so the split stays shut there.
@@ -199,6 +208,11 @@ export const SERVER_FEATURES = {
   // shaken out of Sleep or Hypnotic Pattern. The Hand's Wake card and the
   // console's "Shake awake" ask for it; an older host refuses the action.
   shakeAwake: true,
+  // take_action's rally (issue 1501, step 3): an enemy spends its action to
+  // call the broken on its side back, and the server rolls their saves. The
+  // console's "Rally the broken" asks for it; an older host refuses the
+  // action.
+  enemyRally: true,
   // The Hand's Mount card (hand-mount-logic.ts): the "mount" action of a
   // basic card and the creature it names. An older host's actions route
   // refuses the message, so the card is not dealt there.
@@ -242,6 +256,11 @@ export const SERVER_FEATURES = {
   // older host strips the field unread and stages everyone the console's
   // "Not at this fight" named, so it stays hidden there.
   fightAbsent: true,
+  // Who was ready before a fight began (start_encounter's readied, arc run
+  // F141) and a buff cast again while it runs (cast_buff's renew, F112): an
+  // older host strips both unread, so the console's fields stay hidden there.
+  fightReadied: true,
+  castRenew: true,
   // A fight with the party inside a building (issue 743): the console's two
   // questions. An older host drops start_encounter's building unread and opens
   // the fight on open ground, so they stay hidden there.
@@ -276,6 +295,9 @@ export const SERVER_FEATURES = {
   // from a scroll rolls the Arcana check and uses the scroll up. An older
   // host strips it unread and copies with no check, so it stays hidden there.
   scrollCopy: true,
+  // learn_spell's `from` "own": a wizard's own spell copied into a spare book
+  // they carry. An older host refuses the value, so it stays hidden there.
+  spareBook: true,
   // cast_at_player's `petName` (the console's "Their pet"): the pet makes the
   // save. An older host strips it unread and forces the save on the owner,
   // so it stays hidden there.
@@ -399,6 +421,9 @@ export const SERVER_FEATURES = {
   // An older host strips `ammo` unread and fires ordinary arrows, so the app
   // offers the pick only where the host reads it.
   magicAmmo: true,
+  // pc_attack's `overchannel`, for an attack spell at its maximum damage. An
+  // older host strips it unread and rolls the dice, so the console hides it.
+  attackOverchannel: true,
   // Watching a fight for Portent (src/lib/dm/foresight.ts): POST
   // /api/campaigns/[id]/foresight turns the stops on, and a stop's card
   // answers on pending-rolls/[id]/watch. An older host answers 404, so the
@@ -428,6 +453,10 @@ export const SERVER_FEATURES = {
   // move waits on a watcher. An older host never holds a move, so nothing is
   // drawn there.
   turnHold: true,
+  // A short line said out of turn in a fight (src/lib/dm/fight-aside-logic.ts):
+  // the actions route takes a Say from a hero whose turn it is not. An older
+  // host answers 409, so the composer keeps Say shut off the turn there.
+  fightAside: true,
   // The owed picks on a character sheet (issue #833): POST
   // /api/campaigns/[id]/sheet/owed makes a pick the character's levels
   // earned and no level-up offered (a dragon ancestor, a favored enemy, a
@@ -491,6 +520,20 @@ export const SERVER_FEATURES = {
   // on. An older host drops the fields unread on save and has no route, so
   // the editors and the sheet offer them only here.
   evolvingItems: true,
+  // Languages made in the workshop (issue #1609): the "language" entry kind
+  // and GET /api/content/languages. An older host refuses the kind and has no
+  // such list, so the shelf and the pickers offer them only here.
+  customLanguages: true,
+  // A lore passage written in a language (":::language Elvish", issue
+  // #1609): the players whose hero does not read it are never sent it. An
+  // older host sends the words to everybody, so the editor offers the fence
+  // only here.
+  sealedWriting: true,
+  // A language's dictionary and the notes on speaking it (issue #1609): two
+  // fields of the "language" entry and GET /api/campaigns/<id>/languages. An
+  // older host drops the fields and has no such route, so the form shows them
+  // and a page asks for them only here.
+  languageDictionary: true,
   // The light on the viewer's own square in the board view
   // (`PlayerMapView.self.bright`, src/lib/battlemap/view-tactics.ts): the Hand
   // shuts a card that works only in dim light or darkness (Shadow Step, Cloak
@@ -603,6 +646,20 @@ export const SERVER_FEATURES = {
   // POST /api/campaigns/[id]/battle-map/part. An older host refuses the brush
   // and the deeds and drops the list unread, so none of it is drawn there.
   movingParts: true,
+  // The party stash in the Party panel (issue #1593): POST
+  // /api/campaigns/[id]/party/stash. An older host answers it with a 404, and
+  // its shared pack loses a wand's charges, so the row is not drawn there.
+  partyStash: true,
+  // A story plan that could not be written, said on the arc card (the
+  // arc-run fixes): GET /api/campaigns/[id]/arc answers with `planning` and
+  // `plotting`, and its POST takes {"action": "plan_next"}. An older host
+  // reads that POST as "regenerate", which throws the arc away, so the card
+  // offers "Plan the next act now" only on a host that says this.
+  storyPlanStatus: true,
+  // A split party put back together by whoever steers the story (arc run
+  // 2026-12-26): POST /api/campaigns/[id]/party/gather. An older host
+  // answers it with a 404, so the banner that offers it is not drawn there.
+  partyGather: true,
   // The creators' tools: Adjust on an item or a spell (its data's `adjust`
   // and `adjustBase`, which an older host's save drops unread, so the picks
   // could not be taken off again), an entry's earlier versions
@@ -639,6 +696,14 @@ export const SERVER_FEATURES = {
   // shows. An older host drops `world` and refuses the call, so a page on
   // it offers no Show this now on a WorldForge entry.
   worldHandouts: true,
+  // A WorldForge secret told to some characters only: `characters` and `tell`
+  // on /world/secrets/[secretId]/reveal. An older host drops `characters`
+  // unread and tells the WHOLE party, so the picker waits for this flag, and
+  // for a host that has answered (SecretsView.tsx).
+  secretToldTo: true,
+  // `fromChapter` on a Timeline event. An older host drops it unread, so a
+  // chapter kept as an event would be offered again for ever.
+  chapterEvents: true,
   // Hidden things on the map (src/lib/dm/board-secrets.ts): the console's
   // "hidden" word on a fight's enemy lines, hidden props on a prepared map,
   // hidden pins on the region map. An older host reads "hidden" as part of
@@ -756,6 +821,10 @@ export const SERVER_FEATURES = {
   // src/lib/db/lore-god.ts). An older host has no such route, so the button
   // is not shown there.
   godFromLore: true,
+  // How to say an entry's name (`say` on a WorldForge entry, src/lib/
+  // worldforge/say.ts). An older host drops the field unread, so the
+  // editor leaves its input out there.
+  entrySay: true,
   // Take out of the fight and its Undo (/encounter/take-out,
   // src/lib/dm/fight-removal.ts), with the creatures that can be put back in
   // the fight's `takenOut`. An older host has no such route, so its entries
@@ -770,6 +839,36 @@ export const SERVER_FEATURES = {
   // and `forge_interview` tools of /world/ai. An older host answers them
   // with a 400, so the forge shows only its notes box there.
   forgeInterview: true,
+  // How the interviewer asks (INTERVIEW_STYLES): `style` and `custom` on the
+  // `interview` tool. An older host drops both and asks plainly, so the
+  // picker is left out there.
+  interviewStyles: true,
+  // Kingdoms on the region map (src/lib/overworld/kingdoms.ts, issue 1590):
+  // `kingdom`, `dropKingdom`, `kingdomStrokes` and `kingdomGrid` on the
+  // overworld route. An older host drops them unread, so the tool is not
+  // offered there.
+  kingdoms: true,
+  // A long text read a part at a time, and notes on entries the world has
+  // (src/lib/worldforge/forge-reading.ts): `reading` on the forge's tools and
+  // `notes` on its apply. An older host drops both, so the page sends it one
+  // text of at most 20,000 characters, as it always did.
+  forgeReading: true,
+  // The campaign as data in the story export ("json" on /export and
+  // /export/jobs, src/lib/export/campaign-data.ts). An older host refuses the
+  // format, so the dialog leaves it out there.
+  campaignData: true,
+  // World Health findings left alone (src/lib/worldforge/silence.ts):
+  // `silences` in the world's document. An older host's document has none and
+  // drops the rows unread, so "Leave it" is offered only with this.
+  healthSilences: true,
+  // "Base AC while unarmoured" on a workshop item (item-data.ts
+  // normalizeEffects, ac_base). An older host drops the effect as it saves
+  // the item, so the editor does not offer it there.
+  itemBaseAc: true,
+  // A Flame Tongue is lit and put out by its command word (use_item,
+  // kindle-item.ts). An older host's blade always burns and use_item refuses
+  // it, so the Hand deals no "Light" card there.
+  kindledWeapons: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

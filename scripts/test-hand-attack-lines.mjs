@@ -203,7 +203,12 @@ test("an Archdruid's druid spells are open with both hands full, as the cast gua
     spellcasting: { ability: "wis", slots: {}, known: [], prepared: [], cantrips: ["Produce Flame"] },
   });
   const flame = { "produce flame": { level: 0, school: "conjuration", castingTime: "1 action", range: "Self", concentration: false, desc: "You can hurl it at a creature within 30 feet of you. Make a ranged spell attack. On a hit, the target takes 1d8 fire damage.", higherLevel: "" } };
-  assert.match(byId(deriveHand(druid([]), mine(), { spells: flame }), "spell:produce flame").disabled ?? "", /free hand/);
+  // With the turn's object interaction spent no weapon can be put away, so
+  // the hands stop the cast; with it unspent the server stows the scimitar
+  // and casts (cast-guard.ts), and the card is open.
+  assert.match(byId(deriveHand(druid([]), { ...mine(), interactionUsed: true }, { spells: flame }), "spell:produce flame").disabled ?? "", /free hand/);
+  assert.equal(byId(deriveHand(druid([]), mine(), { spells: flame }), "spell:produce flame").disabled, null);
+  assert.equal(byId(deriveHand(druid([feature("Archdruid")]), { ...mine(), interactionUsed: true }, { spells: flame }), "spell:produce flame").disabled, null);
   assert.equal(byId(deriveHand(druid([feature("Archdruid")]), mine(), { spells: flame }), "spell:produce flame").disabled, null);
 });
 

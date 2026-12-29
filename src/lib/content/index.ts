@@ -103,6 +103,9 @@ type SearchOptions = {
   // reference, the rules desk and the workshop read them, labeled; the
   // builder, the Hand, shops and the roster never get them.
   unoffered?: boolean;
+  // The table plays the Level Up add-on (gameSettings.levelUp), so what it
+  // brings is offered with the rest.
+  levelUp?: boolean;
 };
 
 const DEFAULT_LIMIT = 50;
@@ -137,7 +140,7 @@ function foundSlugs(
   return searchNamed(rows, options.q ?? "", (row) => [row.name])
     // Level Up's version of an SRD entry never reaches a 5.1 table: the SRD
     // row answers the name (issue #570).
-    .filter((row) => !isTwinSlug(table, row.slug) && (options.unoffered || offeredSlug(table, row.slug)))
+    .filter((row) => !isTwinSlug(table, row.slug) && (options.unoffered || offeredSlug(table, row.slug, options.levelUp)))
     .slice(offset, offset + clampLimit(options.limit))
     .map((row) => row.slug);
 }
@@ -318,7 +321,7 @@ export function searchSpells(
         (options.level === undefined || (options.exactLevel ? row.level === options.level : row.level <= options.level)) &&
         (!schools.length || schools.includes(row.school.toLowerCase())) &&
         (!options.attack || /\bspell attack\b/i.test(String(row.data.desc ?? ""))) &&
-        (options.unoffered || offeredInPlay(spellNeeds(row))),
+        (options.unoffered || offeredInPlay(spellNeeds(row), options.levelUp)),
     );
   // A published name is the published spell's: a homebrew row that takes the
   // name of one is not offered in its place, so nobody rewrites Revivify into
@@ -534,13 +537,17 @@ export function spellSchoolFor(name: string, authors?: string | string[]): strin
   return bundledSpellSchool(name);
 }
 
+// What the pack files among its armor that nobody carries: the spell and the
+// class features that set an AC, and wearing nothing at all.
+const CARRIED_SQL = "category NOT IN ('spell', 'class feature', 'no armor')";
+
 export function searchItems(
   options: SearchOptions & { kind?: ItemEntry["kind"] } = {},
 ): ItemEntry[] {
   const db = getContentDb();
   const rows: ItemEntry[] = [];
   if (db) {
-    const slugs = foundSlugs(db, "items", options.kind ? { clauses: ["kind = ?"], params: [options.kind] } : { clauses: [], params: [] }, options);
+    const slugs = foundSlugs(db, "items", options.kind ? { clauses: [CARRIED_SQL, "kind = ?"], params: [options.kind] } : { clauses: [CARRIED_SQL], params: [] }, options);
     const found = packPage<{
       slug: string;
       name: string;
@@ -634,6 +641,15 @@ export function searchFeats(options: SearchOptions = {}): ContentEntry[] {
 // beside the SRD's (src/lib/workshop/hazard-catalog.ts).
 export function searchHomebrewHazards(options: SearchOptions = {}): ContentEntry[] {
   return homebrewEntries(options, "hazard", options.q);
+}
+
+// A table's own languages, by name (src/lib/homebrew/language-data.ts): every
+// one of them, since a picker lists them beside the published ones. Without
+// the dictionary and the notes: every player at the table reads this list, and
+// those are for the ones whose hero knows the language (the campaign's
+// languages route).
+export function listHomebrewLanguages(options: SearchOptions = {}): ContentEntry[] {
+  return homebrewEntries(options, "language", options.q).map((entry) => ({ ...entry, data: { ...entry.data, dictionary: undefined, guide: undefined } }));
 }
 
 export function listConditions(options: SearchOptions = {}): ContentEntry[] {

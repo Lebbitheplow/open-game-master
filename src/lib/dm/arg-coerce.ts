@@ -82,7 +82,7 @@ export function strictBooleanArgs(rawArguments: string): string {
 // ---- the door -----------------------------------------------------------
 //
 // What every GM tool call's arguments pass, once, before any gate or handler
-// reads them: the model's turn loop (src/lib/dm/turn.ts resolveModelCall)
+// reads them: the model's turn loop (src/lib/dm/turn-resolve.ts resolveModelCall)
 // and the console's and agent programs' dispatch (src/lib/dm/invoke-
 // dispatch.ts) call it through turn.ts modelCallArguments, and a new caller
 // of a handler goes through it too. Each slip was read one way at one door

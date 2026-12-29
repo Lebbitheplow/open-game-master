@@ -248,8 +248,20 @@ export function useWorld(campaignId: string) {
   // entry for the players, made on the server in one step (world/secrets/
   // [secretId]/reveal). Answers the entry made, or null with `error` said.
   const reveal = useCallback(
-    async (secretId: string, told: { title: string; body: string; show: boolean }) => {
+    async (secretId: string, told: { title: string; body: string; show: boolean; characters?: string[] }) => {
       const payload = await send(`${base}/secrets/${encodeURIComponent(secretId)}/reveal?lean=1`, { method: "POST", body: JSON.stringify(told) });
+      if (!payload || !payload.entry) return null;
+      setWorld(withPending(fromAnswer(payload as unknown as Answer)));
+      return payload.entry as { id: string; title: string };
+    },
+    [base, send, withPending],
+  );
+
+  // A secret some characters were told, told to more of them or ("party") to
+  // the rest: the same entry, opened wider (the same route).
+  const tell = useCallback(
+    async (secretId: string, to: string[] | "party") => {
+      const payload = await send(`${base}/secrets/${encodeURIComponent(secretId)}/reveal?lean=1`, { method: "POST", body: JSON.stringify({ tell: to }) });
       if (!payload || !payload.entry) return null;
       setWorld(withPending(fromAnswer(payload as unknown as Answer)));
       return payload.entry as { id: string; title: string };
@@ -331,7 +343,7 @@ export function useWorld(campaignId: string) {
     [base, send, refresh],
   );
 
-  return { campaignId, world, realms, loaded, loadError, error, saving, refresh, patch, create, update, remove, importFile, ai, reveal, readRegion, region, makeForPlace, settleKept, atlasStep, party, clearError: () => setError("") };
+  return { campaignId, world, realms, loaded, loadError, error, saving, refresh, patch, create, update, remove, importFile, ai, reveal, tell, readRegion, region, makeForPlace, settleKept, atlasStep, party, clearError: () => setError("") };
 }
 
 export type WorldApi = ReturnType<typeof useWorld>;

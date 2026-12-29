@@ -12,7 +12,7 @@ import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 
 const { test, finish } = suite("test-world-lore-categories");
-const { typeFor, defaultTypes, loreDeityType, readDoc, LORE_CATEGORIES } = await import("../src/lib/worldforge/model.ts");
+const { typeFor, defaultTypes, loreDeityType, readDoc, LORE_CATEGORIES, LINK_LABELS, LINK_MIRRORS } = await import("../src/lib/worldforge/model.ts");
 const { entryLinks } = await import("../src/lib/worldforge/web.ts");
 const { worldView, updateWorldEntity, patchWorldDoc, getWorldDoc, saveWorldDoc } = await import("../src/lib/db/world-forge.ts");
 const { exportWorldForge } = await import("../src/lib/db/world-forge-io.ts");
@@ -143,6 +143,30 @@ await test("An entry's page lists a mirrored link from the other end with its ow
   const uther = entryLinks("npc:uther", links, has);
   assert.deepEqual(uther.rows.map((row) => [row.label, row.links.map((item) => [item.other, item.theirs])]), [["parent of", [["npc:ashley", false]]]], "a link written from both ends showed twice");
   assert.deepEqual(entryLinks("npc:ashley", links, (ref) => ref !== "npc:irene").rows[0].links.map((item) => item.other), ["npc:uther"], "a link to a deleted entry was listed");
+});
+
+await test("Who leads a faction or rules a realm reads from the faction's or the realm's own page too.", () => {
+  const link = (id, from, label, to, extra = {}) => ({ id, from, to, label, veracity: "known", oneway: false, rank: "", ...extra });
+  const links = [
+    link("l1", "npc:mira", "leads", "faction:saltcoats"),
+    link("l2", "npc:mira", "member of", "faction:saltcoats", { rank: "Captain" }),
+    link("l3", "location:brinehold", "ruled by", "npc:oda"),
+    link("l4", "npc:oda", "rules", "location:brinehold"),
+    link("l5", "npc:vex", "rules", "location:brinehold", { veracity: "believed" }),
+  ];
+  const rows = (ref) => entryLinks(ref, links, () => true).rows.map((row) => [row.label, row.links.map((item) => [item.other, item.theirs])]);
+  const faction = entryLinks("faction:saltcoats", links, () => true);
+  assert.deepEqual(faction.rows.map((row) => [row.label, row.links.map((item) => item.other)]), [["led by", ["npc:mira"]]]);
+  assert.deepEqual(faction.told.map((entry) => entry.id), ["l2"], "membership has no mirror word and stays a sentence");
+  assert.deepEqual(rows("npc:mira"), [["leads", [["faction:saltcoats", false]]], ["member of", [["faction:saltcoats", false]]]]);
+  // Written from both ends it shows once on each; a rival claim stands beside it.
+  assert.deepEqual(rows("location:brinehold"), [["ruled by", [["npc:oda", false], ["npc:vex", true]]]]);
+  assert.deepEqual(rows("npc:oda"), [["rules", [["location:brinehold", false]]]]);
+  for (const [word, mirror] of [["leads", "led by"], ["rules", "ruled by"]]) {
+    assert.equal(LINK_MIRRORS[word], mirror);
+    assert.equal(LINK_MIRRORS[mirror], word);
+    assert.ok(LINK_LABELS.includes(word) && LINK_LABELS.includes(mirror), `${word} and ${mirror} are offered`);
+  }
 });
 
 await finish();

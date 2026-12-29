@@ -355,8 +355,10 @@ await test("out of a fight: a missing ritual name and a missing form are asked f
   expect(await ai(world, "complete_beat", { beat: 1 }), "retry", /no story arc/);
   // A lift the character attempts and cannot make.
   expect(await ai(world, "lift", { characterId: kara.id, weightLb: 2000 }), "rules", /does not mo/);
-  // Ready is for a fight.
-  expect(await ai(world, "take_action", { characterId: kara.id, action: "ready", trigger: "when the door opens" }), "rules", /no active fight/);
+  // Ready before a fight is being ready for it: taken, not refused
+  // (object-actions.ts readyAction, arc run F141).
+  expect(await ai(world, "take_action", { characterId: kara.id, action: "ready", trigger: "when the door opens" }), "ok");
+  world.patch(kara.id, { conditions: [], conditionMeta: {} });
   await fightDummies(world, 1, { heroFaces: { [kara.id]: 20 } });
   // Downtime in a fight.
   expect(await ai(world, "downtime", { days: 1, characterId: kara.id, activity: "research", topic: "the old keep" }), "rules", /end the fight first/);

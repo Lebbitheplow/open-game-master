@@ -25,6 +25,7 @@ import { holdConsoleOutcome } from "@/app/campaigns/[campaignId]/ConsoleOutcomeB
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { useT } from "@/lib/locale";
+import { conditionOptions } from "@/lib/dm/catalog-vocab";
 
 // One adjudication, rendered from its catalog entry. Nothing here knows what
 // any particular action does: the fields come from the catalog and the rules
@@ -91,7 +92,7 @@ export function DmActionForm({
   // The table's variant rules, for a field that only one of them lets matter
   // (the meal and the water, only under supplies). Every caller passes them:
   // the assist rail's suggestions showed a meal at a table without the rule.
-  variantRules: { supplies?: boolean; popScares?: boolean };
+  variantRules: { supplies?: boolean; popScares?: boolean; levelUp?: boolean };
   onRan?: () => void;
   // The painted glyph the console gave this action's plate, so the open form
   // wears the same face the row did.
@@ -119,7 +120,8 @@ export function DmActionForm({
       entry.fields
         .map((field) => fieldForHost(field, (feature) => hostOffers(capabilities, feature as HostFeature)))
         .filter((field): field is CatalogField => field !== null)
-        .filter((field) => !field.variant || variantRules[field.variant]),
+        .filter((field) => !field.variant || variantRules[field.variant])
+        .map((field) => (field.conditions && variantRules.levelUp ? { ...field, options: conditionOptions(true) } : field)),
     [entry, capabilities, variantRules],
   );
 

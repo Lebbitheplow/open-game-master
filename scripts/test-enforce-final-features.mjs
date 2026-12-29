@@ -403,7 +403,7 @@ await test("Blessed Healer: a Life cleric's spell of 1st level or higher that he
 
 const { buildDmMessages, requestRollTool } = await import("../src/lib/dm/prompt.ts");
 const { listMembers } = await import("../src/lib/db/campaigns.ts");
-const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn.ts");
+const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn-tools.ts");
 
 await test("The prompt and the tool schemas teach the recount's features: the Multiattack picks, the new reactions and spends, and the check fields the traits read.", () => {
   const encounter = { round: 1, orderReady: true, order: [{ name: "Hero", current: true }], awaitingInitiative: [], turnBudget: null, enemies: [], map: null };

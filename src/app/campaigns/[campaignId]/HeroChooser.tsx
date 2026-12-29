@@ -16,8 +16,8 @@ import { genrePreset } from "@/lib/genres";
 import type { Genre } from "@/lib/schemas/game-settings";
 import { findClass } from "@/lib/srd";
 import { workshopClassName } from "@/lib/classes/workshop-registry";
-import { classWordsAfterLevel } from "@/lib/characters/class-words";
-import { contentName } from "@/lib/content/names";
+import { classAndSubclassWords } from "@/lib/characters/class-words";
+import { contentName, subclassName } from "@/lib/content/names";
 import { useLocale, useT, useTp } from "@/lib/locale";
 
 export type ChooserCharacter = {
@@ -174,10 +174,11 @@ export function HeroChooser({
           </div>
           <p className="mt-1 text-sm text-stone-400">
             {t("Level {level}", { level: character.level })} {contentName("species", character.raceLabel ?? titleCase(character.race), locale)}{" "}
-            {classWordsAfterLevel({ ...character, classes: character.sheet?.classes }, (id) =>
-              workshopClassName(id) ?? contentName("classes", titleCase(id), locale),
+            {classAndSubclassWords(
+              { ...character, classes: character.sheet?.classes },
+              (id) => workshopClassName(id) ?? contentName("classes", titleCase(id), locale),
+              (classId, subclass) => subclassName(classId, subclass, locale),
             )}
-            {subclassWords(character.class, character.subclass, locale)}
           </p>
           {from ? <p className="mt-0.5 text-xs text-stone-500">{t("From {from}", { from })}</p> : null}
           {strangers(character).length ? (

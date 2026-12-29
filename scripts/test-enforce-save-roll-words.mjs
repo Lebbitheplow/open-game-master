@@ -277,6 +277,7 @@ const SENTENCES = {
   fortitude: "Undead Fortitude ({ability} save)",
   swallowed: "holding down what it swallowed ({ability} save)",
   morale: "holding its nerve ({ability} save)",
+  rally: "finding its nerve again ({ability} save)",
   death: "death save",
 };
 const wordsIn = (locale) => (say, ability, source = "") => translate(locale, SENTENCES[say], { ability: ability ? translate(locale, ability.toUpperCase()) : "", source });

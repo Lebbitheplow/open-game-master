@@ -25,6 +25,7 @@ import { copiedProvenance, madeHere, readProvenance } from "@/lib/provenance/pro
 import { markHomebrewEditor } from "@/lib/db/homebrew";
 import { shelfOwnerFor } from "@/lib/db/workshop-coauthors";
 import { getUserById } from "@/lib/db/users";
+import { needsLeft } from "@/lib/content/levelup-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -72,8 +73,9 @@ export async function GET(
 
   // The search runs only when asked for. A DM opening the panel wants their
   // own monsters, not 3,207 rows of Open5e.
+  const { levelUp } = context.campaign.gameSettings;
   const found = query.q
-    ? searchMonsters({ q: query.q, limit: 25, maxCr: query.maxCr, unoffered: !query.play }).map((entry) => ({
+    ? searchMonsters({ q: query.q, limit: 25, maxCr: query.maxCr, unoffered: !query.play, levelUp }).map((entry) => ({
         slug: entry.slug,
         name: entry.name,
         source: entry.source,
@@ -81,7 +83,7 @@ export async function GET(
         ...(entry.document ? { document: entry.document } : {}),
         // What it uses that this game does not play, and whether its block
         // is the reader's unchecked best effort, for its labels.
-        ...(entry.needs?.length ? { needs: entry.needs } : {}),
+        ...(needsLeft(entry.needs ?? [], levelUp).length ? { needs: needsLeft(entry.needs ?? [], levelUp) } : {}),
         ...((withBestEffort("monsters", entry) as { bestEffort?: boolean }).bestEffort ? { bestEffort: true } : {}),
         cr: typeof entry.data.cr === "number" ? entry.data.cr : 0,
         type: normalizeCreatureType(entry.data.type) ?? "",

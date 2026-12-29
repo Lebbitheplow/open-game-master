@@ -116,6 +116,31 @@ for (const [name, pounds] of [["Longsword", 3], ["Backpack", 5], ["Rations (1 da
   });
 }
 
+// Tome of Heroes rows, which only the pack has. Without one the route has none
+// to serve, so the copy starts from the row as the pack ships it, less its prose.
+const TOH = {
+  "Kite shield": { kind: "armor", data: { category: "Shield", base_ac: 11, plus_dex_mod: true, plus_flat_mod: 2, ac_string: "11 + Dex modifier +2" } },
+  Manica: { kind: "armor", data: { category: "Shield", base_ac: 11, plus_dex_mod: true, plus_flat_mod: 1, ac_string: "11 + Dex modifier +1" } },
+  Stonesteel: { kind: "armor", data: { category: "Heavy Armor", base_ac: 19, plus_dex_mod: true, ac_string: "19 + Dex modifier", strength_requirement: 16, stealth_disadvantage: true } },
+  "Wormsilk Whip": { kind: "weapon", data: { category: "Martial Melee Weapons", damage_dice: "1d4", damage_type: "slashing" } },
+};
+const heroesRow = async (name) => {
+  if (hasPack) return published("items", [name]);
+  const { kind, data } = TOH[name];
+  return withMechanics("items", [{ slug: name.toLowerCase().replaceAll(" ", "-"), name, kind, rarity: "", source: "open5e", documentSlug: "toh", data }])[0];
+};
+
+await test("a copy of another document's armor or weapon keeps what it is worn or swung as", async () => {
+  for (const [name, category, baseAc] of [["Kite shield", "shield", 2], ["Manica", "shield", 1], ["Stonesteel", "heavy", 19]]) {
+    const { data } = draftFromCatalog("item", await heroesRow(name));
+    assert.equal(data.itemKind, "armor", `${name} was copied as ${data.itemKind}`);
+    assert.deepEqual([data.armor.category, data.armor.baseAc], [category, baseAc]);
+  }
+  const whip = draftFromCatalog("item", await heroesRow("Wormsilk Whip"));
+  assert.equal(whip.data.itemKind, "weapon");
+  assert.match(whip.data.weapon.damage, /slashing/);
+});
+
 // ---- monsters ----
 
 const RAW_SECTIONS = { special_abilities: "traits", actions: "actions", reactions: "reactions", legendary_actions: "legendary" };

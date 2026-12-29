@@ -141,7 +141,7 @@ await test("where a place's state can matter, faction_note carries place, state 
 });
 
 await test("an agent program running the story over MCP is handed the same place fields", async () => {
-  const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn.ts");
+  const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn-tools.ts");
   const { toMcpTools } = await import("../src/lib/harness/render.ts");
   for (const lean of [true, false]) {
     const note = toMcpTools(dmTurnToolCatalogue(world.campaign(), false, lean)).find((tool) => tool.name === "faction_note");

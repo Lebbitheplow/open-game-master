@@ -44,8 +44,13 @@
 //   (src/lib/overworld/place-visibility.ts), or any part of one, is sent to
 //   the seats that hold the story's secrets and to nobody else, whoever
 //   published it: a World tab save, a move to another realm, a map painted
-//   for it.
+//   for it;
+//   a line somebody says in a language of the world (issue #1609) is stored
+//   and sent as it sounds (src/lib/language/spoken-logic.ts); the players
+//   whose heroes followed it, and the seats that hold the story's secrets,
+//   are sent its words beside the message, and in the draft in its place.
 import { campaignSeats, capsFor, getCampaignById, type Campaign } from "@/lib/db/campaigns";
+import { spokenWordsOf, type CampaignMessage } from "@/lib/db/messages";
 import { getRoll } from "@/lib/db/rolls";
 import { getAuditEntry } from "@/lib/db/sheet-audit";
 import { getSheetById, listSheetsForUser } from "@/lib/db/sheets";
@@ -61,6 +66,8 @@ import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds } from "@/lib
 import { getActiveEncounter, listEnemies } from "@/lib/db/encounters";
 import { listSheets } from "@/lib/db/sheets";
 import { hideNames, namesToHide } from "@/lib/hidden-names-logic";
+import { hear, heardLine, heardSpeakers, type HeardWords, type SpokenWords } from "@/lib/language/spoken-logic";
+import type { SpokenLine } from "@/lib/dm/speech";
 import { seatSentences } from "@/lib/roll-words";
 import { projectAreaFx, type ResolvedAreaFx } from "@/lib/battlemap/area-fx-view";
 import { getLocation, listLocations } from "@/lib/db/locations";
@@ -234,6 +241,12 @@ export function tablePayload(type: string, payload: unknown, campaignId?: string
       roll: redactRoll(roll as Parameters<typeof redactRoll>[0]),
     };
   }
+  if (draftWords(type, payload)) {
+    const rest = { ...(payload as Payload) };
+    delete rest.spoken;
+    delete rest.said;
+    return rest;
+  }
   const fx = dmNumberedFx(type, payload);
   if (fx) {
     const rest = { ...fx };
@@ -312,6 +325,67 @@ export function hiddenFromSeat<T>(campaignId: string, fullMap: boolean, value: T
   return fight
     ? hideNames(value, unseen.names, { ids: unseen.ids, reword: seatSentences, since: fight.createdAt })
     : value;
+}
+
+// ---- what is said in a language of the world ----
+
+function followed(spoken: readonly SpokenWords[], seat: { sheetIds: readonly string[]; every: boolean }): HeardWords[] {
+  return spoken.filter((entry) => seat.every || entry.by.some((id) => seat.sheetIds.includes(id))).map(heardLine);
+}
+
+// Messages as one seat is sent them, outside the stream or in it: with the
+// words of the lines its heroes followed. A creature the seat is not told of
+// is unseen in those words too.
+export function withHeard<T extends CampaignMessage>(campaignId: string, seat: { sheetIds: readonly string[]; every: boolean; fullMap: boolean }, messages: readonly T[]): T[] {
+  const spoken = messages.some((message) => message.spokenIn) ? spokenWordsOf(messages) : null;
+  if (!spoken) {
+    return [...messages];
+  }
+  return messages.map((message) => {
+    const heard = followed(spoken.get(message.id) ?? [], seat);
+    return heard.length ? { ...message, heard: hiddenFromSeat(campaignId, seat.fullMap, heard) } : message;
+  });
+}
+
+const spokenMessage = (payload: unknown): CampaignMessage | null => {
+  const message = asPayload(payload)?.message as CampaignMessage | undefined;
+  return message?.spokenIn ? message : null;
+};
+
+// The narration as it is written: { text, spoken, lines, said }: the lines of
+// the text that are said in a language, and those of the whole call when the
+// event names who speaks (a speaker can be settled after the words went out).
+// The table is sent the text and the speakers alone.
+const draftWords = (type: string, payload: unknown): { spoken: SpokenWords[]; said: SpokenWords[] } | null => {
+  const draft = type === "dm_delta" || type === "dm_draft_reset" ? asPayload(payload) : null;
+  const listed = (value: unknown) => (Array.isArray(value) ? (value as SpokenWords[]) : []);
+  return draft && (draft.spoken || draft.said) ? { spoken: listed(draft.spoken), said: listed(draft.said) } : null;
+};
+
+// Whether a table event is more to one seat than to another, though the log
+// holds it as it was published.
+export function differsBySeat(payload: unknown): boolean {
+  return spokenMessage(payload) !== null;
+}
+
+function heardBySeat(type: string, stored: unknown, viewer: Viewer | null, original: unknown): unknown {
+  const message = spokenMessage(stored);
+  const draft = draftWords(type, original);
+  const campaign = message || draft ? viewer?.campaign() : null;
+  if (!viewer || !campaign) {
+    return stored;
+  }
+  const caps = capsFor(campaign, viewer.userId);
+  const seat = { sheetIds: viewer.owned(), every: caps.secretStory, fullMap: caps.fullMap };
+  if (message) {
+    return { ...(stored as Payload), message: withHeard(campaign.id, seat, [message])[0] };
+  }
+  const { text, lines } = stored as { text?: unknown; lines?: SpokenLine[] };
+  return {
+    ...(stored as Payload),
+    text: hear(String(text ?? ""), followed(draft?.spoken ?? [], seat)),
+    ...(lines ? { lines: heardSpeakers(lines, followed(draft?.said ?? [], seat)) } : {}),
+  };
 }
 
 // The payload as the whole table may hold it, for a campaign: tablePayload,
@@ -396,7 +470,7 @@ export function payloadForViewer(
   if (audience.kind === "table") {
     // A party logged before its favour was kept out of the log is filtered
     // on the way out as well.
-    return type === "party_updated" ? tablePayload(type, stored, viewer?.campaign()?.id) : stored;
+    return type === "party_updated" ? tablePayload(type, stored, viewer?.campaign()?.id) : heardBySeat(type, stored, viewer, original);
   }
 
   if (type === "location_updated" || type === "location_map_ready") {

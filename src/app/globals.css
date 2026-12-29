@@ -1226,7 +1226,10 @@ optgroup {
       border-color var(--dur-quick) var(--ease-snap),
       background-color var(--dur-quick) var(--ease-snap),
       color var(--dur-quick) var(--ease-snap),
-      filter var(--dur-quick) var(--ease-snap);
+      filter var(--dur-quick) var(--ease-snap),
+      /* A key that starts or stops waiting (disabled:opacity-50) dims and
+         lights again, as it changes colour, instead of snapping. */
+      opacity var(--dur-quick) var(--ease-snap);
   }
   .motion-magnet:hover { --lift: -2px; }
   .motion-magnet:active,

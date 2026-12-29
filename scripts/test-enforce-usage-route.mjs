@@ -23,6 +23,9 @@ import { casting, openTable, postUsage, stored } from "./lib/enforce-resources.m
 import { suite } from "./lib/enforce-harness.mjs";
 import { TRAINED } from "./lib/enforce-combat.mjs";
 
+const { getClock } = await import("../src/lib/db/clock.ts");
+const { listEventsSince } = await import("../src/lib/events.ts");
+
 const { test, finish } = suite("test-enforce-usage-route");
 const world = await openTable();
 
@@ -343,6 +346,20 @@ await test("in a fight a shield goes on for the action, on the character's own t
   assert.equal(table.encounter().turnBudget.actionUsed, true);
   // The action is gone, so the shield stays where it is this turn.
   await refusedBy(table, first.id, { gear: { Shield: { equipped: false } } }, "refused");
+});
+
+// The header reads the time off this event alone (issue 1607), and armor put
+// on from the sheet runs in no turn.
+await test("the minutes armor takes to put on reach the whole table", async () => {
+  const table = await openTable();
+  const hero = fighterOf(table, { equipment: [{ name: "Chain Mail", qty: 1, equipped: false }] });
+  const before = getClock(table.campaignId).instant;
+  const on = await postUsage(table, hero.id, { gear: { "Chain Mail": { equipped: true } } });
+  assert.equal(on.status, 200, on.json.error);
+  const { instant } = getClock(table.campaignId);
+  assert.ok(instant > before, "armor takes minutes");
+  const told = listEventsSince(table.campaignId, 0, 500).filter((event) => event.type === "clock_changed");
+  assert.deepEqual(told.map((event) => event.payload.clock.instant), [instant], "told once, with the time it is now");
 });
 
 await test("out of a fight gear changes freely", async () => {

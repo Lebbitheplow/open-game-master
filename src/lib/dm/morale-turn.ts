@@ -14,12 +14,14 @@
 
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
+import { hiddenNow } from "@/lib/dm/board-hidden";
+import { tableName } from "@/lib/dm/turn-lines-logic";
 import { getActiveEncounter, getEnemy, listEnemies, type EncounterEnemy } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { footprintLookup } from "@/lib/battlemap/view";
 import { handleEnemyFlees } from "@/lib/dm/encounter-tools-extra";
 import { nowhereToRun, runAway } from "@/lib/dm/enemy-flight";
-import { nerveBroken } from "@/lib/dm/morale";
+import { nerveBroken } from "@/lib/dm/combatant";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 // The line for the table, or null for a creature whose nerve holds.
@@ -35,7 +37,8 @@ export function brokenTurn(
   if (!encounter || !nerveBroken(encounter, enemy)) {
     return null;
   }
-  const name = enemy.displayName;
+  // "Someone unseen" to the table, for one the GM keeps off its board.
+  const name = tableName(enemy.displayName, hiddenNow(encounter.id).has(enemy.id));
   // A rider has no movement of its own (issue 1055): a mount it steers
   // carries the pair out, and one that goes as it wishes decides for both.
   const steed = enemy.ridesEnemyId ? getEnemy(enemy.ridesEnemyId) : null;

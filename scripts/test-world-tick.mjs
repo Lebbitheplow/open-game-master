@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import {
   DEFAULT_TICK_CONFIG,
   drainSparks,
+  takeSparks,
   emptyTickState,
   encounterChance,
   pacedTickConfig,
@@ -18,7 +19,7 @@ import {
   TIMESKIP_ENCOUNTER_PERMILLE,
   worldArcChance,
 } from "../src/lib/dm/world-tick-logic.ts";
-import { normalizeWorldArcs } from "../src/lib/dm/world-arc-logic.ts";
+import { normalizeWorldArcs, standsAtBrink } from "../src/lib/dm/world-arc-logic.ts";
 
 let passed = 0;
 function test(name, fn) {
@@ -45,6 +46,28 @@ const arcFixture = () =>
       rungs: ["whisper", "omen", "beacon", "exodus", "dark"],
     },
   ]);
+
+// The last rung is what happens if nobody stops it: the run of 2026-12-26
+// read "the bell shatters, the Tidefather rises" as news while the party rowed
+// out to stop it.
+test("a thread the party opposes, or the story's own, holds one step from its end", () => {
+  const always = () => 0;
+  const [arc] = arcFixture();
+  const brink = { ...arc, rung: arc.rungs.length - 2 };
+  assert.equal(standsAtBrink({ ...brink, stance: "opposing" }, false), true);
+  assert.equal(standsAtBrink(brink, true), true, "the antagonist's own thread, the story still open");
+  assert.equal(standsAtBrink(brink, false), false, "a thread nobody is stopping runs out");
+  assert.equal(standsAtBrink({ ...arc, rung: 1, stance: "opposing" }, true), false, "earlier rungs are the world moving");
+  const held = tickWorld(emptyTickState(), [brink], { inEncounter: true, holds: (entry) => standsAtBrink(entry, true) }, always, config);
+  assert.equal(held.worldArcs[0].rung, brink.rung);
+  assert.deepEqual(held.reachedRungs, []);
+  const loose = tickWorld(emptyTickState(), [brink], { inEncounter: true }, always, config);
+  assert.equal(loose.worldArcs[0].status, "climax");
+  // A long rest's ticks climb to the brink and stop there.
+  const rested = tickWorldQuietly(emptyTickState(), [arc], 12, always, config, (entry) => standsAtBrink(entry, true));
+  assert.equal(rested.worldArcs[0].rung, arc.rungs.length - 2);
+  assert.equal(rested.worldArcs[0].status, "building");
+});
 
 test("ramps grow and cap", () => {
   assert.equal(surpriseChance(0, config), config.surprise.base);
@@ -200,6 +223,15 @@ test("sparks replace per kind and the queue stays bounded", () => {
   assert.ok(state.sparks.length <= 3);
   assert.equal(state.sparks.filter((spark) => spark.kind === "surprise").length, 1);
   assert.deepEqual(drainSparks(state).sparks, []);
+  // Word of the off-screen world waits where nobody could bring it; the
+  // scene's own sparks do not.
+  const queued = { ...state, sparks: [{ kind: "world", text: "w" }, { kind: "surprise", text: "s" }] };
+  const held = takeSparks(queued, false);
+  assert.deepEqual(held.sparks.map((spark) => spark.kind), ["surprise"]);
+  assert.deepEqual(held.state.sparks.map((spark) => spark.kind), ["world"]);
+  const told = takeSparks(queued, true);
+  assert.deepEqual(told.sparks.map((spark) => spark.kind), ["world", "surprise"]);
+  assert.deepEqual(told.state.sparks, []);
 });
 
 test("statistical expected intervals land in sane ranges", () => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { CalendarPlus, Check, Pencil, Plus, Trash2, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { Select } from "@/components/ui/Select";
@@ -11,6 +11,7 @@ import { CANON_STATES, newId, type Calendar, type WorldEvent } from "@/lib/world
 import { absoluteYear, formatYear, lifespan, lifespanIssue, sortEvents } from "@/lib/worldforge/time";
 import type { WorldApi, WorldState } from "./useWorld";
 import { EntityAvatar, EntityPicker, typeOf } from "./world-ui";
+import { TimelineChapters } from "./TimelineChapters";
 import { useT, useTp } from "@/lib/locale";
 
 // The timeline, after WorldForge's: calendars are reckonings, each with an
@@ -20,11 +21,19 @@ import { useT, useTp } from "@/lib/locale";
 
 const blankEvent = (calendarId: string): WorldEvent => ({ id: "", title: "", body: "", era: "", when: { calendarId, yearNum: null, year: "" }, refs: [], canon: "canon" });
 
-export function TimelineView({ api, world, onOpen }: { api: WorldApi; world: WorldState; onOpen: (ref: string) => void }) {
+// `openEvent` is an event another view asked for by its id (a World Health
+// row): its form opens in its place on the line, and `onOpenedEvent` tells
+// the panel the ask was taken, so coming back to the Timeline later opens
+// nothing. `chaptersOf`: at a table, the campaign whose chapters close the
+// line.
+export function TimelineView({ api, world, onOpen, openEvent, onOpenedEvent, chaptersOf, chaptersKey }: { api: WorldApi; world: WorldState; onOpen: (ref: string) => void; openEvent?: string | null; onOpenedEvent?: () => void; chaptersOf?: string; chaptersKey?: string }) {
   const t = useT();
   const tp = useTp();
   const { doc, entities } = world;
-  const [editing, setEditing] = useState<WorldEvent | null>(null);
+  const [editing, setEditing] = useState<WorldEvent | null>(() => (openEvent ? world.doc.events.find((event) => event.id === openEvent) ?? null : null));
+  useEffect(() => {
+    if (openEvent) onOpenedEvent?.();
+  }, [openEvent, onOpenedEvent]);
   const [calendar, setCalendar] = useState<Calendar | null>(null);
   const byRef = useMemo(() => new Map(entities.map((entity) => [entity.ref, entity])), [entities]);
   const events = sortEvents(doc.events, doc.calendars);
@@ -144,6 +153,7 @@ export function TimelineView({ api, world, onOpen }: { api: WorldApi; world: Wor
           );
         })}
       </ol>
+      {chaptersOf ? <TimelineChapters campaignId={chaptersOf} api={api} world={world} onOpenEvent={setEditing} refreshKey={chaptersKey} /> : null}
     </div>
   );
 }

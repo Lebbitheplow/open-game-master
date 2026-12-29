@@ -5,6 +5,7 @@ import { bundledSpellFacts } from "@/lib/srd/spell-facts";
 import { SRD_WEAPONS } from "@/lib/srd/weapons";
 import { textKey } from "@/lib/language/text-logic";
 import { findDisease, findPoison } from "@/lib/srd/afflictions";
+import { isPublishedLanguage } from "@/lib/homebrew/language-data";
 import { findSampleTrap } from "@/lib/srd/trap-specs";
 
 // A workshop entry under a published name is never that entry at the table:
@@ -53,6 +54,9 @@ export function publishedNameProblem(kind: string, name: string, morePublished?:
     if (known) {
       return words("{name} is an SRD trap, poison or disease, and at a table that name is always the SRD's. Give yours a name of its own.", { name: known });
     }
+  }
+  if (kind === "language" && isPublishedLanguage(name)) {
+    return words("{name} is a published language, and it is offered everywhere already. Give yours a name of its own.", { name: name.trim() });
   }
   return null;
 }

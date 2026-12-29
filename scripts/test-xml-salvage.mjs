@@ -290,4 +290,83 @@ test("the draft keeps prose that only looks like the dialect", () => {
   }
 });
 
+// ---- a call in the model's control tokens (issue 1581) ----------------------
+// Gemma's own format. The server missed it, or was sent tool_choice "none",
+// and the table read '<|"|>}<tool_call|>'.
+const Q = '<|"|>';
+const token = (name, body) => `<|tool_call>call:${name}{${body}}<tool_call|>`;
+const GOLD = token("modify_gold", `characterId:${Q}c1${Q},delta:3,reason:${Q}Found in the box. {Three} coins, "old" ones.${Q}`);
+
+test("the leak in the issue becomes its call, and nothing of it is text", () => {
+  const result = salvageXmlToolCalls(GOLD);
+  assert.deepEqual(result.calls.map((call) => call.name), ["modify_gold"]);
+  assert.deepEqual(args(result), { characterId: "c1", delta: 3, reason: 'Found in the box. {Three} coins, "old" ones.' });
+  assert.equal(result.text, "");
+  assert.equal(stripToolText(GOLD), "");
+  assert.equal(stripToolText(`${PROSE}\n\n${GOLD}`), PROSE);
+});
+
+test("lists, nested objects, bare values and several calls are read", () => {
+  const fight = token("start_encounter", `enemies:[{count:2,monster:${Q}goblin${Q}},{monster:${Q}wolf${Q},count:-1.5}],surprise:true,note:null,empty:{},none:[]`);
+  const result = salvageXmlToolCalls(`${fight}${GOLD}\n${PROSE}`);
+  assert.deepEqual(result.calls.map((call) => call.name), ["start_encounter", "modify_gold"]);
+  assert.equal(new Set(result.calls.map((call) => call.id)).size, 2);
+  assert.deepEqual(args(result), {
+    enemies: [{ count: 2, monster: "goblin" }, { monster: "wolf", count: -1.5 }],
+    surprise: true,
+    note: null,
+    empty: {},
+    none: [],
+  });
+  assert.equal(result.text, PROSE);
+});
+
+test("the call that opens a small window's other tools runs", () => {
+  const result = salvageXmlToolCalls(token("more_tools", `group:${Q}shop${Q}`));
+  assert.deepEqual(result.calls.map((call) => call.name), ["more_tools"]);
+});
+
+test("a whole call without its closing token runs, and the prose after it stays", () => {
+  const result = salvageXmlToolCalls(`${GOLD.replace("<tool_call|>", "")} ${PROSE}`);
+  assert.equal(result.calls.length, 1);
+  assert.equal(result.text, PROSE);
+});
+
+test("a call cut short, malformed or to no known tool is cut and not run", () => {
+  for (const cut of [
+    `<|tool_call>call:modify_gold{characterId:${Q}c1${Q},delta:3`,
+    `<|tool_call>call:modify_gold{characterId:${Q}c1`,
+    "<|tool_call>call:modify_gold{characterId:}<tool_call|>",
+    "<|tool_call>call:modify_gold",
+    "<|tool_call>",
+    "<|tool_ca",
+    token("summon_dragon", `size:${Q}huge${Q}`),
+    `<|tool_call>call:modify_gold{x:${"[".repeat(50_000)}`,
+  ]) {
+    const result = salvageXmlToolCalls(`${PROSE}\n\n${cut}`);
+    assert.deepEqual(result.calls, [], cut.slice(0, 80));
+    assert.equal(result.text, PROSE, cut.slice(0, 80));
+    assert.equal(stripToolText(`${PROSE}${cut}`).trim(), PROSE, cut.slice(0, 80));
+  }
+  // A broken call takes nothing of the whole one after it.
+  assert.equal(salvageXmlToolCalls(`<|tool_call>call:heal{amount:${GOLD}`).calls.length, 1);
+});
+
+test("the tail an earlier version stored is not shown", () => {
+  assert.equal(stripToolText(`${Q}}<tool_call|>`), "");
+  assert.equal(stripToolText(`${PROSE}\n\n${Q}}<tool_call|>`).trim(), PROSE);
+});
+
+test("the draft never shows the tokens, however the chunks split them", () => {
+  for (const block of [`${PROSE}\n\n${GOLD}`, GOLD]) {
+    for (const size of [1, 2, 3, 5, 7, 16, 64, block.length]) {
+      const chunks = [];
+      for (let at = 0; at < block.length; at += size) {
+        chunks.push(block.slice(at, at + size));
+      }
+      assert.equal(streamed(chunks).trim(), block === GOLD ? "" : PROSE, `chunks of ${size}`);
+    }
+  }
+});
+
 console.log(`test-xml-salvage: ${passed} passed`);

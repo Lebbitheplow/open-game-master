@@ -20,9 +20,8 @@
 import { translate } from "@/lib/messages-logic";
 import { layZone, type ZoneLayout, type ZoneMap } from "@/lib/battlemap/zones";
 import { zoneRowFor, type ZoneNamed, type ZoneShape, type ZoneTone } from "@/lib/battlemap/zones-spells";
-import { authoredAreaShape, blastPickOf, blastShape, blastSummary, blastTemplate, runsAsAreaShape, type AreaShape } from "@/lib/battlemap/area-shape";
+import { authoredAreaShape, blastPickOf, blastShape, blastCells, blastSummary, runsAsAreaShape, type AreaShape } from "@/lib/battlemap/area-shape";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
-import { templateTiles } from "@/lib/battlemap/template";
 import type { XY } from "@/lib/battlemap/types";
 
 // What the caster picks: a point (a burst's centre), a wall (its first
@@ -112,6 +111,16 @@ export function blastAreaFor(
   };
 }
 
+// The area as the host lays it: one that knows no storm of cubes catches the
+// creatures in a single cube on the point picked (src/lib/capabilities.ts
+// cubeStorms), so the board draws and asks for that one.
+export function areaForHost(area: HandArea, offersCubes: boolean): HandArea {
+  if (offersCubes || !area.blast?.cubes) return area;
+  const blast: AreaShape = { ...area.blast };
+  delete blast.cubes;
+  return { ...area, blast, pick: blastPickOf(blast), summary: blastSummary(blast) };
+}
+
 const same = (a: XY | undefined, b: XY | undefined) => Boolean(a && b && a.x === b.x && a.y === b.y);
 
 // The placement arguments a pick sends, under the tools' own names.
@@ -159,8 +168,8 @@ export function hoverPick(area: HandArea, pick: AreaPick, hover: XY | null): Are
 // fix them yet (a burst with no centre, a line with no direction).
 export function areaCells(area: HandArea, pick: AreaPick, map: ZoneMap, caster: XY | null): ZoneLayout | null {
   if (area.blast) {
-    const spec = blastTemplate(area.blast, { caster, ...(pick.at ? { at: pick.at } : {}), ...(pick.toward ? { toward: pick.toward } : {}) });
-    return spec ? { cells: templateTiles(map, spec) } : null;
+    const cells = blastCells(map, area.blast, { caster, ...(pick.at ? { at: pick.at } : {}), ...(pick.toward ? { toward: pick.toward } : {}) });
+    return cells ? { cells } : null;
   }
   const row = zoneRowFor(area);
   if (!row) return null;
@@ -222,6 +231,15 @@ export function pickHint(
           ? t("Tap the board where the {shape} points.", { shape: area.blast.shape })
           : t("Tap the board where the line blows toward.");
     case "wall":
+      // A storm of cubes (Fire Storm) runs from one square to another as a
+      // wall does.
+      if (area.blast) {
+        return !pick.at
+          ? t("Tap the board where it begins.")
+          : pick.toward
+            ? t("Tap again to start over.")
+            : t("Tap where it reaches to, or leave it as a square around that point.");
+      }
       return !pick.at
         ? t("Tap the board where the wall begins.")
         : pick.toward

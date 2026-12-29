@@ -14,7 +14,8 @@ import { READER_PROMPT_START } from "./lib/claims-reader.mjs";
 const { test, finish } = suite("test-claims");
 const world = await openWorld({ gameSettings: { ttsEnabled: false } });
 
-const { checkClaims, claimKindsFor, englishEndsTurn, englishKeepsTurn, englishOwnTurn, namedSpeakers, parseReaderReply, quoteAsks, readerSystem, renderReaderInput, withoutAsides, withoutSentences } = await import(
+const { enoughLeft } = await import("../src/lib/dm/quote-logic.ts");
+const { checkClaims, claimKindsFor, cutKeepingEnough, englishEndsTurn, englishKeepsTurn, englishOwnTurn, namedSpeakers, onlySeen, parseReaderReply, quoteAsks, readerSystem, renderReaderInput, samePlace, withoutAsides, withoutSentences } = await import(
   "../src/lib/dm/claims-logic.ts"
 );
 const { askedThisTurn, leveledSpellNames, readClaims, ruledFor } = await import("../src/lib/dm/claims.ts");
@@ -493,6 +494,26 @@ await test("A cantrip cast, an unknown skill or a save with no ability is droppe
 // Play test 2026-12-20 (G#20): at a German table Qwen3.6-35B as the reader
 // filed "Die Gruppe erhält je 25 Erfahrungspunkte" as 25 healing; no roll had
 // healed 25, the rewrite came back empty, and the sentence was cut.
+await test("a cut that would take the answer leaves it, or only the hand-off's last sentence", () => {
+  const answer = "Der Händler nennt dir den Weg zur Mühle, nicht weit hinter dem Fluss. Er warnt dich vor den Wölfen im Wald. Dann ist Bram an der Reihe.";
+  const all = answer.match(/[^.]+\./g).map((x) => x.trim()).join(" ");
+  // The claim quotes all three sentences: only the last one goes.
+  const last = cutKeepingEnough([answer], [all]);
+  assert.equal(last.how, "last");
+  assert.deepEqual(last.parts, ["Der Händler nennt dir den Weg zur Mühle, nicht weit hinter dem Fluss. Er warnt dich vor den Wölfen im Wald."]);
+  // A claim on one sentence cuts it as before.
+  assert.deepEqual(cutKeepingEnough([answer], ["Dann ist Bram an der Reihe."]).parts, ["Der Händler nennt dir den Weg zur Mühle, nicht weit hinter dem Fluss. Er warnt dich vor den Wölfen im Wald."]);
+  // Several sentences, all of them the claim, the last also too much: whole.
+  const two = "Der Händler nickt. Dann ist Bram an der Reihe.";
+  assert.equal(cutKeepingEnough([two], [two]).how, "last");
+  const lang = "Ja. Der Händler erklärt dir lange und breit den ganzen Weg, Schritt für Schritt.";
+  assert.deepEqual(cutKeepingEnough([lang], [lang]), { parts: [lang], how: "whole" });
+  // A reply that is the hand-off alone is cut, as it always was.
+  assert.deepEqual(cutKeepingEnough(["Bram ist dran."], ["Bram ist dran."]).parts, []);
+  assert.equal(cutKeepingEnough([answer], ["Gibt es nicht."]), null);
+  assert.ok(enoughLeft("x".repeat(300), "y".repeat(100)) && !enoughLeft("x".repeat(300), "y".repeat(99)));
+});
+
 await test("A figure the narration gives as experience points is no damage or healing, in any language.", () => {
   const lines = [
     ["Die Gruppe erhält je 25 Erfahrungspunkte.", "25"],
@@ -512,6 +533,43 @@ await test("A figure the narration gives as experience points is no damage or he
   const both = "Mira heals 25 hit points and earns 25 XP.";
   assert.equal(checkClaims([{ kind: "amount", value: 25, of: "healing", quote: "Mira heals 25 hit points" }], context(both, ALL)).length, 1);
   assert.equal(checkClaims([{ kind: "amount", value: 8, of: "damage", quote: "The goblin takes 8 damage" }], context("The goblin takes 8 damage.", ALL)).length, 1);
+});
+
+// Play tests r18 D#7, r19 F#5, r22 J#4: a coin count was read as a damage or
+// healing figure and the party left while the narrator was sent back.
+await test("A figure the narration gives as coins is no damage or healing, in any language.", () => {
+  const lines = [
+    ["Es sind zehn Goldstücke.", 10],
+    ["Sera zählt 12 Münzen.", 12],
+    ["There are 15 gp in the purse.", 15],
+    ["She counts 8 silver coins.", 8],
+    ["Il y a 20 pièces d'or.", 20],
+    ["Hay 30 monedas de oro.", 30],
+    ["Ci sono 25 monete d'oro.", 25],
+    ["Er liggen 14 goudstukken.", 14],
+    ["Там 40 золотых монет.", 40],
+    ["Der ligger 18 guldmønter.", 18],
+    ["The merchant asks fifty gold.", 50],
+  ];
+  for (const [text, figure] of lines) {
+    const quote = text.replace(/\.$/, "");
+    for (const of of ["healing", "damage"]) {
+      assert.deepEqual(checkClaims([{ kind: "amount", value: figure, of, quote }], context(text, ALL)), [], text);
+    }
+  }
+  // A blow beside coin, and words that only begin like a coin code, still read.
+  assert.equal(checkClaims([{ kind: "amount", value: 6, of: "damage", quote: "The spider bites for 6" }], context("The spider bites for 6.", ALL)).length, 1);
+  // Coin or gold elsewhere in the sentence takes no real wound out of it.
+  for (const [text, figure] of [
+    ["Die goldene Klinge beißt für zehn zu.", 10],
+    ["The golden blade opens her side for 7.", 7],
+    ["Coins scatter as the ogre slams him for 11.", 11],
+    ["La lame brise la pièce et mord pour 8.", 8],
+    ["Der Pfeil trifft den Münzbeutel für zehn.", 10],
+  ]) {
+    assert.equal(checkClaims([{ kind: "amount", value: figure, of: "damage", quote: text.replace(/\.$/, "") }], context(text, ALL)).length, 1, text);
+  }
+  assert.equal(checkClaims([{ kind: "amount", value: 9, of: "damage", quote: "The gold-hilted blade hits for 9 damage" }], context("The gold-hilted blade hits for 9 damage.", ALL)).length, 1);
 });
 
 await test("A roll ask whose empty fields the reader wrote as null is kept as if they were left out.", () => {
@@ -552,6 +610,11 @@ await test("A speaker claim acts only on a quoted line, a known ref, and a perso
     "a word of a name only names someone written as a name",
   );
   assert.deepEqual(checkClaims([{ kind: "speaker", ref: "n1", quote: "Sei tornato" }], context(text, ["hit"])), [], "not asked");
+  const how = (value) => checkClaims([{ kind: "speaker", ref: "n1", quote: "Sei tornato", how: value }], ctx).map((claim) => claim.how);
+  assert.deepEqual(how("whisper"), ["whisper"], "how the line is said is kept beside who says it");
+  for (const odd of ["plain", "sarcastic", "", null, 3, "[whisper]"]) {
+    assert.deepEqual(how(odd), [undefined], "a plain line, or a manner no voice knows, keeps its speaker and no manner");
+  }
 });
 
 await test("A reply is read once at the boundary: fences and stray prose are tolerated, anything else is unreadable.", () => {
@@ -841,6 +904,35 @@ await test("An arrival is kept unless it names the place the map already has or 
   assert.deepEqual(checkClaims([{ kind: "arrived", place: "Weide", quote }], { ...at, kinds: ALL }), [], "not asked, not kept");
 });
 
+// The arrival reads of a four-hero campaign played start to end (2026-12-26):
+// four false alarms, each of which cost the table a correction round, and the
+// three true arrivals of the same run, which must still be kept.
+await test("An arrival at the map's own place, or at a place only seen or headed for, is no arrival; the run's true arrivals are kept.", () => {
+  const arrival = (text, location, place, quote) => checkClaims([{ kind: "arrived", place, quote }], { ...context(text, [...ALL, "arrived"]), location });
+  // The opening scene: the article made the place another place.
+  const wharf = "The ferry touches the Harrowmere wharf just as the lake gives a single deep chime that no one aboard can explain.";
+  assert.deepEqual(arrival(wharf, "Harrowmere wharf", "the Harrowmere wharf", wharf), []);
+  assert.ok(samePlace("the wharf", "Harrowmere wharf") && samePlace("the Harrowmere wharf's far end", "Harrowmere wharf"));
+  assert.ok(!samePlace("the far side", "The Undercroft") && !samePlace("the bell chamber", "Chapel Antechamber") && !samePlace("the antechamber", "Flooded Scriptorium"));
+  // A room seen ahead, a room seen through a door, a boat turned toward open water.
+  const ahead = "The passage opens ahead into a wider, lower chamber, and the pulse is louder there.";
+  assert.deepEqual(arrival(`Tobin's palm goes flat against the black brick. ${ahead}`, "The Cut Passage", "a wider, lower chamber", ahead), []);
+  const beyond = "beyond it is the bell chamber — a vault of black water standing perfectly still";
+  assert.deepEqual(arrival(`The blackened bronze swings inward, and ${beyond}, and above it the drowned bell itself.`, "Chapel Antechamber", "the bell chamber", beyond), []);
+  const toward = "turning the boat toward the lake's centre — toward the drowned ground where the sound rises";
+  assert.deepEqual(arrival(`Corl leans on the oar, ${toward}.`, "Harrowmere wharf", "the lake's centre", toward), []);
+  assert.ok(onlySeen(ahead, ahead) && !onlySeen("she reaches the far side", "she reaches the far side"));
+  const led = "Grusha leads them toward the door and through it into the nave.";
+  assert.ok(onlySeen(led, led) && !onlySeen(led, led, ["Grusha Ashtusk"]), "a sentence that names a hero may be their arrival: left to the reader");
+  // True: a swim to the far side, a stair taken together, a crossing.
+  const swim = "she reaches the far side, hauling herself onto the cut brickwork at the waterline";
+  assert.equal(arrival(`Grusha kicks out hard through the black water and the rope pulls taut as ${swim}.`, "The Undercroft", "the far side", swim).length, 1);
+  const stair = "the antechamber opens ahead of them: a low stone hall with dark votive niches";
+  assert.equal(arrival(`The reading hall is dry, and the second stair runs from here; they take it together, and ${stair}, their candles long drowned.`, "Flooded Scriptorium", "the antechamber", stair).length, 1, "the party moves in the sentence: an arrival");
+  const crossing = "the whole shape of a chapel standing drowned and upright in the middle of the lake";
+  assert.equal(arrival(`The crossing is long and utterly silent, and then the boat grounds against ${crossing}.`, "Harrowmere waterfront", "the middle of the lake", crossing).length, 1);
+});
+
 await test("Only an arrival is sent back, and its correction names the place when the reader gave one.", async () => {
   const { unmovedArrival, unmovedArrivalPrompt, movedParty } = await import("../src/lib/dm/engine-boundary.ts");
   const arrival = { kind: "arrived", place: "Weide", quote: "erreicht die andere Seite" };
@@ -907,6 +999,55 @@ await test("The first rest or hours told is sent back, each names its tool, and 
   assert.equal(withoutUntoldTime("The fire burns low. The night passes quietly. A heron calls.", [{ kind: "elapsed", hours: 8, quote: "The night passes quietly" }]), "The fire burns low. A heron calls.");
   assert.equal(withoutUntoldTime("The night passes quietly.", [{ kind: "elapsed", hours: 8, quote: "The night passes quietly" }]), "");
   assert.equal(withoutUntoldTime("Unchanged.", [{ kind: "aside", quote: "Unchanged." }]), "Unchanged.");
+});
+
+// ---- who speaks: the passages and the reader's own answers from the arc run (2026-12-26) ----
+
+const WARD =
+  "Ilvane follows with the sigil page in her hand, and her voice carries up the stair: \"It is not the bell that rings,\" she says. \"It is a ward, a binding sigil, drawn once and drawn again. The bell is not the source.\" She stops. \"It is a ward. Osseth bound something with it, and someone has been redrawing it.\"\n\nIlvane's light catches the sigil rings set into the ceiling beams. \"It is a ward,\" she says, and her voice is very steady in the dark. \"Not a haunting. Osseth bound something beneath the chapel with this ring.\"";
+const SHOP =
+  "Ilvane's page costs two coppers and goes into her pack.\n\nThey cross to The Last Physic and find Marla Ashcombe watching the tide-relic under Pip's coat. \"Two vials of healing draught,\" she says again, \"and tinctures for the water in your bones. The smith across the row has iron for a healer's kit.\" Her eyes go to the rear door. \"Whatever you are planning, plan it in the day.\"";
+const SHORE =
+  "Ilvane cuts straight to Corl, the old ferryman standing at the shore with his oars unshipped. \"It's awake,\" she says. Corl looks at her and then back at the lake. \"Three. Since the bell stopped. Two before it rang again.\" He pauses. \"All three heard it. Every one.\"";
+const TABLE = new Map([
+  ["corl", { kind: "npc", id: "corl", name: "Corl", gender: "Male" }],
+  ["marla", { kind: "npc", id: "marla", name: "Marla Ashcombe", gender: "Female" }],
+  ["ilvane", { kind: "pc", id: "ilvane", name: "Ilvane Merrow", gender: "Female" }],
+  ["pip", { kind: "pc", id: "pip", name: "Pip Tansy" }],
+  ["plan:np2", { kind: "npc", id: "", name: "Ferryman Corl" }],
+  ["plan:np5", { kind: "npc", id: "", name: "Ilvane's mentor Maerin (deceased)" }],
+]);
+const speakerBase = (text) => ({ text, kinds: ["speaker"], attackRefs: new Set(), creatureRefs: new Set(), party: new Map(), leveledSpells: new Set(), normalizeSpell: (name) => name, skills: new Set(), spent: new Map(), speakers: namedSpeakers(text, TABLE) });
+
+await test("The reader is offered only who the passage names: a hero's possessive is not the mentor named after her, and a planned name the tracked one is part of is not a second person.", () => {
+  assert.deepEqual([...namedSpeakers(WARD, TABLE).keys()], ["ilvane"], "\"Ilvane's light\" names Ilvane, not \"Ilvane's mentor Maerin\"");
+  assert.deepEqual([...namedSpeakers(SHOP, TABLE).keys()], ["marla", "ilvane", "pip"]);
+  assert.deepEqual([...namedSpeakers(SHORE, TABLE).keys()], ["corl", "ilvane"], "\"Corl\" is the tracked Corl; \"Ferryman Corl\" is never written");
+  // Written out, each is still found, and a one-word name nobody shares still stands for its owner.
+  assert.ok(namedSpeakers("Ferryman Corl ships his oars.", TABLE).has("plan:np2"));
+  assert.ok(namedSpeakers("Maerin wrote it down before she died.", TABLE).has("plan:np5"));
+  assert.ok(namedSpeakers("Marla looks up.", TABLE).has("marla"));
+});
+
+await test("A quote several lines hold is the line that is those words, and a quote that joins the halves of a split line is both halves.", () => {
+  // cap 0252: the reader's own answer, right, and dropped before.
+  assert.deepEqual(
+    checkClaims([{ kind: "speaker", ref: "ilvane", quote: "It is a ward", how: "plain" }], speakerBase(WARD)).map((claim) => [claim.line, claim.speaker.name]),
+    [["It is a ward,", "Ilvane Merrow"]],
+  );
+  // cap 0207: Marla named for the two halves copied as the one sentence they are.
+  const joined = "Two vials of healing draught, and tinctures for the water in your bones. The smith across the row has iron for a healer's kit.";
+  assert.deepEqual(
+    checkClaims([{ kind: "speaker", ref: "marla", quote: joined }], speakerBase(SHOP)).map((claim) => [claim.line, claim.speaker.name]),
+    [
+      ["Two vials of healing draught,", "Marla Ashcombe"],
+      ["and tinctures for the water in your bones. The smith across the row has iron for a healer's kit.", "Marla Ashcombe"],
+    ],
+  );
+  // Still nobody's: words two different lines hold with neither being them, and a join across a full stop.
+  assert.deepEqual(checkClaims([{ kind: "speaker", ref: "ilvane", quote: "It is" }], speakerBase(WARD)), []);
+  assert.deepEqual(checkClaims([{ kind: "speaker", ref: "corl", quote: "Three. Since the bell stopped. Two before it rang again. All three heard it. Every one." }], speakerBase(SHORE)), []);
+  assert.deepEqual(checkClaims([{ kind: "speaker", ref: "plan:np2", quote: "All three heard it. Every one." }], speakerBase(SHORE)), [], "a ref the passage was not offered");
 });
 
 world.close();

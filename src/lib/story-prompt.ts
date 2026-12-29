@@ -1,4 +1,5 @@
 import { ARC_MARKER_STREAM_SOURCE, partialServerTextStart, SERVER_TEXT_STREAM_SOURCE, withoutIdArguments, withoutServerLines } from "./dm/tool-text.ts";
+import { TOKEN_CALL_REMAINS_SOURCE } from "./dm/token-calls.ts";
 import { partialWrittenCallStart, withoutWrittenCalls, writtenCallStart } from "./dm/written-calls.ts";
 
 // What a model's reply says once everything that is not the story is out of
@@ -108,6 +109,7 @@ const CUT_FROM_DRAFT = [
   `\\[roll:[^\\]\\n]{0,${ROLL_MARKER_BODY}}\\][ \\t]*`,
   SERVER_TEXT_STREAM_SOURCE,
   ARC_MARKER_STREAM_SOURCE,
+  TOKEN_CALL_REMAINS_SOURCE,
 ].join("|");
 
 // What the draft is sent of text the filter lets go at once: the markers cut,
@@ -270,9 +272,10 @@ export function createStreamingArtifactFilter() {
         // a call an agent program wrote out as an invoke tag (issue 794),
         // known by its name attribute as stripToolText knows it: a "name"
         // with no "=" is prose, and holding it would stall the draft. So with
-        // a call written as a function or as argument lines (issue 1025).
+        // a call written as a function or as argument lines (issue 1025), or in
+        // the model's control tokens (issue 1581).
         const callStarts = [
-          held.search(/\{\s*"|\bto=functions\.|<(?:[\w-]+:)?(?:invoke\s+name\s*=|function_calls\b)/i),
+          held.search(/\{\s*"|\bto=functions\.|<\|tool_call>|<(?:[\w-]+:)?(?:invoke\s+name\s*=|function_calls\b)/i),
           writtenCallStart(held, lineStart()),
         ].filter((start) => start >= 0);
         const callAt = callStarts.length ? withFenceAbove(held, Math.min(...callStarts)) : -1;

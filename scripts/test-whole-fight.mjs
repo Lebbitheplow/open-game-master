@@ -254,7 +254,25 @@ await test("End Turn that hands the fight straight to another player's hero leav
   assert.equal(world.encounter().round, 2);
   assert.equal(up(), "Kara");
 
-  // Round 2, and Kara ends her turn having said something the GM has not
+  // Arc run 2026-12-26, turn 40e03d: a chapter closed between the GM's last
+  // passage and the End Turn, and the hand-off was no longer quiet for it.
+  // Nor is it for table talk: neither is anything for the GM to tell.
+  model.script([reply({ text: "Kara's second swing rings off the goblin's buckler." })]);
+  await model.turn(world, "I feint at the goblin.", kara.id, world.sheet(kara.id).userId);
+  world.say("system", 'Chapter 8, "The Thrall That Wore Orsk\'s Face", comes to a close.');
+  world.say("player", "(ooc) nice one", world.sheet(vex.id));
+  model.script([reply({ text: "What does Vex do?" })]);
+  await press(kara);
+  assert.equal(up(), "Vex");
+  assert.equal(model.requests.length, 0, "a chapter's close and table talk woke the GM to hand a turn from one player to the next");
+  assert.equal(getDmStatus(world.campaignId), "idle");
+  world.dice(1);
+  model.script([reply({ calls: [call("enemy_attack", { enemyId: goblin.id, targetCharacterId: vex.id })] }), reply({ text: "The goblin swipes at Vex and misses." })]);
+  await press(vex);
+  world.clearDice();
+  assert.equal(up(), "Kara");
+
+  // Round 3, and Kara ends her turn having said something the GM has not
   // answered: the line is owed a reply, so the GM wakes.
   const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
   const { allocateSeq } = await import("../src/lib/db/campaigns.ts");

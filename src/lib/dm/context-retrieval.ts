@@ -1,3 +1,4 @@
+import type { BlockParts } from "@/lib/dm/block-parts-logic";
 import { loreAsRolled } from "@/lib/db/inline-rolls";
 import type { TableLanguage } from "@/lib/schemas/game-settings";
 import { realmScope } from "@/lib/realms/realm-here";
@@ -15,6 +16,9 @@ import type { LoreTrace, WorldLoreEntry } from "@/lib/dm/world-lore-logic";
 import { loreBudgetChars, type LoreMoment } from "@/lib/dm/lore-selection";
 import { buildKeyText, loreForTurn } from "@/lib/dm/lore-turn";
 import { CHARS_PER_TOKEN, computeBudgets, promptWindowTokens } from "@/lib/dm/context-budget";
+import { storyRouteKey } from "@/lib/dm/model";
+import { turnToolsCounted } from "@/lib/dm/turn-tools";
+import { planningCalibration } from "@/lib/dm/token-calibration";
 import { selectRuleChunks } from "@/lib/dm/rules-activation-logic";
 import { isNarration } from "@/lib/dm/ooc-question";
 import { renderHouseRulesWithTrace, renderVariantRules } from "@/lib/dm/rules-logic";
@@ -53,6 +57,9 @@ export type TurnRetrieval = {
   // The house-rule sections the block shows, and the always-on ones it left
   // out for room; absent when the table has no house rules.
   rulesTrace?: { shown: string[]; omitted: string[] };
+  // The two blocks as their entries (block-parts-logic.ts).
+  rulesParts?: BlockParts | null;
+  loreParts?: BlockParts | null;
 };
 
 // The moment to retrieve against: the newest player messages this turn is
@@ -175,17 +182,25 @@ export async function buildTurnRetrieval(
   // What the turn's tool definitions cost, so the rules budget is a share of
   // the same window the prompt is packed against (issue #120).
   toolTokens = 0,
+  // `standing`: only what rides whatever is said (the pinned sections and
+  // entries, a rules document small enough to ride whole), read against no
+  // line of the table's. It is what a local narrator reads before the
+  // transcript, where the prompt sent ahead of a turn puts it; what the
+  // newest lines pick follows the transcript (src/lib/dm/prompt.ts nowLast).
+  options: { standing?: boolean } = {},
 ): Promise<TurnRetrieval> {
   // Resolved from the campaign's own provider and model rather than assuming
   // a default window, so the rules budget matches what the backend will
   // actually accept (the turn has asked already; this is the cached answer).
   await probeStoryWindow(campaign.settings);
-  const contextLimitTokens = promptWindowTokens(storyContextTokens(campaign.settings), toolTokens);
-  const variantRulesBlock = renderVariantRules(campaign.gameSettings.variantRules);
+  const contextLimitTokens = promptWindowTokens(storyContextTokens(campaign.settings), toolTokens, planningCalibration(storyRouteKey(campaign.settings)), turnToolsCounted(campaign));
+  const variantRulesBlock = renderVariantRules(campaign.gameSettings.variantRules, campaign.gameSettings.levelUp);
   let houseRulesBlock = "";
   let loreBlock = "";
   let loreTrace: LoreTrace | undefined;
   let rulesTrace: TurnRetrieval["rulesTrace"];
+  let rulesParts: BlockParts | null = null;
+  let loreParts: BlockParts | null = null;
   try {
     const rules = listRuleChunksWithEmbeddings(campaign.id).filter(
       (entry) => entry.chunk.enabled,
@@ -200,7 +215,7 @@ export async function buildTurnRetrieval(
       ({ entry }) => (!entry.canon || canonAdmits(entry.canon, "play")) && inRealm(entry.realmId, scope),
     );
     if (rules.length || lore.length) {
-      const moment = buildMoment(campaign, history);
+      const moment = options.standing ? { scene: "", ask: "", query: "" } : buildMoment(campaign, history);
       const { query } = moment;
       // Pinned chunks and any whose trigger keyword appears in the query are
       // admitted outright; only what is left competes for the retrieval
@@ -237,7 +252,7 @@ export async function buildTurnRetrieval(
       }
 
       const pinnedRules = activation.forced;
-      const retrievedRules = activation.verbatim
+      const retrievedRules = activation.verbatim || options.standing
         ? []
         : pickFused(
             rankedRules.map((entry) => ({
@@ -254,6 +269,7 @@ export async function buildTurnRetrieval(
       // Rendered against the same share the selector judged it by.
       const house = renderHouseRulesWithTrace(pinnedRules, retrievedRules, retrievalTokens * CHARS_PER_TOKEN);
       houseRulesBlock = house.text;
+      rulesParts = house.parts;
       rulesTrace = { shown: house.shown, omitted: house.omitted };
 
       if (lore.length) {
@@ -273,13 +289,15 @@ export async function buildTurnRetrieval(
           show: (entry) => loreAsRolled(campaign.id, entry),
           budget: loreBudgetChars(retrievalTokens, houseRulesBlock.length),
           language: campaign.gameSettings.tableLanguage,
+          pinnedOnly: options.standing,
         });
         loreBlock = rendered.text;
+        loreParts = rendered.parts;
         loreTrace = rendered.trace;
       }
     }
   } catch (error) {
     console.error("[context-retrieval] failed", error);
   }
-  return { variantRulesBlock, houseRulesBlock, loreBlock, ...(loreTrace ? { loreTrace } : {}), ...(rulesTrace ? { rulesTrace } : {}) };
+  return { variantRulesBlock, houseRulesBlock, loreBlock, rulesParts, loreParts, ...(loreTrace ? { loreTrace } : {}), ...(rulesTrace ? { rulesTrace } : {}) };
 }

@@ -2,6 +2,7 @@
 
 import {
   Brush,
+  Crown,
   Download,
   Eraser,
   FileUp,
@@ -41,6 +42,8 @@ import {
   type OverworldSize,
   type PathKind,
 } from "@/lib/overworld/features";
+import { KINGDOM_LIMITS } from "@/lib/overworld/kingdoms";
+import { slimMapJson } from "@/lib/overworld/azgaar-json";
 import { useT, useTp } from "@/lib/locale";
 
 // The region map's toolbars (docs/workshop-parity-audit.md phase 15). Each
@@ -53,7 +56,9 @@ export type OverworldAsk =
   // hide it (overworld.ts OverworldPin hidden).
   | { kind: "pin"; at: { x: number; y: number }; pinId?: string; label?: string }
   | { kind: "rename"; locationId: string }
-  | { kind: "label"; at: { x: number; y: number } };
+  | { kind: "label"; at: { x: number; y: number } }
+  // A new kingdom, or (with an id) a new name for one (KingdomTools.tsx).
+  | { kind: "kingdom"; id?: string; name?: string };
 
 export function askCopy(
   t: (key: string, vars?: Record<string, string | number>) => string,
@@ -81,6 +86,16 @@ export function askCopy(
       submitLabel: t("Write it"),
     };
   }
+  if (ask?.kind === "kingdom") {
+    return {
+      title: ask.id ? t("Rename this kingdom") : t("Name the kingdom"),
+      label: t("What is this land called?"),
+      defaultValue: ask.name ?? "",
+      maxLength: KINGDOM_LIMITS.nameLength,
+      allowEmpty: false,
+      submitLabel: ask.id ? t("Rename") : t("Add it"),
+    };
+  }
   if (ask?.kind === "pin" && ask.pinId) {
     return {
       title: t("Change the pin"),
@@ -101,11 +116,13 @@ export function askCopy(
   };
 }
 
-type ImportSummary = { cells: number; places: number; rivers: number; routes: number };
+// The kingdoms are absent from an older host's answer.
+type ImportSummary = { cells: number; places: number; rivers: number; routes: number; kingdoms?: number; unnamed?: number };
 
-// Sends the GeoJSON texts to the import route and says what it read.
+// Sends the files' texts to the import route and says what it read.
 export async function importAzgaarFiles<Data extends { map: { width: number; height: number } }>(
   t: (key: string, vars?: Record<string, string | number>) => string,
+  tp: (one: string, other: string, vars: { count: number }) => string,
   campaignId: string,
   files: string[],
   size: OverworldSize,
@@ -117,13 +134,18 @@ export async function importAzgaarFiles<Data extends { map: { width: number; hei
   const response = await fetch(`/api/campaigns/${campaignId}/overworld/import`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ files, ...size, ...(realmId === undefined ? {} : { realmId }) }),
+    body: JSON.stringify({ files: files.map(slimMapJson), ...size, ...(realmId === undefined ? {} : { realmId }) }),
   });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
     return { error: (payload as { error?: string }).error ?? t("That map could not be read.") };
   }
   const { summary, ...data } = payload as Data & { summary: ImportSummary };
+  const kingdoms = summary.kingdoms
+    ? ` ${tp("{count} kingdom came with it.", "{count} kingdoms came with it.", { count: summary.kingdoms })}`
+    : "";
+  // The Cells file numbers its kingdoms and names none.
+  const unnamed = summary.unnamed ? ` ${t("That file does not name them: read the full JSON export for their names, or rename them under Kingdoms.")}` : "";
   return {
     data: data as unknown as Data,
     note: t("Read {cells} cells into a {width} by {height} map, with {places} places, {routes} roads and {rivers} rivers.", {
@@ -133,7 +155,7 @@ export async function importAzgaarFiles<Data extends { map: { width: number; hei
       places: summary.places,
       routes: summary.routes,
       rivers: summary.rivers,
-    }),
+    }) + kingdoms + unnamed,
   };
 }
 
@@ -143,6 +165,7 @@ export type OverworldMode =
   | "party"
   | "place"
   | "paint"
+  | "kingdom"
   | "line"
   | "label"
   | "erase";
@@ -157,6 +180,7 @@ export function ModeBar({
   mode,
   onMode,
   partyTool = true,
+  kingdomTool = true,
   partyPlaced,
   onPartyTransit,
   pinsCount,
@@ -168,6 +192,8 @@ export function ModeBar({
   onMode: (mode: OverworldMode) => void;
   // Off in a workshop, which has no party to place (issue 553).
   partyTool?: boolean;
+  // Off on a host from before kingdoms (issue 1590), which would drop them.
+  kingdomTool?: boolean;
   partyPlaced: boolean;
   onPartyTransit: () => void;
   pinsCount: number;
@@ -181,13 +207,14 @@ export function ModeBar({
     ["party", t("Place the party"), Users],
     ["place", t("Move a place"), Move],
     ["paint", t("Paint terrain"), Brush],
+    ["kingdom", t("Kingdoms"), Crown],
     ["line", t("Draw a line"), PenLine],
     ["label", t("Write a label"), Type],
     ["erase", t("Erase"), Eraser],
   ] as const;
   return (
     <div className="flex flex-wrap items-center gap-1.5" data-tour="region-modes">
-      {MODES.filter(([value]) => partyTool || value !== "party").map(([value, label, Icon]) => (
+      {MODES.filter(([value]) => (partyTool || value !== "party") && (kingdomTool || value !== "kingdom")).map(([value, label, Icon]) => (
         <button
           key={value}
           type="button"
@@ -541,7 +568,7 @@ export function FileTools({
           className="min-w-0 max-w-full"
         />
         <span className="text-[11px] leading-4 text-stone-500">
-          {t("Fantasy Map Generator: export Cells as GeoJSON, plus Burgs, Rivers and Routes if you like.")}
+          {t("In Fantasy Map Generator, export the map to JSON with all its data: the land, towns, roads, rivers and kingdoms come in one file. Its Cells, Rivers and Routes GeoJSON files are read too.")}
         </span>
       </div>
       {importNote ? <p role="status" className="live-in text-xs text-emerald-300/90">{importNote}</p> : null}

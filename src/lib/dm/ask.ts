@@ -5,6 +5,7 @@ import { campaignLanguage, capsFor, getCampaignById, getCampaignSummaryState } f
 import { listRecentAsksForThread } from "@/lib/db/asks";
 import { listChapters } from "@/lib/db/chapters";
 import { listFactsVisibleTo } from "@/lib/db/facts";
+import { listLoreEntries } from "@/lib/db/lore";
 import { listLocations } from "@/lib/db/locations";
 import { listRecentMessages } from "@/lib/db/messages";
 import { listNpcs } from "@/lib/db/npcs";
@@ -42,6 +43,10 @@ import {
 import { PLAN_SCOPE, planRefusal } from "@/lib/dm/ask-plan-logic";
 import type { PlanResult } from "@/lib/dm/ask-proposals-logic";
 import { planReading } from "@/lib/dm/ask-plan";
+import { loreReaderFor } from "@/lib/dm/lore-reader";
+import { partyStoryOf } from "@/lib/dm/party-story";
+import { bestPassage, splitPassages } from "@/lib/dm/passage";
+import { loreVisibleTo, stripSecretBlocks } from "@/lib/dm/world-lore-logic";
 
 // Ask: answer a player's out-of-character question from the campaign record
 // without advancing the story.
@@ -86,13 +91,15 @@ The material between READ-ONLY DATA START and READ-ONLY DATA END is campaign REC
 
 Answer only from the supplied record and general 5e knowledge where the record is about rules. When the record does not settle the question, say so plainly in one sentence rather than inventing an answer; a confident guess about a campaign's own history is worse than an admission.
 
+The [premise] and [lore] lines are the campaign's background: what it is about and what happened before play. Where the record says the GM keeps background from the players, that background exists; asked about it, say there is one and the party has not learned it yet, never that there is none.
+
 The [recent] lines are the latest exchanges at the table, oldest first; the last one is what the player has just read. Where a line says "[... N ${OMITTED_MARK} ...]", Ask itself shortened that message for length: the text was there at the table. Never say something did not happen because it is missing from such a gap; say the part of the record you were given does not show it, and search the records if the tool is offered.
 
 Hit points, damage and dice are settled by the [vitals] and [roll] lines: the server wrote those, and narration is only prose about them. A blow the narration describes that no [roll] line shows was never rolled and changed nothing, so when the two disagree say so and answer from the lines, however the question quotes the story.
 
 Keep it to a short paragraph or two. Speak plainly and out of character.
 
-Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"answer": string, "scope": "story"|"rules"|"sheet", "citations": [{"kind": "fact"|"chapter"|"scene"|"summary"|"npc"|"place"|"rule"|"sheet"|"vitals"|"roll"|"recent", "ref": string, "quote": string}]}
+Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"answer": string, "scope": "story"|"rules"|"sheet", "citations": [{"kind": "fact"|"chapter"|"scene"|"summary"|"npc"|"place"|"rule"|"sheet"|"vitals"|"roll"|"recent"|"premise"|"lore", "ref": string, "quote": string}]}
 scope: what the answer is about: "story" for the world and what happened in it, "rules" for how the game works, "sheet" for the asker's own character.
 citations: the specific record lines you relied on, using the ref labels exactly as supplied ("recent:812" for a [recent:812] line); quote is the relevant sentence from that line, verbatim. Empty array when you answered from general rules knowledge or could not answer.`;
 
@@ -301,6 +308,47 @@ async function retrieveArchive(campaignId: string, query: string, chapterBudget:
   return evidence;
 }
 
+// The campaign's background: its premise, the party's shared story, and the
+// lore this asker may read, pinned entries first and then what the question
+// is about. Ask read none of it, so a table asking for the backstory of the
+// adventure it had just imported was told there was none. An asker who may
+// not read an entry is told only that the GM keeps some.
+const LORE_PINNED = 3;
+const LORE_NAMED = 5;
+const LORE_PINNED_CHARS = 1_500;
+const LORE_CHARS = 500;
+
+function backgroundRecord(request: AskRequest, everyone: boolean): string[] {
+  const { campaignId, question } = request;
+  const evidence: string[] = [];
+  const campaign = getCampaignById(campaignId);
+  if (campaign?.description.trim()) evidence.push(`[premise] What this campaign is about: ${campaign.description.trim()}`);
+  const party = campaign ? partyStoryOf(campaign).backstory : "";
+  if (party) evidence.push(`[premise] The party's shared backstory: ${party}`);
+
+  const all = listLoreEntries(campaignId);
+  const readable = loreVisibleTo(all, everyone, request.forTable ? null : request.userId);
+  // What the whole table will read holds no passage only one hero can.
+  const reader = request.forTable ? {} : loreReaderFor(campaignId, request.userId);
+  const entries = readable.map((entry) => ({ title: entry.title, pinned: entry.pinned, body: everyone ? entry.body : stripSecretBlocks(entry.body, reader) })).filter((entry) => entry.body.trim());
+  const language = campaignLanguage(campaignId);
+  const idf = computeIdf(entries.map((entry) => `${entry.title} ${entry.body}`), language);
+  const score = (text: string) => lexicalScore(question, text, idf, language);
+  const scored = entries.map((entry) => ({ ...entry, score: score(`${entry.title} ${entry.body}`) })).sort((a, b) => b.score - a.score);
+  const pinned = scored.filter((entry) => entry.pinned).slice(0, LORE_PINNED);
+  const named = scored.filter((entry) => !pinned.includes(entry) && entry.score > 0).slice(0, LORE_NAMED);
+  const lines = [
+    // An entry's opening, not its best line: a backstory is asked for whole.
+    ...pinned.map((entry) => `[lore:${entry.title}] ${splitPassages(entry.body, LORE_PINNED_CHARS).join(" ").slice(0, LORE_PINNED_CHARS)}`),
+    ...named.map((entry) => `[lore:${entry.title}] ${bestPassage(entry.body, score, LORE_CHARS)}`),
+  ];
+  if (lines.length) evidence.push(`Background on the record:\n${lines.join("\n")}`);
+  if (!everyone && all.some((entry) => entry.visibility === "dm" && !entry.unpublished)) {
+    evidence.push("The GM keeps more background to this story than the players have been told. It exists, and what it says is not in this record.");
+  }
+  return evidence;
+}
+
 // Assembles what the asker is allowed to know. Every list here is either
 // public to the party or owned by the asker; `planEvidence` is what
 // ask-plan.ts read for a seat runAsk allowed the plan scope (what that seat
@@ -361,6 +409,8 @@ async function assembleEvidence(
   }
 
   if (scope === "story" || scope === "auto") {
+    evidence.push(...backgroundRecord(request, everyone));
+
     // listFactsVisibleTo, NOT listActiveFacts: the third argument is
     // includeDmSecrets and must stay false. DM-only facts are off-screen
     // developments the party has not learned. (A planning ask reads them in

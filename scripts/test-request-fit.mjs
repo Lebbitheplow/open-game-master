@@ -15,7 +15,7 @@ import {
   toolDefinitionTokens,
   REQUEST_FRAMING_TOKENS,
 } from "../src/lib/dm/request-fit.ts";
-import { calibrationFor, noteRefusedInput, noteReportedInput, resetCalibration, MAX_CALIBRATION } from "../src/lib/dm/token-calibration.ts";
+import { calibrationFor, noteRefusedInput, noteReportedInput, planningCalibration, resetCalibration, MAX_CALIBRATION } from "../src/lib/dm/token-calibration.ts";
 import { afterFailure, afterSuccess, breakerOpen, CLOSED, FIRST_PAUSE_MS, MAX_PAUSE_MS } from "../src/lib/dm/utility-breaker-logic.ts";
 
 let passed = 0;
@@ -191,6 +191,80 @@ check("the learned ratio rises with reports, is capped, ignores cached reports, 
   for (let i = 0; i < 40; i += 1) noteReportedInput("p", 1_000, 800);
   assert.equal(calibrationFor("p"), 1, "a tokenizer that does better than four characters leaves the estimate alone");
   resetCalibration();
+});
+
+check("the ratio learns both ways: it follows the latest big report down, and small calls teach it nothing", () => {
+  resetCalibration();
+  // The turn of 2026-12-23: a ratio pushed to the cap stuck while the real
+  // prompt was about what was estimated, and a 50K prompt was refused as 65K.
+  for (let i = 0; i < 20; i += 1) noteReportedInput("route", 18_000, 40_000);
+  assert.equal(calibrationFor("route"), MAX_CALIBRATION);
+  noteReportedInput("route", 18_000, 18_800);
+  assert.ok(Math.abs(calibrationFor("route") - 18_800 / 18_000) < 1e-9, `it dropped to the latest real usage (${calibrationFor("route")})`);
+  // Small utility calls whose fixed template overhead doubles them say nothing of a big prompt.
+  resetCalibration();
+  for (let i = 0; i < 30; i += 1) noteReportedInput("route", 300, 700);
+  assert.equal(calibrationFor("route"), 1, "small requests are not sampled");
+  // A refusal's step is corrected by the next big answered call.
+  noteRefusedInput("route", 18_000, null);
+  assert.ok(calibrationFor("route") > 1);
+  noteReportedInput("route", 18_000, 17_000);
+  assert.equal(calibrationFor("route"), 1);
+  // A guessed ratio nobody has confirmed for a long while is forgotten; one
+  // the server counted stands over a break, and any size may teach it anew.
+  noteRefusedInput("route", 18_000, null);
+  noteReportedInput("german", 18_000, 22_500);
+  for (let i = 0; i < 20; i += 1) noteReportedInput("german", 18_000, 22_500);
+  const counted = calibrationFor("german");
+  assert.ok(counted > 1.2);
+  const realNow = Date.now;
+  Date.now = () => realNow() + 31 * 60_000;
+  try {
+    assert.equal(calibrationFor("route"), 1, "a stale guess is forgotten");
+    assert.equal(calibrationFor("german"), counted, "a counted ratio stands over a break");
+    noteReportedInput("german", 3_000, 3_150);
+    assert.ok(Math.abs(calibrationFor("german") - 1.05) < 1e-9, "after it, a smaller table may teach the route again");
+  } finally {
+    Date.now = realNow;
+  }
+  resetCalibration();
+});
+
+check("the claims reader's small English request does not undo what a big transcript taught", () => {
+  resetCalibration();
+  for (let i = 0; i < 20; i += 1) noteReportedInput("route", 45_000, 56_250);
+  const learned = calibrationFor("route");
+  assert.ok(learned > 1.24);
+  noteReportedInput("route", 2_500, 2_550);
+  assert.equal(calibrationFor("route"), learned);
+  noteReportedInput("route", 40_000, 44_000);
+  assert.ok(Math.abs(calibrationFor("route") - 1.1) < 1e-9, "a request of the same kind does");
+  resetCalibration();
+});
+
+check("the ratio the prompt is packed by holds still while the learned one moves a little", () => {
+  resetCalibration();
+  assert.equal(planningCalibration("route"), 1);
+  noteRefusedInput("route", 40_000, 48_400);
+  const planned = planningCalibration("route");
+  assert.ok(planned >= 1.21 && planned <= 1.26, `rounded up (${planned})`);
+  for (const counted of [47_600, 48_300, 47_000, 48_800]) {
+    noteReportedInput("route", 40_000, counted);
+    assert.equal(planningCalibration("route"), planned, `${counted} moved it`);
+    assert.ok(planned >= calibrationFor("route"));
+  }
+  noteReportedInput("route", 40_000, 40_400);
+  assert.ok(planningCalibration("route") <= 1.06, "it comes down once the ratio has fallen well below");
+  noteRefusedInput("route", 40_000, 52_000);
+  assert.ok(planningCalibration("route") >= 1.3, "and rises at once");
+  resetCalibration();
+});
+
+check("an exact calibration may be under 1; a learned one never is", () => {
+  const messages = [{ role: "system", content: words(2_000) }, { role: "user", content: "x" }];
+  const options = { windowTokens: 2_300, minOutputTokens: 256, maxOutputTokens: 512 };
+  assert.equal(fitRequest(messages, { ...options, calibration: 0.8 }).ok, false, "a learned ratio under 1 is raised to 1");
+  assert.equal(fitRequest(messages, { ...options, calibration: 0.8, calibrationIsExact: true }).ok, true, "the server's own count is taken as it is");
 });
 
 check("a refusal for size teaches the ratio at once from the server's count, or a step at a time without one", () => {

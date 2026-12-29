@@ -28,6 +28,31 @@ export const INTERVIEW_TURNS = 60;
 // giving. So a talk stops taking answers while the whole of it still fits.
 export const INTERVIEW_CHARS = 18_000;
 
+// How the interviewer asks, after WorldForge's persona dials. A style shapes
+// the question and nothing else: it is never sent with the talk to the
+// forge, so the forge reads the same answers the same way whoever asked.
+// "plain" adds nothing to the prompt. "custom" is the game master's own
+// words, and asks plainly while they are blank.
+export const INTERVIEW_STYLES = ["plain", "critic", "enthusiast", "systems", "dramatist", "custom"] as const;
+export type InterviewStyle = (typeof INTERVIEW_STYLES)[number];
+export const INTERVIEW_STYLE_MAX = 300;
+
+const STYLE_WORDS: Record<Exclude<InterviewStyle, "plain" | "custom">, string> = {
+  critic:
+    "Be a skeptic. Take the weakest point of what they have said and ask about that: a motive too thin for the deed, a convenient coincidence, a consequence nobody in the world seems to have noticed, or something that does not fit what the world already has. Question the idea, never the game master.",
+  enthusiast:
+    "Say yes to their ideas and build on them. Take what they have just said and ask how it could go further, offering two or three bigger, stranger or bolder possibilities. Do not look for faults.",
+  systems:
+    "Care about how things work. Ask about causes and limits: what a power costs, who pays for it, where the food and the money come from, what the rule is and what happens at its edge.",
+  dramatist:
+    "Care about what people feel. Ask what someone wants and is afraid to say, whom they would betray and whom they could not, and what a moment is like for those who live through it.",
+};
+
+export function styleWords(style: InterviewStyle, custom: string): string {
+  if (style === "plain") return "";
+  return style === "custom" ? flat(custom).slice(0, INTERVIEW_STYLE_MAX) : STYLE_WORDS[style];
+}
+
 // What the interviewer is told the world already has.
 const KNOWN_NAMES = 200;
 const NAMED_ENTRIES = 12;
@@ -70,6 +95,26 @@ export function interviewNotes(topic: string, turns: InterviewTurn[]): string {
 
 export const hasAnswer = (turns: InterviewTurn[]) => turns.some((turn) => turn.role === "answers" && turn.text.trim());
 
+const labelIn = (doc: Pick<WorldDoc, "types">) => (entity: DigestEntity) =>
+  `${entity.name} (${typeFor(doc, entity.shelf, entity.entry.typeId).name})${canonTag(entity.entry.canon)}`;
+
+// The entries a text names, the first of them with what is written of each.
+// `every` is all it names, in the order it names them.
+export function entriesNamed(doc: Pick<WorldDoc, "types">, open: DigestEntity[], said: string): { every: string[]; refs: Set<string>; lines: string[] } {
+  const named = open.map((entity) => ({ ref: entity.ref, name: entity.name, aliases: entity.aliases }));
+  const every = [...new Set(mentionSegments(said, named).filter((segment) => segment.ref).map((segment) => segment.ref!))];
+  const talkedOf = every.slice(0, NAMED_ENTRIES);
+  const byRef = new Map(open.map((entity) => [entity.ref, entity]));
+  const label = labelIn(doc);
+  const lines = talkedOf.map((ref) => {
+    const entity = byRef.get(ref)!;
+    const account = flat(accountOf(entity)).slice(0, NAMED_CLIP);
+    const hidden = flat(entity.entry.hiddenTruth).slice(0, NAMED_CLIP);
+    return [`${label(entity)}:`, flat(entity.tagline), account === flat(entity.tagline) ? "" : account, hidden ? `Hidden truth: ${hidden}` : ""].filter(Boolean).join(" ");
+  });
+  return { every, refs: new Set(talkedOf), lines };
+}
+
 // What the world already has, for the interviewer: the entries the talk has
 // named so far with what is written of them, then the other names, then the
 // names kept to write. It follows the canon policy every model path shares
@@ -77,17 +122,8 @@ export const hasAnswer = (turns: InterviewTurn[]) => turns.some((turn) => turn.r
 // tagged. Hidden truths are told, since it is the game master who is asked.
 export function interviewKnown(doc: Pick<WorldDoc, "types" | "stubs">, entities: DigestEntity[], said: string): string[] {
   const open = entities.filter((entity) => canonAdmits(entity.entry.canon, "play"));
-  const named = open.map((entity) => ({ ref: entity.ref, name: entity.name, aliases: entity.aliases }));
-  const talkedOf = [...new Set(mentionSegments(said, named).filter((segment) => segment.ref).map((segment) => segment.ref!))].slice(0, NAMED_ENTRIES);
-  const byRef = new Map(open.map((entity) => [entity.ref, entity]));
-  const label = (entity: DigestEntity) => `${entity.name} (${typeFor(doc, entity.shelf, entity.entry.typeId).name})${canonTag(entity.entry.canon)}`;
-  const close = talkedOf.map((ref) => {
-    const entity = byRef.get(ref)!;
-    const account = flat(accountOf(entity)).slice(0, NAMED_CLIP);
-    const hidden = flat(entity.entry.hiddenTruth).slice(0, NAMED_CLIP);
-    return [`${label(entity)}:`, flat(entity.tagline), account === flat(entity.tagline) ? "" : account, hidden ? `Hidden truth: ${hidden}` : ""].filter(Boolean).join(" ");
-  });
-  const closeRefs = new Set(talkedOf);
+  const label = labelIn(doc);
+  const { refs: closeRefs, lines: close } = entriesNamed(doc, open, said);
   const others = open.filter((entity) => !closeRefs.has(entity.ref)).slice(0, KNOWN_NAMES).map(label);
   const toWrite = doc.stubs.filter((stub) => stub.status === "open").slice(0, TO_WRITE).map((stub) => stub.name);
   return [
@@ -97,7 +133,8 @@ export function interviewKnown(doc: Pick<WorldDoc, "types" | "stubs">, entities:
   ].filter(Boolean);
 }
 
-export function interviewMessages(input: { worldName: string; known: string[]; topic: string; turns: InterviewTurn[] }) {
+export function interviewMessages(input: { worldName: string; known: string[]; topic: string; turns: InterviewTurn[]; style?: InterviewStyle; custom?: string }) {
+  const manner = styleWords(input.style ?? "plain", input.custom ?? "");
   const turns = tidyTurns(input.turns);
   const talk = turns.map((turn) => `${turn.role === "asks" ? "You asked" : "The game master answered"}: ${turn.text}`).join("\n\n");
   return [
@@ -107,6 +144,8 @@ export function interviewMessages(input: { worldName: string; known: string[]; t
         `You interview the game master of ${input.worldName}, a tabletop world, to help them work out what they have not yet decided about it.`,
         "Ask one question at a time, in one or two sentences, and build on their last answer.",
         "Ask what an encyclopedia of the world would need: who someone is and what they want, where a place lies and who holds it, what a faction does and who leads it, and how a new thing stands with what the world already has.",
+        // Before the rules below, which hold whatever the style says.
+        ...(manner ? [`How the game master wants to be asked: ${manner}`, "That is the manner of your question. The rules below hold whatever it says."] : []),
         "Never decide for the game master, and never state as fact something about the world they have not said. You may put two or three possibilities inside a question, said as possibilities.",
         "Do not ask again what they have answered. When they say they do not know yet, leave it and ask about something else.",
         "When nothing is set to work on and nothing has been said, ask what they want to work out, and name one thing the world has little about as a place to start.",

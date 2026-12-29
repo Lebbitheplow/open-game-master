@@ -17,6 +17,7 @@ import type { BuilderRole } from "@/app/characters/builder/steps/FinishStep";
 import { refusalText } from "@/app/characters/builder/refusal";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { useT } from "@/lib/locale";
+import { interpolate } from "@/lib/i18n/translate";
 import { loadCharacter, type CharacterLoadFailure } from "./load-character";
 import { CharacterLoadProblem } from "../CharacterLoadProblem";
 
@@ -44,6 +45,8 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
   // the full builder one level up instead.
   const levelUp = search.get("levelUp") === "1";
   const wholeBuild = search.get("whole") === "1";
+  // Which of a character's classes the level goes to, as the sheet left it.
+  const levelClass = search.get("class") ?? undefined;
   const [character, setCharacter] = useState<LibraryCharacter | null>(null);
   const [sourceName, setSourceName] = useState("");
   const [loadedTicket, setLoadedTicket] = useState("");
@@ -54,7 +57,16 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
   const [role, setRole] = useState<BuilderRole>("pc");
   const [busy, setBusy] = useState(false);
   const [discarding, setDiscarding] = useState(false);
-  const [error, setError] = useState("");
+  const text = t.locale === "zh" ? t : interpolate;
+  const [failure, setFailure] = useState<
+    { kind: "save"; reason: string } | { kind: "network" } | { kind: "delete"; name: string } | null
+  >(null);
+  // Re-render local messages on a language change. Preserve a server's own explanation verbatim.
+  const error = !failure ? "" : failure.kind === "save"
+    ? failure.reason || text("Could not save the character.")
+    : failure.kind === "network"
+      ? text("Could not reach the server.")
+      : text("{name} was not deleted. Check the connection and try again.", { name: failure.name });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -84,13 +96,11 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
   // Who plays them is settled once a table holds a copy: that copy came in
   // through the door its role opened (the server holds the same line).
   const roleEditable = tables.length === 0;
-  // The sheet levels a single class; a multiclass split levels at a table,
-  // where the class taking the level is chosen.
-  const slimSheet = Boolean(nextLevel) && !wholeBuild && (character?.sheet.classes ?? []).length <= 1;
+  const slimSheet = Boolean(nextLevel) && !wholeBuild;
 
   async function save(result: BuilderResult) {
     setBusy(true);
-    setError("");
+    setFailure(null);
     try {
       const response = await fetch(`/api/characters/${characterId}`, {
         method: "PATCH",
@@ -104,12 +114,12 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
         // Refused whole: the stored character is as it was.
-        setError(refusalText(data, "Could not save the character."));
+        setFailure({ kind: "save", reason: refusalText(data, "") });
         return;
       }
       navigateTo(`/characters/${characterId}`);
     } catch {
-      setError("Could not reach the server.");
+      setFailure({ kind: "network" });
     } finally {
       setBusy(false);
     }
@@ -118,15 +128,15 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
   // The copy was made when Duplicate and edit was pressed; leaving it
   // unwanted takes it away again and goes back to the original.
   async function discardCopy() {
-    if (!character || !(await appConfirm(`Delete ${character.name}? ${sourceName || "The original"} stays as it is.`))) {
+    if (!character || !(await appConfirm(text("Delete {name}? {source} stays as it is.", { name: character.name, source: sourceName || text("The original") })))) {
       return;
     }
     setDiscarding(true);
-    setError("");
+    setFailure(null);
     try {
       const response = await fetch(`/api/characters/${characterId}`, { method: "DELETE" }).catch(() => null);
       if (!response?.ok) {
-        setError(`${character.name} was not deleted. Check the connection and try again.`);
+        setFailure({ kind: "delete", name: character.name });
         return;
       }
       navigateTo(copyOf ? `/characters/${copyOf}` : "/characters");
@@ -173,7 +183,7 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
         </div>
         {nextLevel && slimSheet ? (
           <p className="reveal mt-3 rounded-lg border border-amber-500/25 bg-amber-500/5 px-3 py-2 text-xs text-amber-100">
-            {t("Only what level {level} brings is asked here; the rest of {name}'s build stays as it is.", { level: nextLevel, name: character.name })}
+            {t("Only what level {level} brings is asked here; the rest of {name}'s build stays as it is.", { level: nextLevel, name: character.name })}{" "}
             {t("Edit the whole build opens every step at level {level}.", { level: nextLevel })}
           </p>
         ) : nextLevel ? (
@@ -192,7 +202,7 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
               disabled={discarding || busy}
               className={cn(ui.btnSmall, "text-xs")}
             >
-              {discarding ? "Deleting..." : "Discard this copy"}
+              {discarding ? text("Deleting...") : text("Discard this copy")}
             </button>
           </div>
         ) : null}
@@ -213,7 +223,9 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
           onSubmit={(result) => void save(result)}
           busy={busy}
           error={error}
-          wholeBuildHref={`/characters/${characterId}/edit?levelUp=1&whole=1`}
+          wholeBuildHref={(chosen) =>
+            `/characters/${characterId}/edit?levelUp=1&whole=1${chosen ? `&class=${encodeURIComponent(chosen)}` : ""}`
+          }
           cancelHref={`/characters/${characterId}`}
         />
       ) : (
@@ -225,6 +237,7 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
         initial={character.sheet}
         initialLevel={character.level}
         startLevel={nextLevel ?? undefined}
+        levelClass={nextLevel ? levelClass : undefined}
         submitLabel={t("Save changes", { context: "characters.edit.submit" })}
         onSubmit={(result) => void save(result)}
         busy={busy}

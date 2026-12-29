@@ -27,7 +27,11 @@ export default {
     await eventually(async () => (await size()) === "1080x1920", { label: "the card redrawn as a 1080x1920 story" });
 
     // The title redraws it again; the file is named after it.
+    // It is drawn a beat after the typing stops, and nothing can be posted
+    // while it is: a press that landed in that beat went nowhere.
+    const untitled = await preview.getAttribute("src");
     await dialog.getByLabel("Title").fill("Our first night");
+    await eventually(async () => (await preview.getAttribute("src")) !== untitled && !(await dialog.getByRole("status", { name: "Drawing the picture" }).count()), { label: "the card redrawn with its title" });
     await dialog.getByRole("button", { name: "#ttrpg" }).click();
     check((await dialog.locator(".share-tag").allInnerTexts()).some((tag) => tag.includes("#ttrpg")), "a suggested tag becomes a chip");
 

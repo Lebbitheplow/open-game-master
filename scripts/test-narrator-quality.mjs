@@ -78,7 +78,7 @@ await test("a turn is clean only when it finished, nothing was refused, the guar
   assert.equal(quality.isClean({ ...base, refusedInvalid: 1 }, []), false);
   assert.equal(quality.isClean({ ...base, refusedRules: 1 }, []), false);
   assert.equal(quality.isClean({ ...base, refusedLimit: 1 }, []), false, "a cap hit");
-  for (const guard of ["rewritten", "kept_short", "kept_unresolved", "call_failed", "unread", "off"]) {
+  for (const guard of ["rewritten", "kept_short", "kept_unresolved", "cut_late", "call_failed", "unread", "off"]) {
     assert.equal(quality.isClean({ ...base, guard }, []), false, `guard ${guard}`);
   }
   assert.equal(quality.isClean(base, [fix()]), false, "corrected");
@@ -269,6 +269,50 @@ await test("the guard returns what it did: rewritten, kept short, unresolved, or
   assert.equal((await guarded(failure(500), [[hit]])).outcome, "call_failed");
   const still = { ...hit, quote: "Kara's blade whistles past the goblin" };
   assert.equal((await guarded(reply({ text: long }), [[hit], [{ ...still, kind: "hit" }]])).outcome, "kept_unresolved");
+  // A turn whose calls already ran past the time a rewrite may start takes no
+  // rewrite call when a cut mends the story: the contradicting sentence goes
+  // and the reply goes out (the rewrite is a whole new generation on a local
+  // model).
+  const slow = { calls: [{ index: 0, task: "turn", durationMs: 45_000 }] };
+  const late = createDmTurn(fightWorld.campaignId, conversation, "ai");
+  late.contextTrace = slow;
+  late.narrationParts = [`${narration} The goblin snarls and tests the black water with its rusted blade, and somewhere above the cellar a door slams twice, so that dust drifts down through the lantern light onto the stair.`];
+  model.script([reply({ text: long })]);
+  model.claims([[hit], []]);
+  const lateResult = (await enforceEngineBoundary(fightWorld.campaign(), late, fightWorld.sheets(), new Map())).guard;
+  assert.equal(lateResult.outcome, "cut_late");
+  assert.equal(model.served(), 0, "a late turn asked the model for a rewrite");
+  assert.ok(!late.narrationParts.join(" ").includes(quote), "the contradicting sentence stayed");
+  // Waiting on the players' dice is no work of the narrator's.
+  const waited = createDmTurn(fightWorld.campaignId, conversation, "ai");
+  waited.createdAt = new Date(Date.now() - 600_000).toISOString();
+  waited.narrationParts = [...late.narrationParts, quote + "."];
+  model.script([reply({ text: long })]);
+  model.claims([[hit], []]);
+  assert.equal((await enforceEngineBoundary(fightWorld.campaign(), waited, fightWorld.sheets(), new Map())).guard.outcome, "rewritten");
+  // A cut that would take most of the story is no mend: the rewrite is made.
+  const short = createDmTurn(fightWorld.campaignId, conversation, "ai");
+  short.contextTrace = slow;
+  short.narrationParts = [`${quote}. The goblin snarls.`];
+  model.script([reply({ text: long })]);
+  model.claims([[hit], []]);
+  assert.equal((await enforceEngineBoundary(fightWorld.campaign(), short, fightWorld.sheets(), new Map())).guard.outcome, "rewritten");
+  // A line the table drew is rewritten however late, and cut when the rewrite
+  // crosses it again.
+  const safety = fightWorld.campaign().gameSettings.safety;
+  campaigns.updateGameSettings(fightWorld.campaignId, { safety: { ...safety, lines: ["spiders"] } });
+  try {
+    const crossing = createDmTurn(fightWorld.campaignId, conversation, "ai");
+    crossing.contextTrace = slow;
+    crossing.narrationParts = ["The cellar is quiet and the lantern burns low. Fat spiders crawl over the stair. Somewhere above, a door slams twice."];
+    model.script([reply({ text: `${long} Spiders wait on the wall.` })]);
+    model.claims([[], []]);
+    assert.equal((await enforceEngineBoundary(fightWorld.campaign(), crossing, fightWorld.sheets(), new Map())).guard.outcome, "kept_unresolved");
+    assert.equal(model.served(), 1, "a crossed line went out with no rewrite asked for");
+    assert.equal(crossing.narrationParts.join(" "), "The cellar is quiet and the lantern burns low. Somewhere above, a door slams twice.");
+  } finally {
+    campaigns.updateGameSettings(fightWorld.campaignId, { safety });
+  }
   await kit.endFight();
   model.pointAt(world);
 });

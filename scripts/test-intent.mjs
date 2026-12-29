@@ -28,7 +28,7 @@ const { createBattleMap, insertToken, getTokenByRef, setTokenHidden } = await im
   "../src/lib/db/battle-maps.ts"
 );
 const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
-const { attackVerbKind, declaredVerbKind, expectedDamage, likelyIntent, projectIntents } = await import(
+const { attackVerbKind, declaredVerbKind, expectedDamage, likelyIntent, projectIntents, rankAims, standingLeader, witsOf, WITS_WORDS } = await import(
   "../src/lib/dm/intent.ts"
 );
 const { handleDeclareIntent } = await import("../src/lib/dm/intent-tools.ts");
@@ -121,6 +121,157 @@ test("the move a mark needs is the one the creature has: slowed or grappled, the
   assert.equal(likelyIntent({ stats: wightStats, conditions: ["grappled"] }, { ...actor, x: 5 }, mark).verb, "Longbow");
 });
 
+// ---- wits (issue 1501, step 4) ----
+
+const swordOnly = { speed: "30 ft.", attacks: [wightStats.attacks[0]] };
+const ids = (ranked) => ranked.map((entry) => entry.id);
+const at = (id, x, y, more = {}) => ({ id, at: { x, y }, ...more });
+
+test("the Intelligence on the block sorts a creature into its band, and a standing leader lifts 8 and 9 only", () => {
+  for (const [intelligence, led, band] of [
+    [1, false, "animal"], [4, false, "animal"], [4, true, "animal"],
+    [5, false, "dim"], [7, false, "dim"], [7, true, "dim"],
+    [8, false, "dim"], [9, false, "dim"], [8, true, "ordinary"], [9, true, "ordinary"],
+    [10, false, "ordinary"], [18, false, "ordinary"],
+  ]) {
+    assert.equal(witsOf(intelligence, led), band, `Intelligence ${intelligence}, ${led ? "led" : "no leader"}`);
+  }
+  // No Intelligence on the block: no band, and it goes for the nearest.
+  for (const missing of [undefined, null, Number.NaN]) {
+    assert.equal(witsOf(missing, true), null);
+  }
+});
+
+test("a leader lifts its side while it stands, its nerve holds and it can act; a side of equals has none", () => {
+  const goblin = (id) => ({ id, cr: 0.25, standing: true, broken: false });
+  const boss = { id: "boss", cr: 1, standing: true, broken: false };
+  assert.equal(standingLeader([goblin("a"), boss, goblin("b")]), "boss");
+  assert.equal(standingLeader([goblin("a"), { ...boss, standing: false }, goblin("b")]), null, "down or fled");
+  assert.equal(standingLeader([goblin("a"), { ...boss, broken: true }, goblin("b")]), null, "its nerve broke");
+  assert.equal(standingLeader([goblin("a"), { ...boss, helpless: true }, goblin("b")]), null, "stunned or asleep");
+  assert.equal(standingLeader([goblin("a"), goblin("b"), goblin("c")]), null, "equals look to nobody");
+  assert.equal(standingLeader([boss]), null, "nobody to lead");
+  // The next highest does not take over when the leader falls.
+  assert.equal(standingLeader([{ ...boss, standing: false }, { id: "second", cr: 0.5, standing: true, broken: false }, goblin("a")]), null);
+});
+
+test("every band goes for the nearest: grid distance, then the straight line, then the square", () => {
+  // The far one is hurt and in reach: only ordinary sense cares.
+  const aims = [at("far", 4, 0, { hp: 3, maxHp: 20 }), at("near", 2, 0, { hp: 20, maxHp: 20 })];
+  for (const wits of [undefined, null, "animal", "dim"]) {
+    assert.deepEqual(ids(rankAims({ stats: swordOnly, conditions: [], wits }, { x: 0, y: 0 }, aims)), ["near", "far"], String(wits));
+  }
+  const dim = { stats: swordOnly, conditions: [], wits: "dim" };
+  // Two squares off each way: the straight line is shorter along the row.
+  assert.deepEqual(ids(rankAims(dim, { x: 0, y: 0 }, [at("diagonal", 2, 2), at("row", 2, 0)])), ["row", "diagonal"]);
+  // Mirror images: the square settles it, left before right and up before
+  // down, whatever their ids and whatever order they came in. An id is new
+  // in every fight, so it would make the same board a coin flip.
+  assert.deepEqual(ids(rankAims(dim, { x: 0, y: 0 }, [at("a", 2, 1), at("z", 2, -1)])), ["z", "a"], "up before down");
+  assert.deepEqual(ids(rankAims(dim, { x: 0, y: 0 }, [at("z", 2, -1), at("a", 2, 1)])), ["z", "a"]);
+  assert.deepEqual(ids(rankAims(dim, { x: 0, y: 0 }, [at("a", 1, 2), at("z", -1, 2)])), ["z", "a"], "left before right");
+  // Two on one square, a rider and its mount: the id, so the answer is one.
+  assert.deepEqual(ids(rankAims(dim, { x: 0, y: 0 }, [at("b", 2, 1), at("a", 2, 1)])), ["a", "b"]);
+  assert.deepEqual(rankAims(dim, { x: 0, y: 0 }, [at("row", 2, 0)]), [{ id: "row", tiles: 2 }]);
+  assert.deepEqual(rankAims(dim, { x: 0, y: 0 }, []), []);
+});
+
+test("a creature of ordinary sense finishes the one already hurt that it can reach, the fewest hit points first", () => {
+  const sharp = { stats: swordOnly, conditions: [], wits: "ordinary" };
+  const near = at("near", 3, 0, { hp: 20, maxHp: 20 });
+  const mid = at("mid", 5, 0, { hp: 9, maxHp: 20 });
+  const far = at("far", 7, 0, { hp: 4, maxHp: 30 });
+  // A walk of six squares and a step: all three are in reach.
+  assert.deepEqual(ids(rankAims(sharp, { x: 0, y: 0 }, [near, mid, far])), ["far", "near", "mid"], "then the rest, nearest first");
+  // Nobody hurt: the nearest, as every creature.
+  assert.deepEqual(ids(rankAims(sharp, { x: 0, y: 0 }, [mid, near].map((aim) => ({ ...aim, hp: aim.maxHp })))), ["near", "mid"]);
+  // As hurt as each other: the nearer.
+  assert.deepEqual(ids(rankAims(sharp, { x: 0, y: 0 }, [{ ...far, hp: 9 }, mid, near])), ["mid", "near", "far"]);
+  // One square past its walk and a step: out of reach of a sword.
+  const beyond = at("beyond", 8, 0, { hp: 1, maxHp: 20 });
+  assert.deepEqual(ids(rankAims(sharp, { x: 0, y: 0 }, [near, beyond])), ["near", "beyond"]);
+  assert.deepEqual(ids(rankAims({ ...sharp, moveTiles: 7 }, { x: 0, y: 0 }, [near, beyond])), ["beyond", "near"], "a Dash's walk reaches");
+  assert.deepEqual(ids(rankAims({ ...sharp, moveTiles: 0 }, { x: 0, y: 0 }, [near, mid])), ["near", "mid"], "a walk already spent does not");
+  // A bow on its block reaches anywhere on the board.
+  assert.deepEqual(ids(rankAims({ ...sharp, stats: wightStats }, { x: 0, y: 0 }, [near, beyond])), ["beyond", "near"]);
+  // One at 0 hit points is not hurt but down, and nobody's to finish.
+  assert.deepEqual(ids(rankAims(sharp, { x: 0, y: 0 }, [near, { ...mid, hp: 0 }])), ["near", "mid"]);
+});
+
+test("ordinary sense does not leave a creature beside it: with one beside it, it chooses among those beside it", () => {
+  const sharp = { stats: wightStats, conditions: [], wits: "ordinary" };
+  const beside = at("beside", 1, 1, { hp: 20, maxHp: 20 });
+  const hurtFar = at("hurt-far", 4, 0, { hp: 2, maxHp: 20 });
+  assert.deepEqual(ids(rankAims(sharp, { x: 0, y: 0 }, [hurtFar, beside])), ["beside", "hurt-far"]);
+  const hurtBeside = at("hurt-beside", -1, 0, { hp: 11, maxHp: 20 });
+  assert.deepEqual(ids(rankAims(sharp, { x: 0, y: 0 }, [hurtFar, beside, hurtBeside])), ["hurt-beside", "beside", "hurt-far"]);
+});
+
+test("an unseen creature is ranked only when nobody seen is left", () => {
+  const dim = { stats: swordOnly, conditions: [], wits: "dim" };
+  const nearUnseen = at("near-unseen", 1, 0, { unseen: true });
+  assert.deepEqual(ids(rankAims(dim, { x: 0, y: 0 }, [nearUnseen, at("far-seen", 4, 0)])), ["far-seen"]);
+  assert.deepEqual(ids(rankAims(dim, { x: 0, y: 0 }, [nearUnseen])), ["near-unseen"]);
+  // Nor is an unseen one finished ahead of one that is seen.
+  const sharp = { ...dim, wits: "ordinary" };
+  assert.deepEqual(ids(rankAims(sharp, { x: 0, y: 0 }, [{ ...nearUnseen, hp: 1, maxHp: 20 }, at("far-seen", 4, 0, { hp: 20, maxHp: 20 })])), ["far-seen"]);
+});
+
+test("with no board the lower armour class goes first, then the order given; ordinary sense still finishes the hurt", () => {
+  const dim = { stats: swordOnly, conditions: [], wits: "dim" };
+  const tank = { id: "tank", at: null, ac: 19, hp: 5, maxHp: 40 };
+  const wizard = { id: "wizard", at: null, ac: 11, hp: 20, maxHp: 20 };
+  assert.deepEqual(rankAims(dim, null, [tank, wizard]), [{ id: "wizard", tiles: null }, { id: "tank", tiles: null }]);
+  // The same armour class: as they were given, never by the id.
+  assert.deepEqual(ids(rankAims(dim, null, [{ ...wizard, id: "z" }, { ...wizard, id: "a" }])), ["z", "a"]);
+  // No squares keep anyone out of reach.
+  assert.deepEqual(ids(rankAims({ ...dim, wits: "ordinary" }, null, [tank, wizard])), ["tank", "wizard"]);
+  // On a board, one with no token comes after everyone who has one, and is in nobody's reach.
+  const sharp = { stats: wightStats, conditions: [], wits: "ordinary" };
+  assert.deepEqual(ids(rankAims(sharp, { x: 0, y: 0 }, [tank, at("placed", 9, 9, { hp: 20, maxHp: 20 })])), ["placed", "tank"]);
+});
+
+test("the badge names the mark its wits pick, with the attack that reaches it", () => {
+  const actor = { id: "t-wight", x: 0, y: 0 };
+  const near = { id: "t-near", x: 3, y: 0, hp: 20, maxHp: 20 };
+  const hurt = { id: "t-hurt", x: 5, y: 0, hp: 6, maxHp: 20 };
+  const sharp = likelyIntent({ stats: wightStats, conditions: [], wits: "ordinary" }, actor, [near, hurt]);
+  assert.equal(sharp.targetTokenId, "t-hurt");
+  assert.equal(sharp.verb, "Longsword");
+  for (const wits of [undefined, null, "animal", "dim"]) {
+    assert.equal(likelyIntent({ stats: wightStats, conditions: [], wits }, actor, [near, hurt]).targetTokenId, "t-near", String(wits));
+  }
+  // Too far to close on: it finishes them with the bow.
+  const shot = likelyIntent({ stats: wightStats, conditions: [], wits: "ordinary" }, actor, [near, { ...hurt, x: 16 }]);
+  assert.equal(shot.targetTokenId, "t-hurt");
+  assert.equal(shot.verb, "Longbow");
+  // Past the bow as well (a block that prints no range shoots 60 feet).
+  assert.equal(likelyIntent({ stats: wightStats, conditions: [], wits: "ordinary" }, actor, [near, { ...hurt, x: 20 }]).targetTokenId, "t-near");
+  // A hero its side has not found is passed over, hurt or not.
+  assert.equal(likelyIntent({ stats: wightStats, conditions: [], wits: "ordinary" }, actor, [near, { ...hurt, hidden: true }]).targetTokenId, "t-near");
+});
+
+test("a creature's marks are those on the other side, and nothing is guessed for an NPC at the party's side", () => {
+  const actor = { id: "t-ogre", x: 0, y: 0 };
+  const hero = { id: "t-hero", x: 1, y: 0 };
+  const goblin = { id: "t-goblin", x: 5, y: 0, side: "foe" };
+  // The ogre the party dominates goes for the goblin, not the hero beside it.
+  assert.equal(likelyIntent({ stats: wightStats, conditions: [], side: "party" }, actor, [hero, goblin]).targetTokenId, "t-goblin");
+  // Fighting for the foes, it goes for the hero and never for its own side.
+  assert.equal(likelyIntent({ stats: wightStats, conditions: [] }, actor, [goblin, hero]).targetTokenId, "t-hero");
+  assert.equal(likelyIntent({ stats: wightStats, conditions: [] }, actor, [goblin]), null);
+  // A creature turned to the party's side is a mark for the foes.
+  assert.equal(likelyIntent({ stats: wightStats, conditions: [] }, actor, [{ ...goblin, side: "party" }, { ...hero, x: 8 }]).targetTokenId, "t-goblin");
+  assert.equal(likelyIntent({ stats: wightStats, conditions: [], side: "party", waits: true }, actor, [hero, goblin]), null);
+});
+
+test("each band has its sentence for the model that plays one monster", () => {
+  assert.deepEqual(Object.keys(WITS_WORDS).sort(), ["animal", "dim", "ordinary"]);
+  assert.match(WITS_WORDS.animal, /nearest/);
+  assert.match(WITS_WORDS.dim, /nearest.*does not coordinate/);
+  assert.match(WITS_WORDS.ordinary, /already hurt/);
+});
+
 test("the pure projection drops an unseen actor and unnames an unseen mark", () => {
   const base = {
     round: 2,
@@ -129,7 +280,7 @@ test("the pure projection drops an unseen actor and unnames an unseen mark", () 
       { id: "e1", stats: wightStats, conditions: [], token: { id: "t-e1", x: 1, y: 1 } },
       { id: "e2", stats: wightStats, conditions: [], token: { id: "t-e2", x: 8, y: 1 } },
     ],
-    pcTokens: [
+    marks: [
       { id: "t-pc1", refId: "pc-1", x: 2, y: 1 },
       { id: "t-pc2", refId: "pc-2", x: 5, y: 1 },
     ],

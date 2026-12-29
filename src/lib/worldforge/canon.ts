@@ -1,5 +1,6 @@
 import type { Calendar, Canon, Secret, WorldEvent } from "./model.ts";
 import { absoluteYear, formatYear, sortEvents } from "./time.ts";
+import { secretReach, toldNames } from "./secret-reach.ts";
 
 // One canon policy for everything that hands the world to a model (audit
 // finding WF-14): the narrator's world block and its WORLD LORE block,
@@ -94,6 +95,12 @@ export function eventLine(event: WorldEvent, calendars: Calendar[], conversions 
 }
 
 // Where a secret stands with the party, in the words a model reads.
-export function secretStanding(secret: Pick<Secret, "partyKnows">): string {
-  return secret.partyKnows ? "the party has learned this; it is established for them" : "GM only: the party has not learned this";
+// `characterName`: a player character's name by its id, for a secret only
+// some of them were told (secret-reach.ts).
+export function secretStanding(secret: Pick<Secret, "partyKnows" | "toldTo">, characterName: (id: string) => string = () => ""): string {
+  const reach = secretReach(secret);
+  if (reach === "party") return "the party has learned this; it is established for them";
+  if (reach === "none") return "GM only: the party has not learned this";
+  const names = toldNames(secret, characterName);
+  return `${names.length ? `only ${names.join(", ")}` : "only some of the characters"} learned this; the rest of the party has not`;
 }

@@ -31,7 +31,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 // (src/lib/dm/pacts.ts readTells). One who notices is told in a whisper to
 // their player alone, and the storyteller learns who.
 //
-// Imported by the turn's narration (src/lib/dm/turn.ts finalize), the human
+// Imported by the turn's narration (src/lib/dm/turn-finalize.ts finalize), the human
 // GM's and an agent program's narration (dm/narrate), a recorded beat
 // (src/lib/dm/beats.ts), and the moments unease is read (a deed, the night
 // watch, the road, the turn's start). conscience.ts must not import this:

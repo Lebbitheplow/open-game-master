@@ -76,9 +76,10 @@ export default {
 
     // An item kept before the first visit: in the apps, opening the route
     // already showing does not remount it, so a row made later never shows.
+    // Very rare by its numbers: a legendary item has no price to show.
     const ringName = `Ward Ring ${stamp}`;
     const ring = await api.post(`${base}/api/homebrew`, {
-      data: { kind: "item", name: ringName, data: { desc: "A plain band.", itemKind: "magic_item", rarity: "common", requiresAttunement: false, effects: [{ kind: "ac_bonus", amount: 2 }, { kind: "save_bonus", amount: 2 }, { kind: "resistance", types: ["fire", "cold"] }] } },
+      data: { kind: "item", name: ringName, data: { desc: "A plain band.", itemKind: "magic_item", rarity: "common", requiresAttunement: false, effects: [{ kind: "ac_bonus", amount: 1 }, { kind: "save_bonus", amount: 1 }, { kind: "resistance", types: ["fire", "cold"] }] } },
     });
     check(ring.status() === 201, `the ring kept (${ring.status()})`);
     // ---- the balance advisor: a spell ----

@@ -24,6 +24,7 @@ export const KIND_GLYPHS: Record<EditorKind, string> = {
   hazard: "cue-dread",
   option_pool: "rest-inspiration",
   enhancement: "cue-wonder",
+  language: "system-lore",
 };
 
 // A hazard by what it is.

@@ -27,7 +27,7 @@ import { mergeAdvantage, rollDerivation, removeConditions, wakesOnDamage, type C
 import { rollEnemySave, settleFailedSave, type SaveOrigin } from "@/lib/dm/forced-save";
 import { checkSaid, foeCheckParts, foeTarget, namedCheck, saveSaid, thrownSaid, trapUsed, type CheckSaid } from "@/lib/roll-parts";
 import { bindsWorthResisting } from "@/lib/dm/legendary-logic";
-import { enemyExhaustion } from "@/lib/dm/monster-abilities";
+import { wornOnChecks } from "@/lib/dm/monster-abilities";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
 import { critDamageExpression } from "@/lib/dm/encounter-logic";
 import { sourceAttack, sourceDamage, wordedDmRoll } from "@/lib/dm/roll-card";
@@ -123,7 +123,7 @@ export function springOnEnemy(
   // An attack roll: a natural 1 misses, a natural 20 hits and is critical.
   let crit = false;
   if (trap.attackBonus !== undefined) {
-    const ac = enemyAcWithEffects(campaign.id, live());
+    const ac = enemyAcWithEffects(campaign.id, live(), trap.volley !== undefined);
     const sign = trap.attackBonus >= 0 ? "+" : "-";
     // The trap's own roll: it is named in front, and the creature is its target.
     const attack = sourceAttack(campaign, turn, by, { target: foeTarget(start) }, ac, `1d20${sign}${Math.abs(trap.attackBonus)}`);
@@ -209,7 +209,7 @@ export function rollEnemyAbilityCheck(campaign: Campaign, turn: DmTurn, enemy: E
     const check = rollCharacterCheck(campaign, asSheet, { ability, dc }, namedCheck(said), turn);
     return check.autoFailed ? 0 : check.total;
   }
-  const worn = enemyExhaustion(enemy.conditions) >= 1;
+  const worn = wornOnChecks(enemy.conditions, ability);
   const advantage = mergeAdvantage([...rollDerivation(enemy.conditions, "ability_check", ability).sources, ...(worn ? ["disadvantage" as const] : [])]);
   const score = enemy.stats.abilities?.[ability] ?? 10;
   return wordedDmRoll(campaign.id, turn, "ability_check", foeCheckParts(enemy, { ability }, said), d20Expression(abilityMod(score), advantage), { roller: "enemy", kind: "check", who: enemy.displayName }).total;

@@ -6,6 +6,7 @@
 // pc-attack.ts, which decides and rolls the attack these dice belong to.
 // Nothing here refuses the attack.
 
+import { scaledParts } from "@/lib/dm/enemy-hit";
 import { besideSwarm } from "@/lib/dm/genre-cc-a-turns";
 import { holdsGenreFeature } from "@/lib/srd/genre-b-combat";
 import { textKey } from "@/lib/language/text-logic";
@@ -427,6 +428,9 @@ export function landBlow(input: {
   // Death Strike's failed save: the whole blow is doubled, every type of it,
   // before any resistance meets it (src/lib/dm/death-strike.ts).
   doubled?: boolean;
+  // `dealt` is half of what the dice show (an enfeebled attacker): every type
+  // of the blow is halved with it.
+  halved?: boolean;
 }): Record<string, unknown> {
   const { campaign, turn, encounter, sheets, sheetsById, profile, damageOutcome, crit, critExtraDice, magical } = input;
   const times = input.doubled ? 2 : 1;
@@ -445,10 +449,11 @@ export function landBlow(input: {
     hp: `${enemy.currentHp}/${enemy.maxHp}`,
     damageApplied: 0,
   };
-  const parts = damageParts(damageOutcome, profile.damageType, input.typedRiders, {
+  const typedParts = damageParts(damageOutcome, profile.damageType, input.typedRiders, {
     crit,
     trailingTerms: crit ? critExtraDice : 0,
   }).map((part) => ({ ...part, amount: part.amount * times }));
+  const parts = input.halved ? scaledParts(typedParts, dealt) : typedParts;
   let applied: Record<string, unknown>;
   if (dealt <= 0) {
     applied = unharmed;

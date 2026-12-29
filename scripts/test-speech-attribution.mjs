@@ -8,6 +8,7 @@ import { register } from "node:module";
 register("./lib/register-alias.mjs", import.meta.url);
 
 const speech = await import("../src/lib/dm/speech.ts");
+const speechCards = await import("../src/lib/dm/speech-cards.ts");
 const { normalizeSpeaker, speakersIn, spokenLine } = speech;
 // An English table: the pronouns are read (src/lib/dm/speech-prose.ts).
 const attributeSpeech = (text, speakers, options = {}) => speech.attributeSpeech(text, speakers, { englishPronouns: true, ...options });
@@ -22,6 +23,86 @@ const cast = [
   { kind: "npc", id: "n1", name: "Marla" },
   { kind: "npc", id: "n2", name: "Old Pike" },
 ];
+
+test("a line its tag splits is one thing said, and a line loses the comma of its tag", () => {
+  // The run's own passages (arc run 2026-12-26, F211).
+  const marla = { kind: "npc", id: "n1", name: "Marla Ashcombe" };
+  const corl = { kind: "npc", id: "n2", name: "Corl" };
+  const shop =
+    '"Two vials of healing draught," she says again, "and tinctures for the water in your bones. The smith across the row has iron for a healer\'s kit." Her eyes go to the rear door. "Whatever you are planning, plan it in the day."';
+  const stored = [
+    { line: "Two vials of healing draught,", speaker: marla },
+    { line: "and tinctures for the water in your bones. The smith across the row has iron for a healer's kit.", speaker: marla },
+    { line: "Whatever you are planning, plan it in the day.", speaker: marla },
+  ];
+  assert.deepEqual(speech.utterancesOf(shop, stored).map((entry) => entry.line), [
+    "Two vials of healing draught, and tinctures for the water in your bones. The smith across the row has iron for a healer's kit.",
+    "Whatever you are planning, plan it in the day.",
+  ]);
+  const boat = 'Corl ships his oars. "I\'m holding," he says. Ilvane nods. "It\'s done, then," Corl says, and spits. "So. Who speaks for the dead, then?"';
+  const lines = [
+    { line: "I'm holding,", speaker: corl },
+    { line: "It's done, then,", speaker: corl },
+    { line: "So. Who speaks for the dead, then?", speaker: corl },
+  ];
+  assert.deepEqual(speech.utterancesOf(boat, lines).map((entry) => entry.line), ["I'm holding", "It's done, then", "So. Who speaks for the dead, then?"], "a tag that ends its sentence joins nothing");
+  // Two people either side of a tag, a line nobody speaks between two halves,
+  // and a line of another take are each left as they are.
+  const two = '"We ride at dawn," says Marla, "or not at all," Corl answers.';
+  assert.deepEqual(
+    speech.utterancesOf(two, [{ line: "We ride at dawn,", speaker: marla }, { line: "or not at all,", speaker: corl }]).map((entry) => `${entry.speaker.name}: ${entry.line}`),
+    ["Marla Ashcombe: We ride at dawn", "Corl: or not at all"],
+  );
+  assert.deepEqual(speech.utterancesOf('"Sit," she says.', [{ line: "Sit,", speaker: marla }, { line: "A line of an earlier take.", speaker: marla }]).map((entry) => entry.line), ["Sit"]);
+});
+
+test("a hero's possessive is not a name of the mentor named after her, and names nobody but the hero", () => {
+  // The run's roster and passages (arc run 2026-12-26, F206): the planned
+  // cast member "Ilvane's mentor Maerin (deceased)" took "Ilvane's" for a
+  // name of hers, and every line after "Ilvane's light..." was the dead
+  // woman's.
+  const table = [
+    { kind: "npc", id: "n1", name: "Marla Ashcombe", gender: "Female" },
+    { kind: "npc", id: "n2", name: "Hesta Ashcombe" },
+    { kind: "npc", id: "", name: "Ilvane's mentor Maerin (deceased)" },
+    { kind: "pc", id: "c1", name: "Ilvane Merrow", gender: "Female" },
+    { kind: "pc", id: "c2", name: "Pip Tansy" },
+  ];
+  const who = (text) => attributeSpeech(text, table).flatMap((segment) => (segment.kind === "speech" ? [`${segment.speaker.name}: ${segment.text}`] : []));
+  const ward =
+    'Ilvane\'s light catches the sigil rings set into the ceiling beams. "It is a ward," she says, and her voice is very steady in the dark. "Not a haunting. Osseth bound something beneath the chapel with this ring."';
+  assert.deepEqual(who(ward), ["Ilvane Merrow: It is a ward,", "Ilvane Merrow: Not a haunting. Osseth bound something beneath the chapel with this ring."]);
+  const shop =
+    'Ilvane\'s page costs two coppers and goes into her pack.\n\nThey cross to The Last Physic and find Marla Ashcombe watching the tide-relic under Pip\'s coat. "Two vials of healing draught," she says again, "and tinctures for the water in your bones."';
+  assert.ok(who(shop).every((line) => !line.startsWith("Ilvane's mentor")), who(shop).join(" | "));
+  // Named outright she still speaks: a letter read aloud, a memory.
+  assert.deepEqual(who('Maerin looks up from the page. "Do not finish it," she says.'), ["Ilvane's mentor Maerin (deceased): Do not finish it,"]);
+  // A particle on another's name is the same borrowing in any language.
+  const french = [{ kind: "npc", id: "", name: "Le mentor d'Ilvane" }, { kind: "pc", id: "c1", name: "Ilvane Merrow" }];
+  assert.deepEqual(speech.attributeSpeech("D'Ilvane, rien. « Non », dit Ilvane.", french, { englishPronouns: false }).flatMap((segment) => (segment.kind === "speech" ? [segment.speaker.name] : [])), ["Ilvane Merrow"]);
+});
+
+test("a stored line is told from one its passage could never have given: the speaker is named nowhere in it", () => {
+  const maerin = { kind: "npc", id: "m", name: "Ilvane's mentor Maerin (deceased)" };
+  const hesta = { kind: "npc", id: "h", name: "Hesta Ashcombe" };
+  const second = { kind: "npc", id: "f", name: "Ferryman Corl" };
+  const hero = { kind: "pc", id: "c1", name: "Ilvane Merrow" };
+  const none = () => [];
+  const shop =
+    'Pip\'s silver stays with Hesta\'s counter.\n\nThey find Marla Ashcombe watching the tide-relic. "Two vials of healing draught," she says again, "and tinctures for the water in your bones." Her eyes go to the rear door. "Whatever you are planning, plan it in the day."';
+  const stored = [
+    { line: "Whatever you are planning, plan it in the day.", speaker: hesta },
+    { line: "Two vials of healing draught,", speaker: maerin },
+    { line: "and tinctures for the water in your bones.", speaker: maerin },
+  ];
+  assert.deepEqual(speech.unnamedSpeakerLines(shop, stored, none).map((entry) => entry.line), ["Two vials of healing draught,", "and tinctures for the water in your bones."]);
+  // Named by one word of their name, by a name they go by today, or a hero: left alone.
+  const shore = 'Corl looks at her. "Three. Since the bell stopped."';
+  assert.deepEqual(speech.unnamedSpeakerLines(shore, [{ line: "Three. Since the bell stopped.", speaker: second }], none), []);
+  assert.deepEqual(speech.unnamedSpeakerLines('The old ferryman looks up. "Three."', [{ line: "Three.", speaker: second }], none).length, 1);
+  assert.deepEqual(speech.unnamedSpeakerLines('The Tallyman looks up. "Three."', [{ line: "Three.", speaker: second }], () => ["the Tallyman"]), [], "a name they answer to now");
+  assert.deepEqual(speech.unnamedSpeakerLines('"It is a ward," she says.', [{ line: "It is a ward,", speaker: hero }], none), [], "only the people of the world are judged");
+});
 
 test("a name before or after a quote attributes it, within eight words", () => {
   const segments = attributeSpeech('Marla looks up. "You came back," she says. The fire pops. "Sit," says Old Pike.', cast);
@@ -118,7 +199,7 @@ test("a line after its speaker's tag in the same paragraph stays theirs", () => 
   assert.deepEqual(lines('"We ride at dawn," said Marla. "Fine."'), ["Marla: We ride at daw", "Marla: Fine."]);
   assert.deepEqual(lines('"We ride at dawn," Marla says. "Fine."'), ["Marla: We ride at daw", "Marla: Fine."], "as it already was");
   // The cards fold the two halves into one, the tag kept inside (issue #917).
-  const cards = speech.cardsOf(attributeSpeech(reported, table));
+  const cards = speechCards.cardsOf(attributeSpeech(reported, table));
   assert.deepEqual(
     cards.filter((card) => card.kind === "speech").map((card) => card.parts.map((part) => part.kind)),
     [["words", "tag", "words"]],
@@ -333,7 +414,7 @@ test("stored lines draw the same segments, survive a rewrite of other lines, and
   const text = '"Hold the gate," says Marla. "Aye," says Old Pike. "Who?"';
   const lines = speech.linesOf(attributeSpeech(text, cast));
   assert.deepEqual(lines.map((entry) => [entry.line, entry.speaker.name]), [["Hold the gate,", "Marla"], ["Aye,", "Old Pike"]]);
-  assert.deepEqual(speech.segmentsOf(text, lines), attributeSpeech(text, cast).map((segment) => (segment.kind === "speech" ? { ...segment, speaker: speech.storedSpeaker(segment.speaker) } : segment)));
+  assert.deepEqual(speech.segmentsOf(text, lines), attributeSpeech(text, cast).map((segment) => (segment.kind === "speech" ? { ...segment, written: `"${segment.text}"`, speaker: speech.storedSpeaker(segment.speaker) } : segment)));
   const edited = '"Hold the gate," says Marla. "Never," says Old Pike.';
   const kept = speech.mergeLines(lines, speech.linesOf(attributeSpeech(edited, cast)));
   assert.deepEqual(speech.segmentsOf(edited, kept).filter((segment) => segment.kind === "speech").map((segment) => segment.text), ["Hold the gate,", "Never,"]);
@@ -345,7 +426,7 @@ test("a line split by a short tag is one card with the tag inside it (issue #917
   // As the transcript draws a message: the stored lines, then the cards.
   const people = [{ ...cast[0], gender: "Female" }, cast[1]];
   const cardsFor = (text) =>
-    speech.cardsOf(speech.segmentsOf(text, speech.linesOf(attributeSpeech(text, people)))).map((card) =>
+    speechCards.cardsOf(speech.segmentsOf(text, speech.linesOf(attributeSpeech(text, people)))).map((card) =>
       card.kind === "speech" ? `${card.speaker.name}: ${card.parts.map((part) => (part.kind === "tag" ? `[${part.text}]` : part.text)).join(" ")}` : `prose: ${card.text.trim()}`,
     );
   // Model-written text: the claims reader stores both halves as Marla's
@@ -353,19 +434,19 @@ test("a line split by a short tag is one card with the tag inside it (issue #917
   // full stop open.
   const stored = '"Marla," she says. "Which one."';
   const both = [{ line: "Marla,", speaker: cast[0] }, { line: "Which one.", speaker: cast[0] }];
-  assert.deepEqual(speech.cardsOf(speech.segmentsOf(stored, both)), [
-    { kind: "speech", speaker: cast[0], parts: [{ kind: "words", text: "Marla," }, { kind: "tag", text: "she says." }, { kind: "words", text: "Which one." }] },
+  assert.deepEqual(speechCards.cardsOf(speech.segmentsOf(stored, both)), [
+    { kind: "speech", speaker: cast[0], parts: [{ kind: "words", text: '"Marla,"' }, { kind: "tag", text: "she says." }, { kind: "words", text: '"Which one."' }] },
   ]);
-  assert.deepEqual(cardsFor('"We ride at dawn," said Marla, "and not a moment later."'), ["Marla: We ride at dawn, [said Marla,] and not a moment later."]);
+  assert.deepEqual(cardsFor('"We ride at dawn," said Marla, "and not a moment later."'), ['Marla: "We ride at dawn," [said Marla,] "and not a moment later."']);
   // Another speaker between is two cards, as before.
-  assert.deepEqual(cardsFor('"Hold the gate," says Marla. "Aye," says Old Pike.'), ["Marla: Hold the gate,", "prose: says Marla.", "Old Pike: Aye,", "prose: says Old Pike."]);
-  // So is a long passage, a new paragraph, or a quote nobody is tied to.
+  assert.deepEqual(cardsFor('"Hold the gate," says Marla. "Aye," says Old Pike.'), ['Marla: "Hold the gate," [says Marla.]', 'Old Pike: "Aye," [says Old Pike.]']);
+  // So is a new paragraph, or a quote nobody is tied to.
   const marla = { kind: "npc", id: "n1", name: "Marla" };
-  const split = (between) => speech.cardsOf([{ kind: "speech", text: "Go,", speaker: marla }, { kind: "prose", text: between }, { kind: "speech", text: "now.", speaker: marla }]).length;
-  assert.equal(split(" she says, and the wind takes the rest of it away from her. "), 3);
-  assert.equal(split(" she says.\n\n"), 3);
-  assert.equal(split(' she says. "Why?" '), 3);
+  const split = (between, first = "Go,") => speechCards.cardsOf([{ kind: "speech", text: first, speaker: marla }, { kind: "prose", text: between }, { kind: "speech", text: "now.", speaker: marla }]).length;
+  assert.equal(split(" she says.\n\n"), 2, "a new paragraph is a new card");
+  assert.equal(split(' she says. "Why?" '), 3, "somebody else's words between");
   assert.equal(split(" she says. "), 1);
+  assert.equal(split(" She folds the map, slides it across the table and waits for the rain to stop. ", "Go."), 3, "narration of its own, past a few words, stays between the cards");
 });
 
 // Issue 965: the claims reader put a stranger's line on the companion who
@@ -407,11 +488,39 @@ test("a name set off after a description is who the sentence is about", () => {
 // inside them, the usual English, leaves the cards as they were.
 test("a comma after the closing quote ends the words, not the prose", () => {
   const table = [{ kind: "npc", id: "m", name: "Marla", gender: "Female" }];
-  const cards = (text) => speech.cardsOf(attributeSpeech(text, table)).map((card) => card.kind === "prose" ? `prose: ${card.text}` : card.parts.map((part) => `${part.kind}: ${part.text}`).join(" | "));
-  assert.deepEqual(cards("« Tenez la porte », dit Marla. Le vent se lève."), ["words: Tenez la porte,", "prose: dit Marla. Le vent se lève."]);
-  assert.deepEqual(cards("« Tenez la porte », dit Marla, « et vite. »"), ["words: Tenez la porte, | tag: dit Marla, | words: et vite."]);
-  assert.deepEqual(cards('"Hold the gate", says Marla. The wind rises.'), ["words: Hold the gate,", "prose: says Marla. The wind rises."]);
-  assert.deepEqual(cards('"Hold the gate," says Marla. The wind rises.'), ["words: Hold the gate,", "prose:  says Marla. The wind rises."], "as it always was");
+  const cards = (text) => speechCards.cardsOf(speech.segmentsOf(text, speech.linesOf(attributeSpeech(text, table)))).map((card) => card.kind === "prose" ? `prose: ${card.text}` : card.parts.map((part) => `${part.kind}: ${part.text}`).join(" | "));
+  assert.deepEqual(cards("« Tenez la porte », dit Marla. Le vent se lève."), ["words: « Tenez la porte » | tag: , dit Marla.", "prose:  Le vent se lève."]);
+  assert.deepEqual(cards("« Tenez la porte », dit Marla, « et vite. »"), ["words: « Tenez la porte » | tag: , dit Marla, | words: « et vite. »"]);
+  assert.deepEqual(cards('"Hold the gate", says Marla. The wind rises.'), ['words: "Hold the gate" | tag: , says Marla.', "prose:  The wind rises."]);
+  assert.deepEqual(cards('"Hold the gate," says Marla. The wind rises.'), ['words: "Hold the gate," | tag: says Marla.', "prose:  The wind rises."]);
+});
+
+// Issue 1612: the sentence a line sits in came apart around its card, however
+// it ran on: a card, a loose "says Quarion, and she draws...", and a second
+// card for the same speaker.
+test("a card holds whole sentences, with the quotation marks that tell the words from the narration", () => {
+  const people = [{ kind: "npc", id: "m", name: "Marla", gender: "Female" }, { kind: "npc", id: "p", name: "Old Pike" }, { kind: "pc", id: "q", name: "Quarion", gender: "Female" }];
+  const cards = (text) =>
+    speechCards.cardsOf(speech.segmentsOf(text, speech.linesOf(attributeSpeech(text, people, { common: new Set(["the"]), englishPronouns: true })))).map((card) =>
+      card.kind === "prose" ? card.text.trim() : [card.speaker.name, ...card.parts.map((part) => part.text)],
+    );
+  assert.deepEqual(
+    cards('"Then neither door need go unwatched," says Quarion, and she draws two neat arrows that close on Iarno\'s rooms from either end. "Your party goes in by the cistern."'),
+    [["Quarion", '"Then neither door need go unwatched,"', "says Quarion, and she draws two neat arrows that close on Iarno's rooms from either end.", '"Your party goes in by the cistern."']],
+    "the reporter's passage is one card",
+  );
+  assert.deepEqual(cards('The rain falls. Old Pike mutters, "Fools." The fire pops.'), ["The rain falls.", ["Old Pike", "Old Pike mutters,", '"Fools."'], "The fire pops."], "the words that lead into a line are its sentence too");
+  assert.deepEqual(cards('Marla frowns. "Not tonight." The door shuts.'), ["Marla frowns.", ["Marla", "Not tonight."], "The door shuts."], "a line that is its own sentence is a card of words alone");
+  // No word is lost or said twice, whatever the shape.
+  const letters = (text) => text.replace(/[^\p{L}\p{N}]/gu, "");
+  for (const text of [
+    '"Aye," says Old Pike, as Marla mutters, "Fools."',
+    '"Go," says Marla, and the voice behind her adds "never" before the door shuts.',
+    '"We ride," Marla says.\n\n"Next."\n\nMarla smiles. "Fine."',
+    '"Hold!" Marla looks up. "Now."',
+  ]) {
+    assert.equal(letters(cards(text).map((card) => (Array.isArray(card) ? card.slice(1).join(" ") : card)).join(" ")), letters(text), text);
+  }
 });
 
 // Issue 1095: Captain Mira's first line of a scene was hers and her second

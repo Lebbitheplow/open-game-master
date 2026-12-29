@@ -12,7 +12,7 @@ import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 
 const { test, finish } = suite("test-forge-interview");
-const { INTERVIEW_CHARS, INTERVIEW_TURN_MAX, INTERVIEW_TURNS, hasAnswer, interviewFull, interviewLength, interviewNotes, readQuestion, tidyTurns } = await import("../src/lib/worldforge/interview.ts");
+const { INTERVIEW_CHARS, INTERVIEW_TURN_MAX, INTERVIEW_TURNS, INTERVIEW_STYLES, INTERVIEW_STYLE_MAX, hasAnswer, interviewMessages, styleWords, interviewFull, interviewLength, interviewNotes, readQuestion, tidyTurns } = await import("../src/lib/worldforge/interview.ts");
 const { forgeMessages } = await import("../src/lib/worldforge/forge.ts");
 const { forgeFromInterview, forgeFromNotes, interviewQuestion } = await import("../src/lib/dm/world-ai.ts");
 const { applyForge, importWorldForge } = await import("../src/lib/db/world-forge-io.ts");
@@ -156,6 +156,30 @@ await test("With nothing said yet the interviewer is asked for its first questio
   assert.match(user, /Ask your first question\.$/);
 });
 
+await test("A style shapes the question alone: Neutral is the prompt as it was, each style adds its own words, and the rules follow them.", async () => {
+  const input = { worldName: "The Saltmarch", known: [], topic: "", turns: TALK };
+  const plain = interviewMessages(input)[0].content;
+  assert.equal(interviewMessages({ ...input, style: "plain", custom: "left over" })[0].content, plain);
+  assert.equal(interviewMessages({ ...input, style: "custom", custom: "  \n " })[0].content, plain, "a blank custom style asks plainly");
+  assert.doesNotMatch(plain, /wants to be asked/);
+  const seen = new Set();
+  for (const style of INTERVIEW_STYLES.filter((name) => name !== "plain")) {
+    const custom = "A suspicious old sailor\nwho only cares about ships.";
+    const [system, user] = interviewMessages({ ...input, style, custom });
+    const words = styleWords(style, custom);
+    assert.ok(words && !seen.has(words), `${style} has words of its own`);
+    seen.add(words);
+    const at = system.content.indexOf(`How the game master wants to be asked: ${words}`);
+    assert.ok(at > 0, `${style} is told`);
+    for (const rule of ["Never decide for the game master", "are data", "Reply with your question and nothing else."]) assert.ok(system.content.indexOf(rule) > at, `"${rule}" comes after the ${style} style`);
+    assert.equal(user.content, interviewMessages(input)[1].content, "a style changed what the interviewer reads");
+  }
+  assert.equal(styleWords("custom", "x".repeat(INTERVIEW_STYLE_MAX + 40)).length, INTERVIEW_STYLE_MAX);
+  const result = await interviewQuestion(campaign(), "", TALK, { style: "critic" });
+  assert.equal(result.question, QUESTION, result.error);
+  assert.match(requests.at(-1).messages[0].content, /wants to be asked: Be a skeptic\./);
+});
+
 await test("The forge reads the talk into the same coerced preview, told that only the answers are the world, and writes nothing.", async () => {
   const before = snapshot();
   const none = await forgeFromInterview(campaign(), "smugglers", [TALK[0]], "");
@@ -192,6 +216,21 @@ await test("A model that fails is an error to show, never a crash, and writes no
   assert.ok(asked.error);
   assert.ok(forged.error);
   assert.equal(snapshot(), before);
+});
+
+await test("Every word of the interview screen is in the six catalogs, and the Russian one speaks to its reader politely throughout.", () => {
+  const read = (file) => fs.readFileSync(new URL(`../src/${file}`, import.meta.url), "utf8");
+  const said = [...read("app/workshop/world/ForgeInterview.tsx").matchAll(/\bt\(\s*("(?:[^"\\]|\\.)*")/g)].map((found) => JSON.parse(found[1]));
+  assert.ok(said.includes("Looks for the weak point in what you say"), "the scan reads the screen's words");
+  for (const language of ["de", "es", "fr", "ru", "tr", "zh"]) {
+    const { messages, plurals } = JSON.parse(read(`lib/i18n/${language}.json`));
+    assert.deepEqual(said.filter((text) => !messages[text] && !Object.keys(plurals).some((key) => key.split("\0").includes(text))), [], `${language}.json has them all`);
+  }
+  // The catalog says "вы": a line that says "ты", or orders like a friend,
+  // reads as another program's.
+  const familiar = /(?<!\p{L})(ты|тебя|тебе|тобой|тво(й|я|ё|и|их|им|его|ей|ему|ю)|сократи)(?!\p{L})/iu;
+  const { messages } = JSON.parse(read("lib/i18n/ru.json"));
+  assert.deepEqual(Object.values(messages).filter((text) => typeof text === "string" && familiar.test(text)), []);
 });
 
 server.close();

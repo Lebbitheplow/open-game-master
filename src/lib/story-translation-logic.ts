@@ -130,13 +130,17 @@ export type Glossary = {
 };
 
 // The roll markers as short numbers, which a model copies more reliably than
-// thirty-six hex digits, and the "(ooc)" mark off the front.
+// thirty-six hex digits, and the "(ooc)" mark off the front. `kept` are the
+// lines said in a language of the world (src/lib/language/spoken-logic.ts):
+// they read the same in every translation, and are where a seat that follows
+// them is shown the words.
 export type MaskedText = { text: string; prefix: string; markers: string[] };
 
-export function maskText(content: string): MaskedText {
+export function maskText(content: string, kept: readonly string[] = []): MaskedText {
   const prefix = OOC_PREFIX.exec(content)?.[0] ?? "";
   const markers: string[] = [];
-  const text = content.slice(prefix.length).replace(ROLL_MARKERS, (marker) => {
+  const lines = kept.map((line) => line.replace(/[\\^$.*+?()[\]{}|/-]/g, "\\$&")).sort((a, b) => b.length - a.length);
+  const text = content.slice(prefix.length).replace(new RegExp([ROLL_MARKERS.source, ...lines].join("|"), "g"), (marker) => {
     markers.push(marker);
     return `[[${markers.length}]]`;
   });
@@ -158,7 +162,8 @@ export function translationMessages(
     "Keep paragraphs, line breaks, quotation marks and markdown emphasis where they are. Keep dice (2d6+3), numbers and game abbreviations as written.",
   ];
   if (masked.markers.length) {
-    lines.push("Marks such as [[1]] stand for dice cards: copy each exactly once, at the same place.");
+    const what = masked.markers.every((marker) => marker.startsWith("[roll:")) ? "dice cards" : "dice cards and lines nobody translates";
+    lines.push(`Marks such as [[1]] stand for ${what}: copy each exactly once, at the same place.`);
   }
   if (glossary.names.length) {
     lines.push(`Write these names exactly as they are here, in their own letters: ${glossary.names.join("; ")}.`);

@@ -117,7 +117,7 @@ export function strikePetsOnWalk(campaign: Campaign, ownerId: string, steps: XY[
       adjacent: weapon.reachTiles <= 1,
       requested: "none",
     });
-    const own = enemyOpportunityRiders(campaign.id, enemy);
+    const own = enemyOpportunityRiders(campaign.id, enemy, attack);
     const effect = effectOutcome(campaign.id, { kind: "enemy", id: enemy.id }, "attack");
     // A melee swing from the water, as its turn's own swing (pet-underwater.ts).
     const water = creatureUnderwaterSwing(campaign.id, enemy, attack, { ranged: false, longRange: false });

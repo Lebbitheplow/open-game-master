@@ -96,5 +96,20 @@ await test("Only the world's author can apply a link, and only one that starts a
   assert.equal((await apply({ field: "rank", link: "l_member" })).status, 400);
 });
 
+await test("A \"leads\" link is offered for the faction as \"member of\" is, after it, and applies the same way.", async () => {
+  // Written first, and still offered second: "member of" is the home the author named.
+  setLinks([link("l_leads", "leads", wardens.ref), link("l_member", "member of", hand.ref, { rank: "Factor" })]);
+  assert.deepEqual(adapter("faction").candidates.map((entry) => [entry.name, entry.rank, entry.leads, entry.state]), [
+    ["The Gilded Hand", "Factor", false, "same"],
+    ["The Salt Wardens", "", true, "differs"],
+  ]);
+  assert.equal(npc().factionId, hand.id, "a \"leads\" link was mirrored into play without the author choosing it");
+  assert.equal((await apply({ field: "faction", link: "l_leads" })).status, 200);
+  assert.equal(npc().factionId, wardens.id);
+  // "leads" to something that is not a faction stays story only.
+  setLinks([link("l_place", "leads", harbour.ref)]);
+  assert.equal(adapter("faction"), undefined, "\"leads\" a place was offered as a faction");
+});
+
 world.close();
 finish();

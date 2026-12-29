@@ -327,19 +327,58 @@ export function claimHordeBreaker(budget: TurnBudget): TurnBudget {
 // Where an advantage claim comes from. Every source but "other" is one the
 // engine decides itself from the board, the conditions, the spells and the
 // features: a claim from one of them is the model standing in for the
-// engine, and is dropped so the engine's own answer stands.
+// engine, and is set aside so the engine's own answer stands. "help" on a
+// check is the exception: the server rules on it from who is there
+// (src/lib/dm/help-claim.ts).
 export const ADVANTAGE_SOURCES = ["condition", "cover", "light", "range", "help", "flanking", "feature", "spell", "inspiration", "other"] as const;
 export type AdvantageSource = (typeof ADVANTAGE_SOURCES)[number];
+
+// What the server reads each source from, said back with a claim it sets
+// aside: on a check or save (request_roll) and on an attack. A full
+// campaign's claims from "help" were dropped with nothing said, so neither
+// the GM nor the table learned the roll was a single d20 (arc run
+// 2026-12-26, F30): a claim is never dropped silently.
+const SOURCE_READ: Record<Exclude<AdvantageSource, "other">, { check: string; attack: string }> = {
+  condition: {
+    check: "conditions are read from the sheet and are already applied (conditionEffects lists them); one that is not on the sheet is set with set_condition first",
+    attack: "conditions are read from both sides and are already applied; one that is not recorded is set with set_condition or set_enemy_condition first",
+  },
+  cover: {
+    check: "cover gives nothing on a check, and on a Dexterity save the server adds it from the board",
+    attack: "cover is read from the board and added to the target's AC",
+  },
+  light: {
+    check: "light is read from the call's own fields: send by 'sight', and seenIn where what they look at lies in other light",
+    attack: "light and sight are read from the board and the place",
+  },
+  range: { check: "range matters to attacks only", attack: "range is read from the board" },
+  help: {
+    check: "Help is for an ability check or an attack, never this roll",
+    attack: "Help on an attack is the helper's action: on the helper's turn send take_action help with targetCharacterId and targetEnemyId, and the server gives that attack the advantage",
+  },
+  flanking: { check: "flanking matters to attacks only", attack: "flanking is read from the board at a table that plays the rule" },
+  feature: {
+    check: "a feature on the sheet is applied when the call names what the roll is about (about, creature, terrain, against); one that is not on the sheet does not apply",
+    attack: "features are read from the sheet, and the ones that must be declared have fields of their own (reckless, feature)",
+  },
+  spell: {
+    check: "a spell's effect is read from the condition or effect its cast left on the sheet: cast it with its tool first",
+    attack: "a spell's effect is read from the condition or effect its cast left: cast it with its tool first",
+  },
+  inspiration: { check: "Inspiration is spent with useInspiration true", attack: "Inspiration is spent with useInspiration true" },
+};
 
 // What the AI's advantage claim on a roll is worth. A person running the
 // table rules freely (the console keeps its correction power); the AI names
 // where the claim comes from, and only a circumstance the engine does not
-// decide ("other", described in the reason) counts.
+// decide ("other", described in the reason) counts. `on`: the kind of roll
+// the claim rides, for the note a claim set aside gets back.
 export function claimedAdvantage(input: {
   requested: Advantage | undefined;
   source: AdvantageSource | undefined;
   reason: string | undefined;
   byAi: boolean;
+  on?: "check" | "attack";
 }): { requested: Advantage; note: string | null } {
   const requested = input.requested ?? "none";
   if (requested === "none") {
@@ -353,8 +392,8 @@ export function claimedAdvantage(input: {
     return {
       requested: "none",
       note: input.source && input.source !== "other"
-        ? `the ${requested} claimed from ${input.source} was set aside: the server decides that itself`
-        : `the ${requested} claimed was set aside: name a circumstance the server cannot see, advantageSource "other" with it in advantageReason (the server already applies conditions, cover, light, range, Help, flanking, spells and features)`,
+        ? `the ${requested} claimed from ${input.source} was set aside: ${SOURCE_READ[input.source][input.on ?? "attack"]}`
+        : `the ${requested} claimed was set aside: name a circumstance the server cannot see, advantageSource "other" with it in advantageReason (the server already applies conditions, cover, light, range, flanking, spells and features)`,
     };
   }
   return { requested, note: `GM ruling: ${requested} (${reason.slice(0, 80)})` };

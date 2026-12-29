@@ -1,6 +1,7 @@
 import { isSecretFact, type FactCategory, type FactKnownBy } from "@/lib/dm/fact-logic";
-import { stripSecretBlocks } from "@/lib/dm/world-lore-logic";
-import { calendarDate, clockTime, markSecretFences, MAX_ITEM_BODY, type ExportItem, type ExportLine } from "@/lib/export/export-model";
+import { labelFences } from "@/lib/dm/lore-fences-logic";
+import { stripSecretBlocks, type LoreReader } from "@/lib/dm/world-lore-logic";
+import { calendarDate, clockTime, MAX_ITEM_BODY, type ExportItem, type ExportLine } from "@/lib/export/export-model";
 
 // The export's sections built from records already read and already
 // filtered to what the reader may see (src/lib/export/export-collect.ts
@@ -161,10 +162,11 @@ export function codexItems(t: T, tp: Tp, input: { entries: readonly CodexLike[];
 type LoreLike = { title: string; body: string; category: string; visibility: string; restricted?: boolean };
 
 // Lore as the reader may read it: a player's copy without the secret
-// passages, the GM's with them marked.
-export function loreItems(t: T, entries: readonly LoreLike[], gmCopy: boolean): ExportItem[] {
+// passages and with those in a language as their hero reads them, the GM's
+// with both marked.
+export function loreItems(t: T, entries: readonly LoreLike[], gmCopy: boolean, reader?: LoreReader): ExportItem[] {
   return entries.map((entry) => {
-    const body = gmCopy ? markSecretFences(entry.body, t("Secret")) : stripSecretBlocks(entry.body);
+    const body = labelFences(gmCopy ? entry.body : stripSecretBlocks(entry.body, reader), t);
     return {
       heading: entry.title,
       meta: entry.category,

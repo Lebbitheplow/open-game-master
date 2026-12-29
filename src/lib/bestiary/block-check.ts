@@ -12,6 +12,7 @@ import type {
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import type { TurnTie } from "@/lib/dm/save-effect";
+import type { Strain } from "@/lib/dm/save-strain";
 
 // The parts of a stat block the engine runs beyond the six numbers and the
 // attack names: an attack's reach, range, rider dice and on-hit effect; the
@@ -417,6 +418,19 @@ export function checkSpecials(raw: unknown): Checked<MonsterAbility[]> {
     const failCondition = failBy ? words(failBy.condition, BLOCK_LIMITS.conditionName).toLowerCase() : "";
     if (margin !== null && failCondition) {
       ability.failBy = { margin, condition: failCondition };
+    }
+    // What the Level Up add-on lays on a failure (src/lib/dm/save-strain.ts).
+    const strain = (Array.isArray(source.strain) ? (source.strain as Raw[]) : []).flatMap((entry): Strain[] => {
+      const strainRounds = clamp(entry?.rounds, 1, ROUND_CEILING);
+      const levels = clamp(entry?.levels, 1, 7);
+      return entry?.name === "fatigue" || entry?.name === "strife"
+        ? [{ name: entry.name, levels: levels ?? 1 }]
+        : entry?.name === "rattled"
+          ? [{ name: "rattled", ...(strainRounds !== null ? { rounds: strainRounds } : {}) }]
+          : [];
+    });
+    if (strain.length) {
+      ability.strain = strain.slice(0, 3);
     }
     out.push(ability);
   }

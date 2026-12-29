@@ -71,7 +71,7 @@ import { workshopClassName } from "@/lib/classes/workshop-registry";
 import { StoryHopes } from "@/app/campaigns/[campaignId]/StoryHopes";
 import { SheetPersonality } from "@/app/campaigns/[campaignId]/SheetPersonality";
 import { SheetTallies } from "@/app/campaigns/[campaignId]/Tallies";
-import { classWordsAfterLevel, isSplit } from "@/lib/characters/class-words";
+import { classAndSubclassWords, isSplit } from "@/lib/characters/class-words";
 import { alignmentLabel } from "@/lib/characters/alignment-labels";
 import { contentName, subclassName } from "@/lib/content/names";
 import { resourceDisplayName, resourceGuidance } from "@/lib/srd/class-resources-fr";
@@ -225,7 +225,7 @@ export function CharacterSheetDialog({
   // hopes never reach a card.
   function shareCharacter() {
     const className = isSplit(sheet)
-      ? classWordsAfterLevel(sheet, classShown)
+      ? classAndSubclassWords(sheet, classShown, (classId, subclass) => subclassName(classId, subclass, locale))
       : `${classShown(sheet.class)}${subclassShown ? ` (${subclassShown === sheet.subclass ? titleCase(sheet.subclass) : subclassShown})` : ""}`;
     const hook = sheet.persona?.trait || sheet.backstory || "";
     // A character with no portrait shows the plate the sheet shows for them.
@@ -364,7 +364,7 @@ export function CharacterSheetDialog({
                 <p className="text-xs text-stone-400">
                   {t("Level {level}", { level: sheet.level })} {speciesShown}{" "}
                   {isSplit(sheet)
-                    ? classWordsAfterLevel(sheet, classShown)
+                    ? classAndSubclassWords(sheet, classShown, (classId, subclass) => subclassName(classId, subclass, locale))
                     : `${classShown(sheet.class)}${
                         subclassShown
                           ? ` (${subclassShown === sheet.subclass ? titleCase(sheet.subclass) : subclassShown})`

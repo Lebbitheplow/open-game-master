@@ -119,16 +119,16 @@ export function DmInitiativePanel({
     }
   }
 
-  async function clearCondition(row: NonNullable<typeof rows>[number], condition: string) {
-    const call = conditionCall(row, condition, false);
-    if (!call || busy) return;
+  // One of the GM's quick rulings on a row, sent to the route that applies it.
+  async function rule(path: "invoke" | "steady", body: object | null) {
+    if (!body || busy) return;
     setBusy(true);
     setError("");
     try {
-      const response = await fetch(`/api/campaigns/${campaignId}/dm/invoke`, {
+      const response = await fetch(`/api/campaigns/${campaignId}/dm/${path}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(call),
+        body: JSON.stringify(body),
       });
       const data = (await response.json().catch(() => ({}))) as { error?: string };
       if (!response.ok) setError(data.error ?? t("The engine refused that."));
@@ -417,7 +417,7 @@ export function DmInitiativePanel({
                   <SideBadge side={side} />
                 </span>
               ) : null}
-              {row ? <Suspense fallback={null}><TrackerStats row={row} busy={busy} onClear={(condition) => void clearCondition(row, condition)} /></Suspense> : null}
+              {row ? <Suspense fallback={null}><TrackerStats row={row} busy={busy} onClear={(condition) => void rule("invoke", conditionCall(row, condition, false))} onSteady={() => void rule("steady", { enemyId: row.enemyId })} /></Suspense> : null}
               {row && open && desk ? (
                 <Suspense fallback={null}>
                 <GmQuickActions

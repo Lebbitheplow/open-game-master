@@ -33,6 +33,7 @@ const {
   offerPriceCp,
   renderShopsForPrompt,
   restockDue,
+  SIZE_PRICE_CAP_CP,
   shiftMarkup,
   stepMoves,
   stockFromPool,
@@ -230,6 +231,51 @@ test("a curiosity shop stocks common magic items in any settlement, and nothing 
     assert.ok(apothecary.includes("Potion of Climbing"), apothecary.join(", "));
     assert.ok(!apothecary.some((name) => /periapt|almanac/i.test(name)), apothecary.join(", "));
   }
+});
+
+// The arc run of 2026-12-26 (F36): a fishing town's apothecary rolled purple
+// worm poison at 2,000 gp beside wyvern and drow poison.
+test("a rolled shelf holds nothing dearer than the place trades in, and an apothecary's holds no poison but the basic vial", () => {
+  let seed = 3;
+  const random = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  const pool = [
+    { name: "Torch", cost: "1 cp", staple: true },
+    ...[10, 40, 60, 140, 200, 700, 800, 1500, 2000].map((gp) => ({ name: `Thing at ${gp}`, cost: `${gp} gp` })),
+  ];
+  const dearest = (size) => Math.max(...stockFromPool(pool, size, random).map((line) => line.priceCp)) / 100;
+  assert.equal(dearest("hamlet"), 40);
+  assert.equal(dearest("village"), 140);
+  assert.equal(dearest("town"), 700);
+  assert.equal(dearest("city"), 2000, "a city has no ceiling");
+  assert.deepEqual(Object.keys(SIZE_PRICE_CAP_CP), ["hamlet", "village", "town", "city"]);
+  // From the pack itself, when the runner has it.
+  const apothecary = stockPool("apothecary");
+  if (apothecary.some((item) => item.name === "Antitoxin (Vial)")) {
+    const POISON = /poison|taggit|torpor|truth serum|malice|midnight tears|pale tincture|essence of ether|assassin/i;
+    assert.ok(apothecary.some((item) => /^poison, basic/i.test(item.name)), "the gear list's basic vial is still sold");
+    // Oil of Sharpening (a common potion of another book, 50 gp) may stand on
+    // a shelf; the SRD's very rare Oil of Sharpness never does, in any place.
+    for (const size of ["hamlet", "village", "town", "city"]) {
+      for (let roll = 0; roll < 40; roll += 1) {
+        const shelf = stockFromPool(apothecary, size, random);
+        assert.ok(!shelf.some((line) => line.itemName === "Oil of Sharpness"), `${size}: a very rare oil on a rolled shelf`);
+        const poisons = shelf.map((line) => line.itemName).filter((name) => POISON.test(name) && !/^poison, basic/i.test(name) && !/kit$/i.test(name));
+        assert.deepEqual(poisons, [], `${size}: the run's shelf held purple worm, wyvern and drow poison`);
+        const cap = SIZE_PRICE_CAP_CP[size];
+        assert.ok(cap === null || shelf.every((line) => line.priceCp <= cap), `${size}: ${shelf.map((line) => `${line.itemName} ${line.priceCp}`).join(", ")}`);
+      }
+    }
+    // A general store has oil for its lamps (the pack's "Lamp oil (flask)").
+    assert.ok(stockPool("general").some((item) => item.staple && /oil/i.test(item.name)), "no oil among the staples");
+  }
+});
+
+test("the prompt shows the first lines of a long shelf and says how many it leaves out, and where the whole shelf is read", () => {
+  const long = { name: "The Last Provisions", kind: "general", size: "town", markup: 1, buys: true, haggles: [], keeperName: "", stock: Array.from({ length: 15 }, (_, index) => ({ itemName: `Thing ${index + 1}`, qty: 1, priceCp: 100, note: "" })) };
+  const block = renderShopsForPrompt([long]);
+  assert.match(block, /Thing 12 x1 at 1 gp; and 3 more \(open_shop lists the whole shelf\)/);
+  assert.ok(!block.includes("Thing 13"));
+  assert.ok(!renderShopsForPrompt([{ ...long, stock: long.stock.slice(0, 12) }]).includes("more (open_shop"));
 });
 
 test("restock comes due by the clock", () => {

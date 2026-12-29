@@ -203,21 +203,23 @@ check("portrait renders are gated on imagesAvailable", () => {
 // campaign typed still counts, so a real backend's failures stay visible.
 check("the DM's maps and scene pictures are gated on imagesAvailable", () => {
   const turn = readFileSync(path.join(root, "src/lib/dm/turn.ts"), "utf8");
+  const location = readFileSync(path.join(root, "src/lib/dm/turn-location.ts"), "utf8");
+  const ending = readFileSync(path.join(root, "src/lib/dm/turn-finalize.ts"), "utf8");
   const dispatch = readFileSync(path.join(root, "src/lib/dm/invoke-dispatch.ts"), "utf8");
   const images = readFileSync(path.join(root, "src/lib/dm/images.ts"), "utf8");
   // Maps: the synchronous location handler takes the answer from its callers.
   // The answer is required, so a caller cannot forget it and queue against
   // a backend that is not there; behaviour: scripts/test-no-pictures-turn.mjs.
-  assert.match(turn, /export function handleLocationCall\([^)]*picturesAvailable: boolean[,\s)]/);
-  assert.match(turn, /mapsEnabled &&\s*picturesAvailable &&/);
+  assert.match(location, /export function handleLocationCall\([^)]*picturesAvailable: boolean[,\s)]/);
+  assert.match(location, /mapsEnabled &&\s*picturesAvailable &&/);
   assert.match(turn, /await imagesAvailable\(campaign\.settings\)\)/);
   assert.match(turn, /handleLocationCall\(campaign, locationCall\.name, rawArguments, picturesAvailable\)/);
   assert.match(dispatch, /await imagesAvailable\(campaign\.settings\)\)/);
   assert.match(dispatch, /handleLocationCall\(campaign, name, rawArguments, pictures[,)]/);
   // Scene pictures: the turn's own picture goes through the gated door, and a
   // dropped one is marked not needed so its placeholder does not outlive it.
-  assert.match(turn, /void fulfillAutoImage\(campaignId, message\.id, message\.imageRequest/);
-  assert.doesNotMatch(turn, /fulfillMessageImage\(/);
+  assert.match(ending, /void fulfillAutoImage\(campaignId, message\.id, message\.imageRequest/);
+  assert.doesNotMatch(turn + location + ending, /fulfillMessageImage\(/);
   assert.match(images, /if \(await imagesAvailable\(settings\)\) \{\s*return fulfillMessageImage\(/);
   assert.match(images, /setMessageImageRequest\(messageId, \{ \.\.\.request, needed: false \}\)/);
   // A campaign's ComfyUI address counts while the admin still names it, and
@@ -404,6 +406,18 @@ check("the server flags the GM's dominated-hero turns and the legendary cards, a
 // that asks hostOffers for it type-checks without a cast. fightInBuilding (PR
 // 786) was flagged by the server and read by the console through a cast, and
 // missing from the type.
+check("telling a secret to some waits for a host that has said it can", () => {
+  // An older host drops the characters unread and tells the whole party, so
+  // this control stays off while the host has not answered at all.
+  assert.match(source, /\n  secretToldTo: true,/);
+  assert.match(source, /\n  chapterEvents: true,/);
+  const secrets = readFileSync(path.join(root, "src/app/workshop/world/SecretsView.tsx"), "utf8");
+  assert.match(secrets, /capabilities !== null && hostOffers\(capabilities, "secretToldTo"\)/);
+  assert.match(secrets, /heroes=\{tellsSome && !secret\.partyKnows \? heroes : \[\]\}/);
+  const panel = readFileSync(path.join(root, "src/app/workshop/world/WorldForgePanel.tsx"), "utf8");
+  assert.match(panel, /atTable && hostOffers\(capabilities, "chapterEvents"\)/);
+});
+
 check("every server feature flag is in the apps' features type", () => {
   const block = /export const SERVER_FEATURES = \{([\s\S]*?)\n\}/.exec(source);
   assert.ok(block, "SERVER_FEATURES not found");
@@ -412,6 +426,14 @@ check("every server feature flag is in the apps' features type", () => {
   const client = readFileSync(path.join(root, "src/lib/use-capabilities.ts"), "utf8");
   const typed = /features\?: \{([^}]*)\}/.exec(client)?.[1] ?? "";
   assert.deepEqual(flags.filter((flag) => !typed.includes(`${flag}?: boolean`)), []);
+});
+
+check("a World Health finding is left alone only on a host that keeps the choice", () => {
+  // An older host's document has no `silences`, and drops the rows unread.
+  assert.match(source, /\n  healthSilences: true,/);
+  const panel = readFileSync(path.join(root, "src/app/workshop/world/WorldForgePanel.tsx"), "utf8");
+  assert.match(panel, /Boolean\(capabilities\) && hostOffers\(capabilities, "healthSilences"\)/);
+  assert.match(panel, /onLeave=\{keepsSilences \? leaveFinding : undefined\}/);
 });
 
 if (failures) {

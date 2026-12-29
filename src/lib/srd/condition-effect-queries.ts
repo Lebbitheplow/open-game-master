@@ -60,6 +60,38 @@ export function conditionBlocksCasting(conditions: string[]): string | null {
   return activeConditionEffects(conditions).find(({ row }) => row.noCasting)?.condition ?? null;
 }
 
+// The effect that leaves the holder its cantrips and no other spell, or null.
+export function conditionCantripsOnly(conditions: string[]): string | null {
+  return activeConditionEffects(conditions).find(({ row }) => row.cantripsOnly)?.condition ?? null;
+}
+
+// The effect that keeps the holder from the Dash action, or null.
+export function conditionBlocksDash(conditions: string[]): string | null {
+  return activeConditionEffects(conditions).find(({ row }) => row.noDash)?.condition ?? null;
+}
+
+// The effect that puts saves to keep concentration at disadvantage, or null.
+export function conditionConcentrationDisadvantage(conditions: string[]): string | null {
+  return activeConditionEffects(conditions).find(({ row }) => row.concentrationDisadvantage)?.condition ?? null;
+}
+
+// How many hit dice the holder may have spent in all: half of them while an
+// effect halves the pool, so the dice themselves are untouched when it ends.
+export function conditionHitDiceCap(conditions: string[], total: number): number {
+  return activeConditionEffects(conditions).some(({ row }) => row.halvedHitDice) ? Math.floor(total / 2) : total;
+}
+
+// The fastest pace the holder can keep, with the effect that sets it, or null.
+export function conditionPaceCap(conditions: string[]): { pace: "normal" | "slow" | "none"; condition: string } | null {
+  const order = ["none", "slow", "normal"] as const;
+  return activeConditionEffects(conditions).reduce<{ pace: "normal" | "slow" | "none"; condition: string } | null>((held, { row, condition }) => {
+    if (!row.paceCap || (held && order.indexOf(held.pace) <= order.indexOf(row.paceCap))) {
+      return held;
+    }
+    return { pace: row.paceCap, condition };
+  }, null);
+}
+
 export function conditionBlocksAttacks(conditions: string[]): string | null {
   return activeConditionEffects(conditions).find(({ row }) => row.noAttacks)?.condition ?? null;
 }

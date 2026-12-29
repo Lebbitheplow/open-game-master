@@ -100,7 +100,13 @@ export const READING_KINDS = ["spell", "monster", "feat", "race", "class", "back
 //      takes every rest's benefit (a rakshasa's claw) as the condition the
 //      rests read (time); Water Breathing's row lays the condition drowning
 //      reads. All from the rules audit of 2026-11-16, one bump over main's 15.
-export const READER_REVISION = 16;
+// 17: a monster ability's failed save reads the fatigue, strife or rattled it
+//      lays, for a table with the Level Up add-on (issue #1586).
+// 18: ten hand-written spells read differently against SRD 5.1: Eyebite,
+//      Imprisonment (its five prisons as choices), Foresight, Greater
+//      Restoration, Holy Aura, Pass without Trace, Water Breathing, Water
+//      Walk and Wind Walk, and Glibness, which had no row.
+export const READER_REVISION = 18;
 export type ReadingKind = (typeof READING_KINDS)[number];
 export type ReadingSource = "hand-written" | "parsed" | "missing";
 

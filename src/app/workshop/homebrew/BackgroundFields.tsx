@@ -9,6 +9,7 @@ import { NumberStepper } from "@/components/ui/NumberStepper";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { NumberField, TextArea, TextField, ToggleChips } from "@/app/workshop/homebrew/fields";
 import { ChipList } from "@/app/workshop/plugin/fields";
+import { useTableLanguages } from "@/components/useTableLanguages";
 import { LANGUAGES, TOOL_PROFICIENCIES } from "@/lib/workshop/pickers";
 import { SKILL_IDS } from "@/lib/homebrew/item-magic-schema";
 import { backgroundMechanics } from "@/lib/content/mechanics";
@@ -92,6 +93,7 @@ function KitList({ items, onChange }: { items: string[]; onChange: (next: string
 
 export function BackgroundFields({ data, set }: Props) {
   const t = useT();
+  const { languages } = useTableLanguages(LANGUAGES);
   // Each pick is stored in English, which every reader of a background's
   // tools knows (src/lib/srd/tool-choices.ts), and shown in the editor's
   // language: a French GM's "One type of gaming set" was stored in French,
@@ -133,7 +135,7 @@ export function BackgroundFields({ data, set }: Props) {
         </div>
         <div className="space-y-1.5 text-sm">
           <SectionHead title={t("Languages")} glyph="system-lore" className="mb-1" />
-          <ChipList items={grants.knownLanguages} onChange={(knownLanguages) => put({ knownLanguages })} options={LANGUAGES} labelFor={(value) => workshopChoiceLabel(value, LANGUAGES, t.locale)} prompt={t("Add a language")} max={6} />
+          <ChipList items={grants.knownLanguages} onChange={(knownLanguages) => put({ knownLanguages })} options={languages} labelFor={(value) => workshopChoiceLabel(value, LANGUAGES, t.locale)} prompt={t("Add a language")} max={6} />
           <span className="flex items-center gap-2 text-[11px] text-stone-400">
             {t("Plus")}
             <NumberStepper size="sm" label={t("Languages of the player's choice")} value={grants.languages} min={0} max={8} onChange={(languages) => put({ languages })} />

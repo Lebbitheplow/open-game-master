@@ -33,6 +33,7 @@ const WHERE_KEYS: Partial<Record<HomebrewKind, string>> = {
   spell: "in the spell lists of the classes it names",
   item: "in starting gear, shops and inventories",
   hazard: "to the traps, hazards and afflictions a GM sets at the table",
+  language: "wherever a character or a creature takes a language",
 };
 
 const WHERE: Partial<Record<HomebrewKind, string>> = {
@@ -43,6 +44,7 @@ const WHERE: Partial<Record<HomebrewKind, string>> = {
   spell: "in the spell lists of the classes it names",
   item: "in starting gear, shops and inventories",
   hazard: "to the traps, hazards and afflictions a GM sets at the table",
+  language: "wherever a character or a creature takes a language",
 };
 
 // English-pinned, for wherever the stored data quotes it back.

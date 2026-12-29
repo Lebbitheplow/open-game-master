@@ -1,6 +1,6 @@
 // character_sheets was created with UNIQUE (campaign_id, user_id), which a
 // table that allows several characters per player cannot live with. The
-// schema rebuilds the table without it (src/lib/db/core.ts
+// schema rebuilds the table without it (src/lib/db/schema/rebuilds.ts
 // rebuildCharacterSheets). This file holds that upgrade to three promises:
 // a database made by the old schema comes through with every row exactly as
 // it was stored, running the upgrade again changes nothing, and the second

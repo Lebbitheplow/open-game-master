@@ -51,6 +51,7 @@ import { useShare } from "@/components/share/useShare";
 import { useShareCampaign } from "@/components/share/share-context";
 import { selectedTextIn, shareAction } from "@/components/share/share-action";
 import { passageCard } from "@/lib/share/specs-logic";
+import { wasStreamed } from "@/app/campaigns/[campaignId]/liveStore";
 import { TranslationNote, dropSelection, useShownWords } from "@/app/campaigns/[campaignId]/translated-words";
 
 // A right-click on the prose opens the passage's menu, but a long press must
@@ -151,6 +152,9 @@ export const MessageItem = memo(function MessageItem({
   // Local to the row: only one narration is ever being corrected at a time,
   // and the draft should not survive the row unmounting.
   const [editing, setEditing] = useState(false);
+  // Its words were on screen as they streamed: the row stands in the draft's
+  // place, with no entrance of its own over words being read.
+  const [streamed] = useState(() => wasStreamed(message.id));
   // Stays true until the audio lands, at which point the replay button takes
   // this one's place; cleared early only when the render actually failed.
   const [narrating, setNarrating] = useState(false);
@@ -378,7 +382,8 @@ export const MessageItem = memo(function MessageItem({
           label: speakerName,
           spec: passageCard({
             t,
-            text: selectedTextIn(bodyRef.current) || shown.text,
+            // A card holds what the whole table may read.
+            text: (shown.open === shown.text && selectedTextIn(bodyRef.current)) || shown.open,
             speaker: speakerName,
             portraitUrl,
             pictureUrl,
@@ -411,7 +416,7 @@ export const MessageItem = memo(function MessageItem({
     const title = message.speaker ? t("{name}, through the GM", { name: message.speaker.name }) : t("Game Master");
     return (
       <div
-        className="session-dm group animate-fade-up"
+        className={cn("session-dm group", !streamed && "animate-fade-up")}
         onPointerDownCapture={(event) => {
           // React events cross portals: a press on a row of the open menu
           // arrives here too, after the selection is already gone.

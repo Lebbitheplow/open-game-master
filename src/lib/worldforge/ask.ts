@@ -1,8 +1,11 @@
 import { typeFor, type Canon, type WorldDoc } from "./model.ts";
 import { fieldLines } from "./time.ts";
 import { canonLegend, canonRank, canonTag, eventLine, secretStanding } from "./canon.ts";
+import { secretReach } from "./secret-reach.ts";
 import { accountOf } from "./account.ts";
+import { sayNote } from "./say.ts";
 import { mentionSegments } from "./text.ts";
+import { entryLinks } from "./web.ts";
 import { CITATION, citationNumbers, omittedLine, partWords, type AskOmitted, type AskPart } from "./ask-words.ts";
 import type { DigestEntity } from "./forge.ts";
 import { splitPassages } from "../dm/passage.ts";
@@ -62,34 +65,95 @@ export const ASK_BUDGET = 12_000;
 export const ASK_PASSAGES = 30;
 const EVENT_CLIP = 600;
 const OMITTED_NAMES = 6;
+// How many links one entry's card names, its own first; the rest are counted.
+export const ASK_CARD_TIES = 20;
 
 type Candidate = Omit<AskPassage, "n" | "matched"> & { id: string; at0: number; haystack: string; entity: number };
 
 const flat = (text: string) => text.replace(/\s+/g, " ").trim();
 
-function candidatesOf(doc: WorldDoc, entities: DigestEntity[]): Candidate[] {
+// An entry's links for its card, read as its page reads them (web.ts
+// entryLinks): its own, the ones added from the other end whose words have a
+// mirror, turned round, and then the other ends' links with no mirror, as
+// sentences that end on this entry. The card used to list only the links
+// that start from the entry. "member of", "lives in" and "worships" start
+// from the person, so a faction's card named no member, a town's nobody who
+// lives there and a god's no worshipper, and Ask answered that the world
+// did not say. A link's rank is said with it, as the storyteller's prompt
+// says it. Past ASK_CARD_TIES the rest are counted, not dropped unsaid.
+// `links` are the ones that touch the entry (linksByEnd), in the world's order.
+function cardTies(
+  entity: DigestEntity,
+  links: WorldDoc["links"],
+  nameOf: ReadonlyMap<string, string>,
+  tagOf: ReadonlyMap<string, string>,
+): { own: string; told: string; more: number } {
+  const { rows, told } = entryLinks(entity.ref, links, (ref) => nameOf.has(ref));
+  let room = ASK_CARD_TIES;
+  let more = 0;
+  const end = (link: WorldDoc["links"][number], other: string) =>
+    `${nameOf.get(other)}${tagOf.get(other)}${link.rank ? ` (${link.rank})` : ""}${link.veracity === "hidden" ? " (hidden)" : link.veracity === "believed" ? " (believed, untrue)" : ""}`;
+  // The ends that still fit, in order; the others only counted.
+  const fitted = <Item,>(items: Item[], say: (item: Item) => string): string => {
+    const said = items.slice(0, room).map(say);
+    room -= said.length;
+    more += items.length - said.length;
+    return said.join(", ");
+  };
+  const own = rows
+    .map((row) => ({ label: row.label, ends: fitted(row.links, ({ link, other }) => end(link, other)) }))
+    .filter((row) => row.ends)
+    .map((row) => `${row.label} ${row.ends}`)
+    .join("; ");
+  const byLabel = new Map<string, WorldDoc["links"]>();
+  for (const link of told) byLabel.set(link.label, [...(byLabel.get(link.label) ?? []), link]);
+  const theirs = [...byLabel]
+    .map(([label, group]) => ({ label, ends: fitted(group, (link) => end(link, link.from)) }))
+    .filter((row) => row.ends)
+    .map((row) => `${row.ends} ${row.label} ${entity.name}`)
+    .join("; ");
+  return { own, told: theirs, more };
+}
+
+// Every link under each of its two ends, read once, so a world at its caps
+// (4,000 entries, 8,000 links) is not read through again for every card.
+function linksByEnd(links: WorldDoc["links"]): Map<string, WorldDoc["links"]> {
+  const at = new Map<string, WorldDoc["links"]>();
+  const put = (ref: string, link: WorldDoc["links"][number]) => {
+    const list = at.get(ref);
+    if (list) list.push(link);
+    else at.set(ref, [link]);
+  };
+  for (const link of links) {
+    put(link.from, link);
+    if (link.to !== link.from) put(link.to, link);
+  }
+  return at;
+}
+
+function candidatesOf(doc: WorldDoc, entities: DigestEntity[], heroes: ReadonlyMap<string, string>): Candidate[] {
   const out: Candidate[] = [];
   // Settled entries first, so a tie in score goes to canon.
   const order = [...entities].sort((a, b) => canonRank(a.entry.canon) - canonRank(b.entry.canon));
   const nameOf = new Map(entities.map((entity) => [entity.ref, entity.name]));
   const tagOf = new Map(entities.map((entity) => [entity.ref, canonTag(entity.entry.canon)]));
   const push = (candidate: Omit<Candidate, "id" | "at0">) => out.push({ ...candidate, id: String(out.length), at0: out.length });
+  const linksAt = linksByEnd(doc.links);
   order.forEach((entity, index) => {
     const type = typeFor(doc, entity.shelf, entity.entry.typeId);
     const handles = [entity.name, ...entity.aliases, ...entity.entry.aliases].join(" ");
     const base = { ref: entity.ref, name: entity.name, typeName: type.name, canon: entity.entry.canon, entity: index };
     const fields = fieldLines(type, entity.entry, doc.calendars, true).map(({ def, text }) => `${def.name}: ${text}`).join("; ");
-    const ties = doc.links
-      .filter((link) => link.from === entity.ref && nameOf.has(link.to))
-      .map((link) => `${link.label} ${nameOf.get(link.to)}${tagOf.get(link.to)}${link.veracity === "hidden" ? " (hidden)" : link.veracity === "believed" ? " (believed, untrue)" : ""}`)
-      .slice(0, 8)
-      .join("; ");
+    const ties = cardTies(entity, linksAt.get(entity.ref) ?? [], nameOf, tagOf);
     const account = accountOf(entity);
     const facts = [
       entity.aliases.length ? `Also called ${entity.aliases.join(", ")}.` : "",
+      sayNote(entity.entry) ? `The name is ${sayNote(entity.entry)}.` : "",
       account === entity.tagline ? "" : flat(entity.tagline),
       fields ? `Facts: ${fields}.` : "",
-      ties ? `Ties: ${ties}.` : "",
+      ties.own ? `Ties: ${ties.own}.` : "",
+      ties.told ? `From other entries: ${ties.told}.` : "",
+      ties.more ? `(${ties.more} more ${ties.more === 1 ? "link is" : "links are"} not listed.)` : "",
     ]
       .filter(Boolean)
       .join(" ");
@@ -122,7 +186,7 @@ function candidatesOf(doc: WorldDoc, entities: DigestEntity[]): Candidate[] {
   for (const secret of doc.secrets) {
     const about = nameOf.get(secret.subject) ?? "";
     const knowers = secret.knownBy.map((ref) => nameOf.get(ref)).filter(Boolean).join(", ");
-    const text = `${secretStanding(secret)}.${secret.notes ? ` ${flat(secret.notes)}` : ""}${knowers ? ` Kept by ${knowers}.` : ""}`;
+    const text = `${secretStanding(secret, (id) => heroes.get(id) ?? "")}.${secret.notes ? ` ${flat(secret.notes)}` : ""}${knowers ? ` Kept by ${knowers}.` : ""}`;
     push({
       ref: about ? secret.subject : "",
       name: secret.title,
@@ -131,7 +195,7 @@ function candidatesOf(doc: WorldDoc, entities: DigestEntity[]): Candidate[] {
       at: 1,
       of: 1,
       canon: "canon",
-      dmOnly: !secret.partyKnows,
+      dmOnly: secretReach(secret) !== "party",
       text,
       haystack: `${secret.title} ${about} ${secret.notes} ${knowers}`,
       entity: -1,
@@ -152,8 +216,11 @@ export function askPassages(
   language: TableLanguage,
   budget = ASK_BUDGET,
   max = ASK_PASSAGES,
+  // The table's player characters by id, to name the ones a secret was told
+  // to. A workshop has none.
+  heroes: ReadonlyMap<string, string> = new Map(),
 ): AskRetrieval {
-  const candidates = candidatesOf(doc, entities);
+  const candidates = candidatesOf(doc, entities, heroes);
   const idf = computeIdf(candidates.map((candidate) => candidate.haystack), language);
   const scored = candidates.map((candidate) => ({ id: candidate.id, lexical: lexicalScore(question, candidate.haystack, idf, language), similarity: null }));
   const byId = new Map(candidates.map((candidate) => [candidate.id, candidate]));

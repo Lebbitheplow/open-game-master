@@ -408,7 +408,7 @@ export default function CatalogBrowser({
                     </ul>
                     {loaded[cacheKey]?.truncated ? (
                       <p className="px-1 pt-1 text-sm text-stone-500">
-                        Showing the first {rows.length}. Search by name above for the rest.
+                        {t("Showing the first {count}. Search by name above for the rest.", { count: rows.length })}
                       </p>
                     ) : null}
                   </div>

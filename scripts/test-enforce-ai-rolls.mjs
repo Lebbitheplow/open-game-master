@@ -47,13 +47,17 @@ function modelRolls(world, args, toolCallId = "call_1") {
 const rolls = (world) => listRecentRolls(world.campaignId, 100);
 
 await test("the turn loop rolls through the shared request_roll and rolls nothing itself", () => {
-  const source = fs.readFileSync(new URL("../src/lib/dm/turn.ts", import.meta.url), "utf8");
+  // The loop and the modules it is made of (turn-resolve.ts carries a call out).
+  const dir = new URL("../src/lib/dm/", import.meta.url);
+  const source = ["turn", "turn-resolve", "turn-casts", "turn-cards", "turn-roll-answers", "turn-location", "turn-player-tools", "turn-open", "turn-finalize", "turn-tools", "turn-context", "turn-encounter-state"]
+    .map((name) => fs.readFileSync(new URL(`${name}.ts`, dir), "utf8"))
+    .join("\n");
   assert.match(source, /handleRequestRoll\(/);
   // The loop resolves a reply's calls in model order (resolveModelCall), and a
   // parked roll still remembers the call it answers.
   assert.match(source, /toolCallId: toolCall\.id \?\? null/);
   for (const own of ["rollExpression(", "insertRoll(", "createPendingRoll(", "resolveRollExpression("]) {
-    assert.ok(!source.includes(own), `turn.ts still calls ${own}`);
+    assert.ok(!source.includes(own), `the turn loop still calls ${own}`);
   }
 });
 

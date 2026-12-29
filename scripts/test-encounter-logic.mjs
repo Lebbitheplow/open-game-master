@@ -5,7 +5,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { buildOrder, advanceOrder, critDamageExpression, enemyDamageMath, nameArrivals, numberDuplicates, pickEnemyTarget, resolveEncounterOutcome, spliceIntoOrder } = await import(
+const { buildOrder, advanceOrder, critDamageExpression, enemyDamageMath, nameArrivals, numberDuplicates, resolveEncounterOutcome, spliceIntoOrder } = await import(
   "../src/lib/dm/encounter-logic.ts"
 );
 
@@ -171,32 +171,6 @@ test("nameArrivals numbers a kind as one run, however its members arrived", () =
   assert.deepEqual(nameArrivals(["Gutter Punk 1"], ["gutter punk"]).names, ["Gutter Punk 2"]);
   // Somebody else's arrival never renames a bystander.
   assert.deepEqual(nameArrivals(["Hunter"], ["Bear"]), { names: ["Bear"], renames: [] });
-});
-
-test("pickEnemyTarget prefers nearest, then lowest AC", () => {
-  const candidates = [
-    { characterId: "far", ac: 10, position: { x: 9, y: 9 } },
-    { characterId: "near", ac: 18, position: { x: 1, y: 1 } },
-  ];
-  assert.equal(pickEnemyTarget({ x: 0, y: 0 }, candidates), "near");
-  assert.equal(
-    pickEnemyTarget({ x: 0, y: 0 }, [
-      { characterId: "a", ac: 16, position: { x: 2, y: 2 } },
-      { characterId: "b", ac: 12, position: { x: 2, y: 0 } },
-    ]),
-    "b",
-  );
-});
-
-test("pickEnemyTarget without positions falls back to lowest AC", () => {
-  assert.equal(
-    pickEnemyTarget(null, [
-      { characterId: "tank", ac: 19, position: null },
-      { characterId: "wizard", ac: 11, position: null },
-    ]),
-    "wizard",
-  );
-  assert.equal(pickEnemyTarget(null, []), null);
 });
 
 test("resolveEncounterOutcome: a sent outcome stands", () => {

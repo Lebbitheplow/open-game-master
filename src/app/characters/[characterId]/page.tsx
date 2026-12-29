@@ -17,7 +17,7 @@ import { useShare } from "@/components/share/useShare";
 import { characterCard } from "@/lib/share/specs-logic";
 import { characterPlaceholder } from "@/lib/placeholders";
 import { useLocale, useT } from "@/lib/locale";
-import { contentName } from "@/lib/content/names";
+import { contentName, subclassName } from "@/lib/content/names";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
 import { CharacterPortrait, ui } from "@/lib/ui";
 import { hostOffers, offersImages, useCapabilities } from "@/lib/use-capabilities";
@@ -32,7 +32,7 @@ import { registerPackClasses, type PackClassTable } from "@/lib/classes/pack-cla
 import { registerBrowserSpecies } from "@/lib/srd/race-id";
 import { CharacterLoadProblem } from "./CharacterLoadProblem";
 import { loadCharacterAnswer, type CharacterLoadFailure } from "./edit/load-character";
-import { classWordsAfterLevel } from "@/lib/characters/class-words";
+import { classAndSubclassWords, isSplit } from "@/lib/characters/class-words";
 import type { WorkshopClass } from "@/lib/homebrew/class-data";
 
 // Where this character is playing; see src/lib/db/characters.ts.
@@ -305,6 +305,16 @@ export default function CharacterDetailPage({
   }
 
   const sheet = character.sheet;
+  // Each class with its own subclass, and on a split its own levels.
+  const calling = classAndSubclassWords(
+    { ...character, classes: sheet?.classes },
+    (id) => workshopClassName(id) ?? contentName("classes", titleCase(id), locale),
+    (classId, subclass) => subclassName(classId, subclass, locale),
+  );
+  // The level-up sheet asks a character of several classes which one takes
+  // the level (issue 1589). A host older than a split made in the library
+  // is not asked to save one.
+  const levelsUp = character.level < 20 && (!isSplit({ classes: sheet?.classes }) || hostOffers(capabilities, "builderMulticlass"));
 
   // Everything but the primary action, once, for the kebab and for the
   // right-click or long press on the header. Each hint is the sentence the
@@ -321,9 +331,7 @@ export default function CharacterDetailPage({
           name: character.name,
           level: character.level,
           species: contentName("species", character.raceLabel ?? titleCase(character.race), locale),
-          className: `${classWordsAfterLevel({ ...character, classes: character.sheet?.classes }, (id) =>
-            workshopClassName(id) ?? contentName("classes", titleCase(id), locale),
-          )}${character.subclass ? ` (${character.subclass})` : ""}`,
+          className: calling,
           background: character.background ? contentName("backgrounds", character.backgroundLabel ?? titleCase(character.background), locale) : undefined,
           portraitUrl,
           hook: sheet.persona?.trait || sheet.backstory || "",
@@ -484,10 +492,7 @@ export default function CharacterDetailPage({
                 {t("Level {level}", { level: character.level })}
               </span>
               {contentName("species", character.raceLabel ?? titleCase(character.race), locale)}{" "}
-              {classWordsAfterLevel({ ...character, classes: character.sheet?.classes }, (id) =>
-                workshopClassName(id) ?? contentName("classes", titleCase(id), locale),
-              )}
-              {character.subclass ? ` (${character.subclass})` : ""}
+              {calling}
               {character.background
                 ? ` · ${contentName("backgrounds", character.backgroundLabel ?? titleCase(character.background), locale)}`
                 : ""}
@@ -534,10 +539,8 @@ export default function CharacterDetailPage({
           </button>
           {/* Levelling is the change made most often; it opens the level-up
               sheet (backlog F7), only what the next level brings, instead of
-              making the player find the level field.
-              A multiclass split levels at a table, where the class is
-              chosen. */}
-          {character.level < 20 && (character.sheet?.classes ?? []).length <= 1 ? (
+              making the player find the level field. */}
+          {levelsUp ? (
             <Link
               href={`/characters/${characterId}/edit?levelUp=1`}
               className={cn(ui.btnSecondary, "order-3 min-w-0 flex-1 basis-[calc(50%-0.25rem)] sm:order-none sm:flex-none sm:basis-auto")}

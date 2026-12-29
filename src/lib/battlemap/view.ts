@@ -1,4 +1,5 @@
 import { boardPcStyles } from "@/lib/addons/pc-styles";
+import { conditionTruesightFeet } from "@/lib/srd/condition-effect-queries";
 import { formSenses } from "@/lib/srd/mt-srd-form-senses";
 import { visibleWalk } from "@/lib/battlemap/confirmed-walk";
 import { speedCannotBeReduced } from "@/lib/srd/genre-b-post-apocalyptic";
@@ -14,7 +15,7 @@ import { effectiveAmbient } from "@/lib/battlemap/daylight";
 import { weatherObscurementTiles } from "@/lib/srd/weather";
 import { listEffects } from "@/lib/db/active-effects";
 import { applyField, resolveField } from "@/lib/dm/effects-logic";
-import { getActiveBoard, getActiveEncounter, getEnemy, listEnemies, type Encounter, type EncounterEnemy, orderEntryId } from "@/lib/db/encounters";
+import { getActiveBoard, getActiveEncounter, getEnemy, listEnemies, type Encounter, orderEntryId } from "@/lib/db/encounters";
 import { listDroppedItems } from "@/lib/db/dropped-items";
 import { characterFootprint, spaceOf, tilesApart, tokenFootprint } from "@/lib/dm/board-reach";
 import { ownZoneFeet } from "@/lib/dm/zone-reach";
@@ -58,9 +59,6 @@ import { crawlingTraits, flyingSpeedOf, tileIndex, withBrink, type BattleToken, 
 import { itemSpeeds } from "@/lib/srd/magic-items";
 import { drawingsFor, labelsFor } from "@/lib/battlemap/scene";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { projectIntents } from "@/lib/dm/intent";
-import { enemyMoveBudget } from "@/lib/dm/enemy-speed";
-import { enemyActedThisRound } from "@/lib/dm/can-act";
 import { namesLookup } from "@/lib/battlemap/condition-notes";
 import { characterHealthWord, characterStageRows, enemyStageRows } from "@/lib/battlemap/view-stage";
 import { ownSquareFacts, targetEdges, targetSight } from "@/lib/battlemap/view-tactics";
@@ -70,8 +68,10 @@ import { viewZones } from "@/lib/dm/zone-view";
 import { addSilenceChips, movesProne, viewerMoves } from "@/lib/battlemap/view-moves";
 import { windStepOn } from "@/lib/dm/jump-reach";
 import { undoableMove, undoOffer } from "@/lib/battlemap/move-undo";
-import { knownTerrain, shownTerrain } from "@/lib/battlemap/unseen";
+import { knownTerrain, shownTerrain, stepsInto } from "@/lib/battlemap/unseen";
 import { partyFinds } from "@/lib/battlemap/view-unseen";
+import { partyLeaderFacts } from "@/lib/dm/leader-side";
+import { viewIntents } from "@/lib/battlemap/view-intents";
 import { viewParts } from "@/lib/battlemap/view-parts";
 import type { AuraTone, PlayerMapView } from "@/lib/battlemap/view-types";
 import { ENEMY_TURN_NAME, turnOwner } from "@/lib/dm/turn-owner";
@@ -134,8 +134,17 @@ export function sheetDarkvisionTiles(sheet: CharacterSheet): number {
 }
 
 // Every sense a character has, from race and feature names (Blind Fighting,
-// Devil's Sight, Ghostly Gaze, a homebrew "blindsight 30 ft" feature).
+// Devil's Sight, Ghostly Gaze, a homebrew "blindsight 30 ft" feature), and
+// the truesight a spell on them gives (True Seeing), which an attack and a
+// check already saw by (attack-light.ts characterSenses) while the fog of
+// war hid the dark from it. A worn form keeps the spell's too.
 export function sheetSenses(sheet: CharacterSheet): Senses {
+  const seeing = Math.floor(conditionTruesightFeet(sheet.conditions ?? []) / 5);
+  const own = ownSenses(sheet);
+  return seeing > own.truesight ? { ...own, truesight: seeing } : own;
+}
+
+function ownSenses(sheet: CharacterSheet): Senses {
   const worn = formSenses(sheet);
   if (worn) {
     return worn;
@@ -246,15 +255,6 @@ export function pcMoveBudget(
     : fullTiles;
   // Carried on an independent mount, no square is theirs to walk to.
   return { speed, tiles: carried ? 0 : Math.max(0, tiles), fullTiles };
-}
-
-// The squares an enemy's next walk allows, for the board's guess at what it
-// does (src/lib/dm/intent.ts), from the count its walks use: what is left of
-// its turn while its action is still to come, its speed once the action is
-// spent and its next walk is next round's.
-function intentMoveTiles(encounter: Encounter, enemy: EncounterEnemy, token: BattleToken): number {
-  const budget = enemyMoveBudget(encounter, enemy, token);
-  return enemyActedThisRound(encounter, enemy.id) ? budget.speedTiles : budget.tilesLeft;
 }
 
 // The board on the table, fight or scene. Only the map layer asks this
@@ -410,6 +410,12 @@ export function buildPlayerMapView(
   // Sides (src/lib/dm/combatant.ts): who is an ally of this viewer, and the
   // rim of a creature fighting on the side its kind does not.
   const sides = tokenSides(encounter);
+  // Who leads the enemy, as the party knows it (leader-side.ts): the fight's
+  // own list says the same of the same rows (encounter-view.ts).
+  const led =
+    encounter.status === "active" && encounter.kind !== "scene"
+      ? partyLeaderFacts(encounter, [...enemiesById.values()], new Set(tokens.filter((token) => token.hidden).map((token) => token.refId)))
+      : null;
   const viewerSide = sheet ? sides({ kind: "pc", refId: sheet.id }) : "party";
   // Who a figure is, for its flat face and a 3D view's model, read after the
   // filter below so a figure a viewer may not see carries nothing to them
@@ -477,6 +483,8 @@ export function buildPlayerMapView(
       stamp: token.stamp ?? "",
       ...lookOf(token),
       ...offSide(token, sides(token)),
+      ...(token.kind === "enemy" && led?.leaderId === token.refId && (gmSees || led.known) ? { leader: true as const } : {}),
+      ...(token.kind === "enemy" && led?.leaderId === token.refId && gmSees && !led.known ? { leaderUnfound: true as const } : {}),
     }));
 
   // Reachable tiles for click-to-move, only when the player may move now.
@@ -503,14 +511,15 @@ export function buildPlayerMapView(
       // The same passage the move route allows (src/lib/battlemap/passage.ts).
       const traits = withZoneSteps(pcMoveTraits({ width: map.width, theme: map.theme, drawnTerrain: map.drawnTerrain, tokens, mover: myToken, sheet, footprintOf: footprintLookup(enemiesById), enemySize: (refId) => enemiesById.get(refId)?.stats.size, sideOf: tokenSides(encounter), anyGround: crossesAnyGround(encounter, sheet) }), map, "pc");
       // Lit on the ground the party knows, with one step off the edge onto
-      // what looks like the drop, as the move route takes the walk.
+      // what looks like the drop, as the move route takes the walk, and one
+      // step into what this character has not explored (unseen.ts stepsInto).
       const reach = (limit: number, moveTraits: typeof traits) =>
         [...reachableTiles(knownGround, map.width, map.height, occupied, myToken, limit, characterFootprint(sheet.id), myToken.movement === "fly", withBrink(moveTraits)).entries()];
-      const costs = reach(budgetLeft, traits);
+      const costs = stepsInto(explored, map.width, map.height, reach(budgetLeft, traits));
       // A prone character's crawl, every square one extra, priced on the
       // movement in hand as the move route prices it (SRD 5.1, Being Prone).
       const scene = encounter.kind === "scene";
-      const crawlCosts = movesProne(sheet, scene) ? reach(budget.fullTiles, crawlingTraits(traits)) : undefined;
+      const crawlCosts = movesProne(sheet, scene) ? stepsInto(explored, map.width, map.height, reach(budget.fullTiles, crawlingTraits(traits))) : undefined;
       // What the move route will charge for each square, and what the move
       // may carry this turn (src/lib/battlemap/view-moves.ts).
       ({ reachable, reachableCost, moves } = viewerMoves({
@@ -663,26 +672,17 @@ export function buildPlayerMapView(
   const intentOn =
     encounter.kind === "fight" &&
     getCampaignById(campaignId)?.gameSettings.enemyIntent !== false;
+  const footprintOfToken = footprintLookup(enemiesById);
   const intents = intentOn
-    ? projectIntents({
-        round: encounter.round,
-        declared: encounter.intents,
-        enemies: tokens.flatMap((token) => {
-          const enemy = token.kind === "enemy" ? enemiesById.get(token.refId) : undefined;
-          return enemy && enemy.status === "alive"
-            ? [{ id: enemy.id, stats: enemy.stats, conditions: enemy.conditions, token, moveTiles: intentMoveTiles(encounter, enemy, token), broken: enemy.broken === true }]
-            : [];
-        }),
-        pcTokens: tokens
-          .filter((token) => token.kind === "pc")
-          .map((token) => ({
-            id: token.id,
-            refId: token.refId,
-            x: token.x,
-            y: token.y,
-            hidden: token.hidden,
-            down: (sheetsById.get(token.refId)?.currentHp ?? 1) <= 0,
-          })),
+    ? viewIntents({
+        campaignId,
+        encounter,
+        map,
+        tokens,
+        enemiesById,
+        sheetsById,
+        footprintOf: footprintOfToken,
+        occupiedBy: (mover) => occupiedTiles(map, tokens, mover, footprintOfToken),
         shownTokenIds: shownIds,
         enemyNumbers: gmSees || options.enemyNumbers === true,
       })

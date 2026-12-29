@@ -12,6 +12,13 @@ process.env.ENEMY_HIT_POINTS ??= "average";
 // Nor a morale save when a side is losing (src/lib/dm/morale.ts), for the
 // same reason: its dice, and the attack a creature that ran no longer makes.
 process.env.ENEMY_MORALE ??= "steady";
+// Nor the embedding model: the first lore entry saved began a download into
+// the suite's scratch directory, and one still running when the suite removed
+// that directory failed the whole run. Keyword search stands in, as it does
+// on a server that cannot run the model. The suites about the embedder put
+// their own here.
+globalThis.__odmEmbedderPromise ??= Promise.reject(new Error("No embedding model in the test run."));
+globalThis.__odmEmbedderPromise.catch(() => undefined);
 
 const root = process.env.ODM_TEST_RUN_ROOT;
 if (root) {

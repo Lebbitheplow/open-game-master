@@ -65,6 +65,7 @@ import { DM_TOUR, DM_TOUR_ID, FIRST_TURN_TOUR, PLAYER_TOUR, PLAYER_TOUR_ID } fro
 import { finishTour, useTourFinished } from "@/lib/tours/tour-store";
 import { Composer, type InputKind } from "@/app/campaigns/[campaignId]/Composer";
 import { composerGate } from "@/app/campaigns/[campaignId]/composerGate";
+import { ASIDE_MAX_CHARS } from "@/lib/dm/fight-aside-logic";
 import { DiceOverlay, type OverlayRoll } from "@/app/campaigns/[campaignId]/DiceOverlay";
 import { secretAudience } from "@/lib/dice/secret-audience";
 import { diceChoiceLabel, dicePatchBody } from "@/lib/dice/dice-choice-words";
@@ -102,6 +103,7 @@ import { ScareFlash } from "@/components/ScareFlash";
 import type { SoundSteering } from "@/app/campaigns/[campaignId]/SoundPanel";
 import type { CampaignState } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import { GmDeskProvider, type GmDesk } from "@/app/campaigns/[campaignId]/GmDesk";
+import { TurnAnsweringProvider, answeringCharacter } from "@/app/campaigns/[campaignId]/TurnAnswering";
 import { scaresOn } from "@/lib/dm/scare-logic";
 import { InitiativeRibbon, PartyRail, QuestGlance, RollToast, SceneBackdrop, TabletopChronicle } from "@/app/campaigns/[campaignId]/CinematicParts";
 import { sceneWithWords } from "@/app/campaigns/[campaignId]/ElsewhereBadge";
@@ -112,8 +114,10 @@ import {
 } from "@/app/campaigns/[campaignId]/NarrationFailureBanner";
 import { AudioWaitingBanner } from "@/app/campaigns/[campaignId]/AudioWaitingBanner";
 import { EmbeddingLanguageBanner } from "@/app/campaigns/[campaignId]/EmbeddingLanguageBanner";
+import { StoryEndingBanner } from "@/app/campaigns/[campaignId]/StoryEndingBanner";
 import { revealSettingsRow } from "@/app/campaigns/[campaignId]/reveal-settings-row";
 import { seesEmbeddingWarning } from "@/lib/embedding-language-logic";
+import { readingKey } from "@/lib/language/understands-logic";
 import { useEmbeddingWarning } from "@/lib/use-embedding-warning";
 import { turnCharacterId, turnFromEncounter, turnHudBudget } from "@/lib/battlemap/hand-table";
 
@@ -309,6 +313,9 @@ export function SessionView({
   const turnChime = useTurnChime();
   const { campaign, me, sheets, messages, pendingRolls, auditLog, levelUps, locations, dmStatus, caps } =
     state;
+  // The hero whose own move the GM is still answering: their End turn waits
+  // (TurnAnswering.tsx).
+  const turnAnswering = useMemo(() => answeringCharacter(messages, dmStatus, state.encounter), [messages, dmStatus, state.encounter]);
   // The unsent line survives the builder opened over the table, which draws
   // in the table's place and unmounts it (composer-draft.ts).
   const [input, setInput] = useState(() => heldDraft(campaign?.id ?? "", me?.id ?? ""));
@@ -695,6 +702,7 @@ export function SessionView({
             sheets,
             variantRules: {
               supplies: campaign?.gameSettings?.variantRules?.supplies ?? false,
+              levelUp: campaign?.gameSettings?.levelUp ?? false,
               popScares: campaign?.settings ? scaresOn(campaign.settings, campaign.gameSettings?.safety?.boundaries) : false,
             },
             tableTimer: state.tableTimer,
@@ -804,11 +812,20 @@ export function SessionView({
   const silenced = muted || ended;
   const silencedPlaceholder = ended ? t("This campaign has ended. The story stays here to read.") : t("The party lead has muted you at this table.");
   const enemyTurns = state.encounter?.enemyTurns === true;
+  // A short line out of turn (fight-aside-logic.ts): from a host that takes
+  // it, for a player whose own hero stands in the fight.
+  const asideOffered =
+    hostOffers(capabilities, "fightAside") &&
+    Boolean(mySheet && mySheet.currentHp > 0 && state.encounter?.orderReady && state.encounter.order.some((entry) => entry.id === mySheet.id));
   const gate = useMemo(
     () =>
-      composerGate(t, { floor, sheets, meUserId: meId, kind, myName, leadPrivate, openingNarrationPlaying, enemyTurns, playsTurn: gmPlaysTurn, actingId: actingSheet?.id }),
-    [t, floor, sheets, meId, kind, myName, leadPrivate, openingNarrationPlaying, enemyTurns, gmPlaysTurn, actingSheet?.id],
+      composerGate(t, { floor, sheets, meUserId: meId, kind, myName, leadPrivate, openingNarrationPlaying, enemyTurns, playsTurn: gmPlaysTurn, actingId: actingSheet?.id, aside: asideOffered }),
+    [t, floor, sheets, meId, kind, myName, leadPrivate, openingNarrationPlaying, enemyTurns, gmPlaysTurn, actingSheet?.id, asideOffered],
   );
+  // What the box may hold now. A line said out of turn is a short one, and
+  // the box says so before the send, as it says every mode's limit (issue
+  // 207): the route's refusal came only after a long line was written.
+  const lineLimit = gate.asideOpen ? Math.min(ASIDE_MAX_CHARS, composerLimit(kind, leadPrivate)) : composerLimit(kind, leadPrivate);
   // A mid-game joiner without a character is gated to creation first. The DM
   // runs no character, so the gate must never catch them.
   const needsCharacter = caps.needsCharacter && !mySheet && campaign?.status === "active";
@@ -1008,7 +1025,7 @@ export function SessionView({
       event.preventDefault();
       const content = input.trim();
       // Over the mode's limit the box says so and keeps the draft (issue 207).
-      if (!content || sending || gate.inputBlocked || silenced || textLength(content) > composerLimit(kind, leadPrivate)) {
+      if (!content || sending || gate.inputBlocked || silenced || textLength(content) > lineLimit) {
         return;
       }
       setSending(true);
@@ -1066,7 +1083,7 @@ export function SessionView({
         setSending(false);
       }
     },
-    [campaignId, input, sending, gate.inputBlocked, silenced, kind, leadPrivate, speaker, mySheet, actingSheet, speakingAs, setReactAs, markReactionSent, t],
+    [campaignId, input, sending, gate.inputBlocked, silenced, kind, leadPrivate, lineLimit, speaker, mySheet, actingSheet, speakingAs, setReactAs, markReactionSent, t],
   );
 
   const clearChatTarget = useCallback(() => setChatTarget(null), []);
@@ -1156,14 +1173,19 @@ export function SessionView({
       ) : null,
     [embeddingWarning, steersStory, selectPanelView],
   );
+  // The story has reached its end: the lead is asked whether it stops here
+  // or goes on (StoryEndingBanner.tsx). Theirs alone, on a host that asks,
+  // and never over a campaign that has already ended.
+  const storyEnding = isLead && campaign?.status === "active" && hostOffers(capabilities, "storyEnding") ? state.storyEnding : null;
   const tableNotice = useMemo(
     () => (
       <>
         {embeddingBanner}
         {narrationNotice}
+        {campaign ? <StoryEndingBanner campaignId={campaign.id} title={campaign.title} ending={storyEnding} /> : null}
       </>
     ),
-    [embeddingBanner, narrationNotice],
+    [embeddingBanner, narrationNotice, campaign, storyEnding],
   );
   // A shop's Browse wares in the chat: the Market on that shop, in the side
   // panel at a desk and in place of the table on a phone.
@@ -1357,7 +1379,7 @@ export function SessionView({
   // covers the desk).
   const chronicleBlocked = gate.inputBlocked || silenced;
   const chroniclePlaceholder = silenced ? silencedPlaceholder : (heldPlaceholder ?? fallenPlaceholder ?? gate.placeholder);
-  const chronicleLimit = composerLimit(kind, leadPrivate);
+  const chronicleLimit = lineLimit;
   const stateRolls = state.rolls;
   const stateMembers = state.members;
   const shownMessages = useShownMessages(messages);
@@ -1521,7 +1543,10 @@ export function SessionView({
     <ChronicleJumpProvider value={chronicleJump}>
     <EquipmentArtProvider genre={campaign.genre}>
     <GmDeskProvider value={gmDesk}>
+    <TurnAnsweringProvider value={turnAnswering}>
+    {/* data-fight marks an initiative round: on a phone the styles then make room for the story. */}
     <main className="theme-table cine-stage flex h-dvh flex-col" data-session-view={sessionLayout ? shownStageView : undefined} data-side-board={boardInPanel ? "" : undefined}
+      data-fight={floor.mode === "initiative" ? "" : undefined}
       data-prep={prepOpen ? "" : undefined}
       data-addon-theme={sessionTheme ? "" : undefined}
       style={sessionTheme ? { "--session-surface": sessionTheme.surface, "--session-accent": sessionTheme.accent } as CSSProperties : undefined}>
@@ -1540,6 +1565,7 @@ export function SessionView({
       <SessionHeader
         title={campaign.title}
         scene={sceneWithWords(campaign.scene, campaign.party, sheets)}
+        clock={campaign.clock}
         user={me}
         dice3d={dice3d}
         onToggleDice3d={toggleDice3d}
@@ -1741,7 +1767,9 @@ export function SessionView({
                     sending={sending}
                     error={error}
                     inputBlocked={gate.inputBlocked || silenced}
-                    placeholder={silenced ? silencedPlaceholder : (heldPlaceholder ?? fallenPlaceholder ?? gate.placeholder)}
+                    placeholder={chroniclePlaceholder}
+                    placeholderExplains={chronicleBlocked || gate.asideOpen || Boolean(heldPlaceholder ?? fallenPlaceholder)}
+                    maxChars={lineLimit}
                     dmStatus={dmStatus}
                     dmJob={state.dmJob}
                     pendingRolls={pendingRolls}
@@ -1870,6 +1898,7 @@ export function SessionView({
         userId={me?.id ?? ""}
         steersStory={steersStory}
         canTakeDown={caps.adjudicates}
+        reading={readingKey(state.sheets, me?.id ?? "")}
         onDismiss={dismissHandout}
       />
       <Suspense fallback={null}>
@@ -1989,6 +2018,7 @@ export function SessionView({
         )
       ) : null}
     </main>
+    </TurnAnsweringProvider>
     </GmDeskProvider>
     </EquipmentArtProvider>
     </ChronicleJumpProvider>

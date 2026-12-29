@@ -11,6 +11,7 @@
 import type { AttackProfile } from "@/lib/dm/attack-logic";
 import type { TypedRider } from "@/lib/dm/damage-parts";
 import {
+  burningRiders,
   gearDefNamed,
   gearDefOfRow,
   gearRidersActive,
@@ -56,7 +57,7 @@ export function magicWeaponOfRow(
     return { srd: named, gear: null };
   }
   const base = hasOwn ? own! : weaponNamed(def.base?.name ?? "");
-  const riders = gearRidersActive(def, item) ? (def.weapon ?? {}) : {};
+  const riders = gearRidersActive(def, item) ? burningRiders(def.weapon ?? {}, item.ablaze) : {};
   return { srd: base ? withGear(base, riders) : null, gear: { def, riders } };
 }
 
@@ -122,6 +123,7 @@ export function gearProfileParts(
       ...(riders.onHit?.length ? { gearOnHit: riders.onHit } : {}),
       ...(riders.wounds ? { gearWounds: true } : {}),
       ...(riders.oath ? { gearOath: true } : {}),
+      ...(riders.finish ? { gearFinish: riders.finish } : {}),
     },
   };
 }
@@ -190,6 +192,9 @@ export function itemRidersAgainst(
       creatureOnHit: { save: rider.save, dc: rider.dc, condition: rider.condition },
       riderNotes: [...next.riderNotes, `${profile.weapon}: a DC ${rider.dc} ${SAVE_WORDS[rider.save]} save or ${rider.condition}`],
     };
+  }
+  if (next.gearFinish && !next.gearFinish.vs.some((wanted) => kind.includes(wanted))) {
+    next = { ...next, gearFinish: undefined };
   }
   return { profile: next, typed };
 }

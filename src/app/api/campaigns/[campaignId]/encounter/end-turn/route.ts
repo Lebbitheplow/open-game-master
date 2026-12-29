@@ -24,6 +24,8 @@ export const dynamic = "force-dynamic";
 //   "{names} act first: wait for their turns, then take yours."
 //                                           → refusal.endTurnWaitFirst_other
 //   "It is not your combat turn."          → refusal.notCombatTurn
+//   "The GM is still answering {name}'s last move: end the turn once that is
+//    told." (own-line-waits-logic.ts)       → its own key
 function endTurnKey(error: string, t: (key: string, vars?: Record<string, string | number>) => string): string {
   if (error === "It is not your combat turn.") {
     return t("It is not your combat turn.");
@@ -35,6 +37,10 @@ function endTurnKey(error: string, t: (key: string, vars?: Record<string, string
   const many = " act first: wait for their turns, then take yours.";
   if (error.endsWith(many)) {
     return t("{names} act first: wait for their turns, then take yours.", { names: error.slice(0, error.length - many.length) });
+  }
+  const answering = /^The GM is still answering (.+)'s last move: end the turn once that is told\.$/.exec(error);
+  if (answering) {
+    return t("The GM is still answering {name}'s last move: end the turn once that is told.", { name: answering[1] });
   }
   const dominatedMark = " is dominated: the GM plays ";
   const cut = error.indexOf(dominatedMark);

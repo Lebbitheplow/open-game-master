@@ -64,7 +64,10 @@ export async function GET(
   const decoded = decodeURIComponent(slug);
   if (decoded.startsWith("homebrew:")) {
     const entry = getAuthorsHomebrew(scope.userIds, decoded.slice("homebrew:".length));
-    if (!entry || (homebrewKind && entry.kind !== homebrewKind)) {
+    // A language is read from its list, which leaves its dictionary out: that
+    // opens only to who reads the language (campaigns/[campaignId]/languages).
+    // Asked for here as a "class" or a "condition", it came whole.
+    if (!entry || entry.kind === "language" || (homebrewKind && entry.kind !== homebrewKind)) {
       return Response.json({ error: "Not found." }, { status: 404 });
     }
     return asEntry(entry);

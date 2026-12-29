@@ -261,7 +261,7 @@ test("a hand-written calendar keeps its moons and festivals through normalisatio
 // (calendar-words.ts) where it used to print the server's own line. In
 // English the two must not differ by a character, on every kind of calendar:
 // months, one long month, a weekday, a year suffix, a festival, a moon.
-const { clockWords, dateWords } = await import("../src/lib/dm/calendar-words.ts");
+const { clockWords, dateWords, shortClockWords } = await import("../src/lib/dm/calendar-words.ts");
 const { translate, installCatalog } = await import("../src/lib/i18n/translate.ts");
 const { readFileSync } = await import("node:fs");
 test("the panel's date and clock line read as the server's in English, and in the reader's language otherwise", () => {
@@ -289,6 +289,23 @@ test("the panel's date and clock line read as the server's in English, and in th
   assert.match(clockWords(say("de"), { calendar: MOONED, instant: 14 * MINUTES_PER_DAY }), /unter dem Vollmond Reaper's Moon/);
   // The server's lines themselves are still English whatever is installed.
   assert.match(describeInstant(suffixed, fair), /, year \d+ AR \(20:00\), evening, /);
+});
+
+test("the header's date is the short one, in the reader's words (issue 1607)", () => {
+  const say = (locale) => (english, vars) => translate(locale, english, vars);
+  // Russian tells a preset's months apart from a table's own by the locale.
+  const reader = (locale) => Object.assign(say(locale), { locale });
+  installCatalog("ru", JSON.parse(readFileSync(new URL("../src/lib/i18n/ru.json", import.meta.url), "utf8")));
+  const named = { ...MOONED, weekdays: ["Sunday", "Moonday"], yearSuffix: "AR" };
+  const fair = toInstant(named, { month: 3, day: 15, hour: 20, minute: 5 });
+  const month = named.months[2].name;
+  assert.deepEqual(shortClockWords(reader("en"), { calendar: named, instant: fair }), { date: `${month} 15, 20:05`, part: "evening" });
+  assert.match(shortClockWords(reader("en"), { calendar: DAYCOUNT_CALENDAR, instant: 7 * 60 }).date, /^Day 1, 07:00$/);
+  assert.deepEqual(shortClockWords(reader("es"), { calendar: named, instant: fair }), { date: `15 de ${month}, 20:05`, part: "atardecer" });
+  assert.equal(shortClockWords(reader("de"), { calendar: named, instant: fair }).date, `15. ${month}, 20:05 Uhr`);
+  const first = toInstant(GENERIC_CALENDAR, { month: 1, day: 12, hour: 9 });
+  assert.equal(shortClockWords(reader("en"), { calendar: GENERIC_CALENDAR, instant: first }).date, "First Month 12, 09:00");
+  assert.equal(shortClockWords(reader("ru"), { calendar: GENERIC_CALENDAR, instant: first }).date, "12 Первого месяца, 09:00", "a preset's month in the form a date takes");
 });
 
 console.log(`calendar: ${passed} tests passed`);

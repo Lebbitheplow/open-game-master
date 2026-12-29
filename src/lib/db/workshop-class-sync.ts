@@ -7,7 +7,7 @@ import { clearWorkshopPools, readPoolDef, registerPoolGrants, registerWorkshopPo
 // (src/lib/classes/workshop-registry.ts), so a sheet holding one is read as a
 // bundled class's is. It reads the database it is handed, as
 // src/lib/db/table-feats.ts does, so the boot resync can register them from
-// the database it is still opening (src/lib/db/core.ts resyncSheets); every
+// the database it is still opening (src/lib/db/sheet-resync.ts resyncSheets); every
 // other caller goes through src/lib/db/homebrew.ts syncWorkshopClasses.
 //
 // The workshop's option pools and the grants every class and subclass makes

@@ -52,6 +52,18 @@ export type SpellDamageRiders = {
   notes: string[];
 };
 
+// The same caster's riders on a later damage roll of one casting: the bonus is
+// one roll's (cast-bonus.ts), a cantrip's half on a save is every roll's.
+export const withoutBonus = (riders: SpellDamageRiders): SpellDamageRiders => ({
+  ...riders,
+  flat: 0,
+  flatSecond: 0,
+  dice: [],
+  diceSecond: [],
+  oneTarget: { first: 0, second: 0 },
+  notes: [],
+});
+
 export function spellDamageRiders(
   sheet: Caster,
   spell: {

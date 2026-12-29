@@ -26,7 +26,7 @@ import { nameChoice } from "@/lib/srd/feature-names";
 import { favoredEnemies } from "@/lib/srd/check-traits";
 import { sameRulesKey } from "@/lib/srd/name-forms";
 import { activeAuthored } from "@/lib/srd/authored-effects";
-import { holdsPactOfTheBlade } from "@/lib/srd/pact-weapon";
+import { holdsPactOfTheBlade, isPactWeapon } from "@/lib/srd/pact-weapon";
 import { ABILITY_NAMES } from "@/lib/srd/legality/types";
 import { magicItemBonus } from "@/lib/srd/item-row";
 import { weaponBase } from "@/lib/srd/weapons";
@@ -223,5 +223,30 @@ export function shillelaghSwing(
       abilityMods: { ...derived.abilityMods, str: Math.max(derived.abilityMods.str, casting) },
     },
     note: `Shillelagh: ${srd.name} deals 1d8 with the spellcasting ability, and is magical`,
+  };
+}
+
+// What a weapon is swung with once the wielder's own features are read: the
+// ability scores and the weapon Shillelagh or Hex Warrior make of it, and the
+// proficiencies with the pact weapon's form among them (SRD 5.1, Pact of the
+// Blade: "You are proficient with it while you wield it"). One reading for the
+// turn's swing, the reaction's and the card that promises them: the Hand built
+// its numbers without the pact weapon's proficiency and Hex Warrior's
+// Charisma, and showed +1 where the attack rolled +7.
+export function swingBasis(
+  sheet: Parameters<typeof shillelaghSwing>[0] & Parameters<typeof hexWarriorSwing>[0] & Parameters<typeof isPactWeapon>[0] & { proficiencies: { weapons: string[] } },
+  resolved: ResolvedWeapon,
+  derived: SheetDerived,
+): { derived: SheetDerived; resolved: ResolvedWeapon; weapons: string[]; shillelagh: ReturnType<typeof shillelaghSwing>; hexed: ReturnType<typeof hexWarriorSwing> } {
+  const shillelagh = shillelaghSwing(sheet, resolved, derived);
+  const hexed = shillelagh ? null : hexWarriorSwing(sheet, resolved, derived);
+  const srd = resolved.srd;
+  const pactForm = srd && isPactWeapon(sheet, resolved.displayName, srd.kind === "melee") ? [srd.name.toLowerCase()] : [];
+  return {
+    derived: shillelagh?.derived ?? hexed?.derived ?? derived,
+    resolved: shillelagh?.resolved ?? resolved,
+    weapons: [...sheet.proficiencies.weapons, ...pactForm],
+    shillelagh,
+    hexed,
   };
 }

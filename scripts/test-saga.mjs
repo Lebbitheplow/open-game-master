@@ -339,6 +339,13 @@ test("a concluded saga chains into a sequel carrying threads, cast, and history"
     chained.saga.priorSagas[0].resolution,
     "The heart was stilled and Osseth fell into the sanctum.",
   );
+  // Who the played saga was against and the fight it built toward stay with
+  // it: the sequel's plan has taken their place in the arc.
+  assert.equal(chained.saga.priorSagas[0].antagonist, "Vicar Osseth, who wants the god reborn.");
+  assert.deepEqual(chained.saga.priorSagas[0].finaleBoss, { name: "Vicar Osseth Ascendant", detail: "Half-merged with the waking god" });
+  const stored = normalizeStoryArc(JSON.parse(JSON.stringify(chained)));
+  assert.deepEqual(stored.saga.priorSagas, chained.saga.priorSagas, "and they survive the arc being stored and read again");
+  assert.deepEqual(normalizeStoryArc({ ...JSON.parse(JSON.stringify(chained)), saga: { ...chained.saga, priorSagas: [{ title: "An older saga", resolution: "It ended." }] } }).saga.priorSagas, [{ title: "An older saga", resolution: "It ended." }], "a saga concluded before they were kept reads as it was");
   assert.equal(chained.premise, sequelJson.premise);
   assert.ok(
     chained.beats.every((beat) => beat.status !== "done"),
@@ -456,7 +463,9 @@ test("an exhausted act renders the breather line; a finished saga the aftermath 
     }
   });
   const finished = renderArcForPrompt(exhausted);
-  assert.ok(finished.includes("a sequel saga will be planned at the chapter break"));
+  assert.ok(finished.includes("The saga has reached its end. Play the homecoming"));
+  assert.ok(finished.includes("nothing new is planned unless the party lead asks for it"), "a finished saga rests: no sequel is promised");
+  assert.ok(!finished.includes("sequel saga will be planned"));
 });
 
 test("finished acts collapse to their sketch milestone in the render", () => {

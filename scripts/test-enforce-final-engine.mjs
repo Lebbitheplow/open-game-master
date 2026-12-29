@@ -114,7 +114,7 @@ await test("An enemy's save against a running spell as its turn starts (Spirit G
 
 const { buildDmMessages, requestRollTool, describeSheet } = await import("../src/lib/dm/prompt.ts");
 const { listMembers } = await import("../src/lib/db/campaigns.ts");
-const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn.ts");
+const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn-tools.ts");
 
 function systemText() {
   const encounter = {
@@ -171,7 +171,10 @@ await test("The prompt says what a spell does beyond its damage is the server's,
 await test("request_roll offers advantageReason, which the engine reads, and names the spell's caster for Holy Nimbus.", () => {
   const roll = requestRollTool.function.parameters.properties;
   assert.ok(roll.advantageReason, "request_roll's schema has no advantageReason");
-  assert.match(roll.advantageReason.description, /sets the claim aside/);
+  // A claim with no reason is set aside (pc-attack-options.ts
+  // claimedAdvantage), so the field says it is required, in the one sentence
+  // a compact call keeps.
+  assert.match(roll.advantageReason.description, /required/);
   assert.match(roll.advantage.description, /advantageReason/);
   assert.match(roll.casterType.description, /Holy Nimbus/);
   assert.ok(roll.casterType.enum.includes("fiend") && roll.casterType.enum.includes("undead"));

@@ -4,8 +4,11 @@ import { MessageCircleQuestion, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
+import { Select } from "@/components/ui/Select";
+import { readStored, writeStored } from "@/lib/safe-storage";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { KitButton } from "@/app/campaigns/[campaignId]/PanelKit";
-import { INTERVIEW_TOPIC_MAX, INTERVIEW_TURN_MAX, hasAnswer, interviewFull, tidyTurns, type InterviewTurn } from "@/lib/worldforge/interview";
+import { INTERVIEW_STYLE_MAX, INTERVIEW_STYLES, INTERVIEW_TOPIC_MAX, INTERVIEW_TURN_MAX, hasAnswer, interviewFull, tidyTurns, type InterviewStyle, type InterviewTurn } from "@/lib/worldforge/interview";
 import type { WorldApi } from "./useWorld";
 import { useT } from "@/lib/locale";
 
@@ -44,6 +47,59 @@ export function keepTalk(campaignId: string, talk: Talk): void {
   }
 }
 
+// How this game master likes to be asked, remembered in this browser for the
+// world: it outlasts the talk, so starting over keeps it.
+type Manner = { style: InterviewStyle; custom: string };
+const PLAIN: Manner = { style: "plain", custom: "" };
+const mannerKey = (campaignId: string) => `odm:forge-interviewer:${campaignId}`;
+
+function keptManner(campaignId: string): Manner {
+  try {
+    const raw = JSON.parse(readStored(mannerKey(campaignId)) ?? "null") as Partial<Manner> | null;
+    const style = INTERVIEW_STYLES.find((known) => known === raw?.style);
+    return { style: style ?? "plain", custom: typeof raw?.custom === "string" ? raw.custom.slice(0, INTERVIEW_STYLE_MAX) : "" };
+  } catch {
+    return PLAIN;
+  }
+}
+
+function Interviewer({ manner, onManner }: { manner: Manner; onManner: (manner: Manner) => void }) {
+  const t = useT();
+  return (
+    <div className="flex flex-col gap-2" data-testid="interviewer">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-xs text-stone-400" aria-hidden="true">{t("Interviewer")}</span>
+        <Select
+          label={t("Interviewer")}
+          size="sm"
+          className="min-h-10 w-44 sm:min-h-0"
+          value={manner.style}
+          onChange={(style) => onManner({ ...manner, style })}
+          options={[
+            { value: "plain", label: t("Neutral"), hint: t("Asks plainly") },
+            { value: "critic", label: t("Critic"), hint: t("Looks for the weak point in what you say") },
+            { value: "enthusiast", label: t("Enthusiast"), hint: t("Builds on your ideas and never finds fault") },
+            { value: "systems", label: t("Systems"), hint: t("Asks how it works: causes, costs and limits") },
+            { value: "dramatist", label: t("Dramatist"), hint: t("Asks what people want and feel") },
+            { value: "custom", label: t("Custom"), hint: t("Asks the way you describe") },
+          ]}
+        />
+        <span className="text-xs text-stone-400">{t("Changes how you are asked, never what is forged.")}</span>
+      </div>
+      {manner.style === "custom" ? (
+        <input
+          className={cn(ui.input, "min-h-10 text-xs")}
+          placeholder={t("A suspicious old sailor who only cares about ships and weather, say")}
+          aria-label={t("How the interviewer asks")}
+          maxLength={INTERVIEW_STYLE_MAX}
+          value={manner.custom}
+          onChange={(event) => onManner({ ...manner, custom: event.target.value })}
+        />
+      ) : null}
+    </div>
+  );
+}
+
 export function ForgeInterview({
   api,
   talk,
@@ -61,6 +117,13 @@ export function ForgeInterview({
   const t = useT();
   const { topic, turns } = talk;
   const [reply, setReply] = useState("");
+  const styled = hostOffers(useCapabilities(), "interviewStyles");
+  const [manner, setMannerState] = useState<Manner>(() => keptManner(api.campaignId));
+  const setManner = (next: Manner) => {
+    setMannerState(next);
+    writeStored(mannerKey(api.campaignId), JSON.stringify(next));
+  };
+  const interviewer = styled ? <Interviewer manner={manner} onManner={setManner} /> : null;
   const [asking, setAsking] = useState(false);
   const answerBox = useRef<HTMLTextAreaElement | null>(null);
   const last = turns.at(-1);
@@ -78,7 +141,7 @@ export function ForgeInterview({
 
   async function ask(so: InterviewTurn[]) {
     setAsking(true);
-    const payload = await api.ai("interview", { topic, turns: so });
+    const payload = await api.ai("interview", { topic, turns: so, ...(styled ? manner : {}) });
     setAsking(false);
     if (payload && typeof payload.question === "string") onTalk({ topic, turns: [...so, { role: "asks", text: payload.question }] });
   }
@@ -97,6 +160,7 @@ export function ForgeInterview({
 
   if (!turns.length) {
     return (
+      <div className="flex flex-col gap-2">
       <form className="flex flex-wrap items-center gap-2" onSubmit={(event) => { event.preventDefault(); void ask([]); }}>
         <input
           className={cn(ui.input, "min-h-10 min-w-0 flex-1")}
@@ -110,6 +174,8 @@ export function ForgeInterview({
           {asking ? null : <MessageCircleQuestion className="size-3.5" />} {t("Ask me a question")}
         </KitButton>
       </form>
+      {interviewer}
+      </div>
     );
   }
 
@@ -163,6 +229,7 @@ export function ForgeInterview({
           </KitButton>
         </div>
       )}
+      {full ? null : interviewer}
       <div className="flex flex-wrap items-center justify-end gap-2 border-t border-stone-800/80 pt-2">
         <KitButton tone="small" disabled={asking || busy} onClick={() => { setReply(""); onTalk(NO_TALK); }}>{t("Start over")}</KitButton>
         <KitButton tone="primary" busy={busy} disabled={busy || asking || !hasAnswer(turns)} onClick={onForge} data-tour="world-forge">

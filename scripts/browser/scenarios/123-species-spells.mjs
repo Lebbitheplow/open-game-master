@@ -73,6 +73,10 @@ export default {
     let entryId = null;
     let characterId = null;
     const pick = async (trigger, row) => {
+      // Its menu hangs off the trigger: a form still opening round it on a slow
+      // machine carried both out of the window.
+      await trigger.evaluate((element) => element.scrollIntoView({ block: "center" }));
+      await untilStill(page);
       await t.tap(trigger);
       const item = page.getByRole("menuitemradio", { name: row }).locator("visible=true").first();
       await eventually(() => item.count(), { timeoutMs: 10_000, label: `the row ${row}` });

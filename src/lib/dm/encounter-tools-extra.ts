@@ -41,6 +41,8 @@ import { releaseGrapplesHeldByAny } from "@/lib/dm/grapple";
 import { standingOn } from "@/lib/dm/combatant";
 import { leftBehind, swallowCoverError } from "@/lib/dm/swallow";
 import { allyCreatureConditionAura } from "@/lib/dm/aura";
+import { addOnRefusal, blockResistsLevelUp, setEnemyTrack, tracksPlayed } from "@/lib/dm/level-up-tracks";
+import { levelUpName, namedTrack, RATTLED, trackLevel } from "@/lib/srd/level-up-logic";
 
 // Encounter tools beyond the core start/damage/attack/end set:
 // reinforcements, enemy flight, enemy conditions, and multi-target AoE.
@@ -300,7 +302,26 @@ function handleEnemyCondition(
   if (enemy.status !== "alive") {
     return { error: `${enemy.displayName} is ${enemy.status}.`, retry: true };
   }
-  const wanted = canonicalCondition(args.condition ?? "");
+  const levelUp = tracksPlayed(campaign);
+  const stray = addOnRefusal(campaign, args.condition ?? "");
+  if (stray) {
+    return stray;
+  }
+  // Fatigue and strife are levels, as exhaustion is (level-up-tracks.ts).
+  const track = levelUp ? namedTrack(args.condition ?? "") : null;
+  if (track) {
+    if (action === "set" && blockResistsLevelUp(enemy.stats.conditionImmune, track.track)) {
+      return { error: `${enemy.displayName} is immune to ${track.track} (immunities: ${enemy.stats.conditionImmune}).`, refused: "rules" };
+    }
+    const held = trackLevel(enemy.conditions, track.track);
+    if (action === "clear" && !held) {
+      return { error: `${enemy.displayName} has no ${track.track}.`, retry: true, currentConditions: enemy.conditions };
+    }
+    const outcome = setEnemyTrack(enemy, track.track, action === "clear" ? held - 1 : (track.level ?? args.level));
+    publishEncounter(campaign.id);
+    return outcome;
+  }
+  const wanted = (levelUp ? levelUpName(args.condition ?? "") : null) ?? canonicalCondition(args.condition ?? "");
   if (!wanted) {
     return { error: "A condition name is required.", retry: true };
   }
@@ -314,7 +335,7 @@ function handleEnemyCondition(
       return misnamed;
     }
     const named = exhaustion ? "exhaustion" : wanted;
-    if (enemy.stats.conditionImmune.toLowerCase().includes(named)) {
+    if (enemy.stats.conditionImmune.toLowerCase().includes(named) || (wanted === RATTLED && blockResistsLevelUp(enemy.stats.conditionImmune, "rattled"))) {
       return {
         error: `${enemy.displayName} is immune to ${named} (immunities: ${enemy.stats.conditionImmune}).`,
         refused: "rules",

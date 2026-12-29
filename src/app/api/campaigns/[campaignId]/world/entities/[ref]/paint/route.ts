@@ -5,6 +5,8 @@ import { publishEphemeral } from "@/lib/events";
 import { mediaQueueStats } from "@/lib/media-queue";
 import { parseRef } from "@/lib/worldforge/model";
 import { recordsChanged } from "@/lib/workshop/record-events";
+import { engineLine } from "@/lib/i18n/engine-lines";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -25,23 +27,25 @@ function refFrom(value: string): string | null {
 
 // This server's picture queue, the one every table's scene art, maps and
 // portraits share: whether a picture is being painted now, and how many
-// wait (a queued job here among them).
-function withQueue(status: PaintStatus) {
+// wait (a queued job here among them). A failed job's kept reason reads in the
+// asker's language.
+function withQueue(status: PaintStatus, t: ReturnType<typeof requestT>) {
   const gpu = mediaQueueStats().gpu;
-  return { ...status, queue: { painting: gpu?.running ?? 0, waiting: gpu?.waiting ?? 0 } };
+  return { ...status, jobs: status.jobs.map((job) => (job.reason ? { ...job, reason: engineLine(job.reason, t) } : job)), queue: { painting: gpu?.running ?? 0, waiting: gpu?.waiting ?? 0 } };
 }
 
-export async function GET(_request: Request, { params }: { params: Promise<{ campaignId: string; ref: string }> }) {
+export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string; ref: string }> }) {
   const { campaignId, ref: rawRef } = await params;
+  const t = requestT(request);
   const context = await requireStoryAuthority(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
   const ref = refFrom(rawRef);
   if (!ref) {
-    return Response.json({ error: "No such entry." }, { status: 404 });
+    return Response.json({ error: t("No such entry.") }, { status: 404 });
   }
-  return Response.json(withQueue(paintStatus(campaignId, ref)));
+  return Response.json(withQueue(paintStatus(campaignId, ref), t));
 }
 
 const bodySchema = z.discriminatedUnion("action", [
@@ -53,22 +57,23 @@ const bodySchema = z.discriminatedUnion("action", [
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string; ref: string }> }) {
   const { campaignId, ref: rawRef } = await params;
+  const t = requestT(request);
   const context = await requireStoryAuthority(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
   const ref = refFrom(rawRef);
   if (!ref) {
-    return Response.json({ error: "No such entry." }, { status: 404 });
+    return Response.json({ error: t("No such entry.") }, { status: 404 });
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "That is not something Paint can do." }, { status: 400 });
+    return Response.json({ error: t("That is not something Paint can do.") }, { status: 400 });
   }
   const body = parsed.data;
   // A job is this entry's, or it is not found.
   if (body.action !== "reuse" && !paintStatus(campaignId, ref).jobs.some((job) => job.id === body.job)) {
-    return Response.json({ error: "No such picture for this entry." }, { status: 404 });
+    return Response.json({ error: t("No such picture for this entry.") }, { status: 404 });
   }
   const result =
     body.action === "accept"
@@ -79,8 +84,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
           ? cancelPaintJob(campaignId, body.job)
           : reusePaintedPicture(campaignId, ref, body.picture);
   if ("error" in result) {
-    const { status, ...rest } = result;
-    return Response.json(rest, { status });
+    const { status, error, ...rest } = result;
+    return Response.json({ ...rest, error: engineLine(error, t) }, { status });
   }
   if (body.action === "accept" || body.action === "reuse") {
     const shelf = parseRef(ref)!.shelf;
@@ -94,5 +99,5 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
     if (shelf === "npc" || shelf === "location") publishEphemeral(campaignId, "codex_updated", {});
     recordsChanged(campaignId, shelf, "world");
   }
-  return Response.json({ ...("job" in result ? { job: result.job } : {}), status: withQueue(result.status) });
+  return Response.json({ ...("job" in result ? { job: result.job } : {}), status: withQueue(result.status, t) });
 }

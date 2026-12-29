@@ -24,6 +24,8 @@ world.patch(id, {
     slots: { 1: { max: 2, used: 0 } } },
 });
 const used = () => world.sheet(id).spellcasting.slots[1].used;
+// A scene out of a fight takes a few minutes by itself (src/lib/dm/scene-time.ts,
+// arc run 2026-12-26 #27): what these measure is that no ritual's ten passed.
 const clock = () => getClock(world.campaignId).instant;
 const cast = (spell) => call("use_spell_slot", { characterId: id, spell, ritual: true });
 const message = () => listRecentMessages(world.campaignId, 20).findLast((entry) => entry.authorType === "dm");
@@ -63,7 +65,7 @@ try {
     await model.turn(world, "Hey Rowan, kannst du Detect Magic?", hero.id, hero.userId);
     assert.match(message().content, /als Ritual oder mit einem Zauberplatz/i);
     assert.equal(message().ritualOutcomes, undefined);
-    assert.equal(clock(), start);
+    assert.ok(clock() - start < 10, "a ritual's minutes passed");
     assert.equal(used(), 0);
   });
 
@@ -110,7 +112,7 @@ try {
     model.script([reply({ text }), reply({ text: "Rowan erwähnt, dass er diesen Zauber kennt, und lässt sein Buch auf dem Tisch liegen." })]);
     model.claims([[claim], [claim]]);
     await model.turn(world, "„Rowan, kannst du Magie entdecken als Ritual wirken?“", hero.id, hero.userId);
-    assert.equal(clock(), start, "no time passes on a question");
+    assert.ok(clock() - start < 10, "no time passes on a question");
     assert.equal(used(), 0, "nothing is spent");
     assert.equal(world.sheet(id).concentratingOn ?? null, null);
     assert.equal(message().ritualOutcomes, undefined);
@@ -127,7 +129,7 @@ try {
       model.claims([]);
       await model.turn(world, "Rowan, bitte wirke Magie entdecken als Ritual.", hero.id, hero.userId);
       assert.ok(model.readerRequests.some((request) => request.messages.some((entry) => String(entry.content).includes("This request is not evidence"))));
-      assert.equal(clock(), start, text);
+      assert.ok(clock() - start < 10, text);
       assert.equal(world.sheet(id).concentratingOn ?? null, null);
       assert.equal(message().ritualOutcomes, undefined);
     }
@@ -140,7 +142,7 @@ try {
       reply({ text: "Rowan schüttelt den Kopf. „Dafür bräuchte ich einen Zauberplatz.“" }),
     ]);
     await model.turn(world, "Rowan, bitte wirke Mage Armor als Ritual.", hero.id, hero.userId);
-    assert.equal(clock(), start);
+    assert.ok(clock() - start < 10, "a ritual's minutes passed");
     assert.equal(used(), 0);
     assert.deepEqual(getCampaignMessage(message().id).ritualOutcomes, [
       { kind: "ritual-refused", casterId: id, caster: "Rowan", spell: "Mage Armor" },

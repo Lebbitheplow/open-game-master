@@ -23,6 +23,7 @@
 // cast any more. A cantrip refills nothing: the feature it condenses says "a
 // conjuration spell of 1st level or higher".
 
+import { antimagicTravel } from "@/lib/dm/zone-rules";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { placeTeleported } from "@/lib/dm/teleport-place";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -56,6 +57,10 @@ export function planSwap(campaign: Campaign, sheet: CharacterSheet, target: Char
   const apart = tilesApart(mine, theirs) * TILE_FEET;
   if (apart > feet) {
     return { error: `${target.name} is ${apart} ft away; ${feature} swaps places with a willing creature within ${feet} ft. Nothing was spent.`, refused: "rules" };
+  }
+  const suppressed = antimagicTravel(map, mine, theirs);
+  if (suppressed) {
+    return { error: `${suppressed} Nothing was spent.`, refused: "rules" };
   }
   return {
     apply: () => {

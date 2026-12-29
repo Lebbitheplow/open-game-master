@@ -87,6 +87,36 @@ await test("A reply that holds words and no story is asked once more for the nar
   assert.ok(told(message));
 });
 
+await test("A reply whose only words name the tool it called is asked for its narration, and a whisper it sent stays sent (issue 1609)", async () => {
+  const words = "The river is not wrong tonight. Pay before the rope goes slack.";
+  const message = await turn(
+    "I ask the ferrywarden about the river in her own tongue.",
+    [
+      // Qwen4-35B wrote the tool's name as its text beside the call: it was
+      // kept as the turn's story, and then cut from what the table reads.
+      reply({ text: "send_whisper", calls: [call("send_whisper", { characterIds: [bran.id], message: words })] }),
+      reply({ text: "The ferrywarden answers slowly, in a soft and rolling tongue, and nods at the rope." }),
+    ],
+  );
+  assert.match(message?.content ?? "", /soft and rolling tongue/, `the turn ended with nothing told: ${message?.content}`);
+  assert.ok(told(message));
+  assert.doesNotMatch(message?.content ?? "", /send_whisper|rope goes slack/);
+  assert.equal(model.served(), 2, "more than the one call for the narration was made");
+  const sent = model.results(model.requests.at(-1)).filter((entry) => entry.result?.whisperedTo);
+  assert.equal(sent.length, 1, "the whisper was not sent, or was sent twice");
+});
+
+await test("Words beside a whisper that do tell the story still end the turn on one call (issue 1609)", async () => {
+  const message = await turn("I wait by the winch.", [
+    reply({
+      text: "The two wardens murmur in their own tongue and glance at the packs.",
+      calls: [call("send_whisper", { characterIds: [bran.id], message: "They think the packs are heavy." })],
+    }),
+  ]);
+  assert.match(message?.content ?? "", /murmur in their own tongue/);
+  assert.equal(model.served(), 1, "a told turn cost another call");
+});
+
 await test("A turn whose calls changed the table and told nothing says so, and does not ask the player to try again", async () => {
   const message = await turn(
     "I creep up behind him and take him out before he can shout.",

@@ -16,6 +16,7 @@ import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { frTables } from "@/lib/i18n/fr-tables";
 import { matchResource } from "@/lib/srd/class-resources";
 import { resourceDisplayName } from "@/lib/srd/class-resources-fr";
+import { trackOf } from "@/lib/srd/level-up-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { translate, type Locale } from "@/lib/messages-logic";
 
@@ -68,7 +69,13 @@ const CONDITION_WORD: Record<string, string> = {
   "storm aura (desert)": "storm aura (desert)",
   "storm aura (sea)": "storm aura (sea)",
   unsettled: "unsettled",
+  // The Level Up add-on's own (src/lib/srd/level-up-logic.ts); its two tracks
+  // carry a level and are worded in conditionWord.
+  "rattled (no reactions)": "rattled (no reactions)",
+  "doomed (to die)": "doomed (to die)",
 };
+
+const TRACK_WORD = { fatigue: "fatigue {level}", strife: "strife {level}" } as const;
 
 // A condition word as the reader reads it: the keyed engine words first,
 // then a "head (note)" rides its bracket on the head's word, then the SRD's
@@ -85,6 +92,8 @@ export function conditionWord(condition: string, t: T = enT, locale: Locale = "e
   if (tides && hasContext(locale, "ability.option")) return `${resourceDisplayName("sub_tides_of_chaos", locale) ?? t("Tides of Chaos")} (${t(tides[1][0].toUpperCase() + tides[1].slice(1), { context: "ability.option" })})`;
   const key = CONDITION_WORD[raw];
   if (key) return t(key);
+  const held = trackOf(raw);
+  if (held) return t(TRACK_WORD[held.track], { level: held.level });
   const bracketed = /^(.*\S)\s*\(([^()]*)\)$/.exec(raw);
   if (bracketed) {
     const head = CONDITION_WORD[bracketed[1].trim()];

@@ -73,7 +73,8 @@ and clamped by code.
 ### Leveling and XP
 
 - **XP and leveling engine** - the XP thresholds and level-for-XP math (the level-up itself is applied through the player's own in-app flow).
-- **Milestone XP engine** - chapter-close awards, so roleplay-heavy campaigns still level.
+- **Milestone XP engine** - chapter-close awards, so roleplay-heavy campaigns still level, and an act's end that brings every hero to the level the story's pace calls for (the starting level plus the acts finished, one level at a time; `src/lib/dm/story-xp.ts`).
+- **Story award sizing** - the AI GM's own XP awards are paid at most what a hard fight is worth at the heroes' level, a chapter's at most a deadly one, and an award that names a foe of a fight the server already paid is refused (`src/lib/dm/story-xp-logic.ts`).
 
 ### World simulation
 

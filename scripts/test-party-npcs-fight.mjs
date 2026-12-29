@@ -107,7 +107,9 @@ await test("whether an ally strikes is the narrator's to play: a turn nobody pla
   onPersonsTurn(world.campaign(), (turn) => tools.autoActSkippedEnemies(world.campaign(), turn, world.encounter(), [mara.id], sheets, new Map(sheets.map((sheet) => [sheet.id, sheet]))));
   const { listRecentMessages } = await import("../src/lib/db/messages.ts");
   const note = listRecentMessages(world.campaignId, 5).map((message) => message.content).find((content) => /resolve automatically/.test(content)) ?? "";
-  assert.match(note, /Capitana Mara does not attack this turn/, note);
+  // In words that say she chose it (ally-turn-logic.ts): nobody has had her
+  // strike in this fight, so a turn nobody plays holds.
+  assert.match(note, /Capitana Mara holds back this turn\./, note);
   assert.equal(encounters.listEnemies(fight.id).find((row) => row.id === wolf.id).currentHp, wolf.currentHp, "the server did not swing for her");
 });
 

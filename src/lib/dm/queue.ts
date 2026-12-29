@@ -189,6 +189,12 @@ export type DmJobOptions = {
   // A "turn" is answered at the table when it is stopped: a halted notice
   // with Retry. Anything else only lets go of the status line.
   kind?: DmJobKind;
+  // The job is not play, so a pause (a table break, the X-card, the time
+  // between sessions) does not hold it: a chapter's upkeep
+  // (src/lib/dm/chapter-upkeep.ts), which would otherwise leave the last
+  // chapter of a session without its summary until the next one begins. It
+  // still keeps its place in line, behind whatever was queued before it.
+  throughPause?: boolean;
 };
 
 export function enqueueDmJob(campaignId: string, job: () => Promise<void>, options: DmJobOptions = {}) {
@@ -200,14 +206,15 @@ export function enqueueDmJob(campaignId: string, job: () => Promise<void>, optio
   const kind = options.kind ?? "work";
   // The check and the start are one synchronous step: a job put first while
   // this one waited between two promise callbacks is seen, never overtaken.
+  const waits = () => (options.throughPause ? (firsts().get(campaignId) ?? Promise.resolve()) : gate(campaignId));
   const startWhenClear = (): Promise<void> | undefined => {
-    if (pauses().get(campaignId) || firsts().get(campaignId)) {
-      return gate(campaignId).then(startWhenClear);
+    if ((!options.throughPause && pauses().get(campaignId)) || firsts().get(campaignId)) {
+      return waits().then(startWhenClear);
     }
     return dropped().has(campaignId) ? undefined : runJob(campaignId, scoped, kind);
   };
   const next = tail
-    .then(() => gate(campaignId))
+    .then(waits)
     .then(startWhenClear)
     .catch((error) => {
       console.error(`[dm] job failed for campaign ${campaignId}:`, error);

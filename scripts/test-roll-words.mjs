@@ -1042,7 +1042,7 @@ test("a Spanish table reads a save in Spanish, with the spell by its English nam
 });
 
 test("a save's every sentence is one of the engine's own by its id, and one this build does not know is said as the plainest", () => {
-  assert.deepEqual(Object.keys(SAVE_WORDS).sort(), ["after_rest", "against", "asked", "at_hour", "at_midnight", "at_minute", "at_round", "at_turn", "aura", "being", "concentration", "concentration_slain", "daily", "daily_disease", "death", "end", "end_hurt", "fissure", "flash", "fortitude", "half_water", "keep", "keep_in", "keep_on", "morale", "plain", "recuperating", "rerolled", "saddle", "shot", "stay_on", "swallowed", "used_again", "violet_ray", "vs", "vs_dc", "whole", "with"]);
+  assert.deepEqual(Object.keys(SAVE_WORDS).sort(), ["after_rest", "against", "asked", "at_hour", "at_midnight", "at_minute", "at_round", "at_turn", "aura", "being", "concentration", "concentration_slain", "daily", "daily_disease", "death", "end", "end_hurt", "fissure", "flash", "fortitude", "half_water", "keep", "keep_in", "keep_on", "morale", "plain", "rally", "recuperating", "rerolled", "saddle", "shot", "stay_on", "swallowed", "used_again", "violet_ray", "vs", "vs_dc", "whole", "with"]);
   // Every one has its French, its Spanish and its German, so none reads half
   // translated.
   // A save asked for by name is its ability's id alone: one slot, with no

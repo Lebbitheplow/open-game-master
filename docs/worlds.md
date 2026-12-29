@@ -193,6 +193,7 @@ every phone; the test enforces an empty `art` map there.
 | `nameSeeds` | `people` and `places`, offered as clickable suggestions in the builder |
 | `factions` / `locations` / `hooks` / `glossary` | story elements, rendered into the GM's game-state block. A faction or a place may also take `realm`, the name of one of the pack's `realms` it belongs to |
 | `climate` | optional: the sky the world mostly lives under, one of `temperate`, `arid`, `boreal`, `tropical`, `blighted`. Left out, the base genre's climate stands |
+| `levelUp` | optional, `true` for a world built on Level Up Advanced 5e: a campaign made with the pack starts with the Level Up add-on on (fatigue and strife, rattled and doomed, and the creatures that lay them). The table can switch it off under Rules, like any other campaign |
 | `realms` | optional, for a world of more than one land: up to 12 `{ name, kind, blurb, climate }`, where `kind` is `world`, `continent`, `island`, `realm`, `plane` or `demiplane` and `climate` is optional. The first realm is where a campaign starts: it names the campaign's home realm. The rest are made undiscovered, the GM's until the party reaches or hears of them, and every place filed in a realm becomes a known place on that realm's map. A place filed in no realm stays a name in the GM's world hints. Every `realm` a place or faction names must be one of these, and no two realms may share a name; the validator and the workshop's checks refuse either |
 | `art` | thumbnails as image data URLs, keyed as described under Art. Optional |
 

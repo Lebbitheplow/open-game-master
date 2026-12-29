@@ -230,6 +230,35 @@ export default {
       check((await recapRow.getAttribute("aria-checked")) === "true" && /Session recaps\s*1/.test(recapRowText), `Session recaps is offered, ticked, with its one session: ${recapRowText}`);
       await untilStill(page);
       await t.shot("export-recaps");
+      // Campaign data is always the whole campaign, so picking it puts the
+      // checklist away and says what the file holds instead.
+      const asData = whole.getByRole("radio", { name: /Campaign data/ });
+      check((await asData.getAttribute("aria-checked")) === "false", "campaign data waits to be picked");
+      await t.tap(asData);
+      await eventually(async () => (await asData.getAttribute("aria-checked")) === "true", { label: "campaign data picked" });
+      check((await whole.getByRole("checkbox").count()) === 0, "campaign data has no sections to tick");
+      check((await whole.getByText(/the times the party split up/).count()) === 1, "and says what it holds");
+      for (const theme of ["dark", "light"]) {
+        await page.evaluate((value) => {
+          document.documentElement.dataset.theme = value;
+        }, theme);
+        await untilStill(page);
+        const violations = await axeViolations(page, '[role="dialog"]');
+        check(violations.length === 0, `the export with campaign data picked has no axe violations by ${theme === "dark" ? "night" : "day"}: ${violations.map((entry) => entry.id).join(", ")}`);
+        await asData.scrollIntoViewIfNeeded();
+        await t.shot(`export-campaign-data-${theme}`);
+      }
+      await page.evaluate(() => {
+        document.documentElement.dataset.theme = "dark";
+      });
+      // The app hands the file to its own shell, which a browser cannot watch.
+      const dataSaved = t.app ? null : page.waitForEvent("download", { timeout: 60_000 });
+      await t.tap(whole.getByRole("button", { name: /^\s*Export( again)?\s*$/ }));
+      await eventually(() => whole.getByText(/Ready: \S+-campaign\.json/).count(), { timeoutMs: 60_000, label: "the campaign data ready, by its name" });
+      if (dataSaved) {
+        check(/-campaign\.json$/.test((await dataSaved).suggestedFilename()), "the campaign downloads as data");
+      }
+      await page.evaluate(() => window.localStorage.removeItem("ogm-export-format"));
       await page.keyboard.press("Escape");
       const offered = await (await playerApi.get(`${base}/api/campaigns/${recapTable.id}/export/sections`)).json();
       check(offered.sections.find((row) => row.id === "recaps")?.count === 1, "the player is offered the recap too");

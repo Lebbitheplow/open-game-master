@@ -1,3 +1,5 @@
+import { opportunityThreats } from "@/lib/dm/opportunity-warning";
+import { firstAsk, provokingMoveRefusal } from "@/lib/dm/provoking-move-logic";
 import { readiedReleaseFor } from "@/lib/dm/readied-release";
 import { noteRun } from "@/lib/dm/mt-fb-charge";
 import { endShadowInvisibility } from "@/lib/dm/one-with-shadows";
@@ -11,6 +13,7 @@ import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { getTokenByRef, listTokens, moveToken, type BattleMap } from "@/lib/db/battle-maps";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { spellFactsFor } from "@/lib/content";
+import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { withZoneSteps } from "@/lib/dm/zone-rules";
 import { zonesAfterMove } from "@/lib/dm/zone-triggers";
 import { findPath, speedToTiles, walkPathWithBudget } from "@/lib/battlemap/movement";
@@ -161,6 +164,11 @@ export function payForTeleport(
       (enemy.stats.spells ?? []).some((name) => textKey(name) === key) ||
       abilityNames(enemy.stats).some((name) => textKey(name) === key) ||
       (enemy.stats.traits ?? []).some((line) => textKey(line).startsWith(key));
+    // Its Misty Step moved a hero, or another creature, as an ally's never
+    // could: the caster's own token alone, as for a character above.
+    if (listed && token.refId !== enemy.id && spellFactsFor(named, spellAuthorsFor(campaign))?.range.kind === "self") {
+      return { error: `${named} moves only its caster, ${enemy.displayName}.`, retry: true };
+    }
     return listed ? null : { error: `${enemy.displayName} has no ${named} on its stat block, so it cannot teleport. It may move with move_token or take another action.`, retry: true };
   }
   return { error: `${spell} needs its caster: casterCharacterId for a character, casterEnemyId for an enemy.`, retry: true };
@@ -213,7 +221,10 @@ export function walkCharacter(
   // the same walk worked out and nothing moved, to ask whether it can be
   // made (companion-approach.ts companionShot). careful: at half speed, so
   // caltrops and ball bearings ask no save.
-  options: { drag?: boolean; whole?: boolean; dryRun?: boolean; careful?: boolean } = {},
+  // askFirst: the GM's own move for a player's hero, by the id of its turn:
+  // a walk that would draw an opportunity attack is refused once, with who
+  // strikes, and made when sent again (provoking-move-logic.ts).
+  options: { drag?: boolean; whole?: boolean; dryRun?: boolean; careful?: boolean; askFirst?: string } = {},
 ): ToolResult {
   // Off their turn, the move they readied (SRD 5.1, Ready): their reaction,
   // up to their full speed, their own turn's movement untouched.
@@ -318,6 +329,12 @@ export function walkCharacter(
   }
   const origin = { x: token.x, y: token.y };
   const walkedSquares = steps.slice(0, steps.findIndex((step) => step.x === walk.at?.x && step.y === walk.at?.y) + 1);
+  if (options.askFirst && !readied && !(budgetApplies(encounter.turnBudget, sheet.id, encounter.round) && encounter.turnBudget?.disengaged)) {
+    const threats = opportunityThreats(campaign, sheet.id, origin, walkedSquares, new Set((drag?.held ?? []).map((held) => held.refId)));
+    if (threats.length && firstAsk(options.askFirst, sheet.id, destination)) {
+      return { error: provokingMoveRefusal(sheet.name, threats, destination), refused: "rules", provokes: threats.map((threat) => threat.name) };
+    }
+  }
   const carried = drag
     ? dragLandings({ map, tokens, mover: token, landing: walk.at, walked: [origin, ...walkedSquares], held: drag.held, footprintOf })
     : [];

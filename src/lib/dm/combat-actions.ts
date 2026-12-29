@@ -75,7 +75,7 @@ export function hide(
   // no darkness between is a clear view.
   // Naturally Stealthy and Mask of the Wild answer some watchers (hide-traits.ts).
   // The board view sends the same refusal to the Hand (hide-traits.ts).
-  const seen = hideRefusal(campaign, encounter.id, sheet);
+  const seen = hideRefusal(campaign, encounter.id, sheet, { spots: true });
   if (seen) {
     return seen;
   }
@@ -107,7 +107,7 @@ export function hide(
   );
   const hidden = !stealth.autoFailed && stealth.total >= sharpest;
   if (hidden) {
-    addSheetCondition(campaign, getSheetById(sheet.id) ?? sheet, HIDDEN, { rounds: 10 });
+    addSheetCondition(campaign, getSheetById(sheet.id) ?? sheet, HIDDEN, { rounds: 10 }, undefined, stealth.total);
   }
   return {
     ok: true,

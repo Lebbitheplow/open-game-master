@@ -4,6 +4,8 @@
 // roll it asks for. pc-attack-resolve.ts calls it with the server's d20,
 // pc-attack-parked.ts with the player's; attack-blow.ts lands the damage.
 
+import type { TypedRider } from "@/lib/dm/damage-parts";
+import { markCast } from "@/lib/dm/cast-bonus";
 import { markDefenderCommanded } from "@/lib/dm/defender-dodge";
 import { empoweredRoll } from "@/lib/dm/mt-srd-metamagic";
 import { SPELL_HIT } from "@/lib/dm/genre-a-cyberpunk-spends";
@@ -18,6 +20,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, recordEncounterTarget, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import type { RollResult } from "@/lib/dice";
+import { noteUnarmedHit } from "@/lib/dm/unarmed-hit";
 import { budgetApplies, SNEAK_HIT, WEAPON_HIT, type TurnBudget } from "@/lib/dm/action-budget";
 import { adjudicateHit } from "@/lib/dm/attack-logic";
 import { FOE_SLAYER, rescueMiss, STROKE_OF_LUCK, totalAReactionMeets } from "@/lib/dm/attack-features";
@@ -213,6 +216,7 @@ export function judgeSwing(scene: SwingScene, record: AttackRecord, toHit: RollR
     // first creature, and that one landed at all.
     // A natural weapon's hit is kept as one, for what rides it (Infectious Fury).
     // An arrow from a shortbow or longbow, for an Arcane Shot to ride.
+    noteUnarmedHit(campaign.id, record.attackerId ?? "", record.targetEnemyId, record.weapon, (key) => markAttackTurn(campaign.id, record, key));
     if (isBow(record.weapon)) {
       markAttackTurn(campaign.id, record, `${BOW_HIT}${record.targetEnemyId}`);
     }
@@ -225,6 +229,11 @@ export function judgeSwing(scene: SwingScene, record: AttackRecord, toHit: RollR
   }
   return { hit, crit, rolledHit: adjudicated.hit, total: toHit.total, targetAc, natural1, natural20: toHit.crit === "nat20" };
 }
+
+// An overchanneled spell's dice at their maximum (caster-features.ts), or null
+// for any other attack. Dice of another type riding it (Hex) are still rolled.
+const atMaximum = (record: AttackRecord, expression: string, riders: TypedRider[], options: { crit: boolean; trailingTerms?: number }) =>
+  record.maximum ? attackWrathDice(expression, record.damageType ?? "", riders, { ...options, takes: (type) => record.maximum!.includes(type) }) : null;
 
 // A miss: Witch Bolt's beam fails, an Arcane Archer's arrow may curve, and a
 // spell that deals half on a miss asks for its damage dice (Acid Arrow).
@@ -255,9 +264,10 @@ export function missSwing(scene: SwingScene, record: AttackRecord, judged: Judge
   const fresh = getFoe(enemy.id);
   // The half a miss deals is rolled too: a held Destructive Wrath takes it
   // when it is lightning or thunder.
-  const wrath = spellRider?.halfOnMiss && holdsDestructiveWrath(getSheetById(sheet.id) ?? sheet)
+  const channeled = spellRider?.halfOnMiss ? atMaximum(record, record.damageExpression, [], { crit: false }) : null;
+  const wrath = channeled ?? (spellRider?.halfOnMiss && holdsDestructiveWrath(getSheetById(sheet.id) ?? sheet)
     ? attackWrathDice(record.damageExpression, record.damageType ?? "", [], { crit: false })
-    : null;
+    : null);
   // A natural 1 is a miss, and the spell's miss deals half ("On a miss, the
   // arrow splashes the target with acid for half as much of the initial
   // damage"): the maintainer's decision R1 of the 2026-11-09 gap sweep,
@@ -266,7 +276,7 @@ export function missSwing(scene: SwingScene, record: AttackRecord, judged: Judge
     spellRider?.halfOnMiss && fresh?.status === "alive"
       ? { expression: wrath?.expression ?? record.damageExpression, riders: [], crit: false, stunShot: false, half: true, feats: {}, rerollBelow: 0, ...(wrath?.noDice ? { noDice: true } : {}) }
       : null;
-  if (graze && wrath) {
+  if (graze && wrath && !channeled) {
     spendWrath(campaign.id, sheet.id);
     notes.push(WRATH_NOTE);
   }
@@ -314,6 +324,11 @@ export function hitSwing(scene: SwingScene, record: AttackRecord, judged: Judged
   }
   let expression = record.damageExpression;
   const riders = [...(record.riders ?? [])];
+  // This is the damage roll that takes the casting's bonus: a later ray is
+  // planned without it (pc-attack-profile.ts).
+  if (record.castBonus) {
+    markCast(campaign.id, sheet.id, record.castBonus, "bonus");
+  }
   let stunDc: number | undefined;
   let maneuverPaid = record.maneuver !== undefined && !record.onHit?.maneuver;
   if (record.onHit) {
@@ -411,12 +426,13 @@ export function hitSwing(scene: SwingScene, record: AttackRecord, judged: Judged
   // dice are dealt at their maximum, the attack's own or a rider's.
   // Chosen on the card: the use is paid here, once the hit stands, so a Parry
   // or a Shield that turned the roll as it landed costs nothing.
-  const chosen = record.destructiveWrath === true && spendFeatureUse(campaign, sheet.id, CHANNEL_DIVINITY, "Channel Divinity: Destructive Wrath", "player");
-  const held = !record.destructiveWrath && holdsDestructiveWrath(getSheetById(sheet.id) ?? sheet);
-  const wrath = chosen || held
+  const channeled = atMaximum(record, rolled, riders, { crit, trailingTerms: crit ? (record.critExtraDice ?? 0) : 0 });
+  const chosen = !channeled && record.destructiveWrath === true && spendFeatureUse(campaign, sheet.id, CHANNEL_DIVINITY, "Channel Divinity: Destructive Wrath", "player");
+  const held = !channeled && !record.destructiveWrath && holdsDestructiveWrath(getSheetById(sheet.id) ?? sheet);
+  const wrath = channeled ?? (chosen || held
     ? attackWrathDice(rolled, record.damageType ?? "", riders, { crit, trailingTerms: crit ? (record.critExtraDice ?? 0) : 0 })
-    : null;
-  if (wrath) {
+    : null);
+  if (wrath && !channeled) {
     if (held) {
       spendWrath(campaign.id, sheet.id);
     }

@@ -424,7 +424,7 @@ await test("Feather Fall saves a falling creature every point of falling damage,
 
 await test("Out of a fight the model is offered use_reaction for a fall, beside apply_hazard, when someone can slow one.", async () => {
   await kit.endFight();
-  const { dmTurnTools } = await import("../src/lib/dm/turn.ts");
+  const { dmTurnTools } = await import("../src/lib/dm/turn-tools.ts");
   const { TOOL_GROUPS } = await import("../src/lib/dm/tool-profiles.ts");
   const { partyCanSlowAFall } = await import("../src/lib/dm/hazard-tools.ts");
   assert.ok(dmTurnTools(world.campaign(), false, true, false).some((tool) => tool.function.name === "use_reaction"));

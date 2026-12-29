@@ -88,7 +88,7 @@ export function revertAuditEntry(campaign: Campaign, entry: SheetAuditEntry, by?
   let compensating: SheetAuditEntry | null = null;
   let correctionId: string | null = null;
   getDatabase().transaction(() => {
-    patchSheet(entry.characterId, restore, { restoring: true });
+    patchSheet(entry.characterId, restore, { restoring: true, undone: preImage.patch.conditions as string[] | undefined });
     compensating = insertSheetAudit({
       campaignId: campaign.id,
       characterId: entry.characterId,

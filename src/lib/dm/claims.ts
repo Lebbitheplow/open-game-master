@@ -5,9 +5,10 @@ import { aiPlaysSheet, commanderOf } from "@/lib/dm/companion-command";
 import { conscienceOn, consciousCompanions } from "@/lib/dm/conscience";
 import { getActiveEncounter, listEnemies, orderEntryId } from "@/lib/db/encounters";
 import { budgetApplies } from "@/lib/dm/action-budget";
-import { listCastNpcs } from "@/lib/db/npcs";
+import { listCastNpcs, npcNamedIn } from "@/lib/db/npcs";
 import { listFactions } from "@/lib/db/factions";
 import { getSheetById } from "@/lib/db/sheets";
+import { grappledBy } from "@/lib/dm/drag";
 import { justRested } from "@/lib/db/clock";
 import { turnClockMinutes } from "@/lib/db/clock-moves";
 import { isConditionNamed } from "@/lib/srd/feature-names";
@@ -90,14 +91,21 @@ export function liveStateFor(campaignId: string): LiveState | null {
   // from an earlier turn says nothing about this one.
   const current = encounter.orderReady ? encounter.order[encounter.turnIndex] : undefined;
   const struck = current && budgetApplies(encounter.turnBudget, orderEntryId(current), encounter.round) ? encounter.turnBudget.struck : undefined;
+  // Who of the party holds a foe in a grapple, for a grapple the prose
+  // breaks with no escape rolled (engine-boundary.ts brokenGrapples).
+  const holders = encounter.order.flatMap((entry) => (entry.kind === "pc" && entry.characterId ? [{ id: entry.characterId, name: entry.name }] : []));
   return {
-    enemies: listEnemies(encounter.id).map((enemy) => ({
-      id: enemy.id,
-      name: enemy.displayName,
-      hp: enemy.currentHp,
-      maxHp: enemy.maxHp,
-      status: enemy.status,
-    })),
+    enemies: listEnemies(encounter.id).map((enemy) => {
+      const holder = holders.find((entry) => grappledBy(enemy, entry.id));
+      return {
+        id: enemy.id,
+        name: enemy.displayName,
+        hp: enemy.currentHp,
+        maxHp: enemy.maxHp,
+        status: enemy.status,
+        ...(holder ? { heldBy: holder.name } : {}),
+      };
+    }),
     ...(struck?.length ? { struck } : {}),
     // The party's fighters, so a blow the prose lands on one of them is
     // checked like a blow on an enemy (engine-boundary.ts unrolledBlowOn).
@@ -328,10 +336,22 @@ export function speakerRoster(
     taken.add(textKey(sheet.name));
   }
   for (const entry of planned?.cast ?? []) {
-    if (entry.status !== "gone" && entry.name.trim() && !taken.has(textKey(entry.name))) {
-      roster.set(`plan:${entry.id}`, { kind: "npc", id: "", name: entry.name.trim() });
-      taken.add(textKey(entry.name));
+    if (entry.status === "gone" || !entry.name.trim() || taken.has(textKey(entry.name))) {
+      continue;
     }
+    // A planned person the table already tracks, under an alias or under
+    // their name with a title beside it (db/npcs.ts npcNamedIn), is that
+    // person: the planned name rides as another name of theirs. Listed as a
+    // speaker of their own, "Ferryman Corl" was given the tracked Corl's
+    // lines and registered as a second person (arc run 2026-12-26, F207).
+    const tracked = npcNamedIn(npcs, entry.name, entry.role);
+    const known = tracked ? roster.get(tracked.id) : undefined;
+    if (known) {
+      known.aliases = [...(known.aliases ?? []), entry.name.trim()];
+    } else {
+      roster.set(`plan:${entry.id}`, { kind: "npc", id: "", name: entry.name.trim() });
+    }
+    taken.add(textKey(entry.name));
   }
   return roster;
 }

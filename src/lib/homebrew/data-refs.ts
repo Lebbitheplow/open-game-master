@@ -1,10 +1,12 @@
 import type { HomebrewKind } from "@/lib/schemas/homebrew";
 import type { SheetRenamer } from "@/lib/homebrew/sheet-refs";
+import { renameInLanguageLine } from "@/lib/homebrew/language-data";
 
 // The other Homebrew entries one entry names inside its own data, by name:
 // a subclass's always-prepared spells, the spells a magic item casts, the
-// kit lines a background hands out. (A subclass's class is held by id,
-// src/lib/homebrew/class-data.ts, and travels apart.)
+// kit lines a background hands out, the languages any of them teaches. (A
+// subclass's class is held by id, src/lib/homebrew/class-data.ts, and travels
+// apart.)
 //
 // The same three callers as the sheet's list (src/lib/homebrew/sheet-refs.ts)
 // read these: a rename carries them, a bundle's renamed arrivals are named
@@ -34,7 +36,46 @@ function raceSpellGroups(data: Rec): Rec[] {
 const groupSpells = (group: Rec): string[] =>
   Array.isArray(group.spells) ? group.spells.filter(isRec).flatMap((row) => (typeof row.spell === "string" ? [row.spell] : [])) : [];
 
-export function homebrewDataRefs(kind: HomebrewKind, data: Rec): { spell: string[]; item: string[] } {
+// Every list of languages an entry holds, handed to `each` and written back
+// as it returns them: a species' own, the short list its player picks from
+// and each option's; a background's; each option of a subclass's choices.
+function eachLanguageList(kind: HomebrewKind, data: Rec, each: (names: string[]) => string[]): Rec {
+  const speaking = (value: unknown, field = "languages"): unknown =>
+    isRec(value) && Array.isArray(value[field]) ? { ...value, [field]: each(strings(value[field])) } : value;
+  if (kind === "race") {
+    const next = speaking(data) as Rec;
+    if (data.languageChoice !== undefined) next.languageChoice = speaking(data.languageChoice, "from");
+    if (isRec(data.variants) && Array.isArray(data.variants.options)) {
+      next.variants = { ...data.variants, options: data.variants.options.map((option) => speaking(option)) };
+    }
+    return next;
+  }
+  if (kind === "background" && isRec(data.grants)) {
+    return { ...data, grants: speaking(data.grants, "knownLanguages") };
+  }
+  if (kind === "archetype" && Array.isArray(data.choices)) {
+    return {
+      ...data,
+      choices: data.choices.map((choice) => (isRec(choice) && Array.isArray(choice.options) ? { ...choice, options: choice.options.map((option) => speaking(option)) } : choice)),
+    };
+  }
+  return data;
+}
+
+function languageRefs(kind: HomebrewKind, data: Rec): string[] {
+  const found = new Set<string>();
+  eachLanguageList(kind, data, (names) => {
+    for (const name of names) found.add(name);
+    return names;
+  });
+  return [...found];
+}
+
+export function homebrewDataRefs(kind: HomebrewKind, data: Rec): { spell: string[]; item: string[]; language: string[] } {
+  return { ...spellAndItemRefs(kind, data), language: languageRefs(kind, data) };
+}
+
+function spellAndItemRefs(kind: HomebrewKind, data: Rec): { spell: string[]; item: string[] } {
   if (kind === "race") {
     return { spell: [...new Set(raceSpellGroups(data).flatMap(groupSpells))], item: [] };
   }
@@ -63,6 +104,19 @@ export function homebrewDataRefs(kind: HomebrewKind, data: Rec): { spell: string
 // from its grants, so the caller normalizes the data again after a change
 // (src/lib/homebrew/gear.ts normalizeHomebrewData).
 export function renameHomebrewDataRefs(kind: HomebrewKind, data: Rec, rename: SheetRenamer): { data: Rec; changed: boolean } {
+  let spoken = false;
+  const speaking = eachLanguageList(kind, data, (names) =>
+    names.map((name) => {
+      const next = rename("language", name);
+      if (next !== name) spoken = true;
+      return next;
+    }),
+  );
+  const rest = renameSpellAndItemRefs(kind, spoken ? speaking : data, rename);
+  return { data: rest.data, changed: spoken || rest.changed };
+}
+
+function renameSpellAndItemRefs(kind: HomebrewKind, data: Rec, rename: SheetRenamer): { data: Rec; changed: boolean } {
   let changed = false;
   const to = (refKind: "spell" | "item", name: string) => {
     const next = rename(refKind, name);
@@ -139,4 +193,16 @@ export function renameMonsterStatsSpells<T>(stats: T, rename: SheetRenamer): { s
     };
   }
   return changed ? { stats: next as T, changed } : { stats, changed: false };
+}
+
+// The languages line of a hand-built monster, which prints them in words
+// ("Common, Reedspeech, telepathy 60 ft").
+export function monsterStatsLanguages(stats: unknown): string {
+  return isRec(stats) && typeof stats.languages === "string" ? stats.languages : "";
+}
+
+export function renameMonsterStatsLanguages<T>(stats: T, renames: ReadonlyArray<{ from: string; to: string }>): { stats: T; changed: boolean } {
+  const line = monsterStatsLanguages(stats);
+  const next = line ? renameInLanguageLine(line, renames) : line;
+  return next === line ? { stats, changed: false } : { stats: { ...stats, languages: next }, changed: true };
 }

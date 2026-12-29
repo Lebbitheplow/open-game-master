@@ -13,6 +13,8 @@ import { canAct } from "@/lib/dm/can-act";
 import { enemiesAhead, heldTurnLine, heldTurnRefusal } from "@/lib/dm/held-turn";
 import { dominatedRefusal } from "@/lib/dm/companion-command";
 import { recordManualTicks } from "@/lib/dm/manual-ticks";
+import { requestT } from "@/lib/request-locale";
+import { cannotDoff } from "@/lib/srd/cursed-items";
 import { attunementRefusal, gearChanges, gearPatch, usageLowers, usageSpendsHitDice } from "@/lib/dm/usage-rules";
 import { acBreakdownFor } from "@/lib/srd";
 import { armorChangeMinutes } from "@/lib/dm/don-doff";
@@ -170,6 +172,11 @@ export async function POST(
     const attuneProblem = attunementRefusal(sheet, parsed.data.gear);
     if (attuneProblem) {
       return refuse(attuneProblem);
+    }
+    // Demon Armor stays on its wearer until remove curse frees them.
+    const stuck = sheet.equipment.find((item) => parsed.data.gear?.[item.name]?.equipped === false && cannotDoff(item, sheet.equipment));
+    if (stuck) {
+      return refuse(requestT(request)("{item} is cursed: {name} cannot take it off until remove curse or similar magic is cast on them.", { item: stuck.name, name: sheet.name }));
     }
     // Equipping is opt-in per sheet; what a never-touched sheet wore stays
     // on when it first says, and a second cloak, pair of boots or helmet is

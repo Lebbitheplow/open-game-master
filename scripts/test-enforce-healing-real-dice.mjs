@@ -516,7 +516,7 @@ await test("an AI Game Master's turn: the Second Wind card waits for the die, an
   assert.ok(told.content.includes(`[roll:${roll.id}]`), `the narration does not carry the healing roll's card: ${told.content}`);
 });
 
-// The model's own turn loop is the third door (src/lib/dm/turn.ts
+// The model's own turn loop is the third door (src/lib/dm/turn-resolve.ts
 // resolveModelCall): it answers one held card for each tool call, so a list
 // that was a call for each creature could never have had its rolls answered.
 const mira = table.addHero({

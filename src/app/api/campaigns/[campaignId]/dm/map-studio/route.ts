@@ -17,6 +17,7 @@ import {
 import { workPartAsGm } from "@/lib/dm/moving-parts-worked";
 import { movingPartsSchema } from "@/lib/schemas/map-paint";
 import { requestT } from "@/lib/request-locale";
+import { engineLine } from "@/lib/i18n/engine-lines";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -78,13 +79,14 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
+  const t = requestT(request);
   const context = await requireDm(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid map settings." }, { status: 400 });
+    return Response.json({ error: t("Invalid map settings.") }, { status: 400 });
   }
   const { do: action, backdropPath, backdropTransform, dropFeet, movingParts, partId, deed, ...raw } = parsed.data;
   // zod has already narrowed these to the generator's own unions; the cast
@@ -104,40 +106,40 @@ export async function POST(
       backdropTransform ?? null,
     );
     return "error" in outcome
-      ? Response.json({ error: outcome.error }, { status: 409 })
+      ? Response.json({ error: engineLine(outcome.error, t) }, { status: 409 })
       : Response.json({ ok: true, ...studioState(context.campaign) });
   }
   if (action === "drop") {
     const outcome = setStudioDropFeet(context.campaign, dropFeet ?? null);
     return "error" in outcome
-      ? Response.json({ error: outcome.error }, { status: 409 })
+      ? Response.json({ error: engineLine(outcome.error, t) }, { status: 409 })
       : Response.json({ ok: true, ...studioState(context.campaign) });
   }
   if (action === "parts") {
     const outcome = setStudioMovingParts(context.campaign, movingParts ?? []);
     return "error" in outcome
-      ? Response.json({ error: outcome.error }, { status: 409 })
+      ? Response.json({ error: engineLine(outcome.error, t) }, { status: 409 })
       : Response.json({ ok: true, ...studioState(context.campaign) });
   }
   if (action === "part") {
     if (!partId || !deed) {
-      return Response.json({ error: requestT(request)("Name the part and what to do with it.") }, { status: 400 });
+      return Response.json({ error: t("Name the part and what to do with it.") }, { status: 400 });
     }
     const outcome = workPartAsGm(context.campaign, partId, deed);
     return "error" in outcome
-      ? Response.json({ error: outcome.error }, { status: 409 })
+      ? Response.json({ error: engineLine(outcome.error, t) }, { status: 409 })
       : Response.json({ ...studioState(context.campaign), ok: true, note: outcome.full });
   }
   if (action === "close-scene") {
     const outcome = closeScene(context.campaign);
     return "error" in outcome
-      ? Response.json({ error: outcome.error }, { status: 409 })
+      ? Response.json({ error: engineLine(outcome.error, t) }, { status: 409 })
       : Response.json({ ok: true, ...studioState(context.campaign) });
   }
   const outcome =
     action === "apply" ? applyStudioMap(context.campaign, settings) : openScene(context.campaign, settings);
   if ("error" in outcome) {
-    return Response.json({ error: outcome.error }, { status: 409 });
+    return Response.json({ error: engineLine(outcome.error, t) }, { status: 409 });
   }
   return Response.json({ ok: true, seed: outcome.seed, ...studioState(context.campaign) });
 }

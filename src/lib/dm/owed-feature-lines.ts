@@ -14,13 +14,14 @@
 //     does not have them. The storyteller narrated a warlock's invocations
 //     the sheet never held, or never knew why they were missing.
 //
-// Reads the table (listSheets) for the infusions; otherwise pure.
+// Reads the table (listSheets, the shared pack) for the infusions; otherwise pure.
 
+import { getParty } from "@/lib/db/party";
 import { listSheets } from "@/lib/db/sheets";
 import { isMagical, isSuit } from "@/lib/dm/transmute-armor";
 import { listPriceCp } from "@/lib/dm/trade-value";
 import { textKey } from "@/lib/language/text-logic";
-import type { CharacterSheet } from "@/lib/schemas/sheet";
+import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
 import { heldAuthored } from "@/lib/srd/authored-effects";
 import { INFUSE_COUNTER, infusionPicks } from "@/lib/srd/infusion-picks";
 import { owedChoiceGroups } from "@/lib/srd/owed-choices";
@@ -33,7 +34,8 @@ function infuseLine(sheet: CharacterSheet): string | null {
   if (!sheet.resources?.[INFUSE_COUNTER] || !infusionPicks(sheet, listPriceCp).length) {
     return null;
   }
-  const laid = listSheets(sheet.campaignId).some((holder) => holder.equipment.some((row) => row.infusion?.by === sheet.id));
+  const own = (row: Pick<EquipmentItem, "infusion">) => row.infusion?.by === sheet.id;
+  const laid = listSheets(sheet.campaignId).some((holder) => holder.equipment.some(own)) || getParty(sheet.campaignId).inventory.some(own);
   return laid
     ? null
     : `  ${INFUSE_ITEM}: ${sheet.name} has no item infused. Infusions are laid at the end of a long rest, out of a fight, with use_resource "${INFUSE_ITEM}" (variant: the infusion, item: the item); at the next long rest ask the player which to lay.`;

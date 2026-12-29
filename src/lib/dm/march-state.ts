@@ -129,9 +129,11 @@ function normalizeSupplies(raw: unknown): MarchState["supplies"] {
 // The party is still aboard what it rode: the last leg on the road was ridden
 // aboard a wagon or a ship (travel's `aboard`) and the clock has not moved
 // since it ended. move_party then carries what lies on the deck along.
-export function ridingAboard(clock: { instant: number; marched?: MarchState["marched"] }): boolean {
+export function ridingAboard(clock: { instant: number; byItself?: number; marched?: MarchState["marched"] }): boolean {
   const last = clock.marched?.at(-1);
-  return Boolean(last?.carried) && last?.end === clock.instant;
+  // By told time (calendar.ts toldInstant): a scene's own minutes aboard are
+  // not the leg having ended long ago.
+  return Boolean(last?.carried) && last?.end === clock.instant - (clock.byItself ?? 0);
 }
 
 export function normalizeMarch(record: Record<string, unknown>): MarchState {

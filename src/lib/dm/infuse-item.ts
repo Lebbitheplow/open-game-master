@@ -17,11 +17,13 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
 import { getActiveEncounter } from "@/lib/db/encounters";
+import { getParty } from "@/lib/db/party";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
 import { spendFeatureUse } from "@/lib/dm/attack-onhit";
 import { usesLeft } from "@/lib/dm/bonus-routes";
 import { publishSheet } from "@/lib/dm/combat-features";
 import { MINUTES_PER_DAY } from "@/lib/dm/calendar";
+import { rewriteStash } from "@/lib/dm/party-stash";
 import { listPriceCp } from "@/lib/dm/trade-value";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { findNamed, textKey } from "@/lib/language/text-logic";
@@ -52,7 +54,7 @@ function parsePick(variant: string): { name: string; choice: string | null } {
 
 // A row with its infusion gone: the attunement and the charges were the
 // infusion's, so they go with it.
-export function withoutInfusion(row: EquipmentItem): EquipmentItem {
+export function withoutInfusion<Row extends Pick<EquipmentItem, "name"> & Partial<EquipmentItem>>(row: Row): Row {
   const rest = { ...row };
   delete rest.infusion;
   delete rest.charges;
@@ -61,18 +63,19 @@ export function withoutInfusion(row: EquipmentItem): EquipmentItem {
   return rest;
 }
 
-type Held = { sheetId: string; index: number; mark: InfusionMark };
-
-// Every infusion one artificer has laid, wherever its item is carried.
-function infusionsBy(campaignId: string, artificerId: string): Held[] {
-  return listSheets(campaignId).flatMap((stale) => {
-    const sheet = getSheetById(stale.id) ?? stale;
-    return sheet.equipment.flatMap((row, index) => (row.infusion?.by === artificerId ? [{ sheetId: sheet.id, index, mark: row.infusion }] : []));
-  });
+// Every infusion one artificer has laid, wherever its item is: in someone's
+// pack or in the party's shared one.
+function infusionsBy(campaignId: string, artificerId: string): InfusionMark[] {
+  const carried = listSheets(campaignId).flatMap((stale) => (getSheetById(stale.id) ?? stale).equipment);
+  return [...carried, ...getParty(campaignId).inventory].flatMap((row) => (row.infusion?.by === artificerId ? [row.infusion] : []));
 }
 
-// Writes each sheet's rows through `change`, publishing the ones it changed.
-function rewriteRows(campaign: Campaign, change: (row: EquipmentItem, sheet: CharacterSheet, index: number) => EquipmentItem): void {
+type Rewrite = <Row extends Pick<EquipmentItem, "name"> & Partial<EquipmentItem>>(row: Row, sheet: CharacterSheet | null, index: number) => Row;
+
+// Writes each sheet's rows and the shared pack's through `change`, publishing
+// what it changed. The shared pack is nobody's sheet.
+function rewriteRows(campaign: Campaign, change: Rewrite): void {
+  rewriteStash(campaign.id, (row) => change(row, null, -1));
   for (const stale of listSheets(campaign.id)) {
     const sheet = getSheetById(stale.id) ?? stale;
     const equipment = sheet.equipment.map((row, index) => change(row, sheet, index));
@@ -148,7 +151,7 @@ export function infuseItemSpend(campaign: Campaign, stale: CharacterSheet, resou
   const base: InfusionMark["base"] = weapon ? { kind: "weapon", name: matchWeapon(row)?.name ?? row.name } : suit ? { kind: "armor", name: matchArmor(row)?.name ?? row.name } : undefined;
   // Laid in the same minute as another, a minute after it: the oldest is
   // always one.
-  const latest = Math.max(-1, ...infusionsBy(campaign.id, sheet.id).map((held) => held.mark.at));
+  const latest = Math.max(-1, ...infusionsBy(campaign.id, sheet.id).map((mark) => mark.at));
   const mark: InfusionMark = { name: def.name, by: sheet.id, byName: sheet.name, level, at: Math.max(now, latest + 1), ...(base ? { base } : {}), ...(choice ? { choice } : {}) };
 
   // Each infusion in one item, one infusion an item: the same infusion
@@ -156,25 +159,19 @@ export function infuseItemSpend(campaign: Campaign, stale: CharacterSheet, resou
   // Rows are rewritten one for one, so the item keeps its place in the list.
   const at = sheet.equipment.indexOf(row);
   rewriteRows(campaign, (entry, holder, index) =>
-    entry.infusion?.by === sheet.id && (entry.infusion.name === def.name || (holder.id === sheet.id && index === at)) ? withoutInfusion(entry) : entry,
+    entry.infusion?.by === sheet.id && (entry.infusion.name === def.name || (holder?.id === sheet.id && index === at)) ? withoutInfusion(entry) : entry,
   );
   // Past the limit the oldest ends.
   const ended: string[] = [];
-  const standing = infusionsBy(campaign.id, sheet.id).sort((a, b) => a.mark.at - b.mark.at);
+  const standing = infusionsBy(campaign.id, sheet.id).sort((a, b) => a.at - b.at);
   const over = standing.slice(0, Math.max(0, standing.length - (limit - 1)));
   for (const gone of over) {
-    ended.push(gone.mark.name);
+    ended.push(gone.name);
   }
   if (over.length) {
-    const goneKeys = new Set(over.map((entry) => `${entry.sheetId}:${entry.index}`));
-    for (const stale of listSheets(campaign.id)) {
-      const holder = getSheetById(stale.id) ?? stale;
-      const equipment = holder.equipment.map((entry, index) => (goneKeys.has(`${holder.id}:${index}`) ? withoutInfusion(entry) : entry));
-      if (equipment.some((entry, at) => entry !== holder.equipment[at])) {
-        patchSheet(holder.id, { equipment });
-        publishSheet(campaign, holder.id);
-      }
-    }
+    // Each infusion is in one item at a time, so its name picks it out.
+    const gone = new Set(over.map((mark) => mark.name));
+    rewriteRows(campaign, (entry) => (entry.infusion?.by === sheet.id && gone.has(entry.infusion.name) ? withoutInfusion(entry) : entry));
   }
   spendFeatureUse(campaign, sheet.id, INFUSE_COUNTER, `${FEATURE}: ${def.name}${choice ? ` (${choice})` : ""} in ${row.name}`);
   const fresh = getSheetById(sheet.id) ?? sheet;

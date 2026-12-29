@@ -4,6 +4,7 @@ import CatalogBrowser from "@/app/characters/builder/CatalogBrowser";
 import ContentPicker from "@/app/characters/builder/ContentPicker";
 import type { RaceOption } from "@/app/characters/builder/useBuilderOptions";
 import { GameTerm } from "@/components/ui/GameTerm";
+import { contentName } from "@/lib/content/names";
 import { useT } from "@/lib/locale";
 import { contentSlug } from "@/lib/help";
 import { textKey } from "@/lib/language/text-logic";
@@ -33,7 +34,8 @@ export function RacialCantripPicker({
   }
   const { list, count } = choice;
   const picked = racialCantripsOf({ cantrips }).slice(0, count);
-  const word = countWord(count).toLowerCase();
+  const word = t.locale === "zh" ? String(count) : countWord(count).toLowerCase();
+  const listLabel = t.locale === "zh" ? contentName("classes", list, t.locale) : list;
   // A repeat, or a pick past the race's count, is not taken.
   const pick = (name: string) => {
     if (picked.length >= count || picked.some((entry) => textKey(entry) === textKey(name))) {
@@ -49,13 +51,13 @@ export function RacialCantripPicker({
           <>
             {t("Bonus ")}
             <GameTerm id="cantrip">cantrip</GameTerm>
-            {t(" (one {list} cantrip)", { list })}
+            {t(" (one {list} cantrip)", { list: listLabel })}
           </>
         ) : (
           <>
             {t("Bonus ")}
             <GameTerm id="cantrip">cantrips</GameTerm>
-            {t(" ({word} {list} cantrips, {picked} of {count} picked)", { word, list, picked: picked.length, count })}
+            {t(" ({word} {list} cantrips, {picked} of {count} picked)", { word, list: listLabel, picked: picked.length, count })}
           </>
         )}
       </span>
@@ -69,7 +71,7 @@ export function RacialCantripPicker({
           {picked.map((name) => (
             <Chip
               key={name}
-              label={name}
+              label={t.locale === "zh" ? contentName("spells", name, t.locale) : name}
               info={{ reference: { kind: "spells", slug: contentSlug(name), name } }}
               onRemove={() => unpick(name)}
             />
@@ -83,7 +85,7 @@ export function RacialCantripPicker({
               with the ⓘ that says what it does; the search is second. */}
           <CatalogBrowser
             kind="spells"
-            buttonLabel={t("Every {list} cantrip", { list })}
+            buttonLabel={t("Every {list} cantrip", { list: listLabel })}
             defaultOpen
             openSections={[`cantrips:${list}`]}
             selectedNames={picked}
@@ -92,11 +94,11 @@ export function RacialCantripPicker({
             sections={[
               {
                 key: `cantrips:${list}`,
-                label: t("Every {list} cantrip", { list }),
+                label: t("Every {list} cantrip", { list: listLabel }),
                 params: { class: list, level: "0" },
               },
             ]}
-            metaOf={(entry) => entry.school ?? ""}
+            metaOf={(entry) => t.locale === "zh" && entry.school ? t(entry.school) : entry.school ?? ""}
           />
           <p className="mt-2 mb-1 text-xs text-stone-500">{t("Or search by name:")}</p>
           <ContentPicker

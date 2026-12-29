@@ -1,13 +1,14 @@
 "use client";
 
 import { Check, ChevronDown, Loader2, TriangleAlert } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { chip, chipOn, chipRow } from "@/app/workshop/kit";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import type { RecordKind } from "@/lib/pdf-import/draft-logic";
 import type { MatchOption } from "@/lib/pdf-import/match-logic";
+import type { PictureTurn } from "@/lib/pdf-import/picture-turn-logic";
 import type { RecordView, ReviewView } from "@/lib/pdf-import/view";
 import { PdfMatches, type MatchChoice } from "./PdfMatches";
 import { useT, useTp } from "@/lib/locale";
@@ -73,6 +74,8 @@ export function PdfReview({
   error,
   matchError,
   onChoose,
+  turnError,
+  onTurn,
   onReread,
   onImport,
   onDiscard,
@@ -85,6 +88,9 @@ export function PdfReview({
   error: string;
   matchError: string;
   onChoose: (choices: Record<string, MatchChoice>) => void;
+  turnError: string;
+  // A picture taken for the wrong thing; true once it is put right.
+  onTurn: (key: string, turn: PictureTurn) => Promise<boolean>;
   onReread: () => void;
   onImport: (choices: { include: Record<string, boolean>; title: string; destination: "workshop" | "world"; licence?: Licence }) => void;
   onDiscard: () => void;
@@ -98,6 +104,10 @@ export function PdfReview({
   const [licence, setLicence] = useState<Licence>((LICENCES as readonly string[]).includes(review.licence ?? "") ? (review.licence as Licence) : "unknown");
   const licenced = review.format ? { licence } : {};
   const [open, setOpen] = useState<RecordKind | null>(null);
+  const [turned, setTurned] = useState<{ said: string; to: PictureTurn } | null>(null);
+  useEffect(() => {
+    if (turned) document.getElementById(`pdf-group-${turned.to}`)?.focus();
+  }, [turned]);
   const groups = useMemo(() => {
     const byKind = new Map<RecordKind, RecordView[]>();
     for (const record of review.records) byKind.set(record.kind, [...(byKind.get(record.kind) ?? []), record]);
@@ -113,6 +123,12 @@ export function PdfReview({
   const landsHere = (kind: RecordKind) => destination === "workshop" || !WORKSHOP_ONLY.includes(kind);
   const setGroup = (kind: RecordKind, value: boolean) =>
     setInclude((current) => ({ ...current, ...Object.fromEntries(review.records.filter((record) => record.kind === kind).map((record) => [record.key, value])) }));
+
+  // The picture leaves the list it was in, so where it went is said aloud and
+  // the keyboard lands on that group.
+  const turn = async (record: RecordView, to: PictureTurn) => {
+    if (await onTurn(record.key, to)) setTurned({ said: t("{name} is now under {label}.", { name: record.name, label: t(KIND_KEYS[to]) }), to });
+  };
 
   return (
     <div className={`${ui.card} reveal mt-3 p-4`} data-testid="pdf-review">
@@ -150,6 +166,21 @@ export function PdfReview({
         </p>
       ) : null}
 
+      {review.lettering?.shapes ? (
+        <p className="motion-pop mt-2 text-xs text-amber-200/90">
+          {t("This PDF does not say which letter each of its shapes is, so {pages} of its {of} pages were read by how the letters look. Check names and numbers against the book.", { pages: review.lettering.shapes, of: review.lettering.of })}
+        </p>
+      ) : null}
+      {review.lettering?.lost ? (
+        <p className="motion-pop mt-2 text-xs text-amber-200/90">
+          {t("Some of the lettering on {pages} of this book's {of} pages could not be made out and was left out. Try another copy of the PDF, or put this one through a text recognition (OCR) program and import it again.", { pages: review.lettering.lost, of: review.lettering.of })}
+        </p>
+      ) : null}
+      {review.wordless && !review.lettering?.lost ? (
+        <p className="motion-pop mt-2 text-xs text-amber-200/90">
+          {t("{pages} of this book's {of} pages are pictures with no words an import can read. If it is a scan, put it through a text recognition (OCR) program and import it again.", review.wordless)}
+        </p>
+      ) : null}
       {review.modelNote ? <p className="motion-pop mt-2 text-xs text-amber-200/90">{review.modelNote}</p> : null}
       {review.modelFailed ? (
         <div className="motion-pop mt-1 flex flex-wrap items-center gap-2">
@@ -204,6 +235,13 @@ export function PdfReview({
         </p>
       ) : null}
 
+      <p role="status" className="text-xs text-stone-400">
+        {turned ? (
+          <span key={turned.said} className="motion-pop mt-2 block">
+            {turned.said}
+          </span>
+        ) : null}
+      </p>
       <div className="mt-3 space-y-2">
         {groups.map(({ kind, records }) => (
           <Group
@@ -215,6 +253,9 @@ export function PdfReview({
             usable={landsHere(kind)}
             open={open === kind}
             onOpen={() => setOpen(open === kind ? null : kind)}
+            turnError={turnError}
+            // A world's file carries no maps, so there an illustration stays one.
+            onTurn={(record) => (record.turn && !(record.turn === "map" && destination === "world") ? () => turn(record, record.turn!) : null)}
             onToggle={(key) => setInclude((current) => ({ ...current, [key]: !current[key] }))}
           />
         ))}
@@ -263,6 +304,8 @@ function Group({
   usable,
   open,
   onOpen,
+  turnError,
+  onTurn,
   onToggle,
 }: {
   kind: RecordKind;
@@ -272,6 +315,8 @@ function Group({
   usable: boolean;
   open: boolean;
   onOpen: () => void;
+  turnError: string;
+  onTurn: (record: RecordView) => (() => Promise<void>) | null;
   onToggle: (key: string) => void;
 }) {
   const t = useT();
@@ -281,6 +326,7 @@ function Group({
     <section className="rounded-lg border border-stone-700/50">
       <button
         type="button"
+        id={`pdf-group-${kind}`}
         aria-expanded={open}
         onClick={onOpen}
         className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-stone-200 hover:text-amber-100 pointer-coarse:min-h-10"
@@ -293,7 +339,7 @@ function Group({
       {open ? (
         <ul className="stagger space-y-1 px-2 pb-2">
           {records.slice(0, shown).map((record) => (
-            <Row key={record.key} record={record} importId={importId} on={Boolean(include[record.key]) && usable} usable={usable} onToggle={() => onToggle(record.key)} />
+            <Row key={record.key} record={record} importId={importId} on={Boolean(include[record.key]) && usable} usable={usable} turnError={turnError} onTurn={onTurn(record)} onToggle={() => onToggle(record.key)} />
           ))}
           {records.length > shown ? (
             <li>
@@ -308,8 +354,25 @@ function Group({
   );
 }
 
-function Row({ record, importId, on, usable, onToggle }: { record: RecordView; importId: string; on: boolean; usable: boolean; onToggle: () => void }) {
+function Row({
+  record,
+  importId,
+  on,
+  usable,
+  turnError,
+  onTurn,
+  onToggle,
+}: {
+  record: RecordView;
+  importId: string;
+  on: boolean;
+  usable: boolean;
+  turnError: string;
+  onTurn: (() => Promise<void>) | null;
+  onToggle: () => void;
+}) {
   const t = useT();
+  const [turning, setTurning] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const pages = record.pages.length ? `${t("p. {pages}", { pages: record.pages.slice(0, 3).join(", ") })}${record.pages.length > 3 ? "…" : ""}` : "";
   return (
@@ -344,6 +407,25 @@ function Row({ record, importId, on, usable, onToggle }: { record: RecordView; i
           {record.picture ? (
             // eslint-disable-next-line @next/next/no-img-element -- a private picture behind its import's own route, not a static asset
             <img src={`/api/pdf-imports/${importId}/pictures/${record.picture}`} alt={record.name} className="max-h-48 rounded border border-stone-700/60" loading="lazy" />
+          ) : null}
+          {onTurn ? (
+            <button
+              type="button"
+              disabled={turning}
+              onClick={() => {
+                setTurning(true);
+                void onTurn().finally(() => setTurning(false));
+              }}
+              className={cn(ui.btnSmall, "pointer-coarse:min-h-10")}
+            >
+              {turning ? <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> : null}
+              {record.turn === "map" ? t("This is a map") : t("This is an illustration, not a map")}
+            </button>
+          ) : null}
+          {onTurn && turnError ? (
+            <p role="alert" className="motion-shake text-red-300">
+              {turnError}
+            </p>
           ) : null}
           {record.source ? <p className="whitespace-pre-line text-stone-400">{record.source}</p> : null}
         </div>

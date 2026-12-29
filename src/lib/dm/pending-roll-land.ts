@@ -21,11 +21,11 @@ import { kindAndRoller, type StoredRoll } from "@/lib/db/rolls";
 import { cardRoller } from "@/lib/dm/roll-card";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { getSheetById } from "@/lib/db/sheets";
-import { settleAttackDie } from "@/lib/dm/forced-save";
+import { heldDieWaits, settleAttackDie, settleHeldDie } from "@/lib/dm/forced-save";
 import { rollsCanWait } from "@/lib/dm/after-roll";
 import { afterToHitLanded, runQueuedParts } from "@/lib/dm/pc-attack-parts";
 import { moteAfterRoll } from "@/lib/dm/authored-mote";
-import { recordRequestedSave } from "@/lib/dm/last-save";
+import { recordRequestedSave } from "@/lib/dm/requested-save";
 import { rollExpression, type RollResult } from "@/lib/dice";
 import { heroRollTag } from "@/lib/dice-script-logic";
 import { throwDamage } from "@/lib/dm/attack-damage-dice";
@@ -125,6 +125,8 @@ function carryEndTurn(campaign: Campaign, pending: PendingRoll) {
   }
 }
 
+const isCheckOrSave = (kind: string) => kind === "saving_throw" || kind === "skill_check" || kind === "ability_check";
+
 function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, landing: RollLanding): Landed | null {
   if (pending.carry?.call) {
     return landHeld(campaign, pending, thrown, landing);
@@ -143,7 +145,17 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
   // (after-roll.ts): the die is theirs, and stays held if they keep the roll.
   const attacker = pending.kind === "attack" && pending.attack && pending.characterId ? getSheetById(pending.characterId) : null;
   const decides = Boolean(pending.thrown) || rollsCanWait(attacker);
-  const outcome = attacker && pending.attack && !decides ? settleAttackDie(campaignId, attacker, thrown, parkedTargetAc(campaignId, pending.attack)) : thrown;
+  // The same for a check or a save asked with a DC of somebody whose rolls
+  // wait for nobody (invoke-roll.ts `settles`): a companion whose player
+  // throws their own dice.
+  const roller = isCheckOrSave(pending.kind) && pending.characterId && !pending.thrown ? getSheetById(pending.characterId) : null;
+  const waits: boolean = rollsCanWait(roller);
+  const outcome =
+    attacker && pending.attack && !decides
+      ? settleAttackDie(campaignId, attacker, thrown, parkedTargetAc(campaignId, pending.attack))
+      : roller && pending.dc !== null && !waits && heldDieWaits(roller, pending.dc)
+        ? settleHeldDie(campaignId, roller.id, thrown, pending.dc)
+        : thrown;
   if (outcome !== thrown) {
     // The server threw that die: the roll is no longer the player's alone.
     landing = { ...landing, physical: false };
@@ -280,7 +292,7 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
     // whose turn it is, as the server's throw puts it (invoke-roll.ts):
     // Vigilant Rebuke and the other answers to a save read it.
     if (pending.kind === "saving_throw" && pending.characterId && pending.dc !== null && pending.carry?.requestedSave) {
-      recordRequestedSave(campaignId, pending.characterId, pending.carry.requestedSave, roll.total >= pending.dc);
+      recordRequestedSave(campaignId, pending.characterId, pending.carry.requestedSave, roll.total >= pending.dc, pending.dc);
     }
 
     // A combatant who left the fight during the call takes no turn with them.

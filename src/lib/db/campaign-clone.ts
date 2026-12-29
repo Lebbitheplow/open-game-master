@@ -5,7 +5,7 @@ import { copyPrivateSource } from "@/lib/db/private-sources";
 import { copyPrepCards } from "@/lib/db/prep-cards";
 import { arrivedSecrets, cloneStoryPrep } from "@/lib/db/story-import";
 import { copyQuests } from "@/lib/db/quests";
-import { createCampaign, listCampaignsForUser, updateGameSettings, type Campaign } from "@/lib/db/campaigns";
+import { createCampaign, listCampaignsForUser, storedStorySettings, updateGameSettings, type Campaign } from "@/lib/db/campaigns";
 import { customThemeChoice, customThemeIdOf, isCustomThemeChoice } from "@/lib/custom-themes/client";
 import { createWorkshop, listWorkshopsForUser } from "@/lib/db/workshops";
 import { getImportSourceForUser } from "@/lib/db/import-sources";
@@ -77,6 +77,12 @@ export function cloneCampaign(
           gameSettings: source.gameSettings,
         });
 
+  // A new campaign in a Level Up world starts with the add-on on; a copy
+  // keeps what its source's table had chosen.
+  if (created.gameSettings.levelUp !== source.gameSettings.levelUp && source.kind !== "workshop") {
+    updateGameSettings(created.id, { levelUp: source.gameSettings.levelUp });
+  }
+
   // The story's spine lives in columns rather than rows, so the import never
   // sees it. A campaign clone carries it: a copy that lost the arc, the
   // outline and the quest log would be the same world with the plot cut out.
@@ -88,7 +94,7 @@ export function cloneCampaign(
            quest_log_json = ?, updated_at = ? WHERE id = ?`,
       )
       .run(
-        JSON.stringify(source.settings),
+        JSON.stringify(storedStorySettings(source.id) ?? source.settings),
         source.dmOutline,
         source.storyArc ? JSON.stringify(source.storyArc) : "",
         JSON.stringify(source.questLog),

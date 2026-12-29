@@ -84,7 +84,9 @@ await test("Prose beside a second long rest inside a day, which restores nobody,
   model.claims([]);
   model.items([]);
   const dm = await model.turn(world, "We bar the door and sleep until dawn.", bram.id, bram.userId);
-  assert.equal(world.sheet(bram.id).currentHp, 10, "a second long rest inside a day healed");
+  // No long rest's full hit points; the hours are a short rest's, so a hit
+  // die or two may have gone into the wound (arc run 2026-12-26, #28).
+  assert.ok(world.sheet(bram.id).currentHp < world.sheet(bram.id).maxHp, "a second long rest inside a day restored every hit point");
   const told = answer(model.requests[1], rest);
   assert.match(String(told?.table ?? ""), UNSEEN, JSON.stringify(told).slice(0, 300));
   assert.ok(dm?.content.includes("ribs ache"), `the telling after the rest is missing: ${dm?.content}`);

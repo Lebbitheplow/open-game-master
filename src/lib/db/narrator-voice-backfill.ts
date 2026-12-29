@@ -9,7 +9,7 @@ import type { TableLanguage } from "../schemas/game-settings-options.ts";
 // person's saved defaults that pair such a language with it, moves once to
 // its language's own narrator, as a change of table language moves it now
 // (src/lib/tts-voices.ts narratorVoiceFor). Any other voice was picked and
-// stays. Run once behind an app_settings marker (src/lib/db/core.ts), so a
+// stays. Run once behind an app_settings marker (src/lib/db/schema), so a
 // table that picks the English voice again afterwards keeps it.
 const OLD_NARRATOR = "af_heart";
 

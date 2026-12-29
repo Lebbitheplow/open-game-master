@@ -226,7 +226,7 @@ async function turn(model, line, replies) {
   const campaign = { ...world.campaign(), settings: { ...world.campaign().settings, customModel: "blank-once" } };
   seen.length = 0;
   asked.clear();
-  assert.deepEqual(await readWords(campaign, "Ich greife den Goblin an."), { acts: true, holds: false, declines: false, ends: false });
+  assert.deepEqual(await readWords(campaign, "Ich greife den Goblin an."), { acts: true, holds: false, declines: false, ends: false, looks: false });
   assert.equal(seen.filter((entry) => entry.kind === "player_word").length, 2);
   assert.equal(seen[0].body.max_tokens, READER_REPLY_TOKENS);
   ok("the read of a player's words is asked once more after an empty reply");

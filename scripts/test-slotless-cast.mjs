@@ -5,7 +5,7 @@
 // the turn sends the model back to the spell's tool once, and a cast still
 // unpaid at the end of the turn is cast by the server itself when the
 // player's words fix the call (src/lib/dm/slotless-cast-logic.ts,
-// src/lib/dm/turn.ts castSlotlessFor). One the player never asked for is
+// src/lib/dm/turn-casts.ts castSlotlessFor). One the player never asked for is
 // still written out: the model never acts for a player.
 //
 // Pure checks of the logic, then whole DM turns against the scripted fake

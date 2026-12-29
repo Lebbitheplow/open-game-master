@@ -22,11 +22,13 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import type { EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
+import { patchSheetAudited } from "@/lib/dm/audited-patch";
 import { effectiveMaxHp } from "@/lib/dm/condition-logic";
 import { stableDeathTrack } from "@/lib/dm/death-logic";
 import { killOutright } from "@/lib/dm/death";
 import { healthState } from "@/lib/bestiary/health";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
+import { deathWardNegates } from "@/lib/dm/spell-effects";
 
 export type SheetFoeBlow = {
   amount: number;
@@ -56,6 +58,17 @@ export function applySheetFoeDamage(campaign: Campaign, turn: DmTurn, view: Enco
   const max = effectiveMaxHp(sheet);
   if (sheet.deathSaves?.dead) {
     return { ok: true, name: sheet.name, hp: `0/${max}`, damageApplied: 0, note: `${sheet.name} is already dead.` };
+  }
+  // Death Ward: "that effect is instead negated against the target, and the
+  // spell ends" (SRD 5.1).
+  const warded = blow.death ? deathWardNegates(sheet) : null;
+  if (warded) {
+    patchSheetAudited(campaign.id, sheet.id, warded as Parameters<typeof patchSheet>[1], { kind: "clear_condition", reason: "Death Ward turned a death aside", delta: { condition: "death ward" } });
+    const kept = getSheetById(sheet.id);
+    if (kept) {
+      publishPersisted(campaign.id, "sheet_updated", { sheet: kept });
+    }
+    return { ok: true, name: sheet.name, hp: `${sheet.currentHp}/${max}`, health: healthState(sheet.currentHp, max), damageApplied: 0, deathWard: true, note: `Death Ward turns the death aside: ${sheet.name} is unharmed, and the ward ends.` };
   }
   if (blow.death) {
     killOutright(campaign, turn.id, sheet, (blow.reason ?? "").trim().slice(0, 120) || "killed outright");

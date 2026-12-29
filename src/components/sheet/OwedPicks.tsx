@@ -4,7 +4,8 @@ import { Check, Loader2 } from "lucide-react";
 import { useId, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { replayAnimation } from "@/lib/motion/replay";
-import { STANDARD_LANGUAGES } from "@/lib/content/mechanics";
+import { useTableLanguages } from "@/components/useTableLanguages";
+import { OwnLanguageNotes } from "@/components/OwnLanguageNotes";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { fightingStyleFeatureName } from "@/lib/srd/feature-effects";
 import { optionCost, optionFeatureName, remainingWords, slotTakes, type OptionSlot } from "@/lib/srd/options";
@@ -247,7 +248,8 @@ function LanguagePicker({ sheet, grant }: { sheet: CharacterSheet; grant: string
   const [refusal, setRefusal] = useState<string | null>(null);
   const selectId = useId();
   const spoken = new Set(sheet.proficiencies.languages.map(textKey));
-  const options = STANDARD_LANGUAGES.filter((entry) => !spoken.has(textKey(entry)));
+  const { languages: offered, own } = useTableLanguages();
+  const options = offered.filter((entry) => !spoken.has(textKey(entry)));
 
   async function keep() {
     setBusy(true);
@@ -286,6 +288,7 @@ function LanguagePicker({ sheet, grant }: { sheet: CharacterSheet; grant: string
           {t("Keep {names}", { names: language })}
         </button>
       ) : null}
+      <OwnLanguageNotes names={[language]} own={own} />
       {refusal ? (
         <p role="alert" className="w-full animate-fade-up text-[11px] text-amber-300">
           {refusalWords(t, refusal)}

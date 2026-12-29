@@ -112,7 +112,7 @@ export const LATE_RESOURCE_DEFS: ResourceDef[] = [
     recharge: "long",
     passive: true,
     effect: { kind: "narrative" },
-    guidance: "Pass overchannel on cast_at_enemy or aoe_damage: the spell deals its maximum damage; after the first use each long rest the wizard takes 2d12 necrotic per spell level (1d12 more per level each further use), which the server rolls.",
+    guidance: "Pass overchannel on cast_at_enemy, aoe_damage or pc_attack: the spell deals its maximum damage; after the first use each long rest the wizard takes 2d12 necrotic per spell level (1d12 more per level each further use), which the server rolls.",
   },
   {
     id: "dark_ones_own_luck",

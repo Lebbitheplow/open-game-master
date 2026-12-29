@@ -1,3 +1,4 @@
+import type { SetAsideDraft } from "./draft-keep-logic.ts";
 import type { ArcTrace } from "./arc-relevance.ts";
 import type { LoreTrace } from "./world-lore-logic.ts";
 import { withoutStorytellerSecrets, type StorytellerSecret, type ViewerCaps } from "./viewer.ts";
@@ -55,7 +56,17 @@ export function responseReserveTokens(contextWindowTokens: number): number {
 // prompt left a local model ~1K to answer in and it stopped mid-thought),
 // less the part of the reply reserve above the base that usableTokens
 // already takes off. Pass the result wherever contextLimitTokens is taken.
-export function promptWindowTokens(contextWindowTokens: number, toolTokens: number): number {
+// `calibration` is the ratio the whole-request fit multiplies its estimate by
+// (src/lib/dm/token-calibration.ts). The blocks are packed by the raw
+// estimate, so without it a prompt packed to its limit came to that much more
+// in the fit, which can only drop transcript, and a prompt whose blocks were
+// already packed was refused for size that the packer could have left out
+// (play test K5#30: 67,646 estimated against a 65,536 window). The window is
+// divided by the ratio, so what is packed, scaled, still fits it. Under 1 is
+// never believed, as in the fit. Tools the server counted itself
+// (`toolsCounted`) are no estimate: they come off the window before it is
+// divided, as the fit adds them unscaled, and the transcript keeps that room.
+export function promptWindowTokens(contextWindowTokens: number, toolTokens: number, calibration = 1, toolsCounted = false): number {
   const window = Number.isFinite(contextWindowTokens) && contextWindowTokens > 0 ? contextWindowTokens : DEFAULT_CONTEXT_TOKENS;
   const tools = Number.isFinite(toolTokens) && toolTokens > 0 ? toolTokens : 0;
   const reserveAboveBase = responseReserveTokens(window) - RESPONSE_RESERVE_TOKENS;
@@ -64,7 +75,8 @@ export function promptWindowTokens(contextWindowTokens: number, toolTokens: numb
   // (src/lib/dm/request-fit.ts) refuse it with the real numbers. A floor
   // used to grant a nominal allowance the window did not have, so the trace
   // showed a limit larger than the window itself (the context audit's F01).
-  return Math.max(0, window - tools - reserveAboveBase);
+  const ratio = Number.isFinite(calibration) && calibration > 1 ? calibration : 1;
+  return Math.max(0, (toolsCounted ? Math.floor((window - tools) / ratio) : Math.floor(window / ratio) - tools) - reserveAboveBase);
 }
 
 // What a block is for. Drives both the packing order and how the inspector
@@ -130,6 +142,9 @@ export type ContextTrace = {
   // taken off (src/lib/model-client.ts toolsDropped): narration with nothing
   // to call. Absent when every call kept its tools.
   toolsDropped?: number;
+  // The drafts the turn has taken back so far (draft-keep-logic.ts), kept on
+  // its row so a turn that waits on a player's dice still has them.
+  drafts?: SetAsideDraft[];
   // What the turn changed for the table's model, one line each (issue #383,
   // src/lib/dm/model-tuning-logic.ts). Absent when nothing was changed.
   tuning?: string[];
@@ -137,7 +152,10 @@ export type ContextTrace = {
   // historyEnd) may be dropped oldest first when a later call must be fitted
   // again, and the turn's own calls and results start at promptMessages
   // (src/lib/dm/request-fit.ts). Absent on turns taken before it was kept.
-  shape?: { historyStart: number; historyEnd: number; promptMessages: number };
+  // answersEnd: for a narrator that keeps what it read, the round's state
+  // (out of a fight, the few lines of right now) stands at historyEnd and the
+  // lines the turn answers follow it, up to here; no fit drops either.
+  shape?: { historyStart: number; historyEnd: number; answersEnd?: number; promptMessages: number };
   // Which tools the turn's calls were offered (src/lib/dm/tool-profiles.ts):
   // for the compact profile, the groups the players' words opened when the
   // turn began, all the groups offered then, and those more_tools opened.
@@ -487,7 +505,43 @@ export function clipLine(text: string, maxChars: number): string {
   return `${clean.slice(0, head).trimEnd()}${marker(skipped)}${clean.slice(clean.length - tail).trimStart()}`;
 }
 
-export function fitHistory(entries: HistoryEntry[], allowanceTokens: number): HistoryFit & { clipped: boolean } {
+// `steady`: for a narrator that keeps the transcript it read. The cut then
+// moves a step at a time and not a line every turn, so the transcript begins
+// on the same line for many turns. A step is a quarter to a half of the
+// allowance (HISTORY_CUT_STEP_TOKENS at most), and up to a step is kept over
+// the allowance where `roomTokens`, what the window leaves, has place for it.
+export const HISTORY_CUT_STEP_TOKENS = 4_096;
+// What the lines kept over the allowance leave free for the turn's own calls
+// and results. A window filled to its last token by the first call had the
+// second one's fit drop the oldest lines, and the transcript was read again
+// whole within the same turn.
+const STEADY_TURN_TOKENS = 1_536;
+
+function steadyStart(entries: readonly HistoryEntry[], allowanceTokens: number, roomTokens: number): { start: number; tokens: number } | null {
+  if (allowanceTokens < 1_024) {
+    return null;
+  }
+  const costs = entries.map((entry) => estimateTokens(entry.text));
+  const total = costs.reduce((sum, cost) => sum + cost, 0);
+  const step = Math.min(HISTORY_CUT_STEP_TOKENS, 2 ** Math.floor(Math.log2(allowanceTokens / 2)));
+  // In whole blocks, since the room moves a little with the state's length
+  // from turn to turn and the cut must not move with it.
+  const most = Math.max(allowanceTokens, Math.floor(Math.min(roomTokens - STEADY_TURN_TOKENS, allowanceTokens + step) / 512) * 512);
+  const cut = Math.ceil(Math.max(0, total - most) / step) * step;
+  let start = 0;
+  let gone = 0;
+  while (start < entries.length && gone < cut) {
+    gone += costs[start];
+    start += 1;
+  }
+  return total - gone <= roomTokens && entries.slice(start).some((entry) => entry.gm) ? { start, tokens: total - gone } : null;
+}
+
+export function fitHistory(entries: HistoryEntry[], allowanceTokens: number, steady?: { roomTokens: number }): HistoryFit & { clipped: boolean } {
+  const cut = steady ? steadyStart(entries, allowanceTokens, steady.roomTokens) : null;
+  if (cut) {
+    return { kept: entries.slice(cut.start), dropped: cut.start, tokens: cut.tokens, clipped: false };
+  }
   const kept: HistoryEntry[] = [];
   let tokens = 0;
   let clipped = false;
@@ -532,6 +586,62 @@ export function fitHistory(entries: HistoryEntry[], allowanceTokens: number): Hi
     }
   }
   return { kept, dropped: entries.length - kept.length, tokens, clipped };
+}
+
+// The steady cut for a narrator whose next prompt is sent ahead when a turn
+// ends (src/lib/dm/turn-ahead.ts). That prompt holds the transcript up to the
+// GM's last reply and nothing after it; the turn's own holds the players' new
+// lines and what only the turn says as well. For the two to begin the
+// transcript on the same line, the cut is decided on what both know:
+// - `settled`: how many of the entries stood when the GM last spoke. The cut
+//   is taken on those alone, and never reaches into the lines after them.
+// - `cutTokens`: the room the cut is decided in, which the caller works out
+//   with a fixed share for what follows the transcript, whatever it really
+//   takes.
+// - `fitTokens`: the room there really is, with what really follows.
+// While what follows and the new lines stay within the share, the lines kept
+// fit beside them with the room the turn's own calls need still free. Past
+// the share they take that room first; only when the lines kept, the new
+// lines and what follows no longer fit the window at all is a step more
+// dropped, and another, until they do: the prompt must fit, so there the
+// turn's transcript begins later than the one sent ahead and the turn reads
+// it itself. With nothing left to drop, the plain cut from the newest line
+// takes over.
+export function fitHistoryAhead(
+  entries: HistoryEntry[],
+  allowanceTokens: number,
+  room: { cutTokens: number; fitTokens: number; settled: number },
+): HistoryFit & { clipped: boolean } {
+  const plain = () => fitHistory(entries, Math.max(0, Math.min(allowanceTokens, room.fitTokens)));
+  if (allowanceTokens < 1_024) {
+    return plain();
+  }
+  const costs = entries.map((entry) => estimateTokens(entry.text));
+  const total = costs.reduce((sum, cost) => sum + cost, 0);
+  const settled = Math.max(0, Math.min(entries.length, room.settled));
+  const stood = costs.slice(0, settled).reduce((sum, cost) => sum + cost, 0);
+  const step = Math.min(HISTORY_CUT_STEP_TOKENS, 2 ** Math.floor(Math.log2(allowanceTokens / 2)));
+  const most = Math.max(allowanceTokens, Math.floor(Math.min(room.cutTokens - STEADY_TURN_TOKENS, allowanceTokens + step) / 512) * 512);
+  const startFor = (cut: number) => {
+    let start = 0;
+    let gone = 0;
+    while (start < settled && gone < cut) {
+      gone += costs[start];
+      start += 1;
+    }
+    return { start, gone };
+  };
+  let cut = Math.ceil(Math.max(0, stood - most) / step) * step;
+  let at = startFor(cut);
+  while (total - at.gone > room.fitTokens && at.start < settled) {
+    cut += step;
+    at = startFor(cut);
+  }
+  const kept = entries.slice(at.start);
+  if (total - at.gone > room.fitTokens || !kept.some((entry) => entry.gm)) {
+    return plain();
+  }
+  return { kept, dropped: at.start, tokens: total - at.gone, clipped: false };
 }
 
 // The note at the head of a transcript that had lines left out for room, so
