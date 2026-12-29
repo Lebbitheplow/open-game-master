@@ -46,12 +46,17 @@ export function noteStateBuiltAhead(campaignId: string, state: KeptState | null)
   }
 }
 
-// The read-ahead built last is going out (turn-warmup.ts).
-export function keepStateBuiltAhead(campaignId: string): void {
+// The read-ahead built last is going out (turn-warmup.ts). Whether its state
+// was written afresh: the narrator then reads it, and the transcript behind
+// it, from the end of the rules on.
+export function keepStateBuiltAhead(campaignId: string): boolean {
   const state = builtAhead().get(campaignId);
-  if (state) {
-    keepState(campaignId, state);
+  if (!state) {
+    return false;
   }
+  const afresh = keptStateOf(campaignId) !== state;
+  keepState(campaignId, state);
+  return afresh;
 }
 
 export function forgetKeptState(campaignId: string): void {

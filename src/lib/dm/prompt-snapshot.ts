@@ -536,6 +536,27 @@ export function notePromptForgotten(address: NarratorAddress, campaignId: string
   }
 }
 
+// A read-ahead whose state was written afresh is going to the table's slot. A
+// server that cannot go back to the end of the rules starts it from nothing,
+// and one stopped there leaves the slot with its first piece: a turn that took
+// the slot to hold its first messages still read 58,565 tokens in front of its
+// player, 125 seconds (live run of 2026-12-29). So the slot holds nothing known
+// until that request is answered (notePromptRead), and a call before then has
+// the snapshot put back.
+export function notePromptInReading(address: NarratorAddress, campaignId: string): void {
+  const narrator = knownNarrator(address);
+  if (narrator?.actions) {
+    narrator.holds.delete(tableSlot(narrator, campaignId));
+  }
+}
+
+export function notePromptRead(address: NarratorAddress, campaignId: string, key: string): void {
+  const narrator = knownNarrator(address);
+  if (narrator?.actions) {
+    narrator.holds.set(tableSlot(narrator, campaignId), key);
+  }
+}
+
 // Whether this narrator was found to keep prompt snapshots (a turn has asked).
 export function keepsPromptSnapshots(address: NarratorAddress): boolean {
   return knownNarrator(address)?.actions === true;

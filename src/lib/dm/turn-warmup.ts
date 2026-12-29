@@ -34,7 +34,7 @@ import { interactiveInFlight } from "@/lib/dm/inference-gate";
 import { requestDmMessage, storyRouteKey } from "@/lib/dm/model";
 import { turnRulesMessage } from "@/lib/dm/prompt";
 import { createHash } from "node:crypto";
-import { REUSED_AT_LEAST_TOKENS, SNAPSHOT_ACTION_TIMEOUT_MS, askPromptSlots, keepPromptAhead, keepPromptHead, keepsPromptSlots, keepsPromptSnapshots, notePromptForgotten, notePromptReuse, promptHeadKey, promptInDoubt, readyPromptHead, storySnapshotKey, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
+import { REUSED_AT_LEAST_TOKENS, SNAPSHOT_ACTION_TIMEOUT_MS, askPromptSlots, keepPromptAhead, keepPromptHead, keepsPromptSlots, keepsPromptSnapshots, notePromptForgotten, notePromptInReading, notePromptRead, notePromptReuse, promptHeadKey, promptInDoubt, readyPromptHead, storySnapshotKey, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
 import { digestsOf, fightRulesOf, forgetTurnsAhead, noteSentAhead, opensOn, readAheadMarks, slotsAhead, storiesSaved, turnParted } from "@/lib/dm/turn-ahead";
 import { keepStateBuiltAhead } from "@/lib/dm/kept-state";
 import { getDmStatus } from "@/lib/dm/status";
@@ -441,6 +441,7 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
     // land wherever the server put them, so only the rules go, as they
     // always did, and only when the narrator does not hold them.
     let sent: ChatMessage[] | null = prefix;
+    let afresh = false;
     entry.done = runInDmJob(control, async () => {
       // A first message read before is restored from its snapshot, and the
       // request below then reads next to nothing. Sent after a turn, the
@@ -468,15 +469,22 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
       while (interactiveInFlight(routeKey) > 0 && !control.controller.signal.aborted && Date.now() < until) {
         await sleep(WATCH_MS);
       }
+      // Replaced or stopped while it waited: it is not sent at all.
+      if (control.controller.signal.aborted) {
+        return null;
+      }
       entry.reading = true;
       const messages = [...(sent ?? [{ role: "system" as const, content: rules }]), { role: "user" as const, content: WAITING_NOTE }];
       if (sent && digests) {
         noteSentAhead(campaignId, digests);
         // The turn that follows stands on the state this one was built on.
-        keepStateBuiltAhead(campaignId);
+        afresh = keepStateBuiltAhead(campaignId);
       }
-      const ask = (onPromptKept?: (tokens: number) => void) =>
-        requestDmMessage(settings, messages, {
+      const ask = (onPromptKept?: (tokens: number) => void) => {
+        if (afresh) {
+          notePromptInReading(address, campaignId);
+        }
+        return requestDmMessage(settings, messages, {
           tools: [...tools],
           // The same thinking request a turn's first call makes, so the
           // prompt renders the same.
@@ -491,6 +499,7 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
           ...(slot !== undefined ? { slot } : {}),
           ...(onPromptKept ? { onPromptKept } : {}),
         });
+      };
       if (!sent || !promptInDoubt(address, campaignId, key)) {
         return ask();
       }
@@ -505,6 +514,9 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
       .then(async (result) => {
         if (result && !result.error) {
           heads().set(campaignId, key);
+          if (afresh) {
+            notePromptRead(address, campaignId, key);
+          }
           if (sent && digests) {
             readAheadMarks().set(campaignId, mark);
             slotsAhead().set(campaignId, { key, digests });
@@ -542,6 +554,10 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
 async function askUntilForgotten<T>(campaignId: string, outer: DmJobControl, ask: (onPromptKept: (tokens: number) => void) => Promise<T>): Promise<{ result: T; forgot: boolean }> {
   const inner = createDmJobControl(campaignId, "work", () => {});
   const stop = () => inner.controller.abort();
+  // An aborted signal says so to nobody who asks it later.
+  if (outer.controller.signal.aborted) {
+    stop();
+  }
   outer.controller.signal.addEventListener("abort", stop, { once: true });
   let said = false;
   let forgot = false;

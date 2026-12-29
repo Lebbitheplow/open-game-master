@@ -897,6 +897,90 @@ await test("The opening turn goes on from the rules its lobby read, and a server
   table.close();
 });
 
+// The slow turn of the run of 2026-12-29: a read-ahead waited behind the
+// reader that closes a scene, a newer one took its place, and both went out.
+// The server had kept nothing the newer one could go on from, and the next
+// turn read 58,565 tokens in front of its player, 125 seconds.
+async function replacedWhileItWaits(whenRead, then) {
+  const { asInteractive } = await import("../src/lib/dm/inference-gate.ts");
+  const { storyRouteKey } = await import("../src/lib/dm/model.ts");
+  const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
+  const { insertFact } = await import("../src/lib/db/facts.ts");
+  const { allocateSeq } = await import("../src/lib/db/campaigns.ts");
+  const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
+  const { warmNextTurnFor } = await import("../src/lib/dm/turn-finalize.ts");
+  const server = await fakeModel({ slots: 2 });
+  const table = await openWorld({ gameSettings: { ttsEnabled: false } });
+  server.pointAt(table);
+  const mira = hero(table, "Mira Sand");
+  server.slots.cached = 0;
+  server.script([reply({ text: "The salt road runs white to the hills." })]);
+  await server.turn(table, "I shade my eyes and look down the road.", mira.id, mira.userId);
+  await quiet(server, table);
+  assert.ok(server.slotLog.some((entry) => entry.action === "save"), "the rules were not saved: the fixture proves nothing");
+  // Nothing it was sent since went back in a prompt: whether it can is not known.
+  const { getAppSetting, setAppSetting } = await import("../src/lib/db/app-settings.ts");
+  setAppSetting("promptSnapshots", Object.fromEntries(Object.entries(getAppSetting("promptSnapshots", {})).filter(([, value]) => value !== true)));
+  server.slots.cached = 20_000;
+  server.slots.progress = () => (server.slotLog.some((entry) => entry.action === "restore") ? 20_000 : 0);
+  server.slotLog.length = 0;
+  server.script([]);
+
+  let release = () => {};
+  const reader = new Promise((resolve) => (release = resolve));
+  const held = asInteractive(storyRouteKey(getCampaignById(table.campaignId).settings), () => reader);
+  const waiting = async (not) => {
+    for (const until = Date.now() + 6_000; Date.now() < until; ) {
+      const warming = globalThis.__odmTurnWarmups?.get(table.campaignId);
+      if (warming && warming !== not) return warming;
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    }
+    assert.fail("no read-ahead came to wait");
+  };
+  const note = (text) => insertFact({ campaignId: table.campaignId, category: "world", subject: "The road", fact: text, knownBy: "party", source: "manual", pinned: true });
+  insertCampaignMessage({ campaignId: table.campaignId, seq: allocateSeq(table.campaignId), authorType: "dm", content: "The third marker lies on its side in the salt." });
+  warmNextTurnFor(table.campaignId);
+  const older = await waiting(null);
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  // More has changed than is told beside the state: it is written afresh.
+  for (let index = 0; index < 40; index += 1) note(`Marker ${index} was moved in the night by hands nobody saw, and the cairn beside it was opened and closed again.`);
+  warmNextTurnFor(table.campaignId);
+  const newer = await waiting(older);
+  whenRead?.(server, newer);
+  release();
+  await held;
+  await older.done;
+  await newer.done;
+  await quiet(server, table);
+  await then({ server, table, mira, ahead: server.requests.filter(sentAhead) });
+  server.close();
+  table.close();
+}
+
+await test("A read-ahead replaced while it waits is never sent, and the newer one is given the rules back when the server kept nothing.", async () => {
+  await replacedWhileItWaits(null, ({ server, ahead }) => {
+    assert.deepEqual([ahead.length, server.slots.stopped], [2, 1], "the replaced read-ahead was sent, or the newer one was not sent again");
+    assert.deepEqual(ahead[0].messages, ahead[1].messages, "two different prompts were read ahead");
+    assert.equal(server.slotLog[0]?.action, "restore", "the rules were not put back");
+  });
+});
+
+await test("A read-ahead with a state written afresh, stopped before it was read, leaves a slot the next turn puts the rules back in.", async () => {
+  const stopAsItIsRead = (server, newer) => {
+    server.slots.progress = () => {
+      newer.control.controller.abort();
+      return 0;
+    };
+  };
+  await replacedWhileItWaits(stopAsItIsRead, async ({ server, table, mira, ahead }) => {
+    assert.deepEqual([ahead.length, server.slotLog.length], [1, 0], "the read-ahead was not stopped as it was read: the fixture proves nothing");
+    server.slots.progress = null;
+    server.script([reply({ text: "Forty markers stand where forty never stood." })]);
+    await server.turn(table, "I count the markers.", mira.id, mira.userId);
+    assert.equal(server.slotLog[0]?.action, "restore", "the player's turn read the whole prompt again");
+  });
+});
+
 await test("With no snapshots to put back, every table that plays keeps a slot of its own; with more tables than slots none is pinned.", () => {
   const tables = new Map();
   assert.equal(tableTurnSlot(tables, "a", 3, 0), 0);
