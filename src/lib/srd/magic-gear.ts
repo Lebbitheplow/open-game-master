@@ -73,6 +73,12 @@ export type ArmorRiders = {
   // Arrow-Catching Shield: "+2 bonus to AC against ranged attacks" (armor.ts
   // rangedAcBonus).
   rangedAc?: number;
+  // How much of the Dexterity modifier a suit of that category lets through
+  // while its magic holds (Agile Armor: 3 through medium, 1 through heavy).
+  dexCap?: { medium?: number; heavy?: number };
+  // Worn as light armor: its training, and the whole Dexterity modifier (the
+  // Armored Corset, a breastplate).
+  asLight?: boolean;
 };
 
 export type ChargeRule = {
@@ -157,8 +163,9 @@ export type GearDef = {
   checks?: ItemCheckRider[];
   // `any`: the family the SRD's entry names ("any sword", "medium or
   // heavy"), when the item may be built on more than one base; `name` is
-  // the one it is built on when nothing says which.
-  base?: { kind: "weapon" | "armor"; name: string; any?: string };
+  // the one it is built on when nothing says which. `of`: the same as a list,
+  // for a content-pack item whose text names no family.
+  base?: { kind: "weapon" | "armor"; name: string; any?: string; of?: string[] };
   weapon?: WeaponRiders;
   armor?: ArmorRiders;
   charges?: ChargeRule;
@@ -233,6 +240,9 @@ const FAMILY_BASES: Record<string, () => string[]> = {
 type CompositeGear = { name: string; def: GearDef };
 
 const FAMILY_WORDS = new Set(["weapon", "armor", "sword", "axe"]);
+// The same in the content pack's names: "Buzzing Blade" is a "Buzzing
+// Longsword", "Bow of Accuracy" a "Longbow of Accuracy".
+const PACK_FAMILY_WORDS = new Set([...FAMILY_WORDS, "blade", "hammer", "bow", "crossbow", "suit", "hide"]);
 let byComposite: Map<string, CompositeGear> | null = null;
 
 function composites(): Map<string, CompositeGear> {
@@ -242,18 +252,19 @@ function composites(): Map<string, CompositeGear> {
   byComposite = new Map();
   for (const row of ROWS) {
     // The "Weapon, +1, +2, or +3" family is no one item to build on a base.
-    const family = row.base?.any ? FAMILY_BASES[row.base.any] : undefined;
-    if (!row.base || !family || /\+\d/.test(row.name)) {
+    const bases = row.base?.of ?? (row.base?.any ? FAMILY_BASES[row.base.any]?.() : undefined);
+    if (!row.base || !bases || /\+\d/.test(row.name)) {
       continue;
     }
+    const swaps = row.base.of ? PACK_FAMILY_WORDS : FAMILY_WORDS;
     const kind = row.base.kind;
     for (const name of [row.name, ...(row.aliases ?? [])]) {
       const words = name.split(" ");
-      for (const base of family()) {
+      for (const base of bases) {
         const def = { ...row, base: { kind, name: base } };
         for (const spelled of kind === "armor" ? armorSpellings(base) : [base]) {
           const swapped = [0, words.length - 1]
-            .filter((at) => FAMILY_WORDS.has(textKey(words[at])))
+            .filter((at) => swaps.has(textKey(words[at])))
             .map((at) => words.map((word, index) => (index === at ? spelled : word)).join(" "));
           for (const composite of [...swapped, `${name} ${spelled}`, `${name} (${spelled})`]) {
             const key = textKey(composite);
@@ -272,6 +283,13 @@ function composites(): Map<string, CompositeGear> {
 // built on a scimitar.
 export function compositeGearNamed(name: string): CompositeGear | null {
   return composites().get(textKey(name)) ?? null;
+}
+
+// Whether an item that may be several weapons or suits leaves unsaid which it
+// is: the engines then run it as the one its row names first, and the GM is
+// told so (src/lib/dm/item-summary.ts).
+export function baseUnsaid(item: RowItem, def: GearDef): boolean {
+  return Boolean(def.base?.any || def.base?.of) && !isWorkshopRow(item) && !item.infusion && compositeGearNamed(rowName(item)) === null;
 }
 
 // The magic item a sheet row is, by its row (src/lib/srd/item-row.ts): a
@@ -301,9 +319,16 @@ export function gearDefNamed(name: string): GearDef | null {
 }
 
 // The slug first, then the composite, whose base in brackets is no note
-// ("Frost Brand (Greatsword)"), then the row by its whole name.
+// ("Frost Brand (Greatsword)"), then the row by its whole name. A slug names
+// the entry and a composite the entry on its base, so a row with both ("Agile
+// Half Plate" from agile-armor) is the suit its name says.
 function lookUp(name: string, slug: string | null | undefined): GearDef | null {
-  return (slug ? bySlug.get(slug.trim().toLowerCase()) : undefined) ?? compositeGearNamed(name)?.def ?? exact(name);
+  const known = slug ? bySlug.get(slug.trim().toLowerCase()) : undefined;
+  const built = compositeGearNamed(name)?.def;
+  if (known) {
+    return built && built.name === known.name ? built : known;
+  }
+  return built ?? exact(name);
 }
 
 // Whether the riders of this row count for the one holding it: an item that

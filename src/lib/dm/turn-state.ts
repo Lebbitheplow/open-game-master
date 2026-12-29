@@ -56,6 +56,7 @@ import { placeTree } from "@/lib/overworld/places";
 import { placeStateLinesFor } from "@/lib/world/place-changes";
 import { narratorKeepsPromptStart, narratorKeepsTableSlot } from "@/lib/dm/turn-warmup";
 import { regionLinesFor } from "@/lib/db/overworld-here";
+import { namedRulesBlock } from "@/lib/dm/named-rules";
 import { npcRosterForPrompt } from "@/lib/dm/social-tools";
 import { worldForPrompt } from "@/lib/dm/world-prompt";
 import { relationshipRosterForPrompt, romanceEnabled } from "@/lib/dm/relationship-tools";
@@ -275,6 +276,7 @@ export function turnPromptState(campaign: Campaign, history: CampaignMessage[], 
     ...(scope !== null ? { setting: settingHere(campaign) } : {}),
     recentPlayerLine: [...history].reverse().find((message) => message.authorType === "player")?.content.slice(0, 400) ?? "",
     npcMomentText,
+    namedRulesBlock: namedRulesBlock(campaign, context.sheets, history, { compact: Boolean(said.ruleContext) }),
     // Only this realm's places on a table of several: the GM is not
     // reminded of a harbour an ocean away as somewhere to walk to.
     visitedLocationNames: knownPlaces

@@ -27,10 +27,7 @@ import { selectedCharacter } from "@/lib/player-characters";
 import "@/lib/classes/feature-text-all";
 import { rechargeOf, resourceDef } from "@/lib/srd/class-resources";
 import { foretoldStateLine } from "@/lib/dm/foretold-logic";
-import { featEngineTag } from "@/lib/srd/feat-combat";
-import { featFactsFor } from "@/lib/characters/catalog";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
-import { featTwinOf } from "@/lib/srd/feat-effects";
 import { subclassFeatureDescription } from "@/lib/srd/features";
 import { subclassExtrasForTable } from "@/lib/db/subclass-extras";
 import { authoredFeatureTags } from "@/lib/srd/authored-effects";
@@ -107,6 +104,8 @@ import { describeIntent, ENGINE_RESOLVED } from "@/lib/dm/intent-logic";
 import { withoutServerLines } from "@/lib/dm/tool-text";
 import { withoutWrittenCalls } from "@/lib/dm/written-calls";
 import { describeEquipmentItem } from "@/lib/dm/equipment-line";
+import { featPromptLine } from "@/lib/dm/feat-line";
+import { entriesAt } from "@/lib/dm/item-text";
 import { summonStateLine } from "@/lib/dm/summon-rules";
 import { owedSummonLines } from "@/lib/dm/standing-summons";
 import { owedFeatureLines } from "@/lib/dm/owed-feature-lines";
@@ -556,6 +555,9 @@ export type DmGameState = {
   // The newest lines, for which tracked NPCs the roster lists first when it
   // cannot list them all (src/lib/dm/npc-rank-logic.ts).
   npcMomentText?: string;
+  // The whole text of the items and feats the players' newest lines name
+  // (src/lib/dm/named-rules.ts), usually none: the sheet's lines sum them up.
+  namedRulesBlock?: string;
   // Each lasting companion's values, conscience rung and any ultimatum
   // (issue 503, src/lib/dm/conscience.ts), in the moment: rungs move turn
   // to turn.
@@ -1108,10 +1110,11 @@ function sheetLines(sheet: CharacterSheet, playedBy: string, options: DescribeSh
   // The purse always prints, even with an empty pack: the model cannot keep a
   // purse it never sees (missed modify_gold calls on purchases). All of it, so
   // a hero with only silver left does not read as having nothing.
+  const entryOf = entriesAt(sheet.campaignId);
   now(
     `  Equipment (complete inventory, they carry nothing else): ${
       sheet.equipment.length
-        ? sheet.equipment.map((item) => describeEquipmentItem(item, sheet.equipment)).join(", ")
+        ? sheet.equipment.map((item) => describeEquipmentItem(item, sheet.equipment, entryOf)).join(", ")
         : "none"
     } | Purse: ${formatPrice(purseCopper({ gold: sheet.gold, copper: sheet.copper ?? 0 }))}`,
   );
@@ -1902,6 +1905,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     if (aboutNew.length) {
       now.push(`On file about who and what the table's last lines name (canon; keep to it):\n${aboutNew.join("\n")}`);
     }
+  }
+  if (state.namedRulesBlock) {
+    (nowApart ? now : moment).push(state.namedRulesBlock);
   }
   if (state.npcs?.length) {
     // The ones here and the ones just named first (src/lib/dm/npc-rank-logic.ts).
@@ -3012,19 +3018,4 @@ export function buildDmMessages(
   };
   state.contextTrace.historyEvicted = fitted.dropped;
   return messages;
-}
-
-
-// A feat on the prompt: its name, the tag of what the server applies, the
-// feat ODM knows it as when a content pack's feat has the same rules, and
-// its rules text (ODM's own words, or the pack's) cut at a sentence near
-// 360 characters. The model used to see the name alone, and a Level Up or
-// Tome of Heroes feat meant nothing to it (issue #147).
-function featPromptLine(feat: string, ownerUserId: string | string[] | undefined, campaignId?: string): string {
-  const tag = featEngineTag(feat, campaignId);
-  const twin = featTwinOf(feat, campaignId);
-  const known = twin !== textKey(feat) ? ` (${twin.replace(/\b[a-z]/g, (letter) => letter.toUpperCase())}'s rules)` : "";
-  const text = (featFactsFor(feat, ownerUserId)?.desc ?? "").replace(/\s+/g, " ").trim();
-  const cut = text.length <= 360 ? text : `${text.slice(0, 360).replace(/\s+\S*$/, "")}...`;
-  return `${feat}${known}${tag ? ` ${tag}` : ""}${cut ? `: ${cut}` : ""}`;
 }

@@ -107,8 +107,12 @@ export function armorOfRow(item: WornItem): WornArmor | null {
     return null;
   }
   const riders = gearRidersActive(def, item) ? (def.armor ?? {}) : {};
+  const dexCap = base.category === "medium" || base.category === "heavy" ? riders.dexCap?.[base.category] : undefined;
   const armor: SrdArmor = {
     ...base,
+    ...(dexCap !== undefined ? { dexCap } : {}),
+    // What it is built as, attuned or not, like the suit itself.
+    ...(def.armor?.asLight ? { category: "light" as const, dexCap: undefined, stealthDisadvantage: false } : {}),
     ...(riders.noStrength ? { strengthRequirement: undefined } : {}),
     ...(riders.noStealthPenalty ? { stealthDisadvantage: false } : {}),
   };
@@ -223,10 +227,11 @@ export function isWorn(
 
 // How much of the Dexterity modifier a suit lets through. Heavy armor takes
 // none of it, in either direction: a clumsy wearer is not penalized (SRD 5.1,
-// Armor). Medium armor caps the bonus and passes a penalty on whole.
+// Armor), nor in a heavy suit whose magic lets some of a bonus in (Agile Armor,
+// "1, instead of 0"). Medium armor caps the bonus and passes a penalty on whole.
 function dexThrough(armor: SrdArmor, dexMod: number, mediumArmorMaster = false): number {
   if (armor.category === "heavy") {
-    return 0;
+    return Math.max(0, Math.min(dexMod, armor.dexCap ?? 0));
   }
   // Medium Armor Master: medium armor takes 3 of the modifier, not 2.
   const cap = armor.dexCap !== undefined && mediumArmorMaster && armor.category === "medium" ? Math.max(armor.dexCap, 3) : armor.dexCap;

@@ -346,17 +346,25 @@ export function tableItemEntry(campaignId: string, name: string): HomebrewEntry 
 // The workshop item entry a carried row is at this table, as
 // hydrateHomebrewGear finds it: by its `homebrew:` slug, else by its name.
 export function tableRowEntry(campaignId: string, row: Pick<EquipmentItem, "name" | "slug">): HomebrewEntry | null {
-  const slugId = row.slug?.startsWith("homebrew:") ? row.slug.slice("homebrew:".length) : null;
-  if (!slugId) {
-    return tableItemEntry(campaignId, row.name);
-  }
-  for (const author of tableAuthors(campaignId)) {
-    const entry = listHomebrew(author, "item", { archived: true }).find((candidate) => candidate.id === slugId);
-    if (entry) {
-      return entry;
+  return rowEntryFinder(campaignId)(row);
+}
+
+// The same for a whole pack of rows: the workshop is read once, and not at
+// all when every row is a published item.
+export function rowEntryFinder(campaignId: string): (row: Pick<EquipmentItem, "name" | "slug">) => HomebrewEntry | null {
+  let entries: HomebrewEntry[] | null = null;
+  const load = () => (entries ??= tableAuthors(campaignId).flatMap((author) => listHomebrew(author, "item", { archived: true })));
+  return (row) => {
+    const slugId = row.slug?.startsWith("homebrew:") ? row.slug.slice("homebrew:".length) : null;
+    if (slugId) {
+      return load().find((candidate) => candidate.id === slugId) ?? null;
     }
-  }
-  return null;
+    if (isPublishedGearName(row.name)) {
+      return null;
+    }
+    const wanted = textKey(row.name);
+    return load().find((candidate) => textKey(candidate.name) === wanted) ?? null;
+  };
 }
 
 // The table's enhancement entry of that id, or by name, the live one first.
