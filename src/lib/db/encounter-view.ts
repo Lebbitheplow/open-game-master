@@ -562,7 +562,10 @@ export function publicEncounter(
       id: enemy.id,
       hidden: hidden.has(enemy.id),
       name: enemy.displayName,
-      health: enemy.status === "fled" ? "healthy" : healthState(enemy.currentHp, enemy.maxHp),
+      // Alive at 0 (knocked out, a troll that will rise) is not dead: the word
+      // stays one a client already knows, and knockedOut or regenerating says
+      // the rest.
+      health: enemy.status === "fled" ? "healthy" : enemy.status === "alive" && enemy.currentHp <= 0 ? "near death" : healthState(enemy.currentHp, enemy.maxHp),
       status: enemy.status,
       cr: enemy.cr,
       type: known.type,

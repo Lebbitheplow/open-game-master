@@ -340,7 +340,13 @@ const ACT_SKETCH_RULES = `place is where the act is set, a named place or region
 // whole saga inside act 1, the villain's fall its last beat, which is the
 // saga a table then finished in an evening. Two replies are also half the
 // JSON each, and a small model drops less of it.
-const SAGA_SHAPE = `{"title": string, "premise": string, "stakes": string, "antagonist": string, "actPlan": [{${ACT_SKETCH_FIELDS}}], "finale": string, "finaleBoss": ${BOSS_SHAPE}|null, "cast": [{"name": string, "role": string, "agenda": string}], "subArcs": [{"name": string, "goal": string, "hook": string, "beats": string[]}]}`;
+// How a cast member stands to the party at their first meeting (arc-logic.ts
+// plannedAttitude): the plan says it, so no reaction roll makes the
+// antagonist a friend.
+const STANCE_SHAPE = `"stance": "ally"|"neutral"|"enemy"`;
+const STANCE_RULE = `stance is how they stand to the party when they first meet: ally, neutral or enemy.`;
+
+const SAGA_SHAPE = `{"title": string, "premise": string, "stakes": string, "antagonist": string, "actPlan": [{${ACT_SKETCH_FIELDS}}], "finale": string, "finaleBoss": ${BOSS_SHAPE}|null, "cast": [{"name": string, "role": string, "agenda": string, ${STANCE_SHAPE}}], "subArcs": [{"name": string, "goal": string, "hook": string, "beats": string[]}]}`;
 
 // Acts are announced to the players on title cards (issue #31), so every
 // act carries a name that is safe to show them, separate from the
@@ -357,7 +363,7 @@ function sagaFieldRules(profile: LengthProfile): string {
   return `title: a name for the whole saga.
 actPlan: ${profile.actsText} acts, ordered, escalating to the finale. Each entry is a SKETCH of one act: ${ACT_TITLE_RULE} ${ACT_SKETCH_RULES} The acts stay sketches on purpose; each is written into beats when the party reaches it, so keep them broad enough to survive whatever the table does first. ${ACT_SHAPE_RULE}
 finaleBoss: the last act's boss is the saga's final boss; repeat them here, or null when the last act has no boss.
-cast: 2 to 4 recurring NPCs the campaign returns to, each with a concrete name and something they personally want. The antagonist may be one of them.
+cast: 2 to 4 recurring NPCs the campaign returns to, each with a concrete name and something they personally want. The antagonist may be one of them. ${STANCE_RULE}
 subArcs: ${profile.subArcsText} opening quest- or dungeon-scale threads; name and goal are player-safe and may appear in a quest log, hook is a GM-only secret tying the quest to the main story, beats are 2 to 4 expected steps.`;
 }
 
@@ -788,7 +794,7 @@ async function fillWaypoints(campaignId: string, arc: StoryArc): Promise<StoryAr
   return applyWaypointFill(arc, sound);
 }
 
-const REFRESH_SYSTEM = `You maintain the AI GM's secret story arc between chapters of a D&D 5e campaign. Keep it brief and answer quickly. Compare the arc with what actually happened in the chapter that just closed and reply with ONLY a strict JSON object, no code fences, shaped exactly: {"beatsDone": int[], "beatsSkipped": int[], "beatAnnotations": [{"beat": int, "detail": string}], "beatRewrites": [{"beat": int, "text": string}], "activeBeat": int|null, "subArcUpdates": [{"id": string, "status": "active"|"resolved"|"abandoned", "resolution": string}], "newSubArcs": [{"name": string, "goal": string, "hook": string, "beats": string[]}], "eventsFired": string[], "eventsDropped": string[], "newEvents": [${EVENT_SHAPE}], "castUpdates": [{"id": string, "notes": string, "status": "active"|"gone"|"unchanged"}], "newCast": [{"name": string, "role": string, "agenda": string, "notes": string}], "sketchUpdates": [{"act": int, "milestone": string, "boss": ${BOSS_SHAPE}|null|"unchanged", "allies": string[]|null}], "worldArcUpdates": [{"id": string, "stance": "unaware"|"ignoring"|"opposing"|"aiding"|"fleeing", "consequence": string}]}
+const REFRESH_SYSTEM = `You maintain the AI GM's secret story arc between chapters of a D&D 5e campaign. Keep it brief and answer quickly. Compare the arc with what actually happened in the chapter that just closed and reply with ONLY a strict JSON object, no code fences, shaped exactly: {"beatsDone": int[], "beatsSkipped": int[], "beatAnnotations": [{"beat": int, "detail": string}], "beatRewrites": [{"beat": int, "text": string}], "activeBeat": int|null, "subArcUpdates": [{"id": string, "status": "active"|"resolved"|"abandoned", "resolution": string}], "newSubArcs": [{"name": string, "goal": string, "hook": string, "beats": string[]}], "eventsFired": string[], "eventsDropped": string[], "newEvents": [${EVENT_SHAPE}], "castUpdates": [{"id": string, "notes": string, "status": "active"|"gone"|"unchanged"}], "newCast": [{"name": string, "role": string, "agenda": string, ${STANCE_SHAPE}, "notes": string}], "sketchUpdates": [{"act": int, "milestone": string, "boss": ${BOSS_SHAPE}|null|"unchanged", "allies": string[]|null}], "worldArcUpdates": [{"id": string, "stance": "unaware"|"ignoring"|"opposing"|"aiding"|"fleeing", "consequence": string}]}
 
 Be conservative. Empty arrays are a correct answer when little changed. ${GUESS_IS_NOT_EVENT}
 - beatsDone: mark a main beat done only if the chapter, or an earlier chapter of this act, clearly accomplished it; a beat ahead of [NOW] counts when the party already did what it is about, and not when it was planned, offered or seen from afar. Never renumber existing beats.
@@ -797,7 +803,7 @@ Be conservative. Empty arrays are a correct answer when little changed. ${GUESS_
 - beatRewrites: at most 2, and ONLY when the players killed, exposed, or permanently altered the very thing a not-yet-played beat depends on, so the beat as written can no longer happen at all; rewrite it to the nearest beat that CAN happen. Prefer beatsSkipped plus a new sub-arc when the story merely went around a beat. Never rewrite a done or skipped beat, or a beat from a past act.
 - eventsFired: ids of planned events the chapter, or an earlier chapter of this act, actually delivered: an event that has happened is fired whenever it happened, and is never left planned for the GM to stage again. eventsDropped: ids the story has moved past or made impossible. Dropping an event that no longer fits is correct and expected, not a failure.
 - newEvents: at most 2, only for genuinely new special moments the players' own choices have set up.
-- castUpdates: notes record how an NPC now stands with the party; status "gone" when they die or leave for good, "unchanged" when only the notes change. newCast: at most 2, for people the players made important.
+- castUpdates: notes record how an NPC now stands with the party; status "gone" when they die or leave for good, "unchanged" when only the notes change. newCast: at most 2, for people the players made important; ${STANCE_RULE}
 - newSubArcs: at most 2, only for genuinely new threads.
 - sketchUpdates: at most 2, only for FUTURE acts (listed as "ahead, sketch only") whose plan this chapter invalidated, for example when the party already slew a planned boss. Set boss to null if the planned boss is gone, name the replacement, or write "unchanged" to keep the boss as planned; allies null keeps the allies as planned, and an empty milestone keeps the milestone.
 - worldArcUpdates: for each listed off-screen world arc (ids "wa1"...), judge the party's stance from the chapter: "unaware" (they have not learned of it), "ignoring" (they know and chose to look away), "opposing", "aiding", or "fleeing". When they knowingly ignored or fled a direct threat, also record a one-sentence permanent consequence of that choice. Omit arcs whose stance is unchanged.
@@ -810,7 +816,7 @@ ${TABLE_LIMITS_RULE}`;
 
 const ACT_DETAIL_SYSTEM = `The party of a D&D 5e campaign has finished the current act of the AI GM's secret story arc, and the next act exists only as a sketch. Write that act's real beats now, growing out of what the table actually did. Keep it brief and answer quickly.
 
-Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"beats": [${BEAT_PLAN_SHAPE}], "title": string, "milestone": string, "finale": string, "bossEvent": ${EVENT_SHAPE}|null, "newEvents": [${EVENT_SHAPE}], "newCast": [{"name": string, "role": string, "agenda": string}]}
+Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"beats": [${BEAT_PLAN_SHAPE}], "title": string, "milestone": string, "finale": string, "bossEvent": ${EVENT_SHAPE}|null, "newEvents": [${EVENT_SHAPE}], "newCast": [{"name": string, "role": string, "agenda": string, ${STANCE_SHAPE}}]}
 
 beats: 3 to 5 ordered beats for the new act, one short sentence each as text, escalating from where play actually stands, ALL of them inside this act: they build to its own climax (its boss, when it has one), and unless it is the saga's last act none fights the boss of an act still ahead, the antagonist, or the final boss. ${BEAT_RULE} ${WAYPOINT_RULE} Never restate, renumber, or rewrite existing beats.
 milestone: the sketch's milestone, revised only if play has changed what this act must accomplish; otherwise repeat it. ${ACT_TITLE_RULE}
@@ -869,7 +875,7 @@ note: one sentence saying what the party did, when any answer is "defeated", "se
 
 const REPLOT_SYSTEM = `The table of a D&D 5e campaign has overtaken the AI GM's secret story saga: the party already did, solved, destroyed or left behind what the acts ahead were about. Plot the REST of the saga again from what is true now. Keep it brief and answer quickly.
 
-Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"stakes": string, "antagonist": string, "actPlan": [{${ACT_SKETCH_FIELDS}}], "finale": string, "finaleBoss": ${BOSS_SHAPE}|null, "keepEvents": string[], "newCast": [{"name": string, "role": string, "agenda": string}]}
+Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"stakes": string, "antagonist": string, "actPlan": [{${ACT_SKETCH_FIELDS}}], "finale": string, "finaleBoss": ${BOSS_SHAPE}|null, "keepEvents": string[], "newCast": [{"name": string, "role": string, "agenda": string, ${STANCE_SHAPE}}]}
 
 actPlan: the acts still to come, in order; the first is the act the table plays next, opening where the last chapter ended. An old act marked ALREADY DONE is behind the party for good: its place, its boss and its problem are not planned again, in any act. Each entry is a SKETCH of one act: ${ACT_TITLE_RULE} ${ACT_SKETCH_RULES} ${ACT_SHAPE_RULE}
 stakes, antagonist: what is at risk and who opposes the party NOW. Repeat the existing lines only if they are still true; an antagonist who is dead, beaten or won over is replaced by whoever or whatever the story has put in that place (a survivor with a grudge, a rival who gains from the fall, something the party's own actions set loose).
@@ -898,9 +904,9 @@ Reuse the campaign's existing cast and unfinished threads instead of inventing a
 
 const ENRICH_SYSTEM = `You are adding two planning layers to an AI GM's existing secret story arc for a D&D 5e campaign already in progress. Keep it brief and answer quickly.
 
-Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"cast": [{"name": string, "role": string, "agenda": string}], "events": [${EVENT_SHAPE}], "beatActs": [{"beat": int, "act": int}]}
+Reply with ONLY a strict JSON object, no code fences, shaped exactly: {"cast": [{"name": string, "role": string, "agenda": string, ${STANCE_SHAPE}}], "events": [${EVENT_SHAPE}], "beatActs": [{"beat": int, "act": int}]}
 
-cast: 2 to 4 recurring NPCs already implied by the arc, each with a concrete name and something they personally want. events: 3 to 5 planned special moments still ahead of the party, using the kinds npc_encounter, ally, twist, betrayal, deadline, discovery, setpiece. beatActs: group the arc's existing beats into 2 or 3 acts by their 1-based number, in order.
+cast: 2 to 4 recurring NPCs already implied by the arc, each with a concrete name and something they personally want; ${STANCE_RULE} events: 3 to 5 planned special moments still ahead of the party, using the kinds npc_encounter, ally, twist, betrayal, deadline, discovery, setpiece. beatActs: group the arc's existing beats into 2 or 3 acts by their 1-based number, in order.
 
 ${EVENT_RULES}
 

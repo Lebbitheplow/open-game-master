@@ -24,8 +24,15 @@ export function healthState(currentHp: number, maxHp: number): HealthState {
 // the catalogs carry it: t(enemy.health) was a key no catalog had, and the
 // tracker said "bloodied" at a French table (issue 1494). The board's ring
 // words (src/lib/battlemap/health-words.ts) follow other thresholds, so
-// these are their own.
-export function healthStateLabel(t: (key: string) => string, state: HealthState): string {
+// these are their own. One knocked out is alive at 0 and told so, not "dead".
+export function healthStateLabel(
+  t: (key: string, vars?: Record<string, string | number>) => string,
+  state: HealthState,
+  knockedOut?: boolean,
+): string {
+  if (knockedOut) {
+    return t("knocked out", { context: "table.hand.target.knockedOut" });
+  }
   switch (state) {
     case "healthy":
       return t("healthy");

@@ -23,7 +23,8 @@ import {
   type CheckMemo,
   type DcRuling,
 } from "@/lib/dm/check-memory-logic";
-import { outcomeMeans } from "@/lib/dm/check-outcome-logic";
+import { ladderReading, outcomeMeans } from "@/lib/dm/check-outcome-logic";
+import { strictnessShift } from "@/lib/dm/safety-logic";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { activeBeat, openWaypoints } from "@/lib/dm/waypoint-logic";
 import { publishWithSeq } from "@/lib/events";
@@ -116,6 +117,15 @@ export function settleCheck(
     }),
   );
   return means;
+}
+
+// A check a player rolled for a call that named no difficulty: the total read
+// against the ladder, as a roll the server threw is (invoke-roll.ts).
+export function ladderOfLanded(pending: Pick<PendingRoll, "campaignId" | "kind" | "dc">, total: number): string | null {
+  if ((pending.kind !== "skill_check" && pending.kind !== "ability_check") || pending.dc !== null) {
+    return null;
+  }
+  return ladderReading(total, strictnessShift(getCampaignById(pending.campaignId)?.gameSettings.gm?.strictness ?? "standard"));
 }
 
 // What a landed card's miss means: the check was put on record when its card

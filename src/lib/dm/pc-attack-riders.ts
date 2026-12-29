@@ -23,11 +23,12 @@ import { spendManeuverDie } from "@/lib/dm/maneuver-die";
 import { GRAPPLING_STRIKE, MANEUVERED, maneuverDieFor, maneuverUse, offSwingRefusal, type ManeuverUse } from "@/lib/dm/maneuver-rules";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
+import { hasOpenHandTechnique } from "@/lib/dm/attack-choice-rules";
 import { optionsOfKind } from "@/lib/srd/options";
 import { textKey } from "@/lib/language/text-logic";
 import { immuneToCondition } from "@/lib/dm/damage-logic";
 import { ammoKindForWeapon } from "@/lib/srd/ammunition";
-import { isNamed } from "@/lib/srd/feature-names";
+import { holdsFeature, isNamed } from "@/lib/srd/feature-names";
 
 // The condition a maneuver's rider save decides, when it has one.
 export const MANEUVER_RIDERS: Array<{ maneuver: string; condition: string; save: "str" | "wis" }> = [
@@ -74,6 +75,43 @@ export function ridersInTheirFields<T extends RiderFields>(args: T): T {
   return out;
 }
 
+const maneuverPicks = (sheet: Pick<CharacterSheet, "features">) => sheet.features.map((feature) => feature.name).filter((name) => textKey(name).startsWith("maneuver"));
+
+// The options an attack names that the character does not have, left off, and
+// what was left off in words (null when nothing was). A paladin's smite sent
+// with `maneuver: "Trip Attack"` was refused six times over two turns and the
+// blow was never struck (arc run 2026-12-28, #3): the option is extra, the
+// attack is what the player declared. A Battle Master's misspelled pick is
+// still asked about (pickManeuver), since one of theirs was meant, and so is
+// a smite sent here with no slot named to spend.
+export function withoutOptionsLacked<T extends { maneuver?: string; openHand?: unknown; hurlThroughHell?: boolean; smite?: unknown }>(sheet: CharacterSheet, args: T): { args: T; left: string | null } {
+  const left: string[] = [];
+  let out = args;
+  const asked = args.maneuver?.trim();
+  if (asked && !NO_MANEUVER.has(textKey(asked))) {
+    const picks = maneuverPicks(sheet);
+    const smites = ["divine smite", "smite"].includes(textKey(asked));
+    const theirs = picks.some((name) => isNamed(name, asked));
+    if (!theirs && (smites ? args.smite !== undefined : !picks.length || isManeuver(asked))) {
+      out = { ...out, maneuver: undefined };
+      if (!smites) {
+        left.push(`${sheet.name} has no maneuver "${asked}"${picks.length ? ` (theirs: ${picks.join(", ")})` : ""}`);
+      }
+    }
+  }
+  if (out.openHand && !hasOpenHandTechnique(sheet)) {
+    out = { ...out, openHand: undefined };
+    left.push(`${sheet.name} does not have Open Hand Technique`);
+  }
+  if (out.hurlThroughHell && !holdsFeature(sheet, "Hurl Through Hell")) {
+    out = { ...out, hurlThroughHell: undefined };
+    left.push(`${sheet.name} does not have Hurl Through Hell`);
+  }
+  return { args: out, left: left.length ? `${left.join("; ")}: the attack was made without it, so do not narrate it.` : null };
+}
+
+const isManeuver = (asked: string) => optionsOfKind("maneuver").some((option) => textKey(option.n) === textKey(asked.replace(/^maneuver:\s*/i, "")));
+
 // A Battle Master maneuver named on the swing: known, with a Superiority Die
 // left, on a weapon attack. The pool is only looked at; the die is spent on
 // the roll for Precision Attack and on the hit for every other maneuver.
@@ -90,9 +128,7 @@ export function pickManeuver(
   if (!weaponAttack) {
     return { refused: { error: "Maneuvers ride weapon attacks, not spells. Ask the player whether to cast it without the maneuver.", retry: true } };
   }
-  const picks = sheet.features
-    .map((feature) => feature.name)
-    .filter((name) => textKey(name).startsWith("maneuver"));
+  const picks = maneuverPicks(sheet);
   const known = picks.some((name) => isNamed(name, asked));
   // A paladin's smite has its own field too, and needs the slot it spends.
   if (!known && ["divine smite", "smite"].includes(textKey(asked))) {
@@ -104,7 +140,7 @@ export function pickManeuver(
     // can still make; a name nobody knows is the call's to fix, from their
     // picks.
     return {
-      refused: optionsOfKind("maneuver").some((option) => textKey(option.n) === textKey(asked.replace(/^maneuver:\s*/i, "")))
+      refused: isManeuver(asked)
         ? { error: `${sheet.name} knows no maneuver "${asked}".${theirs} They can make the attack without it.`, retry: true }
         : { error: `No maneuver called "${asked}" is known.${theirs} Send the one meant, by the name on the sheet.`, retry: true },
     };

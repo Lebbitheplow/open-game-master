@@ -34,7 +34,7 @@ test("attitude shifts one step and clamps at the ends", () => {
   assert.deepEqual([...ATTITUDE_ORDER], ["hostile", "indifferent", "friendly"]);
 });
 
-test("beating the DC by 5 warms; missing by 5 sours; the middle holds", () => {
+test("beating the DC by 5 warms; missing by 5 sours a friend; the middle holds", () => {
   // Indifferent DC 15.
   const strong = resolveSocialCheck(20, "indifferent");
   assert.equal(strong.success, true);
@@ -42,21 +42,37 @@ test("beating the DC by 5 warms; missing by 5 sours; the middle holds", () => {
   assert.equal(strong.direction, "up");
   assert.equal(strong.attitude, "friendly");
 
-  const weak = resolveSocialCheck(10, "indifferent");
-  assert.equal(weak.success, false);
-  assert.equal(weak.shifted, true);
-  assert.equal(weak.direction, "down");
-  assert.equal(weak.attitude, "hostile");
+  const cooled = resolveSocialCheck(3, "friendly");
+  assert.deepEqual([cooled.success, cooled.direction, cooled.attitude], [false, "down", "indifferent"]);
 
   const middling = resolveSocialCheck(16, "indifferent");
   assert.equal(middling.success, true);
   assert.equal(middling.shifted, false);
   assert.equal(middling.attitude, "indifferent");
+  assert.equal(middling.warmed, true, "a plain win is felt by the one who made it");
+});
+
+// Arc run 2026-12-28, #19: one failed Persuasion made an indifferent ally
+// hostile, and somebody hostile talked round at 21 and 23 stayed hostile.
+test("no refusal makes an enemy, and a won check lifts somebody hostile", () => {
+  for (const approach of ["persuasion", "deception", "intimidation"]) {
+    for (const total of [1, 5, 10, 14]) {
+      const refused = resolveSocialCheck(total, "indifferent", approach);
+      assert.deepEqual([refused.success, refused.attitude, refused.shifted], [false, "indifferent", false], `${approach} ${total}`);
+      assert.equal(refused.soured, total <= 10, `${approach} ${total}`);
+    }
+  }
+  for (const total of [20, 21, 23, 30]) {
+    const won = resolveSocialCheck(total, "hostile");
+    assert.deepEqual([won.success, won.attitude, won.direction], [true, "indifferent", "up"], String(total));
+  }
+  assert.equal(resolveSocialCheck(19, "hostile").attitude, "hostile");
+  assert.equal(resolveSocialCheck(25, "hostile", "intimidation").attitude, "hostile", "a threat warms nobody");
 });
 
 // Arc run 2026-12-26, F25: a hero put both fists on an alderman's table,
 // rolled 20 against DC 15, and the alderman became "friendly".
-test("a threat that works makes them comply and never warms them; a decisive one is resented, and a decisive miss sours as any other", () => {
+test("a threat that works makes them comply and never warms them; a decisive one is resented, and a decisive miss costs the one who made it", () => {
   const cowed = resolveSocialCheck(20, "indifferent", "intimidation");
   assert.equal(cowed.success, true);
   assert.equal(cowed.complies, true);
@@ -69,7 +85,7 @@ test("a threat that works makes them comply and never warms them; a decisive one
   assert.deepEqual([barely.complies, barely.resented, barely.attitude], [true, false, "indifferent"]);
 
   const called = resolveSocialCheck(9, "indifferent", "intimidation");
-  assert.deepEqual([called.success, called.complies, called.direction, called.attitude], [false, false, "down", "hostile"]);
+  assert.deepEqual([called.success, called.complies, called.soured, called.attitude], [false, false, true, "indifferent"]);
 
   // Words still warm, and only a threat complies.
   for (const approach of ["persuasion", "deception"]) {

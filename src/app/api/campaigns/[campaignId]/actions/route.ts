@@ -5,6 +5,7 @@ import { questLogReadScope } from "@/lib/language/text-logic";
 import { z } from "zod";
 import { ACTION_MAX_CHARS, formatCount, textLength } from "@/lib/text-limits";
 import { requestT } from "@/lib/request-locale";
+import { contentName } from "@/lib/content/names";
 import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
 import type { Locale } from "@/lib/messages-logic";
 import { resolveActionCharacter } from "@/lib/player-characters";
@@ -159,6 +160,7 @@ function kindOfIntent(intent: MessageIntent): ActKind {
 //   surprised, the first round       → table.hand.gate.surprised
 //   no_initiative                    → table.hand.gate.noInitiative
 //   not_your_turn                    → table.hand.gate.notYourTurn
+//   a weapon the hero does not carry  → its own words
 //   the reaction spent (action-budget, what = the feature or "The reaction")
 //                                    → table.hand.gate.reactionSpent
 // The cast guard's own refusals (a raging caster, untrained armor, the
@@ -207,6 +209,14 @@ function engineRefusalKey(error: string, kind: ActKind, name: string, what: stri
     if (who) {
       return t("It is {who}'s turn, not {name}'s. Off their own turn a character can only use their reaction. What they declared waits for their turn.", { who: who === "someone else" ? t("someone else") : who, name });
     }
+  }
+  // intent-check.ts weaponMissing, in pc-attack-profile.ts notCarriedLine's words.
+  const missing = /^ carries no (.+)\. (?:Their weapons: (.+)|They carry no weapon)\.$/.exec(error.startsWith(name) ? error.slice(name.length) : "");
+  if (missing) {
+    const weapon = contentName("items", missing[1], locale);
+    return missing[2]
+      ? t("{name} carries no {weapon}. Their weapons: {weapons}.", { name, weapon, weapons: missing[2].split(", ").map((own) => contentName("items", own, locale)).join(", ") })
+      : t("{name} carries no {weapon}, and no other weapon.", { name, weapon });
   }
   const reactionSpent = `${name} has already used their reaction; it comes back at the start of their next turn. ${what} does not happen.`;
   if (error === reactionSpent) {

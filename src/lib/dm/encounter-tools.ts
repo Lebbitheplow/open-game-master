@@ -70,7 +70,7 @@ import { rollExpression } from "@/lib/dice";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { computeSheetDerived } from "@/lib/srd";
 import { fitStandIns, fittedLine, hostilesNotIn, unknownMonsterRefusal } from "@/lib/dm/cast-foes";
-import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
+import { fightOverRefusal, noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { notInFightLine } from "@/lib/dm/cast-foes-logic";
 import { repeatedWave } from "@/lib/dm/repeated-wave";
 import { fightingParty, keepThePeople, MAX_COMBATANTS, rosterBudget } from "@/lib/dm/party-budget";
@@ -80,7 +80,7 @@ import { arrivalSounds, carriedIndexes, enemyRequestSchema, enterHidden, fielded
 import { linkPairs, onOwnToken, seatFreedMounts, takingOwnTurn, unseatLedMounts } from "@/lib/dm/enemy-riders";
 import { arrivalsFor, unknownReturning } from "@/lib/dm/foe-return";
 import { fieldPartyNpcs, partyNpcRows } from "@/lib/dm/party-npcs-fight";
-import { isKnockedOut } from "@/lib/dm/knockout";
+import { foeHealth, isKnockedOut } from "@/lib/dm/knockout";
 import { BUILDING_SIDES, MAX_OPENINGS, holdsBuilding } from "@/lib/battlemap/building";
 import { fieldSheetFoes, sheetFoeIds, turnedFoes } from "@/lib/dm/sheet-foes";
 import { askShares, conductGate } from "@/lib/dm/party-conduct";
@@ -92,7 +92,6 @@ import { carryHides, decideAmbush, readyForTheFight, rollOpeningInitiative } fro
 import { textKey } from "@/lib/language/text-logic";
 import { sceneFromWord } from "@/lib/dm/scene-word-logic";
 import { heldRollUserIds, seatHolds } from "@/lib/dice/held-rolls";
-import { healthState } from "@/lib/bestiary/health";
 import {
   advanceOrder,
   buildOrder,
@@ -1207,7 +1206,7 @@ function handleDamageEnemy(
       ok: true,
       name: enemy.displayName,
       hp: `${enemy.currentHp}/${enemy.maxHp}`,
-      health: healthState(enemy.currentHp, enemy.maxHp),
+      health: foeHealth(enemy),
       note: "That damage was already applied when the roll resolved; nothing more to apply. Narrate from this state.",
     };
   }
@@ -1377,7 +1376,7 @@ function handleEndTurn(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter || !encounter.orderReady) {
-    return { error: "No active encounter with a locked initiative order.", retry: true };
+    return fightOverRefusal(campaign.id) ?? { error: "No active encounter with a locked initiative order.", retry: true };
   }
   let args: z.infer<typeof endTurnArgsSchema>;
   try {

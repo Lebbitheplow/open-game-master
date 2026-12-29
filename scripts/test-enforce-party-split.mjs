@@ -207,7 +207,7 @@ await test("the AI's own second move may say that only some came", async () => {
 // modelCallArguments), and a ref that names nobody was read as no ref at all.
 await test("a move_party in a turn whose who-goes ref names nobody is sent back, and nothing moves", async () => {
   const { world, kael, away, here } = await table({ split: false });
-  const cut = kael.id.slice(0, 19) + kael.id.slice(24);
+  const cut = `${kael.id.slice(0, 24)}000000000000`;
   model.script([
     reply({ calls: [call("move_party", { name: "The Old Mill", visionClear: true, layoutDescription: "A leaning mill by a dry race.", connections: ["The Docks"], characterIds: [cut], scene: "town" })] }),
     reply({ text: "The gulls wheel over the quay." }),
@@ -219,13 +219,29 @@ await test("a move_party in a turn whose who-goes ref names nobody is sent back,
   assert.deepEqual(away(), []);
 });
 
-// The same cut id in a whisper's list: the turn ran send_whisper past the
+// Cut short in its middle it can still mean one hero only, and since
+// 2026-12-28 it is read as them (id-copy-logic.ts idMeant).
+await test("a move_party whose who-goes ref is one hero's id cut short takes that hero", async () => {
+  const { world, kael, away } = await table({ split: false });
+  const cut = kael.id.slice(0, 19) + kael.id.slice(24);
+  model.script([
+    reply({ calls: [call("move_party", { name: "The Old Mill", visionClear: true, layoutDescription: "A leaning mill by a dry race.", connections: ["The Docks"], characterIds: [cut], scene: "town" })] }),
+    reply({ text: "The gulls wheel over the quay." }),
+  ]);
+  await model.turn(world, "I go to the mill alone.", kael.id, kael.userId);
+  const told = model.results(model.requests[1]).at(-1).result;
+  assert.equal(told.error, undefined, told.error);
+  assert.equal(away().length, 1);
+  assert.ok(!away()[0][1].includes(kael.id), "Kael did not go");
+});
+
+// An id of nobody in a whisper's list: the turn ran send_whisper past the
 // door too, and its handler told the secret to whoever of the list it could
 // find, so one hero of two read it and the model was answered ok.
 await test("a send_whisper in a turn whose list names somebody and nobody is sent back, and nobody is told", async () => {
   const { world, kael, mira } = await table({ split: false });
   const { listWhispersForUser } = await import("../src/lib/db/dm-whispers.ts");
-  const cut = kael.id.slice(0, 19) + kael.id.slice(24);
+  const cut = `${kael.id.slice(0, 24)}000000000000`;
   model.script([
     reply({ calls: [call("send_whisper", { characterIds: [mira.id, cut], message: "A hooded figure is watching you both from the chandler's shed." })] }),
     reply({ text: "The gulls wheel over the quay." }),

@@ -1050,9 +1050,23 @@ await test("A thing or coin sent in the same reply as a check, a social roll or 
   assert.deepEqual(held([{ name: "relationship_beat", args: { beat: "helped" } }, remove]), [], "a deed rolls nothing");
   assert.deepEqual(held([{ name: "pc_attack", args: {} }, remove]), []);
   assert.deepEqual(held([remove]), []);
-  const [error] = logic.handOffsBesideRolls([gift, remove]).values();
+  const [{ answer: error }] = logic.handOffsBesideRolls([gift, remove]).values();
   assert.equal(error.retry, true);
   assert.match(error.error, /^Nothing changed: remove_item was sent in the same reply as relationship_beat, whose result decides whether this happens/);
+});
+
+await test("A hand-off waits for its own hero's roll, and for a social roll with the person it names; another hero's shopping does not wait.", () => {
+  const held = (calls) => [...logic.handOffsBesideRolls(calls).entries()].map(([at, entry]) => [at, entry.rolls]);
+  const asks = { name: "request_roll", args: { kind: "skill_check", skill: "persuasion", characterId: "sarnivax" } };
+  const buys = (characterId) => ({ name: "purchase", args: { characterId, action: "buy", items: [{ item: "Potion of Healing" }], shop: "The Salt-Market Apothecary" } });
+  assert.deepEqual(held([asks, buys("wren")]), [], "the run's reply: Wren's potion");
+  assert.deepEqual(held([asks, buys("sarnivax")]), [[1, [0]]]);
+  assert.deepEqual(held([asks, { name: "handle_item", args: { action: "hand", characterId: "wren", to: "Sarnivax", item: "Rope" } }]), [[1, [0]]], "handed to the one who rolls");
+  // Ode wins the quartermaster round, and he hands the key to Wren.
+  const talks = { name: "social_check", args: { characterId: "ode", npc: "Bram Quill", approach: "persuade" } };
+  const key = (reason) => ({ name: "grant_item", args: { characterId: "wren", items: [{ item: "Iron key" }], reason } });
+  assert.deepEqual(held([talks, key("Bram Quill hands Wren the gate key")]), [[1, [0]]]);
+  assert.deepEqual(held([talks, key("found under the mat")]), []);
 });
 
 // ---- a coin move sent beside a purchase (issue 1317) ----

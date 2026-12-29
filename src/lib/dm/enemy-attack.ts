@@ -88,6 +88,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { badArguments, invalidArguments, noneNamed, toolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
+import { ADVANTAGE_FIELD } from "@/lib/dm/roll-args";
 import { unknownSheetRef } from "@/lib/dm/rolls";
 import { mountTargetProblem, strikeMount } from "@/lib/dm/mount-combat";
 import { petTargetProblem, strikePet } from "@/lib/dm/pet-strike";
@@ -109,8 +110,11 @@ import { isConditionNamed } from "@/lib/srd/feature-names";
 const attackArgsSchema = z.object({
   enemyId: z.string(),
   targetCharacterId: z.string(),
-  attack: z.string().optional(),
-  advantage: z.enum(["none", "advantage", "disadvantage"]).optional(),
+  // "Multiattack" is the creature's whole action, which is what a call that
+  // names no attack makes (enemy-profile.ts plannedSwings); it was refused as
+  // no attack of its block (arc run 2026-12-28, #76).
+  attack: z.preprocess((value) => (typeof value === "string" && textKey(value).replace(/[\s-]+/g, "") === "multiattack" ? undefined : value), z.string().optional()),
+  advantage: ADVANTAGE_FIELD,
   advantageSource: z.enum(ADVANTAGE_SOURCES).optional(),
   advantageReason: fittedText(200).optional(),
   // A melee blow meant to knock the character out (SRD 5.1, Knocking a

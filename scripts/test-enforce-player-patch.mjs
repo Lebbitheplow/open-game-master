@@ -197,6 +197,40 @@ await test("an engine-owned field sent by a player is dropped, alone or beside a
   world.patch(who.sheet.id, { exhaustion: 0, notes: "" });
 });
 
+// Arc run 2026-12-28, #38: a misspelled field was answered 200 with the sheet as
+// it stood, and whoever sent it believed the change was made.
+await test("a field no sheet has is named: refused alone, listed beside a change that was made", async () => {
+  world.patch(who.sheet.id, { notes: "" });
+  const before = frozen(mine());
+  const alone = await patch({ hitpoints: 12 });
+  assert.equal(alone.status, 400, JSON.stringify(alone.json));
+  assert.match(alone.json.error, /hitpoints/);
+  assert.match(alone.json.error, /portrait, notes, backstory/, "and what can be sent");
+  assert.equal(frozen(mine()), before);
+  const beside = await patch({ notes: "kept", hitpoints: 12, exhaustion: 3 });
+  assert.equal(beside.status, 200);
+  assert.deepEqual(beside.json.ignored, ["hitpoints", "exhaustion"]);
+  assert.equal(mine().notes, "kept");
+  assert.equal("ignored" in (await patch({ notes: "" })).json, false, "nothing to say when all of it was read");
+
+  // The correction of whoever runs the story says it too.
+  world.signIn(world.owner);
+  const correct = (body) => call(route.sheets, "PATCH", body, { ...params, sheetId: who.sheet.id });
+  const typo = await correct({ hp: 12 });
+  assert.equal(typo.status, 400, JSON.stringify(typo.json));
+  assert.match(typo.json.error, /called hp.*currentHp/s);
+  const mixed = await correct({ hp: 12, exhaustion: 1 });
+  assert.deepEqual([mixed.status, mixed.json.ignored, mine().exhaustion], [200, ["hp"], 1]);
+  world.patch(who.sheet.id, { exhaustion: 0 });
+});
+
+await test("whoever runs the story corrects their own hero's engine fields by naming it", async () => {
+  const own = world.addHero({ user: world.owner, name: "Wren", class: "fighter", level: 3 });
+  const done = await patch({ characterId: own.id, exhaustion: 2 }, world.owner);
+  assert.equal(done.status, 200, JSON.stringify(done.json));
+  assert.equal(world.sheet(own.id).exhaustion, 2);
+});
+
 await test("an engine-owned field rides no level-up", async () => {
   const table = await openWorld();
   const hero = table.addHero({ class: "fighter", maxHp: 12 });

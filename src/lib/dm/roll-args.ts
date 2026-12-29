@@ -27,6 +27,16 @@ export const CHECK_KEY_FIELDS = {
   seenIn: z.enum(CHECK_LIGHTS).optional(),
 };
 
+// A call's `advantage`. A source written there ("other", beside the same word
+// in advantageSource) says neither for nor against, so nothing is claimed; it
+// cost the call its roll (arc run 2026-12-28, #76). The server reads what it
+// knows of the moment either way. Kept out of pc-attack-options.ts, which the
+// Hand loads in the browser.
+export const ADVANTAGE_FIELD = z.preprocess(
+  (value) => ((ADVANTAGE_SOURCES as readonly unknown[]).includes(value) ? "none" : value),
+  z.enum(["none", "advantage", "disadvantage"]).optional(),
+);
+
 export const rollArgsSchema = z.object({
   // Who may read the result. Only a human DM sets anything but "public";
   // the AI DM is never offered it (src/lib/dm/viewer.ts).
@@ -56,7 +66,7 @@ export const rollArgsSchema = z.object({
       .optional(),
   ),
   expression: z.string().max(60).optional(),
-  advantage: z.enum(["none", "advantage", "disadvantage"]).optional(),
+  advantage: ADVANTAGE_FIELD,
   // The circumstance behind an advantage or disadvantage the AI claims; with
   // none, or one the server decides itself, the claim is set aside
   // (src/lib/dm/pc-attack-options.ts claimedAdvantage).

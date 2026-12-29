@@ -54,7 +54,8 @@ import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { holdsFeature } from "@/lib/srd/feature-names";
 import { tilesBetween } from "@/lib/dm/attack-spatial";
 import { checkPcAttackRange } from "@/lib/dm/map-tools";
-import { buildAttackProfile } from "@/lib/dm/pc-attack-profile";
+import { resolveAttackWeapon } from "@/lib/dm/attack-logic";
+import { buildAttackProfile, notCarriedLine } from "@/lib/dm/pc-attack-profile";
 
 const NO_HOOKS = { record: () => {}, publish: () => {} };
 
@@ -99,6 +100,25 @@ function outOfReach(campaign: Campaign, encounter: ReturnType<typeof getActiveEn
       longRangeTiles: profile.longRangeTiles,
     })?.error ?? null
   );
+}
+
+// An attack card for a weapon its hero does not carry, in or out of a fight:
+// the tool refuses it, but only once the GM's turn has read the card, and
+// twice in one fight a quarterstaff nobody owned cost a whole turn of the
+// model to be told so (arc run 2026-12-28, #92). Asked before it is posted,
+// the player reads what they do carry and still holds the card.
+function weaponMissing(campaign: Campaign, sheet: CharacterSheet, intent: MessageIntent): string | null {
+  if (intent.card !== "attack" || !intent.weapon) {
+    return null;
+  }
+  const { weapon } = intent;
+  if (resolveAttackWeapon(sheet.equipment, sheet.proficiencies.weapons, weapon).carried !== false) {
+    return null;
+  }
+  // Not among their things, it may still be theirs to swing: a form's claws,
+  // a conjured blade, a weapon a condition grants.
+  const built = buildAttackProfile(campaign.id, sheet, { ...(intent.attack ?? {}), weapon, ...(intent.offHand ? { offHand: true } : {}) });
+  return "error" in built ? notCarriedLine(sheet, weapon) : null;
 }
 
 // A spell card aimed at one foe the spell cannot reach from where its caster
@@ -310,6 +330,10 @@ export function intentRefusal(
     const waiting = swings && encounter && ownTurnOf(encounter, sheet.id) ? attackRollWithPlayer(listOpenPendingRolls(campaign.id), sheet.id, fightNow(encounter)) : null;
     if (waiting) {
       return attackCardWaitsLine(waiting);
+    }
+    const missing = weaponMissing(campaign, sheet, intent);
+    if (missing) {
+      return missing;
     }
     const far = outOfReach(campaign, encounter, sheet, intent);
     if (far) {

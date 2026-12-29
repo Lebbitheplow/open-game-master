@@ -65,7 +65,7 @@ import { elementalAdeptFeatureName, elementalAdeptFeatureOf } from "@/lib/srd/fe
 import { expandBackgroundGear } from "@/lib/srd/gear-choices";
 import { classKitFor, kitNames, kitOptionHints, startingKitFor } from "@/lib/srd/starting-kit";
 import { judgeStartingGear, wealthCeilingGold } from "@/lib/srd/starting-wealth";
-import { abilityProblems, baseSpans } from "@/lib/srd/legality/abilities";
+import { abilityProblems, baseSpans, withRecordedImprovements } from "@/lib/srd/legality/abilities";
 import { applyHalfFeats, halfFeatPicks, halfFeatPoints } from "@/lib/srd/legality/half-feats";
 import { judgeFeats, judgeFeatures } from "@/lib/srd/legality/features";
 import { findOptionByFeatureName, openOptionSlots, optionReqProblem, pickInSpellbook, requiredPickProblem } from "@/lib/srd/options";
@@ -369,6 +369,15 @@ export function legalizeSheet(input: CreateSheetInput, context: LegalityContext)
   });
   problems.push(...speciesChoice.problems);
   const race = speciesChoice.race;
+
+  // ---- improvements recorded and not yet in the scores ----
+  if (policy.made) {
+    const abilities = withRecordedImprovements(
+      { scores: input.abilities, racial: racialIncrease(input, race, []).racial, recorded: input.asiChoices ?? [], pools: context.abilityPool ? [context.abilityPool] : [] },
+      !older,
+    );
+    input = abilities ? { ...input, abilities } : input;
+  }
 
   // ---- classes and subclasses ----
   const classes = subclassesOf(

@@ -32,7 +32,9 @@ import { sessionRefusal } from "@/lib/dm/session-hold-logic";
 
 export type { TableWaitView } from "./table-wait-logic";
 
-type WaitMemory = { readSeq?: number; timer?: ReturnType<typeof setTimeout>; deadline?: number; published?: string };
+// heardFrom: where the window before this one opened, so that the posts between
+// it and readSeq are those the last narration answered.
+type WaitMemory = { readSeq?: number; heardFrom?: number; timer?: ReturnType<typeof setTimeout>; deadline?: number; published?: string };
 
 declare global {
   var __odmTableWait: Map<string, WaitMemory> | undefined;
@@ -131,7 +133,7 @@ function agentUserIds(campaignId: string): string[] {
 
 // The seq after which posts and passes count for the held turn, and when the
 // window opened. Null when there is no narration to answer yet.
-function windowFor(campaignId: string): { since: number; openedAt: number } | null {
+function windowFor(campaignId: string): { since: number; openedAt: number; narratedAt?: number } | null {
   const narration = getLatestDmMessage(campaignId);
   const readSeq = memory(campaignId).readSeq;
   if (!narration) {
@@ -159,10 +161,8 @@ function windowFor(campaignId: string): { since: number; openedAt: number } | nu
   // A break taken since the narration spent none of the table's time: the
   // clock counts from the latest Resume when that came later.
   const resumed = Number((latestEventOfType(campaignId, ["table_resumed"])?.payload as { at?: unknown } | null)?.at);
-  return {
-    since: readSeq ?? narration.seq,
-    openedAt: Math.max(new Date(narration.createdAt).getTime(), Number.isFinite(resumed) ? resumed : 0),
-  };
+  const narratedAt = new Date(narration.createdAt).getTime();
+  return { since: readSeq ?? narration.seq, openedAt: Math.max(narratedAt, Number.isFinite(resumed) ? resumed : 0), narratedAt };
 }
 
 function decisionFor(campaignId: string, now: number): TableWaitDecision | null {
@@ -193,15 +193,17 @@ function decisionFor(campaignId: string, now: number): TableWaitDecision | null 
   // Where seats are characters, an answer is named by its character.
   const nameOf = (userId: string, characterId: string | null | undefined) =>
     (perCharacter ? sheetNames.get(characterId ?? "") : undefined) ?? names.get(userId) ?? sheetNames.get(characterId ?? "") ?? "A player";
-  const posts = (
+  const { heardFrom, readSeq } = memory(campaignId);
+  const postsBetween = (after: number, upTo: number) =>
     db
       .prepare(
         `SELECT user_id AS userId, character_id AS characterId, created_at AS createdAt FROM campaign_messages
-         WHERE campaign_id = ? AND seq > ? AND author_type = 'player' AND user_id IS NOT NULL AND content NOT LIKE '(ooc) %'
+         WHERE campaign_id = ? AND seq > ? AND seq <= ? AND author_type = 'player' AND user_id IS NOT NULL AND content NOT LIKE '(ooc) %'
          ORDER BY seq ASC`,
       )
-      .all(campaignId, window.since) as Array<{ userId: string; characterId: string | null; createdAt: string }>
-  ).map((row) => ({
+      .all(campaignId, after, upTo) as Array<{ userId: string; characterId: string | null; createdAt: string }>;
+  const heard = new Set(heardFrom === undefined || readSeq === undefined ? [] : postsBetween(heardFrom, readSeq).map((row) => (perCharacter ? seatKey(row) : row.userId)));
+  const posts = postsBetween(window.since, Number.MAX_SAFE_INTEGER).map((row) => ({
     userId: row.userId,
     ...(row.characterId ? { characterId: row.characterId } : {}),
     name: nameOf(row.userId, row.characterId),
@@ -235,6 +237,8 @@ function decisionFor(campaignId: string, now: number): TableWaitDecision | null 
     posts,
     passes,
     openedAt: window.openedAt,
+    narratedAt: window.narratedAt,
+    heard,
     seconds: campaign.gameSettings.waitForTableSeconds,
     now,
     perCharacter,
@@ -338,6 +342,7 @@ export function tableWaitHasAnswers(campaignId: string): boolean {
 // answered, and the next window opens after it.
 export function tableWaitTurnStarted(campaignId: string, readSeq: number) {
   const entry = memory(campaignId);
+  entry.heardFrom = entry.readSeq ?? getLatestDmMessage(campaignId)?.seq ?? 0;
   entry.readSeq = readSeq;
   clearTimer(entry);
   publishView(campaignId, null);
@@ -349,6 +354,7 @@ export function tableWaitTurnStarted(campaignId: string, readSeq: number) {
 export function tableWaitRewound(campaignId: string) {
   const entry = memory(campaignId);
   entry.readSeq = undefined;
+  entry.heardFrom = undefined;
   clearTimer(entry);
 }
 

@@ -319,10 +319,14 @@ export function beatDelta(
 
   // Personality: a deed strongly against someone's grain flips a kindness
   // into an irritation, and a transgression they secretly share loses half
-  // its sting. Anything milder just nudges by the axis value.
+  // its sting. Anything milder just nudges by the axis value. A roll that won
+  // them round is not undone by their nature: a gift given at 23 against 15,
+  // a "strong" outcome, cost the giver 4 (arc run 2026-12-28, #18). It counts
+  // for half with someone who does not care for it, and never against.
   const alignment = beatAlignment(spec, context.personality);
+  const won = outcome !== null && spec.base > 0;
   if (value > 0) {
-    value = alignment <= -2 ? -Math.ceil(value / 2) : value + alignment;
+    value = won && alignment < 0 ? (alignment <= -2 ? Math.ceil(value / 2) : Math.max(1, value + alignment)) : alignment <= -2 ? -Math.ceil(value / 2) : value + alignment;
   } else {
     value = alignment >= 2 ? Math.ceil(value / 2) : value + alignment;
   }

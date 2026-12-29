@@ -62,6 +62,13 @@ export function trackedOpponent(campaign: Campaign, rawName: string, sheets: Cha
 
 // The refusal of a contest's name that is neither a creature nor a person,
 // with who it could be.
+// The one person a name nearly has ("Captain Ibeth" for Captain Ibbeth): the
+// person meant, for a call by the storyteller.
+export function nearestOpponent(campaign: Campaign, name: string): Opponent | null {
+  const near = nearestNpcName(campaign.id, name);
+  return near ? trackedOpponent(campaign, near) : null;
+}
+
 export function unknownOpponent(campaign: Campaign, name: string): ToolError {
   return {
     error: `"${name}" is neither a creature the bestiary knows nor anyone tracked here.${nearestNpcHint(nearestNpcName(campaign.id, name))} Send againstMonster again with a tracked person's exact name, or with the nearest bestiary creature as a stand-in (a commoner, guard, noble or spy for a person; the creature's kind for a monster). Nothing was rolled.`,

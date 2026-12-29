@@ -1,5 +1,5 @@
 import { rageDeclaredFirst } from "@/lib/dm/declared-first";
-import { ridersInTheirFields } from "@/lib/dm/pc-attack-riders";
+import { ridersInTheirFields, withoutOptionsLacked } from "@/lib/dm/pc-attack-riders";
 import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { seatHolds } from "@/lib/dice/held-rolls";
 import { swearOath } from "@/lib/dm/oathbow";
@@ -26,6 +26,7 @@ import { spendManeuverDie } from "@/lib/dm/maneuver-die";
 import { strikeDamage } from "@/lib/dm/pc-attack-damage";
 import { FRENZIED } from "@/lib/dm/frenzy";
 import { ADVANTAGE_SOURCES, BONUS_ATTACKS, RECKLESS } from "@/lib/dm/pc-attack-options";
+import { ADVANTAGE_FIELD } from "@/lib/dm/roll-args";
 import { parkPcAttack, throwForChoice } from "@/lib/dm/pc-attack-parked";
 import { markAffinityCast } from "@/lib/dm/affinity-cast";
 import { planPcAttack, type AttackPlan } from "@/lib/dm/pc-attack-plan";
@@ -272,7 +273,7 @@ export const pcAttackArgsSchema = z.object({
   spell: z.string().max(80).optional(),
   damage: z.string().max(30).optional(),
   damageType: z.string().max(30).optional(),
-  advantage: z.enum(["none", "advantage", "disadvantage"]).optional(),
+  advantage: ADVANTAGE_FIELD,
   improvised: z.coerce.boolean().optional(),
   twoHanded: z.coerce.boolean().optional(),
   offHand: z.coerce.boolean().optional(),
@@ -391,7 +392,25 @@ function attackAsAsked(
   if (!sheet) {
     return unknownSheetRef("characterId", parsed.data.characterId, sheets);
   }
-  const args: PcAttackArgs = ridersInTheirFields(pounceArgs(parsed.data, sheet, encounter));
+  // An option the character does not have (a manoeuvre nobody taught them) is
+  // left off, said, and the attack goes on.
+  const { args, left } = withoutOptionsLacked<PcAttackArgs>(sheet, ridersInTheirFields(pounceArgs(parsed.data, sheet, encounter)));
+  const result = attackAsRead(campaign, turn, encounter, sheet, args, sheets, sheetsById, realDiceUserIds, toolCallId, engine);
+  return left && !result.error && !result[PC_ATTACK_PARKED] ? { ...result, leftOut: left } : result;
+}
+
+function attackAsRead(
+  campaign: Campaign,
+  turn: DmTurn,
+  encounter: Encounter,
+  sheet: CharacterSheet,
+  args: PcAttackArgs,
+  sheets: CharacterSheet[],
+  sheetsById: Map<string, CharacterSheet>,
+  realDiceUserIds: Set<string>,
+  toolCallId: string | null,
+  engine: { anySide?: boolean; reactionAttack?: boolean; mayWait?: boolean },
+): ToolResult {
   // Swallowed: from inside, only the creature that swallowed them
   // (src/lib/dm/swallow.ts).
   const inside = swallowCover({ kind: "sheet", id: sheet.id }, { kind: "enemy", id: resolveEnemyRef(encounter.id, args.targetEnemyId)?.id ?? args.targetEnemyId });

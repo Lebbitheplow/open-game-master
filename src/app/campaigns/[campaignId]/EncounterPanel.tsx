@@ -301,13 +301,11 @@ export function EncounterPanel({
                       a troll lies at 0 until its turn (src/lib/dm/regeneration.ts). */}
                   {enemy.status === "fled"
                     ? t("fled")
-                    : enemy.knockedOut
-                      ? t("knocked out", { context: "table.hand.target.knockedOut" })
-                      : enemy.regenerating
-                        ? enemy.regenerating.stopped
-                          ? t("down, burning")
-                          : t("down, regenerating")
-                        : healthStateLabel(t, enemy.health)}
+                    : enemy.regenerating && !enemy.knockedOut
+                      ? enemy.regenerating.stopped
+                        ? t("down, burning")
+                        : t("down, regenerating")
+                      : healthStateLabel(t, enemy.health, enemy.knockedOut)}
                 </span>
                 {enemy.regenerating ? (
                   <span

@@ -12,10 +12,12 @@
 // Nothing magical and nothing without a listed price can be bought at
 // creation: such things are found or granted in play.
 import { gearPriceCopper } from "@/lib/srd/adventuring-gear";
+import { armorNamed } from "@/lib/srd/armor";
 import { formatPrice, packCostCopper } from "@/lib/srd/currency";
 import { magicItemNamed } from "@/lib/srd/magic-items";
 import { textKey } from "@/lib/language/text-logic";
 import { magicItemBonus } from "@/lib/srd/item-row";
+import { weaponNamed } from "@/lib/srd/weapons";
 
 export const STARTING_WEALTH_METHODS = ["equipment", "rolled"] as const;
 export type StartingWealthMethod = (typeof STARTING_WEALTH_METHODS)[number];
@@ -97,7 +99,14 @@ const PRICES_GP: Record<string, number> = Object.fromEntries(Object.entries({
 // The key the purse matches gear by: the Unicode text key, without a
 // trailing count ("Arrows (20)" is arrows). The builder's receipt counts
 // free copies by the same key (src/app/characters/builder/receiptMath.ts).
-export const gearNameKey = (name: string) => textKey(name.replace(/\(\s*\d+\s*\)\s*$/, ""));
+// A weapon or armor under another of its names is the one piece it is: the
+// druid's kit holds a "Wooden Shield" and "Leather", and a "Shield" and a
+// "Leather Armor" sent for them were charged as bought (arc run 2026-12-28,
+// #38).
+export const gearNameKey = (name: string) => {
+  const piece = magicItemBonus(name) > 0 ? null : (armorNamed(name) ?? weaponNamed(name));
+  return textKey(piece?.name ?? name.replace(/\(\s*\d+\s*\)\s*$/, ""));
+};
 const key = gearNameKey;
 
 export function bundledPriceCopper(name: string): number | null {
