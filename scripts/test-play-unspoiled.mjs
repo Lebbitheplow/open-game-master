@@ -363,6 +363,8 @@ await test("with it on, every door to the GM's side refuses the lead, says why, 
 
 await test("with it on, a fact or a quest the party does not know is not found by its id, and one it knows is still the lead's to change", async () => {
   for (const [method, name, options] of [
+    ["PATCH", "campaigns/[campaignId]/facts", { body: { factId: secretFact.id, pinned: true } }],
+    ["PATCH", "campaigns/[campaignId]/facts", { body: { factId: secretFact.id, status: "retired" } }],
   ]) {
     const answer = await call(lead, method, name, options);
     assert.equal(answer.status, 404, `${method} ${name} answered ${answer.status}: ${answer.text.slice(0, 160)}`);
