@@ -7390,7 +7390,7 @@ const townWordTables = {};
   }
 }
 
-// Words said as a fight breaks out (195-kept-deeds): two heroes and a friend
+// Words said as a fight breaks out (196-kept-deeds): two heroes and a friend
 // of theirs in one room, no fight yet, and Corin's post already waiting. The
 // scenario sends Wren's, and the storyteller opens the fight on both.
 const keptTables = {};
