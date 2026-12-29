@@ -87,7 +87,6 @@
     "app/workshop/world/ForgeInterview.tsx#str-eq": [["key",1,"the Enter key's name"]],
     "app/workshop/homebrew/ChoiceOptionList.tsx#str-eq": [["key",2,"arrow key names"]],
     "lib/db/homebrew.ts#str-eq": [["key",2,"homebrew kinds"],["key",1,"a campaign row's kind (playtest), a fixed column value"]],
-    "lib/db/workshop-class-sync.ts#str-eq": [["key",2,"homebrew kinds"]],
     "lib/homebrew/option-pool-data.ts#str-list": [["key",1,"a prerequisite's field names"]],
     "lib/srd/workshop-pools.ts#str-list": [["key",1,"a prerequisite's field names"]],
     "lib/homebrew/species-speeds.ts#str-eq": [["key",4,"a speed of \"walk\", ODM's own stored token, and the speed modes"]],
