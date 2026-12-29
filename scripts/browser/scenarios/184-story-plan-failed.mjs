@@ -159,10 +159,10 @@ export default {
       await eventually(() => again.count(), { label: "the button, named for asking again" });
       check((await page.getByRole("button", { name: "Plan the next act now" }).count()) === 0, "with no plan there is no next act to ask for");
       if (touch) {
-        // The notice is still settling in when it is measured, so its
-        // rectangle is read a hair under the 40px it lays out at.
-        const size = await again.boundingBox();
-        check(size && size.height >= 39.5, `the button is a finger's height (${size?.height})`);
+        // The height it lays out at: the notice is still settling in, and its
+        // rectangle on the screen is read under it (39.4px on a slow runner).
+        const height = await again.evaluate((element) => element.offsetHeight);
+        check(height >= 40, `the button is a finger's height (${height})`);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         check(overflow <= 1, `the table scrolls sideways on a phone by ${overflow}px`);
       } else {
@@ -215,8 +215,8 @@ export default {
       const next = notice("act").getByRole("button", { name: "Plan the next act now" });
       check((await next.count()) === 1, "the way to ask now is in the notice");
       if (touch) {
-        const size = await next.boundingBox();
-        check(size && size.height >= 39.5, `Plan the next act now is a finger's height (${size?.height})`);
+        const height = await next.evaluate((element) => element.offsetHeight);
+        check(height >= 40, `Plan the next act now is a finger's height (${height})`);
       }
       const foundAct = await axeViolations(page, `${root}[data-arc-plan-failed]`);
       check(!foundAct.length, `axe on the act's notice: ${foundAct.map((entry) => entry.id).join(", ")}`);
