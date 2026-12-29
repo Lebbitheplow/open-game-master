@@ -56,4 +56,5 @@ test("a translated legal page says the English is the version that counts", asyn
   } finally {
     removeTempDir(dir);
   }
-});
+// Loading the three real pages takes most of the default five seconds, and more on a busy machine.
+}, 60_000);
