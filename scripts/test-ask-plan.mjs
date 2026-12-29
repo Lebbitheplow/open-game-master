@@ -194,7 +194,8 @@ test("a planning reply with a missing or broken propose is a plain answer", () =
   // Fenced, as a small model wraps it.
   const fenced = parsePlanJson('```json\n{"answer":"Skip it.","citations":[],"propose":[{"kind":"skip_beat","beat":3}]}\n```', SAMPLE);
   assert.equal(fenced.proposals.length, 1);
-  assert.equal(parsePlanJson("no json here", SAMPLE), null);
+  assert.deepEqual(parsePlanJson("The fair is next.", SAMPLE).proposals, []);
+  assert.equal(parsePlanJson("{no json here", SAMPLE), null);
   assert.equal(parsePlanJson('{"propose":[{"kind":"skip_beat","beat":3}]}', SAMPLE), null, "proposals with no answer are no reply");
 });
 

@@ -105,7 +105,8 @@ await test("Ask is handed the whole text of an item the question names, and is t
     assert.ok(sent.includes(AGILE), `${scope}: the sentences that hold the rule are not there`);
     assert.match(sent, /Never say an item lacks a rule because its summary does not mention it/);
   }
-  assert.match(await asked("Does Agile Armor allow a +3 to AC from my Dex bonus?"), /\[sheet:Agile Armor\] \(carried, not worn or in hand\)/);
+  assert.match(await asked("Does Agile Armor allow a +3 to AC from my Dex bonus?"), /\[sheet:Agile Armor\] \(carried, not worn or in hand, so it changes nothing now\)/);
+  assert.match(await asked("Is Agile Armor changing my AC right now?"), /Your Armor Class now, as the server counts it: 20 = Half Plate[^\n]* 18, DEX \+2[^\n]*Nothing else you carry is in it\./);
 });
 
 await test("Ask finds the item a question describes without its name, and no other hero's gear.", async () => {
@@ -182,7 +183,7 @@ await test("The turn's prompt carries it to the narrator.", async () => {
 await test("The sheet's line says when an item's text says more, and says nothing of it when it is whole.", () => {
   assert.match(magicItemLine({ name: "Voyager's Lantern", qty: 1 }), /^Voyager's Lantern: This lantern burns without oil\. \(narrated; its text says more\)$/);
   assert.equal(magicItemLine({ name: "Ember Thimble", qty: 1 }), "Ember Thimble: This thimble is warm to the touch. (narrated)");
-  assert.match(describeSheet(sheet(), "you"), /\[Agile Armor: chain mail \(its name says no suit; run as this one until it does\), up to \+3 DEX to AC as medium armor, up to \+1 DEX to AC as heavy armor; its text says more\]/);
+  assert.match(describeSheet(sheet(), "you"), /\[Agile Armor: chain mail \(heavy armor; its name says no suit, so it is run as this one until it does\), up to \+3 DEX to AC as medium armor, up to \+1 DEX to AC as heavy armor; its text says more\]/);
 });
 
 await test("A workshop item's text reaches the GM, whether or not its author gave it mechanics.", async () => {

@@ -28,6 +28,7 @@ import { fitChaptersToBudget } from "@/lib/dm/chapter-lod";
 import { computeBudgets } from "@/lib/dm/context-budget";
 import { cutForRoom, describeSheet } from "@/lib/dm/prompt";
 import { askedTexts } from "@/lib/dm/named-rules";
+import { acBreakdownFor } from "@/lib/srd";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { CHARS_PER_TOKEN } from "@/lib/dm/context-budget";
 import { chronicleSystemLine } from "@/lib/chronicle-logic";
@@ -393,6 +394,13 @@ async function assembleEvidence(
     const plan = request.scope === PLAN_SCOPE;
     const before = listRecentAsksForThread(campaignId, request.userId, plan).map((ask) => ask.question);
     const texts = askedTexts(campaignNow, getSheetForUser(campaignId, request.userId), [...before, question]);
+    // Where the number comes from, as the sheet's own window shows it: without
+    // it a model reckoned a carried suit into the AC to make the sum come out.
+    const own = getSheetForUser(campaignId, request.userId);
+    const counted = own && !own.acOverride && !own.wildShape ? acBreakdownFor({ ...own, campaignId }) : null;
+    if (own && counted && counted.ac === own.ac) {
+      evidence.push(`[sheet] Your Armor Class now, as the server counts it: ${counted.ac} = ${counted.parts.join(", ")}. Nothing else you carry is in it.`);
+    }
     if (texts.length) {
       evidence.push(`The full text of items and feats the question may be about, from the asker's sheet and the party's shared pack:\n${texts.map((entry) => `[sheet:${entry.name}] ${entry.held ? `(${entry.held}) ` : ""}${entry.text}`).join("\n")}`);
     }

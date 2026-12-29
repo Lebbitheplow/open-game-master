@@ -96,7 +96,7 @@ if (hasPack) {
     const sheet = describeSheet(world.sheet(hero.id), "you");
     assert.match(sheet, /\[Agile Armor: [^\]]*its text says more\]/);
     const evidence = await evidenceFor("Does my Agile Armor and Dexterity +3 raise my AC from 24 to 25?", "auto");
-    assert.match(evidence, /\[sheet:Agile Armor\] \(carried, not worn or in hand\) This magically enhanced armor is less bulky[^\n]*medium agile armor, the maximum Dexterity modifier you can add to determine your Armor Class is 3, instead of 2\.[^\n]*heavy agile armor[^\n]*is 1, instead of 0\./);
+    assert.match(evidence, /\[sheet:Agile Armor\] \(carried, not worn or in hand, so it changes nothing now\) This magically enhanced armor is less bulky[^\n]*medium agile armor, the maximum Dexterity modifier you can add to determine your Armor Class is 3, instead of 2\.[^\n]*heavy agile armor[^\n]*is 1, instead of 0\./);
   });
 }
 

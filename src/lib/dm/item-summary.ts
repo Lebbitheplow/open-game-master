@@ -117,7 +117,10 @@ export function magicItemLine(item: EquipmentItem, equipment: readonly Equipment
   }
   const parts: string[] = [];
   if (def?.base) {
-    const unsaid = def.base.kind === "armor" && baseUnsaid(item, def) ? " (its name says no suit; run as this one until it does)" : "";
+    const suit = def.base.kind === "armor" && baseUnsaid(item, def) ? armorNamed(def.base.name) : null;
+    // Its category too: told only "chain mail", a model called it medium armor
+    // and gave it the medium suit's Dexterity.
+    const unsaid = suit ? ` (${suit.category} armor; its name says no suit, so it is run as this one until it does)` : "";
     parts.push(`${def.base.name.toLowerCase()}${unsaid}`);
   }
   const weapon = def?.weapon;

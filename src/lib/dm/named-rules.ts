@@ -112,7 +112,7 @@ export function askedTexts(campaign: Campaign, sheet: CharacterSheet | null, ask
   const entryOf = entriesAt(campaign.id);
   const worn = sheet?.equipment ?? [];
   // Said only by a sheet that marks what is on (armor.ts wearingIsExplicit).
-  const state = (name: string) => (wearingIsExplicit(worn) ? (worn.some((item) => item.name === name && item.equipped) ? "worn or in hand" : "carried, not worn or in hand") : "carried");
+  const state = (name: string) => (wearingIsExplicit(worn) ? (worn.some((item) => item.name === name && item.equipped) ? "worn or in hand" : "carried, not worn or in hand, so it changes nothing now") : "carried");
   const items = [
     ...itemSources(worn, entryOf).map((source) => ({ ...source, runs: false, held: state(source.name) })),
     ...itemSources(normalizeParty(campaign.party).inventory, entryOf).map((source) => ({ ...source, runs: false, held: "in the party's shared pack" })),
