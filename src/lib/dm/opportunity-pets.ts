@@ -40,6 +40,7 @@ import { leavesReachAt } from "@/lib/dm/opportunity-reach-logic";
 import { enemyOpportunityRiders, opportunitySight, strikeCards } from "@/lib/dm/opportunity-strike";
 import { hurtPet } from "@/lib/dm/pet-tools";
 import { creatureUnderwaterSwing } from "@/lib/dm/pet-underwater";
+import { BY_ATTACK, givenAway } from "@/lib/dm/enemy-given-away";
 import { enfeebledBlow, spendEnemyRiders } from "@/lib/dm/spell-retort";
 import { conditionBlocksReactions } from "@/lib/srd/condition-effects";
 import { isConditionNamed } from "@/lib/srd/feature-names";
@@ -130,6 +131,7 @@ export function strikePetsOnWalk(campaign: Campaign, ownerId: string, steps: XY[
     const parts = actionParts(attack, keptTarget("pet", pet), "opportunity");
     const toHit = rollExpression(`${d20Expression(attack.toHit + effect.bonus, advantage)}${own.riders.diceSuffix}`, undefined, { purpose: { roller: "enemy", kind: "attack", who: enemy.displayName } });
     spendEnemyRiders(enemy, own.riders);
+    givenAway(enemy.id, BY_ATTACK);
     // On the line this strike posts (opportunity-strike.ts strikeCards), and
     // thrown here, on the server's dice.
     const hitRoll = recordRoll({ campaignId: campaign.id, characterId: ownerId, requestedBy: "dm", kind: "attack", parts, advantage, result: toHit, attacker: { kind: "enemy", id: enemy.id, name: enemy.displayName }, home: "line", landing: null });

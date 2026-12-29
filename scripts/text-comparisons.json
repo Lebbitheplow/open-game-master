@@ -39,6 +39,8 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/dm/enemy-given-away.ts#re-word": [["english-source",2,"a creature's own block (SRD and content-pack text) read for whether its invisibility is its nature or ends when it attacks"]],
+    "lib/dm/enemy-given-away.ts#\\b": [["english-source",6,"a creature's own block (SRD and content-pack text) read for whether its invisibility is its nature or ends when it attacks; a block in another language keeps the GM's own word on it"]],
     "lib/dm/reaction-gate.ts#str-list": [["english-source",1,"the SRD names of the reactions any creature or an ally's feature may grant, keyed by textKey"]],
     "lib/dm/planned-foes-logic.ts#str-list": [["key",2,"creature types and skill ids (engine vocabulary)"]],
     "lib/dm/planned-foes-logic.ts#toLowerCase": [["key",2,"whether the antagonist's line opens with the plan's own spelling of the name"]],

@@ -12,19 +12,16 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, listEnemies, saveEncounter, turnKey, type Encounter, type EncounterEnemy, type OrderEntry } from "@/lib/db/encounters";
-import { getSheetById } from "@/lib/db/sheets";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { hiddenNow } from "@/lib/dm/board-hidden";
 import { canEnemyAct, enemyActedThisRound } from "@/lib/dm/can-act";
-import { otherSide } from "@/lib/dm/combat-sides-logic";
-import { resolveCombatant, sideOf, standingOn, type Combatant } from "@/lib/dm/combatant";
+import { resolveCombatant } from "@/lib/dm/combatant";
 import { handleEnemyAttack } from "@/lib/dm/enemy-attack";
-import { settleFinding } from "@/lib/dm/enemy-found";
 import { freshPool, legendaryMomentKey, legendaryProfile, legendaryPurchase, type LegendaryAction, type LegendaryProfile } from "@/lib/dm/legendary-logic";
 import { closeLegendaryPurchase, refundLegendaryPurchase } from "@/lib/dm/legendary-purchase";
 import { handleLegendaryAction } from "@/lib/dm/legendary-tools";
 import { attackLine, tableName } from "@/lib/dm/turn-lines-logic";
-import { rankFoes } from "@/lib/dm/wits-turn";
+import { aimableFoes, rankFoes } from "@/lib/dm/wits-turn";
 
 // The line's opening in the log, translated there (MessageParts.tsx).
 export const LEGENDARY_NOTE = "Legendary action:";
@@ -130,15 +127,7 @@ function spendOne(campaign: Campaign, turn: DmTurn, enemyId: string, sheets: Cha
   if (!encounter || !enemy || !option) {
     return null;
   }
-  const hidden = hiddenNow(encounter.id);
-  const foes = standingOn(campaign.id, encounter, otherSide(sideOf(encounter, "enemy", enemy.id, enemy))).flatMap((foe): Combatant[] => {
-    if (foe.kind !== "sheet") {
-      return foe.side === "foe" && hidden.has(foe.id) ? [] : [foe];
-    }
-    // A hero its side has not found is not the server's to pick (enemy-found.ts).
-    const sheet = settleFinding(campaign, encounter, enemy, foe.sheet).found ? getSheetById(foe.id) : null;
-    return sheet ? [{ ...foe, sheet }] : [];
-  });
+  const foes = aimableFoes(campaign, encounter, enemy);
   if (!foes.length) {
     return null;
   }

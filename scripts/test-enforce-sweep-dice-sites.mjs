@@ -1112,7 +1112,7 @@ const SITES = {
   "lib/dm/cloud-rune.ts#landTurnedBlow": "F",
   // Half of a creature's Acid Arrow on a miss: its own damage dice.
   "lib/dm/creature-spell-hit.ts#creatureSplash": "F",
-  "lib/dm/enemy-attack.ts#handleEnemyAttack": "F", "lib/dm/enemy-fall.ts#enemyFalls": "F", "lib/dm/enemy-hit-rows.ts#resolveRowOnHit": "F",
+  "lib/dm/enemy-attack.ts#attackRoutine": "F", "lib/dm/enemy-fall.ts#enemyFalls": "F", "lib/dm/enemy-hit-rows.ts#resolveRowOnHit": "F",
   "lib/dm/enemy-hit.ts#resolveOnHit": "F", "lib/dm/enemy-strike.ts#enemyStrikesEnemy": "F",
   "lib/dm/feat-reactions.ts#lucky": "H the Lucky feat's d20 against an attacker", "lib/dm/feat-reactions.ts#reservesRecovery": "D a hit die",
   "lib/dm/feat-reactions.ts#secondChance": "F the attacker's d20 that a halfling's Second Chance makes it roll again",

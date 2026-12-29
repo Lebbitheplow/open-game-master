@@ -9,6 +9,7 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "lib/dm/enemy-given-away.ts#partial": [["pattern",2,"a creature's own block (SRD and content-pack text) read for whether its invisibility is its nature or ends when it attacks: it finds no record"]],
     "lib/dm/legendary-offer.ts#fallback": [["key",2,"none left to pay for, and the target's name on the log line read by its id"]],
     "lib/dm/legendary-offer.ts#first": [["key",1,"the creature's cheapest legendary attack it can pay for: the server's own choice, no name read"]],
     "lib/dm/party-npcs-fight-logic.ts#helper": [["search",1,"the friends a fight fields (spokenOf): a person of the Cast the scene names whole, by an alias or by the one capitalised word of the name nobody shares; a miss leaves them off the board as before, and the GM may bring them on"]],
@@ -2249,7 +2250,7 @@
     "lib/dm/enemy-approach.ts#whole": [["key",1,"the condition labels whose source a creature keeps away from (engine vocabulary)"]],
     "lib/dm/enemy-prop-approach.ts#first": [["key",1,"the lead swing enemy_attack plans when the call names no attack (plannedSwings): the first of the routine that lands"]],
     "lib/dm/enemy-attack.ts#fallback": [["key",2,"the attack the last swing made, else the first planned"],["key",1,"the one swing the server picks for a turn it plays: a lash-out's melee attack, else the first (issue #666)"]],
-    "lib/dm/enemy-attack.ts#first": [["key",4,"the attack the last swing made, else the first planned"],["key",1,"the one swing Haste's extra action plans, named in its refusal"],["key",1,"the one swing the server picks for a turn it plays: a lash-out's melee attack, else the first (issue #666)"]],
+    "lib/dm/enemy-attack.ts#first": [["key",1,"the one swing the server picks for a turn it plays: a lash-out's melee attack, else the first (issue #666)"]],
     "lib/dm/enemy-attack.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/dm/enemy-attack.ts#partial": [["key",2,"damage types"],["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/dm/enemy-attack.ts#whole": [["identity",1,"a target by whole name"]],
