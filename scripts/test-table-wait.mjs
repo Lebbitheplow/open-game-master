@@ -138,6 +138,21 @@ await test("only present players are waited on: a player alone at the table is a
   assert.deepEqual(posted.view.waitingOn, [B]);
 });
 
+// arc run 2026-12-28, #26: a spotlight's answer started a turn, three heroes
+// posted while it was written, and the beat then waited on the one just heard.
+await test("posts the story went past are answered at once when only those just heard are waited on", () => {
+  const C = { userId: "c", name: "Mira" };
+  const D = { userId: "d", name: "Osk" };
+  const four = { ...base, present: [A, B, C, D], narratedAt: T0, heard: new Set(["a"]) };
+  const late = [B, C, D].map((seat, at) => ({ ...seat, at: T0 - 3_000 + at }));
+  assert.equal(decideTableWait({ ...four, posts: late }).fire, true, "three posts lay unread behind the one who had spoken");
+  assert.equal(decideTableWait({ ...four, posts: late.slice(0, 2) }).fire, false, "Osk has said nothing in either beat");
+  assert.equal(decideTableWait({ ...four, posts: late.map((post) => ({ ...post, at: T0 + 1_000 })) }).fire, false, "posted after the story landed, they answer it, and it waits for the table");
+  assert.equal(decideTableWait({ ...four, heard: new Set(["a", "b", "c", "d"]), posts: late.slice(0, 2) }).fire, false, "a table heard whole waits for itself whole, however fast somebody posts again");
+  assert.equal(decideTableWait({ ...four, heard: new Set(["a", "b", "c"]), posts: late.slice(2) }).fire, false, "one late post does not run past three who have still to act");
+  assert.equal(decideTableWait({ ...four, heard: undefined, posts: late }).fire, false, "after a restart nobody is known to have been heard");
+});
+
 await test("only an open-floor post gathers: a spotlight answer, table talk and a first action never wait", () => {
   const post = { floorBefore: "open", kind: "do", isFirstAction: false, waits: true };
   assert.equal(holdsPostForTable(post), true);
@@ -259,6 +274,23 @@ try {
     const view = currentTableWait(campaign.id);
     assert.deepEqual(view.answered.map((seat) => seat.name), ["Arden"]);
     assert.deepEqual(view.waitingOn.map((seat) => seat.name), ["Kalanis"]);
+  });
+
+  await test("the other player's post, made while a spotlight's answer was being told, is answered as the story lands", () => {
+    const lastSeq = () => db.prepare(`SELECT next_seq - 1 AS seq FROM campaigns WHERE id = ?`).get(campaign.id).seq;
+    tableWaitTurnStarted(campaign.id, lastSeq());
+    narrate();
+    post(alice.id, "wait-sheet-a", "\"Arden of the Vale.\"");
+    tableWaitTurnStarted(campaign.id, lastSeq());
+    post(bob.id, "wait-sheet-b", "I step up beside him.");
+    // The narration lands after the post it did not read.
+    narrate();
+    db.prepare(`UPDATE campaign_messages SET created_at = ? WHERE campaign_id = ? AND seq = (SELECT MAX(seq) FROM campaign_messages WHERE campaign_id = ?)`).run(new Date(Date.now() + 1_000).toISOString(), campaign.id, campaign.id);
+    assert.equal(settleTableWait(campaign.id), true, "the post waits on the player who was just answered");
+    // Back to the beat the next test opens on: one post in, one still owed.
+    tableWaitTurnStarted(campaign.id, lastSeq());
+    post(alice.id, "wait-sheet-a", "I keep watch.");
+    narrate();
   });
 
   await test("a player who leaves is no longer waited on", () => {
