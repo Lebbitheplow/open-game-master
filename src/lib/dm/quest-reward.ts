@@ -3,6 +3,7 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { getClock } from "@/lib/db/clock";
 import { MINUTES_PER_DAY } from "@/lib/dm/calendar";
 import { getQuest, listQuests, updateQuest } from "@/lib/db/quests";
+import { listOpenItemProposals, resolveItemProposal, type ItemProposal } from "@/lib/db/item-proposals";
 import { listAuditForTurn, listRecentAudit } from "@/lib/db/sheet-audit";
 import { listSheets } from "@/lib/db/sheets";
 import { tableNote } from "@/lib/dm/between-io";
@@ -10,10 +11,11 @@ import { tableT } from "@/lib/dm/lend-character";
 import type { Quest } from "@/lib/dm/quest-logic";
 import { evenShares, paidTo, promisedAgain, rewardDue, rewardText, withPaid, type QuestReward } from "@/lib/dm/quest-reward-logic";
 import { paysFor } from "@/lib/dm/quest-pay-reason-logic";
+import { publicItemProposal } from "@/lib/dm/proposal-view";
 import { giveFromServer } from "@/lib/dm/server-gift";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import type { ToolError } from "@/lib/dm/tool-errors";
-import { publishEphemeral } from "@/lib/events";
+import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { stems } from "@/lib/language/language";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -48,14 +50,31 @@ function questPaidBy(campaign: Campaign, reason: string): Quest | null {
   return scored[0]?.quest ?? null;
 }
 
+// Coin the storyteller put in front of a player this turn and they have not
+// answered yet, where the table approves what reaches it.
+function coinOffered(campaign: Campaign, turnId: string): Array<{ offer: ItemProposal; characterId: string; copper: number; reason: string }> {
+  return listOpenItemProposals(campaign.id)
+    .filter((offer) => offer.turnId === turnId && offer.toolName === "modify_gold")
+    .map((offer) => {
+      const args = JSON.parse(offer.argsJson) as { delta?: unknown; coins?: unknown };
+      const move = coinMove(args.delta, args.coins);
+      return { offer, characterId: offer.characterId, copper: "copper" in move ? move.copper : 0, reason: offer.reason };
+    });
+}
+
 // What the storyteller has paid heroes for each quest this turn, by quest and
-// by hero. A turn already counted on its quest is not counted again.
+// by hero, an offer still on the table included: uncounted, the server offered
+// the same pay beside it. A turn already counted on its quest is not counted
+// again.
 function paymentsOf(campaign: Campaign, turnId: string): Map<string, Map<string, number>> {
   const heroes = new Set(payees(campaign.id).map((sheet) => sheet.id));
   const byQuest = new Map<string, Map<string, number>>();
-  for (const entry of listAuditForTurn(campaign.id, turnId)) {
-    const copper = Number(entry.delta.copper ?? 0);
-    const quest = entry.kind === "modify_gold" && copper > 0 && !entry.revertedAt && heroes.has(entry.characterId) ? questPaidBy(campaign, entry.reason) : null;
+  const handed = listAuditForTurn(campaign.id, turnId)
+    .filter((entry) => entry.kind === "modify_gold" && !entry.revertedAt)
+    .map((entry) => ({ characterId: entry.characterId, copper: Number(entry.delta.copper ?? 0), reason: entry.reason }));
+  for (const entry of [...handed, ...coinOffered(campaign, turnId)]) {
+    const { copper } = entry;
+    const quest = copper > 0 && heroes.has(entry.characterId) ? questPaidBy(campaign, entry.reason) : null;
     if (quest && quest.reward?.last?.turnId !== turnId) {
       const payments = byQuest.get(quest.id) ?? new Map<string, number>();
       payments.set(entry.characterId, (payments.get(entry.characterId) ?? 0) + copper);
@@ -230,6 +249,24 @@ function giverHere(campaign: Campaign, reward: QuestReward, speakers: readonly s
   return Boolean(last) && speakers.some((name) => stems(name, language).includes(last!));
 }
 
+// Takes back the offer that put the whole party's pay before one player, so
+// every one of them can be offered their share. Returns what it held, 0 when
+// the coin is already in the purse.
+function withdrawOffer(campaign: Campaign, turnId: string, questId: string, heroId: string): number {
+  let copper = 0;
+  for (const held of coinOffered(campaign, turnId)) {
+    if (held.characterId !== heroId || held.copper <= 0 || questPaidBy(campaign, held.reason)?.id !== questId) {
+      continue;
+    }
+    const resolved = resolveItemProposal(held.offer.id, "cancelled", "shared by the party");
+    if (resolved) {
+      publishPersisted(campaign.id, "item_proposal_resolved", { proposal: publicItemProposal(resolved) });
+      copper += held.copper;
+    }
+  }
+  return copper;
+}
+
 // The end of a turn of the storyteller's: the pay it handed over is counted
 // on its quest and shared, and what a finished quest owes is paid when the
 // one who owes it is there. `speakers`: whoever spoke in the narration.
@@ -249,9 +286,16 @@ export function settleQuestPay(campaign: Campaign, turn: Pick<DmTurn, "id">, spe
       // One purse was handed what the whole party earned. A sum promised to
       // each reaches the others too, from whoever paid; any other is shared.
       const [[holder, copper]] = [...payments];
+      const toEach = Boolean(reward.copper) && reward.each && copper <= reward.copper;
+      const back = toEach ? 0 : withdrawOffer(campaign, turn.id, quest.id, holder);
       // What they have spent of it since is gone; the rest is shared.
-      const inHand = Math.min(copper, purseCopper(party.find((sheet) => sheet.id === holder)!));
-      const shares = reward.copper && reward.each && copper <= reward.copper ? new Map([...rewardDue(reward, ids)].map(([id, owed]) => [id, Math.min(owed, copper)] as const).filter(([id]) => id !== holder)) : evenShares(new Map([[holder, inHand]]), ids);
+      const inHand = back || Math.min(copper, purseCopper(party.find((sheet) => sheet.id === holder)!));
+      const shares = toEach ? new Map([...rewardDue(reward, ids)].map(([id, owed]) => [id, Math.min(owed, copper)] as const).filter(([id]) => id !== holder)) : evenShares(new Map([[holder, inHand]]), ids);
+      if (back) {
+        // Nothing left the holder's purse: their share is offered like the rest.
+        shares.set(holder, back + (shares.get(holder) ?? 0));
+        reward = withPaid(reward, new Map([[holder, -back]]));
+      }
       const moved = move(campaign, shares, `The party's pay for ${quest.title}, shared`, turn.id);
       reward = withPaid(reward, moved, last);
       const t = tableT(campaign);

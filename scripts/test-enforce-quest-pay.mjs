@@ -192,6 +192,23 @@ await test("pay the hero has already spent is not handed to the others out of no
   assert.deepEqual(purses(), [7.5, 17.5, 17.5, 17.5], "what is left of the pay is shared, and no more");
 });
 
+await test("pay the GM offers each player is the quest's pay, and is not offered a second time", async () => {
+  const { world, heroes, quest } = await table({ inventoryApprovals: true });
+  insertQuest({ campaignId: world.campaignId, title: "The Veydra Contract", status: "done", objectives, reward: { copper: 10000, each: true, from: "", paid: {} } });
+  model.script([reply({ calls: heroes.map((hero) => call("modify_gold", { characterId: hero.id, delta: 100, reason: "The Veydra contract is paid" })) }), reply({ text: `Four purses, one after another.${LONG}` })]);
+  await model.turn(world, "We come for our pay.", heroes[0].id, heroes[0].userId);
+  assert.equal(listOpenItemProposals(world.campaignId).length, 4, "one offer for each hero");
+  assert.deepEqual(Object.values(quest().reward.paid), [10000, 10000, 10000, 10000]);
+  // The whole party's pay offered to one of them is offered to each instead.
+  const shared = await table({ inventoryApprovals: true });
+  insertQuest({ campaignId: shared.world.campaignId, title: "Marsh wolves", status: "done", objectives: [], reward: { copper: 20000, each: false, from: "", paid: {} } });
+  const engine = await aiEngine(shared.world);
+  await engine.invoke("modify_gold", { characterId: shared.heroes[0].id, delta: 200, reason: "The pay for the marsh wolves" });
+  settleQuestPay(shared.world.campaign(), engine.turn(), []);
+  assert.deepEqual(listOpenItemProposals(shared.world.campaignId).map((offer) => [offer.characterId, JSON.parse(offer.argsJson).coins]), shared.heroes.map((hero) => [hero.id, "+50 gp"]));
+  assert.deepEqual(Object.values(shared.quest().reward.paid), [5000, 5000, 5000, 5000]);
+});
+
 await test("a person writes a quest's pay in the log and pays it out from there, and a copied campaign pays nothing twice", async () => {
   const { world, users, purses, quest } = await table();
   const quests = await world.route("campaigns/[campaignId]/quests");
