@@ -48,7 +48,8 @@ import { settingClassIds } from "@/lib/classes";
 import { TOLD_GENDER_HELP, TOLD_GENDERS, toldGender } from "@/lib/gender";
 import { attractionFromTold, TOLD_ATTRACTION } from "@/lib/attraction";
 import { companionNpcFor, lastingCompanion, rememberDepartingSheet } from "@/lib/db/companion-npcs";
-import { getNpcByName, type Npc } from "@/lib/db/npcs";
+import { getNpcByName, setNpcState, type Npc } from "@/lib/db/npcs";
+import { standsInFight } from "@/lib/dm/one-body";
 import { returningCompanion, settleReturn } from "@/lib/dm/companion-return";
 import { rosterCompanion } from "@/lib/dm/authored-companion";
 import { presetFor, packFor } from "@/lib/worlds/preset";
@@ -319,6 +320,16 @@ export function handleAddCompanion(
   }
   if (args.values?.some((held) => held.value === "faction_loyalty" && !held.faction)) {
     return { error: "A faction_loyalty value names its faction: send faction with it, or leave that value out. Nothing was added.", retry: true };
+  }
+
+  // Someone of the story who is in this fight already gets no second body in
+  // it: what has happened to them here stays on the one they have.
+  const standing = standsInFight(campaign, args.name);
+  if (standing) {
+    return {
+      error: `${standing.displayName} is already in this fight (enemyId=${standing.id}), so a sheet now would put a second one of them on the board. Nothing was added. Play them there with the enemy tools; they can join with a sheet once the fight is over.`,
+      retry: true,
+    };
   }
 
   const notes: string[] = [];
@@ -787,7 +798,13 @@ function removeCompanion(campaign: Campaign, sheet: CharacterSheet, reason?: str
   // companion's: it names the NPC again. A guest with no row of their own,
   // or a former companion back for one fight, is away again.
   rememberDepartingSheet(sheet);
-  const home = sheet.deathSaves?.dead ? null : npcBehindGuest(campaign, sheet);
+  const person = npcBehindGuest(campaign, sheet);
+  // One who fell as a guest is dead in their own record too, or it would walk
+  // them into the party's next fight unhurt.
+  if (person && sheet.deathSaves?.dead) {
+    setNpcState(person.id, { ...person.state, condition: "dead" });
+  }
+  const home = sheet.deathSaves?.dead ? null : person;
   const bonds = sheet.deathSaves?.dead
     ? endRelationshipsWithSubject(campaign.id, sheet.name, (bond) => `${sheet.name}, who travelled with ${bond.characterName}, fell`)
     : home

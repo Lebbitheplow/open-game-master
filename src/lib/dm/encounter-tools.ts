@@ -78,6 +78,7 @@ import { suggestEnemies } from "@/lib/bestiary";
 import { paintFightingCast } from "@/lib/dm/fight-portraits";
 import { arrivalSounds, carriedIndexes, enemyRequestSchema, enterHidden, fieldedCopies, fieldedStats, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
 import { linkPairs, onOwnToken, seatFreedMounts, takingOwnTurn, unseatLedMounts } from "@/lib/dm/enemy-riders";
+import { companionInRoster } from "@/lib/dm/one-body";
 import { arrivalsFor, unknownReturning } from "@/lib/dm/foe-return";
 import { fieldPartyNpcs, partyNpcRows } from "@/lib/dm/party-npcs-fight";
 import { foeHealth, isKnockedOut } from "@/lib/dm/knockout";
@@ -387,6 +388,10 @@ function handleStartEncounter(
     return { error: "Every character in the party is dead: there is nobody to fight.", retry: true };
   }
 
+  const double = companionInRoster(campaign, args.enemies);
+  if (double) {
+    return double;
+  }
   // Resolve every requested enemy before creating anything.
   const outcome = resolveEnemyRequests(campaign.gameSettings, args.enemies, spellAuthorsFor(campaign), campaign.id);
   if ("unknownMonster" in outcome) {
