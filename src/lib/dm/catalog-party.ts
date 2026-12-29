@@ -575,6 +575,8 @@ export const PARTY_ADJUDICATIONS: CatalogEntry[] = [
         keepsEmpty: true,
         help: "A whole number for a number. Conditions as a list (poisoned, prone), or left empty to clear them.",
       },
+      { name: "petName", label: "Or name their pet", kind: "text", help: "The pet as the sheet has it now (Imp); its new name goes below. A steed or a summoned creature is a character of its own: correct its Name above." },
+      { name: "name", label: "The pet's new name", kind: "text" },
       REASON,
     ],
   },

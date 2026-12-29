@@ -918,6 +918,10 @@ export const wildShapeSchema = z
     // shrugs off. Rows stored before these fields lack them and read as a
     // beast with none.
     type: z.string().trim().max(30).optional(),
+    // Its size, which is the space the token fills, and the names of its
+    // traits (src/lib/srd/block-traits.ts).
+    size: z.string().trim().max(12).optional(),
+    traitNames: z.array(z.string().trim().max(60)).max(12).optional(),
     cr: z.number().min(0).max(30).optional(),
     saves: z.array(z.enum(["str", "dex", "con", "int", "wis", "cha"])).max(6).optional(),
     // The skills its block lists with their printed bonuses, and its special
@@ -981,6 +985,9 @@ export const petSchema = z.object({
   // A familiar its owner dismissed into its pocket dimension (Find
   // Familiar): kept, out of reach, until called back (src/lib/dm/pet-pocket.ts).
   pocketed: z.boolean().optional(),
+  // It keeps a square of its own away from its owner (sent ahead, left on
+  // guard) instead of following at their heel (src/lib/dm/pet-walk.ts).
+  away: z.boolean().optional(),
 });
 export type SheetPet = z.infer<typeof petSchema>;
 

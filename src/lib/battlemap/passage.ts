@@ -15,6 +15,7 @@ import { SWARM_SHAPE } from "@/lib/srd/genre-gb-conditions";
 import { earthUnderfoot, hasEarthWalk } from "@/lib/srd/mt-species-traits";
 import { footprintIndexes, type Footprint } from "@/lib/battlemap/footprint";
 import { moveTraitsFrom, TERRAIN, tileIndex, type BattleToken, type MoveTraits } from "@/lib/battlemap/types";
+import { stepsAside } from "@/lib/dm/pet-on-board";
 import { sheetSize } from "@/lib/srd";
 import { holdsFeature, isConditionNamed } from "@/lib/srd/feature-names";
 import { movesThroughEverything } from "@/lib/dm/ar-ws-umbral-logic";
@@ -142,7 +143,8 @@ export function pcMoveTraits(input: {
   const everything = movesThroughEverything(input.sheet.conditions) || (input.sheet.conditions ?? []).some((entry) => isConditionNamed(entry, GHOST_WALK));
   const spaces = passableTiles({
     width: input.width,
-    tokens: input.tokens,
+    // Their own pet at heel is no space to squeeze through.
+    tokens: input.tokens.filter((token) => !stepsAside(token, input.mover.refId)),
     mover: input.mover,
     footprintOf: input.footprintOf,
     sizeOf: (token) => (token.id === input.mover.id ? moverSize : token.kind === "enemy" ? input.enemySize(token.refId) : undefined),
@@ -155,6 +157,9 @@ export function pcMoveTraits(input: {
     ...earthen,
     ...equine,
     ...(input.mover.movement === "fly" ? { flies: true } : {}),
+    // A Large body (a mount's, a form's, a summoned wolf's) goes through a gap
+    // one size smaller at double cost, as a foe's does (enemy-move-traits.ts).
+    ...(input.footprintOf(input.mover) > 1 ? { squeeze: true } : {}),
     ...(input.anyGround || stride.anyGround ? { anyGround: true } : {}),
     passable: everything && input.drawnTerrain ? new Set([...spaces, ...objectTiles(input.drawnTerrain)]) : spaces,
   };

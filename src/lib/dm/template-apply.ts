@@ -124,7 +124,7 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
         }
         // The party was set down a square each by the entry; a rider needs
         // the mount's space there (issue 1055).
-        seatMountedParty(campaign.id, map.id);
+        seatMountedParty(map.id);
       }
       for (const slot of extras.hidden) {
         const enemy = matched.get(slot);

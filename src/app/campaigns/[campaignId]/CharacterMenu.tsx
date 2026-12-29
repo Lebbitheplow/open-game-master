@@ -9,6 +9,7 @@ import {
   LogOut,
   MessageSquare,
   MoreVertical,
+  PawPrint,
   ShieldBan,
   StickyNote,
   UserMinus,
@@ -22,6 +23,7 @@ import { useRef, useState } from "react";
 import { useT } from "@/lib/locale";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { ReportDialog, type ReportTarget } from "@/app/campaigns/[campaignId]/ReportDialog";
+import type { NamedCreature } from "@/app/campaigns/[campaignId]/CreatureNameDialog";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 // Per-character options menu on each party card: sheet, notes, private
@@ -37,6 +39,8 @@ export function CharacterMenu({
   onMessage,
   onTrade,
   onLend,
+  creatures = [],
+  onNameCreature,
   onLeave,
   onRemove,
   canModerate = false,
@@ -57,6 +61,10 @@ export function CharacterMenu({
   // with somebody to hand it to: opens the picker on the card. It lives here
   // so a card carries no picker until somebody asks for one.
   onLend?: () => void;
+  // The creatures bound to this character that the viewer may name: a pet, a
+  // steed (CreatureNameDialog). None: no line in the menu.
+  creatures?: NamedCreature[];
+  onNameCreature?: (creature: NamedCreature) => void;
   // Leaving a running table for good (issue 997, LeaveTableDialog): on my
   // own character, "Leave this table"; on another player's, for whoever
   // decides there, "Remove from the table". Both ask first.
@@ -167,6 +175,13 @@ export function CharacterMenu({
               <Users className="size-3.5 text-stone-500" /> {t("Let another player play them")}
             </DropdownMenu.Item>
           ) : null}
+          {onNameCreature
+            ? creatures.map((creature) => (
+                <DropdownMenu.Item key={creature.ref} className={item} data-name-creature={creature.name} onSelect={defer(() => onNameCreature(creature))}>
+                  <PawPrint className="size-3.5 text-stone-500" /> {t("Rename {name}", { name: creature.name })}
+                </DropdownMenu.Item>
+              ))
+            : null}
           {steersStory ? (
             <DropdownMenu.Item className={item} onSelect={defer(onAdjust)}>
               <Wrench className="size-3.5 text-stone-500" /> {t("Adjust stats")}

@@ -90,6 +90,8 @@ const { getDatabase } = await import("../src/lib/db/core.ts");
 const { setTokenHidden } = await import("../src/lib/db/battle-maps.ts");
 const { saveEncounter, setEnemyConcentration } = await import("../src/lib/db/encounters.ts");
 const { listRecentRolls, listRollsVisibleTo } = await import("../src/lib/db/rolls.ts");
+const { petRef } = await import("../src/lib/battlemap/pet-ref.ts");
+const { settleBoard } = await import("../src/lib/dm/board-settle.ts");
 const { moveToSide } = await import("../src/lib/dm/combat-sides.ts");
 const { skipCurrentTurn } = await import("../src/lib/dm/encounter-tools.ts");
 const { layOnEnemy } = await import("../src/lib/dm/spell-riders.ts");
@@ -538,11 +540,13 @@ await test("cast_at_player with no creature behind it: a source in the GM's own 
 
 await test("a standing zone at a turn's start: a character's save against the spell has no name in front and a creature's has the creature, and the damage on each is the zone's caster's roll of the spell against them; on a character's pet it names the pet, whose own save names the pet in front", async () => {
   const { world, kit, heroes: [druid, aria], foes: { Goblin: goblin } } = await table([caster("Wren", "druid", "wis", 5, ["Moonbeam"]), fighter("Aria")], [{ name: "Goblin" }]);
-  // The character's pet stands where they stand.
   world.patch(aria.id, { pets: [pet("Rex")] });
   kit.place(druid.id, 2, 2);
   kit.place(goblin.id, 8, 2);
   kit.place(aria.id, 8, 3);
+  // The character's pet stands in the beam too, on a square of its own.
+  settleBoard(world.campaignId);
+  kit.place(petRef(aria.id, "Rex"), 9, 2);
   const cast = await rolled(world, [], () => world.invoke("use_spell_slot", { characterId: druid.id, spell: "Moonbeam", level: 2, atX: 8, atY: 2 }));
   assert.deepEqual(kinds(cast.made), []);
   const zone = kit.map().spellZones.find((entry) => entry.spell === "Moonbeam");

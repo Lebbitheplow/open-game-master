@@ -156,6 +156,9 @@ import { openEffect } from "@/lib/dm/last-hit";
 import { harmSource, UNNAMED_HARM } from "@/lib/roll-sources";
 import { easeTrack, tracksPlayed } from "@/lib/dm/level-up-tracks";
 import { namedTrack } from "@/lib/srd/level-up-logic";
+import { makeRoom } from "@/lib/dm/mount-space";
+import { renameCreature, renameInFight } from "@/lib/dm/pet-name";
+import { earnsExperience } from "@/lib/dm/story-xp-logic";
 
 
 // DM stat authority: the model changes sheets ONLY through these tools.
@@ -418,6 +421,7 @@ export const mutationTools: ToolDef[] = [
     "Set who a character is in the story (a feat, a curse's ability score); never a level, HP, XP, AC, gold or conditions: heal, apply_damage, party_award, modify_gold and set_condition move those. A modifier to one of them for a while goes through set_effect. Include ONLY the fields that change.",
     {
       name: { type: "string", description: "Their new name, when the story gives them one." },
+      petName: { type: "string", description: "With name: the pet of theirs that takes it." },
       race: { type: "string", description: "Their race by its SRD or pack name in English ('Hill Dwarf'), as after a reincarnation." },
       background: { type: "string", description: "Their background by its SRD or pack name in English ('Acolyte')." },
       alignment: { type: "string", description: `One of ${ALIGNMENT_CODES.join(", ")}.` },
@@ -647,6 +651,15 @@ export function audit(
   publishPersisted(campaign.id, "sheet_audit", { entry, characterName: sheet.name });
 }
 
+// An award sent to steeds and summoned creatures alone (earnsExperience).
+function noShareFor(creatures: readonly CharacterSheet[]): ToolError {
+  const makers = [...new Set(creatures.map((creature) => creature.summon?.casterName).filter(Boolean))];
+  return {
+    error: `${creatures.map((creature) => creature.name).join(", ")}: a creature a spell or a feature made takes no experience and no share. Award it to the heroes${makers.length ? ` (${makers.join(", ")} brought ${creatures.length === 1 ? "it" : "them"})` : ""}, or narrate on. Nothing changed.`,
+    refused: "rules",
+  };
+}
+
 function publishSheet(campaign: Campaign, sheetId: string) {
   const updated = patchSheet(sheetId, {});
   if (updated) {
@@ -831,12 +844,19 @@ function dmMutation(
   // the level-up hooks and the character events are the same ones a run of
   // separate calls would have written.
   if (toolName === "party_award") {
-    const targets = (args.characterIds ?? [])
+    const listed = (args.characterIds ?? [])
       .map(resolve)
       .filter((entry): entry is CharacterSheet => entry !== null);
-    if (!targets.length) {
+    if (!listed.length) {
       return { result: { error: "No valid characterIds from GAME STATE.", retry: true } };
     }
+    // A steed or a summoned creature takes no share of the experience, nor of
+    // the coin, so the party's is divided among the party.
+    const targets = listed.filter(earnsExperience);
+    if (!targets.length) {
+      return { result: noShareFor(listed) };
+    }
+    const noShare = listed.filter((entry) => !earnsExperience(entry)).map((entry) => entry.name);
     // Every part is judged before any part is handed out, so a refused
     // purse does not leave the experience behind it awarded.
     const bounds =
@@ -934,7 +954,7 @@ function dmMutation(
     }
     // An award whose experience the chapter had no room for says so beside
     // the spoils it did hand out.
-    return { result: { ok: true, awarded: awarded.join("; "), ...(refused.length ? { refused } : {}), ...(args.sized && !(xp > 0) ? { note: args.sized } : {}), ...experience } };
+    return { result: { ok: true, awarded: awarded.join("; "), ...(refused.length ? { refused } : {}), ...(args.sized && !(xp > 0) ? { note: args.sized } : {}), ...(noShare.length ? { noShare } : {}), ...experience } };
   }
 
   if (toolName === "award_xp") {
@@ -961,8 +981,13 @@ function dmMutation(
       return { result: { error: "No valid characterIds from GAME STATE.", retry: true } };
     }
     // The dead take no part in the game, its experience included.
-    const targets = named.filter((sheet) => !sheet.deathSaves?.dead);
-    const dead = named.filter((sheet) => sheet.deathSaves?.dead).map((sheet) => sheet.name);
+    const heroes = named.filter(earnsExperience);
+    if (!heroes.length) {
+      return { result: noShareFor(named) };
+    }
+    const noShare = named.filter((sheet) => !earnsExperience(sheet)).map((sheet) => sheet.name);
+    const targets = heroes.filter((sheet) => !sheet.deathSaves?.dead);
+    const dead = heroes.filter((sheet) => sheet.deathSaves?.dead).map((sheet) => sheet.name);
     if (!targets.length) {
       return {
         result: {
@@ -1017,6 +1042,7 @@ function dmMutation(
         ...(args.sized ? { note: args.sized } : {}),
         to: targets.map((sheet) => sheet.name),
         ...(dead.length ? { skippedDead: dead } : {}),
+        ...(noShare.length ? { noShare } : {}),
         ...(levelUps.length ? { levelUpAvailable: levelUps } : {}),
         ...(companionLevelUps.length ? { companionLevelUps } : {}),
       },
@@ -1818,6 +1844,9 @@ function dmMutation(
         return { result: outcome };
       }
       patchSheet(sheet.id, outcome.patch);
+      if (outcome.patch.wildShape) {
+        makeRoom(campaign.id, sheet.id);
+      }
       // A Metamagic option paid rides the next spell cast (mt-srd-metamagic.ts).
       markPaidOption(campaign, sheet.id, args.variant, { points: typeof outcome.result.spent === "number" ? outcome.result.spent : undefined, pool: counter?.id });
       Object.assign(outcome.result, holdConcentration(campaign, turnId, sheet.id, outcome));
@@ -2523,6 +2552,18 @@ function dmMutation(
         return { result: toolError(folded) };
       }
       rawArgs = folded.args;
+      // A pet is on its owner's sheet, and so is its name (pet-name.ts).
+      if (typeof rawArgs.petName === "string" && rawArgs.petName.trim()) {
+        if (typeof rawArgs.name !== "string") {
+          return { result: { error: "Say the pet's new name in name.", retry: true } };
+        }
+        const renamed = renameCreature(campaign, sheet, rawArgs.petName, rawArgs.name);
+        const pets = getSheetById(sheet.id)?.pets ?? sheet.pets;
+        if (!("error" in renamed) && pets.some((pet, index) => pet.name !== sheet.pets[index]?.name)) {
+          audit(campaign, turnId, sheet, "update_sheet", { petName: renamed.was, name: renamed.name }, reason, { pets });
+        }
+        return { result: "error" in renamed ? toolError(renamed) : { ok: true, renamed: `${renamed.was} is ${renamed.name} now, on the sheet and to every tool.` } };
+      }
       const parsedPatch = updateSheetPatchSchema.safeParse(rawArgs);
       if (!parsedPatch.success) {
         const issue = parsedPatch.error.issues[0];
@@ -2606,6 +2647,7 @@ function dmMutation(
       if (gifted.ok) delete patch.feats;
       Object.assign(patch, gifted.ok ? gifted.patch : {}, named === null ? {} : { maxHp: named });
       patchSheet(sheet.id, patch);
+      if (patch.name) renameInFight(campaign.id, sheet.id, patch.name);
       audit(
         campaign,
         turnId,

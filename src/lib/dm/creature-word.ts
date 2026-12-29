@@ -63,7 +63,7 @@ export function speakDeathAtPet(campaign: Campaign, owner: CharacterSheet, pet: 
   if (pet.hp > atMost) {
     return { note: unmovedByWord(pet.name, spell, atMost) };
   }
-  const { ok: _ok, pet: _pet, damage: _damage, down: _down, ...landed } = hurtPet(campaign, owner, pet, { parts: [{ amount: pet.hp }], magical: true });
+  const { ok: _ok, pet: _pet, damage: _damage, down: _down, ...landed } = hurtPet(campaign, owner, pet, { parts: [{ amount: pet.hp }], magical: true, death: true });
   void [_ok, _pet, _damage, _down];
   return { dead: true, ...landed, note: `${pet.name} dies.` };
 }

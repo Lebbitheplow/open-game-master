@@ -2169,6 +2169,63 @@ const formTables = {};
   }
 }
 
+// A warlock whose imp has its own figure on the board, per viewport (scenario
+// pet-token): the AI runs the table and it is the warlock's turn, the imp at
+// her heel and a goblin across an open floor. The app run has its own, since
+// the scenario walks the imp off and names it.
+const petTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const { dice, clearDice } = await import("../lib/enforce-world.mjs");
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const { petRef } = await import("../../src/lib/battlemap/pet-ref.ts");
+  const gm = { kind: "human", userId: world.owner.id };
+  const summoned = async (title) => {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title,
+      description: "A table whose warlock's imp flies on its own.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 5,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    const ode = sheets.createSheet(table.id, world.owner.id, 5, heroInput({
+      name: "Ode Marrow",
+      class: "warlock",
+      level: 5,
+      gold: 100,
+      portrait: { url: "/assets/placeholders/npc/horror-priest.webp" },
+      spellcasting: { ability: "cha", slots: { 3: { max: 2, used: 0 } }, known: ["Find Familiar"], prepared: [], cantrips: [] },
+    }));
+    sheets.patchSheet(ode.id, { features: [{ name: "Pact Boon: Pact of the Chain", source: "class" }] });
+    const bound = await invokeEngine(campaigns.getCampaignById(table.id), gm, { name: "cast_buff", args: { characterId: ode.id, spell: "Find Familiar", variant: "fiend imp", ritual: true } });
+    if (!bound.ok) {
+      throw new Error(`the imp of ${title} was not bound: ${bound.error}`);
+    }
+    clearDice();
+    dice(1, 20);
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), gm, { name: "start_encounter", args: { enemies: [{ monster: "goblin", count: 1 }] } });
+    clearDice();
+    if (!started.ok) {
+      throw new Error(`the fight of ${title} did not start: ${started.error}`);
+    }
+    const encounter = encounterRows.getActiveEncounter(table.id);
+    const board = maps.getBattleMapForEncounter(encounter.id);
+    maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+    getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
+    maps.moveToken(maps.getTokenByRef(board.id, ode.id).id, 3, 6, 0);
+    maps.moveToken(maps.getTokenByRef(board.id, encounterRows.listEnemies(encounter.id)[0].id).id, 12, 6, 0);
+    maps.moveToken(maps.getTokenByRef(board.id, petRef(ode.id, sheets.getSheetById(ode.id).pets[0].name)).id, 3, 5, 0);
+    return { id: table.id, title, hero: ode.name, heroId: ode.id };
+  };
+  for (const viewport of ["desktop", "phone"]) {
+    petTables[viewport] = { web: await summoned(`Familiar Table (${viewport})`), app: await summoned(`Familiar Table (${viewport}, app)`) };
+  }
+}
+
 // A person's table in a fight, per viewport (issue #621): one goblin on an
 // open board, its action unspent, for the Monster Hand's Dash, Disengage
 // and Dodge cards and the roster's "N ft left · Dashed".
@@ -7554,6 +7611,7 @@ const ids = {
   revealTables,
   castPortraitTables,
   formTables,
+  petTables,
   enemyMoves,
   levelTableId: levelTable.id,
   secretsTableId: secretsTable.id,
@@ -7708,6 +7766,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(revealTables).map(([viewport, table]) => [table.id, `Reveal Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(castPortraitTables).map(([viewport, table]) => [table.id, `Cast Portrait Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(formTables).map(([viewport, table]) => [table.id, `Form Table (${viewport})`])),
+    ...Object.fromEntries(Object.values(petTables).flatMap((parts) => Object.values(parts).map((table) => [table.id, table.title]))),
     ...Object.fromEntries(Object.entries(enemyMoves).map(([viewport, table]) => [table.id, `Enemy Moves Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(dominate).flatMap(([viewport, table]) => [[table.id, `Dominate Table (${viewport})`], [table.heldId, `Held Table (${viewport})`]])),
     ...Object.fromEntries(Object.entries(keptTables).map(([viewport, table]) => [table.id, `Before the Bell (${viewport})`])),

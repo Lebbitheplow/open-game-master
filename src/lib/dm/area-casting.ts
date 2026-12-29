@@ -20,7 +20,7 @@ import { getBattleMapForEncounter } from "@/lib/db/battle-maps";
 import type { SpellZone } from "@/lib/battlemap/zones";
 import { zoneRowFor, type ZoneNamed } from "@/lib/battlemap/zones-spells";
 import { budgetApplies } from "@/lib/dm/action-budget";
-import { areaProblem, creaturesInBlast, creaturesInLaidZone, spellAreaShape, type AreaShape } from "@/lib/dm/aoe-shape";
+import { areaProblem, creaturesInBlast, creaturesInLaidZone, spellAreaShape, type AreaShape, type Standing } from "@/lib/dm/aoe-shape";
 import { areaAtSlot } from "@/lib/battlemap/area-shape";
 import type { XY } from "@/lib/battlemap/types";
 import { layPlayersArea, zoneAreaShape, type LaidArea } from "@/lib/dm/area-lay";
@@ -170,7 +170,7 @@ export function boardCatch(input: {
   runsAs?: string;
   slotLevel?: number | null;
   placement: { at?: XY; toward?: XY };
-}): { caught: { enemyIds: string[]; characterIds: string[] } | ToolError | null; blast: AreaShape | null } | null {
+}): { caught: Standing | ToolError | null; blast: AreaShape | null } | null {
   const named = { spell: input.spell, ...(input.runsAs ? { runsAs: input.runsAs } : {}) };
   if (!boardCatchesCast(input.authors, input.caster.id, named)) {
     return null;

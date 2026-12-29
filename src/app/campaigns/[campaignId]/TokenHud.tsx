@@ -100,13 +100,15 @@ export function dmActions(
     takeOut?: () => void;
   },
 ): HudAction[] {
-  const adhoc = token.kind === "npc" || token.kind === "prop";
+  // A familiar is its player's creature, not one of the GM's figures: it is
+  // not hidden or taken away from the board (src/lib/dm/pet-token.ts).
+  const adhoc = (token.kind === "npc" || token.kind === "prop") && !token.petOf;
   const combatant = token.kind === "pc" || token.kind === "enemy";
   const actions: HudAction[] = [
     { id: "hold", label: t("Pick up"), icon: Hand, tone: "gold", onPick: handlers.hold },
     { id: "teleport", label: t("Teleport"), icon: Sparkles, onPick: handlers.teleport },
   ];
-  if (token.kind !== "pc") {
+  if (token.kind !== "pc" && !token.petOf) {
     actions.push({
       id: "visibility",
       label: token.hidden ? t("Reveal") : t("Hide", { context: "board.hud.hide" }),

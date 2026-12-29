@@ -1,3 +1,4 @@
+import { petOfRef, petSize } from "@/lib/dm/pet-on-board";
 import { getEncounter, listEnemies } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
 import { enemyFootprint } from "@/lib/battlemap/footprint";
@@ -25,7 +26,8 @@ export function enemyMoveTraits(width: number, tokens: BattleToken[], mover: Bat
       const sheet = getSheetById(token.refId);
       return sheet ? sheetSize(sheet) : undefined;
     }
-    return undefined;
+    const pet = petOfRef(token.refId)?.pet;
+    return pet ? petSize(pet) : undefined;
   };
   const footprintOf = (token: BattleToken) =>
     token.kind === "enemy" ? enemyFootprint(enemies.get(token.refId)) : tokenFootprint(token);

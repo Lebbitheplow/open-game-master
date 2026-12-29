@@ -7,7 +7,9 @@
 // Database reads only: enemy-attack.ts, enemy-strike.ts and
 // enemy-swing-odds.ts ask it for every swing of a stat block's routine.
 
-import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
+import { isPetToken } from "@/lib/battlemap/pet-ref";
+import { petOfRef, petStandsAble } from "@/lib/dm/pet-on-board";
+import { getBattleMapForEncounter, getTokenByRef, listTokens } from "@/lib/db/battle-maps";
 import { getEncounter } from "@/lib/db/encounters";
 import { tilesBetween } from "@/lib/dm/attack-spatial";
 import { tilesApart } from "@/lib/dm/board-reach";
@@ -36,7 +38,14 @@ export function allyBeside(encounterId: string, attacker: { kind: CombatantKind;
     return token && struckAt ? tilesApart(token, struckAt) : tilesBetween(encounterId, allyId, targetRef);
   };
   const mine = sideOf(encounter, attacker.kind, attacker.id);
-  return combatantsOf(encounter.campaignId, encounter).some((ally) => {
+  // A pet on the attacker's side, on a square of its own, is an ally beside
+  // the target as anyone is: the rogue's owl on the far side of the bandit.
+  const board = getBattleMapForEncounter(encounterId);
+  const petBeside = (board ? listTokens(board.id) : []).some((token) => {
+    const pet = token.refId !== attacker.id && isPetToken(token) ? petOfRef(token.refId)?.pet : null;
+    return Boolean(pet && petStandsAble(pet) && sideOf(encounter, "sheet", token.refId) === mine && (apart(token.refId) ?? Infinity) <= 1);
+  });
+  return petBeside || combatantsOf(encounter.campaignId, encounter).some((ally) => {
     if (ally.id === attacker.id || ally.id === targetRef || ally.side !== mine || combatantDefeated(ally)) {
       return false;
     }

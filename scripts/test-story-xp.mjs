@@ -286,5 +286,46 @@ await test("At a table a person runs the act's end pays nothing: the Game Master
   assert.equal(table.sheet(bram.id).xp, 0);
 });
 
+await test("A paladin's steed takes no experience, no level and no share: a won fight, a deed, a purse and an act's end are the heroes' alone.", async () => {
+  const { summonsOf } = await import("../src/lib/dm/summon-store.ts");
+  const table = await openWorld();
+  const riders = await combatKit(table);
+  const ode = table.addHero({ name: "Ode", class: "paladin", level: 5, maxHp: 44, abilities: { cha: 16 }, spellcasting: { ability: "cha", slots: { 1: { max: 4, used: 0 }, 2: { max: 2, used: 0 } }, known: [], prepared: ["Find Steed"], cantrips: [] } });
+  const isk = table.addHero({ name: "Isk", class: "rogue", level: 5 });
+  const cast = await table.invoke("cast_buff", { casterId: ode.id, characterId: ode.id, spell: "Find Steed", variant: "warhorse" });
+  assert.equal(cast.ok, true, cast.error);
+  const [vigil] = summonsOf(table.campaignId, ode.id, "Find Steed");
+  const heroes = [ode.id, isk.id];
+  const all = [...heroes, vigil.id];
+  const before = () => all.map((id) => table.sheet(id).xp);
+  // Two heroes share what the fight was worth, not three.
+  await riders.fight(2);
+  const worth = table.enemies().reduce((sum, enemy) => sum + enemy.xp, 0);
+  const start = before();
+  assert.equal((await table.invoke("end_encounter", { outcome: "victory" })).ok, true);
+  assert.deepEqual(before(), [start[0] + Math.floor(worth / 2), start[1] + Math.floor(worth / 2), start[2]]);
+  // A deed and a purse that name the steed go to the heroes, and say so.
+  const purse = () => heroes.map((id) => table.sheet(id).gold);
+  const [then, held] = [before(), purse()];
+  const award = await table.invoke("party_award", { characterIds: all, xp: 9000, gold: 30, reason: "the ford is open again" });
+  assert.equal(award.ok, true, award.error);
+  assert.deepEqual(award.result.noShare, [table.sheet(vigil.id).name]);
+  assert.deepEqual(before(), [then[0] + 9000, then[1] + 9000, then[2]]);
+  assert.deepEqual(purse(), held.map((gold) => gold + 15));
+  // Sent to the steed alone, it is refused and names whose it is.
+  const alone = await table.invoke("party_award", { characterIds: [vigil.id], xp: 50, reason: "a brave charge" });
+  assert.equal(alone.refused, "rules", JSON.stringify(alone));
+  assert.match(alone.error, /takes no experience .*Ode brought it/);
+  awardActMilestone(table.campaignId, 9, 1);
+  const steed = table.sheet(vigil.id);
+  assert.deepEqual([steed.xp, steed.level, steed.maxHp], [vigil.xp, vigil.level, vigil.maxHp]);
+  // One an older version paid does not level on what it was given.
+  const { autoLevelCompanion } = await import("../src/lib/dm/companion-level.ts");
+  table.patch(vigil.id, { xp: 6500 });
+  assert.equal(autoLevelCompanion(table.campaign(), vigil.id), null);
+  assert.equal(table.sheet(vigil.id).level, vigil.level);
+  table.close();
+});
+
 world.close();
 finish();

@@ -5,6 +5,7 @@
 // return is either a refusal or a profile.
 
 import { castTypeNow, openCastMarked } from "@/lib/dm/cast-bonus";
+import { partyTrait } from "@/lib/dm/party-traits-logic";
 import { heldActionNamed } from "@/lib/srd/workshop-actions";
 import { actionStrike } from "@/lib/srd/feature-actions";
 import { heldActionNumbers } from "@/lib/srd";
@@ -456,7 +457,7 @@ export function buildAttackProfile(
     // The form's scores carry a drain laid while it is worn (a shadow's
     // touch), as a summoned creature's do (creature-drain-logic.ts).
     profile = drainedNaturalAttack(
-      naturalAttackProfile(natural, { weapon: `${form} ${natural.name}`, note: `natural attack while transformed (${form})` }),
+      naturalAttackProfile(natural, { weapon: `${form} ${natural.name}`, note: `natural attack while transformed (${form})`, magical: partyTrait(sheet, "magicWeapons") }),
       { ...sheet.abilities, ...sheet.wildShape.abilities },
       sheet.conditions,
       sheet.wildShape.cr ?? 0,

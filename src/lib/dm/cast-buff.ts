@@ -57,11 +57,12 @@ import { commandsUndead, commandUndead } from "@/lib/dm/undead-command";
 import { castFindFamiliar, isFindFamiliar } from "@/lib/dm/familiar-cast";
 import { castShapeAtEnemy, enemyShapeSpellFor } from "@/lib/dm/enemy-polymorph";
 import { unnamedRecipients } from "@/lib/dm/buff-party";
+import { makeRoom } from "@/lib/dm/mount-space";
 import { allyRowRefusal, allyRowsOf, layBuffOnRows } from "@/lib/dm/cast-buff-allies";
 import { unwillingResist } from "@/lib/dm/hostile-buffs";
 import { badArguments, holdingHint, invalidArguments, noneNamed, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { heldByCompanion } from "@/lib/dm/companion-question";
-import { zoneArgsSchema } from "@/lib/dm/zone-args";
+import { zoneArgsSchema, zonePlacement } from "@/lib/dm/zone-args";
 import { textKey } from "@/lib/language/text-logic";
 import { isNamed, nameChoice } from "@/lib/srd/feature-names";
 import { castsSpells } from "@/lib/srd";
@@ -100,6 +101,8 @@ const castBuffSchema = z.object({
   // A summoning ritual (Find Familiar, Unseen Servant, Phantom Steed) cast as
   // one: no slot, ten minutes longer.
   ritual: z.boolean().optional(),
+  // What its caster calls the creature it makes ("Ledger" for an imp).
+  name: z.string().trim().max(60).optional(),
   // What a Find Steed or Find Familiar creature is instead of its own kind
   // (SRD 5.1: celestial, fey or fiend, the caster's choice).
   kind: z.enum(["celestial", "fey", "fiend"]).optional(),
@@ -124,6 +127,15 @@ function withKind(kind: string | undefined, variant: string | undefined): string
 // guard, which lays the area (src/lib/dm/zone-cast.ts).
 function placementArgs(args: { atX?: number; atY?: number; towardX?: number; towardY?: number }) {
   return Object.fromEntries((["atX", "atY", "towardX", "towardY"] as const).flatMap((key) => (args[key] === undefined ? [] : [[key, args[key]]])));
+}
+
+// The creatures a summoning names, whose side the called ones come to: the
+// caster in the list only says who casts.
+function summonBeside(campaign: Campaign, args: z.infer<typeof castBuffSchema>, casterId: string, sheets: CharacterSheet[], sheetsById: Map<string, CharacterSheet>): string[] {
+  const encounter = args.targetEnemyId ? getActiveEncounter(campaign.id) : null;
+  const foe = encounter ? resolveTargetFoe(campaign.id, encounter, args.targetEnemyId!) : null;
+  const friends = (args.targetCharacterIds ?? []).map((ref) => resolveSheetRef(ref, sheets, sheetsById)?.id);
+  return [foe?.id, ...friends].filter((id): id is string => Boolean(id) && id !== casterId);
 }
 
 export function handleCastBuff(
@@ -227,13 +239,13 @@ export function handleCastBuff(
   if (summoning) {
     return castSummon(
       campaign,
-      { caster: sheet, spell: summoning, castAs, level: args.level, variant: withKind(args.kind, args.variant), count: args.count, mix: args.mix, ritual: args.ritual, reason: args.reason },
+      { caster: sheet, spell: summoning, castAs, level: args.level, variant: withKind(args.kind, args.variant), count: args.count, mix: args.mix, ritual: args.ritual, name: args.name, reason: args.reason, at: zonePlacement(args).at, besideRefs: summonBeside(campaign, args, sheet.id, sheets, sheetsById) },
       (cast) => applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify(cast), sheets, sheetsById).result,
     );
   }
   // Find Familiar binds a pet once the casting is paid (familiar-cast.ts).
   if (isFindFamiliar(engine)) {
-    return castFindFamiliar(campaign, { caster: sheet, castAs, variant: withKind(args.kind, args.variant), level: args.level, ritual: args.ritual, reason: args.reason, sheets, sheetsById }, (cast) =>
+    return castFindFamiliar(campaign, { caster: sheet, castAs, variant: withKind(args.kind, args.variant), level: args.level, name: args.name, ritual: args.ritual, reason: args.reason, sheets, sheetsById }, (cast) =>
       applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify(cast), sheets, sheetsById).result,
     );
   }
@@ -652,6 +664,7 @@ export function handleCastBuff(
         }),
       });
       if (shaped) {
+        makeRoom(campaign.id, target.id);
         publishPersisted(campaign.id, "sheet_updated", { sheet: shaped });
       }
     }

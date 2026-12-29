@@ -15,6 +15,8 @@
 // Registers the incapacity watch's answer (Faithful Summons) wherever damage runs.
 import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import { griefMadeStrength } from "@/lib/dm/genre-cc-a-dark-fantasy-more";
+import { fortitudeAnswers, stopPartyRegeneration } from "@/lib/dm/party-traits";
+import { partyTrait } from "@/lib/dm/party-traits-logic";
 import { ragesBeyondDeath } from "@/lib/dm/mt-fb-rage-death-logic";
 import "@/lib/dm/faithful-summons";
 import { immersedResistance } from "@/lib/dm/underwater";
@@ -327,6 +329,9 @@ export function applyPcDamage(
     // And lights the oil it stands in (gear-zones.ts).
     lightOil(campaign, sheet.id, 0);
   }
+  const blowTypes = input.parts?.length ? input.parts.map((part) => part.type).join(" ") : (input.type ?? "");
+  // A troll's form stops healing for a turn after acid or fire (party-traits.ts).
+  sheet = stopPartyRegeneration(sheet, adjusted.amount, blowTypes);
   // Wild Shape: the beast's hit points take the blow first. While the form
   // holds, the druid's own sheet is untouched and no death hook fires; when
   // it breaks, only the excess carries through into the rest of this same
@@ -437,6 +442,20 @@ export function applyPcDamage(
   const packHold = math.dropped ? packBeastHold(campaign, sheet) : null;
   if (packHold) {
     return { ok: true, hp: `1/${sheet.maxHp}`, damageApplied: carried, held: "Pack Endurance", note: packHold };
+  }
+  // Undead Fortitude: the zombie Animate Dead raised saves as a foe's does
+  // (enemy-damage.ts), before it is taken off the board.
+  const dc = 5 + carried;
+  const fortitude =
+    math.dropped && sheet.summon && !input.disintegrate && partyTrait(sheet, "undeadFortitude") && fortitudeAnswers({ types: blowTypes, crit: input.crit })
+      ? rollFeatureSave(campaign, sheet, "con", dc, saveSaid("fortitude"))
+      : null;
+  if (fortitude?.success) {
+    const patch: FullPatchSheetInput = { currentHp: 1 };
+    patchSheet(sheet.id, patch);
+    audit(campaign, turnId, sheet, "apply_damage", { undeadFortitude: true, dc }, reason, patch);
+    publishSheet(campaign, sheet.id);
+    return { ok: true, hp: `1/${sheet.maxHp}`, damageApplied: carried, undeadFortitude: `CON save ${fortitude.total} against DC ${dc}: ${sheet.name} stays up at 1 hit point.` };
   }
   // A summoned creature at 0 hit points disappears (summon-store.ts).
   // Whoever rode it comes off as it goes (steed-fall.ts).

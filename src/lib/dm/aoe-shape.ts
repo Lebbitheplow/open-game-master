@@ -9,6 +9,7 @@
 // On the battle map only: a fight with no board is theatre of the mind, and
 // the DM's word places the area there.
 
+import { isPetToken } from "@/lib/battlemap/pet-ref";
 import { cubesReach } from "@/lib/battlemap/area-cubes";
 import { getEnemy } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, listStandings } from "@/lib/db/battle-maps";
@@ -252,7 +253,7 @@ export function creaturesInBlast(input: {
   rangeFeet: number | null;
   at?: XY;
   toward?: XY;
-}): { enemyIds: string[]; characterIds: string[]; echoes: string[] } | ToolError | null {
+}): Standing | ToolError | null {
   const map = getBattleMapForEncounter(input.encounterId);
   if (!map) {
     return null;
@@ -279,6 +280,10 @@ export function creaturesInBlast(input: {
   });
 }
 
+// `petRefs`: the pets standing there, by their board refs (pet-ref.ts); one
+// its owner rides is on the owner's token, and has no entry of its own.
+export type Standing = { enemyIds: string[]; characterIds: string[]; petRefs: string[]; echoes: string[] };
+
 // The creatures with a square among `cells`: an enemy by every square of
 // its size, a character by its own.
 export function standingIn(
@@ -286,9 +291,10 @@ export function standingIn(
   tokens: ReturnType<typeof listStandings>,
   cells: ReadonlySet<number>,
   options: { skip: string | null; spareParty: boolean },
-): { enemyIds: string[]; characterIds: string[]; echoes: string[] } {
+): Standing {
   const enemyIds: string[] = [];
   const characterIds: string[] = [];
+  const petRefs: string[] = [];
   // An Echo Knight's echo in the area: no creature, but it makes the save
   // with its knight's bonus (mt-fb-echo.ts echoAreaSave).
   const echoes: string[] = [];
@@ -311,9 +317,11 @@ export function standingIn(
       if (covered) enemyIds.push(enemy.id);
     } else if (token.kind === "pc" && !options.spareParty && footprintTiles({ x: token.x, y: token.y }, tokenFootprint(token)).some((cell) => cells.has(tileIndex(width, cell.x, cell.y)))) {
       characterIds.push(token.refId);
+    } else if (isPetToken(token) && !options.spareParty && footprintTiles({ x: token.x, y: token.y }, tokenFootprint(token)).some((cell) => cells.has(tileIndex(width, cell.x, cell.y)))) {
+      petRefs.push(token.refId);
     }
   }
-  return { enemyIds, characterIds, echoes };
+  return { enemyIds, characterIds, petRefs, echoes };
 }
 
 // Who a lasting area catches as it appears when its text prints no burst to
@@ -333,7 +341,7 @@ export function creaturesInLaidZone(input: {
   slotLevel?: number | null;
   at?: XY;
   toward?: XY;
-}): { enemyIds: string[]; characterIds: string[] } | ToolError | null {
+}): Standing | ToolError | null {
   const row = zoneRowFor(input.spell);
   const map = row?.catchesWhenLaid ? getBattleMapForEncounter(input.encounterId) : null;
   if (!row || !map) {

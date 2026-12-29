@@ -13,6 +13,7 @@
 // Database reads only; nothing here publishes or writes, so the engine's
 // lowest layers (summon-store, companion-command, the damage paths) may ask.
 
+import { isPetToken, petRefParts } from "@/lib/battlemap/pet-ref";
 import { idMeant } from "@/lib/dm/id-copy-logic";
 import { getEnemy, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
@@ -52,7 +53,9 @@ export function kindOfId(encounterId: string, id: string): CombatantKind | null 
 // holds it, else the encounter's exception, else its kind's default. The
 // dominator's own side is its stored one (a chain of dominations is read
 // one link deep, so two creatures dominating each other cannot loop).
-export function sideOf(encounter: SidedEncounter, kind: CombatantKind, id: string, holder?: Holder | null): CombatSide {
+// A pet is on its owner's side, asked by its board ref (battlemap/pet-ref.ts).
+export function sideOf(encounter: SidedEncounter, kind: CombatantKind, ref: string, holder?: Holder | null): CombatSide {
+  const id = kind === "sheet" ? (petRefParts(ref)?.ownerId ?? ref) : ref;
   const fresh: Holder | null = holder ?? (kind === "sheet" ? getSheetById(id) : getEnemy(id));
   const dominator = fresh ? dominatorOf(fresh.conditions, fresh.conditionMeta as Record<string, { spell?: unknown; source?: unknown }>) : null;
   if (dominator && dominator !== id) {
@@ -250,6 +253,6 @@ export function tokenSides(encounter: SidedEncounter | null): (token: { kind: st
     if (token.kind === "enemy") {
       return sideOf(encounter, "enemy", token.refId);
     }
-    return token.kind === "pc" ? sideOf(encounter, "sheet", token.refId) : "party";
+    return token.kind === "pc" || isPetToken(token) ? sideOf(encounter, "sheet", token.refId) : "party";
   };
 }

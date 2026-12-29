@@ -44,7 +44,7 @@ export const RANGER = {
         assert.equal(bite.ok, true, bite.error);
         // The damage expression may carry the bonus as two terms (2d4+2+2).
         const flat = (expression) => (String(expression).match(/[+-]\d+(?!d)/g) ?? []).reduce((sum, term) => sum + Number(term), 0);
-        assert.ok(roll.some((expression) => /^1d20/.test(expression) && flat(expression) === 6) && roll.some((expression) => /^2d4/.test(expression) && flat(expression) === 4), `the wolf's bite (+4, 2d4+2) with the proficiency bonus rolled ${roll}`);
+        assert.ok(roll.some((expression) => /^(1d20|2d20kh1)/.test(expression) && flat(expression) === 6) && roll.some((expression) => /^2d4/.test(expression) && flat(expression) === 4), `the wolf's bite (+4, 2d4+2) with the proficiency bonus rolled ${roll}`);
       },
       action: () => {
         assert.equal(cost?.actionUsed, true, `commanding the attack cost ${brief(cost, 120)}`);

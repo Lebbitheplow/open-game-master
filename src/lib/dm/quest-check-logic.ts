@@ -81,7 +81,8 @@ export type QuestCheck = {
 const TITLE_MAX = 120;
 const GOAL_MAX = 240;
 
-// The reply: {"done": [{"step", "quote"}], "taken": {"title", "goal"} | null}.
+// The reply: {"done": [{"step", "quote"}], "taken": {"title", "goal", "pay"} | null,
+// "promised": [{"step", "pay"}]}.
 // Bare numbers are read as done with no words to show for it, which finishes
 // nothing (story-evidence-logic.ts). Anything else is nothing done and
 // nothing taken, so a model that cannot answer changes no quest.
@@ -89,11 +90,11 @@ export function parseQuestCheck(raw: string, stepCount: number): QuestCheck {
   const none: QuestCheck = { done: [], taken: null, promised: [] };
   const cleaned = raw.replace(/```[a-z]*/gi, "").trim();
   if (cleaned.startsWith("[")) {
-    return { done: parseClaims(cleaned, stepCount), taken: null };
+    return { ...none, done: parseClaims(cleaned, stepCount) };
   }
   const parsed = parseJsonLeniently(cleaned) as unknown;
   if (!parsed || typeof parsed !== "object") {
-    return { done: [], taken: null };
+    return none;
   }
   const record = parsed as Record<string, unknown>;
   const job = record.taken && typeof record.taken === "object" ? (record.taken as Record<string, unknown>) : null;

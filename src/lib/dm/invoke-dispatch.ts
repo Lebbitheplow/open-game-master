@@ -93,6 +93,8 @@ import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import { listMembers } from "@/lib/db/campaigns";
 import { listSheets } from "@/lib/db/sheets";
 import { landWaits } from "@/lib/dm/retort-wait";
+import { settleBoard } from "@/lib/dm/board-settle";
+import { adoptPetName } from "@/lib/dm/pet-name";
 
 const MUTATIONS = new Set<string>(MUTATION_TOOL_NAMES);
 const ENCOUNTERS = new Set<string>(ENCOUNTER_TOOL_NAMES);
@@ -137,7 +139,10 @@ export async function dispatchAdjudication(
   // A romance rung the call moves, up or down, is told to the table here,
   // at the one door the AI's turn and a person's console share (issue 640).
   const result = await watchRungs(context.campaign, name, () => dispatchCall(name, sentArguments, ready));
-  return landed.length ? { ...result, answersLanded: landed } : result;
+  // Their owners' creatures come along (pet-walk.ts), and what that drew is
+  // told with the call that drew it.
+  const { notes } = settleBoard(context.campaign.id);
+  return landed.length || notes.length ? { ...result, ...(landed.length ? { answersLanded: landed } : {}), ...(notes.length ? { petsOnTheWay: notes } : {}) } : result;
 }
 
 async function dispatchCall(
@@ -183,6 +188,7 @@ async function dispatchCall(
   }
   // "false" sent as a string is false (src/lib/dm/arg-coerce.ts).
   const coerced = strictBooleanArgs(sentArguments);
+  adoptPetName(campaign, coerced, sheets, sheetsById);
   // A connected agent program is held to its player's words as the AI is
   // (src/lib/dm/player-word.ts); at a table in another language they are
   // read once first.

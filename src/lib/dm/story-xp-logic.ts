@@ -22,6 +22,16 @@ import { XP_BUDGETS } from "@/lib/srd/encounter-math";
 
 const budget = (level: number) => XP_BUDGETS[Math.min(Math.max(Math.round(level), 1), 20) - 1];
 
+// Who experience is for. A creature a spell or a feature made (a paladin's
+// steed, conjured wolves, a steel defender) is its stat block: it has no class
+// to level in, and its numbers follow its maker where its rules say so
+// (standing-summons-level.ts). It takes no share of the party's either: a
+// warhorse stood in a party of four, took a fifth of every fight and climbed
+// to 3rd level with 33 hit points.
+export function earnsExperience(sheet: { summon?: object | null }): boolean {
+  return !sheet.summon;
+}
+
 // The most one story award pays a hero of this level.
 export function deedCeiling(level: number): number {
   return budget(level).hard;

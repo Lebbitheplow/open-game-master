@@ -72,6 +72,11 @@ export type PlayerMapView = {
     // plate their role, race and gender pick (src/lib/db/npc-faces.ts).
     // Absent for a bystander nobody tracks, who keeps a face by name.
     face?: string;
+    // The character this figure is the familiar or companion of
+    // (src/lib/dm/pet-token.ts): a creature on the party's side with a
+    // record behind it, not one of the GM's bystanders. Its picture is
+    // `face`. Absent on everyone else, and from an older server.
+    petOf?: string;
     // The side a creature fights on when it is not its kind's (issue 503):
     // "foe" for a character turned against the party, "party" for a
     // creature the party dominates. The rim follows it. Absent otherwise.
@@ -105,6 +110,10 @@ export type PlayerMapView = {
     drag: { factor: 1 | 2; names: string[] } | null;
   };
   budgetLeft: number;
+  // The viewer's own pets and where each could be sent now, priced as
+  // `reachable` is: the move route takes the refId as `pet`. Absent with
+  // none, when the viewer may not move, and from an older server.
+  pets?: Array<{ tokenId: string; refId: string; name: string; reachable: number[]; reachableCost: number[]; budgetLeft: number }>;
   // The viewer's last walk this turn while it can still be taken back
   // (src/lib/battlemap/move-undo.ts): how far it went. Absent otherwise, and
   // from an older server.

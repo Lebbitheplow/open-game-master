@@ -10,7 +10,7 @@ import type { GateContext, GateOutcome } from "@/lib/dm/ai-gate";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import { hasHumanDm } from "@/lib/dm/viewer";
-import { actMilestoneLine, actMilestoneXp, FIGHT_SHARE, foeNamedIn, isStoryAward, sizedAwardNote, sizeStoryAward } from "@/lib/dm/story-xp-logic";
+import { actMilestoneLine, actMilestoneXp, earnsExperience, FIGHT_SHARE, foeNamedIn, isStoryAward, sizedAwardNote, sizeStoryAward } from "@/lib/dm/story-xp-logic";
 import { levelForXp, XP_THRESHOLDS } from "@/lib/srd";
 
 // A fight's share is looked for this far back at least, the window the
@@ -31,7 +31,7 @@ export function storyAwardGate(ctx: GateContext, name: string, args: Record<stri
   const sheets = [...ctx.sheetsById.values()];
   const heroes = (Array.isArray(args.characterIds) ? args.characterIds : [])
     .flatMap((id) => resolveSheetRef(String(id), sheets, ctx.sheetsById) ?? [])
-    .filter((sheet) => !sheet.deathSaves?.dead);
+    .filter((sheet) => earnsExperience(sheet) && !sheet.deathSaves?.dead);
   if (!(asked > 0) || !heroes.length) {
     return { args: rawArguments };
   }
@@ -109,7 +109,7 @@ export function awardActMilestone(campaignId: string, act: number, sagaIndex: nu
     return null;
   }
   const pace = { startingLevel: campaign.startingLevel, actsEnded: actsEnded(campaignId, act, sagaIndex) };
-  const sheets = listSheets(campaignId).filter((sheet) => !sheet.deathSaves?.dead);
+  const sheets = listSheets(campaignId).filter((sheet) => earnsExperience(sheet) && !sheet.deathSaves?.dead);
   const sheetsById = new Map(sheets.map((sheet) => [sheet.id, sheet]));
   // One call for each amount, as the chapter milestone is paid.
   const byAmount = new Map<number, string[]>();

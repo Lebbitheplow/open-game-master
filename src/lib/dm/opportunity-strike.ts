@@ -26,7 +26,10 @@
 
 import type { EnemyAttack } from "@/lib/bestiary/statblock";
 import { castAbility } from "@/lib/dm/spell-retort";
+import { partyTrait } from "@/lib/dm/party-traits-logic";
 import { holdsFeature } from "@/lib/srd/feature-names";
+import { hasSunlightSensitivity } from "@/lib/srd/trait-rules";
+import { allyBeside } from "@/lib/dm/side-allies";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { openLastHit } from "@/lib/dm/last-hit";
@@ -259,8 +262,14 @@ export function pcOpportunitySwing(input: {
   const smallWithHeavy = heavyInSmallHands(sheet, profile);
   // Under the water, as on pc_attack (underwater.ts).
   const underwater = underwaterOpportunity(campaign.id, sheet.id, { weapon: profile.weapon, base: profile.base, swims: characterSwims(sheet) });
+  // A wolf's Pack Tactics and a kobold's, as on their own turn, with the
+  // walker where it was struck; and a sun it cannot stand (party-traits-logic.ts).
+  const pack = (holdsFeature(sheet, "pack tactics") || partyTrait(sheet, "packTactics")) && allyBeside(encounter.id, { kind: "sheet", id: sheet.id }, enemy.id, input.moverAt ?? undefined);
+  const sunlit = (hasSunlightSensitivity(sheet) || partyTrait(sheet, "sunlightSensitivity")) && inDirectSunlight(campaign.id);
   const advantage: Advantage = mergeAdvantage([
     ...context.sources,
+    ...(pack ? ["advantage" as const] : []),
+    ...(sunlit ? ["disadvantage" as const] : []),
     ...(untrained || smallWithHeavy || underwater.disadvantage ? ["disadvantage" as const] : []),
     // Another weapon than the Oathbow while its sworn enemy lives (oathbow.ts).
     ...(swornElsewhere(sheet, profile) ? ["disadvantage" as const] : []),

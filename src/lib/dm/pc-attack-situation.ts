@@ -12,6 +12,7 @@ import { bondRider } from "@/lib/dm/emboldening-bond";
 import { shootsFreelyInMelee } from "@/lib/srd/feat-combat";
 import type { Campaign } from "@/lib/db/campaigns";
 import { inDirectSunlight } from "@/lib/dm/sunlight";
+import { partyTrait } from "@/lib/dm/party-traits-logic";
 import { hasSunlightSensitivity } from "@/lib/srd/trait-rules";
 import type { Encounter, EncounterEnemy } from "@/lib/db/encounters";
 import type { Advantage } from "@/lib/dice";
@@ -199,10 +200,11 @@ export function attackSituation(input: {
   if (flanking) {
     conditionContext.notes.push("flanking: advantage");
   }
-  // Pack Tactics (a kobold): advantage on an attack roll against a creature
-  // with an ally of the attacker, not incapacitated, within 5 feet of it.
-  // Any attack roll, a spell's too; before this it was a name on the sheet.
-  const packTactics = holdsFeature(sheet, "pack tactics") && characterHasPackmate(encounter.id, sheet.id, enemy.id);
+  // Pack Tactics (a kobold, a wolf's shape, a conjured wolf: party-traits.ts):
+  // advantage on an attack roll against a creature with an ally of the
+  // attacker, not incapacitated, within 5 feet of it. Any attack roll, a
+  // spell's too; before this it was a name on the sheet.
+  const packTactics = (holdsFeature(sheet, "pack tactics") || partyTrait(sheet, "packTactics")) && characterHasPackmate(encounter.id, sheet.id, enemy.id);
   if (packTactics) {
     conditionContext.notes.push("Pack Tactics: an ally beside the target, advantage");
   }
@@ -271,7 +273,7 @@ export function attackSituation(input: {
   // Giant Foe lifts the Small character's heavy-weapon disadvantage (feat-combat.ts).
   const smallWithHeavy = heavyInSmallHands(sheet, profile);
   // Sunlight Sensitivity: in direct sunlight, disadvantage (sunlight.ts).
-  const sunlit = hasSunlightSensitivity(sheet) && inDirectSunlight(campaign.id);
+  const sunlit = (hasSunlightSensitivity(sheet) || partyTrait(sheet, "sunlightSensitivity")) && inDirectSunlight(campaign.id);
   if (sunlit) {
     conditionContext.notes.push(`${sheet.name} is in direct sunlight (Sunlight Sensitivity): disadvantage`);
   }

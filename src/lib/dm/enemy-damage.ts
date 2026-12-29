@@ -79,6 +79,7 @@ import { neverFoughtLine, partyPrevailed } from "@/lib/dm/cast-foes-logic";
 import { idMeant } from "@/lib/dm/id-copy-logic";
 import { moraleAfterBlow } from "@/lib/dm/morale";
 import { endOrders } from "@/lib/dm/undead-command";
+import { earnsExperience } from "@/lib/dm/story-xp-logic";
 
 // The single server-side path for damage landing on an enemy. Used by the
 // damage_enemy tool AND by damage rolls carrying targetEnemyId, which the
@@ -229,8 +230,9 @@ export function finishEncounter(
   // The dead take no share: what the fight was worth is split among those
   // who lived through it. Only the party's side earns it: a character who
   // fought against the party has no share in beating itself.
-  // Nor does a character who never came (issue 740).
-  const earners = atTheFight(encounter, sheets).filter((sheet) => !(getSheetById(sheet.id) ?? sheet).deathSaves?.dead && sheetSide(encounter, sheet.id) === "party");
+  // Nor does a character who never came (issue 740), nor a steed or a
+  // summoned creature (story-xp-logic.ts earnsExperience).
+  const earners = atTheFight(encounter, sheets).filter((sheet) => earnsExperience(sheet) && !(getSheetById(sheet.id) ?? sheet).deathSaves?.dead && sheetSide(encounter, sheet.id) === "party");
   const xpEach = earners.length ? Math.floor(worth / earners.length) : 0;
   let xpResult: Record<string, unknown> = {};
   if (xpEach > 0) {

@@ -488,8 +488,8 @@ await test("K11: a creature fighting on the party's side saves with the paladin'
 
 // K12. SRD 5.1, Saving Throws: each creature an effect forces to save rolls
 // its own, from its own block: "the creature" a fireball's sphere catches,
-// not only the characters. A pet stands in its owner's square (ruling D2,
-// pet-place.ts), so an area that catches the owner catches it; Find Familiar
+// not only the characters. A pet stands beside its owner (pet-token.ts), so an
+// area with no template on the board that catches the owner catches it; Find Familiar
 // keeps "the statistics of the chosen form" (an imp's Magic Resistance:
 // "advantage on saving throws against spells and other magical effects"); the
 // uncommanded companion takes the Dodge ("advantage on Dexterity saving
