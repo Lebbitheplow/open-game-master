@@ -16386,7 +16386,17 @@
     "For whoever leads this fight. The game plays by these itself: the storyteller is not told, and neither are the players. Left as usual, the leader's own creature answers.": "Für den, der diesen Kampf anführt. Das Spiel richtet sich selbst danach: Der Erzähler erfährt es nicht, und die Spieler auch nicht. Bleibt es bei „wie üblich“, antwortet die Kreatur des Anführers selbst.",
     "Is the leader plain to see?": "Ist der Anführer klar zu erkennen?",
     "Where does the leader stand?": "Wo steht der Anführer?",
-    "When the leader falls": "Wenn der Anführer fällt"
+    "When the leader falls": "Wenn der Anführer fällt",
+    "{name} serves this one first": "{name} dient dieser zuerst",
+    "It sits under this one in the Factions tree, and fights their way where it has no way of its own.": "Sie steht im Fraktionsbaum unter dieser und kämpft auf deren Art, wo sie keine eigene hat.",
+    "How the list is laid out": "Anordnung der Liste",
+    "By who serves whom": "Nach Gefolgschaft",
+    "A to Z": "A bis Z",
+    "Show one type": "Nur einen Typ zeigen",
+    "Every type": "Alle Typen",
+    "Serves {name}": "Dient {name}",
+    "Member of {name}": "Mitglied von {name}",
+    "{name} ({rank})": "{name} ({rank})"
   },
   "contexts": {
     "Transcript": {

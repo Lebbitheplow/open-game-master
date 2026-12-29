@@ -1,6 +1,8 @@
 import { isErrorResponse, requireMember, requireStoryAuthority, seesGmSide } from "@/lib/campaign-api";
 import { insertFaction, listFactions } from "@/lib/db/factions";
-import { saysOf } from "@/lib/db/world-forge";
+import { getWorldDoc, hasWorldDoc, saysOf } from "@/lib/db/world-forge";
+import { groupShelf } from "@/lib/worldforge/group-ties";
+import { factionTypeFor, refOf } from "@/lib/worldforge/model";
 import { withSay } from "@/lib/worldforge/say";
 import { listNpcs } from "@/lib/db/npcs";
 import { getParty } from "@/lib/db/party";
@@ -38,8 +40,21 @@ export async function GET(
   // How a faction's or a god's name is said, for the row that is its own
   // (src/lib/worldforge/say.ts).
   const says = saysOf(campaignId, "faction");
-  const factions = listFactions(campaignId).filter((faction) => dm || !faction.hidden).map((faction) => withSay(factionView(faction, { party, npcs, sheets, dm, mine }), says));
-  return Response.json({ factions });
+  const listed = listFactions(campaignId).filter((faction) => dm || !faction.hidden);
+  // Who serves whom and who belongs to what, as this reader may know it
+  // (src/lib/worldforge/group-ties.ts): the tree the shelf is drawn as, and
+  // each group's ties on its card. A player's answer is cut on the server,
+  // so a tie they have not learned is not in it at all.
+  const doc = hasWorldDoc(campaignId) ? getWorldDoc(campaignId) : null;
+  const shelf = groupShelf(listed, doc?.links ?? [], dm);
+  // The type its WorldForge entry is filed under, for the shelf's filter.
+  // An author's own types are prep, so a player reads only "god" or not.
+  const typeOf = (faction: (typeof listed)[number]) => {
+    const entry = dm && doc ? doc.entries[refOf("faction", faction.id)] : null;
+    return entry && doc ? factionTypeFor(doc, entry, faction.kind === "deity").name : "";
+  };
+  const factions = listed.map((faction) => ({ ...withSay(factionView(faction, { party, npcs, sheets, dm, mine }), says), ties: shelf.ties[faction.id] ?? [], ...(typeOf(faction) ? { type: typeOf(faction) } : {}) }));
+  return Response.json({ factions, tree: shelf.tree });
 }
 
 export async function POST(

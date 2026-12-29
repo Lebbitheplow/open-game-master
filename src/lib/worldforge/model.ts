@@ -192,14 +192,21 @@ export type WorldLink = {
   // ends is not knowing the tie, so it is never worked out from them. A
   // link nobody marked has no such field, so its row reads as it always has.
   partyKnows?: true;
+  // Of the groups a group serves, the one it serves first: the one it sits
+  // under in the Factions tree and takes its fighting style from
+  // (src/lib/worldforge/group-ties.ts). On a "serves" link only, and absent
+  // unless its author marked it, so every other link reads as it always has.
+  first?: true;
 };
 
 // What a link says, as one string: its ends, its label, whether it is true,
 // one-way, and its rank. Whether the party knows it is not what it says: two
 // links that differ only in that mark are the same link written twice, and a
 // table's mark is no change for an import to weigh (world-link-merge.ts).
-export function linkFingerprint(link: Pick<WorldLink, "from" | "to" | "label" | "veracity" | "oneway" | "rank">): string {
-  return [link.from, link.to, link.label.toLowerCase(), link.veracity, link.oneway ? "1" : "0", link.rank].join("|");
+// "Served first" is part of what it says, and is written only when set, so
+// the print of every link kept before the mark existed still matches.
+export function linkFingerprint(link: Pick<WorldLink, "from" | "to" | "label" | "veracity" | "oneway" | "rank"> & { first?: true }): string {
+  return [link.from, link.to, link.label.toLowerCase(), link.veracity, link.oneway ? "1" : "0", link.rank, ...(link.first ? ["first"] : [])].join("|");
 }
 export type Folder = { id: string; name: string; parentId: string };
 export type Calendar = { id: string; name: string; abbrev: string; epochOffset: number; notes: string };
@@ -671,6 +678,7 @@ export function readLink(value: unknown): WorldLink | null {
     ...(str(raw.importedFrom, 160) ? { importedFrom: str(raw.importedFrom, 160) } : {}),
     ...(str(raw.importedAs, 600) ? { importedAs: str(raw.importedAs, 600) } : {}),
     ...(raw.partyKnows === true ? { partyKnows: true as const } : {}),
+    ...(raw.first === true && textKey(label) === "serves" ? { first: true as const } : {}),
   };
 }
 

@@ -73,6 +73,10 @@ export function mergeImportedLinks(
         importedFrom: from,
         importedAs: print,
       });
+      // Served first, as the source now says (group-ties.ts): a mark, so it
+      // is set or gone, never false.
+      if (theirs.first) mine.first = true;
+      else delete mine.first;
       updated += 1;
     } else if (mine.importedAs !== print) {
       // Changed here and at the source: the local edit stands, said aloud.

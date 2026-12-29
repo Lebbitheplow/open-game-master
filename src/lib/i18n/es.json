@@ -16386,7 +16386,17 @@
     "For whoever leads this fight. The game plays by these itself: the storyteller is not told, and neither are the players. Left as usual, the leader's own creature answers.": "Para quien lidere este combate. El juego se guía por esto por sí mismo: no se le dice al narrador ni a los jugadores. Si se deja como es habitual, responde la propia criatura del líder.",
     "Is the leader plain to see?": "¿Está el líder a la vista?",
     "Where does the leader stand?": "¿Dónde se coloca el líder?",
-    "When the leader falls": "Cuando cae el líder"
+    "When the leader falls": "Cuando cae el líder",
+    "{name} serves this one first": "{name} sirve primero a esta",
+    "It sits under this one in the Factions tree, and fights their way where it has no way of its own.": "Queda bajo esta en el árbol de facciones, y lucha a su manera cuando no tiene una propia.",
+    "How the list is laid out": "Cómo se ordena la lista",
+    "By who serves whom": "Según quién sirve a quién",
+    "A to Z": "De la A a la Z",
+    "Show one type": "Mostrar un solo tipo",
+    "Every type": "Todos los tipos",
+    "Serves {name}": "Sirve a {name}",
+    "Member of {name}": "Miembro de {name}",
+    "{name} ({rank})": "{name} ({rank})"
   },
   "contexts": {
     "Surface": {

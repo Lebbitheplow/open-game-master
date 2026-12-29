@@ -24058,7 +24058,17 @@
     "For whoever leads this fight. The game plays by these itself: the storyteller is not told, and neither are the players. Left as usual, the leader's own creature answers.": "Для того, кто ведёт эту сторону в бою. Игра следует этому сама: рассказчику об этом не сообщается, игрокам тоже. Если оставить «как обычно», отвечает само существо-вожак.",
     "Is the leader plain to see?": "Вожак на виду?",
     "Where does the leader stand?": "Где стоит вожак?",
-    "When the leader falls": "Когда вожак пал"
+    "When the leader falls": "Когда вожак пал",
+    "{name} serves this one first": "{name} служит ей в первую очередь",
+    "It sits under this one in the Factions tree, and fights their way where it has no way of its own.": "В дереве фракций она стоит под ней и сражается по её обычаю, если своего у неё нет.",
+    "How the list is laid out": "Как выстроен список",
+    "By who serves whom": "По тому, кто кому служит",
+    "A to Z": "От А до Я",
+    "Show one type": "Показать один тип",
+    "Every type": "Все типы",
+    "Serves {name}": "Служит: {name}",
+    "Member of {name}": "Входит в: {name}",
+    "{name} ({rank})": "{name} ({rank})"
   },
   "contexts": {
     "Home": {

@@ -5,6 +5,8 @@ import { EmptyState } from "@/components/EmptyState";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
+import type { TieView } from "@/lib/worldforge/group-ties";
+import { compareNames } from "@/lib/language/text-logic";
 import { InfoButton } from "@/components/ui/InfoDialog";
 import { Switch } from "@/components/ui/Switch";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
@@ -79,9 +81,27 @@ export type FactionView = {
   // The party has not heard of it yet (capabilities hiddenFactions): sent to
   // whoever steers the story alone.
   hidden?: boolean;
+  // A host that reads the ties between groups (capabilities groupTies): the
+  // groups this one serves, the first leading, and those it is a member of,
+  // as far as this reader may know them. The type its WorldForge entry is
+  // filed under goes to whoever steers the story.
+  ties?: TieView[];
+  type?: string;
 };
 
 type Draft = { name: string; blurb: string; goal: string; attitude: FactionAttitude; power: number; tags: string; portraitPath: string; kind: FactionKind; ranks: FactionRank[]; values: FactionValues; hidden: boolean };
+
+// A tie in words: "Serves the River Crown", and for the ones after the
+// first of their kind only the name.
+function tieWords(t: (key: string, vars?: Record<string, string | number>) => string, tie: TieView, again: boolean): string {
+  const name = tie.rank ? t("{name} ({rank})", { name: tie.name, rank: tie.rank }) : tie.name;
+  if (again) return name;
+  return tie.kind === "serves" ? t("Serves {name}", { name }) : t("Member of {name}", { name });
+}
+
+// How far a group is set in under the one it serves first. Past the fourth
+// step a phone has no width left to give, and the card says whom it serves.
+const DEPTH_INDENT = ["", "ms-3.5", "ms-7", "ms-10", "ms-14"];
 
 const blank = (): Draft => ({ name: "", blurb: "", goal: "", attitude: "neutral", power: 1, tags: "", portraitPath: "", kind: "faction", ranks: [], values: { honours: [], abhors: [] }, hidden: false });
 
@@ -122,6 +142,11 @@ export function FactionsPanel({
   // Asked only as a faction's power is spent to nothing: who brought it down.
   const [fellBy, setFellBy] = useState<"world" | "party">("world");
   const [factions, setFactions] = useState<FactionView[] | null>(null);
+  // The shelf as a tree by who serves whom first (the host works it out for
+  // this reader), or A to Z; and one type at a time.
+  const [tree, setTree] = useState<Array<{ id: string; depth: number }>>([]);
+  const [view, setView] = useState<"tree" | "az">("tree");
+  const [typeFilter, setTypeFilter] = useState("");
   const [editing, setEditing] = useState<string | "new" | null>(null);
   const [draft, setDraft] = useState<Draft>(blank());
   const [busy, setBusy] = useState(false);
@@ -142,19 +167,34 @@ export function FactionsPanel({
 
   useEffect(() => {
     let cancelled = false;
-    readLoad<{ factions?: FactionView[] }>(t, fetch(`/api/campaigns/${campaignId}/factions`), t("The factions")).then((outcome) => {
+    readLoad<{ factions?: FactionView[]; tree?: Array<{ id: string; depth: number }> }>(t, fetch(`/api/campaigns/${campaignId}/factions`), t("The factions")).then((outcome) => {
       if (cancelled) {
         return;
       }
       settle(outcome);
       if (outcome.payload) {
         setFactions(outcome.payload.factions ?? []);
+        setTree(outcome.payload.tree ?? []);
       }
     });
     return () => {
       cancelled = true;
     };
   }, [ campaignId, refreshKey, reload, settle, t ]);
+  // What the list shows: the host's tree while it is asked for and no type
+  // is picked out (a filter can take a group's overlord from the list, and
+  // an indent under nothing says nothing), else by name.
+  const typeLabel = (faction: FactionView) => faction.type ?? (faction.kind === "deity" ? t("God") : t("Faction"));
+  const all = factions ?? [];
+  const typeNames = [...new Set(all.map(typeLabel))].sort(compareNames);
+  const nested = tree.some((row) => row.depth > 0);
+  const byId = new Map(all.map((faction) => [faction.id, faction]));
+  const picked = typeNames.includes(typeFilter) ? typeFilter : "";
+  const rows: Array<{ faction: FactionView; depth: number }> =
+    nested && view === "tree" && !picked
+      ? [...tree.flatMap((row) => (byId.has(row.id) ? [{ faction: byId.get(row.id) as FactionView, depth: row.depth }] : [])), ...all.filter((faction) => !tree.some((row) => row.id === faction.id)).map((faction) => ({ faction, depth: 0 }))]
+      : all.filter((faction) => !picked || typeLabel(faction) === picked).map((faction) => ({ faction, depth: 0 }));
+
   function startEdit(faction: FactionView) {
     setError("");
     setFellBy("world");
@@ -415,8 +455,31 @@ export function FactionsPanel({
               : undefined
           }
         /> : null}
+      {nested || typeNames.length > 1 ? (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5" data-testid="factions-shelf-controls">
+          {nested ? (
+            <div data-pill-group="" role="group" aria-label={t("How the list is laid out")} className="flex flex-wrap items-center gap-1">
+              {(["tree", "az"] as const).map((way) => (
+                <button data-on={view === way ? "" : undefined} key={way} type="button" aria-pressed={view === way} onClick={() => setView(way)} className="pk-pill pk-tap motion-press" data-testid={`factions-view-${way}`}>
+                  {way === "tree" ? t("By who serves whom") : t("A to Z")}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          {typeNames.length > 1 ? (
+            <div className="min-w-36" data-testid="factions-type-filter">
+              <Select
+                value={typeFilter}
+                label={t("Show one type")}
+                onChange={(value) => setTypeFilter(value)}
+                options={[{ value: "", label: t("Every type") }, ...typeNames.map((name) => ({ value: name, label: name }))]}
+              />
+            </div>
+          ) : null}
+        </div>
+      ) : null}
       <ul className="stagger space-y-1.5" data-tour="factions-list">
-        {factions.map((faction) => {
+        {rows.map(({ faction, depth }) => {
           const items: ContextMenuItem[] = steersStory
             ? [
                 { id: "edit", label: t("Edit"), glyph: "ui-edit", onSelect: () => startEdit(faction) },
@@ -433,8 +496,8 @@ export function FactionsPanel({
               ]
             : [];
           return (
-            <ContextMenu as="li" key={faction.id} items={items} label={faction.name} className={panelRow}>
-              <div className="flex items-start gap-2">
+            <ContextMenu as="li" key={faction.id} items={items} label={faction.name} className={cn(panelRow, DEPTH_INDENT[Math.min(depth, DEPTH_INDENT.length - 1)])}>
+              <div className="flex items-start gap-2" data-testid="faction-row" data-depth={depth}>
                 {faction.portraitPath ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={faction.portraitPath} alt="" className="size-11 shrink-0 rounded-md border border-amber-500/40 object-cover shadow-[0_2px_8px_rgba(4,2,12,0.5)]" />
@@ -454,6 +517,17 @@ export function FactionsPanel({
                   <SayLine say={faction.say} />
                   {faction.blurb ? <p className="reveal text-xs leading-5 text-stone-400">{faction.blurb}</p> : null}
                   {faction.goal ? <p className="reveal text-xs italic leading-5 text-violet-300/80">{t("Goal: {goal}", { goal: faction.goal })}</p> : null}
+                  {faction.ties?.length ? (
+                    <p className="reveal flex flex-wrap items-center gap-x-1 text-xs leading-5 text-stone-400" data-testid="faction-ties">
+                      {faction.ties.map((tie, index) => (
+                        <span key={`${tie.kind}-${tie.id}`} className="inline-flex items-center gap-1">
+                          {tieWords(t, tie, index > 0 && faction.ties?.[index - 1]?.kind === tie.kind)}
+                          {tie.hidden ? <GlyphChip glyph="quest-hidden">{t("Hidden truth")}</GlyphChip> : null}
+                          {index < (faction.ties?.length ?? 0) - 1 ? <span aria-hidden="true">·</span> : null}
+                        </span>
+                      ))}
+                    </p>
+                  ) : null}
                   {showsStanding && faction.kind === "deity" ? (
                     <WorshipperFavour
                       worshippers={faction.worshippers ?? []}

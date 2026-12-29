@@ -16386,7 +16386,17 @@
     "For whoever leads this fight. The game plays by these itself: the storyteller is not told, and neither are the players. Left as usual, the leader's own creature answers.": "Bu çatışmaya kim liderlik ediyorsa onun için. Oyun bunlara kendisi uyar: anlatıcıya da oyunculara da söylenmez. Olağan bırakılırsa liderin kendi yaratığı yanıt verir.",
     "Is the leader plain to see?": "Lider açıkça görünüyor mu?",
     "Where does the leader stand?": "Lider nerede durur?",
-    "When the leader falls": "Lider düştüğünde"
+    "When the leader falls": "Lider düştüğünde",
+    "{name} serves this one first": "{name} önce buna hizmet eder",
+    "It sits under this one in the Factions tree, and fights their way where it has no way of its own.": "Hizip ağacında bunun altında yer alır; kendi usulü yoksa onun usulüyle savaşır.",
+    "How the list is laid out": "Listenin düzeni",
+    "By who serves whom": "Kimin kime hizmet ettiğine göre",
+    "A to Z": "A’dan Z’ye",
+    "Show one type": "Tek bir türü göster",
+    "Every type": "Tüm türler",
+    "Serves {name}": "{name} hizmetinde",
+    "Member of {name}": "{name} üyesi",
+    "{name} ({rank})": "{name} ({rank})"
   },
   "contexts": {
     "Surface": {
