@@ -16101,7 +16101,7 @@
     "Great Weapon Master's bonus attack follows a melee critical hit, or dropping a creature to 0 hit points with a melee weapon, on this turn.": "Maître des armes à deux mains : tu ne peux attaquer en action bonus qu’après avoir réussi un coup critique au corps à corps, ou fait descendre les points de vie d’une créature à 0 avec une arme de corps à corps, durant le tour en cours.",
     "Tap the board where it begins.": "Touche le plateau là où la zone commence.",
     "Tap again to start over.": "Touche à nouveau pour recommencer.",
-    "Tap where it reaches to, or leave it as a square around that point.": "Touche le point jusqu’où la zone s’étend, ou garde un carré autour du premier point.",
+    "Tap where it reaches to, or leave it as a square around that point.": "Touche le plateau là où la zone s’arrête, ou laisse-la en carré autour du premier point.",
     "Ki {left}/{max} · {price} ki": "Ki {left}/{max} · coût : {price}",
     "{feature} takes {price} ki and {name} has {left}. Ki comes back after a rest.": "{feature} demande plus de points de ki qu’il n’en reste à {name} (coût : {price}, reste : {left}). Les points de ki se récupèrent après un repos.",
     "Reroll a saving throw you just failed and take the second result.": "Relance le jet de sauvegarde que tu viens de rater et garde le second résultat.",
