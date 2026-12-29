@@ -156,6 +156,7 @@ export function strikePetsOnWalk(campaign: Campaign, ownerId: string, steps: XY[
     const struck = hurtPet(campaign, live, pet, {
       parts: blow.parts ? scaledParts(blow.parts, amount) : [{ amount, type: blow.type }],
       magical: hasTrait(enemy.stats, "magicWeapons") || attack.magical === true,
+      crit,
     });
     const after = String(struck.vanished ?? struck.down ?? (struck.hp ? `${pet.name} is at ${struck.hp}` : ""));
     cards.set(notes.length, strikeCards([hitRoll.id, damageRoll.id]));

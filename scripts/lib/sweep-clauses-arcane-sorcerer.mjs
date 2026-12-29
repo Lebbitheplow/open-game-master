@@ -346,7 +346,7 @@ export function probes(rig, shared) {
       assert.equal(off.ok, false, "a bite at a creature that is not its quarry");
       assert.match(off.error, /is not its quarry/);
       const before = foe(quarry).currentHp;
-      const bite = await call("pc_attack", { characterId: hound.id, targetEnemyId: quarry.id, weapon: "Bite" }, [15, 3, 3]);
+      const bite = await call("pc_attack", { characterId: hound.id, targetEnemyId: quarry.id, weapon: "Bite" }, [15, 2, 3, 3]); // two d20s: its summoner stands beside the quarry (Pack Tactics)
       assert.equal(bite.ok, true, bite.error);
       assert.equal(before - foe(quarry).currentHp, 3 + 3 + 3, "a dire wolf's bite, 2d6 + 3");
       // The quarry falls: the hound is gone when the turn moves on.

@@ -1,6 +1,7 @@
 import type { LentRoll } from "@/lib/srd/genre-a-lent";
 import { GLIB_NOTE, glibFloor } from "@/lib/srd/glib-tongue";
 import { juryRigged } from "@/lib/dm/genre-cc-a-fixer";
+import { partyKeen } from "@/lib/dm/party-traits-logic";
 import { listedAgainst, named } from "@/lib/dm/roll-about";
 import { LUCK_SPEND, computeAbilityScore, INSPIRATION_SPEND, toolProficiencyBonus } from "@/lib/dm/roll-riders";
 import { saveAuraRiders, type GenreSaveAura } from "@/lib/dm/genre-b-aura-logic";
@@ -876,8 +877,11 @@ function resolveUnfloored(
     // The feats' check riders: an expertise die, an advantage, a doubled
     // proficiency (src/lib/srd/feat-combat.ts).
     const featRider = featCheckRider(sheet, skill.id, { about: named(args.about), creature: named(args.creature) });
+    // A wolf's nose, on a druid in its shape or a conjured one (party-traits.ts).
+    const keen = skill.id === "perception" ? partyKeen(sheet, named(args.by)) : null;
     const finalAdvantage = mergeAdvantage([
       advantage,
+      ...(keen ? ["advantage" as const] : []),
       ...(armorStealth || sunlit || veiled || dimSight ? ["disadvantage" as const] : []),
       ...(featRider?.advantage ? ["advantage" as const] : []),
     ]);
@@ -926,6 +930,7 @@ function resolveUnfloored(
       ...(calculated ? ["Difference Engine Mind: the calculated answer, the d20 counted as a 20"] : []),
       ...(armorStealth ? ["their armor imposes disadvantage on Stealth"] : []),
       ...(featRider ? [featRider.note] : []),
+      ...(keen ? [keen] : []),
       ...((veiledBy && !veiled) || (spares && bySight && extras?.light === "dim") ? [`${spares}: dim light costs their Perception nothing`] : []),
       ...(sunlit ? ["Sunlight Sensitivity: disadvantage on Perception in direct sunlight"] : []),
       ...(veiled ? [veiled] : []),

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { petFeetTo, petReachProblem } from "@/lib/dm/pet-place";
+import { fortitudeAnswers, petTrait } from "@/lib/dm/party-traits";
 import { recordTrigger } from "@/lib/dm/last-save";
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -486,7 +487,7 @@ export function handlePetAttack(
   });
   // Exceptional Training (Beast Master 7): the companion's attacks count as
   // magical against resistance.
-  const magical = activeAuthored(sheet, "pet_magical").some(({ effect }) => effect.pets.includes(pet.kind)) || investedFamiliar(sheet, pet);
+  const magical = activeAuthored(sheet, "pet_magical").some(({ effect }) => effect.pets.includes(pet.kind)) || investedFamiliar(sheet, pet) || petTrait(campaign, sheet, pet, "magicWeapons");
   // Each damage type of the blow meets the creature's resistances on its own
   // (a flying snake's bite: 1 piercing and 3d4 poison).
   const profile = naturalAttackProfile(swung, { weapon: `${pet.name} ${attack.name}`, note: `${pet.name}'s own attack` });
@@ -572,7 +573,8 @@ export function hurtPet(
   owner: CharacterSheet,
   pet: SheetPet,
   // `floor`: the hit points the blow leaves at the least (Harm's 1).
-  input: { parts: Array<{ amount: number; type?: string }>; magical: boolean; floor?: number },
+  // `crit`, `death`: Undead Fortitude answers neither.
+  input: { parts: Array<{ amount: number; type?: string }>; magical: boolean; floor?: number; crit?: boolean; death?: boolean },
 ): Record<string, unknown> & { ok: true } {
   // The record as it stands now: an area lands on several pets of one owner,
   // and each write must keep the others.
@@ -591,7 +593,13 @@ export function hurtPet(
   const typed = types.length ? { type: types.join(" and ") } : {};
   const notes = adjusted.map((entry) => entry.note).filter(Boolean);
   const defended = notes.length ? { defenses: `${current.name} is ${notes.join("; ")}.` } : {};
-  const hp = Math.max(0, current.hp - dealt);
+  // Undead Fortitude: the zombie at their heels saves as a foe's does.
+  const fortitudeDc = 5 + dealt;
+  const holds =
+    dealt >= current.hp && current.hp > 0 && !input.death && fortitudeAnswers({ types: types.join(" "), crit: input.crit }) && petTrait(campaign, sheet, current, "undeadFortitude")
+      ? rollPetSave(campaign, null, sheet, current, { ability: "con", dc: fortitudeDc, magical: false, said: saveSaid("fortitude") })
+      : null;
+  const hp = holds?.success ? 1 : Math.max(0, current.hp - dealt);
   const others = sheet.pets.filter((_, index) => index !== at);
   // Drake Companion: it lasts "until it drops to 0 hit points": then it is
   // gone, until the ranger summons it again.
@@ -645,6 +653,7 @@ export function hurtPet(
     ...typed,
     ...defended,
     hp: `${hp}/${current.maxHp}`,
+    ...(holds?.success ? { undeadFortitude: `CON save ${holds.total} against DC ${fortitudeDc}: ${current.name} stays up at 1 hit point.` } : {}),
     ...(hp <= 0 ? { down: `${current.name} falls unconscious at 0 HP.` } : {}),
     ...(ended.length ? { conditionEnded: `${current.name} is no longer ${ended.join(" or ")}.` } : {}),
   };

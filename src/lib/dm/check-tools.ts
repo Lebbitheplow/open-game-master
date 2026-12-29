@@ -1,4 +1,5 @@
 import { recordRoll } from "@/lib/dm/roll-record";
+import { partyKeen } from "@/lib/dm/party-traits-logic";
 import { checkParts, checkSaid, saidCheckParts, sheetTarget } from "@/lib/roll-parts";
 import { dungeonDelverNotices, hasDungeonDelver } from "@/lib/srd/feat-combat";
 import { CHECK_KEY_PROPERTIES, CHECK_SENSES, named, NONE } from "@/lib/dm/roll-about";
@@ -405,6 +406,8 @@ export function passiveScore(
   sheet: CharacterSheet,
   sense: "perception" | "insight" | "investigation",
   situational: AdvantageState[] = [],
+  // The sense a notice relies on, for a form's or a summon's keen one.
+  by?: string,
 ) {
   const derived = computeSheetDerived(sheet);
   const base =
@@ -413,7 +416,8 @@ export function passiveScore(
       : sense === "investigation"
         ? derived.passiveInvestigation
         : 10 + (derived.skills[sense] ?? 0);
-  return base + passiveModifier(campaign, sheet, sense, situational);
+  const keen = sense === "perception" && partyKeen(sheet, by);
+  return base + passiveModifier(campaign, sheet, sense, keen ? [...situational, "advantage"] : situational);
 }
 
 // A passive check takes -5 when the character would roll the check at
@@ -596,7 +600,7 @@ export function handleCheckNotice(
       ...(veiled ? ["disadvantage" as const] : []),
       ...(delver ? ["advantage" as const] : []),
     ];
-    const passive = passiveScore(campaign, fresh, sense, situational) + sight.shift;
+    const passive = passiveScore(campaign, fresh, sense, situational, args.by) + sight.shift;
     if (passive >= dc.dc) {
       noticedBy.push(sheet.name);
       noticers.push(fresh);

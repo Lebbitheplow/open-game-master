@@ -154,7 +154,7 @@ export function strikePet(input: {
     });
     const blow = blowByType(attack, damage, crit);
     const magical = hasTrait(enemy.stats, "magicWeapons") || Boolean(attack.magical) || Boolean(attack.spellAttack);
-    const { ok: _ok, pet: _name, ...landed } = hurtPet(campaign, getSheetById(owner.id) ?? owner, pet, { parts: blow.parts ?? [{ amount: blow.amount, type: blow.type }], magical });
+    const { ok: _ok, pet: _name, ...landed } = hurtPet(campaign, getSheetById(owner.id) ?? owner, pet, { parts: blow.parts ?? [{ amount: blow.amount, type: blow.type }], magical, crit });
     void _ok;
     void _name;
     const rider = attack.onHit ? landRider(campaign, turn, owner, enemy, attack, attack.onHit, name) : null;

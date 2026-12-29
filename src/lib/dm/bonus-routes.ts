@@ -9,6 +9,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { classLevelFor } from "@/lib/srd/multiclass";
 import { authoredBonusRoute } from "@/lib/srd/authored-economy";
 import type { ToolError } from "@/lib/dm/tool-errors";
+import { blockHasTrait } from "@/lib/srd/block-traits";
 import { holdsFeature } from "@/lib/srd/trait-rules";
 import { subclassNamed } from "@/lib/srd/subclass-name";
 
@@ -50,12 +51,12 @@ export function bonusRouteFor(sheet: CharacterSheet, action: MoveAction, context
   if (action === "hide" && (ranger >= 14 || holdsFeature(sheet, "vanish"))) {
     return { feature: "Vanish", ki: 0, ...(ranger < 14 && usesLeft(sheet, VANISH_COUNTER) !== null ? { counter: VANISH_COUNTER } : {}) };
   }
-  if ((action === "hide" || action === "disengage") && holdsFeature(sheet, "nimble escape")) {
+  if ((action === "hide" || action === "disengage") && (holdsFeature(sheet, "nimble escape") || blockHasTrait(sheet, /^nimble escape\b/i))) {
     return { feature: "Nimble Escape", ki: 0 };
   }
   // Aggressive (a character of the orc lineage): the speed again as a bonus
   // action, toward a hostile creature they can see (mt-species-board.ts).
-  if (action === "dash" && holdsFeature(sheet, "aggressive")) {
+  if (action === "dash" && (holdsFeature(sheet, "aggressive") || blockHasTrait(sheet, /^aggressive\b/i))) {
     return { feature: "Aggressive", ki: 0 };
   }
   if (action !== "dodge" && holdsFeature(sheet, "adrenaline surge") && usesLeft(sheet, ADRENALINE_SURGE) !== null) {

@@ -20,7 +20,11 @@ import type { SummonAttack } from "@/lib/schemas/summon";
 import { attackSight, enemySenses, lightOnAttack, sensesReaching } from "@/lib/dm/attack-light";
 import { characterShootsInMelee, coverFor } from "@/lib/dm/attack-spatial";
 import { removeConditions, type AdvantageState, type PastSight } from "@/lib/dm/condition-logic";
+import { petTrait } from "@/lib/dm/party-traits";
 import { petPlaceOf } from "@/lib/dm/pet-place";
+import { allyBeside } from "@/lib/dm/side-allies";
+import { inDirectSunlight } from "@/lib/dm/sunlight";
+import { getSheetById } from "@/lib/db/sheets";
 import { petSenses } from "@/lib/dm/pet-save-roll";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { conditionsSpentAgainst } from "@/lib/srd/condition-effect-queries";
@@ -53,10 +57,17 @@ export function petAttackBoard(input: {
   const cover = coverFor(encounterId, place, enemy.id);
   const longRange = input.ranged && input.feetTo !== null && input.attack.range !== undefined && input.feetTo > input.attack.range;
   const crowded = input.ranged && characterShootsInMelee(encounterId, place, pet.conditions ?? []);
+  // Its own block's Pack Tactics and Sunlight Sensitivity, as a foe's swing
+  // reads them (enemy-swing-odds.ts): its owner beside the target is the ally.
+  const owner = getSheetById(input.ownerId);
+  const pack = owner !== null && petTrait(campaign, owner, pet, "packTactics") && allyBeside(encounterId, { kind: "sheet", id: `pet ${pet.name}` }, enemy.id);
+  const sunlit = owner !== null && petTrait(campaign, owner, pet, "sunlightSensitivity") && inDirectSunlight(campaign.id);
   return {
-    sources: [...light.sources, ...(longRange || crowded ? ["disadvantage" as const] : [])],
+    sources: [...light.sources, ...(longRange || crowded || sunlit ? ["disadvantage" as const] : []), ...(pack ? ["advantage" as const] : [])],
     notes: [
       ...light.notes,
+      ...(pack ? ["Pack Tactics: an ally beside the target, advantage"] : []),
+      ...(sunlit ? ["Sunlight Sensitivity: disadvantage in direct sunlight"] : []),
       ...(cover ? [`${enemy.displayName} has ${cover === 2 ? "half" : "three-quarters"} cover: +${cover} AC`] : []),
       ...(longRange ? ["beyond normal range: disadvantage"] : []),
       ...(crowded ? ["a hostile creature is within 5 feet: disadvantage on ranged attacks"] : []),
