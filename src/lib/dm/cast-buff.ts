@@ -61,7 +61,7 @@ import { allyRowRefusal, allyRowsOf, layBuffOnRows } from "@/lib/dm/cast-buff-al
 import { unwillingResist } from "@/lib/dm/hostile-buffs";
 import { badArguments, holdingHint, invalidArguments, noneNamed, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { heldByCompanion } from "@/lib/dm/companion-question";
-import { zoneArgsSchema } from "@/lib/dm/zone-args";
+import { zoneArgsSchema, zonePlacement } from "@/lib/dm/zone-args";
 import { textKey } from "@/lib/language/text-logic";
 import { isNamed, nameChoice } from "@/lib/srd/feature-names";
 import { castsSpells } from "@/lib/srd";
@@ -122,6 +122,15 @@ function withKind(kind: string | undefined, variant: string | undefined): string
 // guard, which lays the area (src/lib/dm/zone-cast.ts).
 function placementArgs(args: { atX?: number; atY?: number; towardX?: number; towardY?: number }) {
   return Object.fromEntries((["atX", "atY", "towardX", "towardY"] as const).flatMap((key) => (args[key] === undefined ? [] : [[key, args[key]]])));
+}
+
+// The creatures a summoning names, whose side the called ones come to: the
+// caster in the list only says who casts.
+function summonBeside(campaign: Campaign, args: z.infer<typeof castBuffSchema>, casterId: string, sheets: CharacterSheet[], sheetsById: Map<string, CharacterSheet>): string[] {
+  const encounter = args.targetEnemyId ? getActiveEncounter(campaign.id) : null;
+  const foe = encounter ? resolveTargetFoe(campaign.id, encounter, args.targetEnemyId!) : null;
+  const friends = (args.targetCharacterIds ?? []).map((ref) => resolveSheetRef(ref, sheets, sheetsById)?.id);
+  return [foe?.id, ...friends].filter((id): id is string => Boolean(id) && id !== casterId);
 }
 
 export function handleCastBuff(
@@ -225,7 +234,7 @@ export function handleCastBuff(
   if (summoning) {
     return castSummon(
       campaign,
-      { caster: sheet, spell: summoning, castAs, level: args.level, variant: withKind(args.kind, args.variant), count: args.count, mix: args.mix, ritual: args.ritual, reason: args.reason },
+      { caster: sheet, spell: summoning, castAs, level: args.level, variant: withKind(args.kind, args.variant), count: args.count, mix: args.mix, ritual: args.ritual, reason: args.reason, at: zonePlacement(args).at, besideRefs: summonBeside(campaign, args, sheet.id, sheets, sheetsById) },
       (cast) => applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify(cast), sheets, sheetsById).result,
     );
   }

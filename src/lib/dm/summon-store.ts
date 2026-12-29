@@ -46,6 +46,7 @@ import { createSheetSchema, type CharacterSheet } from "@/lib/schemas/sheet";
 import type { SheetSummon } from "@/lib/schemas/summon";
 import type { SummonForm } from "@/lib/srd/summon-forms";
 import { SUMMONED } from "@/lib/dm/summon-rules";
+import { squaresAsked, type SummonPlace } from "@/lib/dm/summon-place";
 import { textKey } from "@/lib/language/text-logic";
 import { moveToSide } from "@/lib/dm/combat-sides";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
@@ -85,6 +86,9 @@ export type SpawnInput = {
   // Overrides a spell writes onto the block (Find Steed's Intelligence 6,
   // Phantom Steed's speed, the Arcane Hand's hit points).
   overrides?: { int?: number; speed?: number; hp?: number; ac?: number; level?: number };
+  // Where the caster called them to (summon-place.ts); beside the caster
+  // when nobody said.
+  place?: SummonPlace | null;
 };
 
 // Spawns the creatures: sheets, tokens beside the maker, one initiative
@@ -154,7 +158,7 @@ export function spawnSummons(campaign: Campaign, caster: CharacterSheet, input: 
     created.push(final);
     publishPersisted(campaign.id, "sheet_updated", { sheet: final });
   });
-  placeInFight(campaign, caster, created, form, input.initiative);
+  placeInFight(campaign, caster, created, form, input.initiative, input.place);
   return created;
 }
 
@@ -164,6 +168,7 @@ function placeInFight(
   created: CharacterSheet[],
   form: Pick<SummonForm, "name" | "abilities">,
   mode: "group" | "caster" | "before",
+  place: SummonPlace | null = null,
 ) {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter || !created.length) {
@@ -231,11 +236,12 @@ function placeInFight(
   if (!map) {
     return;
   }
-  standOnBoard(campaign, map, caster, created);
+  standOnBoard(campaign, map, caster, created, place);
 }
 
-// A token for each creature in a free square beside `caster`.
-function standOnBoard(campaign: Campaign, map: BattleMap, caster: Pick<CharacterSheet, "id">, created: CharacterSheet[]) {
+// A token for each creature in a free square beside `caster`, or where the
+// casting called it (`place`).
+function standOnBoard(campaign: Campaign, map: BattleMap, caster: Pick<CharacterSheet, "id">, created: CharacterSheet[], place: SummonPlace | null = null) {
   const tokens = listStandings(map.id);
   const anchor = tokens.find((token) => token.refId === caster.id);
   const near = (sizes: number[]) => findSpawnTiles(
@@ -252,7 +258,7 @@ function standOnBoard(campaign: Campaign, map: BattleMap, caster: Pick<Character
   );
   // A Large creature arrives on four squares (board-reach.ts), and squeezed
   // in on one where the board has no such room left.
-  const whole = near(created.map((sheet) => characterFootprint(sheet.id)));
+  const whole = (place && squaresAsked(map, caster, created, place)) ?? near(created.map((sheet) => characterFootprint(sheet.id)));
   const spots = whole.length < created.length ? near([]) : whole;
   created.forEach((sheet, index) => {
     const spot = spots[index];

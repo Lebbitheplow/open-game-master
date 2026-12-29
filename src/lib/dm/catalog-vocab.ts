@@ -208,12 +208,12 @@ export const AREA_PLACEMENT_FIELDS: CatalogField[] = [
 export const WEAPON_SQUARE_FIELDS: CatalogField[] = [
   {
     name: "atX",
-    label: "Weapon's square, column",
+    label: "Appears at, column",
     kind: "number",
     min: 0,
     max: 200,
     square: { row: "atY", role: "at" },
-    help: "Spiritual Weapon or Arcane Sword: the square the weapon appears on. Empty sets it beside the nearest foe.",
+    help: "The square a summoned creature, Spiritual Weapon or Arcane Sword appears on. Empty sets a creature beside its caster (or the Target or Enemy named), a weapon beside the nearest foe.",
   },
-  { name: "atY", label: "Weapon's square, row", kind: "number", min: 0, max: 200 },
+  { name: "atY", label: "Appears at, row", kind: "number", min: 0, max: 200 },
 ];
