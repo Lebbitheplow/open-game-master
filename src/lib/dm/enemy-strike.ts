@@ -20,6 +20,7 @@
 // Must not import encounter-tools.
 
 import type { Campaign } from "@/lib/db/campaigns";
+import { fightOverRefusal } from "@/lib/dm/cast-foes-scene";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy, recordEncounterTarget, saveEncounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { landRoll } from "@/lib/db/rolls";
@@ -94,7 +95,7 @@ export function enemyStrikesEnemy(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: an attack needs a fight.", retry: true };
+    return fightOverRefusal(campaign.id) ?? { error: "No active encounter: an attack needs a fight.", retry: true };
   }
   const attacks = attacker.stats.attacks.length ? attacker.stats.attacks : synthesizeStats(attacker.cr).attacks;
   const named = input.attack ? attackNamed(attacks, input.attack) : null;

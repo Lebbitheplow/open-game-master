@@ -26,7 +26,6 @@ import { atTheFight } from "@/lib/dm/fight-away-logic";
 import { getBattleMapForEncounter, removeTokenByRef } from "@/lib/db/battle-maps";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
 import { closeFallenFoes } from "@/lib/dm/party-bonds";
-import { healthState } from "@/lib/bestiary/health";
 import { searchesTheField } from "@/lib/srd/ammunition";
 import { recoverAmmo } from "@/lib/dm/ammo-tally";
 import { alliesTakeBack } from "@/lib/dm/ally-thrown";
@@ -39,7 +38,7 @@ import { damageAdjust, removeConditions, resistsAllDamage } from "@/lib/dm/condi
 import { BURNING_OIL_DAMAGE, COVERED_IN_OIL, oilCatches } from "@/lib/srd/gear-weapons";
 import { enemyDefenseLines, meetEnemyPart } from "@/lib/dm/enemy-defenses";
 import { authoredIgnoresResistance } from "@/lib/dm/authored-saves";
-import { isKnockedOut, knockedOutConditions } from "@/lib/dm/knockout";
+import { foeHealth, isKnockedOut, KNOCKED_OUT, knockedOutConditions } from "@/lib/dm/knockout";
 import { pairWhenDown } from "@/lib/dm/enemy-rider-falls";
 import { endConditionsHeldBy, endVowsOn } from "@/lib/dm/enemy-conditions";
 import { abilityRefusal, enemyHpCap, findMonsterAbility, hasTrait, REGENERATION_STOPPED, regenerationOf, spendAbility } from "@/lib/dm/monster-abilities";
@@ -548,7 +547,7 @@ export function applyEnemyDamage(
       ok: true,
       name: enemy.displayName,
       hp: `${updated.currentHp}/${updated.maxHp}`,
-      health: healthState(updated.currentHp, updated.maxHp),
+      health: foeHealth(updated),
       damageApplied: 0,
       absorbed: healed - enemy.currentHp,
       note: `${enemy.displayName} absorbs the ${damageType}: it takes no damage and regains ${healed - enemy.currentHp} hit points.`,
@@ -569,7 +568,7 @@ export function applyEnemyDamage(
       ok: true,
       name: enemy.displayName,
       hp: `${enemy.currentHp}/${enemy.maxHp}`,
-      health: healthState(enemy.currentHp, enemy.maxHp),
+      health: foeHealth(enemy),
       damageApplied: 0,
       note: `${enemy.displayName} is ${adjusted.note ?? "unharmed"}. Narrate the effect washing over it harmlessly.`,
     };
@@ -592,7 +591,7 @@ export function applyEnemyDamage(
       const formEnded = `${reverted.displayName}'s ${own.form} form drops to 0 hit points and ${own.spell} ends for it: its own form returns${excess > 0 ? `, and the ${excess} damage left over carries over` : ""}.`;
       publishEncounter(campaign.id);
       if (excess <= 0 && options?.death !== true) {
-        return { ok: true, name: reverted.displayName, hp: `${reverted.currentHp}/${reverted.maxHp}`, health: healthState(reverted.currentHp, reverted.maxHp), formEnded };
+        return { ok: true, name: reverted.displayName, hp: `${reverted.currentHp}/${reverted.maxHp}`, health: foeHealth(reverted), formEnded };
       }
       return { ...applyEnemyDamage(campaign, turn, encounter, reverted, excess, sheets, sheetsById, undefined, options), formEnded };
     }
@@ -675,7 +674,7 @@ export function applyEnemyDamage(
     ok: true,
     name: updated.displayName,
     hp: `${updated.currentHp}/${updated.maxHp}`,
-    health: healthState(updated.currentHp, updated.maxHp),
+    health: foeHealth(updated),
     // The type as it was taken, a homebrew one ("sonic") included: a
     // resistance answers only the type it names, so an unknown one is simply
     // unresisted, and the console says which was used.
@@ -803,6 +802,7 @@ export function applyEnemyDamage(
   }
   if (knockout) {
     base.knockedOut = true;
+    base.health = KNOCKED_OUT;
     base.note = `${updated.displayName} is knocked out: unconscious at 0 hit points, out of the fight but alive. Narrate it falling senseless.`;
     Object.assign(base, options?.holdVictory ? {} : autoEndOnVictory(campaign, turn, encounter, sheets, sheetsById));
   } else if (regenerating) {

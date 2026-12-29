@@ -16,6 +16,7 @@
 // its own dispatcher, which this module must not import.
 
 import { z } from "zod";
+import { fightOverRefusal } from "@/lib/dm/cast-foes-scene";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy, patchEnemyHp, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
@@ -437,7 +438,7 @@ export async function playLegendaryAction(campaign: Campaign, turn: DmTurn, rawA
   }
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: legendary actions are taken only in a fight.", retry: true };
+    return fightOverRefusal(campaign.id) ?? { error: "No active encounter: legendary actions are taken only in a fight.", retry: true };
   }
   const enemy = resolveEnemyRef(encounter.id, args.enemyId);
   if (!enemy) {

@@ -1,4 +1,5 @@
 import { pushImmune } from "@/lib/srd/genre-b-steampunk-moves";
+import { fightOverRefusal } from "@/lib/dm/cast-foes-scene";
 import { mountMoved, wentWithMount } from "@/lib/dm/mount-moved";
 import { pushedFromSaddle } from "@/lib/dm/pc-rider-push";
 import { getMounts } from "@/lib/db/mounts";
@@ -695,7 +696,7 @@ export function handleMoveToken(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: there is no board to move tokens on. Call start_encounter first, or move the party with move_party.", retry: true };
+    return fightOverRefusal(campaign.id) ?? { error: "No active encounter: there is no board to move tokens on. Call start_encounter first, or move the party with move_party.", retry: true };
   }
   const map = getBattleMapForEncounter(encounter.id);
   if (!map) {

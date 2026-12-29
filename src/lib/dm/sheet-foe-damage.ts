@@ -111,7 +111,9 @@ export function applySheetFoeDamage(campaign: Campaign, turn: DmTurn, view: Enco
     ok: true,
     name: after.name,
     hp: `${Math.max(0, after.currentHp)}/${afterMax}`,
-    health: healthState(Math.max(0, after.currentHp), afterMax),
+    // At 0 a character is down, dying or stable, and not dead until the saves
+    // say so.
+    health: !dead && after.currentHp <= 0 ? "down" : healthState(Math.max(0, after.currentHp), afterMax),
     damageApplied: typeof applied.damageApplied === "number" ? applied.damageApplied : sheet.currentHp + (sheet.tempHp ?? 0) - Math.max(0, after.currentHp) - (after.tempHp ?? 0),
     ...(dead ? { dead: true, note: `${after.name} is dead.` } : {}),
     ...(!dead && after.currentHp <= 0

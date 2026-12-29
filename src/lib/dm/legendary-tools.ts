@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { fightOverRefusal } from "@/lib/dm/cast-foes-scene";
 import { dominionHalves } from "@/lib/dm/genre-cc-a-dark-fantasy-more";
 import { wordedDmRoll } from "@/lib/dm/roll-card";
 import { type Campaign } from "@/lib/db/campaigns";
@@ -221,7 +222,7 @@ const actionSchema = z.object({
 export function handleLegendaryAction(campaign: Campaign, rawArguments: string, turn: DmTurn | null = null): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: legendary actions are taken only in a fight.", retry: true };
+    return fightOverRefusal(campaign.id) ?? { error: "No active encounter: legendary actions are taken only in a fight.", retry: true };
   }
   let args: z.infer<typeof actionSchema>;
   try {
@@ -348,7 +349,7 @@ const resistSchema = z.object({ enemyId: z.string().min(1) });
 export function handleLegendaryResist(campaign: Campaign, rawArguments: string): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: Legendary Resistance is spent only in a fight.", retry: true };
+    return fightOverRefusal(campaign.id) ?? { error: "No active encounter: Legendary Resistance is spent only in a fight.", retry: true };
   }
   let args: z.infer<typeof resistSchema>;
   try {
@@ -423,7 +424,7 @@ const lairSchema = z.object({ action: z.string().trim().min(1).max(300) });
 export function handleLairAction(campaign: Campaign, turn: DmTurn | null, rawArguments: string): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: lair actions are taken only in a fight.", retry: true };
+    return fightOverRefusal(campaign.id) ?? { error: "No active encounter: lair actions are taken only in a fight.", retry: true };
   }
   let args: z.infer<typeof lairSchema>;
   try {
