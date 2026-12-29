@@ -374,6 +374,13 @@ export function judgeSpellcasting(input: SpellcastingInput): SpellcastingVerdict
       ? { ...view, known: view.prepared, prepared: [] }
       : view,
   );
+  // A spell a class feature teaches (Pact of the Chain's find familiar) is
+  // written with the known ones, as the builder writes it: a warlock made
+  // through the sheet route had the pact and could not cast it.
+  views = views.map((view) => {
+    const learned = classSpellGrants(view).learned.filter((name) => !view.known.some((entry) => textKey(entry) === textKey(name)));
+    return learned.length ? { ...view, known: [...view.known, ...learned] } : view;
+  });
   // What a wizard has prepared is written in the book, whether or not the
   // request wrote it down twice; the book's allowance then counts it.
   // A sheet that keeps no book at all (an older one) is left without: what
