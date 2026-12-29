@@ -2702,14 +2702,11 @@ export function plannedBossesAhead(arc: StoryArc): Array<{ name: string; act: nu
 // cut down at the gate is never read as the "Captain of the Guard" the
 // last act is waiting for.
 export function fallenBosses(arc: StoryArc, slain: string[]): Array<{ name: string; act: number | null }> {
-  return plannedBossesAhead(arc).filter((boss) =>
-    slain.some(
-      (foe) =>
-        textKey(foe) === textKey(boss.name) ||
-        containsPhrase(foe, boss.name) ||
-        (foe.trim().split(/\s+/).length >= 2 && containsPhrase(boss.name, foe)),
-    ),
-  );
+  return plannedBossesAhead(arc).filter((boss) => slain.some((foe) => foeIsBoss(foe, boss.name)));
+}
+
+export function foeIsBoss(foe: string, boss: string): boolean {
+  return textKey(foe) === textKey(boss) || containsPhrase(foe, boss) || (foe.trim().split(/\s+/).length >= 2 && containsPhrase(boss, foe));
 }
 
 // The antagonist line is a sentence ("Vicar Osseth, who wants the god

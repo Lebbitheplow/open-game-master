@@ -52,6 +52,10 @@ export type PartyState = {
   // The rank gifts already given (giftKey), so a rank lost and won back
   // gives nothing twice.
   rankGifts: string[];
+  // The hoards the server has left the party, by act (hoard-logic.ts
+  // actHoardKey), each with the turn it was found on, so an act pays once and
+  // a turn taken back gives its hoard back to the act.
+  hoards: Array<{ key: string; turnId: string }>;
   // The blessings and curses ranks laid, so each is lifted with its rank.
   rankEffects: RankEffect[];
   // The common purse, in copper (src/lib/srd/currency.ts). Separate from
@@ -112,6 +116,7 @@ export function emptyParty(): PartyState {
     favour: {},
     patrons: {},
     rankGifts: [],
+    hoards: [],
     rankEffects: [],
     copper: 0,
     inventory: [],
@@ -140,7 +145,7 @@ export function emptyParty(): PartyState {
 // standing would say that something is there.
 export function publicParty(party: PartyState, hidden: ReadonlySet<string>): PartyState {
   const reputation = Object.fromEntries(Object.entries(party.reputation ?? {}).filter(([id]) => !hidden.has(id)));
-  return { ...party, reputation, favour: {}, rankGifts: [], rankEffects: [], reputationMovedAt: {}, factionReview: null };
+  return { ...party, reputation, favour: {}, rankGifts: [], hoards: [], rankEffects: [], reputationMovedAt: {}, factionReview: null };
 }
 
 // Anything unreadable reads as an empty party rather than throwing: a corrupt
@@ -157,6 +162,12 @@ export function normalizeParty(raw: unknown): PartyState {
     favour: normalizeFavour(record.favour),
     patrons: normalizePatrons(record.patrons),
     rankGifts: Array.isArray(record.rankGifts) ? [...new Set(record.rankGifts.filter((key): key is string => typeof key === "string" && key.length <= 260))].slice(-400) : [],
+    hoards: Array.isArray(record.hoards)
+      ? record.hoards.flatMap((entry: unknown) => {
+          const { key, turnId } = (entry ?? {}) as Record<string, unknown>;
+          return typeof key === "string" && key ? [{ key: key.slice(0, 80), turnId: typeof turnId === "string" ? turnId : "" }] : [];
+        }).slice(-200)
+      : [],
     rankEffects: normalizeRankEffects(record.rankEffects),
     copper: Math.max(0, Math.round(Number(record.copper) || 0)),
     inventory: Array.isArray(record.inventory)

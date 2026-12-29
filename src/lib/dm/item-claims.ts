@@ -11,6 +11,7 @@ import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { readerSystem } from "@/lib/dm/claims-logic";
 import { collectExchanges, type GuardMessage } from "@/lib/dm/engine-boundary";
 import { gearKindOf } from "@/lib/dm/gear-hands";
+import { treasureCalls } from "@/lib/dm/hoard";
 import { lootLookedOnly } from "@/lib/dm/player-word";
 import { askReader, lastReaderOpening } from "@/lib/dm/reader-call";
 import { normalizeSubject } from "@/lib/dm/fact-logic";
@@ -340,7 +341,7 @@ export type OpenItems = {
 export function openItems(
   campaign: Campaign,
   input: {
-    turn: Pick<DmTurn, "conversation" | "createdAt"> | null;
+    turn: (Pick<DmTurn, "conversation" | "createdAt"> & { id?: string }) | null;
     sheets: readonly CharacterSheet[];
     claims: readonly ItemClaim[];
     // The calls of a reply being read, which have not answered yet.
@@ -363,7 +364,7 @@ export function openItems(
   };
   const unrecorded = unrecordedItems(
     input.claims,
-    [...callsOf(input.turn?.conversation ?? []), ...(input.pending ?? [])],
+    [...callsOf(input.turn?.conversation ?? []), ...(input.turn?.id ? treasureCalls(campaign, input.turn.id) : []), ...(input.pending ?? [])],
     eaten,
     input.told ? { text: input.told, language: campaign.gameSettings.tableLanguage } : null,
   );

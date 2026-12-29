@@ -28,6 +28,7 @@ import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events
 import { closeFallenFoes } from "@/lib/dm/party-bonds";
 import { healthState } from "@/lib/bestiary/health";
 import { searchesTheField } from "@/lib/srd/ammunition";
+import { leaveSpoils } from "@/lib/dm/hoard";
 import { recoverAmmo } from "@/lib/dm/ammo-tally";
 import { alliesTakeBack } from "@/lib/dm/ally-thrown";
 import { clearSpellConditionsByName } from "@/lib/dm/concentration";
@@ -272,6 +273,9 @@ export function finishEncounter(
   // (issue 1567).
   const neverFought = partyPrevailed(outcome) ? neverFoughtLine(hostilesNotIn(campaign, encounter).map((npc) => npc.name)) : "";
 
+  // What the beaten leave behind, already on the sheets (hoard.ts, #39).
+  const treasure = leaveSpoils(campaign, turn, encounter, outcome, listEnemies(encounter.id).filter((enemy) => !allies.has(enemy.id)), earners);
+
   // What still holds each hero, as the sheets stand now: a foe's end reads
   // as the end of what it did (fight-end-conditions-logic.ts).
   const stillOn = stillOnLine(party.map((sheet) => getSheetById(sheet.id) ?? sheet).filter((sheet) => !sheet.deathSaves?.dead).map((sheet) => ({ name: sheet.name, conditions: sheet.conditions })));
@@ -317,6 +321,7 @@ export function finishEncounter(
       : {}),
     ...(castingsFinished.length ? { castingsFinished: castingsFinished.join(" ") } : {}),
     ...(xpEach > 0 ? { xpAwarded: `${xpEach} XP each` } : {}),
+    ...(treasure ? { treasure } : {}),
     ...(typeof xpResult.levelUpAvailable !== "undefined"
       ? { levelUpAvailable: xpResult.levelUpAvailable }
       : {}),

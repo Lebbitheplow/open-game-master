@@ -35,6 +35,7 @@ import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { slotRedirect } from "@/lib/dm/cast-redirect";
 import { castSpell } from "@/lib/dm/cast-guard";
 import { spellHeldProblem } from "@/lib/dm/cast-rules";
+import { treasureCall } from "@/lib/dm/hoard";
 import { questPayRefusal } from "@/lib/dm/quest-reward";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import { healElsewhere, healSourceNamed } from "@/lib/dm/sheet-name-logic";
@@ -214,7 +215,8 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     case "roll_treasure":
     case "move_party": {
       const held = name === "roll_treasure" ? lootLookedOnly(ctx.campaign.id, ctx.turn) : moveUnstated(ctx.campaign.id, ctx.turn, String(args.name ?? ""));
-      return held ? { result: held } : { args: rawArguments };
+      const left = held ?? (name === "roll_treasure" ? treasureCall(ctx.campaign, ctx.turn, args) : null);
+      return left ? { result: left } : { args: rawArguments };
     }
     // Coin a purse does not hold is not paid (coinShort below).
     case "modify_gold": {
