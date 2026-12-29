@@ -4524,10 +4524,10 @@
     "lib/dm/fact-age-logic.ts#str-alt": [["english-extra",2,"the words that count from a telling (\"ago\", \"gisteren\", \"vor sechs Tagen\") in the languages the engine reads a player's own words in; a turn of phrase or a language missed here shows the fact without its date, as before (fact-age-logic.ts)"]],
     "lib/dm/fact-age-logic.ts#RegExp i": [["english-extra",1,"the words that count from a telling (\"ago\", \"gisteren\", \"vor sechs Tagen\") in the languages the engine reads a player's own words in; a turn of phrase or a language missed here shows the fact without its date, as before (fact-age-logic.ts)"]],
     "lib/dm/ooc-results-logic.ts#toUpperCase": [["key",1,"a mark (r1) as the list writes it"]],
-    "lib/dm/ooc-results-logic.ts#re-word": [["key",1,"the TAKE BACK line, the server's own notation"]],
+    "lib/dm/ooc-results-logic.ts#re-word": [["key",2,"the TAKE BACK line, the server's own notation"]],
     "lib/dm/ooc-results-logic.ts#re-affix": [["key",1,"the TAKE BACK line, the server's own notation"]],
     "lib/dm/ooc-results-logic.ts#str-eq": [["key",4,"sheet field names"]],
-    "lib/dm/ooc-results-logic.ts#\\b": [["key",3,"the TAKE BACK line and its marks (R1), the server's own notation, handed to the GM in the ask"]],
+    "lib/dm/ooc-results-logic.ts#\\b": [["key",11,"the TAKE BACK line and its marks (R1), the server's own notation, handed to the GM in the ask"]],
     "lib/dm/ooc-results.ts#str-eq": [["key",2,"a table's name and an audit row's kind"]],
     "lib/dm/ooc-results.ts#str-includes": [["key",1,"a sheet field name among those a change wrote"]],
     "lib/dm/ooc-results.ts#str-list": [["key",1,"column names of a creature's row"]],
@@ -4535,10 +4535,10 @@
     "lib/dm/typed-feature-logic.ts#str-list": [["english-extra",1,"a player's own words for using, asking about or not using a class feature, in English, Dutch, French, German, Italian, Portuguese, Russian and Spanish; in another language, or for a phrase missed here, the line goes to the GM as every line did before (typed-feature-logic.ts)"]],
     "lib/dm/typed-feature-logic.ts#re-word": [["english-extra",3,"a player's own words for using, asking about or not using a class feature, in English, Dutch, French, German, Italian, Portuguese, Russian and Spanish; in another language, or for a phrase missed here, the line goes to the GM as every line did before (typed-feature-logic.ts)"]],
     "lib/dm/typed-feature-logic.ts#re-affix": [["english-extra",2,"a player's own words for using, asking about or not using a class feature, in English, Dutch, French, German, Italian, Portuguese, Russian and Spanish; in another language, or for a phrase missed here, the line goes to the GM as every line did before (typed-feature-logic.ts)"]],
-    "lib/dm/typed-feature-logic.ts#str-alt": [["english-extra",13,"a player's own words for using, asking about or not using a class feature, in English, Dutch, French, German, Italian, Portuguese, Russian and Spanish; in another language, or for a phrase missed here, the line goes to the GM as every line did before (typed-feature-logic.ts)"]],
+    "lib/dm/typed-feature-logic.ts#str-alt": [["english-extra",8,"a player's own words for using, asking about or not using a class feature, in English, Dutch, French, German, Italian, Portuguese, Russian and Spanish; in another language, or for a phrase missed here, the line goes to the GM as every line did before (typed-feature-logic.ts)"]],
     "lib/dm/typed-feature-logic.ts#\\b": [["english-extra",11,"a player's own words for using, asking about or not using a class feature, in English, Dutch, French, German, Italian, Portuguese, Russian and Spanish; in another language, or for a phrase missed here, the line goes to the GM as every line did before (typed-feature-logic.ts)"]],
-    "lib/overworld/place-name-logic.ts#str-list": [["english-extra",3,"the articles a place's name opens with in the table languages; one missed here leaves two spellings two places, as before"]],
-    "lib/overworld/filing-logic.ts#str-list": [["key",3,"ambience scene ids"],["english-extra",5,"the words for a road in the languages the app is written in, beside a place's scene, which serves every language: a road holds none of the places along it (isRoadName); a miss files the place as before"]],
+    "lib/overworld/place-name-logic.ts#str-list": [["english-extra",5,"the articles a place's name opens with in the table languages; one missed here leaves two spellings two places, as before"]],
+    "lib/overworld/filing-logic.ts#str-list": [["key",3,"ambience scene ids"],["english-extra",6,"the words for a road in the languages the app is written in, beside a place's scene, which serves every language: a road holds none of the places along it (isRoadName); a miss files the place as before"]],
     "lib/dm/place-filing.ts#str-key": [["key",1,"an ambience scene id"]]
   }
 }
