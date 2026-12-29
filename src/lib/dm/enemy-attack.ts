@@ -70,6 +70,7 @@ import { thoughtShieldBack } from "@/lib/dm/thought-shield";
 import { effectOutcome } from "@/lib/dm/effect-tools";
 import { hateAuraDamage } from "@/lib/dm/divine-auras";
 import { preferredSwing } from "@/lib/dm/preferred-attack";
+import { jobSwing } from "@/lib/dm/job-swing";
 import { alternativeBlow, attackNamed, charmedBy, enemyAttackProfile, pastRangedLimit, plannedSwings, swingMode, type EnemyAttackProfile } from "@/lib/dm/enemy-profile";
 import { publishFx, tokenPosition } from "@/lib/dm/fx";
 import { hasTrait, multiattackAbilities } from "@/lib/dm/monster-abilities";
@@ -587,7 +588,9 @@ function attackRoutine(
   // No attack named: the one its prepared fight's notes say it reaches for
   // (issue 1500, preferred-attack.ts), before the server's own pick. Not a
   // lash-out's, which Confusion's d10 chose and no habit of the creature's.
-  const preferred = !named && !lash ? preferredSwing(encounter, found, struckRef, actionAttacks, reaches) : null;
+  // With no such words, the one its job in the side has it make (issue 1500,
+  // part 2, job-swing.ts): an archer shoots though it could close.
+  const preferred = !named && !lash ? preferredSwing(encounter, found, struckRef, actionAttacks, reaches) ?? jobSwing(encounter, found, struckRef, actionAttacks, reaches) : null;
   // The one swing the server picks when it plays the turn: a lash-out's is
   // a melee attack (SRD 5.1, Confusion), any other its first.
   // Nobody named one and its routine cannot get to the target this turn: the

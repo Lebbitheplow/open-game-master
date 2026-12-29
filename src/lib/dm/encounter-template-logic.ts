@@ -9,6 +9,7 @@
 
 import { textKey } from "../language/text-logic.ts";
 import { describeFightEvent, normalizeFightEvents, type FightEvent } from "./fight-event-logic.ts";
+import { isCompanyJob, type CompanyJob } from "../worldforge/company.ts";
 
 export type TemplateEnemy = { monster: string; count: number };
 
@@ -503,7 +504,40 @@ export type TemplateExtras = {
   phases: string[];
   // What the server does when, at the table (fight-event-logic.ts).
   events: FightEvent[];
+  // The job each kind of creature has in the side (issue 1500, part 2),
+  // from the usual company the roster was filled from. By the roster line
+  // that names the creature and not by slot: a job belongs to every copy of
+  // a line, so a fight refitted to a larger party gives it to the new ones
+  // too, and no refit has anything to renumber. Absent while empty, so a
+  // plan nobody filled from a company is stored as it always was.
+  jobs?: TemplateJob[];
 };
+
+export type TemplateJob = { monster: string; job: CompanyJob };
+
+// The job a plan gives a roster line, or null.
+export function jobFor(extras: Pick<TemplateExtras, "jobs">, monster: string): CompanyJob | null {
+  const wanted = textKey(monster);
+  return extras.jobs?.find((entry) => textKey(entry.monster) === wanted)?.job ?? null;
+}
+
+// One job a creature, the first written; a line that names no creature or
+// no job is dropped. As many as a roster has rows.
+function normalizeJobs(raw: unknown): TemplateJob[] {
+  const jobs = new Map<string, TemplateJob>();
+  for (const entry of Array.isArray(raw) ? raw : []) {
+    const row = (entry ?? {}) as Partial<Record<keyof TemplateJob, unknown>>;
+    const monster = typeof row.monster === "string" ? row.monster.trim().slice(0, TEMPLATE_NAME_MAX) : "";
+    if (!monster || !isCompanyJob(row.job) || jobs.has(textKey(monster))) {
+      continue;
+    }
+    jobs.set(textKey(monster), { monster, job: row.job });
+    if (jobs.size >= TEMPLATE_MAX_ROWS) {
+      break;
+    }
+  }
+  return [...jobs.values()];
+}
 
 export const EXTRAS_LIMITS = {
   slots: TEMPLATE_MAX_ENEMIES,
@@ -618,6 +652,7 @@ export function normalizeTemplateExtras(
       .filter(Boolean)
       .slice(0, EXTRAS_LIMITS.phases),
     events: normalizeFightEvents(source.events, slotCount),
+    ...(normalizeJobs(source.jobs).length ? { jobs: normalizeJobs(source.jobs) } : {}),
   };
 }
 

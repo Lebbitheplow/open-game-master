@@ -238,6 +238,10 @@ export function addPlayColumns(db: SqliteDatabase) {
     // ruling 3: "the creature with the highest challenge rating in the group,
     // unless a prepared fight names one"; src/lib/dm/template-apply.ts).
     ["leads", `INTEGER NOT NULL DEFAULT 0`],
+    // Its job in its side, from the usual company its prepared fight was
+    // filled from (issue 1500, part 2; src/lib/dm/template-apply.ts): one of
+    // src/lib/worldforge/company.ts COMPANY_JOBS, or '' for none.
+    ["company_job", `TEXT NOT NULL DEFAULT ''`],
   ]);
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_encounter_enemies_npc ON encounter_enemies(campaign_id, npc_id);

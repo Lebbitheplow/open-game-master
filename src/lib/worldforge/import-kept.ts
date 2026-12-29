@@ -1,3 +1,4 @@
+import { readCompany } from "@/lib/worldforge/company";
 import { EDITABLE_LABELS, describeValue, same, type EditableKey } from "@/lib/worldforge/entry-merge";
 import { hashOf } from "@/lib/worldforge/import-merge";
 import { KEPT_KEYS, typeFor, type Binding, type Entry, type FieldValue, type KeptValue, type Origin, type Shelf, type WorldDoc } from "@/lib/worldforge/model";
@@ -70,7 +71,7 @@ export function valueAt(entity: KeptEntity, key: string): unknown {
 // (src/lib/db/world-forge.ts oneLoreText).
 export function patchFor(entity: KeptEntity, key: string, value: unknown): Record<string, unknown> {
   if (key === "article" && entity.shelf === "lore") return { article: value ?? "", text: entity.text };
-  if (!key.startsWith(FIELD)) return { [key]: value ?? (key === "aliases" || key === "tags" || key === "bindings" ? [] : "") };
+  if (!key.startsWith(FIELD)) return { [key]: value ?? (key === "aliases" || key === "tags" || key === "bindings" || key === "company" ? [] : "") };
   const fields: Record<string, FieldValue> = { ...entity.entry.fields };
   const id = key.slice(FIELD.length);
   if (value === undefined || value === null || value === "") delete fields[id];
@@ -142,6 +143,8 @@ export function keptList(
       return folder ? describeValue(folder.name) : "a folder no longer in this world";
     }
     if (key === "bindings") return describeValue(Array.isArray(value) ? (value as Binding[]).map(bindingName) : []);
+    // A company is said by its creatures' names, as a link is.
+    if (key === "company") return describeValue(readCompany(value).map((row) => bindingName({ kind: "monster", ref: row.ref })));
     return undefined;
   };
   return Object.entries(origin?.kept ?? {}).map(([key, value]) => {
