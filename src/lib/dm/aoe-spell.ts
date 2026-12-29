@@ -288,6 +288,9 @@ export function planAoeSpell(
   if (cast.repeat) {
     corrections.push(String(cast.repeat));
   }
+  if (cast.hiding) {
+    corrections.push(String(cast.hiding));
+  }
   if (cast.metamagic) {
     corrections.push(String(cast.metamagic));
   }

@@ -5,7 +5,7 @@
 import { textKey } from "@/lib/language/text-logic";
 import { playerLinesSinceDm } from "@/lib/dm/player-lines";
 
-export type CardAim = { enemyIds: string[]; at?: { x: number; y: number }; toward?: { x: number; y: number } };
+export type CardAim = { enemyIds: string[]; allyIds: string[]; at?: { x: number; y: number }; toward?: { x: number; y: number } };
 
 export function cardAimOf(campaignId: string, casterId: string, spell: string): CardAim | null {
   const line = playerLinesSinceDm(campaignId).findLast(
@@ -15,9 +15,10 @@ export function cardAimOf(campaignId: string, casterId: string, spell: string): 
   if (!intent) {
     return null;
   }
-  const aimed = intent.targetKind === "enemy" ? [...(intent.targetId ? [intent.targetId] : []), ...(intent.shares ?? []).map((share) => share.id)] : [];
+  const aimed = [...new Set([...(intent.targetId ? [intent.targetId] : []), ...(intent.shares ?? []).map((share) => share.id)])];
   return {
-    enemyIds: [...new Set(aimed)],
+    enemyIds: intent.targetKind === "enemy" ? aimed : [],
+    allyIds: intent.targetKind === "ally" ? aimed : [],
     ...(intent.atX !== undefined && intent.atY !== undefined ? { at: { x: intent.atX, y: intent.atY } } : {}),
     ...(intent.towardX !== undefined && intent.towardY !== undefined ? { toward: { x: intent.towardX, y: intent.towardY } } : {}),
   };

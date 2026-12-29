@@ -56,6 +56,7 @@ import { castSummon } from "@/lib/dm/summon-cast";
 import { commandsUndead, commandUndead } from "@/lib/dm/undead-command";
 import { castFindFamiliar, isFindFamiliar } from "@/lib/dm/familiar-cast";
 import { castShapeAtEnemy, enemyShapeSpellFor } from "@/lib/dm/enemy-polymorph";
+import { unnamedRecipients } from "@/lib/dm/buff-party";
 import { allyRowRefusal, allyRowsOf, layBuffOnRows } from "@/lib/dm/cast-buff-allies";
 import { unwillingResist } from "@/lib/dm/hostile-buffs";
 import { badArguments, holdingHint, invalidArguments, noneNamed, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
@@ -77,6 +78,8 @@ const VARIANT_TEMP_HP: Record<string, string> = {
 };
 
 // Spells that mark one creature: the extra die rides only against it.
+// More than any table seats.
+const ANY_NUMBER = 99;
 const MARKS = new Set(["hunter's mark", "hexing"]);
 
 const castBuffSchema = z.object({
@@ -388,6 +391,21 @@ export function handleCastBuff(
   // Resolve the recipients: self-only spells ignore stray targets.
   const targetSheets: CharacterSheet[] = [];
   const targetRows = buff.target === "self" ? [] : allies.rows;
+  // The range as this caster casts it (Distant Spell, mt-srd-metamagic.ts).
+  const printed = factsAsCast(sheet, spellFactsFor(args.spell, authors));
+  const facts = printed && buff.withinFeet && printed.range.kind === "self" ? { ...printed, range: { ...printed.range, areaFeet: buff.withinFeet } } : printed;
+  const granted = grantedCastOf(sheet, args.spell, spellFactsFor(args.spell, authors));
+  // Nobody named, for a spell worded for several: the party (buff-party.ts).
+  const namedIds = sheetRefs.flatMap((ref) => resolveSheetRef(ref, sheets, sheetsById)?.id ?? []);
+  const unnamed =
+    targetRows.length || granted?.selfOnly || condition === "polymorphed" || namedIds.length < sheetRefs.length
+      ? []
+      : unnamedRecipients(campaign, sheet, resolvedMech.name, namedIds, buff, (one) =>
+          !encounterNow || !spellReachProblemAll({ encounterId: encounterNow.id, casterId: sheet.id, casterName: sheet.name, facts, targets: [{ id: one.id, name: one.name }] }),
+        );
+  if (unnamed.length) {
+    sheetRefs.splice(0, sheetRefs.length, ...unnamed);
+  }
   if (buff.target === "self" || (!sheetRefs.length && !targetRows.length)) {
     targetSheets.push(sheet);
   } else {
@@ -413,7 +431,6 @@ export function handleCastBuff(
   }
   // SRD 5.1, Armor of Shadows: "You can cast mage armor on yourself at
   // will": an invocation's self-only spell lands on the warlock alone.
-  const granted = grantedCastOf(sheet, args.spell, spellFactsFor(args.spell, authors));
   const selfOnly = granted?.selfOnly;
   if (selfOnly && (targetRows.length || targetSheets.some((target) => target.id !== sheet.id))) {
     return {
@@ -435,14 +452,18 @@ export function handleCastBuff(
         casterLevel: sheet.level,
       })
     : null;
-  // The range, and the creatures, as this caster casts it: Distant Spell,
-  // and Twinned Spell's second creature for a spell that takes one
-  // (mt-srd-metamagic.ts).
-  const printed = factsAsCast(sheet, spellFactsFor(args.spell, authors));
-  const facts = printed && buff.withinFeet && printed.range.kind === "self" ? { ...printed, range: { ...printed.range, areaFeet: buff.withinFeet } } : printed;
-  const own = buff.target === "self" ? 1 : (shares ?? (buff.target === "ally" ? 1 : 6));
+  // Twinned Spell's second creature for a spell that takes one
+  // (mt-srd-metamagic.ts). "Any number of creatures" (Beacon of Hope) and "each
+  // creature you choose" (Pass without Trace, Holy Aura) have no count.
+  const own = buff.target === "self" ? 1 : (shares ?? (buff.target === "ally" ? 1 : ANY_NUMBER));
   const most = own + (buff.target === "self" ? 0 : twinExtra(sheet, { facts, shares: own, slotLevel: plannedSlot ?? null }));
   if (targetSheets.length + targetRows.length > most) {
+    if (unnamed.length) {
+      return {
+        error: `${resolvedMech.name} from a level ${plannedSlot ?? resolvedMech.spellLevel} slot reaches ${most} creature${most === 1 ? "" : "s"}, nobody was named, and ${unnamed.length} are in reach: ${targetSheets.map((target) => target.name).join(", ")}. Name the ${most} in targetCharacterIds; ask the player which, unless they said. Nothing was spent.`,
+        retry: true,
+      };
+    }
     return {
       error: `${resolvedMech.name} from a level ${plannedSlot ?? resolvedMech.spellLevel} slot affects at most ${most} creature${most === 1 ? "" : "s"}; ${targetSheets.length + targetRows.length} were named. Name ${most} or fewer, or cast it from a higher slot. Ask the player which. Nothing was spent.`,
       retry: true,
@@ -736,6 +757,8 @@ export function handleCastBuff(
     ...(cast.droppedConcentration ? { droppedConcentration: cast.droppedConcentration } : {}),
     // A weapon put away to free a hand for the casting (cast-guard.ts).
     ...(cast.stowed ? { stowed: cast.stowed } : {}),
+    ...(cast.hiding ? { hiding: cast.hiding } : {}),
+    ...(unnamed.length > 1 ? { chosen: "Nobody was named, so the spell took in the party in its reach." } : {}),
     ...(cast.metamagic ? { metamagic: cast.metamagic } : {}),
     // The receipt of a ritual the table reads under the passage (ritual-outcome.ts).
     ...(cast.ritualOutcome ? { ritualOutcome: cast.ritualOutcome } : {}),
