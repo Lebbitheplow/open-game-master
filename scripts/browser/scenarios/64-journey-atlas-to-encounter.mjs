@@ -99,7 +99,7 @@ export default {
   name: "journey-atlas-to-encounter",
   viewports: ["desktop", "phone"],
   async run(t) {
-    const { page, base, root, api } = t;
+    const { page, base, root, api, app } = t;
     const stamp = Date.now().toString(36);
     const shopTitle = `Gullreach atlas ${stamp}`;
     const placeName = `Saltgate ${stamp}`;
@@ -158,41 +158,46 @@ export default {
       await eventually(async () => Boolean(await pinOf()), { label: "a pin saved in the middle" });
       const pinButton = surface.getByRole("button", { name: /^A pin$/ }).first();
       await pinButton.focus();
-      // The page reads the world again after each save it hears of. One such
-      // reading, begun before the second move and answered after it, showed
-      // the pin back where it stood, and the next edit was refused as changed
-      // by someone else (2026-12-29, on a slow server). Held here to be late.
-      const worldPath = (url) => url.pathname.endsWith(`/campaigns/${shopId}/world`);
-      let release;
-      const released = new Promise((resolve) => (release = resolve));
-      let held = false;
-      const holdOne = async (route) => {
-        if (route.request().method() !== "GET" || !route.request().url().includes("lean=1") || held) return route.fallback();
-        held = true;
-        const response = await route.fetch();
-        await released;
-        return route.fulfill({ response }).catch(() => undefined);
+      // The page reads the world again after each save. The read that follows
+      // the first step is held until the second step is saved: it came back
+      // with the pin a step behind, and the next number typed was refused.
+      // The reads after it wait until the pin was looked at: they put it right.
+      const isRead = (url) => url.pathname.endsWith("/world") && url.searchParams.get("lean") === "1";
+      const gate = () => {
+        let open = () => undefined;
+        const opened = new Promise((resolve) => (open = resolve));
+        return { open, opened };
       };
-      // The readings the map and the new pin asked for come first.
-      await page.waitForTimeout(1_500);
-      await page.route(worldPath, holdOne);
+      const [saved, looked] = [gate(), gate()];
+      let caught = 0;
+      const hold = async (route) => {
+        if (route.request().method() !== "GET") return route.fallback();
+        const response = await route.fetch();
+        caught += 1;
+        await (caught === 1 ? saved : looked).opened;
+        await route.fulfill({ response }).catch(() => undefined);
+      };
+      if (!app) await page.route(isRead, hold);
       await page.keyboard.press("Shift+ArrowRight");
-      await eventually(() => held, { label: "the page reading the world after the first move" });
-      const saved = page.waitForResponse((response) => response.request().method() === "PATCH" && worldPath(new URL(response.url())), { timeout: 20_000 });
+      await eventually(async () => Math.abs((await pinOf()).x - 0.55) < 1e-6 && (app || caught > 0), { label: "the first step saved, and the world being read again" });
+      const second = page.waitForResponse((response) => response.request().method() === "PATCH" && isRead(new URL(response.url())), { timeout: 20_000 }).catch(() => null);
       await page.keyboard.press("Shift+ArrowRight");
-      await saved;
-      // Typed at once: a quarter of a second later the page reads it again
-      // for the second move, and shows it right either way.
-      release();
-      await page.waitForTimeout(40);
+      await eventually(async () => Math.abs((await pinOf()).x - 0.6) < 1e-6, { label: "the arrow keys moved the pin across" });
+      if (!app) {
+        check(await second, "the second step's save was answered");
+        saved.open();
+        await page.waitForTimeout(400);
+      }
+      check((await pinButton.evaluate((element) => element.style.left)) === "60%", "the pin stands where the second step put it");
+      looked.open();
+      if (!app) await page.unroute(isRead, hold);
       const card = page.locator(`${root}[data-tour="world-atlas-card"]`).locator("visible=true").first();
       const down = card.getByLabel("Pin: down (percent)");
       await down.focus();
       await page.keyboard.press("ControlOrMeta+a");
       await page.keyboard.type("30");
       await page.keyboard.press("Enter");
-      await eventually(async () => Math.abs((await pinOf()).y - 0.3) < 1e-6 && Math.abs((await pinOf()).x - 0.6) < 1e-6, { label: "the typed number moved the pin down, and the arrow keys across" });
-      await page.unroute(worldPath, holdOne);
+      await eventually(async () => Math.abs((await pinOf()).y - 0.3) < 1e-6, { label: "the typed number moved the pin down" });
       await press(page, card.getByRole("button", { name: "Pick an entry" }));
       const find = card.getByRole("textbox", { name: "Find the entry it stands for" });
       await find.focus();

@@ -67,37 +67,30 @@ export function useWorld(campaignId: string) {
   // Slice saves sent or waiting, in order, and the chain they wait on.
   const pending = useRef<Array<{ ops: DocOps }>>([]);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
+  // How many changes the server has answered. A read of the world that was
+  // on its way while one was answered may hold the world from before it.
+  const answered = useRef(0);
   // The server's state with every save still waiting laid over it.
   const withPending = useCallback(
     (state: WorldState): WorldState => pending.current.reduce((current, entry) => ({ ...current, doc: applyRowOps(current.doc, entry.ops).doc }), state),
     [],
   );
-  // How many saves were answered. Every save is announced back to this page
-  // (useWorkshopVersions.ts), which reads the world again: a reading begun
-  // before a newer save and answered after it showed the world without that
-  // save, and the author's next edit, laid over the old rows, was refused as
-  // changed by someone else.
-  const answers = useRef(0);
-  const take = useCallback(
-    (state: WorldState) => {
-      answers.current += 1;
-      setWorld(withPending(state));
-    },
-    [withPending],
-  );
 
   useEffect(() => {
     let cancelled = false;
-    const before = answers.current;
+    const before = answered.current;
     // A big world comes packed and is unpacked here (src/lib/packed-json.ts).
     readLoad<Answer>(t, fetch(lean, { headers: { [PACKED_JSON_HEADER]: "gzip" } }).then(unpackJson), t("The world")).then((outcome) => {
       if (cancelled) return;
       settle(outcome);
-      if (!outcome.payload) return;
-      // Older than what a save has shown since: read once more.
-      if (answers.current !== before) setReload((value) => value + 1);
+      // Older than a save answered since it was asked for: shown, it put a
+      // moved pin back and had the next edit of it refused. Read again.
+      if (outcome.payload && answered.current !== before) {
+        setReload((value) => value + 1);
+        return;
+      }
       // A reload while saves are still waiting keeps them laid over it.
-      else setWorld(withPending(fromAnswer(outcome.payload)));
+      if (outcome.payload) setWorld(withPending(fromAnswer(outcome.payload)));
     });
     return () => {
       cancelled = true;
@@ -137,6 +130,7 @@ export function useWorld(campaignId: string) {
         if (response.status === 409 && Array.isArray(payload.conflicts)) return { ...payload, conflicted: true } as Record<string, unknown>;
         return null;
       }
+      if (init.method && init.method !== "GET") answered.current += 1;
       return payload as Record<string, unknown>;
     } catch {
       setError("The server could not be reached.");
@@ -172,7 +166,7 @@ export function useWorld(campaignId: string) {
           pending.current = pending.current.filter((other) => other !== entry);
           if (payload) {
             const fresh = payload as unknown as Answer & { conflicts?: string[]; region?: Placement[] };
-            take(fromAnswer(fresh));
+            setWorld(withPending(fromAnswer(fresh)));
             if (fresh.conflicts?.length) setError(fresh.conflicts.join(" "));
             if (fresh.region?.length) options?.onRegion?.(fresh.region);
             return !fresh.conflicts?.length;
@@ -180,7 +174,7 @@ export function useWorld(campaignId: string) {
           // Refused or unreachable: this save's rows go back to what the
           // server holds; the saves still queued stay on top.
           const reloaded = (await fetch(lean).then((response) => (response.ok ? response.json() : null)).catch(() => null)) as Answer | null;
-          if (reloaded) take(fromAnswer(reloaded));
+          if (reloaded) setWorld(withPending(fromAnswer(reloaded)));
           return false;
         } finally {
           setInFlight((count) => count - 1);
@@ -189,11 +183,10 @@ export function useWorld(campaignId: string) {
       queue.current = run.catch(() => false);
       return run;
     },
-    [lean, send, world, take],
+    [lean, send, world, withPending],
   );
 
-  const placeEntity = (entity: WorldEntity) => {
-    answers.current += 1;
+  const placeEntity = (entity: WorldEntity) =>
     setWorld((current) =>
       current
         ? {
@@ -202,7 +195,6 @@ export function useWorld(campaignId: string) {
           }
         : current,
     );
-  };
 
   const create = useCallback(
     async (input: EntryInput & { typeId: string; name: string }) => {
@@ -270,10 +262,10 @@ export function useWorld(campaignId: string) {
     async (secretId: string, told: { title: string; body: string; show: boolean; characters?: string[] }) => {
       const payload = await send(`${base}/secrets/${encodeURIComponent(secretId)}/reveal?lean=1`, { method: "POST", body: JSON.stringify(told) });
       if (!payload || !payload.entry) return null;
-      take(fromAnswer(payload as unknown as Answer));
+      setWorld(withPending(fromAnswer(payload as unknown as Answer)));
       return payload.entry as { id: string; title: string };
     },
-    [base, send, take],
+    [base, send, withPending],
   );
 
   // A secret some characters were told, told to more of them or ("party") to
@@ -282,10 +274,10 @@ export function useWorld(campaignId: string) {
     async (secretId: string, to: string[] | "party") => {
       const payload = await send(`${base}/secrets/${encodeURIComponent(secretId)}/reveal?lean=1`, { method: "POST", body: JSON.stringify({ tell: to }) });
       if (!payload || !payload.entry) return null;
-      take(fromAnswer(payload as unknown as Answer));
+      setWorld(withPending(fromAnswer(payload as unknown as Answer)));
       return payload.entry as { id: string; title: string };
     },
-    [base, send, take],
+    [base, send, withPending],
   );
 
   // The Atlas's Region steps (world/region, src/lib/db/atlas-region.ts).
@@ -343,11 +335,11 @@ export function useWorld(campaignId: string) {
     async (step: "delete" | "restore" | "frame", body: Record<string, unknown>) => {
       const payload = await send(`${base}/atlas/${step}?lean=1`, { method: "POST", body: JSON.stringify(body) });
       if (payload?.doc) {
-        take(fromAnswer(payload as unknown as Answer));
+        setWorld(withPending(fromAnswer(payload as unknown as Answer)));
       } else if (payload?.applied) refresh();
       return payload;
     },
-    [base, send, refresh, take],
+    [base, send, refresh, withPending],
   );
 
   // The party's Atlas (world/atlas/party, src/lib/db/party-atlas.ts): POST
