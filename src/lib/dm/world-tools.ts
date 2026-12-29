@@ -42,6 +42,7 @@ import { advance, ADVANCE_UNITS, describeDuration, describeInstant, MINUTES_PER_
 import { longRestCountsFrom, passRestingDays, restingDaysLine, restingDaysResult } from "@/lib/dm/rest-benefits";
 import { handleTakeRest } from "@/lib/dm/rest-tools";
 import { insertCampaignMessage } from "@/lib/db/messages";
+import { marchedOn } from "@/lib/dm/march-place";
 import { planCrossing, settleCrossing } from "@/lib/dm/realm-travel";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
@@ -1339,6 +1340,11 @@ function travelStretch(
         ? "A slow pace lets the party travel stealthily if they wish."
         : "A normal pace carries no perception penalty, and like a fast one it allows no stealth: Stealth checks are refused until the march ends.";
 
+  // Where the map has them after it, for the whole party's walk
+  // (march-place.ts). A crossing between realms lands them itself.
+  const afoot = listSheets(campaign.id).filter((sheet) => !sheet.summon);
+  const mapNote = !getClock(campaign.id).journey && afoot.every((sheet) => travellers.some((traveller) => traveller.id === sheet.id)) ? marchedOn(campaign.id, leg.miles) : "";
+
   const minutesOnRoad = "error" in moved ? null : moved.minutes;
   if (extra <= 0) {
     journeyNote(campaign, minutesOnRoad, args.reason, now);
@@ -1353,7 +1359,7 @@ function travelStretch(
       ...(now ? { now } : {}),
       ...weatherOutcome,
       ...(disturbed ? { disturbed } : {}),
-      note: `${args.aboard ? `Riding aboard the ${args.aboard} is not marching: these hours add nothing to a forced march.` : "A day within 8 hours of marching; no exhaustion."} ${paceNote}${weatherNotes.length ? ` ${weatherNotes.join(" ")}` : ""}`,
+      note: `${args.aboard ? `Riding aboard the ${args.aboard} is not marching: these hours add nothing to a forced march.` : "A day within 8 hours of marching; no exhaustion."} ${paceNote}${weatherNotes.length ? ` ${weatherNotes.join(" ")}` : ""}${mapNote}`,
     };
   }
 
@@ -1408,6 +1414,6 @@ function travelStretch(
         ? `Forced march halted: at hour ${8 + forced.to} of the day's march (DC ${dc}) ${worn.join(", ")} failed the save and gained a level of exhaustion (server-applied).${exhaustionDeaths(results)} The march stopped there, after ${legHours} of the ${hoursAsked} hours asked for: ${left} hour${left === 1 ? "" : "s"} of the road ${left === 1 ? "is" : "are"} left. Narrate the march up to the halt, then ask the players whether they camp (take_rest) or push on; the choice is theirs, so end this reply on the question. Once they answer that they push on, send a new travel call with forcedMarch true.`
         : worn.length
           ? `Forced march (the day's march reaches ${8 + forced.to} hours, one save for each hour past 8, up to DC ${dc}): ${worn.join(", ")} failed and gained a level of exhaustion for each failed hour (server-applied).${exhaustionDeaths(results)}`
-          : `Forced march (the day's march reaches ${8 + forced.to} hours, one save for each hour past 8, up to DC ${dc}): everyone holds up.`) + ` ${paceNote}${weatherNotes.length ? ` ${weatherNotes.join(" ")}` : ""}`,
+          : `Forced march (the day's march reaches ${8 + forced.to} hours, one save for each hour past 8, up to DC ${dc}): everyone holds up.`) + ` ${paceNote}${weatherNotes.length ? ` ${weatherNotes.join(" ")}` : ""}${mapNote}`,
   };
 }
