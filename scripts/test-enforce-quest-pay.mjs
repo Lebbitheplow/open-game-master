@@ -16,7 +16,8 @@ const { renderQuestsForPrompt } = await import("../src/lib/dm/quest-logic.ts");
 const { parseQuestCheck, questSteps, renderQuestSteps } = await import("../src/lib/dm/quest-check-logic.ts");
 const { listMessagesPage } = await import("../src/lib/db/messages.ts");
 const { listOpenItemProposals } = await import("../src/lib/db/item-proposals.ts");
-const { settleQuestPay } = await import("../src/lib/dm/quest-reward.ts");
+const { listRecentAudit } = await import("../src/lib/db/sheet-audit.ts");
+const { payQuestReward, settleQuestPay } = await import("../src/lib/dm/quest-reward.ts");
 const model = await fakeModel();
 
 const VOSS = "Lamp-Warden Aldric Voss";
@@ -150,6 +151,27 @@ await test("a finished quest pays by itself: at once when nobody owes it, and wh
   assert.deepEqual(purses(), [120, 120, 120, 120]);
 });
 
+await test("a paid quest stays paid when a hero dies or a new one sits down", async () => {
+  const { world, heroes, purses, quest } = await table();
+  insertQuest({ campaignId: world.campaignId, title: "Marsh wolves", status: "done", objectives: [], reward: { copper: 40000, each: false, from: "", paid: {} } });
+  insertQuest({ campaignId: world.campaignId, title: "The Veydra Contract", status: "done", objectives, reward: { copper: 10000, each: true, from: "", paid: {} } });
+  settleQuestPay(world.campaign(), { id: "t1" }, []);
+  assert.deepEqual(purses(), [210, 210, 210, 210]);
+  assert.equal(quest().reward.settled, true);
+  world.patch(heroes[3].id, { deathSaves: { successes: 0, failures: 3, stable: false, dead: true } });
+  const late = world.addHero({ name: "Late", class: "fighter", level: 3, maxHp: 30, gold: 10 });
+  settleQuestPay(world.campaign(), { id: "t2" }, []);
+  assert.deepEqual(purses(), [210, 210, 210, 210], "the survivors were paid the dead hero's share again");
+  assert.equal(world.sheet(late.id).gold, 10, "a newcomer was paid for a job done before them");
+  // Paid by hand while it was open, it closes when it is done.
+  insertQuest({ campaignId: world.campaignId, title: "The Lamp", status: "done", objectives: [], reward: { copper: 100, each: true, from: VOSS, paid: Object.fromEntries([...heroes, late].map((hero) => [hero.id, 100])) } });
+  settleQuestPay(world.campaign(), { id: "t3" }, []);
+  assert.equal(quest().reward.settled, true);
+  // A share already with a hero who died is not owed to the others.
+  const half = { copper: 300, each: false, from: "", paid: { a: 50, b: 50, gone: 50 } };
+  assert.deepEqual([...rewardDue(half, ["a", "b"])], [["a", 75], ["b", 75]]);
+});
+
 await test("where the table approves what reaches it, a quest's pay is an offer to each player", async () => {
   const { world, purses } = await table({ inventoryApprovals: true });
   insertQuest({ campaignId: world.campaignId, title: "Marsh wolves", status: "done", objectives: [], reward: { copper: 4000, each: true, from: "", paid: {} } });
@@ -157,6 +179,48 @@ await test("where the table approves what reaches it, a quest's pay is an offer 
   settleQuestPay(world.campaign(), { id: "t2" }, []);
   assert.deepEqual(purses(), [10, 10, 10, 10]);
   assert.equal(listOpenItemProposals(world.campaignId).length, 4, "offered once each");
+});
+
+await test("pay the hero has already spent is not handed to the others out of nothing", async () => {
+  const { world, heroes, purses } = await table();
+  insertQuest({ campaignId: world.campaignId, title: "The Veydra Contract", objectives });
+  const engine = await aiEngine(world);
+  const paid = await engine.invoke("modify_gold", { characterId: heroes[0].id, delta: 150, reason: "The Veydra contract's promised pay" });
+  assert.equal(paid.ok, true, paid.error);
+  // Spent at a stall while the turn was still being told.
+  world.patch(heroes[0].id, { gold: 30, copper: 0 });
+  settleQuestPay(world.campaign(), engine.turn(), []);
+  assert.deepEqual(purses(), [7.5, 17.5, 17.5, 17.5], "what is left of the pay is shared, and no more");
+});
+
+await test("pay the GM offers each player is the quest's pay, and is not offered a second time", async () => {
+  const { world, heroes, quest } = await table({ inventoryApprovals: true });
+  insertQuest({ campaignId: world.campaignId, title: "The Veydra Contract", status: "done", objectives, reward: { copper: 10000, each: true, from: "", paid: {} } });
+  model.script([reply({ calls: heroes.map((hero) => call("modify_gold", { characterId: hero.id, delta: 100, reason: "The Veydra contract is paid" })) }), reply({ text: `Four purses, one after another.${LONG}` })]);
+  await model.turn(world, "We come for our pay.", heroes[0].id, heroes[0].userId);
+  assert.equal(listOpenItemProposals(world.campaignId).length, 4, "one offer for each hero");
+  assert.deepEqual(Object.values(quest().reward.paid), [10000, 10000, 10000, 10000]);
+  // The whole party's pay offered to one of them is offered to each instead.
+  const shared = await table({ inventoryApprovals: true });
+  insertQuest({ campaignId: shared.world.campaignId, title: "Marsh wolves", status: "done", objectives: [], reward: { copper: 20000, each: false, from: "", paid: {} } });
+  const engine = await aiEngine(shared.world);
+  await engine.invoke("modify_gold", { characterId: shared.heroes[0].id, delta: 200, reason: "The pay for the marsh wolves" });
+  settleQuestPay(shared.world.campaign(), engine.turn(), []);
+  assert.deepEqual(listOpenItemProposals(shared.world.campaignId).map((offer) => [offer.characterId, JSON.parse(offer.argsJson).coins]), shared.heroes.map((hero) => [hero.id, "+50 gp"]));
+  assert.deepEqual(Object.values(shared.quest().reward.paid), [5000, 5000, 5000, 5000]);
+});
+
+await test("a quest on the GM's side of the log pays nobody by itself, and its name reaches no player", async () => {
+  const { world, heroes, purses, quest, notes } = await table();
+  insertQuest({ campaignId: world.campaignId, title: "Unmask the Duke", status: "done", objectives: [], visibility: "dm", reward: { copper: 10000, each: true, from: "", paid: {} } });
+  settleQuestPay(world.campaign(), { id: "t1" }, []);
+  assert.deepEqual(purses(), [10, 10, 10, 10]);
+  // Paid out by the GM's own hand, the coin comes and the name does not.
+  payQuestReward(world.campaign(), quest().id);
+  assert.deepEqual(purses(), [110, 110, 110, 110]);
+  const history = listRecentAudit(world.campaignId, 20).map((entry) => entry.reason);
+  assert.equal([...notes(), ...history].filter((line) => /Duke/.test(line)).length, 0, [...notes(), ...history].join(" | "));
+  assert.equal(world.sheet(heroes[0].id).gold, 110);
 });
 
 await test("a person writes a quest's pay in the log and pays it out from there, and a copied campaign pays nothing twice", async () => {
@@ -192,4 +256,14 @@ await test("the chapter's quest check reads a promise nobody wrote down, for a n
   assert.deepEqual(parseQuestCheck('{"done": [], "taken": null}', 3), { done: [], taken: null, promised: [] });
 });
 
+await test("the console offers the promised pay only where the host keeps it", async () => {
+  const { fieldForHost } = await import("../src/lib/dm/catalog-types.ts");
+  const { SERVER_FEATURES } = await import("../src/lib/capabilities.ts");
+  const binder = await import("../src/lib/dm/catalog-binder.ts");
+  const field = Object.values(binder).flat().flatMap((entry) => entry?.fields ?? []).find((entry) => entry.name === "reward");
+  assert.equal(fieldForHost(field, () => false), null, "an older host dropped what was typed here without a word");
+  assert.equal(fieldForHost(field, (feature) => SERVER_FEATURES[feature] === true)?.name, "reward");
+});
+
+model.close();
 await finish();

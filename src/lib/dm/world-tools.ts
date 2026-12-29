@@ -934,14 +934,18 @@ function travelDays(
   // after a day cut short runs to the morning.
   const today = args.aboard || args.forcedMarch || dayHours > NORMAL_TRAVEL_HOURS ? dayHours : hoursLeftToday(travellers, getClock(campaign.id), dayHours);
   let onTheRoad = true;
+  // The players chose to push on for the days this call names, at the price
+  // they were told: it holds from one day to the next until a save fails.
+  let chosen = false;
   if (today < 1) {
     onTheRoad = camp(minutesToMorning(campaign, travellers, rest));
   }
   for (let count = 1; onTheRoad && count <= args.days; count += 1) {
     const hours = count === 1 && today >= 1 ? today : dayHours;
     // The meal is the journey's first: it covers one dawn, not one a day.
-    const leg = travelStretch(campaign, turn, { ...args, hours, meal: count === 1 ? args.meal : undefined }, travellers, sheets, sheetsById);
+    const leg = travelStretch(campaign, turn, { ...args, hours, meal: count === 1 ? args.meal : undefined }, travellers, sheets, sheetsById, chosen);
     legs.push(leg);
+    chosen = args.forcedMarch === true && leg.forcedMarch === true && !(leg.results as Array<{ failed?: boolean }> | undefined)?.some((entry) => entry.failed);
     // Something that finds the party on the road or in camp stops the
     // journey there: the table plays it out before the road goes on.
     // So does a forced march a failed save halted: the players choose there.
@@ -1166,6 +1170,8 @@ function travelStretch(
   travellers: CharacterSheet[],
   sheets: CharacterSheet[],
   sheetsById: Map<string, CharacterSheet>,
+  // A later day of a forced march the players chose (travelDays).
+  chosen = false,
 ): ToolResult {
   // Aboard a vessel the party makes her speed, with no fast-pace penalty
   // and no slow-pace stealth (SRD 5.1, Mounts and Vehicles): her pace is a
@@ -1208,7 +1214,7 @@ function travelStretch(
   // Asked before the water is set, so a refused leg moves nothing: its
   // ration stayed on the clock though the refusal said nothing had moved,
   // and "plenty" on a leg that never happened cleared a shortage.
-  const asked = unaskedForcedMarch(campaign.id, turn, args, travellers, before, legHours, leg.minutes);
+  const asked = chosen ? null : unaskedForcedMarch(campaign.id, turn, args, travellers, before, legHours, leg.minutes);
   if (asked) {
     return asked;
   }
