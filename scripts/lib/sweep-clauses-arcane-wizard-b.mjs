@@ -666,14 +666,13 @@ export function probes(rig, shared) {
       assert.equal(read.ok, true, read.error);
       assert.deepEqual([read.result.spellCast, read.result.spellLevel, read.result.attackBonus, budget().actionUsed], ["Scorching Ray", 3, 7, true], "[spell, level it is cast at, the scroll's attack bonus, the action]");
       assert.equal(scrolls().length, 0, "the scroll is used up as it is read");
-      // Four rays at 3rd level, where its own 2nd gives three.
-      let rays = 0;
-      for (let ray = 0; ray < 5; ray += 1) {
-        const shot = await call("pc_attack", { characterId: who.id, targetEnemyId: foe2.id, spell: "Scorching Ray" }, [15, 3, 3]);
-        if (!shot.ok) break;
-        rays += 1;
-      }
-      assert.equal(rays, 4, "rays of a Scorching Ray read from the scrivener's scroll");
+      // Four rays at 3rd level, where its own 2nd gives three: one call throws them all
+      // (src/lib/dm/attack-rest.ts), and none is left for a second.
+      const ray = () => call("pc_attack", { characterId: who.id, targetEnemyId: foe2.id, spell: "Scorching Ray" }, Array(4).fill([15, 3, 3]).flat());
+      const shot = await ray();
+      assert.equal(shot.ok, true, shot.error);
+      assert.equal(shot.result.attacks?.length, 4, `rays of a Scorching Ray read from the scrivener's scroll: ${show(shot).slice(0, 300)}`);
+      assert.equal((await ray()).ok, false, "a fifth ray");
       assert.equal(JSON.stringify(sheet(who).spellcasting.slots), slots, "no spell slot of the reader's is spent");
       void enemy;
       // A scroll left unread vanishes when the wizard finishes a long rest.
