@@ -45,6 +45,13 @@ const post = async (body) => {
   const response = await admin.POST(new Request("http://x/api/admin/world", { method: "POST", body: JSON.stringify(body) }));
   return { status: response.status, body: await response.json() };
 };
+// A line said at a table, as play leaves it.
+const say = (campaignId, seq, content, at, author = "dm", id = randomUUID()) => {
+  getDatabase()
+    .prepare(`INSERT INTO campaign_messages (id, campaign_id, seq, author_type, content, created_at) VALUES (?, ?, ?, ?, ?, ?)`)
+    .run(id, campaignId, seq, author, content, at);
+  return id;
+};
 const view = async () => (await admin.GET()).json();
 const hashOf = (token) => createHash("sha256").update(token).digest("hex");
 
@@ -57,9 +64,8 @@ async function runSender() {
   const owner = createUser("kaleb", await hashPassword("first-password"), { isAdmin: true });
   const friend = createUser("friend", await hashPassword("friend-password"));
   const table = createCampaign(owner.id, { title: "The Hollow Crown", ...settings });
-  getDatabase()
-    .prepare(`INSERT INTO campaign_messages (id, campaign_id, seq, author_type, content, created_at) VALUES (?, ?, 1, 'dm', ?, ?)`)
-    .run(randomUUID(), table.id, "The secret door creaks open.", new Date().toISOString());
+  const said = say(table.id, 1, "The secret door creaks open.", "2026-12-20T20:00:00.000Z");
+  say(table.id, 2, "The world was restarted.", "2026-12-24T09:00:00.000Z", "system");
   getDatabase()
     .prepare(`INSERT INTO app_settings (key, value_json, updated_at) VALUES ('global_config', ?, ?)`)
     .run(JSON.stringify({ text: { customApiKey: "sk-live-123" } }), new Date().toISOString());
@@ -96,6 +102,8 @@ async function runSender() {
     ready: {
       port: server.address().port,
       code: table.inviteCode,
+      tableId: table.id,
+      said,
       instanceId: getInstanceId(),
       friendToken,
       ownerToken,
@@ -235,13 +243,40 @@ async function runReceiver() {
     network.asked = [];
     const { status, body } = await post({ action: "move-find", code: move.code, origins: [TUNNEL] });
     assert.equal(status, 200);
-    assert.deepEqual(network.asked, [TUNNEL, LAN]);
+    assert.deepEqual(network.asked, [TUNNEL, LAN, LAN], "and compares the two worlds over it");
     assert.equal(body.found.nearby, true);
     assert.equal(body.found.owner, "kaleb");
     assert.equal(body.found.counts.users, 2);
-    assert.deepEqual(body.found.replaces, { campaigns: 1 });
+    assert.equal(body.found.lastPlayed, "2026-12-20T20:00:00.000Z", "housekeeping is not play");
+    assert.deepEqual(body.found.replaces, { campaigns: 1, onlyHere: 1, ahead: [] });
     assert.equal(body.found.tableSecrets, undefined, "the page is never shown them");
     network.found = body.found;
+  });
+
+  await test("play on this device that the coming world lacks is named before it is replaced", async () => {
+    const db = getDatabase();
+    // A copy of the campaign an earlier move left here.
+    const mine = createCampaign(me.id, { title: "The Hollow Crown", ...settings });
+    db.pragma("foreign_keys = OFF");
+    db.prepare(`UPDATE campaigns SET id = ? WHERE id = ?`).run(old.tableId, mine.id);
+    db.prepare(`UPDATE campaign_members SET campaign_id = ? WHERE campaign_id = ?`).run(old.tableId, mine.id);
+    db.pragma("foreign_keys = ON");
+    const replaces = async () => (await post({ action: "move-find", code: move.code, origins: [LAN] })).body.found.replaces;
+    assert.deepEqual(await replaces(), { campaigns: 2, onlyHere: 1, ahead: [] }, "never played here");
+
+    say(old.tableId, 1, "The secret door creaks open.", "2026-12-20T20:00:00.000Z", "dm", old.said);
+    say(old.tableId, 2, "The world was restarted.", "2026-12-27T09:00:00.000Z", "system");
+    assert.deepEqual((await replaces()).ahead, [], "an older copy, only opened since");
+
+    // Played on both: here before the other device's last evening, so its
+    // date alone would hide it.
+    say(old.tableId, 3, "I search the crypt.", "2026-12-19T20:00:00.000Z", "player");
+    assert.deepEqual((await replaces()).ahead, [{ title: "The Hollow Crown", lastPlayed: "2026-12-19T20:00:00.000Z" }]);
+
+    // An answer that cannot be read is not "nothing is lost".
+    assert.equal(logic.readStandings(["held"], [{ id: "a", last: null }, { id: "b", last: null }]), null);
+    assert.equal(logic.readStandings(["fine"], [{ id: "a", last: null }]), null);
+    network.found = (await post({ action: "move-find", code: move.code, origins: [LAN] })).body.found;
   });
 
   await test("a download picks up where a dropped connection left it", async () => {

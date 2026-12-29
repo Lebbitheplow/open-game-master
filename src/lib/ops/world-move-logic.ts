@@ -34,6 +34,8 @@ export type MoveDetails = {
   serverVersion: string;
   createdAt: string;
   owner: string;
+  // When somebody last played in it, "" for a world nobody has yet.
+  lastPlayed: string;
   counts: MoveCounts;
   // The old device's addresses on its own network, tried before the tunnel.
   lanOrigins: string[];
@@ -145,6 +147,7 @@ export function openDetails(key: Buffer, sealed: unknown): MoveDetails | null {
       serverVersion: text(raw.serverVersion, 40),
       createdAt: text(raw.createdAt, 40),
       owner: text(raw.owner, 80),
+      lastPlayed: text(raw.lastPlayed, 40),
       counts: {
         campaigns: count(raw.counts?.campaigns),
         users: count(raw.counts?.users),
@@ -167,6 +170,21 @@ export function cleanTableSecrets(raw: unknown): Record<string, string> {
     if (/^[A-HJ-NP-Z2-9]{4,12}$/.test(code) && typeof secret === "string" && /^[\x21-\x7e]{16,128}$/.test(secret)) kept[code] = secret;
   }
   return kept;
+}
+
+// A campaign as the new device has it, for the old one to compare: `last` is
+// the newest thing played in it there, null when nothing has been.
+export type CampaignMark = { id: string; last: string | null };
+
+// What the old device's world makes of such a campaign: it is not in it, it
+// has everything played there, or it lacks some of that.
+export type CampaignStanding = "absent" | "held" | "lacking";
+
+// `null` for an answer that leaves a campaign out: not knowing is never
+// taken for "nothing is lost".
+export function readStandings(raw: unknown, marks: readonly CampaignMark[]): CampaignStanding[] | null {
+  if (!Array.isArray(raw) || raw.length !== marks.length) return null;
+  return raw.every((entry) => entry === "absent" || entry === "held" || entry === "lacking") ? raw : null;
 }
 
 // http on a private IPv4 address: the only plain address a move is fetched

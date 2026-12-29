@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { moveAnswered, moveHello, servedMove } from "@/lib/ops/world-move";
+import { compareCampaigns, moveAnswered, moveHello, servedMove } from "@/lib/ops/world-move";
 import { WorldArchiveError } from "@/lib/ops/world-archive";
 import { requestT } from "@/lib/request-locale";
 import { isDeviceWorld } from "@/lib/server-env";
@@ -7,7 +7,15 @@ import { isDeviceWorld } from "@/lib/server-env";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const answerSchema = z.object({ action: z.enum(["done", "release"]) });
+const answerSchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("done") }),
+  z.object({ action: z.literal("release") }),
+  // The campaigns the new device already has, before anything is replaced.
+  z.object({
+    action: z.literal("compare"),
+    campaigns: z.array(z.object({ id: z.string().max(100), last: z.string().max(100).nullable() })).max(200),
+  }),
+]);
 
 // The old device's side of a move to another device
 // (src/lib/ops/world-move.ts), asked by the new device's own server. There
@@ -29,6 +37,7 @@ export async function POST(request: Request) {
   if (!move.ok) return Response.json({ error: move.error }, { status: move.status });
   const parsed = answerSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: requestT(request)("Unknown action.") }, { status: 400 });
+  if (parsed.data.action === "compare") return Response.json({ standings: compareCampaigns(parsed.data.campaigns) });
   try {
     moveAnswered(move, parsed.data.action);
     return Response.json({ ok: true });

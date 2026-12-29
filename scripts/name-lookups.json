@@ -3108,6 +3108,7 @@
     "lib/ops/world-archive.ts#whole-single": [["key",1,"paths, job names"]],
     "lib/ops/world-move-logic.ts#partial": [["key",5,"a move code's letters, a room code, a digest and a device's address: no record's name"]],
     "lib/ops/world-move.ts#partial": [["key",1,"the scheme of a device's address"]],
+    "lib/ops/world-move.ts#first": [["key",1,"the campaign played last, by date"]],
     "lib/ops/world-move.ts#whole-single": [["key",2,"the received archive's file name"]],
     "lib/overworld/azgaar.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["key",3,"map file properties, terrain codes, generator role defaults, Azgaar route group ids"]],
     "lib/overworld/azgaar-json.ts#partial": [["key",3,"the generator's file read by its own field names, a route's group ids and a \"#rrggbb\" colour: no record a text names"]],

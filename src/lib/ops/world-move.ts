@@ -30,10 +30,13 @@ import {
   openFrame,
   parseMoveCode,
   proofMatches,
+  readStandings,
   sealDetails,
   sealFrame,
   sealedBytesFrom,
   sealedFrameBytes,
+  type CampaignMark,
+  type CampaignStanding,
   type MoveDetails,
   type MoveKeys,
 } from "@/lib/ops/world-move-logic";
@@ -110,6 +113,39 @@ declare global {
   var __odmMoveWrong: { from: number; count: number } | undefined;
 }
 
+// ---------- what has been played ----------
+
+// Play is what people and the storyteller said. A system line can be the
+// world's own housekeeping, as when it starts again.
+const PLAYED = `author_type IN ('player', 'dm')`;
+
+type PlayedCampaign = CampaignMark & { title: string; at: string };
+
+function playedCampaigns(): PlayedCampaign[] {
+  return getDatabase()
+    .prepare(
+      `SELECT c.id, c.title, m.id AS last, COALESCE(m.created_at, '') AS at
+       FROM campaigns c LEFT JOIN campaign_messages m
+         ON m.campaign_id = c.id
+         AND m.seq = (SELECT MAX(seq) FROM campaign_messages WHERE campaign_id = c.id AND ${PLAYED})
+       ORDER BY at DESC, c.id`,
+    )
+    .all() as PlayedCampaign[];
+}
+
+// The old device's answer about the new one's campaigns. Two copies of one
+// world can both have been played, so the later date settles nothing: what
+// counts is whether the last thing played there is in the world here.
+export function compareCampaigns(marks: readonly CampaignMark[]): CampaignStanding[] {
+  const db = getDatabase();
+  const known = db.prepare(`SELECT 1 FROM campaigns WHERE id = ?`);
+  const holds = db.prepare(`SELECT 1 FROM campaign_messages WHERE campaign_id = ? AND id = ?`);
+  return marks.map(({ id, last }) => {
+    if (!known.get(id)) return "absent";
+    return last === null || holds.get(id, last) ? "held" : "lacking";
+  });
+}
+
 // ---------- the old device ----------
 
 function waiting(offer: Offer): boolean {
@@ -183,6 +219,7 @@ async function pack(offer: Offer): Promise<void> {
     serverVersion: currentBuild().version,
     createdAt: nowIso(),
     owner: ownerOf(getDatabase())?.username ?? "",
+    lastPlayed: playedCampaigns()[0]?.at ?? "",
     counts: packed.counts,
     lanOrigins: offer.lanOrigins,
     tableSecrets: offer.tableSecrets,
@@ -343,6 +380,7 @@ export function moveAnswered(served: Extract<Served, { ok: true }>, action: "don
 
 // ---------- the new device ----------
 
+const UNREACHABLE = "Could not reach the other device. Keep its app open on the code, check that both devices are online, then try again.";
 const HELLO_TIMEOUT_MS = 10_000;
 const LAN_TIMEOUT_MS = 2_500;
 const STALL_MS = 30_000;
@@ -383,12 +421,51 @@ export async function moveLookup(rawCode: unknown): Promise<string> {
   return (await deriveMoveKeys(code)).lookup;
 }
 
-export type FoundMove = Pick<MoveDetails, "bytes" | "serverVersion" | "createdAt" | "owner" | "counts"> & {
+export type FoundMove = Pick<MoveDetails, "bytes" | "serverVersion" | "createdAt" | "owner" | "lastPlayed" | "counts"> & {
   name: string;
   nearby: boolean;
-  // What this device's own world holds now, which the move replaces.
-  replaces: { campaigns: number };
+  // What this device's own world holds now, which the move replaces: all its
+  // campaigns, those that are nowhere else (onlyHere), and those the coming
+  // world has too but without what was last played here (ahead).
+  replaces: { campaigns: number; onlyHere: number; ahead: { title: string; lastPlayed: string }[] };
 };
+
+const COMPARED_AT_ONCE = 200;
+
+async function askStandings(origins: readonly string[], keys: MoveKeys, marks: readonly CampaignMark[]): Promise<CampaignStanding[]> {
+  const standings: CampaignStanding[] = [];
+  for (let from = 0; from < marks.length; from += COMPARED_AT_ONCE) {
+    const part = marks.slice(from, from + COMPARED_AT_ONCE);
+    let answer: CampaignStanding[] | null = null;
+    for (const origin of origins) {
+      const response = await fetch(`${origin}/api/world-move`, {
+        method: "POST",
+        headers: { ...moveHeaders(keys), "content-type": "application/json" },
+        body: JSON.stringify({ action: "compare", campaigns: part }),
+        redirect: "error",
+        signal: AbortSignal.timeout(HELLO_TIMEOUT_MS),
+      }).catch(() => null);
+      if (!response?.ok) continue;
+      const body = (await response.json().catch(() => null)) as { standings?: unknown } | null;
+      answer = readStandings(body?.standings, part);
+      if (answer) break;
+    }
+    // Never guessed: the person decides on it what is replaced.
+    if (!answer) throw new WorldArchiveError(UNREACHABLE, 502);
+    standings.push(...answer);
+  }
+  return standings;
+}
+
+async function whatItReplaces(origins: readonly string[], keys: MoveKeys): Promise<FoundMove["replaces"]> {
+  const ours = playedCampaigns();
+  const standings = await askStandings(origins, keys, ours.map(({ id, last }) => ({ id, last })));
+  return {
+    campaigns: ours.length,
+    onlyHere: standings.filter((standing) => standing === "absent").length,
+    ahead: ours.filter((_, index) => standings[index] === "lacking").map(({ title, at }) => ({ title, lastPlayed: at })),
+  };
+}
 
 // Asks the old device what its world holds. `origins` are where the app was
 // told it may be: the code's address in the registry, or those in the QR.
@@ -415,10 +492,7 @@ export async function findWorldMove(input: { code: unknown; origins: unknown }):
     }
   }
   if (!details) {
-    throw (
-      refused ??
-      new WorldArchiveError("Could not reach the other device. Keep its app open on the code, check that both devices are online, then try again.", 502)
-    );
+    throw refused ?? new WorldArchiveError(UNREACHABLE, 502);
   }
   // The registry only knows the tunnel; the old device says where it is on
   // its own network, which may be this one too.
@@ -440,10 +514,10 @@ export async function findWorldMove(input: { code: unknown; origins: unknown }):
   if ((await freeBytes(worldTransferDir())) < need) {
     throw new WorldArchiveError(`This world needs about ${Math.ceil(need / 1024 ** 2)} MB free on this device.`, 507);
   }
+  const replaces = await whatItReplaces(origins, keys);
   const name = `import-${randomBytes(8).toString("hex")}.tar.gz`;
   globalThis.__odmMoveReceive?.stop.abort();
   globalThis.__odmMoveReceive = { code, keys, origins, details, name, stop: new AbortController() };
-  const row = getDatabase().prepare(`SELECT COUNT(*) AS n FROM campaigns`).get() as { n: number };
   return {
     name,
     nearby: isLanOrigin(origins[0]),
@@ -451,8 +525,9 @@ export async function findWorldMove(input: { code: unknown; origins: unknown }):
     serverVersion: details.serverVersion,
     createdAt: details.createdAt,
     owner: details.owner,
+    lastPlayed: details.lastPlayed,
     counts: details.counts,
-    replaces: { campaigns: Number(row.n) || 0 },
+    replaces,
   };
 }
 
