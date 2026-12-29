@@ -187,6 +187,7 @@ import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds, resetRoundBu
 import { tilesApart } from "@/lib/dm/board-reach";
 
 import { initLegendaryPools } from "@/lib/dm/legendary-tools";
+import { LEGENDARY_NOTE, legendaryOfferLine, openLegendaryOffer, spendLegendaryLeft } from "@/lib/dm/legendary-offer";
 import { settleLegendaryFollowUp } from "@/lib/dm/legendary-purchase";
 import { lairCountPassed } from "@/lib/dm/legendary-logic";
 import { publishTitleCard } from "@/lib/dm/scene-state";
@@ -1522,6 +1523,7 @@ function handleEndTurn(
   const nextRound = encounter.round + (wraps ? 1 : 0);
   const cue = turn.actor === "ai" ? ` ${ENEMY_TURNS_CUE}` : "";
   const one = names.length === 1;
+  const legendary = turn.actor === "ai" ? legendaryOfferLine(now) : null;
   const enemiesLine = !names.length
     ? ""
     : wraps
@@ -1535,7 +1537,7 @@ function handleEndTurn(
     ...(acting.length
       ? { enemiesToAct: acting.map((enemy) => ({ enemyId: enemy.id, name: enemy.displayName, ...(handedAllies.has(enemy.id) ? { ally: true } : {}) })) }
       : {}),
-    note: `${sheet.name}'s turn is over.${dyingNote(advanced.dyingPassed)}${enemiesLine}${turn.actor === "ai" ? alliesHandedLine(acting.filter((enemy) => handedAllies.has(enemy.id)).map((enemy) => enemy.displayName)) : ""}${wraps && names.length ? "" : ` It is now ${next?.name}'s turn (round ${nextRound}).`}`,
+    note: `${sheet.name}'s turn is over.${dyingNote(advanced.dyingPassed)}${legendary ? ` ${legendary}` : ""}${enemiesLine}${turn.actor === "ai" ? alliesHandedLine(acting.filter((enemy) => handedAllies.has(enemy.id)).map((enemy) => enemy.displayName)) : ""}${wraps && names.length ? "" : ` It is now ${next?.name}'s turn (round ${nextRound}).`}`,
   };
 }
 
@@ -2292,6 +2294,10 @@ function advancePointer(
   } else if (!options?.chained) {
     delete encounter.legendary.lairDue;
   }
+  // Read before the turns now starting give the legendary actions back.
+  if (!options?.chained) {
+    openLegendaryOffer(encounter, enemiesById.values(), leaving, handedOut);
+  }
   encounter.turnIndex = next.turnIndex;
   // The action economy belongs to whoever was acting; the next combatant
   // starts clean (src/lib/dm/action-budget.ts). What the turn that is ending
@@ -2786,6 +2792,16 @@ export function autoActSkippedEnemies(
   return rest;
 }
 
+// What the GM left of the legendary actions a hero's turn's end offered
+// (legendary-offer.ts), played and said to the table. A person at the console
+// takes them from their Hand's cards; "play the rest for me" plays them here.
+function playLegendaryLeft(campaign: Campaign, turn: DmTurn) {
+  const sheets = fieldedSheets(campaign);
+  for (const line of spendLegendaryLeft(campaign, turn, sheets, new Map(sheets.map((sheet) => [sheet.id, sheet])))) {
+    tableNote(campaign, `${LEGENDARY_NOTE} ${line}`, "cue-battle");
+  }
+}
+
 function postSkippedNote(campaign: Campaign, turn: DmTurn, notes: string[], play: boolean) {
   if (!notes.length) {
     return;
@@ -2878,6 +2894,14 @@ function advanceAfterNarration(campaign: Campaign, turn?: DmTurn) {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter || !encounter.orderReady || encounter.id !== combat.encounterId) {
     return;
+  }
+  // The legendary actions offered as the last hero's turn ended and not
+  // taken come first: that turn's end is before anyone else's.
+  if (turn) {
+    playLegendaryLeft(campaign, turn);
+    if (!refreshFight(campaign, encounter)) {
+      return;
+    }
   }
   // The enemies a pass outside this turn left due, which the model may have
   // played: the backstop plays the rest, and the turn they held up begins.
@@ -3048,6 +3072,8 @@ function followTurn(campaign: Campaign, turn?: DmTurn) {
   if (wakeForNextTurn(campaign) || !turn) {
     return;
   }
+  // Nobody is woken to be offered the legendary action this pass opened.
+  playLegendaryLeft(campaign, turn);
   const encounter = getActiveEncounter(campaign.id);
   if (encounter && enemiesDue(encounter).length) {
     playEnemiesDue(campaign, turn);
@@ -3642,6 +3668,12 @@ export function handOnEnemyTurns(campaign: Campaign, turn: DmTurn, play: boolean
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter || !encounter.orderReady) {
     return "No fight is running.";
+  }
+  if (play) {
+    playLegendaryLeft(campaign, turn);
+    if (!refreshFight(campaign, encounter)) {
+      return null;
+    }
   }
   const due = encounter.legendary.due ?? [];
   delete encounter.legendary.due;

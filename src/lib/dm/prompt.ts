@@ -249,6 +249,7 @@ export type DmEncounterState = {
   // A lair fight's printed options, numbered as lair_action takes them
   // (src/lib/dm/legendary-tools.ts); absent when the lair prints none.
   lairOptions?: string[];
+  legendaryOffer?: string;
   enemies: Array<{
     enemyId: string;
     name: string;
@@ -1539,6 +1540,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       }
       if (encounter.lairOptions) {
         lines.push(`Lair options (lair_action by number): ${encounter.lairOptions.join(" ")}`);
+      }
+      if (encounter.legendaryOffer) {
+        lines.push(encounter.legendaryOffer);
       }
       // Their turns come first: asking the current character's player now
       // would leave them to the backstop.

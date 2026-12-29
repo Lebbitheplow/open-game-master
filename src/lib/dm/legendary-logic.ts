@@ -148,7 +148,17 @@ export type LegendaryState = {
   // openAfterAmbush): each has no reaction to an attack made before their
   // own lost turn (can-act.ts isSurprised). Cleared as round 2 turns over.
   ambushed?: string[];
+  // A hero's turn just ended and these creatures may answer it with a
+  // legendary action (legendary-offer.ts): the GM is offered it, and the
+  // server spends what the GM leaves.
+  offer?: LegendaryOffer;
 };
+
+// `after`: whose turn ended. `ids`: who may still take one. `used`: who took
+// one at this end of a turn. `spare`: a creature whose own turn comes next,
+// with the actions it had left of the round now over: SRD 5.1 gives them back
+// at the start of its turn, and the hero's turn ended before that.
+export type LegendaryOffer = { after: string; ids: string[]; used?: string[]; spare?: Record<string, number> };
 
 export type LegendaryPurchaseRecord = {
   action: string;
@@ -271,6 +281,25 @@ export function normalizeLegendaryState(raw: unknown): LegendaryState {
       ? { endedTurn: record.endedTurn as TurnBudget }
       : {}),
     ...(stringList(record.ambushed).length ? { ambushed: stringList(record.ambushed) } : {}),
+    ...offerOf(record.offer),
+  };
+}
+
+function offerOf(raw: unknown): { offer?: LegendaryOffer } {
+  const offer = (raw && typeof raw === "object" ? raw : null) as Record<string, unknown> | null;
+  if (!offer || typeof offer.after !== "string") {
+    return {};
+  }
+  const spare = Object.fromEntries(
+    Object.entries((offer.spare && typeof offer.spare === "object" ? offer.spare : {}) as Record<string, unknown>).flatMap(([id, left]) => (Number(left) > 0 ? [[id, Number(left)]] : [])),
+  );
+  return {
+    offer: {
+      after: offer.after,
+      ids: stringList(offer.ids),
+      ...(stringList(offer.used).length ? { used: stringList(offer.used) } : {}),
+      ...(Object.keys(spare).length ? { spare } : {}),
+    },
   };
 }
 
@@ -474,13 +503,20 @@ export function legendaryOpening(
     round: number;
     onPointer: boolean;
     actedThisRound: boolean;
-    legendary: Pick<LegendaryState, "acted" | "opportunities" | "handoff" | "due">;
+    legendary: Pick<LegendaryState, "acted" | "opportunities" | "handoff" | "due" | "offer">;
   },
   enemy: { id: string; displayName: string },
-): { key: string; taken: string[]; refusal: ToolError | null } {
+): { key: string; taken: string[]; refusal: ToolError | null; spare?: number } {
   const begun = Boolean(moment.legendary.handoff?.enemyIds.includes(enemy.id) || moment.legendary.due?.includes(enemy.id));
   const acted = moment.legendary.acted?.round === moment.round ? moment.legendary.acted.ids : [];
   const running = begun && moment.actedThisRound && acted.at(-1) === enemy.id;
+  // The hero's turn that ended just before its own is another creature's too:
+  // with one or two heroes at the table that end is most of a round's chances,
+  // and it was refused as the creature's own turn.
+  const spare = begun && !moment.actedThisRound && moment.legendary.offer?.ids.includes(enemy.id) ? moment.legendary.offer.spare?.[enemy.id] : undefined;
+  if (spare) {
+    return { key: legendaryMomentKey(moment.turn, moment.round, moment.legendary), taken: [], refusal: null, spare };
+  }
   if (moment.onPointer || (begun && !moment.actedThisRound) || running) {
     return {
       key: "",
@@ -506,6 +542,11 @@ export function legendaryOpening(
     };
   }
   return { key, taken, refusal: null };
+}
+
+// The offer once this creature has taken its action at that turn's end.
+export function offerTaken(offer: LegendaryOffer | undefined, enemyId: string): LegendaryOffer | undefined {
+  return offer?.ids.includes(enemyId) ? { ...offer, ids: offer.ids.filter((id) => id !== enemyId), used: [...(offer.used ?? []), enemyId] } : offer;
 }
 
 export function spendResistance(pool: LegendaryPool): LegendaryPool | null {

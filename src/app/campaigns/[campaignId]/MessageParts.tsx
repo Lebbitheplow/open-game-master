@@ -389,6 +389,7 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   out = out.replace(/Skipped enemy turns resolve automatically:/g, () =>
     t("Skipped enemy turns resolve automatically:"),
   );
+  out = out.replace(/^Legendary action:/, () => t("Legendary action:"));
   // Death saves (src/lib/dm/death.ts)
   out = out.replace(
     /([^.\s\n][^.\n]*?) death save: rolled (\d+), (natural 20|success|failure)(?: \(([^)]+)\))?\./g,
