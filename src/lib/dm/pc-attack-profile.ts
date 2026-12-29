@@ -98,6 +98,17 @@ export type BuiltAttack = {
   weaponSpell?: string;
 };
 
+function weaponsCarried(sheet: CharacterSheet): string[] {
+  return sheet.equipment.filter((item) => !resolveAttackWeapon([item], [], undefined).unarmed).map((item) => item.name);
+}
+
+// A weapon on nobody's back, and the ones that are there. The same words
+// answer the tool's call and the player's card (intent-check.ts).
+export function notCarriedLine(sheet: CharacterSheet, weapon: string): string {
+  const weapons = weaponsCarried(sheet);
+  return `${sheet.name} carries no ${weapon}. ${weapons.length ? `Their weapons: ${weapons.join(", ")}.` : "They carry no weapon."}`;
+}
+
 export function buildAttackProfile(
   campaignId: string,
   sheet: CharacterSheet,
@@ -461,10 +472,7 @@ export function buildAttackProfile(
       improvised: args.improvised === true,
     });
     if (resolved.carried === false) {
-      const weapons = sheet.equipment
-        .filter((item) => !resolveAttackWeapon([item], [], undefined).unarmed)
-        .map((item) => item.name);
-      const carried = weapons.length ? `Their weapons: ${weapons.join(", ")}.` : "They carry no weapon.";
+      const weapons = weaponsCarried(sheet);
       // A weapon of the table on nobody's back is the game's no; a name that
       // is no weapon at all is the call's mistake, resent with improvised.
       const alike = resolved.srd ? sheet.equipment.filter((item) => matchWeapon(item) === resolved.srd).map((item) => item.name) : [];
@@ -473,7 +481,7 @@ export function buildAttackProfile(
       }
       if (resolved.srd || resolved.gear) {
         return {
-          error: `${sheet.name} carries no ${resolved.displayName}. ${carried} They attack with one of those, with an unarmed strike, or with an object they pick up (improvised true).`,
+          error: `${notCarriedLine(sheet, resolved.displayName)} They attack with one of those, with an unarmed strike, or with an object they pick up (improvised true).`,
           refused: "rules",
         };
       }
