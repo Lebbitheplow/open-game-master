@@ -130,7 +130,8 @@ export function useWorld(campaignId: string) {
         if (response.status === 409 && Array.isArray(payload.conflicts)) return { ...payload, conflicted: true } as Record<string, unknown>;
         return null;
       }
-      if (init.method && init.method !== "GET") answered.current += 1;
+      // A request that names no method only reads.
+      if (init.method) answered.current += 1;
       return payload as Record<string, unknown>;
     } catch {
       setError("The server could not be reached.");
