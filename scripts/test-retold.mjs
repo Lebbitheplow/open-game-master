@@ -73,4 +73,35 @@ check("a cry taken up, a line retold in other words and somebody else's line are
   }
 });
 
+// Full arc run 2026-12-28: what a cut line left standing.
+check("a line goes with what only led into it, and never leaves a sentence with nobody in it", () => {
+  const counts = `Isk's voice carries over the ranks in the hard wind: "I counted four stones behind us. Now I count three." He keeps counting, and keeps saying it. The column hears it, and the pack-beasts hear it, and the silence after it is worse than any alarm.`;
+  assert.equal(
+    withoutEchoedLines([counts], [`"I counted four stones behind us. Now I count three." I call it out loud to the whole column, and I keep counting. "Three. Who else sees three?"`])[0],
+    "Isk's voice carries over the ranks in the hard wind. He keeps counting, and keeps saying it. The column hears it, and the pack-beasts hear it, and the silence after it is worse than any alarm.",
+  );
+  const tag = `Ode turns the supply tag over once more in the channel-light and reads the date aloud again, and her voice is quieter than it was in the depot — "Supply for the re-cut, three days before the Third went dark. So the Compact knew. I'm billing somebody for that." She does not say who, and she does not have to: the tag names the work.`;
+  assert.equal(
+    withoutEchoedLines([tag], [`"Supply for the re-cut, three days before the Third went dark. So the Compact knew. I'm billing somebody for that."`])[0],
+    "Ode turns the supply tag over once more in the channel-light and reads the date aloud again, and her voice is quieter than it was in the depot. She does not say who, and she does not have to: the tag names the work.",
+  );
+});
+
+const QUILL = `"Then we take her home to her orchard, and after that Quill wants to show me the tenth step. She says there always was one."`;
+check("the sentence that only says who speaks goes with the line (Isk says the quiet part plainly.)", () => {
+  const reply = `The keeper wraps the jar in cloth and will not take a coin for it. Outside the light is going off the steps, one by one, and the bell on the ninth gives its evening note.\n\nIsk says the quiet part plainly. "Then we take her home to her orchard. And after that, Quill wants to show me the tenth step. She says there always was one."`;
+  assert.deepEqual(withoutEchoedLines([reply], [QUILL]), ["The keeper wraps the jar in cloth and will not take a coin for it. Outside the light is going off the steps, one by one, and the bell on the ninth gives its evening note."]);
+});
+
+check("both halves of a line its tag splits go together", () => {
+  const post = `"I am here. If you have been writing my name for a year, you can say it to my face."`;
+  const reply = `The mirrors turn, one after another, until every one of them holds him.\n\n"You have been writing my name for a year," Sarnivax said. "Say it to my face."`;
+  assert.deepEqual(withoutEchoedLines([reply], [post]), ["The mirrors turn, one after another, until every one of them holds him."]);
+});
+
+check("a line the story leans on stays: nobody else is named", () => {
+  const reply = `The fog parts for a breath.\n\n"I counted four stones behind us. Now I count three." He keeps counting, and the column hears it.`;
+  assert.deepEqual(withoutEchoedLines([reply], [`"I counted four stones behind us. Now I count three."`]), [reply]);
+});
+
 console.log(`retold: ${passed} tests passed`);

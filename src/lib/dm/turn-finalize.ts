@@ -56,6 +56,10 @@ import { getCurrentLocation } from "@/lib/db/locations";
 import { advanceAfterTurn } from "@/lib/dm/encounter-tools";
 import { turnCallHolder } from "@/lib/dm/turn-call";
 import { withoutEchoedLines, withoutRetoldParagraphs } from "@/lib/dm/retold-logic";
+import { withoutRetellings, withQuestionsOnce } from "@/lib/dm/turn-parts-logic";
+import { withoutSpentOffers } from "@/lib/dm/spent-offers-logic";
+import { tagsInPresent, withoutLoneStars } from "@/lib/dm/text-repair-logic";
+import { spentTurn, turnLeft } from "@/lib/dm/turn-left";
 import { withoutWrongTurnCalls } from "@/lib/dm/turn-call-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { fightNames, getActiveEncounter } from "@/lib/db/encounters";
@@ -162,7 +166,11 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   const heldTurn = { names: fighters, holder: turnCallHolder(context.campaign, turn), language: campaignLanguage(campaignId) };
   // Nor a paragraph told again in another tense, nor a player's own line
   // quoted back inside the reply (retold-logic.ts).
-  const narrationParts = withoutRetoldParagraphs(withoutEchoedLines(withoutRepeatedParagraphs(withoutEarlierPassages(
+  // Nor a beat two passages of this turn both told, nor the same question to
+  // the table twice (turn-parts-logic.ts).
+  // Nor a swing or a bonus action offered to a hero who has none left on this
+  // turn (spent-offers-logic.ts). Slips of the pen last (text-repair-logic.ts).
+  const narrationParts = withoutSpentOffers(withQuestionsOnce(withoutRetellings(withoutRetoldParagraphs(withoutEchoedLines(withoutRepeatedParagraphs(withoutEarlierPassages(
     withoutPlayerEchoes(
       tableNarrationParts(
         turn.narrationParts,
@@ -174,7 +182,7 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
       playerLinesSinceDm(campaignId).map((line) => line.content),
     ),
     recentGmNarrations(campaignId),
-  ), recentGmMessages(campaignId)), playerLinesSinceDm(campaignId).map((line) => line.content)), recentGmNarrations(campaignId));
+  ), recentGmMessages(campaignId)), playerLinesSinceDm(campaignId).map((line) => line.content)), recentGmNarrations(campaignId)))), spentTurn(turnLeft(campaignId))).map((part) => tagsInPresent(withoutLoneStars(part), campaignLanguage(campaignId)));
   let content = narrationParts.join("\n\n").trim();
   if (!content) {
     // A refused player action says why instead of the bare fallback line.

@@ -52,6 +52,7 @@ import { renderWorldArcsForPrompt } from "@/lib/dm/world-arc-logic";
 import { renderFactsForPrompt, sceneFacts, type FactLike } from "@/lib/dm/fact-logic";
 import { companionCapabilityCue } from "@/lib/dm/companion-question";
 import { FIGHT_STATE_CUE, MOMENT_INSTRUCTION, RIGHT_NOW_HEADING, splitAtMoment, splitAtNow, splitAtRound, THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_ROUND_HEADING, THIS_TURN_HEADING } from "@/lib/prompt-boundary";
+import { phraseVarietyNote, repeatedPhrase } from "@/lib/dm/text-repair-logic";
 import { closingVarietyNote, repeatedClosing, repeatedSpeech, speechVarietyNote, withoutLineLabels } from "@/lib/dm/narration-tidy-logic";
 import { isNarration, isOocAnswer, saidAloud } from "@/lib/dm/ooc-question";
 import { companionMode } from "@/lib/dm/companion-tools";
@@ -2846,12 +2847,15 @@ export function buildDmMessages(
   // And a line someone keeps saying aloud, with the same note's place: an
   // out-of-character answer is no passage of the story.
   const saidAgain = repeatedSpeech(history.filter(isNarration).map((message) => message.content));
+  // And a phrase the last three replies all told.
+  const refrain = repeatedPhrase(history.filter(isNarration).map((message) => message.content), stopWordsFor(state.campaign.gameSettings?.tableLanguage ?? "english"));
   // And a player who had to declare the same thing again. Not in a fight,
   // where the same attack each round is the game.
   const again = state.encounter ? [] : declaredAgain(history, (id) => sheetsById.get(id)?.name);
   const variety = [
     sameClosing ? closingVarietyNote(sameClosing) : "",
     saidAgain ? speechVarietyNote(saidAgain) : "",
+    refrain ? phraseVarietyNote(refrain) : "",
     again.length ? declaredAgainNote(again) : "",
   ]
     .filter(Boolean)
