@@ -34,14 +34,15 @@ import { interactiveInFlight } from "@/lib/dm/inference-gate";
 import { requestDmMessage, storyRouteKey } from "@/lib/dm/model";
 import { turnRulesMessage } from "@/lib/dm/prompt";
 import { createHash } from "node:crypto";
-import { SNAPSHOT_ACTION_TIMEOUT_MS, askPromptSlots, keepPromptAhead, keepPromptHead, keepsPromptSlots, keepsPromptSnapshots, notePromptReuse, promptHeadKey, readyPromptHead, storySnapshotKey, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
-import { digestsOf, fightRulesOf, forgetTurnsAhead, lastAhead, noteSentAhead, opensOn, readAheadMarks, slotsAhead, storiesSaved, turnParted } from "@/lib/dm/turn-ahead";
+import { REUSED_AT_LEAST_TOKENS, SNAPSHOT_ACTION_TIMEOUT_MS, askPromptSlots, keepPromptAhead, keepPromptHead, keepsPromptSlots, keepsPromptSnapshots, notePromptForgotten, notePromptInReading, notePromptRead, notePromptReuse, promptHeadKey, promptInDoubt, readyPromptHead, storySnapshotKey, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
+import { digestsOf, fightRulesOf, forgetTurnsAhead, noteSentAhead, opensOn, readAheadMarks, slotsAhead, storiesSaved, turnParted } from "@/lib/dm/turn-ahead";
+import { keepStateBuiltAhead } from "@/lib/dm/kept-state";
 import { getDmStatus } from "@/lib/dm/status";
 import { relationshipRosterForPrompt } from "@/lib/dm/relationship-tools";
 import { endpointKind } from "@/lib/dm/sampling-logic";
 import { THIS_FIGHT_HEADING } from "@/lib/prompt-boundary";
 import { hasHumanDm } from "@/lib/dm/viewer";
-import { knownCustomModel, resolveCustomModel, type ChatMessage } from "@/lib/model-client";
+import { countingServer, customBackendIsPaid, knownCustomModel, resolveCustomModel, type ChatMessage } from "@/lib/model-client";
 import { serverEnv } from "@/lib/server-env";
 import type { StorySettings } from "@/lib/types";
 
@@ -302,6 +303,21 @@ export async function askNarratorSlots(settings: StorySettings): Promise<void> {
   }
 }
 
+// Whether a prompt sent ahead may cost the table's host money and save
+// nothing: a public address reached with a key, whose server has shown none
+// of what a llama-server answers, its slots or its window on /props. That is
+// any hosted service the app does not know by name (Groq, DeepSeek, a
+// gateway), and the rules and tools are some 50,000 tokens. Read from what
+// the server answered, never from its name: a llama-server reached through a
+// public address with a key of its own is still read ahead.
+function mayBillForNothing(address: NarratorAddress): boolean {
+  return (
+    customBackendIsPaid(address.baseUrl, address.apiKey ?? "") &&
+    !keepsPromptSlots(address) &&
+    !countingServer(address.baseUrl, address.apiKey ?? "", address.model)
+  );
+}
+
 function warmable(settings: StorySettings, next: NextTurnCall): boolean {
   return narratorKeepsPromptStart(settings) && !next.wordsDecide;
 }
@@ -419,16 +435,13 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
       }
     }, WATCH_MS);
     watch.unref?.();
-    // Whether the state stands as it stood when the table was last read
-    // ahead: this prompt goes on from that one.
-    const before = lastAhead().get(campaignId);
-    const steady = Boolean(prefix && before && before.key === key && opensOn(prefix, before.digests));
     // What the request reads once it is known whether the table has a slot
     // of its own: without one (more tables at play than the server has slots
     // for, or its slots left undriven) the state and the transcript would
     // land wherever the server put them, so only the rules go, as they
     // always did, and only when the narrator does not hold them.
     let sent: ChatMessage[] | null = prefix;
+    let afresh = false;
     entry.done = runInDmJob(control, async () => {
       // A first message read before is restored from its snapshot, and the
       // request below then reads next to nothing. Sent after a turn, the
@@ -440,7 +453,7 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
       const onSlot = slotsAhead().get(campaignId);
       const parted = Boolean(prefix) && !(onSlot && onSlot.key === key && opensOn(prefix ?? [], onSlot.digests));
       slotsAhead().delete(campaignId);
-      const slot = await readyPromptHead(address, campaignId, key, Boolean(prefix) && held, {
+      let slot = await readyPromptHead(address, campaignId, key, Boolean(prefix) && held, {
         ...(onStory ? { story: storySnapshotKey(key, campaignId) } : {}),
         parted,
       });
@@ -456,15 +469,22 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
       while (interactiveInFlight(routeKey) > 0 && !control.controller.signal.aborted && Date.now() < until) {
         await sleep(WATCH_MS);
       }
+      // Replaced or stopped while it waited: it is not sent at all.
+      if (control.controller.signal.aborted) {
+        return null;
+      }
       entry.reading = true;
       const messages = [...(sent ?? [{ role: "system" as const, content: rules }]), { role: "user" as const, content: WAITING_NOTE }];
       if (sent && digests) {
         noteSentAhead(campaignId, digests);
+        // The turn that follows stands on the state this one was built on.
+        afresh = keepStateBuiltAhead(campaignId);
       }
-      return requestDmMessage(
-        settings,
-        messages,
-        {
+      const ask = (onPromptKept?: (tokens: number) => void) => {
+        if (afresh) {
+          notePromptInReading(address, campaignId);
+        }
+        return requestDmMessage(settings, messages, {
           tools: [...tools],
           // The same thinking request a turn's first call makes, so the
           // prompt renders the same.
@@ -477,20 +497,33 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
           ...(sent ? { onDelta: () => {} } : {}),
           meta: { task: "turn_warmup" },
           ...(slot !== undefined ? { slot } : {}),
-        },
-      );
+          ...(onPromptKept ? { onPromptKept } : {}),
+        });
+      };
+      if (!sent || !promptInDoubt(address, campaignId, key)) {
+        return ask();
+      }
+      const tried = await askUntilForgotten(campaignId, control, ask);
+      if (!tried.forgot) {
+        return tried.result;
+      }
+      notePromptForgotten(address, campaignId);
+      slot = await readyPromptHead(address, campaignId, key, true, { parted: true });
+      return ask();
     })
       .then(async (result) => {
         if (result && !result.error) {
           heads().set(campaignId, key);
+          if (afresh) {
+            notePromptRead(address, campaignId, key);
+          }
           if (sent && digests) {
             readAheadMarks().set(campaignId, mark);
             slotsAhead().set(campaignId, { key, digests });
-            lastAhead().set(campaignId, { key, digests });
             const cached = result.usage?.cachedInputTokens;
             notePromptReuse(address, campaignId, cached);
             const read = result.usage?.inputTokens === undefined || cached === undefined ? undefined : result.usage.inputTokens - cached;
-            if ((await keepPromptAhead(address, campaignId, key, { readTokens: read, cachedTokens: cached, fight: fightRulesOf(sent), steady })) === "story") {
+            if ((await keepPromptAhead(address, campaignId, key, { readTokens: read, cachedTokens: cached, fight: fightRulesOf(sent) })) === "story") {
               storiesSaved().set(campaignId, { key, digests });
             }
           } else {
@@ -511,6 +544,36 @@ function sendAhead(campaignId: string, settings: StorySettings, next: NextTurnCa
     warmups().set(campaignId, entry);
   } catch (error) {
     console.warn(`[dm] campaign ${campaignId}: could not send the next turn's warm-up`, error);
+  }
+}
+
+// The first request to a server nobody has seen go back in a prompt yet: when
+// it says it kept nothing, it is stopped there. Its first messages are on its
+// disk, and putting them back takes seconds; read to the end it took 140 (arc
+// run of 2026-12-28, 62,957 tokens), with the players' posts waiting behind it.
+async function askUntilForgotten<T>(campaignId: string, outer: DmJobControl, ask: (onPromptKept: (tokens: number) => void) => Promise<T>): Promise<{ result: T; forgot: boolean }> {
+  const inner = createDmJobControl(campaignId, "work", () => {});
+  const stop = () => inner.controller.abort();
+  // An aborted signal says so to nobody who asks it later.
+  if (outer.controller.signal.aborted) {
+    stop();
+  }
+  outer.controller.signal.addEventListener("abort", stop, { once: true });
+  let said = false;
+  let forgot = false;
+  try {
+    const result = await runInDmJob(inner, () =>
+      ask((tokens) => {
+        if (!said && tokens < REUSED_AT_LEAST_TOKENS) {
+          forgot = true;
+          stop();
+        }
+        said = true;
+      }),
+    );
+    return { result, forgot: forgot && !outer.controller.signal.aborted };
+  } finally {
+    outer.controller.signal.removeEventListener("abort", stop);
   }
 }
 
@@ -583,9 +646,12 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
     // The rest of the next turn's prompt goes only to a server that has
     // shown it keeps a slot for the table (narratorKeepsTableSlot). Any other
     // custom address is sent what it always was: the rules, when they
-    // changed.
+    // changed, unless it may bill for them (mayBillForNothing).
     const build = keepsPromptSlots(address) ? next.prefix : undefined;
     if (sendsNothing || !build) {
+      if (!sendsNothing && mayBillForNothing(address)) {
+        return;
+      }
       sendAhead(campaignId, campaign.settings, next, rules, key, null, sendsNothing);
       return;
     }

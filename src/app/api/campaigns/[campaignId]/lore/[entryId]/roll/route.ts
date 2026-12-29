@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { getLoreEntry } from "@/lib/db/lore";
 import { loreSubject, rerollInline } from "@/lib/db/inline-rolls";
 
@@ -20,7 +20,7 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string; entryId: string }> },
 ) {
   const { campaignId, entryId } = await params;
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

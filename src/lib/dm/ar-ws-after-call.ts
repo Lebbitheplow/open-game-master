@@ -38,24 +38,43 @@ export function afterThisCall(land: Landing): Record<string, unknown> | null {
   return null;
 }
 
+// What is settled at the end of every call, whatever it was: a rule about how
+// the table stands rather than about one tool, so no path has to remember it
+// (concentration-upkeep.ts: a spell nobody is held by any more has ended).
+// `before` reads how things stood as the call began, for a rule about what the
+// call changed.
+type Standing<T> = { before: (campaignId: string) => T; after: (campaignId: string, before: T) => Record<string, unknown> | null };
+const standing: Standing<unknown>[] = [];
+const stood = new WeakMap<object, unknown[]>();
+export function atEveryCallsEnd<T>(rule: Standing<T>): void {
+  standing.push(rule as Standing<unknown>);
+}
+
+// Called by runHeld as the handler starts.
+export function beforeCall(trial: object & { campaignId: string }): void {
+  stood.set(trial, standing.map((rule) => rule.before(trial.campaignId)));
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 // Called by runHeld with its handler's answer: lands what the call left and
-// joins what that answered to the answer.
-export function settleAfterCall<T>(trial: object, result: T): T {
-  const left = waiting.get(trial);
-  if (!left?.length) {
-    return result;
-  }
+// joins what that answered to the answer, then settles what every call ends
+// with. A call that waits on a roll has not happened yet.
+export function settleAfterCall<T>(trial: object & { campaignId: string }, result: T): T {
+  const left = waiting.get(trial) ?? [];
   waiting.delete(trial);
   const landAll = (answer: unknown): unknown => {
     const extra: Record<string, unknown> = {};
     for (const land of left) {
       Object.assign(extra, land() ?? {});
     }
-    return isRecord(answer) ? { ...answer, ...extra } : answer;
+    if (!isRecord(answer) || answer.parked !== true) {
+      const before = stood.get(trial);
+      standing.forEach((rule, index) => Object.assign(extra, before ? (rule.after(trial.campaignId, before[index]) ?? {}) : {}));
+    }
+    return isRecord(answer) && Object.keys(extra).length ? { ...answer, ...extra } : answer;
   };
   // An async handler answers later: what it left lands when it has.
   if (isRecord(result) && typeof (result as { then?: unknown }).then === "function") {

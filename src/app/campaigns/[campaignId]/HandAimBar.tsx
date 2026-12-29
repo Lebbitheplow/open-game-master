@@ -26,6 +26,7 @@ const SHARE_UNIT_KEY: Record<NonNullable<HandCard["shares"]>["unit"], string> = 
   dart: "dart",
   ray: "ray",
   beam: "beam",
+  strike: "strike",
   creature: "creature",
 };
 

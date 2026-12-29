@@ -6,6 +6,7 @@ import {
   FLUX2_VAE,
   MINISTRAL_3B,
   QWEN25_VL_7B,
+  QWEN35_9B,
   QWEN3VL_4B,
   QWEN3VL_8B,
   QWEN_IMAGE_VAE,
@@ -251,7 +252,7 @@ export const MORE_MODELS: readonly ComfyModel[] = [
     maker: "PurpleSmartAI",
     license: "Fair AI Public License 1.0-SD",
     released: "2024-01",
-    blurb: "The SDXL fine-tune for stylised characters; ODM adds its score tags.",
+    blurb: "The SDXL fine-tune for stylised characters; Open Game Master adds its score tags.",
     files: {
       ckpt: checkpointFile(
         ["ponyDiffusionV6XL_v6StartWithThisOne.safetensors"],
@@ -568,6 +569,38 @@ export const MORE_MODELS: readonly ComfyModel[] = [
       negative: "zero",
       latent: "EmptyLatentImage",
       sampler: { kind: "advanced", guider: { node: "BasicGuider" }, sampler: "euler", sigmas: { node: "BasicScheduler", scheduler: "simple", steps: 12 } },
+    },
+  },
+  {
+    // ComfyUI samples it at its official shift of 5 by itself, so the graph
+    // sets none. The template's prompt enhancer is left out like the rest of
+    // the catalog's: the storyteller already writes the prompt.
+    id: "moss_image",
+    label: "MOSS-Image",
+    family: "MOSS-Image",
+    maker: "OpenMOSS",
+    license: "Apache-2.0",
+    released: "2026-10",
+    blurb: "A light 5B model that follows long prompts, 25 steps with a real negative. Needs ComfyUI 0.42 or newer.",
+    files: {
+      unet: diffusionFile(
+        ["moss_image_sft_int8_convrot.safetensors", "moss_image_sft_bf16.safetensors", "moss_image_base_int8_convrot.safetensors", "moss_image_base_bf16.safetensors"],
+        // Not the few-step distillations, which these 25 steps would burn,
+        // nor the LoRAs and adapters some keep beside the model.
+        /moss[-_ ]?image(?!.*(lora|edit|control|dmd|turbo|lightning|step))/i,
+        `${HF}/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_int8_convrot.safetensors`,
+        5.41,
+        "the MOSS-Image model",
+      ),
+      clip: QWEN35_9B,
+      vae: FLUX2_VAE,
+    },
+    graph: {
+      load: { unet: "unet", clip: { node: "CLIPLoader", type: "moss_image", slots: ["clip"] }, vae: "vae" },
+      negative: "text",
+      latent: "EmptyFlux2LatentImage",
+      sampler: { kind: "ksampler", steps: 25, cfg: 2.5, sampler: "er_sde", scheduler: "simple" },
+      multiple: 16,
     },
   },
   {

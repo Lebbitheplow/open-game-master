@@ -18,13 +18,15 @@ import { getEnemy } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
 import type { SaveAbility } from "@/lib/bestiary/statblock";
-import { conditionAuraBeside } from "@/lib/dm/aura";
+import { allyConditionAura } from "@/lib/dm/aura";
+import { petRef } from "@/lib/battlemap/pet-ref";
 import { addConditionInstance, durationArgsFor, type ConditionMeta, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { petrifiedRefusal } from "@/lib/dm/damage-logic";
 import type { EnemyUse } from "@/lib/dm/enemy-casting";
 import { petSaveBlockFor } from "@/lib/dm/pet-save-roll";
-import { canonicalCondition, incomingConditionMeta, MAX_CONDITIONS } from "@/lib/dm/set-condition";
-import { spellConditionMeta } from "@/lib/dm/spell-effects";
+import { canonicalCondition, conditionNameRefusal, incomingConditionMeta, MAX_CONDITIONS } from "@/lib/dm/set-condition";
+import { spellConditionMeta, spellEffectRefusal } from "@/lib/dm/spell-effects";
+import type { ToolResult } from "@/lib/dm/tool-errors";
 import { namesExhaustion } from "@/lib/dm/vitals-logic";
 import { conditionGrantedImmunity } from "@/lib/srd/condition-effect-queries";
 import type { CharacterSheet, SheetPet } from "@/lib/schemas/sheet";
@@ -55,7 +57,7 @@ export function petConditionImmunity(campaign: Campaign, owner: CharacterSheet, 
   if (warded) {
     return `${warded} makes it immune`;
   }
-  const aura = conditionAuraBeside(campaign.id, getSheetById(owner.id) ?? owner, wanted);
+  const aura = allyConditionAura(campaign.id, { id: petRef(owner.id, pet.name) }, wanted);
   return aura ? `${aura} protects it` : null;
 }
 
@@ -94,6 +96,43 @@ export function layPetCondition(campaign: Campaign, owner: CharacterSheet, pet: 
     publishPersisted(campaign.id, "sheet_updated", { sheet: updated });
   }
   return { ok: true, condition: name };
+}
+
+// set_condition and clear_condition with a pet's name where a hero's goes
+// (pet-on-board.ts petInOwnersPlace): a snare that catches the ranger's wolf,
+// a ghoul's touch the story wears off. Both were answered with a list of the
+// heroes, and the wolf stayed as it was.
+type PetConditionArgs = Parameters<typeof incomingConditionMeta>[2] & { condition?: string; magical?: boolean };
+
+export function setPetCondition(campaign: Campaign, turnId: string, owner: CharacterSheet, petName: string, args: PetConditionArgs): ToolResult {
+  const pet = owner.pets.find((entry) => textKey(entry.name) === textKey(petName));
+  const name = canonicalCondition(args.condition ?? "");
+  if (!pet || !name) {
+    return { error: pet ? "set_condition needs a condition name." : `${owner.name} has no pet named ${petName}.`, retry: true };
+  }
+  const refused = conditionNameRefusal(args.condition ?? "") ?? spellEffectRefusal(name, turnId);
+  if (refused) {
+    return refused;
+  }
+  const laid = layPetCondition(campaign, owner, pet, { condition: name, meta: incomingConditionMeta(campaign.id, name, args, { currentHp: pet.hp }), magical: Boolean(args.magical), sourceEnemyId: args.sourceEnemyId });
+  return "error" in laid ? laid : { ok: true, pet: pet.name, condition: laid.condition, conditions: petNow(owner, pet).pet?.conditions ?? [] };
+}
+
+export function clearPetCondition(campaign: Campaign, owner: CharacterSheet, petName: string, condition: string): ToolResult {
+  const now = getSheetById(owner.id) ?? owner;
+  const pet = now.pets.find((entry) => textKey(entry.name) === textKey(petName));
+  const wanted = canonicalCondition(condition);
+  const held = pet?.conditions ?? [];
+  const kept = held.filter((entry) => canonicalCondition(entry) !== wanted);
+  if (!pet || !wanted || kept.length === held.length) {
+    return { error: `${pet?.name ?? petName} is not ${wanted || "under that condition"}.`, retry: true, currentConditions: held };
+  }
+  const conditionMeta = Object.fromEntries(Object.entries((pet.conditionMeta ?? {}) as ConditionMetaMap).filter(([entry]) => kept.includes(entry)));
+  const updated = patchSheet(now.id, { pets: now.pets.map((entry) => (entry === pet ? { ...entry, conditions: kept, conditionMeta } : entry)) });
+  if (updated) {
+    publishPersisted(campaign.id, "sheet_updated", { sheet: updated });
+  }
+  return { ok: true, pet: pet.name, cleared: held.filter((entry) => !kept.includes(entry)).join(", ") };
 }
 
 export type PetLaid = { laid: string[]; refused: string[] };

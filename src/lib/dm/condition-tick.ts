@@ -50,6 +50,7 @@ import { freshDeathTrack } from "@/lib/dm/death-logic";
 import { holdsFeature } from "@/lib/srd/trait-rules";
 import { listEffects, tickEffectRound } from "@/lib/db/active-effects";
 import { rollEffectSaves } from "@/lib/dm/effect-saves";
+import { partyRegenerates } from "@/lib/dm/party-traits";
 import { spellTurnStart } from "@/lib/dm/spell-aura";
 import { zoneTurnStart } from "@/lib/dm/zone-triggers";
 import { violetRayTurnStart } from "@/lib/dm/prismatic-violet";
@@ -341,6 +342,7 @@ export function startTurnConditions(
     endTurnRage(campaign, encounter, combatantIds[0], endedTurn);
   }
   startTurnFeatures(campaign, combatantIds);
+  partyRegenerates(campaign, combatantIds.filter((id) => !held.includes(id)));
   let enemiesChanged = endTurnStartHolds(campaign, encounter.id, new Set(combatantIds.filter((id) => !held.includes(id))));
   // A count that belongs to these turns runs down now: "for 1 minute" from
   // a caster's (or a monster's) turn ends ten of its turns later, where it

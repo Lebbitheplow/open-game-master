@@ -172,12 +172,13 @@ async function flurry(t, choice, faces) {
 
 P["monk.open-hand-technique.push"] = async () => {
   const t = await rig.table();
-  // To hit, the Martial Arts die, then the creature's STR save (+1): a 2 fails.
-  const { foe } = await flurry(t, "push", [15, 3, 2]);
+  // Both strikes are made before the creature is sent out of reach: to hit and
+  // the Martial Arts die twice, then the creature's STR save (+1): a 2 fails.
+  const { foe } = await flurry(t, "push", [15, 3, 15, 3, 2]);
   const at = t.kit.token(foe.id);
   assert.equal(at.x, 9, `the creature that failed its Strength save stands at column ${at.x}, not 15 feet further off (9)`);
   const t2 = await rig.table();
-  const kept = await flurry(t2, "push", [15, 3, 19]);
+  const kept = await flurry(t2, "push", [15, 3, 15, 3, 19]);
   assert.equal(t2.kit.token(kept.foe.id).x, 6, "a creature that made its Strength save was pushed");
 };
 

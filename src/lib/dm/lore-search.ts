@@ -12,6 +12,7 @@ import { hasWorldDoc, worldView } from "@/lib/db/world-forge";
 import { listPrepCards } from "@/lib/db/prep-cards";
 import { getCampaignById } from "@/lib/db/campaigns";
 import { bestPassage } from "@/lib/dm/passage";
+import { isTurnNote } from "@/lib/dm/turn-notes";
 import { placementOf } from "@/lib/dm/prep-logic";
 import { parseRef, typeFor } from "@/lib/worldforge/model";
 import { canonAdmits, canonMeaning, eventLine, secretStanding } from "@/lib/worldforge/canon";
@@ -212,7 +213,7 @@ export async function handleSearchLore(
   const factCategories = category === "any" ? null : (FACT_CATEGORY_MAP[category] ?? null);
   const factRows = db
     .prepare(
-      `SELECT id, category, subject, fact, embedding FROM world_facts
+      `SELECT id, category, subject, fact, known_by, embedding FROM world_facts
        WHERE campaign_id = ? AND status = 'active'`,
     )
     .all(campaignId) as Array<{
@@ -220,9 +221,13 @@ export async function handleSearchLore(
     category: string;
     subject: string;
     fact: string;
+    known_by: string;
     embedding: Buffer | null;
   }>;
   for (const row of factRows) {
+    if (isTurnNote({ subject: row.subject, knownBy: row.known_by })) {
+      continue;
+    }
     if (factCategories && !factCategories.includes(row.category)) {
       continue;
     }

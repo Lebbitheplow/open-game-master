@@ -235,6 +235,67 @@ function scaleToRow(draft: MonsterDraft, fromRow: number, toRow: number): Monste
   return best;
 }
 
+// How often a creature is hit and how often it hits belong to its rating.
+// What a part in the fight adds (a boss's extra attacks and hit points) is
+// paid for out of its hit points and damage, never out of those: a boss
+// brought down to its rating whole rows at a time came out easier to hit and
+// worse at hitting than a plain creature of the same rating (AC 12 and +2 at
+// challenge 7, where the plain one had AC 15 and +6).
+//
+// `leastHp`: hit points it never pays below, a plain creature's of the rating.
+export function payInToughness(draft: MonsterDraft, row: number, leastHp = 1): MonsterDraft {
+  const held = leastHp / draft.stats.maxHp;
+  let best = held > 1 ? shiftBlock(draft, { hp: held, damage: 1, ac: 0, bonus: 0 }) : draft;
+  const over = derivedRow(best) > row;
+  let off = derivedRow(best) - row;
+  for (let step = 1; step <= 30 && off !== 0; step += 1) {
+    const push = over ? 1 - step * 0.025 : 1 + step * 0.05;
+    const next = shiftBlock(draft, { hp: Math.max(held, push), damage: push, ac: 0, bonus: 0 });
+    const nextOff = derivedRow(next) - row;
+    if (Math.abs(nextOff) < Math.abs(off)) {
+      best = next;
+      off = nextOff;
+    }
+  }
+  return best;
+}
+
+// The Armor Class, the attack bonus and the save DC a creature made from
+// nothing has at least at its rating: the published creatures' own, and a
+// boss's or an elite's a step over them. A minion is meant to be less.
+export function atItsRating(draft: MonsterDraft, cr: number, role?: RoleId): MonsterDraft {
+  if (role === "minion") {
+    return draft;
+  }
+  const typical = TYPICAL[crRowIndex(cr)];
+  const step = role ? ROLES[role] : { ac: 0, bonus: 0 };
+  const hit = typical.hit + step.bonus;
+  const dc = CR_TABLE[crRowIndex(cr)].saveDc + step.bonus;
+  const stats = draft.stats;
+  // Its two best saves are ones it is trained in: a published creature's best
+  // is +5 at challenge 5 and +13 at 20, where a made one's stood at +3 and +5.
+  const saves = stats.saveMods ? { ...stats.saveMods } : null;
+  if (saves) {
+    const order: SaveAbility[] = ["con", "wis", "str", "cha", "dex", "int"];
+    for (const ability of order.sort((a, b) => saves[b] - saves[a]).slice(0, 2)) {
+      saves[ability] = Math.max(saves[ability], Math.round(3 + cr * 0.45) + step.bonus);
+    }
+  }
+  return {
+    ...draft,
+    stats: {
+      ...stats,
+      ...(saves ? { saveMods: saves } : {}),
+      ac: Math.max(stats.ac, typical.ac + step.ac),
+      attacks: stats.attacks.map((attack) => ({
+        ...attack,
+        toHit: Math.max(attack.toHit, hit),
+        ...(attack.onHit?.dc ? { onHit: { ...attack.onHit, dc: Math.max(attack.onHit.dc, dc) } } : {}),
+      })),
+    },
+  };
+}
+
 // ---- the whole recipe ----
 
 export function applyRecipe(original: MonsterDraft, recipe: AdjustRecipe): MonsterDraft {
@@ -244,11 +305,15 @@ export function applyRecipe(original: MonsterDraft, recipe: AdjustRecipe): Monst
   let draft = original;
   if (recipe.damage) draft = swapDamage(draft, recipe.damage.from, recipe.damage.to);
   if (recipe.theme) draft = applyTheme(draft, recipe.theme);
-  if (recipe.role) draft = applyRole(draft, recipe.role);
+  // A boss or an elite asked for at a rating is a plain creature of that
+  // rating first, and the part it plays is laid over it (payInToughness).
+  const lead = recipe.role && recipe.role !== "minion" && recipe.cr !== undefined ? recipe.role : null;
+  if (recipe.role && !lead) draft = applyRole(draft, recipe.role);
   const stated = crRowIndex(original.stats.cr);
   const settled = Math.min(CR_TABLE.length - 1, Math.max(0, stated + derivedRow(draft) - derivedRow(original)));
   const row = recipe.cr === undefined ? settled : crRowIndex(recipe.cr);
   draft = scaleToRow(draft, settled, row);
+  if (lead) draft = payInToughness(applyRole(draft, lead), derivedRow(draft), draft.stats.maxHp);
   const cr = row === stated ? original.stats.cr : CR_TABLE[row].cr;
   return { ...draft, stats: { ...draft.stats, cr, xp: cr === original.stats.cr ? original.stats.xp : xpForCr(cr) } };
 }

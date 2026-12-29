@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { insertKnownLocation } from "@/lib/db/locations";
 import { overworldView, replaceOverworldTerrain, setOverworldAnchor, setOverworldLabels, setOverworldPaths } from "@/lib/db/overworld";
 import { isWatabouCity, parseWatabouCity } from "@/lib/battlemap/watabou";
@@ -39,7 +39,7 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

@@ -1,6 +1,7 @@
 // The odds of one enemy swing: every source of advantage and disadvantage
 // on the monster's attack roll (conditions on both sides, light, weather,
-// the Flanking variant, Pack Tactics, Sunlight Sensitivity, a spell left on
+// the Flanking variant, Pack Tactics, a trait that rewards striking first,
+// Sunlight Sensitivity, a spell left on
 // it, the target's own features) folded into one roll mode, with the notes
 // that explain it. Split from enemy-attack.ts, which rolls each swing of the
 // routine with what this returns. Nothing is spent or stored here.
@@ -10,7 +11,7 @@ import { withStandingProtection } from "@/lib/dm/mt-srd-paladin";
 import type { Campaign } from "@/lib/db/campaigns";
 import { effectOutcome } from "@/lib/dm/effect-tools";
 import type { DmTurn } from "@/lib/db/dm-turns";
-import type { EncounterEnemy } from "@/lib/db/encounters";
+import { getActiveEncounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
 import type { Advantage } from "@/lib/dice";
 import { enemyFlanks, enemyShootsInMelee } from "@/lib/dm/attack-spatial";
@@ -21,7 +22,8 @@ import { attackContext, isIncapacitated, mergeAdvantage } from "@/lib/dm/conditi
 import { enemyAllyNear } from "@/lib/dm/enemy-approach";
 import { enemyExhaustion, hasTrait } from "@/lib/dm/monster-abilities";
 import { withLiveDodge } from "@/lib/dm/opportunity";
-import { claimedAdvantage, type AdvantageSource } from "@/lib/dm/pc-attack-options";
+import type { AdvantageSource } from "@/lib/dm/pc-attack-options";
+import { creatureClaim, firstStrike } from "@/lib/dm/first-strike";
 import { CHILL_TOUCH_DREAD } from "@/lib/dm/spell-attack-riders";
 import { cursedAgainst } from "@/lib/dm/spell-retort";
 import { inDirectSunlight } from "@/lib/dm/sunlight";
@@ -92,7 +94,8 @@ export function enemySwingOdds(input: {
   const alert = holdsFeat(live, "Alert");
   // A claim set aside is said back with the roll (pc-attack-options.ts):
   // dropped in silence, the GM narrated an advantage nobody rolled.
-  const claim = claimedAdvantage({ requested: requested.advantage, source: requested.advantageSource, reason: requested.advantageReason, byAi: turn.actor === "ai" });
+  const own = creatureTraitOdds(campaign.id, encounterId, standing, target);
+  const claim = creatureClaim({ requested: requested.advantage, source: requested.advantageSource, reason: requested.advantageReason, byAi: turn.actor === "ai", attacker: standing, targetName: target.name, ...own });
   const conditionContext = attackContext({
     targetAlert: alert,
     ...senses,
@@ -119,8 +122,6 @@ export function enemySwingOdds(input: {
   const crowded = ranged && enemyShootsInMelee(encounterId, standing.id, standing.conditions);
   const flanking =
     campaign.gameSettings.variantRules.flanking && !ranged && enemyFlanks(encounterId, standing.id, target.id);
-  // Pack Tactics: an ally of the creature, up and able, beside the target.
-  const pack = hasTrait(standing.stats, "packTactics") && enemyAllyNear(encounterId, standing.id, target.id);
   // Exhaustion 3 or worse: disadvantage on its attack rolls.
   const worn = enemyExhaustion(standing.conditions) >= 3;
   // Sunlight Sensitivity: disadvantage in direct sunlight (sunlight.ts).
@@ -142,7 +143,7 @@ export function enemySwingOdds(input: {
     ...(sunlit ? ["disadvantage" as const] : []),
     ...(worn ? ["disadvantage" as const] : []),
     ...(flanking ? ["advantage" as const] : []),
-    ...(pack ? ["advantage" as const] : []),
+    ...own.sources,
     ...(chilled ? ["disadvantage" as const] : []),
     ...(underwater?.disadvantage ? ["disadvantage" as const] : []),
     // Bestow Curse on its attacks against the caster (spell-retort.ts).
@@ -168,7 +169,7 @@ export function enemySwingOdds(input: {
     ...(sunlit ? ["Sunlight Sensitivity: disadvantage in direct sunlight"] : []),
     ...(worn ? [`exhaustion ${enemyExhaustion(standing.conditions)}: disadvantage on attack rolls`] : []),
     ...(flanking ? ["flanking: advantage"] : []),
-    ...(pack ? ["Pack Tactics: advantage"] : []),
+    ...own.notes,
     ...(chilled ? ["Chill Touch: an undead attacks its caster at disadvantage"] : []),
     ...(goadedAway(standing, target.id) ? ["goaded: disadvantage on attacks at anyone but the one who goaded it"] : []),
     ...(underwater?.note ? [underwater.note] : []),
@@ -176,7 +177,23 @@ export function enemySwingOdds(input: {
     ...(input.defended ? [`Multiattack Defense: +4 AC against ${standing.displayName}'s later attacks this turn`] : []),
     ...authored.notes,
   ];
-  return { advantage, notes, autoCrit: conditionContext.autoCrit, authored, attackBonus: effect.bonus };
+  return { advantage, notes, autoCrit: conditionContext.autoCrit || own.crit, authored, attackBonus: effect.bonus };
+}
+
+// What the creature's own block gives an attack at this target, whoever or
+// whatever it is: Pack Tactics (an ally of it, up and able, beside the target)
+// and a trait that rewards striking first (first-strike.ts). A pet or a mount
+// is read by its owner's place in the order and square on the board.
+export function creatureTraitOdds(campaignId: string, encounterId: string, enemy: EncounterEnemy, target: { id: string; name?: string; displayName?: string }) {
+  const pack = hasTrait(enemy.stats, "packTactics") && enemyAllyNear(encounterId, enemy.id, target.id);
+  const strike = firstStrike(getActiveEncounter(campaignId), enemy, { id: target.id, name: target.name ?? target.displayName ?? "the target" });
+  return {
+    pack,
+    first: strike.advantage,
+    crit: strike.crit,
+    sources: (pack || strike.advantage ? ["advantage"] : []) as Advantage[],
+    notes: [...(pack ? ["Pack Tactics: advantage"] : []), ...strike.notes],
+  };
 }
 
 // What the spells and defences between a creature and the character it
@@ -265,7 +282,7 @@ export function enemyRowSwingOdds(input: {
   const gale = input.outdoorsOnMap ? weatherRangedRider(normalizeClock(campaign.clock).weather, ranged, distance ?? 0) : { disadvantage: false, note: null };
   const crowded = ranged && enemyShootsInMelee(encounterId, standing.id, standing.conditions);
   const flanking = campaign.gameSettings.variantRules.flanking && !ranged && enemyFlanks(encounterId, standing.id, target.id);
-  const pack = hasTrait(standing.stats, "packTactics") && enemyAllyNear(encounterId, standing.id, target.id);
+  const own = creatureTraitOdds(campaign.id, encounterId, standing, target);
   const worn = enemyExhaustion(standing.conditions) >= 3;
   const sunlit = hasTrait(standing.stats, "sunlightSensitivity") && inDirectSunlight(campaign.id);
   const light = lightOnAttack(
@@ -279,7 +296,7 @@ export function enemyRowSwingOdds(input: {
     [sunlit, "disadvantage", "Sunlight Sensitivity: disadvantage in direct sunlight"],
     [worn, "disadvantage", `exhaustion ${enemyExhaustion(standing.conditions)}: disadvantage on attack rolls`],
     [flanking, "advantage", "flanking: advantage"],
-    [pack, "advantage", "Pack Tactics: advantage"],
+    ...own.notes.map((note): [boolean, Advantage, string] => [true, "advantage", note]),
     // A goad a character laid: every other creature is "a target other than you" (goaded.ts).
     [goadedAway(standing, target.id) !== null, "disadvantage", "goaded: disadvantage on attacks at anyone but the one who goaded it"],
     [effect.advantage, "advantage", ""],
@@ -297,5 +314,5 @@ export function enemyRowSwingOdds(input: {
     ...light.notes,
     ...marks.filter(([on, , note]) => on && note).map(([, , note]) => note),
   ];
-  return { advantage, notes, autoCrit: conditionContext.autoCrit, attackBonus: effect.bonus };
+  return { advantage, notes, autoCrit: conditionContext.autoCrit || own.crit, attackBonus: effect.bonus };
 }

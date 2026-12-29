@@ -21,6 +21,7 @@ import { isTableGearName } from "@/lib/db/homebrew";
 import { textKey } from "@/lib/language/text-logic";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { fittedText } from "@/lib/dm/fitted-text";
+import { earnsExperience } from "@/lib/dm/story-xp-logic";
 
 // Moving things between a character and the party.
 //
@@ -188,7 +189,7 @@ export function payOutBankedXp(
   if (party.bankedXp <= 0) {
     return { error: "There is no banked experience to hand out." };
   }
-  const targets = characterIds.map((id) => getSheetById(id)).filter((sheet): sheet is CharacterSheet => Boolean(sheet));
+  const targets = characterIds.map((id) => getSheetById(id)).filter((sheet): sheet is CharacterSheet => sheet !== null && earnsExperience(sheet));
   if (!targets.length) {
     return { error: "Nobody to hand it to." };
   }

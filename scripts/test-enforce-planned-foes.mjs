@@ -29,6 +29,10 @@ const { setStoryArc } = await import("../src/lib/db/campaigns.ts");
 const { handleSetNpc } = await import("../src/lib/dm/social-tools.ts");
 const { completeBeat, lengthProfile, parseOpeningActJson, parseSagaPlanJson, sagaWithOpeningAct, applyActDetail, parseActDetailJson } = await import("../src/lib/dm/arc-logic.ts");
 const { plannedFoeNamed, plannedFoes, plannedFoeStats } = await import("../src/lib/dm/planned-foes-logic.ts");
+const { applyArcDelta, revisedBoss } = await import("../src/lib/dm/arc-logic.ts");
+const { statedKind } = await import("../src/lib/bestiary/creature-draft-logic.ts");
+const { contestOpponent, creatureCheckMod } = await import("../src/lib/dm/roll-gates.ts");
+const { advanceClock } = await import("../src/lib/db/clock.ts");
 const { standInCr } = await import("../src/lib/dm/cast-foes-logic.ts");
 const { evaluateEncounter, thresholdsForParty, xpForCr } = await import("../src/lib/srd/encounter-math.ts");
 
@@ -136,6 +140,95 @@ await test("a planned foe is made as the kind of creature the plan says, with ev
   const revenant = plannedFoeStats(plannedFoeNamed(arc, "water-logged revenant", "english"), 2, world.campaignId);
   assert.equal(revenant.type, "undead");
   assert.equal(revenant.traits.some((line) => /^Legendary/.test(line)), false);
+});
+
+await test("a boss is at least as hard to hit, hits at least as well and holds out at least as long as a plain foe of its challenge, 1 to 20", () => {
+  const best = (stats) => Math.max(...Object.values(stats.saveMods));
+  for (let cr = 1; cr <= 20; cr += 1) {
+    for (const [kind, seed] of [["humanoid", "a"], ["construct", "b"], ["undead", "c"], ["dragon", "d"], ["fiend", "e"]]) {
+      const of = (boss) => plannedFoeStats({ name: "The Warden", detail: "", boss, kind }, cr, seed);
+      const [lead, plain] = [of(true), of(false)];
+      const said = `challenge ${cr} ${kind}: AC ${lead.ac}/${plain.ac}, +${lead.attacks[0].toHit}/+${plain.attacks[0].toHit}, HP ${lead.maxHp}/${plain.maxHp}, save +${best(lead)}/+${best(plain)}`;
+      assert.ok(lead.ac >= plain.ac && lead.attacks[0].toHit >= plain.attacks[0].toHit && lead.maxHp >= plain.maxHp && best(lead) >= best(plain), said);
+      assert.equal(lead.cr, cr);
+    }
+  }
+  // The run's Curator's Warden came out AC 12 and +2 at challenge 7.
+  const warden = plannedFoeStats({ name: "The Curator's Warden", detail: "A construct grown from glass, lamp-residue, and old oaths", boss: true, kind: "humanoid" }, 7, "a");
+  assert.ok(warden.ac >= 17 && warden.attacks[0].toHit >= 8, `AC ${warden.ac}, +${warden.attacks[0].toHit}`);
+  assert.equal(warden.type, "construct", "its description outranks the planner's pick");
+});
+
+await test("a description says what its subject is, not what it commands or is made of", () => {
+  for (const [said, kind] of [
+    ["A construct grown from glass, lamp-residue, and old oaths", "construct"],
+    ["A skeletal automaton left behind by the order", "construct"],
+    ["Three animated skeletons", "undead"],
+    ["An undead knight in rusted plate", "undead"],
+    ["A priest who raises the undead", null],
+    ["A necromancer of the undead court", null],
+    ["A demon hunter with cold eyes", null],
+    ["A dragon cultist", null],
+    ["A demon-haunted duchess", null],
+    ["A vampire-bitten squire", null],
+    ["A chain-bound demon", "fiend"],
+    ["A demon-bound warlock", null],
+    ["A cruel merchant with cold eyes", null],
+    ["A masked figure in polished bronze armor", null],
+    ["", null],
+  ]) {
+    assert.equal(statedKind(said), kind, said);
+  }
+});
+
+await test("no planned foe rolls a character's ancestry or class, and a boss who talks has the skills to", () => {
+  for (let seed = 0; seed < 25; seed += 1) {
+    const stats = plannedFoeStats({ name: "Keeper Ibbeth", detail: "A keeper of the third lamp", boss: true, kind: "humanoid" }, 5, `s${seed}`);
+    assert.deepEqual(stats.traits.filter((line) => /Rage|Sneak Attack|Ki|Spellcasting|Lucky|Brave|Fey Ancestry|Dwarven|Divine|Extra Attack|Wild Shape|Bardic/i.test(line)), [], `seed ${seed}`);
+    assert.ok(stats.skills.deception >= 5 && stats.skills.persuasion >= 5 && stats.skills.insight >= 5, JSON.stringify(stats.skills));
+  }
+  const beast = plannedFoeStats({ name: "The Maw", detail: "", boss: true, kind: "ooze" }, 5, "x");
+  assert.equal(beast.skills.deception, undefined, "an ooze tells no lies");
+});
+
+await test("the story's antagonist has a block from the first scene, and lies as well as their challenge says", () => {
+  const arc = { ...world.campaign().storyArc, antagonist: "Keeper Ibbeth, who wants every lamp put out" };
+  const ibbeth = plannedFoeNamed(arc, "Keeper Ibbeth of the Third Lamp", "english");
+  assert.equal(ibbeth?.name, "Keeper Ibbeth");
+  assert.equal(plannedFoeStats(ibbeth, 3, "a").type, "humanoid");
+  const before = world.campaign().storyArc;
+  setStoryArc(world.campaignId, arc);
+  const kept = handleSetNpc(world.campaign(), JSON.stringify({ name: "Keeper Ibbeth", attitude: "friendly", gender: "Female", trait: "Warm and patient" }));
+  assert.equal(kept.ok, true, kept.error);
+  const opponent = contestOpponent(world.campaign(), { monster: "Keeper Ibbeth" });
+  assert.ok(creatureCheckMod(opponent.stats, "deception", "cha") >= 4, `rolled +0 in the run (${JSON.stringify(opponent.stats.skills)})`);
+  // Met weak early on, she comes back fit for the party of that later day.
+  handleSetNpc(world.campaign(), JSON.stringify({ name: "Keeper Ibbeth", attitude: "hostile" }));
+  assert.equal(ai("start_encounter", { enemies: [{ monster: "Keeper Ibbeth", cr: 0.5 }], summary: "Ibbeth bars the stair" }).ok, true);
+  const early = standing()[0];
+  assert.equal(ai("end_encounter", { outcome: "truce", summary: "she walks away" }).ok, true);
+  ai("start_encounter", { enemies: [{ monster: "Keeper Ibbeth" }], summary: "Within the hour" });
+  assert.equal(standing()[0].cr, early.cr, "the same day she is as the fight left her");
+  ai("end_encounter", { outcome: "truce", summary: "again" });
+  advanceClock(world.campaignId, 30, "hours");
+  ai("start_encounter", { enemies: [{ monster: "Keeper Ibbeth" }], summary: "Days later" });
+  assert.equal(standing()[0].cr, standInCr(LEVELS, [], [], 1, "normal"));
+  endFight();
+  setStoryArc(world.campaignId, before);
+});
+
+await test("a chapter's revision that keeps a planned boss keeps what the plan says of it", () => {
+  const planned = { name: "The Curator's Warden", detail: "A masked figure in polished bronze armor", kind: "construct" };
+  assert.deepEqual(revisedBoss(planned, { name: "The Curator's Warden", detail: "unchanged", kind: "humanoid" }), planned);
+  assert.deepEqual(revisedBoss(planned, { name: "The Curator's Warden", detail: "" }), planned);
+  assert.deepEqual(revisedBoss(planned, { name: "The Curator's Warden", detail: "Now cracked and burning" }), { ...planned, detail: "Now cracked and burning" });
+  assert.deepEqual(revisedBoss(planned, { name: "Ode", detail: "A traitor", kind: "humanoid" }), { name: "Ode", detail: "A traitor", kind: "humanoid" });
+  assert.equal(revisedBoss(planned, null), null);
+  const arc = saga();
+  const next = applyArcDelta(arc, { beatsDone: [], beatsSkipped: [], beatAnnotations: [], activeBeat: null, subArcUpdates: [], newSubArcs: [], eventsFired: [], eventsDropped: [], newEvents: [], castUpdates: [], newCast: [], beatRewrites: [], worldArcUpdates: [], sketchUpdates: [{ act: 3, boss: { name: "The Tidefather", detail: "unchanged", kind: "humanoid" } }] });
+  const sketch = (next.arc ?? next).saga.sketches.find((entry) => entry.act === 3);
+  assert.equal(sketch.boss.detail, "A vast shape of black water and cold light");
+  assert.equal(sketch.boss.kind, "elemental");
 });
 
 await test("F66: a contest against a planned foe before any fight finds its creature", async () => {

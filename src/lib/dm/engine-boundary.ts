@@ -13,6 +13,7 @@
 // mutates mechanical state; a detection at most costs one corrective model call.
 
 import type { NarrationClaim } from "./claims-logic.ts";
+import { ownSwing } from "./claim-facts-logic.ts";
 import type { MadeRoll } from "./rolls.ts";
 import { FIGHT_BEGUN_NOTE, RIGHT_NOW_HEADING, THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_ROUND_HEADING, THIS_TURN_HEADING } from "../prompt-boundary.ts";
 import { textKey, WORD_CHAR, words } from "../language/text-logic.ts";
@@ -115,14 +116,16 @@ export type AttackFact = {
 // (dm/narration-guard.ts). It is what makes a claim checkable on a turn
 // whose tools said nothing about a creature: a kill narrated with no call
 // at all, or a hit on an attack the engine refused.
+// `bound`: a condition keeps it from acting or moving (foesHeldInWords).
 // `heldBy`: the party character who holds it in a grapple, by name, as the
 // board has it now: what a grapple told as broken is ruled against
 // (brokenGrapples).
-export type LiveEnemy = { id: string; name: string; hp: number; maxHp: number; status: string; heldBy?: string };
+export type LiveEnemy = { id: string; name: string; hp: number; maxHp: number; status: string; bound?: boolean; heldBy?: string };
 // The attacks the acting combatant's turn rolled before this DM reply
 // (action-budget.ts TurnBudget.struck): a player's later word in the same
 // turn gets narration that may recall them ("your blade already bit").
-export type EarlierSwing = { target: string; hit: boolean; damage?: number };
+// `by`: who swung, where the record says.
+export type EarlierSwing = { target: string; hit: boolean; damage?: number; by?: string };
 // `party`: the characters fighting for the party, by sheet id and name. A
 // blow the prose lands on one of them with no enemy call behind it is no
 // blow (issue 931: the guard's round-1 hit on the hero was told again as new
@@ -164,6 +167,15 @@ export type ResolvedOutcomes = {
   // The party's fighters in a running fight, by the key a creature is given
   // (normalizeCreatureName), with their sheet id and name (LiveState.party).
   party?: Map<string, { id: string; display: string; hp?: number; out?: boolean }>;
+  // Everyone who rolled an attack this turn, by their key: a claim that files
+  // one of them as the target of their own swing is no blow on them
+  // (claim-facts-logic.ts ownSwing).
+  strikers?: Set<string>;
+  // Whether a result of this turn made creatures save (a burst, a breath): who
+  // it did not reach was never attacked, so nobody missed them.
+  area?: boolean;
+  // Prose is judged by English phrasings at an English table only.
+  english?: boolean;
 };
 
 function parseJsonObject(raw: unknown): Record<string, unknown> | null {
@@ -462,6 +474,14 @@ export function resolveOutcomes(
   const spends: ResolvedOutcomes["spends"] = [];
   const refusedTargets: string[] = [];
   const targeted = new Set<string>();
+  const strikers = new Set<string>();
+  const strikes = (name: unknown) => {
+    const key = typeof name === "string" ? normalizeCreatureName(name, language) : "";
+    if (key.length >= 3) {
+      strikers.add(key);
+    }
+  };
+  let area = false;
   let toolResultCount = 0;
 
   // A call carrying a declaration's parts is read part by part, each as the
@@ -506,6 +526,13 @@ export function resolveOutcomes(
     }
     walkCreatures(result, creatures, language);
     walkTargets(result, targeted, language);
+    // enemy_attack's answer names only the target; the call names who swung.
+    if (exchange.name === "enemy_attack") {
+      strikes(live?.enemies.find((enemy) => enemy.id === args.enemyId)?.name);
+    } else {
+      strikes(result.attacker);
+    }
+    area ||= exchange.name === "aoe_damage" || Array.isArray(result.saves);
     // An opportunity attack a walk drew is said as a line, not a record
     // (opportunity.ts: "Goblin 1 takes an opportunity attack as Lament
     // Greaves pulls away and misses (8 vs AC 19)."): the walker it struck at
@@ -563,6 +590,7 @@ export function resolveOutcomes(
   // attacked is ruled on those alone.
   const fromReply = new Set(attacks.keys());
   for (const swing of live?.struck ?? []) {
+    strikes(swing.by);
     const key = normalizeCreatureName(swing.target, language);
     if (key.length < 3 || fromReply.has(key)) {
       continue;
@@ -675,6 +703,9 @@ export function resolveOutcomes(
     toolResultCount,
     touched,
     ...(party.size ? { party } : {}),
+    strikers,
+    area,
+    english: language === "english",
   };
 }
 
@@ -740,7 +771,33 @@ function namesakesStanding(creature: CreatureFact): string | null {
   return `${names.join(" and ")} ${judged.length === 1 ? "is" : "are"}`;
 }
 
-export function ruleClaims(claims: readonly NarrationClaim[], outcomes: ResolvedOutcomes): Contradiction[] {
+// The claims without the blows that were never told on anyone (full arc run
+// 2026-12-28): an attacker filed as the target of their own swing, somebody a
+// burst did not reach filed as missed, and what a hit failed to do besides (a
+// stun held off, a push that did not take) filed as the hit missing.
+function toldBlows(claims: readonly NarrationClaim[], outcomes: ResolvedOutcomes): NarrationClaim[] {
+  const landed = new Set(claims.flatMap((claim) => (claim.kind === "hit" ? [claim.target] : [])));
+  const fighters = [...[...outcomes.creatures.values()].map((creature) => creature.display), ...[...(outcomes.party?.values() ?? [])].map((member) => member.display)];
+  return claims.filter((claim) => {
+    if (claim.kind !== "hit" && claim.kind !== "miss") {
+      return true;
+    }
+    if (outcomes.english && outcomes.strikers?.has(claim.target)) {
+      const display = outcomes.creatures.get(claim.target)?.display ?? outcomes.party?.get(claim.target)?.display ?? claim.target;
+      if (ownSwing(claim.quote, display, fighters)) {
+        return false;
+      }
+    }
+    const attack = outcomes.attacks.get(claim.target);
+    if (claim.kind === "miss" && attack?.hit && !attack.refused && landed.has(claim.target)) {
+      return false;
+    }
+    return !(claim.kind === "miss" && !attack && outcomes.area);
+  });
+}
+
+export function ruleClaims(told: readonly NarrationClaim[], outcomes: ResolvedOutcomes): Contradiction[] {
+  const claims = toldBlows(told, outcomes);
   const found: Contradiction[] = [];
   const seen = new Set<string>();
   const add = (contradiction: Contradiction) => {
@@ -1068,6 +1125,61 @@ export function brokenGrapples(text: string, live: LiveState | null, language: T
   return found;
 }
 
+// A foe told as held that nothing holds (full arc run 2026-12-28, #60): the
+// Curator threw Ode's Hold Monster off, and a turn later "the hold took after
+// all" and "a held creature does not swing"; a Hypnotic Pattern nobody failed
+// against "catches two of the soldiers' eyes and holds them". The table then
+// leaves alone a foe that is free to act. Read from the words, as a broken
+// grapple is, at an English table, and only while no foe standing has any
+// condition that could be meant: with one held, whose it is stays the
+// narration's to say. A pause is no condition ("stands frozen for a breath").
+const STILL_HELD = new RegExp(
+  [
+    "\\bthe hold (?:took|takes|has taken)\\b",
+    "\\ba held (?:creature|foe|thing|man|woman)\\b",
+    "\\b(?:stands?|is|are|remains?|lies|still|left|sits?) (?:still )?(?:frozen|held fast|paraly[sz]ed|stunned|asleep|spellbound|transfixed)\\b(?! (?:for|by surprise|at the))",
+    "\\beyes?\\b[^.!?\\n]{0,30}\\bholds? (?:them|him|her|it)\\b",
+  ].join("|"),
+  "iu",
+);
+const NOT_HELD = /\b(?:not|no longer|never|isn['’]t|aren['’]t|as if|as though|like|if|until|unless|almost|nearly|no)\b/iu;
+
+const FOE_WORDS: ReadonlySet<string> = new Set("he she it they him her them one two three both all creature creatures foe foes enemy enemies figure figures beast beasts monster monsters soldier soldiers man men woman women guard guards".split(" "));
+
+export function foesHeldInWords(text: string, live: LiveState | null, language: TableLanguage): Contradiction[] {
+  const standing = (live?.enemies ?? []).filter((enemy) => enemy.status === "alive" && enemy.hp > 0);
+  if (language !== "english" || !standing.length || standing.some((enemy) => enemy.bound || enemy.heldBy)) {
+    return [];
+  }
+  const foes = standing.flatMap((enemy) => words(enemy.name).filter((name) => name.length >= 3)).map(textKey).filter((name) => name !== "the");
+  const party = (live?.party ?? []).flatMap((member) => words(member.name).filter((name) => name.length >= 3).slice(0, 1)).map(textKey);
+  const found: Contradiction[] = [];
+  for (const sentence of text.match(/[^.!?\n]+[.!?]*/g) ?? []) {
+    const held = STILL_HELD.exec(sentence);
+    if (!held || /["\u201c\u201d\u00ab\u00bb]/.test(sentence)) {
+      continue;
+    }
+    // Whoever the clause is about: one of the party is not a foe held.
+    const clause = sentence.slice(0, held.index).split(/[,;:\u2014]/).at(-1) ?? "";
+    // "The lake is frozen" and "the village is still asleep" are the scene's:
+    // a state told of something has to be told of a foe, by a word of its name
+    // or by a word that stands for one.
+    const about = textKey(clause.trim() ? clause : sentence.slice(0, held.index)).split(" ");
+    if (/^(?:stands?|is|are|remains?|lies|still|left|sits?)\b/i.test(held[0]) && !about.some((word) => FOE_WORDS.has(word) || foes.some((name) => word.startsWith(name)))) {
+      continue;
+    }
+    if (NOT_HELD.test(clause) || party.some((name) => textKey(clause).split(" ").includes(name))) {
+      continue;
+    }
+    found.push({
+      kind: "hold",
+      detail: "no foe on the board is held, stunned, paralyzed or asleep, but the narration has one so; tell them free to move and act",
+      clause: sentence.trim(),
+    });
+  }
+  return found.slice(0, 2);
+}
+
 // ---------------------------------------------------------------------------
 // Part 5: blows landed in prose alone
 // ---------------------------------------------------------------------------
@@ -1160,7 +1272,7 @@ function unrolledBlowOn(target: string, outcomes: ResolvedOutcomes): string | nu
 // The first blow the prose alone resolved, and whether it fell on one of the
 // party (an enemy's blow, whose tool is enemy_attack) rather than on a foe.
 export function unrolledBlowAt(claims: readonly NarrationClaim[], outcomes: ResolvedOutcomes): { quote: string; onParty: boolean } | null {
-  for (const claim of claims) {
+  for (const claim of toldBlows(claims, outcomes)) {
     if ((claim.kind === "hit" || claim.kind === "miss") && !outcomes.attacks.has(claim.target) && unrolledBlowOn(claim.target, outcomes)) {
       return { quote: claim.quote, onParty: !outcomes.creatures.has(claim.target) && Boolean(outcomes.party?.has(claim.target)) };
     }
@@ -1188,22 +1300,36 @@ export function unpaidCast(claims: readonly NarrationClaim[], outcomes: Resolved
 // this turn rolled: the hero's sneak back into the searched camp, let
 // through with no Stealth roll (issue 1226). Any check the turn made for
 // that character counts as the one that decided it, whatever its skill, so
-// a reply that tells a roll's result is never sent back for it.
+// a reply that tells a roll's result is never sent back for it. A blow
+// struck out of a fight (issue 1687) is decided as well by a fight the turn
+// has fought (`fought`), whose dice the checks above are not.
 export function uncheckedAttempt(
   claims: readonly NarrationClaim[],
   made: readonly Pick<MadeRoll, "characterId" | "kind">[],
+  fought = false,
 ): Extract<NarrationClaim, { kind: "settled" }> | null {
   for (const claim of claims) {
-    if (claim.kind === "settled" && !made.some((roll) => roll.characterId === claim.character && roll.kind !== "initiative")) {
+    if (claim.kind === "settled" && !(claim.skill === "attack" && fought) && !made.some((roll) => roll.characterId === claim.character && roll.kind !== "initiative")) {
       return claim;
     }
   }
   return null;
 }
 
+// The calls that hurt or bind someone by the engine's own rules: a blow told
+// beside one of them is that call's result.
+const BLOW_CALLS: ReadonlySet<string> = new Set(["start_encounter", "end_encounter", "pc_attack", "cast_at_enemy", "aoe_damage", "apply_damage", "use_spell_slot", "cast_buff", "use_item"]);
+
+export function struckByCall(conversation: readonly GuardMessage[]): boolean {
+  return collectExchanges(conversation).some((exchange) => BLOW_CALLS.has(exchange.name) && exchange.result !== null && exchange.result.error === undefined);
+}
+
 // The way out when the deed truly could not fail is to tell it again as it
 // was: a GM may let the certain happen with no roll.
 export function uncheckedAttemptPrompt(attempt: Extract<NarrationClaim, { kind: "settled" }>): string {
+  if (attempt.skill === "attack") {
+    return `[System] Your narration settles ${attempt.name}'s attack ("${attempt.quote}") with no fight and no roll, so nothing has decided it yet. If the one attacked could fight back, dodge or get away, call start_encounter now with them as the enemy (ambush "party" when they never saw it coming), then resolve the attack with pc_attack for ${attempt.name} (characterId ${attempt.character}) when it is their turn, and narrate only what the results say. Keep to the attack the player declared: never make a killing blow a capture, or put words in their character's mouth. If their target truly could do nothing (bound, asleep, held fast at the blade), tell the moment again as it was.`;
+  }
   const watched = attempt.skill === "stealth" ? " with againstMonster naming who watches and no dc (the server rolls their Perception)" : " with a difficulty";
   return `[System] Your narration tells ${attempt.name}'s attempt with no check this turn ("${attempt.quote}"), so nothing has decided it yet. If it could go either way (someone could see or hear them, a fall, a lock or a foe could stop them), call request_roll for ${attempt.name}: characterId ${attempt.character}, kind skill_check, skill ${attempt.skill} (or the skill the try truly takes)${watched}, then narrate what the check decides. check_notice does not decide it: that tests what the party notices. If nothing could have stopped it, tell the moment again as it was.`;
 }

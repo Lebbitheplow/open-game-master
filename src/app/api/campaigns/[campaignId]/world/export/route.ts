@@ -1,4 +1,4 @@
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { outsideWorldFile } from "@/lib/db/world-export-outside";
 import { checkWorldForgeExport, exportWorldForge } from "@/lib/db/world-forge-io";
 import { slugOf } from "@/lib/language/text-logic";
@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 // offers the bundle that carries all of it.
 export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

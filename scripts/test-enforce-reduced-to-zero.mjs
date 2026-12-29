@@ -95,6 +95,7 @@ await test("Great Weapon Master: knocking out the last foe ends the fight, and n
   encounters.patchEnemyHp(other.id, 0, "dead");
   const out = await kit.swing(gwm.id, enemy.id, [15, 3, 3], { weapon: "Greatsword", nonlethal: true });
   assert.equal(out.result.encounterOver, true, JSON.stringify(out.result));
+  assert.match(out.result.turnsOver, /nobody has a turn/, "the narrator is told that turns ended with the fight (issue 1689)");
   assert.ok(!lines(out).some((line) => /Great Weapon Master/.test(line)));
 });
 

@@ -2,7 +2,7 @@ import { z } from "zod";
 import {
   capsFor,
   isErrorResponse,
-  requireStoryAuthority,
+  requireGmSide,
   requireMember,
 } from "@/lib/campaign-api";
 import { followAnchor, type PinMove } from "@/lib/db/atlas-region";
@@ -69,7 +69,7 @@ export async function GET(
   const url = new URL(request.url);
   // "View as a player": the story's seat asks for the map as a player
   // receives it, through the same projection (overworldView with no secrets).
-  const secrets = capsFor(context).steersStory && url.searchParams.get("as") !== "player";
+  const secrets = capsFor(context).secretStory && url.searchParams.get("as") !== "player";
   const asked = url.searchParams.get("realm");
   if (asked !== null) {
     const realm = getRealm(campaignId, asked);
@@ -200,7 +200,7 @@ export async function PATCH(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

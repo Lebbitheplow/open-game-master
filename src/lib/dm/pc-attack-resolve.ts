@@ -166,7 +166,7 @@ export function rollPcAttack(plan: AttackPlan, strike: Strike, mote: HeldMote | 
       ...(grazed ?? {}),
       note: grazed
         ? "The attack misses, and the spell still deals half its damage; the server already applied it."
-        : "The attack misses; narrate the miss.",
+        : `The attack misses; narrate the miss.${notes.some((note) => note.startsWith("Divine Smite")) ? " No smite was spent and none shows: its light is still theirs." : ""}`,
     };
   }
   const prepared = hitSwing(scene, record, judged, hitRoll.visibility, notes);

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requirePrepAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requirePrepSight } from "@/lib/campaign-api";
 import { rosterLabel } from "@/lib/bestiary/index";
 import { getEncounterTemplate, insertEncounterTemplate, updateEncounterTemplate } from "@/lib/db/encounter-templates";
 import { tableAuthors } from "@/lib/db/homebrew";
@@ -31,7 +31,7 @@ const bodySchema = z.object({
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string; ref: string }> }) {
   const { campaignId, ref: rawRef } = await params;
-  const context = await requirePrepAuthority(campaignId);
+  const context = await requirePrepSight(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

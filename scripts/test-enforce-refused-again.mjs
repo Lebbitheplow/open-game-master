@@ -80,6 +80,10 @@ await test("What the last call is told: each tool whose latest answer for a char
   const shove = (targetEnemyId) => ({ name: "take_action", args: { characterId: "pc-1", action: "shove", targetEnemyId } });
   assert.equal(undoneLine([{ ...shove("goblin"), result: { error: "Unknown targetEnemyId.", retry: true } }, { ...shove("en-1"), result: { success: true } }], known), null);
   // Another character's call of the same tool does not make it good.
+  // Asked of the wrong hero, then done by the one who has it (full arc run
+  // 2026-12-28, #36): Lay on Hands was listed as not done beside its healing.
+  const hands = (who) => ({ name: "use_resource", args: { characterId: who, resource: "lay_on_hands" } });
+  assert.equal(undoneLine([{ ...hands("pc-1"), result: { error: "They have no lay_on_hands.", refused: "rules" } }, { ...hands("pc-2"), result: { ok: true, healed: 10 } }], known), null);
   const other = undoneLine([{ ...wind, result: refused }, { name: "use_resource", args: { characterId: "pc-2", resource: "channel_divinity" }, result: { ok: true } }], known);
   assert.ok(other?.includes("use_resource for Bram"), String(other));
   // Used, then asked for a second time and refused: it did happen.
@@ -163,7 +167,9 @@ await test("Second Wind with no use left, sent three times: the second and third
   const wind = () => call("use_resource", { characterId: bram.id, resource: "second_wind", reason: "catching his breath" });
   model.script([reply({ calls: [wind()] }), reply({ calls: [wind()] }), reply({ calls: [wind()] }), reply({ text: "Bram is spent, and his breath comes ragged." })]);
   model.claims([]);
-  await model.turn(world, "I use Second Wind.", bram.id, bram.userId);
+  // Not "I use Second Wind": the engine would send that use itself, for the
+  // player's own words, and this is about a model that sends it three times.
+  await model.turn(world, "I dig for one more second wind.", bram.id, bram.userId);
   const [first, second, third] = answers();
   assert.equal(first.refused, "rules", JSON.stringify(first));
   assert.doesNotMatch(first.error, SAME);

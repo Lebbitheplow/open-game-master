@@ -24,8 +24,13 @@ import { sheetForViewer } from "@/lib/dm/sheet-view";
 import { publishPersisted } from "@/lib/events";
 import { layOver } from "@/lib/schemas/parse-keeping-valid";
 import { requestProblem } from "@/lib/schemas/request-problem-logic";
+import { ignoredField, unreadFields } from "@/lib/schemas/unread-fields-logic";
 import { fullPatchSheetSchema, type CharacterSheet } from "@/lib/schemas/sheet";
 import { giftChangeSchema } from "@/lib/srd/extra-feats";
+
+// What a correction may hold beside the sheet's own fields: whose it is, why,
+// and the feats given. `extraFeats` is the record gifts write, dropped below.
+const BESIDE = ["characterId", "sheetId", "reason", "gifts", "extraFeats"];
 
 type Translate = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -37,6 +42,15 @@ export function correctSheet(context: MemberContext, sheet: CharacterSheet, body
   const campaignId = context.campaign.id;
   const raw = body && typeof body === "object" ? ({ ...body } as Record<string, unknown>) : {};
   const reason = typeof raw.reason === "string" ? raw.reason.slice(0, 300) : "";
+  // A field no sheet has ("hp" for currentHp) is said, never dropped in
+  // silence (unread-fields-logic.ts).
+  const unread = unreadFields(raw, [...Object.keys(fullPatchSheetSchema.shape), ...BESIDE]);
+  if (unread.length && unread.length === unreadFields(raw, BESIDE).length) {
+    return Response.json(
+      { error: t("No sheet has a field called {fields}, so nothing was changed. The fields are: {known}.", { fields: unread.join(", "), known: Object.keys(fullPatchSheetSchema.shape).join(", ") }) },
+      { status: 400 },
+    );
+  }
   // The spell lists an edit leaves out keep their stored value: a client
   // built before the cantrip, pending and spellbook lists (or the per-class
   // casters) sends only prepared and known, and must not wipe the rest.
@@ -121,6 +135,7 @@ export function correctSheet(context: MemberContext, sheet: CharacterSheet, body
   return Response.json({
     sheet: sheetForViewer(updated, campaignSeats(context.campaign), context.user.id),
     ...(held.length ? { held } : {}),
+    ...ignoredField(unread),
     ...correctionsField(correctionId ? [correctionId] : []),
   });
 }

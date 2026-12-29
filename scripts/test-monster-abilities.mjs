@@ -303,6 +303,14 @@ await test("A poisoned hit's sleep lands: a couatl's holds through damage, a dro
   assert.match(manualNote("Shortbow", sprite, true), /^The server laid the sleep and ends it on damage\. A creature that spends its action to shake the sleeper awake ends it: call clear_condition then\.$/);
   assert.doesNotMatch(manualNote("Bite", couatl, true), /does not model/);
   assert.match(manualNote("Slam", { manual: ["The target is pushed 10 feet away."] }, false), /^The server does not model this part of Slam; resolve it by hand: The target is pushed 10 feet away\.$/);
+  // A versatile weapon's blow in both hands is a way to swing, not a part of the
+  // hit left over (arc run 2026-12-28, #93: every hit of a veteran's longsword
+  // told the GM to resolve it by hand). Another "or" is still theirs.
+  const versatile = readAttackText("Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage, or 8 (1d10 + 3) slashing damage if used with two hands.").onHit;
+  assert.equal(manualNote("Longsword", versatile ?? {}, false), null);
+  assert.equal(manualNote("Longsword", { manual: ["or 8 (1d10 + 3) slashing damage if used with two hands."] }, false), null);
+  assert.equal(manualNote("Trident", { manual: ["or 8 (1d8 + 4) piercing damage if used with two hands to make a melee attack."] }, false), null);
+  assert.match(manualNote("War Pick", { manual: ["or 11 (2d8 + 2) piercing damage while enlarged."] }, false), /resolve it by hand: or 11/);
   // SRD 5.1 Homunculus: no word of damage, so only the poison's end wakes it.
   const homunculus = readAttackText("Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 1 piercing damage, and the target must succeed on a DC 10 Constitution saving throw or be poisoned for 1 minute. If the saving throw fails by 5 or more, the target is instead poisoned for 5 (1d10) minutes and unconscious while poisoned in this way.").onHit;
   assert.deepEqual([homunculus.unconsciousFailBy, homunculus.wakesOnDamage], [5, undefined]);

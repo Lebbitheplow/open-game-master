@@ -23,6 +23,7 @@ import { LobbyParty } from "@/app/campaigns/[campaignId]/LobbyParty";
 import { LobbyGroupHead, LobbyHero, LobbyDice, enter } from "@/app/campaigns/[campaignId]/LobbyPieces";
 import { LobbyRoomCode } from "@/app/campaigns/[campaignId]/LobbyRoomCode";
 import { LorePanel } from "@/app/campaigns/[campaignId]/LorePanel";
+import { PlayUnspoiledCard } from "@/app/campaigns/[campaignId]/PlayUnspoiledCard";
 import { PartyStory } from "@/app/campaigns/[campaignId]/PartyStory";
 import { mayWritePartyBackstory } from "@/lib/dm/party-story";
 import { RulesPanel } from "@/app/campaigns/[campaignId]/RulesPanel";
@@ -210,12 +211,13 @@ export function Lobby({
     humanDmUserId: campaign.dmUserId,
     assistantDmUserId: campaign.assistantDmUserId,
     dmMode: campaign.gameSettings.dmMode,
+    unspoiled: campaign.gameSettings.playUnspoiled,
   };
   // Who holds the story's secrets and steers it: the lead in an AI-run
   // campaign, the DM once a person runs it. Decided by src/lib/dm/viewer.ts
   // rather than by comparing ids here, which is the rule that module exists
   // to enforce.
-  const { steersStory, adjudicates } = viewerCaps(seats, me.id);
+  const { steersStory, adjudicates, secretStory } = viewerCaps(seats, me.id);
   // One-player campaigns skip the invite/party ceremony entirely. A table with
   // a person in the DM seat is never solo, however small: the DM holds no
   // party slot, so maxPlayers 1 there still means two people who need the room
@@ -669,6 +671,12 @@ export function Lobby({
               player-lead the server would refuse and read-only ones for the DM. */}
           <section className="lobby-enter order-9 mb-6 space-y-3" style={enter(5)}>
             <LobbyGroupHead glyph="tab-story" title={t("Rules and lore")} />
+            {/* A new table the AI runs starts unspoiled (issue 1688), so the
+                lead meets the switch here, before the first scene, beside
+                the lore it closes to their pen. */}
+            {steersStory && campaign.gameSettings.dmMode === "ai" ? (
+              <PlayUnspoiledCard campaignId={campaign.id} on={!secretStory} withFriends={campaign.maxPlayers > 1} className="mb-0" />
+            ) : null}
             <RulesPanel
               campaignId={campaign.id}
               settings={campaign.gameSettings}
@@ -678,7 +686,7 @@ export function Lobby({
             />
             {/* Brought-in lore and house rules show at once: both panels
                 fetch their own, so they read again when prep lands. */}
-            <LorePanel campaignId={campaign.id} steersStory={steersStory} isDm={adjudicates} refreshKey={`${state.loreVersion + state.prepVersion}:${readingKey(sheets, me.id)}`} picturesOn={Boolean(campaign.settings?.imageGenerationEnabled)} />
+            <LorePanel campaignId={campaign.id} steersStory={secretStory} isDm={adjudicates} refreshKey={`${state.loreVersion + state.prepVersion}:${readingKey(sheets, me.id)}`} picturesOn={Boolean(campaign.settings?.imageGenerationEnabled)} />
             {/* Prep keeps happening after session one, so the import is not only
                 a creation-time step. Gated on story authority rather than on the
                 lead, because in a human-DM campaign the lead is a player and the

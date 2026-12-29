@@ -45,12 +45,13 @@ import { capstoneMarks } from "@/lib/dm/genre-gb-alchemy";
 import { removeConditions, incapacitatedBy, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { subclassExtrasForTable } from "@/lib/db/subclass-extras";
 import { enemyCounterspell } from "@/lib/dm/enemy-reactions";
-import { endInvisibilityOnCast } from "@/lib/dm/attack-marks";
+import { endHidingOnCast, endInvisibilityOnCast } from "@/lib/dm/attack-marks";
 import { droneFocusProblem } from "@/lib/dm/genre-a-cyberpunk-drones";
 import { marginaliaProblem } from "@/lib/srd/genre-gh-horror-spells";
 import { riteCompleted } from "@/lib/dm/genre-gh-proof";
 import { endSanctuaryOnHarm } from "@/lib/dm/spell-defenses";
 import type { Campaign } from "@/lib/db/campaigns";
+import { getClock } from "@/lib/db/clock";
 import { getActiveEncounter, type Encounter } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { insertSheetAudit } from "@/lib/db/sheet-audit";
@@ -718,7 +719,7 @@ export function castSpell(
   }
   // Out of a fight a missing component is bought, where something is sold
   // (src/lib/dm/market-here.ts).
-  const noMarket = inFight || !materialComponents(castFacts).length ? null : noMarketHere(campaign.id);
+  const noMarket = inFight || !materialComponents(castFacts).length ? null : noMarketHere(campaign.id, sheet.id);
   const material = input.revives && warriorOfTheGods(input.revives)
     ? ({ kind: "none" } as const)
     : materialPlan(sheet, castFacts, { inFight, noMarket, units: input.units, slotLevel: input.level ?? facts?.level ?? null });
@@ -872,7 +873,8 @@ export function castSpell(
     }
     const spent = turn.kind === "budget" ? { budget: away ? { ...turn.budget, interaction: away.interaction } : turn.budget, ...(turn.note ? { note: turn.note } : {}) } : null;
     const begun = beginHeldCasting(campaign, turnId, sheet, encounter, spent, { name, facts, slotLevel, ritual: Boolean(input.ritual), rounds: holdRounds, ...(input.storing ? { storing: input.storing } : {}) });
-    return away && !("error" in begun) ? { ...begun, stowed: away.stowed } : begun;
+    const heard = "error" in begun || !castFacts?.verbal || unspoken ? null : endHidingOnCast(campaign.id, sheet.id);
+    return { ...begun, ...(away && !("error" in begun) ? { stowed: away.stowed } : {}), ...(heard ? { hiding: heard } : {}) };
   }
 
   // ---- the spend: nothing below refuses ----
@@ -1009,6 +1011,12 @@ export function castSpell(
         spell: name,
         ...(slot.kind !== "none" ? { level: slot.level, used: slot.state.used, max: slot.state.max } : {}),
         ...(input.ritual ? { ritual: true } : {}),
+        // The slot alone was asked for, so who it holds is the GM's word and
+        // not on the board (concentration-upkeep.ts reads it).
+        ...(via === "slot" && !input.storing ? { told: true } : {}),
+        // When it was cast, so a call that names a creature later knows whether
+        // the spell still stands (story-saves.ts).
+        minute: getClock(campaign.id).instant,
         // Read back by the casting's later bolts (cast-storm.ts).
         ...(mech?.stormDice && stormOverhead(campaign.id) ? { storm: true } : {}),
         ...(signature ? { signature, level: 3 } : {}),
@@ -1162,7 +1170,7 @@ export function castSpell(
   // What a spell of finding tells its caster, and what the narration owes
   // them for it: Detect Magic's schools (finding-spells.ts).
   if (!input.storing) {
-    Object.assign(result, findingAnswer(campaign, engine, (spell) => spellSchoolFor(spell, authors)));
+    Object.assign(result, findingAnswer(campaign, engine, (spell) => spellSchoolFor(spell, authors), sheet));
   }
   // A travel spell leaves its passage for the next move_party, a ward or a
   // sanctuary (src/lib/dm/magic-passage.ts).
@@ -1180,6 +1188,12 @@ export function castSpell(
   // Casting a spell ends Invisibility (src/lib/dm/attack-marks.ts), and one
   // cast at an enemy ends Sanctuary (src/lib/dm/spell-defenses.ts).
   endInvisibilityOnCast(campaign.id, sheet.id);
+  // One spoken aloud ends hiding, as this caster cast it: Subtle Spell and the
+  // rest that need no voice keep it.
+  const heard = castFacts?.verbal && !unspoken && via !== "attack" ? endHidingOnCast(campaign.id, sheet.id) : null;
+  if (heard) {
+    result.hiding = heard;
+  }
   // The Metamagic paid for this spell is used (mt-srd-metamagic.ts).
   clearCastMarks(campaign, sheet.id, via === "enemy" || via === "aoe" || via === "attack");
   if (via === "enemy" || via === "aoe" || via === "attack") {

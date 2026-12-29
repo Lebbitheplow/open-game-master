@@ -2,6 +2,9 @@
 // spell planned by aoe-spell.ts, an enemy's breath or spell by enemy-casting.ts,
 // a trap). Split out of encounter-tools-extra.ts; never imports encounter-tools.
 
+import { petNamedOn, petOfRef } from "@/lib/dm/pet-on-board";
+import { petCreatureType } from "@/lib/dm/pet-build";
+import { tilesApart } from "@/lib/dm/board-reach";
 import { outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes";
 import { hostileTo } from "@/lib/dm/combatant";
 import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
@@ -10,7 +13,7 @@ import { proofUnresisted } from "@/lib/dm/genre-gh-proof";
 import { echoAreaSave } from "@/lib/dm/mt-fb-echo";
 import { beguilingBroken } from "@/lib/dm/mt-fb-arrow-riders";
 import { magicImmunityNote } from "@/lib/dm/monster-traits";
-import { abilityAreaShape, areaProblem, spellAreaShape } from "@/lib/dm/aoe-shape";
+import { abilityAreaShape, areaProblem, spellAreaShape, type AreaShape } from "@/lib/dm/aoe-shape";
 import { aimAtHero, aimsAtNamed } from "@/lib/dm/enemy-found";
 import { spellFactsFor } from "@/lib/content";
 import { bindsWorthResisting } from "@/lib/dm/legendary-logic";
@@ -24,8 +27,8 @@ import type { RollAttacker } from "@/lib/db/rolls";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { sourceDamageThrown } from "@/lib/dm/roll-card";
 import { harmSource } from "@/lib/roll-sources";
-import { getBattleMapForEncounter, listHiddenRefIds } from "@/lib/db/battle-maps";
-import { actionUsed, areaParts, damageNote, effectUsed, foeTarget, type NamedTarget, saveSaid, sheetTarget, spellUsed, thrownSaid } from "@/lib/roll-parts";
+import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds } from "@/lib/db/battle-maps";
+import { actionUsed, areaParts, damageNote, effectUsed, foeTarget, keptTarget, type NamedTarget, saveSaid, sheetTarget, spellUsed, thrownSaid } from "@/lib/roll-parts";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { isValidExpression, rollExpression } from "@/lib/dice";
 import { spendWrath, wrathApplies, WRATH_NOTE } from "@/lib/dm/destructive-wrath";
@@ -42,7 +45,8 @@ import { canonicalCondition, castBarred } from "@/lib/dm/mutations";
 import { conditionNameRefusal } from "@/lib/dm/set-condition";
 import { charmedBy } from "@/lib/dm/enemy-profile";
 import { planAoeSpell, type AoeSpellPlan } from "@/lib/dm/aoe-spell";
-import { boardCatch, freeRepeatOf, markRepeatStruck, repeatStrikesProblem } from "@/lib/dm/area-casting";
+import { cardAimOf } from "@/lib/dm/card-aim";
+import { boardCatch, freeRepeatOf, layNamedArea, markRepeatStruck, repeatStrikesProblem } from "@/lib/dm/area-casting";
 import { aoePool } from "@/lib/dm/spell-pool";
 import { commanderOf } from "@/lib/dm/companion-command";
 import { spellConditionMeta } from "@/lib/dm/spell-effects";
@@ -158,6 +162,8 @@ export function handleAoeDamage(
   // arrays or the comma-separated fallback.
   const enemyTargets: EncounterEnemy[] = [];
   const pcTargets: CharacterSheet[] = [];
+  // The pets caught on squares of their own, by board ref (pet-token.ts).
+  const petTargets: string[] = [];
   const unmatched: string[] = [];
   const addRef = (ref: string) => {
     const enemy = resolveEnemyRef(encounter.id, ref);
@@ -171,6 +177,13 @@ export function handleAoeDamage(
     if (sheet) {
       if (!pcTargets.some((entry) => entry.id === sheet.id)) {
         pcTargets.push(sheet);
+      }
+      return;
+    }
+    const pet = petNamedOn(sheets, ref);
+    if (pet) {
+      if (!petTargets.includes(pet)) {
+        petTargets.push(pet);
       }
       return;
     }
@@ -205,7 +218,7 @@ export function handleAoeDamage(
     const { caught, blast: blastArea } = onBoard;
     // What bars the cast itself (no slot, not their turn) is said before a
     // question about where it lands (src/lib/dm/tool-errors.ts).
-    const barred = caught && ("error" in caught || !(caught.enemyIds.length + caught.characterIds.length))
+    const barred = caught && ("error" in caught || !(caught.enemyIds.length + caught.characterIds.length + caught.petRefs.length))
       ? castBarred(campaign, turn.id, { characterId: blastCaster.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), ...(args.type ? { swapType: args.type } : {}), via: "aoe" }, sheets, sheetsById)
       : null;
     if (barred) {
@@ -217,13 +230,74 @@ export function handleAoeDamage(
     if (caught) {
       // A blast on nobody is refused, to be aimed again; Ice Storm's hail
       // laid on empty ground is still cast, for the area it leaves.
-      if (!caught.enemyIds.length && !caught.characterIds.length && blastArea && !zoneRowFor(engineSpell)) {
+      if (!caught.enemyIds.length && !caught.characterIds.length && !caught.petRefs.length && blastArea && !zoneRowFor(engineSpell)) {
         return { error: `${args.spell} laid there catches nobody: no creature stands in its ${blastArea.feet}-foot ${blastArea.shape}. Ask the player where to aim it. Nothing was spent.`, retry: true };
       }
-      caughtByArea = Boolean(caught.enemyIds.length || caught.characterIds.length);
-      echoesCaught = "echoes" in caught && Array.isArray(caught.echoes) ? caught.echoes : [];
+      caughtByArea = Boolean(caught.enemyIds.length || caught.characterIds.length || caught.petRefs.length);
+      echoesCaught = caught.echoes;
+      petTargets.push(...caught.petRefs);
       for (const id of [...caught.enemyIds, ...caught.characterIds]) {
         addRef(id);
+      }
+    }
+  }
+  // A player's area whose call names creatures is laid on the board all the
+  // same (area-lay.ts): who stands outside it is left out, and an area that
+  // misses the foes it names is refused before anything is spent. A held area
+  // coming again strikes the creatures named where they stand.
+  const laidNotes: string[] = [];
+  // Whom the call named, where the board then caught others beside them.
+  const aimedAt = new Set<string>();
+  // Only friends named for a spell whose card aims at a foe: the card's own
+  // aim is the player's, and is read off it (card-aim.ts).
+  if (named && !enemyTargets.length && pcTargets.length && args.spell && args.casterCharacterId && !args.casterEnemyId) {
+    const caster = resolveSheetRef(args.casterCharacterId, sheets, sheetsById);
+    const aim = caster ? cardAimOf(campaign.id, caster.id, args.spell) : null;
+    aim?.enemyIds.forEach(addRef);
+    if (aim?.at && args.atX === undefined) {
+      [args.atX, args.atY] = [aim.at.x, aim.at.y];
+    }
+    if (aim?.toward && args.towardX === undefined) {
+      [args.towardX, args.towardY] = [aim.toward.x, aim.toward.y];
+    }
+  }
+  const laidBy = named && args.spell && args.casterCharacterId && !args.casterEnemyId ? resolveSheetRef(args.casterCharacterId, sheets, sheetsById) : null;
+  if (laidBy && args.spell && engineSpell && !freeRepeatOf(campaign, laidBy.id, args.spell)) {
+    const placement = zonePlacement(args);
+    const picked = cardAimOf(campaign.id, laidBy.id, args.spell)?.at;
+    const map = getBattleMapForEncounter(encounter.id);
+    const laid = layNamedArea(campaign, encounter, {
+      caster: getSheetById(laidBy.id) ?? laidBy,
+      spell: args.spell,
+      named: engineSpell,
+      slotLevel: args.level ?? null,
+      enemies: enemyTargets,
+      characters: pcTargets,
+      // One with no square of its own (a ridden drake) is where its owner is.
+      pets: petTargets.filter((ref) => map && getTokenByRef(map.id, ref)?.refId === ref).map((ref) => ({ id: ref, name: petOfRef(ref)?.pet.name ?? ref })),
+      placement,
+      chosen: Boolean(picked && placement.at && picked.x === placement.at.x && picked.y === placement.at.y),
+      spared: args.sparedCharacterIds,
+    });
+    if (laid && "error" in laid) {
+      return castBarred(campaign, turn.id, { characterId: laidBy.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), ...(args.type ? { swapType: args.type } : {}), via: "aoe" }, sheets, sheetsById) ?? laid;
+    }
+    if (laid) {
+      caughtByArea = true;
+      [...enemyTargets, ...pcTargets].forEach((entry) => aimedAt.add(entry.id));
+      echoesCaught = laid.echoes;
+      laidNotes.push(...laid.notes);
+      enemyTargets.splice(0, enemyTargets.length);
+      pcTargets.splice(0, pcTargets.length);
+      petTargets.splice(0, petTargets.length, ...laid.petRefs);
+      for (const id of [...laid.enemyIds, ...laid.characterIds]) {
+        addRef(id);
+      }
+      if (laid.at) {
+        [args.atX, args.atY] = [laid.at.x, laid.at.y];
+      }
+      if (laid.toward) {
+        [args.towardX, args.towardY] = [laid.toward.x, laid.toward.y];
       }
     }
   }
@@ -233,7 +307,7 @@ export function handleAoeDamage(
   if (skippedDead.length) {
     pcTargets.splice(0, pcTargets.length, ...pcTargets.filter((sheet) => !sheet.deathSaves?.dead));
     // A spell that lays its area (a Web over the fallen) is still cast.
-    if (!enemyTargets.length && !pcTargets.length && !(args.spell && zoneRowFor(engineSpell))) {
+    if (!enemyTargets.length && !pcTargets.length && !petTargets.length && !(args.spell && zoneRowFor(engineSpell))) {
       return { error: `${skippedDead.join(", ")} ${skippedDead.length === 1 ? "is" : "are"} dead; the area catches nobody it can harm. Ask the player where to aim it instead. Nothing was spent.`, retry: true };
     }
   }
@@ -252,7 +326,7 @@ export function handleAoeDamage(
   if (beyondReach.length) {
     enemyTargets.splice(0, enemyTargets.length, ...enemyTargets.filter((enemy) => !beyondReach.includes(enemy.displayName)));
     pcTargets.splice(0, pcTargets.length, ...pcTargets.filter((sheet) => !beyondReach.includes(sheet.name)));
-    if (!enemyTargets.length && !pcTargets.length) {
+    if (!enemyTargets.length && !pcTargets.length && !petTargets.length) {
       // A character's spell is the player's to hear about; an enemy's or a
       // trap's is the DM's own call, to aim elsewhere.
       const error = `${beyondReach.join(", ")} ${beyondReach.length === 1 ? "is" : "are"} out of reach of the Material Plane; the area catches nobody. Nothing was spent; aim it elsewhere.`;
@@ -304,6 +378,13 @@ export function handleAoeDamage(
         pcTargets.splice(pcTargets.indexOf(target), 1);
       }
     }
+    for (const refId of [...petTargets]) {
+      const ward = wardOn(refId, petOfRef(refId)?.pet.name ?? "the pet");
+      if (ward) {
+        shielded.push(ward);
+        petTargets.splice(petTargets.indexOf(refId), 1);
+      }
+    }
   }
   // An area that affects some creature types alone (Calm Emotions: "each
   // humanoid") passes over the others caught in it: a satyr, centaur or
@@ -349,7 +430,7 @@ export function handleAoeDamage(
   // A spell that only lays its area (an enemy's Darkness, a Web with nobody
   // in it yet) catches nobody (src/lib/dm/zone-cast.ts).
   const areaOnly = Boolean(args.spell && zoneRowFor(engineSpell));
-  if (!enemyTargets.length && !pcTargets.length && !areaOnly && !shielded.length) {
+  if (!enemyTargets.length && !pcTargets.length && !petTargets.length && !areaOnly && !shielded.length) {
     // Only ids that named nobody: refused with the creatures there are, as
     // every other id is (tool-errors.ts unknownRef).
     if (unmatched.length) {
@@ -406,7 +487,7 @@ export function handleAoeDamage(
   // (src/lib/dm/aoe-spell.ts): the slot, the save, the DC, the dice, the
   // conditions. A spell named with no caster is refused, not cast for free.
   // An enemy's spell (casterEnemyId) keeps the caller's numbers.
-  const corrections: string[] = [];
+  const corrections: string[] = [...laidNotes];
   let plan: AoeSpellPlan | null = null;
   // A held area coming again strikes each creature once a turn, where it
   // stands (src/lib/dm/area-casting.ts).
@@ -477,6 +558,7 @@ export function handleAoeDamage(
   // (src/lib/dm/enemy-casting.ts). Only a block that lists nothing keeps the
   // caller's numbers.
   let enemyUse: EnemyUse | null = null;
+  let laidArea: AreaShape | null = null;
   if (args.casterEnemyId) {
     const casterRow = resolveEnemyRef(encounter.id, args.casterEnemyId);
     const prepared = prepareEnemyUse(campaign, {
@@ -500,8 +582,10 @@ export function handleAoeDamage(
     args.saveAbility = prepared.save ?? args.saveAbility;
     args.dc = prepared.dc ?? args.dc;
     corrections.push(...prepared.corrections);
+    // What paying for it adds (the caster given away) is said after these.
+    const said = prepared.corrections.length;
     // Sleep and Color Spray ask for no save: a pool of hit points (below).
-    if (!prepared.hitPointPool && (!args.saveAbility || !args.dc) && (enemyTargets.length || pcTargets.length)) {
+    if (!prepared.hitPointPool && (!args.saveAbility || !args.dc) && (enemyTargets.length || pcTargets.length || petTargets.length)) {
       return { error: `${prepared.enemy.displayName}'s block gives ${prepared.name} no save and DC; send saveAbility and dc with it. Nothing was spent.`, retry: true };
     }
     if (args.damage === undefined && !prepared.condition && !(prepared.strain && tracksPlayed(campaign)) && !prepared.hitPointPool && !zoneRowFor(prepared.name)) {
@@ -509,7 +593,7 @@ export function handleAoeDamage(
     }
     // One breath, one cone: everyone caught fits one placement of the shape
     // the block prints (src/lib/dm/aoe-shape.ts).
-    const area = args.enemyAbility ? abilityAreaShape(prepared.enemy.stats, args.enemyAbility) : args.spell ? spellAreaShape(args.spell, spellAuthorsFor(campaign)) : null;
+    const area = laidArea = args.enemyAbility ? abilityAreaShape(prepared.enemy.stats, args.enemyAbility) : args.spell ? spellAreaShape(args.spell, spellAuthorsFor(campaign)) : null;
     // With no area on its block it names its targets, the same act as
     // cast_at_player by another door: not at a hero the caster's side has
     // not found (issue 1501, enemy-found.ts). A block that lists nothing
@@ -533,7 +617,7 @@ export function handleAoeDamage(
         label: prepared.name,
         area,
         rangeFeet: args.spell ? (spellFactsFor(args.spell)?.range.kind === "feet" ? (spellFactsFor(args.spell)?.range as { feet: number }).feet : null) : null,
-        creatures: [...enemyTargets.map((enemy) => ({ id: enemy.id, name: enemy.displayName })), ...pcTargets.map((sheet) => ({ id: sheet.id, name: sheet.name }))].filter((entry) => entry.id !== prepared.enemy.id),
+        creatures: [...enemyTargets.map((enemy) => ({ id: enemy.id, name: enemy.displayName })), ...pcTargets.map((sheet) => ({ id: sheet.id, name: sheet.name })), ...petTargets.map((id) => ({ id, name: petOfRef(id)?.pet.name ?? "the pet" }))].filter((entry) => entry.id !== prepared.enemy.id),
         ...zonePlacement(args),
       });
       if (problem) {
@@ -542,12 +626,14 @@ export function handleAoeDamage(
     }
     if (prepared.hitPointPool) {
       const pooled = enemySpellPool(campaign, turn, prepared, { sheets: pcTargets, enemies: enemyTargets });
+      corrections.push(...prepared.corrections.slice(said));
       return corrections.length && !("error" in pooled) ? { ...pooled, corrected: corrections } : pooled;
     }
     const waits = prepared.commit();
     if (waits) {
       return waits;
     }
+    corrections.push(...prepared.corrections.slice(said));
   }
   // Every branch above has set the save and the DC by now, or caught nobody
   // who would roll against them (an enemy's Darkness laid on empty ground).
@@ -572,6 +658,7 @@ export function handleAoeDamage(
   const caughtTargets: NamedTarget[] = [
     ...enemyTargets.filter((enemy) => !unseen.includes(enemy.id)).map((enemy) => foeTarget(enemy)),
     ...pcTargets.filter((sheet) => !plan?.sculpted.includes(sheet.id)).map((sheet) => sheetTarget(sheet)),
+    ...petTargets.flatMap((refId) => petOfRef(refId)?.pet ?? []).map((pet) => keptTarget("pet", pet)),
   ];
   // A character's area that names no spell (a dragonborn's breath) is still
   // theirs. A caster whose token is hidden is not named, as a hidden
@@ -699,7 +786,7 @@ export function handleAoeDamage(
         authors: spellAuthorsFor(campaign),
         placement: zonePlacement(args),
         boardPlaced: Boolean(onBoard?.blast && onBoard.caught && !("error" in onBoard.caught)),
-        refs: [...enemyTargets.map((enemy) => enemy.id), ...pcTargets.map((sheet) => sheet.id)],
+        refs: [...enemyTargets.map((enemy) => enemy.id), ...pcTargets.map((sheet) => sheet.id), ...petTargets],
       })
     : null;
   const saveCover = (refId: string): number =>
@@ -715,7 +802,8 @@ export function handleAoeDamage(
   };
   // Heightened Spell paid for this cast: "give one target of the spell
   // disadvantage on its first saving throw made against the spell"
-  // (mt-srd-metamagic.ts). One of the caster's foes if it caught any.
+  // (mt-srd-metamagic.ts). One of the caster's foes if it caught any, and of
+  // those one the player named before whoever else stands in the area.
   const heightenedId = (() => {
     const caster = plan && !plan.noSave ? getSheetById(plan.caster.id) : null;
     if (!plan || !caster || repeating || !metamagicPaid(caster).heightened) {
@@ -728,7 +816,8 @@ export function handleAoeDamage(
         .map((sheet) => ({ id: sheet.id, maxHp: sheet.maxHp, foe: hostileTo(encounter, { kind: "sheet", id: caster.id }, { kind: "sheet", id: sheet.id }) })),
     ];
     const foes = savers.filter((entry) => entry.foe);
-    const one = heightenedOne(foes.length ? foes : savers, !caughtByArea);
+    const aimed = foes.filter((entry) => aimedAt.has(entry.id));
+    const one = aimed.length ? heightenedOne(aimed, true) : heightenedOne(foes.length ? foes : savers, !caughtByArea);
     return one && heightenedSave(campaign, caster.id).disadvantage ? one : null;
   })();
   // Enemy saves roll silently from stat blocks; results ride the table.
@@ -938,11 +1027,31 @@ export function handleAoeDamage(
   // Character saves use real sheet modifiers and publish dice cards; the
   // damage rides apply_damage so audit, undo, and the death engine apply
   // (src/lib/dm/aoe-characters.ts).
+  // The pets it catches: those it was found or said to hold, and with none
+  // said, one at the heel of a character it caught, where the placement the
+  // call names holds it too and the spell affects its kind. One ridden has
+  // no square of its own, and is caught with its rider.
+  const atHeel = (refId: string): boolean => {
+    const token = map ? getTokenByRef(map.id, refId) : null;
+    const ridden = Boolean(token) && token?.refId !== refId;
+    const found = (petTargets.length || caughtByArea) && !ridden ? null : petOfRef(refId);
+    const leader = found && map ? getTokenByRef(map.id, found.owner.id) : null;
+    if (!found || (areaTypes?.length && !areaTypes.some((wanted) => textKey(petCreatureType(found.pet)).includes(textKey(wanted))))) {
+      return false;
+    }
+    if (!token || !leader) {
+      return true;
+    }
+    const held = { id: refId, name: found.pet.name };
+    return tilesApart(token, leader) <= 1 && !(laidArea && enemyUse && areaProblem({ encounterId: encounter.id, casterId: enemyUse.enemy.id, casterName: enemyUse.enemy.displayName, label: enemyUse.name, area: laidArea, rangeFeet: null, creatures: [...pcTargets.map((sheet) => ({ id: sheet.id, name: sheet.name })), held], ...zonePlacement(args) }));
+  };
   results.push(
     ...aoeOnCharacters({
       campaign,
       turn,
       pcTargets,
+      petRefs: petTargets,
+      petAtHeel: atHeel,
       plan,
       enemyUse,
       conditionMeta,

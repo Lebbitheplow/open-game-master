@@ -212,9 +212,11 @@ export function mergeSpellcasting(parts: MonsterSpellcasting[]): MonsterSpellcas
   };
 }
 
-export function findMonsterSpell(casting: MonsterSpellcasting | undefined, wanted: string): MonsterSpell | null {
-  const key = textKey(wanted);
-  return casting?.spells.find((spell) => textKey(spell.name) === key) ?? null;
+// `wanted`: the spell's name, or every name it goes by (spellNamesOf), since
+// a block may print the book's name and the GM say the SRD's, or the reverse.
+export function findMonsterSpell(casting: MonsterSpellcasting | undefined, wanted: string | readonly string[]): MonsterSpell | null {
+  const keys = (typeof wanted === "string" ? [wanted] : wanted).map(textKey);
+  return casting?.spells.find((spell) => keys.includes(textKey(spell.name))) ?? null;
 }
 
 // A5e prints each spell a caster knows as an action of its own, its level in

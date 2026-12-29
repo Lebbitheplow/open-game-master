@@ -1,11 +1,12 @@
 // Pets and familiars, from the 2026-11-15 rules audit (the pets lens,
 // findings P01..). Each test names its finding and the SRD 5.1 rule it holds
-// the engine to. A pet has no token and stands in its owner's square (ruling
-// D2, pet-place.ts), and acts on its owner's turn.
+// the engine to. A pet stands on a square of its own, at its owner's heel until
+// it is sent (pet-token.ts), and acts on its owner's turn.
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { combatKit, TRAINED } from "./lib/enforce-combat.mjs";
+import { petRef } from "../src/lib/battlemap/pet-ref.ts";
 
 const { test, finish } = suite("test-audit1115-pets");
 const world = await openWorld({ campaign: { maxPlayers: 30 } });
@@ -176,14 +177,14 @@ await test("P02: a creature's attack at a pet is rolled at its AC and conditions
 // piercing damage for every 5 feet it travels"), Web ("Each creature that
 // starts its turn in the webs or that enters them during its turn must make
 // a Dexterity saving throw. On a failed save, the creature is restrained"),
-// Stinking Cloud (a failed save spends its action retching). A pet stands in
-// its owner's square (ruling D2), walks their walk and acts on their turn; the
-// areas read tokens alone, so a wolf walked through Spike Growth and stood in
+// Stinking Cloud (a failed save spends its action retching). A pet
+// follows its owner on its own feet and acts on their turn; the areas read
+// characters alone, so a wolf walked through Spike Growth and stood in
 // Moonbeam untouched.
-await test("P03: a lasting area strikes the pet in its owner's square at every moment it strikes the owner", async () => {
+await test("P03: a lasting area strikes the pet that stands in it or walks through it, as it strikes the owner", async () => {
   await kit.endFight();
   const { caster } = await import("./lib/enforce-spell-kit.mjs");
-  const { zoneTurnStart, zonesAfterMove } = await import("../src/lib/dm/zone-triggers.ts");
+  const { petZonesAfterMove, zoneTurnStart, zonesAfterMove } = await import("../src/lib/dm/zone-triggers.ts");
   const { saveZones } = await import("../src/lib/dm/zone-store.ts");
   const ranger = world.addHero({ class: "ranger", subclass: "Beast Master", level: 5, maxHp: 50, abilities: { con: 12, dex: 12 }, proficiencies: { ...TRAINED } });
   const summoned = await world.invoke("summon_pet", { characterId: ranger.id, kind: "beast_companion", form: "wolf" });
@@ -205,6 +206,7 @@ await test("P03: a lasting area strikes the pet in its owner's square at every m
 
   // Moonbeam: the ranger's CON save and 2d10, then the wolf's own.
   kit.place(ranger.id, 6, 5);
+  kit.place(petRef(ranger.id, wolf().name), 6, 6);
   await lay(druid, "Moonbeam", 2, 6, 5);
   let before = hpOf();
   await turnStarts([1, 1, 1, 1, 1, 1]);
@@ -212,11 +214,12 @@ await test("P03: a lasting area strikes the pet in its owner's square at every m
   assert.equal(wolf().hp, before.wolf - 2, `the wolf beside them takes it too: ${JSON.stringify(hpOf())}`);
   assert.ok(kit.lastRolls(12).some((roll) => /^Wolf: CON save vs Moonbeam/.test(roll.detail ?? "")), "the wolf makes its own save");
 
-  // Spike Growth: the wolf walks the ranger's squares and takes the same 2d4 per 5 feet.
+  // Spike Growth: the wolf that comes after the ranger takes the same 2d4 per 5 feet.
   await lay(druid, "Spike Growth", 2, 8, 5);
   kit.place(ranger.id, 3, 5);
   before = hpOf();
   await forced(new Array(24).fill(1), () => zonesAfterMove(world.campaign(), world.encounter().id, { kind: "pc", refId: ranger.id }, { x: 3, y: 5 }, [{ x: 4, y: 5 }, { x: 5, y: 5 }]));
+  await forced(new Array(24).fill(1), () => petZonesAfterMove(world.campaign(), world.encounter().id, ranger.id, wolf().name, { x: 3, y: 5 }, [{ x: 4, y: 5 }, { x: 5, y: 5 }]));
   const ran = before.ranger - world.sheet(ranger.id).currentHp;
   assert.ok(ran > 0, "the staging: the ranger walks into the spikes");
   assert.equal(before.wolf - wolf().hp, ran, `the wolf takes what the ranger took: ${JSON.stringify(hpOf())}`);
@@ -225,7 +228,9 @@ await test("P03: a lasting area strikes the pet in its owner's square at every m
   // the wizard's concentration ending frees it.
   await lay(wizard, "Web", 2, 8, 5);
   kit.place(ranger.id, 3, 5);
-  await forced([20, 1, 1], () => zonesAfterMove(world.campaign(), world.encounter().id, { kind: "pc", refId: ranger.id }, { x: 3, y: 5 }, [4, 5, 6, 7, 8].map((x) => ({ x, y: 5 }))));
+  const intoTheWebs = [4, 5, 6, 7, 8].map((x) => ({ x, y: 5 }));
+  await forced([20], () => zonesAfterMove(world.campaign(), world.encounter().id, { kind: "pc", refId: ranger.id }, { x: 3, y: 5 }, intoTheWebs));
+  await forced([1, 1], () => petZonesAfterMove(world.campaign(), world.encounter().id, ranger.id, wolf().name, { x: 3, y: 5 }, intoTheWebs));
   assert.ok(kit.lastRolls(8).some((roll) => roll.characterId === ranger.id && roll.kind === "saving_throw"), "the staging: the ranger walks into the webs and saves");
   assert.ok(!world.sheet(ranger.id).conditions.includes("restrained"), "the staging: the ranger saved");
   assert.ok(wolf().conditions.includes("restrained"), `the wolf is caught: ${JSON.stringify(wolf().conditions)}`);
@@ -237,6 +242,7 @@ await test("P03: a lasting area strikes the pet in its owner's square at every m
   // action: no attack this turn.
   await lay(wizard, "Stinking Cloud", 3, 6, 5);
   kit.place(ranger.id, 6, 5);
+  kit.place(petRef(ranger.id, wolf().name), 6, 6);
   await turnStarts([20, 1]);
   assert.ok(wolf().conditions.includes("retching"), `the wolf retches: ${JSON.stringify(wolf().conditions)}`);
   const [goblin] = world.enemies();

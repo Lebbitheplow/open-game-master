@@ -558,11 +558,25 @@ export function rollCharacterSave(
   };
 }
 
+// A trait that prints advantage on saves against a condition: Brave, Dark
+// Devotion, Fey Ancestry (SRD 5.1), and the "Stubborn" the workshop's own
+// drafts carry (creature-draft-logic.ts). Nothing read them, so a knight's
+// save against a fear spell was one plain die. One that holds only while or
+// when something is so stays the GM's.
+const SAVES_AGAINST = /\badvantage on (?:all )?saving throws (?:against|to resist)\b([^.]*)/i;
+
+function traitResists(stats: { traits?: string[]; fullTraits?: string[] }, condition: string): boolean {
+  return [...(stats.fullTraits ?? []), ...(stats.traits ?? [])].some((line) => {
+    const against = SAVES_AGAINST.exec(line)?.[1] ?? "";
+    return !/\b(?:while|when|if|unless)\b/i.test(line) && against.toLowerCase().split(/[^a-z]+/).includes(condition);
+  });
+}
+
 // Black Flag prints resistance to a condition (advantage on a save against
 // it) and, for a giant's prone, vulnerability (disadvantage). The lean a
 // save against these conditions gets.
 export function conditionSaveLean(
-  stats: { conditionResist?: string; conditionVulnerable?: string },
+  stats: { conditionResist?: string; conditionVulnerable?: string; traits?: string[]; fullTraits?: string[] },
   against: string | string[] | undefined,
 ): Array<"advantage" | "disadvantage"> {
   const wanted = (Array.isArray(against) ? against : against ? [against] : []).map((name) => name.trim().toLowerCase().replace(/\s+\d+$/, "")).filter(Boolean);
@@ -573,7 +587,7 @@ export function conditionSaveLean(
   const resisted = listed(stats.conditionResist);
   const vulnerable = listed(stats.conditionVulnerable);
   return [
-    ...(wanted.some((name) => resisted.includes(name)) ? ["advantage" as const] : []),
+    ...(wanted.some((name) => resisted.includes(name) || traitResists(stats, name)) ? ["advantage" as const] : []),
     ...(wanted.some((name) => vulnerable.includes(name)) ? ["disadvantage" as const] : []),
   ];
 }

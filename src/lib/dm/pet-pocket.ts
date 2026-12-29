@@ -95,7 +95,7 @@ export function recallFamiliar(campaign: Campaign, ownerRef: CharacterSheet, for
     return null;
   }
   const asked = form?.trim() ? (findFamiliarForm(form)?.form ?? form) : waiting.form;
-  if (textKey(asked) !== textKey(waiting.form)) {
+  if (textKey(asked) !== textKey(waiting.form) && textKey(asked) !== textKey(waiting.name)) {
     return null;
   }
   const cost = ownerAction(owner, `calling ${waiting.name} back`);

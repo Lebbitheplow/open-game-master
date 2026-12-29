@@ -149,6 +149,20 @@ export function asleepOnFailure(rider: Pick<OnHitRider, "dc" | "unconsciousFailB
 // that is the GM's (clear_condition), the rest being the engine's.
 const SHAKE_AWAKE = /\bshake (?:the target|it|them) awake\b/i;
 
+// The blow of a versatile weapon held in both hands ("or 8 (1d10 + 3)
+// slashing damage if used with two hands"). It is one way to swing, not a part
+// of the hit left over: the server strikes with the weapon in one hand, as the
+// creature's other lines leave it. Told as "resolve it by hand", every hit of a
+// veteran asked the storyteller to deal damage again (arc run 2026-12-28, #93).
+const TWO_HANDED_BLOW = /^or \d+ .*\b(?:(?:two|both) hands|two-handed)\b/i;
+
+// Whether a versatile weapon's two-handed blow is all a hit says beside its
+// damage, so the attack is the plain weapon in one hand.
+export function onlyTwoHanded(rider: OnHitRider): boolean {
+  const { manual, ...rest } = rider;
+  return Object.keys(rest).length === 0 && Boolean(manual?.length) && manual!.every((sentence) => TWO_HANDED_BLOW.test(sentence));
+}
+
 // What a hit leaves to the GM, as its tool result says it. The sentence that
 // tells how a sleeper is shaken awake is said only when this hit put someone
 // to sleep, and as what is left to do: a sprite's arrow told the narrator
@@ -157,7 +171,7 @@ const SHAKE_AWAKE = /\bshake (?:the target|it|them) awake\b/i;
 // unconscious" beside a save the target had made, of a sleep the server lays
 // itself (live table of 2026-12-12).
 export function manualNote(attackName: string, rider: Pick<OnHitRider, "manual" | "wakesOnDamage">, asleep: boolean): string | null {
-  const manual = rider.manual ?? [];
+  const manual = (rider.manual ?? []).filter((sentence) => !TWO_HANDED_BLOW.test(sentence));
   const byHand = manual.filter((sentence) => !SHAKE_AWAKE.test(sentence));
   const parts: string[] = [];
   if (byHand.length) {

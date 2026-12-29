@@ -39,7 +39,9 @@ import { unknownEnemyRef } from "@/lib/dm/enemy-damage";
 import { effectOutcome } from "@/lib/dm/effect-tools";
 import { findSkill } from "@/lib/srd";
 import type { ToolError } from "@/lib/dm/tool-errors";
-import { trackedOpponent, unknownOpponent } from "@/lib/dm/tracked-opponent";
+import { strictnessShift } from "@/lib/dm/safety-logic";
+import { dcForDifficulty } from "@/lib/srd/dc";
+import { nearestOpponent, trackedOpponent, unknownOpponent } from "@/lib/dm/tracked-opponent";
 
 // The check a creature makes against a character's, by the character's
 // skill: a lie is met by Insight, a sneak by Perception, a shove by
@@ -128,7 +130,8 @@ export function creatureCheckMod(stats: EnemyStats, skill: string | null, abilit
   return ability === "dex" ? stats.dexMod ?? 0 : 0;
 }
 
-export type Opponent = { name: string; stats: EnemyStats; conditions: string[]; enemyId?: string; sheetId?: string };
+// `own`: the block is theirs, not one lent to somebody with none.
+export type Opponent = { name: string; stats: EnemyStats; conditions: string[]; enemyId?: string; sheetId?: string; own?: true };
 
 // The creature a contest names: an enemy of the running fight, or out of one
 // a monster by name from the bestiary, or a person the story tracks.
@@ -149,20 +152,52 @@ export function contestOpponent(
     }
     return { name: enemy.displayName, stats: enemy.stats, conditions: enemy.conditions, enemyId: enemy.id, ...(isSheetFoe(enemy) ? { sheetId: enemy.id } : {}) };
   }
-  const monster = resolveMonster(ref.monster ?? "", campaign.gameSettings, { userIds: spellAuthorsFor(campaign) });
+  return namedOpponent(campaign, ref.monster ?? "") ?? unknownOpponent(campaign, ref.monster ?? "");
+}
+
+// Who a name out of a fight means, or null when nobody known bears it.
+function namedOpponent(campaign: Campaign, name: string): Opponent | null {
+  const monster = resolveMonster(name, campaign.gameSettings, { userIds: spellAuthorsFor(campaign) });
   if (monster) {
-    return { name: monster.reskinName ?? monster.baseName, stats: monster.stats, conditions: [] };
+    return { name: monster.reskinName ?? monster.baseName, stats: monster.stats, conditions: [], own: true };
   }
   // A foe the story's plan names answers as the creature made for it: the
   // same one start_encounter fields by that name, so a contest before the
   // fight is rolled against what the party will meet (planned-foes.ts).
-  const planned = plannedOpponent(campaign, ref.monster ?? "");
-  if (planned) {
-    return { name: planned.name, stats: planned.stats, conditions: [] };
-  }
   // Someone the story tracks is rolled as the person they are, with or
-  // without a stat block of their own (tracked-opponent.ts).
-  return trackedOpponent(campaign, ref.monster ?? "") ?? unknownOpponent(campaign, ref.monster ?? "");
+  // without a stat block of their own (tracked-opponent.ts), which reads the
+  // plan's block too: one the plan and the Cast both know answers with both.
+  const tracked = trackedOpponent(campaign, name);
+  const planned = tracked ? null : plannedOpponent(campaign, name);
+  return tracked ?? (planned ? { name: planned.name, stats: planned.stats, conditions: [], own: true } : null);
+}
+
+// A contest as the storyteller asked for it, where nobody known bears the
+// name it sent. The call was sent back, four times in one campaign for
+// "garrison sentry", "sentry", "the watchers on the dune line" and
+// "night-walker" (arc run 2026-12-28, #76), for a check the server could
+// judge: the person the name nearly has answers it, and with nobody near it
+// is rolled against the difficulty sent, moderate when none was, and says so.
+// A person at the console is still asked who they meant.
+export function contestedBy(
+  campaign: Campaign,
+  ref: { againstEnemyId?: string; againstMonster?: string; dc?: number },
+  byAi: boolean,
+): { opponent?: Opponent; dc?: number; note?: string } | ToolError {
+  const name = ref.againstMonster?.trim() ?? "";
+  if (!byAi || ref.againstEnemyId || !name) {
+    const opponent = contestOpponent(campaign, { enemyId: ref.againstEnemyId, monster: ref.againstMonster });
+    return "error" in opponent ? opponent : { opponent };
+  }
+  const opponent = namedOpponent(campaign, name) ?? nearestOpponent(campaign, name);
+  if (opponent) {
+    return { opponent };
+  }
+  const dc = ref.dc ?? dcForDifficulty("moderate", strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard"));
+  return {
+    dc,
+    note: `Nobody known is called "${name}", so nothing rolled against this: it was judged at ${ref.dc === undefined ? "moderate, " : ""}DC ${dc}. For a contest, send againstMonster with a tracked person's exact name, or the nearest bestiary creature (a guard, a noble, a spy).`,
+  };
 }
 
 export type ContestRoll = { name: string; skill: string; total: number; dc: number; answering: boolean };
@@ -274,7 +309,9 @@ export function applyRollGates<A extends GatedArgs>(
   args: A,
   // The character rolling, for a ranger travelling alone (Natural Explorer).
   roller: (Charmable & { id?: string; features?: ReadonlyArray<{ name: string }> }) | null = null,
-): { args: A; opponent?: Opponent } | ToolError {
+  // The storyteller's call (contestedBy).
+  byAi = false,
+): { args: A; opponent?: Opponent; note?: string } | ToolError {
   if (args.kind === "skill_check") {
     const marching = marchStealthProblem(campaign.id, args.skill, { roller, terrain: args.terrain });
     if (marching) {
@@ -284,14 +321,25 @@ export function applyRollGates<A extends GatedArgs>(
   if (!args.againstEnemyId && !args.againstMonster) {
     return { args };
   }
+  // An attack asked for as a roll against a creature. Told only that a contest
+  // is a skill check, a model asked to cut a sleeping sentry's throat sent the
+  // same call three times and then told the killing with no dice (issue 1686).
+  if (args.kind === "attack" || args.kind === "damage") {
+    return {
+      error: getActiveEncounter(campaign.id)
+        ? "An attack on a creature in the fight is pc_attack, which rolls to hit and deals the damage. Nothing was rolled."
+        : `An attack on ${args.againstMonster ?? "a creature"} starts a fight, even on someone asleep or unaware: call start_encounter with them in enemies (ambush "party" when the heroes strike from hiding), then the attack is pc_attack. Nothing was rolled, and no blow has landed.`,
+      retry: true,
+    };
+  }
   if (args.kind !== "skill_check" && args.kind !== "ability_check") {
     return { error: "A contest is a skill or ability check: send kind skill_check (or ability_check) with againstEnemyId or againstMonster.", retry: true };
   }
-  const opponent = contestOpponent(campaign, { enemyId: args.againstEnemyId, monster: args.againstMonster });
-  if ("error" in opponent) {
-    return opponent;
+  const found = contestedBy(campaign, args, byAi);
+  if ("error" in found) {
+    return found;
   }
-  return { args, opponent };
+  return { args: found.dc !== undefined ? { ...args, dc: found.dc } : args, ...(found.opponent ? { opponent: found.opponent } : {}), ...(found.note ? { note: found.note } : {}) };
 }
 
 // The opponent's side of the contest applyRollGates found, thrown once the

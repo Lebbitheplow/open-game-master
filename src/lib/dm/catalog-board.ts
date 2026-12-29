@@ -93,7 +93,7 @@ export const BOARD_ADJUDICATIONS: CatalogEntry[] = [
         ],
         onlyWhen: { field: "kind", equals: ["familiar"] },
         host: { feature: "summonPicker" },
-        help: "What the familiar is instead of a beast (Find Familiar: the caster's choice). Empty: celestial.",
+        help: "What the familiar is instead of a beast (Find Familiar: the caster's choice). Empty: an imp or quasit is a fiend, a sprite fey, any other celestial.",
       },
       {
         name: "form",

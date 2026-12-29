@@ -1,7 +1,10 @@
+import { unnoticedNote } from "@/lib/dm/check-outcome-logic";
 import { recordRoll } from "@/lib/dm/roll-record";
+import { petsNoticing } from "@/lib/dm/pet-notice";
+import { partyKeen } from "@/lib/dm/party-traits-logic";
 import { checkParts, checkSaid, saidCheckParts, sheetTarget } from "@/lib/roll-parts";
 import { dungeonDelverNotices, hasDungeonDelver } from "@/lib/srd/feat-combat";
-import { CHECK_KEY_PROPERTIES, CHECK_SENSES, named, NONE } from "@/lib/dm/roll-about";
+import { CHECK_KEY_PROPERTIES, named, NONE } from "@/lib/dm/roll-about";
 import { CHECK_KEY_FIELDS } from "@/lib/dm/roll-args";
 import { normalizeSkill } from "@/lib/dm/arg-coerce";
 import { askedFields, unnamedTraitFields } from "@/lib/dm/roll-feature-riders";
@@ -27,11 +30,11 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { getActiveBattleMap } from "@/lib/battlemap/view";
 import { normalizeClock } from "@/lib/dm/calendar";
 import { getClock } from "@/lib/db/clock";
-import { lightHangsOnSense, sightPassiveShift, unawareReason } from "@/lib/dm/notice-logic";
-import { boardLightFor, lightForSheet, lightOffers, offBoardAmbient, rollerLight } from "@/lib/dm/place-light";
+import { lightHangsOnSense, senseInLight, senseTaken, sightPassiveShift, unawareReason } from "@/lib/dm/notice-logic";
+import { boardLightFor, lightForSheet, offBoardAmbient, rollerLight } from "@/lib/dm/place-light";
 import { unlitLightNote } from "@/lib/dm/light-timers";
 import { dimLightSpares } from "@/lib/dm/dim-sight";
-import { contestOpponent, marchStealthProblem, rollContest } from "@/lib/dm/roll-gates";
+import { contestedBy, marchStealthProblem, rollContest } from "@/lib/dm/roll-gates";
 import { weatherPerceptionRider } from "@/lib/srd/weather";
 import { obscuredFor, silencedImmunity } from "@/lib/dm/zone-rules";
 import { senseCheckFailure } from "@/lib/srd/sense-checks";
@@ -174,10 +177,17 @@ function resolveDc(
   difficulty: unknown,
   dc: unknown,
   shift = 0,
-): { dc: number; label: string } | ToolError {
+  // The storyteller's call: one with no difficulty is rolled at moderate, and
+  // told so, in place of being sent back.
+  assume = false,
+): { dc: number; label: string; assumed?: string } | ToolError {
   const explicit = typeof dc === "number" && Number.isFinite(dc) ? Math.round(dc) : null;
   const tier = normalizeDifficulty(difficulty);
   const value = explicit ?? (tier ? dcForDifficulty(tier, shift) : null);
+  if (value === null && assume) {
+    const moderate = dcForDifficulty("moderate", shift);
+    return { dc: moderate, label: difficultyOfDc(moderate), assumed: `No difficulty was sent, so it was judged at moderate (DC ${moderate}). Send difficulty next time.` };
+  }
   if (value === null) {
     return { error: "Pass a difficulty tier (very_easy .. nearly_impossible) or an exact dc.", retry: true };
   }
@@ -241,7 +251,7 @@ export function handleGroupCheck(
   if (marching) {
     return marching;
   }
-  const sent = resolveDc(args.difficulty, args.dc, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard"));
+  const sent = resolveDc(args.difficulty, args.dc, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard"), turn.actor === "ai");
   if ("error" in sent) {
     return sent;
   }
@@ -275,6 +285,9 @@ export function handleGroupCheck(
   if (unasked) {
     return unasked;
   }
+  // The sense each participant's check was made by where the call named none.
+  const sensed = new Map<string, "sight" | "hearing">();
+  const senseNotes: string[] = [];
   // A trait a participant holds that a field the model left unnamed would
   // call on, asked for before anyone rolls, as request_roll asks
   // (src/lib/srd/roll-keys.ts).
@@ -289,16 +302,17 @@ export function handleGroupCheck(
     }
     // The light a participant stands in decides a check by sight, read only
     // when the call names the sense (invoke-roll.ts asks request_roll alike).
+    // The light answers it (notice-logic.ts senseInLight): in the dark a
+    // group goes by ear, and in dim light by sight at disadvantage.
     const unlit = args.by === undefined ? targets.filter((sheet) => lightHangsOnSense(rollerLight(campaign.id, getSheetById(sheet.id) ?? sheet, args.seenIn), args.skill, Boolean(dimLightSpares(sheet)))) : [];
-    if (unlit.length) {
-      return {
-        error: `${unlit.map((sheet) => sheet.name).join(" and ")} ${unlit.length > 1 ? "stand" : "stands"} in dim light or darkness, which a check by sight reads. Name ${askedFields([{ field: "by", values: [...CHECK_SENSES] }])}, as the fiction is, and seenIn if what they look at lies in other light (a lit room seen from the dark), and send the check again. Nothing was rolled.${lightOffers(campaign.id, unlit[0])}`,
-        retry: true,
-      };
+    for (const sheet of unlit) {
+      const light = rollerLight(campaign.id, getSheetById(sheet.id) ?? sheet, args.seenIn);
+      sensed.set(sheet.id, senseInLight(light));
+      senseNotes.push(senseTaken(sheet.name, light));
     }
   }
 
-  const results: Array<{ name: string; total: number; success: boolean }> = [];
+  const results: Array<{ name: string; total: number; success: boolean; why?: string }> = [];
   for (const stale of targets) {
     const sheet = getSheetById(stale.id) ?? stale;
     const rollArgs = {
@@ -308,14 +322,14 @@ export function handleGroupCheck(
       about: args.about,
       creature: args.creature,
       terrain: args.terrain,
-      by: args.by,
+      by: args.by ?? sensed.get(sheet.id),
     } as unknown as RollArgs;
     // The dead take no part, and count as a failure for the group; so do
     // those who cannot act, at 0 hit points, asleep or turned to stone (SRD
     // 5.1: "incapacitated ..., can't move or speak, and is unaware of its
     // surroundings"; finding doors-14 of the 2026-11-09 gap sweep).
     if (!canAct({ sheet, encounter: null, kind: "action" }).ok) {
-      results.push({ name: sheet.name, total: 0, success: false });
+      results.push({ name: sheet.name, total: 0, success: false, why: "cannot act, so nothing was rolled for them" });
       continue;
     }
     const waits = heldDieWaits(sheet, dc.dc);
@@ -327,7 +341,8 @@ export function handleGroupCheck(
     if ("error" in resolved || "autoFail" in resolved) {
       // An auto-fail (paralysis) or an unresolvable skill counts as a failed
       // participant rather than aborting the whole group's attempt.
-      results.push({ name: sheet.name, total: 0, success: false });
+      // It says why: a bare 0 read as a roll of 0.
+      results.push({ name: sheet.name, total: 0, success: false, why: "error" in resolved ? resolved.error : `fails with no roll: ${resolved.notes.join("; ")}` });
       continue;
     }
     // An inspiration die or a held Help is spent by the roll it rides.
@@ -373,6 +388,8 @@ export function handleGroupCheck(
     passed,
     results,
     ...(ruling?.kept ? { dcNote: `rolled at DC ${ruling.dc}, not the ${ruling.kept.sent} sent: this is the same task as before ("${ruling.kept.prior.reason}"), and a repeated try keeps its DC. A task that has changed is told as the new task it is in reason.` } : {}),
+    ...(sent.assumed && dc.dc === sent.dc ? { difficultyNote: sent.assumed } : {}),
+    ...(senseNotes.length ? { senseNotes } : {}),
     ...(means ? { means } : {}),
     note: passed
       ? `The group succeeds: ${successes} of ${results.length} made it, at least half. Narrate the shared success.`
@@ -405,6 +422,8 @@ export function passiveScore(
   sheet: CharacterSheet,
   sense: "perception" | "insight" | "investigation",
   situational: AdvantageState[] = [],
+  // The sense a notice relies on, for a form's or a summon's keen one.
+  by?: string,
 ) {
   const derived = computeSheetDerived(sheet);
   const base =
@@ -413,7 +432,8 @@ export function passiveScore(
       : sense === "investigation"
         ? derived.passiveInvestigation
         : 10 + (derived.skills[sense] ?? 0);
-  return base + passiveModifier(campaign, sheet, sense, situational);
+  const keen = sense === "perception" && partyKeen(sheet, by);
+  return base + passiveModifier(campaign, sheet, sense, keen ? [...situational, "advantage"] : situational);
 }
 
 // A passive check takes -5 when the character would roll the check at
@@ -487,6 +507,8 @@ export function handleCheckNotice(
   // Contests; src/lib/dm/roll-gates.ts); a tie keeps a hider hidden, and a
   // liar's tie goes to the one listening.
   let contest: ReturnType<typeof rollContest> | null = null;
+  let againstNote: string | null = null;
+  const sent = resolveDc(args.difficulty, args.dc, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard"), turn.actor === "ai");
   // A tracked NPC's lie or act (issue 501), named where a stat block would
   // be: their Deception sets the DC, from their stat block or their nature
   // (src/lib/dm/scheme-tools.ts). No parameter of its own, so the compact
@@ -495,22 +517,23 @@ export function handleCheckNotice(
   if (deceiver) {
     contest = rollContest(campaign, turn, deceiver, { skill: sense, hiding: true, contestSkill: "deception" });
   } else if (args.againstEnemyId || args.againstMonster) {
-    const opponent = contestOpponent(campaign, { enemyId: args.againstEnemyId, monster: args.againstMonster });
-    if ("error" in opponent) {
-      return opponent;
+    const found = contestedBy(campaign, { againstEnemyId: args.againstEnemyId, againstMonster: args.againstMonster, ...("error" in sent || sent.assumed ? {} : { dc: sent.dc }) }, turn.actor === "ai");
+    if ("error" in found) {
+      return found;
     }
-    contest = rollContest(campaign, turn, opponent, {
+    againstNote = found.note ?? null;
+    contest = found.opponent ? rollContest(campaign, turn, found.opponent, {
       skill: sense,
       hiding: true,
       contestSkill: sense === "insight" ? "deception" : "stealth",
       // One roll answers every character tested: a liar's charm over the
       // one it lies to gives its Deception advantage (SRD 5.1, Charmed).
       roller: targets.length === 1 ? targets[0] : null,
-    });
+    }) : null;
   }
   const dc = contest
     ? { dc: contest.dc, label: difficultyOfDc(contest.dc) }
-    : resolveDc(args.difficulty, args.dc, strictnessShift(campaign.gameSettings.gm?.strictness ?? "standard"));
+    : sent;
   if ("error" in dc) {
     return dc;
   }
@@ -530,6 +553,7 @@ export function handleCheckNotice(
   const ambient = offBoardAmbient(campaign.id, args.light ?? null);
   const noticedBy: string[] = [];
   const noticers: CharacterSheet[] = [];
+  const petOwners: string[] = [];
   const missedBy: string[] = [];
   const shifts: string[] = [];
   // Those who miss before any passive score is compared: each has a line in
@@ -537,6 +561,14 @@ export function handleCheckNotice(
   let countedOut = 0;
   for (const sheet of targets) {
     const fresh = getSheetById(sheet.id) ?? sheet;
+    // Their creatures notice by their own senses, whatever their owner does.
+    if (sense === "perception") {
+      const seen = petsNoticing(campaign, fresh, { dc: dc.dc, by: args.by, ambient, weather: weather.disadvantage });
+      noticedBy.push(...seen.map((name) => `${name} (${sheet.name}'s)`));
+      if (seen.length) {
+        petOwners.push(fresh.id);
+      }
+    }
     // The dead and the unconscious notice nothing.
     const unaware = unawareReason(fresh);
     if (unaware) {
@@ -596,7 +628,7 @@ export function handleCheckNotice(
       ...(veiled ? ["disadvantage" as const] : []),
       ...(delver ? ["advantage" as const] : []),
     ];
-    const passive = passiveScore(campaign, fresh, sense, situational) + sight.shift;
+    const passive = passiveScore(campaign, fresh, sense, situational, args.by) + sight.shift;
     if (passive >= dc.dc) {
       noticedBy.push(sheet.name);
       noticers.push(fresh);
@@ -629,7 +661,7 @@ export function handleCheckNotice(
         againstEnemyId: typeof args.againstEnemyId === "string" ? args.againstEnemyId : undefined,
         aboutDoors: args.about === "traps_and_secret_doors",
         reason: typeof args.reason === "string" ? args.reason : "",
-        noticerIds: noticers.map((sheet) => sheet.id),
+        noticerIds: [...new Set([...noticers.map((sheet) => sheet.id), ...petOwners])],
       })
     : [];
   return {
@@ -640,6 +672,7 @@ export function handleCheckNotice(
     noticedBy,
     missedBy,
     anyNoticed,
+    ...(againstNote ? { againstNote } : dc === sent && "assumed" in sent ? { difficultyNote: sent.assumed } : {}),
     ...(weather.note ? { weather: weather.note } : {}),
     ...(contest ? { contest: `${contest.name} rolled ${contest.skill} ${contest.total}${contest.answering ? ": that is the DC." : `; a tie keeps it hidden, so the DC is ${contest.dc}.`}` } : {}),
     ...(shifts.length ? { applied: shifts } : {}),
@@ -649,7 +682,7 @@ export function handleCheckNotice(
     note: seenThrough.length
       ? `${seenThrough.join(" ")} Tell no one else: play the act on as before, and let those players decide what to do with it.`
       : anyNoticed
-      ? `${noticedBy.join(", ")} notice${noticedBy.length === 1 ? "s" : ""} it (passive ${sense} vs DC ${dc.dc}); ${missedBy.length ? `${missedBy.join(", ")} do not` : "everyone catches it"}. Reveal it only to those who noticed.`
-      : `No one notices it: ${whyMissed}. Keep it hidden; do not describe it.`,
+      ? `${noticedBy.join(", ")} notice${noticedBy.length === 1 ? "s" : ""} it (passive ${sense} vs DC ${dc.dc}); ${missedBy.length ? `${missedBy.join(", ")} do not` : "everyone catches it"}. Tell those who noticed outright what it is and where, and nobody else.`
+      : unnoticedNote({ sense, dc: dc.dc, why: whyMissed, missedBy, hidden: contest?.name ?? null }),
   };
 }

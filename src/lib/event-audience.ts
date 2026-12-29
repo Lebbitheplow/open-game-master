@@ -23,7 +23,10 @@
 // Ephemeral events (no seq, never replayed) are in the same table: the
 // fan-out is the same door.
 
-export type SeatRight = "fullMap" | "secretStory" | "enemyNumbers";
+// "steersStory" is for what a seat must be told to keep the table running
+// and gives nothing away: a lead who plays unspoiled (issue 1688) holds it
+// without secretStory.
+export type SeatRight = "fullMap" | "secretStory" | "enemyNumbers" | "steersStory";
 
 export type Audience =
   | { kind: "table" }
@@ -69,14 +72,14 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // A session recap's Discord post moved (posted, waiting, refused): only
   // the number rides it, for the post box in the recap of whoever runs the
   // story, the seats that may post (src/lib/discord/recap-post.ts).
-  session_recap_discord: { kind: "dm", right: "secretStory" },
+  session_recap_discord: { kind: "dm", right: "steersStory" },
   // Which other languages the table's players read, for the host's switch
   // (Table settings, Language): their menus' language is nobody else's news.
-  story_languages: { kind: "dm", right: "secretStory" },
+  story_languages: { kind: "dm", right: "steersStory" },
   // The story has reached its end and its lead is asked whether it stops
   // here or goes on (src/lib/dm/story-ending.ts): the question is the
   // lead's, the seat that holds the story's secrets at a table the AI runs.
-  story_ending: { kind: "dm", right: "secretStory" },
+  story_ending: { kind: "dm", right: "steersStory" },
 
   // ---- the whole table ----
   // Narration and the transcript.
@@ -162,6 +165,10 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // what players see did, and carrying nothing, so each seat asks for its
   // own view.
   party_atlas_updated: TABLE,
+  // The web of what the party knows changed (src/lib/db/player-world.ts):
+  // sent only when what players see did, and carrying nothing, so each seat
+  // asks for its own answer.
+  party_web_updated: TABLE,
   // Contentless pings (issue 1352): a realm's region map changed
   // ({ realmId }), or the list of realms and crossings did. Each seat
   // refetches through its own route, which shows a player only the realms

@@ -12,6 +12,7 @@ import assert from "node:assert/strict";
 import "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
+import { petRef } from "../src/lib/battlemap/pet-ref.ts";
 import { caster } from "./lib/enforce-spell-kit.mjs";
 import { castOnOwnTurn, fightDummies, layMap } from "./lib/enforce-spells.mjs";
 import { OPEN, place, tokenOf } from "./lib/enforce-zones.mjs";
@@ -70,6 +71,8 @@ await test("a drake is offered to the ranger Bond of Fang and Scale lets ride it
   assert.deepEqual(names(mountableSteeds(bonded, [])), ["Ember"]);
   assert.deepEqual(mountableSteeds(rider({ pets: [drake] }), []), [], "before 7th level it carries no one");
   assert.deepEqual(mountableSteeds({ ...bonded, pets: [{ ...drake, hp: 0 }] }, []), []);
+  assert.deepEqual(mountableSteeds(bonded, [], { [petRef(bonded.id, "Ember")]: 5 }), [{ name: "Ember" }]);
+  assert.deepEqual(mountableSteeds(bonded, [], { [petRef(bonded.id, "Ember")]: 30 }), [], "sent off, it is not within 5 feet to mount");
   assert.deepEqual(mountableSteeds({ ...bonded, pets: [{ name: "Owl", kind: "familiar", hp: 1 }] }, []), []);
 });
 

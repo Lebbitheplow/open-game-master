@@ -101,7 +101,7 @@ P["sorcerer.metamagic.careful"] = async () => {
   const first = t.hero({ class: "fighter", name: "Ansel" });
   const second = t.hero({ class: "fighter", name: "Berit" });
   const [foe] = await t.fight([who, first, second]);
-  const blast = () => t.invoke("aoe_damage", { casterCharacterId: who.id, spell: "Fireball", level: 3, enemyIds: [foe.id], characterIds: [first.id, second.id] }, new Array(40).fill(3));
+  const blast = () => t.invoke("aoe_damage", { casterCharacterId: who.id, spell: "Fireball", level: 3, enemyIds: [foe.id], characterIds: [first.id, second.id, who.id] }, new Array(40).fill(3));
   await pay(t, who, "Careful Spell");
   assert.match(cardOf(t, who, "Fireball").description, /Careful Spell: up to 1 of your allies/);
   const out = await blast();

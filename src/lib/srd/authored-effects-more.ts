@@ -202,7 +202,7 @@ export function authoredConcentrationGuard(
     return null;
   }
   // The guarded spell under any name the checklist prints it under: the
-  // bundled row is "Evard's Black Tentacles", the SRD's "Black Tentacles".
+  // SRD's "Black Tentacles" is the book's "Evard's Black Tentacles".
   const names = spellNamesOf(spell).map(textKey);
   for (const { effect, held } of activeAuthored(sheet, "concentration_guard")) {
     // Focused Conjuration: any spell of the school.

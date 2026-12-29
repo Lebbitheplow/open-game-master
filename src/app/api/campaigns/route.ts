@@ -6,7 +6,7 @@ import { playingAsByCampaign } from "@/lib/db/sheets";
 import { homeGlanceFor, partyFacesByCampaign, sessionGlances } from "@/lib/db/home-glance";
 import { latestRecapsFor } from "@/lib/db/session-recaps";
 import { isCustomThemeChoice } from "@/lib/custom-themes/client";
-import { gameSettingsSchema } from "@/lib/schemas/game-settings";
+import { gameSettingsSchema, unspoiledAtCreation } from "@/lib/schemas/game-settings";
 import { ttsBackend } from "@/lib/tts-backend";
 import { narratorVoiceFor } from "@/lib/tts-voices";
 import { capabilitiesSnapshot, narrationAvailable, NO_STORYTELLER_MESSAGE, storytellerConfigured } from "@/lib/capabilities";
@@ -150,6 +150,11 @@ export async function POST(request: Request) {
   } else if (narratorIsAi(gameSettings.dmMode ?? "ai") && !storyteller) {
     return Response.json({ error: requestT(request)(NO_STORYTELLER_MESSAGE), reason: "no_storyteller" }, { status: 409 });
   }
+  // A new table the AI runs starts unspoiled (issue 1688): its lead is
+  // nearly always there to play, a spoiler cannot be taken back, and the
+  // lead's tab turns it off in two presses. A caller that names it keeps its
+  // word; read off the raw body for the reason the seat is, above.
+  gameSettings.playUnspoiled = unspoiledAtCreation(typeof raw === "object" && raw !== null ? raw.gameSettings : undefined, gameSettings.dmMode ?? "ai");
   const campaign = createCampaign(user.id, { ...parsed.data, gameSettings });
   return Response.json({ campaign: publicCampaign(campaign) }, { status: 201 });
 }

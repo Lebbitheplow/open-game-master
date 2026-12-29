@@ -31,6 +31,7 @@
 // still one line and Sister Anne is not filed with the other werewolf.
 //
 // Pure, so the view and its test read one rule.
+import { unnumbered } from "@/lib/dm/encounter-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { MONSTER_FAMILIES, metAsAPerson, monsterPlaceholder } from "@/lib/placeholders";
 
@@ -41,10 +42,11 @@ export type SeatIdentity = {
   groupKey: string;
 };
 
-// The name a mob shares, as a key: a trailing number or bracket dropped, so
-// "Giant Rat 3" and "Giant Rat (wounded)" are both "giant rat".
+// The name a mob shares, as a key: a trailing number, bracket or weapon
+// dropped, so "Giant Rat 3" and "Giant Rat (wounded)" are both "giant rat",
+// and "Ash Raider 3, spear" is one of the ash raiders.
 function sharedName(name: string): string {
-  return textKey(name.replace(/\s*\([^)]*\)\s*$/, "").replace(/\s+#?\d{1,3}$/, ""));
+  return textKey(unnumbered(name.replace(/\s*\([^)]*\)\s*$/, "")).base);
 }
 
 export function seatIdentity(

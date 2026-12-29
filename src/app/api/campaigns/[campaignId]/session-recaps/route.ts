@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireMember, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireMember, steersStory, seesGmSide } from "@/lib/campaign-api";
 import { queueBackfill } from "@/lib/dm/session-recap";
 import { sessionList } from "@/lib/dm/session-recap-view";
 import { isPlaytest, isWorkshop } from "@/lib/workshop/kind";
@@ -17,7 +17,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cam
   if (isErrorResponse(context)) {
     return context;
   }
-  return Response.json(sessionList(campaignId, { userId: context.user.id, steersStory: steersStory(context) }));
+  return Response.json(sessionList(campaignId, { userId: context.user.id, steersStory: seesGmSide(context) }));
 }
 
 const bodySchema = z.object({ action: z.literal("backfill") });

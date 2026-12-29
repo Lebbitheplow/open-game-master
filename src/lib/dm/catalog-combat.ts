@@ -367,6 +367,7 @@ export const COMBAT_ADJUDICATIONS: CatalogEntry[] = [
         help: "A summoning spell's creature (Find Steed's with its kind: fey warhorse), Find Familiar's form, Polymorph's or Animal Shapes' beast, True Polymorph's or Shapechange's creature; or type Enlarge/Reduce, Protection from Energy's type, Enhance Ability, Fire Shield.",
       },
       { name: "count", label: "How many", kind: "number", min: 1, max: 40, help: "A summoning spell: fewer creatures than the slot allows; empty for the most." },
+      { name: "name", label: "Its name", kind: "text", placeholder: "Ledger", help: "A summoned creature or familiar: what its caster calls it. Empty: its kind." },
       // A summoning's choices from the engine's catalogue for the spell named
       // above, shown only for a spell that has them (issue 685).
       { name: "kind", label: "Kind", kind: "summonKind", host: { feature: "summonPicker" }, help: "Find Steed or Find Familiar: what the creature is instead of its own kind." },

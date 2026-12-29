@@ -5,6 +5,7 @@
 // pets beside each character make their own saves. Split from
 // aoe-damage.ts, which rolls the blast once and calls this with it.
 
+import { petRef, petRefParts } from "@/lib/battlemap/pet-ref";
 import { randomUUID } from "node:crypto";
 import { actionUsed, effectUsed, namedUsed, saveSaid } from "@/lib/roll-parts";
 import { cursedPart } from "@/lib/dm/creature-spell-hit";
@@ -45,6 +46,10 @@ export function aoeOnCharacters(input: {
   campaign: Campaign;
   turn: DmTurn;
   pcTargets: CharacterSheet[];
+  // The pets the area holds on squares of their own (pet-ref.ts), and whether
+  // one beside its owner is held with them (aoe-damage.ts).
+  petRefs?: readonly string[];
+  petAtHeel?: (refId: string) => boolean;
   plan: AoeSpellPlan | null;
   enemyUse: EnemyUse | null;
   // What a failed save lays, recorded with the spell and caster.
@@ -292,39 +297,49 @@ export function aoeOnCharacters(input: {
     }
     results.push(row);
   }
-  // Their pets stand with them (ruling D2), so an area that caught a
-  // character caught their familiar or companion too, each making its own
-  // save (pet-save.ts). Not a spell that names its targets (Chain
-  // Lightning's four): only an area. Every character above left one row, in
-  // order, sculpted and masked ones included: the evoker's choice and the
-  // mask spare the character, not the creature beside them.
+  // The pets it holds, each making its own save (pet-save.ts): those found on
+  // its squares, and one beside a character it caught. Not one beside the
+  // targets of a spell that names them (Chain Lightning's four). Every
+  // character above left one row, in order, sculpted and masked ones
+  // included: the evoker's choice and the mask spare the character, not the
+  // creature beside them, whose row rides on theirs. A pet out on its own has
+  // a row of its own.
   const area = !input.spell || Boolean(spellAreaShape(input.spell, spellAuthorsFor(campaign)));
-  if (area) {
-    pcTargets.forEach((sheet, index) => {
-      const pets = areaOnPets({
-        campaign,
-        turn,
-        owner: sheet,
-        ability,
-        dc: input.dc,
-        halfOnSave,
-        blast,
-        magical: Boolean(input.spell) || Boolean(enemyUse?.magical),
-        // The area by the GM's own words for it, the spell it is, the
-        // creature's use, or the engine's name for one nothing names.
-        said: saveSaid("vs", input.reason !== undefined ? namedUsed(input.reason.slice(0, 120)) : (input.spell ?? (enemyUse ? actionUsed({ name: enemyUse.name }) : effectUsed("the_area")))),
-        spell: input.spell,
-        // What a failure lays, as on the character beside them.
-        lays: {
-          spell: plan?.conditions.length && conditionMeta ? { conditions: plan.conditions, meta: conditionMeta } : null,
-          use: plan ? null : enemyUse,
-          named: input.named ?? null,
-        },
-      });
-      if (pets && results[index]) {
-        results[index].pets = pets;
-      }
+  const held = new Set(input.petRefs ?? []);
+  const strike = (owner: CharacterSheet, caught: (refId: string) => boolean) =>
+    areaOnPets({
+      campaign,
+      turn,
+      owner,
+      caught: (pet) => caught(petRef(owner.id, pet.name)),
+      ability,
+      dc: input.dc,
+      halfOnSave,
+      blast,
+      magical: Boolean(input.spell) || Boolean(enemyUse?.magical),
+      // The area by the GM's own words for it, the spell it is, the
+      // creature's use, or the engine's name for one nothing names.
+      said: saveSaid("vs", input.reason !== undefined ? namedUsed(input.reason.slice(0, 120)) : (input.spell ?? (enemyUse ? actionUsed({ name: enemyUse.name }) : effectUsed("the_area")))),
+      spell: input.spell,
+      // What a failure lays, as on the character beside them.
+      lays: {
+        spell: plan?.conditions.length && conditionMeta ? { conditions: plan.conditions, meta: conditionMeta } : null,
+        use: plan ? null : enemyUse,
+        named: input.named ?? null,
+      },
     });
+  pcTargets.forEach((sheet, index) => {
+    const pets = strike(sheet, (refId) => held.has(refId) || (area && (input.petAtHeel?.(refId) ?? true)));
+    if (pets && results[index]) {
+      results[index].pets = pets;
+    }
+  });
+  const alone = new Set([...held].flatMap((refId) => petRefParts(refId)?.ownerId ?? []).filter((id) => !pcTargets.some((sheet) => sheet.id === id)));
+  for (const ownerId of alone) {
+    const owner = getSheetById(ownerId);
+    for (const { pet, ...row } of (owner ? strike(owner, (refId) => held.has(refId)) : null) ?? []) {
+      results.push({ target: pet, owner: owner?.name, ...row });
+    }
   }
   return results;
 }

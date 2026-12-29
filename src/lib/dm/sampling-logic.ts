@@ -40,7 +40,7 @@ export const LOCAL_ONLY_PARAMS = ["top_k", "min_p", "repeat_penalty"] as const;
 // hardcoded behaviour those two backends already had, byte for byte. Only the
 // "openai" row is new. Keep it that way: a change to the local row changes
 // what the default llama-server install receives.
-export type EndpointKind = "openai" | "openrouter" | "trustedrouter" | "local";
+export type EndpointKind = "openai" | "openrouter" | "local";
 
 export type EndpointCaps = {
   kind: EndpointKind;
@@ -79,7 +79,6 @@ export function endpointKind(baseUrl: string): EndpointKind {
   const host = hostOf(baseUrl);
   if (hostMatches(host, "openai.com")) return "openai";
   if (hostMatches(host, "openrouter.ai")) return "openrouter";
-  if (hostMatches(host, "trustedrouter.com")) return "trustedrouter";
   // Everything else is treated as a permissive server. That is the right
   // default for llama.cpp, LM Studio, vLLM, TabbyAPI, KoboldCpp and Ollama,
   // and a strict host ODM does not know by name is caught after the fact by
@@ -98,9 +97,8 @@ export function describeEndpoint(baseUrl: string): EndpointCaps {
       sendZeroPresencePenalty: false,
     };
   }
-  if (kind === "openrouter" || kind === "trustedrouter") {
-    // Unchanged from the hardcoded `allowLocalOnly: !isOpenRouter`. Both
-    // pass a call on to vendors that refuse the local-only samplers.
+  if (kind === "openrouter") {
+    // Unchanged from the hardcoded `allowLocalOnly: !isOpenRouter`.
     return {
       kind,
       allowLocalOnlySamplers: false,
@@ -210,6 +208,8 @@ const DROPPABLE_PARAMS = new Set([
   "reasoning_budget_tokens",
   "reasoning_budget_message",
   "stream_options",
+  // Asked of a llama-server alone (model-client.ts onPromptKept).
+  "return_progress",
   // Sent as "none" on the GPT-6 models whose tools need it; a model the
   // table is wrong about names it in its 400 and loses it here.
   "reasoning_effort",
@@ -339,7 +339,7 @@ export type Profile = {
 export const PROFILES: readonly Profile[] = [
   {
     id: "default",
-    label: "ODM default",
+    label: "Built-in default",
     description:
       "Whatever the build ships with: 0.9 for narration, 0.7 when the model is thinking. Nothing is sent that is not already sent.",
   },

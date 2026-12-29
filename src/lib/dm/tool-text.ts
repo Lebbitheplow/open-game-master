@@ -114,8 +114,12 @@ export function withoutCardLines(text: string): string {
 // "[System] You have gained a level" stays. The tags are the server's words,
 // the same at every table, whatever language the narration is in.
 const SYSTEM_OPENINGS = [
+  // unheld-spell.ts unheldNote.
+  "A spell a player named is not on their sheet",
   "Direct instruction from the party lead",
   "Narrate this moment again",
+  // ooc-results-logic.ts takenBackPrompt.
+  "On the results named: ",
   // refused-calls-logic.ts undoneLine.
   "Not done this turn",
   // ooc-question.ts: an out-of-character answer that promised a change and
@@ -129,6 +133,8 @@ const SYSTEM_OPENINGS = [
   "You have not yet privately answered",
   "Your last attempt at this turn",
   "Your narration ",
+  // form-told-logic.ts: a shape told that nobody took.
+  "Your reply has ",
   // model-tuning-logic.ts DECIDE_NOW_NOTE.
   "Your thinking ran too long",
   // intent-logic.ts intentCorrection, INTENT_CORRECTION_MARK.

@@ -8,6 +8,7 @@ import { getCheckMemory, setCheckMemory } from "@/lib/db/check-memory";
 import { getDmTurn, type PendingRoll } from "@/lib/db/dm-turns";
 import { insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
 import { getRoll, type StoredRoll } from "@/lib/db/rolls";
+import { listRevelations, listStoryClues } from "@/lib/db/story-clues";
 import { listSheets } from "@/lib/db/sheets";
 import {
   checkKey,
@@ -23,11 +24,14 @@ import {
   type CheckMemo,
   type DcRuling,
 } from "@/lib/dm/check-memory-logic";
-import { outcomeMeans } from "@/lib/dm/check-outcome-logic";
+import { ladderReading, outcomeMeans } from "@/lib/dm/check-outcome-logic";
+import { strictnessShift } from "@/lib/dm/safety-logic";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { activeBeat, openWaypoints } from "@/lib/dm/waypoint-logic";
 import { publishWithSeq } from "@/lib/events";
+import { stems } from "@/lib/language/language";
 import { rollAbility, rollSkill } from "@/lib/roll-parts";
+import { openClues } from "@/lib/story/clues-logic";
 
 type Checked = { skill?: string | null; ability?: string | null; tool?: string | null };
 
@@ -84,6 +88,26 @@ function standsInBeat(campaign: Campaign, stems: readonly string[]): boolean {
   return now ? guardsBeat(stems, [now.beat.text, ...openWaypoints(now.beat).map((waypoint) => waypoint.text)], campaign.gameSettings.tableLanguage) : false;
 }
 
+// What a success gives, with what the plan still has to tell beside it: the
+// prepared clue nearest what was asked, else the current beat's next open
+// step. The storyteller's own notes, and only where it fits.
+function successMeans(campaign: Campaign, check: Checked, stemsAsked: readonly string[]): string | null {
+  const learned = new Set(listRevelations(campaign.id).filter((entry) => entry.learnedAt).map((entry) => entry.id));
+  const asked = new Set(stemsAsked);
+  const near = (text: string) => stems(text, campaign.gameSettings.tableLanguage).filter((stem) => asked.has(stem)).length;
+  const clue = openClues(listStoryClues(campaign.id), learned)
+    .map((entry) => ({ entry, near: near(`${entry.text} ${entry.target?.name ?? ""}`) }))
+    .sort((a, b) => b.near - a.near)[0]?.entry;
+  const now = campaign.storyArc ? activeBeat(campaign.storyArc) : null;
+  const step = now ? openWaypoints(now.beat)[0]?.text : undefined;
+  const untold = clue
+    ? `If it fits here, make it this prepared clue, then story_mark it: "${clue.text}" [clue ${clue.id}].`
+    : step
+      ? `If it fits here, let it point the way to the story's next step: "${step}".`
+      : null;
+  return outcomeMeans({ check, success: true, missesBefore: 0, guardsBeat: false, untold });
+}
+
 // What a check's result means (check-outcome-logic.ts), read against the
 // misses the memory holds, and the check put on record. Called once, as the
 // result is known or as its card is dealt (`success` null).
@@ -99,7 +123,9 @@ export function settleCheck(
   const means =
     roll.success === false
       ? outcomeMeans({ check, success: false, missesBefore: missesBefore(memory, task.key, task.stems), guardsBeat: standsInBeat(campaign, task.stems), ...(roll.group ? { group: true } : {}) })
-      : null;
+      : roll.success
+        ? successMeans(campaign, check, task.stems)
+        : null;
   setCheckMemory(
     campaign.id,
     rememberCheck(memory, {
@@ -118,10 +144,19 @@ export function settleCheck(
   return means;
 }
 
-// What a landed card's miss means: the check was put on record when its card
+// A check a player rolled for a call that named no difficulty: the total read
+// against the ladder, as a roll the server threw is (invoke-roll.ts).
+export function ladderOfLanded(pending: Pick<PendingRoll, "campaignId" | "kind" | "dc">, total: number): string | null {
+  if ((pending.kind !== "skill_check" && pending.kind !== "ability_check") || pending.dc !== null) {
+    return null;
+  }
+  return ladderReading(total, strictnessShift(getCampaignById(pending.campaignId)?.gameSettings.gm?.strictness ?? "standard"));
+}
+
+// What a landed card's result means. For a miss: the check was put on record when its card
 // was dealt, so the misses before it are counted with that try left out.
 export function meansOfLanded(pending: Pick<PendingRoll, "campaignId" | "characterId" | "kind" | "dc" | "reason" | "parts" | "detail" | "turnId" | "carry">, total: number): string | null {
-  if ((pending.kind !== "skill_check" && pending.kind !== "ability_check") || pending.dc === null || total >= pending.dc || !pending.characterId) {
+  if ((pending.kind !== "skill_check" && pending.kind !== "ability_check") || pending.dc === null || !pending.characterId) {
     return null;
   }
   const campaign = getCampaignById(pending.campaignId);
@@ -131,6 +166,9 @@ export function meansOfLanded(pending: Pick<PendingRoll, "campaignId" | "charact
   const partyNames = listSheets(campaign.id).map((sheet) => sheet.name);
   const check = { skill: rollSkill(pending), ability: rollAbility(pending), tool: pending.carry?.tool ?? null };
   const task = checkTask(campaign, partyNames, check, pending.reason);
+  if (total >= pending.dc) {
+    return successMeans(campaign, check, task.stems);
+  }
   const memory = checkMemory(campaign.id);
   // The try this card was dealt for is the last one on record for it.
   const own = memory.findLastIndex((memo) => memo.turnId === pending.turnId && memo.characterId === pending.characterId && memo.check === task.key);

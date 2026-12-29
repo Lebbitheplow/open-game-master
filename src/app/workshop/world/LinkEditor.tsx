@@ -11,11 +11,15 @@ import type { WorldEntity } from "@/lib/db/world-forge";
 import { EntityAvatar, EntityPicker, typeOf } from "./world-ui";
 import { playFieldOf } from "@/lib/worldforge/play-fields";
 import { useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // One link, made or edited. The other end is picked from the world's
 // entries, the words from WorldForge's own set (the family and chain words
 // build the family tree and the chart) or the DM's own, and the link can be
-// a hidden truth or a false belief, one way, and carry a rank.
+// a hidden truth or a false belief, one way, and carry a rank. At a table it
+// can also be marked as one the party has learned, which is what the web of
+// what the party knows draws (src/lib/worldforge/party-web.ts); a workshop
+// has no party, so the mark is not offered there.
 
 const VERACITY_KEYS: Record<Veracity, string> = { known: "Known", hidden: "Hidden truth", believed: "False belief" };
 const CUSTOM = "__custom";
@@ -25,6 +29,7 @@ export function LinkEditor({
   entities,
   from,
   link,
+  atTable = false,
   onSave,
   onCancel,
 }: {
@@ -32,6 +37,7 @@ export function LinkEditor({
   entities: WorldEntity[];
   from: WorldEntity;
   link: WorldLink | null;
+  atTable?: boolean;
   onSave: (link: WorldLink) => void;
   onCancel: () => void;
 }) {
@@ -43,6 +49,10 @@ export function LinkEditor({
   const [veracity, setVeracity] = useState<Veracity>(link?.veracity ?? "known");
   const [oneway, setOneway] = useState(link?.oneway ?? false);
   const [rank, setRank] = useState(link?.rank ?? "");
+  const [partyKnows, setPartyKnows] = useState(link?.partyKnows === true);
+  // An older host drops the mark unread, so the box would tick to nothing.
+  const capabilities = useCapabilities();
+  const offersMark = atTable && hostOffers(capabilities, "partyWeb");
   const target = entities.find((entity) => entity.ref === to) ?? null;
   const ready = Boolean(target && label.trim());
 
@@ -129,6 +139,12 @@ export function LinkEditor({
             <input type="checkbox" checked={oneway} onChange={(event) => setOneway(event.target.checked)} className="accent-amber-400" />
             {t("One way: how {name} sees it, not returned", { name: from.name })}
           </label>
+          {offersMark ? (
+            <label className="flex items-center gap-2 text-xs text-stone-400" data-testid="world-link-party-knows">
+              <input type="checkbox" checked={partyKnows} onChange={(event) => setPartyKnows(event.target.checked)} className="accent-amber-400" />
+              {t("The party knows this link")}
+            </label>
+          ) : null}
         </div>
       )}
       <div className="mt-3 flex justify-end gap-2">
@@ -138,7 +154,7 @@ export function LinkEditor({
         <KitButton
           tone="primary"
           disabled={!ready}
-          onClick={() => ready && onSave({ id: link?.id ?? newId("l"), from: from.ref, to, label: label.trim(), veracity, oneway, rank: label === "member of" ? rank.trim() : "" })}
+          onClick={() => ready && onSave({ id: link?.id ?? newId("l"), from: from.ref, to, label: label.trim(), veracity, oneway, rank: label === "member of" ? rank.trim() : "", ...(partyKnows ? { partyKnows: true as const } : {}) })}
         >
           <Check className="size-3.5" /> {link ? t("Save link") : t("Add link")}
         </KitButton>

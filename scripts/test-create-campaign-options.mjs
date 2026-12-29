@@ -63,7 +63,11 @@ const creationSurface = `${payload}\n${worldSetup}\n${rulesPanel}`;
 // language is seated, so the World group shows it then and not before.
 // `appearanceTheme` follows the genre at creation. The Atmosphere group can
 // change it later, and each player can override it without changing the game.
+// `playUnspoiled` is decided by the server at creation (on for a table the
+// AI runs, issue 1688) and changed from the Lead tab or the lobby, where
+// the lead meets it with its confirm step.
 const DELIBERATELY_OMITTED = new Set([
+  "playUnspoiled",
   "appearanceTheme",
   "stages",
   "beatReminder",

@@ -7,7 +7,9 @@
 // Database reads only: enemy-attack.ts, enemy-strike.ts and
 // enemy-swing-odds.ts ask it for every swing of a stat block's routine.
 
-import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
+import { isPetToken } from "@/lib/battlemap/pet-ref";
+import { petOfRef, petStandsAble } from "@/lib/dm/pet-on-board";
+import { getBattleMapForEncounter, getTokenByRef, listTokens } from "@/lib/db/battle-maps";
 import { getEncounter } from "@/lib/db/encounters";
 import { tilesBetween } from "@/lib/dm/attack-spatial";
 import { tilesApart } from "@/lib/dm/board-reach";
@@ -15,6 +17,7 @@ import type { XY } from "@/lib/battlemap/sight-lines";
 import type { CombatantKind } from "@/lib/dm/combat-sides-logic";
 import { combatantDefeated, combatantsOf, sideOf } from "@/lib/dm/combatant";
 import { incapacitatedBy } from "@/lib/dm/condition-logic";
+import { catchesSurprised } from "@/lib/dm/first-strike";
 import { martialAdvantageDice, surpriseAttackDice } from "@/lib/dm/monster-traits";
 
 // Whether an ally of the attacker, up and able, stands within 5 feet of the
@@ -35,7 +38,14 @@ export function allyBeside(encounterId: string, attacker: { kind: CombatantKind;
     return token && struckAt ? tilesApart(token, struckAt) : tilesBetween(encounterId, allyId, targetRef);
   };
   const mine = sideOf(encounter, attacker.kind, attacker.id);
-  return combatantsOf(encounter.campaignId, encounter).some((ally) => {
+  // A pet on the attacker's side, on a square of its own, is an ally beside
+  // the target as anyone is: the rogue's owl on the far side of the bandit.
+  const board = getBattleMapForEncounter(encounterId);
+  const petBeside = (board ? listTokens(board.id) : []).some((token) => {
+    const pet = token.refId !== attacker.id && isPetToken(token) ? petOfRef(token.refId)?.pet : null;
+    return Boolean(pet && petStandsAble(pet) && sideOf(encounter, "sheet", token.refId) === mine && (apart(token.refId) ?? Infinity) <= 1);
+  });
+  return petBeside || combatantsOf(encounter.campaignId, encounter).some((ally) => {
     if (ally.id === attacker.id || ally.id === targetRef || ally.side !== mine || combatantDefeated(ally)) {
       return false;
     }
@@ -49,7 +59,7 @@ export function allyBeside(encounterId: string, attacker: { kind: CombatantKind;
 // incapacitated, once a turn) and Surprise Attack (a hit on a creature it
 // surprised, in the first round). Whatever the target is.
 export function hitTraitDice(
-  encounter: { id: string; round: number; surprisedIds: string[] },
+  encounter: Parameters<typeof catchesSurprised>[0] & { id: string },
   enemy: { id: string; stats: { traits?: string[] } },
   targetId: string,
   attack: { spellAttack?: boolean },
@@ -63,7 +73,9 @@ export function hitTraitDice(
     martial = true;
   }
   const surprise = surpriseAttackDice(enemy.stats);
-  if (surprise && encounter.round === 1 && encounter.surprisedIds.includes(targetId)) {
+  // The round a wholly surprised party lost is played after the order opened
+  // on round 2 (first-strike.ts): the ambush of a whole party dealt none.
+  if (surprise && catchesSurprised(encounter, enemy.id, targetId)) {
     dice.push(surprise);
   }
   return { dice, martial };

@@ -1,19 +1,14 @@
-// A pet walks out of a creature's reach with its owner, and provokes as any
-// creature does (SRD 5.1, Opportunity Attacks: "You can make an opportunity
-// attack when a hostile creature that you can see moves out of your
-// reach"). A pet has no token of its own and stands with its owner (ruling
-// D2, pet-place.ts), so the owner's walk is the pet's. Before this the walk
-// drew a swing at the owner only: a ranger who took the Disengage action
-// walked their wolf off three goblins untouched, though the Disengage was
-// the ranger's ("your movement doesn't provoke"), not the wolf's.
+// A pet walks out of a creature's reach, and provokes as any creature does
+// (SRD 5.1, Opportunity Attacks: "You can make an opportunity attack when a
+// hostile creature that you can see moves out of your reach"). The walk is
+// its own, whether it was sent or follows at its owner's heel (pet-walk.ts):
+// its owner's Disengage is its owner's ("your movement doesn't provoke"), and
+// a wolf walked off three goblins beside a ranger who Disengaged is struck.
 //
-// A creature with its reaction still in hand once the owner's swings are
-// taken (the owner Disengaged, attacked it in melee with Mobile, or was
-// unseen) strikes the pet whose walk left its reach. What the pet's own
-// rules say holds: Flyby (an owl familiar, flying out of reach), and its own
-// Disengage (a companion commanded to Disengage, pet-command.ts). The
-// damage goes to the pet's own pool as damage_pet's does (pet-tools.ts
-// hurtPet), its defences and its end at 0 included.
+// What the pet's own rules say holds: Flyby (an owl familiar, flying out of
+// reach), and its own Disengage (a companion commanded to Disengage,
+// pet-command.ts). The damage goes to the pet's own pool as damage_pet's does
+// (pet-tools.ts hurtPet), its defences and its end at 0 included.
 
 import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, listEnemies, saveEncounter } from "@/lib/db/encounters";
@@ -22,12 +17,16 @@ import { insertCampaignMessage } from "@/lib/db/messages";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { getSheetById } from "@/lib/db/sheets";
 import { enemyFootprint } from "@/lib/battlemap/footprint";
+import { petRef } from "@/lib/battlemap/pet-ref";
+import { attackSight, enemySenses, sensesReaching } from "@/lib/dm/attack-light";
+import { petFootprint } from "@/lib/dm/pet-on-board";
+import { petSenses } from "@/lib/dm/pet-save-roll";
 import { d20Expression, rollExpression } from "@/lib/dice";
 import { publishWithSeq } from "@/lib/events";
 import { actionParts, keptTarget } from "@/lib/roll-parts";
 import { canEnemyAct } from "@/lib/dm/can-act";
 import { sideOf } from "@/lib/dm/combatant";
-import { attackContext, effectiveSpeed, mergeAdvantage } from "@/lib/dm/condition-logic";
+import { attackContext, effectiveSpeed, mergeAdvantage, sightBlockedBy } from "@/lib/dm/condition-logic";
 import { fearAsRolled } from "@/lib/dm/attack-light";
 import { critDamageExpression } from "@/lib/dm/encounter-logic";
 import { effectOutcome } from "@/lib/dm/effect-tools";
@@ -37,9 +36,10 @@ import { opportunityWeapon } from "@/lib/dm/enemy-profile";
 import { goadBarsOpportunity } from "@/lib/dm/goaded";
 import { hasTrait } from "@/lib/dm/monster-abilities";
 import { leavesReachAt } from "@/lib/dm/opportunity-reach-logic";
-import { enemyOpportunityRiders, opportunitySight, strikeCards } from "@/lib/dm/opportunity-strike";
+import { enemyOpportunityRiders, strikeCards } from "@/lib/dm/opportunity-strike";
 import { hurtPet } from "@/lib/dm/pet-tools";
 import { creatureUnderwaterSwing } from "@/lib/dm/pet-underwater";
+import { BY_ATTACK, givenAway } from "@/lib/dm/enemy-given-away";
 import { enfeebledBlow, spendEnemyRiders } from "@/lib/dm/spell-retort";
 import { conditionBlocksReactions } from "@/lib/srd/condition-effects";
 import { isConditionNamed } from "@/lib/srd/feature-names";
@@ -47,10 +47,10 @@ import type { SheetPet } from "@/lib/schemas/sheet";
 
 type XY = { x: number; y: number };
 
-// Whether the pet's walk with its owner provokes: not while it flies by
-// (Flyby, with a flying speed to fly by on) or has Disengaged, and not when
-// it never walked: a pet held where it is (paralyzed, restrained, grappled:
-// speed 0, SRD 5.1 Conditions) stays behind as its owner goes.
+// Whether the pet's walk provokes: not while it flies by (Flyby, with a
+// flying speed to fly by on) or has Disengaged, and not when it never walked:
+// a pet held where it is (paralyzed, restrained, grappled: speed 0, SRD 5.1
+// Conditions) stays behind as its owner goes.
 export function petProvokes(pet: SheetPet): boolean {
   const flies = Boolean(pet.fly) || /\bfly \d+ ft\b/i.test(pet.notes ?? "");
   if (flies && /\bflyby\b/i.test(pet.notes ?? "")) {
@@ -63,21 +63,33 @@ export function petProvokes(pet: SheetPet): boolean {
   return pet.hp > 0 && !pet.pocketed && !(pet.conditions ?? []).some((entry) => isConditionNamed(entry, "disengaging"));
 }
 
-// The swings at the owner's pets over the walk; the lines posted.
+// The swings at the pets their owner's own walk carries: a drake under its
+// rider, which is the pair's token. The lines posted.
 export function strikePetsOnWalk(campaign: Campaign, ownerId: string, steps: XY[]): string[] {
   const encounter = getActiveEncounter(campaign.id);
   const map = encounter ? getBattleMapForEncounter(encounter.id) : null;
+  const carried = map ? (getSheetById(ownerId)?.pets ?? []).filter((pet) => getTokenByRef(map.id, petRef(ownerId, pet.name))?.refId === ownerId) : [];
+  return carried.flatMap((pet) => strikePetOnWalk(campaign, ownerId, pet.name, steps).notes);
+}
+
+// The swings at one pet over its walk, and the square it fell on when one of
+// them ended it. The lines are posted here.
+export function strikePetOnWalk(campaign: Campaign, ownerId: string, petName: string, steps: XY[]): { notes: string[]; stoppedAt: XY | null } {
+  let stoppedAt: XY | null = null;
+  const encounter = getActiveEncounter(campaign.id);
+  const map = encounter ? getBattleMapForEncounter(encounter.id) : null;
   const owner = getSheetById(ownerId);
-  if (!encounter || !map || !owner || owner.currentHp <= 0 || !(owner.pets ?? []).some(petProvokes)) {
-    return [];
+  if (!encounter || !map || !owner || !(owner.pets ?? []).some((entry) => entry.name === petName && petProvokes(entry))) {
+    return { notes: [], stoppedAt };
   }
+  const place = petRef(ownerId, petName);
   const ownerSide = sideOf(encounter, "sheet", ownerId);
   const notes: string[] = [];
   // The cards of each strike's line, by the line's place in `notes`.
   const cards = new Map<number, string[]>();
   for (const enemy of listEnemies(encounter.id)) {
     const live = getSheetById(ownerId) ?? owner;
-    const pet = (live.pets ?? []).find(petProvokes);
+    const pet = (live.pets ?? []).find((entry) => entry.name === petName && petProvokes(entry));
     if (!pet) {
       break;
     }
@@ -93,14 +105,16 @@ export function strikePetsOnWalk(campaign: Campaign, ownerId: string, steps: XY[
     }
     const token = getTokenByRef(map.id, enemy.id);
     const weapon = opportunityWeapon(enemy.stats);
-    const leftFrom = token && weapon ? leavesReachAt(steps, token, weapon.reachTiles, enemyFootprint(enemy)) : null;
+    const leftFrom = token && weapon ? leavesReachAt(steps, token, weapon.reachTiles, enemyFootprint(enemy), petFootprint(place)) : null;
     // A wall between them is total cover (attack-spatial.ts reachWalled).
-    if (!weapon || !leftFrom || reachWalled(encounter.id, enemy.id, ownerId, leftFrom)) {
+    if (!weapon || !leftFrom || reachWalled(encounter.id, enemy.id, place, leftFrom)) {
       continue;
     }
-    // The light where the two of them were (the pet stands with its owner).
-    const sight = opportunitySight({ campaignId: campaign.id, encounterId: encounter.id, enemy, sheet: live, enemyReacts: true, moverAt: leftFrom });
-    if (sight && !sight.attackerSees) {
+    // The light where the two of them were, and an imp gone invisible: only a
+    // creature it can see provokes it.
+    const senses = enemySenses(enemy);
+    const sight = attackSight({ campaignId: campaign.id, encounterId: encounter.id, attacker: { refId: enemy.id, senses }, target: { refId: place, senses: petSenses(campaign, pet), at: leftFrom } });
+    if ((sight && !sight.attackerSees) || sightBlockedBy(enemy.conditions, pet.conditions ?? [], sensesReaching(encounter.id, { refId: enemy.id, senses }, { refId: place, at: leftFrom }))) {
       continue;
     }
     encounter.reactionsUsed = [...encounter.reactionsUsed, enemy.id];
@@ -130,13 +144,14 @@ export function strikePetsOnWalk(campaign: Campaign, ownerId: string, steps: XY[
     const parts = actionParts(attack, keptTarget("pet", pet), "opportunity");
     const toHit = rollExpression(`${d20Expression(attack.toHit + effect.bonus, advantage)}${own.riders.diceSuffix}`, undefined, { purpose: { roller: "enemy", kind: "attack", who: enemy.displayName } });
     spendEnemyRiders(enemy, own.riders);
+    givenAway(enemy.id, BY_ATTACK);
     // On the line this strike posts (opportunity-strike.ts strikeCards), and
     // thrown here, on the server's dice.
     const hitRoll = recordRoll({ campaignId: campaign.id, characterId: ownerId, requestedBy: "dm", kind: "attack", parts, advantage, result: toHit, attacker: { kind: "enemy", id: enemy.id, name: enemy.displayName }, home: "line", landing: null });
     const hit = toHit.crit !== "nat1" && (toHit.crit === "nat20" || toHit.total >= pet.ac);
     if (!hit) {
       cards.set(notes.length, strikeCards([hitRoll.id]));
-      notes.push(`${enemy.displayName} takes an opportunity attack as ${pet.name} pulls away with ${live.name} and misses (${toHit.total} vs AC ${pet.ac}).`);
+      notes.push(`${enemy.displayName} takes an opportunity attack as ${pet.name} pulls away and misses (${toHit.total} vs AC ${pet.ac}).`);
       continue;
     }
     const crit = toHit.crit === "nat20" || context.autoCrit;
@@ -156,15 +171,17 @@ export function strikePetsOnWalk(campaign: Campaign, ownerId: string, steps: XY[
     const struck = hurtPet(campaign, live, pet, {
       parts: blow.parts ? scaledParts(blow.parts, amount) : [{ amount, type: blow.type }],
       magical: hasTrait(enemy.stats, "magicWeapons") || attack.magical === true,
+      crit,
     });
     const after = String(struck.vanished ?? struck.down ?? (struck.hp ? `${pet.name} is at ${struck.hp}` : ""));
+    stoppedAt = struck.vanished || struck.down ? leftFrom : stoppedAt;
     cards.set(notes.length, strikeCards([hitRoll.id, damageRoll.id]));
-    notes.push(`${enemy.displayName} takes an opportunity attack as ${pet.name} pulls away with ${live.name}: ${crit ? "a critical hit for " : "hit for "}${String(struck.damage ?? 0)} damage.${after ? ` ${after}` : ""}`);
+    notes.push(`${enemy.displayName} takes an opportunity attack as ${pet.name} pulls away: ${crit ? "a critical hit for " : "hit for "}${String(struck.damage ?? 0)} damage.${after ? ` ${after}` : ""}`);
   }
   notes.forEach((content, index) => {
     const seq = allocateSeq(campaign.id);
     const message = insertCampaignMessage({ campaignId: campaign.id, seq, authorType: "system", glyph: "cue-battle", content, rollIds: cards.get(index) ?? [] });
     publishWithSeq(campaign.id, seq, "message_added", { message });
   });
-  return notes;
+  return { notes, stoppedAt };
 }

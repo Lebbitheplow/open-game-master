@@ -111,9 +111,12 @@ await test("A thing leaves only the pack that holds it, by its ref or its own na
   // Dried meat is on no sheet: flavour, never a claim. Nor is another's line theirs to give.
   assert.deepEqual(read(text, [{ kind: "item", who: "j", change: "uses", item: "dried meat", quote: "Mira takes the ration" }]), []);
   assert.deepEqual(read(text, [{ kind: "item", who: "j", change: "gives", item: "i3", quote: "Mira takes the ration" }]), []);
-  // A gain is named in the narration's words; what they already carry is no gain.
+  // A gain is named in the narration's words.
   assert.deepEqual(read(text, [{ kind: "item", who: "j", change: "gains", item: "soot-stained ledger", quote: "presses a soot-stained ledger into your hands" }]).map((claim) => claim.item), ["soot-stained ledger"]);
-  assert.deepEqual(read(text, [{ kind: "item", who: "j", change: "gains", item: "i2", quote: "presses a soot-stained ledger into your hands" }]), []);
+  // One like a thing they already carry is marked so (issue 1690): the second look decides whether it is another.
+  for (const written of ["i2", "longsword"]) {
+    assert.deepEqual(read(text, [{ kind: "item", who: "j", change: "gains", item: written, quote: "presses a soot-stained ledger into your hands" }]).map((claim) => [claim.item, claim.again]), [["Longsword", true]], written);
+  }
   // Another's line gained is named by its name.
   assert.equal(read(text, [{ kind: "item", who: "j", change: "gains", item: "i3", quote: "presses a soot-stained ledger into your hands" }])[0]?.item, "Rope, hempen (50 feet)");
   assert.equal(read(text, [{ kind: "item", who: "j", change: "gives", item: "3 sp", quote: "the three silver" }])[0]?.copper, 30);
@@ -556,6 +559,40 @@ await test("A thing only held out, which the second look says nobody took, sends
   assert.ok(asked().some((text) => /no tool moved this turn/.test(text) && /Jason gains brass lantern/.test(text)));
   assert.equal(pack("Brass Lantern"), 1);
   assert.equal(model.lookRequests.length, 1, "what a tool then recorded is not asked about again");
+});
+
+// Issue 1690: a fighter who carried a longsword looted another off the fallen,
+// the claim was dropped as a thing already carried, and the pack never counted it.
+await test("One more of a thing a hero already carries is granted when the second look says it is another; their own drawn, or a look that cannot be read, moves nothing.", async () => {
+  fresh();
+  const had = pack("Longsword");
+  const looted = `You tug the longsword from the dead man's belt and lay it beside your own.${LONG}`;
+  const gains = { kind: "item", who: jason.id, change: "gains", item: "longsword", quote: "tug the longsword from the dead man's belt" };
+  model.script([
+    reply({ text: looted }),
+    reply({ calls: [call("grant_item", { characterId: jason.id, items: [{ item: "Longsword" }] })] }),
+    reply({ text: looted.replace("tug", "work") }),
+  ]);
+  model.items([[gains], [{ ...gains, quote: "work the longsword from the dead man's belt" }]]);
+  model.looks([true]);
+  await model.turn(world, "I loot the body.", jason.id, jason.userId);
+  assert.match(String(model.lookRequests[0]?.messages[1].content), /Jason already carried one like it before this narration\. Say whether Jason comes by another/);
+  assert.ok(asked().some((text) => /no tool moved this turn/.test(text) && /Jason gains another Longsword/.test(text)));
+  assert.equal(pack("Longsword"), had + 1);
+  assert.equal(model.lookRequests.length, 1, "what the grant then recorded is not asked about again");
+  assert.equal(notes().length, 0);
+  for (const [answer, told] of [[false, "You draw your longsword, and the whole room goes quiet around the sound of it."], ["perhaps", "Your longsword comes up off the table and into your hand before the lamp stops swinging."]]) {
+    fresh();
+    model.script([reply({ text: `${told}${LONG}` })]);
+    const drawn = { ...gains, quote: told.split(",")[0].replace(/\.$/, "") };
+    model.items([[drawn], [drawn]]);
+    // An answer that is neither is asked for twice, now and at the end of the turn.
+    model.looks([answer, answer, answer, answer]);
+    await model.turn(world, "I ready my sword.", jason.id, jason.userId);
+    assert.equal(model.requests.length, 1, `one narrator call: ${told}`);
+    assert.equal(notes().length, 0);
+    assert.equal(pack("Longsword"), had);
+  }
 });
 
 await test("The second look is asked only of what would send the narrator back: not of a thing a player's own words handed over, and a look that cannot be read leaves the claim standing.", async () => {
@@ -1050,9 +1087,23 @@ await test("A thing or coin sent in the same reply as a check, a social roll or 
   assert.deepEqual(held([{ name: "relationship_beat", args: { beat: "helped" } }, remove]), [], "a deed rolls nothing");
   assert.deepEqual(held([{ name: "pc_attack", args: {} }, remove]), []);
   assert.deepEqual(held([remove]), []);
-  const [error] = logic.handOffsBesideRolls([gift, remove]).values();
+  const [{ answer: error }] = logic.handOffsBesideRolls([gift, remove]).values();
   assert.equal(error.retry, true);
   assert.match(error.error, /^Nothing changed: remove_item was sent in the same reply as relationship_beat, whose result decides whether this happens/);
+});
+
+await test("A hand-off waits for its own hero's roll, and for a social roll with the person it names; another hero's shopping does not wait.", () => {
+  const held = (calls) => [...logic.handOffsBesideRolls(calls).entries()].map(([at, entry]) => [at, entry.rolls]);
+  const asks = { name: "request_roll", args: { kind: "skill_check", skill: "persuasion", characterId: "sarnivax" } };
+  const buys = (characterId) => ({ name: "purchase", args: { characterId, action: "buy", items: [{ item: "Potion of Healing" }], shop: "The Salt-Market Apothecary" } });
+  assert.deepEqual(held([asks, buys("wren")]), [], "the run's reply: Wren's potion");
+  assert.deepEqual(held([asks, buys("sarnivax")]), [[1, [0]]]);
+  assert.deepEqual(held([asks, { name: "handle_item", args: { action: "hand", characterId: "wren", to: "Sarnivax", item: "Rope" } }]), [[1, [0]]], "handed to the one who rolls");
+  // Ode wins the quartermaster round, and he hands the key to Wren.
+  const talks = { name: "social_check", args: { characterId: "ode", npc: "Bram Quill", approach: "persuade" } };
+  const key = (reason) => ({ name: "grant_item", args: { characterId: "wren", items: [{ item: "Iron key" }], reason } });
+  assert.deepEqual(held([talks, key("Bram Quill hands Wren the gate key")]), [[1, [0]]]);
+  assert.deepEqual(held([talks, key("found under the mat")]), []);
 });
 
 // ---- a coin move sent beside a purchase (issue 1317) ----

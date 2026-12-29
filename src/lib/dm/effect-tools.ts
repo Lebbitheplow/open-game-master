@@ -1,3 +1,4 @@
+import { copyNamed } from "@/lib/dm/encounter-logic";
 import { maxHpCannotFall } from "@/lib/dm/ar-ws-inured-logic";
 import { z } from "zod";
 import { type Campaign } from "@/lib/db/campaigns";
@@ -179,7 +180,7 @@ function resolveTarget(
       const enemy =
         enemies.find((entry) => entry.id === args.enemyId) ??
         enemies.find(
-          (entry) => textKey(entry.displayName) === wanted,
+          (entry) => copyNamed(entry.displayName, wanted),
         );
       if (enemy) {
         return { kind: "enemy", id: enemy.id, name: enemy.displayName };

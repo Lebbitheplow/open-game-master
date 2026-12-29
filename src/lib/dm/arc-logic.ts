@@ -7,6 +7,7 @@ import {
 } from "./world-arc-logic.ts";
 import { RENDER_EVENT_CHARS, selectPendingEvents, type ArcTrace, type SceneCues } from "./arc-relevance.ts";
 import { containsPhrase, textKey } from "../language/text-logic.ts";
+import { keptForAct } from "./arc-secrets-logic.ts";
 import { parseJsonLeniently } from "./lenient-json.ts";
 import { normalizeCreatureType, type CreatureType } from "../bestiary/creature-type.ts";
 
@@ -50,6 +51,10 @@ export type ArcBeat = {
   // checklist under [NOW]. A beat without them is gated by nothing and
   // completes the old way.
   waypoints?: Waypoint[];
+  // On the saga's last beat: the line of the story by which everything in it
+  // had been told. The beat closes once the players have posted after it
+  // (waypoint-logic.ts lastBeat), so a story never ends over their heads.
+  readyAt?: number;
   // The storyboard card this beat was compiled from (issue #301), so the
   // card's full text stays reachable (read_card) after the line was cut to
   // BEAT_CAP. Absent on beats a model wrote.
@@ -114,6 +119,9 @@ export type ArcEvent = {
 
 // A recurring NPC the arc plans around. Distinct from the npcs table, which
 // holds server-authoritative attitude once they actually appear in play.
+export const CAST_STANCES = ["ally", "neutral", "enemy"] as const;
+export type CastStance = (typeof CAST_STANCES)[number];
+
 export type ArcNpc = {
   // Server-allocated ("np1", "np2", ...).
   id: string;
@@ -121,6 +129,9 @@ export type ArcNpc = {
   role: string;
   // DM-only: what they want.
   agenda: string;
+  // How they stand to the party when they first meet. Missing on a plan
+  // written before plans said it (plannedAttitude reads the rest then).
+  stance?: CastStance;
   // Accreted from play.
   notes?: string;
   status: "active" | "gone";
@@ -708,11 +719,35 @@ function normalizeNpc(raw: unknown, fallbackId: string): ArcNpc | null {
     agenda: str(record.agenda, 300),
     status: record.status === "gone" ? "gone" : "active",
   };
+  const stance = CAST_STANCES.find((entry) => entry === record.stance);
+  if (stance) {
+    npc.stance = stance;
+  }
   const notes = str(record.notes, DETAIL_CAP);
   if (notes) {
     npc.notes = notes;
   }
   return npc;
+}
+
+// How somebody of the plan's cast takes the party at their first meeting: as
+// the plan says, else as the rest of it shows them (its boss or its
+// antagonist is an enemy, an act's ally a friend), else indifferent. A
+// first-meeting roll decided it, and the plan's antagonist rolled a 9 and
+// greeted the party as a friend (arc run 2026-12-28, #20).
+export function plannedAttitude(arc: Pick<StoryArc, "antagonist" | "saga">, npc: Pick<ArcNpc, "name" | "stance">): "hostile" | "indifferent" | "friendly" {
+  if (npc.stance) {
+    return { ally: "friendly" as const, neutral: "indifferent" as const, enemy: "hostile" as const }[npc.stance];
+  }
+  const named = (text: string | undefined) => Boolean(text) && (containsPhrase(text ?? "", npc.name) || containsPhrase(npc.name, text ?? ""));
+  const sketches = arc.saga?.sketches ?? [];
+  // The antagonist's line opens with who they are; whoever it goes on to
+  // name ("..., who betrayed Mother Isk") is not them.
+  const antagonist = (arc.antagonist ?? "").split(/[,;:.(]/u)[0];
+  if (named(arc.saga?.finaleBoss?.name) || containsPhrase(antagonist, npc.name) || sketches.some((sketch) => named(sketch.boss?.name))) {
+    return "hostile";
+  }
+  return sketches.some((sketch) => (sketch.allies ?? []).some(named)) ? "friendly" : "indifferent";
 }
 
 function normalizeBoss(raw: unknown): PlannedBoss | null {
@@ -727,6 +762,19 @@ function normalizeBoss(raw: unknown): PlannedBoss | null {
   const kind = normalizeCreatureType(record.kind);
   return { name, detail: str(record.detail, FIELD_CAP), ...(kind ? { kind } : {}) };
 }
+
+// A planned boss as a chapter's revision leaves it. The refresh answers
+// "unchanged" for what it keeps, and that word used to replace the planned
+// description, with a kind it guessed beside it: the last act's glass warden
+// was fielded as a humanoid (arc run of 2026-12-28).
+export function revisedBoss(planned: PlannedBoss | null, revised: PlannedBoss | null): PlannedBoss | null {
+  if (!planned || !revised || textKey(planned.name) !== textKey(revised.name)) {
+    return revised && isKept(revised.detail) ? { ...revised, detail: "" } : revised;
+  }
+  return isKept(revised.detail) ? planned : { ...revised, ...(revised.kind ?? planned.kind ? { kind: revised.kind ?? planned.kind } : {}) };
+}
+
+const isKept = (detail: string) => !detail.trim() || textKey(detail) === "unchanged";
 
 const SKETCH_STATUSES: ActSketch["status"][] = ["sketch", "detailed", "done"];
 
@@ -871,6 +919,9 @@ export function normalizeStoryArc(raw: unknown): StoryArc | null {
     if (waypoints.length) {
       beat.waypoints = waypoints;
     }
+    if (typeof fields?.readyAt === "number" && fields.readyAt >= 0 && beat.status !== "done") {
+      beat.readyAt = Math.floor(fields.readyAt);
+    }
     const cardId = str(fields?.cardId, 64);
     if (cardId) {
       beat.cardId = cardId;
@@ -940,6 +991,13 @@ export function normalizeStoryArc(raw: unknown): StoryArc | null {
     });
     if (actRecaps.length >= MAX_ACT_RECAPS) {
       break;
+    }
+  }
+  // An act that was told to the table as over is over: arcs written before
+  // the recap said so ended with their last act still "detailed".
+  for (const sketch of saga?.sketches ?? []) {
+    if (sketch.status === "detailed" && actRecaps.some((entry) => entry.act === sketch.act && entry.sagaIndex === saga!.sagaIndex)) {
+      sketch.status = "done";
     }
   }
   return {
@@ -1014,8 +1072,11 @@ export function recordActRecap(arc: StoryArc, entry: ActRecap): StoryArc {
     },
   ].slice(-MAX_ACT_RECAPS);
   const sketch = next.saga?.sketches.find((candidate) => candidate.act === entry.act);
-  if (sketch && !sketch.title && entry.title && entry.sagaIndex === sagaIndexOf(next)) {
-    sketch.title = str(entry.title, ACT_TITLE_CAP);
+  if (sketch && entry.sagaIndex === sagaIndexOf(next)) {
+    if (!sketch.title && entry.title) {
+      sketch.title = str(entry.title, ACT_TITLE_CAP);
+    }
+    sketch.status = "done";
   }
   next.updatedAt = new Date().toISOString();
   return next;
@@ -1793,6 +1854,7 @@ function npcPlan(npc: ArcNpc): Omit<ArcNpc, "id" | "status"> {
     name: npc.name,
     role: npc.role,
     agenda: npc.agenda,
+    ...(npc.stance ? { stance: npc.stance } : {}),
   };
   if (npc.notes) {
     plan.notes = npc.notes;
@@ -2071,7 +2133,7 @@ export function applyArcDelta(arc: StoryArc, delta: ArcDelta): StoryArc {
         sketch.milestone = update.milestone;
       }
       if (update.boss !== undefined) {
-        sketch.boss = update.boss;
+        sketch.boss = revisedBoss(sketch.boss, update.boss);
       }
       if (update.allies) {
         sketch.allies = update.allies;
@@ -2090,7 +2152,17 @@ export function applyArcDelta(arc: StoryArc, delta: ArcDelta): StoryArc {
     }
   }
 
+  // A full list sheds its oldest settled threads for new ones. With none to
+  // shed the new one is not taken: dropping an open thread took its quest off
+  // the party's log unfinished.
   for (const raw of delta.newSubArcs.slice(0, MAX_NEW_SUB_ARCS)) {
+    if (next.subArcs.length >= MAX_SUB_ARCS) {
+      const settled = next.subArcs.findIndex((subArc) => subArc.status === "resolved" || subArc.status === "abandoned");
+      if (settled < 0) {
+        break;
+      }
+      next.subArcs.splice(settled, 1);
+    }
     next.subArcs.push({
       id: nextId("sa", next.subArcs),
       name: raw.name,
@@ -2099,14 +2171,6 @@ export function applyArcDelta(arc: StoryArc, delta: ArcDelta): StoryArc {
       beats: raw.beats,
       status: "active",
     });
-  }
-
-  // Cap total sub-arcs by shedding the oldest settled threads first.
-  while (next.subArcs.length > MAX_SUB_ARCS) {
-    const settled = next.subArcs.findIndex(
-      (subArc) => subArc.status === "resolved" || subArc.status === "abandoned",
-    );
-    next.subArcs.splice(settled >= 0 ? settled : 0, 1);
   }
 
   for (const id of delta.eventsFired) {
@@ -2351,6 +2415,9 @@ export function restSaga(arc: StoryArc, since: number): StoryArc {
   }
   const next = cloneArc(arc);
   next.saga!.rest = { since: Math.max(0, Math.floor(since)) };
+  for (const sketch of next.saga!.sketches) {
+    sketch.status = "done";
+  }
   next.updatedAt = new Date().toISOString();
   return next;
 }
@@ -2702,14 +2769,11 @@ export function plannedBossesAhead(arc: StoryArc): Array<{ name: string; act: nu
 // cut down at the gate is never read as the "Captain of the Guard" the
 // last act is waiting for.
 export function fallenBosses(arc: StoryArc, slain: string[]): Array<{ name: string; act: number | null }> {
-  return plannedBossesAhead(arc).filter((boss) =>
-    slain.some(
-      (foe) =>
-        textKey(foe) === textKey(boss.name) ||
-        containsPhrase(foe, boss.name) ||
-        (foe.trim().split(/\s+/).length >= 2 && containsPhrase(boss.name, foe)),
-    ),
-  );
+  return plannedBossesAhead(arc).filter((boss) => slain.some((foe) => foeIsBoss(foe, boss.name)));
+}
+
+export function foeIsBoss(foe: string, boss: string): boolean {
+  return textKey(foe) === textKey(boss) || containsPhrase(foe, boss) || (foe.trim().split(/\s+/).length >= 2 && containsPhrase(boss, foe));
 }
 
 // The antagonist line is a sentence ("Vicar Osseth, who wants the god
@@ -3022,10 +3086,16 @@ export function renderArcForPrompt(arc: StoryArc, cues?: SceneCues): string {
 // (premise, saga, coming acts, finale, cast, quests) changes when the plan is
 // rewritten. `turning` opens on a line that says it is the GM's secret, which
 // the arc's heading said for it.
+//
+// `play`: the render is for a turn at the table, not for a planner. Only the
+// next act is shown of the ones ahead, and the finale once no act waits
+// before it: what a GM never read it cannot let slip two acts early, or walk
+// a scene toward. Whoever the plan keeps for a later act is marked with it
+// (arc-secrets-logic.ts); `met` are the people the table has met.
 export function renderArcPrompt(
   arc: StoryArc,
   cues?: SceneCues,
-  options: { turningApart?: boolean } = {},
+  options: { turningApart?: boolean; play?: { met: readonly string[] } } = {},
 ): { text: string; turning: string; trace: ArcTrace; events: string[] } {
   const trace: ArcTrace = { events: [], beats: { shown: 0, total: arc.beats.length }, chars: 0, budgetChars: 0 };
   // The planned events shown, one whole entry each (its text may run over
@@ -3046,6 +3116,17 @@ export function renderArcPrompt(
   // antagonist left to play: naming them every turn is how a GM kept
   // steering at a villain the party had already beaten.
   const endedEarly = saga?.concluded ?? "";
+  // What the mark means is said the first time it stands.
+  let meaning = ": until then heard of, never met";
+  const kept = (person: string) => {
+    const act = options.play ? keptForAct(arc, person, options.play.met) : null;
+    if (!act) {
+      return "";
+    }
+    const mark = ` (KEEP FOR ACT ${act}${meaning})`;
+    meaning = "";
+    return mark;
+  };
   if (endedEarly) {
     lines.push(`The party ended this saga's central conflict ahead of the plan: ${endedEarly}`);
   } else {
@@ -3053,7 +3134,7 @@ export function renderArcPrompt(
       lines.push(`Stakes: ${arc.stakes}`);
     }
     if (arc.antagonist) {
-      lines.push(`Antagonist: ${arc.antagonist}`);
+      lines.push(`Antagonist${kept(arc.antagonist)}: ${arc.antagonist}`);
     }
   }
 
@@ -3147,11 +3228,14 @@ export function renderArcPrompt(
   // Future acts render as their sketches: the next one in full (its planned
   // allies and party hooks are what the DM should be seeding now), the rest
   // as a milestone and boss line each.
+  let actsWait = false;
   if (saga) {
     const ahead = saga.sketches.filter(
       (sketch) => sketch.status === "sketch" && sketch.act > arc.acts,
     );
-    ahead.slice(0, RENDER_FUTURE_SKETCHES).forEach((sketch, index) => {
+    const shown = options.play ? 1 : RENDER_FUTURE_SKETCHES;
+    actsWait = ahead.length > 0;
+    ahead.slice(0, shown).forEach((sketch, index) => {
       const boss = `${sketch.place ? ` | at: ${sketch.place}` : ""}${sketch.boss ? ` | planned boss: ${sketch.boss.name}` : ""}`;
       const extras =
         index === 0
@@ -3159,14 +3243,14 @@ export function renderArcPrompt(
           : "";
       lines.push(`Act ${sketch.act} (ahead, sketch only): ${sketch.milestone}${boss}${extras}`);
     });
-    if (ahead.length > RENDER_FUTURE_SKETCHES) {
-      const extra = ahead.length - RENDER_FUTURE_SKETCHES;
+    if (ahead.length > shown) {
+      const extra = ahead.length - shown;
       lines.push(`(...and ${extra} more sketched act${extra === 1 ? "" : "s"} before the finale)`);
     }
   }
 
-  if (endedEarly) {
-    // The planned finale never came and never will.
+  if (endedEarly || (options.play && actsWait)) {
+    // The planned finale never came and never will, or its time is not yet.
   } else if (arc.finale) {
     lines.push(
       `Finale: ${arc.finale}${saga?.finaleBoss ? ` | final boss: ${saga.finaleBoss.name}` : ""}`,
@@ -3198,7 +3282,7 @@ export function renderArcPrompt(
     );
     for (const npc of cast) {
       lines.push(
-        `- ${npc.name}${npc.role ? `, ${npc.role}` : ""}${npc.agenda ? ` | SECRET aim: ${npc.agenda}` : ""}${npc.notes ? ` | so far: ${npc.notes}` : ""}`,
+        `- ${npc.name}${kept(npc.name)}${npc.role ? `, ${npc.role}` : ""}${npc.agenda ? ` | SECRET aim: ${npc.agenda}` : ""}${npc.notes ? ` | so far: ${npc.notes}` : ""}`,
       );
     }
   }

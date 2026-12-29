@@ -2,9 +2,16 @@
 // tab's Timeline ends with a band of the story's closed chapters, in the
 // order they were played: each with its number and title, the day it closed
 // on where one was recorded, and its act. A chapter's row opens its summary.
+// "Open in Story" turns to the Story tab with that chapter open there.
 // "Keep as an event" writes a draft event from the chapter's title and
 // summary and opens it for editing; saved, the chapter reads "Kept as an
 // event" and offers no second copy. A workshop's Timeline has no band.
+//
+// Date placing (src/lib/worldforge/chapter-dates.ts): the game master says
+// once which year of the world the table clock's year is. The chapters that
+// closed with the clock's moment on record then stand among the world's
+// events at their year; the one closed before moments were kept stays in the
+// band; a chapter kept then carries its year. Untied, all return to the band.
 import { check, eventually, openPanelTab, untilStill } from "../lib.mjs";
 
 export default {
@@ -53,6 +60,41 @@ export default {
     check(fits, "the band fits its column");
     await t.shot("chapters");
 
+    // "Open in Story" turns to the Story tab's chapters with that chapter
+    // open, in view and holding the keyboard's place.
+    const second = rows.nth(1);
+    await second.scrollIntoViewIfNeeded();
+    check((await rows.locator('[data-testid="timeline-open-chapter"]').count()) === 3, "every chapter on the Timeline can be opened in Story");
+    await t.tap(second.locator('[data-testid="timeline-open-chapter"]'));
+    const cards = page.locator(`${root}li[data-chapter]:has(> button[aria-expanded])`).locator("visible=true");
+    const cardOf = (index) => page.locator(`${root}li[data-chapter="${index}"]:has(> button[aria-expanded])`).locator("visible=true").first();
+    await eventually(async () => (await cardOf(2).count()) === 1 && (await panel.count()) === 0, { timeoutMs: 30_000, label: "the Story tab's chapters in place of the World tab" });
+    const asked = cardOf(2);
+    await eventually(async () => /walked it to the drowned chapel/.test(await asked.innerText()), { label: "the asked chapter's summary, open" });
+    check((await asked.locator("> button[aria-expanded]").getAttribute("aria-expanded")) === "true", "the asked chapter says it is open");
+    check((await cards.count()) === 3 && (await page.locator(`${root}li[data-chapter] > button[aria-expanded="true"]`).locator("visible=true").count()) === 1, "and it is the only chapter opened");
+    check(!/harbourmaster of Brinehold|raised the gate alone/.test(await cards.evaluateAll((nodes) => nodes.map((node) => node.textContent).join(" "))), "the other chapters stay closed");
+    await untilStill(page);
+    const seen = await asked.evaluate((node) => {
+      const box = node.getBoundingClientRect();
+      const top = document.elementFromPoint(box.left + box.width / 2, box.top + 12);
+      return { inView: box.top >= 0 && box.top < window.innerHeight - 40, onTop: Boolean(top && node.contains(top)), held: node.contains(document.activeElement) && document.activeElement?.getAttribute("aria-expanded") === "true" };
+    });
+    check(seen.inView && seen.onTop, `the asked chapter is in view, under nothing: ${JSON.stringify(seen)}`);
+    check(seen.held, "the keyboard is on the chapter's own button");
+    await t.shot("opened-in-story");
+
+    // The ask is taken once: the Story tab opened again shows its list.
+    await openPanelTab(t, "world");
+    await eventually(() => panel.count(), { timeoutMs: 30_000, label: "the World tab again" });
+    await eventually(() => band.isVisible().catch(() => false), { timeoutMs: 30_000, label: "still on its Timeline" });
+    await openPanelTab(t, "story");
+    await eventually(async () => (await cards.count()) === 3, { timeoutMs: 30_000, label: "the Story tab's chapters again" });
+    check((await page.locator(`${root}li[data-chapter] > button[aria-expanded="true"]`).locator("visible=true").count()) === 0, "a later visit to the Story tab opens no chapter");
+    await openPanelTab(t, "world");
+    await eventually(() => band.isVisible().catch(() => false), { timeoutMs: 30_000, label: "the Timeline's chapters again" });
+    await eventually(async () => (await rows.count()) === 3, { label: "the three chapters again" });
+
     // Keep the first chapter: a draft event, open for editing.
     const first = rows.nth(0);
     await first.scrollIntoViewIfNeeded();
@@ -94,6 +136,78 @@ export default {
     const cleared = await api.patch(`${campaign}/world`, { data: { events: now.events.filter((event) => !event.fromChapter) } });
     check(cleared.ok(), `the kept event taken off again (${cleared.status()})`);
 
+    // ---- Date placing ----
+    await t.open(`/campaigns/${table.id}`);
+    await openPanelTab(t, "world");
+    await eventually(() => panel.count(), { timeoutMs: 30_000, label: "the World tab's panel again" });
+    await t.tap(panel.locator('[data-tour="world-view-timeline"]').first());
+    const tie = panel.locator('[data-testid="clock-years"]').first();
+    await eventually(() => tie.isVisible().catch(() => false), { timeoutMs: 30_000, label: "the line that says the clock is not tied" });
+    check(/not tied to the world's years/.test(await tie.innerText()), `untied to start with: ${await tie.innerText()}`);
+    await eventually(async () => (await rows.count()) === 3, { label: "every chapter in the band while untied" });
+    await t.tap(tie.getByRole("button", { name: "Tie the clock to a calendar" }));
+    const form = panel.locator('[data-testid="clock-years-form"]').first();
+    await eventually(() => form.isVisible().catch(() => false), { label: "the form that ties the clock" });
+    check(/Which year of the world is year 2 on the table's clock\?/.test(await form.innerText()), `it asks about the clock's year now: ${await form.innerText()}`);
+    check((await form.getByRole("button", { name: "Save" }).isDisabled()), "nothing to save before a year is typed");
+    await form.getByRole("spinbutton", { name: "Year in the world's calendar" }).fill("216");
+    await untilStill(page);
+    await t.shot("tie-form");
+    await t.tap(form.getByRole("button", { name: "Save" }));
+    await eventually(async () => /Year 2 on the table's clock is 216 RT/.test(await tie.innerText().catch(() => "")), { timeoutMs: 20_000, label: "the sentence that says how the clock reads" });
+
+    // Chapters 1 and 3 stand on the line at 215 and 216; chapter 2 has no
+    // moment on record and keeps the band.
+    const onLine = line.locator("li[data-chapter]");
+    await eventually(async () => (await onLine.count()) === 2, { label: "two chapters among the world's events" });
+    const lineWords = (await line.locator(":scope > li").evaluateAll((nodes) => nodes.map((node) => node.textContent ?? ""))).map((text) => text.replace(/\s+/g, " "));
+    const at = (pattern) => lineWords.findIndex((text) => pattern.test(text));
+    check(lineWords.length === 4, `four rows on the line: ${JSON.stringify(lineWords)}`);
+    check(at(/212 RT.*The Salt Gate is raised/) === 0 && at(/215 RT.*The gate's keys change hands/) === 1 && at(/215 RT.*1\. The Salt Gate/) === 2 && at(/216 RT.*3\. The Warden's Ledger/) === 3, `in the order of their years, a chapter after its own year's event: ${JSON.stringify(lineWords)}`);
+    check(/Day 2 of Harvestmoon, dusk/.test(lineWords[2]) && /Act I(?!I)/.test(lineWords[2]), `a chapter on the line keeps its day and act: ${lineWords[2]}`);
+    await eventually(async () => (await rows.count()) === 1, { label: "one chapter left in the band" });
+    check(/2\. Low Water/.test(await rows.first().innerText()), "the chapter with no moment on record");
+    check(/no place among the world's years/.test(await band.innerText()), "and the band says why it is there");
+    const lineFits = await line.evaluate((node) => node.scrollWidth <= node.clientWidth + 1);
+    check(lineFits, "the line fits its column");
+    await line.scrollIntoViewIfNeeded();
+    await untilStill(page);
+    await t.shot("dated");
+
+    // A chapter on the line opens its summary, and is kept under its year.
+    const ledger = onLine.nth(1);
+    await ledger.scrollIntoViewIfNeeded();
+    await t.tap(ledger.locator("button[aria-expanded]").first());
+    await eventually(async () => /harbourmaster of Brinehold/.test(await ledger.innerText()), { label: "the summary of a chapter on the line" });
+    await t.tap(ledger.getByRole("button", { name: "Keep as an event" }));
+    await eventually(() => title.isVisible().catch(() => false), { timeoutMs: 20_000, label: "the dated chapter's event open for editing" });
+    check((await title.inputValue()) === "The Warden's Ledger", `titled from the chapter: ${await title.inputValue()}`);
+    check((await panel.getByRole("spinbutton", { name: "Year", exact: true }).locator("visible=true").first().inputValue()) === "216", "and dated with the chapter's year");
+    const keptDated = (await doc()).events.find((event) => event.title === "The Warden's Ledger");
+    check(keptDated?.when?.yearNum === 216 && keptDated.when.calendarId === "cal_tides" && keptDated.canon === "draft", `saved under its year: ${JSON.stringify(keptDated)}`);
+    await t.tap(panel.getByRole("button", { name: "Cancel" }).first());
+    // Its event now stands for it on the line, and the chapter reads as kept
+    // in the band.
+    await eventually(async () => (await onLine.count()) === 1 && (await rows.count()) === 2, { label: "the kept chapter back in the band" });
+    check((await rows.nth(1).getByRole("button", { name: "Kept as an event" }).count()) === 1, "where it reads as kept");
+    check(/216 RT/.test(await line.locator("li", { hasText: "The Warden's Ledger" }).first().innerText()), "its event on the line at 216 RT");
+
+    // Untied, every chapter returns to the band.
+    await tie.scrollIntoViewIfNeeded();
+    await t.tap(tie.getByRole("button", { name: "Change" }));
+    await eventually(() => form.isVisible().catch(() => false), { label: "the form again" });
+    check((await form.getByRole("spinbutton", { name: "Year in the world's calendar" }).inputValue()) === "216", "holding what was said");
+    await t.tap(form.getByRole("button", { name: "Untie the clock" }));
+    await eventually(async () => (await onLine.count()) === 0 && (await rows.count()) === 3, { timeoutMs: 20_000, label: "every chapter back in the band" });
+    check(/not tied to the world's years/.test(await tie.innerText()), "and the line says the clock is untied");
+
+    // Left as it was found for the next run of this viewport's table.
+    const untied = await api.delete(`${campaign}/world/clock-years`);
+    check(untied.ok(), `the clock untied (${untied.status()})`);
+    const last = await doc();
+    const swept = await api.patch(`${campaign}/world`, { data: { events: last.events.filter((event) => !event.fromChapter) } });
+    check(swept.ok(), `the dated event taken off again (${swept.status()})`);
+
     // A workshop has no chapters, and its Timeline no band.
     const shop = await api.post(`${base}/api/workshops`, { data: { title: `Chapterless ${Date.now().toString(36)}`, description: "" } });
     check(shop.ok(), `a workshop to look at (${shop.status()})`);
@@ -102,6 +216,7 @@ export default {
       await t.open(`/workshop/${shopId}?system=world&view=timeline`);
       await eventually(() => page.locator(`${root}[data-tour="world-new-event"]`).locator("visible=true").count(), { timeoutMs: 30_000, label: "the workshop's timeline" });
       check((await page.locator('[data-testid="timeline-chapters"]').count()) === 0, "a workshop's Timeline has no chapters");
+      check((await page.locator('[data-testid="clock-years"]').count()) === 0, "and nothing about a table's clock");
     } finally {
       await api.delete(`${base}/api/workshops/${shopId}`).catch(() => {});
     }

@@ -332,6 +332,10 @@ export function generateSettlement(input: {
   genre?: string;
   seed?: number;
   taken?: readonly string[];
+  // The heroes' names, which stay theirs when the pool runs dry: after dozens
+  // of towns every name is borne by somebody, and a keeper was a "Marrow"
+  // beside the hero Tobin Marrow.
+  heroes?: readonly string[];
   filled?: ReadonlyArray<{ role: string; name: string }>;
 }): Settlement {
   const size = normalizeSettlementSize(input.size);
@@ -346,11 +350,15 @@ export function generateSettlement(input: {
   // Two people who share a name is a slip the seed can make; nobody at the
   // table should have to tell them apart, and a family name is shared only
   // when the pool runs out.
-  const takenParts = new Set((input.taken ?? []).flatMap((entry) => entry.split(/\s+/u)).filter((entry) => entry.length > 2).map(textKey));
+  const partsOf = (names: readonly string[] = []) => new Set(names.flatMap((entry) => entry.split(/\s+/u)).filter((entry) => entry.length > 2).map(textKey));
+  const takenParts = partsOf([...(input.taken ?? []), ...(input.heroes ?? [])]);
+  const heroParts = partsOf(input.heroes);
   const seen = new Set<string>();
   const used = new Set<string>();
   const draw = (): string => {
     let drawn = personName(random, genre);
+    let spare = "";
+    let settled = false;
     for (let attempt = 0; attempt < 60; attempt += 1) {
       const [first, last = ""] = drawn.split(" ");
       const clash = seen.has(drawn) || takenParts.has(textKey(first)) || takenParts.has(textKey(last));
@@ -358,10 +366,15 @@ export function generateSettlement(input: {
       // as a slip: a first or a family name comes round again only when the
       // draws keep landing on used ones.
       if (!clash && (attempt >= 20 || (!used.has(first) && !used.has(last)))) {
+        settled = true;
         break;
+      }
+      if (!seen.has(drawn) && !heroParts.has(textKey(first)) && !heroParts.has(textKey(last))) {
+        spare = drawn;
       }
       drawn = personName(random, genre);
     }
+    drawn = settled ? drawn : spare || drawn;
     seen.add(drawn);
     for (const piece of drawn.split(" ")) used.add(piece);
     return drawn;

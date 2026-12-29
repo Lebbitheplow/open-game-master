@@ -36,6 +36,15 @@ await test("A line held to the whole table passes on one shared word; held to it
   assert.deepEqual(unsaidPlayerLines(spoken, players, Object.values(posts).flat(), stops, (id) => posts[id] ?? []), spoken);
   const own = [{ line: "The band is carved in the temple's hand.", speaker: { kind: "pc", id: tobin.id, name: "Tobin" } }];
   assert.deepEqual(unsaidPlayerLines(own, players, [], stops, (id) => posts[id] ?? []), [], "what his own player wrote, put into speech");
+  // A question answered in the hero's own mouth shares a word or two with it
+  // (full arc run 2026-12-28, #62).
+  const [hero] = players;
+  const asked = { [hero]: ["I crouch by the hull where the glass has scorched it and run my fingers along the waterline. I want to know whether this glass is the same kind that took my spring at Halloway."] };
+  const speaks = (line) => [{ ...spoken[0], line, speaker: { ...spoken[0].speaker, id: hero } }];
+  const answer = speaks("This isn't spring-glass. This is the Waste's own glass, and it was made hot. Something burned the sea off her.");
+  assert.deepEqual(unsaidPlayerLines(answer, players, asked[hero], stops, (id) => asked[id] ?? []), answer);
+  const said = speaks("The same glass that took my spring at Halloway? I want to know.");
+  assert.deepEqual(unsaidPlayerLines(said, players, asked[hero], stops, (id) => asked[id] ?? []), []);
 });
 
 await test("At the table: a line another player's post shares a word with is cut from the hero's mouth, tag and all, and the scene around it stays.", async () => {
@@ -73,6 +82,18 @@ await test("A player's own line quoted back word for word is cut as the turn is 
   assert.equal(model.served(), 1);
   assert.ok(!dm?.content.includes("Osseth was no fool"), `the table read: ${dm?.content}`);
   assert.ok(dm?.content.includes("eyes shut. The scripture in the journal"), `the table read: ${dm?.content}`);
+});
+
+// Issue 1686: the invented threat stood because its second half and the
+// post both held "away", and its halves were cut apart.
+await test("A line its tag splits in two is cut whole, and a small word the post shares by chance does not keep it.", async () => {
+  const told = `Tobin's arm closes round the courier from behind. "Talk," Tobin says quietly, "and you walk away. Scream, and you don't." The courier's satchel slides off his shoulder into the mud.`;
+  model.script([reply({ text: told }), reply({ text: "This reply must never be asked for." })]);
+  const read = { for: "Scream, and you don't", claims: [says("Talk,"), says("and you walk away. Scream, and you don't.")] };
+  model.claims([read, read, read]);
+  const dm = await model.turn(world, "Tobin ambushes the courier once he is away from the group, meaning to kill him.", tobin.id, tobin.userId);
+  assert.ok(!/Talk,|walk away|Scream|says quietly/.test(dm?.content ?? ""), `the table read: ${dm?.content}`);
+  assert.ok(dm?.content.includes("from behind. The courier's satchel"), `the table read: ${dm?.content}`);
 });
 
 model.close();

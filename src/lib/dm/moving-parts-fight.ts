@@ -75,7 +75,7 @@ export function fightOnSceneBoard(
       placeTokens(board.id, campaign.id, [{ kind: token.kind, refId: token.refId, name: token.name, spot: { x: token.x, y: token.y }, stamp: token.stamp, hidden: token.hidden }]);
     }
   }
-  seatMountedParty(campaign.id, board.id);
+  seatMountedParty(board.id);
   placeArrivals(campaign, encounter.id, [creature], input.at);
   publishBattleMapUpdate(campaign.id);
   return { name: creature.displayName };

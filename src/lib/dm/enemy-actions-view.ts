@@ -302,7 +302,8 @@ function legendaryView(encounter: ActingEncounter, enemy: EncounterEnemy): Publi
     },
     enemy,
   );
-  const pool = encounter.legendary.pools[enemy.id] ?? freshPool(profile);
+  const full = encounter.legendary.pools[enemy.id] ?? freshPool(profile);
+  const pool = opening.spare ? { ...full, actions: opening.spare } : full;
   if (opening.refusal || pool.actions <= 0) {
     return null;
   }

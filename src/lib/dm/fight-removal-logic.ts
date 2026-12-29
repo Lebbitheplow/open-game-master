@@ -4,7 +4,7 @@ import type { DeclaredIntent } from "@/lib/db/encounter-intents";
 import type { CombatSide } from "@/lib/dm/combat-sides-logic";
 import type { LegendaryState } from "@/lib/dm/legendary-logic";
 import { textKey } from "@/lib/language/text-logic";
-import { spliceIntoOrder } from "@/lib/dm/encounter-logic";
+import { spliceIntoOrder, unnumbered } from "@/lib/dm/encounter-logic";
 import { turnColumns } from "@/lib/dm/turn-rows-logic";
 
 // "Take out of the fight", the pure half (src/lib/dm/fight-removal.ts writes
@@ -39,6 +39,7 @@ export type FightTraces = {
   // it, and what the creature still saves against as the pointer moves on.
   walked?: { after: string[]; holds: string[] };
   lostSaid?: true;
+  aside?: true;
   // The round it lost its turn in, with the line that says so still owed.
   lost?: number;
   intent?: { round: number; intent: DeclaredIntent };
@@ -65,7 +66,7 @@ function listField<K extends string>(key: K, list: readonly string[] | undefined
 
 function legendaryWithout(state: LegendaryState, id: string): LegendaryState {
   const next: LegendaryState = { ...state, pools: withoutKeys(state.pools, id) };
-  for (const key of ["strikes", "due", "lost", "lostSaid", "walked"] as const) {
+  for (const key of ["strikes", "due", "lost", "lostSaid", "aside", "walked"] as const) {
     delete next[key];
     Object.assign(next, listField(key, state[key], id));
   }
@@ -126,6 +127,7 @@ export function tracesOf(fight: Fight, id: string): FightTraces {
       ? { walked: { after: legendary.walked.slice(legendary.walked.indexOf(id) + 1), holds: (legendary.walkedHolds ?? []).filter((key) => names(key, id)) } }
       : {}),
     ...(legendary.lostSaid?.includes(id) ? { lostSaid: true as const } : {}),
+    ...(legendary.aside?.includes(id) ? { aside: true as const } : {}),
     ...(legendary.lost?.includes(id) ? { lost: fight.round } : {}),
     ...(intent ? { intent: { round: fight.intents.round, intent } } : {}),
   };
@@ -225,6 +227,9 @@ export function seatBack<T extends Fight>(fight: T, id: string, traces: FightTra
   if (traces.lostSaid) {
     legendary.lostSaid = [...(now.lostSaid ?? []), id];
   }
+  if (traces.aside) {
+    legendary.aside = [...(now.aside ?? []), id];
+  }
   if (traces.lost === fight.round) {
     legendary.lost = [...(now.lost ?? []), id];
   }
@@ -316,14 +321,20 @@ export function patchKeptRows(kept: readonly KeptRow[], reverted: readonly KeptR
 
 // A name the fight has given to somebody else since: the next number free.
 export function freeName(name: string, taken: readonly string[]): string {
-  const used = new Set(taken.map(textKey));
-  if (!used.has(textKey(name))) {
+  // The weapon a copy shows is no part of what tells it apart ("Raider 2,
+  // spear" and "Raider 2, club" are both Raider 2), and stays on its name.
+  const bare = (each: string) => {
+    const { base, number } = unnumbered(each);
+    return textKey(number === null ? base : `${base} ${number}`);
+  };
+  const used = new Set(taken.map(bare));
+  if (!used.has(bare(name))) {
     return name;
   }
-  const base = name.replace(/\s+\d+$/, "");
+  const { base, kit } = unnumbered(name);
   for (let number = 2; ; number += 1) {
     if (!used.has(textKey(`${base} ${number}`))) {
-      return `${base} ${number}`;
+      return `${base} ${number}${kit ? `, ${kit}` : ""}`;
     }
   }
 }

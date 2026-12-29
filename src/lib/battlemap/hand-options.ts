@@ -11,7 +11,7 @@ import { translate } from "@/lib/messages-logic";
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
 import { channelOptions, psionicOptions, type HeldOption } from "@/lib/dm/option-costs";
-import { isAfterRollChannelOption } from "@/lib/dm/after-roll-logic";
+import { isAfterRollChannelOption, isAfterRollOwnOption } from "@/lib/dm/after-roll-logic";
 import { VOW_OF_ENMITY } from "@/lib/srd/vow-of-enmity";
 import { authoredSpendFor, heldReaction } from "@/lib/srd/authored-effects";
 import { maneuverDieFor } from "@/lib/dm/maneuver-rules";
@@ -180,6 +180,10 @@ export function optionCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT): 
     for (const option of psionicOptions(sheet)) {
       // Protective Field answers a hit: the reaction prompt offers it.
       if (option.cost === "reaction") continue;
+      // Psi-Bolstered Knack and Homing Strikes are chosen after the d20, on
+      // the card the failed roll waits on (mt-mr-offers-logic.ts): played
+      // here, the die was spent and nothing rolled.
+      if (isAfterRollOwnOption(option.name)) continue;
       // A use the authored layer resolves on a creature (Psionic Strike's
       // force on the creature hit) is aimed at it and waits for the hit, as
       // its spend does (authored-spends.ts afterWeaponHit).

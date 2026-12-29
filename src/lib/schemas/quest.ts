@@ -9,4 +9,9 @@ export const questBodySchema = z.object({
   objectives: z.array(z.union([z.string(), z.record(z.string(), z.unknown())])).optional(),
   status: z.string().optional(),
   visibility: z.enum(["dm", "party"]).optional(),
+  // What it pays, in words ("50 gp each from Mira": quest-reward-logic.ts
+  // readReward).
+  reward: z.string().max(200).optional(),
+  // On an edit: pay every hero what the quest still owes them, now.
+  pay: z.literal(true).optional(),
 });

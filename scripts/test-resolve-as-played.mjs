@@ -6,7 +6,7 @@
 //   whole (src/lib/dm/direct-card-logic.ts): a summon, a utility spell, a
 //   lasting area laid on the board, a Self buff with nobody named, and an
 //   attack with Divine Smite riding it. A card that still needs the GM's
-//   word (a Fireball aimed at one goblin with no square) is queued as before.
+//   word (a Fireball aimed at nobody and nowhere) is queued as before.
 // - A player's card waiting in the list is resolved as played from the
 //   console (src/lib/dm/resolve-card.ts, the dm/resolve-card route): once,
 //   by a GM seat only, with the engine's refusal shown when it refuses.
@@ -162,7 +162,7 @@ await test("The GM's own attack with Divine Smite riding it resolves at once: on
 
 await test("A card that still needs the GM's word is queued as before, and offers no Resolve as played", async () => {
   turnOf(vex);
-  const out = await act({ content: "I cast Fireball at Goblin 1 using a level 3 slot.", characterId: vex.id, intent: { card: "spell", spell: "Fireball", slotLevel: 3, targetKind: "enemy", targetId: goblin.id, targetName: goblin.displayName } });
+  const out = await act({ content: "I cast Fireball using a level 3 slot.", characterId: vex.id, intent: { card: "spell", spell: "Fireball", slotLevel: 3 } });
   assert.equal(out.status, 202, JSON.stringify(out.body));
   assert.ok(waiting().includes(out.body.messageId), "it waits for the GM");
   assert.equal(used(vex.id, 3), 0, "nothing was cast");

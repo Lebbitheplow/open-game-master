@@ -24,7 +24,7 @@ import { noteUnarmedHit } from "@/lib/dm/unarmed-hit";
 import { budgetApplies, SNEAK_HIT, WEAPON_HIT, type TurnBudget } from "@/lib/dm/action-budget";
 import { adjudicateHit } from "@/lib/dm/attack-logic";
 import { FOE_SLAYER, rescueMiss, STROKE_OF_LUCK, totalAReactionMeets } from "@/lib/dm/attack-features";
-import { spendFeatureUse } from "@/lib/dm/attack-onhit";
+import { openHandOnHit, spendFeatureUse } from "@/lib/dm/attack-onhit";
 import { payHelperHit } from "@/lib/dm/after-roll";
 import { CHANNEL_DIVINITY } from "@/lib/dm/after-roll-logic";
 import { recordTargetAc, type AttackRecord, type DamageAsk } from "@/lib/dm/attack-record";
@@ -93,6 +93,10 @@ export function attackTurn(campaignId: string, record: AttackRecord): { encounte
   }
   return { encounter, budget };
 }
+
+// A flurry strike hit this creature and its Open Hand push waits for the last
+// strike at it: that one carries it out when it misses too.
+export const PUSH_OWED = "open-hand-push:";
 
 // A once-a-turn mark on the attacker's turn. False when there is no such turn,
 // or the mark is already there.
@@ -248,6 +252,10 @@ export function missSwing(scene: SwingScene, record: AttackRecord, judged: Judge
   }
   if (spellRider?.beam) {
     breakConcentration(campaign, scene.turn.id, sheet.id, `${spellRider.beam} missed`);
+  }
+  const openHand = record.extras?.openHand;
+  if (openHand && !openHand.waits && openHand.choice === "push" && attackTurn(campaign.id, record)?.budget.oncePerTurn.includes(`${PUSH_OWED}${enemy.id}`)) {
+    notes.push(`the strike before it hit: ${openHandOnHit(campaign, sheet.id, enemy.id, openHand.choice, openHand.dc)}`);
   }
   const curving = record.weaponAttack && record.ranged ? openCurvingShot(campaign.id, sheet, enemy.id, record.base) : null;
   if (curving) {

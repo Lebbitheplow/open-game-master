@@ -17,7 +17,7 @@
 // it, in any language: telling a title from a name needs a person, or the
 // record's own words about them (sameUnderTitle below).
 
-import { commonWords, searchKey, textKey } from "../language/text-logic.ts";
+import { commonWords, searchKey, textKey, words } from "../language/text-logic.ts";
 
 export type MatchTier = "exact" | "folded" | "containment" | "fuzzy";
 
@@ -168,7 +168,13 @@ export function matchEntity(name: string, known: string[]): EntityMatch | null {
 // export (arc run 2026-12-26, F207). A table whose language writes its nouns
 // with a capital gets no match here and stays where it was: a suggestion for
 // the lead.
+//
+// So is a whole name with where they belong written after it: "Sergeant
+// Thessaly of the Third Lamp" (underEpithet below).
 export function sameUnderTitle(a: { name: string; described: string }, b: { name: string; described: string }): boolean {
+  if (underEpithet(a.name, b.name) || underEpithet(b.name, a.name)) {
+    return true;
+  }
   const [longer, shorter] = tokensOf(a.name).length >= tokensOf(b.name).length ? [a, b] : [b, a];
   const long = tokensOf(longer.name);
   const short = tokensOf(shorter.name);
@@ -183,6 +189,93 @@ export function sameUnderTitle(a: { name: string; described: string }, b: { name
   const extra = atEnd ? long.slice(0, long.length - short.length) : long.slice(short.length);
   const said = commonWords([shorter.described]);
   return extra.every((token) => said.has(token));
+}
+
+// Whether `longer` is `shorter` with where they belong after it: the whole
+// shorter name, then words that open in lower case and end on a name of their
+// own ("The Reed Court board" is not "The Reed Court"). The plan had "Hessa Thorn of the
+// Cartography Guild" and the table "Hessa Thorn", listed as two speakers with
+// one short word between them, so neither was given it (arc run 2026-12-28,
+// #79). The shorter one must be a whole name, two words beside an article or a
+// "Ser": "Bruno the smith" is not "Bruno", nor "The Guard of the East Gate"
+// "The Guard"; and a name in full, every word of it with a capital: "Uomo armato
+// del mulino" is another armed man than "Uomo armato". "Mother Quill's Student"
+// does not hold "Mother Quill" as words.
+export function underEpithet(longer: string, shorter: string): boolean {
+  const long = longer.trim().split(/\s+/);
+  const short = shorter.trim().split(/\s+/);
+  const whole = short.filter((word, index) => index > 0 || word.replace(/[^\p{L}]/gu, "").length > 3);
+  if (whole.length < 2 || !whole.every((word) => /^\p{Lu}/u.test(word)) || long.length <= short.length || !/^\p{Ll}/u.test(long[short.length]) || !/^\p{Lu}/u.test(long.at(-1)!)) {
+    return false;
+  }
+  return short.every((word, index) => textKey(word) === textKey(long[index]));
+}
+
+// Whether two names are one person's by a title the story itself uses as a
+// common word: "Ibbeth" for the tracked "Captain Ibbeth", whose own line never
+// says captain, at a table where "the captain" is said all the time. Weaker
+// than the record's own words, so asked only when nothing else is known of the
+// person with the shorter name (`described` empty), or it is the new one; and
+// never when a line about either names the other, as "Corl's young son" does,
+// nor when the short name is a common word itself ("Reed" where reeds grow).
+export function sameByStoryTitle(tracked: { name: string; described: string }, said: { name: string; described: string }, common: ReadonlySet<string>): boolean {
+  const known = tokensOf(tracked.name);
+  const given = tokensOf(said.name);
+  const [long, short] = known.length > given.length ? [known, given] : [given, known];
+  if (!short.length || long.length <= short.length || (short === known && tracked.described.trim())) {
+    return false;
+  }
+  const atEnd = short.every((token, index) => long[long.length - short.length + index] === token);
+  const atStart = short.every((token, index) => long[index] === token);
+  if (!atEnd && !atStart) {
+    return false;
+  }
+  const extra = atEnd ? long.slice(0, long.length - short.length) : long.slice(short.length);
+  if (!extra.every((token) => common.has(token)) || short.some((token) => common.has(token))) {
+    return false;
+  }
+  const told = tokensOf(`${tracked.described} ${said.described}`);
+  return !short.every((token) => told.includes(token));
+}
+
+// How somebody gives their name, in the languages the app is written in: the
+// words that come right before it.
+const GIVES_NAME: readonly string[] = [
+  "my name is", "my name's", "name's", "the name is", "the name's", "i am", "i'm", "i am called", "call me", "they call me",
+  "ik heet", "mijn naam is", "ik ben", "noem me",
+  "ich heiße", "mein name ist", "ich bin", "nennt mich", "nenn mich",
+  "je m'appelle", "mon nom est", "je suis", "appelez-moi", "appelle-moi",
+  "me llamo", "mi nombre es", "soy", "llámame",
+  "mi chiamo", "il mio nome è", "sono", "chiamami",
+  "me chamo", "meu nome é", "eu sou", "sou",
+  "меня зовут", "моё имя", "я",
+];
+
+// Whether somebody's own spoken line gives `name` as theirs: "My name is Cael.
+// Cael Ordry," gives both "Cael" and "Cael Ordry". The name must follow at
+// once, the first of its own words said ahead of it aside, and end there: "I am
+// looking for Cael" and "I am Cael's sister" give nobody's.
+export function givesName(line: string, name: string): boolean {
+  const said = plainWords(line);
+  const wanted = plainWords(name);
+  if (!wanted.length) {
+    return false;
+  }
+  const opens = GIVES_NAME.map(plainWords);
+  return said.some((_, at) =>
+    opens.some((open) => {
+      if (!open.every((word, index) => said[at + index] === word)) {
+        return false;
+      }
+      const from = at + open.length;
+      return [from, ...(said[from] === wanted[0] ? [from + 1] : [])].some((start) => wanted.every((word, index) => said[start + index] === word));
+    }),
+  );
+}
+
+// A text's words, each with its apostrophe, so "Cael's" is not "Cael".
+function plainWords(text: string): string[] {
+  return words(text).map(textKey);
 }
 
 // A person's name without the note in brackets after it that says they are

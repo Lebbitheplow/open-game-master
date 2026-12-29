@@ -1,3 +1,4 @@
+import { TURNS_OVER } from "@/lib/dm/turn-call-logic";
 import { noteMarkFell } from "@/lib/dm/attack-marks";
 import { stillOnLine } from "@/lib/dm/fight-end-conditions-logic";
 import { feedItemGrowth } from "@/lib/dm/item-growth";
@@ -26,20 +27,21 @@ import { atTheFight } from "@/lib/dm/fight-away-logic";
 import { getBattleMapForEncounter, removeTokenByRef } from "@/lib/db/battle-maps";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
 import { closeFallenFoes } from "@/lib/dm/party-bonds";
-import { healthState } from "@/lib/bestiary/health";
 import { searchesTheField } from "@/lib/srd/ammunition";
+import { leaveSpoils } from "@/lib/dm/hoard";
+import { prizeLine } from "@/lib/dm/kit-logic";
 import { recoverAmmo } from "@/lib/dm/ammo-tally";
 import { alliesTakeBack } from "@/lib/dm/ally-thrown";
 import { clearSpellConditionsByName } from "@/lib/dm/concentration";
 import { spellEffectsOnEnemyDamage } from "@/lib/dm/spell-effects";
-import { enemyDamageMath, fightOverLine } from "@/lib/dm/encounter-logic";
+import { copyNamed, enemyDamageMath, fightOverLine } from "@/lib/dm/encounter-logic";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { damageAdjust, removeConditions, resistsAllDamage } from "@/lib/dm/condition-logic";
 import { BURNING_OIL_DAMAGE, COVERED_IN_OIL, oilCatches } from "@/lib/srd/gear-weapons";
 import { enemyDefenseLines, meetEnemyPart } from "@/lib/dm/enemy-defenses";
 import { authoredIgnoresResistance } from "@/lib/dm/authored-saves";
-import { isKnockedOut, knockedOutConditions } from "@/lib/dm/knockout";
+import { foeHealth, isKnockedOut, KNOCKED_OUT, knockedOutConditions } from "@/lib/dm/knockout";
 import { pairWhenDown } from "@/lib/dm/enemy-rider-falls";
 import { endConditionsHeldBy, endVowsOn } from "@/lib/dm/enemy-conditions";
 import { abilityRefusal, enemyHpCap, findMonsterAbility, hasTrait, REGENERATION_STOPPED, regenerationOf, spendAbility } from "@/lib/dm/monster-abilities";
@@ -76,9 +78,10 @@ import { partyNpcRows, settleFoeNpcs, settlePartyNpcs } from "@/lib/dm/party-npc
 import { shiftEnemyPhase } from "@/lib/dm/enemy-phase";
 import { hostilesNotIn, outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes";
 import { neverFoughtLine, partyPrevailed } from "@/lib/dm/cast-foes-logic";
-import { idWithBlockDropped } from "@/lib/dm/id-copy-logic";
+import { idMeant } from "@/lib/dm/id-copy-logic";
 import { moraleAfterBlow } from "@/lib/dm/morale";
 import { endOrders } from "@/lib/dm/undead-command";
+import { earnsExperience } from "@/lib/dm/story-xp-logic";
 
 // The single server-side path for damage landing on an enemy. Used by the
 // damage_enemy tool AND by damage rolls carrying targetEnemyId, which the
@@ -103,12 +106,12 @@ export function resolveEnemyRef(encounterId: string, ref: string): EncounterEnem
     return direct;
   }
   const enemies = listEnemies(encounterId);
-  const named = enemies.find((enemy) => textKey(enemy.displayName) === textKey(trimmed));
+  const named = enemies.find((enemy) => copyNamed(enemy.displayName, textKey(trimmed)));
   if (named) {
     return named;
   }
-  const copied = enemies.filter((enemy) => idWithBlockDropped(trimmed, enemy.id));
-  return copied.length === 1 ? copied[0] : null;
+  const meant = idMeant(trimmed, enemies.map((enemy) => enemy.id));
+  return enemies.find((enemy) => enemy.id === meant) ?? null;
 }
 
 
@@ -229,8 +232,9 @@ export function finishEncounter(
   // The dead take no share: what the fight was worth is split among those
   // who lived through it. Only the party's side earns it: a character who
   // fought against the party has no share in beating itself.
-  // Nor does a character who never came (issue 740).
-  const earners = atTheFight(encounter, sheets).filter((sheet) => !(getSheetById(sheet.id) ?? sheet).deathSaves?.dead && sheetSide(encounter, sheet.id) === "party");
+  // Nor does a character who never came (issue 740), nor a steed or a
+  // summoned creature (story-xp-logic.ts earnsExperience).
+  const earners = atTheFight(encounter, sheets).filter((sheet) => earnsExperience(sheet) && !(getSheetById(sheet.id) ?? sheet).deathSaves?.dead && sheetSide(encounter, sheet.id) === "party");
   const xpEach = earners.length ? Math.floor(worth / earners.length) : 0;
   let xpResult: Record<string, unknown> = {};
   if (xpEach > 0) {
@@ -272,12 +276,24 @@ export function finishEncounter(
   // (issue 1567).
   const neverFought = partyPrevailed(outcome) ? neverFoughtLine(hostilesNotIn(campaign, encounter).map((npc) => npc.name)) : "";
 
+  // What the beaten leave behind, already on the sheets (hoard.ts, #39).
+  const treasure = leaveSpoils(campaign, turn, encounter, outcome, listEnemies(encounter.id).filter((enemy) => !allies.has(enemy.id)), earners);
+
+  // And the best weapon of a scavenged kit, if its holder is beaten and the
+  // party holds the field (kit-logic.ts, issue 1500).
+  const prize = searchesTheField(outcome)
+    ? prizeLine(listEnemies(encounter.id).filter((enemy) => (enemy.status === "dead" || isKnockedOut(enemy)) && !allies.has(enemy.id)))
+    : null;
+
   // What still holds each hero, as the sheets stand now: a foe's end reads
   // as the end of what it did (fight-end-conditions-logic.ts).
   const stillOn = stillOnLine(party.map((sheet) => getSheetById(sheet.id) ?? sheet).filter((sheet) => !sheet.deathSaves?.dead).map((sheet) => ({ name: sheet.name, conditions: sheet.conditions })));
 
   return {
     encounterOver: true,
+    // The blow that ends a fight is most often struck in the middle of its
+    // striker's turn, and the narrator closed on what was left of it (issue 1689).
+    turnsOver: TURNS_OVER,
     ...(neverFought ? { stillStanding: neverFought } : {}),
     ...(stillOn ? { stillOn } : {}),
     ...(deathSaves.length ? { deathSaves } : {}),
@@ -317,6 +333,8 @@ export function finishEncounter(
       : {}),
     ...(castingsFinished.length ? { castingsFinished: castingsFinished.join(" ") } : {}),
     ...(xpEach > 0 ? { xpAwarded: `${xpEach} XP each` } : {}),
+    ...(treasure ? { treasure } : {}),
+    ...(prize ? { prize } : {}),
     ...(typeof xpResult.levelUpAvailable !== "undefined"
       ? { levelUpAvailable: xpResult.levelUpAvailable }
       : {}),
@@ -548,7 +566,7 @@ export function applyEnemyDamage(
       ok: true,
       name: enemy.displayName,
       hp: `${updated.currentHp}/${updated.maxHp}`,
-      health: healthState(updated.currentHp, updated.maxHp),
+      health: foeHealth(updated),
       damageApplied: 0,
       absorbed: healed - enemy.currentHp,
       note: `${enemy.displayName} absorbs the ${damageType}: it takes no damage and regains ${healed - enemy.currentHp} hit points.`,
@@ -569,7 +587,7 @@ export function applyEnemyDamage(
       ok: true,
       name: enemy.displayName,
       hp: `${enemy.currentHp}/${enemy.maxHp}`,
-      health: healthState(enemy.currentHp, enemy.maxHp),
+      health: foeHealth(enemy),
       damageApplied: 0,
       note: `${enemy.displayName} is ${adjusted.note ?? "unharmed"}. Narrate the effect washing over it harmlessly.`,
     };
@@ -592,7 +610,7 @@ export function applyEnemyDamage(
       const formEnded = `${reverted.displayName}'s ${own.form} form drops to 0 hit points and ${own.spell} ends for it: its own form returns${excess > 0 ? `, and the ${excess} damage left over carries over` : ""}.`;
       publishEncounter(campaign.id);
       if (excess <= 0 && options?.death !== true) {
-        return { ok: true, name: reverted.displayName, hp: `${reverted.currentHp}/${reverted.maxHp}`, health: healthState(reverted.currentHp, reverted.maxHp), formEnded };
+        return { ok: true, name: reverted.displayName, hp: `${reverted.currentHp}/${reverted.maxHp}`, health: foeHealth(reverted), formEnded };
       }
       return { ...applyEnemyDamage(campaign, turn, encounter, reverted, excess, sheets, sheetsById, undefined, options), formEnded };
     }
@@ -675,7 +693,7 @@ export function applyEnemyDamage(
     ok: true,
     name: updated.displayName,
     hp: `${updated.currentHp}/${updated.maxHp}`,
-    health: healthState(updated.currentHp, updated.maxHp),
+    health: foeHealth(updated),
     // The type as it was taken, a homebrew one ("sonic") included: a
     // resistance answers only the type it names, so an unknown one is simply
     // unresisted, and the console says which was used.
@@ -803,6 +821,7 @@ export function applyEnemyDamage(
   }
   if (knockout) {
     base.knockedOut = true;
+    base.health = KNOCKED_OUT;
     base.note = `${updated.displayName} is knocked out: unconscious at 0 hit points, out of the fight but alive. Narrate it falling senseless.`;
     Object.assign(base, options?.holdVictory ? {} : autoEndOnVictory(campaign, turn, encounter, sheets, sheetsById));
   } else if (regenerating) {

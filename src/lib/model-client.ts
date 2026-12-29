@@ -250,6 +250,11 @@ export type ChatRequestOptions = {
   // narrator that answered as a llama-server keeping prompt snapshots
   // (src/lib/dm/prompt-snapshot.ts); no other backend is sent the field.
   slot?: number;
+  // Told how much of the prompt the server kept, as soon as it says so and
+  // before it has read the rest (llama-server's return_progress). Asked only
+  // of a streamed call pinned to a slot; a server that knows no such field
+  // never calls it.
+  onPromptKept?: (tokens: number) => void;
   // Only read by the "harness" provider (src/lib/harness/bridge.ts). An agent
   // program reads its tool list once, when it starts, so the DM loop hands
   // over every tool the turn could offer; the bridge still refuses a call
@@ -571,8 +576,10 @@ export function contextOverflowWindow(text: string): number | null {
 const reasoningKnobs = new Map<string, "effort" | "switch" | null>();
 // What else a llama-server's template says of each probed model: whether it
 // writes that switch at the prompt's start (thinkingLeadsPrompt), and the one
-// token its tool calls open with, null when they open with none.
-type TemplateFacts = { thinkingLeads: boolean; callToken: number | null };
+// token its tool calls open with, null when they open with none. `offEffort`:
+// the reasoning_effort a template wants beside enable_thinking false, null for
+// one that takes the switch alone.
+type TemplateFacts = { thinkingLeads: boolean; callToken: number | null; offEffort: string | null };
 const templateFacts = new Map<string, TemplateFacts>();
 
 // Asked once a probe: two short messages rendered with thinking on and off,
@@ -596,14 +603,14 @@ async function askTemplateFacts(baseUrl: string, key: string, model: string, pro
       return null;
     }
   };
-  const render = async (thinking: boolean) =>
+  const render = async (thinking: boolean, effort?: string) =>
     (
       await ask("/apply-template", {
         messages: [
           { role: "system", content: THINKING_HEAD_MARK },
           { role: "user", content: "Hello." },
         ],
-        chat_template_kwargs: { enable_thinking: thinking },
+        chat_template_kwargs: { enable_thinking: thinking, ...(effort ? { reasoning_effort: effort } : {}) },
       })
     )?.prompt;
   const [on, off, opened] = await Promise.all([
@@ -611,7 +618,23 @@ async function askTemplateFacts(baseUrl: string, key: string, model: string, pro
     template.includes("enable_thinking") ? render(false) : null,
     template.includes(CALL_OPENING_TAG) ? ask("/tokenize", { content: CALL_OPENING_TAG, add_special: false, parse_special: true }) : null,
   ]);
-  return { thinkingLeads: thinkingLeadsPrompt(on, off), callToken: singleToken(opened?.tokens) };
+  // Qwen4's template refuses the two when they disagree ("Conflicting thinking
+  // settings: enable_thinking=false with reasoning_effort=high"), and a server
+  // started with an effort of its own (--reasoning-effort) puts it in every
+  // request. Each call that asked for no thought was then a 500: the readers
+  // that check a narration, and the narration itself. The word for none is the
+  // template's own, so the one that renders is the one sent.
+  let [quiet, offEffort]: [unknown, string | null] = [off, null];
+  if (typeof on === "string" && typeof off !== "string" && template.includes("reasoning_effort")) {
+    for (const effort of ["off", "none"]) {
+      quiet = await render(false, effort);
+      if (typeof quiet === "string") {
+        offEffort = effort;
+        break;
+      }
+    }
+  }
+  return { thinkingLeads: thinkingLeadsPrompt(on, quiet), callToken: singleToken(opened?.tokens), offEffort };
 }
 
 // What a backend taught us about a model, keyed like the windows above and
@@ -1468,7 +1491,7 @@ async function requestCustomMessageNow(
         ...(caps.allowTemplateKwargs
           ? steadyThinking
             ? { chat_template_kwargs: { enable_thinking: true }, ...(options.thinking === true ? {} : { reasoning_budget_tokens: 0 }) }
-            : { chat_template_kwargs: { enable_thinking: options.thinking === true } }
+            : { chat_template_kwargs: { enable_thinking: options.thinking === true, ...(options.thinking !== true && facts?.offEffort ? { reasoning_effort: facts.offEffort } : {}) } }
           : {}),
         // A call that thinks is given a budget, with the words that end the
         // thought: a server that takes it (llama-server) goes on to the
@@ -1538,6 +1561,9 @@ async function requestCustomMessageNow(
     }
     if (options.slot !== undefined) {
       requestPayload.id_slot = options.slot;
+      if (options.onPromptKept && onDelta) {
+        requestPayload.return_progress = true;
+      }
     }
     // Who the call is for, as labels a proxy can total cost by (issue
     // #1412). Chat Completions only: the Responses route is OpenAI's own,
@@ -1581,10 +1607,6 @@ async function requestCustomMessageNow(
       // OpenRouter credits a request to the app these two headers name.
       headers["HTTP-Referer"] = serverEnv("OPENROUTER_APP_URL", "http://localhost:3000");
       headers["X-Title"] = serverEnv("OPENROUTER_APP_TITLE", "Open Game Master");
-    }
-    if (caps.kind === "trustedrouter") {
-      // The app's name and nothing about this server: no address is sent.
-      headers["X-Title"] = "Open Game Master";
     }
     upstream = await fetchBackend(endpoint, jsonPost(requestPayload, requestTimeout.signal, headers));
   } catch (error) {
@@ -1840,7 +1862,11 @@ async function requestCustomMessageNow(
           }>;
           error?: { message?: string } | string;
           service_tier?: unknown;
+          prompt_progress?: { cache?: unknown };
         };
+        if (typeof record.prompt_progress?.cache === "number") {
+          options.onPromptKept?.(record.prompt_progress.cache);
+        }
         if (typeof record.service_tier === "string" && record.service_tier) {
           serviceTier = record.service_tier;
         }

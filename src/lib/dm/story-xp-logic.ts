@@ -17,10 +17,21 @@
 //     server already paid is that fight's, however it is worded.
 //   - An act's end is a milestone: it brings each hero to at least the level
 //     the story's pace calls for, one level at a time.
+import { unnumbered } from "@/lib/dm/encounter-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { XP_BUDGETS } from "@/lib/srd/encounter-math";
 
 const budget = (level: number) => XP_BUDGETS[Math.min(Math.max(Math.round(level), 1), 20) - 1];
+
+// Who experience is for. A creature a spell or a feature made (a paladin's
+// steed, conjured wolves, a steel defender) is its stat block: it has no class
+// to level in, and its numbers follow its maker where its rules say so
+// (standing-summons-level.ts). It takes no share of the party's either: a
+// warhorse stood in a party of four, took a fifth of every fight and climbed
+// to 3rd level with 33 hit points.
+export function earnsExperience(sheet: { summon?: object | null }): boolean {
+  return !sheet.summon;
+}
 
 // The most one story award pays a hero of this level.
 export function deedCeiling(level: number): number {
@@ -87,10 +98,11 @@ export function isStoryAward(reason: string): boolean {
 }
 
 // A foe's name as a reason would carry it: its words without the number a
-// group is told apart by ("Drowned Sailor 2"), the short ones aside ("The",
+// group is told apart by ("Drowned Sailor 2") or the weapon a copy shows
+// ("Ash Raider 3, spear"), the short ones aside ("The",
 // "of", "in": any language's, by length, so no word list is kept).
 function foeWords(name: string): string[] {
-  const words = textKey(name).split(" ").filter((word) => word && !/^\d+$/.test(word));
+  const words = textKey(unnumbered(name).base).split(" ").filter((word) => word && !/^\d+$/.test(word));
   const long = words.filter((word) => word.length >= 4);
   return long.length ? long : words.filter((word) => word.length >= 3);
 }
@@ -117,7 +129,7 @@ export function foeNamedIn(reason: string, foes: readonly string[]): string | nu
   for (const foe of foes) {
     const telling = foeWords(foe);
     if (telling.length && telling.every((word) => wordIn(words, word))) {
-      return foe.replace(/\s+\d+$/, "");
+      return unnumbered(foe).base;
     }
   }
   return null;

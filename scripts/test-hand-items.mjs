@@ -28,7 +28,7 @@ const { intentRefusal } = await import("../src/lib/dm/intent-check.ts");
 const { directContextFor } = await import("../src/lib/dm/direct-context.ts");
 const { describeIntent, directCardCalls, drawStopsCast, intentAnswered, parseMessageIntent, unresolvedCards } = await import("../src/lib/dm/intent-logic.ts");
 const { allocateSeq, getCampaignById } = await import("../src/lib/db/campaigns.ts");
-const { getCampaignMessage, insertCampaignMessage } = await import("../src/lib/db/messages.ts");
+const { getCampaignMessage, insertCampaignMessage, listAllMessages } = await import("../src/lib/db/messages.ts");
 const { resolveAsPlayed } = await import("../src/lib/dm/resolve-card.ts");
 const { dropItemCast, spellDrawnMark, takeItemCast } = await import("../src/lib/srd/item-cast-credit.ts");
 const { chargedItemUse, paidItemCast, takeBackItemCast } = await import("../src/lib/dm/item-use.ts");
@@ -667,6 +667,38 @@ await test("Reverting the turn that drew a wand's spell forgets its credit, and 
   forgetTurnItemCasts(world.campaignId, "turn-cast");
   assert.equal(takeItemCast(mage.id, "Web", { dryRun: true })?.item, "Wand of Web", "the cast undone, the charge it took stays paid for it");
   dropItemCast(mage.id, "Web");
+});
+
+// Arc run 2026-12-28, #92: a hero's attack card named a quarterstaff they did
+// not own. It was posted, and a whole turn of the GM went into being told so.
+await test("an attack card for a weapon its hero does not carry is refused before it is posted, in a fight and out of one", async () => {
+  const swing = (weapon, extra = {}) => ({ card: "attack", weapon, ...extra });
+  const enemy = await stage(brute, [{ name: "Shortsword", qty: 1, equipped: true }, { name: "Dart", qty: 5 }]);
+  const missing = "Brute carries no Quarterstaff. Their weapons: Shortsword, Dart.";
+  const asked = (intent) => intentRefusal(campaign(), world.sheet(brute.id), { targetId: enemy.id, targetName: enemy.name, targetKind: "enemy", ...intent });
+  assert.equal(asked(swing("Quarterstaff")), missing);
+  assert.equal(asked(swing("Shortsword")), null);
+  assert.equal(asked(swing("Unarmed strike")), null);
+
+  await kit.endFight();
+  assert.equal(asked(swing("Quarterstaff")), missing, "nor with no fight running");
+  const { POST } = await world.route("campaigns/[campaignId]/actions");
+  world.signIn(world.owner);
+  const posted = () => listAllMessages(world.campaignId).length;
+  const before = posted();
+  const response = await POST(
+    new Request("http://test/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ characterId: brute.id, kind: "do", content: "I swing my quarterstaff at the door.", intent: swing("Quarterstaff") }) }),
+    { params: Promise.resolve({ campaignId: world.campaignId }) },
+  );
+  assert.deepEqual([response.status, (await response.json()).error], [409, missing]);
+  assert.equal(posted(), before, "nothing was posted");
+
+  world.patch(brute.id, { equipment: [] });
+  assert.equal(asked(swing("Quarterstaff")), "Brute carries no Quarterstaff. They carry no weapon.");
+  // Not among their things and still theirs: a form's own bite.
+  world.patch(brute.id, { wildShape: { form: "Wolf", beastHp: 11, beastMaxHp: 11, beastAc: 13 } });
+  assert.equal(asked(swing("Bite")), null);
+  world.patch(brute.id, { wildShape: null });
 });
 
 model.close();

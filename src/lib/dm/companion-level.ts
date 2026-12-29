@@ -42,6 +42,7 @@ import type { ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { expertiseSlotsFor, subclassLevelFor, subclassNamesFor, subclassSpellsFor } from "@/lib/srd/features";
 import { companionOwedPicks } from "@/lib/srd/companion-owed-picks";
+import { earnsExperience } from "@/lib/dm/story-xp-logic";
 
 // A companion's sheet is made and levelled by the same rules as a player's:
 // the legality check at the door (src/lib/characters/admit.ts, the "engine"
@@ -350,7 +351,7 @@ export function settleCompanionPicks(campaign: Campaign, sheetId: string): strin
 // class's subclass when it reaches one (companionSubclass).
 export function autoLevelCompanion(campaign: Campaign, sheetId: string): string | null {
   const start = getSheetById(sheetId);
-  if (!start?.isCompanion) {
+  if (!start?.isCompanion || !earnsExperience(start)) {
     return null;
   }
   const target = levelForXp(start.xp);

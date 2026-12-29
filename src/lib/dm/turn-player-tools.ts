@@ -30,14 +30,14 @@ export function handleRequestPlayerInput(
     return { error: "The initiative order has the floor while the fight runs.", retry: true };
   }
   const parsed = parseSpotlightSheets(rawArguments, sheets, sheetsById);
-  if (!parsed) {
-    return { error: "Name at least one living player character to give the floor to.", retry: true };
+  if (!parsed?.sheets.length) {
+    return { error: `Name at least one living player character to give the floor to.${parsed?.left ? ` ${parsed.left}` : ""}`, retry: true };
   }
   // Under "All active" each hero named answers for itself (issue 1185).
   const floor = spotlightOn(parsed.sheets, parsed.prompt, campaign.gameSettings.multiCharacter === "all_active");
   setFloor(campaign.id, floor);
   publishPersisted(campaign.id, "floor_changed", { floor });
-  return { ok: true, waitingOn: floor.characterIds?.length ?? floor.userIds.length };
+  return { ok: true, waitingOn: floor.characterIds?.length ?? floor.userIds.length, ...(parsed.left ? { note: parsed.left } : {}) };
 }
 
 // record_event: a lasting milestone on the character's permanent record
@@ -83,42 +83,62 @@ export function handleRecordEvent(
   return { ok: true };
 }
 
+// Who a request_player_input names: those who can take the floor, and what
+// is said of the rest. A name it could not read, an AI companion and a hero
+// who fell were dropped with "Floor updated.", so the storyteller believed it
+// had asked two players and one of them was never waited on (arc run
+// 2026-12-28, #3).
+export type SpotlightNamed = { sheets: CharacterSheet[]; prompt: string; left: string };
+
 export function parseSpotlightSheets(
   rawArguments: string,
   sheets: CharacterSheet[],
   sheetsById: Map<string, CharacterSheet>,
-): { sheets: CharacterSheet[]; prompt: string } | null {
+): SpotlightNamed | null {
+  let parsed: { characterIds?: unknown; prompt?: unknown };
   try {
-    const parsed = JSON.parse(rawArguments || "{}") as {
-      characterIds?: unknown;
-      prompt?: unknown;
-    };
-    const ids = Array.isArray(parsed.characterIds) ? parsed.characterIds.map(String) : [];
-    const named = ids
-      .map((requested) => resolveSheetRef(requested, sheets, sheetsById))
-      // A spotlight on an AI companion would hand the floor to a user
-      // nobody controls and freeze the table; only humans get it. Nor
-      // does a hero who fell (issue 655): the dead answer nothing, and
-      // the floor would wait on a player whose hero cannot act.
-      .filter((sheet): sheet is CharacterSheet => sheet !== null && !sheet.isCompanion && !heroFell(sheet));
-    return named.length ? { sheets: named, prompt: String(parsed.prompt ?? "") } : null;
+    parsed = JSON.parse(rawArguments || "{}") as typeof parsed;
   } catch {
     return null;
   }
+  const refs = (Array.isArray(parsed?.characterIds) ? parsed.characterIds : typeof parsed?.characterIds === "string" ? [parsed.characterIds] : []).map(String);
+  const named: CharacterSheet[] = [];
+  const left: string[] = [];
+  for (const ref of refs) {
+    const sheet = resolveSheetRef(ref, sheets, sheetsById);
+    if (!sheet) {
+      left.push(`"${ref}" names nobody at this table: use one of ${sheets.filter((entry) => !entry.isCompanion && !heroFell(entry)).map((entry) => `${entry.name} (${entry.id})`).join(", ")}`);
+    } else if (sheet.isCompanion) {
+      // A spotlight on an AI companion would hand the floor to a user nobody
+      // controls and freeze the table; only humans get it.
+      left.push(`${sheet.name} is an AI companion, whom you play: they never take the floor`);
+    } else if (heroFell(sheet)) {
+      // The dead answer nothing (issue 655), and the floor would wait on a
+      // player whose hero cannot act.
+      left.push(`${sheet.name} has fallen and cannot answer`);
+    } else if (!named.includes(sheet)) {
+      named.push(sheet);
+    }
+  }
+  return { sheets: named, prompt: String(parsed?.prompt ?? ""), left: left.length ? `Not asked: ${left.join("; ")}.` : "" };
 }
 
 // What request_player_input reports back. Only a spotlight hands the floor
 // over and shows its prompt; in a fight the initiative order keeps the
 // floor, and a call naming no player's character hands it to nobody. In
 // both of those the question reaches the table only if the narration asks it.
+// `named`: who the call asked for, so that whoever was not asked is said.
 export function playerInputResult(
   spotlightSet: boolean,
   inFight: boolean,
   narrateNow: boolean,
+  named: SpotlightNamed | null = null,
 ): { ok: boolean; note: string } {
   const stop = narrateNow ? " Narrate the moment and stop." : "";
-  if (spotlightSet) {
-    return { ok: true, note: narrateNow ? "The floor is theirs. Narrate the moment and stop." : "Floor updated." };
+  const left = named?.left ? ` ${named.left}` : "";
+  if (spotlightSet && (!named || named.sheets.length)) {
+    const asked = named ? `The floor is theirs: ${named.sheets.map((sheet) => sheet.name).join(" and ")}.` : "The floor is theirs.";
+    return { ok: true, note: `${asked}${left}${stop}` };
   }
   if (inFight) {
     return {
@@ -128,6 +148,6 @@ export function playerInputResult(
   }
   return {
     ok: false,
-    note: `No player's character was named (AI companions never take the floor), so nobody sees this prompt: put the question in your narration.${stop}`,
+    note: `${left ? left.trim() : "No player's character was named (AI companions never take the floor)."} Nobody sees this prompt: put the question in your narration.${stop}`,
   };
 }

@@ -121,7 +121,7 @@ export type Sight = { ids: Set<string>; explored: number; found: number };
 
 export function sightOf(view: (Pick<PlayerMapView, "tokens" | "explored"> & Partial<Pick<PlayerMapView, "terrain">>) | null): Sight {
   return {
-    ids: new Set((view?.tokens ?? []).filter((token) => token.kind === "enemy" || token.kind === "npc" || token.kind === "prop").map((token) => token.id)),
+    ids: new Set((view?.tokens ?? []).filter((token) => token.kind === "enemy" || (token.kind === "npc" && !token.petOf) || token.kind === "prop").map((token) => token.id)),
     explored: view?.explored.length ?? 0,
     // The unseen platforms and walls the board shows: found ones are drawn as
     // themselves (src/lib/battlemap/unseen.ts shownTerrain).

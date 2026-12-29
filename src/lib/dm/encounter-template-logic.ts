@@ -7,8 +7,11 @@
 // (src/lib/dm/invoke.ts), so what the DM saves and what they type into the
 // live form can never read differently.
 
+import { copyNamed } from "@/lib/dm/encounter-logic";
 import { textKey } from "../language/text-logic.ts";
 import { describeFightEvent, normalizeFightEvents, type FightEvent } from "./fight-event-logic.ts";
+import { isCompanyJob, type CompanyJob } from "../worldforge/company.ts";
+import { leadWays, saysLeadWays, type LeadWays } from "./lead-ways-logic.ts";
 
 export type TemplateEnemy = { monster: string; count: number };
 
@@ -497,13 +500,50 @@ export type TemplateExtras = {
   // for "as usual": the strongest. Under `slot`, so a fight refitted to a
   // party renumbers it with the rest (workshop/fit-fight-logic.ts remapExtras).
   leader: { slot: number } | null;
+  // How the side is led, where the author says (lead-ways-logic.ts): whether
+  // its leader is plain to see, where it stands, what the rest do when it
+  // falls. Left out when none is said: "as usual for its kind".
+  leadWays?: LeadWays;
   // What the fight is worth, in the DM's words: coin, items, a table to roll.
   rewards: string;
   // "When the shaman drops, the wolves flee." One line each.
   phases: string[];
   // What the server does when, at the table (fight-event-logic.ts).
   events: FightEvent[];
+  // The job each kind of creature has in the side (issue 1500, part 2),
+  // from the usual company the roster was filled from. By the roster line
+  // that names the creature and not by slot: a job belongs to every copy of
+  // a line, so a fight refitted to a larger party gives it to the new ones
+  // too, and no refit has anything to renumber. Absent while empty, so a
+  // plan nobody filled from a company is stored as it always was.
+  jobs?: TemplateJob[];
 };
+
+export type TemplateJob = { monster: string; job: CompanyJob };
+
+// The job a plan gives a roster line, or null.
+export function jobFor(extras: Pick<TemplateExtras, "jobs">, monster: string): CompanyJob | null {
+  const wanted = textKey(monster);
+  return extras.jobs?.find((entry) => textKey(entry.monster) === wanted)?.job ?? null;
+}
+
+// One job a creature, the first written; a line that names no creature or
+// no job is dropped. As many as a roster has rows.
+function normalizeJobs(raw: unknown): TemplateJob[] {
+  const jobs = new Map<string, TemplateJob>();
+  for (const entry of Array.isArray(raw) ? raw : []) {
+    const row = (entry ?? {}) as Partial<Record<keyof TemplateJob, unknown>>;
+    const monster = typeof row.monster === "string" ? row.monster.trim().slice(0, TEMPLATE_NAME_MAX) : "";
+    if (!monster || !isCompanyJob(row.job) || jobs.has(textKey(monster))) {
+      continue;
+    }
+    jobs.set(textKey(monster), { monster, job: row.job });
+    if (jobs.size >= TEMPLATE_MAX_ROWS) {
+      break;
+    }
+  }
+  return [...jobs.values()];
+}
 
 export const EXTRAS_LIMITS = {
   slots: TEMPLATE_MAX_ENEMIES,
@@ -612,12 +652,15 @@ export function normalizeTemplateExtras(
     hidden,
     overrides: [...overrides.values()].sort((a, b) => a.slot - b.slot),
     leader: leaderSlot === null ? null : { slot: leaderSlot },
+    // One creature leads nobody, so a roster of one says nothing of it.
+    ...(slotCount > 1 && saysLeadWays(leadWays(source.leadWays)) ? { leadWays: leadWays(source.leadWays) } : {}),
     rewards: typeof source.rewards === "string" ? source.rewards.trim().slice(0, EXTRAS_LIMITS.rewards) : "",
     phases: (Array.isArray(source.phases) ? source.phases : [])
       .map((line) => (typeof line === "string" ? line.trim().slice(0, EXTRAS_LIMITS.phaseText) : ""))
       .filter(Boolean)
       .slice(0, EXTRAS_LIMITS.phases),
     events: normalizeFightEvents(source.events, slotCount),
+    ...(normalizeJobs(source.jobs).length ? { jobs: normalizeJobs(source.jobs) } : {}),
   };
 }
 
@@ -637,7 +680,7 @@ export function matchSlots<T extends { id: string; slug: string; displayName: st
     const wanted = textKey(slot.monster);
     const free = enemies.filter((candidate) => !used.has(candidate.id));
     const enemy =
-      free.find((candidate) => textKey(candidate.displayName) === label) ??
+      free.find((candidate) => copyNamed(candidate.displayName, label)) ??
       free.find((candidate) => textKey(candidate.slug) === wanted || textKey(candidate.displayName) === wanted);
     if (enemy) {
       used.add(enemy.id);

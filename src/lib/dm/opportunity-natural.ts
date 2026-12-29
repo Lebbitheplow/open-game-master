@@ -12,6 +12,7 @@ import { drainedNaturalAttack } from "@/lib/srd/creature-drain-logic";
 import { findBeastForm } from "@/lib/srd/beast-forms";
 import type { CreatureAttack } from "@/lib/srd/creature-attacks";
 import { naturalAttackProfile } from "@/lib/dm/natural-attack";
+import { partyTrait } from "@/lib/dm/party-traits-logic";
 import { summonAttackProfile } from "@/lib/dm/summon-rules";
 import type { AttackProfile } from "@/lib/dm/attack-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -48,7 +49,7 @@ export function naturalOpportunity(sheet: Pick<CharacterSheet, "wildShape" | "su
     if (!attack) {
       return { profile: null };
     }
-    const profile = naturalAttackProfile(attack, { weapon: `${shape.form} ${attack.name}`, note: `natural attack while transformed (${shape.form})` });
+    const profile = naturalAttackProfile(attack, { weapon: `${shape.form} ${attack.name}`, note: `natural attack while transformed (${shape.form})`, magical: partyTrait(sheet, "magicWeapons") });
     return { profile: drainedNaturalAttack(profile, { ...sheet.abilities, ...shape.abilities }, sheet.conditions, shape.cr ?? 0) };
   }
   const summon = sheet.summon;

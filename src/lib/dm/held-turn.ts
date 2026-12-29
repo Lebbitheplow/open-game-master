@@ -30,6 +30,7 @@ import { getDmTurn } from "@/lib/db/dm-turns";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { publishPersisted } from "@/lib/events";
 import { countTurnStarts, endTurnStartHolds, turnHoldKeys } from "@/lib/dm/condition-tick";
+import { partyRegenerates } from "@/lib/dm/party-traits";
 import { beginTurns } from "@/lib/dm/turn-end";
 import { lateFor } from "@/lib/dm/last-hit";
 import { PET_REACTION_PREFIX, VIGILANT_PREFIX } from "@/lib/srd/authored-effects-more";
@@ -70,6 +71,7 @@ export function startHeldTurn(campaign: Campaign, encounter: Encounter): string 
   }
   delete encounter.legendary.turnStart;
   encounter.reactionsUsed = withoutReactionsOf(encounter.reactionsUsed, id);
+  partyRegenerates(campaign, [id]);
   endTurnStartHolds(campaign, encounter.id, new Set([id]));
   // The counts that belong to this turn run down now it has begun, after the
   // enemies before it have acted: a "frightened for 1 round" this character

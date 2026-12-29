@@ -29,7 +29,7 @@ import { containsPhrase, textKey, words } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { coinMove, formatPrice } from "../srd/currency.ts";
 import { baseName, lineNamed } from "../srd/item-row.ts";
-import { hasItemTag, type TaggedItem } from "../srd/item-tags.ts";
+import { hasItemTag, itemRow, type TaggedItem } from "../srd/item-tags.ts";
 import { FACT_MAX_CHARS } from "./fact-logic.ts";
 import type { ItemClaim } from "./item-read-logic.ts";
 import { declaringWords } from "./player-word-logic.ts";
@@ -347,18 +347,53 @@ function movesHands(call: Pick<ItemCall, "name" | "args">): boolean {
   }
 }
 
-// The answer each held hand-off of one reply gets, by its place in the reply.
-export function handOffsBesideRolls(calls: ReadonlyArray<Pick<ItemCall, "name" | "args">>): Map<number, ToolError> {
-  const held = new Map<number, ToolError>();
-  const roll = calls.find(decidesHandOff);
-  if (!roll) {
-    return held;
+// Who a value of a call names: a hero's id, or null for a value that names no
+// hero of the table. The turn hands in its own reading (turn.ts); by itself
+// a value is taken as written.
+export type WhoIs = (value: string) => string | null;
+const asWritten: WhoIs = (value) => textKey(value) || null;
+
+// The heroes a call is about, by the fields the tools name them in.
+function heroesOf(call: Pick<ItemCall, "args">, who: WhoIs): string[] {
+  const { characterId, characterIds, to, from } = call.args;
+  const named = [characterId, to, from, ...(Array.isArray(characterIds) ? characterIds : [characterIds])];
+  return named.flatMap((value) => (typeof value === "string" ? (who(value) ?? []) : []));
+}
+
+// Whether a roll can decide another call of the same reply. A roll decides
+// what its own hero gets or does. Sarnivax listening at a door held back the
+// medallion Isk took off a hook, twice, and a check among the lamp sellers
+// held back the potion Wren paid for elsewhere (arc run 2026-12-28, #23). So
+// a call about other heroes alone runs whatever this roll says. One that
+// names nobody is about the whole table, as is a roll that names no roller,
+// and there the roll holds. So does a social roll over a call that names the
+// same person: a quartermaster won over by one hero hands the key to another.
+export function rollDecides(roll: Pick<ItemCall, "name" | "args">, call: Pick<ItemCall, "name" | "args">, who: WhoIs = asWritten): boolean {
+  const rollers = heroesOf(roll, who);
+  const theirs = heroesOf(call, who);
+  if (!rollers.length || !theirs.length || theirs.some((hero) => rollers.includes(hero))) {
+    return true;
   }
+  const person = roll.args.npc ?? roll.args.subject;
+  return typeof person === "string" && Object.values(call.args).some((value) => typeof value === "string" && containsPhrase(value, person));
+}
+
+// A call that waits for rolls of its own reply: which ones, by their place in
+// the reply, and what it is told when one of them does not come off.
+export type WaitingCall = { rolls: number[]; answer: ToolError };
+
+// The hand-offs of one reply that wait for a roll in it, by their place.
+export function handOffsBesideRolls(calls: ReadonlyArray<Pick<ItemCall, "name" | "args">>, who?: WhoIs): Map<number, WaitingCall> {
+  const held = new Map<number, WaitingCall>();
   calls.forEach((call, at) => {
-    if (movesHands(call)) {
+    const rolls = movesHands(call) ? calls.flatMap((roll, place) => (decidesHandOff(roll) && rollDecides(roll, call, who) ? [place] : [])) : [];
+    if (rolls.length) {
       held.set(at, {
-        error: `Nothing changed: ${call.name} was sent in the same reply as ${roll.name}, whose result decides whether this happens, before that result was known. Narrate from the result; if the thing or the coin still changes hands, send ${call.name} again then.`,
-        retry: true,
+        rolls,
+        answer: {
+          error: `Nothing changed: ${call.name} was sent in the same reply as ${calls[rolls[0]].name}, whose result decides whether this happens, before that result was known. Narrate from the result; if the thing or the coin still changes hands, send ${call.name} again then.`,
+          retry: true,
+        },
       });
     }
   });
@@ -384,7 +419,7 @@ export function coinBesidePurchases(calls: ReadonlyArray<Pick<ItemCall, "name" |
   return held;
 }
 
-export type EngineItemCall = { name: "remove_item" | "use_item" | "handle_item" | "modify_gold"; args: Record<string, unknown> };
+export type EngineItemCall = { name: "remove_item" | "use_item" | "handle_item" | "modify_gold" | "grant_item"; args: Record<string, unknown> };
 
 // Whether a player's words name the carried line: every word of its name
 // (without its trailing note, by stem, so "one of my rations" names "Rations
@@ -425,7 +460,7 @@ export function wordsNameHead(said: string, line: string, language: TableLanguag
 // languages whose tables read their own words of a turn's end too
 // (turn-end-words-logic.ts); English is read at every table, as a player may
 // write it anywhere. Index is the number.
-const NUMBER_WORDS: Partial<Record<TableLanguage, readonly string[]>> = {
+export const NUMBER_WORDS: Partial<Record<TableLanguage, readonly string[]>> = {
   english: ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"],
   german: ["", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"],
   french: ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze"],
@@ -569,7 +604,7 @@ function claimLine(claim: ItemClaim): string {
   // Coin told above what moved names both amounts: which is right is the
   // narrator's to say, and it cannot without them.
   const short = claim.moved !== undefined ? `, and the calls of this turn moved ${formatPrice(claim.moved)}` : "";
-  return `${claim.name} ${VERB[claim.change]} ${claim.qty && claim.qty > 1 ? `${claim.qty} ` : ""}${claim.item}${short} ("${claim.quote.slice(0, 160)}")`;
+  return `${claim.name} ${VERB[claim.change]} ${claim.qty && claim.qty > 1 ? `${claim.qty} ` : claim.again ? "another " : ""}${claim.item}${short} ("${claim.quote.slice(0, 160)}")`;
 }
 
 // The modify_gold that credits coin a character gained in the story: an
@@ -594,6 +629,20 @@ export function foundCoin(claim: ItemClaim, input: { told: string; language: Tab
     return null;
   }
   return { name: "modify_gold", args: { characterId: claim.character, coins: `+${claim.item.trim()}`, reason: "Gained in the story" } };
+}
+
+// The grant_item that puts a thing the story gave a character on their sheet:
+// one the second look confirmed they have, that nobody of the party already
+// carries (that one changes hands, and its giver's side is still open). A
+// plain story thing only: what a list knows (a magic sword, a potion) is the
+// narrator's to give, since its numbers come with it. grant_item itself turns
+// down coin named as a thing, and offers instead of giving at a table where
+// the player says yes to every change.
+export function foundThing(claim: ItemClaim, carried: ReadonlyArray<{ name: string }>): EngineItemCall | null {
+  if (claim.change !== "gains" || !claim.confirmed || claim.copper !== undefined || claim.carried || itemRow({ name: claim.item }) || lineNamed(carried, claim.item) >= 0) {
+    return null;
+  }
+  return { name: "grant_item", args: { characterId: claim.character, items: [{ item: claim.item, ...(claim.qty && claim.qty > 1 ? { qty: claim.qty } : {}) }], reason: "Taken in the story" } };
 }
 
 // What sends the narrator back, once a turn, for the claims the engine does

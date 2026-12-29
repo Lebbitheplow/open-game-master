@@ -1,4 +1,4 @@
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { deleteWorldEntity, updateWorldEntity } from "@/lib/db/world-forge";
 import { forgetPaintJobs } from "@/lib/db/world-paint-jobs";
 import { publishEphemeral } from "@/lib/events";
@@ -28,7 +28,7 @@ function refFrom(value: string): string | null {
 export async function PATCH(request: Request, { params }: { params: Promise<{ campaignId: string; ref: string }> }) {
   const { campaignId, ref: rawRef } = await params;
   const t = requestT(request);
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -63,7 +63,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
 export async function DELETE(request: Request, { params }: { params: Promise<{ campaignId: string; ref: string }> }) {
   const { campaignId, ref: rawRef } = await params;
   const t = requestT(request);
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

@@ -53,8 +53,9 @@ const readMusicRepeat = () => readFlag("ambienceMusicRepeat");
 const readBedRepeat = () => readFlag("ambienceBedRepeat");
 
 // A take's loop points, in seconds, come only from a server that read them
-// from the file's tags (src/lib/ambience/loop-points-logic.ts).
-export type AmbienceTracks = Record<string, Array<{ url: string; title: string; loopStart?: number; loopEnd?: number }>>;
+// from the file's tags (src/lib/ambience/loop-points-logic.ts); `tune` marks a
+// room sound that is music (carriesTune).
+export type AmbienceTracks = Record<string, Array<{ url: string; title: string; loopStart?: number; loopEnd?: number; tune?: boolean }>>;
 
 export type AmbienceCounts = Record<"bed" | "music" | "sting", { installed: number; total: number; files: number }>;
 
@@ -103,8 +104,8 @@ export type AmbienceAudio = {
 };
 
 const SILENT: PlayerSnapshot = {
-  bed: { cueId: null, take: 0, takes: 0, playing: false },
-  music: { cueId: null, take: 0, takes: 0, playing: false },
+  bed: { cueId: null, take: 0, takes: 0, playing: false, hushed: false },
+  music: { cueId: null, take: 0, takes: 0, playing: false, hushed: false },
   blocked: false,
 };
 
@@ -186,15 +187,19 @@ export function useAmbienceAudio(
   useEffect(() => {
     const urls: Record<string, string[]> = {};
     const loops: Record<string, LoopPoints> = {};
+    const tunes = new Set<string>();
     for (const [cueId, takes] of Object.entries(tracks ?? {})) {
       urls[cueId] = takes.map((take) => take.url);
       for (const take of takes) {
+        if (take.tune) {
+          tunes.add(take.url);
+        }
         if (typeof take.loopStart === "number") {
           loops[take.url] = typeof take.loopEnd === "number" ? { start: take.loopStart, end: take.loopEnd } : { start: take.loopStart };
         }
       }
     }
-    playerRef.current?.setTracks(urls, loops);
+    playerRef.current?.setTracks(urls, loops, tunes);
   }, [tracks]);
 
   useEffect(() => {

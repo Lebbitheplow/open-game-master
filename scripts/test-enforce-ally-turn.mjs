@@ -65,8 +65,8 @@ await test("Her turn is told in her own words: how to play her, how to hold her 
   const line = text.split("\n").find((entry) => entry.includes("fights beside the party")) ?? "";
   assert.match(line, new RegExp(`^Vesh \\[enemyId=${vesh.id}\\] fights beside the party, of their own will, and takes a turn before Tobin\\.`));
   assert.match(line, /enemy_attack with their enemyId against a foe/);
-  assert.match(line, /end_turn with their enemyId as characterId when they hold back/);
-  assert.match(line, /A turn you leave, they do as on the last one you played: strike a foe already within reach if they struck then \(never walking in\), hold back otherwise; never narrate a turn you leave\./);
+  assert.match(line, /or leave it and they make a plain attack of their own after your narration, so never narrate a turn you leave\./);
+  assert.match(line, /end_turn with their enemyId as characterId holds them back for that turn: only for one ordered to hold/);
   assert.match(line, /Tobin's turn comes after: a new turn in round/);
   assert.doesNotMatch(text, /Vesh[^\n]*any you leave make their default attack/, "the foes' cue is not hers");
   // With a foe due beside her, each has its own line.
@@ -129,50 +129,48 @@ const newRound = () => {
   kit.saveEncounter({ ...encounter, round: encounter.round + 1, reactionsUsed: [], legendary: { ...encounter.legendary, due: [vesh.id], acted: undefined, handoff: undefined } });
 };
 
-await test("Never played in this fight, she holds even with a foe at arm's length: an order to hold is heard until the GM plays her.", () => {
+await test("A turn of hers the GM leaves is a plain attack on the foe beside her: a friend at the party's side takes part.", () => {
   kit.openField();
   kit.place(tobin.id, 2, 2);
   kit.place(vesh.id, 5, 5);
   kit.place(goblin.id, 6, 5);
-  kit.setEnemy(goblin.id, { currentHp: 40, maxHp: 40 });
+  // More than her dice can take off it in this suite: a goblin that falls ends
+  // the fight, and the steps after it need the board.
+  kit.setEnemy(goblin.id, { currentHp: 400, maxHp: 400 });
   newRound();
-  const hp = kit.enemy(goblin.id).currentHp;
-  const note = playUnplayed();
-  assert.match(note, /Vesh holds back this turn\./, note);
-  assert.equal(kit.enemy(goblin.id).currentHp, hp, "the server did not swing for her");
+  assert.match(playUnplayed(), new RegExp(`Vesh attacks ${goblin.displayName} with `));
 });
 
-await test("Once the GM has had her strike, a turn of hers nobody plays strikes again, from where she stands.", async () => {
+await test("With the foe out of reach she walks in, or shoots, as anyone would.", () => {
+  kit.place(vesh.id, 5, 5);
+  kit.place(goblin.id, 10, 5);
   newRound();
-  ai.fresh();
-  const struck = await ai.invoke("enemy_attack", { enemyId: vesh.id, targetCharacterId: goblin.id });
-  assert.equal(struck.ok, true, JSON.stringify(struck));
-  assert.deepEqual(world.encounter().legendary.allyStruck, [vesh.id]);
-  newRound();
-  const note = playUnplayed();
-  assert.match(note, new RegExp(`Vesh attacks ${goblin.displayName} with `), note);
-  assert.deepEqual([kit.token(vesh.id).x, kit.token(vesh.id).y], [5, 5], "she did not move");
+  assert.match(playUnplayed(), new RegExp(`Vesh attacks ${goblin.displayName} with `));
 });
 
-await test("Left unplayed with every foe out of reach, she holds her ground and never walks in.", () => {
+await test("Badly hurt, she strikes only from where she stands, and never walks into the blades.", () => {
+  const whole = kit.enemy(vesh.id);
+  kit.setEnemy(vesh.id, { currentHp: Math.floor(whole.maxHp * 0.25), stats: { ...whole.stats, attacks: whole.stats.attacks.filter((attack) => !attack.range) } });
   kit.place(vesh.id, 1, 1);
-  kit.place(goblin.id, 18, 12);
+  kit.place(goblin.id, 5, 5);
   newRound();
   const note = playUnplayed();
   assert.match(note, new RegExp(allyHoldsLine("Vesh", "out_of_reach").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), note);
-  assert.deepEqual([kit.token(vesh.id).x, kit.token(vesh.id).y], [1, 1], "she stays where she was told to stay");
-  assert.doesNotMatch(note, /does not attack this turn/);
+  assert.deepEqual([kit.token(vesh.id).x, kit.token(vesh.id).y], [1, 1]);
+  kit.setEnemy(vesh.id, { currentHp: whole.maxHp, stats: whole.stats });
 });
 
-await test("Held back by the GM after striking, she holds on the turns nobody plays after it.", async () => {
+await test("Held back by the GM, she holds that turn, and takes part again on the next one nobody plays.", async () => {
   kit.place(vesh.id, 5, 5);
   kit.place(goblin.id, 6, 5);
   newRound();
-  ai.fresh();
+  const turn = ai.fresh();
   assert.equal((await ai.invoke("end_turn", { characterId: vesh.id })).ok, true);
-  assert.equal(world.encounter().legendary.allyStruck, undefined);
+  const hp = kit.enemy(goblin.id).currentHp;
+  autoActSkippedEnemies(world.campaign(), turn, world.encounter(), [vesh.id], world.sheets(), new Map(world.sheets().map((sheet) => [sheet.id, sheet])));
+  assert.equal(kit.enemy(goblin.id).currentHp, hp, "an order to hold is kept");
   newRound();
-  assert.match(playUnplayed(), /Vesh holds back this turn\./);
+  assert.match(playUnplayed(), new RegExp(`Vesh attacks ${goblin.displayName} with `));
 });
 
 await test("One who is disarmed keeps out of the fighting, in words that say so.", () => {

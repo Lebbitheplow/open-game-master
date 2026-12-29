@@ -1,4 +1,4 @@
-import { capsFor, isErrorResponse, requirePrepAuthority } from "@/lib/campaign-api";
+import { capsFor, isErrorResponse, requirePrepSight } from "@/lib/campaign-api";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
 import { getEncounterTemplate, setTemplateCued } from "@/lib/db/encounter-templates";
 import { deployTemplate } from "@/lib/dm/encounter-templates";
@@ -29,7 +29,7 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string; templateId: string }> },
 ) {
   const { campaignId, templateId } = await params;
-  const context = await requirePrepAuthority(campaignId);
+  const context = await requirePrepSight(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

@@ -11,15 +11,20 @@ import { ContextMenu, type ContextMenuItem } from "@/components/ui/ContextMenu";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Select } from "@/components/ui/Select";
-import type { Quest, QuestStatus } from "@/lib/dm/quest-logic";
+import type { Quest as StoredQuest, QuestStatus } from "@/lib/dm/quest-logic";
 import { GlyphChip, KitButton, LoadFailed, panelField, PanelLoading, panelRow, Tick, TickMark } from "./PanelKit";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
-import { useT } from "@/lib/locale";
+import { useLocale, useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { formatPrice } from "@/lib/srd/currency";
 
 // The quest log (docs/vtt-parity-implementation-plan.md 5.7): what the
 // arc compiled and what the DM wrote, with objectives the DM ticks by
 // hand. Players read the party's; the DM's own rows are marked.
+
+// As the route sends it: with what it still owes the party, in copper.
+type Quest = StoredQuest & { owed?: number };
 
 // The statuses' words by value; the keys live with the quest log group.
 const STATUS_KEYS: Record<QuestStatus, string> = {
@@ -49,6 +54,9 @@ export function QuestsPanel({ campaignId, steersStory, refreshKey, storyVersion 
   const [adding, setAdding] = useState(false);
   const [title, setTitle] = useState("");
   const [lines, setLines] = useState("");
+  const [pay, setPay] = useState("");
+  const [addError, setAddError] = useState("");
+  const offersPay = hostOffers(useCapabilities(), "questPay");
   const [busy, setBusy] = useState(false);
 
   const [reload, setReload] = useState(0);
@@ -91,13 +99,17 @@ export function QuestsPanel({ campaignId, steersStory, refreshKey, storyVersion 
       const response = await fetch(`/api/campaigns/${campaignId}/quests`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, objectives: lines.split("\n").map((line) => line.trim()).filter(Boolean) }),
+        body: JSON.stringify({ title, objectives: lines.split("\n").map((line) => line.trim()).filter(Boolean), ...(pay.trim() ? { reward: pay } : {}) }),
       });
       if (response.ok) {
+        setPay("");
+        setAddError("");
         setTitle("");
         setLines("");
         setAdding(false);
         load();
+      } else {
+        setAddError(((await response.json().catch(() => ({}))) as { error?: string }).error ?? t("The quest was not saved."));
       }
     } finally {
       setBusy(false);
@@ -158,6 +170,22 @@ export function QuestsPanel({ campaignId, steersStory, refreshKey, storyVersion 
               className={cn(panelField, "leading-5")}
             />
           </DictateField>
+          {offersPay ? (
+            <label className="block text-xs text-stone-400">
+              {t("Promised pay (optional)")}
+              <input
+                value={pay}
+                onChange={(event) => {
+                  setPay(event.target.value);
+                  setAddError("");
+                }}
+                maxLength={200}
+                placeholder={t("50 gp each from Mira")}
+                className={cn(panelField, "mt-1")}
+              />
+            </label>
+          ) : null}
+          {addError ? <p role="alert" className="text-xs text-rose-300">{addError}</p> : null}
           <div className="flex gap-1.5">
             <KitButton tone="primary" disabled={busy || !title.trim()} busy={busy} onClick={() => void add()}>
               {busy ? null : <Check className="size-3.5" />} {t("Add")}
@@ -181,6 +209,7 @@ export function QuestsPanel({ campaignId, steersStory, refreshKey, storyVersion 
             key={quest.id}
             quest={quest}
             steersStory={steersStory}
+            offersPay={offersPay}
             onPatch={(body) => void patch(quest.id, body)}
             onRemove={() => void remove(quest)}
             clocks={
@@ -206,12 +235,15 @@ export function QuestsPanel({ campaignId, steersStory, refreshKey, storyVersion 
 export function QuestRow({
   quest,
   steersStory,
+  offersPay = false,
   onPatch,
   onRemove,
   clocks = null,
 }: {
   quest: Quest;
   steersStory: boolean;
+  // Whether the host pays a quest out (SERVER_FEATURES questPay).
+  offersPay?: boolean;
   onPatch: (body: Record<string, unknown>) => void;
   onRemove: () => void;
   // The quest's progress clocks (AttachedClocks), for whoever steers.
@@ -290,8 +322,41 @@ export function QuestRow({
           ))}
         </ul>
       ) : null}
+      {quest.reward?.copper ? <QuestPay quest={quest} reward={quest.reward} onPay={steersStory && offersPay && quest.status === "done" ? () => onPatch({ pay: true }) : null} /> : null}
       {quest.source === "arc" && quest.sourceRef ? <p className="reveal mt-1 text-[11px] text-stone-500">{t("From the story")}</p> : null}
       {clocks}
     </ContextMenu>
+  );
+}
+
+// What the quest pays and how much of it has reached the party's purses. Whoever
+// steers the story pays a finished one from here; at a table the storyteller
+// runs, it pays by itself when the one who owes it is met.
+function QuestPay({ quest, reward, onPay }: { quest: Quest; reward: NonNullable<Quest["reward"]>; onPay: (() => void) | null }) {
+  const t = useT();
+  const locale = useLocale();
+  const amount = formatPrice(reward.copper, " ", locale);
+  const paid = Object.values(reward.paid).reduce((sum, copper) => sum + copper, 0);
+  const settled = quest.owed === 0;
+  const line = reward.each
+    ? reward.from
+      ? t("Pays {amount} each, from {giver}", { amount, giver: reward.from })
+      : t("Pays {amount} each", { amount })
+    : reward.from
+      ? t("Pays {amount} to share, from {giver}", { amount, giver: reward.from })
+      : t("Pays {amount} to share", { amount });
+  return (
+    <div className="reveal mt-1.5 flex flex-wrap items-center gap-2 text-xs text-stone-300">
+      <GameIcon icon={{ kind: "glyph", key: "coin-purse" }} size="size-5" className="shrink-0" />
+      <span className="min-w-0 flex-1">{line}</span>
+      {settled ? (
+        <span key="paid" className="count-pop text-emerald-300">{t("Paid", { context: "quest pay" })}</span>
+      ) : (
+        <>
+          {paid > 0 ? <span key={paid} className="count-pop text-stone-400">{t("{amount} paid so far", { amount: formatPrice(paid, " ", locale) })}</span> : null}
+          {onPay ? <KitButton onClick={onPay} aria-label={t("Pay the party for {title}", { title: quest.title })}>{t("Pay the party")}</KitButton> : null}
+        </>
+      )}
+    </div>
   );
 }

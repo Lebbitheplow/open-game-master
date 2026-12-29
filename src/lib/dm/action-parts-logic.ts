@@ -237,8 +237,11 @@ export function listRefusal(name: string, each: readonly unknown[]): ToolResult 
 // A call and its answer as the one-part calls its parts stand for, each with
 // its own answer: the entry at its place in the answer's list, the answer
 // itself for a lone part (partsResult) and for a refusal before any part
-// ran. A call with no list is itself. Readers of what a turn's calls did
-// (src/lib/dm/engine-boundary.ts) read every part as the call it was.
+// ran. A call with no list is itself. An answer past the entries is one the
+// server made for them (src/lib/dm/attack-rest.ts): it names the entry it
+// repeats, and a flat call is the entry of all of its own. Readers of what a
+// turn's calls did (src/lib/dm/engine-boundary.ts) read every part as the
+// call it was.
 export function splitParts(
   name: string,
   args: Record<string, unknown>,
@@ -246,15 +249,20 @@ export function splitParts(
 ): Array<{ args: Record<string, unknown>; result: Record<string, unknown> | null }> {
   const list = PART_LISTS[name] as { key: string; bare: string } | undefined;
   const entries = list ? args[list.key] : undefined;
-  if (!list || !Array.isArray(entries)) {
+  if (!list) {
     return [{ args, result }];
   }
-  const shared = without(args, list.key);
   const answers = result && Array.isArray(result[list.key]) ? (result[list.key] as unknown[]) : null;
-  return entries.map((entry: unknown, index) => {
+  if (!Array.isArray(entries)) {
+    return answers ? answers.map((answer) => ({ args, result: isRecord(answer) ? answer : null })) : [{ args, result }];
+  }
+  const shared = without(args, list.key);
+  const made = entries.map((entry: unknown, index) => {
     const answer = answers ? answers[index] : result;
     return { args: partArgs(shared, entry, list), result: isRecord(answer) ? answer : null };
   });
+  const more = (answers ?? []).slice(entries.length).filter(isRecord);
+  return [...made, ...more.map((answer) => ({ args: partArgs(shared, entries[typeof answer.copyOf === "number" ? answer.copyOf : entries.length - 1], list), result: answer }))];
 }
 
 // Magic Missile's darts over a list of creatures: an entry that names none

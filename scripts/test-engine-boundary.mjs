@@ -928,4 +928,38 @@ test("no grapple on the board, or another table language, reads nothing", () => 
   assert.deepEqual(brokenGrapples(told, thrallHeld, "german"), []);
 });
 
+const { foesHeldInWords } = await import("../src/lib/dm/engine-boundary.ts");
+const curatorFree = { enemies: [{ id: "c", name: "The Curator", hp: 110, maxHp: 227, status: "alive" }], party: [{ id: "o", name: "Ode Marrash" }] };
+
+test("a foe told as held, frozen or asleep while nothing holds one is sent back (full arc run 2026-12-28, #60)", () => {
+  for (const sentence of [
+    "The hold took after all.",
+    "The bronze figure stands frozen in her niche of converging light, the pen still lifted in one hand.",
+    "Ode's hold has her by the throat of the binding, and a held creature does not swing.",
+    "Ode's fingers twist, and the fog fills with slow turning colours that catch two of the soldiers' eyes and holds them.",
+    "Soldier 5 is still paralyzed beside him.",
+  ]) {
+    assert.equal(foesHeldInWords(sentence, curatorFree, "english").length, 1, sentence);
+    const held = { ...curatorFree, enemies: [{ ...curatorFree.enemies[0], bound: true }] };
+    assert.deepEqual(foesHeldInWords(sentence, held, "english"), [], "one is held on the board");
+  }
+});
+
+test("a pause, a denial, a hero, a thing said and a scene with no foe are no held foe", () => {
+  for (const sentence of [
+    "The soldier stands frozen for a breath, then lifts his spear.",
+    "The Curator is not held, and she knows it.",
+    "Ode stands frozen where the light catches her.",
+    "\"The hold took,\" Ode says, and does not believe it.",
+    "The Warden's cracked face catches the pillar's light and holds it.",
+    "Vigil holds the flank.",
+    "The lake is frozen from bank to bank, and the boats sit where the ice caught them.",
+    "Above the yard the village is still asleep.",
+  ]) {
+    assert.deepEqual(foesHeldInWords(sentence, curatorFree, "english"), [], sentence);
+  }
+  assert.deepEqual(foesHeldInWords("The hold took after all.", null, "english"), []);
+  assert.deepEqual(foesHeldInWords("The hold took after all.", curatorFree, "german"), []);
+});
+
 console.log(`engine boundary: ${passed} tests passed`);

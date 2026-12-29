@@ -114,6 +114,12 @@ export function addCampaignColumns(db: SqliteDatabase) {
     // outcome (src/lib/dm/check-memory-logic.ts): what lets a repeated try
     // keep its DC. '' reads as nothing remembered.
     ["check_memory_json", `TEXT NOT NULL DEFAULT ''`],
+    // How the table clock's years read in one of the world's calendars
+    // (src/lib/worldforge/chapter-dates.ts ClockYears). '' is no setting,
+    // and chapters keep their band on the Timeline. Not the clock's own
+    // (clock_json is rewound with a turn and a chapter): a rewind does not
+    // unsay what the game master said about the calendars.
+    ["clock_years_json", `TEXT NOT NULL DEFAULT ''`],
     // What is playing: the ambience bed and music cue the table last set
     // (src/lib/ambience/logic.ts). '' reads as silence, which is what every
     // campaign that predates the sound library has.

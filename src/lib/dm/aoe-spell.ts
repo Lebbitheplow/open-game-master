@@ -18,6 +18,7 @@
 import { heldActionNumbers } from "@/lib/srd";
 import { spendRealityRend } from "@/lib/dm/genre-a-cyberpunk-spends";
 import { markAffinityCast } from "@/lib/dm/affinity-cast";
+import { areaAtSlot } from "@/lib/battlemap/area-shape";
 import { areaProblem, spellAreaShape } from "@/lib/dm/aoe-shape";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { EncounterEnemy } from "@/lib/db/encounters";
@@ -243,7 +244,8 @@ export function planAoeSpell(
 
   // Everyone caught must fit one placement of the spell's shape
   // (src/lib/dm/aoe-shape.ts): one sphere, one cone, one line.
-  const area = input.caughtByArea ? null : spellAreaShape(input.spell, authors);
+  const printed = input.caughtByArea ? null : spellAreaShape(input.spell, authors);
+  const area = printed ? areaAtSlot(printed, input.level) : null;
   if (area && !(cluster && everyone.length <= 2)) {
     const problem = areaProblem({
       encounterId: input.encounterId,
@@ -285,6 +287,9 @@ export function planAoeSpell(
   const corrections: string[] = [];
   if (cast.repeat) {
     corrections.push(String(cast.repeat));
+  }
+  if (cast.hiding) {
+    corrections.push(String(cast.hiding));
   }
   if (cast.metamagic) {
     corrections.push(String(cast.metamagic));

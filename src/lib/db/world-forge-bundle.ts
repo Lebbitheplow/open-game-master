@@ -2,7 +2,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { getWorldDoc, hasWorldDoc, saveWorldDoc } from "@/lib/db/world-forge";
 import { decodeBundleImage } from "@/lib/workshop/bundle";
-import { parseRef, readDoc, refOf, remapDoc, withoutChapterMarks, type Binding, type Shelf } from "@/lib/worldforge/model";
+import { parseRef, readDoc, refOf, remapDoc, withoutTableMarks, type Binding, type Shelf } from "@/lib/worldforge/model";
+import { movedCompany } from "@/lib/worldforge/company";
 import { recordMediaFile } from "@/lib/media-access";
 
 // A workshop's WorldForge inside a workshop bundle. A bundle carries its
@@ -30,7 +31,7 @@ export function worldForBundle(
   const at = Object.fromEntries(
     Object.entries(order).map(([shelf, ids]) => [shelf, new Map(ids.map((id, index) => [id, index]))]),
   ) as Record<Shelf, Map<string, number>>;
-  const doc = remapDoc(withoutChapterMarks(getWorldDoc(workshopId)), (ref) => {
+  const doc = remapDoc(withoutTableMarks(getWorldDoc(workshopId)), (ref) => {
     const parsed = parseRef(ref);
     const index = parsed ? at[parsed.shelf].get(parsed.id) : undefined;
     return parsed && index !== undefined ? refOf(parsed.shelf, `#${index}`) : null;
@@ -49,7 +50,8 @@ export function worldForBundle(
       const image = entry.image ? inline(entry.image) : "";
       if (image) entryImages[ref] = image;
       const bindings = entry.bindings.map(portable).filter((binding): binding is Binding => binding !== null);
-      return [ref, { ...entry, image: "", bindings }];
+      // A company's creatures travel as a link to a stat block does.
+      return [ref, { ...entry, image: "", bindings, company: movedCompany(entry, (monster) => portable({ kind: "monster", ref: monster })?.ref ?? null) }];
     }),
   );
   return { doc: { ...doc, entries, maps: doc.maps.map((atlas) => ({ ...atlas, image: "" })) }, images, entryImages };
@@ -77,7 +79,9 @@ export function worldFromBundle(
     const id = parsed ? ids[parsed.shelf][index] : undefined;
     return parsed && id ? refOf(parsed.shelf, id) : null;
   };
-  const doc = remapDoc(readDoc(world.doc), land);
+  // A bundle made by hand or by another server may carry marks of a table's
+  // play; they say nothing here.
+  const doc = remapDoc(withoutTableMarks(readDoc(world.doc)), land);
   const dir = path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "uploads");
   const write = save ?? ((url: string | undefined) => {
     const image = decodeBundleImage(url ?? "");
@@ -109,7 +113,12 @@ export function worldFromBundle(
     return binding.ref.startsWith("homebrew:") ? null : binding;
   };
   for (const [ref, entry] of Object.entries(doc.entries)) {
-    doc.entries[ref] = { ...entry, image: "", bindings: entry.bindings.map(landBinding).filter((binding): binding is Binding => binding !== null) };
+    doc.entries[ref] = {
+      ...entry,
+      image: "",
+      bindings: entry.bindings.map(landBinding).filter((binding): binding is Binding => binding !== null),
+      company: movedCompany(entry, (monster) => landBinding({ kind: "monster", ref: monster })?.ref ?? null),
+    };
   }
   for (const [bundleRef, url] of Object.entries(world.entryImages ?? {})) {
     const ref = land(bundleRef);

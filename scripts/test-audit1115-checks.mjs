@@ -260,10 +260,10 @@ await test("K07: a mount's save against an area takes its paladin rider's Aura o
 
 // K08. SRD 5.1, Vision and Light (as K05): the light decides a check that
 // relies on sight, and the engine reads it only when the call names the
-// sense (`by`). The model is asked for a field a trait reads before the dice
-// roll; it was never asked for this one, so in dim light or in the dark a
-// Perception check that named no sense rolled as in daylight.
-await test("K08: a Perception check in the dark that names no sense is asked for it before anything is rolled", async () => {
+// sense (`by`): in dim light or in the dark a Perception check that named no
+// sense rolled as in daylight. The light answers it now (notice-logic.ts
+// senseInLight): in the dark nothing is seen, and the check is by ear.
+await test("K08: a Perception check in the dark that names no sense is made by ear and says so", async () => {
   await kit.endFight();
   const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
   const { dispatchAdjudication } = await import("../src/lib/dm/invoke-dispatch.ts");
@@ -278,22 +278,22 @@ await test("K08: a Perception check in the dark that names no sense is asked for
   kit.place(human.id, 2, 2);
   darkBoard();
   const look = { kind: "skill_check", characterId: human.id, skill: "perception", difficulty: "moderate", reason: "anything moving?" };
-  const asked = await ai("request_roll", look, human);
-  assert.equal(asked.retry, true, `rolled in the dark without asking: ${JSON.stringify(asked).slice(0, 200)}`);
-  assert.match(asked.error, /by: sight, hearing, or 'none'/, asked.error);
+  const unsaid = await forced([12], () => ai("request_roll", look, human));
+  assert.equal(unsaid.ok, true, unsaid.error);
+  assert.match(unsaid.senseNote, /stands in darkness and sees nothing there, so this was rolled by hearing and touch/);
   const grouped = await ai("group_check", { skill: "perception", characterIds: [human.id], difficulty: "moderate", reason: "a sweep of the room" }, human);
-  assert.equal(grouped.retry, true, "the group check asks too");
+  assert.match(grouped.senseNotes?.[0] ?? "", /by hearing and touch/, "the group check says so too");
   const bySight = await ai("request_roll", { ...look, by: "sight" }, human);
   assert.equal(bySight.ok, true, bySight.error);
   assert.equal(bySight.autoFailed, true, "by sight in the dark the check fails");
   const byEar = await forced([12], () => ai("request_roll", { ...look, by: "hearing" }, human));
   assert.equal(byEar.ok, true, byEar.error);
   assert.notEqual(byEar.autoFailed, true, "by ear the light decides nothing");
-  // In bright light nothing is asked.
   getDatabase().prepare(`UPDATE battle_maps SET ambient = 'bright' WHERE id = ?`).run(kit.map().id);
   clearLitTilesCache();
   const lit = await forced([12], () => ai("request_roll", look, human));
-  assert.equal(lit.ok, true, `asked in bright light: ${lit.error}`);
+  assert.equal(lit.ok, true, lit.error);
+  assert.equal(lit.senseNote, undefined, "in bright light nothing is said");
   await kit.endFight();
 });
 
@@ -488,8 +488,8 @@ await test("K11: a creature fighting on the party's side saves with the paladin'
 
 // K12. SRD 5.1, Saving Throws: each creature an effect forces to save rolls
 // its own, from its own block: "the creature" a fireball's sphere catches,
-// not only the characters. A pet stands in its owner's square (ruling D2,
-// pet-place.ts), so an area that catches the owner catches it; Find Familiar
+// not only the characters. A pet stands beside its owner (pet-token.ts), so an
+// area with no template on the board that catches the owner catches it; Find Familiar
 // keeps "the statistics of the chosen form" (an imp's Magic Resistance:
 // "advantage on saving throws against spells and other magical effects"); the
 // uncommanded companion takes the Dodge ("advantage on Dexterity saving

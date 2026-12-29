@@ -13,6 +13,7 @@
 // Before this each was a counter whose spend moved the counter and gave back
 // no slot. Never a 6th-level slot or higher, as the SRD's own recoveries.
 import { computeSheetDerived } from "@/lib/srd";
+import { resourceLevel, type ResourceDef } from "@/lib/srd/class-resources";
 import { slotRecoveryPlan } from "@/lib/dm/rest-logic";
 import type { CharacterSheet, FullPatchSheetInput } from "@/lib/schemas/sheet";
 
@@ -51,6 +52,17 @@ export function recoverSlotLevels(slots: Slots, budget: number, opts: { maxLevel
     take(level);
   }
   return { slots: next, regained };
+}
+
+// What a counter's effect would give this character back now, the wizard's or
+// druid's own levels read for a multiclass one; null for a counter that
+// returns no slots.
+export function slotsBackFrom(def: ResourceDef, sheet: CharacterSheet): { slots: Slots; regained: number[] } | null {
+  if (def.effect.kind !== "recover_slots" || !sheet.spellcasting) {
+    return null;
+  }
+  const budget = def.effect.levels(resourceLevel(def, sheet), computeSheetDerived(sheet).abilityMods);
+  return recoverSlotLevels(sheet.spellcasting.slots, budget, { maxLevel: def.effect.maxLevel, most: def.effect.most });
 }
 
 export const regainedLine = (levels: number[]) => levels.map((level) => `level ${level}`).join(", ");

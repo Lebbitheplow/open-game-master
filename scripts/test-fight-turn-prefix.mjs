@@ -83,8 +83,10 @@ setStoryArc(world.campaignId, normalizeStoryArc({
 PEOPLE.forEach((name, i) => upsertNpc({ campaignId: world.campaignId, name, trait: `speaks low and never of the wheel (${i})`, location: "The mill" }));
 
 // An evening's play behind the fight, more than a prompt's transcript holds,
-// where the oldest line used to go every turn.
-for (let i = 0; i < 88; i += 1) {
+// where the oldest line used to go every turn. It ends about halfway through
+// a step of the cut (context-budget.ts HISTORY_CUT_STEP_TOKENS), so a few more
+// lines of rules do not move the cut into the turns measured below.
+for (let i = 0; i < 98; i += 1) {
   insertCampaignMessage({
     campaignId: world.campaignId,
     seq: allocateSeq(world.campaignId),

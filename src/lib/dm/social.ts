@@ -40,12 +40,26 @@ export type SocialOutcome = {
   // A decisive intimidation (the DC beaten by 5): they resent the one who
   // made it, where a decisive persuasion would have warmed them.
   resented: boolean;
+  // A miss by 5 with somebody indifferent: their attitude to the party
+  // holds, and the one who tried stands worse with them.
+  soured: boolean;
+  // A win that moved no attitude, with somebody not yet friendly: the one
+  // who won stands better with them.
+  warmed: boolean;
 };
 
 // Resolve a social check total against an attitude: meeting the DC succeeds,
 // and a decisive result (beating it by 5, or missing by 5) nudges the NPC's
 // attitude one step. A shift is only proposed here; the caller enforces the
 // one-shift-per-exchange guard before committing it.
+//
+// One refusal makes nobody an enemy: a failed Persuasion took an indifferent
+// ally to "hostile" and into a fight's other side, and somebody hostile who
+// was talked round at 21 and 23 against 20 stayed hostile (arc run
+// 2026-12-28, #19). A miss stops at indifferent, and costs the one who tried
+// their own standing; hostile is the story's to say (set_npc). A win over
+// somebody hostile lifts them a step, and any other win is felt by the one
+// who made it.
 //
 // A threat never warms anyone: a grudging alderman went from indifferent to
 // "friendly" after a hero put both fists on her table (arc run 2026-12-26,
@@ -57,9 +71,9 @@ export function resolveSocialCheck(total: number, attitude: Attitude, approach: 
   const success = total >= dc;
   const threat = approach === "intimidation";
   let direction: "up" | "down" | null = null;
-  if (total >= dc + 5 && !threat) {
+  if (success && !threat && (total >= dc + 5 || attitude === "hostile")) {
     direction = "up";
-  } else if (total <= dc - 5) {
+  } else if (total <= dc - 5 && attitude === "friendly") {
     direction = "down";
   }
   const shifted = direction !== null && shiftAttitude(attitude, direction) !== attitude;
@@ -70,6 +84,8 @@ export function resolveSocialCheck(total: number, attitude: Attitude, approach: 
     direction: shifted ? direction : null,
     complies: threat && success,
     resented: threat && total >= dc + 5,
+    soured: total <= dc - 5 && attitude === "indifferent",
+    warmed: success && !threat && !shifted && attitude !== "friendly",
   };
 }
 

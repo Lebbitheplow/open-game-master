@@ -98,9 +98,10 @@ export function castHealingSpell(
     reason: string;
     // The casting a heal list's entries share (action-parts-logic.ts).
     casting?: OneCasting;
-    // The target stands in for a pet of its owner (pet-heal.ts): the reach
-    // is the owner's, and nothing below writes to the owner's sheet.
-    pet?: boolean;
+    // The target stands in for a pet of its owner (pet-heal.ts): its
+    // place on the board, which the reach is measured to. Nothing below
+    // writes to the owner's sheet.
+    pet?: string;
   },
   cast: Cast,
 ): HealSpellOutcome | null {
@@ -141,8 +142,8 @@ export function castHealingSpell(
   // Reach first: nothing is spent on a creature the spell cannot reach.
   const encounter = getActiveEncounter(campaign.id);
   let ward: string | null = null;
-  if (encounter && target.id !== caster.id) {
-    const near = { encounterId: encounter.id, casterId: caster.id, targetId: target.id, targetName: target.name, facts };
+  if (encounter && (input.pet || target.id !== caster.id)) {
+    const near = { encounterId: encounter.id, casterId: caster.id, targetId: input.pet ?? target.id, targetName: target.name, facts };
     const reach = spellReachProblem({ ...near, casterName: caster.name });
     if (reach) {
       return reach;

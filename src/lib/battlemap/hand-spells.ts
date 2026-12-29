@@ -41,7 +41,7 @@ import { reactionSpending, TRIGGERED_COUNTERS } from "@/lib/srd/trigger-table";
 import { waitsForTrigger } from "@/lib/battlemap/hand-react-triggers";
 import { isMeleeSpellAttack } from "@/lib/srd/melee-spell";
 import { weaponSpellExtra } from "@/lib/srd/weapon-spell";
-import { bundledSpellFacts, bundledSpellSchool, castingTimeFrom, rangeFrom, type CastingTime, type SpellRange } from "@/lib/srd/spell-facts";
+import { bundledSpellFacts, bundledSpellSchool, castingTimeFrom, rangeFrom, spellNamesOf, type CastingTime, type SpellRange } from "@/lib/srd/spell-facts";
 import { aoeSpendFor } from "@/lib/srd/aoe-spend";
 import { counterCost, counterGate, counterSaveDc, otherPrice } from "@/lib/srd/counter-rules";
 import { inFightOf, polymorphChoice, wildShapeChoice } from "@/lib/battlemap/hand-counters";
@@ -153,7 +153,7 @@ const CURSE_KEYS: Record<string, string> = {
 // fact (a reaction spell, an attack a spell grants): the engine's own row,
 // or the one baked from the SRD for a server with no pack.
 export function namedSpellGlyph(name: string): SpellGlyph {
-  return spellGlyph({ name, mech: spellMechFor([name]) ?? bakedSpellMech(name) });
+  return spellGlyph({ name, otherNames: spellNamesOf(name), mech: spellMechFor([name]) ?? bakedSpellMech(name) });
 }
 
 // The one pick a spell's row asks the caster to make, as the engine names it
@@ -540,7 +540,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     icon: { kind: "spell", key: name, family: fact.school ? `spell-${fact.school.toLowerCase()}` : null },
     // What the spell mainly does, drawn in the card's art well (issue 845).
     // A ring's card wears it too: it is the spell.
-    glyph: spellGlyph({ name, runsAs: fact.runsAs, ownBlock: Boolean(fact.mech), mech, published: fact.runsAs ? spellMechFor([fact.runsAs]) ?? bakedSpellMech(fact.runsAs) : null }),
+    glyph: spellGlyph({ name, otherNames: spellNamesOf(name), runsAs: fact.runsAs, ownBlock: Boolean(fact.mech), mech, published: fact.runsAs ? spellMechFor([fact.runsAs]) ?? bakedSpellMech(fact.runsAs) : null }),
     target,
     // Revivify and the rest return the dead: their card is aimed at them.
     ...(takesTheDead({ revives: mech.revive }) ? { takesTheDead: true } : {}),

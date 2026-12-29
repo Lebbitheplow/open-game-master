@@ -115,6 +115,7 @@ function harrowmere(beats = {}) {
   assert.equal(closeHold({ ...quiet, questionOpen: true }), "question");
   assert.equal(closeHold({ ...quiet, sceneCutDue: true }), "scene");
   assert.equal(closeHold({ ...quiet, restOpen: true }), "rest");
+  assert.equal(closeHold({ ...quiet, aftermath: true }), "aftermath", "a fight that ended with nobody having spoken since");
   const limits = { max: 120, fightOverrun: 60 };
   assert.equal(holdStands(null, 500, limits), false);
   assert.equal(holdStands("fight", 120, limits), true, "the cap is where chapter 6 of the run was cut: a fight holds past it");
@@ -278,16 +279,17 @@ function finale(ticked = false) {
   assert.deepEqual(steps.map((step) => `${step.quest}/${step.objectiveId}`), ["The Ferry Job/goal", "The Missing Daughter/o2", "A favour owed/"], "open steps of open quests; a quest with no step is its own");
   assert.equal(renderQuestSteps(steps), "Quest: The Ferry Job\n1. Investigate the nightly disappearances at Harrowmere and find out what is pulling people into the water\nQuest: The Missing Daughter\n2. Do it before the drowned bell rings again\nQuest: A favour owed\n3. A favour owed");
 
-  assert.deepEqual(parseQuestCheck('{"done": [1, 3, 9, 1], "taken": null}', 3), { done: [0, 2], taken: null }, "a number out of range or said twice is dropped");
-  assert.deepEqual(parseQuestCheck("[2]", 3), { done: [1], taken: null }, "a bare list is the steps done");
-  assert.deepEqual(parseQuestCheck('```json\n{"done": [], "taken": {"title": "The Alderman\'s Contract", "goal": "Stop the disappearances for Alderman Besskara: 50 gp a head, half paid now"}}\n```', 3).taken, { title: "The Alderman's Contract", goal: "Stop the disappearances for Alderman Besskara: 50 gp a head, half paid now" });
-  assert.deepEqual(parseQuestCheck("The party did well.", 3), { done: [], taken: null }, "prose changes no quest");
+  assert.deepEqual(parseQuestCheck('{"done": [{"step": 1, "quote": "a"}, {"step": 9, "quote": "b"}, {"step": 1, "quote": "c"}], "taken": null}', 3), { done: [{ at: 0, quote: "a" }], taken: null, promised: [] }, "a number out of range or said twice is dropped");
+  assert.deepEqual(parseQuestCheck("[2]", 3), { done: [{ at: 1, quote: "" }], taken: null, promised: [] }, "a bare list is claimed with nothing to show for it");
+  assert.deepEqual(parseQuestCheck('```json\n{"done": [], "taken": {"title": "The Alderman\'s Contract", "goal": "Stop the disappearances for Alderman Besskara: 50 gp a head, half paid now"}}\n```', 3).taken, { title: "The Alderman's Contract", goal: "Stop the disappearances for Alderman Besskara: 50 gp a head, half paid now", pay: "" });
+  assert.deepEqual(parseQuestCheck("The party did well.", 3), { done: [], taken: null, promised: [] }, "prose changes no quest");
   assert.equal(parseQuestCheck('{"done": [], "taken": {"title": "No goal"}}', 3).taken, null);
 
   assert.equal(jobAlreadyLogged({ title: "the ferry job", goal: "x" }, log, "english"), true, "the same title");
   assert.equal(jobAlreadyLogged({ title: "The Disappearances", goal: "Investigate the nightly disappearances at Harrowmere" }, log, "english"), true, "the same job under another title");
   assert.equal(jobAlreadyLogged({ title: "The Alderman's Contract", goal: "Stop the disappearances for Alderman Besskara: 50 gp a head, half paid now" }, log, "english"), false, "a contract with its price is a job of its own");
   assert.equal(jobAlreadyLogged({ title: "", goal: "" }, log, "english"), true, "a job with no words is never added");
+  assert.deepEqual(parseQuestCheck('{"done": [2], "taken": null}', 3), { done: [{ at: 1, quote: "" }], taken: null, promised: [] });
   ok("the quest check lists the open steps, reads its answer strictly, and never adds a job the log already holds");
 }
 
@@ -484,8 +486,11 @@ try {
     assert.equal(notes(game.id).some((line) => /comes to a close/.test(line)), false);
     endEncounter(undertow.id, "victory");
     await maybeCloseChapter(game.id, { beatCompleted: false });
-    assert.equal(closed(game.id), 1, "what the chapter earned stayed counted: it closes at the end of the turn that ends the fight");
-    ok("a chapter with its quota full is held open through a fight and closes when the fight ends");
+    assert.equal(closed(game.id), 0, "nor on the turn the fight ends: what it came to is the players' to say first");
+    play(game, 2);
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    assert.equal(closed(game.id), 1, "what the chapter earned stayed counted: it closes once they have spoken");
+    ok("a chapter with its quota full is held open through a fight and closes when the fight is over and answered");
   }
 
   {
@@ -528,8 +533,24 @@ try {
     await maybeCloseChapter(game.id, { beatCompleted: false });
     assert.equal(closed(game.id), 0, "nor inside a rest the players are still settling");
     openShortRestWindow(game.id, []);
+    // The GM's last line names a choice, with no floor handed over.
+    say(game.id, "player", "I hold the lamp up.", game.sheetId);
+    say(game.id, "dm", "The passage forks. Does the party take the flooded stair down to the chapel, or the dry gallery back to the lake?");
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    assert.equal(closed(game.id), 0, "nor on a choice put to the players");
+    play(game, 2);
     await maybeCloseChapter(game.id, { beatCompleted: false });
     assert.equal(closed(game.id), 1);
+
+    // A GM that ends every reply on a choice holds nothing for good.
+    const asking = table("Always asking", harrowmere());
+    play(asking, 20);
+    for (let round = 0; round < 3; round += 1) {
+      say(asking.id, "player", "We go on.", asking.sheetId);
+      say(asking.id, "dm", "Another fork. Does the party take the flooded stair down to the chapel, or the dry gallery back to the lake?");
+      await maybeCloseChapter(asking.id, { beatCompleted: round === 0, beatGated: true });
+      assert.equal(closed(asking.id), round < 2 ? 0 : 1);
+    }
 
     const asked = table("A question at the cap", harrowmere());
     play(asked, 40);
@@ -537,6 +558,39 @@ try {
     await maybeCloseChapter(asked.id, { beatCompleted: false });
     assert.equal(closed(asked.id), 1, "at the cap a question no longer holds the chapter");
     ok("a question and a rest hold a close the story earned, and give way at the cap");
+  }
+
+  {
+    // A person runs the table and it plays out loud: the transcript is the
+    // GM's own beats, with hardly a player's post between them.
+    const spoken = table("Told out loud", harrowmere());
+    setDmMode(spoken.id, "human", lead.id);
+    fresh();
+    const passage = (count) => {
+      for (let line = 0; line < count; line += 1) {
+        say(spoken.id, "dm", "They cross the causeway by lantern light and find the chapel door barred.");
+      }
+    };
+    passage(20);
+    const undertow = fight(spoken, "The Undertow");
+    await maybeCloseChapter(spoken.id, { beatCompleted: true, beatGated: true });
+    assert.equal(closed(spoken.id), 0, "their fight holds it as anybody's does");
+    endEncounter(undertow.id, "victory");
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    passage(1);
+    await maybeCloseChapter(spoken.id, { beatCompleted: false });
+    assert.equal(closed(spoken.id), 1, "and what the GM tells after it closes the chapter: nobody types a post here");
+    const { storyRecord } = await import("../src/lib/dm/story-evidence.ts");
+    assert.equal(storyRecord(getCampaignById(spoken.id), [], "").spoken, true, "their telling is the record of where the party stands (test-story-evidence.mjs)");
+
+    // A session uploaded to a table the AI runs is beats alone too.
+    const uploaded = table("Uploaded", harrowmere());
+    for (let line = 0; line < 20; line += 1) {
+      say(uploaded.id, "dm", "They cross the causeway by lantern light and find the chapel door barred.");
+    }
+    await maybeCloseChapter(uploaded.id, { beatCompleted: true, beatGated: true });
+    assert.equal(closed(uploaded.id), 1);
+    ok("a table that plays out loud closes its chapters on the story told, with no player's post to count");
   }
 
   // ---- #5: the calls that do a thing tick it on whichever beat lists it ----------------
@@ -577,13 +631,20 @@ try {
     say(game.id, "dm", READ);
     play(game, 12);
     const stepNumbered = (user, words) => Number((user.match(new RegExp(`^(\\d+)\\. [^\\n]*${words}`, "m")) ?? [])[1]);
+    // Its word alone credits nothing, and neither does a line nobody told.
     fresh({ steps: ({ user }) => `[${stepNumbered(user, "last letter")}]` });
+    assert.equal((await claimBeat(game.id, text({ beat: 5 }), false)).completed, false);
+    play(game, 2);
+    fresh({ steps: ({ user }) => [{ step: stepNumbered(user, "last letter"), quote: "Ilvane opens her spellbook and the last letter falls out" }] });
+    assert.equal((await claimBeat(game.id, text({ beat: 5 }), false)).completed, false);
+    play(game, 2);
+    fresh({ steps: ({ user }) => [{ step: stepNumbered(user, "last letter"), quote: "pressed flat against the first page of her own spellbook, the one she has carried since the academy" }] });
     const claimed = await claimBeat(game.id, text({ beat: 5 }), false);
     const asked = sent("steps")[0];
     assert.match(asked.system, /at any time in this act/);
     assert.match(asked.user, /^Open steps:\nBeat 3 \(now\): Corl rows the party/m);
     assert.match(asked.user, /^Beat 5 \(ahead\): The party searches the flooded scriptorium/m, "the steps of a beat ahead are asked about too");
-    assert.match(asked.user, /Passages of the act's play, picked for the steps:\n(?:.|\n)*\(for step 4\) GM: [^\n]*first page of her own spellbook/, "with the scene the letter was found in, twelve lines back");
+    assert.match(asked.user, /Passages of the act's play, picked for the steps:\n(?:.|\n)*\(for step 4\) GM: [^\n]*first page of her own spellbook/, "with the scene the letter was found in, sixteen lines back");
     assert.doesNotMatch(asked.user, /Maerin's journal recovered/, "a step already ticked is not asked again");
     assert.equal(claimed.completed, true, "the claim is believed: the record bears it out");
     assert.equal(claimed.result.completedBeat, 5);
@@ -652,6 +713,21 @@ try {
     play(game, 20);
     fresh({ sequel: () => SEQUEL, opening: () => SEQUEL_OPENING, recap: () => ({ title: "The Tidefather Rises", recap: "You bound the thing under the bell." }) });
     await maybeCloseChapter(game.id, { beatCompleted: false });
+    // Everything in the last beat is told; the end is the players' to give.
+    assert.equal(sagaComplete(game.arc()), false, "the saga does not close over the players' heads");
+    assert.equal(closed(game.id), 0);
+    assert.equal(typeof game.arc().beats[6].readyAt, "number");
+    const claimedEnd = await claimBeat(game.id, "{}", false);
+    assert.equal(claimedEnd.completed, false);
+    assert.equal(claimedEnd.result.error, undefined, "the GM's report is taken, not refused");
+    assert.match(claimedEnd.result.note, /closes by itself once the players have answered this scene/);
+    say(game.id, "player", "We bind it, and we stay to hear it go quiet.", game.sheetId);
+    say(game.id, "dm", "The bell goes quiet. Does Ilvane leave the staff on the altar, or carry it home?");
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    assert.equal(sagaComplete(game.arc()), false, "nor on a choice still open");
+    say(game.id, "player", "I leave it.", game.sheetId);
+    say(game.id, "dm", "The staff stays on the stone.");
+    await maybeCloseChapter(game.id, { beatCompleted: false });
     const rested = game.arc();
     assert.equal(sagaComplete(rested), true);
     assert.equal(rested.saga.sagaIndex, 1, "no sequel replaced the saga");
@@ -672,6 +748,7 @@ try {
     await maybeCloseChapter(game.id, { beatCompleted: false });
     assert.equal(storyEndingOn(getCampaignById(game.id)), null);
     endEncounter(brawl.id, "victory");
+    play(game, 2);
     await maybeCloseChapter(game.id, { beatCompleted: false });
     assert.deepEqual(storyEndingOn(getCampaignById(game.id)), { saga: "The Drowned Bell of Harrowmere", sagaIndex: 1 }, "then the lead is asked");
 
@@ -721,6 +798,62 @@ try {
     ok("ending the story marks the campaign ended, and a human GM's table is never asked");
   }
 
+  // ---- what the refresh calls finished is checked against the play ---------------------
+  {
+    // The run's refresh marked a beat done two fights before the party
+    // reached it, resolved a thread the players had only talked of, and
+    // called the finale played on the line that offered its last choice.
+    const arc = harrowmere();
+    const game = table("The refresh is checked", normalizeStoryArc({
+      ...arc,
+      beats: arc.beats.map((beat, index) => (index === 3 || index === 5 ? { text: beat.text, act: beat.act, status: beat.status } : beat)),
+      subArcs: arc.subArcs,
+    }));
+    play(game, 18);
+    say(game.id, "player", "We should look for Vesh after the gates.", game.sheetId);
+    say(game.id, "dm", "In a dry side-chamber they find Vesh, Maerin's apprentice, alive behind the sealed door.");
+    play(game, 2);
+    const [ferry, debt] = game.arc().subArcs;
+    fresh({
+      refresh: () => ({ beatsDone: [3, 4, 6], beatsSkipped: [], subArcUpdates: [{ id: ferry.id, status: "resolved", resolution: "They know." }, { id: debt.id, status: "abandoned" }], beatAnnotations: [{ beat: 3, detail: "Corl turned the boat back at the arch." }] }),
+      steps: () => [{ step: 1, quote: "Corl rows the party out to the point above the chapel" }],
+      beat: ({ user }) => (user.includes("finds Vesh") ? 'YES: "In a dry side-chamber they find Vesh, Maerin\'s apprentice, alive"' : "YES"),
+    });
+    await maybeCloseChapter(game.id, { beatCompleted: false, manual: true });
+    assert.deepEqual(statuses(game.arc()), ["done", "done", "active", "done", "pending", "pending"], "only the beat the play shows is done: not the one with open steps, nor a bare yes");
+    assert.deepEqual(ticks(game.arc(), 3), [false, false, false]);
+    assert.equal(game.arc().beats[2].detail, "Corl turned the boat back at the arch.", "the rest of the refresh lands as before");
+    assert.deepEqual(game.arc().subArcs.map((thread) => thread.status), ["active", "active"], "a thread on the party's log is the quest check's to finish");
+    assert.deepEqual(listQuests(game.id).map((quest) => quest.status), ["active", "active"]);
+    assert.match(sent("beat")[0].system, /copied word for word from the play/);
+
+    const end = table("The finale is not skipped", finale());
+    play(end, 20);
+    fresh({ refresh: () => ({ beatsDone: [7], beatsSkipped: [7] }) });
+    await maybeCloseChapter(end.id, { beatCompleted: false, manual: true });
+    assert.equal(end.arc().beats[6].status, "active");
+    assert.equal(sagaComplete(end.arc()), false, "no refresh ends the saga, by calling its last beat done or by skipping it");
+    ok("what the refresh calls finished counts only when the play shows it, and it never ends the saga or shuts a quest");
+  }
+
+  {
+    // The course check may find the saga settled, but not over a choice
+    // still in the players' hands.
+    const game = table("Settled, or asked", harrowmere());
+    const settled = { course: () => ({ antagonist: "defeated", stakes: "settled", acts: [], note: "The Tidefather is bound." }) };
+    play(game, 18);
+    say(game.id, "player", "We hold the line.", game.sheetId);
+    say(game.id, "dm", "The bell hangs still. Does the party bind the Tidefather again under the chapel, or let the lake keep him?");
+    fresh(settled);
+    await maybeCloseChapter(game.id, { beatCompleted: false, manual: true });
+    assert.equal(sagaComplete(game.arc()), false);
+    play(game, 6);
+    fresh(settled);
+    await maybeCloseChapter(game.id, { beatCompleted: false, manual: true });
+    assert.equal(sagaComplete(game.arc()), true);
+    ok("a saga is not called settled while the choice that settles it is open");
+  }
+
   // ---- #47: quests are ticked when done and written down when given --------------------
   {
     const game = table("The quest log", harrowmere());
@@ -729,7 +862,11 @@ try {
     play(game, 20);
     const stepOf = (user, words) => Number((user.match(new RegExp(`^(\\d+)\\. [^\\n]*${words}`, "m")) ?? [])[1]);
     const contract = { title: "The Alderman's Contract", goal: "Stop the disappearances for Alderman Besskara: 50 gp a head, half paid now" };
-    fresh({ quests: ({ user }) => ({ done: [stepOf(user, "nightly disappearances")], taken: contract }) });
+    // Two claims with nothing to show for them, and the one the play tells.
+    say(game.id, "player", "So that is what took them.", game.sheetId);
+    say(game.id, "dm", "The nightly disappearances have their answer now: the bell was pulling people into the water, and Harrowmere's lake is still.");
+    play(game, 2);
+    fresh({ quests: ({ user }) => ({ done: [{ step: stepOf(user, "nightly disappearances"), quote: "the bell was pulling people into the water, and Harrowmere's lake is still" }, { step: stepOf(user, "stolen pay"), quote: "Pip has his stolen pay back" }, stepOf(user, "stolen pay")], taken: contract }) });
     await maybeCloseChapter(game.id, { beatCompleted: false, manual: true });
     const asked = sent("quests")[0];
     assert.match(asked.user, /^The party's open quests:\nQuest: The Ferry Job\n1\. Investigate the nightly disappearances/m);
@@ -754,12 +891,20 @@ try {
   }
 
   {
-    // The saga's end: the check is told the central conflict is settled.
+    // The saga's end: the check is told the central conflict is settled, and
+    // a quest still needs its own words. Told that quests about the conflict
+    // were finished with it, the run's check swept its log shut.
     const game = table("The log at the end", finale(true));
-    play(game, 20);
-    fresh({ quests: ({ user }) => ({ done: [Number((user.match(/^(\d+)\. Investigate/m) ?? [])[1])], taken: null }) });
+    play(game, 18);
+    say(game.id, "player", "It is done, then.", game.sheetId);
+    say(game.id, "dm", "What was pulling people into the water lies bound under Harrowmere, and there will be no more disappearances.");
+    fresh({ quests: ({ user }) => ({ done: [{ step: Number((user.match(/^(\d+)\. Investigate/m) ?? [])[1]), quote: "What was pulling people into the water lies bound under Harrowmere" }, { step: Number((user.match(/^(\d+)\. Recover/m) ?? [])[1]), quote: "" }], taken: null }) });
     await maybeCloseChapter(game.id, { beatCompleted: false });
-    assert.match(sent("quests")[0].user, /The saga "The Drowned Bell of Harrowmere" is over and its central conflict is settled\. A quest that was about that conflict is finished with it\./);
+    play(game, 2);
+    await maybeCloseChapter(game.id, { beatCompleted: false });
+    assert.match(sent("quests")[0].user, /The saga "The Drowned Bell of Harrowmere" is over and its central conflict is settled\.$/m);
+    assert.match(sent("quests")[0].user, /Lines of the play that speak of the steps:\n\(for step 1\) GM: What was pulling people/);
+    assert.equal(listQuests(game.id).find((quest) => quest.title === "The Smuggler's Debt").status, "active", "the saga's end sweeps no other quest shut");
     assert.match(sent("quests")[0].user, /What the story has finished in this act:\n- In the shattered chapel the Tidefather rises/, "with the beats the arc knows are done");
     assert.equal(listQuests(game.id).find((quest) => quest.title === "The Ferry Job").status, "done", "at the saga's end the log shows the story as finished");
 

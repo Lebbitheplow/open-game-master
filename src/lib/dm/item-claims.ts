@@ -11,6 +11,7 @@ import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { readerSystem } from "@/lib/dm/claims-logic";
 import { collectExchanges, type GuardMessage } from "@/lib/dm/engine-boundary";
 import { gearKindOf } from "@/lib/dm/gear-hands";
+import { treasureCalls } from "@/lib/dm/hoard";
 import { lootLookedOnly } from "@/lib/dm/player-word";
 import { askReader, lastReaderOpening } from "@/lib/dm/reader-call";
 import { normalizeSubject } from "@/lib/dm/fact-logic";
@@ -19,6 +20,7 @@ import {
   ITEM_NOTES_PER_EXCHANGE,
   engineItemCall,
   foundCoin,
+  foundThing,
   isProvision,
   isUsedUp,
   itemNote,
@@ -31,7 +33,10 @@ import {
   type EngineItemCall,
   type ItemCall,
 } from "@/lib/dm/item-claims-logic";
-import { checkItemMoves, itemRequest, needsSecondLook, secondLookAnswer, secondLookRequest, type ItemClaim } from "@/lib/dm/item-read-logic";
+import { checkItemMoves, itemRequest, needsSecondLook, secondLookAnswer, secondLookRequest, type ItemClaim, needsYes } from "@/lib/dm/item-read-logic";
+import { storyThingsText, thingsSpokenOf, type StoryThing } from "@/lib/dm/unsheeted-logic";
+import { openActBeats } from "@/lib/dm/waypoint-logic";
+import { tickWaypointsFromCalls } from "@/lib/dm/waypoint-tick";
 import { exchangeWords, type ExchangeWords } from "@/lib/dm/story-moves";
 import { mergedCallText } from "@/lib/dm/tool-merge-logic";
 import { publishEphemeral } from "@/lib/events";
@@ -148,6 +153,22 @@ function readings() {
   return (globalThis.__odmItemReadings ??= new Map());
 }
 
+// The things this exchange speaks of that the plan wants found or a hero's own
+// story says they carry, and no sheet holds (unsheeted-logic.ts).
+function unsheetedThings(campaign: Campaign, sheets: readonly CharacterSheet[], words: readonly ExchangeWords[], narration: string): StoryThing[] {
+  const arc = campaign.storyArc;
+  const toFind = arc ? openActBeats(arc).flatMap(({ beat }) => (beat.waypoints ?? []).filter((step) => step.kind === "item" && !step.done).map((step) => step.text)) : [];
+  const heroes = sheets
+    .filter((sheet) => !sheet.summon)
+    .map((sheet) => ({
+      name: sheet.name,
+      story: [sheet.backstory, sheet.persona?.bond].filter(Boolean).join("\n"),
+      carried: sheet.equipment.map((line) => line.name),
+      said: words.filter((entry) => entry.characterId === sheet.id).map((entry) => entry.text).join("\n"),
+    }));
+  return thingsSpokenOf({ toFind, heroes, narration }, campaign.gameSettings.tableLanguage);
+}
+
 // One read of a passage of narration for the things and money it moves,
 // beside what the players wrote this exchange. The claims that may act, or
 // none when nothing could be read.
@@ -176,6 +197,7 @@ export async function readItemMoves(
         { party, carried: [...carried].map(([ref, line]) => ({ ref, name: line.name, qty: line.qty, by: line.by })) },
         input.words.map((entry) => `${entry.name}: ${entry.text}`).join("\n"),
         input.text,
+        storyThingsText(unsheetedThings(campaign, sheets, input.words, input.text)),
       ),
     },
   ];
@@ -236,7 +258,8 @@ function looks() {
 // paid is dropped, so a lantern only held out sends nobody back and leaves
 // no note. `text` is the narration the claims were read in and `words` what
 // the players wrote. A look that fails or answers neither way leaves the
-// claim standing, as it stood before there was a second look. An answer is
+// claim standing, as it stood before there was a second look, except one that
+// needs a yes (item-read-logic.ts needsYes). An answer is
 // kept by the claim and the words it quoted, so the end of the turn asks
 // nothing the turn already asked.
 export async function standingClaims(
@@ -255,7 +278,7 @@ export async function standingClaims(
       continue;
     }
     const key = createHash("sha1")
-      .update(JSON.stringify([campaign.id, route.textProvider, route.customBaseUrl, route.customModel, route.localTextModel, route.utilityProvider, route.utilityBaseUrl, route.utilityModel, claim.character, claim.change, claim.item, claim.qty ?? 1, claim.quote]))
+      .update(JSON.stringify([campaign.id, route.textProvider, route.customBaseUrl, route.customModel, route.localTextModel, route.utilityProvider, route.utilityBaseUrl, route.utilityModel, claim.character, claim.change, claim.item, claim.qty ?? 1, claim.again ?? false, claim.quote]))
       .digest("hex");
     const known = looks().get(key);
     let answer = known && Date.now() - known.at < READING_TTL_MS ? known.stands : null;
@@ -268,7 +291,7 @@ export async function standingClaims(
       const reply = await askReader(campaign.settings, messages, { task: "item_look" }, (text) => secondLookAnswer(stripReasoningArtifacts(text)) !== null);
       answer = reply === null ? null : secondLookAnswer(stripReasoningArtifacts(reply));
       if (answer === null) {
-        console.error(`[items] ${input.label}: the second look could not be read; the claim stands as it was read`);
+        console.error(`[items] ${input.label}: the second look could not be read; the claim ${needsYes(claim) ? "is dropped" : "stands as it was read"}`);
       } else {
         const kept = looks();
         kept.set(key, { at: Date.now(), stands: answer });
@@ -279,7 +302,7 @@ export async function standingClaims(
     }
     if (answer === true) {
       stands.push({ ...claim, confirmed: true });
-    } else if (answer !== false) {
+    } else if (answer !== false && !needsYes(claim)) {
       stands.push(claim);
     } else if (process.env.DM_DEBUG) {
       console.log(`[dm-debug] items ${input.label}: not ${claim.change === "gains" ? "taken" : "paid"}: ${claim.name} ${claim.change} ${claim.item}`);
@@ -306,6 +329,12 @@ function callsOf(conversation: readonly GuardMessage[]): ItemCall[] {
     });
 }
 
+// How many of a thing a sheet carries.
+function heldOf(sheet: CharacterSheet | undefined, item: string): number {
+  const line = sheet?.equipment[lineNamed(sheet.equipment, item)];
+  return line?.qty ?? 0;
+}
+
 export type OpenItems = {
   // What the engine carries out itself, with the call that does it.
   settled: Array<{ claim: ItemClaim; call: EngineItemCall }>;
@@ -319,7 +348,7 @@ export type OpenItems = {
 export function openItems(
   campaign: Campaign,
   input: {
-    turn: Pick<DmTurn, "conversation" | "createdAt"> | null;
+    turn: (Pick<DmTurn, "conversation" | "createdAt"> & { id?: string }) | null;
     sheets: readonly CharacterSheet[];
     claims: readonly ItemClaim[];
     // The calls of a reply being read, which have not answered yet.
@@ -342,7 +371,7 @@ export function openItems(
   };
   const unrecorded = unrecordedItems(
     input.claims,
-    [...callsOf(input.turn?.conversation ?? []), ...(input.pending ?? [])],
+    [...callsOf(input.turn?.conversation ?? []), ...(input.turn?.id ? treasureCalls(campaign, input.turn.id) : []), ...(input.pending ?? [])],
     eaten,
     input.told ? { text: input.told, language: campaign.gameSettings.tableLanguage } : null,
   );
@@ -360,6 +389,12 @@ export function openItems(
     }
     // Gone from the pack since it was read: whatever took it recorded it.
     if (claim.carried && lineNamed(sheet.equipment, claim.item) < 0) {
+      continue;
+    }
+    // One more of a thing they carried when the turn began: the pack holds
+    // more of it now, so whatever put it there (a hoard, a craft, a grant
+    // under another name) recorded it.
+    if (claim.again && heldOf(sheet, claim.item) > heldOf(input.sheets.find((entry) => entry.id === sheet.id), claim.item)) {
       continue;
     }
     // A purse with nothing in it pays nothing.
@@ -428,7 +463,7 @@ export async function settleItemClaims(
 ): Promise<{ applied: number; noted: number; unresolved: readonly ItemClaim[]; pendingTransfers: readonly ItemClaim[] }> {
   let changed = expireItemNotes(campaign.id);
   const open = openItems(campaign, input);
-  const looked = input.look ? await input.look(open.owed) : [...open.owed];
+  const looked = input.look ? await input.look(open.owed) : open.owed.filter((claim) => !needsYes(claim));
   let applied = 0;
   // A thing that is kept (a waterskin, a journal, a tool: anything not eaten,
   // drunk or read) leaves a pack by the server's own hand only when a second
@@ -465,6 +500,9 @@ export async function settleItemClaims(
   // is still in their purse: "Arin hands Bela ten gold" is read as Arin's
   // payment and Bela's gain, and crediting the gain alone made ten gold out
   // of nothing.
+  // A thing taken is booked the same way (foundThing): the journal a hero
+  // carries out of a camp is on their sheet when the turn ends, not in a note
+  // that lasts one exchange (arc run 2026-12-28, #65).
   // Nor for words that only counted a purse or looked at something, which the
   // narrator's own modify_gold is refused for (player-word.ts lookedOnly): a
   // count told as coin found is a note for the GM and pays nothing.
@@ -474,10 +512,17 @@ export async function settleItemClaims(
   const left: ItemClaim[] = [];
   for (const claim of looked) {
     const sheet = input.unasked && input.run && input.told !== undefined && !counted && !trade.has(claim) && !unpaid(claim) ? getSheetById(claim.character) : null;
-    const call = sheet ? foundCoin(claim, { told: input.told ?? "", language: campaign.gameSettings.tableLanguage, purse: purseCopper(sheet) }) : null;
+    const call = sheet
+      ? (foundCoin(claim, { told: input.told ?? "", language: campaign.gameSettings.tableLanguage, purse: purseCopper(sheet) }) ??
+        foundThing(claim, input.sheets.flatMap((other) => getSheetById(other.id)?.equipment ?? [])))
+      : null;
     const result = call && input.run ? await input.run(call) : null;
-    if (result && typeof result.error !== "string") {
+    if (call && result && typeof result.error !== "string") {
       applied += 1;
+      // The act's step that wanted it found is done, as with the GM's own grant.
+      if (call.name === "grant_item") {
+        await tickWaypointsFromCalls(campaign.id, [{ name: call.name, rawArguments: JSON.stringify(call.args) }]);
+      }
     } else {
       left.push(claim);
     }

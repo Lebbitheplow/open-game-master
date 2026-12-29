@@ -8,8 +8,9 @@ import { standingWith } from "@/lib/dm/faction-standing";
 import { getFaction } from "@/lib/db/factions";
 import { getParty } from "@/lib/db/party";
 import type { Campaign } from "@/lib/db/campaigns";
+import { keptForNote } from "@/lib/dm/arc-secrets-logic";
 import { getSheetById, sheetNamesById } from "@/lib/db/sheets";
-import { getCurrentLocation } from "@/lib/db/locations";
+import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import { listActiveFacts } from "@/lib/db/facts";
 import { renderWitnessNote } from "@/lib/dm/witness-logic";
 import {
@@ -27,6 +28,7 @@ import {
   type Attitude,
   type Npc,
 } from "@/lib/db/npcs";
+import { plannedAttitude, type ArcNpc } from "@/lib/dm/arc-logic";
 import { sameUnderTitle, withoutDeadNote } from "@/lib/dm/entity-logic";
 import { companionNpcFor } from "@/lib/db/companion-npcs";
 import { meetNpc } from "@/lib/dm/party-bonds";
@@ -191,6 +193,26 @@ export const socialTools: ToolDef[] = [
 
 // ---- agency bootstrap shared by set_npc and npc_reaction ----
 
+// The plan's person somebody is, or undefined: by the same name, by a name the
+// row already answers to, or by the row's name with a title beside it that the
+// row's own words bear out.
+function plannedPerson(campaign: Pick<Campaign, "storyArc">, person: { name: string; aliases: readonly string[]; described: string }): ArcNpc | undefined {
+  // A planned name's note that they are dead is no part of the name
+  // (entity-logic.ts withoutDeadNote).
+  const answersTo = new Set([person.name, ...person.aliases].map((name) => textKey(withoutDeadNote(name).name)));
+  return campaign.storyArc?.cast?.find((entry) => {
+    const planned = withoutDeadNote(entry.name).name;
+    return entry.status !== "gone" && (answersTo.has(textKey(planned)) || sameUnderTitle({ name: planned, described: entry.role }, { name: person.name, described: person.described }));
+  });
+}
+
+// The attitude the plan starts one of its people with, or undefined for
+// anybody else (arc-logic.ts plannedAttitude).
+function attitudeInPlan(campaign: Pick<Campaign, "storyArc">, name: string, described: string): Attitude | undefined {
+  const planned = plannedPerson(campaign, { name, aliases: [], described });
+  return planned && campaign.storyArc ? plannedAttitude(campaign.storyArc, planned) : undefined;
+}
+
 // Fills in what registration can derive for free: a deterministic starting
 // personality, the session goal / ambition the model supplied, and a link
 // to the story arc's planned cast when the name matches (which also seeds
@@ -204,22 +226,15 @@ function bootstrapAgency(
   if (!npc.agency.personality) {
     patch.personality = derivePersonality(npc.name, npc.attitude, npc.trait);
   }
-  // The plan's person by the same name, by a name the row already answers
-  // to, or by the row's name with a title beside it that the row's own words
-  // bear out ("Ferryman Corl" for Corl, "a weathered old ferryman"): the
+  // The plan's person ("Ferryman Corl" for Corl, "a weathered old ferryman"): the
   // planner named the cast after the table had met them, and a second row
-  // was made for the longer name (arc run 2026-12-26, F207).
-  // A planned name's note that they are dead is no part of the name
-  // (entity-logic.ts withoutDeadNote); linked, it is their condition.
-  const answersTo = new Set([npc.name, ...npc.aliases].map((name) => textKey(withoutDeadNote(name).name)));
+  // was made for the longer name (arc run 2026-12-26, F207). A planned name's
+  // note that they are dead is, once linked, their condition.
   // Found by name every time, not only for a row with no link yet: a sequel
   // numbers its cast from one again, so a link made under the last saga
   // names somebody else's entry in this one (the run's Vesh was linked to
   // the entry that had become her dead mentor's, arc run 2026-12-26).
-  const named = campaign.storyArc?.cast?.find((entry) => {
-    const planned = withoutDeadNote(entry.name).name;
-    return entry.status !== "gone" && (answersTo.has(textKey(planned)) || sameUnderTitle({ name: planned, described: entry.role }, { name: npc.name, described: describedAs(npc) }));
-  });
+  const named = plannedPerson(campaign, { name: npc.name, aliases: npc.aliases, described: describedAs(npc) });
   const cast = named && named.id !== npc.arcCastId ? named : undefined;
   if (cast) {
     patch.arcCastId = cast.id;
@@ -258,10 +273,10 @@ function bootstrapAgency(
 // registers a name with nothing more said: the narrator brought them on stage
 // without the call, and a speaker with no row has no face, no voice and no
 // place in the people panel (issue 1027). A planned person is linked to the
-// plan's cast. Their attitude stays the default until the story or a
-// social_check moves it.
+// plan's cast and starts as it plans them; anybody else's attitude stays the
+// default until the story or a social_check moves it.
 export function registerSpeakingNpc(campaign: Pick<Campaign, "id" | "storyArc">, name: string): Npc {
-  return bootstrapAgency(campaign, upsertNpc({ campaignId: campaign.id, name }), {});
+  return bootstrapAgency(campaign, upsertNpc({ campaignId: campaign.id, name, ...(getNpcByName(campaign.id, name) ? {} : { attitude: attitudeInPlan(campaign, name, "") }) }), {});
 }
 
 // ---- set_npc ----
@@ -297,7 +312,9 @@ export function handleSetNpc(campaign: Campaign, rawArguments: string): ToolResu
     upsertNpc({
       campaignId: campaign.id,
       name: args.name,
-      attitude: args.attitude,
+      // Somebody of the plan's cast, new here with nothing said of how they
+      // feel, starts as the plan has them.
+      attitude: args.attitude ?? (before ? undefined : attitudeInPlan(campaign, args.name, args.trait ?? "")),
       trait: args.trait,
       location: args.location,
       gender: toldGender(args.gender),
@@ -338,7 +355,7 @@ export function handleSetNpc(campaign: Campaign, rawArguments: string): ToolResu
     ...(npc.agency.goals.session ? { goal: npc.agency.goals.session.text } : {}),
     note: `${npc.name} is tracked as ${npc.attitude}. Their attitude persists until the story or a social_check changes it.${parted}${
       shifted ? ` The party has met them now, and how ${npc.name} feels about each character is tracked from here.` : ""
-    }${untold ? " Their gender is not recorded: pass gender on a set_npc for them (Unknown if the story has not shown it)." : ""}${
+    }${before ? "" : keptForNote(campaign.storyArc, npc.name)}${untold ? " Their gender is not recorded: pass gender on a set_npc for them (Unknown if the story has not shown it)." : ""}${
       unknownRace ? ` "${args.race}" is not a race the server knows, so none is recorded; give one of the SRD races (human, elf, dwarf, half-orc...) or omit it.` : ""
     }`,
   };
@@ -425,6 +442,23 @@ export function handleNpcReaction(
       note: known.metAt
         ? `${npc.name} already knows the party and is ${npc.attitude}; a first impression is not rolled twice. Narrate them true to it: a social_check, or set_npc when the story itself changes how they feel, moves it.`
         : `${npc.name}'s attitude was already set before this meeting: ${npc.attitude}. Narrate the greeting in that light: a social_check, or set_npc when the story itself changes how they feel, moves it.`,
+    };
+  }
+  // Somebody the plan already knows is not a stranger to be rolled for.
+  const planned = plannedPerson(campaign, { name: known?.name ?? args.name, aliases: known?.aliases ?? [], described: known ? describedAs(known) : (args.trait ?? "") });
+  if (planned && campaign.storyArc) {
+    const attitude = plannedAttitude(campaign.storyArc, planned);
+    const met = meetNpc(campaign, upsertNpc({ campaignId: campaign.id, name: args.name, attitude, trait: args.trait, location: args.location, gender: toldGender(args.gender) }));
+    if (met.opened) {
+      publishRelationshipsUpdated(campaign.id);
+    }
+    const npc = bootstrapAgency(campaign, met.npc, {});
+    return {
+      ok: true,
+      npc: npc.name,
+      attitude,
+      rolled: false,
+      note: `${npc.name} is one of the story's own people${planned.role ? ` (${planned.role})` : ""}, so nothing was rolled: the plan starts them ${attitude} toward the party.${planned.agenda ? ` Secret, what they want: ${planned.agenda.replace(/[.\s]+$/, "")}.` : ""} Narrate the greeting true to that, and give none of the secret away.`,
     };
   }
   const modifier = args.modifier ?? 0;
@@ -626,6 +660,16 @@ export function handleSocialCheck(
         personality: driftPersonality(personality, args.approach, outcome.direction ?? "up"),
       });
     }
+  } else if ((outcome.soured || outcome.warmed) && !alreadyShifted) {
+    // The attitude holds, and this character's own standing with them moves:
+    // half a swing for a plain win, a whole one for a refusal that stung.
+    setNpcAttitude(npc.id, npc.attitude, turn.id);
+    approval = applyApproval(approval, outcome.warmed ? Math.ceil(SOCIAL_CHECK_SWING / 2) : -SOCIAL_CHECK_SWING);
+    const moved = patchRelationship(relationship.id, { approval, ...(outcome.soured ? { owed: owedAfter(relationship.owed, approval - relationship.approval) } : {}) });
+    if (moved && moved.romance !== "none") {
+      patchRelationship(moved.id, { romance: demoteRomance(moved.romance, outwardApproval(moved)) });
+    }
+    publishRelationshipsUpdated(campaign.id);
   } else if (outcome.resented && !alreadyShifted) {
     // Bullied into it: what a decisive persuasion would have warmed, a
     // decisive threat costs, in this character's own standing with them and
@@ -724,6 +768,7 @@ export function npcRosterForPrompt(campaignId: string, options: { romance?: bool
   identity: string;
   state: string;
   inView: boolean;
+  met: boolean;
 }> {
   // Facts are read once for the whole roster; witness notes are per-NPC.
   const facts = listActiveFacts(campaignId).map((fact) => ({
@@ -742,6 +787,8 @@ export function npcRosterForPrompt(campaignId: string, options: { romance?: bool
   // (src/lib/dm/npc-archive-logic.ts). They are never deleted. A companion
   // in the party is in the Party block, not here.
   const partyPlace = getCurrentLocation(campaignId)?.name ?? "";
+  // Where the party has stood: someone there has been met, rolls or not.
+  const here = new Set(listLocations(campaignId).filter((place) => place.visited || place.isCurrent).map((place) => textKey(place.name)));
   return listCastNpcs(campaignId)
     .filter((npc) => !npc.archived)
     .map((npc) => ({
@@ -770,6 +817,7 @@ export function npcRosterForPrompt(campaignId: string, options: { romance?: bool
     // And cowed, while the threat that cowed them holds.
     state: [npcStateWords(npc.state, apartFrom(npc)), ...[npcCowedBy(npc.state, partyPlace, (a, b) => textKey(a) === textKey(b))].flatMap((by) => (by ? [cowedWords(by)] : []))].filter(Boolean).join(", "),
     inView: npcStateKeepsInView(npc.state),
+    met: Boolean(npc.metAt) || npcStateKeepsInView(npc.state) || Boolean(npc.location && here.has(textKey(npc.location))),
   }));
 }
 

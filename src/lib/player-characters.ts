@@ -114,6 +114,16 @@ export function companionReactors(
   );
 }
 
+// Whether this person may be asked for `sheet`'s reactions beside the one
+// acting: any character of theirs, one they stand in for, a companion they
+// command, and from the GM seat every companion. Wider than the three lists
+// above, which also ask what the table fields: the board measures from each of
+// these, and the Hand deals for those it may.
+export function playsReactionsOf(sheet: CharacterSheet, userId: string, runsTable: boolean): boolean {
+  if (sheet.isCompanion) return runsTable || (Boolean(userId) && sheet.commandedBy === userId);
+  return Boolean(userId) && (sheet.userId === userId || borrows(sheet, userId));
+}
+
 // The heroes a typed line may speak for as a reaction (the composer's
 // Speaking as, issue 685): the hero whose turn it is (their words are their
 // turn's otherwise, and a reaction counted as their turn's word let the AI

@@ -223,9 +223,9 @@ async function petStage(condition) {
   kit.place(hero.id, 11, 2);
   kit.place(first.id, 10, 2);
   const before = world.sheet(hero.id).pets[0].hp;
-  const { strikePetsOnWalk } = await import("../src/lib/dm/opportunity-pets.ts");
+  const { strikePetOnWalk } = await import("../src/lib/dm/opportunity-pets.ts");
   world.dice(19, 6, 4);
-  const notes = strikePetsOnWalk(world.campaign(), hero.id, [{ x: 11, y: 2 }, { x: 12, y: 2 }, { x: 13, y: 2 }]);
+  const { notes } = strikePetOnWalk(world.campaign(), hero.id, world.sheet(hero.id).pets[0].name, [{ x: 11, y: 2 }, { x: 12, y: 2 }, { x: 13, y: 2 }]);
   world.clearDice();
   assert.equal(notes.length, 1, "the goblin strikes the wolf as it goes");
   return before - world.sheet(hero.id).pets[0].hp;

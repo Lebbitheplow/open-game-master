@@ -5,6 +5,7 @@ import { borrowerReactors, companionReactors, gmTurnCompanion, gmTurnDominated, 
 import { ChevronDown, CircleHelp, SlidersHorizontal } from "lucide-react";
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { CSSProperties, Dispatch, RefObject, SetStateAction } from "react";
+import { flushSync } from "react-dom";
 import { cn } from "@/lib/cn";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
@@ -109,6 +110,7 @@ const SHARE_UNIT_KEY: Record<NonNullable<HandCard["shares"]>["unit"], string> = 
   dart: "dart",
   ray: "ray",
   beam: "beam",
+  strike: "strike",
   creature: "creature",
 };
 
@@ -197,6 +199,7 @@ function HandInner({
   edges,
   feet,
   unseen,
+  reactors,
   drops,
   mounts,
   board,
@@ -239,6 +242,9 @@ function HandInner({
   // Who on the board this character has no line of sight to
   // (PlayerMapView.unseen): a reaction that needs its creature seen is not dealt.
   unseen?: string[];
+  // The same two for the person's other characters who may react
+  // (PlayerMapView.reactors), each from where they stand.
+  reactors?: PlayerMapView["reactors"];
   // What lies on the board, and who rides what (issue #424): the gear cards'
   // Pick up and Dismount.
   drops?: PlayerMapView["drops"];
@@ -322,8 +328,12 @@ function HandInner({
   // The feet from an area the character keeps are read only from a host that
   // says it sends them (src/lib/capabilities.ts ownZoneFeet).
   const zoneFeet = hostOffers(capabilities, "ownZoneFeet");
-  const hostFeet = useMemo(() => feetForHost(feet, zoneFeet), [feet, zoneFeet]);
-  const ownFeet = sheet?.userId === meUserId ? hostFeet : undefined;
+  // One the Hand shows in the viewer's own character's place (a companion, a
+  // second hero) is measured from where they stand.
+  const standsElsewhere = sheet ? reactors?.[sheet.id] : undefined;
+  const hostFeet = useMemo(() => feetForHost(standsElsewhere?.feet ?? feet, zoneFeet), [standsElsewhere, feet, zoneFeet]);
+  const ownFeet = standsElsewhere || sheet?.userId === meUserId ? hostFeet : undefined;
+  const ownUnseen = standsElsewhere?.unseen ?? unseen;
   // Everyone a redirect may turn a blow onto, friend or foe (Misdirection).
   const creatures = useMemo(
     () => handTargets(t, encounter.enemies, sheets, sheet?.id, undefined, encounter.sides),
@@ -334,13 +344,13 @@ function HandInner({
     () =>
       sheet && turn
         ? holdSentReactions(
-            reactionCards(t, sheet, turn, hits ?? [], sheets, reactionsOnly ? sheet.name : t("you"), hostFeet, encounter.lastSaves, ownFeet ? creatures : undefined, ownFeet && unseen ? new Set(unseen) : undefined, spells),
+            reactionCards(t, sheet, turn, hits ?? [], sheets, reactionsOnly ? sheet.name : t("you"), hostFeet, encounter.lastSaves, ownFeet ? creatures : undefined, ownFeet && ownUnseen ? new Set(ownUnseen) : undefined, spells),
             reactionsSent,
             sheet.id,
             t,
           )
         : [],
-    [sheet, turn, hits, sheets, reactionsOnly, reactionsSent, hostFeet, encounter.lastSaves, ownFeet, creatures, unseen, spells, t],
+    [sheet, turn, hits, sheets, reactionsOnly, reactionsSent, hostFeet, encounter.lastSaves, ownFeet, creatures, ownUnseen, spells, t],
   );
   // A player's other characters hit while this one acts (a person playing
   // several heroes), and the companions they play: their reactions too, each
@@ -360,6 +370,14 @@ function HandInner({
               ].map((other) => ({
                 sheet: other,
                 turn: turnFromEncounter(encounter, other, { myTurn: false, currentName: floorName }),
+                // Absent from an older host: every card is dealt, as before.
+                ...(reactors?.[other.id]
+                  ? {
+                      feet: feetForHost(reactors[other.id].feet, zoneFeet),
+                      unseen: new Set(reactors[other.id].unseen),
+                      foes: handTargets(t, encounter.enemies, sheets, other.id, undefined, encounter.sides),
+                    }
+                  : {}),
               })),
               hits ?? [],
               sheets,
@@ -370,7 +388,7 @@ function HandInner({
             t,
           )
         : [],
-    [sheet, hits, sheets, meUserId, multiCharacter, encounter, floorName, companionsReact, runsTable, reactionsSent, t],
+    [sheet, hits, sheets, meUserId, multiCharacter, encounter, floorName, companionsReact, runsTable, reactionsSent, reactors, zoneFeet, t],
   );
   // The allies Sleep or Hypnotic Pattern holds, for the Wake card: only from
   // a host that resolves it (src/lib/capabilities.ts shakeAwake), with the
@@ -419,6 +437,7 @@ function HandInner({
   // Magic ammunition on a weapon's card: a host that does not read the pick
   // would fire ordinary arrows, so the card does not offer it there.
   const magicAmmo = hostOffers(capabilities, "magicAmmo");
+  const flurryAims = hostOffers(capabilities, "flurryAims");
   const cubeStorms = hostOffers(capabilities, "cubeStorms");
   // A host whose Flame Tongue always burns has no word to light it by.
   const kindles = hostOffers(capabilities, "kindledWeapons");
@@ -445,7 +464,7 @@ function HandInner({
     }
     const answering = turnAnswering ? turnAnsweringLine(t) : null;
     return answering ? dealt.map((card) => (card.intent.card === "basic" && card.intent.action === "end-turn" ? { ...card, disabled: answering } : card)) : dealt;
-  }, [sheet, turn, reactions, othersReactions, reactionsOnly, spells, trackAmmo, gear, blasts, summons, items, magicAmmo, cubeStorms, kindles, waiting, board, meUserId, turnHeld, turnAnswering, squareLight, t, locale]);
+  }, [sheet, turn, reactions, othersReactions, reactionsOnly, spells, trackAmmo, gear, blasts, summons, items, magicAmmo, flurryAims, cubeStorms, kindles, waiting, board, meUserId, turnHeld, turnAnswering, squareLight, t, locale]);
 
   // Cards that spend one thing (spell slots, ki, superiority dice, gear, the
   // basic actions) gather under one card each (issue 528, hand-groups.ts).
@@ -535,7 +554,7 @@ function HandInner({
   const deadTargets = useMemo(() => deadAllyTargets(sheets, sheet?.id, encounter.sides), [sheets, sheet?.id, encounter.sides]);
   // A redirect's creature may be friend or foe, the acting hero too when the
   // card is another hero's (reactionPicks leaves out the holder and the attacker).
-  const redirects = picked?.pickWithin !== undefined;
+  const redirects = picked?.pickWithin !== undefined || picked?.pickOf !== undefined;
   const pickable = useMemo(() => (redirects ? [...enemyTargets, ...partyTargets] : enemyTargets), [redirects, enemyTargets, partyTargets]);
 
   // A tap on the board while a card is raised arrives as the HUD's own
@@ -904,11 +923,16 @@ function HandInner({
       setRiderIds([]);
       // The board's sentence has done its work as the pick; it is not sent twice.
       if (boardName) setInput("");
+      // At once, not at React's next chance: on a device busy past the whole
+      // beat both timers are due together, and the end of it would still read
+      // this card's group as open and leave the drawer out.
       window.setTimeout(() => {
-        clearAim();
-        // A card played from a group goes home with it: End turn and the
-        // attacks are in the main hand.
-        setOpenGroupId(null);
+        flushSync(() => {
+          clearAim();
+          // A card played from a group goes home with it: End turn and the
+          // attacks are in the main hand.
+          setOpenGroupId(null);
+        });
       }, LEFT_MS);
       // A second card played inside the first one's beat takes the stage over.
       window.clearTimeout(playedTimer.current);
@@ -981,7 +1005,7 @@ function HandInner({
   }, [campaignId, sheet?.id, signature]);
 
   useEffect(() => {
-    window.dispatchEvent(new CustomEvent(HAND_BOARD_STATUS_EVENT, { detail: { campaignId, sending: sending && !boardSwap, notice: notice || (waiting ? t("Waiting for the DM to resolve {name}.", { name: waiting.name }) : ""), panel: nativePanel, signature: nativeSignature } }));
+    window.dispatchEvent(new CustomEvent(HAND_BOARD_STATUS_EVENT, { detail: { campaignId, sending: sending && !boardSwap, notice: notice || (waiting ? t("Waiting for the GM to resolve {name}.", { name: waiting.name }) : ""), panel: nativePanel, signature: nativeSignature } }));
   }, [campaignId, sending, boardSwap, notice, waiting, nativePanel, nativeSignature, t]);
 
   useEffect(() => {

@@ -58,6 +58,9 @@ import { swallowWalk } from "@/lib/dm/swallow";
 import { beginHeldTurnOf, enemiesAhead, heldTurnLine } from "@/lib/dm/held-turn";
 import { heldMoveLine } from "@/lib/dm/turn-hold";
 import { turnAllSpent } from "@/lib/dm/turn-spent";
+import { settleBoard } from "@/lib/dm/board-settle";
+import { movePet } from "@/lib/dm/pet-walk";
+import { petRefParts } from "@/lib/battlemap/pet-ref";
 import { endOwnTurn } from "@/lib/dm/encounter-tools";
 import { requestDmTurn } from "@/lib/dm/loop";
 
@@ -96,7 +99,51 @@ const moveSchema = z.object({
   // A careful walk at half speed, every square doubled: through caltrops or
   // ball bearings it asks no save (src/lib/battlemap/zones-gear.ts).
   careful: z.boolean().optional(),
+  // The character's own pet instead of them, by its token's ref
+  // (src/lib/dm/pet-walk.ts movePet): it walks on their turn, at its speed.
+  pet: z.string().max(200).optional(),
 });
+
+// The player's familiar or companion sent to a square: what movePet says, with
+// the walk kept for Undo when nothing answered it, as their own is.
+function sendPet(
+  t: ReturnType<typeof requestT>,
+  campaign: NonNullable<ReturnType<typeof getCampaignById>>,
+  context: Exclude<Awaited<ReturnType<typeof requireMember>>, Response>,
+  encounter: NonNullable<ReturnType<typeof getActiveBoard>>,
+  map: NonNullable<ReturnType<typeof getBattleMapForEncounter>>,
+  sheet: { id: string },
+  pet: string,
+  to: { x: number; y: number },
+): Response {
+  const look = () => buildPlayerMapView(campaign.id, context.user.id, { enemyNumbers: capsFor(context).enemyNumbers });
+  const token = petRefParts(pet)?.ownerId === sheet.id ? listTokens(map.id).find((entry) => entry.refId === pet) : undefined;
+  const before = sightOf(look());
+  const sent = token ? movePet(campaign, encounter, map, { token: token.id, x: to.x, y: to.y }) : null;
+  if (!token || !sent) {
+    return Response.json({ error: t("That creature is not on this board, or is not yours to send.") }, { status: 404 });
+  }
+  if (typeof sent.error === "string") {
+    return Response.json({ error: sent.error }, { status: 409 });
+  }
+  const met = [...(Array.isArray(sent.onTheWay) ? (sent.onTheWay as string[]) : []), ...settleDrops(campaign)];
+  const went = settleBoard(campaign.id);
+  met.push(...went.notes);
+  const view = look();
+  const live = getActiveBoard(campaign.id);
+  if (encounter.kind !== "scene" && live?.id === encounter.id) {
+    if (met.length || revealedSince(before, view)) {
+      forgetMoves(encounter.id);
+    } else {
+      const feet = stepFeet((listTokens(map.id).find((entry) => entry.id === token.id)?.movedThisRound ?? token.movedThisRound) - token.movedThisRound);
+      keepMove(encounter.id, { sheetId: sheet.id, tokenId: token.id, from: { x: token.x, y: token.y }, movedBefore: token.movedThisRound, carried: went.moved, stood: null, feet, state: boardState(live, map.id, sheet.id) });
+      if (view) {
+        view.undoMove = { feet };
+      }
+    }
+  }
+  return Response.json({ view, ...(met.length ? { zoneEffects: met } : {}) });
+}
 
 // A player moves their own token. Server-authoritative: walls, occupancy,
 // and the turn's remaining speed budget are enforced here, and moving is
@@ -208,6 +255,9 @@ export async function POST(
   if (!parsed.success || parsed.data.x >= map.width || parsed.data.y >= map.height) {
     return Response.json({ error: t("Invalid destination.") }, { status: 400 });
   }
+  if (parsed.data.pet && campaign) {
+    return sendPet(t, campaign, context, encounter, map, sheet, parsed.data.pet, parsed.data);
+  }
   // Where the walk is headed; an unseen wall on the way stops it short.
   let { x, y } = parsed.data;
   // An answer still waiting on the reaction to a hit lands before the walk
@@ -304,11 +354,12 @@ export async function POST(
     if ("error" in leap) {
       return Response.json({ error: leap.error }, { status: leap.status });
     }
+    const followed = settleBoard(campaignId);
     const leapt = buildPlayerMapView(campaignId, user.id, { enemyNumbers: capsFor(context).enemyNumbers });
     settle(
       leapt,
-      leap.lasting || leap.opportunity.notes.length > 0 || leap.zoneEffects.length > 0 || Boolean(leap.opportunity.downedAt),
-      { from: { x: token.x, y: token.y }, movedBefore: token.movedThisRound, carried: [], stood: null, feet: leap.jump.feet },
+      leap.lasting || leap.opportunity.notes.length > 0 || leap.zoneEffects.length > 0 || followed.notes.length > 0 || Boolean(leap.opportunity.downedAt),
+      { from: { x: token.x, y: token.y }, movedBefore: token.movedThisRound, carried: followed.moved, stood: null, feet: leap.jump.feet },
     );
     const over = endSpentTurn();
     return Response.json({
@@ -316,7 +367,7 @@ export async function POST(
       ...(over ? { turnEnded: true } : {}),
       jump: leap.jump,
       ...(leap.opportunity.notes.length ? { opportunityAttacks: leap.opportunity.notes } : {}),
-      ...(leap.zoneEffects.length ? { zoneEffects: leap.zoneEffects } : {}),
+      ...(leap.zoneEffects.length + followed.notes.length ? { zoneEffects: [...leap.zoneEffects, ...followed.notes] } : {}),
     });
   }
   // The ground the party knows (src/lib/battlemap/unseen.ts): the walk is
@@ -568,13 +619,16 @@ export async function POST(
     }
   }
   const fell = campaign ? settleDrops(campaign) : [];
-  zoneEffects.push(...dragged, ...fell);
+  // Their pets walk after them (src/lib/dm/pet-walk.ts), and what those drew
+  // stands as what the walk itself drew does.
+  const followed = settleBoard(campaignId);
+  zoneEffects.push(...dragged, ...fell, ...followed.notes);
   // Fresh self view in the response saves the mover a follow-up fetch.
   const view = buildPlayerMapView(campaignId, user.id, { enemyNumbers: capsFor(context).enemyNumbers });
   settle(view, unsaddled || opportunity.notes.length > 0 || zoneEffects.length > 0 || letGo.length > 0 || Boolean(opportunity.downedAt) || Boolean(truth?.felt.length), {
     from,
     movedBefore: token.movedThisRound,
-    carried: carried.map((entry) => ({ tokenId: entry.token.id, from: { x: entry.token.x, y: entry.token.y }, movedThisRound: entry.token.movedThisRound })),
+    carried: [...carried.map((entry) => ({ tokenId: entry.token.id, from: { x: entry.token.x, y: entry.token.y }, movedThisRound: entry.token.movedThisRound })), ...followed.moved],
     stood: stands ? { conditions: sheet.conditions, conditionMeta: sheet.conditionMeta } : null,
     feet: stepFeet(spend),
   });

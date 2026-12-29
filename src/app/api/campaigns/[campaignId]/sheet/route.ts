@@ -39,7 +39,8 @@ import {
   patchSheet,
 } from "@/lib/db/sheets";
 import { queueLibraryPortrait } from "@/lib/portrait";
-import { createSheetSchema, patchSheetSchema } from "@/lib/schemas/sheet";
+import { createSheetSchema, fullPatchSheetSchema, patchSheetSchema } from "@/lib/schemas/sheet";
+import { ignoredField, unreadFields } from "@/lib/schemas/unread-fields-logic";
 import {
   classGrantsFor,
   featFactsFor,
@@ -58,6 +59,10 @@ import { openJoinerBonds } from "@/lib/dm/party-bonds";
 import { afterLevelUp } from "@/lib/dm/level-up-followers";
 import { correctSheet } from "@/lib/dm/sheet-correction";
 import { requestProblem } from "@/lib/schemas/request-problem-logic";
+
+// What a stored sheet's row holds that no edit writes: an app that sends a
+// whole sheet back sends these with it.
+const ROW_FIELDS = ["id", "userId", "campaignId", "libraryCharacterId", "isCompanion", "companionKind", "personality", "createdAt", "updatedAt"];
 
 const fromLibrarySchema = z.object({
   libraryCharacterId: z.string().min(1),
@@ -654,7 +659,20 @@ export async function PATCH(
       { status: 403 },
     );
   }
-  if (!levelingUp && patchedKeys.some((key) => !cosmeticKeys.has(key))) {
+  // Fields this door did not read: a sheet's own that a player never writes
+  // (dropped, as ever, and named in the answer), and ones no sheet has.
+  const unread = unreadFields(body, [...Object.keys(patchSheetSchema.shape), "characterId", "sheetId", "reason"]);
+  const statSent = unread.some((field) => field in fullPatchSheetSchema.shape);
+  if (!patchedKeys.length && unread.length && !statSent && !ROW_FIELDS.some((field) => unread.includes(field))) {
+    if (typeof body.characterId === "string" && steersStory(context) && !companionPortrait) {
+      return correctSheet(context, sheet, body, t);
+    }
+    return Response.json(
+      { error: t("No sheet has a field called {fields}, so nothing was changed. The fields are: {known}.", { fields: unread.join(", "), known: [...cosmeticKeys].join(", ") }) },
+      { status: 400 },
+    );
+  }
+  if (!levelingUp && (patchedKeys.some((key) => !cosmeticKeys.has(key)) || (statSent && typeof body.characterId === "string" && steersStory(context) && !companionPortrait))) {
     // Whoever runs the story corrects their own hero as they correct
     // anyone's, by naming it: the request the refusal below describes. With
     // no characterId the request is a player's own and held to a player's
@@ -718,6 +736,7 @@ export async function PATCH(
     return Response.json({
       sheet: leveled,
       hpGained: built.hpGained,
+      ...ignoredField(unread),
       ...(built.rolled ? { rolled: built.rolled } : {}),
     });
   }
@@ -741,5 +760,5 @@ export async function PATCH(
   }
   publishPersisted(campaignId, "sheet_updated", { sheet: updated });
 
-  return Response.json({ sheet: updated });
+  return Response.json({ sheet: updated, ...ignoredField(unread) });
 }

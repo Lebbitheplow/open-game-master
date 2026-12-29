@@ -146,6 +146,60 @@ await test("A partOf naming the place the party set out from, for a place half a
   assert.ok(ford && ford.x < mill.x - 6, `a day west of Millbrook: ${JSON.stringify(mill)} -> ${JSON.stringify(ford)}`);
 });
 
+// The run of 2026-12-28 (#80) filed a desert under the road that crossed it,
+// and the city it set out from under the desert.
+await test("A road holds no place, a bare name holds no desert, and open country holds no city; each stands on its own", async () => {
+  const waste = await ai.invoke("move_party", { ...quiet, name: "The Glass Waste", scene: "desert", partOf: "The Dusk-Road", distance: "nearby", direction: "east" });
+  assert.equal(waste.ok, true, waste.error);
+  assert.match(waste.result.note, /partOf was not applied: The Dusk-Road is a road, which leads past places and holds none, so The Glass Waste is a place of its own/);
+  assert.equal(named("The Dusk-Road"), null, "no place was made of the road");
+  assert.equal(named("The Glass Waste").parentName, null);
+  const foot = await ai.invoke("move_party", { ...quiet, name: "The Foot of the Second Lamp", scene: "ruins", partOf: "The Dusk-Road" });
+  assert.match(foot.result.note, /partOf was not applied/);
+  const cistern = await ai.invoke("move_party", { ...quiet, name: "The Halfway Cistern", scene: "ruins", partOf: "The Glass Waste" });
+  assert.doesNotMatch(cistern.result.note, /partOf was not applied/, "a ruin may lie in the desert");
+  const city = await ai.invoke("move_party", { ...quiet, name: "Veydra", scene: "city", partOf: "The Glass Waste", distance: "three days", direction: "west" });
+  assert.match(city.result.note, /partOf was not applied/);
+  assert.ok(!named("Veydra").parentName);
+  const orchard = await ai.invoke("move_party", { ...quiet, name: "The Halloway Orchard", scene: "plains", partOf: "Veydra", distance: "nearby" });
+  assert.equal(named("The Halloway Orchard").parentName, "Veydra", orchard.result.note);
+  const moor = await ai.invoke("move_party", { ...quiet, name: "The Long Moor", scene: "plains", partOf: "Kestrel March" });
+  assert.match(moor.result.note, /partOf was not applied: Kestrel March is no land that open country lies inside/);
+});
+
+await test("A road is known by its name in the table's languages, and a street of a town still holds its houses", async () => {
+  const { asTheyLie, cannotHold, isRoadName } = await import("../src/lib/overworld/filing-logic.ts");
+  for (const name of ["The Dusk-Road", "Dusk Road", "The Road to Veydra", "Die Dämmerstraße", "Handelsweg", "La Route du Sel", "Camino Real", "Strada Vecchia", "Старая дорога"]) {
+    assert.equal(isRoadName(name), true, name);
+  }
+  for (const name of ["The Roadside Inn", "Crossroads", "The Road House", "Veydra", "Norwegen", "Broadmoor", "The Inn on the Road", "Gasthof am Weg"]) {
+    assert.equal(isRoadName(name), false, name);
+  }
+  const inn = { kind: "tavern" };
+  assert.equal(cannotHold({ name: "Tanner's Road", kind: null }, inn, { under: { kind: "city" }, parts: [] }), null);
+  assert.equal(cannotHold({ name: "Tanner's Road", kind: null }, inn, { under: null, parts: [] }), "road");
+  // A world filed before the rule reads as it lies; a wood under a town stays.
+  const place = (id, name, parentName, bed) => ({ id, name, parentName, ambience: bed ? { bed } : null });
+  const old = [
+    place("r", "The Dusk-Road", null, ""),
+    place("w", "The Glass Waste", "The Dusk-Road", "desert"),
+    place("v", "Veydra", "The Glass Waste", "city"),
+    place("c", "The Halfway Cistern", "The Glass Waste", "ruins"),
+    place("m", "Millbrook", null, ""),
+    place("g", "Millbrook Woods", "Millbrook", "forest"),
+  ];
+  assert.deepEqual(asTheyLie(old).map((one) => one.parentName || null), [null, null, null, "The Glass Waste", null, "Millbrook"]);
+});
+
+await test("The city a road once held is not underfoot when the party stands far off in the desert", async () => {
+  const { setLocationParent } = await import("../src/lib/db/locations.ts");
+  const { partyIsAt } = await import("../src/lib/world/place-changes.ts");
+  assert.ok(!("error" in setLocationParent(world.campaignId, named("Veydra").id, "The Glass Waste")), "the GM may still file it by hand");
+  await ai.invoke("move_party", { ...quiet, name: "The Halfway Cistern" });
+  assert.equal(partyIsAt(world.campaignId, named("The Glass Waste")), true);
+  assert.equal(partyIsAt(world.campaignId, named("Veydra")), false);
+});
+
 await test("partOf does not tick a step by itself: entering any room of the vault is not reaching its inner sanctum", () => {
   const signal = signalFromToolCall("move_party", JSON.stringify({ name: "Hollowroot Vault Entrance Passage", partOf: "Hollowroot Vault" }));
   assert.deepEqual(signal, { kind: "place", names: ["Hollowroot Vault Entrance Passage"] });

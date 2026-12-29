@@ -36,7 +36,7 @@ const SKIP = {
   "Storm of Vengeance": "a 360-foot storm over both casters (as Earthquake)",
   Banishment: "the first casting takes the foe off the board: the second has nothing to target",
   Maze: "as Banishment",
-  "Otiluke's Resilient Sphere": "the first casting encloses the foe: nothing reaches it for the second",
+  "Resilient Sphere": "the first casting encloses the foe: nothing reaches it for the second",
   "Sleet Storm": "lays only prone, which no spell's ending takes back (a creature knocked down stands up itself)",
 };
 

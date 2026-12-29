@@ -13,11 +13,31 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { Encounter, EncounterEnemy } from "@/lib/db/encounters";
 import { acWithEffects, enemyAcWithEffects } from "@/lib/dm/ac-effects";
 import { spotOf } from "@/lib/dm/board-reach";
-import type { Combatant } from "@/lib/dm/combatant";
+import { getSheetById } from "@/lib/db/sheets";
+import { hiddenNow } from "@/lib/dm/board-hidden";
+import { otherSide } from "@/lib/dm/combat-sides-logic";
+import { sideOf, standingOn, type Combatant } from "@/lib/dm/combatant";
+import { settleFinding } from "@/lib/dm/enemy-found";
 import { reachesThisTurn } from "@/lib/dm/enemy-approach";
 import { enemyAttackProfile } from "@/lib/dm/enemy-profile";
 import { rankAims, type RankedAim } from "@/lib/dm/intent";
+import { keepsAside } from "@/lib/dm/legendary-logic";
 import { aimHold, unseenAim, walkTiles, witsIn } from "@/lib/dm/wits";
+
+// Whom a creature may strike outside a turn of its own (a legendary attack the
+// server spends, the rays left of a casting): those standing against it that
+// its side has found, a hero read fresh.
+export function aimableFoes(campaign: Campaign, encounter: Encounter, enemy: EncounterEnemy): Combatant[] {
+  const hidden = hiddenNow(encounter.id);
+  return standingOn(campaign.id, encounter, otherSide(sideOf(encounter, "enemy", enemy.id, enemy))).flatMap((foe): Combatant[] => {
+    if (foe.kind !== "sheet") {
+      return foe.side === "foe" && hidden.has(foe.id) ? [] : [foe];
+    }
+    // A hero its side has not found is not the server's to pick (enemy-found.ts).
+    const sheet = settleFinding(campaign, encounter, enemy, foe.sheet).found ? getSheetById(foe.id) : null;
+    return sheet ? [{ ...foe, sheet }] : [];
+  });
+}
 
 // `foes`: who it may go for, already narrowed to those standing against it
 // that its side has found (enemy-found.ts settleFinding), each read fresh.
@@ -34,6 +54,7 @@ export function rankFoes(campaign: Campaign, encounter: Encounter, enemy: Encoun
         id: foe.id,
         at: token ? spotOf(token) : null,
         ...aimHold(enemy, foe.kind === "sheet" ? foe.sheet : foe.enemy),
+        aside: keepsAside(encounter, foe.id),
         unseen: unseenAim(foe.kind, sheet ? foe.sheet.conditions : foe.enemy.conditions),
         hp: sheet ? foe.sheet.currentHp : foe.enemy.currentHp,
         maxHp: sheet ? foe.sheet.maxHp : foe.enemy.maxHp,

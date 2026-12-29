@@ -223,7 +223,7 @@ export function ModelChoiceField(props: ModelChoiceProps) {
       {chosen ? (
         <p className={cn("mt-1 text-[11px] leading-4", modelTone(chosen))}>{modelLine(t, chosen)}</p>
       ) : value && choices && !loading ? (
-        <p className="mt-1 text-[11px] leading-4 text-stone-500">{t("Not in the catalog; ODM will try it as typed.")}</p>
+        <p className="mt-1 text-[11px] leading-4 text-stone-500">{t("Not in the catalog; Open Game Master will try it as typed.")}</p>
       ) : null}
       {unfit.length && !revealUnfit ? (
         <p className="mt-1 text-[11px] leading-4 text-stone-500">

@@ -69,8 +69,11 @@ const feetFrom = (who) => {
   const ids = [...world.enemies().map((enemy) => enemy.id), ...world.sheets().map((sheet) => sheet.id)];
   return Object.fromEntries(ids.filter((id) => id !== who.id && kit.token(id)).map((id) => [id, tilesApart(me, kit.token(id)) * 5]));
 };
-const card = (name, who = rogue, feet = feetFrom(who), offered = foes()) => {
-  const found = reactionCards(world.sheet(who.id), { ...FRESH_TURN, myTurn: false }, hits(), world.sheets(), "you", feet, [], offered).find((entry) => entry.name === name);
+// An older host says nothing of whom the blow may turn onto (turnsOnto), and
+// the Hand goes by the distances.
+const olderHits = () => hits().map(({ turnsOnto: _absent, ...hit }) => hit);
+const card = (name, who = rogue, feet = feetFrom(who), offered = foes(), open = hits()) => {
+  const found = reactionCards(world.sheet(who.id), { ...FRESH_TURN, myTurn: false }, open, world.sheets(), "you", feet, [], offered).find((entry) => entry.name === name);
   assert.ok(found, `${name} is offered`);
   return found;
 };
@@ -91,30 +94,40 @@ await test("The card asks for a creature: the hit fixes no aim, and it is open w
   assert.equal(reactionAim(held, hits(), rogue.id, world.sheets()), null);
 });
 
-await test("The picker offers the creatures beside the holder, friend or foe, not the attacker, and none farther off.", async () => {
+await test("The picker offers the creatures that give cover, friend or foe, and each one offered is one the server takes.", async () => {
   const { archer, between, aside } = await shot();
-  kit.place(friend.id, 6, 5);
+  kit.place(friend.id, 5, 6);
   await strike(archer);
-  const party = [{ id: friend.id, name: friend.name }];
-  const picks = reactionPicks(card("Misdirection", rogue, feetFrom(rogue), [...foes(), ...party]), [...foes(), ...party], feetFrom(rogue));
-  assert.deepEqual(picks.map((entry) => entry.id).sort(), [between.id, aside.id, friend.id].sort());
+  const everyone = [...foes(), { id: friend.id, name: friend.name }, { id: rogue.id, name: rogue.name }];
+  const picks = reactionPicks(card("Misdirection", rogue, feetFrom(rogue), everyone), everyone, feetFrom(rogue)).map((entry) => entry.id);
+  assert.deepEqual(picks.sort(), [between.id, friend.id].sort(), "one out of the line, the attacker or the rogue is offered");
+  assert.equal(picks.includes(aside.id), false);
   kit.place(friend.id, 14, 14);
 });
 
-await test("The holder is never offered as their own creature, though the hero acting for another's card is.", async () => {
-  const { archer, between } = await shot();
+await test("On an older host the picker offers the creatures beside the holder, not the attacker or the holder, and none farther off.", async () => {
+  const { archer, between, aside } = await shot();
+  kit.place(friend.id, 6, 5);
   await strike(archer);
-  const held = card("Misdirection");
-  const chips = [{ id: between.id }, { id: rogue.id }, { id: friend.id }];
-  assert.deepEqual(reactionPicks(held, chips).map((chip) => chip.id), [between.id, friend.id]);
+  const everyone = [...foes(), { id: friend.id, name: friend.name }, { id: rogue.id, name: rogue.name }];
+  const held = card("Misdirection", rogue, feetFrom(rogue), everyone, olderHits());
+  assert.deepEqual(reactionPicks(held, everyone, feetFrom(rogue)).map((entry) => entry.id).sort(), [between.id, aside.id, friend.id].sort());
+  kit.place(friend.id, 14, 14);
 });
 
 await test("Other cards' pickers are untouched.", async () => {
   const { archer } = await shot();
   await strike(archer);
   const held = card("Misdirection");
-  const { pickWithin: _dropped, ...plain } = held;
+  const { pickWithin: _dropped, pickOf: _too, ...plain } = held;
   assert.equal(reactionPicks(plain, foes(), feetFrom(rogue)).length, 3);
+});
+
+await test("Beside the rogue but out of the line: nobody gives cover, and the card is shut before it is played.", async () => {
+  const { archer, between } = await shot();
+  kit.place(between.id, 5, 14);
+  await strike(archer);
+  assert.match(card("Misdirection").disabled ?? "", /no other creature/i);
 });
 
 await test("Nobody else beside the holder: the card is shut and says why.", async () => {
@@ -132,15 +145,15 @@ await test("Only a creature the Hand offers keeps the card open: a token that is
   await strike(archer);
   const feet = { ...feetFrom(rogue), "npc:barrel": 5, turncoat: 5 };
   assert.match(card("Misdirection", rogue, feet).disabled ?? "", /no other creature/i, "an NPC token is nobody to pick");
-  const held = card("Misdirection", rogue, feet, [...foes(), { id: "turncoat", name: "Turncoat" }]);
+  const held = card("Misdirection", rogue, feet, [...foes(), { id: "turncoat", name: "Turncoat" }], olderHits());
   assert.equal(held.disabled, null, "a character fighting for the foes can take it");
   assert.deepEqual(reactionPicks(held, [{ id: "turncoat", name: "Turncoat" }], feet).map((foe) => foe.id), ["turncoat"]);
 });
 
-await test("With no distances for this holder, the card is open and every creature but the attacker is offered, for the engine to judge.", async () => {
+await test("With no distances for this holder, from an older host, the card is open and every creature but the attacker is offered, for the engine to judge.", async () => {
   const { archer, between, aside } = await shot();
   await strike(archer);
-  const held = reactionCards(world.sheet(rogue.id), { ...FRESH_TURN, myTurn: false }, hits(), world.sheets()).find((entry) => entry.name === "Misdirection");
+  const held = reactionCards(world.sheet(rogue.id), { ...FRESH_TURN, myTurn: false }, olderHits(), world.sheets()).find((entry) => entry.name === "Misdirection");
   assert.equal(held.disabled, null);
   assert.deepEqual(reactionPicks(held, foes()).map((foe) => foe.id).sort(), [between.id, aside.id].sort());
 });

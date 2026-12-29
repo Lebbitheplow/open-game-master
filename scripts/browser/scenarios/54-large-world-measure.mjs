@@ -122,7 +122,7 @@ export default {
         // The web: opened, drawn and settled.
         const graphStarted = Date.now();
         await page.locator('[data-tour="world-view-web"]').locator("visible=true").first().click();
-        const svg = page.getByRole("img", { name: /of the world$/ }).locator("visible=true");
+        const svg = page.getByRole("group", { name: /of the world$/ }).locator("visible=true");
         const drawn = await svg.waitFor({ timeout: 180_000 }).then(() => true, () => false);
         result.graphMs = drawn ? Date.now() - graphStarted : "not drawn in 180 s";
         result.graphNodes = drawn ? await svg.locator("g.wf-node-body").count() : 0;

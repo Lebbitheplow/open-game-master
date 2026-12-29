@@ -16,6 +16,7 @@
 // its own dispatcher, which this module must not import.
 
 import { z } from "zod";
+import { fightOverRefusal } from "@/lib/dm/cast-foes-scene";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy, patchEnemyHp, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
@@ -25,6 +26,7 @@ import { tieToTurn } from "@/lib/dm/turn-tie";
 import { resolveEnemyRef, unknownEnemyRef } from "@/lib/dm/enemy-damage";
 import { conditionEffectsFor } from "@/lib/srd/condition-effects";
 import { textKey } from "@/lib/language/text-logic";
+import { ADVANTAGE_FIELD } from "@/lib/dm/roll-args";
 import { resolveCombatant } from "@/lib/dm/combatant";
 import { enemyHpCap, findMonsterSpell } from "@/lib/dm/monster-abilities";
 import { legendaryProfile } from "@/lib/dm/legendary-logic";
@@ -45,6 +47,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { swallowCover } from "@/lib/dm/swallow";
 import { actionUsed, dieParts, dieSaid, foeTarget, ownDieParts, sheetTarget } from "@/lib/roll-parts";
+import { spellNamesOf } from "@/lib/srd/spell-facts";
 
 export type Dispatch = (name: string, args: Record<string, unknown>) => Promise<ToolResult>;
 
@@ -61,7 +64,7 @@ const playSchema = z.object({
   x: z.coerce.number().int().min(0).max(200).optional(),
   y: z.coerce.number().int().min(0).max(200).optional(),
   spell: z.string().trim().max(80).optional(),
-  advantage: z.enum(["none", "advantage", "disadvantage"]).optional(),
+  advantage: ADVANTAGE_FIELD,
 });
 
 type PlayArgs = z.infer<typeof playSchema>;
@@ -148,7 +151,7 @@ function refusalBefore(encounter: Encounter, enemy: EncounterEnemy, option: stri
       return `${step.ability} reaches at most ${step.most} creature${step.most === 1 ? "" : "s"}.`;
     }
     if (step.kind === "spell" && args.spell) {
-      const listed = findMonsterSpell(enemy.stats.spellcasting, args.spell);
+      const listed = findMonsterSpell(enemy.stats.spellcasting, spellNamesOf(args.spell));
       if (step.cantrip && listed && listed.level !== 0) {
         return `${option} casts a cantrip, and ${listed.name} is a level ${listed.level} spell.`;
       }
@@ -436,7 +439,7 @@ export async function playLegendaryAction(campaign: Campaign, turn: DmTurn, rawA
   }
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: legendary actions are taken only in a fight.", retry: true };
+    return fightOverRefusal(campaign.id) ?? { error: "No active encounter: legendary actions are taken only in a fight.", retry: true };
   }
   const enemy = resolveEnemyRef(encounter.id, args.enemyId);
   if (!enemy) {

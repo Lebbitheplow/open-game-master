@@ -160,8 +160,12 @@ await test("a filled clock changes its place, held by the clock's own faction", 
 await test("arriving in a town hears its news and the latest from elsewhere, with one chronicle line", () => {
   const before = listMessages(table.id).length;
   const arrived = upsertCurrentLocation({ campaignId: table.id, name: "Fairhaven" });
-  const heard = hearNewsOnArrival(getCampaignById(table.id), arrived, millbrook.id);
-  assert.ok(heard.length >= 2, `heard ${heard.length}`);
+  const { news: heard, seen } = hearNewsOnArrival(getCampaignById(table.id), arrived, millbrook.id);
+  assert.ok(heard.length >= 1, `heard ${heard.length}`);
+  // What became of the town itself is before their eyes, no word brought.
+  assert.equal(seen.length, 1, JSON.stringify(seen));
+  assert.match(seen[0], /Fairhaven/);
+  assert.ok(!heard.includes(seen[0]), "the town they stand in was told as news");
   // What was heard comes back in the News's own words, for move_party's
   // result to hand the storyteller once.
   assert.ok(heard.every((line) => !/^Off-screen/i.test(line)), heard.join(" | "));
@@ -174,22 +178,24 @@ await test("arriving in a town hears its news and the latest from elsewhere, wit
   const lines = listMessages(table.id).slice(before).map((message) => message.content);
   // The line tells the news it counts (the run of 2026-12-26 read "3 pieces
   // of news" eleven times and not one piece).
-  const line = lines.find((entry) => /^Word reaches you in Fairhaven, \d+ pieces of news: /.test(entry));
+  const line = lines.find((entry) => /^Word reaches you in Fairhaven(, \d+ pieces of news)?: /.test(entry));
   assert.ok(line, JSON.stringify(lines));
   assert.ok(heard.every((piece) => line.includes(piece)), line);
   // A walk inside the same town is no arrival.
   const inn = upsertCurrentLocation({ campaignId: table.id, name: "Fairhaven Inn" });
   getDatabase().prepare(`UPDATE locations SET parent_name = 'Fairhaven' WHERE id = ?`).run(inn.id);
-  assert.deepEqual(hearNewsOnArrival(getCampaignById(table.id), inn, arrived.id), []);
+  assert.deepEqual(hearNewsOnArrival(getCampaignById(table.id), inn, arrived.id), { news: [], seen: [] });
 });
 
-await test("arriving in the wild hears what happened there but no news from elsewhere", () => {
+await test("arriving in the wild sees what happened there and hears no news from elsewhere", () => {
   const ruins = insertKnownLocation({ campaignId: table.id, name: "Old Watchtower" });
   setLocationLinks(ruins.id, { ambience: { bed: "ruins", music: "" } });
   changePlace(table.id, { locationId: ruins.id, kind: "abandoned", by: "gm" });
   changePlace(table.id, { locationId: millbrook.id, kind: "besieged", faction: ironHand.id, by: "gm" });
   const arrived = upsertCurrentLocation({ campaignId: table.id, name: "Old Watchtower" });
-  assert.equal(hearNewsOnArrival(getCampaignById(table.id), arrived, fairhaven.id).length, 1);
+  const { news, seen } = hearNewsOnArrival(getCampaignById(table.id), arrived, fairhaven.id);
+  assert.deepEqual([news.length, seen.length], [0, 1]);
+  assert.equal(getPlaceRecord(table.id, ruins.id).state.heard, true);
   assert.equal(getPlaceRecord(table.id, millbrook.id).state.heard, false);
 });
 

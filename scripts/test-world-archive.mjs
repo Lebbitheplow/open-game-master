@@ -277,6 +277,73 @@ await test("an import checks first, then swaps the world in and signs its owner 
   assert.equal(fs.existsSync(path.join(world.worldTransferDir(), "import-back.tar.gz")), false, "the staged file is gone");
 });
 
+await test("an app closed at any point of the swap opens the world it had, whole", async () => {
+  asAdmin();
+  await post({ action: "export" });
+  const packed = (await settled()).export.name;
+  fs.copyFileSync(path.join(world.worldTransferDir(), packed), path.join(dir, "kept.tar.gz"));
+  createCampaign(owner.id, { title: "Played since", ...settings });
+  put(media("uploads", "since.png"), randomBytes(100));
+  put(packs("since.json"), JSON.stringify({ ...saltmarch, id: "since" }));
+  const titles = () => getDatabase().prepare(`SELECT title FROM campaigns ORDER BY title`).all().map((row) => row.title);
+
+  const real = { rename: fs.promises.rename, cp: fs.promises.cp };
+  const crash = async (at, crossing) => {
+    const name = `import-crash-${at}-${crossing ? "x" : "s"}.tar.gz`;
+    fs.copyFileSync(path.join(dir, "kept.tar.gz"), path.join(world.worldTransferDir(), name));
+    await post({ action: "check", name });
+    assert.equal((await settled()).error, "");
+    let taken = 0;
+    let died;
+    const dead = new Promise((resolve) => (died = resolve));
+    // The app is gone: the call never comes back, and nothing after it runs.
+    const never = () => {
+      died("closed");
+      return new Promise(() => undefined);
+    };
+    fs.promises.rename = async (from, to) => {
+      // Between two file systems a rename is refused, and only the copy beside
+      // its place is moved into it.
+      if (crossing && !String(from).endsWith(".partial")) throw Object.assign(new Error("another device"), { code: "EXDEV" });
+      if (!crossing && (taken += 1) === at) return never();
+      return real.rename(from, to);
+    };
+    fs.promises.cp = async (from, to, options) => {
+      if ((taken += 1) !== at) return real.cp(from, to, options);
+      fs.writeFileSync(to, "half of it");
+      return never();
+    };
+    const ended = await Promise.race([dead, post({ action: "commit", name, ownerPassword: "p".repeat(32) }).then(() => "done")]);
+    Object.assign(fs.promises, real);
+    return ended;
+  };
+  for (const crossing of [false, true]) {
+    let at = 1;
+    for (; ; at += 1) {
+      assert.ok(at < 30, "the swap ends");
+      if ((await crash(at, crossing)) === "done") break;
+      // The next start (src/instrumentation.ts).
+      leaveMaintenance();
+      assert.equal(await world.undoUnfinishedSwap(), true, `step ${at}`);
+      await world.clearTransferLeftovers();
+      worlds.resetWorldPackCache();
+      assert.deepEqual(titles(), ["Played since", "The Hollow Crown"], `the world is back after step ${at}`);
+      assert.equal(fs.existsSync(media("uploads", "since.png")), true, `its pictures too, after step ${at}`);
+      assert.equal(worlds.worldPackSource("since"), "installed", `and its packs, after step ${at}`);
+      assert.deepEqual(fs.readdirSync(world.worldTransferDir()), ["previous"]);
+      asAdmin();
+    }
+    assert.ok(at > 5, "every step of the swap was cut short once");
+    leaveMaintenance();
+    assert.deepEqual(titles(), ["The Hollow Crown"], "a swap left alone goes through");
+    assert.equal(await world.undoUnfinishedSwap(), false, "and is never taken back");
+    createCampaign(owner.id, { title: "Played since", ...settings });
+    put(media("uploads", "since.png"), randomBytes(100));
+    put(packs("since.json"), JSON.stringify({ ...saltmarch, id: "since" }));
+    asAdmin();
+  }
+});
+
 await test("discard drops what is staged", async () => {
   asAdmin();
   await post({ action: "export" });

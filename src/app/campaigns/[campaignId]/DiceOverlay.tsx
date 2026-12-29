@@ -64,7 +64,7 @@ function foregroundDice(canvas?: HTMLCanvasElement): Window | null {
   try {
     overlay = window.open("about:blank", "odm-native-dice-overlay");
     if (!overlay) return null;
-    overlay.document.title = "ODM dice";
+    overlay.document.title = "Open Game Master dice";
     overlay.document.documentElement.style.cssText = "width:100%;height:100%;background:transparent";
     overlay.document.body.style.cssText = "margin:0;width:100%;height:100%;overflow:hidden;background:transparent";
     canvas.style.background = "transparent";

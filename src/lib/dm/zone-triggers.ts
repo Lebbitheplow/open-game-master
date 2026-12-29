@@ -29,7 +29,7 @@ import { pushedIntoPit } from "@/lib/dm/drops";
 import { partsAfterMove } from "@/lib/dm/moving-parts";
 import { landPush } from "@/lib/dm/push-landing";
 import { closeStandInTurn, openStandInTurn, type DmTurn } from "@/lib/db/dm-turns";
-import { getBattleMap, getBattleMapForEncounter, getTokenByRef, listHiddenRefIds, listStandings, listTokens, moveToken, type BattleMap } from "@/lib/db/battle-maps";
+import { getBattleMap, getBattleMapForEncounter, getTokenByRef, listHiddenRefIds, listStandings, listTokens, moveToken, petTokensOf, type BattleMap } from "@/lib/db/battle-maps";
 import type { RollAttacker } from "@/lib/db/rolls";
 import { wordedCard } from "@/lib/dm/roll-card";
 import { spellBombardment } from "@/lib/dm/ar-ws-bombardment";
@@ -60,7 +60,7 @@ import { instancesOf, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { petrifiedImmunities } from "@/lib/dm/damage-logic";
 import { pcImmunities } from "@/lib/dm/pc-defenses";
 import { liveZones, publishZones, saveZones } from "@/lib/dm/zone-store";
-import type { CharacterSheet } from "@/lib/schemas/sheet";
+import type { CharacterSheet, SheetPet } from "@/lib/schemas/sheet";
 import { saveAgainst } from "@/lib/dm/roll-about";
 import { withActor } from "@/lib/dm/acting-party";
 import { tokenFootprint } from "@/lib/dm/board-reach";
@@ -72,11 +72,13 @@ import { occupiedTiles } from "@/lib/battlemap/view";
 // read by its top-left square alone and walked out untouched; the blast
 // catch (aoe-shape.ts standingIn) already reads every square of its size.
 function spaceIn(width: number, mover: { kind: string; refId: string }, at: XY, cells: readonly number[] | undefined): boolean {
-  return Boolean(cells?.length) && footprintIndexes(width, at, mover.kind === "enemy" || mover.kind === "pc" ? tokenFootprint({ kind: mover.kind, refId: mover.refId }) : 1).some((cell) => cells!.includes(cell));
+  return Boolean(cells?.length) && footprintIndexes(width, at, tokenFootprint({ kind: mover.kind as BattleToken["kind"], refId: mover.refId })).some((cell) => cells!.includes(cell));
 }
 import { textKey } from "@/lib/language/text-logic";
 import { enterSetTrap, isSetTrap } from "@/lib/dm/set-traps";
 import { strikePetsInZone } from "@/lib/dm/pet-zones";
+import { petRef } from "@/lib/battlemap/pet-ref";
+import { isConditionNamed } from "@/lib/srd/feature-names";
 
 // A turn for a character's saves and damage, closed once used, as an
 // opportunity attack's is (src/lib/dm/opportunity-strike.ts).
@@ -344,32 +346,29 @@ function takeHeightened(encounter: Encounter, zone: SpellZone, victim: Victim): 
   return true;
 }
 
-// The pets of a character the area strikes, which stand in that character's
-// square (ruling D2): the same moment, with the area's DC and dice, each
-// making its own save (pet-zones.ts). A creature's area on the party's side
+// The pets of a character the area strikes, by name: the same moment, with
+// the area's DC and dice, each making its own save (pet-zones.ts). A creature's area on the party's side
 // ("hostile" only) spares them as it spares their owner.
-function petsStruck(campaign: Campaign, encounter: Encounter, map: BattleMap, zone: SpellZone, victim: Victim, moment: ZoneMoment, times = 1): string[] {
+function petsStruck(campaign: Campaign, encounter: Encounter, map: BattleMap, zone: SpellZone, ownerId: string, pets: readonly SheetPet[], moment: ZoneMoment, times = 1): string[] {
   const row = zoneRowFor(zone);
   const trigger = row?.trigger;
-  if (victim.kind !== "pc" || !row || !trigger || (trigger.who === "hostile" && !hostileTo(zone, "pc"))) {
-    return [];
-  }
-  if (!getSheetById(victim.id)?.pets.some((pet) => pet.hp > 0 && !pet.pocketed)) {
+  if (!row || !trigger || (trigger.who === "hostile" && !hostileTo(zone, "pc"))) {
     return [];
   }
   const once = trigger.oncePerTurn ? turnKey(encounter) : null;
-  if (once && zone.struck?.[`${victim.id}/pets:turn`] === once) {
+  const names = pets.map((pet) => pet.name).filter((name) => !once || zone.struck?.[`${ownerId}/${name}:turn`] !== once);
+  if (!names.length) {
     return [];
   }
   if (once) {
-    zone.struck = { ...(zone.struck ?? {}), [`${victim.id}/pets:turn`]: once };
+    zone.struck = { ...(zone.struck ?? {}), ...Object.fromEntries(names.map((name) => [`${ownerId}/${name}:turn`, once])) };
   }
   const why = moment === "enter" ? `entering ${zone.spell}` : moment === "each5" ? `moving through ${zone.spell}` : `${zone.spell}`;
   const by: RollAttacker =
     zone.casterKind === "pc"
       ? { kind: "sheet", id: zone.casterId, name: zone.casterName }
       : { kind: "enemy", id: zone.casterId, name: listHiddenRefIds(map.id).includes(zone.casterId) ? "Someone unseen" : zone.casterName };
-  return strikePetsInZone(campaign, victim.id, {
+  return strikePetsInZone(campaign, ownerId, names, {
     zone,
     row,
     trigger,
@@ -381,6 +380,66 @@ function petsStruck(campaign: Campaign, encounter: Encounter, map: BattleMap, zo
     immune: (immunities) => immuneSucceeds(trigger, immunities),
     stands: () => zoneStands(map, zone),
   });
+}
+
+// The pets standing in this square: a drake under its rider in its owner's,
+// any other in its own (pet-token.ts).
+function petsOnToken(map: BattleMap, ownerId: string, tokenRef: string): SheetPet[] {
+  return (getSheetById(ownerId)?.pets ?? []).filter((pet) => pet.hp > 0 && !pet.pocketed && getTokenByRef(map.id, petRef(ownerId, pet.name))?.refId === tokenRef);
+}
+
+// A pet's own walk through the board's areas (pet-walk.ts): what it entered,
+// and the feet it moved inside Spike Growth. One a web catches stops on the
+// square it was caught on.
+export function petZonesAfterMove(campaign: Campaign, encounterId: string, ownerId: string, petName: string, start: XY, walked: XY[]): string[] {
+  const encounter = getActiveEncounter(campaign.id);
+  const map = getBattleMapForEncounter(encounterId);
+  const refId = petRef(ownerId, petName);
+  if (!encounter || encounter.id !== encounterId || !map || !walked.length) {
+    return [];
+  }
+  const zones = liveZones(map, encounter);
+  const lines: string[] = [];
+  const mover = { kind: "npc" as const, refId };
+  const key = turnKey(encounter);
+  let struck = false;
+  let stopAt: XY | null = null;
+  for (const zone of zones) {
+    const trigger = zoneRowFor(zone)?.trigger;
+    const pets = petsOnToken(map, ownerId, refId).filter((pet) => pet.name === petName);
+    if (!trigger || isSetTrap(zone) || !pets.length) {
+      continue;
+    }
+    const inside = walked.filter((step) => spaceIn(map.width, mover, step, zone.cells));
+    if (!inside.length) {
+      continue;
+    }
+    if (trigger.on.includes("each5")) {
+      lines.push(...petsStruck(campaign, encounter, map, zone, ownerId, pets, "each5", inside.length));
+      struck = true;
+    }
+    const path = [start, ...walked];
+    const enteredAt = path.find((step, index) => index > 0 && spaceIn(map.width, mover, step, zone.cells) && !spaceIn(map.width, mover, path[index - 1], zone.cells));
+    const mark = `${ownerId}/${petName}:enter`;
+    if (trigger.on.includes("enter") && enteredAt && zone.struck?.[mark] !== key) {
+      zone.struck = { ...(zone.struck ?? {}), [mark]: key };
+      lines.push(...petsStruck(campaign, encounter, map, zone, ownerId, pets, "enter"));
+      struck = true;
+      const after = petsOnToken(map, ownerId, refId).find((pet) => pet.name === petName);
+      if (after?.conditions?.some((entry) => isConditionNamed(entry, "restrained"))) {
+        stopAt = stopAt ?? enteredAt;
+      }
+    }
+  }
+  const token = stopAt ? getTokenByRef(map.id, refId) : null;
+  if (stopAt && token && (token.x !== stopAt.x || token.y !== stopAt.y)) {
+    moveToken(token.id, stopAt.x, stopAt.y, token.movedThisRound);
+    lines.push(`${petName} is held fast at (${stopAt.x},${stopAt.y}).`);
+  }
+  if (struck) {
+    settle(campaign, map, zones);
+  }
+  return lines;
 }
 
 // What striking a creature does to the area and to the creature whatever
@@ -599,8 +658,8 @@ function areasAfterMove(
     }
     if (trigger.on.includes("each5") && inside > 0) {
       lines.push(...strike(campaign, encounter, map, zone, victim, "each5", inside));
-      // The pets beside the walker walked the same squares (pet-zones.ts).
-      lines.push(...petsStruck(campaign, encounter, map, zone, victim, "each5", inside));
+      // A drake under its rider walked the same squares (pet-zones.ts).
+      lines.push(...petsStruck(campaign, encounter, map, zone, victim.id, petsOnToken(map, victim.id, victim.id), "each5", inside));
     }
     const struckKey = `${victim.id}:enter`;
     // "A creature moving through the area at half speed doesn't need to make
@@ -619,7 +678,7 @@ function areasAfterMove(
       // stops the move on the square entered (zones-gear.ts).
       const hadIt = Boolean(trigger.stopsOnFail && trigger.condition && victimHolds(victim, trigger.condition));
       lines.push(...strike(campaign, encounter, map, zone, victim, "enter"));
-      lines.push(...petsStruck(campaign, encounter, map, zone, victim, "enter"));
+      lines.push(...petsStruck(campaign, encounter, map, zone, victim.id, petsOnToken(map, victim.id, victim.id), "enter"));
       if (trigger.condition === "restrained" && stillHeld(victim)) {
         stopAt = stopAt ?? enteredAt;
       }
@@ -807,11 +866,16 @@ function momentFor(
         return strike(campaign, encounter, map, zone, victim, moment);
       };
       lines.push(...owner());
-      // The pets in the character's square start and end their turns there
-      // too, whatever the area did to their owner (held by it, struck once
-      // already, its own caster): pet-zones.ts.
-      if (inArea) {
-        lines.push(...petsStruck(campaign, encounter, map, zone, victim, moment));
+      // The character's pets start and end their turns with theirs, each in
+      // the square it stands on, whatever the area did to their owner
+      // (pet-zones.ts).
+      if (victim.kind === "pc") {
+        const standing = [{ token, pets: inArea ? petsOnToken(map, id, id) : [] }, ...petTokensOf(map.id, id).map((own) => ({ token: own, pets: petsOnToken(map, id, own.refId) }))];
+        for (const { token: at, pets } of standing) {
+          if (spaceIn(map.width, at, at, zone.cells) || (moment === "end" && spaceIn(map.width, at, at, zone.hot))) {
+            lines.push(...petsStruck(campaign, encounter, map, zone, id, pets, moment));
+          }
+        }
       }
     }
   }

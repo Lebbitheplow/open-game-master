@@ -29,7 +29,7 @@ type Share = { id: string; name?: string; count: number };
 export function shareWords(list: Share[], unit: string | null, t: T): string {
   const tp = pluralOf(t);
   const held = (count: number) =>
-    unit === "dart" ? tp("{count} dart", "{count} darts", { count }) : unit === "ray" ? tp("{count} ray", "{count} rays", { count }) : tp("{count} beam", "{count} beams", { count });
+    unit === "dart" ? tp("{count} dart", "{count} darts", { count }) : unit === "ray" ? tp("{count} ray", "{count} rays", { count }) : unit === "strike" ? tp("{count} strike", "{count} strikes", { count }) : tp("{count} beam", "{count} beams", { count });
   const names = list.map((share) => (unit ? `${share.name ?? share.id} (${held(share.count)})` : share.name ?? share.id));
   return names.length > 1 ? t("{head} and {tail}", { head: names.slice(0, -1).join(", "), tail: names.at(-1) ?? "" }) : names[0] ?? "";
 }
@@ -41,7 +41,7 @@ const enT: T = (key, vars) => translate("en", key, vars);
 function targetWords(intent: MessageIntent, t: T): Array<[english: string, shown: string]> {
   const out: Array<[string, string]> = [];
   const shares = intent.shares ?? [];
-  if (shares.length) for (const unit of [null, "dart", "ray", "beam"]) out.push([shareWords(shares, unit, enT), shareWords(shares, unit, t)]);
+  if (shares.length) for (const unit of [null, "dart", "ray", "beam", "strike"]) out.push([shareWords(shares, unit, enT), shareWords(shares, unit, t)]);
   if (intent.targetKind === "self") out.push(["myself", t("myself")]);
   else if (intent.targetName) out.push([intent.targetName, intent.targetName]);
   return out;
@@ -174,7 +174,9 @@ function featureWord(t: T, locale: Locale, name: string, resourceId: string | un
 }
 
 function featureSentence(t: T, locale: Locale, raw: string, intent: MessageIntent): string | null {
-  const whole = /^I use (.+?)( as a bonus action)?\.$/.exec(raw);
+  // The Open Hand rider chosen for a flurry closes the line.
+  const rider = / If it hits, Open Hand Technique [^.]+\.$/.exec(raw)?.[0] ?? "";
+  const whole = /^I use (.+?)( as a bonus action)?\.$/.exec(raw.slice(0, raw.length - rider.length));
   if (!whole) return null;
   let named = whole[1];
   let where = "";
@@ -192,7 +194,7 @@ function featureSentence(t: T, locale: Locale, raw: string, intent: MessageInten
     named: `${featureWord(t, locale, name, intent.resourceId)}${picked ? ` (${pickedWords(t, locale, picked, intent)})` : ""}`,
     where,
     how: whole[2] ? ` ${t("as a bonus action")}` : "",
-  });
+  }) + (rider ? ` ${t(rider.trim())}` : "");
 }
 
 function gearSentence(t: T, locale: Locale, raw: string, intent: MessageIntent): string | null {

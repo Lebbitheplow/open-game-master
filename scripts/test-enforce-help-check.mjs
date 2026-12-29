@@ -237,6 +237,12 @@ await test("In a fight a hero's Help is their action (take_action help), and an 
   await world.beginFight([{ monster: "goblin", count: 1 }]);
   const vesh = world.enemies().find((enemy) => enemy.displayName === "Vesh");
   assert.ok(vesh, `Vesh is not on the board: ${world.enemies().map((enemy) => enemy.displayName).join(", ")}`);
+  // Ilvane acts first and nobody before her: an ally whose turn came and was
+  // left takes it herself (ally-turn-logic.ts), and has no action to help with.
+  const { saveEncounter } = await import("../src/lib/db/encounters.ts");
+  const fight = world.encounter();
+  const at = (entry) => (entry.characterId === ilvane.id ? 0 : entry.enemyId === vesh.id ? 2 : 1);
+  saveEncounter({ ...fight, order: [...fight.order].sort((one, other) => at(one) - at(other)), turnIndex: 0, legendary: { ...fight.legendary, due: [], acted: undefined, handoff: undefined } });
   const rite = { skill: "arcana", difficulty: "hard", reason: "Ilvane speaks the next line of the binding rite" };
   const hero = await rolled("Ilvane speaks the line. (Arcana, Tobin helping)", ilvane, rite, [9]);
   assert.equal(d20s(lastRoll()), 1, "a hero's Help in a fight was given without their action");

@@ -20,6 +20,7 @@
 // Must not import encounter-tools.
 
 import type { Campaign } from "@/lib/db/campaigns";
+import { fightOverRefusal } from "@/lib/dm/cast-foes-scene";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy, recordEncounterTarget, saveEncounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { landRoll } from "@/lib/db/rolls";
@@ -47,6 +48,7 @@ import { landCreatureBlow } from "@/lib/dm/enemy-blow";
 import { approachTarget, reachesThisTurn, spendEnemyAction, standUpIfProne } from "@/lib/dm/enemy-approach";
 import { blowByType, sizedAttack } from "@/lib/dm/enemy-hit";
 import { preferredSwing } from "@/lib/dm/preferred-attack";
+import { jobSwing } from "@/lib/dm/job-swing";
 import { alternativeBlow, attackNamed, enemyAttackProfile, pastRangedLimit, plannedSwings, swingMode, type EnemyAttackProfile } from "@/lib/dm/enemy-profile";
 import { critDamageExpression } from "@/lib/dm/encounter-logic";
 import { thrownWeaponUse } from "@/lib/dm/ally-thrown";
@@ -80,8 +82,8 @@ export function enemyStrikesEnemy(
     bonus?: boolean;
     // The swing Haste's extra action buys (enemy-actions.ts).
     haste?: boolean;
-    // It attacks from where it stands and never walks in (an ally nobody
-    // played, encounter-tools.ts allyTurnUnplayed).
+    // It attacks from where it stands and never walks in (a badly hurt
+    // ally nobody played, encounter-tools.ts ALLY_STAYS_AT).
     stay?: boolean;
     // One swing made with its reaction, off its turn (Infectious Fury's
     // forced attack, mt-fb-spend.ts): its action and its turn are untouched.
@@ -94,7 +96,7 @@ export function enemyStrikesEnemy(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: an attack needs a fight.", retry: true };
+    return fightOverRefusal(campaign.id) ?? { error: "No active encounter: an attack needs a fight.", retry: true };
   }
   const attacks = attacker.stats.attacks.length ? attacker.stats.attacks : synthesizeStats(attacker.cr).attacks;
   const named = input.attack ? attackNamed(attacks, input.attack) : null;
@@ -121,7 +123,8 @@ export function enemyStrikesEnemy(
   // No attack named: the one its prepared fight's notes say it reaches for
   // (issue 1500, preferred-attack.ts), as against a character. Not for a
   // swing made off its turn, which the feature that forced it chose.
-  const preferred = !asked && !input.reaction && !input.bonus ? preferredSwing(encounter, attacker, target.id, pool, reaches) : null;
+  // With no such words, the one its job has it make (job-swing.ts).
+  const preferred = !asked && !input.reaction && !input.bonus ? preferredSwing(encounter, attacker, target.id, pool, reaches) ?? jobSwing(encounter, attacker, target.id, pool, reaches) : null;
   const planned = plannedSwings(attacker.stats, pool.length ? pool : attacks, asked ?? preferred, { single: input.single, rollCount: (dice) => rollExpression(dice).total, reaches });
   // Haste's extra action is one weapon attack (SRD 5.1), on a creature's row
   // as on a character (enemy-attack.ts).
@@ -332,6 +335,6 @@ export function enemyStrikesEnemy(
     ...(notes.length ? { conditionEffects: notes } : {}),
     ...(last.dead ? { dead: true, note: `${target.displayName} is slain. You may now narrate its death.` } : {}),
     ...(last.down && !last.dead ? { down: true, note: String(last.note ?? `${target.displayName} falls.`) } : {}),
-    ...(last.encounterOver ? { encounterOver: true, outcome: last.outcome } : {}),
+    ...(last.encounterOver ? { encounterOver: true, outcome: last.outcome, ...(last.turnsOver ? { turnsOver: last.turnsOver } : {}) } : {}),
   };
 }

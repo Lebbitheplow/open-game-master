@@ -217,6 +217,16 @@ test("an unseen creature is ranked only when nobody seen is left", () => {
   assert.deepEqual(ids(rankAims(sharp, { x: 0, y: 0 }, [{ ...nearUnseen, hp: 1, maxHp: 20 }, at("far-seen", 4, 0, { hp: 20, maxHp: 20 })])), ["far-seen"]);
 });
 
+test("one who keeps out of the fighting is the last choice, however near, hurt or unseen the fighters are", () => {
+  const friend = at("friend", 1, 0, { hp: 2, maxHp: 4, aside: true });
+  const hero = at("hero", 5, 0, { hp: 20, maxHp: 20 });
+  for (const wits of ["animal", "dim", "ordinary"]) {
+    const actor = { stats: swordOnly, conditions: [], wits };
+    assert.deepEqual(ids(rankAims(actor, { x: 0, y: 0 }, [friend, hero])), ["hero", "friend"], wits);
+    assert.deepEqual(ids(rankAims(actor, { x: 0, y: 0 }, [friend])), ["friend"], `${wits}: nobody else is left`);
+  }
+});
+
 test("with no board the lower armour class goes first, then the order given; ordinary sense still finishes the hurt", () => {
   const dim = { stats: swordOnly, conditions: [], wits: "dim" };
   const tank = { id: "tank", at: null, ac: 19, hp: 5, maxHp: 40 };

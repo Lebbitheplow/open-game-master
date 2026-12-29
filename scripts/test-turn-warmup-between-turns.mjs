@@ -49,6 +49,8 @@ const check = async (name, fn) => {
 const NARRATION = "The corridor stretches on into the dark, the survivor close behind. What do you do?";
 let log = [];
 let sheetId = "";
+// Whether the fake server answers /props as a llama-server does.
+let saysItsWindow = false;
 const sse = (res, deltas) => {
   res.writeHead(200, { "Content-Type": "text/event-stream" });
   for (const delta of deltas) res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta, finish_reason: null }] })}\n\n`);
@@ -60,6 +62,11 @@ const server = http.createServer((req, res) => {
   const chunks = [];
   req.on("data", (chunk) => chunks.push(chunk));
   req.on("end", () => {
+    if (saysItsWindow && req.url.startsWith("/props")) {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ default_generation_settings: { n_ctx: 65536 } }));
+      return;
+    }
     if (!req.url.endsWith("/chat/completions")) {
       res.writeHead(404).end();
       return;
@@ -75,9 +82,15 @@ const server = http.createServer((req, res) => {
 });
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const baseUrl = `http://127.0.0.1:${server.address().port}/v1`;
+// Two public addresses the fake server answers under: a hosted service the
+// app does not know by name, and somebody's llama-server at home.
+const SERVICE = "https://api.service.example/v1";
+const HOME = "https://llama.home.example/v1";
+const realFetch = globalThis.fetch;
+globalThis.fetch = (url, init) => realFetch(String(url).replace(/^https:\/\/[a-z.]+\.example/, `http://127.0.0.1:${server.address().port}`), init);
 const lead = createUser(`lead${randomBytes(3).toString("hex")}`, "x", { isAdmin: true });
 
-function table(title, gameSettings = {}) {
+function table(title, gameSettings = {}, story = {}) {
   const campaign = createCampaign(lead.id, {
     title,
     description: "Warm-up between turns.",
@@ -89,7 +102,7 @@ function table(title, gameSettings = {}) {
   });
   // A local llama.cpp narrator under the report's model, so the turn takes
   // the full profile and the warm-up runs.
-  updateStorySettings(campaign.id, { textProvider: "custom", customBaseUrl: baseUrl, customModel: "qwen3.6-35b", imageGenerationEnabled: false, autoImages: false });
+  updateStorySettings(campaign.id, { textProvider: "custom", customBaseUrl: baseUrl, customModel: "qwen3.6-35b", imageGenerationEnabled: false, autoImages: false, ...story });
   setCampaignStatus(campaign.id, "active");
   const sheet = createSheet(campaign.id, lead.id, 1, createSheetSchema.parse({
     name: "Jason",
@@ -123,9 +136,9 @@ async function warmupsAfter(mark, { atLeast = 1, ms = 4_000 } = {}) {
 
 // One turn, a change between turns, then the next turn: the narrator must
 // already hold what that turn's first call sends.
-async function betweenTurns(name, change, gameSettings) {
+async function betweenTurns(name, change, gameSettings, story) {
   log = [];
-  const campaign = table(name, gameSettings);
+  const campaign = table(name, gameSettings, story);
   say(campaign, "I search the body.");
   await startDmTurn(campaign.id);
   await sleep(2_000);
@@ -161,6 +174,30 @@ await check("the lead's narration length changed between turns is read ahead", a
     publishPersisted(campaign.id, "campaign_updated", {});
   });
   assert.notEqual(result.after, result.before);
+  assert.equal(result.warmed.length, 1);
+  assert.equal(headOf(result.warmed[0].body), result.after);
+});
+
+// The rules and tools are some 50,000 tokens: at a service that bills each
+// request and keeps nothing for the table, reading them ahead is money spent
+// for nothing.
+await check("a hosted service the app does not know by name is sent nothing ahead", async () => {
+  const shorter = (campaign) => {
+    updateGameSettings(campaign.id, { narrationLength: "short" });
+    publishPersisted(campaign.id, "campaign_updated", {});
+  };
+  const result = await betweenTurns("Hosted service", shorter, {}, { customBaseUrl: SERVICE, customApiKey: "key-1" });
+  assert.notEqual(result.after, result.before, "the rules changed, so a local narrator would be sent them");
+  assert.equal(log.filter((entry) => entry.kind === "warmup").length, 0);
+});
+
+await check("a llama-server behind a public address and a key is still read ahead", async () => {
+  saysItsWindow = true;
+  const result = await betweenTurns("Home server", (campaign) => {
+    updateGameSettings(campaign.id, { narrationLength: "short" });
+    publishPersisted(campaign.id, "campaign_updated", {});
+  }, {}, { customBaseUrl: HOME, customApiKey: "key-1" });
+  saysItsWindow = false;
   assert.equal(result.warmed.length, 1);
   assert.equal(headOf(result.warmed[0].body), result.after);
 });

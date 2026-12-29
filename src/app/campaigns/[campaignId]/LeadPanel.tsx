@@ -14,6 +14,7 @@ import { Switch } from "@/components/ui/Switch";
 import { KitButton, PanelError } from "./PanelKit";
 import { EditCampaignDialog } from "@/app/campaigns/[campaignId]/EditCampaignDialog";
 import { LeadFloorControl } from "@/app/campaigns/[campaignId]/LeadFloorControl";
+import { PlayUnspoiledCard } from "@/app/campaigns/[campaignId]/PlayUnspoiledCard";
 import { DmEncounterPrepPanel } from "@/app/campaigns/[campaignId]/DmEncounterPrepPanel";
 import { DmMapLibraryPanel } from "@/app/campaigns/[campaignId]/DmMapLibraryPanel";
 import {
@@ -274,6 +275,7 @@ export function LeadPanel({
   canTransferLead,
   leadUserId,
   steersStory,
+  seesGmSide = steersStory,
   isLead,
   encounter,
   directorArm,
@@ -294,6 +296,9 @@ export function LeadPanel({
   canTransferLead: boolean;
   leadUserId: string;
   steersStory: boolean;
+  // Reads the GM's side: false for a lead who plays unspoiled (issue 1688),
+  // who keeps every card here but the prep, which is a spoiler.
+  seesGmSide?: boolean;
   isLead: boolean;
   encounter?: PublicEncounter | null;
   // The stream's armed flag, so the banner here refetches the directive on
@@ -325,6 +330,12 @@ export function LeadPanel({
         </Ribbon>
         <p className="mt-1.5 text-xs text-stone-400">{t("You steer this table.")}</p>
       </div>
+
+      {/* Only where the AI runs the table and this lead steers it: anywhere
+          else the secrets are a person's to hold, and there is no switch. */}
+      {steersStory && mode === "ai" ? (
+        <PlayUnspoiledCard campaignId={campaignId} on={!seesGmSide} withFriends={campaign.maxPlayers > 1} />
+      ) : null}
 
       {steersStory ? (
         <LeadFloorControl
@@ -375,7 +386,7 @@ export function LeadPanel({
         </Card>
       ) : null}
 
-      {steersStory && mode === "ai" ? (
+      {seesGmSide && mode === "ai" ? (
         <Card glyph="system-encounters" title={t("Prepared fights and maps")}>
           <p className="text-xs text-stone-500">{t("What came in from a workshop, yours to finish: rosters, maps, rewards. Cue a fight and the storyteller runs it, map and plan included, when the scene reaches it. The players never see this.")}</p>
           {/* In the body, not the header: the panel is narrow and the title

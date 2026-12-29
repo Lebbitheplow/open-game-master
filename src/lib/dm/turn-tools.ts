@@ -34,8 +34,10 @@ import { listQuests } from "@/lib/db/quests";
 import type { ModelTuning } from "@/lib/dm/model-tuning-logic";
 import { oneCasting, PART_LISTS } from "@/lib/dm/action-parts-logic";
 import { doorArgs, type DoorField } from "@/lib/dm/arg-coerce";
+import { mendedArguments } from "@/lib/dm/known-ids";
 import { sideAllyInList } from "@/lib/dm/cast-buff-allies";
 import { namesEveryone } from "@/lib/dm/party-split-logic";
+import { petInArea } from "@/lib/dm/pet-on-board";
 import { listSheets } from "@/lib/db/sheets";
 import { ownTurnOf } from "@/lib/dm/held-turn";
 import { generateImageTool } from "@/lib/image-tool";
@@ -207,7 +209,12 @@ function turnToolDefinitions(
     // library and pictures all on, they left a 48K window 1,223 tokens above
     // the trimmed profile's floor, under the 1,500 scripts/test-prompt-
     // window.mjs keeps for the next rules fix (gap sweep 2026-11-09).
-    ...(campaign.storyArc && !(leanTools && inEncounter) ? [completeBeatTool] : []),
+    // A table still in its lobby has no arc yet, and has one by its first
+    // turn (arc.ts generateStoryArc): the list is read ahead while the heroes
+    // are chosen (turn-warmup.ts), and without this tool in it the opening
+    // turn read all 61,000 tokens again, two minutes of the five before the
+    // first scene (2026-12-28).
+    ...((campaign.storyArc || campaign.status === "lobby") && !(leanTools && inEncounter) ? [completeBeatTool] : []),
     ...checkTools,
     ...hazardTools,
     // The map itself changing, while one is up (shift-ground.ts). The trimmed
@@ -676,10 +683,10 @@ export function modelCallArguments(
   // (held-turn.ts ownTurnOf).
   const fight = getActiveEncounter(campaign.id);
   const actor = fight ? sheets.find((sheet) => ownTurnOf(fight, sheet.id)) : undefined;
-  return doorArgs(rawArguments, {
+  return doorArgs(mendedArguments(campaign.id, rawArguments, sheets), {
     ...toolFields(campaign, name),
     sheets,
-    alsoNames: (key, ref, args) => sideAllyInList(campaign.id, name, key, ref, args) || namesEveryone(name, key, ref),
+    alsoNames: (key, ref, args) => sideAllyInList(campaign.id, name, key, ref, args) || petInArea(name, key, ref, sheets) || namesEveryone(name, key, ref),
     whoseTurn: actor ? `It is ${actor.name}'s turn.` : "",
     unlisted: name === "cast_buff" ? NPC_CAST : "",
   });

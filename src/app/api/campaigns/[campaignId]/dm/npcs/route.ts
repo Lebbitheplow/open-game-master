@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireDm, requirePrepAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireDm, requirePrepSight } from "@/lib/campaign-api";
 import { createNpcFromDraft, listNpcs } from "@/lib/db/npcs";
 import { publishCast } from "@/lib/dm/cast";
 import { knownBeforeOpen, openMarkedAtBegunTable } from "@/lib/dm/known-before";
@@ -38,7 +38,7 @@ export async function GET(
   const { campaignId } = await params;
   // Read by the map library as well as the forge, so it follows prep
   // authority (#154); writing NPCs stays the DM's.
-  const context = await requirePrepAuthority(campaignId, request);
+  const context = await requirePrepSight(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

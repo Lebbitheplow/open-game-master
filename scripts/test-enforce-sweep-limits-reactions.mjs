@@ -7,12 +7,12 @@
 import assert from "node:assert/strict";
 import "./lib/enforce-campaign.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
+import { petRef } from "../src/lib/battlemap/pet-ref.ts";
 import { limitsSuite } from "./lib/sweep-limits.mjs";
 import { authoredText, everySubclass, limitsTable } from "./lib/sweep-limits-world.mjs";
 
 const KNOWN = {};
 const RULING = {
-  "787-thirty-feet-to-the-drake": "maintainer ruling D2 (gap study wave 2): a pet has no token, it stands with its owner, so a range between a pet and its owner always holds and a range from the pet is measured from the owner's place (src/lib/dm/pet-place.ts); the drake is never beyond 30 feet of its ranger",
   "774-spell-damage": "the feature's own words (src/lib/srd/subclasses.json: \"an attacker who wounded someone near you\") and the published feature (\"deals damage with an attack\") both answer an attack; pull request #774 listed it as a limit, and it is the rule",
 };
 const SKIP = {
@@ -570,18 +570,31 @@ await row("787-thirty-feet-to-the-drake", {
   limit: "The 30 feet between ranger and drake isn't checked. Pets have no position here.",
   rule: text("ranger::Perfected Bond"),
 }, async () => {
-  // Ruling D2: the drake stands with its ranger, so the 30 feet between them
-  // always hold, and a range from the drake is measured from the ranger's
-  // square: its bite at a creature far from the ranger is refused, nothing spent.
+  // Maintainer ruling 2026-12-28: the drake stands on a square of its own
+  // (pet-token.ts), so the 30 feet are measured, and a drake across the board
+  // is beyond the reaction.
   const [enemy] = await table.stage([ranger, friend], { first: ranger });
-  const { listTokens } = await import("../src/lib/db/battle-maps.ts");
-  const pets = listTokens(kit.map().id).filter((token) => token.refId !== ranger.id && /drake/i.test(`${token.name ?? ""}`));
-  assert.equal(pets.length, 0, "the drake has no token of its own");
-  kit.place(ranger.id, 1, 1);
-  kit.place(enemy.id, 12, 12);
-  const before = table.ledger(ranger);
-  const far = await world.invoke("pet_attack", { characterId: ranger.id, petName: drake().name, targetEnemyId: enemy.id });
-  assert.ok(far.ok === false && /stands with/.test(far.error ?? "") && table.ledger(ranger) === before, `a bite measured from the ranger's square, far off: ${show(far)}`);
+  beside(ranger, enemy);
+  const pet = drake();
+  const drakeRef = petRef(ranger.id, pet.name);
+  world.patch(ranger.id, { pets: world.sheet(ranger.id).pets.map((entry) => ({ ...entry, hp: entry.maxHp, away: true })) });
+  const hurtAt = async (x, y) => {
+    kit.place(drakeRef, x, y);
+    const hurt = await world.invoke("apply_damage", { characterId: ranger.id, petName: pet.name, amount: 4, type: "slashing" });
+    assert.equal(hurt.ok, true, hurt.error);
+    const before = table.ledger(ranger);
+    const out = await react(ranger, { feature: "Reflexive Resistance", petName: pet.name });
+    return { out, spent: table.ledger(ranger) !== before };
+  };
+  const far = await hurtAt(kit.map().width - 1, kit.map().height - 1);
+  assert.ok(far.out.ok === false && /beyond 30 feet/.test(far.out.error ?? "") && !far.spent, `the drake across the board: ${show(far.out)}`);
+  // Their own hit, with the drake as far off: no card, no reaction.
+  kit.place(drakeRef, kit.map().width - 1, kit.map().height - 1);
+  await table.strike(enemy, ranger);
+  const own = await react(ranger, { feature: "Reflexive Resistance" });
+  assert.ok(own.ok === false && /beyond 30 feet/.test(own.error ?? ""), `the ranger's own hit: ${show(own)}`);
+  const near = await hurtAt(8, 2);
+  assert.equal(near.out.ok, true, near.out.error);
 });
 
 await row("787-reaction-card-says-self", {

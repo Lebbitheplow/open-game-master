@@ -88,8 +88,8 @@ try {
   });
 
   await test("a run with no picture says what the program said instead, flattened and cut short", () => {
-    assert.equal(noPictureMessage("Codex", ""), "Codex finished without a picture ODM could use.");
-    assert.equal(noPictureMessage("Codex", "done"), "Codex finished without a picture ODM could use.");
+    assert.equal(noPictureMessage("Codex", ""), "Codex finished without a picture Open Game Master could use.");
+    assert.equal(noPictureMessage("Codex", "done"), "Codex finished without a picture Open Game Master could use.");
     assert.equal(noPictureMessage("Codex", "I can't\n  draw that."), 'Codex answered without a picture: "I can\'t draw that."');
     assert.ok(noPictureMessage("Codex", "x".repeat(900)).length < 300);
     assert.equal(pictureFailureReason(new Error("Could not reach ComfyUI at http://127.0.0.1:9.")), "Could not reach ComfyUI at http://127.0.0.1:9.");

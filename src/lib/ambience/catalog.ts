@@ -31,9 +31,10 @@ export type AmbienceCue = {
   // Music only: how loud the bed sits under this cue, 0..1. A fight's music
   // leads and the room stays behind it; unset is the bed at its own level.
   bedUnder?: number;
-  // Beds only: a pack can carry a tune of its own (the old tavern's lute
-  // and singing). Under a fight's music it falls silent, because two tunes
-  // at once is what #929 heard: the tavern still playing under the battle.
+  // Beds only: the shipped recording is a piece of music, not the sound of
+  // a place. It falls silent under any music, because two tunes at once is
+  // what #929 and #1685 heard. A file the table put there itself counts as
+  // one too, whatever the cue (library.ts carriesTune).
   tune?: boolean;
   // Stings only: the sudden sound of something that is suddenly there. A
   // Game Master's picture played with one in the same turn is a pop scare
@@ -67,6 +68,7 @@ const BEDS: AmbienceCue[] = [
     label: "Cave",
     blurb: "Dripping water in a wide dark space, air moving through rock.",
     gain: 0.5,
+    tune: true,
   },
   {
     id: "crypt",
@@ -228,7 +230,6 @@ const BEDS: AmbienceCue[] = [
     label: "Busy tavern",
     blurb: "Close conversations and clinking dishes over a hearth.",
     gain: 0.45,
-    tune: true,
   },
   {
     id: "camp",
@@ -271,6 +272,7 @@ const BEDS: AmbienceCue[] = [
     label: "Arcane",
     blurb: "A hum with no source, and air that feels used.",
     gain: 0.4,
+    tune: true,
   },
   {
     id: "wind",
@@ -820,14 +822,14 @@ export function cueOptions(layer: AmbienceLayer): Array<{ value: string; label: 
 // the sky cleared.
 const NOT_PLACES = new Set(["snowstorm", "wind", "rain", "storm", "night"]);
 
-// How loud a bed plays under the music on top of it, 0..1. Music that sets
-// bedUnder (a fight's) leads: an ordinary bed drops to that, and a bed with
-// a tune of its own goes silent. Any other music leaves the bed where the
-// table set it: a GM who put calm music over the tavern chose both.
-export function bedUnderMusic(bedId: string | null, musicId: string | null): number {
-  const under = musicId ? cueById(musicId)?.bedUnder : undefined;
-  if (!bedId || under === undefined) return 1;
-  return cueById(bedId)?.tune ? 0 : under;
+// How loud a bed plays under the music on top of it, 0..1. The music is the
+// scene's and the bed is only its place, so a bed with a tune of its own
+// goes silent under any music (#1685). An ordinary bed drops under music
+// that sets bedUnder (a fight's) and otherwise stays where the table set it:
+// rain under calm music is one song, and the rain is wanted.
+export function bedUnderMusic(tune: boolean, musicId: string | null): number {
+  if (!musicId) return 1;
+  return tune ? 0 : cueById(musicId)?.bedUnder ?? 1;
 }
 
 export function sceneIds(): string[] {

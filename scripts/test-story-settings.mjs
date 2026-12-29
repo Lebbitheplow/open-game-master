@@ -354,7 +354,7 @@ test("a non-admin's patch loses its backend addresses and keys, nothing else", (
   const realFetch = globalThis.fetch;
   const seen = [];
   globalThis.fetch = async (url, init) => {
-    seen.push({ url: String(url), auth: init?.headers?.Authorization ?? "", title: init?.headers?.["X-Title"] });
+    seen.push({ url: String(url), auth: init?.headers?.Authorization ?? "" });
     return new Response("{}", { status: 500 });
   };
   process.env.OPENROUTER_API_KEY = "sk-or-server";
@@ -379,15 +379,6 @@ test("a non-admin's patch loses its backend addresses and keys, nothing else", (
     seen.length = 0;
     await requestCustomMessage("https://openrouter.ai/api/v1", "m", "", [{ role: "user", content: "hi" }]);
     assert.equal(seen[0].auth, "Bearer sk-or-server", "OpenRouter itself still gets the key");
-
-    // TrustedRouter is told the app's name, and never OpenRouter's key.
-    seen.length = 0;
-    await requestCustomMessage("https://api.trustedrouter.com/v1", "m", "", [{ role: "user", content: "hi" }]);
-    await requestCustomMessage("https://llm.example.com/v1", "m", "", [{ role: "user", content: "hi" }]);
-    assert.deepEqual(seen.map(({ auth, title }) => ({ auth, title })), [
-      { auth: "", title: "Open Game Master" },
-      { auth: "", title: undefined },
-    ]);
     passed += 1;
   } finally {
     globalThis.fetch = realFetch;

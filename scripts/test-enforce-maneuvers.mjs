@@ -169,16 +169,17 @@ await test("a critical hit rolls the Superiority Die twice with the weapon's", a
   assert.deepEqual(dice(), { max: 4, used: 1 });
 });
 
-await test("a maneuver the character never learned is refused and costs nothing", async () => {
-  const enemy = await stage();
+// Since 2026-12-28 the attack goes on without it, and says so
+// (pc-attack-riders.ts withoutOptionsLacked).
+await test("a maneuver the character never learned is left off the attack and costs no die", async () => {
   for (const maneuver of ["Riposte", "Parry", "Commander's Strike"]) {
-    const out = await swing(enemy, [15, 4, 5, 2], { maneuver });
-    assert.equal(out.ok, false, maneuver);
-    assert.equal(out.unused, 4, maneuver);
+    const enemy = await stage();
+    const out = await swing(enemy, [15, 4], { maneuver });
+    assert.equal(out.ok, true, `${maneuver}: ${out.error}`);
+    assert.equal(out.unused, 0, maneuver);
+    assert.match(out.result.leftOut, new RegExp(`has no maneuver "${maneuver}" \\(theirs: .*Trip Attack.*the attack was made without it`), maneuver);
+    assert.deepEqual(dice(), { max: 4, used: 0 }, maneuver);
   }
-  assert.deepEqual(dice(), { max: 4, used: 0 });
-  assert.equal(kit.enemy(enemy.id).currentHp, 400);
-  assert.equal(world.encounter().turnBudget, null);
 });
 
 await test("a fighter with no maneuvers has none to use", async () => {
@@ -186,10 +187,10 @@ await test("a fighter with no maneuvers has none to use", async () => {
   // Without the feature the sheet drops the counter with it.
   world.patch(master.id, { features: BASE });
   assert.equal(dice(), undefined);
-  const out = await swing(enemy, [15, 4, 5, 2], { maneuver: "Trip Attack" });
-  assert.equal(out.ok, false);
-  assert.equal(out.unused, 4);
-  assert.equal(kit.enemy(enemy.id).currentHp, 400);
+  const out = await swing(enemy, [15, 4], { maneuver: "Trip Attack" });
+  assert.equal(out.ok, true, out.error);
+  assert.match(out.result.leftOut, /has no maneuver "Trip Attack": the attack was made without it/);
+  assert.ok(!kit.enemy(enemy.id).conditions.includes("prone"));
 });
 
 await test("the pool is what it is: with no dice left the attack is refused", async () => {

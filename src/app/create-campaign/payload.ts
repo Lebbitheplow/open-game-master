@@ -127,6 +127,12 @@ export function campaignPayload(draft: CampaignDraft, { solo, aiNarrates }: Pick
       // console in front of them, so all three start on and the
       // settings panel shows them only once the mode is assisted.
       //
+      // `playUnspoiled` (issue 1688) has a safe default, so it is no
+      // question for the creator: a new table the AI runs starts with
+      // its lead playing unspoiled (POST /api/campaigns fills it in
+      // when a create does not name it), and the lobby and the lead's
+      // tab hold the switch for a lead who wants the GM's side.
+      //
       // `targetParty` is not a campaign setting at all: it is the stand-in
       // party a workshop budgets prep against, and a campaign reads its real
       // character sheets instead (docs/workshop-plan.md section 1.1).

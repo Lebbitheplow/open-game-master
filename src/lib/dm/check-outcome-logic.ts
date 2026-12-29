@@ -14,6 +14,7 @@
 //   - that a deed's miss costs something, and the tools that apply a price;
 //   - when the same question has been missed before, that it is not asked
 //     again and the story goes on at a price or by another door;
+//   - what a success gives: a fact, stated;
 //   - and for a check sent with no difficulty, where the total falls.
 
 import { DIFFICULTY_TIERS, dcForDifficulty } from "@/lib/srd/dc";
@@ -59,7 +60,17 @@ const MISS: Record<Family, string> = {
   search: "A miss: they find nothing, which is not the same as nothing being there. Never tell the place as clear or safe (\"no trap\", \"nobody near\"), and give no hint of what was missed.",
   read: "A miss: they cannot read this person. Do not tell what is hidden, and do not have the person give it away in the same breath.",
   sway: "A miss: the person is not moved. Show their answer, in words or in what they do.",
-  deed: `A miss costs something now: seen or heard, time or footing lost, hurt, a thing broken or dropped. ${PRICE}, and tell it; never narrate the attempt as having worked.`,
+  deed: `A miss costs something now: seen or heard, time or footing lost, hurt, a thing broken or dropped. ${PRICE}, and tell it; never narrate the attempt as having worked, nor as done and then undone.`,
+};
+
+// What a success gives. It was told as a mood: a Perception of 26, a Nature
+// of 24 and an Investigation of 13 on one turn found "something the party will
+// have to walk closer to hear" (arc run 2026-12-28, #57). A deed or a word
+// that works shows itself in what happens next.
+const HIT: Partial<Record<Family, string>> = {
+  lore: "A success. If they were working something, it works. If they were asking, answer: state outright one new fact they can act on (a name, a cause, a weakness, a place, a number). Not that it feels old, wrong or meaningful, and not that they would have to look closer.",
+  search: "A success: they find something. State outright what it is and where, how many or which way, and what it opens to them. If nothing is hidden here, say they are sure of that, and give the one useful thing the place does show. Not a feeling, and not that they would have to look closer.",
+  read: "A success: they read this person. State outright what the person wants, fears or keeps back, not that something is off.",
 };
 
 // A group that failed its swim "coughed once" and went on unharmed (F57).
@@ -78,11 +89,14 @@ export function outcomeMeans(input: {
   guardsBeat: boolean;
   // A group's check: what a deed's miss costs falls on the group.
   group?: boolean;
+  // A success: something the plan still has to tell, that the find may be.
+  untold?: string | null;
 }): string | null {
-  if (input.success) {
-    return null;
-  }
   const family = checkFamily(input.check);
+  if (input.success) {
+    const hit = HIT[family];
+    return hit ? `${hit}${input.untold ? ` ${input.untold}` : ""}` : null;
+  }
   const said = [input.group && family === "deed" ? GROUP_MISS : MISS[family]];
   if (input.missesBefore >= 2) {
     said.push(`This is miss ${input.missesBefore + 1} at the same question: it is not rolled again. ${THROUGH}`);
@@ -94,6 +108,23 @@ export function outcomeMeans(input: {
   return said.join(" ");
 }
 
+
+// What nobody noticed (check_notice). "Keep it hidden; do not describe it" was
+// answered with a paragraph on the hidden one's bronze armor and the light
+// under her skin, told as "a figure" (arc run 2026-12-28, #56). So the answer
+// names what stays out of the telling and for whom, what is told in its place,
+// and how it may still come out. `hidden`: the creature it was rolled against.
+export function unnoticedNote(input: { sense: string; dc: number; why: string; missedBy: readonly string[]; hidden: string | null }): string {
+  const { sense, hidden, dc } = input;
+  const who = input.missedBy.join(", ");
+  if (sense === "insight") {
+    return `No one sees through ${hidden ?? "it"}: ${input.why}. ${who} take${input.missedBy.length === 1 ? "s" : ""} it as it was said or shown: tell it so, with nothing that hints at more. A hero who presses the point rolls for it (request_roll insight, DC ${dc}).`;
+  }
+  const kept = hidden
+    ? `${hidden} is hidden from ${who}: leave them out of the narration altogether. No figure, no shape, no voice, no spot where somebody stands, and not under another word for them.`
+    : `It is hidden from ${who}: leave it out of the narration altogether, unnamed and undescribed, with no hint that something was overlooked.`;
+  return `No one notices ${hidden ?? "it"}: ${input.why}. ${kept} Tell the scene as it looks without ${hidden ? "them" : "it"}. A hero who then searches rolls for it (request_roll ${sense}, DC ${dc})${hidden ? `, and ${hidden} is seen once they act in the open` : ""}.`;
+}
 
 // A check sent with no difficulty cannot fail, and the narrator judged the
 // number as it liked (22 of one campaign's 80 checks). The total is read

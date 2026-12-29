@@ -20,6 +20,8 @@ import { BEAD_SLOT, isBeadSlot } from "@/lib/srd/ar-ws-conjured";
 import { PART_LISTS } from "@/lib/dm/action-parts-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { asideNote } from "@/lib/dm/fight-aside-logic";
+import { matchResource } from "@/lib/srd/class-resources";
+import { isNamed } from "@/lib/srd/feature-names";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import { lastingAreaCall, riderArgs, selfBuffCall, summonCall, utilityCall } from "@/lib/dm/direct-card-logic";
 
@@ -81,6 +83,31 @@ export function isStoredCast(intent: MessageIntent): boolean {
   return (intent.card === "spell" || intent.card === "reaction") && Boolean(intent.spell && intent.item);
 }
 
+const KI_TECHNIQUES = ["Flurry of Blows", "Patient Defense", "Step of the Wind"];
+
+// The counter a feature card spends. The Hand names it; a card that names the
+// feature alone ("Divine Sense") was nobody's to resolve, so its use was told
+// and never spent (arc run 2026-12-28, #95). A ki technique is the variant of
+// the ki it spends.
+export function cardCounter(intent: MessageIntent): { resource: string; variant?: string } | null {
+  if (intent.resourceId) {
+    return { resource: intent.resourceId, ...(intent.variant ? { variant: intent.variant } : {}) };
+  }
+  const feature = intent.card === "feature" ? intent.feature : undefined;
+  if (!feature) {
+    return null;
+  }
+  if (isNamed(feature, ...KI_TECHNIQUES)) {
+    return { resource: "ki", variant: feature };
+  }
+  const def = matchResource(feature);
+  return def ? { resource: def.id, ...(intent.variant ? { variant: intent.variant } : {}) } : null;
+}
+
+// A Flurry of Blows card that names the creature it strikes.
+export const isFlurryAt = (intent: MessageIntent): boolean =>
+  intent.card === "feature" && intent.targetKind === "enemy" && Boolean(intent.targetId) && isNamed(cardCounter(intent)?.variant ?? "", "Flurry of Blows");
+
 // The tools that resolve a card. Empty for a card with nothing to resolve.
 export function intentTools(intent: MessageIntent): string[] {
   switch (intent.card) {
@@ -91,7 +118,7 @@ export function intentTools(intent: MessageIntent): string[] {
       return SPELL_TOOLS;
     case "feature":
       // Arcane Abeyance's bead is filled by a casting (directCardCall).
-      return intent.resourceId && isBeadSlot(intent.resourceId) ? ["use_spell_slot"] : ["use_resource"];
+      return intent.resourceId && isBeadSlot(intent.resourceId) ? ["use_spell_slot"] : isFlurryAt(intent) ? ["pc_attack", "use_resource"] : ["use_resource"];
     case "basic":
       return intent.action === "end-turn"
         ? ["end_turn"]
@@ -218,7 +245,8 @@ function targetArgs(intent: MessageIntent): Record<string, unknown> {
 // An instant blast laid on the battle map (Fireball on a square, Burning
 // Hands toward one) goes to aoe_damage with its squares and nobody named:
 // the engine catches everyone standing in them (aoe-shape.ts
-// creaturesInBlast).
+// creaturesInBlast). Aimed at creatures with no square picked, it goes with
+// those creatures named, and the server lays it over them (area-lay.ts).
 //
 // Issue 685 brought the rest the engine takes whole (direct-card-logic.ts):
 // a summon, a utility spell, a lasting area laid on the board, a buff whose
@@ -227,8 +255,7 @@ function targetArgs(intent: MessageIntent): Record<string, unknown> {
 //
 // Null leaves the card to the model, or at a table a person runs to the GM:
 // a rider card alone, a target the card did not fix, a blast with no board
-// or no square picked (aimed at one creature: the model names who stands in
-// it), a lasting area that catches whoever stands in it as it appears
+// or with neither a square nor a creature picked, a lasting area that catches whoever stands in it as it appears
 // off the board or with nothing to roll (a Wall of Stone), a spell the content has no resolution for, a summon whose
 // creatures the GM picks, Ready with no trigger, and anything aimed at an
 // enemy when no fight is on, since the fight has to start first. A card the
@@ -281,8 +308,17 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
       }
       if (laysArea(intent) || context.area) {
         const blasts = context.resolution === "save" || context.resolution === "auto";
-        return inFight && blasts && blastLaid(intent, context.blast)
-          ? { name: "aoe_damage", args: { casterCharacterId: characterId, spell, ...level, ...placement(intent) } }
+        if (!inFight || !blasts) {
+          return null;
+        }
+        if (blastLaid(intent, context.blast)) {
+          return { name: "aoe_damage", args: { casterCharacterId: characterId, spell, ...level, ...placement(intent) } };
+        }
+        // Aimed at creatures on a board, with no square: the card names who it
+        // is for and the server lays it over them (area-lay.ts). Left to the
+        // model, a Call Lightning at two soldiers struck the four heroes too.
+        return context.blast && atEnemy(intent)
+          ? { name: "aoe_damage", args: { casterCharacterId: characterId, spell, ...level, enemyIds: intent.shares?.length ? intent.shares.map((share) => share.id) : [intent.targetId] } }
           : null;
       }
       switch (context.resolution) {
@@ -312,7 +348,7 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
           return null;
       }
     }
-    case "feature":
+    case "feature": {
       // A feature spent by amount (Lay on Hands) is finished in the composer
       // and posts no card, so a card here carries every choice.
       // Arcane Abeyance's card names the spell for the bead: the casting that
@@ -321,7 +357,17 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
       if (intent.resourceId && isBeadSlot(intent.resourceId)) {
         return intent.variant ? { name: "use_spell_slot", args: { characterId, spell: intent.variant, storeIn: BEAD_SLOT } } : null;
       }
-      return intent.resourceId ? { name: "use_resource", args: { characterId, resource: intent.resourceId, ...variant, ...targetArgs(intent) } } : null;
+      const counter = cardCounter(intent);
+      if (inFight && isFlurryAt(intent)) {
+        // Both strikes, at the creatures the card names: the ki and the bonus
+        // action are spent with the first (pc-attack-parts.ts). One creature is
+        // one entry, and the server makes the other strike (attack-rest.ts).
+        const strikes = intent.shares?.length ? intent.shares.flatMap((share) => Array.from({ length: share.count }, () => share.id)) : [intent.targetId];
+        const { openHand } = intent.attack ?? {};
+        return { name: "pc_attack", args: { characterId, attacks: strikes.map((targetEnemyId) => ({ targetEnemyId, feature: "Flurry of Blows", ...(openHand ? { openHand } : {}) })) } };
+      }
+      return counter ? { name: "use_resource", args: { characterId, resource: counter.resource, ...(counter.variant ? { variant: counter.variant } : {}), ...targetArgs(intent) } } : null;
+    }
     case "basic": {
       const bonus = intent.bonus ? { bonus: true } : {};
       switch (intent.action) {
@@ -487,6 +533,8 @@ function drawFirst(intent: MessageIntent): string {
   return isStoredCast(intent) ? `use_item with item=${intent.item} and spell=${intent.spell}, then ` : "";
 }
 
+export const ENGINE_RESOLVED = "The engine has resolved it: its call and result are in this conversation. Narrate from that result and do not call the tool again.]";
+
 // The line the model reads under the player's words. For a card the engine
 // resolved before the model was asked (turn.ts directCards), the line says
 // so instead of asking for the call: the call and its result stand above in
@@ -503,7 +551,7 @@ export function describeIntent(intent: MessageIntent, characterId: string | null
   }
   const card = `[Card played${who}: ${what(intent)}${describeHandExtras(intent)}.`;
   if (options.resolved) {
-    return `${card} The engine has resolved it: its call and result are in this conversation. Narrate from that result and do not call the tool again.]`;
+    return `${card} ${ENGINE_RESOLVED}`;
   }
   // A card given back (a halted turn's, once the fight moved on: issue 931)
   // asked for its tool here, and a later turn rolled it again.
@@ -561,7 +609,7 @@ export function directCardCalls(intent: MessageIntent, characterId: string, cont
   }
   // The creatures of the player's choice for an area feature: one use_resource
   // naming them all, the aimed one alone when no other was added.
-  if (intent.card === "feature" && intent.targetKind === "enemy" && intent.shares?.length) {
+  if (intent.card === "feature" && intent.targetKind === "enemy" && intent.shares?.length && !isFlurryAt(intent)) {
     const call = directCardCall({ ...intent, shares: undefined }, characterId, context);
     return call ? [{ ...call, args: { ...call.args, targetEnemyIds: intent.shares!.map((share) => share.id) } }] : null;
   }

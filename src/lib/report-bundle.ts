@@ -56,9 +56,10 @@ export type ReportViewer = {
   atTable: boolean;
   // The party lead, or a person in a DM seat.
   leadOrDm: boolean;
-  // Story authority (src/lib/dm/viewer.ts steersStory): the lead at an AI
-  // table, the DM at a table a person runs.
-  steersStory: boolean;
+  // Reads the GM's side (src/lib/dm/viewer.ts secretStory): the lead at an
+  // AI table unless they play unspoiled (issue 1688), the DM at a table a
+  // person runs.
+  secretStory: boolean;
   // The tier above it: a person running the table, never a player.
   storytellerSecrets: boolean;
 };
@@ -116,7 +117,7 @@ const PARTS: readonly ReportPart[] = [
     label: "What the narrator did",
     hint: "The tools the narrator called and how its prompt was spent. It can show the secret story's shape, so read it before you share it.",
     defaultOn: false,
-    allowed: (viewer) => viewer.atTable && viewer.steersStory,
+    allowed: (viewer) => viewer.atTable && viewer.secretStory,
   },
 ];
 

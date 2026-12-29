@@ -346,7 +346,7 @@ export function probes(rig, shared) {
       assert.equal(off.ok, false, "a bite at a creature that is not its quarry");
       assert.match(off.error, /is not its quarry/);
       const before = foe(quarry).currentHp;
-      const bite = await call("pc_attack", { characterId: hound.id, targetEnemyId: quarry.id, weapon: "Bite" }, [15, 3, 3]);
+      const bite = await call("pc_attack", { characterId: hound.id, targetEnemyId: quarry.id, weapon: "Bite" }, [15, 2, 3, 3]); // two d20s: its summoner stands beside the quarry (Pack Tactics)
       assert.equal(bite.ok, true, bite.error);
       assert.equal(before - foe(quarry).currentHp, 3 + 3 + 3, "a dire wolf's bite, 2d6 + 3");
       // The quarry falls: the hound is gone when the turn moves on.
@@ -459,8 +459,10 @@ export function probes(rig, shared) {
       const far = await cast(six, "aoe_damage", shatterAt(six, 3));
       same(far.lost, [3, 3, 0, 3], "a 6th-level storm sorcerer's Shatter at the far creature");
       assert.match(far.said, /^Heart of the Storm: .*3 thunder damage/);
-      // The spell's own target, beside the sorcerer, takes the spell and the burst both.
-      same((await cast(six, "aoe_damage", shatterAt(six, 0))).lost, [3 + 3, 3, 0, 0], "Shatter at the creature 5 feet off");
+      // The spell's own target, beside the sorcerer, takes the spell and the burst both. No square
+      // holds it and spares the sorcerer without the two behind it, so the spell strikes those too:
+      // the one 10 feet off takes both as well, the one 15 feet off the spell alone.
+      same((await cast(six, "aoe_damage", shatterAt(six, 0))).lost, [3 + 3, 3 + 3, 3, 0], "Shatter at the creature 5 feet off");
       // The same door from pc_attack: Witch Bolt (lightning, 1d12) at the creature 15 feet off.
       same((await cast(six, "pc_attack", (foes) => ({ characterId: six.id, targetEnemyId: foes[2].id, spell: "Witch Bolt" }), undefined, [15, 15, 1])).lost, [3, 3, 1, 0], "Witch Bolt, a ranged spell attack (at disadvantage beside a foe: 15 and 15)");
       // And from cast_at_enemy, a creature of the area per call.
@@ -740,7 +742,7 @@ export function probes(rig, shared) {
     "cavalcade-points": buysAnother(["sorcerer", "Clockwork Soul"], "Clockwork Cavalcade", "sub_clockwork_cavalcade", "sorcery point"),
     // ---- Lunar Sorcery
     "lunar-spells": async () => {
-      const table = { 1: ["Shield", "Ray of Sickness", "Color Spray"], 3: ["Lesser Restoration", "Blindness/Deafness", "Alter Self"], 5: ["Dispel Magic", "Vampiric Touch", "Phantom Steed"], 7: ["Death Ward", "Confusion", "Hallucinatory Terrain"], 9: ["Rary's Telepathic Bond", "Hold Monster", "Mislead"] };
+      const table = { 1: ["Shield", "Ray of Sickness", "Color Spray"], 3: ["Lesser Restoration", "Blindness/Deafness", "Alter Self"], 5: ["Dispel Magic", "Vampiric Touch", "Phantom Steed"], 7: ["Death Ward", "Confusion", "Hallucinatory Terrain"], 9: ["Telepathic Bond", "Hold Monster", "Mislead"] };
       for (const [level, spells] of Object.entries(table)) {
         // Below 1st level there is no sorcerer: subclassSpellsFor answers a
         // level 0 with the 1st-level list, so the 1st-level row has no "not

@@ -49,6 +49,8 @@ import { call, fakeModel, reply, settleQueue } from "./lib/enforce-narrator.mjs"
 
 const { FIGHT_STATE_CUE, MOMENT_INSTRUCTION, RIGHT_NOW_HEADING, THIS_TURN_HEADING, THIS_MOMENT_HEADING } = await import("../src/lib/prompt-boundary.ts");
 const { nextTurnPrefix } = await import("../src/lib/dm/turn-state.ts");
+const { CHANGED_HEADING } = await import("../src/lib/dm/kept-state-logic.ts");
+const { keepStateBuiltAhead } = await import("../src/lib/dm/kept-state.ts");
 const { pickedBeyond } = await import("../src/lib/dm/block-parts-logic.ts");
 const { renderHouseRulesWithTrace } = await import("../src/lib/dm/rules-logic.ts");
 const { renderLoreBlock } = await import("../src/lib/dm/world-lore-logic.ts");
@@ -185,15 +187,19 @@ await test("a real turn that pays a hero, hands over an item, records an event o
     call("grant_item", { characterId: hero.id, item: "Brass Key", tags: [], qty: 1, reason: "Handed over" }),
     call("record_event", { characterId: hero.id, kind: "story", summary: "Was given the mill's key." }),
   ]);
+  // The state stands as the turn before read it, and what changed of it is
+  // told after the transcript, before the line the turn answers.
   for (const [what, line, shown, change] of [
     ["gold, an item and an event", "I hold the key to the light.", ["Brass Key", "Was given the mill's key."], () => patchSheet(world.sheet(hero.id).id, { deathSaves: { successes: 0, failures: 3, stable: false, dead: true }, currentHp: 0 })],
     ["the death of a hero", "Whose hand was that?", ["| DEAD"], () => {}],
   ]) {
     const next = await send(line);
     assert.equal(next[at(next)].content, last[at(last)].content, `${what} changed the standing state`);
-    assert.equal(firstChange(last, next), at(next) + 1, `${what} changed the rules`);
+    assert.equal(next[at(next) + 1].content, last[at(last) + 1].content, `${what} changed the moment before the transcript`);
+    assert.equal(firstChange(last, next), nowAt(last), `${what} changed something before the lines of right now`);
+    assert.ok(nowOf(next).includes(CHANGED_HEADING), `${what} is not told as a change`);
     for (const part of shown) {
-      assert.ok(next[at(next) + 1].content.includes(part), `the moment lacks "${part}"`);
+      assert.ok(nowOf(next).includes(part), `the changes lack "${part}"`);
     }
     console.log(`  after ${what}: read again ${tokens(next.slice(at(next)))} tokens before, ${tokens(next.slice(firstChange(last, next)))} after`);
     last = next;
@@ -433,7 +439,8 @@ await test("the transcript begins on the same line in the prompt sent ahead and 
     const prefix = ahead.slice(0, nowAt(ahead));
     parted += firstChange(prefix, opened) < prefix.length ? 1 : 0;
     assert.ok(requestTokens(opened) <= usableTokens(tight), `the turn's prompt is ${requestTokens(opened)} tokens of ${usableTokens(tight)}`);
-    assert.equal(opened.at(-1).content.includes("word224"), true, "the newest line was dropped");
+    // A variety note stands after the newest line, when there is one to say.
+    assert.ok(opened.slice(-2).some((message) => message.content.includes("word224")), "the newest line was dropped");
   }
   console.log(`  five lines of 450 tokens and 2,400 tokens picked with 12,000 tokens of room: the prompt fits on all 120 turns, and left the one sent ahead on ${parted}`);
 });
@@ -685,6 +692,7 @@ await test("what a turn's end knows is what the next turn opens on, message for 
     sizes.push(tokens([opened[nowAt(opened)]]));
     // As the read-ahead builds it once the turn has ended.
     known = await nextTurnPrefix(world.campaignId, opened[0].content);
+    keepStateBuiltAhead(world.campaignId);
     assert.ok(known, `nothing could be sent ahead after "${line}"`);
     return opened;
   };
@@ -696,8 +704,10 @@ await test("what a turn's end knows is what the next turn opens on, message for 
   // Talk moved the clock and nothing that stands: the state is byte for byte
   // what it was, and the date told after the transcript is not.
   assert.deepEqual(stateOf(more), stateOf(talk), "a line of talk changed the state before the transcript");
-  assert.notEqual(nowOf(more).split("\n\n")[1], nowOf(talk).split("\n\n")[1], "the turn's own minutes did not move the clock: the fixture proves nothing");
+  const clock = (messages) => /Date and time: .*/.exec(nowOf(messages))[0];
+  assert.notEqual(clock(more), clock(talk), "the turn's own minutes did not move the clock: the fixture proves nothing");
   last = more;
+  let afresh = 0;
   for (const [what, line, calls, who, shown] of [
     ["a walk that ticks a step of the plan", "I walk up to the chapel.", [call("move_party", { name: "The chapel", layoutDescription: "A low chapel with no door on its seaward side.", waypoint: 1 })], hero, /\[x\] Reach the chapel/],
     ["a spent slot", "I lay my hands on Kara and cast Cure Wounds.", [call("heal", { characterId: hero.id, casterId: iris.id, spell: "Cure Wounds" })], iris, /Spell slots: L1 3\/4/],
@@ -710,14 +720,19 @@ await test("what a turn's end knows is what the next turn opens on, message for 
     await send(what, line, calls, who);
     const next = await send(`the turn after ${what}`, "I wait and watch.");
     const told = typeof shown === "function" ? shown() : shown;
-    assert.notDeepEqual(stateOf(next), stateOf(last), `${what} changed nothing: the fixture proves nothing`);
-    assert.match(stateOf(next).join("\n\n"), told, `the state after ${what} does not show it`);
-    assert.doesNotMatch(nowOf(next), told, `${what} is told after the transcript`);
+    // Told once: among what changed since the state was read, or in the state
+    // itself once that was written afresh.
+    const again = stateOf(next).join() !== stateOf(last).join();
+    afresh += again ? 1 : 0;
+    assert.doesNotMatch(stateOf(last).join("\n\n"), told, `${what} changed nothing: the fixture proves nothing`);
+    assert.match(again ? stateOf(next).join("\n\n") : nowOf(next), told, `the turn after ${what} is not told it`);
+    assert.equal(nowOf(next).includes(CHANGED_HEADING), nowOf(next).search(told) >= 0, `what ${what} changed is told outside its own heading`);
     if (what === "a hero hurt") {
       assert.ok(world.sheet(hero.id).currentHp < hurtBefore, "the brazier did not burn: the fixture proves nothing");
     }
     last = next;
   }
+  assert.ok(afresh <= 2, `the state was written afresh after ${afresh} of six small changes`);
   sizes.sort((a, b) => a - b);
   console.log(`  the lines of right now over ${sizes.length} turns (chars/3.6): ${sizes[0]} to ${sizes.at(-1)} tokens, median ${sizes[Math.floor(sizes.length / 2)]}`);
   model.close();
@@ -770,6 +785,7 @@ await test("a secret told to one, ties from both ends, languages, creatures' tac
   };
   const ahead = async (opened) => {
     known = await nextTurnPrefix(table.campaignId, opened[0].content);
+    keepStateBuiltAhead(table.campaignId);
     assert.ok(known, "nothing could be sent ahead");
   };
   const stands = (messages) => {
@@ -793,7 +809,11 @@ await test("a secret told to one, ties from both ends, languages, creatures' tac
   // ahead after it is what the next turn opens on.
   assert.ok(!("error" in tellSecret(table.campaignId, "s1", [iris.id])));
   await ahead(still);
-  says(await send("the secret went to Iris too", "We look at each other.", RIGHT_NOW_HEADING, iris), ["Only Kara, Iris: Who paid for the ferry"]);
+  const both = await send("the secret went to Iris too", "We look at each other.", RIGHT_NOW_HEADING, iris);
+  // The state stands as it was read, and the one changed line follows the
+  // transcript under the heading that keeps it from the rest of the table.
+  assert.equal(stands(both), stands(quiet), "a secret told to one more changed the state before the transcript");
+  assert.match(nowOf(both), /CHANGED SINCE[^]*secrets only the named characters have learned[^]*Only Kara, Iris: Who paid for the ferry/, "who knows the secret now is not told");
 
   await table.beginFight([{ monster: "goblin", count: 2 }], { heroFaces: { [kara.id]: 19, [iris.id]: 12 }, enemyFace: 1 });
   const fight = table.encounter().id;
@@ -803,7 +823,8 @@ await test("a secret told to one, ties from both ends, languages, creatures' tac
   const shot = await send("a first turn of the fight", "I hold still.", THIS_ROUND_HEADING);
   says(shot, ["Shoots from the treeline and falls back.", "leads The Reed Court"]);
   // In a fight what the lines may pick from is told whole with the round.
-  const round = String(shot.find((message) => String(message.content).startsWith(THIS_ROUND_HEADING)).content);
+  const roundOf = (messages) => String(messages.find((message) => String(message.content).startsWith(THIS_ROUND_HEADING)).content);
+  const round = roundOf(shot);
   for (const words of ["Only Kara, Iris: Who paid for the ferry", "Ferry crews along the lower river"]) {
     assert.ok(round.includes(words) && !stands(shot).includes(words), `"${words}" is not told with the round`);
   }
@@ -820,8 +841,10 @@ await test("a secret told to one, ties from both ends, languages, creatures' tac
   assert.equal(table.enemies().filter((enemy) => enemy.leads).length, 1, "the plan's leader is not marked: the fixture proves nothing");
   await ahead(hurt);
   const noted = await send("the plan was laid", "I hold my shield up.", THIS_ROUND_HEADING);
-  says(noted, ["Scatter when the shaman drops."]);
-  assert.ok(!stands(noted).includes("Shoots from the treeline"), "the creatures' line is told beside the plan's notes");
+  const planned = roundOf(noted);
+  assert.match(planned, /CHANGED SINCE[^]*Scatter when the shaman drops\./, "the plan's notes are not told");
+  assert.match(planned, /No longer so: How these creatures fight/, "the creatures' line still holds beside the plan's notes");
+  assert.equal(stands(noted), stands(hurt), "a plan laid changed the state before the transcript");
   assert.equal(stands(await send("a turn under the plan", "I hold on.", THIS_ROUND_HEADING)), stands(noted), "a turn changed the state before the transcript");
   model.close();
   table.close();

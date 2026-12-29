@@ -837,6 +837,62 @@ const questTables = {};
   }
 }
 
+// A table per viewport whose party is split (shops-and-pay): the lead's Ode
+// stands at the Salt Market while the scene is at the Temple Square, with a
+// shop at each. A finished quest still owes its pay, Ode carries a jar whose
+// words are longer than a name, and the act's treasure has just been left.
+const payTables = {};
+{
+  const { insertShop } = await import("../../src/lib/db/shops.ts");
+  const { insertQuest } = await import("../../src/lib/db/quests.ts");
+  const { upsertCurrentLocation, insertKnownLocation } = await import("../../src/lib/db/locations.ts");
+  const { getParty, setParty } = await import("../../src/lib/db/party.ts");
+  const { createDmTurn, saveDmTurn } = await import("../../src/lib/db/dm-turns.ts");
+  const { leaveActHoard } = await import("../../src/lib/dm/hoard.ts");
+  const { namedThing } = await import("../../src/lib/schemas/sheet.ts");
+  const other = world.addUser("paid");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Pay Table (${viewport})`,
+      description: "A salt town with two counters.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const seated = campaigns.joinByInviteCode(other.id, campaigns.getCampaignById(table.id).inviteCode);
+    if (seated.error) {
+      throw new Error(`the second player could not join ${table.title}: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const jar = namedThing("Sealed glass jar with a thin blue flame inside, labelled in a quartermaster's hand: do not open before Veydra");
+    const ode = sheets.createSheet(table.id, world.owner.id, 3, { ...heroInput({ name: "Ode", class: "wizard", level: 3 }), gold: 40, equipment: [{ name: "Quarterstaff", qty: 1 }, { ...jar, qty: 1 }] });
+    const isk = sheets.createSheet(table.id, other.id, 3, { ...heroInput({ name: "Isk", class: "fighter", level: 3 }), gold: 10 });
+    const market = insertKnownLocation({ campaignId: table.id, name: "Salt Market" });
+    const square = upsertCurrentLocation({ campaignId: table.id, name: "Temple Square" });
+    insertShop(table.id, { name: "The Glasswright's Stall", locationId: market.id, locationName: market.name, kind: "curiosities", markup: 1, stock: [{ itemName: "Glass Bottle", qty: 6, priceCp: 200, note: "" }, { itemName: "Hooded Lantern", qty: 2, priceCp: 500, note: "" }] });
+    insertShop(table.id, { name: "Temple Candles", locationId: square.id, locationName: square.name, kind: "general", markup: 1, stock: [{ itemName: "Candle", qty: 20, priceCp: 1, note: "" }] });
+    const quest = insertQuest({ campaignId: table.id, title: "The Dusk-Road Contract", objectives: [{ id: "o1", text: "Walk the lamps to Veydra", done: true }], status: "done", reward: { copper: 5000, each: true, from: "Lamp-Warden Voss", paid: {} } });
+    campaigns.setStoryArc(table.id, {
+      premise: "The Waste wakes.",
+      stakes: "All water.",
+      acts: 2,
+      beats: [
+        { act: 1, text: "Open the cistern.", status: "active" },
+        { act: 2, text: "Face the Curator.", status: "pending" },
+      ],
+    });
+    const turn = createDmTurn(table.id, [], "ai");
+    if (!leaveActHoard(table.id, turn.id)) {
+      throw new Error("the pay table's treasure was not left");
+    }
+    saveDmTurn({ ...turn, status: "done" });
+    setParty(table.id, { ...getParty(table.id), away: [{ place: market.name, ids: [ode.id], heard: campaigns.allocateSeq(table.id), left: 0 }] });
+    payTables[viewport] = { id: table.id, ode: ode.id, isk: isk.id, quest: quest.id };
+  }
+}
+
 // A table per viewport for the wardrobe (issues 411 and 412): the lead's
 // netrunner, a genre class whose features explain themselves only once the
 // cyberpunk catalog has been fetched, wears one magic cloak and carries a
@@ -967,6 +1023,50 @@ for (const viewport of ["desktop", "phone"]) {
     respondedUserIds: [],
   });
   spotlightTables[viewport] = table.id;
+}
+
+// A table the AI runs whose lead plays unspoiled (issue 1688): news the
+// party has not heard, a person not met and a roll behind the screen are
+// seeded, and the lead's own screen is sent none of them until the switch
+// on the lead's desk is turned off. One per viewport: the scenario turns it.
+const unspoiledTables = {};
+{
+  const unspoiledNpcs = await import("../../src/lib/db/npcs.ts");
+  const unspoiledFacts = await import("../../src/lib/db/facts.ts");
+  const unspoiledRolls = await import("../../src/lib/db/rolls.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Unspoiled Table (${viewport})`,
+      description: "A harbour town with a bell that tolls at midnight.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, playUnspoiled: true },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Kara Venn", class: "rogue", level: 3 }));
+    messages.insertCampaignMessage({
+      campaignId: table.id,
+      seq: campaigns.allocateSeq(table.id),
+      authorType: "dm",
+      speech: [],
+      content: "The bell of Saltmere tolls at midnight, and the reeds along the harbour wall are very still.",
+    });
+    unspoiledFacts.insertFact({ campaignId: table.id, category: "world", subject: "The bell", fact: "It tolls at midnight.", source: "manual" });
+    unspoiledFacts.insertFact({ campaignId: table.id, category: "world", subject: "The coast road", fact: "The Reed Court has cut the coast road.", knownBy: "dm", source: "simulation", news: true });
+    unspoiledNpcs.markNpcMet(unspoiledNpcs.upsertNpc({ campaignId: table.id, name: "Old Tamsin", role: "bell-keeper" }).id);
+    unspoiledNpcs.upsertNpc({ campaignId: table.id, name: "Quell the Smuggler", role: "smuggler", trait: "counts boats by lamplight" });
+    unspoiledRolls.insertRoll({
+      campaignId: table.id,
+      requestedBy: "dm",
+      kind: "check",
+      detail: "A bandit creeps through the reeds",
+      result: { expression: "1d20", total: 1, rolls: [{ sides: 20, value: 1, kept: true }], modifier: 0 },
+      visibility: "dm",
+    });
+    unspoiledTables[viewport] = table.id;
+  }
 }
 
 // A table at a village whose smithy the DM just opened (shops in play):
@@ -2113,6 +2213,63 @@ const formTables = {};
   }
 }
 
+// A warlock whose imp has its own figure on the board, per viewport (scenario
+// pet-token): the AI runs the table and it is the warlock's turn, the imp at
+// her heel and a goblin across an open floor. The app run has its own, since
+// the scenario walks the imp off and names it.
+const petTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const { dice, clearDice } = await import("../lib/enforce-world.mjs");
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const { petRef } = await import("../../src/lib/battlemap/pet-ref.ts");
+  const gm = { kind: "human", userId: world.owner.id };
+  const summoned = async (title) => {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title,
+      description: "A table whose warlock's imp flies on its own.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 5,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    const ode = sheets.createSheet(table.id, world.owner.id, 5, heroInput({
+      name: "Ode Marrow",
+      class: "warlock",
+      level: 5,
+      gold: 100,
+      portrait: { url: "/assets/placeholders/npc/horror-priest.webp" },
+      spellcasting: { ability: "cha", slots: { 3: { max: 2, used: 0 } }, known: ["Find Familiar"], prepared: [], cantrips: [] },
+    }));
+    sheets.patchSheet(ode.id, { features: [{ name: "Pact Boon: Pact of the Chain", source: "class" }] });
+    const bound = await invokeEngine(campaigns.getCampaignById(table.id), gm, { name: "cast_buff", args: { characterId: ode.id, spell: "Find Familiar", variant: "fiend imp", ritual: true } });
+    if (!bound.ok) {
+      throw new Error(`the imp of ${title} was not bound: ${bound.error}`);
+    }
+    clearDice();
+    dice(1, 20);
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), gm, { name: "start_encounter", args: { enemies: [{ monster: "goblin", count: 1 }] } });
+    clearDice();
+    if (!started.ok) {
+      throw new Error(`the fight of ${title} did not start: ${started.error}`);
+    }
+    const encounter = encounterRows.getActiveEncounter(table.id);
+    const board = maps.getBattleMapForEncounter(encounter.id);
+    maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+    getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
+    maps.moveToken(maps.getTokenByRef(board.id, ode.id).id, 3, 6, 0);
+    maps.moveToken(maps.getTokenByRef(board.id, encounterRows.listEnemies(encounter.id)[0].id).id, 12, 6, 0);
+    maps.moveToken(maps.getTokenByRef(board.id, petRef(ode.id, sheets.getSheetById(ode.id).pets[0].name)).id, 3, 5, 0);
+    return { id: table.id, title, hero: ode.name, heroId: ode.id };
+  };
+  for (const viewport of ["desktop", "phone"]) {
+    petTables[viewport] = { web: await summoned(`Familiar Table (${viewport})`), app: await summoned(`Familiar Table (${viewport}, app)`) };
+  }
+}
+
 // A person's table in a fight, per viewport (issue #621): one goblin on an
 // open board, its action unspent, for the Monster Hand's Dash, Disengage
 // and Dodge cards and the roster's "N ft left · Dashed".
@@ -3239,6 +3396,76 @@ const witchBolt = {};
     witchBolt[viewport] = { id: table.id, wizard: wizard.id, goblin: goblin.id };
   }
 }
+// Flurry of Blows (scenario flurry-card): per viewport, an Open Hand monk's
+// turn with the Attack action made, a goblin on either side.
+const FLURRY_TITLE = "Flurry Table";
+const flurryTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const { initiativeFloorFor } = await import("../../src/lib/dm/encounter-tools.ts");
+  const { freshBudget } = await import("../../src/lib/dm/action-budget.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `${FLURRY_TITLE} (${viewport})`,
+      description: "A monk between two goblins.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 5,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    const monk = sheets.createSheet(
+      table.id,
+      world.owner.id,
+      5,
+      heroInput({
+        name: "Isk Tollan",
+        class: "monk",
+        subclass: "Way of the Open Hand",
+        level: 5,
+        maxHp: 38,
+        abilities: { dex: 18, wis: 16, con: 14 },
+        equipment: [],
+      }),
+    );
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, {
+      name: "start_encounter",
+      args: { enemies: [{ monster: "goblin", count: 2 }] },
+    });
+    if (!started.ok) {
+      throw new Error(`the flurry table's fight did not start: ${started.error}`);
+    }
+    const encounter = encounterRows.getActiveEncounter(table.id);
+    const place = encounter.order.findIndex((entry) => entry.characterId === monk.id);
+    const round = Math.max(2, encounter.round);
+    encounterRows.saveEncounter({
+      ...encounter,
+      orderReady: true,
+      round,
+      turnIndex: place,
+      turnBudget: { ...freshBudget({ ownerId: monk.id, round }), actionUsed: true, attacksMade: 2, attacksAllowed: 2 },
+      legendary: { ...encounter.legendary, due: [] },
+    });
+    campaigns.setFloor(table.id, initiativeFloorFor(table.id) ?? { mode: "open" });
+    const goblins = encounterRows.listEnemies(encounter.id);
+    // Neither goes down to two strikes, so both are always made.
+    getDatabase().prepare("UPDATE encounter_enemies SET max_hp = 200, current_hp = 200 WHERE encounter_id = ?").run(encounter.id);
+    const board = maps.getBattleMapForEncounter(encounter.id);
+    if (board) {
+      maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+      getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
+      const put = (refId, x, y) => maps.moveToken(maps.getTokenByRef(board.id, refId).id, x, y, 0);
+      put(monk.id, 6, 6);
+      goblins.forEach((goblin, index) => put(goblin.id, 5 + index * 2, 6));
+    }
+    messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content: "The goblins close in from both sides. It is Isk's turn." });
+    flurryTables[viewport] = { id: table.id, monk: monk.id, goblins: goblins.map((goblin) => ({ id: goblin.id, name: goblin.displayName })) };
+  }
+}
+
 // Tides of Chaos (scenario tides-of-chaos-card): per viewport, a Wild Magic
 // sorcerer's turn in a fight with the feature's one use still there.
 const tidesOfChaos = {};
@@ -5468,6 +5695,8 @@ const chapterLineTables = {};
 {
   const chapterRows = await import("../../src/lib/db/chapters.ts");
   const worldRows = await import("../../src/lib/db/world-forge.ts");
+  const clockRows = await import("../../src/lib/db/clock.ts");
+  const { toInstant } = await import("../../src/lib/dm/calendar.ts");
   for (const viewport of ["desktop", "phone"]) {
     const table = campaigns.createCampaign(world.owner.id, {
       title: `Chapter Line (${viewport})`,
@@ -5482,21 +5711,29 @@ const chapterLineTables = {};
     sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Odalys Brine", class: "cleric", level: 3 }));
     const narrate = (content) =>
       messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content }).seq;
+    // The first and third closed with the clock's moment on record, a year
+    // apart; the second as chapters closed before moments were kept. The
+    // table's clock stands in its second year.
+    const { calendar } = clockRows.getClock(table.id);
     const closed = [
-      { act: 1, title: "The Salt Gate", clockLabel: "Day 2 of Harvestmoon, dusk", summary: "Odalys reached the Salt Gate as the tide bell rang and found the gatewardens gone. She raised the gate alone and let the last caravan through before the water came." },
+      { act: 1, title: "The Salt Gate", clockLabel: "Day 2 of Harvestmoon, dusk", clockInstant: toInstant(calendar, { year: calendar.epochYear, month: 9, day: 2, hour: 19 }), summary: "Odalys reached the Salt Gate as the tide bell rang and found the gatewardens gone. She raised the gate alone and let the last caravan through before the water came." },
       { act: 1, title: "Low Water", clockLabel: "", summary: "With the tide out, the old causeway showed. Odalys walked it to the drowned chapel and brought back the warden's ledger." },
-      { act: 2, title: "The Warden's Ledger", clockLabel: "Day 9 of Harvestmoon, midnight", summary: "The ledger named the buyer of the gate's keys: the harbourmaster of Brinehold. Odalys read it aloud in the square, and the town shut its doors to her.\n\nShe left by the north road before dawn." },
+      { act: 2, title: "The Warden's Ledger", clockLabel: "Day 9 of Harvestmoon, midnight", clockInstant: toInstant(calendar, { year: calendar.epochYear + 1, month: 9, day: 9 }), summary: "The ledger named the buyer of the gate's keys: the harbourmaster of Brinehold. Odalys read it aloud in the square, and the town shut its doors to her.\n\nShe left by the north road before dawn." },
     ];
     for (const entry of closed) {
       narrate(`${entry.title} begins.`);
       const seqEnd = narrate("The road waits to see what Odalys does next.");
-      chapterRows.closeChapterRow(chapterRows.ensureOpenChapter(table.id).id, { title: entry.title, summary: entry.summary, highlights: [], seqEnd, clockLabel: entry.clockLabel, act: entry.act, saga: 1 });
+      chapterRows.closeChapterRow(chapterRows.ensureOpenChapter(table.id).id, { title: entry.title, summary: entry.summary, highlights: [], seqEnd, clockLabel: entry.clockLabel, clockInstant: entry.clockInstant, act: entry.act, saga: 1 });
     }
+    clockRows.setClockInstant(table.id, toInstant(calendar, { year: calendar.epochYear + 1, month: 9, day: 12, hour: 8 }));
     chapterRows.setChapterAct(chapterRows.ensureOpenChapter(table.id).id, 2, 1);
     narrate("The north road climbs out of the salt flats.");
     const doc = worldRows.getWorldDoc(table.id);
     doc.calendars = [{ id: "cal_tides", name: "Reckoning of Tides", abbrev: "RT", epochOffset: 0, notes: "" }];
-    doc.events = [{ id: "ev_gate", title: "The Salt Gate is raised", body: "Brinehold walls off the tide.", era: "", when: { calendarId: "cal_tides", yearNum: 212, year: "" }, refs: [], canon: "canon" }];
+    doc.events = [
+      { id: "ev_gate", title: "The Salt Gate is raised", body: "Brinehold walls off the tide.", era: "", when: { calendarId: "cal_tides", yearNum: 212, year: "" }, refs: [], canon: "canon" },
+      { id: "ev_keys", title: "The gate's keys change hands", body: "Sold in secret, to a buyer nobody names.", era: "", when: { calendarId: "cal_tides", yearNum: 215, year: "" }, refs: [], canon: "canon" },
+    ];
     worldRows.saveWorldDoc(table.id, doc);
     chapterLineTables[viewport] = { id: table.id };
   }
@@ -7207,6 +7444,40 @@ const townWordTables = {};
   }
 }
 
+// Words said as a fight breaks out (196-kept-deeds): two heroes and a friend
+// of theirs in one room, no fight yet, and Corin's post already waiting. The
+// scenario sends Wren's, and the storyteller opens the fight on both.
+const keptTables = {};
+{
+  const { upsertCurrentLocation } = await import("../../src/lib/db/locations.ts");
+  const { upsertNpc } = await import("../../src/lib/db/npcs.ts");
+  const PLACE = "The Glass Scriptorium";
+  const FRIEND = "Mother Quill";
+  const CORIN_SAYS = "I attack the goblin with my longsword before it reaches her!";
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Before the Bell (${viewport})`,
+      description: "A goblin in a scriptorium, and someone to stand in front of.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 5,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) throw new Error(`could not seat the second player at ${table.title}: ${seated.error}`);
+    campaigns.setCampaignStatus(table.id, "active");
+    const wren = sheets.createSheet(table.id, world.owner.id, 5, heroInput({ name: "Wren Hale", class: "fighter", level: 5 }));
+    const corin = sheets.createSheet(table.id, player.id, 5, heroInput({ name: "Corin Vale", class: "fighter", level: 5 }));
+    upsertCurrentLocation({ campaignId: table.id, name: PLACE, layoutDescription: "Long tables of green glass under a high window." });
+    upsertNpc({ campaignId: table.id, name: FRIEND, attitude: "friendly", location: PLACE });
+    const post = (entry) => messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), ...entry });
+    post({ authorType: "dm", speech: [], content: "Mother Quill lays her pen down. Behind her the far door bursts, and a goblin comes over the tables with a knife." });
+    post({ authorType: "player", userId: player.id, characterId: corin.id, content: CORIN_SAYS });
+    keptTables[viewport] = { id: table.id, wren: wren.id, corin: corin.id, friend: FRIEND, corinSays: CORIN_SAYS };
+  }
+}
+
 // The arc card's long heading (194-arc-card-heading): a story plan with
 // planned events, whose heading "Planned events (may never fire)" is wider
 // than the narrow desktop panel. One table a viewport.
@@ -7253,6 +7524,7 @@ const ids = {
   storyEndTables,
   flowTables,
   townWordTables,
+  keptTables,
   arcCardTables,
   intentTables,
   canyonTables,
@@ -7288,6 +7560,7 @@ const ids = {
   qualityTurnIds,
   spellbook,
   witchBolt,
+  flurryTables,
   tidesOfChaos,
   speciesSpells,
   noticeTables,
@@ -7374,9 +7647,11 @@ const ids = {
   closing,
   stopTables,
   questTables,
+  payTables,
   wardrobe,
   tackTables,
   spotlightTables,
+  unspoiledTables,
   directed,
   gmTools,
   storyPrep,
@@ -7391,6 +7666,7 @@ const ids = {
   revealTables,
   castPortraitTables,
   formTables,
+  petTables,
   enemyMoves,
   levelTableId: levelTable.id,
   secretsTableId: secretsTable.id,
@@ -7482,6 +7758,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(afterRiderTables).map(([viewport, table]) => [table.id, `${AFTER_RIDER_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(allyTables).map(([viewport, table]) => [table.id, `${ALLY_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(flashTables).map(([viewport, table]) => [table.id, `${FLASH_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(flurryTables).map(([viewport, table]) => [table.id, `${FLURRY_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(touchTables).map(([viewport, table]) => [table.id, `${TOUCH_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(featureActionTables).map(([viewport, table]) => [table.id, `${FEATURE_ACTION_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(evolvingTables).map(([viewport, table]) => [table.id, `${EVOLVING_TITLE} (${viewport})`])),
@@ -7526,9 +7803,11 @@ const ids = {
     ...Object.fromEntries(Object.entries(arcPlanTables).flatMap(([viewport, tables]) => [[tables.bare, `No Plan Table (${viewport})`], [tables.waiting, `Next Act Table (${viewport})`]])),
     ...Object.fromEntries(Object.entries(stopTables).map(([viewport, id]) => [id, `Stop Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(questTables).map(([viewport, table]) => [table.id, `Quest Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(payTables).map(([viewport, table]) => [table.id, `Pay Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(wardrobe).map(([viewport, id]) => [id, `Wardrobe (${viewport})`])),
     ...Object.fromEntries(Object.entries(tackTables).map(([viewport, id]) => [id, `Tack (${viewport})`])),
     ...Object.fromEntries(Object.entries(spotlightTables).map(([viewport, id]) => [id, `${SPOTLIGHT_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(unspoiledTables).map(([viewport, id]) => [id, `Unspoiled Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(directed).map(([viewport, table]) => [table.id, `Directed Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(gmTools).map(([viewport, table]) => [table.id, `GM Tools Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(partsTables).flatMap(([viewport, table]) => [[table.player.id, `Moving Hall (${viewport})`], [table.gm.id, `Moving Hall GM (${viewport})`]])),
@@ -7543,8 +7822,10 @@ const ids = {
     ...Object.fromEntries(Object.entries(revealTables).map(([viewport, table]) => [table.id, `Reveal Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(castPortraitTables).map(([viewport, table]) => [table.id, `Cast Portrait Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(formTables).map(([viewport, table]) => [table.id, `Form Table (${viewport})`])),
+    ...Object.fromEntries(Object.values(petTables).flatMap((parts) => Object.values(parts).map((table) => [table.id, table.title]))),
     ...Object.fromEntries(Object.entries(enemyMoves).map(([viewport, table]) => [table.id, `Enemy Moves Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(dominate).flatMap(([viewport, table]) => [[table.id, `Dominate Table (${viewport})`], [table.heldId, `Held Table (${viewport})`]])),
+    ...Object.fromEntries(Object.entries(keptTables).map(([viewport, table]) => [table.id, `Before the Bell (${viewport})`])),
     ...Object.fromEntries(Object.values(flowTables).flatMap((parts) => Object.values(parts).map((table) => [table.id, table.title]))),
   },
   systemLine,
@@ -7552,6 +7833,9 @@ const ids = {
   oocAnswer,
   paragraphs: paragraphs.map((text) => text.replace(/[*_]/g, "")),
 };
+// The cast of a table just seeded is sent on the next tick (dm/cast.ts):
+// let the last ones go before the file is copied and closed.
+await new Promise((resolve) => setImmediate(resolve));
 getDatabase().pragma("wal_checkpoint(TRUNCATE)");
 fs.copyFileSync(process.env.SQLITE_DB_PATH, path.join(out, "world.sqlite"));
 fs.writeFileSync(path.join(out, "key"), process.env.DB_ENCRYPTION_KEY);

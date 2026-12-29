@@ -1,34 +1,36 @@
-import { getCampaignById, setStoryArc } from "@/lib/db/campaigns";
+import { campaignSeats, getCampaignById, latestSeq, setStoryArc } from "@/lib/db/campaigns";
 import { tickedObjective } from "@/lib/dm/binder-tools";
-import { listMessagesInSeqRange } from "@/lib/db/messages";
-import { latestSeq } from "@/lib/db/campaigns";
 import { getOpenChapter, listChapters } from "@/lib/db/chapters";
-import { slainFoeNames } from "@/lib/db/encounters";
-import { listLocations } from "@/lib/db/locations";
-import { listNpcs } from "@/lib/db/npcs";
+import { getActiveEncounter, slainFoeNames } from "@/lib/db/encounters";
+import { getLocationByName } from "@/lib/db/locations";
+import { getNpcByName, listNpcs } from "@/lib/db/npcs";
 import { listSheets } from "@/lib/db/sheets";
+import { textKey } from "@/lib/language/text-logic";
 import { publishEphemeral } from "@/lib/events";
-import { narratorIsAi } from "@/lib/dm/viewer";
+import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
 import { requestDmMessage } from "@/lib/dm/model";
 import { arcTextTimeoutMs } from "@/lib/model-client";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
-import { currentAct, sagaIndexOf, type ArcBeat, type StoryArc, type Waypoint } from "@/lib/dm/arc-logic";
+import { completeBeat, currentAct, sagaIndexOf, type ArcBeat, type StoryArc, type Waypoint } from "@/lib/dm/arc-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import {
   activeBeat,
   closeTickedBeats,
   lexicalMatch,
+  beatGated,
+  lastBeat,
+  markReady,
   matchSignal,
   openActBeats,
-  parseWaypointJudge,
-  passagesForSteps,
-  passagesOf,
   setWaypointDone,
   signalFromToolCall,
   taggedWaypoint,
   tickWaypoints,
-  type RecordPassage,
+  tickedOut,
+  type WaypointSignal,
 } from "@/lib/dm/waypoint-logic";
+import { parseClaims, stepUnproven, type StoryRecord } from "@/lib/dm/story-evidence-logic";
+import { awaitingAnswer, passageLines as linesForSteps, playersSpokeSince, playSince, storyPlaces, storyRecord } from "@/lib/dm/story-evidence";
 import { mergedCallText } from "@/lib/dm/tool-merge-logic";
 import { GUESS_IS_NOT_EVENT } from "@/lib/dm/fact-logic";
 
@@ -89,6 +91,27 @@ function addTick(ticks: Ticks, beatNumber: number, index: number) {
   ticks.set(beatNumber, set);
 }
 
+// Whether a call only wrote something down about a place the party is not
+// in, or a person who is not with them: a tower described before anyone set
+// out for it, a captain registered at a post three days off. The step waits
+// for the party to get there. Read from the record; one with nothing on
+// record is taken at the call's word, as before.
+function elsewhere(campaignId: string, tool: string, signal: WaypointSignal): boolean {
+  if (tool === "update_location") {
+    const place = getLocationByName(campaignId, signal.names[0]);
+    return Boolean(place && !place.visited && !place.isCurrent);
+  }
+  if (tool !== "set_npc") {
+    return false;
+  }
+  const npc = getNpcByName(campaignId, signal.names[0]);
+  if (!npc || npc.metAt || !npc.location) {
+    return false;
+  }
+  const at = getLocationByName(campaignId, npc.location);
+  return Boolean(at) && !storyPlaces(campaignId).some((place) => [...place.names, ...place.within].some((name) => textKey(name) === textKey(at!.name)));
+}
+
 // The open waypoints of `beats` the calls satisfy. A `waypoint` tag names a
 // step of the [NOW] beat, the only checklist the DM is shown in full; a name
 // ticks whichever beat of the act lists it.
@@ -109,7 +132,7 @@ function matchCalls(campaign: Campaign, beats: readonly OpenBeat[], calls: ToolC
       enemyNames: extra.enemyNames,
       objectiveText: ran.name === "tick_objective" ? objectiveText(campaign.id, ran.rawArguments) : undefined,
     });
-    if (signal) {
+    if (signal && !elsewhere(campaign.id, ran.name, signal)) {
       for (const { beat, number } of beats) {
         for (const index of matchSignal(beat, signal, campaign.gameSettings.tableLanguage)) {
           addTick(matched, number, index);
@@ -210,18 +233,38 @@ function applyTicks(campaignId: string, arc: StoryArc, ticks: Ticks): string[] {
 // the chapter's count. chapter-close.ts calls it at the end of every turn,
 // once the reply's ticks have settled, so a beat no longer waits for a
 // complete_beat the model sends about half the time.
+//
+// Where the engine keeps the plan, a choice the newest reply put to the
+// players holds every beat open until they have made it, and the saga's last
+// beat waits for one post more than that: marked as told when its steps are
+// all ticked (or the GM reported it, arc.ts handleCompleteBeat), it closes
+// once the players have posted after it and no fight is running.
 export function closeBeatsTickedOut(campaignId: string): number {
-  const arc = getCampaignById(campaignId)?.storyArc;
-  if (!arc) {
+  const campaign = getCampaignById(campaignId);
+  const arc = campaign?.storyArc;
+  if (!campaign || !arc) {
     return 0;
   }
-  const settled = closeTickedBeats(arc);
-  if (!settled.closed.length) {
+  const kept = narratorIsAi(campaign.gameSettings.dmMode) && !hasHumanDm(campaignSeats(campaign));
+  if (kept && awaitingAnswer(campaign)) {
+    return 0;
+  }
+  let settled = closeTickedBeats(arc, { lastToo: !kept });
+  const number = kept ? lastBeat(settled.arc) : null;
+  const last = number === null ? null : settled.arc.beats[number - 1];
+  if (number !== null && last && (tickedOut(last) || (last.readyAt !== undefined && !beatGated(last)))) {
+    if (last.readyAt === undefined) {
+      settled = { ...settled, arc: markReady(settled.arc, number, latestSeq(campaignId)) };
+    } else if (playersSpokeSince(campaignId, last.readyAt) && !getActiveEncounter(campaignId)) {
+      settled = { arc: completeBeat(settled.arc, number)?.arc ?? settled.arc, closed: [...settled.closed, number] };
+    }
+  }
+  if (settled.arc === arc) {
     return 0;
   }
   setStoryArc(campaignId, settled.arc);
   publishEphemeral(campaignId, "arc_updated", {});
-  if (process.env.DM_DEBUG) {
+  if (process.env.DM_DEBUG && settled.closed.length) {
     console.log(`[dm-debug] beats closed with every waypoint ticked: ${settled.closed.join(", ")}`);
   }
   return settled.closed.length;
@@ -229,7 +272,7 @@ export function closeBeatsTickedOut(campaignId: string): number {
 
 // ---- the judge ----
 
-const WAYPOINT_JUDGE_SYSTEM = `You are checking which steps of a D&D story have already happened. You are given the open steps of the act in play, numbered, each under the beat it belongs to; what the server's own record holds; what the act's finished chapters record; passages of the act's play picked for the steps; and the most recent play. Reply with ONLY a JSON array of the numbers of the steps that have clearly and fully happened at any time in this act, for example [2] or [1,3]. A step counts whenever it happened and in whatever order: a thing the party found before the story reached its beat is found, and a step under a beat marked ahead is judged like any other. Working toward a step is not the step. A step to defeat someone has also happened when the party settled them without a fight, so they no longer stand in the way (talked down, won over, driven off, outwitted). ${GUESS_IS_NOT_EVENT} Reply [] if none has.`;
+const WAYPOINT_JUDGE_SYSTEM = `You are checking which steps of a D&D story have already happened. You are given the open steps of the act in play, numbered, each under the beat it belongs to; what the server's own record holds; what the act's finished chapters record; passages of the act's play picked for the steps; and the most recent play. Reply with ONLY a JSON array, one entry for each step that has clearly and fully happened at any time in this act: [{"step": 2, "quote": "the words of the play that show it"}]. Copy each quote word for word from one passage or line of the play, a sentence or two that tells of the thing happening; a step you cannot quote has not happened. A step counts whenever it happened and in whatever order: a thing the party found before the story reached its beat is found, and a step under a beat marked ahead is judged like any other. Working toward a step is not the step, and neither is planning it, asking about it, being offered it or seeing the place from afar. A choice counts once the players have made it, never when it is put to them. A step to defeat someone has also happened when the party settled them without a fight, so they no longer stand in the way (talked down, won over, driven off, outwitted). ${GUESS_IS_NOT_EVENT} Reply [] if none has.`;
 
 // How much of each part the judge is handed. One act's open steps are a
 // dozen at most where a model wrote the act (four a beat); a storyboard's act
@@ -237,8 +280,7 @@ const WAYPOINT_JUDGE_SYSTEM = `You are checking which steps of a D&D story have 
 const JUDGE_STEPS = 16;
 const JUDGE_RECENT = 8;
 const JUDGE_RECENT_CHARS = 6_000;
-const JUDGE_PASSAGE_CHARS = 360;
-const JUDGE_PASSAGES_CHARS = 6_000;
+const JUDGE_PASSAGES = { passageChars: 360, totalChars: 6_000 };
 const JUDGE_CHAPTER_CHARS = 700;
 const JUDGE_CHAPTERS_CHARS = 3_000;
 
@@ -248,7 +290,7 @@ type OpenStep = { waypoint: Waypoint; index: number; number: number; beat: ArcBe
 // have closed. Chapters are stamped with their act as they close
 // (chapter-close.ts); a table whose chapters predate that reads the open
 // chapter alone.
-function actRecord(campaignId: string, arc: StoryArc) {
+export function actRecord(campaignId: string, arc: StoryArc) {
   const act = currentAct(arc);
   const saga = sagaIndexOf(arc);
   const closed = listChapters(campaignId).filter((chapter) => chapter.status === "closed" && chapter.act === act && (chapter.saga ?? 1) === saga);
@@ -271,13 +313,13 @@ function serverRecord(campaign: Campaign, steps: readonly OpenStep[], since: str
         lines.push(`${sheet.name} carries: ${[...new Set(held)].join(", ")}.`);
       }
     }
-    const met = listNpcs(campaign.id).filter((npc) => npc.metAt && named("npc", npc.name)).map((npc) => npc.name);
+    const met = listNpcs(campaign.id).filter((npc) => npc.metAt && [npc.name, ...npc.aliases].some((name) => named("npc", name))).map((npc) => npc.name);
     if (met.length) {
       lines.push(`The party has met: ${met.join(", ")}.`);
     }
-    const stood = listLocations(campaign.id).filter((place) => place.visited && named("place", place.name)).map((place) => place.name);
+    const stood = storyPlaces(campaign.id).filter((place) => [...place.names, ...place.within].some((name) => named("place", name)));
     if (stood.length) {
-      lines.push(`The party has been to: ${stood.join(", ")}.`);
+      lines.push(`The party has been to: ${stood.map((place) => (place.within[0] ? `${place.names[0]} (part of ${place.within[0]})` : place.names[0])).join(", ")}.`);
     }
     const slain = [...new Set(slainFoeNames(campaign.id, since))].filter((name) => named("fight", name));
     if (slain.length) {
@@ -291,7 +333,7 @@ function serverRecord(campaign: Campaign, steps: readonly OpenStep[], since: str
 
 // What the judge reads, as one user message. Exported for its suite
 // (scripts/test-arc-keeps-up.mjs), which holds it to the run's own record.
-export function waypointJudgeRequest(campaign: Campaign, arc: StoryArc): { steps: OpenStep[]; user: string } | null {
+export function waypointJudgeRequest(campaign: Campaign, arc: StoryArc): { steps: OpenStep[]; user: string; record: StoryRecord } | null {
   const steps: OpenStep[] = openActBeats(arc)
     .flatMap(({ beat, number }) => (beat.waypoints ?? []).map((waypoint, index) => ({ waypoint, index, number, beat })))
     .filter((step) => !step.waypoint.done)
@@ -300,14 +342,13 @@ export function waypointJudgeRequest(campaign: Campaign, arc: StoryArc): { steps
     return null;
   }
   const { from, closed } = actRecord(campaign.id, arc);
-  const play = listMessagesInSeqRange(campaign.id, from, latestSeq(campaign.id)).filter((message) => message.authorType !== "system");
+  const play = playSince(campaign.id, from);
   if (!play.length) {
     return null;
   }
-  const who = (message: (typeof play)[number]) => (message.authorType === "dm" ? "GM" : "Player");
   const recentMessages = play.slice(-JUDGE_RECENT);
   const recent = recentMessages
-    .map((message) => `${who(message)}: ${message.content}`)
+    .map((message) => `${message.who}: ${message.content}`)
     .join("\n\n")
     .slice(-JUDGE_RECENT_CHARS);
   const listed: string[] = [];
@@ -321,24 +362,12 @@ export function waypointJudgeRequest(campaign: Campaign, arc: StoryArc): { steps
   });
 
   // The act before the recent play, read by the steps' own words.
-  const earlier = play.slice(0, -JUDGE_RECENT).flatMap((message) => passagesOf({ seq: message.seq, who: who(message), content: message.content }, JUDGE_PASSAGE_CHARS));
-  const picked = passagesForSteps(steps.map((step) => step.waypoint.text), earlier, campaign.gameSettings.tableLanguage, steps.length > 8 ? 1 : 2);
-  const forSteps = new Map<RecordPassage, number[]>();
-  picked.forEach((passages, at) => {
-    for (const passage of passages) {
-      forSteps.set(passage, [...(forSteps.get(passage) ?? []), at + 1]);
-    }
-  });
-  const passageLines: string[] = [];
-  let spent = 0;
-  for (const [passage, numbers] of [...forSteps].sort((a, b) => a[0].seq - b[0].seq)) {
-    const line = `(for step ${numbers.join(", ")}) ${passage.who}: ${passage.text}`;
-    if (spent + line.length > JUDGE_PASSAGES_CHARS) {
-      break;
-    }
-    passageLines.push(line);
-    spent += line.length;
-  }
+  const passageLines = linesForSteps(
+    steps.map((step) => step.waypoint.text),
+    play.slice(0, -JUDGE_RECENT),
+    campaign,
+    { ...JUDGE_PASSAGES, perStep: steps.length > 8 ? 1 : 2 },
+  );
 
   const chapterLines: string[] = [];
   let chapterChars = 0;
@@ -361,14 +390,17 @@ export function waypointJudgeRequest(campaign: Campaign, arc: StoryArc): { steps
   ]
     .filter(Boolean)
     .join("\n\n");
-  return { steps, user };
+  return { steps, user, record: storyRecord(campaign, play, since) };
 }
 
 // The backstop: one small call that reads the act's record and ticks
-// whichever open waypoints it shows, on [NOW] and on the beats ahead.
+// whichever open waypoints it shows, on [NOW] and on the beats ahead. A step
+// it names ticks only when the server can check it (story-evidence-logic.ts):
+// told in bare numbers, it credited a tower seen from the road and the inside
+// of a building the party stood outside (full campaign of 2026-12-28).
 // Returns the texts ticked. Any failure ticks nothing; the tools and the
 // next cadence remain.
-export async function judgeWaypoints(campaignId: string): Promise<string[]> {
+export async function judgeWaypoints(campaignId: string, options: { answering?: boolean } = {}): Promise<string[]> {
   try {
     const campaign = getCampaignById(campaignId);
     if (!campaign?.storyArc || !activeBeat(campaign.storyArc)) {
@@ -390,9 +422,14 @@ export async function judgeWaypoints(campaignId: string): Promise<string[]> {
       return [];
     }
     const raw = stripReasoningArtifacts(typeof message?.content === "string" ? message.content : "");
-    const picked = parseWaypointJudge(raw, asked.steps.length).map((at) => asked.steps[at]);
+    // What it names is a claim until the record or its own quote proves it.
+    const claims = parseClaims(raw, asked.steps.length).map((claim) => {
+      const step = asked.steps[claim.at];
+      return { step, missing: stepUnproven({ kind: step.waypoint.kind, text: step.waypoint.text, beat: step.beat.text }, claim.quote, { ...asked.record, answering: options.answering }) };
+    });
+    const picked = claims.filter((claim) => claim.missing === null).map((claim) => claim.step);
     if (process.env.DM_DEBUG) {
-      console.log(`[dm-debug] waypoint judge: ${raw.slice(0, 40)} -> ${picked.map((step) => `${step.number}.${step.index + 1}`).join(",") || "none"}`);
+      console.log(`[dm-debug] waypoint judge: ${raw.slice(0, 40)} -> ${claims.map(({ step, missing }) => `${step.number}.${step.index + 1}${missing ? ` (${missing})` : ""}`).join(", ") || "none"}`);
     }
     if (!picked.length) {
       return [];

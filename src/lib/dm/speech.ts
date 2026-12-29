@@ -40,6 +40,7 @@ import {
   strangerLines,
   subjectOf,
   tagCarriesOn,
+  tagStandsAlone,
   tagOf,
   written,
   type Named,
@@ -164,7 +165,7 @@ function lookBack(
       return null;
     }
     const about = aboutSubject(subject);
-    const gender = genderOf(about.text, reading);
+    const gender = genderOf(about.text, reading) || (subject.kind === "name" ? (subject.gender ?? "") : "");
     for (const named of gendersIn(about.text, reading)) {
       said.add(named);
     }
@@ -349,6 +350,66 @@ export function unlistedSpeakerLines(
   });
 }
 
+// The lines a reader gave to one person of the world and the passage's words
+// give to another, by the words: where the paragraph names the one before the
+// line and never the other. The run read Thessaly's five lines, in a paragraph
+// that opens on her, as Ibbeth's, whom she is said not to look at after the
+// first of them (arc run 2026-12-28, #78). The reader's own word stands wherever
+// the words are less than clear: a tag that says "she" counts for somebody
+// recorded as she. The correction carries to the lines the reader gave the same
+// person in the same paragraph, which it read as one voice.
+export function linesTheWordsSettle(
+  text: string,
+  read: readonly SpokenLine[],
+  speakers: Speaker[],
+  options: { common?: ReadonlySet<string>; englishPronouns: boolean },
+): Map<string, Speaker> {
+  const out = new Map<string, Speaker>();
+  const reading: Reading = {
+    matchers: speakerMatchers(speakers),
+    common: new Set([...(options.common ?? []), ...commonWords([text])]),
+    englishPronouns: options.englishPronouns,
+  };
+  const genders = new Map(speakers.map((speaker) => [keyOf(speaker), genderMark(speaker.gender)]));
+  const byWords = new Map(attributeSpeech(text, speakers, options).flatMap((segment) => (segment.kind === "speech" ? [[segment.text, segment.speaker] as const] : [])));
+  const names = (stretch: string, speaker: Speaker) =>
+    reading.matchers.some(
+      (matcher) =>
+        (keyOf(matcher.speaker) === keyOf(speaker) || textKey(matcher.speaker.name) === textKey(speaker.name)) &&
+        sentencesOf(stretch).some((sentence) => [...sentence.text.matchAll(matcher.pattern)].some((found) => written(found, matcher.short, reading, opensSentence(sentence.text.slice(0, found.index))))),
+    );
+  let paragraph = -1;
+  let corrected: { from: string; to: Speaker } | null = null;
+  for (const { start, end, words: line, spoken } of quotedLines(text, read)) {
+    const opens = text.lastIndexOf("\n", start - 1) + 1;
+    if (opens !== paragraph) {
+      paragraph = opens;
+      corrected = null;
+    }
+    if (!spoken || spoken.speaker.kind !== "npc") {
+      continue;
+    }
+    const said = byWords.get(line);
+    if (corrected?.from === keyOf(spoken.speaker) && (!said || keyOf(said) !== corrected.from)) {
+      out.set(spoken.line, corrected.to);
+      continue;
+    }
+    if (!said || said.kind !== "npc" || keyOf(said) === keyOf(spoken.speaker) || textKey(said.name) === textKey(spoken.speaker.name)) {
+      continue;
+    }
+    const before = text.slice(opens, start).replace(QUOTE, " ");
+    const [after] = text.slice(end).split(/\n/, 1);
+    const tag = tagOf(line, after, reading);
+    const called = tag?.kind === "pronoun" ? gendersIn(tag.text.slice(0, tag.end), reading) : [];
+    const known = genders.get(keyOf(said)) ?? "";
+    if (names(before, said) && !names(before, spoken.speaker) && (tag?.kind !== "pronoun" || (known !== "" && (called.length === 0 || called.includes(known))))) {
+      out.set(spoken.line, said);
+      corrected = { from: keyOf(spoken.speaker), to: said };
+    }
+  }
+  return out;
+}
+
 // The lines whose own tag names who says them ("...," says Quarion): the one
 // reading of the words that is no guess, where a person merely near a line is.
 export function taggedLines(text: string, speakers: Speaker[], options: { common?: ReadonlySet<string>; englishPronouns: boolean }): SpokenLine[] {
@@ -470,7 +531,10 @@ export function quotedLines(text: string, lines: readonly SpokenLine[]): Array<{
 // tag splits a sentence, and a reader of the export had a townsman say "It's
 // done," and "I'm holding," as whole lines (arc run 2026-12-26, F211). Here
 // the two halves of a line its tag splits are one, and a line that ends on
-// the comma of its tag ("It's done," Corl says.) loses that comma.
+// the comma of its tag ("It's done," Corl says.) loses that comma. So are two
+// sentences with nothing but a tag between them ("Nothing," she says. "Not
+// since the lamp went."): the file quoted people as saying "Nothing", "No" and
+// "Witness" (arc run 2026-12-28, #78).
 export function utterancesOf(text: string, lines: readonly SpokenLine[]): Array<{ line: string; speaker: Speaker }> {
   const out: Array<{ line: string; speaker: Speaker }> = [];
   let open: { line: string; speaker: Speaker; end: number } | null = null;
@@ -481,9 +545,18 @@ export function utterancesOf(text: string, lines: readonly SpokenLine[]): Array<
     }
   };
   for (const { start, end, words, spoken } of quotedLines(text, lines)) {
-    if (open && spoken && keyOf(spoken.speaker) === keyOf(open.speaker) && tagCarriesOn(text.slice(open.end, start))) {
-      open = { line: `${open.line.trimEnd()} ${words.trimStart()}`, speaker: open.speaker, end };
-      continue;
+    if (open && spoken && keyOf(spoken.speaker) === keyOf(open.speaker)) {
+      const between = text.slice(open.end, start);
+      const next = words.trimStart();
+      if (tagCarriesOn(between)) {
+        open = { line: `${open.line.trimEnd()} ${next}`, speaker: open.speaker, end };
+        continue;
+      }
+      if (tagStandsAlone(open.line, between)) {
+        const first: string = /^\p{Ll}/u.test(next) ? open.line.trimEnd() : open.line.trimEnd().replace(/[,，]$/u, ".");
+        open = { line: `${first} ${next}`, speaker: open.speaker, end };
+        continue;
+      }
     }
     close();
     if (spoken) {

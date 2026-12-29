@@ -2,6 +2,7 @@ import { isPublishedGearName, listHomebrew, syncWorkshopClasses, type HomebrewEn
 import { landSpeciesPictures, travellingEntryData, type PictureBudget } from "@/lib/db/species-picture-travel";
 
 import { featFactsFor, spellFactsFor, subclassIsOffered } from "@/lib/characters/catalog";
+import { holdsFormerSpellName, withCurrentSpellNames } from "@/lib/characters/former-spell-names";
 import { matchGear } from "@/lib/srd/adventuring-gear";
 import { isWorkshopClassId, workshopClassId } from "@/lib/homebrew/class-data";
 import { homebrewDataRefs } from "@/lib/homebrew/data-refs";
@@ -111,10 +112,14 @@ export type FileArrival = { copied: number; reused: string[]; renamed: string[];
 // entries as they are here. Runs inside the import's transaction: a sheet the
 // legality check then refuses takes its arrivals back with it.
 export function landCharacterFile(userId: string, file: Pick<CharacterBundle, "name" | "sheet" | "homebrew">): { sheet: CreateSheetInput; arrival: FileArrival } {
-  const portable = JSON.stringify(file.sheet).includes(PORTABLE_REF);
+  const stored = JSON.stringify(file.sheet);
+  const portable = stored.includes(PORTABLE_REF);
+  // A file an older release wrote names some spells by a wizard's name. Read
+  // under today's here, before the legality check counts its spells.
+  const sheet = holdsFormerSpellName(stored) ? withCurrentSpellNames(file.sheet) : file.sheet;
   if (!file.homebrew?.length && !portable) {
     // A file from before the field, or a sheet that holds no homebrew.
-    return { sheet: file.sheet, arrival: { copied: 0, reused: [], renamed: [], refused: [] } };
+    return { sheet, arrival: { copied: 0, reused: [], renamed: [], refused: [] } };
   }
   const landing = writeShelfArrivals(userId, "", {
     manifest: { name: file.name },
@@ -122,7 +127,7 @@ export function landCharacterFile(userId: string, file: Pick<CharacterBundle, "n
     monsters: [],
   } as unknown as WorkshopBundle);
   return {
-    sheet: landedSheet(file.sheet, landing),
+    sheet: landedSheet(sheet, landing),
     arrival: { copied: landing.copied, reused: landing.reused, renamed: landing.renamed, refused: landing.refused },
   };
 }

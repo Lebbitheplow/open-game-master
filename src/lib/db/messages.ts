@@ -7,6 +7,7 @@ import { parseMessageIntent, type MessageIntent } from "@/lib/dm/intent-logic";
 import { isSystemGlyph, type SystemGlyph } from "@/lib/system-glyphs";
 import { noteNamesHeard } from "@/lib/dm/cast";
 import { noteFactionsHeard } from "@/lib/dm/factions-heard";
+import { noteWhereabouts } from "@/lib/dm/whereabouts";
 import { isHaltedTurnNotice } from "@/lib/campaign-types";
 import { isLocale, type Locale } from "@/lib/i18n/translate";
 import type { MessageTranslation } from "@/lib/story-language-logic";
@@ -230,6 +231,9 @@ export function insertCampaignMessage(
     throw new Error("Failed to insert campaign message.");
   }
   namesHeardIn(message);
+  if (message.authorType === "dm") {
+    noteWhereabouts(message.campaignId, message.speech.filter((spoken) => message.content.includes(spoken.line)), message.locationId ?? null);
+  }
   return message;
 }
 

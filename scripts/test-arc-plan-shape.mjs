@@ -124,7 +124,7 @@ const plan = {
   actPlan,
   finale: "In the shattered chapel the party must choose.",
   finaleBoss: boss("The Tidefather"),
-  cast: [{ name: "Ferryman Corl", role: "old ferryman", agenda: "row one last passenger across" }],
+  cast: [{ name: "Ferryman Corl", role: "old ferryman", agenda: "row one last passenger across", stance: "neutral" }],
   subArcs: [{ name: "The Ferry Job", goal: "Find out what is pulling people into the water", hook: "The bell is a signal", beats: ["Talk to the families", "Row out at the hour the bell rings"] }],
 };
 const opening = {
@@ -725,8 +725,9 @@ try {
     assert.match(told, /- Beat 2's step "Maerin's final letter" asks for a thing the party already carries\./, "the letter is in her pack");
     assert.match(told, /- Beat 3 \("Tobin reads the chapel inscriptions with Vesh's guidance"\) is written as what one hero does\./);
     assert.match(told, /- Beat 3's step "Tobin reads chapel inscriptions aloud with Vesh confirming translations" scripts what a player's hero does\./);
+    assert.match(told, /- The act has no fight step\. Give one of its beats a danger that can come to a fight/);
     const beats = game.arc().beats.filter((beat) => beat.act === 2);
-    assert.deepEqual(beats.map((beat) => (beat.waypoints ?? []).map((waypoint) => waypoint.text)), [["The drowned quarter's stone gate arch"], ["The flooded scriptorium"], ["The antechamber to the chapel proper"]], "what the second ask did not put right, the server did: every step left can be ticked");
+    assert.deepEqual(beats.map((beat) => (beat.waypoints ?? []).map((waypoint) => waypoint.text)), [["The drowned quarter's stone gate arch"], ["The flooded scriptorium"], ["The antechamber to the chapel proper", "The Wardenless"]], "what the second ask did not put right, the server did: every step left can be ticked, and the act has its sketch's own fight");
 
     // A model that can: the better act is the one kept, as written.
     const better = table("Rewritten act two", playedThrough(1));

@@ -62,7 +62,7 @@ export const DAMAGE_TYPE_BLURBS: Record<string, string> = {
   necrotic: "Withering life force: undead touches, life drain, most death magic.",
   piercing: "Puncture: arrows, spears, fangs.",
   poison: "Venom and toxins: stings, poisoned blades, poison breath.",
-  psychic: "Mental assault: mind flayers, some enchantments, telepathic damage.",
+  psychic: "Mental assault: some enchantments, telepathic damage.",
   radiant: "Holy light and searing brilliance: celestials, clerics' spells, the sun.",
   slashing: "Cutting: swords, axes, claws.",
   thunder: "Concussive sound: thunderwave, shatter, a giant's shout.",

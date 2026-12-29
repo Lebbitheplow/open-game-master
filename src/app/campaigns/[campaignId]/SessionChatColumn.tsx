@@ -405,7 +405,7 @@ export function SessionChatColumn({
         // table an AI narrates every turn of (not an assisted one, which a
         // person runs), on a host that has it. The server decides again on
         // every ask.
-        canPlan={steersStory && tablePlans(state.campaign?.gameSettings?.dmMode ?? "ai") && hostOffers(capabilities, "askPlan")}
+        canPlan={state.caps.secretStory && tablePlans(state.campaign?.gameSettings?.dmMode ?? "ai") && hostOffers(capabilities, "askPlan")}
         sheets={sheets}
         cast={state.cast}
         places={locations}

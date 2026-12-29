@@ -14,6 +14,9 @@
 //     last call is sent with no tools, so a roll asked of it never happens;
 //   - check_notice says, out of a fight and until a Stealth roll is made,
 //     that it settles only what the party notices and where a sneak goes;
+//   - a blow struck out of a fight and told as landed goes to start_encounter
+//     the same way ("I kill the courier", issue 1687), unless a fight or a
+//     call of the turn decided it;
 //   - Hide out of a fight sends the model to one request_roll against the
 //     watchers, where it once sent it on to check_notice "for the watchers".
 import assert from "node:assert/strict";
@@ -147,6 +150,50 @@ await test("A check sent with no characterId is refused with the party named, so
   assert.ok(answer.result.error.includes(ash.id));
   assert.match(answer.result.error, /send it again with their characterId/);
   assert.ok(rolled() - before >= 1, "the Stealth check sent again was not rolled");
+});
+
+// Issue 1687: "I kill the courier" was told as done with no encounter, no
+// attack and no roll, and an ambush meant to kill became a capture (1686).
+const struck = (quote) => ({ kind: "settled", actor: ash.id, skill: "attack", quote });
+const { getActiveEncounter } = await import("../src/lib/db/encounters.ts");
+
+await test("A kill told with no fight is held back and sent once to start_encounter; the fight exists and the table never reads the untested kill.", async () => {
+  const quote = "your blade opens the courier's throat";
+  const after = "The courier jerks his satchel up between you, and steel scrapes on brass.";
+  model.script([
+    reply({ text: `You step out of the hedgerow, and ${quote} before he can cry out. The mule bolts down the lane.` }),
+    reply({ calls: [call("start_encounter", { enemies: [{ monster: "bandit", count: 1, name: "Courier" }], ambush: "party" })] }),
+    reply({ text: after }),
+  ]);
+  model.claims([[struck(quote)]]);
+  const dm = await model.turn(world, "I kill the courier.", ash.id, ash.userId);
+  assert.equal(lastSent(1), uncheckedAttemptPrompt({ kind: "settled", character: ash.id, name: "Ashley", skill: "attack", quote }));
+  assert.match(lastSent(1), /call start_encounter now/);
+  assert.match(lastSent(1), /never make a killing blow a capture/);
+  assert.ok(getActiveEncounter(world.campaignId), "no fight was started");
+  assert.ok(!dm?.content.includes(quote), `the kill no die decided reached the table: ${dm?.content}`);
+});
+
+await test("A blow the turn's own fight decided is told, never sent back.", async () => {
+  const quote = "your knife finds the gap under his arm";
+  model.script([
+    reply({ calls: [call("end_encounter", { outcome: "victory" })] }),
+    reply({ text: `The satchel drops, and ${quote}. He folds into the ditch without a word.` }),
+  ]);
+  model.claims([[struck(quote)]]);
+  const dm = await model.turn(world, "I finish it.", ash.id, ash.userId);
+  assert.equal(model.served(), 2, `the blow was sent back: ${lastSent(2)}`);
+  assert.ok(dm?.content.includes(quote));
+});
+
+await test("The way out: a target who could do nothing is told again as it was, and that telling stands.", async () => {
+  const quote = "you draw the edge across the bound man's neck";
+  const again = "Tied to the milestone, he can only watch the knife come, and then he watches nothing.";
+  model.script([reply({ text: `He stops pleading when ${quote}. The rope creaks.` }), reply({ text: again })]);
+  model.claims([[struck(quote)], [struck("he watches nothing")]]);
+  const dm = await model.turn(world, "I cut the prisoner's throat.", ash.id, ash.userId);
+  assert.equal(model.served(), 2, "sent back more than once");
+  assert.ok(dm?.content.includes(again), `the second telling did not stand: ${dm?.content}`);
 });
 
 model.close();

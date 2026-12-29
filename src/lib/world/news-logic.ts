@@ -1,4 +1,4 @@
-import { asSentence, clipText, textKey } from "../language/text-logic.ts";
+import { asSentence, clipText, containsPhrase, textKey } from "../language/text-logic.ts";
 import { GATHERING_SCENES, UNSETTLED_SCENES } from "../overworld/settlement.ts";
 
 // Word around town (the living world, Dec 2026): the news the party has
@@ -51,6 +51,48 @@ export function untoldNews(fact: NewsFact): boolean {
   return fact.news && fact.knownBy === "dm" && fact.status !== "retired";
 }
 
+// A person of the campaign as news about them is weighed.
+export type PersonNow = {
+  // Every name they go by.
+  names: readonly string[];
+  // Dead, someone's prisoner, or travelling with the party: nothing happens to
+  // them out of the party's sight that word could carry.
+  out: boolean;
+  // When the table last heard them speak in a scene; "" when it never has.
+  lastOnStage: string;
+};
+
+// Whether a piece of news still stands beside what the table has played: none
+// about someone dead, taken or in the party's own company, and none about
+// someone who has stood before the party since it was written, whose own words
+// are the later record. Written news is weighed again when it is heard: the
+// run told "Brother Reed achieved what they were working toward" a paragraph
+// after he had given it up to the party's face (arc run 2026-12-28, #11).
+// What befell a place is a fact about the place, whoever is named as its cause.
+export function newsStands(fact: Pick<NewsFact, "category" | "subject" | "fact" | "createdAt">, people: readonly PersonNow[]): boolean {
+  if (fact.category === "location") {
+    return true;
+  }
+  const said = `${fact.subject}\n${fact.fact}`;
+  return !people.some(
+    (person) => (person.out || (fact.category === "npc" && person.lastOnStage > fact.createdAt)) && person.names.some((name) => containsPhrase(said, name)),
+  );
+}
+
+// Of the changes to one place still untold, all but the newest: the run heard
+// in one breath that a tower was held and that it was abandoned.
+export function overtakenPlaceNews(facts: readonly NewsFact[]): string[] {
+  const newest = new Map<string, NewsFact>();
+  for (const fact of facts.filter((one) => one.category === "location" && one.status !== "retired")) {
+    const key = textKey(fact.subject);
+    const other = newest.get(key);
+    if (!other || fact.createdAt >= other.createdAt) {
+      newest.set(key, fact);
+    }
+  }
+  return facts.filter((fact) => fact.category === "location" && untoldNews(fact) && newest.get(textKey(fact.subject)) !== fact).map((fact) => fact.id);
+}
+
 function sameName(one: string, other: string): boolean {
   return Boolean(one) && textKey(one) === textKey(other);
 }
@@ -75,6 +117,12 @@ function kindOf(fact: NewsFact, factionKeys: Set<string>): NewsKind {
   if (fact.category === "npc") return "people";
   if (factionKeys.has(textKey(fact.subject))) return "faction";
   return "world";
+}
+
+// The untold news about the place the party stands in, or a bigger place it is
+// inside: what the party sees for itself on coming in, and no word brought.
+export function seenHere(facts: readonly NewsFact[], standing: readonly string[]): NewsFact[] {
+  return facts.filter((fact) => fact.category === "location" && untoldNews(fact) && standing.some((name) => sameName(fact.subject, name)));
 }
 
 // The world writes its news for the GM ("Off-screen, the Iron Hand ...");

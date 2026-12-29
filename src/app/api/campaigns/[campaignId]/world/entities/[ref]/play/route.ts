@@ -1,4 +1,4 @@
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { getLocation } from "@/lib/db/locations";
 import { applyPlayLink } from "@/lib/db/world-forge";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
@@ -23,7 +23,7 @@ const playSchema = z.object({ field: z.string().optional(), link: z.string().opt
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string; ref: string }> }) {
   const { campaignId, ref } = await params;
   const t = requestT(request);
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

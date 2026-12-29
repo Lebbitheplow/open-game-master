@@ -12,6 +12,8 @@ import { castPortraitFor } from "@/lib/enemy-face-logic";
 import { seatIdentity } from "@/lib/enemy-identity-logic";
 import { foeRows } from "@/lib/dm/combatant";
 import { isDefeated } from "@/lib/dm/knockout";
+import { sideLeadWays } from "@/lib/dm/lead-ways";
+import type { LeadWays } from "@/lib/dm/lead-ways-logic";
 import { leaderFacts, type LeaderFacts, type LedCreature } from "@/lib/dm/leader-logic";
 
 type Fight = Pick<Encounter, "id" | "sides">;
@@ -55,8 +57,14 @@ export function ledSide(encounter: Fight, rows: readonly EncounterEnemy[], unsee
   }));
 }
 
-// What the party knows of who leads the side. Reads the one column and
+// What the side's author said of its leader (lead-ways.ts), asked of the
+// same side ledSide reads.
+export function ledWays(encounter: Fight, rows: readonly EncounterEnemy[]): LeadWays {
+  return sideLeadWays(encounter, foeRows(encounter, rows));
+}
+
+// What the party knows of who leads the side. Reads the fight's row and
 // writes nothing.
 export function partyLeaderFacts(encounter: Fight, rows: readonly EncounterEnemy[], unseen: ReadonlySet<string>): LeaderFacts {
-  return leaderFacts(ledSide(encounter, rows, unseen), getEncounterLeaderRead(encounter.id));
+  return leaderFacts(ledSide(encounter, rows, unseen), getEncounterLeaderRead(encounter.id), ledWays(encounter, rows));
 }

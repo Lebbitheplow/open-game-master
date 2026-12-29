@@ -53,10 +53,13 @@ import { canReactNow, stopReaches } from "@/lib/dm/chronal-shift";
 import { resolveEnemyRef } from "@/lib/dm/enemy-damage";
 import type { OpenedStop } from "@/lib/dm/held-call";
 import { runHeldCallNow } from "@/lib/dm/held-call";
-import { directCardCalls, type MessageIntent } from "@/lib/dm/intent-logic";
+import type { HandCard } from "@/lib/battlemap/hand-core";
+import type { PublicEncounter } from "@/lib/db/encounter-view";
+import { directCardCalls, type DirectCall, type MessageIntent } from "@/lib/dm/intent-logic";
 import { hitIdOf, openHits, type LastHit } from "@/lib/dm/last-hit";
 import { reactionRefusal } from "@/lib/dm/reaction-gate";
 import type { ToolResult } from "@/lib/dm/tool-errors";
+import { sightForReaction } from "@/lib/dm/reaction-sight";
 import { textKey } from "@/lib/language/text-logic";
 import { storerHolding } from "@/lib/srd/spell-storing";
 import { says, WATCH_LINES, type WatchSay } from "@/lib/dm/watch-line";
@@ -112,12 +115,24 @@ function choiceNames(cards: Array<{ name: string; answers?: { attacker?: string 
 // hit, or a fall, a spell's missiles or an effect's damage.
 const landed = (hit: LastHit) => hit.source !== "attack" || hit.swings.some((swing) => swing.hit);
 
+function turnedOnto(card: HandCard, calls: DirectCall[], view: PublicEncounter, sheets: CharacterSheet[]) {
+  return (card.pickOf ?? []).flatMap((id) => {
+    const sheet = sheets.find((entry) => entry.id === id);
+    const name = sheet?.name ?? view.enemies.find((enemy) => enemy.id === id)?.name;
+    const onto = sheet ? { targetCharacterId: id } : { targetEnemyId: id };
+    return name ? [{ card, name: `${card.name}, onto ${name}`, calls: calls.map((one) => ({ ...one, args: { ...one.args, ...onto } })) }] : [];
+  });
+}
+
 // The reactions `watcher` could take to a hit of this GM turn they were not
 // yet asked about: the Hand's live reaction cards that answer one. A card
 // answers the record it names, and Shield, offered once against the earliest
 // hit since its +5 covers every hit after it, is asked again only for a new
-// hit that landed, not for a later miss.
-function hitChoices(campaignId: string, turnId: string, watcher: CharacterSheet, sheets: CharacterSheet[], asked: Set<string>): Omit<Found, "watcher"> | null {
+// hit that landed, not for a later miss. No other is asked again for a hit the
+// player let stand: every later blow once brought the whole list back. Each is
+// one the server would take now: measured from where the watcher stands, and
+// what they can see from there (reaction-sight.ts).
+export function hitChoices(campaignId: string, turnId: string, watcher: CharacterSheet, sheets: CharacterSheet[], asked: Set<string>): Omit<Found, "watcher"> | null {
   const struck = sheets.map((sheet) => ({ sheet, hits: openHits(campaignId, sheet.id).filter((hit) => hit.dmTurn === turnId) })).filter((entry) => entry.hits.length);
   if (!struck.length) return null;
   const thisTurn = new Set(struck.flatMap((entry) => entry.hits.map(hitIdOf)));
@@ -126,16 +141,23 @@ function hitChoices(campaignId: string, turnId: string, watcher: CharacterSheet,
   if (!unaskedIds.size) return null;
   const view = activePublicEncounter(campaignId);
   if (!view) return null;
-  const cards = offTurnReactionCards([{ sheet: watcher, turn: turnFromEncounter(view, watcher, { myTurn: false }) }], view.lastHits ?? [], sheets, view.lastSaves ?? [])
+  const encounter = getActiveEncounter(campaignId);
+  const foes = [...view.enemies.filter((enemy) => enemy.status === "alive"), ...sheets.filter((sheet) => sheet.id !== watcher.id)];
+  const cards = offTurnReactionCards([{ sheet: watcher, turn: turnFromEncounter(view, watcher, { myTurn: false }), foes, ...(encounter ? sightForReaction(encounter, watcher) : {}) }], view.lastHits ?? [], sheets, view.lastSaves ?? [])
     .filter((card) => {
       const hitId = card.answers?.hitId;
       if (card.cost !== "reaction" || card.disabled || card.compose || !hitId || !thisTurn.has(hitId)) return false;
-      return unaskedIds.has(hitId) || (unasked.get(card.answers!.characterId) ?? []).some(landed);
+      return unaskedIds.has(hitId) || (card.answers?.andLater === true && (unasked.get(card.answers.characterId) ?? []).some(landed));
     })
-    .map((card) => ({ card, calls: directCardCalls(card.intent as MessageIntent, watcher.id) ?? [] }))
+    .flatMap((card) => {
+      const calls = directCardCalls(card.intent as MessageIntent, watcher.id) ?? [];
+      // A blow turned onto somebody asks whom: a choice for each creature the
+      // server would let it land on (PublicLastHit.turnsOnto).
+      return calls.length && card.pickOf ? turnedOnto(card, calls, view, sheets) : [{ card, name: card.name, calls }];
+    })
     .filter((entry) => entry.calls.length > 0);
   if (!cards.length) return null;
-  const names = choiceNames(cards.map((entry) => entry.card));
+  const names = choiceNames(cards.map((entry) => ({ name: entry.name, answers: entry.card.answers })));
   const choices: WatchChoice[] = cards.map((entry, index) => ({ name: names[index], rolls: [], calls: entry.calls.map((one) => ({ name: one.name, args: one.args })) }));
   // Every record on the characters asked about is asked now, a miss among
   // them: one let pass is not asked about again.

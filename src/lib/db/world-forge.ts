@@ -44,6 +44,8 @@ import { editableOf, mergeAgainst, type Editable, type EntryConflict } from "@/l
 import { keptAfterWrite, keptList, patchFor, type KeptEntity, type KeptImport } from "@/lib/worldforge/import-kept";
 import { originKey } from "@/lib/worldforge/import-merge";
 import { entriesBoundTo, resolveBinding, type BoundRecord } from "@/lib/db/world-bindings";
+import { companyRefFound, companyView, type CompanyView } from "@/lib/db/world-company";
+import { companyOf, keepsCompany, readCompany } from "@/lib/worldforge/company";
 import { byName, textKey } from "@/lib/language/text-logic";
 import { forgetRecordVersions, keepRecordVersion } from "@/lib/db/record-versions";
 
@@ -75,6 +77,9 @@ export type WorldEntity = {
   // The playable records the entry links to, resolved for this table
   // (src/lib/db/world-bindings.ts). Empty for an entry with no links.
   bound: BoundRecord[];
+  // A faction's or a culture's usual company, each creature found for this
+  // table (src/lib/db/world-company.ts). Empty for an entry with none.
+  company: CompanyView[];
   // A Cast member's faction and home as play reads them, and the bigger
   // place a place is part of, beside the World links that speak to them
   // (src/lib/worldforge/play-fields.ts). Empty for every other shelf, and
@@ -276,7 +281,7 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
   const entry = (ref: string) => doc.entries[ref] ?? readEntry({});
   const factionNames = new Map(listFactions(campaignId).map((faction) => [faction.id, faction.name]));
   const places = listLocations(campaignId);
-  const out: Array<Omit<WorldEntity, "bound" | "inPlay" | "kept">> = [];
+  const out: Array<Omit<WorldEntity, "bound" | "company" | "inPlay" | "kept">> = [];
   // What play holds for each Cast member, as records where it can.
   const held = new Map<string, Partial<Record<PlayField, { ref: string; name: string } | null>>>();
   const placeByName = new Map(places.map((place) => [textKey(place.name), place]));
@@ -364,6 +369,7 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
     .map((entity) => ({
       ...entity,
       bound: entity.entry.bindings.map((binding) => resolveBinding(campaignId, binding)),
+      company: companyView(campaignId, companyOf(entity.entry)),
       inPlay:
         entity.shelf === "npc" ? playAdapters({ links: linksFrom.get(entity.ref) ?? [] }, entity.ref, held.get(entity.ref)!, names)
         : entity.shelf === "location" ? playAdapters({ links: linksFrom.get(entity.ref) ?? [] }, entity.ref, held.get(entity.ref)!, names, PLACE_FIELDS)
@@ -480,7 +486,7 @@ export type EntityPatch = {
   // A faction or a god the party has not heard of yet, said as it is made;
   // Factions shows it to them or hides it again.
   hidden?: boolean;
-} & Partial<Pick<Entry, "typeId" | "folderId" | "canon" | "article" | "hiddenTruth" | "notes" | "fields" | "bindings" | "say">>;
+} & Partial<Pick<Entry, "typeId" | "folderId" | "canon" | "article" | "hiddenTruth" | "notes" | "fields" | "bindings" | "say" | "company">>;
 
 export type EntityResult = { entity: WorldEntity } | { error: string; status?: number; conflicts?: EntryConflict[]; entity?: WorldEntity };
 
@@ -603,6 +609,9 @@ export function nextEntry(doc: WorldDoc, ref: string, patch: EntityPatch): Entry
     hiddenTruth: patch.hiddenTruth ?? before.hiddenTruth,
     notes: patch.notes ?? before.notes,
     say: patch.say ?? before.say,
+    // Read off the row as it is now: an entry that became a god, or a lore
+    // entry filed out of Cultures, keeps no company to field.
+    company: keepsCompany(shelf, { deity: Boolean(type.god), category: shelf === "lore" ? getLoreEntry(id)?.category : undefined }) ? (patch.company === undefined ? before.company : readCompany(patch.company)) : undefined,
     fields,
     aliases: shelf === "npc" ? [] : cleanList(patch.aliases, 8, 80) ?? before.aliases,
     tags: shelf === "npc" || shelf === "location" ? cleanList(patch.tags, 8, 40) ?? before.tags : [],
@@ -624,6 +633,12 @@ const UNUSABLE: Record<Binding["kind"], string> = {
   encounter: "That encounter is not one of this table's prepared encounters.",
 };
 function unusableLink(campaignId: string, shelf: Shelf | undefined, before: Entry | undefined, patch: EntityPatch): Failure | null {
+  if (patch.company !== undefined) {
+    const had = new Set(companyOf(before).map((row) => row.ref));
+    for (const row of readCompany(patch.company)) {
+      if (!had.has(row.ref) && !companyRefFound(campaignId, row.ref)) return { error: UNUSABLE.monster, status: 400 };
+    }
+  }
   if (patch.bindings === undefined) return null;
   const had = new Set((before?.bindings ?? []).map((binding) => `${binding.kind}|${binding.ref}`));
   for (const binding of readBindings(patch.bindings)) {
@@ -663,6 +678,7 @@ export function createWorldEntity(campaignId: string, sent: { typeId?: unknown; 
     tags: input.tags,
     portrait: input.portrait,
     bindings: input.bindings,
+    company: input.company,
   });
   saveWorldDoc(campaignId, doc);
   return entityOf(campaignId, doc, made.ref);

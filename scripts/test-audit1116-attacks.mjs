@@ -98,10 +98,13 @@ await test("G02: a critical hit with a weapon of one damage type drops a zombie 
 // ---- G03: cover counts on an opportunity attack ----
 
 const maps = await import("../src/lib/db/battle-maps.ts");
+const { placedByHand } = await import("../src/lib/dm/pet-token.ts");
 const { resolvePcOpportunityAttacks, resolveOpportunityAttacks } = await import("../src/lib/dm/opportunity.ts");
 const place = (refId, x, y) => {
   const map = kit.board();
-  maps.placeToken(maps.getTokenByRef(map.id, refId).id, x, y);
+  const token = maps.getTokenByRef(map.id, refId);
+  maps.placeToken(token.id, x, y);
+  placedByHand(map, maps.getToken(token.id));
 };
 
 await test("G03: a glaive's opportunity attack past an ally meets the half cover the ally gives, as the turn's swing does", async () => {

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, seesStorytellerSecrets, steersStory, requireMember } from "@/lib/campaign-api";
+import { isErrorResponse, seesStorytellerSecrets, steersStory, requireMember, seesGmSide } from "@/lib/campaign-api";
 import {
   getFactById,
   insertFact,
@@ -38,7 +38,7 @@ export async function GET(
     return context;
   }
   const secrets =
-    new URL(request.url).searchParams.get("secrets") === "1" && steersStory(context);
+    new URL(request.url).searchParams.get("secrets") === "1" && seesGmSide(context);
   return Response.json({
     // The storyteller's own secrets stay out even of ?secrets=1 for the lead
     // who steers an AI table (src/lib/dm/viewer.ts, storyteller secrets).
@@ -49,6 +49,9 @@ export async function GET(
       seesStorytellerSecrets(context),
     ),
     lead: steersStory(context),
+    // Whether ?secrets=1 would be answered: not for a lead who plays
+    // unspoiled (issue 1688), who still edits the facts the party knows.
+    secrets: seesGmSide(context),
   });
 }
 
@@ -146,7 +149,7 @@ export async function PATCH(
   const visible = listFactsVisibleTo(
     campaignId,
     ownedCharacterIds(campaignId, context.user.id),
-    steersStory(context),
+    seesGmSide(context),
     seesStorytellerSecrets(context),
   ).some((fact) => fact.id === factId);
   if (!visible) {

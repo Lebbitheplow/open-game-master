@@ -40,6 +40,7 @@ import { leavesReachAt, type MoverSpace } from "@/lib/dm/opportunity-reach-logic
 import { conditionBlocksReactions } from "@/lib/srd/condition-effects";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { enemyOpportunityRiders, strikeCards, withOpportunityTurn } from "@/lib/dm/opportunity-strike";
+import { BY_ATTACK, givenAway } from "@/lib/dm/enemy-given-away";
 import { enfeebledBlow, spendEnemyRiders } from "@/lib/dm/spell-retort";
 import { hasTrait } from "@/lib/dm/monster-abilities";
 import { allyBeside } from "@/lib/dm/side-allies";
@@ -147,6 +148,7 @@ export function enemiesStrikeWalker(campaignId: string, walkerId: string, steps:
     const vsAc = enemyAcWithEffects(campaign.id, walker) + coverFor(encounter.id, reactor.id, walker.id, leftFrom);
     const toHit = rollExpression(`${d20Expression(attack.toHit + effect.bonus, advantage)}${own.riders.diceSuffix}`, undefined, { purpose: { roller: "enemy", kind: "attack", who: reactor.displayName } });
     spendEnemyRiders(reactor, own.riders);
+    givenAway(reactor.id, BY_ATTACK);
     const parts = actionParts(attack, foeTarget(walker), "opportunity");
     // On the line this strike posts (opportunity-strike.ts strikeCards), and
     // thrown here, on the server's dice.

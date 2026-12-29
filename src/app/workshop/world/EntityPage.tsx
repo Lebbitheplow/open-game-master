@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Brush, Contact, ExternalLink, EyeOff, Globe2, Lock, Pencil, Plus, ScrollText, Theater, Trash2, X } from "lucide-react";
+import { ArrowLeft, Brush, Contact, ExternalLink, Eye, EyeOff, Globe2, Lock, Pencil, Plus, ScrollText, Theater, Trash2, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
@@ -21,6 +21,7 @@ import { EntityEditor } from "./EntityEditor";
 import { BoundRecords } from "./BoundRecords";
 import { PlaceBattleMaps, type OpenPrep } from "./PlaceBattleMaps";
 import { PlayFields } from "./PlayFields";
+import { UsualCompany } from "./UsualCompany";
 import { PlaceStanding } from "./PlaceStanding";
 import type { CodexAsk } from "./table-place";
 import type { OpenSystem } from "./WorldForgePanel";
@@ -244,6 +245,7 @@ export function EntityPage({
       </button>
       {link.veracity === "hidden" ? <Lock className="size-3 text-red-400" aria-label={t("Hidden truth")} /> : null}
       {link.veracity === "believed" ? <Theater className="size-3 text-violet-300" aria-label={t("False belief")} /> : null}
+      {atTable && link.partyKnows ? <Eye className="size-3 text-sky-300" aria-label={t("The party knows")} /> : null}
       {link.oneway ? <span className="text-[10px] text-stone-500" title={t("One way: how {name} sees it, not returned", { name: "" })}>{t("one way")}</span> : null}
       {!reverse ? (
         <>
@@ -454,6 +456,7 @@ export function EntityPage({
         loreOnly={entity.shelf === "lore" && type.loreCategory === "magic" && !entity.bound.some((record) => record.kind === "item" && record.found)}
         onOpenSystem={onOpenSystem}
       />
+      <UsualCompany campaignId={campaignId} entity={entity} api={api} />
       {entity.shelf === "location" && onOpenPrep ? <PlaceBattleMaps campaignId={campaignId} entity={entity} api={api} onOpenPrep={onOpenPrep} /> : null}
 
       {fieldLines(type, entity.entry, doc.calendars, true).length ? (
@@ -483,6 +486,7 @@ export function EntityPage({
             entities={entities}
             from={entity}
             link={linking === "new" ? null : linking}
+            atTable={atTable}
             onCancel={() => setLinking(null)}
             onSave={(link) => saveLinks([...doc.links.filter((entry) => entry.id !== link.id), link])}
           />

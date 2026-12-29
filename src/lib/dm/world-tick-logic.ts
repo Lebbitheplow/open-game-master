@@ -336,36 +336,51 @@ const TIMESKIP_OPENING: Record<TimeskipKind, string> = {
   wait: "While the party waited, something found them",
 };
 
+// Which of the stretches something finds the party in, counted from 0, or
+// null for a quiet passage of time.
 export function timeskipDisturbance(
-  kind: TimeskipKind,
   stretches: number,
   pace: CombatPace | undefined,
   rng: Rng,
   // The realm's danger, as dangerTickConfig reads it (issue 1352).
   danger = 100,
-): string | null {
+): number | null {
   const chance = scaleByDanger(TIMESKIP_ENCOUNTER_PERMILLE[pace ?? "balanced"], danger);
   const count = Math.max(0, Math.min(stretches, 12));
   for (let index = 0; index < count; index += 1) {
     if (Math.floor(rng() * 1000) < chance) {
-      const when = count > 1 ? ` (in the ${ordinal(index + 1)} of ${count} four-hour stretches)` : "";
-      return [
-        `${TIMESKIP_OPENING[kind]}${when}: the server rolled it, so do not narrate this stretch as quiet.`,
-        "Choose what fits the place and the hour: somewhere guarded or indoors it is likelier a noise, a visitor or a thief than an assault; in the wild, a beast, raiders or a patrol.",
-        "Whoever kept watch sees it coming; those asleep wake to it, surprised if it is hostile and nobody watched.",
-        "Stop the stretch there and play it out with the table: give the characters on stage their turn, and open start_encounter only if violence breaks out.",
-        // The rest's benefits are already applied when this is read, and a
-        // second long rest inside 24 hours is refused, so the note never asks
-        // the narrator to undo or redo it.
-        ...(kind === "rest" ? ["The rest's benefits stand: keep the interruption under an hour, which does not undo a long rest (SRD 5.1, Long Rest)."] : []),
-      ].join(" ");
+      return index;
     }
   }
   return null;
 }
 
-function ordinal(value: number): string {
-  return value === 1 ? "first" : value === 2 ? "second" : value === 3 ? "third" : `${value}th`;
+// The minutes into the time asked for at which it happens: somewhere in its
+// own stretch, on a step of the clock the table can say (`step`: 10 minutes,
+// or a whole hour on the road), and never at the very start or the very end.
+export function disturbedAfter(input: { index: number; stretches: number; minutes: number; step: number; rng: Rng }): number {
+  const { index, minutes, step, rng } = input;
+  const long = minutes / Math.max(1, Math.min(input.stretches, 12));
+  const at = Math.round((long * (index + rng())) / step) * step;
+  return Math.max(step, Math.min(Math.floor((minutes - 1) / step) * step, at));
+}
+
+// What the narrator is told of it. The clock has stopped at that minute
+// (`after`, with `left` still to go): it used to run the whole rest first and
+// then tell of something in the second of three stretches, so a night broken
+// at midnight was played at dawn, healed and rested (arc run 2026-12-28, #33).
+// `left` 0: the time ran to its end and it happens there.
+export function disturbanceNote(kind: TimeskipKind, after: string, left: string | null): string {
+  return [
+    `${TIMESKIP_OPENING[kind]}${left ? ` after ${after}, and the clock stopped there` : ` as those ${after} ended`}: the server rolled it, so do not narrate this stretch as quiet.`,
+    "Choose what fits the place and the hour: somewhere guarded or indoors it is likelier a noise, a visitor or a thief than an assault; in the wild, a beast, raiders or a patrol.",
+    "Whoever kept watch sees it coming; those asleep wake to it, surprised if it is hostile and nobody watched.",
+    "Play it out with the table: give the characters on stage their turn, and open start_encounter only if violence breaks out.",
+    // An interruption of under an hour does not undo a long rest (SRD 5.1,
+    // Long Rest), so the rest goes on from where it was broken.
+    ...(kind === "rest" && left ? [`Nobody has the rest's benefits yet: ${left} of it are left. If they settle again within the hour, take_rest long goes on for those and then gives them.`] : []),
+    ...(kind === "wait" && left ? [`${left} of the wait are left: pass_time again if they go on waiting.`] : []),
+  ].join(" ");
 }
 
 // Sparks are consumed the moment a turn's prompt carried them.

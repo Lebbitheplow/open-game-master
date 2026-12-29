@@ -12,7 +12,7 @@ import {
   type AbilityScores,
   type AsiChoice,
 } from "@/lib/schemas/sheet";
-import { ABILITY_SCORE_CAP } from "@/lib/srd/asi";
+import { ABILITY_SCORE_CAP, applyAsiChoices } from "@/lib/srd/asi";
 import { POINT_BUY_BUDGET, POINT_BUY_MAX, POINT_BUY_MIN, pointBuyCost } from "@/lib/srd/point-buy";
 import { ABILITY_NAMES } from "@/lib/srd/legality/types";
 
@@ -146,6 +146,36 @@ function fitsBounds(spans: Span[], freePoints: number): boolean {
     added += Math.max(0, span.lo - ROLL_MAX);
   }
   return added <= freePoints;
+}
+
+// Whether six numbers are a method spent to the end: the standard array, a
+// pool the server rolled, or a point buy with nothing left.
+function wholeMethod(numbers: number[], pools: number[][]): boolean {
+  const same = (pool: number[]) => pool.length === numbers.length && [...pool].sort((a, b) => a - b).join() === [...numbers].sort((a, b) => a - b).join();
+  return (
+    same(STANDARD_ARRAY) ||
+    pools.some(same) ||
+    (numbers.every((score) => score >= POINT_BUY_MIN && score <= POINT_BUY_MAX) && numbers.reduce((sum, score) => sum + pointBuyCost(score), 0) === POINT_BUY_BUDGET)
+  );
+}
+
+// The scores with the recorded improvements in them, for a sheet that records
+// some and sent the scores from before them. They passed, since a score less
+// its two points is still a cheaper point buy, and the hero played on with an
+// improvement counted and never had (arc run 2026-12-28, #38). Null when they
+// are in already. `exact`: the sheet comes from the builder of today, whose
+// scores hold them always, so only scores no method explains with them in are
+// read as sent without.
+export function withRecordedImprovements(check: Pick<AbilityCheck, "scores" | "racial" | "recorded" | "pools">, exact: boolean): AbilityScores | null {
+  if (!check.recorded.some((choice) => choice.mode !== "feat")) {
+    return null;
+  }
+  const before = ABILITIES.map((ability) => check.scores[ability] - (check.racial[ability] ?? 0));
+  if (!wholeMethod(before, check.pools)) {
+    return null;
+  }
+  const heldAlready = !abilityProblems({ ...check, freePoints: 0, mode: "method" }).length;
+  return exact && heldAlready ? null : applyAsiChoices(check.scores, check.recorded);
 }
 
 export function abilityProblems(check: AbilityCheck): string[] {

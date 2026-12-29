@@ -1,5 +1,6 @@
 import { evadesOpportunityAttacksAfterMelee, MOBILE_ATTACKED, polearmReachOpportunity } from "@/lib/srd/feat-combat";
 import { goadBarsOpportunity } from "@/lib/dm/goaded";
+import { partyTrait } from "@/lib/dm/party-traits-logic";
 import { strikesTheDisengaged } from "@/lib/srd/feat-moves";
 import { budgetFor } from "@/lib/dm/turn-budget";
 import { hiddenNow, shownName } from "@/lib/dm/board-hidden";
@@ -67,6 +68,7 @@ import { effectOutcome } from "@/lib/dm/effect-tools";
 import { hasTrait } from "@/lib/dm/monster-abilities";
 import { allyBeside } from "@/lib/dm/side-allies";
 import { targetSwingMarks } from "@/lib/dm/enemy-swing-odds";
+import { BY_ATTACK, givenAway } from "@/lib/dm/enemy-given-away";
 import { enfeebledBlow, measureRetort, spellRetort, spendEnemyRiders } from "@/lib/dm/spell-retort";
 import { joinRetorts, riderMarkOf, type WaitingAnswer } from "@/lib/dm/retort-logic";
 import { gripsHeldBy, swallowMark } from "@/lib/dm/swallow";
@@ -79,7 +81,6 @@ import { enemySpeedTiles } from "@/lib/dm/enemy-speed";
 import { opportunityAnswer } from "@/lib/dm/opportunity-ask";
 import { opportunityBlow, opportunityDecoy, opportunityWards } from "@/lib/dm/opportunity-wards";
 import { strikePetsOnWalk } from "@/lib/dm/opportunity-pets";
-import { findShapeForm } from "@/lib/srd/beast-forms";
 import { letGoNote, timedOutNote, type OpportunityTrigger } from "@/lib/dm/opportunity-ask-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
@@ -157,8 +158,7 @@ export function fliesBy(mapId: string, refId: string): boolean {
     return hasTrait(enemy.stats, "flyby");
   }
   const sheet = getSheetById(refId);
-  const form = sheet?.wildShape ? findShapeForm(sheet.wildShape.form) : null;
-  return /(?:^|[.;]\s*)flyby\b/i.test(sheet?.summon?.traits ?? "") || Boolean(form?.traitLines.some((line) => /^flyby\b/i.test(line.trim())));
+  return Boolean(sheet && partyTrait(sheet, "flyby"));
 }
 
 // Resolves the opportunity attacks a character's move provokes, applying
@@ -361,6 +361,7 @@ export function resolveOpportunityAttacks(
       purpose: { roller: "enemy", kind: "attack", who: enemy.displayName },
     });
     spendEnemyRiders(enemy, own.riders);
+    givenAway(enemy.id, BY_ATTACK);
     const hitRoll = recordRoll({
       campaignId: campaign.id,
       characterId: null,

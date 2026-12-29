@@ -1,4 +1,4 @@
-import { isErrorResponse, requireMember, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireMember, seesGmSide } from "@/lib/campaign-api";
 import { hiddenFactionIds, listFactions } from "@/lib/db/factions";
 import { listPlaceRecords } from "@/lib/db/place-states";
 import { listSheets } from "@/lib/db/sheets";
@@ -17,7 +17,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
   if (isErrorResponse(context)) {
     return context;
   }
-  const secrets = steersStory(context);
+  const secrets = seesGmSide(context);
   const hidden = secrets ? undefined : hiddenFactionIds(campaignId);
   const places = listPlaceRecords(campaignId).flatMap((record) => {
     const seen = placeStateForSeat(record.state, record.history, secrets, hidden);
