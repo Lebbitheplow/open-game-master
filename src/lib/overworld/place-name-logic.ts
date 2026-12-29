@@ -23,12 +23,25 @@ const KINDS: readonly string[] = [
 ];
 const OF: readonly string[] = ["of", "van", "von", "des", "der", "de", "du", "d", "del", "della", "dell", "di", "do", "da"];
 
+// Of those, the ones a town may have or lie on: "the Tower of Oakhollow" stands
+// in Oakhollow, and a party that walked to it stayed in the town. Only a tower
+// called after a thing of the story ("of the Third Lamp") goes by that thing's
+// own name, and the article says so.
+const BESIDE_ITS_TOWN: readonly string[] = ["tower", "island", "isle", "toren", "eiland", "turm", "insel", "tour", "île", "torre", "isla", "isola", "ilha"].map(textKey);
+const OF_THE: readonly string[] = ["des", "der", "du", "del", "della", "dell", "do", "da"];
+
 const withoutArticle = (words: string[]): string[] => (words.length > 1 && ARTICLES.includes(words[0]) ? words.slice(1) : words);
 
 // The name after "tower of", or null where it does not open that way.
 function namedAfterKind(name: string): string | null {
   const words = withoutArticle(textKey(name).split(" "));
-  return words.length > 2 && KINDS.includes(words[0]) && OF.includes(words[1]) ? withoutArticle(words.slice(2)).join(" ") : null;
+  if (words.length < 3 || !KINDS.includes(words[0]) || !OF.includes(words[1])) {
+    return null;
+  }
+  if (BESIDE_ITS_TOWN.includes(words[0]) && !OF_THE.includes(words[1]) && !ARTICLES.includes(words[2])) {
+    return null;
+  }
+  return withoutArticle(words.slice(2)).join(" ");
 }
 
 // One of the two says what the place is and the other does not. An article
