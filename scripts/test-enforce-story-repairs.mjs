@@ -196,5 +196,31 @@ await test("A blow the server rolled for a foe after the last telling is told wi
   world.close();
 });
 
+await test("The notes the server leaves the next turn are no facts of the world to a chapter's extraction or a search of the lore.", async () => {
+  const { world, heroes: [isk] } = await table([{ name: "Isk", class: "monk", level: 5 }]);
+  const { insertFact } = await import("../src/lib/db/facts.ts");
+  const { factsOnFileFor } = await import("../src/lib/dm/fact-consolidation.ts");
+  const { handleSearchLore } = await import("../src/lib/dm/lore-search.ts");
+  const { noteRefusedCalls } = await import("../src/lib/dm/refused-calls.ts");
+  const { notePassedOver } = await import("../src/lib/dm/left-out.ts");
+  const { itemNoteSubject } = await import("../src/lib/dm/item-claims-logic.ts");
+  noteRefusedCalls(world.campaign(), [{ name: "cast_buff", args: { characterId: isk.id, spell: "Guidance", reason: "lantern" }, result: { error: "Isk does not know Guidance." } }], [{ id: isk.id, name: "Isk" }]);
+  notePassedOver(world.campaign(), [{ name: "Isk", content: "I ask the keeper about the lantern in the tower." }]);
+  const note = (subject) => insertFact({ campaignId: world.campaignId, category: "party", subject, fact: `Your last narration told of the lantern (${subject}).`, knownBy: "dm", source: "manual" });
+  for (const subject of ["Unstarted fight", "Unmoved arrival from Veydra", "Time told with no clock", "Story move: Isk and Ibbeth", itemNoteSubject("Lantern")]) {
+    note(subject);
+  }
+  const secret = "Ibbeth lit the lantern herself and lies about it.";
+  insertFact({ campaignId: world.campaignId, category: "npc", subject: "Ibbeth", fact: secret, knownBy: "dm", source: "manual" });
+  assert.equal(listActiveFacts(world.campaignId).length, 8);
+  const { shown, text } = await factsOnFileFor(world.campaignId, []);
+  assert.equal(shown.length, 1, text);
+  assert.match(text, /lies about it/);
+  const found = JSON.stringify(await handleSearchLore(world.campaignId, JSON.stringify({ query: "lantern" })));
+  assert.match(found, /lies about it/);
+  assert.doesNotMatch(found, /last narration|does not know Guidance|asks? the keeper/);
+  world.close();
+});
+
 model.close();
 finish();

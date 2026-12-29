@@ -9,6 +9,7 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "lib/dm/turn-notes.ts#partial": [["key",1,"the subjects the server itself gives the notes it leaves the next turn, by their opening words (engine vocabulary)"]],
     "lib/dm/claim-facts-logic.ts#partial": [["pattern",7,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"a figure's place in the reader's quote and the unit right after it (measureFigure): no record is named"],["search",2,"ownSwing: a creature's name word by word in the reader's quote and among the other fighters' words (textKey); a miss leaves the claim standing as it did before"]],
     "lib/dm/claim-facts-logic.ts#whole": [["search",3,"ownSwing: which fighter a quote names first, word by word through textKey; no record is chosen, and a miss leaves the claim standing as it did before"]],
     "lib/dm/pc-attack-resolve.ts#partial": [["key",1,"the engine's own note on a smite, by its opening words (engine vocabulary)"]],
