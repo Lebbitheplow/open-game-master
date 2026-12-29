@@ -16,7 +16,7 @@
 // stems in the table's language, never from verbs, so it is the same rule at
 // every table language. Pure: story-evidence.ts reads the records.
 
-import { stems } from "../language/language.ts";
+import { stems, withoutLeadingStopWords } from "../language/language.ts";
 import { containsPhrase, textKey, words } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import type { WaypointKind } from "./arc-logic.ts";
@@ -99,12 +99,29 @@ export function jsonValues(text: string): unknown[] {
   return found;
 }
 
+// Words copied out of a story are full of speech, and a small model copies its
+// quotation marks into the JSON as they stand: {"quote": "Mira says "Go"."}.
+// Read strictly, one such line threw the whole answer away, and with it every
+// step it proved. The marks inside a copied line are escaped here; a line that
+// already reads as JSON is left as it is.
+const COPIED = /("(?:quote|evidence|words|wrong|shown)"\s*:\s*)"([\s\S]*?)"(?=\s*(?:\}|,\s*"\w+"\s*:))/g;
+export function mendCopiedLines(text: string): string {
+  return text.replace(COPIED, (whole, key: string, line: string) => {
+    try {
+      JSON.parse(`"${line}"`);
+      return whole;
+    } catch {
+      return `${key}${JSON.stringify(line.replace(/\\(["\\/])/g, "$1"))}`;
+    }
+  });
+}
+
 // The claims in a judge's reply: a list of {"step", "quote"}, or the bare
 // numbers an older prompt asked for (each with no quote). A model that thinks
 // aloud first ends on its answer, so the last list wins. Numbers standing in
 // prose are no answer: "I count 2 of the 3 soldiers" ticked steps 2 and 3.
 export function parseClaims(raw: string, count: number): StepClaim[] {
-  const cleaned = raw.replace(/```[a-z]*/gi, "").trim();
+  const cleaned = mendCopiedLines(raw.replace(/```[a-z]*/gi, "").trim());
   let claims: StepClaim[] = [];
   if (/^[\d,\s]+$/.test(cleaned)) {
     claims = claimsIn((cleaned.match(/\d+/g) ?? []).map(Number), count);
@@ -219,6 +236,25 @@ export type Unproven = "no quote" | "not in the play" | "about something else" |
 // The part of a step that names the thing, before its first aside.
 const head = (text: string) => text.split(/[,;:(\u2013\u2014]|\s-\s/)[0];
 
+// Whether a step is the name and one word more: "Reach Oakhollow", "Enter the
+// Undercroft", "Atteindre Valmont", and "Brisk erreichen" where the verb comes
+// last. A place of one word was never found in such a step, since the word
+// beside it counted as naming something else, and the step stayed open for
+// good with the party standing there. A bigger place the party is in part of
+// counts only when the word stands right before its name: "Reach the Third
+// Lamp" is that lamp, "Cellar of the Third Lamp" is not.
+const VERB_LAST: ReadonlySet<TableLanguage> = new Set(["german", "dutch", "turkish"]);
+function onlyNames(step: string, place: StoryRecord["places"][number], language: TableLanguage): boolean {
+  const said = words(head(step)).map(textKey).filter(Boolean);
+  const rest = [said.slice(1).join(" "), ...(VERB_LAST.has(language) ? [said.slice(0, -1).join(" ")] : [])].filter(Boolean);
+  const bare = (key: string) => key.replace(/^the /, "");
+  return rest.some(
+    (key) =>
+      place.names.some((name) => bare(textKey(name)) === bare(key) || withoutLeadingStopWords(textKey(name), language) === key) ||
+      place.within.some((name) => textKey(name) === key),
+  );
+}
+
 // Whether the party's recorded places bear out a place step. A place whose
 // names say all the step's own name says is that place, and so is one whose
 // whole name the step holds. Where the step names more ("The Third Lamp
@@ -241,7 +277,7 @@ function placeProven(step: { text: string; beat?: string }, quoted: string, reco
       const own = new Set(stems(name, language));
       return own.size >= 2 && [...own].every((stem) => wanted.includes(stem));
     });
-    if (whole || (named && !more.length)) {
+    if (whole || (named && !more.length) || (onlyNames(step.text, place, language) && all.some((name) => lexicalMatch(quoted, name, language)))) {
       return true;
     }
     const about = named || all.some((name) => containsPhrase(step.beat ?? "", name) || lexicalMatch(step.beat ?? "", name, language));
@@ -276,6 +312,18 @@ function quoteStands(found: FoundQuote | null, quote: string, kind: WaypointKind
     // The closing lines the table has not answered yet may be the ones that
     // put the choice to them, with a question mark or without.
     return "not answered";
+  }
+  // A passage about the person a step names speaks of it, whatever verb the
+  // step was written with: "Speak with Garrick" shares his name with the scene
+  // he talks in, and no second word. Somebody the GM never registered is
+  // known by the step alone: its name is what stands behind its first word.
+  if (kind === "npc") {
+    const people = peopleNamedIn(about, record);
+    const name = stems(words(head(about)).slice(1).join(" "), record.language);
+    const said = new Set(stems(found.passage, record.language));
+    if (people.length ? people.some((person) => person.names.some((known) => containsPhrase(found.passage, known))) : name.length > 0 && name.every((stem) => said.has(stem))) {
+      return null;
+    }
   }
   return speaksOf(found.passage, about, record.language, beat) ? null : "about something else";
 }

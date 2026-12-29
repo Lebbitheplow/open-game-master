@@ -56,6 +56,27 @@ test("a reply is read as claims with their words, in any shape a model gives the
   assert.equal(parseShown("Yesterday the party left"), null);
 });
 
+test("speech copied into a claim with its quotation marks unescaped does not lose the answer", () => {
+  assert.deepEqual(parseClaims('[{"step": 1, "quote": "The bell falls."}, {"step": 2, "quote": "Mira says "Then go" and hands it over"}]', 3), [{ at: 0, quote: "The bell falls." }, { at: 1, quote: 'Mira says "Then go" and hands it over' }]);
+  assert.deepEqual(parseClaims('[{"step": 2, "quote": ""Then go," she says, "and take the lamp.""}]', 3), [{ at: 1, quote: '"Then go," she says, "and take the lamp."' }]);
+});
+
+test("a step that is a verb and a one-word place, or a person to speak with, is done where the record shows it", () => {
+  const quoted = (language, text, name, line) => stepUnproven({ kind: "place", text }, line, record({ language, places: [place(name)], play: [gm(1, line), player(2, "I look around.")] }));
+  assert.equal(quoted("english", "Reach Oakhollow", "Oakhollow", "The party walks into Oakhollow at dusk and the gate shuts behind them."), null);
+  assert.equal(quoted("english", "Enter the Undercroft", "The Undercroft", "Stone steps go down and the undercroft smells of wax and old rain."), null);
+  assert.equal(quoted("french", "Atteindre Valmont", "Valmont", "Les héros entrent dans Valmont à la nuit tombée."), null);
+  assert.equal(quoted("german", "Brisk erreichen", "Brisk", "Die Gruppe betritt Brisk bei Einbruch der Nacht."), null);
+  assert.notEqual(quoted("english", "Cellar of Oakhollow", "Oakhollow", "The party walks into Oakhollow at dusk and the gate shuts behind them."), null, "a part of the place is not the place");
+  assert.notEqual(quoted("english", "Reach Oakhollow", "The Mill", "Ahead, Oakhollow shows its lights across the valley, a day off yet."), null, "nor is a place seen from afar");
+
+  const line = 'Garrick sets the mug down and leans in. "They rang it the night the ferry went under," he tells them.';
+  for (const people of [[], [{ names: ["Garrick"], met: "", heard: "1" }], [{ names: ["Garrick"], met: "1", heard: "1" }]]) {
+    const step = { kind: "npc", text: "Speak with Garrick", beat: "The party learns why the chapel fell silent." };
+    assert.equal(stepUnproven(step, line, record({ people, play: [gm(1, line), player(2, "I nod.")] })), null, JSON.stringify(people));
+  }
+});
+
 test("a quote is found however its marks were copied, and never when it is made up", () => {
   const play = [gm(10, PATRON), player(11, "Ode writes the word down."), gm(12, YARD)];
   assert.equal(findQuote("Her patron speaks for the first time in hours", play).line.seq, 10);
