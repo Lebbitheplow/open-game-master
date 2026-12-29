@@ -19,6 +19,23 @@ export async function register() {
     await import("@/lib/i18n/tr-catalog");
     await import("@/lib/i18n/ru-catalog");
 
+    // What a world move or import cut short by a restart left on the disk
+    // (src/lib/ops/world-archive.ts). A swap it cut short is taken back, and
+    // that before the job runner or anything else opens the database: opened
+    // over the gap, it would start a new, empty world there.
+    if (process.env.NEXT_PHASE !== "phase-production-build") {
+      try {
+        const { isDeviceWorld } = await import("@/lib/server-env");
+        if (isDeviceWorld()) {
+          const { clearTransferLeftovers, undoUnfinishedSwap } = await import("@/lib/ops/world-archive");
+          await undoUnfinishedSwap();
+          await clearTransferLeftovers();
+        }
+      } catch (error) {
+        console.error("[world-archive] could not clear an unfinished transfer", error);
+      }
+    }
+
     const { startJobRunner } = await import("@/lib/jobs");
     startJobRunner();
 
@@ -34,15 +51,6 @@ export async function register() {
         installJsonCompression();
       } catch (error) {
         console.error("[compression] API answers will go out uncompressed", error);
-      }
-
-      // What a world move or import cut short by a restart left on the disk
-      // (src/lib/ops/world-archive.ts).
-      try {
-        const { isDeviceWorld } = await import("@/lib/server-env");
-        if (isDeviceWorld()) await (await import("@/lib/ops/world-archive")).clearTransferLeftovers();
-      } catch (error) {
-        console.error("[world-archive] could not clear an unfinished transfer", error);
       }
 
       // Whether the pages are cross-origin isolated for an addon's threads

@@ -98,6 +98,15 @@ async function runSender() {
     else if (ask === "held") answer = heldForMove("POST", "/api/campaigns/x/actions");
     else if (ask === "age") answer = (globalThis.__odmMoveOffer.heardAt -= 11 * 60_000);
     else if (ask === "staged") answer = fs.readdirSync(archive.worldTransferDir());
+    else if (ask === "race") {
+      const asks = ["one", "two"].map((receiver) =>
+        file.GET(new Request("http://x/api/world-move/file", { headers: { "x-move-proof": body, "x-move-receiver": receiver } })),
+      );
+      answer = (await Promise.all(asks)).map((response) => {
+        void response.body?.cancel();
+        return response.status;
+      });
+    }
     process.send({ id, answer });
   });
   process.send({
@@ -212,6 +221,19 @@ async function runReceiver() {
     assert.throws(() => logic.openFrame(randomBytes(32), 1, 3, sealed));
     sealed[0] ^= 1;
     assert.throws(() => logic.openFrame(key, 1, 3, sealed));
+  });
+
+  await test("one code never seals two packed worlds with the same key", async () => {
+    // An ask answered again after a restart gives the code it gave before,
+    // for a world packed anew.
+    const code = logic.mintMoveCode();
+    const [first, again] = [(await logic.deriveMoveKeys(code)).fileKey, (await logic.deriveMoveKeys(code)).fileKey];
+    assert.deepEqual(first, again);
+    const [one, other] = ["a", "b"].map((byte) => logic.frameKey(first, byte.repeat(64)));
+    assert.notDeepEqual(one, other);
+    assert.deepEqual(logic.frameKey(again, "a".repeat(64)), one, "both devices work out the same one");
+    const zeros = Buffer.alloc(64);
+    assert.notDeepEqual(logic.sealFrame(one, 0, 1, zeros), logic.sealFrame(other, 0, 1, zeros));
   });
 
   await test("the old device holds play while its code waits, and takes the world back when nobody comes", async () => {
@@ -370,6 +392,28 @@ async function runReceiver() {
     const key = randomBytes(32);
     assert.deepEqual(logic.openDevice(key, logic.sealDevice(key, { id: PHONE.id, name: "Phone" })), { id: PHONE.id, name: "Phone" });
     assert.equal(logic.openDevice(key, logic.sealDetails(key, { id: PHONE.id, name: "Phone" })), null, "what one side seals is not taken for the other's");
+  });
+
+  await test("two devices that ask for the world in the same moment do not both get it", async () => {
+    move = await offered();
+    const keys = await logic.deriveMoveKeys(move.code);
+    const answers = await ask("race", keys.proof);
+    assert.deepEqual(answers.sort(), [200, 409]);
+    await ask("post", { action: "move-withdraw" });
+  });
+
+  await test("a disk with no room left says so at once, and the code can be used again", async () => {
+    if (!fs.existsSync("/dev/full")) return;
+    move = await offered();
+    const { found } = (await post({ action: "move-find", code: move.code, origins: [LAN] })).body;
+    fs.symlinkSync("/dev/full", path.join(archive.worldTransferDir(), found.name));
+    network.files = [];
+    await post({ action: "move-take", name: found.name });
+    assert.match((await settled()).error, /ran out of space/);
+    assert.deepEqual(network.files, ["0"], "asked for once");
+    await post({ action: "move-leave" });
+    assert.equal((await ask("view")).state, "ready");
+    await ask("post", { action: "move-withdraw" });
   });
 
   await test("guessing is slowed down, and never locks the right code out", async () => {

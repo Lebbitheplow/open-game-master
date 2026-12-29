@@ -116,6 +116,11 @@ export function withoutRetoldParagraphs(parts: readonly string[], earlier: reado
 const MIN_SCENE_STEMS = 40;
 const SAME_SCENE = 0.45;
 const OWN_PARAGRAPH = 0.4;
+// A paragraph of a line or two ("Osric slides the iron key across the bar.")
+// is told again in fewer shared words, so it is the earlier passage's own only
+// when few of them come back. Under this many it says nothing.
+const OWN_LINE = 1 / 3;
+const MIN_LINE_STEMS = 4;
 
 export function withoutScenesToldTwice(parts: readonly string[]): string[] {
   const stems = parts.map((part) => stemsOf(withoutRollMarkers(part)));
@@ -126,7 +131,8 @@ export function withoutScenesToldTwice(parts: readonly string[]): string[] {
     }
     const own = part.split(/\n{2,}/).filter((paragraph) => {
       const mine = stemsOf(paragraph);
-      return mine.length >= MIN_STEMS && !ENDS_ON_QUESTION.test(paragraph.trim()) && contained(mine, stems[again]) < OWN_PARAGRAPH;
+      const own = mine.length >= MIN_STEMS ? OWN_PARAGRAPH : OWN_LINE;
+      return mine.length >= MIN_LINE_STEMS && !ENDS_ON_QUESTION.test(paragraph.trim()) && contained(mine, stems[again]) < own;
     });
     return own.length ? [own.join("\n\n")] : [];
   });

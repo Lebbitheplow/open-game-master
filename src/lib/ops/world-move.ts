@@ -25,6 +25,7 @@ import {
   cleanTableSecrets,
   deriveMoveKeys,
   frameCount,
+  frameKey,
   isLanOrigin,
   isMoveOrigin,
   mintMoveCode,
@@ -350,9 +351,12 @@ export async function moveStream(
   const frames = frameCount(details.bytes);
   if (!waiting(offer)) throw new WorldArchiveError(GONE, 404);
   if (!Number.isSafeInteger(from) || from < 0 || from >= frames) throw new WorldArchiveError("No such part of the world.", 400);
-  const handle = await fs.promises.open(offer.file, "r");
+  // Taken before anything is waited for: two devices asking in the same
+  // moment both passed the check in servedMove.
   offer.receiver = receiver;
+  const handle = await fs.promises.open(offer.file, "r");
   if (offer.state === "ready") offer.state = "sending";
+  const key = frameKey(offer.keys.fileKey, details.sha256);
   let index = from;
   const body = new ReadableStream<Uint8Array>(
     {
@@ -366,7 +370,7 @@ export async function moveStream(
             if (!bytesRead) throw new Error("The packed world ended early.");
             filled += bytesRead;
           }
-          controller.enqueue(sealFrame(offer.keys.fileKey, index, frames, plain));
+          controller.enqueue(sealFrame(key, index, frames, plain));
           index += 1;
           offer.sent = Math.max(offer.sent, index);
           offer.heardAt = Date.now();
@@ -587,6 +591,8 @@ async function* fetchFrames(receive: Receive, origin: string, from: number): Asy
         held -= size;
         index += 1;
       }
+      // Nothing more is owed, whatever else the line goes on sending.
+      if (index >= frames) return;
     }
   } finally {
     clearTimeout(timer);
@@ -597,6 +603,7 @@ async function* fetchFrames(receive: Receive, origin: string, from: number): Asy
 async function download(receive: Receive, job: WorldJob): Promise<void> {
   const { details, keys, origins, stop } = receive;
   const frames = frameCount(details.bytes);
+  const key = frameKey(keys.fileKey, details.sha256);
   const hash = createHash("sha256");
   const handle = await fs.promises.open(path.join(worldTransferDir(), receive.name), "w");
   let next = 0;
@@ -605,8 +612,12 @@ async function download(receive: Receive, job: WorldJob): Promise<void> {
     while (next < frames) {
       try {
         for await (const sealed of fetchFrames(receive, origins[failures % origins.length], next)) {
-          const plain = openFrame(keys.fileKey, next, frames, sealed);
-          await handle.writeFile(plain);
+          const plain = openFrame(key, next, frames, sealed);
+          // No other try helps a disk that takes no more, and the other
+          // device is not what was lost.
+          await handle.writeFile(plain).catch((error: NodeJS.ErrnoException) => {
+            throw new WorldArchiveError(error.code === "ENOSPC" ? "This device ran out of space for the world. Free some, then try again." : "The world could not be saved on this device.", 507);
+          });
           hash.update(plain);
           next += 1;
           failures = 0;
@@ -615,7 +626,7 @@ async function download(receive: Receive, job: WorldJob): Promise<void> {
         if (next < frames) throw new Error("the connection ended early");
       } catch (error) {
         if (stop.signal.aborted) throw new WorldArchiveError("The move was called off.", 409);
-        if (error instanceof MoveRefused && error.status !== 429) throw error;
+        if (error instanceof WorldArchiveError && error.status !== 429) throw error;
         failures += 1;
         if (failures > FAILURES_ALLOWED) {
           throw new WorldArchiveError("Lost the other device. Keep both apps open and on screen, then try again with the same code.", 502);
