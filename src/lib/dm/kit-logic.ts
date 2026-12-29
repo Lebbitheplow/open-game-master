@@ -120,6 +120,26 @@ export function flatModifier(damage: string): number | null {
   return match ? Number(match[2] ?? 0) * (match[1] === "-" ? -1 : 1) : null;
 }
 
+// The dice a weapon rolls in this creature's hand, by what the block prints
+// for the one it had. A big creature's weapon rolls its dice over (SRD 5.1,
+// Ogre: "Greatclub ... 13 (2d8 + 4)", Hill Giant: 3d8, of a 1d8 weapon), and
+// Brute adds one die (Bugbear, Gladiator), so a giant handed an axe swings a
+// giant's axe. A block whose dice are the table's, or are its author's own,
+// rolls the table's.
+function diceInHand(weapon: SrdWeapon, stats: Pick<EnemyStats, "traits">, replaced: EnemyAttack): string | null {
+  const die = weaponDie(weapon)?.dice;
+  const own = weaponNamed(bareName(replaced.name));
+  const [count, sides] = (die ?? "").split("d").map(Number);
+  const [ownCount, ownSides] = (own ? (weaponDie(own)?.dice ?? "") : "").split("d").map(Number);
+  const [printed, printedSides] = (/^\d+d\d+/.exec(replaced.damage.replace(/\s+/g, ""))?.[0] ?? "").split("d").map(Number);
+  if (!die || !(printed > ownCount) || printedSides !== ownSides) {
+    return die ?? null;
+  }
+  const brute = stats.traits.some((trait) => /^brute\b/i.test(trait));
+  const more = brute ? count + printed - ownCount : count * (printed / ownCount);
+  return Number.isInteger(more) ? `${more}d${sides}` : die;
+}
+
 const signed = (value: number) => (value < 0 ? `-${Math.abs(value)}` : `+${value}`);
 
 // The line a stat block would print for this weapon in this creature's
@@ -129,9 +149,10 @@ const signed = (value: number) => (value < 0 ? `-${Math.abs(value)}` : `+${value
 // weapon reaches 10 feet; a thrown one prints its range beside its reach; a
 // weapon with no long range written reaches twice its normal one, as
 // weapons.ts says of such a row.
-export function kitAttackRow(weapon: SrdWeapon, toHit: number, modifier: number): RawAttackRow | null {
+// `dice` are the ones it rolls there (diceInHand), the table's unless told.
+export function kitAttackRow(weapon: SrdWeapon, toHit: number, modifier: number, dice = weaponDie(weapon)?.dice): RawAttackRow | null {
   const die = weaponDie(weapon);
-  if (!die) {
+  if (!die || !dice) {
     return null;
   }
   const properties = weapon.properties ?? [];
@@ -140,11 +161,11 @@ export function kitAttackRow(weapon: SrdWeapon, toHit: number, modifier: number)
   const thrown = weapon.kind === "melee" && properties.includes("thrown") && range;
   const where = weapon.kind === "ranged" ? range || "range 30/60 ft." : thrown ? `${reach} or ${range}` : reach;
   const kind = weapon.kind === "ranged" ? "Ranged" : thrown ? "Melee or Ranged" : "Melee";
-  const amount = Math.max(1, Math.floor(average(die.dice) + modifier));
-  const dice = modifier ? `${die.dice} ${modifier < 0 ? "-" : "+"} ${Math.abs(modifier)}` : die.dice;
+  const amount = Math.max(1, Math.floor(average(dice) + modifier));
+  const rolled = modifier ? `${dice} ${modifier < 0 ? "-" : "+"} ${Math.abs(modifier)}` : dice;
   return {
     name: weapon.name,
-    desc: `${kind} Weapon Attack: ${signed(toHit)} to hit, ${where}, one target. Hit: ${amount} (${dice}) ${die.type} damage.`,
+    desc: `${kind} Weapon Attack: ${signed(toHit)} to hit, ${where}, one target. Hit: ${amount} (${rolled}) ${die.type} damage.`,
   };
 }
 
@@ -184,7 +205,7 @@ function renamedText(stats: EnemyStats, from: string, to: string): Partial<Enemy
 export function withKitWeapon(stats: EnemyStats, weapon: SrdWeapon, prize = false): EnemyStats {
   const replaced = attackReplaced(stats.attacks, weapon);
   const modifier = replaced ? flatModifier(replaced.damage) : null;
-  const row = replaced && modifier !== null ? kitAttackRow(weapon, replaced.toHit, modifier) : null;
+  const row = replaced && modifier !== null ? kitAttackRow(weapon, replaced.toHit, modifier, diceInHand(weapon, stats, replaced) ?? undefined) : null;
   const written = row ? parseAttack(row) : null;
   if (!replaced || !written) {
     return stats;

@@ -184,6 +184,23 @@ test("a Multiattack and a legendary action that name the old weapon name the new
   assert.match(handed.holder.traits[0], /two light hammer attacks/);
 });
 
+test("a big creature's weapon keeps a big creature's dice, and a brute its extra die", () => {
+  const damageOf = (attack, name, traits = []) => withKitWeapon(block({ attacks: [attack], traits }), weapon(name)).attacks[0].damage.replace(/\s+/g, "");
+  // SRD 5.1: an ogre's greatclub is 2d8 + 4 and a hill giant's 3d8 + 5, of a 1d8 weapon.
+  const ogre = { ...scimitar, name: "Greatclub", toHit: 6, damage: "2d8+4", type: "bludgeoning" };
+  assert.equal(damageOf(ogre, "Greataxe"), "2d12+4");
+  assert.equal(damageOf(ogre, "Greatsword"), "4d6+4");
+  assert.equal(damageOf({ ...ogre, damage: "3d8+5" }, "Club"), "3d4+5");
+  // "A melee weapon deals one extra die of its damage": one more, not twice as many.
+  const brute = ["Brute: A melee weapon deals one extra die of its damage when the bugbear hits with it (included in the attack)."];
+  const bugbear = { ...scimitar, name: "Morningstar", damage: "2d8+2", type: "piercing" };
+  assert.equal(damageOf(bugbear, "Longsword", brute), "2d8+2");
+  assert.equal(damageOf(bugbear, "Maul", brute), "3d6+2");
+  // The table's own dice, and dice that are the author's own, give the table's.
+  assert.equal(damageOf(scimitar, "Greataxe"), "1d12+2");
+  assert.equal(damageOf({ ...scimitar, damage: "2d10+2" }, "Spear"), "1d6+2");
+});
+
 test("the prize is the one weapon better than the rest, and there is none among equals", () => {
   assert.equal(prizeOf([weapon("Club"), weapon("Spear"), weapon("Longsword")]).name, "Longsword");
   assert.equal(prizeOf([weapon("Spear"), weapon("Mace")]), null);
