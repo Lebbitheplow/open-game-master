@@ -48,9 +48,10 @@ const USING = "using|invoking|activating|calling (?:up)?on|drawing (?:up)?on";
 const LEADS =
   "(?:(?:['’]ll|['’]m going to|['’]d like to|['’]m|will|am going to|am|want to|would like to|try to|decide to|have to|now|then|also|quickly|quietly|silently|immediately|first|just|simply|briefly|once more|again)\\s*)*";
 const DETERMINER = "(?:(?:my|the|a|an|his|her|their|its|another|one use of|a use of|a charge of|the power of)\\s+){0,2}";
-// A sentence with one of these says when, whether or who, not that it is done.
+// A sentence with one of these says when, whether or who, not that it is done
+// now: "Next turn I use Second Wind" spent it a round early.
 const UNSETTLED =
-  /\b(?:if|when|whenever|unless|until|before|after|once (?:i|we|he|she|they|the)|should|could|can|can['’]t|might|may|maybe|perhaps|ask|asks|asking|tell|tells|telling|suggest|remind|remember|consider|considering|think|thinking|wonder|wondering|hope|wish|hold off|ready to|prepare to|prepared to|about to|how|whether|or)\b/i;
+  /\b(?:if|when|whenever|unless|until|before|after|once (?:i|we|he|she|they|the)|should|could|can|can['’]t|might|may|maybe|perhaps|ask|asks|asking|tell|tells|telling|suggest|remind|remember|consider|considering|think|thinking|wonder|wondering|hope|wish|hold off|ready to|prepare to|prepared to|about to|as soon as|next (?:turn|round|time)|(?:each|every) time|later|tomorrow|how|whether|or)\b/i;
 const AIMED = new RegExp(`${NAMED}\\s+(?:on|onto|upon|at|against)\\s+(?!(?:me|myself|himself|herself|themselves)\\b)`, "i");
 
 function englishUse(sentence: string, own: readonly string[], sense: boolean): boolean {
@@ -79,13 +80,13 @@ function englishUse(sentence: string, own: readonly string[], sense: boolean): b
 // The languages with a first person of their own verb read here. In any other
 // a typed use stays the model's, as it was.
 const SPOKEN: Partial<Record<TableLanguage, { uses: string; unsettled: string }>> = {
-  dutch: { uses: "gebruik|activeer|roep", unsettled: "als|wanneer|voordat|nadat|zodra|kan|zou|misschien|of" },
-  french: { uses: "utilise|active|invoque|emploie|déclenche", unsettled: "si|quand|lorsque|avant|après|peux|pourrais|devrais|peut-être|ou" },
-  german: { uses: "nutze|benutze|verwende|aktiviere|setze|rufe", unsettled: "wenn|falls|bevor|nachdem|sobald|kann|könnte|sollte|würde|vielleicht|oder" },
-  italian: { uses: "uso|utilizzo|attivo|invoco|impiego", unsettled: "se|quando|prima|dopo|posso|potrei|dovrei|forse|o" },
-  portuguese: { uses: "uso|utilizo|ativo|invoco", unsettled: "se|quando|antes|depois|posso|poderia|deveria|talvez|ou" },
-  russian: { uses: "использую|применяю|активирую|призываю", unsettled: "если|когда|прежде|после|могу|мог|могла|стоит|может|или" },
-  spanish: { uses: "uso|utilizo|activo|invoco|empleo", unsettled: "si|cuando|antes|después|puedo|podría|debería|quizás?|o" },
+  dutch: { uses: "gebruik|activeer|roep", unsettled: "als|wanneer|voordat|nadat|zodra|kan|zou|misschien|of|volgende|straks|later|morgen" },
+  french: { uses: "utilise|active|invoque|emploie|déclenche", unsettled: "si|quand|lorsque|avant|après|peux|pourrais|devrais|peut-être|ou|prochaine?|plus tard|demain|dès que|chaque fois" },
+  german: { uses: "nutze|benutze|verwende|aktiviere|setze|rufe", unsettled: "wenn|falls|bevor|nachdem|sobald|kann|könnte|sollte|würde|vielleicht|oder|nächste[nrs]?|später|morgen|jedes mal" },
+  italian: { uses: "uso|utilizzo|attivo|invoco|impiego", unsettled: "se|quando|prima|dopo|posso|potrei|dovrei|forse|o|prossim[oa]|più tardi|domani|appena" },
+  portuguese: { uses: "uso|utilizo|ativo|invoco", unsettled: "se|quando|antes|depois|posso|poderia|deveria|talvez|ou|próxim[oa]|mais tarde|amanhã|assim que" },
+  russian: { uses: "использую|применяю|активирую|призываю", unsettled: "если|когда|прежде|после|могу|мог|могла|стоит|может|или|следующ\\p{L}*|позже|потом|завтра" },
+  spanish: { uses: "uso|utilizo|activo|invoco|empleo", unsettled: "si|cuando|antes|después|puedo|podría|debería|quizás?|o|próxim[oa]|más tarde|luego|mañana|en cuanto" },
 };
 const whole = (source: string) => new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(?:${source})(?![\\p{L}\\p{M}\\p{N}])`, "iu");
 
