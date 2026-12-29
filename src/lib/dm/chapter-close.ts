@@ -158,7 +158,7 @@ function tableMoment(campaign: Campaign): TableMoment {
     fight: read(() => Boolean(getActiveEncounter(campaignId))),
     rollOwed: read(() => listOpenPendingRolls(campaignId).length > 0),
     questionOpen: campaign.floor.mode === "spotlight" || read(() => awaitingAnswer(campaign)),
-    aftermath: read(() => fightJustEnded(campaignId)),
+    aftermath: read(() => fightJustEnded(campaign)),
     sceneCutDue: read(() => Boolean(sceneCutDue(campaign, listRecentMessages(campaignId, 400)))),
     restOpen: read(() => Boolean(getClock(campaignId).shortRest?.ids.length)),
   };
@@ -166,13 +166,15 @@ function tableMoment(campaign: Campaign): TableMoment {
 
 // A fight ended and the players have not posted since: what it came to is
 // theirs to say first. The run's chapters closed on the very turn a fight
-// ended, before anybody had looked at who was left standing.
-function fightJustEnded(campaignId: string): boolean {
-  const ended = getLastFightEndTime(campaignId);
+// ended, before anybody had looked at who was left standing. At a table a
+// person runs the players talk out loud, so the GM's own next passage is it.
+function fightJustEnded(campaign: Campaign): boolean {
+  const ended = getLastFightEndTime(campaign.id);
   if (!ended) {
     return false;
   }
-  const spoke = listRecentMessages(campaignId, 60).filter((message) => message.authorType === "player").at(-1);
+  const spoken = hasHumanDm(campaignSeats(campaign));
+  const spoke = listRecentMessages(campaign.id, 60).filter((message) => message.authorType === "player" || (spoken && message.authorType === "dm")).at(-1);
   return !spoke || spoke.createdAt < ended;
 }
 
@@ -182,11 +184,17 @@ function fightJustEnded(campaignId: string): boolean {
 // chapters of a four-hero campaign closed on their second scene, or in the
 // middle of their first (full campaign of 2026-12-28). The floor and the
 // room between two beats are measured in this; the cap, which bounds what a
-// summary has to read, stays a count of lines.
-function playLength(campaignId: string, seqFrom: number): number {
-  const authors = listMessagesInSeqRange(campaignId, seqFrom, latestSeq(campaignId))
+// summary has to read, stays a count of lines. Where the table plays out
+// loud (a person in the GM seat, a session uploaded afterwards) hardly a
+// player's post is written and each line is a piece of story by itself: read
+// as exchanges it had no length, and no chapter closed before the cap.
+function playLength(campaign: Campaign, seqFrom: number): number {
+  const authors = listMessagesInSeqRange(campaign.id, seqFrom, latestSeq(campaign.id))
     .map((message) => message.authorType)
     .filter((author) => author !== "system");
+  if (hasHumanDm(campaignSeats(campaign)) || !authors.includes("player")) {
+    return authors.length;
+  }
   return Math.min(authors.length, exchangesIn(authors) * 2 + (authors.at(-1) === "player" ? 1 : 0));
 }
 
@@ -225,7 +233,7 @@ export async function maybeCloseChapter(
   // Play since the arc last advanced in this chapter; null before the
   // first beat (or after a restart, which only widens the window).
   const sinceLastBeat = (): number | null =>
-    pacing.lastBeatSeq === null ? null : playLength(campaignId, pacing.lastBeatSeq + 1);
+    pacing.lastBeatSeq === null ? null : playLength(campaign, pacing.lastBeatSeq + 1);
   // A beat landing (tool or judge) restarts the spacing window and, when
   // it is far enough from the previous one, counts toward the chapter. A
   // beat that carried waypoints took a stretch of play to reach by
@@ -289,7 +297,7 @@ export async function maybeCloseChapter(
   }
   const exhausted = campaign.storyArc ? arcExhausted(campaign.storyArc) : false;
   const limits = { min: CHAPTER_MIN, max: CHAPTER_MAX, beatsRequired: CHAPTER_BEATS };
-  const length = playLength(campaignId, chapter.seqStart);
+  const length = playLength(campaign, chapter.seqStart);
   if (process.env.DM_DEBUG) {
     console.log(
       `[dm-debug] chapter ${chapter.index}: messages=${messageCount} length=${length} beatCompleted=${signals.beatCompleted} beatsDone=${pacing.beats}/${CHAPTER_BEATS} sinceBeat=${sinceLastBeat() ?? "-"} exhausted=${exhausted} manual=${Boolean(signals.manual)} floor=${CHAPTER_MIN} cap=${CHAPTER_MAX}`,
