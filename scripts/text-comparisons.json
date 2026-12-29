@@ -1088,7 +1088,7 @@
     "components/ui/Reveal.tsx#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/ui/SegmentedControl.tsx#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/ui/Select.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "instrumentation.ts#str-eq": [["key",2,"Next.js runtime and phase names"]],
+    "instrumentation.ts#str-eq": [["key",3,"Next.js runtime and phase names"]],
     "lib/addons/archive.ts#[a-z]": [["key",1,"a drive letter in a path"]],
     "lib/addons/board-bridge.ts#[a-z]": [["key",1,"a short id"]],
     "lib/addons/store.ts#str-includes": [["key",1,"a permission id"]],

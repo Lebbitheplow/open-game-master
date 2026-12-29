@@ -542,12 +542,16 @@ export function startWorldCheck(name: string): WorldJob {
   return job;
 }
 
+// On another file system it is copied beside its place first, so whatever
+// stands at `to` is always whole.
 async function move(from: string, to: string): Promise<void> {
   try {
     await fs.promises.rename(from, to);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "EXDEV") throw error;
-    await fs.promises.cp(from, to, { recursive: true });
+    await fs.promises.rm(`${to}.partial`, { recursive: true, force: true });
+    await fs.promises.cp(from, `${to}.partial`, { recursive: true });
+    await fs.promises.rename(`${to}.partial`, to);
     await fs.promises.rm(from, { recursive: true, force: true });
   }
 }
@@ -560,6 +564,67 @@ const exists = (target: string) => {
     return false;
   }
 };
+
+type SwapStep = [from: string, to: string];
+
+// The swap's steps, on the disk before each is taken: an app closed between
+// the old world going out and the new one coming in left no world at all, and
+// the next start opened an empty one over the gap.
+function swapJournal(): string {
+  return path.join(worldTransferDir(), "swap.jsonl");
+}
+
+function noteStep(step: SwapStep): void {
+  const file = fs.openSync(swapJournal(), "a");
+  try {
+    fs.writeSync(file, `${JSON.stringify(step)}\n`);
+    fs.fsyncSync(file);
+  } finally {
+    fs.closeSync(file);
+  }
+}
+
+// Puts each piece back where it was, the last first. A step noted and never
+// taken has nothing at `to`; what stands at `from` beside a finished one is
+// what a copy across file systems had yet to clear, or an empty folder.
+async function undoSwap(steps: readonly SwapStep[]): Promise<boolean> {
+  let whole = true;
+  for (const [from, to] of [...steps].reverse()) {
+    try {
+      await fs.promises.rm(`${to}.partial`, { recursive: true, force: true });
+      if (!exists(to)) continue;
+      await fs.promises.rm(from, { recursive: true, force: true });
+      await move(to, from);
+    } catch (error) {
+      whole = false;
+      console.error("[world-archive] could not undo a step", error);
+    }
+  }
+  return whole;
+}
+
+// A swap the last run did not live to finish, taken back before anything opens
+// the database (src/instrumentation.ts).
+export async function undoUnfinishedSwap(): Promise<boolean> {
+  const noted = await fs.promises.readFile(swapJournal(), "utf8").catch(() => "");
+  const steps = noted.split("\n").flatMap((line): SwapStep[] => {
+    try {
+      const step: unknown = JSON.parse(line);
+      return Array.isArray(step) && step.length === 2 && step.every((part) => typeof part === "string") ? [step as SwapStep] : [];
+    } catch {
+      // The line it was writing: that step was never taken.
+      return [];
+    }
+  });
+  if (!steps.length) {
+    await fs.promises.rm(swapJournal(), { force: true });
+    return false;
+  }
+  // Kept when a piece would not go back, for the next start to try again.
+  if (await undoSwap(steps)) await fs.promises.rm(swapJournal(), { force: true });
+  console.warn("[world-archive] a world was being swapped in as the app closed; the one before it is back in place");
+  return true;
+}
 
 // Replaces the live world with the checked one. Synchronous from the
 // caller's side: when it answers, the files are in place and the server has
@@ -603,12 +668,14 @@ export async function commitWorldImport(name: string, ownerPassword: string): Pr
   // back where it was.
   const previous = path.join(dir, "previous");
   await fs.promises.rm(previous, { recursive: true, force: true });
+  await fs.promises.rm(swapJournal(), { force: true });
   await fs.promises.mkdir(path.join(previous, "media"), { recursive: true });
   const live = databaseFilePath();
-  const done: Array<[from: string, to: string]> = [];
+  const steps: SwapStep[] = [];
   const step = async (from: string, to: string) => {
+    steps.push([from, to]);
+    noteStep([from, to]);
     await move(from, to);
-    done.push([from, to]);
   };
   enterMaintenance("world import");
   closeDatabaseForRestore();
@@ -629,10 +696,10 @@ export async function commitWorldImport(name: string, ownerPassword: string): Pr
     if (exists(INSTALLED_DIR)) await step(INSTALLED_DIR, path.join(previous, "worlds"));
     const packs = path.join(stage, "worlds");
     if (exists(packs)) await step(packs, INSTALLED_DIR);
+    // From here on the new world is the one that stands.
+    await fs.promises.rm(swapJournal(), { force: true });
   } catch (error) {
-    for (const [from, to] of done.reverse()) {
-      await move(to, from).catch((undo) => console.error("[world-archive] could not undo a step", undo));
-    }
+    if (await undoSwap(steps)) await fs.promises.rm(swapJournal(), { force: true }).catch(() => undefined);
     console.error("[world-archive] import swap failed; the previous world is back in place", error);
     throw new WorldArchiveError("The world could not be swapped in; the previous one is back in place. Restart the app.", 500);
   } finally {

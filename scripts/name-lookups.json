@@ -3133,7 +3133,7 @@
     "lib/ops/world-archive.ts#fallback": [["key",1,"a query's one value"]],
     "lib/ops/world-archive.ts#first": [["key",1,"a pragma's one value"]],
     "lib/ops/world-archive.ts#keyed": [["key",2,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
-    "lib/ops/world-archive.ts#partial": [["key",11,"archive names, env values, file paths, column types, table names"],["pattern",8,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
+    "lib/ops/world-archive.ts#partial": [["key",12,"archive names, env values, file paths, column types, table names"],["pattern",8,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/ops/world-archive.ts#sql": [["key",1,"slug and id lookups, sqlite_master probes, rules prose (\"CR 4 or lower\"); the schema's name COLLATE NOCASE uniques (locations, battle maps) are weaker than textKey, never stricter, and the app checks by textKey first"]],
     "lib/ops/world-archive.ts#whole-single": [["key",1,"paths, job names"]],
     "lib/ops/world-move-logic.ts#partial": [["key",7,"a move code's letters, a room code, a digest, a device's address, id and key: no record's name"]],
