@@ -134,6 +134,7 @@ check("what a call wrote down and what the server will roll are not told as the 
     "Corwin has already walked eight hours since leaving the inn, and pressing on would be a forced march.",
   );
   assert.equal(tidy("The ridge is steep and the wind has turned cold, and the server is going to track the hours."), "The ridge is steep and the wind has turned cold.");
+  assert.equal(tidy("The torch is lit, and as the server resolves the check you see the stair go down."), "The torch is lit.", "no \"and\" is left hanging");
   assert.equal(tidy("The server will resolve the climb. The wind has turned cold."), "The wind has turned cold.");
   for (const told of [
     "The server will bring the ale when she has a hand free.",
