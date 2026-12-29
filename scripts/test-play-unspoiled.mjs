@@ -225,6 +225,8 @@ const GM_SIDE = [
   ["GET", "campaigns/[campaignId]/world/clock-years", {}],
   ["PUT", "campaigns/[campaignId]/world/clock-years", { body: { calendarId: "x", clockYear: 1, worldYear: 1 } }],
   ["DELETE", "campaigns/[campaignId]/world/clock-years", {}],
+  ["PATCH", "campaigns/[campaignId]/factions/[factionId]", { params: { factionId: court.id }, body: {} }],
+  ["DELETE", "campaigns/[campaignId]/factions/[factionId]", { params: { factionId: cabal.id } }],
 ];
 
 const readAll = async (user) => {
