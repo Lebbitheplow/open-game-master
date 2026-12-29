@@ -222,6 +222,9 @@ const GM_SIDE = [
   ["PATCH", "campaigns/[campaignId]/overworld", { body: { placeHidden: { locationId: lair.id, hidden: false } } }],
   ["GET", "campaigns/[campaignId]/dm/encounter-templates/company", {}],
   ["POST", "campaigns/[campaignId]/dm/encounter-templates/company", { body: { ref: refOf("faction", cabal.id) } }],
+  ["GET", "campaigns/[campaignId]/world/clock-years", {}],
+  ["PUT", "campaigns/[campaignId]/world/clock-years", { body: { calendarId: "x", clockYear: 1, worldYear: 1 } }],
+  ["DELETE", "campaigns/[campaignId]/world/clock-years", {}],
 ];
 
 const readAll = async (user) => {
