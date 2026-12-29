@@ -71,7 +71,7 @@ export function resultsBlock(results: ReadonlyArray<{ mark: string; line: string
 }
 
 export function takenBackPrompt(done: readonly string[], refused: readonly string[]): string {
-  return `[System] ${[
+  return `[System] On the results named: ${[
     done.length ? `Taken back: ${done.join("; ")}.` : "",
     refused.length ? `Not taken back: ${refused.join("; ")}.` : "",
   ]

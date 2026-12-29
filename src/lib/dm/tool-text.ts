@@ -116,6 +116,8 @@ export function withoutCardLines(text: string): string {
 const SYSTEM_OPENINGS = [
   "Direct instruction from the party lead",
   "Narrate this moment again",
+  // ooc-results-logic.ts takenBackPrompt.
+  "On the results named: ",
   // refused-calls-logic.ts undoneLine.
   "Not done this turn",
   // ooc-question.ts: an out-of-character answer that promised a change and
