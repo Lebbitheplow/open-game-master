@@ -246,6 +246,8 @@ export function handleAoeDamage(
   // misses the foes it names is refused before anything is spent. A held area
   // coming again strikes the creatures named where they stand.
   const laidNotes: string[] = [];
+  // Whom the call named, where the board then caught others beside them.
+  const aimedAt = new Set<string>();
   // Only friends named for a spell whose card aims at a foe: the card's own
   // aim is the player's, and is read off it (card-aim.ts).
   if (named && !enemyTargets.length && pcTargets.length && args.spell && args.casterCharacterId && !args.casterEnemyId) {
@@ -282,6 +284,7 @@ export function handleAoeDamage(
     }
     if (laid) {
       caughtByArea = true;
+      [...enemyTargets, ...pcTargets].forEach((entry) => aimedAt.add(entry.id));
       echoesCaught = laid.echoes;
       laidNotes.push(...laid.notes);
       enemyTargets.splice(0, enemyTargets.length);
@@ -799,7 +802,8 @@ export function handleAoeDamage(
   };
   // Heightened Spell paid for this cast: "give one target of the spell
   // disadvantage on its first saving throw made against the spell"
-  // (mt-srd-metamagic.ts). One of the caster's foes if it caught any.
+  // (mt-srd-metamagic.ts). One of the caster's foes if it caught any, and of
+  // those one the player named before whoever else stands in the area.
   const heightenedId = (() => {
     const caster = plan && !plan.noSave ? getSheetById(plan.caster.id) : null;
     if (!plan || !caster || repeating || !metamagicPaid(caster).heightened) {
@@ -812,7 +816,8 @@ export function handleAoeDamage(
         .map((sheet) => ({ id: sheet.id, maxHp: sheet.maxHp, foe: hostileTo(encounter, { kind: "sheet", id: caster.id }, { kind: "sheet", id: sheet.id }) })),
     ];
     const foes = savers.filter((entry) => entry.foe);
-    const one = heightenedOne(foes.length ? foes : savers, !caughtByArea);
+    const aimed = foes.filter((entry) => aimedAt.has(entry.id));
+    const one = aimed.length ? heightenedOne(aimed, true) : heightenedOne(foes.length ? foes : savers, !caughtByArea);
     return one && heightenedSave(campaign, caster.id).disadvantage ? one : null;
   })();
   // Enemy saves roll silently from stat blocks; results ride the table.
