@@ -16259,7 +16259,7 @@
     "{attitude} to the party": "{attitude} to the party",
     "{class}, level {level}": "{class}, level {level}",
     "{count} prepared from the spellbook": "{count} prepared from the spellbook",
-    "{day} {month}, year {year}{suffix} ({time})": "{day} {month}, year {year}{suffix} ({time})",
+    "{day} {month}, year {year}{suffix} ({time})": "{day}. {month}, Jahr {year}{suffix} ({time} Uhr)",
     "{difficulty} for {party} ({xp} XP)": "{difficulty} for {party} ({xp} XP)",
     "{n}% explored": "{n}% explored",
     "{size} characters of level {level}": "{size} characters of level {level}",
