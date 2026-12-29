@@ -107,6 +107,10 @@ function swingsSinceTold(campaignId: string, encounter: NonNullable<ReturnType<t
   });
 }
 
+// What a foe told as held, frozen or asleep may be (engine-boundary.ts
+// foesHeldInWords).
+const HELD_CONDITIONS = ["paralyzed", "stunned", "unconscious", "asleep", "restrained", "grappled", "charmed", "incapacitated", "petrified", "dazed", "slowed"];
+
 export function liveStateFor(campaignId: string): LiveState | null {
   const encounter = getActiveEncounter(campaignId);
   if (!encounter) {
@@ -129,6 +133,7 @@ export function liveStateFor(campaignId: string): LiveState | null {
         hp: enemy.currentHp,
         maxHp: enemy.maxHp,
         status: enemy.status,
+        ...(HELD_CONDITIONS.some((name) => enemy.conditions.some((condition) => isConditionNamed(condition, name))) ? { bound: true } : {}),
         ...(holder ? { heldBy: holder.name } : {}),
       };
     }),

@@ -116,10 +116,11 @@ export type AttackFact = {
 // (dm/narration-guard.ts). It is what makes a claim checkable on a turn
 // whose tools said nothing about a creature: a kill narrated with no call
 // at all, or a hit on an attack the engine refused.
+// `bound`: a condition keeps it from acting or moving (foesHeldInWords).
 // `heldBy`: the party character who holds it in a grapple, by name, as the
 // board has it now: what a grapple told as broken is ruled against
 // (brokenGrapples).
-export type LiveEnemy = { id: string; name: string; hp: number; maxHp: number; status: string; heldBy?: string };
+export type LiveEnemy = { id: string; name: string; hp: number; maxHp: number; status: string; bound?: boolean; heldBy?: string };
 // The attacks the acting combatant's turn rolled before this DM reply
 // (action-budget.ts TurnBudget.struck): a player's later word in the same
 // turn gets narration that may recall them ("your blade already bit").
@@ -1122,6 +1123,51 @@ export function brokenGrapples(text: string, live: LiveState | null, language: T
     }
   }
   return found;
+}
+
+// A foe told as held that nothing holds (full arc run 2026-12-28, #60): the
+// Curator threw Ode's Hold Monster off, and a turn later "the hold took after
+// all" and "a held creature does not swing"; a Hypnotic Pattern nobody failed
+// against "catches two of the soldiers' eyes and holds them". The table then
+// leaves alone a foe that is free to act. Read from the words, as a broken
+// grapple is, at an English table, and only while no foe standing has any
+// condition that could be meant: with one held, whose it is stays the
+// narration's to say. A pause is no condition ("stands frozen for a breath").
+const STILL_HELD = new RegExp(
+  [
+    "\\bthe hold (?:took|takes|has taken)\\b",
+    "\\ba held (?:creature|foe|thing|man|woman)\\b",
+    "\\b(?:stands?|is|are|remains?|lies|still|left|sits?) (?:still )?(?:frozen|held fast|paraly[sz]ed|stunned|asleep|spellbound|transfixed)\\b(?! (?:for|by surprise|at the))",
+    "\\beyes?\\b[^.!?\\n]{0,30}\\bholds? (?:them|him|her|it)\\b",
+  ].join("|"),
+  "iu",
+);
+const NOT_HELD = /\b(?:not|no longer|never|isn['’]t|aren['’]t|as if|as though|like|if|until|unless|almost|nearly|no)\b/iu;
+
+export function foesHeldInWords(text: string, live: LiveState | null, language: TableLanguage): Contradiction[] {
+  const standing = (live?.enemies ?? []).filter((enemy) => enemy.status === "alive" && enemy.hp > 0);
+  if (language !== "english" || !standing.length || standing.some((enemy) => enemy.bound || enemy.heldBy)) {
+    return [];
+  }
+  const party = (live?.party ?? []).flatMap((member) => words(member.name).filter((name) => name.length >= 3).slice(0, 1)).map(textKey);
+  const found: Contradiction[] = [];
+  for (const sentence of text.match(/[^.!?\n]+[.!?]*/g) ?? []) {
+    const held = STILL_HELD.exec(sentence);
+    if (!held || /["\u201c\u201d\u00ab\u00bb]/.test(sentence)) {
+      continue;
+    }
+    // Whoever the clause is about: one of the party is not a foe held.
+    const clause = sentence.slice(0, held.index).split(/[,;:\u2014]/).at(-1) ?? "";
+    if (NOT_HELD.test(clause) || party.some((name) => textKey(clause).split(" ").includes(name))) {
+      continue;
+    }
+    found.push({
+      kind: "hold",
+      detail: "no foe on the board is held, stunned, paralyzed or asleep, but the narration has one so; tell them free to move and act",
+      clause: sentence.trim(),
+    });
+  }
+  return found.slice(0, 2);
 }
 
 // ---------------------------------------------------------------------------

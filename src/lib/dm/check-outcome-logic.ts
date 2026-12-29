@@ -59,7 +59,7 @@ const MISS: Record<Family, string> = {
   search: "A miss: they find nothing, which is not the same as nothing being there. Never tell the place as clear or safe (\"no trap\", \"nobody near\"), and give no hint of what was missed.",
   read: "A miss: they cannot read this person. Do not tell what is hidden, and do not have the person give it away in the same breath.",
   sway: "A miss: the person is not moved. Show their answer, in words or in what they do.",
-  deed: `A miss costs something now: seen or heard, time or footing lost, hurt, a thing broken or dropped. ${PRICE}, and tell it; never narrate the attempt as having worked.`,
+  deed: `A miss costs something now: seen or heard, time or footing lost, hurt, a thing broken or dropped. ${PRICE}, and tell it; never narrate the attempt as having worked, nor as done and then undone.`,
 };
 
 // A group that failed its swim "coughed once" and went on unharmed (F57).
