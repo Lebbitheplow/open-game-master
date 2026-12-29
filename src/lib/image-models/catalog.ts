@@ -300,7 +300,7 @@ export const COMFY_MODELS: readonly ComfyModel[] = [
     maker: "Black Forest Labs",
     license: "Apache-2.0",
     released: "2024-08",
-    blurb: "12B, 4 steps. The painter behind ODM's own map and token art.",
+    blurb: "12B, 4 steps. The painter behind Open Game Master's own map and token art.",
     files: {
       unet: diffusionFile(
         ["flux1-schnell.safetensors", "flux1-schnell-fp8.safetensors"],

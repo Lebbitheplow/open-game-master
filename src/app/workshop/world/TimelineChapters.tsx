@@ -203,7 +203,7 @@ export function ClockYearsLine({ story, world }: { story: TimelineStory; world: 
 // is its year in the world's calendar, for a chapter on the line.
 // `onOpenChapter` turns to the Story tab with it open, on a table whose
 // layout can turn to it.
-export function ChapterCard({ row, when, story, world,  void })=>onOpenEvent, onOpenChapter }: { row: ChapterBandRow; when?: YearValue; story: TimelineStory; world: WorldState; onOpenEvent: (event: WorldEvent) => void; onOpenChapter?: (chapterId: string) => void })=> void }) {
+export function ChapterCard({ row, when, story, world, onOpenEvent, onOpenChapter }: { row: ChapterBandRow; when?: YearValue; story: TimelineStory; world: WorldState; onOpenEvent: (event: WorldEvent) => void; onOpenChapter?: (chapterId: string) => void }) {
   const t = useT();
   const { doc } = world;
   const [shown, setShown] = useState(false);
@@ -250,7 +250,7 @@ export function ChapterCard({ row, when, story, world,  void })=>onOpenEvent, on
 
 // The band after the world's events: the chapters with no place among them,
 // in play order.
- void })=>export function TimelineChapters({ story, world, onOpenEvent, onOpenChapter }: { story: TimelineStory; world: WorldState; onOpenEvent: (event: WorldEvent) => void; onOpenChapter?: (chapterId: string) => void })=> void }) {
+export function TimelineChapters({ story, world, onOpenEvent, onOpenChapter }: { story: TimelineStory; world: WorldState; onOpenEvent: (event: WorldEvent) => void; onOpenChapter?: (chapterId: string) => void }) {
   const t = useT();
   const tp = useTp();
   const rows = story.band;

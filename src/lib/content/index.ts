@@ -866,7 +866,7 @@ export function documentLabel(entry: Pick<ContentEntry, "source" | "documentSlug
     return `SRD 5.1 ${kind}`;
   }
   if (entry.documentSlug === "odm-expanded") {
-    return `ODM ${kind}, written in ODM's own words`;
+    return `Open Game Master ${kind}, written in its own words`;
   }
   return `${kind} from ${documentTitle(entry.documentSlug)}`;
 }

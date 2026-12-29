@@ -459,7 +459,7 @@ export function assessModel(
   }
   if (!catalog) {
     if (role === "image" && !isImageModelId(input.id)) {
-      warn(t("Not in the catalog, and its name does not say it paints. ODM will try it as a picture model."));
+      warn(t("Not in the catalog, and its name does not say it paints. Open Game Master will try it as a picture model."));
     }
     return { fit: fit === "ok" ? "unknown" : fit, warnings, summary: describeCatalogModel(null) };
   }

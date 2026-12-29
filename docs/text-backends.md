@@ -709,7 +709,7 @@ outright. That is handled rather than fatal: the 400 names the field, ODM
 drops it and retries, and the turn lands with its tool calls intact. The
 dropped field is remembered for that model for the life of the process, so
 the one wasted round trip is paid once rather than on every turn; a sampling
-profile of **ODM default** with no per-role temperature avoids it entirely.
+profile of **Built-in default** with no per-role temperature avoids it entirely.
 
 **The GPT-6 line** reasons by default, and on Chat Completions that cannot
 be combined with function tools. No route is chosen from a model's name,

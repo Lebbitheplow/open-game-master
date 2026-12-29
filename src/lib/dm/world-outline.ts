@@ -60,7 +60,7 @@ export type AssetFailure = { error: string; stage: "model" | "check" | "save" };
 export async function makeAsset(campaign: Campaign, userId: string, asset: Pick<OutlineAsset, "kind" | "name" | "summary" | "cr" | "basis" | "itemKind">, premise: string): Promise<{ made: MadeAsset } | AssetFailure> {
   const reserved = reservedCreature(asset.name, asset.basis);
   if (asset.kind === "creature" && reserved) {
-    return { stage: "check", error: `“${asset.name}” reads as a ${reserved}, which is not a creature ODM makes. Rename it, or pick a creature from the SRD.` };
+    return { stage: "check", error: `“${asset.name}” reads as a ${reserved}, which is not a creature Open Game Master makes. Rename it, or pick a creature from the SRD.` };
   }
   const context = premise ? [`The world: ${premise}`] : [];
   return asset.kind === "creature" ? makeCreature(campaign, userId, asset, context) : makeItem(campaign, userId, asset, context);
@@ -89,7 +89,7 @@ async function makeCreature(campaign: Campaign, userId: string, asset: Pick<Outl
   const read = readCreatureReply(parsed);
   const reserved = reservedCreature(read.basis, read.desc);
   if (reserved) {
-    return { stage: "check", error: `The model drew ${asset.name} as a ${reserved}, which is not a creature ODM makes. Retry, or rename it.` };
+    return { stage: "check", error: `The model drew ${asset.name} as a ${reserved}, which is not a creature Open Game Master makes. Retry, or rename it.` };
   }
   // A basis the SRD has is copied as it stands; anything else is an
   // original at its rating's baseline, carrying the model's own lines.
