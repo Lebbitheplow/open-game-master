@@ -39,6 +39,10 @@ import { INSTALLED_DIR, resetWorldPackCache } from "@/lib/worlds";
 //
 // Everything is staged in world-transfer/ beside the database, where the
 // apps put the file they picked and take the file they save.
+//
+// A move straight to another device (src/lib/ops/world-move.ts) packs and
+// swaps the same archive, but nobody ever holds it as a file: it is sealed
+// on the way and dropped at the end, so the friends' sign-ins travel in it.
 
 const FORMAT = "odm-world";
 // Version 2 added the installed world packs (worlds/<id>.json). Both versions
@@ -74,7 +78,7 @@ export type WorldExport = { name: string; bytes: number; sha256: string; counts:
 export type WorldPreview = { name: string; serverVersion: string; createdAt: string; owner: string; counts: WorldCounts };
 
 export type WorldJob = {
-  kind: "export" | "check";
+  kind: "export" | "check" | "receive";
   phase: string;
   startedAt: string;
   done: boolean;
@@ -105,7 +109,7 @@ export function currentWorldJob(): WorldJob | null {
   return globalThis.__odmWorldJob ?? null;
 }
 
-function beginJob(kind: WorldJob["kind"]): WorldJob {
+export function beginJob(kind: WorldJob["kind"]): WorldJob {
   const running = globalThis.__odmWorldJob;
   if (running && !running.done) {
     throw new WorldArchiveError("The world is already being packed or checked. Wait for it to finish.", 409);
@@ -204,14 +208,21 @@ function scrubJsonColumn(db: SqliteDatabase, table: string, key: string, column:
   }
 }
 
-// Leaves every secret out of the copy, then decrypts it.
-function scrubCopy(file: string, encrypted: boolean): WorldCounts {
+// Leaves every secret out of the copy, then decrypts it. With
+// `friendsSignedIn` the sign-ins of everyone but the owner stay (as the
+// hashes they are stored as), so a friend's app opens the world on its new
+// device without asking for a password. The owner is given a new password
+// there, which ends the old one's sessions as a password change does.
+function scrubCopy(file: string, encrypted: boolean, friendsSignedIn: boolean): WorldCounts {
   const db = openStaged(file, encrypted);
   try {
     db.pragma("journal_mode = DELETE");
     db.pragma("foreign_keys = ON");
     db.transaction(() => {
-      for (const table of ["sessions", "player_webhooks", "agent_oauth_tokens", "agent_oauth_grants", "agent_oauth_clients", "agent_grants", "account_invites"]) {
+      const owner = friendsSignedIn ? ownerOf(db) : undefined;
+      if (owner) db.prepare(`DELETE FROM sessions WHERE user_id = ?`).run(owner.id);
+      else db.exec(`DELETE FROM sessions`);
+      for (const table of ["player_webhooks", "agent_oauth_tokens", "agent_oauth_grants", "agent_oauth_clients", "agent_grants", "account_invites"]) {
         if (hasTable(db, table)) db.exec(`DELETE FROM "${table}"`);
       }
       scrubJsonColumn(db, "app_settings", "key", "value_json");
@@ -297,7 +308,7 @@ async function clearStaged(dir: string, pattern: RegExp): Promise<void> {
   }
 }
 
-async function runExport(job: WorldJob): Promise<WorldExport> {
+export async function runExport(job: WorldJob, options: { friendsSignedIn: boolean }): Promise<WorldExport> {
   const dir = worldTransferDir();
   await fs.promises.mkdir(dir, { recursive: true });
   await clearStaged(dir, /^(odm-world-.*\.tar\.gz|export-.*\.sqlite)$/);
@@ -308,7 +319,7 @@ async function runExport(job: WorldJob): Promise<WorldExport> {
     job.phase = "Copying the database";
     live.exec(`VACUUM INTO '${quoted(copy)}'`);
     job.phase = "Leaving out passwords and keys";
-    const counts = scrubCopy(copy, encrypted);
+    const counts = scrubCopy(copy, encrypted, options.friendsSignedIn);
     job.phase = "Finding pictures, narration and world packs";
     const media = [...(await listMedia()), ...(await listPacks())];
     const all = [{ name: "world.sqlite", file: copy }, ...media];
@@ -347,7 +358,7 @@ async function runExport(job: WorldJob): Promise<WorldExport> {
 
 export function startWorldExport(): WorldJob {
   const job = beginJob("export");
-  runExport(job)
+  runExport(job, { friendsSignedIn: false })
     .then((result) => {
       job.export = result;
       job.phase = "Ready";
@@ -412,7 +423,7 @@ function stagedRelative(name: string): string | null {
   return null;
 }
 
-async function freeBytes(dir: string): Promise<number> {
+export async function freeBytes(dir: string): Promise<number> {
   try {
     const stats = await fs.promises.statfs(dir);
     return stats.bavail * stats.bsize;
@@ -425,13 +436,13 @@ function stagingDir(): string {
   return path.join(worldTransferDir(), "incoming");
 }
 
-function ownerOf(db: SqliteDatabase): { id: string; username: string } | undefined {
+export function ownerOf(db: SqliteDatabase): { id: string; username: string } | undefined {
   return db.prepare(`SELECT id, username FROM users WHERE is_admin = 1 ORDER BY created_at, rowid LIMIT 1`).get() as
     | { id: string; username: string }
     | undefined;
 }
 
-async function runCheck(job: WorldJob, name: string): Promise<WorldPreview> {
+export async function runCheck(job: WorldJob, name: string): Promise<WorldPreview> {
   const dir = worldTransferDir();
   const archive = path.join(dir, name);
   if (!fs.existsSync(archive)) throw new WorldArchiveError("The picked file did not arrive. Try again.", 404);
@@ -555,7 +566,7 @@ const exists = (target: string) => {
 // stopped taking play until it is restarted (src/lib/maintenance.ts).
 export async function commitWorldImport(name: string, ownerPassword: string): Promise<{ owner: string }> {
   const job = currentWorldJob();
-  if (!job || job.kind !== "check" || !job.done || !job.preview || job.preview.name !== name) {
+  if (!job || job.kind === "export" || !job.done || !job.preview || job.preview.name !== name) {
     throw new WorldArchiveError("Check the archive first.", 409);
   }
   if (typeof ownerPassword !== "string" || ownerPassword.length < 16 || ownerPassword.length > 200) {
@@ -632,6 +643,14 @@ export async function commitWorldImport(name: string, ownerPassword: string): Pr
   await fs.promises.rm(path.join(dir, name), { force: true });
   globalThis.__odmWorldJob = undefined;
   return { owner: owner.username };
+}
+
+// What a world stopped in the middle of a transfer left behind. The jobs
+// live in memory, so nothing staged is of use after a restart, and a packed
+// or fetched world holds campaigns (and, in a move, sign-ins) in the clear.
+// The replaced world in previous/ stays. Run as a device world starts.
+export async function clearTransferLeftovers(): Promise<void> {
+  await clearStaged(worldTransferDir(), /^((move|import|odm-world)-.*\.tar\.gz|export-.*\.sqlite|incoming)$/);
 }
 
 // Drops whatever is staged: an export the app has copied out, or an import
