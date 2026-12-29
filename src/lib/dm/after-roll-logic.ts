@@ -42,6 +42,7 @@ import { textKey } from "@/lib/language/text-logic";
 import { holdsDestructiveWrath } from "@/lib/dm/destructive-wrath-logic";
 import {
   AFTER_ROLL_CHANNEL_OPTIONS,
+  AFTER_ROLL_OWN_OPTIONS,
   AFTER_ROLL_ROWS,
   afterRollRow,
   amountWords,
@@ -83,6 +84,10 @@ export const CHANNEL_DIVINITY = "channel_divinity";
 // The Channel Divinity options spent from this card and no other
 // (after-roll-table.ts cardOnly): the Hand deals no card for them.
 export const isAfterRollChannelOption = (name: string) => isNamed(name, ...AFTER_ROLL_CHANNEL_OPTIONS);
+// The same for an option its own module spends (after-roll-table.ts
+// AFTER_ROLL_OWN_OPTIONS): a Psionic Energy die played from the Hand for
+// Psi-Bolstered Knack had no failed check to add to.
+export const isAfterRollOwnOption = (name: string) => isNamed(name, ...AFTER_ROLL_OWN_OPTIONS);
 
 // How long a roll waits on its player before the dice are kept as they lie
 // (src/lib/dm/after-roll-timer.ts); the card counts it down.

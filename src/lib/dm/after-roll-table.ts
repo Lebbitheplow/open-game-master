@@ -430,6 +430,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "mt-mr-offers-logic.ts",
     when: "short",
+    cardOnly: true,
     label: "Homing Strikes: add 1{amount}",
     note: "Roll a Psionic Energy die and add it to this attack roll. The die is spent only if it turns the miss into a hit.",
   },
@@ -445,6 +446,7 @@ export const AFTER_ROLL_ROWS = [
     effect: "own",
     module: "mt-mr-offers-logic.ts",
     when: "short",
+    cardOnly: true,
     label: "Psi-Bolstered Knack: add 1{amount}",
     note: "Roll a Psionic Energy die and add it to this check. The die is spent only if it turns the failure into a success.",
   },
@@ -807,6 +809,10 @@ export function watchWords(power: WatchPower): { button: string; title: string; 
 export const AFTER_ROLL_COUNTERS: readonly string[] = AFTER_ROLL_ROWS.flatMap((row) => ("cardOnly" in row && row.cardOnly && row.cost === "counter" ? [row.counter] : []));
 // The Channel Divinity options spent from the card and no other.
 export const AFTER_ROLL_CHANNEL_OPTIONS: readonly string[] = AFTER_ROLL_ROWS.flatMap((row) => ("cardOnly" in row && row.cardOnly && row.cost === "channel_divinity" ? [row.feature] : []));
+// The options of a pool its own module spends from the card and no other
+// (Psionic Energy's Homing Strikes and Psi-Bolstered Knack, whose die goes
+// only when it carries the roll).
+export const AFTER_ROLL_OWN_OPTIONS: readonly string[] = AFTER_ROLL_ROWS.flatMap((row) => ("cardOnly" in row && row.cardOnly && row.cost === "own" ? [row.feature] : []));
 
 // The roll's kind in the table's words.
 export function kindOf(rollKind: string): AfterRollKind | null {
