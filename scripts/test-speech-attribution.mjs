@@ -45,7 +45,15 @@ test("a line its tag splits is one thing said, and a line loses the comma of its
     { line: "It's done, then,", speaker: corl },
     { line: "So. Who speaks for the dead, then?", speaker: corl },
   ];
-  assert.deepEqual(speech.utterancesOf(boat, lines).map((entry) => entry.line), ["I'm holding", "It's done, then", "So. Who speaks for the dead, then?"], "a tag that ends its sentence joins nothing");
+  assert.deepEqual(speech.utterancesOf(boat, lines).map((entry) => entry.line), ["I'm holding", "It's done, then. So. Who speaks for the dead, then?"], "somebody else's nod parts two lines; a tag alone does not");
+  // The fragments the file quoted people by (arc run 2026-12-28, #78).
+  const reed = { kind: "npc", id: "n3", name: "Brother Reed" };
+  const joined = (text, quotes) => speech.utterancesOf(text, quotes.map((line) => ({ line, speaker: reed }))).map((entry) => entry.line);
+  assert.deepEqual(joined('"Nothing," he says. "Not since the lamp went."', ["Nothing,", "Not since the lamp went."]), ["Nothing. Not since the lamp went."]);
+  assert.deepEqual(joined('"Well?" he says. "What does it cost?"', ["Well?", "What does it cost?"]), ["Well? What does it cost?"]);
+  assert.deepEqual(joined('"It was mine," Reed says, very quietly. "All of it."', ["It was mine,", "All of it."]), ["It was mine. All of it."]);
+  assert.deepEqual(joined('"No." Reed sets the cup down. "I will not."', ["No.", "I will not."]), ["No.", "I will not."], "an action is no tag");
+  assert.deepEqual(joined('"No," he says.\n\n"I will not."', ["No,", "I will not."]), ["No", "I will not."]);
   // Two people either side of a tag, a line nobody speaks between two halves,
   // and a line of another take are each left as they are.
   const two = '"We ride at dawn," says Marla, "or not at all," Corl answers.';

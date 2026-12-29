@@ -33,6 +33,20 @@ export function tagCarriesOn(between: string): boolean {
   return /,\s*$/.test(between) && wordCount(between) <= SPEECH_WINDOW_WORDS && !between.includes("\n");
 }
 
+// Whether the words between two quoted lines are the first one's tag and
+// nothing more, ended by a full stop ("Nothing," she says. "Not since the lamp
+// went."): one short sentence that the first line runs on into, by its comma or
+// by the small letter the tag opens with ("Well?" she says.).
+export function tagStandsAlone(line: string, between: string): boolean {
+  return (
+    /\.\s*$/.test(between) &&
+    !between.includes("\n") &&
+    wordCount(between) <= SPEECH_WINDOW_WORDS &&
+    sentencesOf(between).length === 1 &&
+    (/[,，]\s*$/u.test(line) || /^\s*\p{Ll}/u.test(between))
+  );
+}
+
 // `short` holds the single words of a longer name, lower-cased: they only
 // count where the prose writes them as a name (`named`).
 export type Matcher = { speaker: Speaker; pattern: RegExp; short: Set<string> };
@@ -384,6 +398,16 @@ function aboutStranger(before: string, reading: Reading): boolean {
   return false;
 }
 
+// Whether the words between two quotes of a paragraph leave the speaker where
+// they were: a tag and what "she" does next ("she says.", "he says. He looks
+// up."), with nobody else named or opening a sentence.
+function sameVoiceGoesOn(between: string, reading: Reading): boolean {
+  if (between.includes("\n") || !/^[\s,—–]*\p{Ll}/u.test(between) || namedIn(between, reading).size) {
+    return false;
+  }
+  return sentencesOf(between).every(({ text }) => ["pronoun", "none"].includes(subjectOf(text, reading).kind));
+}
+
 // The quoted lines the prose around them gives to somebody the table does
 // not list, each with the people its paragraph names: a tag that opens on
 // someone else ("...," the cultist growls), the sentence before the line
@@ -399,10 +423,12 @@ export function strangerLines(text: string, reading: Reading): Map<string, Set<s
     return out;
   }
   let boundary = 0;
+  let strangerSpoke = false;
   for (const match of text.matchAll(QUOTE)) {
     const start = match.index;
     const end = start + match[0].length;
     const words = quotedText(match);
+    const between = text.slice(boundary, start);
     const lineStart = text.lastIndexOf("\n", start - 1) + 1;
     const lineEnd = text.indexOf("\n", end);
     const paragraphEnd = lineEnd === -1 ? text.length : lineEnd;
@@ -411,11 +437,16 @@ export function strangerLines(text: string, reading: Reading): Map<string, Set<s
     const before = text.slice(Math.max(boundary, lineStart), start);
     boundary = end;
     const tag = tagOf(words, after, reading);
-    const stranger = tag
+    // The keeper's "Well?" she says. "What does a jar like yours cost?" is all
+    // the keeper's: the second half alone went to a teacher three days away
+    // (arc run 2026-12-28, #78).
+    const carried: boolean = strangerSpoke && (!tag || tag.kind === "pronoun") && sameVoiceGoesOn(between, reading);
+    const stranger: boolean = carried || (tag
       ? tag.kind === "other" || (tag.kind === "pronoun" && aboutStranger(before, reading))
       : before.trim()
         ? aboutStranger(before, reading)
-        : subjectOf(sentencesOf(after)[0]?.text ?? "", reading, true).kind === "other";
+        : subjectOf(sentencesOf(after)[0]?.text ?? "", reading, true).kind === "other");
+    strangerSpoke = stranger;
     if (stranger) {
       out.set(words, namedIn(text.slice(lineStart, paragraphEnd), reading));
     }
