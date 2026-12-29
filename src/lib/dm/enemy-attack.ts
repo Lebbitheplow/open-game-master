@@ -88,7 +88,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { badArguments, invalidArguments, noneNamed, toolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { ADVANTAGE_SOURCES, claimedAdvantage } from "@/lib/dm/pc-attack-options";
-import { unknownSheetRef } from "@/lib/dm/rolls";
+import { noSuchTarget } from "@/lib/dm/summon-gone";
 import { mountTargetProblem, strikeMount } from "@/lib/dm/mount-combat";
 import { petTargetProblem, strikePet } from "@/lib/dm/pet-strike";
 import { creatureUnderwaterSwing } from "@/lib/dm/pet-underwater";
@@ -309,7 +309,7 @@ export function handleEnemyAttack(
       return named ? resolveCombatant(campaign.id, encounter, named.id) : null;
     })();
   if (!aimed) {
-    return unknownSheetRef("targetCharacterId", args.targetCharacterId, sheets);
+    return noSuchTarget(campaign.id, "targetCharacterId", args.targetCharacterId, sheets);
   }
   if (aimed.id === found.id) {
     return { error: `${found.displayName} cannot attack itself. Name the creature it attacks.`, retry: true };
@@ -388,7 +388,7 @@ export function handleEnemyAttack(
   }
   const aimedSheet = getSheetById(aimed.id);
   if (!aimedSheet) {
-    return unknownSheetRef("targetCharacterId", args.targetCharacterId, sheets);
+    return noSuchTarget(campaign.id, "targetCharacterId", args.targetCharacterId, sheets);
   }
   // A hero its side has not found is no target (issue 1501, enemy-found.ts):
   // asked before anything is walked, rolled or spent, Sanctuary's save

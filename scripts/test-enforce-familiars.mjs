@@ -148,13 +148,19 @@ await test("Renamed in the middle of a turn it has struck in, the imp has still 
   world.close();
 });
 
-await test("A steed is named as it is called, and renamed in a fight its token and its place in the order go by the new name.", async () => {
-  const { world, sheets: [sarn] } = await board([{ name: "Sarnivax", class: "paladin", level: 6, maxHp: 60, spellcasting: { ability: "cha", slots: { 2: { max: 2, used: 0 } }, known: [], prepared: ["Find Steed"], cantrips: [] } }], { 0: { x: 5, y: 5 }, e0: { x: 15, y: 5 } });
+const STEEDED = { name: "Sarnivax", class: "paladin", level: 6, maxHp: 60, spellcasting: { ability: "cha", slots: { 2: { max: 2, used: 0 } }, known: [], prepared: ["Find Steed"], cantrips: [] } };
+async function steeded() {
+  const { world, sheets: [sarn], enemies: [foe] } = await board([STEEDED], { 0: { x: 5, y: 5 }, e0: { x: 7, y: 5 } });
   const { spawnSummons } = await import("../src/lib/dm/summon-store.ts");
   const { findSummonForm } = await import("../src/lib/srd/summon-forms.ts");
   const { summonRecord } = await import("../src/lib/dm/summon-rules.ts");
-    const form = findSummonForm("Warhorse");
+  const form = findSummonForm("Warhorse");
   const [steed] = spawnSummons(world.campaign(), world.sheet(sarn.id), { form, count: 1, rounds: null, slotLevel: 2, initiative: "caster", name: "Vigil", record: summonRecord(form, { spell: "Find Steed", casterId: sarn.id, casterName: "Sarnivax", concentration: false, castId: "a" }) });
+  return { world, sarn, foe, steed };
+}
+
+await test("A steed is named as it is called, and renamed in a fight its token and its place in the order go by the new name.", async () => {
+  const { world, sarn, steed } = await steeded();
   assert.equal(steed.name, "Vigil");
   assert.equal((await rename(world, sarn, { creature: steed.id, name: "Vesper" })).status, 200);
   assert.equal(tokenOf(world, steed.id).name, "Vesper");
@@ -162,6 +168,44 @@ await test("A steed is named as it is called, and renamed in a fight its token a
   const gm = await world.invoke("update_sheet", { characterId: steed.id, name: "Vigil", reason: "its name" });
   assert.equal(gm.ok, true, gm.error);
   assert.equal(tokenOf(world, steed.id).name, "Vigil");
+  world.close();
+});
+
+await test("A steed that fell and vanished is told as gone: the foe's next blow is offered who still stands, and its dismissal is already done.", async () => {
+  const { handleEnemyAttack } = await import("../src/lib/dm/enemy-attack.ts");
+  const { dismissCompanion } = await import("../src/lib/dm/companion-dismissal.ts");
+  const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
+  const { listSheets } = await import("../src/lib/db/sheets.ts");
+  const { saveEncounter } = await import("../src/lib/db/encounters.ts");
+  const { world, foe, steed } = await steeded();
+  const order = world.encounter().order;
+  saveEncounter({ ...world.encounter(), turnIndex: order.findIndex((entry) => entry.enemyId === foe.id), turnBudget: null });
+  // The turn's own list of characters, from before the blow that felled it.
+  const sheets = listSheets(world.campaignId);
+  const felled = await world.invoke("apply_damage", { characterId: steed.id, amount: 200, type: "slashing", reason: "the soldier's blade" });
+  assert.equal(felled.ok, true, felled.error);
+  assert.equal(world.sheet(steed.id), null);
+  for (const ref of [steed.id, "Vigil"]) {
+    const args = JSON.stringify({ enemyId: foe.id, targetCharacterId: ref });
+    const blow = await handleEnemyAttack(world.campaign(), createDmTurn(world.campaignId, [], "human_dm"), args, sheets, new Map(sheets.map((sheet) => [sheet.id, sheet])));
+    assert.equal(blow.retry, true);
+    assert.match(blow.error, /disappears at 0 hit points.*Vigil went/);
+    assert.match(blow.error, /Use one of: Sarnivax \([^)]*\)\.$/, "the steed that is gone is offered again");
+    const left = dismissCompanion(world.campaign(), JSON.stringify({ characterId: ref, reason: "Vigil fell to 0 HP" }), sheets, "ai");
+    assert.equal(left.ok, true, left.error);
+    assert.match(left.note, /already disappeared/);
+  }
+  assert.match(dismissCompanion(world.campaign(), JSON.stringify({ characterId: "Nobody" }), sheets, "ai").error, /^Unknown characterId/);
+  world.close();
+});
+
+await test("A steed dismissed goes as its spell ends: its rider is set down.", async () => {
+  const { world, sarn, steed } = await steeded();
+  setMount(world.campaignId, sarn.id, { ref: "Warhorse", sheetId: steed.id, name: "Vigil", speed: 60, controlled: true, size: "large" });
+  const out = await world.invoke("dismiss_companion", { characterId: "Vigil", reason: "sent home" });
+  assert.equal(out.ok, true, out.error);
+  assert.equal(world.sheet(steed.id), null);
+  assert.equal(getMounts(world.campaignId)[sarn.id], undefined, "he still rides a steed that is gone");
   world.close();
 });
 

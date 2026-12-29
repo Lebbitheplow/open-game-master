@@ -308,7 +308,8 @@ export function removeSummon(
       publishEphemeral(campaign.id, "battle_map_updated", {});
     }
   }
-  publishPersisted(campaign.id, "sheet_deleted", { sheetId: sheet.id, userId: sheet.userId });
+  // Its name goes with it, so a call that still names it is told (summon-gone.ts).
+  publishPersisted(campaign.id, "sheet_deleted", { sheetId: sheet.id, userId: sheet.userId, summon: sheet.name });
   deleteCompanionUser(sheet.userId);
 }
 
