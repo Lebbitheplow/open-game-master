@@ -38,10 +38,10 @@ check("an aside set off by dashes goes alone", () => {
   );
 });
 
-check("a sentence that is engine talk on both sides of its dash goes whole", () => {
+check("a sentence with engine talk on both sides of its dash keeps the story it began", () => {
   assert.equal(
     tidy("The residue lies above the old quarter.\n\nPip's perception goes unrolled — he is watching the water with the shortbow across his knees, and what he sees is nothing that can be pinned to a number. He sees the chop break over the same patch of black water."),
-    "The residue lies above the old quarter.\n\nHe sees the chop break over the same patch of black water.",
+    "The residue lies above the old quarter.\n\nHe is watching the water with the shortbow across his knees. He sees the chop break over the same patch of black water.",
   );
 });
 
@@ -89,7 +89,10 @@ check("a sentence that tells the story as well keeps what it tells", () => {
     ["She is indifferent to them, guarded, and she has no reason yet to hand over a year of work.", "She is guarded, and she has no reason yet to hand over a year of work."],
     ["She is still hostile to the party as a whole — she has no reason to trust the people who came up out of the fog with blood on them — but she stands aside for Sarnivax.", "She has no reason to trust the people who came up out of the fog with blood on them — but she stands aside for Sarnivax."],
     ["Wren's wild shape is refused — a dire wolf is too big for a druid of her level.", "Wren's wild shape is refused."],
-    ["Pass without Trace did not take — the lattice opened and she climbed, but the spell was never cast.", "Pass without Trace did not take."],
+    ["Pass without Trace did not take \u2014 the lattice opened and she climbed, but the spell was never cast.", "Pass without Trace did not take \u2014 the lattice opened and she climbed."],
+    ["The road runs flat and grey for the first hour of the march, and then the server of the day stops them: the clock stands at eight in the morning \u2014 a stretch of forced marching, with its toll on whoever's legs give first.", "The road runs flat and grey for the first hour of the march \u2014 a stretch of forced marching, with its toll on whoever's legs give first."],
+    ["The imp's sting never lands \u2014 Ledger drops from the dark, but the Warden is not within reach, and nothing was spent.", "The imp's sting never lands \u2014 Ledger drops from the dark, but the Warden is not within reach."],
+    ["Let me handle the travel (the table note says they've already rested \u2014 the arrival is mine to write), then resolve the attempts. The tower rises out of the haze.", "The tower rises out of the haze."],
     ["**The party is split: Sarnivax in the tent; Isk in the passage under it.** What do they do?", "What do they do?"],
   ]) {
     assert.equal(tidy(told), left, told);
@@ -107,6 +110,20 @@ check("story that only sounds like a note stays", () => {
     "Every coin was spent before the bell rang.",
     "The party is split over it, and nobody sleeps well.",
     "They rest a while, and the long road waits.",
+    "The party is split: half want the bridge, half want the ford.",
+    "Now the aftermath: smoke, and a child calling for her dog.",
+    "The old server of the shrine sets down her tray and bows.",
+    "The captain's men are hostile to the party and will not open the gate.",
+    "The war was declared but never fought.",
+    "They must act before the tide's turn, or the causeway is gone.",
+    "Nothing is spent, nothing is wasted, in the kitchens of the Ember Hall.",
+    "For a mage of her level the lock is a toy, and it falls open.",
+    "It is too soon to count the dead, and nobody can sleep.",
+    "By the fire they take a full long rest, and wake to birdsong.",
+    "The spell was never cast in anger before tonight.",
+    "The con saves him: the guard believes every word of it.",
+    "He climbs, at forty on the harbour ladder, and does not look down.",
+    "*Let me set up the camp before you come. Do not follow the lamps.*",
   ]) {
     assert.equal(tidy(told), told, told);
   }
@@ -131,7 +148,7 @@ check("what a call wrote down and what the server will roll are not told as the 
   );
   assert.equal(
     tidy("Corwin has already walked eight hours since leaving the inn, and pressing on would be a forced march \u2014 the kind that costs a man for every hour past the eighth, and the server will roll each save one at a time until one fails."),
-    "Corwin has already walked eight hours since leaving the inn, and pressing on would be a forced march.",
+    "Corwin has already walked eight hours since leaving the inn, and pressing on would be a forced march \u2014 the kind that costs a man for every hour past the eighth.",
   );
   assert.equal(tidy("The ridge is steep and the wind has turned cold, and the server is going to track the hours."), "The ridge is steep and the wind has turned cold.");
   assert.equal(tidy("The torch is lit, and as the server resolves the check you see the stair go down."), "The torch is lit.", "no \"and\" is left hanging");

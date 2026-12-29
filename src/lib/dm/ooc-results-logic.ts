@@ -8,13 +8,21 @@
 // Pure, no "@/" imports, so a test loads it directly.
 import { fieldWords } from "../sheet-audit-logic.ts";
 
-const MARK_LINE = /^[^\p{L}\n]*TAKE BACK\b[^\n]*$/gimu;
+// A line of its own that names marks, or says it has none to name; and the
+// same words run into a sentence. "Take back your sword" is the answer's.
+const MARK_LINE = /^[^\p{L}\n]*(?:TAKE BACK\b[^\p{L}\n]*\bR\d+\b[^\n]*|TAKE BACK:[^\n]*)$/gimu;
+const MARK_INLINE = /[^\p{L}\p{N}\n.!?]*\bTAKE BACK\b[^\p{L}\n]*\bR\d+\b(?:(?:[\s,&]|and)*\bR\d+\b)*[*_)\]]*/giu;
 
 // What the reply asks to have taken back, and the reply as the table reads
-// it: the lines that name marks are the server's and are never shown.
+// it: the words that name marks are the server's and are never shown.
 export function readTakeBack(reply: string): { marks: string[]; text: string } {
-  const marks = [...reply.matchAll(MARK_LINE)].flatMap(([line]) => [...line.matchAll(/\bR\d+\b/gi)].map(([mark]) => mark.toUpperCase()));
-  return { marks: [...new Set(marks)], text: reply.replace(MARK_LINE, "").replace(/\n{3,}/g, "\n\n").trim() };
+  const marks: string[] = [];
+  const cut = (words: string) => {
+    marks.push(...[...words.matchAll(/\bR\d+\b/gi)].map(([mark]) => mark.toUpperCase()));
+    return "";
+  };
+  const text = reply.replace(MARK_LINE, cut).replace(MARK_INLINE, cut);
+  return { marks: [...new Set(marks)], text: text.replace(/\n{3,}/g, "\n\n").trim() };
 }
 
 type Slots = Record<string, { used?: number } | null | undefined>;

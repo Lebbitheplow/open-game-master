@@ -172,7 +172,7 @@ await test("A road is known by its name in the table's languages, and a street o
   for (const name of ["The Dusk-Road", "Dusk Road", "The Road to Veydra", "Die Dämmerstraße", "Handelsweg", "La Route du Sel", "Camino Real", "Strada Vecchia", "Старая дорога"]) {
     assert.equal(isRoadName(name), true, name);
   }
-  for (const name of ["The Roadside Inn", "Crossroads", "The Road House", "Veydra", "Norwegen", "Broadmoor"]) {
+  for (const name of ["The Roadside Inn", "Crossroads", "The Road House", "Veydra", "Norwegen", "Broadmoor", "The Inn on the Road", "Gasthof am Weg"]) {
     assert.equal(isRoadName(name), false, name);
   }
   const inn = { kind: "tavern" };

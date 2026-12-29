@@ -14,7 +14,7 @@ export function withoutLoneStars(text: string): string {
     return text;
   }
   return text
-    .split(/(\n+)/)
+    .split(/(\n{2,})/)
     .map((line) => {
       const drop = new Set<number>();
       let open: number | null = null;
@@ -22,7 +22,7 @@ export function withoutLoneStars(text: string): string {
         const at = match.index;
         const before = line[at - 1] ?? " ";
         const after = line[at + 1] ?? " ";
-        if (/^\s*$/.test(line.slice(0, at)) && /\s/.test(after)) {
+        if (/^\s*$/.test(line.slice(line.lastIndexOf("\n", at - 1) + 1, at)) && /\s/.test(after)) {
           continue;
         }
         const opens = !/\s/.test(after);
@@ -49,7 +49,9 @@ export function withoutLoneStars(text: string): string {
 }
 
 const PRESENT: Record<string, string> = { said: "says", asked: "asks", answered: "answers", replied: "replies", whispered: "whispers", murmured: "murmurs", muttered: "mutters", called: "calls", added: "adds" };
-const PAST_TAG = new RegExp(`(?<=["”]\\s?(?:(?:he|she|they|\\p{Lu}[\\p{L}'’-]+)\\s)?)(${Object.keys(PRESENT).join("|")})(?!\\p{L})`, "gu");
+// Read right after a line that closes, never by the mark alone: a straight
+// quote opens a line as it closes one, and "You asked me" became "You asks me".
+const PAST_TAG = new RegExp(`^(\\s?(?:(?:he|she|they|\\p{Lu}[\\p{L}'’-]+)\\s)?)(${Object.keys(PRESENT).join("|")})(?!\\p{L})`, "u");
 const NOW = /(?<!\p{L})(?:is|are|has|have|does|says|asks|answers|looks|stands|comes|goes|takes|turns|holds|puts|steps|lifts|keeps|leans|reads|waits|falls)(?!\p{L})/giu;
 const THEN = /(?<!\p{L})(?:was|were|had|did|looked|stood|came|went|took|turned|held|stepped|lifted|kept|leaned|waited|fell)(?!\p{L})/giu;
 
@@ -58,13 +60,20 @@ const THEN = /(?<!\p{L})(?:was|were|had|did|looked|stood|came|went|took|turned|h
 // happens now). Only where the passage is plainly in the present: four of its
 // everyday verbs at least, and four times as many as in the past.
 export function tagsInPresent(text: string, language: TableLanguage): string {
-  if (language !== "english" || !PAST_TAG.test(text)) {
+  if (language !== "english") {
     return text;
   }
-  PAST_TAG.lastIndex = 0;
-  const told = text.replace(QUOTE, " ");
+  const tags = [...text.matchAll(QUOTE)].flatMap((line) => {
+    const end = line.index + line[0].length;
+    const tag = PAST_TAG.exec(text.slice(end, end + 80));
+    return tag ? [{ at: end + tag[1].length, verb: tag[2] }] : [];
+  });
+  const told = tags.length ? text.replace(QUOTE, " ") : "";
   const now = told.match(NOW)?.length ?? 0;
-  return now >= 4 && now >= (told.match(THEN)?.length ?? 0) * 4 ? text.replace(PAST_TAG, (verb) => PRESENT[verb] ?? verb) : text;
+  if (!tags.length || now < 4 || now < (told.match(THEN)?.length ?? 0) * 4) {
+    return text;
+  }
+  return tags.reduceRight((page, { at, verb }) => page.slice(0, at) + PRESENT[verb] + page.slice(at + verb.length), text);
 }
 
 // Words this long said the same in three narrations running are a refrain:

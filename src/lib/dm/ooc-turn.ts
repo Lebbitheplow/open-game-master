@@ -88,6 +88,11 @@ export async function answerOutOfCharacter(
     let answer = "";
     let failure = "";
     let reminded = false;
+    // The marks already dealt with: an answer that names one again beside its
+    // words was told the result had not been taken back.
+    const named = new Set<string>();
+    // What came of them in the server's words, for an answer that never says.
+    let settled = "";
     for (let made = 0; made < OOC_CALLS; made += 1) {
       const last = made === OOC_CALLS - 1;
       const { message, error, usage } = await requestDmMessage(campaign.settings, messages, {
@@ -109,16 +114,18 @@ export async function answerOutOfCharacter(
         failure = ((await error.json().catch(() => null)) as { error?: string } | null)?.error ?? "";
         break;
       }
-      const { marks, text } = readTakeBack(stripToolText(extractStoryText(message?.content)).trim());
+      const { marks: said, text } = readTakeBack(stripToolText(extractStoryText(message?.content)).trim());
       const calls = last ? [] : extractToolCalls(message?.tool_calls);
+      const marks = said.filter((mark) => !named.has(mark));
+      marks.forEach((mark) => named.add(mark));
       let taken = "";
       if (marks.length) {
         turn = ownTurn(turn);
         const { done, refused: kept } = takeBackResults(campaign, results, marks);
         taken = takenBackPrompt(done, kept);
+        settled = done.length ? `Taken back: ${done.join("; ")}.` : `Not taken back: ${kept.join("; ")}.`;
         if (!calls.length && last) {
-          // No call left to say it in: the answer as written, or the server's.
-          answer = text || (done.length ? `Taken back: ${done.join("; ")}.` : `Not taken back: ${kept.join("; ")}.`);
+          answer = text;
           break;
         }
       }
@@ -158,6 +165,7 @@ export async function answerOutOfCharacter(
       turn.callIndex = made + 1;
       saveDmTurn(turn);
     }
+    answer ||= settled;
     if (turn) {
       turn.conversation = messages;
       turn.status = "done";

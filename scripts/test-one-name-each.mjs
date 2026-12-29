@@ -11,7 +11,7 @@ const { test, finish } = suite("test-one-name-each");
 const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { getNpcById, getNpcByName, listNpcs, upsertNpc } = await import("../src/lib/db/npcs.ts");
 const { insertFact, listActiveFacts } = await import("../src/lib/db/facts.ts");
-const { getLocationByName, insertKnownLocation, listLocations } = await import("../src/lib/db/locations.ts");
+const { getCurrentLocation, getLocationByName, insertKnownLocation, listLocations } = await import("../src/lib/db/locations.ts");
 const { samePlaceName } = await import("../src/lib/overworld/place-name-logic.ts");
 const { speakerRoster } = await import("../src/lib/dm/claims.ts");
 const { registerSpeakingNpc } = await import("../src/lib/dm/social-tools.ts");
@@ -92,6 +92,8 @@ await test("One place under its bare name and its whole one is one place; a part
     ["The Tower", "The City"],
     ["The Dusk Road", "Dusk-Road"],
     ["Tower of Veydra", "City of Veydra"],
+    ["The Tower of Oakhollow", "Oakhollow"],
+    ["Isle of Skarra", "Skarra"],
   ]) {
     assert.ok(!samePlaceName(a, b), `${a} / ${b}`);
   }
@@ -102,6 +104,11 @@ await test("One place under its bare name and its whole one is one place; a part
   assert.equal(getLocationByName(world.campaignId, "The Third Lamp's Garrison Yard").parentName, "Tower of the Third Lamp");
   assert.equal(getLocationByName(world.campaignId, "the third lamp").id, tower.id);
   assert.equal(listLocations(world.campaignId).filter((place) => /third lamp/i.test(place.name)).length, 2);
+  // A town's own tower is a place in it: walked to, it is where the party is.
+  await ai.invoke("move_party", { name: "Oakhollow", scene: "town", visionClear: false });
+  await ai.invoke("move_party", { name: "The Tower of Oakhollow", scene: "keep", partOf: "Oakhollow", visionClear: false });
+  const now = getCurrentLocation(world.campaignId);
+  assert.deepEqual([now.name, now.parentName], ["The Tower of Oakhollow", "Oakhollow"]);
 });
 
 finish();

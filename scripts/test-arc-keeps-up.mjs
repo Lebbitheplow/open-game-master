@@ -560,6 +560,39 @@ try {
     ok("a question and a rest hold a close the story earned, and give way at the cap");
   }
 
+  {
+    // A person runs the table and it plays out loud: the transcript is the
+    // GM's own beats, with hardly a player's post between them.
+    const spoken = table("Told out loud", harrowmere());
+    setDmMode(spoken.id, "human", lead.id);
+    fresh();
+    const passage = (count) => {
+      for (let line = 0; line < count; line += 1) {
+        say(spoken.id, "dm", "They cross the causeway by lantern light and find the chapel door barred.");
+      }
+    };
+    passage(20);
+    const undertow = fight(spoken, "The Undertow");
+    await maybeCloseChapter(spoken.id, { beatCompleted: true, beatGated: true });
+    assert.equal(closed(spoken.id), 0, "their fight holds it as anybody's does");
+    endEncounter(undertow.id, "victory");
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    passage(1);
+    await maybeCloseChapter(spoken.id, { beatCompleted: false });
+    assert.equal(closed(spoken.id), 1, "and what the GM tells after it closes the chapter: nobody types a post here");
+    const { storyRecord } = await import("../src/lib/dm/story-evidence.ts");
+    assert.equal(storyRecord(getCampaignById(spoken.id), [], "").spoken, true, "their telling is the record of where the party stands (test-story-evidence.mjs)");
+
+    // A session uploaded to a table the AI runs is beats alone too.
+    const uploaded = table("Uploaded", harrowmere());
+    for (let line = 0; line < 20; line += 1) {
+      say(uploaded.id, "dm", "They cross the causeway by lantern light and find the chapel door barred.");
+    }
+    await maybeCloseChapter(uploaded.id, { beatCompleted: true, beatGated: true });
+    assert.equal(closed(uploaded.id), 1);
+    ok("a table that plays out loud closes its chapters on the story told, with no player's post to count");
+  }
+
   // ---- #5: the calls that do a thing tick it on whichever beat lists it ----------------
   {
     const game = table("Ran ahead", harrowmere());

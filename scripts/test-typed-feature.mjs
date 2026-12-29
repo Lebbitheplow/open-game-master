@@ -73,11 +73,18 @@ await test("A question, a condition, a refusal, a quote or someone else's use sp
     "The king's rage fills the hall and I step back.",
     "I save my Divine Sense for later.",
     "I use Divine Sense and then I use Second Wind.",
+    "I hold the door, and next turn I use Second Wind.",
+    "I'll use Second Wind next round.",
+    "I use Second Wind as soon as he steps back.",
+    "I will use Divine Sense later, at the shrine.",
   ]) {
     assert.equal(reads(line), null, line);
   }
   assert.equal(reads("Ich nutze Göttliches Gespür nicht.", "german"), null);
   assert.equal(reads("Si la porte s'ouvre, j'utilise Second souffle.", "french"), null);
+  assert.equal(reads("J'utilise Second souffle au prochain tour.", "french"), null);
+  assert.equal(reads("Uso Sentido divino en el próximo turno.", "spanish"), null);
+  assert.equal(reads("Nächste Runde nutze ich Göttliches Gespür.", "german"), null);
 });
 
 await test("Only a feature a bare use carries out whole is taken: a pool, a reaction, an option and a free casting stay the model's.", () => {

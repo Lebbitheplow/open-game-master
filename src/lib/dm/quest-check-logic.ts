@@ -19,7 +19,7 @@ import { stems } from "../language/language.ts";
 import { textKey } from "../language/text-logic.ts";
 import { parseJsonLeniently } from "./lenient-json.ts";
 import type { Quest } from "./quest-logic.ts";
-import { parseClaims, type StepClaim } from "./story-evidence-logic.ts";
+import { mendCopiedLines, parseClaims, type StepClaim } from "./story-evidence-logic.ts";
 import { rewardText } from "./quest-reward-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 
@@ -88,7 +88,7 @@ const GOAL_MAX = 240;
 // nothing taken, so a model that cannot answer changes no quest.
 export function parseQuestCheck(raw: string, stepCount: number): QuestCheck {
   const none: QuestCheck = { done: [], taken: null, promised: [] };
-  const cleaned = raw.replace(/```[a-z]*/gi, "").trim();
+  const cleaned = mendCopiedLines(raw.replace(/```[a-z]*/gi, "").trim());
   if (cleaned.startsWith("[")) {
     return { ...none, done: parseClaims(cleaned, stepCount) };
   }
