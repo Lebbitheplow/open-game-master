@@ -496,6 +496,73 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// Mixed kit and the prize (issue 1500, part 3): the busiest table against
+// four copies of a Workshop creature armed from its author's list. The kit is
+// the engine's own: the storyteller gets no tool, no field and no word for
+// it, and reads only what it always read, the creatures' names, which now end
+// in the weapon each one shows ("Ash Raider 3, quarterstaff"). The list here
+// is of the table's longest melee names, so this is the most the names cost.
+// The same creature with nothing in its hands to swap fields unarmed and
+// says the same text, so the difference is the names alone.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { createHomebrewMonster } = await import("../src/lib/bestiary/homebrew-monsters.ts");
+  const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tactics = "Armed with what came to hand: quarterstaffs, greatclubs, morningstars, and one greatsword.";
+  const blade = { name: "Scimitar", toHit: 4, damage: "1d6+2", type: "slashing", mode: "melee", reach: 5 };
+  const teeth = { name: "Bite", toHit: 4, damage: "1d6+2", type: "piercing", mode: "melee", reach: 5 };
+  const measure = async (attack) => {
+    const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+    const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+    const base = draftFromCr("Ash Raider", 0.25);
+    createHomebrewMonster(tableWorld.owner.id, { ...base, stats: { ...base.stats, attacks: [attack], tactics } }, "");
+    model.pointAt(tableWorld);
+    await tableWorld.beginFight([{ monster: "Ash Raider", count: 4 }], { heroFaces: { [heroes[0].id]: 20 } });
+    const fielded = listEnemies(tableWorld.encounter().id);
+    model.script([reply({ text: "The moment holds. What do you do?" })]);
+    await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+    const first = model.requests.find((body) => Array.isArray(body.tools));
+    const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+    tableWorld.close();
+    const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /kit|prize/i.test(name)) : [];
+    return {
+      armed: fielded.filter((enemy) => enemy.stats.kit).length,
+      prizes: fielded.filter((enemy) => enemy.stats.kit?.prize).length,
+      suffix: fielded.reduce((sum, enemy) => sum + estimateTokens(enemy.displayName.replace(/^Ash Raider \d+/, "")), 0),
+      sent: first ? JSON.stringify(first.messages) : "",
+      fields,
+      offered: first ? first.tools.map((tool) => tool.function.name) : [],
+      need: first ? requestTokens(first.messages, first.tools) : null,
+      profile: turn?.contextTrace?.profile?.name,
+      error: String(turn?.error ?? "").slice(0, 200),
+    };
+  };
+  const plain = await measure(teeth);
+  const armed = await measure(blade);
+  const added = armed.need === null || plain.need === null ? null : armed.need - plain.need;
+  const spare = armed.need === null ? null : window - REPLY_FLOOR - armed.need;
+  budgetLines.push(
+    `48K trimmed, four heroes against four copies armed from their kind's kit: call ${armed.need} tokens (${plain.need} with the same four unarmed, ${added} added by the weapons in their names), ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:mixed-kit-names", () => {
+    assert.equal(plain.profile, "lean", `a ${window} window plays on the trimmed profile: ${plain.error}`);
+    assert.equal(armed.profile, "lean", `a ${window} window plays on the trimmed profile: ${armed.error}`);
+    assert.ok(plain.need !== null && armed.need !== null, `a turn was refused for room: ${plain.error} ${armed.error}`);
+    assert.equal(plain.armed, 0, "a creature with nothing to swap fields as printed");
+    assert.equal(armed.armed, 4, "every copy drew from the kit");
+    assert.equal(armed.prizes, 1, "one copy holds the prize");
+    assert.deepEqual(armed.fields, [], "the kit is no tool and no field of one");
+    assert.deepEqual(armed.offered, plain.offered, "the kit cost the call a tool");
+    assert.ok(!/\\"kit\\":|\\"prize\\":/.test(armed.sent), "the storyteller's call carries no kit field");
+    // Each name is said a handful of times in a call (the order, the state, the board).
+    assert.ok(added <= armed.suffix * 8 + 16, `the names added ${added} tokens to the call; the four weapons are ${armed.suffix} said once`);
+    assert.ok(spare >= 1_500, `with armed copies the call is ${armed.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 // Morale in the game state (issue 1501, step 1): the same busiest table, in a
 // fight where every enemy has broken, which is the most the rule ever says:
 // one word on each enemy's line and the one line that tells the GM the fight
