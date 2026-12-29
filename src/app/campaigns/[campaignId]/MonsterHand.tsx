@@ -38,10 +38,6 @@ import {
   type PartyChip,
 } from "@/app/campaigns/[campaignId]/MonsterHandAim";
 
-// The health word on a roster card: one knocked out is told so, not "dead".
-const healthOf = (t: (key: string, vars?: Record<string, string | number>) => string, enemy: PublicEncounter["enemies"][number]) =>
-  enemy.knockedOut ? t("knocked out", { context: "table.hand.target.knockedOut" }) : healthStateLabel(t, enemy.health);
-
 // The DM's hand (issue #108): the monsters' turns as cards, above the
 // message box where the players' Hand sits. The enemies the pointer walked
 // past lead the roster (src/lib/dm/enemies-due.ts); any living enemy can be
@@ -110,7 +106,7 @@ function MonsterHandInner({
         .map((sheet) => ({ id: sheet.id, name: sheet.name, kind: "enemy" as const, ac: effectiveAcFor(sheet), conditions: sheet.conditions, note: `${t("{hp}/{max} hp", { hp: sheet.currentHp, max: effectiveMaxHp(sheet) })}${t(" · AC {ac}", { ac: effectiveAcFor(sheet) })}` })),
       ...encounter.enemies
         .filter((enemy) => enemy.status === "alive" && (offSide(encounter, enemy.id, "enemy") ?? "foe") !== mySide)
-        .map((enemy) => ({ id: enemy.id, name: enemy.name, kind: "enemy" as const, ac: enemy.ac, conditions: enemy.conditions, row: true, note: `${enemy.currentHp !== undefined ? t("{hp}/{max} hp", { hp: enemy.currentHp, max: enemy.maxHp ?? 0 }) : healthOf(t, enemy)}${enemy.ac !== undefined ? t(" · AC {ac}", { ac: enemy.ac }) : ""}` })),
+        .map((enemy) => ({ id: enemy.id, name: enemy.name, kind: "enemy" as const, ac: enemy.ac, conditions: enemy.conditions, row: true, note: `${enemy.currentHp !== undefined ? t("{hp}/{max} hp", { hp: enemy.currentHp, max: enemy.maxHp ?? 0 }) : healthStateLabel(t, enemy.health, enemy.knockedOut)}${enemy.ac !== undefined ? t(" · AC {ac}", { ac: enemy.ac }) : ""}` })),
     ],
     [t, sheets, encounter, mySide],
   );
@@ -120,7 +116,7 @@ function MonsterHandInner({
     () => [
       ...encounter.enemies
         .filter((enemy) => enemy.status === "alive" && (offSide(encounter, enemy.id, "enemy") ?? "foe") === mySide)
-        .map((enemy) => ({ id: enemy.id, name: enemy.name, kind: "enemy" as const, ac: enemy.ac, conditions: enemy.conditions, row: true, note: `${enemy.currentHp !== undefined ? t("{hp}/{max} hp", { hp: enemy.currentHp, max: enemy.maxHp ?? 0 }) : healthOf(t, enemy)}${enemy.ac !== undefined ? t(" · AC {ac}", { ac: enemy.ac }) : ""}` })),
+        .map((enemy) => ({ id: enemy.id, name: enemy.name, kind: "enemy" as const, ac: enemy.ac, conditions: enemy.conditions, row: true, note: `${enemy.currentHp !== undefined ? t("{hp}/{max} hp", { hp: enemy.currentHp, max: enemy.maxHp ?? 0 }) : healthStateLabel(t, enemy.health, enemy.knockedOut)}${enemy.ac !== undefined ? t(" · AC {ac}", { ac: enemy.ac }) : ""}` })),
       ...sheets
         .filter((sheet) => !sheet.deathSaves?.dead && (offSide(encounter, sheet.id, "pc") ?? "party") === mySide)
         .map((sheet) => ({ id: sheet.id, name: sheet.name, kind: "enemy" as const, ac: effectiveAcFor(sheet), conditions: sheet.conditions, note: `${t("{hp}/{max} hp", { hp: sheet.currentHp, max: effectiveMaxHp(sheet) })}${t(" · AC {ac}", { ac: effectiveAcFor(sheet) })}` })),
@@ -377,7 +373,7 @@ function MonsterHandInner({
                     {shown(enemy.name)}
                   </span>
                   <span className="font-mono text-[10px] leading-tight text-stone-500">
-                    {enemy.currentHp !== undefined ? t("{hp}/{max} hp", { hp: enemy.currentHp, max: enemy.maxHp ?? 0 }) : healthOf(t, enemy)}
+                    {enemy.currentHp !== undefined ? t("{hp}/{max} hp", { hp: enemy.currentHp, max: enemy.maxHp ?? 0 }) : healthStateLabel(t, enemy.health, enemy.knockedOut)}
                     {enemy.ac !== undefined ? t(" · AC {ac}", { ac: enemy.ac }) : ""}
                     {acted ? ` · ${t("acted")}` : ""}
                     {movement ? ` · ${t("{left} ft left", { left: movement.leftFeet })}${movement.dashes ? ` · ${t("Dashed")}` : ""}` : ""}

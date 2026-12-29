@@ -139,7 +139,7 @@ export function spellHeldProblem(
   if (lists.some((entry) => hasName([...(entry.cantrips ?? []), ...entry.known, ...entry.prepared], names))) {
     return null;
   }
-  if (views.some((view) => hasName([...subclassSpellsFor(view.classId, view.subclass, view.level, options.extras, view.features), ...learnedFree(view)], names))) {
+  if (views.some((view) => hasName(spellsGivenTo(view, options.extras), names))) {
     return null;
   }
   // An invocation's spell (Armor of Shadows' mage armor) or a race's
@@ -175,12 +175,13 @@ function grantSheet(sheet: Caster) {
   return { race: sheet.race ?? "", level: sheet.level, features: sheet.features, racialChoices: sheet.racialChoices };
 }
 
-// A spell a class feature teaches (Pact of the Chain's find familiar), which
-// the sheet's lists hold only when the builder wrote it there: a hero made
-// through the sheet route had the pact and was told they do not know its spell
-// (arc run 2026-12-28, #38).
-function learnedFree(view: ReturnType<typeof casterViewsOf>[number]): string[] {
-  return classSpellGrants(view).learned;
+// What a class gives its hero without a pick: the subclass's always-prepared
+// spells, and a spell a class feature teaches (Pact of the Chain's find
+// familiar). The sheet's lists hold the second only when the builder wrote it
+// there: a hero made through the sheet route had the pact and was told they do
+// not know its spell (arc run 2026-12-28, #38).
+function spellsGivenTo(view: ReturnType<typeof casterViewsOf>[number], extras?: SubclassExtras): string[] {
+  return [...subclassSpellsFor(view.classId, view.subclass, view.level, extras, view.features), ...classSpellGrants(view).learned];
 }
 
 // Whether the class's own lists (or its subclass's always-prepared spells)
@@ -193,7 +194,7 @@ function classHolds(sheet: Caster, names: Set<string>, extras?: SubclassExtras):
   if ([casting, ...(casting.casters ?? [])].some((entry) => hasName([...(entry.cantrips ?? []), ...entry.known, ...entry.prepared], names))) {
     return true;
   }
-  return casterViewsOf(sheet).some((view) => hasName([...subclassSpellsFor(view.classId, view.subclass, view.level, extras, view.features), ...learnedFree(view)], names));
+  return casterViewsOf(sheet).some((view) => hasName(spellsGivenTo(view, extras), names));
 }
 
 // The invocation or racial trait the spell is cast through, when the class's
@@ -306,7 +307,7 @@ function ritualHolderProblem(
 ): ToolError | null | undefined {
   const ritualViews = views.filter((view) => RITUAL_CASTERS.has(view.classId.trim().toLowerCase()));
   const holds = (view: (typeof views)[number]) =>
-    hasName([...view.known, ...view.prepared, ...subclassSpellsFor(view.classId, view.subclass, view.level, extras, view.features), ...learnedFree(view)], names) ||
+    hasName([...view.known, ...view.prepared, ...spellsGivenTo(view, extras)], names) ||
     (view.style === "spellbook" && hasName(spellbookOf(view), names));
   if (ritualViews.some(holds)) {
     return null;
