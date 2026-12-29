@@ -10708,6 +10708,13 @@
     "These calendars date the world's history. The table's own clock (the day and hour in play) runs on its own and is set from the session; nothing here moves it. The GM reads an event when the people or places it names are in play.": "这些历法用来为世界历史标注日期。跑团桌自己的时钟（游戏中的日期和时辰）独立运行，由会话设定；这里的任何内容都不会改变它。当事件涉及的人物或地点出现在游戏中时，GM 会读取该事件。",
     "New event": "新事件",
     "Nothing has happened yet.": "还没有发生任何事。",
+    "This campaign's chapters": "这个战役的章节",
+    "The story as this table played it, in order, each chapter under the day it closed on. That day is the table clock's, so a chapter is not placed among the world's years. Keep one as an event to write it into the world's history.": "这张跑团桌实际游玩的故事，按顺序排列，每个章节列在它结束的那一天之下。那一天来自跑团桌的时钟，因此章节不会排进世界的年份中。把某一章保留为事件，即可将它写入世界历史。",
+    "Keep as an event": "保留为事件",
+    "Kept as an event": "已保留为事件",
+    "Open the event this chapter was kept as": "打开此章节保留成的事件",
+    "Write a draft event from this chapter's title and summary, then edit it": "根据此章节的标题和摘要写一份事件草稿，然后编辑",
+    "This chapter's summary is still being written. It can be kept once it is there.": "此章节的摘要仍在撰写中。摘要写好后即可保留。",
     "The atlas holds pictures of the world, with a pin on each place that matters and maps inside maps. Start with the widest one.": "地图集收藏世界的图片，每个重要地点都有一枚图钉，地图里还嵌套着地图。从范围最大的一张开始。",
     "First map": "第一张地图",
     "Write {name} as": "将 {name} 写为",
@@ -23004,6 +23011,10 @@
     "{count} chapter\u0000{count} chapters": [
       "{count} 个章节",
       "{count} 个章节"
+    ],
+    "{count} chapter of this campaign\u0000{count} chapters of this campaign": [
+      "这个战役的 {count} 个章节",
+      "这个战役的 {count} 个章节"
     ],
     "{count} entry, as a zip of {files} files.\u0000{count} entries, as a zip of {files} files.": [
       "{count} 个条目，打包为含 {files} 个文件的 zip。",
