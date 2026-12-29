@@ -679,6 +679,8 @@ function buildBeatNote(
   const grain =
     delta > 0 && alignment >= 2
       ? ` This is exactly the sort of thing ${subject} admires, and it counts double with them.`
+      : delta > 0 && alignment <= -2
+        ? ` ${subject} is not the sort of person who values this, so it counts for half, but ${character} won them round all the same: show them moved in spite of themselves.`
       : delta <= 0 && alignment <= -2
         ? ` ${subject} is not the sort of person who values this, and it grates on them rather than winning them over. Show that reaction, not gratitude.`
         : delta < 0 && alignment >= 2

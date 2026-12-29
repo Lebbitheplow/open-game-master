@@ -124,7 +124,7 @@ const plan = {
   actPlan,
   finale: "In the shattered chapel the party must choose.",
   finaleBoss: boss("The Tidefather"),
-  cast: [{ name: "Ferryman Corl", role: "old ferryman", agenda: "row one last passenger across" }],
+  cast: [{ name: "Ferryman Corl", role: "old ferryman", agenda: "row one last passenger across", stance: "neutral" }],
   subArcs: [{ name: "The Ferry Job", goal: "Find out what is pulling people into the water", hook: "The bell is a signal", beats: ["Talk to the families", "Row out at the hour the bell rings"] }],
 };
 const opening = {

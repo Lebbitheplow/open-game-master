@@ -1,5 +1,5 @@
 import { CREATURE_TYPES } from "../bestiary/creature-type.ts";
-import { EVENT_KINDS, WAYPOINT_KINDS } from "./arc-logic.ts";
+import { CAST_STANCES, EVENT_KINDS, WAYPOINT_KINDS } from "./arc-logic.ts";
 
 // The shape of each planner's reply, as a JSON Schema (arc.ts sends it with
 // the call: model-client.ts jsonSchema). The planners' prompts describe the
@@ -31,11 +31,12 @@ const beat = object({ text, waypoints: list(waypoint) });
 const event = object({ kind: { type: "string", enum: [...EVENT_KINDS] }, name: text, detail: text, trigger: text, actHint: orNull(whole) });
 const boss = object({ name: text, detail: text, kind: { type: "string", enum: [...CREATURE_TYPES] } });
 const sketch = object({ title: text, place: text, milestone: text, boss: orNull(boss), allies: texts, hooks: texts });
-const castMember = object({ name: text, role: text, agenda: text });
+const stance: Schema = { type: "string", enum: [...CAST_STANCES] };
+const castMember = object({ name: text, role: text, agenda: text, stance });
 const subArc = object({ name: text, goal: text, hook: text, beats: texts });
 
 const oneOf = (...words: string[]): Schema => ({ type: "string", enum: words });
-const castWithNotes = object({ name: text, role: text, agenda: text, notes: text });
+const castWithNotes = object({ name: text, role: text, agenda: text, stance, notes: text });
 
 // A strict schema makes every field of an entry required, so "leave it as
 // planned" has to be something a reply can write. The refresh's parser

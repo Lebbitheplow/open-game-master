@@ -114,6 +114,9 @@ export type ArcEvent = {
 
 // A recurring NPC the arc plans around. Distinct from the npcs table, which
 // holds server-authoritative attitude once they actually appear in play.
+export const CAST_STANCES = ["ally", "neutral", "enemy"] as const;
+export type CastStance = (typeof CAST_STANCES)[number];
+
 export type ArcNpc = {
   // Server-allocated ("np1", "np2", ...).
   id: string;
@@ -121,6 +124,9 @@ export type ArcNpc = {
   role: string;
   // DM-only: what they want.
   agenda: string;
+  // How they stand to the party when they first meet. Missing on a plan
+  // written before plans said it (plannedAttitude reads the rest then).
+  stance?: CastStance;
   // Accreted from play.
   notes?: string;
   status: "active" | "gone";
@@ -708,11 +714,35 @@ function normalizeNpc(raw: unknown, fallbackId: string): ArcNpc | null {
     agenda: str(record.agenda, 300),
     status: record.status === "gone" ? "gone" : "active",
   };
+  const stance = CAST_STANCES.find((entry) => entry === record.stance);
+  if (stance) {
+    npc.stance = stance;
+  }
   const notes = str(record.notes, DETAIL_CAP);
   if (notes) {
     npc.notes = notes;
   }
   return npc;
+}
+
+// How somebody of the plan's cast takes the party at their first meeting: as
+// the plan says, else as the rest of it shows them (its boss or its
+// antagonist is an enemy, an act's ally a friend), else indifferent. A
+// first-meeting roll decided it, and the plan's antagonist rolled a 9 and
+// greeted the party as a friend (arc run 2026-12-28, #20).
+export function plannedAttitude(arc: Pick<StoryArc, "antagonist" | "saga">, npc: Pick<ArcNpc, "name" | "stance">): "hostile" | "indifferent" | "friendly" {
+  if (npc.stance) {
+    return { ally: "friendly" as const, neutral: "indifferent" as const, enemy: "hostile" as const }[npc.stance];
+  }
+  const named = (text: string | undefined) => Boolean(text) && (containsPhrase(text ?? "", npc.name) || containsPhrase(npc.name, text ?? ""));
+  const sketches = arc.saga?.sketches ?? [];
+  // The antagonist's line opens with who they are; whoever it goes on to
+  // name ("..., who betrayed Mother Isk") is not them.
+  const antagonist = (arc.antagonist ?? "").split(/[,;:.(]/u)[0];
+  if (named(arc.saga?.finaleBoss?.name) || containsPhrase(antagonist, npc.name) || sketches.some((sketch) => named(sketch.boss?.name))) {
+    return "hostile";
+  }
+  return sketches.some((sketch) => (sketch.allies ?? []).some(named)) ? "friendly" : "indifferent";
 }
 
 function normalizeBoss(raw: unknown): PlannedBoss | null {
@@ -1793,6 +1823,7 @@ function npcPlan(npc: ArcNpc): Omit<ArcNpc, "id" | "status"> {
     name: npc.name,
     role: npc.role,
     agenda: npc.agenda,
+    ...(npc.stance ? { stance: npc.stance } : {}),
   };
   if (npc.notes) {
     plan.notes = npc.notes;
