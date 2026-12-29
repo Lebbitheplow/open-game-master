@@ -4728,7 +4728,7 @@
     "lib/dm/split-told.ts#partial": [["key",1,"tool names"],["pattern",1,"the (ooc) mark a message out of character starts with"]],
     "lib/srd/block-traits.ts#partial": [["pattern",2,"a printed trait's own line, by the anchored pattern of its name (\"Pack Tactics\"), as monster-abilities.ts reads a foe's block"]],
     "lib/battlemap/pet-ref.ts#partial": [["key",2,"the board's own ref for a pet, \"pet:<owner id>:<key>\", cut at its prefix and its colon"]],
-    "lib/dm/pet-on-board.ts#whole": [["identity",1,"a pet a call names, on the sheets it may name, by its whole name through textKey"]],
+    "lib/dm/pet-on-board.ts#whole": [["identity",1,"a pet a call names, on the sheets it may name, by its whole name through textKey"],["identity",1,"whether the name in the owner's place is a character's own, by textKey: a character of that name is the one meant, never a pet"]],
     "lib/dm/pet-on-board.ts#normalizer": [["key",1,"a creature size (Tiny to Gargantuan)"]],
     "lib/dm/pet-on-board.ts#partial": [["parse",1,"the flying speed in a record's speed note (\"fly 60 ft\")"]],
     "lib/dm/summon-place-logic.ts#first": [["search",1,"the fighter named first in the caster's words, of those found by whole name or a piece only one of them bears: where a summoned creature appears, never which record a rule applies to"]],
