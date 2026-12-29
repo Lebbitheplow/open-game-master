@@ -16102,7 +16102,7 @@
     "Tap the board where it begins.": "Touche le plateau là où la zone commence.",
     "Tap again to start over.": "Touche à nouveau pour recommencer.",
     "Tap where it reaches to, or leave it as a square around that point.": "Touche le plateau là où la zone s’arrête, ou laisse-la en carré autour du premier point.",
-    "Ki {left}/{max} · {price} ki": "Ki {left}/{max} · coût : {price}",
+    "Ki {left}/{max} · {price} ki": "Ki {left}/{max} · {price} ki",
     "{feature} takes {price} ki and {name} has {left}. Ki comes back after a rest.": "{feature} demande plus de points de ki qu’il n’en reste à {name} (coût : {price}, reste : {left}). Les points de ki se récupèrent après un repos.",
     "Reroll a saving throw you just failed and take the second result.": "Relance le jet de sauvegarde que tu viens de rater et garde le second résultat.",
     "Invisible for 1 minute, with resistance to all damage but force.": "Tu deviens invisible pendant 1 minute, avec la résistance à tous les dégâts sauf les dégâts de force.",
