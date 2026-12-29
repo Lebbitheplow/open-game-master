@@ -1,5 +1,6 @@
 import { containsPhrase, textKey } from "../language/text-logic.ts";
 import { antagonistName, nameTerms, type ActSketch, type StoryArc } from "./arc-logic.ts";
+import { openingName } from "./arc-secrets-logic.ts";
 
 // The story so far, as a planner is given it (arc-story.ts reads the
 // records). Every pass after the first plan used to see the arc as the GM's
@@ -38,7 +39,13 @@ export type StoryPerson = {
   // Travels with the party.
   withParty: boolean;
   captive: boolean;
+  // Who holds them, when someone does.
+  heldBy?: string;
 };
+
+// Someone the plan names and the story has spoken of, whom the GM never
+// registered: the story's own last passage about them.
+export type StoryNamed = { name: string; passage: string };
 
 export type StoryChapter = { index: number; title: string; summary: string; highlight: string };
 
@@ -46,6 +53,8 @@ export type StorySoFar = {
   heroes: StoryHero[];
   // The people the table has met, the ones seen last first.
   people: StoryPerson[];
+  // People of the plan the story has named and nobody registered.
+  named?: StoryNamed[];
   // Foes killed in a fight, by the name the fight gave them.
   fallen: string[];
   // Closed chapters, oldest first.
@@ -70,6 +79,8 @@ const MAX_PEOPLE = 14;
 const BACKSTORY_CHARS = 320;
 const NOTE_CHARS = 140;
 const DETAIL_CHARS = 200;
+const MAX_NAMED = 6;
+const NAMED_CHARS = 260;
 const OPEN_SCENE_CHARS = 1_800;
 // Room for the chapters, newest whole first; an older one that does not fit
 // is told by its first highlight. The whole block stays near 3,000 tokens,
@@ -86,7 +97,7 @@ function personLine(person: StoryPerson): string {
   const standing = [
     person.dead ? "DEAD" : "",
     person.withParty ? "travels with the party as their friend" : "",
-    person.captive ? "held prisoner" : "",
+    person.captive ? `held prisoner${person.heldBy ? ` by ${person.heldBy}` : ""}` : "",
     !person.dead && !person.withParty ? person.attitude : "",
   ]
     .filter(Boolean)
@@ -133,6 +144,41 @@ function chapterLines(chapters: readonly StoryChapter[]): string[] {
   return lines;
 }
 
+// Whom the plan names, the story has spoken of and the GM never registered. A
+// monk of the plan was spoken with for eight turns of a full campaign and
+// never registered, so the next act was planned with her "singing at the
+// Convergence all along". `told`: the GM's narration, oldest first; `known`:
+// the names of everyone the planner is told about already.
+export function namedInPlay(arc: StoryArc | null, told: readonly string[], known: readonly string[]): StoryNamed[] {
+  if (!arc) {
+    return [];
+  }
+  const planned = [
+    ...arc.cast.filter((npc) => npc.status === "active").map((npc) => npc.name),
+    ...(arc.saga?.sketches ?? []).flatMap((sketch) => [sketch.boss?.name ?? "", ...sketch.allies]),
+    arc.saga?.finaleBoss?.name ?? "",
+  ];
+  const found = new Map<string, StoryNamed>();
+  for (const name of planned.map(openingName)) {
+    const terms = nameTerms(name);
+    if (!terms.length || found.has(terms[0]) || known.some((other) => nameTerms(other).some((term) => terms.includes(term)))) {
+      continue;
+    }
+    // The whole name has to have been said once; the last word on them may
+    // use half of it.
+    if (!told.some((text) => containsPhrase(text, terms[0]))) {
+      continue;
+    }
+    const passage = told
+      .flatMap((text) => text.split(/\n+/))
+      .findLast((paragraph) => terms.some((term) => containsPhrase(paragraph, term)));
+    if (passage) {
+      found.set(terms[0], { name, passage });
+    }
+  }
+  return [...found.values()].slice(0, MAX_NAMED);
+}
+
 // The block, or "" before anything has been played. `arc`: the plan whose
 // finished beats are told; null for a campaign that never had one.
 export function renderStorySoFar(story: StorySoFar, arc: StoryArc | null): string {
@@ -150,6 +196,9 @@ export function renderStorySoFar(story: StorySoFar, arc: StoryArc | null): strin
           .join("\n")}`
       : "",
     people.length ? `People the table has met:\n${people.map(personLine).join("\n")}` : "",
+    story.named?.length
+      ? `People of the plan the story has named, in its own last words about them (met or only heard of, as the words say):\n${story.named.map((entry) => `- ${entry.name}: "${clip(entry.passage, NAMED_CHARS)}"`).join("\n")}`
+      : "",
     story.fallen.length ? `Killed in a fight: ${[...new Set(story.fallen)].slice(0, 24).join("; ")}.` : "",
     acts.length ? `Beats already played:\n${acts.join("\n")}` : "",
     story.chapters.length ? `What happened, chapter by chapter, oldest first:\n${chapterLines(story.chapters).join("\n")}` : "",
@@ -160,7 +209,7 @@ export function renderStorySoFar(story: StorySoFar, arc: StoryArc | null): strin
 
 // What every planner given that block is told to do with it.
 export const STORY_SO_FAR_RULE =
-  "You are given THE STORY SO FAR. Plan only from what it says is true now. Everyone in it keeps their name, their kin and their pronouns exactly as listed, and a role one of them already holds is never given to a new person. Nothing it shows as done, found, learned, killed, bound or settled is planned again, and nobody dead returns. What a hero's backstory or pack already holds is theirs: no beat or step sends the party to find it.";
+  "You are given THE STORY SO FAR. Plan only from what it says is true now. Everyone in it keeps their name, their kin and their pronouns exactly as listed, and a role one of them already holds is never given to a new person. Whoever the party has met, found or freed is not met, found or freed again. Nothing it shows as done, found, learned, killed, bound or settled is planned again, and nobody dead returns. What a hero's backstory or pack already holds is theirs: no beat or step sends the party to find it.";
 
 // ---- what code can check of a plan against the story --------------------------------------
 

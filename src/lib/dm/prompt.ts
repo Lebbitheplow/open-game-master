@@ -458,6 +458,8 @@ export type DmGameState = {
     state?: string;
     // Kept near the roster's head wherever the record puts them (a prisoner).
     inView?: boolean;
+    // The party has met them, or stood where they are.
+    met?: boolean;
     // Their place lies in another realm than the party's (issue 1352): ranked
     // after everyone of this realm.
     away?: boolean;
@@ -1368,13 +1370,14 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       enemies: (state.encounter?.enemies ?? []).map((enemy) => enemy.name).slice(0, 12),
       recent: state.recentPlayerLine ?? "",
     };
-    const arc = renderArcPrompt(campaign.storyArc, cues, { turningApart: state.momentApart });
+    const play = { met: (state.npcs ?? []).filter((npc) => npc.met).map((npc) => npc.name) };
+    const arc = renderArcPrompt(campaign.storyArc, cues, { turningApart: state.momentApart, play });
     state.arcTrace = arc.trace;
     sections.push(arc.text);
     if (fightLast) {
       // The newest lines pick among the planned events, so the plan stands as
       // it is without them, and the ones they add are said with the round.
-      const plan = renderArcPrompt(campaign.storyArc, { ...cues, recent: "" }, { turningApart: true }).turning;
+      const plan = renderArcPrompt(campaign.storyArc, { ...cues, recent: "" }, { turningApart: true, play }).turning;
       outlasting.push(plan);
       const known = new Set(plan.split("\n"));
       const added = arc.turning.split("\n").filter((line) => line.startsWith("- [") && !known.has(line));
@@ -1384,7 +1387,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     } else if (nowApart) {
       // The same out of a fight, with the lines after the transcript: by
       // whole entry, since an event's text may run over lines.
-      const plan = renderArcPrompt(campaign.storyArc, { ...cues, recent: "" }, { turningApart: true });
+      const plan = renderArcPrompt(campaign.storyArc, { ...cues, recent: "" }, { turningApart: true, play });
       moment.push(plan.turning);
       const added = arc.events.filter((event) => !plan.events.includes(event));
       if (added.length) {

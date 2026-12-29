@@ -8,8 +8,9 @@ import { standingWith } from "@/lib/dm/faction-standing";
 import { getFaction } from "@/lib/db/factions";
 import { getParty } from "@/lib/db/party";
 import type { Campaign } from "@/lib/db/campaigns";
+import { keptForNote } from "@/lib/dm/arc-secrets-logic";
 import { getSheetById, sheetNamesById } from "@/lib/db/sheets";
-import { getCurrentLocation } from "@/lib/db/locations";
+import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import { listActiveFacts } from "@/lib/db/facts";
 import { renderWitnessNote } from "@/lib/dm/witness-logic";
 import {
@@ -338,7 +339,7 @@ export function handleSetNpc(campaign: Campaign, rawArguments: string): ToolResu
     ...(npc.agency.goals.session ? { goal: npc.agency.goals.session.text } : {}),
     note: `${npc.name} is tracked as ${npc.attitude}. Their attitude persists until the story or a social_check changes it.${parted}${
       shifted ? ` The party has met them now, and how ${npc.name} feels about each character is tracked from here.` : ""
-    }${untold ? " Their gender is not recorded: pass gender on a set_npc for them (Unknown if the story has not shown it)." : ""}${
+    }${before ? "" : keptForNote(campaign.storyArc, npc.name)}${untold ? " Their gender is not recorded: pass gender on a set_npc for them (Unknown if the story has not shown it)." : ""}${
       unknownRace ? ` "${args.race}" is not a race the server knows, so none is recorded; give one of the SRD races (human, elf, dwarf, half-orc...) or omit it.` : ""
     }`,
   };
@@ -724,6 +725,7 @@ export function npcRosterForPrompt(campaignId: string, options: { romance?: bool
   identity: string;
   state: string;
   inView: boolean;
+  met: boolean;
 }> {
   // Facts are read once for the whole roster; witness notes are per-NPC.
   const facts = listActiveFacts(campaignId).map((fact) => ({
@@ -742,6 +744,8 @@ export function npcRosterForPrompt(campaignId: string, options: { romance?: bool
   // (src/lib/dm/npc-archive-logic.ts). They are never deleted. A companion
   // in the party is in the Party block, not here.
   const partyPlace = getCurrentLocation(campaignId)?.name ?? "";
+  // Where the party has stood: someone there has been met, rolls or not.
+  const here = new Set(listLocations(campaignId).filter((place) => place.visited || place.isCurrent).map((place) => textKey(place.name)));
   return listCastNpcs(campaignId)
     .filter((npc) => !npc.archived)
     .map((npc) => ({
@@ -770,6 +774,7 @@ export function npcRosterForPrompt(campaignId: string, options: { romance?: bool
     // And cowed, while the threat that cowed them holds.
     state: [npcStateWords(npc.state, apartFrom(npc)), ...[npcCowedBy(npc.state, partyPlace, (a, b) => textKey(a) === textKey(b))].flatMap((by) => (by ? [cowedWords(by)] : []))].filter(Boolean).join(", "),
     inView: npcStateKeepsInView(npc.state),
+    met: Boolean(npc.metAt) || npcStateKeepsInView(npc.state) || Boolean(npc.location && here.has(textKey(npc.location))),
   }));
 }
 

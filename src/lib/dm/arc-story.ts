@@ -4,7 +4,7 @@ import { slainFoeNames } from "@/lib/db/encounters";
 import { listMessagesInSeqRange } from "@/lib/db/messages";
 import { listNpcs, sameTitledNpc, type Npc } from "@/lib/db/npcs";
 import { listSheets } from "@/lib/db/sheets";
-import { renderStorySoFar, STORY_SO_FAR_RULE, type StorySoFar } from "@/lib/dm/arc-story-logic";
+import { namedInPlay, renderStorySoFar, STORY_SO_FAR_RULE, type StorySoFar } from "@/lib/dm/arc-story-logic";
 import { callingWords, raceWords } from "@/lib/sheet-words";
 
 // The story so far, read from the records for a planner (the rules and the
@@ -50,8 +50,10 @@ export function storySoFar(campaignId: string): StorySoFar {
         .filter(Boolean)
         .join("\n\n")
     : "";
+  const npcs = listNpcs(campaignId);
+  const sheets = listSheets(campaignId);
   return {
-    heroes: listSheets(campaignId).map((sheet) => ({
+    heroes: sheets.map((sheet) => ({
       name: sheet.name,
       gender: sheet.gender ?? "",
       build: `level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}`.replace(/\s+/g, " ").trim(),
@@ -61,7 +63,7 @@ export function storySoFar(campaignId: string): StorySoFar {
     // The Cast as play left it, the ones touched last first. Someone put
     // away (archived) is still someone the table met.
     people: onePersonEach(
-      listNpcs(campaignId)
+      npcs
         .filter((npc) => !npc.companionSheetId)
         .sort((a, b) => Number(a.archived) - Number(b.archived) || (a.updatedAt < b.updatedAt ? 1 : a.updatedAt > b.updatedAt ? -1 : 0)),
     ).map((rows) => {
@@ -79,8 +81,16 @@ export function storySoFar(campaignId: string): StorySoFar {
         dead: rows.some((row) => row.state.condition === "dead"),
         withParty: newest.state.withParty,
         captive: newest.state.custody === "captive",
+        heldBy: newest.state.heldBy,
       };
     }),
+    named: namedInPlay(
+      getCampaignById(campaignId)?.storyArc ?? null,
+      listMessagesInSeqRange(campaignId, 0, latestSeq(campaignId))
+        .filter((message) => message.authorType === "dm")
+        .map((message) => message.content),
+      [...npcs.flatMap((npc) => [npc.name, ...npc.aliases]), ...sheets.map((sheet) => sheet.name), ...fallen],
+    ),
     fallen,
     chapters: chapters
       .filter((chapter) => chapter.status === "closed")

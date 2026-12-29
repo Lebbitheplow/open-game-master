@@ -96,7 +96,7 @@ import { partyStoryOf, partyStoryPlannerBlock } from "@/lib/dm/party-story";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { pacingLine, tableTermsLines, TABLE_LIMITS_RULE } from "@/lib/dm/table-terms-logic";
 import { PLAN_SCHEMAS, type PlanSchema } from "@/lib/dm/arc-schemas";
-import { actPlanProblems, repairPlannedBeats, soundSteps, stepProblems, type PlanFacts } from "@/lib/dm/arc-plan-check";
+import { actPlanProblems, repairPlannedBeats, soundSteps, stepProblems, withActDanger, type PlanFacts } from "@/lib/dm/arc-plan-check";
 import { listNpcs } from "@/lib/db/npcs";
 import { storySoFar, storySoFarBlock } from "@/lib/dm/arc-story";
 import { CREATURE_TYPES } from "@/lib/bestiary/creature-type";
@@ -180,6 +180,8 @@ function planFacts(campaignId: string): PlanFacts {
       ...slain,
     ],
     held: sheets.flatMap((sheet) => sheet.equipment.map((item) => item.name)),
+    company: people.filter((npc) => npc.state.withParty).flatMap((npc) => [npc.name, ...npc.aliases]),
+    fights: campaign?.gameSettings.combatPace !== "rare",
     language: campaign?.gameSettings.tableLanguage ?? "english",
   };
 }
@@ -320,7 +322,7 @@ const BEAT_RULE = `Each beat is a turning point that takes a stretch of play to 
 // or its own check of play, and complete_beat is refused until all are
 // done, so a beat can no longer land in the reply that reaches its place.
 const BEAT_PLAN_SHAPE = `{"text": string, "waypoints": [{"kind": "place"|"npc"|"item"|"objective"|"fight"|"narrative", "text": string}]}`;
-const WAYPOINT_RULE = `Each beat carries 2 to 4 waypoints: concrete steps the party must take before the beat can land, each one short line with a kind. place is a named location reached, npc a named person spoken with, item a named thing obtained, objective a quest objective completed, fight a named foe defeated, narrative anything else. Name places, people, items and foes exactly as the arc and cast name them, and make the steps different places or people from the beat before, so a beat takes a stretch of play to reach. Write a fight step only where the beat cannot land without that fight. List a fight after the beat's places and people, and save the act's boss for its last beat, never its first. When someone in a beat knows what the party needs, hearing it from them is a narrative step. No beat and no step is written as what one hero does, says or feels: say what the party reaches, finds or faces, and a person step names someone of the world, never a hero.`;
+const WAYPOINT_RULE = `Each beat carries 2 to 4 waypoints: concrete steps the party must take before the beat can land, each one short line with a kind. place is a named location reached, npc a named person spoken with, item a named thing obtained, objective a quest objective completed, fight a named foe defeated, narrative anything else. Name places, people, items and foes exactly as the arc and cast name them, and make the steps different places or people from the beat before, so a beat takes a stretch of play to reach. Write a fight step only where the beat cannot land without that fight. An act has at least one, for a foe who may be fought or talked down, unless the table's premise or pacing rules fights out. List a fight after the beat's places and people, and save the act's boss for its last beat, never its first. When someone in a beat knows what the party needs, hearing it from them is a narrative step. No beat and no step is written as what one hero does, says or feels: say what the party reaches, finds or faces, and a person step names someone of the world, never a hero.`;
 
 // The full saga JSON shape, shared by initial generation and sequel
 // chaining (the chain adds one extra field in front).
@@ -486,7 +488,7 @@ async function sagaFromPlan(
   // What the second ask did not put right is put right here: a step nothing
   // can tick is no step of the plan.
   const arc = sagaWithOpeningAct(kept, act.plan, profile);
-  return arc ? { arc: repairPlannedBeats(arc, facts), raw } : null;
+  return arc ? { arc: withActDanger(repairPlannedBeats(arc, facts), facts, 1), raw } : null;
 }
 
 // Runs on the campaign's DM queue at activation (after runStorySetup, so a
@@ -1078,7 +1080,7 @@ async function extendStoryArc(campaignId: string, arc: StoryArc): Promise<StoryA
     return arc;
   }
   const next = applyArcExtension(arc, extension.plan);
-  return next === arc ? arc : repairPlannedBeats(next, facts, next.acts);
+  return next === arc ? arc : withActDanger(repairPlannedBeats(next, facts, next.acts), facts, next.acts);
 }
 
 // One-time v2 -> v3 upgrade for a campaign already in progress: wraps the
@@ -1159,7 +1161,7 @@ async function detailNextAct(campaignId: string, arc: StoryArc): Promise<StoryAr
     return arc;
   }
   const next = applyActDetail(arc, detail.plan);
-  return next === arc ? arc : repairPlannedBeats(next, facts, next.acts);
+  return next === arc ? arc : withActDanger(repairPlannedBeats(next, facts, next.acts), facts, next.acts);
 }
 
 // The party played the whole saga to its end: plot the sequel. The old saga
@@ -1807,7 +1809,9 @@ async function writeActRecap(
     const parsed = parseActRecapJson(
       stripReasoningArtifacts(typeof message?.content === "string" ? message.content : ""),
     );
-    return { title: parsed.title || fallback.title, recap: parsed.recap || fallback.recap };
+    // The act keeps the name its card opened with: a table was welcomed to
+    // "The Halfway Cistern" and told "The Singer in the Jars" had ended.
+    return { title: fallback.title || parsed.title, recap: parsed.recap || fallback.recap };
   } catch {
     return fallback;
   }
