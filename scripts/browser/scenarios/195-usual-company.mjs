@@ -3,7 +3,9 @@
 // whom it brings, each creature with the job its stat block gives it until
 // the author says otherwise; a new fight's form offers "Fill from faction",
 // which writes the roster and names the leader and saves nothing; and a
-// table where no faction lists a company is shown no such button.
+// table where no faction lists a company is shown no such button. The page
+// also keeps how they fight, and a fight filled from them says it is theirs
+// until the author says otherwise (issue 1500, "which faction is in a fight").
 import { axeViolations, check, eventually, untilStill } from "../lib.mjs";
 
 export default {
@@ -88,6 +90,11 @@ export default {
       await eventually(async () => (await stored()).entry.company?.[1]?.job === "leader", { label: "the leader kept" });
       await pick(new RegExp(`^How many of ${warden.draft.name}`), "One");
       await eventually(async () => (await stored()).entry.company?.[1]?.size === "one", { label: "one of it kept" });
+      // How they fight: typed under the list, kept when the field is left.
+      const how = section.getByRole("textbox", { name: "How they fight" });
+      await how.fill("Hold the ford and let the slingers work.");
+      await how.blur();
+      await eventually(async () => (await stored()).entry.tactics === "Hold the ford and let the slingers work.", { label: "how they fight kept" });
       await untilStill(page);
       await clean(section, "company-filled");
 
@@ -108,8 +115,15 @@ export default {
       const written = await page.getByRole("textbox", { name: "Roster" }).locator("visible=true").last().inputValue();
       check(written.includes(spear.draft.name), `the roster names the company's creatures (${JSON.stringify(written)})`);
       check((await read(`${shop}/dm/encounter-templates`)).templates.length === 0, "nothing is prepared until it is asked for");
+      // The fight is theirs now, and says so with the way to take it back.
+      const whose = part("fight-source");
+      await eventually(() => whose.isVisible(), { timeoutMs: 15_000, label: "whose fight it is" });
+      check(/This is The Reed Clan's fight/.test(await whose.innerText()), `the form says whose fight it is (${await whose.innerText()})`);
       await untilStill(page);
       await clean(fill, "fill-done");
+      await t.tap(whose.getByRole("button", { name: "Not theirs" }));
+      await eventually(async () => (await page.locator('[data-testid="fight-source"]').count()) === 0, { label: "the fight is nobody's again" });
+      check((await page.getByRole("textbox", { name: "Roster" }).locator("visible=true").last().inputValue()) === written, "taking the name back leaves the roster as it was");
     } finally {
       for (const url of cleanup) await api.delete(url).catch(() => {});
       await api.delete(`${base}/api/workshops/${id}`).catch(() => {});

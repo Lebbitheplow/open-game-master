@@ -1,14 +1,16 @@
 "use client";
 
 import { Plus, Trash2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { KitButton, PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
 import { ContentPick } from "@/components/ui/ContentPick";
 import { Select } from "@/components/ui/Select";
-import { COMPANY_JOBS, COMPANY_LABEL, COMPANY_MAX, COMPANY_SIZES, JOB_LABELS, SIZE_LABELS, companyOf, keepsCompany, type CompanyJob, type CompanyRow, type CompanySize } from "@/lib/worldforge/company";
+import { COMPANY_JOBS, COMPANY_LABEL, COMPANY_MAX, COMPANY_SIZES, COMPANY_TACTICS_LABEL, COMPANY_TACTICS_MAX, JOB_LABELS, SIZE_LABELS, companyOf, companyTacticsOf, keepsCompany, readCompanyTactics, type CompanyJob, type CompanyRow, type CompanySize } from "@/lib/worldforge/company";
 import type { WorldEntity } from "@/lib/db/world-forge";
 import type { WorldApi } from "./useWorld";
 import { useT } from "@/lib/locale";
+import { cn } from "@/lib/cn";
+import { ui } from "@/lib/ui";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // "Usual company" on a faction's or a culture's page (issue #1500, part 2):
@@ -28,8 +30,20 @@ export function UsualCompany({ campaignId, entity, api }: { campaignId: string; 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const t = useT();
-  const offered = hostOffers(useCapabilities(), "usualCompany");
+  const capabilities = useCapabilities();
+  const offered = hostOffers(capabilities, "usualCompany");
+  const says = hostOffers(capabilities, "factionFights");
   const rows = companyOf(entity.entry);
+  // How they fight (issue #1500): typed here, kept when the field is left.
+  const kept = companyTacticsOf(entity.entry);
+  const [tactics, setTactics] = useState(kept);
+  const [typedFor, setTypedFor] = useState(kept);
+  if (typedFor !== kept) {
+    // The page's own text changed under the field (a save, another author).
+    setTypedFor(kept);
+    setTactics(kept);
+  }
+  const tacticsId = useId();
   const keeps = keepsCompany(entity.shelf, { deity: entity.table.god === true, category: typeof entity.table.category === "string" ? entity.table.category : undefined });
 
   // The author's own creatures: there with or without the rulebook's pack.
@@ -59,6 +73,17 @@ export function UsualCompany({ campaignId, entity, api }: { campaignId: string; 
     if (!outcome) setError(api.error || t("The usual company did not save."));
     else if ("conflicts" in outcome) setError(t("Someone else changed this usual company meanwhile. Here it is as it is now; try again."));
     return Boolean(outcome && !("conflicts" in outcome));
+  }
+
+  async function saveTactics() {
+    const next = readCompanyTactics(tactics);
+    if (next === kept) return;
+    setBusy(true);
+    setError("");
+    const outcome = await api.update(entity.ref, { tactics: next }, { tactics: kept });
+    setBusy(false);
+    if (!outcome) setError(api.error || t("How they fight did not save."));
+    else if ("conflicts" in outcome) setError(t("Someone else changed how they fight meanwhile. Here it is as it is now; try again."));
   }
 
   async function add(ref: string) {
@@ -149,6 +174,28 @@ export function UsualCompany({ campaignId, entity, api }: { campaignId: string; 
           </KitButton>
         </span>
       )}
+      {says ? (
+        <>
+          <label htmlFor={tacticsId} className="eyebrow mt-1 text-[10px] text-stone-500">
+            {t(COMPANY_TACTICS_LABEL)}
+          </label>
+          <textarea
+            id={tacticsId}
+            data-testid="world-company-tactics"
+            value={tactics}
+            onChange={(event) => setTactics(event.target.value.slice(0, COMPANY_TACTICS_MAX))}
+            onBlur={() => void saveTactics()}
+            maxLength={COMPANY_TACTICS_MAX}
+            rows={2}
+            placeholder={t("Hold the line while the archers work; break when the officer falls.")}
+            aria-describedby={`${tacticsId}-hint`}
+            className={cn(ui.input, "resize-y")}
+          />
+          <p id={`${tacticsId}-hint`} className="text-xs text-stone-400">
+            {t("For the storyteller, never shown to players. A prepared fight filled from this company is played by it while the fight has no notes and none of its creatures says how it fights.")}
+          </p>
+        </>
+      ) : null}
       {error ? <PanelError>{error}</PanelError> : null}
     </section>
   );

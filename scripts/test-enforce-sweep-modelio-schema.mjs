@@ -1149,6 +1149,89 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `with the line the call is ${told.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// Which faction is in a fight (issue 1500; src/lib/dm/fight-prep-logic.ts):
+// the same busiest table in a prepared fight with no notes, whose creatures
+// say nothing of how they fight, and which names a faction that says it at
+// the full length its page allows under the longest name the line keeps.
+// That is the most this piece ever adds: with notes or a creature that says
+// how it fights, the faction's text is not read at all. The cost is read
+// off the one call (the call against itself with the line taken out), since
+// two separately rolled fights differ by more than the line weighs.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { createWorldEntity } = await import("../src/lib/db/world-forge.ts");
+  const { sourceTacticsLine } = await import("../src/lib/dm/fight-prep-logic.ts");
+  const { COMPANY_TACTICS_MAX } = await import("../src/lib/worldforge/company.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const name = "The Sworn Company of the Ashen Ford and its Outriders of the Far Bank".slice(0, 80).trimEnd();
+  const tactics = `${"Hold the ford behind shields while the slingers work the far bank, and break for the boats ".repeat(3)}`.slice(0, COMPANY_TACTICS_MAX - 1).trimEnd().concat(".");
+  const line = sourceTacticsLine({ name, tactics });
+  const inJson = JSON.stringify(line).slice(1, -1);
+  const measure = async (named) => {
+    const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+    const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+    model.pointAt(tableWorld);
+    await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+    // The faction is on the table either way; only the fight's pointer differs.
+    const faction = createWorldEntity(tableWorld.campaignId, { typeId: "t_faction", name, tagline: "They hold the crossing.", tactics });
+    const template = insertEncounterTemplate({
+      campaignId: tableWorld.campaignId,
+      name: "The ford",
+      enemies: busiest.fight,
+      battlefield: "",
+      map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+      notes: "",
+      extras: named ? { source: faction.entity?.ref } : {},
+      createdByUserId: tableWorld.owner.id,
+    });
+    applyTemplateExtras(tableWorld.campaign(), tableWorld.owner.id, template);
+    model.script([reply({ text: "The moment holds. What do you do?" })]);
+    await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+    const first = model.requests.find((body) => Array.isArray(body.tools));
+    const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+    const sent = first ? JSON.stringify(first.messages) : "";
+    const measured = {
+      profile: turn?.contextTrace?.profile?.name,
+      error: String(turn?.error ?? "").slice(0, 200),
+      made: Boolean(faction.entity),
+      need: first ? requestTokens(first.messages, first.tools) : null,
+      offered: first ? names(first.tools) : [],
+      tools: first ? JSON.stringify(first.tools) : "",
+      carries: sent.includes(inJson),
+      // Anything of the text anywhere else in the call.
+      elsewhere: sent.split(inJson).join("").includes("slingers work the far bank"),
+      needWithout: first && sent.includes(inJson) ? requestTokens(JSON.parse(sent.split(inJson).join("")), first.tools) : null,
+    };
+    tableWorld.close();
+    return measured;
+  };
+  const plain = await measure(false);
+  const named = await measure(true);
+  const added = named.need === null || named.needWithout === null ? null : named.need - named.needWithout;
+  const said = estimateTokens(line);
+  const spare = named.need === null ? null : window - REPLY_FLOOR - named.need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a prepared fight that names a faction saying how it fights at full length (${tactics.length} characters, a name of ${name.length}): call ${named.need} tokens (${added} of them the faction's line, itself ${said}; ${plain.need} on another table where the fight names nobody), ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:faction-in-a-fight", () => {
+    assert.equal(plain.profile, "lean", `a ${window} window plays on the trimmed profile: ${plain.error}`);
+    assert.equal(named.profile, "lean", `a ${window} window plays on the trimmed profile: ${named.error}`);
+    assert.ok(plain.made && named.made, "the faction was not made");
+    assert.ok(plain.need !== null && named.need !== null, `a turn was refused for room: ${plain.error} ${named.error}`);
+    assert.equal(plain.carries, false, "a fight that names nobody reads a faction's text");
+    assert.equal(plain.elsewhere, false, "a faction's text reached a call whose fight does not name it");
+    assert.equal(named.carries, true, "how the faction fights is in the first call of the turn");
+    assert.equal(named.elsewhere, false, "it is said once, in its own line");
+    assert.equal(named.tools, plain.tools, "naming a faction changed a tool or a field of one");
+    assert.deepEqual(named.offered, plain.offered, "the line costs the call a tool");
+    assert.ok(added !== null && added > 0 && added <= said + 16, `the line added ${added} tokens to the call; the line itself is ${said}`);
+    assert.ok(spare >= 1_500, `with the line the call is ${named.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 // A faction's usual company (issue 1500, part 2): the same busiest table,
 // where a faction of the table's WorldForge lists the very creatures of the
 // fight as its usual company, each with a job and a size. The list is the

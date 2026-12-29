@@ -45,7 +45,7 @@ import { keptAfterWrite, keptList, patchFor, type KeptEntity, type KeptImport } 
 import { originKey } from "@/lib/worldforge/import-merge";
 import { entriesBoundTo, resolveBinding, type BoundRecord } from "@/lib/db/world-bindings";
 import { companyRefFound, companyView, type CompanyView } from "@/lib/db/world-company";
-import { companyOf, keepsCompany, readCompany } from "@/lib/worldforge/company";
+import { companyOf, keepsCompany, readCompany, readCompanyTactics } from "@/lib/worldforge/company";
 import { byName, textKey } from "@/lib/language/text-logic";
 import { forgetRecordVersions, keepRecordVersion } from "@/lib/db/record-versions";
 
@@ -486,7 +486,7 @@ export type EntityPatch = {
   // A faction or a god the party has not heard of yet, said as it is made;
   // Factions shows it to them or hides it again.
   hidden?: boolean;
-} & Partial<Pick<Entry, "typeId" | "folderId" | "canon" | "article" | "hiddenTruth" | "notes" | "fields" | "bindings" | "say" | "company">>;
+} & Partial<Pick<Entry, "typeId" | "folderId" | "canon" | "article" | "hiddenTruth" | "notes" | "fields" | "bindings" | "say" | "company" | "tactics">>;
 
 export type EntityResult = { entity: WorldEntity } | { error: string; status?: number; conflicts?: EntryConflict[]; entity?: WorldEntity };
 
@@ -611,7 +611,13 @@ export function nextEntry(doc: WorldDoc, ref: string, patch: EntityPatch): Entry
     say: patch.say ?? before.say,
     // Read off the row as it is now: an entry that became a god, or a lore
     // entry filed out of Cultures, keeps no company to field.
-    company: keepsCompany(shelf, { deity: Boolean(type.god), category: shelf === "lore" ? getLoreEntry(id)?.category : undefined }) ? (patch.company === undefined ? before.company : readCompany(patch.company)) : undefined,
+    ...(keepsCompany(shelf, { deity: Boolean(type.god), category: shelf === "lore" ? getLoreEntry(id)?.category : undefined })
+      ? {
+          company: patch.company === undefined ? before.company : readCompany(patch.company),
+          // How they fight goes with the company: kept by the same two.
+          tactics: patch.tactics === undefined ? before.tactics : readCompanyTactics(patch.tactics),
+        }
+      : { company: undefined, tactics: undefined }),
     fields,
     aliases: shelf === "npc" ? [] : cleanList(patch.aliases, 8, 80) ?? before.aliases,
     tags: shelf === "npc" || shelf === "location" ? cleanList(patch.tags, 8, 40) ?? before.tags : [],
@@ -679,6 +685,7 @@ export function createWorldEntity(campaignId: string, sent: { typeId?: unknown; 
     portrait: input.portrait,
     bindings: input.bindings,
     company: input.company,
+    tactics: input.tactics,
   });
   saveWorldDoc(campaignId, doc);
   return entityOf(campaignId, doc, made.ref);

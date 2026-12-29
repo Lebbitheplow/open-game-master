@@ -19,7 +19,7 @@
 
 import { textKey } from "../language/text-logic.ts";
 import { SILENCE_REFS_MAX, moveSilences, silenceOf, type Silence } from "./silence.ts";
-import { companySlot, type CompanyRow } from "./company.ts";
+import { companySlot, companyTacticsSlot, type CompanyRow } from "./company.ts";
 import { saySlot } from "./say.ts";
 
 export const SHELVES = ["npc", "location", "faction", "lore"] as const;
@@ -107,6 +107,9 @@ export type Entry = {
   // while there is none (src/lib/worldforge/company.ts). Only those two
   // keep one (src/lib/db/world-forge.ts nextEntry).
   company?: CompanyRow[];
+  // How that faction or culture fights, one short text, absent while there
+  // is none (src/lib/worldforge/company.ts COMPANY_TACTICS_MAX).
+  tactics?: string;
 };
 
 // A World entry's link to a playable record. The ref is the one the rest of
@@ -315,7 +318,7 @@ export function opensRealmValue(realmId: string): string {
 export type KeptValue = { theirs: unknown; mine?: unknown; taken?: true; reading?: string; landed?: "partly" | "not" };
 // The entry form's own values a reimport records (import-kept.ts); type
 // fields are recorded too, each as "fields.<id>".
-export const KEPT_KEYS = ["name", "tagline", "text", "article", "aliases", "tags", "typeId", "folderId", "canon", "hiddenTruth", "notes", "bindings", "say", "company"] as const;
+export const KEPT_KEYS = ["name", "tagline", "text", "article", "aliases", "tags", "typeId", "folderId", "canon", "hiddenTruth", "notes", "bindings", "say", "company", "tactics"] as const;
 export type Origin = { from: string; at: Record<string, string>; kept?: Record<string, KeptValue> };
 
 export type WorldDoc = {
@@ -642,6 +645,7 @@ export function readEntry(value: unknown): Entry {
     bindings: readBindings(raw.bindings),
     ...saySlot(raw.say),
     ...companySlot(raw.company),
+    ...companyTacticsSlot(raw.tactics),
   };
 }
 

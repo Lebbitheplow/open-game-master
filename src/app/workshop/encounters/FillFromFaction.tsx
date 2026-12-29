@@ -1,6 +1,6 @@
 "use client";
 
-import { Users } from "lucide-react";
+import { Users, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { KitButton, PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
 import { Select } from "@/components/ui/Select";
@@ -14,13 +14,21 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 // table's party (src/lib/dm/company-fill.ts). Shown only at a table where
 // some faction or culture lists a company, so a form nobody can fill from
 // has no button for it.
+//
+// A fight filled from one is theirs (issue #1500, "which faction is in a
+// fight"): the plan keeps whose it is, and the storyteller plays it by that
+// page's "How they fight" when the fight's notes and its creatures say
+// nothing (src/lib/dm/fight-prep-logic.ts). The line under the button says
+// so for as long as it holds, with the one way to take it back.
 
 type Source = { ref: string; name: string; kind: "faction" | "culture" };
 type Roster = { name: string; enemies: TemplateEnemy[]; leaderSlot: number | null; jobs: TemplateJob[]; left: string[]; missing: number; fits: boolean; party: number };
 
 export function FillFromFaction({ campaignId, value, onChange }: { campaignId: string; value: EncounterDraft; onChange: (next: EncounterDraft) => void }) {
   const t = useT();
-  const offered = hostOffers(useCapabilities(), "usualCompany");
+  const capabilities = useCapabilities();
+  const offered = hostOffers(capabilities, "usualCompany");
+  const names = hostOffers(capabilities, "factionFights");
   const [sources, setSources] = useState<Source[]>([]);
   const [open, setOpen] = useState(false);
   const [picked, setPicked] = useState("");
@@ -44,6 +52,7 @@ export function FillFromFaction({ campaignId, value, onChange }: { campaignId: s
 
   if (!offered || !sources.length) return null;
   const ref = picked || sources[0].ref;
+  const theirs = names ? sources.find((source) => source.ref === value.extras.source) : undefined;
 
   async function fill() {
     setBusy(true);
@@ -75,6 +84,7 @@ export function FillFromFaction({ campaignId, value, onChange }: { campaignId: s
         overrides: [],
         leader: data.roster.leaderSlot === null ? null : { slot: data.roster.leaderSlot },
         jobs: data.roster.jobs ?? [],
+        ...(names ? { source: ref } : {}),
       },
     });
     setFilled(data.roster);
@@ -112,6 +122,22 @@ export function FillFromFaction({ campaignId, value, onChange }: { campaignId: s
             : t("Filled from {name}. No mix of this company makes a medium fight for this party of {count}; this is the nearest.", { name: filled.name, count: filled.party })}
           {filled.left.length ? ` ${t("Left at home so it fits: {who}.", { who: filled.left.join(", ") })}` : ""}
           {filled.missing ? ` ${t("Some of its creatures are not at this table any more and were left out.")}` : ""}
+        </p>
+      ) : null}
+      {theirs ? (
+        <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-stone-400" data-testid="fight-source">
+          <span>{t("This is {name}'s fight. While it has no notes and none of its creatures says how it fights, the storyteller plays it by how {name} fights.", { name: theirs.name })}</span>
+          <KitButton
+            tone="small"
+            onClick={() => {
+              const rest = { ...value.extras };
+              delete rest.source;
+              onChange({ ...value, extras: rest });
+            }}
+            title={t("The roster stays; the fight is no longer played by how they fight")}
+          >
+            <X className="size-3.5" /> {t("Not theirs")}
+          </KitButton>
         </p>
       ) : null}
       {error ? <PanelError>{error}</PanelError> : null}

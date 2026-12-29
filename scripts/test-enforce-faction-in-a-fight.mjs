@@ -1,0 +1,193 @@
+// Which faction is in a fight (issue 1500; src/lib/dm/fight-prep-logic.ts).
+// A prepared fight names one faction or culture as its own. When it is run,
+// the storyteller reads one text of prep, from the nearest source: the
+// fight's notes, then what its creatures say of themselves, then how that
+// faction or culture fights. The text is copied when the fight begins, is
+// read through no new tool and no new field, and no player is sent it.
+import assert from "node:assert/strict";
+import { openWorld } from "./lib/enforce-world.mjs";
+import { suite } from "./lib/enforce-harness.mjs";
+
+const { test, finish } = suite("test-enforce-faction-in-a-fight");
+const { dispatchAdjudication } = await import("../src/lib/dm/invoke-dispatch.ts");
+const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
+const { listSheets } = await import("../src/lib/db/sheets.ts");
+const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+const { endEncounter, getEncounterSource, listEnemies, patchEnemyHp } = await import("../src/lib/db/encounters.ts");
+const { activePublicEncounter } = await import("../src/lib/db/encounter-view.ts");
+const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
+const { preparedFightsBlock } = await import("../src/lib/dm/prepared-encounter-tool.ts");
+const { createHomebrewMonster } = await import("../src/lib/bestiary/homebrew-monsters.ts");
+const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
+const { createWorldEntity, updateWorldEntity, worldView } = await import("../src/lib/db/world-forge.ts");
+const { fightSource } = await import("../src/lib/dm/company-fill.ts");
+const { getEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+
+const world = await openWorld({ gameSettings: { dmMode: "ai" } });
+for (const [name, heroClass] of [["Sword", "fighter"], ["Shield", "cleric"], ["Bow", "ranger"], ["Staff", "wizard"]]) {
+  world.addHero({ class: heroClass, level: 5, name });
+}
+
+const CLAN = "Hold the ford and let the slingers work; break when the warden falls.";
+const FOLK = "Never fight on dry land if the water is near.";
+const HOUND = "Goes for the smallest of them and will not leave a kill.";
+const made = (input) => {
+  const out = createWorldEntity(world.campaignId, input);
+  assert.ok(out.entity, out.error);
+  return out.entity;
+};
+const entry = (ref) => worldView(world.campaignId).entities.find((entity) => entity.ref === ref).entry;
+const clan = made({ typeId: "t_faction", name: "The Reed Clan", tagline: "They hold the river crossings.", tactics: CLAN });
+const folk = made({ typeId: "t_culture", name: "River Folk", text: "They live by the water.", tactics: FOLK });
+const quiet = made({ typeId: "t_faction", name: "The Silent Hand", tagline: "They say nothing." });
+const base = draftFromCr("Ash Hound", 0.5);
+createHomebrewMonster(world.owner.id, { ...base, stats: { ...base.stats, tactics: HOUND } }, "");
+
+const context = () => {
+  const sheets = listSheets(world.campaignId);
+  return {
+    campaign: world.campaign(),
+    turn: createDmTurn(world.campaignId, [], "ai"),
+    sheets,
+    sheetsById: new Map(sheets.map((sheet) => [sheet.id, sheet])),
+    realDiceUserIds: new Set(),
+  };
+};
+let count = 0;
+const prepare = (source, { notes = "", enemies = [{ monster: "goblin", count: 3 }] } = {}) =>
+  insertEncounterTemplate({
+    campaignId: world.campaignId,
+    name: `Fight ${(count += 1)}`,
+    enemies,
+    battlefield: "",
+    map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+    notes,
+    extras: source ? { source } : undefined,
+    createdByUserId: world.owner.id,
+  });
+const run = (template) => dispatchAdjudication("run_prepared_encounter", JSON.stringify({ name: template.name }), context());
+const state = () => preparedFightsBlock(world.campaign());
+const close = () => {
+  const encounter = world.encounter();
+  if (encounter) {
+    endEncounter(encounter.id, "test");
+  }
+};
+const head = (name) => `How ${name} fights, from the table's prep (secret: play the enemies by it, and never read it out): `;
+
+await test("a faction and a culture keep how they fight; a god, a place and a person keep none", () => {
+  assert.equal(entry(clan.ref).tactics, CLAN);
+  assert.equal(entry(folk.ref).tactics, FOLK);
+  assert.ok(!("tactics" in entry(quiet.ref)), "a faction nobody gave a text gained one");
+  for (const input of [
+    { typeId: "t_deity", name: "The Drowned Mother", tagline: "A god." },
+    { typeId: "t_location", name: "The Ford", text: "A crossing." },
+    { typeId: "t_person", name: "Old Marn", tagline: "A ferryman." },
+  ]) {
+    const other = made({ ...input, tactics: CLAN });
+    assert.ok(!("tactics" in entry(other.ref)), `${input.name} kept a text`);
+    updateWorldEntity(world.campaignId, other.ref, { tactics: CLAN });
+    assert.ok(!("tactics" in entry(other.ref)), `${input.name} kept a text on an edit`);
+    assert.equal(fightSource(world.campaignId, other.ref), null, `${input.name} can be a fight's source`);
+  }
+  assert.deepEqual(fightSource(world.campaignId, clan.ref), { name: "The Reed Clan", tactics: CLAN });
+  assert.equal(fightSource(world.campaignId, quiet.ref), null, "a faction that says nothing is no source of prep");
+});
+
+await test("an edit of something else leaves the text alone, and clearing it drops the key", () => {
+  updateWorldEntity(world.campaignId, clan.ref, { notes: "changed" });
+  assert.equal(entry(clan.ref).tactics, CLAN);
+  updateWorldEntity(world.campaignId, quiet.ref, { tactics: "Strike once." });
+  assert.equal(entry(quiet.ref).tactics, "Strike once.");
+  updateWorldEntity(world.campaignId, quiet.ref, { tactics: "" });
+  assert.ok(!("tactics" in entry(quiet.ref)));
+});
+
+await test("the prepared fight keeps the one pointer it was saved with", () => {
+  const template = prepare(clan.ref);
+  assert.equal(getEncounterTemplate(template.id).extras.source, clan.ref);
+  assert.ok(!("source" in getEncounterTemplate(prepare("").id).extras));
+});
+
+await test("a fight that names a faction, with no notes and creatures that say nothing, is played by how the faction fights", async () => {
+  const started = await run(prepare(clan.ref));
+  assert.equal(started.ok, true, JSON.stringify(started).slice(0, 300));
+  assert.equal(started.tactics, `${head("The Reed Clan")}${CLAN}`);
+  assert.ok(!("notes" in started));
+  assert.equal(state(), `${head("The Reed Clan")}${CLAN}`);
+  assert.deepEqual(getEncounterSource(world.encounter().id), { name: "The Reed Clan", tactics: CLAN });
+  close();
+  assert.ok(!state().includes(CLAN), "nothing of it outside the fight");
+});
+
+await test("a culture is named the same way", async () => {
+  const started = await run(prepare(folk.ref));
+  assert.equal(started.tactics, `${head("River Folk")}${FOLK}`);
+  assert.equal(state(), `${head("River Folk")}${FOLK}`);
+  close();
+});
+
+await test("the fight's own notes are nearer: they are read, and the faction's text is not", async () => {
+  const started = await run(prepare(clan.ref, { notes: "They want the bell, not the party." }));
+  assert.match(started.notes, /They want the bell/);
+  assert.ok(!("tactics" in started));
+  assert.match(state(), /They want the bell/);
+  assert.ok(!state().includes(CLAN));
+  close();
+});
+
+await test("what its creatures say is nearer too, until none that says it is standing", async () => {
+  const started = await run(prepare(clan.ref, { enemies: [{ monster: "Ash Hound", count: 1 }, { monster: "goblin", count: 2 }] }));
+  assert.match(started.tactics, /Ash Hound: Goes for the smallest/);
+  assert.ok(!started.tactics.includes(CLAN));
+  assert.ok(state().includes(HOUND) && !state().includes(CLAN), "one text of prep, the creature's");
+  const hound = listEnemies(world.encounter().id).find((enemy) => enemy.displayName.startsWith("Ash Hound"));
+  patchEnemyHp(hound.id, 0, "dead");
+  assert.equal(state(), `${head("The Reed Clan")}${CLAN}`, "with the hound down, the goblins fight as the clan does");
+  close();
+});
+
+await test("a later edit of the faction's page does not change a fight already begun, and the next fight has it", async () => {
+  await run(prepare(clan.ref));
+  updateWorldEntity(world.campaignId, clan.ref, { tactics: "Run for the boats." });
+  assert.equal(state(), `${head("The Reed Clan")}${CLAN}`);
+  close();
+  await run(prepare(clan.ref));
+  assert.equal(state(), `${head("The Reed Clan")}Run for the boats.`);
+  close();
+  updateWorldEntity(world.campaignId, clan.ref, { tactics: CLAN });
+});
+
+await test("a pointer to nothing says nothing: a faction with no text, an entry of another table, one that is gone", async () => {
+  for (const ref of [quiet.ref, "faction:not-of-this-table", "lore:gone"]) {
+    const started = await run(prepare(ref));
+    assert.equal(started.ok, true, JSON.stringify(started).slice(0, 300));
+    assert.ok(!("tactics" in started) && !("notes" in started), ref);
+    assert.equal(state(), "", ref);
+    assert.equal(getEncounterSource(world.encounter().id), null, ref);
+    close();
+  }
+});
+
+await test("a fight nobody prepared names no faction", async () => {
+  const started = await dispatchAdjudication("start_encounter", JSON.stringify({ enemies: [{ monster: "goblin", count: 2 }], summary: "They come out of the reeds." }), context());
+  assert.equal(started.ok, true, JSON.stringify(started).slice(0, 300));
+  assert.ok(!("tactics" in started));
+  assert.equal(state(), "");
+  close();
+});
+
+await test("no player is sent it: not on the board, not in the fight's list", async () => {
+  const player = { id: world.sheets().find((sheet) => sheet.userId !== world.owner.id).userId };
+  await run(prepare(clan.ref));
+  const board = JSON.stringify(buildPlayerMapView(world.campaignId, player.id, {}));
+  const list = JSON.stringify(activePublicEncounter(world.campaignId, {}));
+  assert.ok(board.length > 200 && list.length > 100, "there is a view to read");
+  for (const [name, sent] of [["board", board], ["list", list]]) {
+    assert.ok(!sent.includes("slingers") && !sent.includes("Reed Clan"), `the ${name} does not carry it`);
+    assert.ok(!/prepared_source|preparedSource|fightSource/.test(sent), `the ${name} has no such field`);
+  }
+  close();
+});
+
+await finish();

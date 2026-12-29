@@ -26,6 +26,7 @@ import { drainedBlock } from "@/lib/srd/creature-drain-logic";
 import { keepNew, keepRow } from "@/lib/db/turn-rows";
 import { isCompanyJob, type CompanyJob } from "@/lib/worldforge/company";
 import { leadWays, saysLeadWays, type LeadWays } from "@/lib/dm/lead-ways-logic";
+import { readFightSource, type FightSource } from "@/lib/dm/fight-prep-logic";
 
 // Server-authoritative combat state. Enemy HP lives here and changes ONLY
 // through the encounter tools; the AI DM narrates from tool results, never
@@ -672,6 +673,30 @@ export function getEncounterLeaderRead(encounterId: string): string {
     | { leader_read?: string | null }
     | undefined;
   return row?.leader_read ?? "";
+}
+
+// Whose fight it is and how they fight (issue 1500, src/lib/dm/
+// fight-prep-logic.ts): the GM's prep, kept off the Encounter for the reason
+// its notes are.
+export function setEncounterSource(encounterId: string, source: FightSource) {
+  keepRow("encounters", encounterId);
+  getDatabase()
+    .prepare(`UPDATE encounters SET prepared_source = ?, updated_at = ? WHERE id = ?`)
+    .run(JSON.stringify(source), nowIso(), encounterId);
+}
+
+export function getEncounterSource(encounterId: string): FightSource | null {
+  const row = getDatabase().prepare(`SELECT prepared_source FROM encounters WHERE id = ?`).get(encounterId) as
+    | { prepared_source?: string | null }
+    | undefined;
+  if (!row?.prepared_source) {
+    return null;
+  }
+  try {
+    return readFightSource(JSON.parse(row.prepared_source));
+  } catch {
+    return null;
+  }
 }
 
 // How the enemy side is led, as its prepared fight said (issue 1500, step

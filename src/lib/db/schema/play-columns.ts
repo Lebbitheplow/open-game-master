@@ -82,6 +82,14 @@ export function addPlayColumns(db: SqliteDatabase) {
     // running. Read and written only by getEncounterLeadWays and
     // setEncounterLeadWays; no client's view and no prompt carries it.
     ["lead_ways", `TEXT NOT NULL DEFAULT ''`],
+    // Whose fight it is, where its prepared fight named a faction or a
+    // culture that says how it fights (issue 1500, src/lib/dm/
+    // fight-prep-logic.ts): the name and the text as JSON, or '' for a fight
+    // that names none. Copied when the fight was deployed, as its notes are,
+    // and for the same reasons on the fight's own row. Read and written only
+    // by getEncounterSource and setEncounterSource; no client's view carries
+    // it, and the prompt only as the one text of prep.
+    ["prepared_source", `TEXT NOT NULL DEFAULT ''`],
     // Once-a-turn and once-a-round marks of features off the turn budget
     // (Grim Harvest, Keeper of Souls, Form of the Beast's bite), as
     // {key: stamp} (src/lib/dm/turn-marks.ts). In the database, so a restart

@@ -3710,7 +3710,7 @@
     "lib/worldforge/model.ts#whole": [["authoring",5,"WorldForge records, types, stubs and links; every site read"]],
     "lib/worldforge/model.ts#whole-single": [["authoring",1,"workshop and WorldForge authoring"]],
     "app/workshop/world/UsualCompany.tsx#whole": [["key",4,"a usual company's creature refs (homebrew:<id> or a slug) and its fixed choices (jobs, sizes); no record's name is read"]],
-    "lib/dm/company-fill.ts#keyed": [["key",1,"a usual company's creature refs (homebrew:<id> or a slug) and its fixed choices (jobs, sizes); no record's name is read"]],
+    "lib/dm/company-fill.ts#keyed": [["key",1,"a usual company's creature refs (homebrew:<id> or a slug) and its fixed choices (jobs, sizes); no record's name is read"],["key",1,"the WorldForge entry a prepared fight names as its own, by its ref (faction:<id> or lore:<id>); no record's name is read"]],
     "lib/db/world-company.ts#partial": [["key",1,"a usual company's creature refs (homebrew:<id> or a slug) and its fixed choices (jobs, sizes); no record's name is read"]],
     "lib/db/world-company.ts#whole-single": [["key",1,"a usual company's creature refs (homebrew:<id> or a slug) and its fixed choices (jobs, sizes); no record's name is read"]],
     "lib/worldforge/ops.ts#keyed": [["authoring",1,"every site read"]],

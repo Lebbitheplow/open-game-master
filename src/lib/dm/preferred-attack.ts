@@ -4,11 +4,11 @@
 // is named: at a character (enemy-attack.ts) and at another creature
 // (enemy-strike.ts), so the two cannot disagree.
 import type { EnemyAttack } from "@/lib/bestiary/statblock";
-import { getEncounterNote, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
+import { getEncounterNote, getEncounterSource, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
+import { prepWordsFor } from "@/lib/dm/fight-prep-logic";
 import { tilesBetween } from "@/lib/dm/attack-spatial";
 import { sideOf } from "@/lib/dm/combatant";
 import { enemyAttackProfile } from "@/lib/dm/enemy-profile";
-import { creatureTactics } from "@/lib/dm/tactics-logic";
 import { preferredAttack } from "@/lib/dm/preferred-attack-logic";
 
 // The attack this creature reaches for at this target, of `attacks` (the
@@ -17,11 +17,13 @@ import { preferredAttack } from "@/lib/dm/preferred-attack-logic";
 // which it has already asked for the routine it would make.
 // The words are the nearest source's, as the storyteller reads them
 // (prepared-encounter-tool.ts): the prepared fight's notes, and with none
-// what the creature's own block says of how it fights (tactics-logic.ts).
-// The notes only for a creature on the foes' side: they are the table's prep
-// for the enemies, and say nothing of an ally of the party's that fights
-// from a row of its own or of a creature a spell has turned. Its own block's
-// words are its own on either side.
+// what the creature's own block says of how it fights (tactics-logic.ts),
+// and where no creature still standing says anything, how the faction or
+// culture the fight names fights (fight-prep-logic.ts prepWordsFor).
+// The notes and the faction's text only for a creature on the foes' side:
+// they are the table's prep for the enemies, and say nothing of an ally of
+// the party's that fights from a row of its own or of a creature a spell has
+// turned. Its own block's words are its own on either side.
 // Never for the swing a legendary action bought: that action names its
 // attack ("The dragon makes a tail attack"), not the creature's habit.
 export function preferredSwing(
@@ -35,7 +37,9 @@ export function preferredSwing(
     return null;
   }
   const note = getEncounterNote(encounter.id);
-  const words = !note ? creatureTactics(enemy.stats.tactics) : sideOf(encounter, "enemy", enemy.id, enemy) === "foe" ? note : "";
+  const source = note ? null : getEncounterSource(encounter.id);
+  const standing = source ? listEnemies(encounter.id).filter((other) => other.status === "alive") : [enemy];
+  const words = prepWordsFor(note, standing, source, enemy, sideOf(encounter, "enemy", enemy.id, enemy) === "foe");
   if (!words) {
     return null;
   }

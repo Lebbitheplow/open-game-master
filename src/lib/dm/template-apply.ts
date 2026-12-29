@@ -3,7 +3,7 @@ import { deployPreparedMap } from "@/lib/dm/map-library";
 import { applyStudioMap } from "@/lib/dm/map-studio";
 import type { EncounterTemplate } from "@/lib/db/encounter-templates";
 import { allocateSeq } from "@/lib/db/campaigns";
-import { getActiveEncounter, listEnemies, nameEnemyLeader, patchEnemyIdentity, setEncounterLeadWays, setEncounterNote, type EncounterEnemy } from "@/lib/db/encounters";
+import { getActiveEncounter, listEnemies, nameEnemyLeader, patchEnemyIdentity, setEncounterLeadWays, setEncounterNote, setEncounterSource, type EncounterEnemy } from "@/lib/db/encounters";
 import {
   getBattleMapForEncounter,
   getTokenByRef,
@@ -14,6 +14,7 @@ import {
 } from "@/lib/db/battle-maps";
 import { restandLeader } from "@/lib/dm/leader-stand";
 import { passPrize } from "@/lib/dm/kit";
+import { fightSource } from "@/lib/dm/company-fill";
 import { seatBigFoes, seatMountedParty } from "@/lib/dm/mount-space";
 import { insertNote } from "@/lib/db/notes";
 import { nearestOpenTile } from "@/lib/battlemap/paint";
@@ -102,6 +103,13 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
   const note = fightNote(template.notes);
   if (encounter && note) {
     setEncounterNote(encounter.id, note);
+  }
+  // Whose fight it is, with how they fight as their page says today (issue
+  // 1500; src/lib/dm/fight-prep-logic.ts): read once, here, and kept with
+  // the fight as its notes are.
+  const source = encounter && extras.source ? fightSource(campaign.id, extras.source) : null;
+  if (encounter && source) {
+    setEncounterSource(encounter.id, source);
   }
   // The creature the author named leads the side (issue 1501, ruling 3):
   // marked on its row, where morale, the rally, the wits and the party's
