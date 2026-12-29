@@ -63,8 +63,9 @@ export function writeEnemyPhase(enemyId: string, stats: EnemyStats, maxHp: numbe
 }
 
 // The block and the name of a copy whose kit changed hands (the prize a
-// prepared fight's named leader takes: src/lib/dm/kit.ts passPrize). Its
-// hit points and armor are no part of a weapon and stay as they are.
+// prepared fight's named leader takes: src/lib/dm/kit.ts passPrize), or
+// whose author placed an item on it (src/lib/dm/carried.ts). Its hit points
+// and armor are no part of a weapon and stay as they are.
 export function setEnemyKit(enemyId: string, stats: EnemyStats, displayName: string) {
   keepRow("encounter_enemies", enemyId);
   getDatabase()

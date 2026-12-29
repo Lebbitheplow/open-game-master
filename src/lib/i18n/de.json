@@ -16386,7 +16386,15 @@
     "For whoever leads this fight. The game plays by these itself: the storyteller is not told, and neither are the players. Left as usual, the leader's own creature answers.": "Für den, der diesen Kampf anführt. Das Spiel richtet sich selbst danach: Der Erzähler erfährt es nicht, und die Spieler auch nicht. Bleibt es bei „wie üblich“, antwortet die Kreatur des Anführers selbst.",
     "Is the leader plain to see?": "Ist der Anführer klar zu erkennen?",
     "Where does the leader stand?": "Wo steht der Anführer?",
-    "When the leader falls": "Wenn der Anführer fällt"
+    "When the leader falls": "Wenn der Anführer fällt",
+    "What {label} carries": "Was {label} bei sich trägt",
+    "{name}: its bonus": "{name}: Bonus",
+    "Pick what {label} carries from the catalog": "Aus dem Katalog wählen, was {label} bei sich trägt",
+    "Add from the catalog: a blade, a potion...": "Aus dem Katalog hinzufügen: eine Klinge, ein Trank...",
+    "A creature carries {max} things at most. Take one out to add another.": "Eine Kreatur trägt höchstens {max} Dinge. Nimm eines heraus, um ein anderes hinzuzufügen.",
+    "A magic weapon it can hold is the one it fights with, and a healing potion is drunk when it is badly hurt. Anything else is only carried. The party finds what it still has when it falls.": "Mit einer magischen Waffe, die sie führen kann, kämpft sie, und einen Heiltrank trinkt sie, wenn sie schwer verletzt ist. Alles andere trägt sie nur bei sich. Die Gruppe findet, was sie noch hat, wenn sie fällt.",
+    "Place a magic item on it: a weapon, a healing potion, or something the party finds when it falls": "Gib ihr einen magischen Gegenstand: eine Waffe, einen Heiltrank oder etwas, das die Gruppe findet, wenn sie fällt",
+    "Carries": "Trägt"
   },
   "contexts": {
     "Transcript": {

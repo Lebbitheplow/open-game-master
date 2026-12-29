@@ -641,6 +641,85 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `with armed copies the call is ${armed.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// Magic items on enemies, step 1 (issue 1500: "Placed by the author only, as
+// a picked catalog item"): the same busiest table, its four goblins laid from
+// a plan that places as much as a plan can mean: a +1 weapon, a weapon of
+// another kind at +2, two healing potions and a wand. The items are the
+// engine's: a list on each carrier's own block. The storyteller is given no
+// tool and no field for them, and no word of them in its call but a magic
+// weapon's own name where the block's attack is said. That cost is read off
+// this one call, the same messages with the two names put back to the
+// block's own (two fights rolled apart differ by more than the names weigh).
+// The two lines said when something happens are weighed beside it: the
+// drink, and what the fallen leave.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { carriedLine, drinkLine } = await import("../src/lib/dm/carried-logic.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  applyTemplateExtras(
+    tableWorld.campaign(),
+    tableWorld.owner.id,
+    insertEncounterTemplate({
+      campaignId: tableWorld.campaignId,
+      name: "The treeline",
+      enemies: busiest.fight,
+      battlefield: "",
+      map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+      notes: "",
+      extras: {
+        overrides: [
+          { slot: 0, items: [{ name: "Scimitar +1" }, { name: "Potion of Healing" }] },
+          { slot: 1, items: [{ name: "Wand of Magic Missiles" }] },
+          { slot: 2, items: [{ name: "Potion of Healing" }] },
+          { slot: 3, items: [{ name: "Longsword +2" }] },
+        ],
+      },
+      createdByUserId: tableWorld.owner.id,
+    }),
+  );
+  const fielded = listEnemies(tableWorld.encounter().id);
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  const carriers = fielded.filter((enemy) => enemy.stats.carried?.length);
+  const inHand = fielded.flatMap((enemy) => enemy.stats.attacks.map((attack) => attack.name)).filter((name) => /\+[12]$/.test(name));
+  // What only a carried thing would put in a call: the list's own name as a
+  // row or a view would carry it, and the things nobody wields.
+  const said = ['carried\\":', 'items\\":', "Potion of Healing", "Wand of Magic Missiles", "drinks its"].filter((words) => sent.includes(words));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /carried|carries|potion|^items$/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const needPlain = first ? requestTokens(JSON.parse(sent.split("Scimitar +1").join("Scimitar").split("Longsword +2").join("Scimitar")), first.tools) : null;
+  const added = need === null || needPlain === null ? null : need - needPlain;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  const drink = estimateTokens(drinkLine("Goblin 1", { name: "Potion of Healing" }, 7));
+  const left = estimateTokens(carriedLine(carriers.map((enemy) => ({ displayName: enemy.displayName, stats: enemy.stats }))) ?? "");
+  budgetLines.push(
+    `48K trimmed, four heroes in a prepared fight whose plan places a +1 weapon, a +2 weapon, two healing potions and a wand on its four goblins: call ${need} tokens (${added} of them the two magic weapons' names), ${spare} spare of ${window - REPLY_FLOOR}; a drink's line is ${drink} tokens when it happens, and what all four leave is ${left} at the fight's end`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:placed-items", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.equal(carriers.length, 4, "every placed creature carries what the plan gave it");
+    assert.deepEqual(inHand.sort(), ["Longsword +2", "Scimitar +1"], "the two weapons are written into their holders' attack lines");
+    assert.deepEqual(said, [], "the storyteller's call says nothing of what is carried");
+    assert.deepEqual(fields, [], "the items are no tool and no field of one");
+    assert.ok(added !== null && added >= 0 && added <= 24, `the weapons' names added ${added} tokens to the call`);
+    assert.ok(drink <= 24 && left <= 80, `the drink's line is ${drink} tokens and the fallen's ${left}`);
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 // Morale in the game state (issue 1501, step 1): the same busiest table, in a
 // fight where every enemy has broken, which is the most the rule ever says:
 // one word on each enemy's line and the one line that tells the GM the fight

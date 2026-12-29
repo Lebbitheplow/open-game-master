@@ -130,6 +130,7 @@ import {
 } from "@/lib/dm/enemy-damage";
 import { enemyFalls } from "@/lib/dm/enemy-fall";
 import { rallyTurn } from "@/lib/dm/rally-turn";
+import { potionTurn } from "@/lib/dm/carried";
 import { searchTurn } from "@/lib/dm/enemy-search-turn";
 import { enemyCallOutOfTurn, enemyTurnRefusal, onItsOwnTurn } from "@/lib/dm/enemy-turn-order";
 import { forgetEnemyTurns } from "@/lib/dm/enemy-turn-logic";
@@ -2588,6 +2589,13 @@ function playSkippedEnemyNow(
   const broke = brokenTurn(campaign, turn, enemy, sheets, sheetsById);
   if (broke) {
     return [broke];
+  }
+  // Badly hurt and carrying a healing potion its author placed on it, it
+  // drinks (issue 1500, carried.ts): its action, in place of anything below.
+  // Never an NPC at the party's side, who is the party's to tend.
+  const drank = ally ? null : potionTurn(campaign, turn, enemy, name);
+  if (drank) {
+    return [drank];
   }
   // A leader whose nerve held calls its broken side back (issue 1501,
   // rally-turn.ts): its action, in place of the attack played below.

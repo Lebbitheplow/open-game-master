@@ -14,6 +14,7 @@ import {
 } from "@/lib/db/battle-maps";
 import { restandLeader } from "@/lib/dm/leader-stand";
 import { passPrize } from "@/lib/dm/kit";
+import { placeCarried } from "@/lib/dm/carried";
 import { seatBigFoes, seatMountedParty } from "@/lib/dm/mount-space";
 import { insertNote } from "@/lib/db/notes";
 import { nearestOpenTile } from "@/lib/battlemap/paint";
@@ -113,6 +114,20 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
     // the lots were thrown before the plan could say who leads.
     passPrize(encounter.id, named);
   }
+  // What the author placed on a creature (issue 1500, magic items on
+  // enemies; src/lib/dm/carried.ts): on its own block, a weapon in its hand.
+  // After the prize has found its holder, which a placed weapon replaces,
+  // and before an override names the creature, which is the last word on
+  // what it is called.
+  let carrying = false;
+  if (encounter) {
+    for (const override of extras.overrides) {
+      const enemy = override.items?.length ? matched.get(override.slot) : null;
+      if (enemy && placeCarried(campaign, enemy, override.items ?? [])) {
+        carrying = true;
+      }
+    }
+  }
   // Each creature's job in the side (issue 1500, part 2), by the roster line
   // it was made from: on its row, where the engine reads it when it picks
   // the creature's attack (src/lib/dm/job-swing.ts) and the board its badge.
@@ -190,7 +205,7 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
   }
   // Every screen drew the fight as it was made: who leads it, and what each
   // copy is called once the prize has changed hands, are told now.
-  if (encounter && (hasBoardWork || named || extras.leadWays)) {
+  if (encounter && (hasBoardWork || named || extras.leadWays || carrying)) {
     publishEncounter(campaign.id);
   }
   const lines = describeExtras(extras, template.enemies);
