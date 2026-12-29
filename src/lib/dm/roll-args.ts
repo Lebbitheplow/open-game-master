@@ -7,7 +7,7 @@ import { normalizeAbility, normalizeSkill } from "@/lib/dm/arg-coerce";
 import { dcForDifficulty, normalizeDifficulty } from "@/lib/srd/dc";
 import { CREATURE_TYPES } from "@/lib/bestiary/creature-type";
 import { CHECK_ABOUT, CHECK_LIGHTS, CHECK_SENSES, NATURAL_TERRAINS, NONE, SAVE_AGAINST } from "@/lib/dm/roll-about";
-import { ADVANTAGE_FIELD, ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
+import { ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
 import { fittedText } from "@/lib/dm/fitted-text";
 import { textKey } from "@/lib/language/text-logic";
 import { findSkill } from "@/lib/srd";
@@ -26,6 +26,16 @@ export const CHECK_KEY_FIELDS = {
   // roller's own (place-light.ts rollerLight).
   seenIn: z.enum(CHECK_LIGHTS).optional(),
 };
+
+// A call's `advantage`. A source written there ("other", beside the same word
+// in advantageSource) says neither for nor against, so nothing is claimed; it
+// cost the call its roll (arc run 2026-12-28, #76). The server reads what it
+// knows of the moment either way. Kept out of pc-attack-options.ts, which the
+// Hand loads in the browser.
+export const ADVANTAGE_FIELD = z.preprocess(
+  (value) => ((ADVANTAGE_SOURCES as readonly unknown[]).includes(value) ? "none" : value),
+  z.enum(["none", "advantage", "disadvantage"]).optional(),
+);
 
 export const rollArgsSchema = z.object({
   // Who may read the result. Only a human DM sets anything but "public";

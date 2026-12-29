@@ -17,7 +17,7 @@ const { test, finish } = suite("test-enforce-verdicts");
 const world = await openWorld({ gameSettings: { ttsEnabled: false } });
 const { pendingRollAnswer } = await import("../src/lib/dm/turn-roll-answers.ts");
 
-const { ADVANTAGE_FIELD } = await import("../src/lib/dm/pc-attack-options.ts");
+const { ADVANTAGE_FIELD } = await import("../src/lib/dm/roll-args.ts");
 
 const ode = world.addHero({ name: "Ode Marrash", class: "warlock", level: 5, abilities: { wis: 10, int: 10, cha: 16 }, proficiencies: TRAINED });
 const wren = world.addHero({ name: "Wren Halloway", class: "druid", level: 5, abilities: { wis: 16, dex: 14 } });
