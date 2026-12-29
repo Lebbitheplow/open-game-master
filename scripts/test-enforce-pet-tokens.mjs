@@ -335,6 +335,21 @@ await test("Named where a hero goes, the pet is the one attacked, hurt, healed, 
   at.world.close();
 });
 
+await test("A condition is laid on the pet the call names, and taken off it, and its owner's sheet keeps none.", async () => {
+  const at = await atTable({ foe: { x: 4, y: 4 } });
+  place(at.world, at.ref, 3, 4);
+  const laid = await at.world.invoke("set_condition", { characterId: "Ledger", condition: "restrained", rounds: 3, reason: "a snare" });
+  assert.equal(laid.ok, true, laid.error);
+  assert.deepEqual(at.pet().conditions, ["restrained"]);
+  assert.deepEqual(at.world.sheet(at.ode.id).conditions, []);
+  const missed = await at.world.invoke("clear_condition", { characterId: "Ledger", condition: "poisoned", reason: "wrong one" });
+  assert.match(missed.error ?? "", /Ledger is not poisoned/);
+  const cleared = await at.world.invoke("clear_condition", { characterId: "ledger", condition: "restrained", reason: "cut free" });
+  assert.equal(cleared.ok, true, cleared.error);
+  assert.deepEqual([at.pet().conditions, at.pet().conditionMeta], [[], {}]);
+  at.world.close();
+});
+
 await test("Renamed in the fight, the same figure goes on under its new name; the name said by the table finds it.", async () => {
   const at = await atTable();
   const id = at.token().id;

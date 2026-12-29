@@ -38,13 +38,17 @@ export const petInArea = (tool: string, key: string, ref: string, sheets: readon
   tool === "aoe_damage" && key === "characterIds" && petNamedOn(sheets, ref) !== null;
 
 // The tools whose call says "this character's pet" with a field of its own.
+// The two condition tools tell the storyteller of none: the pet's name alone
+// says it, and is written here.
 const PET_FIELD: Readonly<Record<string, readonly [who: string, pet: string]>> = {
   apply_damage: ["characterId", "petName"],
   cast_at_player: ["characterId", "petName"],
+  clear_condition: ["characterId", "petName"],
   enemy_attack: ["targetCharacterId", "targetPet"],
   heal: ["characterId", "petName"],
   pet_attack: ["characterId", "petName"],
   request_roll: ["characterId", "petName"],
+  set_condition: ["characterId", "petName"],
   take_action: ["characterId", "petName"],
 };
 

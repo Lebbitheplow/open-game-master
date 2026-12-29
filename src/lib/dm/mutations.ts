@@ -61,6 +61,7 @@ import { combatFeatureSpend } from "@/lib/dm/combat-features";
 import { srdFeatureSpend } from "@/lib/dm/srd-feature-spends";
 import { speciesTraitSpend } from "@/lib/dm/mt-species-spends";
 import { handleStabilize } from "@/lib/dm/stabilize";
+import { clearPetCondition, setPetCondition } from "@/lib/dm/pet-condition-lay";
 import { canonicalCondition, handleSetCondition } from "@/lib/dm/set-condition";
 import { exhaustionPatch, namesExhaustion, NEGATIVE_ENERGY, PRONE, regainBlockedBy, STABILIZE_METHODS, SUFFOCATING } from "@/lib/dm/vitals-logic";
 import { castMarkCharge, prepareResourceCharge } from "@/lib/dm/resource-turn";
@@ -1939,6 +1940,9 @@ function dmMutation(
       return { result: outcome.result };
     }
     case "set_condition": {
+      if (args.petName) {
+        return { result: setPetCondition(campaign, turnId, sheet, args.petName, args) };
+      }
       // A condition a creature lays from the other side of a swallower's
       // wall does not land (swallow.ts): a legendary action's prone on a
       // hero inside a worm, a goblin's fear from outside it. Inspiration,
@@ -1952,6 +1956,9 @@ function dmMutation(
       return { result: handleSetCondition(campaign, turnId, sheet, args, reason) };
     }
     case "clear_condition": {
+      if (args.petName) {
+        return { result: clearPetCondition(campaign, sheet, args.petName, args.condition ?? "") };
+      }
       // "concentration" is not a real condition: clearing it ends the
       // tracked spell (a caster dropping concentration voluntarily).
       const rawCondition = (args.condition ?? "").trim().toLowerCase();
