@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
-const { echoedLines, stemsOf, withoutEchoedLines, withoutRetoldParagraphs } = await import("../src/lib/dm/retold-logic.ts");
+const { echoedLines, stemsOf, withoutEchoedLines, withoutRetoldParagraphs, withoutScenesToldTwice } = await import("../src/lib/dm/retold-logic.ts");
 
 let passed = 0;
 const check = (name, fn) => {
@@ -71,6 +71,56 @@ check("a cry taken up, a line retold in other words and somebody else's line are
   ]) {
     assert.deepEqual(withoutEchoedLines([reply], POSTS), [reply], reply);
   }
+});
+
+// Full arc run 2026-12-28: what a cut line left standing.
+check("a line goes with what only led into it, and never leaves a sentence with nobody in it", () => {
+  const counts = `Isk's voice carries over the ranks in the hard wind: "I counted four stones behind us. Now I count three." He keeps counting, and keeps saying it. The column hears it, and the pack-beasts hear it, and the silence after it is worse than any alarm.`;
+  assert.equal(
+    withoutEchoedLines([counts], [`"I counted four stones behind us. Now I count three." I call it out loud to the whole column, and I keep counting. "Three. Who else sees three?"`])[0],
+    "Isk's voice carries over the ranks in the hard wind. He keeps counting, and keeps saying it. The column hears it, and the pack-beasts hear it, and the silence after it is worse than any alarm.",
+  );
+  const tag = `Ode turns the supply tag over once more in the channel-light and reads the date aloud again, and her voice is quieter than it was in the depot — "Supply for the re-cut, three days before the Third went dark. So the Compact knew. I'm billing somebody for that." She does not say who, and she does not have to: the tag names the work.`;
+  assert.equal(
+    withoutEchoedLines([tag], [`"Supply for the re-cut, three days before the Third went dark. So the Compact knew. I'm billing somebody for that."`])[0],
+    "Ode turns the supply tag over once more in the channel-light and reads the date aloud again, and her voice is quieter than it was in the depot. She does not say who, and she does not have to: the tag names the work.",
+  );
+});
+
+const QUILL = `"Then we take her home to her orchard, and after that Quill wants to show me the tenth step. She says there always was one."`;
+check("the sentence that only says who speaks goes with the line (Isk says the quiet part plainly.)", () => {
+  const reply = `The keeper wraps the jar in cloth and will not take a coin for it. Outside the light is going off the steps, one by one, and the bell on the ninth gives its evening note.\n\nIsk says the quiet part plainly. "Then we take her home to her orchard. And after that, Quill wants to show me the tenth step. She says there always was one."`;
+  assert.deepEqual(withoutEchoedLines([reply], [QUILL]), ["The keeper wraps the jar in cloth and will not take a coin for it. Outside the light is going off the steps, one by one, and the bell on the ninth gives its evening note."]);
+});
+
+check("both halves of a line its tag splits go together", () => {
+  const post = `"I am here. If you have been writing my name for a year, you can say it to my face."`;
+  const reply = `The mirrors turn, one after another, until every one of them holds him.\n\n"You have been writing my name for a year," Sarnivax said. "Say it to my face."`;
+  assert.deepEqual(withoutEchoedLines([reply], [post]), ["The mirrors turn, one after another, until every one of them holds him."]);
+});
+
+check("a line the story leans on stays: nobody else is named", () => {
+  const reply = `The fog parts for a breath.\n\n"I counted four stones behind us. Now I count three." He keeps counting, and the column hears it.`;
+  assert.deepEqual(withoutEchoedLines([reply], [`"I counted four stones behind us. Now I count three."`]), [reply]);
+});
+
+// Issue 1684: the arrival told beside the move, and told again in other words
+// by the call that read the move's result.
+const ARRIVES = "The last light stretches along the ridge, and by the time the path tops out the fog has burned off the slope entirely. Pip and Vesh drop flat behind a line of bent pines, and the quarry camp lies below them in a shallow clearing \u2014 a dozen men, a watchtower of poles and canvas, crates stacked under oilcloth, and a cook fire throwing long shadows across the grass.\n\nVesh watches from the same cover, her voice low. \"Two guards on the ridge path, a third by the crates. That one's the rider.\"\n\nThe guards' backs are partly turned as the light fails, and the rider stands alone near the tower.";
+const ARRIVES_AGAIN = "Pip and Vesh crouch behind the bent pines, and the quarry camp below is close enough to hear the men talking. The fog has burned off the ridge entirely, and the last light lies flat across the clearing: the watchtower at the edge, the crates under oilcloth, the cook fire throwing long shadows, and a dozen men gathered around it.\n\nVesh speaks from the same cover, her voice barely a whisper. \"Two guards on the ridge path, one by the crates. That one's the rider.\"\n\nThe rider stands alone. The guards' backs are partly turned as the light fails.";
+
+check("a scene two calls of one turn both told is told once, by the later call", () => {
+  assert.deepEqual(withoutScenesToldTwice([ARRIVES, ARRIVES_AGAIN]), [ARRIVES_AGAIN]);
+  const own = "Behind them the mule has slipped its halter and wandered down toward the stream, where somebody's washing hangs forgotten between two alders and a child's wooden boat turns slowly in the shallows.";
+  assert.deepEqual(withoutScenesToldTwice([`${own}\n\n${ARRIVES}`, ARRIVES_AGAIN]), [own, ARRIVES_AGAIN], "what the later call never told is kept");
+  const key = "Osric slides the iron key across to Pip and tells him to burn the letter.";
+  assert.deepEqual(withoutScenesToldTwice([`${key}\n\n${ARRIVES}`, ARRIVES_AGAIN]), [key, ARRIVES_AGAIN], "a line the later call never told is kept too");
+});
+
+check("two calls that tell a scene on are both kept", () => {
+  const next = "The rider never hears him. Pip comes up through the bracken with the rope looped over one shoulder, waits for the wind to lift the canvas, and has a hand over the man's mouth before the lantern stops swinging. Down by the fire somebody laughs at a throw of the dice. The satchel is heavier than it looks, sealed twice in black wax, and the strap comes away in his fingers without a sound while the tower above them creaks.";
+  assert.deepEqual(withoutScenesToldTwice([ARRIVES, next]), [ARRIVES, next]);
+  assert.deepEqual(withoutScenesToldTwice(["Pip lifts the latch.", "Pip lifts the latch again."]), ["Pip lifts the latch.", "Pip lifts the latch again."], "a line or two is no scene");
 });
 
 console.log(`retold: ${passed} tests passed`);

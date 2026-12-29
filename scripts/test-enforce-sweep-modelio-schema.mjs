@@ -496,6 +496,151 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// The author's leader and nerve answers (issue 1500, step 4: "The model never
+// sees them"): the same busiest table, its four goblins laid from a plan
+// that names a leader and gives all three answers, the leader's own block
+// giving three more. They are the engine's: a column on the fight and a field
+// on the enemy's block that morale, the rally, the wits and the opening board
+// read. The storyteller is told nothing and has no tool or field for them,
+// so the call costs what the same fight costs with nothing said.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const { getEncounterLeadWays, listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { sideLeadWays } = await import("../src/lib/dm/lead-ways.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  applyTemplateExtras(
+    tableWorld.campaign(),
+    tableWorld.owner.id,
+    insertEncounterTemplate({
+      campaignId: tableWorld.campaignId,
+      name: "The treeline",
+      enemies: busiest.fight,
+      battlefield: "",
+      map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+      notes: "",
+      extras: { leader: { slot: 1 }, leadWays: { shows: "found", falls: "next" } },
+      createdByUserId: tableWorld.owner.id,
+    }),
+  );
+  // The leader's own block answers too, as a Workshop creature's copy would.
+  const [leader] = listEnemies(tableWorld.encounter().id).filter((enemy) => enemy.leads);
+  if (leader) {
+    getDatabase()
+      .prepare("UPDATE encounter_enemies SET stat_json = ? WHERE id = ?")
+      .run(JSON.stringify({ ...leader.stats, leadWays: { shows: "plain", stands: "front", falls: "hold" } }), leader.id);
+  }
+  const answers = sideLeadWays(tableWorld.encounter(), listEnemies(tableWorld.encounter().id));
+  const stored = getEncounterLeadWays(tableWorld.encounter().id);
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  // The answers as a row, a block or a view would carry them, and as the
+  // Workshop words them. (Whole labels: "fight on" alone is in every call.)
+  const said = ["leadWays", "lead_ways", 'shows\\":', 'stands\\":', 'falls\\":', "Plain to see", "has to find it", "next one takes over", "They fight on"].filter((words) => sent.includes(words));
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /leadWays|lead_ways|^shows$|^stands$|^falls$/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a prepared fight whose plan and whose leader both say how the side is led: call ${need} tokens, 0 of them for the answers, ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:author-leader-nerve", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.deepEqual(stored, { shows: "found", falls: "next" }, "the plan's answers are on this table's fight");
+    assert.deepEqual(answers, { shows: "found", stands: "front", falls: "next" }, "and the engine reads the plan's first, then the leader's own");
+    assert.deepEqual(said, [], "the storyteller's call says nothing of how the side is led");
+    assert.deepEqual(fields, [], "the answers are no tool and no field of one");
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+
+// Mixed kit and the prize (issue 1500, part 3): the busiest table against
+// four copies of a Workshop creature armed from its author's list. The kit is
+// the engine's own: the storyteller gets no tool, no field and no word for
+// it, and reads only what it always read, the creatures' names, which now end
+// in the weapon each one shows ("Ash Raider 3, quarterstaff"). The list here
+// is of the table's longest melee names, so this is the most the names cost.
+// The same creature with nothing in its hands to swap fields unarmed, which
+// shows a block with no weapon costs nothing. What the names cost is read off
+// the armed table itself, the same call with the weapons taken out of the
+// names: two tables' fights differ by chance (their maps, their dice), which
+// is more than the names weigh (the engine-morale row below reads its words
+// the same way).
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { createHomebrewMonster } = await import("../src/lib/bestiary/homebrew-monsters.ts");
+  const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
+  const { listEnemies } = await import("../src/lib/db/encounters.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tactics = "Armed with what came to hand: quarterstaffs, greatclubs, morningstars, and one greatsword.";
+  const blade = { name: "Scimitar", toHit: 4, damage: "1d6+2", type: "slashing", mode: "melee", reach: 5 };
+  const teeth = { name: "Bite", toHit: 4, damage: "1d6+2", type: "piercing", mode: "melee", reach: 5 };
+  const measure = async (attack) => {
+    const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+    const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+    const base = draftFromCr("Ash Raider", 0.25);
+    createHomebrewMonster(tableWorld.owner.id, { ...base, stats: { ...base.stats, attacks: [attack], tactics } }, "");
+    model.pointAt(tableWorld);
+    await tableWorld.beginFight([{ monster: "Ash Raider", count: 4 }], { heroFaces: { [heroes[0].id]: 20 } });
+    const fielded = listEnemies(tableWorld.encounter().id);
+    model.script([reply({ text: "The moment holds. What do you do?" })]);
+    await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+    const first = model.requests.find((body) => Array.isArray(body.tools));
+    const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+    tableWorld.close();
+    const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /kit|prize/i.test(name)) : [];
+    const sent = first ? JSON.stringify(first.messages) : "";
+    // Longest first, so no weapon's name is cut out of a longer one's.
+    const suffixes = [...new Set(fielded.map((enemy) => enemy.displayName.replace(/^Ash Raider \d+/, "")).filter(Boolean))].sort((a, b) => b.length - a.length);
+    return {
+      armed: fielded.filter((enemy) => enemy.stats.kit).length,
+      prizes: fielded.filter((enemy) => enemy.stats.kit?.prize).length,
+      suffix: fielded.reduce((sum, enemy) => sum + estimateTokens(enemy.displayName.replace(/^Ash Raider \d+/, "")), 0),
+      sent,
+      needUnnamed: first ? requestTokens(JSON.parse(suffixes.reduce((text, suffix) => text.split(JSON.stringify(suffix).slice(1, -1)).join(""), sent)), first.tools) : null,
+      fields,
+      offered: first ? first.tools.map((tool) => tool.function.name) : [],
+      need: first ? requestTokens(first.messages, first.tools) : null,
+      profile: turn?.contextTrace?.profile?.name,
+      error: String(turn?.error ?? "").slice(0, 200),
+    };
+  };
+  const plain = await measure(teeth);
+  const armed = await measure(blade);
+  const added = armed.need === null || armed.needUnnamed === null ? null : armed.need - armed.needUnnamed;
+  const spare = armed.need === null ? null : window - REPLY_FLOOR - armed.need;
+  budgetLines.push(
+    `48K trimmed, four heroes against four copies armed from their kind's kit: call ${armed.need} tokens (${added} of them the weapons in their names; ${plain.need} on another table with the same four unarmed), ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:mixed-kit-names", () => {
+    assert.equal(plain.profile, "lean", `a ${window} window plays on the trimmed profile: ${plain.error}`);
+    assert.equal(armed.profile, "lean", `a ${window} window plays on the trimmed profile: ${armed.error}`);
+    assert.ok(plain.need !== null && armed.need !== null, `a turn was refused for room: ${plain.error} ${armed.error}`);
+    assert.equal(plain.armed, 0, "a creature with nothing to swap fields as printed");
+    assert.equal(armed.armed, 4, "every copy drew from the kit");
+    assert.equal(armed.prizes, 1, "one copy holds the prize");
+    assert.deepEqual(armed.fields, [], "the kit is no tool and no field of one");
+    assert.deepEqual(armed.offered, plain.offered, "the kit cost the call a tool");
+    assert.ok(!/\\"kit\\":|\\"prize\\":/.test(armed.sent), "the storyteller's call carries no kit field");
+    // Each name is said a handful of times in a call (the order, the state, the board).
+    assert.ok(added !== null && added > 0 && added <= armed.suffix * 8 + 16, `the names added ${added} tokens to the call; the four weapons are ${armed.suffix} said once`);
+    assert.ok(spare >= 1_500, `with armed copies the call is ${armed.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 // Morale in the game state (issue 1501, step 1): the same busiest table, in a
 // fight where every enemy has broken, which is the most the rule ever says:
 // one word on each enemy's line and the one line that tells the GM the fight
@@ -1002,6 +1147,117 @@ for (const table of TABLES) {
     assert.deepEqual(told.offered, plain.offered, "the line costs the call a tool");
     assert.ok(added <= said + 16, `the line added ${added} tokens to the call; the line itself is ${said}`);
     assert.ok(spare >= 1_500, `with the line the call is ${told.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+// A faction's usual company (issue 1500, part 2): the same busiest table,
+// where a faction of the table's WorldForge lists the very creatures of the
+// fight as its usual company, each with a job and a size. The list is the
+// Workshop's alone: it fills a prepared fight's roster before play and is
+// read by nothing in a turn. So the call carries no word of it, and no tool
+// and no field for it.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { createWorldEntity, getWorldDoc, saveWorldDoc, worldView } = await import("../src/lib/db/world-forge.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+  const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+  const made = createWorldEntity(tableWorld.campaignId, { typeId: "t_faction", name: "The Reed Clan" });
+  // Straight into the stored document, so the row measures the same list
+  // whatever pack is loaded: a job whose word no other part of a call uses.
+  const doc = getWorldDoc(tableWorld.campaignId);
+  const company = busiest.fight.map((row) => ({ ref: row.monster, job: "mounted", size: "many" }));
+  if (made.entity) {
+    doc.entries[made.entity.ref] = { ...doc.entries[made.entity.ref], company };
+    saveWorldDoc(tableWorld.campaignId, doc);
+  }
+  const kept = made.entity ? worldView(tableWorld.campaignId).entities.find((entry) => entry.ref === made.entity.ref)?.entry.company ?? [] : [];
+  model.pointAt(tableWorld);
+  await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+  model.script([reply({ text: "The moment holds. What do you do?" })]);
+  await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+  const first = model.requests.find((body) => Array.isArray(body.tools));
+  const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+  tableWorld.close();
+  const sent = first ? JSON.stringify(first.messages) : "";
+  // ("company" alone is the companions' own sentence in the system prompt,
+  // and the faction's name is the faction's own line, there with or without one.)
+  const said = sent.match(/usual company|mounted/gi) ?? [];
+  const fields = first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /company|job/i.test(name)) : [];
+  const need = first ? requestTokens(first.messages, first.tools) : null;
+  const spare = need === null ? null : window - REPLY_FLOOR - need;
+  budgetLines.push(`48K trimmed, four heroes fighting a faction's usual company (${kept.length} kind listed, each with a job): call ${need} tokens, 0 of them for the company, ${spare} spare of ${window - REPLY_FLOOR}`);
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:usual-company", () => {
+    assert.equal(turn?.contextTrace?.profile?.name, "lean", `a ${window} window plays on the trimmed profile: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.ok(need !== null, `a turn was refused for room: ${String(turn?.error ?? "").slice(0, 200)}`);
+    assert.deepEqual(kept, company, "the faction of this table keeps the company the row measures");
+    assert.deepEqual(said, [], "no word of a usual company or its jobs is in the first call of the turn");
+    assert.deepEqual(fields, [], "the company is no tool and no field of one");
+    assert.ok(spare >= 1_500, `the call is ${need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
+// A company's jobs in the fight (issue 1500, part 2: "the ranged keep back,
+// the caster stays behind the line"): the same busiest table with every
+// enemy an archer by its job, as a fight filled from a usual company fields
+// them. The engine plays by the job where it picks an attack
+// (src/lib/dm/job-swing.ts) and the storyteller is told nothing it was not
+// told before: the row's job is in no line of the game state, and no tool
+// and no field names it.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { listEnemies, setEnemyJob } = await import("../src/lib/db/encounters.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const measure = async (job) => {
+    const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+    const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+    model.pointAt(tableWorld);
+    await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+    if (job) {
+      // As a prepared fight's plan marks them (src/lib/dm/template-apply.ts).
+      for (const enemy of listEnemies(tableWorld.encounter().id)) {
+        setEnemyJob(enemy.id, job);
+      }
+    }
+    const jobs = listEnemies(tableWorld.encounter().id).map((enemy) => enemy.job ?? null);
+    model.script([reply({ text: "The moment holds. What do you do?" })]);
+    await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+    const first = model.requests.find((body) => Array.isArray(body.tools));
+    const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+    tableWorld.close();
+    const sent = first ? JSON.stringify(first.messages) : "";
+    return {
+      profile: turn?.contextTrace?.profile?.name,
+      error: String(turn?.error ?? "").slice(0, 200),
+      jobs,
+      need: first ? requestTokens(first.messages, first.tools) : null,
+      offered: first ? names(first.tools) : [],
+      // The job's own words and the column's name.
+      said: sent.match(/company_job|keeps? back|behind the line|"job"/gi) ?? [],
+      fields: first ? first.tools.flatMap((tool) => [tool.function.name, ...Object.keys(tool.function.parameters?.properties ?? {})]).filter((name) => /company|job/i.test(name)) : [],
+    };
+  };
+  const plain = await measure(null);
+  const archers = await measure("ranged");
+  const spare = archers.need === null ? null : window - REPLY_FLOOR - archers.need;
+  budgetLines.push(
+    `48K trimmed, four heroes fighting ${archers.jobs.length} enemies that are archers by their job: call ${archers.need} tokens (${plain.need} at a table of its own with no jobs), 0 of them for the jobs, ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:company-jobs", () => {
+    assert.equal(plain.profile, "lean", `a ${window} window plays on the trimmed profile: ${plain.error}`);
+    assert.equal(archers.profile, "lean", `a ${window} window plays on the trimmed profile: ${archers.error}`);
+    assert.ok(plain.need !== null && archers.need !== null, `a turn was refused for room: ${plain.error} ${archers.error}`);
+    assert.ok(archers.jobs.length > 0 && archers.jobs.every((job) => job === "ranged"), "every enemy of the fight the row measures has the job");
+    assert.deepEqual(plain.jobs.filter(Boolean), [], "a fight nobody filled from a company has no jobs");
+    assert.deepEqual(archers.said, [], "no word of a job is in the first call of the turn");
+    assert.deepEqual(archers.fields, [], "a job is no tool and no field of one");
+    assert.deepEqual(archers.offered, plain.offered, "the jobs change which tools the call offers");
+    // Two tables' fights differ by chance (the prepared-fight-notes row), so
+    // the two calls are held to the size of that chance and not to a token.
+    assert.ok(Math.abs(archers.need - plain.need) <= 40, `with jobs the call is ${archers.need} tokens and ${plain.need} without`);
+    assert.ok(spare >= 1_500, `the call is ${archers.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
 // Everything the 0.51 pull requests put in the prompt, at one table: the rows

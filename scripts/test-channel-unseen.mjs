@@ -193,6 +193,9 @@ const dodge = () => world.invoke("use_reaction", { characterId: rogue.id, featur
 
 await test("Uncanny Dodge is refused against an invisible attacker and while the rogue is blinded, and is used against a hidden one.", async () => {
   const [unseen, seen] = await stage(rogue);
+  // Greater Invisibility, which its attacks do not end: the plain spell's does
+  // (enemy-given-away.ts).
+  kit.setEnemy(unseen.id, { conditions: ["invisible"], conditionMeta: { invisible: { spell: "Greater Invisibility" } } });
   await enemyHits(unseen, [18, 18, 4]);
   const out = await dodge();
   assert.equal(out.ok, false, "Uncanny Dodge answered an invisible attacker");

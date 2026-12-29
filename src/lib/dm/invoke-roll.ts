@@ -32,16 +32,16 @@ import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { claimedAdvantage } from "@/lib/dm/pc-attack-options";
 import { giveHelp, rulingOnHelp } from "@/lib/dm/help-claim";
 import { checkTask, ruleDc, settleCheck, takeOverruled, tellRaisedDc } from "@/lib/dm/check-memory";
+import { alliesNamedIn } from "@/lib/dm/help-claim-logic";
 import { ladderReading, outcomeMeans } from "@/lib/dm/check-outcome-logic";
 import { countTowardGoal, GOAL_HINT } from "@/lib/dm/scene-goal";
 import { heldHelp } from "@/lib/dm/help-logic";
 import { heldInspiration } from "@/lib/dm/roll-riders";
 import { mergeAdvantage } from "@/lib/dm/condition-logic";
 import { askedFields, unnamedTraitFields } from "@/lib/dm/roll-feature-riders";
-import { lightHangsOnSense } from "@/lib/dm/notice-logic";
+import { lightHangsOnSense, senseInLight, senseTaken } from "@/lib/dm/notice-logic";
 import { lightOffers, rollerLight } from "@/lib/dm/place-light";
 import { dimLightSpares } from "@/lib/dm/dim-sight";
-import { CHECK_SENSES } from "@/lib/dm/roll-about";
 import { findSkill } from "@/lib/srd";
 import { ABILITY_NAMES } from "@/lib/srd/legality/types";
 import { textKey } from "@/lib/language/text-logic";
@@ -194,7 +194,15 @@ export function handleRequestRoll(
   // roller was not in it. A level of exhaustion from the forced march just
   // resolved rolled the next check with no disadvantage, and a torch just
   // lit left a check by sight in the dark (play-test 2026-12-19).
-  const opened = resolveSheetRef(args.characterId, sheets, sheetsById);
+  const missing = aiAsked && !args.characterId?.trim() ? alliesNamedIn(args.reason ?? "", sheets) : [];
+  const opened = resolveSheetRef(args.characterId, sheets, sheetsById) ?? (missing.length === 1 ? missing[0] : null);
+  // The storyteller left characterId out, and its reason names one character
+  // and no other ("Wren asks the shadow-thing whether ..."): the roll is
+  // theirs (arc run 2026-12-28, #76). Two names are not guessed between.
+  const rollerNote = opened && !args.characterId?.trim() ? `characterId was missing: rolled for ${opened.name}, whom the reason names.` : null;
+  if (opened && rollerNote) {
+    args = { ...args, characterId: opened.id };
+  }
   const sheet = opened ? (getSheetById(opened.id) ?? opened) : opened;
   // The AI's advantage stands only on a circumstance the server cannot see
   // (the same rule as pc_attack's); the DM console rules freely. A claim set
@@ -232,8 +240,8 @@ export function handleRequestRoll(
   }
   // What the answer says of a claim or a DC the server set aside, whichever
   // way the roll goes on (thrown here, or dealt to its player).
-  const kept: { dcNote: string | null } = { dcNote: null };
-  const claimFields = () => ({ ...(claimNote ? { advantageNote: claimNote } : {}), ...(kept.dcNote ? { dcNote: kept.dcNote } : {}) });
+  const kept: { dcNote: string | null; senseNote: string | null; againstNote: string | null; rollerNote: string | null } = { dcNote: null, senseNote: null, againstNote: null, rollerNote };
+  const claimFields = () => ({ ...(claimNote ? { advantageNote: claimNote } : {}), ...(kept.dcNote ? { dcNote: kept.dcNote } : {}), ...(kept.senseNote ? { senseNote: kept.senseNote } : {}), ...(kept.againstNote ? { againstNote: kept.againstNote } : {}), ...(kept.rollerNote ? { rollerNote: kept.rollerNote } : {}) });
   // The dead roll nothing: not a check, not a save, not initiative. A pet's
   // check is the pet's roll, its owner only named in characterId.
   if (sheet && !args.petName) {
@@ -302,11 +310,12 @@ export function handleRequestRoll(
   // against (src/lib/dm/roll-gates.ts). Its check, which sets the DC, is
   // thrown below once nothing here can refuse the character's own roll.
   const roller = sheet ? (getSheetById(sheet.id) ?? sheet) : null;
-  const gated = applyRollGates(campaign, args, roller);
+  const gated = applyRollGates(campaign, args, roller, aiAsked);
   if ("error" in gated) {
     return toolError(gated);
   }
   args = gated.args;
+  kept.againstNote = gated.note ?? null;
   // A repeated try at the same task keeps the DC it had, unless the call
   // says what made it harder (check-memory.ts): a rite was DC 20 three times
   // and DC 25 on the fourth, once the party had brought what was asked for
@@ -486,13 +495,13 @@ export function handleRequestRoll(
     // The light they stand in decides a check by sight (SRD 5.1, Vision and
     // Light), which the engine reads only when the call names the sense: a
     // Perception check in the dark that named none rolled as in daylight
-    // (finding K08). It is asked for, as a trait's field is.
+    // (finding K08).
+    // The light answers it, and the result says what was taken
+    // (notice-logic.ts senseInLight).
     const light = "light" in extras ? extras.light : null;
     if (args.kind === "skill_check" && args.by === undefined && lightHangsOnSense(light, skillRow?.id, Boolean(dimLightSpares(sheet)))) {
-      return {
-        error: `${sheet.name} stands in ${light === "dark" ? "darkness" : "dim light"}, which a check by sight reads. Name ${askedFields([{ field: "by", values: [...CHECK_SENSES] }])}, as the fiction is, and seenIn if what they look at lies in other light (a lit room seen from the dark), and send the roll again. Nothing was rolled.${light === "dark" ? lightOffers(campaignId, sheet) : ""}`,
-        retry: true,
-      };
+      args = { ...args, by: senseInLight(light) };
+      kept.senseNote = `${senseTaken(sheet.name, light)}${light === "dark" ? lightOffers(campaignId, sheet) : ""}`;
     }
   }
   const resolved = resolveRollExpression(args, sheet, extras);

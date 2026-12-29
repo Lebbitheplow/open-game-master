@@ -6,8 +6,8 @@
 //     as you are on the same plane of existence. Additionally, while
 //     perceiving through your familiar's senses, you can also speak through
 //     your familiar in your own voice". Find Familiar alone reaches 100 feet
-//     and gives no voice. A familiar has no square of its own (ruling D2,
-//     pet-place.ts), so nothing here is measured: GAME STATE tells the GM.
+//     and gives no voice. The plane has no edge on a board, so nothing here
+//     is measured: GAME STATE tells the GM.
 //   Investment of the Chain Master (the option's own text, options.json):
 //     "Your familiar gains a flying or swimming speed, its attacks count as
 //     magical, it can be commanded as a bonus action, and it can impose your

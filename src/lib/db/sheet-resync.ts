@@ -4,6 +4,7 @@
 import { createHash } from "node:crypto";
 import { statSync } from "node:fs";
 import path from "node:path";
+import { withCurrentEntrySpells } from "@/lib/characters/former-spell-names";
 import { packSubclassExtras } from "@/lib/content/archetype-tables";
 import type { SqliteDatabase } from "@/lib/db/driver";
 import { nowIso, parseJson } from "@/lib/db/stored-values";
@@ -107,7 +108,7 @@ function bootExtrasFor(db: SqliteDatabase, authors: string[]): SubclassExtras {
       .prepare(`SELECT name, data_json FROM homebrew_entries WHERE user_id = ? AND kind = 'archetype'`)
       .all(author) as Array<{ name: string; data_json: string }>;
     for (const entry of entries) {
-      const data = JSON.parse(entry.data_json) as Record<string, unknown>;
+      const data = withCurrentEntrySpells("archetype", entry.data_json, JSON.parse(entry.data_json) as Record<string, unknown>);
       const classId = String(data.classSlug ?? "").toLowerCase();
       const table = extraSubclassOf({ name: entry.name, source: "homebrew", data });
       if (classId && table) {

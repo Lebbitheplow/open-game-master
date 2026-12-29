@@ -11,7 +11,7 @@ import { thirstingBladeAttacks } from "@/lib/srd/pact-weapon";
 import { getActiveEncounter, orderEntryId, saveEncounter, type Encounter } from "@/lib/db/encounters";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { publishPersisted } from "@/lib/events";
-import { reactingSheet, reactionRefusal } from "@/lib/dm/reaction-gate";
+import { lostToFormRefusal, reactingSheet, reactionRefusal } from "@/lib/dm/reaction-gate";
 import { reactionTimingOf, type ReactionTiming } from "@/lib/dm/reaction-kinds";
 import {
   actionsSpent,
@@ -202,7 +202,7 @@ export function prepareReaction(
   label: string,
   timing: ReactionTiming = reactionTimingOf(label),
 ): ToolError | { commit: () => ToolResult; beforeDrop: boolean } {
-  const refused = reactionRefusal(encounter.campaignId, sheet, encounter, label, timing);
+  const refused = lostToFormRefusal(sheet, label) ?? reactionRefusal(encounter.campaignId, sheet, encounter, label, timing);
   if (refused) {
     return refused;
   }

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireMember, requireStoryAuthority, seesStorytellerSecrets, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireMember, requireGmSide, seesStorytellerSecrets, seesGmSide } from "@/lib/campaign-api";
 import { readCodexEntry } from "@/lib/codex/codex";
 import { setCodexMark } from "@/lib/db/codex";
 import { getLocation } from "@/lib/db/locations";
@@ -26,7 +26,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
   }
   const entry = readCodexEntry(
     context.campaign,
-    { userId: context.user.id, steersStory: steersStory(context), storyteller: seesStorytellerSecrets(context) },
+    { userId: context.user.id, steersStory: seesGmSide(context), storyteller: seesStorytellerSecrets(context) },
     parsedKind.data,
     entryId,
   );
@@ -45,7 +45,7 @@ const markSchema = z
 // party reaches it. Showing also lifts a hide.
 export async function PATCH(request: Request, { params }: { params: Promise<{ campaignId: string; kind: string; entryId: string }> }) {
   const { campaignId, kind, entryId } = await params;
-  const context = await requireStoryAuthority(campaignId, request);
+  const context = await requireGmSide(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }

@@ -1071,13 +1071,15 @@ await test("A reaction for the reactor alone, sent with another hero's hit, is s
 
 await test("Words typed as a hero's reaction pass only for a hit on them or on an ally a reaction of theirs covers", async () => {
   const table = await stage();
-  const { world, poppy, mira, g1 } = table;
+  const { world, kit, poppy, mira, g1 } = table;
+  kit.place(poppy.id, 5, 5);
+  kit.place(mira.id, 5, 6);
   // Mira is hit; Poppy holds only Uncanny Dodge, which answers a hit on her.
   await world.hitBy(mira.id, { enemyId: g1.id, name: g1.displayName, total: 18, vsAc: 12, raw: 6, attack: "Club" });
   const refused = await route(world, "actions", { kind: "do", content: "Poppy leaps in.", characterId: poppy.id, reaction: true }, world.owner);
   assert.equal(refused.status, 409, JSON.stringify(refused.body));
-  // With Protection, Mira's hit is one she can answer.
-  world.patch(poppy.id, { features: [{ name: "Uncanny Dodge", source: "class" }, { name: "Protection", source: "class" }] });
+  // With Protection and the shield it needs, Mira's hit is one she can answer.
+  world.patch(poppy.id, { equipment: [{ name: "Shield", qty: 1, equipped: true }], features: [{ name: "Uncanny Dodge", source: "class" }, { name: "Protection", source: "class" }] });
   const covered = await route(world, "actions", { kind: "do", content: "Poppy throws up her shield.", characterId: poppy.id, reaction: true }, world.owner);
   assert.equal(covered.status, 202, JSON.stringify(covered.body));
 });

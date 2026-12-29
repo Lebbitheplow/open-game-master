@@ -13,7 +13,8 @@
 //   - Atlas maps through partyAtlas (src/lib/worldforge/party-atlas.ts);
 //   - factions as the Factions panel answers a player (no goal, no power, and
 //     none the party has not heard of);
-//   - the people the party has met or heard named;
+//   - the people the party has met or heard named, less anyone the GM keeps
+//     out of the players' Codex (personListed, src/lib/codex/codex-logic.ts);
 //   - the WorldForge secrets the party has learned, and only those: one told
 //     to some characters is theirs alone, so this player sees neither it nor
 //     the entry it was told in, and the preview counts it (`toldSecrets`).
@@ -89,7 +90,7 @@ export function playerWorld(input: {
   original?: LoreReader["original"];
   places: Array<{ id: string; name: string; visited: boolean; isCurrent: boolean; hidden?: boolean; state?: PlayerPlaceState | null }>;
   factions: Array<{ id: string; name: string; blurb: string; attitude: string; hidden?: boolean }>;
-  npcs: Array<{ id: string; name: string; metAt: string; heardAt: string; archived?: boolean }>;
+  npcs: Array<{ id: string; name: string; metAt: string; heardAt: string; archived?: boolean; hidden?: boolean }>;
   secrets: Secret[];
   atlas: PartyAtlas;
   maps: number;
@@ -97,7 +98,7 @@ export function playerWorld(input: {
   const lore = playerLore(input.lore, input.original);
   const readable = new Map(lore.entries.map((entry) => [`lore:${entry.id}`, entry.title]));
   const places = input.places.filter((place) => !placeHiddenFromPlayers(place));
-  const people = input.npcs.filter((npc) => !npc.archived && (npc.metAt || npc.heardAt));
+  const people = input.npcs.filter((npc) => !npc.archived && !npc.hidden && (npc.metAt || npc.heardAt));
   const learned = input.secrets.filter((secret) => secretReach(secret) === "party");
   const toldSecrets = input.secrets.filter((secret) => secretReach(secret) === "some").length;
   return {

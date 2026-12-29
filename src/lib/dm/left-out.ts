@@ -7,7 +7,7 @@ import { FACT_MAX_CHARS, normalizeSubject } from "@/lib/dm/fact-logic";
 import { passedOverNote, type TurnLine } from "@/lib/dm/left-out-logic";
 import { publishEphemeral } from "@/lib/events";
 
-const PASSED_OVER = "Passed over last turn";
+export const PASSED_OVER = "Passed over last turn";
 
 // A note lasts the one exchange it was written for, as the note of a call
 // refused does (refused-calls.ts).

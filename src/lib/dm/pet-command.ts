@@ -14,10 +14,7 @@
 //     reads the feature's choice, "Bond of Fang and Scale (Fire)", which the
 //     summoning now writes (essenceChoice). Before this only a builder pick
 //     wrote it, so 10 fire on a ranger with a fire drake took 10.
-//
-// Maintainer ruling D2 (gap study wave 2): a pet has no token; it stands with
-// its owner (src/lib/dm/pet-place.ts in the plumbing package), so nothing
-// here measures from the creature.
+import { petPlaceOf } from "@/lib/dm/pet-place";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
@@ -30,6 +27,7 @@ import { toolError, type ToolError } from "@/lib/dm/tool-errors";
 import { getActiveEncounter, type Encounter } from "@/lib/db/encounters";
 import { spendAction, type TurnBudget } from "@/lib/dm/action-budget";
 import { attacksAllowedFor, budgetFor, storeBudget } from "@/lib/dm/turn-budget";
+import { withinFeet } from "@/lib/dm/authored-saves";
 import { canAct } from "@/lib/dm/can-act";
 import { heldTurnRefusal } from "@/lib/dm/held-turn";
 import { conditionTurnShape } from "@/lib/srd/condition-effects";
@@ -197,9 +195,8 @@ const DRAKE_COUNTER = "sub_drake_companion";
 
 // Share Spells (Beast Master 15): "A spell you cast on yourself also affects
 // your companion within 30 feet." The companion carries the spell's
-// condition on its record beside its own state. The 30 feet always hold:
-// the companion stands with the ranger (ruling D2, pet-place.ts). Before
-// this the ranger's Longstrider left the companion as it was. Returns the
+// condition on its record beside its own state, measured on the board from
+// where it stands (pet-place.ts). Before this the ranger's Longstrider left the companion as it was. Returns the
 // line for the cast's result, or null when there is no companion to share.
 export function shareSpell(campaign: Campaign, caster: CharacterSheet, condition: string): string | null {
   const fresh = getSheetById(caster.id) ?? caster;
@@ -209,6 +206,10 @@ export function shareSpell(campaign: Campaign, caster: CharacterSheet, condition
   const companion = fresh.pets.find((pet) => pet.kind === "beast_companion" && pet.hp > 0);
   if (!companion) {
     return null;
+  }
+  const fight = getActiveEncounter(campaign.id);
+  if (fight && !withinFeet(fight.id, fresh.id, petPlaceOf(fresh, companion), 30)) {
+    return `Share Spells: ${companion.name} is beyond 30 feet, and does not share it.`;
   }
   const kept = without(companion.conditions, condition);
   writePets(campaign, fresh, fresh.pets.map((pet) => (pet === companion ? { ...pet, conditions: [...kept, condition].slice(-8) } : pet)));

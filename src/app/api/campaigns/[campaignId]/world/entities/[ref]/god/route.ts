@@ -1,4 +1,4 @@
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { godFromLore, godMove } from "@/lib/db/lore-god";
 import { noteEdit } from "@/lib/db/workshop-coauthors";
 import { forgetPaintJobs } from "@/lib/db/world-paint-jobs";
@@ -21,7 +21,7 @@ const refIn = (raw: string) => (raw.includes("%") ? decodeURIComponent(raw) : ra
 export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string; ref: string }> }) {
   const { campaignId, ref } = await params;
   const t = requestT(request);
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) return context;
   const move = godMove(campaignId, refIn(ref));
   return "error" in move ? Response.json({ error: engineLine(move.error, t) }, { status: move.status ?? 400 }) : Response.json({ move });
@@ -34,7 +34,7 @@ const bodySchema = z.object({ join: z.string().max(80).optional() });
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string; ref: string }> }) {
   const { campaignId, ref: raw } = await params;
   const t = requestT(request);
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) return context;
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) return Response.json({ error: t("Say which god it joins, or none.") }, { status: 400 });

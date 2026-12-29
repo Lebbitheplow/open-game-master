@@ -1,7 +1,8 @@
 // The party moved or the place it stands in described: update_location and
 // move_party.
 import { noteMove } from "@/lib/dm/scene-time";
-import { getClock, setArrival, setTravelPace } from "@/lib/db/clock";
+import { getClock, setArrival, setMarchSetOut, setTravelPace } from "@/lib/db/clock";
+import { filedAtSetOut } from "@/lib/dm/march-place";
 import { HOME_REALM } from "@/lib/realms/realm-logic";
 import { discoverRealm, getRealmByName } from "@/lib/db/realms";
 import { arrivalAllows, crossingNeeded } from "@/lib/dm/realm-travel";
@@ -13,7 +14,8 @@ import { heldNarrationSeq } from "@/lib/dm/narration-slot";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { imageProducerReady } from "@/lib/image-generate";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
-import { followersOf, isUnnamedPlace, noteWalk, planPartyMove, settlePartyMove } from "@/lib/dm/party-split";
+import { errandMove, followersOf, isUnnamedPlace, noteWalk, planPartyMove, settlePartyMove } from "@/lib/dm/party-split";
+import { shopsFollowMove } from "@/lib/dm/shop-place";
 import { ridingAboard } from "@/lib/dm/march-state";
 import { enqueueLocationMap } from "@/lib/dm/maps";
 import {
@@ -91,6 +93,12 @@ export function handleLocationCall(
     ? args.connections.map(String).slice(0, 12)
     : undefined;
   const visionClear = args.visionClear === true;
+  // A camp two days down the road is not the place they set out from
+  // (march-place.ts). A person at the console knows where the party is.
+  const misfiled = byPerson ? null : filedAtSetOut(campaign.id, { tool: toolName, name: typeof args.name === "string" ? args.name.trim() : "", layout: layoutDescription ?? "" });
+  if (misfiled) {
+    return misfiled;
+  }
 
   let location;
   let previousLayout = "";
@@ -106,6 +114,7 @@ export function handleLocationCall(
   let peopled: string | null = null;
   // What the party heard walking in (src/lib/world/news.ts), told once here.
   let heardNews: string[] = [];
+  let seenHere: string[] = [];
   // The places this call made, and the one the party set out from, for
   // where a new place lands on the region map.
   const madeIds: string[] = [];
@@ -114,6 +123,8 @@ export function handleLocationCall(
   // them to a place with no kind of its own (#929).
   let leftBed: string | null = null;
   let split = "";
+  // Why a move of some of the party took everyone (same-site.ts).
+  let oneScene = "";
   // The scene left one group of a split party for another (issue 951):
   // nobody walked from the last place to this one.
   let cutTo = false;
@@ -137,7 +148,16 @@ export function handleLocationCall(
     // without the field; it is one tool now, see dmTurnTools.) A person who
     // picked "Who goes" meant it, so theirs splits the party wherever it
     // stands.
-    const move = previous || byPerson ? planPartyMove(campaign, args.characterIds, name, previous?.name ?? "", byPerson) : null;
+    //
+    // An errand in the same town, a room of the same house, a doorway: nobody
+    // parts over it (same-site.ts). The scene stays and holds both, or goes
+    // with everyone.
+    const errand = previous && !byPerson ? errandMove(campaign, args.characterIds, { name: onRecord?.name ?? name, partOf, distance, scene }, previous.name) : null;
+    if (errand && !errand.goes) {
+      return { ok: true, location: previous?.name ?? name, note: `Recorded. ${errand.note}` };
+    }
+    oneScene = errand?.note ?? "";
+    const move = previous || byPerson ? planPartyMove(campaign, errand?.all ?? args.characterIds, name, previous?.name ?? "", byPerson) : null;
     cutTo = Boolean(move) && !move?.outcome.followed;
     // Another realm is reached by a crossing, never by a step (issue 1352):
     // a place across the sea or on another plane needs the arrival a
@@ -204,6 +224,9 @@ export function handleLocationCall(
     // stealth on a normal-pace march, and two turns stalled). The next
     // travel sets a pace again. Not a cut to the others of a split party,
     // and not a move aboard a vessel still under way.
+    if (movedToNewLocation && getClock(campaign.id).setOut) {
+      setMarchSetOut(campaign.id, null);
+    }
     if (movedToNewLocation && previous && !cutTo && args.aboard !== true && getClock(campaign.id).travelPace) {
       setTravelPace(campaign.id, null);
     }
@@ -271,6 +294,7 @@ export function handleLocationCall(
     setOutFrom,
     distance,
     hasBearing: Boolean(direction || distance),
+    kind: scene ?? (location.ambience?.bed || null),
   });
   location = filed.location ?? location;
   const filedNote = filed.note;
@@ -285,6 +309,10 @@ export function handleLocationCall(
   // walked nobody over a border, and a step below decks leaves the ship where
   // the GM put it.
   const arrived = movedToNewLocation && !cutTo && args.aboard !== true;
+  // Once the place is filed, which says what town it is in.
+  if (arrived && !byPerson && setOutFrom) {
+    shopsFollowMove(campaign, setOutFrom, location);
+  }
   const borderNote = arrived ? settleArrival(campaign.id, { fromId: setOutFrom, toId: location.id }) : "";
 
   // The kind of place is its sound: stored as the place's bed, so the
@@ -325,7 +353,7 @@ export function handleLocationCall(
     // where people come and go, hears the news (src/lib/world/news.ts). The
     // table reads it in its own line; the storyteller gets it below.
     if (!cutTo) {
-      heardNews = hearNewsOnArrival(campaign, location, previousId);
+      ({ news: heardNews, seen: seenHere } = hearNewsOnArrival(campaign, location, previousId));
     }
   }
 
@@ -365,6 +393,8 @@ export function handleLocationCall(
       borderNote +
       (carried ? ` ${carried} thing(s) lying aboard came along and lie here now.` : "") +
       (split ? ` ${split}` : "") +
+      (oneScene ? ` ${oneScene}` : "") +
+      (seenHere.length ? ` What has become of this place since they knew it, for them to see: ${seenHere.join(" ")}` : "") +
       (heardNews.length ? ` Word the party hears here (the table has read it; let the people of the place speak of it, without reading it out again): ${heardNews.join(" ")}` : "") +
       sceneNote,
     // Consumed by advance() as the chapter-break and inline-map signals,

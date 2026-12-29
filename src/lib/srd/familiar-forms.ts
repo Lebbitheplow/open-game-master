@@ -113,6 +113,11 @@ export function repairedPets(pets: SheetPet[]): SheetPet[] {
     if (form && JSON.stringify(pet.attacks ?? []) !== JSON.stringify(form.attacks)) {
       next = { ...next, attacks: form.attacks.map((attack) => ({ ...attack })) };
     }
+    // The note an imp was bound with before it said how a chain familiar
+    // attacks.
+    if (form?.chainOnly && next.notes?.includes(OLD_CHAIN_RULE)) {
+      next = { ...next, notes: next.notes.replace(OLD_CHAIN_RULE, CHAIN_RULE) };
+    }
     const defenses = form ? creatureDefenses(form) : creatureDefenses(beast!);
     if ((["resist", "immune", "vulnerable"] as const).some((key) => (pet[key] ?? "") !== (defenses[key] ?? ""))) {
       const { resist: _resist, immune: _immune, vulnerable: _vulnerable, ...rest } = next;
@@ -130,20 +135,40 @@ export function repairedPets(pets: SheetPet[]): SheetPet[] {
 }
 
 // The kinds a familiar may be instead of a beast, the caster's choice (SRD
-// 5.1 Find Familiar: "a celestial, fey, or fiend (your choice)"); the first
-// when none is named.
-export const FAMILIAR_KINDS = ["celestial", "fey", "fiend"];
+// 5.1 Find Familiar: "a celestial, fey, or fiend (your choice)").
+export const FAMILIAR_KINDS = ["celestial", "fey", "fiend"] as const;
+export type FamiliarKind = (typeof FAMILIAR_KINDS)[number];
+
+// The kind when the caster names none: the form's own where it is one of the
+// three (an imp is a fiend, a sprite fey), else the first. An imp called up
+// with no kind named was a celestial (arc run 2026-12-28, G20).
+export function defaultFamiliarKind(form: Pick<FamiliarForm, "creatureType">): FamiliarKind {
+  return FAMILIAR_KINDS.find((kind) => kind === form.creatureType) ?? FAMILIAR_KINDS[0];
+}
+
+// What a familiar may do, for its record's note. SRD 5.1, Find Familiar: "A
+// familiar can't attack". Pact of the Chain: "when you take the Attack
+// action, you can forgo one of your own attacks to allow your familiar to
+// make one attack of its own with its reaction". The imp's note said it could
+// not attack beside the sting it has, and the GM played it so.
+const PLAIN_RULE = "A familiar acts on its own but cannot attack (Pact of the Chain forms can); the owner can see through its senses as an action.";
+const CHAIN_RULE = "It acts on its own; it attacks with its reaction, for one attack its owner's Attack action forgoes; the owner can see through its senses as an action.";
+const OLD_CHAIN_RULE = "A familiar acts on its own but cannot attack; the owner can see through its senses as an action.";
+
+export function familiarNote(form: Pick<FamiliarForm, "notes" | "chainOnly">): string {
+  return `${form.notes} ${form.chainOnly ? CHAIN_RULE : PLAIN_RULE}`.trim();
+}
 
 export const isFindFamiliar = (spell: string) => textKey(spell) === "find familiar";
 
 // The kind the caster chose the familiar to be instead of a beast (SRD 5.1:
 // "a celestial, fey, or fiend (your choice)"), read off the form asked for
 // ("fey owl", the summon picker's kind and form), and the form without it;
-// the first kind when none is named.
-export function familiarKindOf(variant: string): { kind: string; form: string } {
+// null when none is named (defaultFamiliarKind).
+export function familiarKindOf(variant: string): { kind: FamiliarKind | null; form: string } {
   const said = words(variant);
-  const kind = FAMILIAR_KINDS.find((entry) => said.some((word) => textKey(word) === entry)) ?? FAMILIAR_KINDS[0];
-  return { kind, form: said.filter((word) => !FAMILIAR_KINDS.includes(textKey(word))).join(" ") };
+  const kind = FAMILIAR_KINDS.find((entry) => said.some((word) => textKey(word) === entry)) ?? null;
+  return { kind, form: said.filter((word) => !FAMILIAR_KINDS.some((entry) => entry === textKey(word))).join(" ") };
 }
 
 // What the summon picker reads for Find Familiar (GET /api/campaigns/[id]/
@@ -155,7 +180,7 @@ export function familiarCatalogue(): SummonCatalogue {
   return {
     spell: "Find Familiar",
     calls: "forms",
-    kinds: FAMILIAR_KINDS,
+    kinds: [...FAMILIAR_KINDS],
     forms: FAMILIAR_FORMS.map((entry) => ({
       name: entry.form,
       type: entry.creatureType,

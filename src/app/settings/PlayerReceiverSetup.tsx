@@ -110,7 +110,7 @@ export function PlayerReceiverSetup({ receiver, mcpUrl }: { receiver: ReceiverIn
       </div>
       {httpsServer ? null : (
         <p className="flex items-start gap-2 text-xs text-amber-200">
-          <TriangleAlert className="mt-0.5 size-3.5 shrink-0" /> {t("This page was opened at {url}, which is not HTTPS, and the receiver only talks to ODM over HTTPS. Open Settings through the server's HTTPS address, then connect again, so the receiver file names that address.", { url: mcpUrl.replace(/\/api\/mcp$/, "") })}
+          <TriangleAlert className="mt-0.5 size-3.5 shrink-0" /> {t("This page was opened at {url}, which is not HTTPS, and the receiver only talks to Open Game Master over HTTPS. Open Settings through the server's HTTPS address, then connect again, so the receiver file names that address.", { url: mcpUrl.replace(/\/api\/mcp$/, "") })}
         </p>
       )}
       {receiver.webhooksEnabled ? null : (
@@ -193,7 +193,7 @@ export function PlayerReceiverSetup({ receiver, mcpUrl }: { receiver: ReceiverIn
             </span>
           </li>
           <li className="space-y-1">
-            <span>{t("In the ODM repository on that computer, run the setup once. It asks for the token above.")}</span>
+            <span>{t("In the Open Game Master repository on that computer, run the setup once. It asks for the token above.")}</span>
             <CopyLine text={commands.setup} label={t("the setup command")} />
           </li>
           <li className="space-y-1">

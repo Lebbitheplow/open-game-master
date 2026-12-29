@@ -75,7 +75,7 @@ export type Beaten = { fallen: readonly string[]; fled: readonly string[] };
 
 const listed = (names: readonly string[]) => names.join(" and ");
 
-function beatenLine({ fallen, fled }: Beaten): string {
+export function beatenLine({ fallen, fled }: Beaten): string {
   return [...(fallen.length ? [`${listed(fallen)} fell to the party`] : []), ...(fled.length ? [`${listed(fled)} ran from it`] : [])].join(" and ");
 }
 

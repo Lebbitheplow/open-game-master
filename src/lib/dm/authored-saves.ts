@@ -19,6 +19,7 @@
 // from rollEnemySave (forced-save.ts) and applyEnemyDamage (enemy-damage.ts);
 // this module must not import either.
 
+import { castFromHiding } from "@/lib/dm/attack-marks";
 import { sideOf } from "@/lib/dm/combatant";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { getActiveEncounter, getEnemy, patchEnemyConditions, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
@@ -202,7 +203,7 @@ export function authoredEnemySave(
             notes.push(`${held.feature}: disadvantage on the save against ${holder.name}'s spell`);
           }
         } else if (effect.when === "hidden") {
-          if (mine && hasCondition(holder, "hidden")) {
+          if (mine && (hasCondition(holder, "hidden") || castFromHiding(encounter, holder.id))) {
             sources.push("disadvantage");
             notes.push(`${held.feature}: ${holder.name} is hidden from it; disadvantage on the save`);
           }

@@ -1,4 +1,4 @@
-import { isDm, isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isDm, isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { revealSecret, tellSecret, worldAnswerFor } from "@/lib/db/world-forge";
 import { loreBodyOverflow, normalizeLoreInput, type WorldLoreEntry } from "@/lib/dm/world-lore-logic";
 import { LIMITS, type Secret } from "@/lib/worldforge/model";
@@ -23,7 +23,7 @@ const tellSchema = z.object({ tell: z.union([z.literal("party"), characterIds.mi
 // written in the form before they press Reveal, and become a lore entry
 // every player reads; the secret is marked learned with the record of the
 // telling (src/lib/db/world-forge.ts revealSecret). The secret's notes, its
-// keepers and the rest of the world stay behind requireStoryAuthority.
+// keepers and the rest of the world stay behind requireGmSide.
 //
 // `characters` tells it to those player characters only: the same entry,
 // read by whoever plays them, and the party as a whole does not know yet.
@@ -36,7 +36,7 @@ const tellSchema = z.object({ tell: z.union([z.literal("party"), characterIds.mi
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string; secretId: string }> }) {
   const { campaignId, secretId } = await params;
   const t = requestT(request);
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

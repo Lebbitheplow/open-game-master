@@ -40,7 +40,10 @@ import {
   spanTokensFor,
   transcriptBudgetTokens,
 } from "@/lib/dm/chapter-summary-logic";
-import { protectedMoments, stripMilestoneBlock } from "@/lib/dm/compaction";
+import { kindOf, recordBlock, type StretchRecord } from "@/lib/dm/recap-record-logic";
+import { fightTold, stretchRecord, trueToRecord } from "@/lib/dm/recap-record";
+import { passageLines, playSince } from "@/lib/dm/story-evidence";
+import { stripMilestoneBlock } from "@/lib/dm/compaction";
 import { extractStoryText } from "@/lib/story-prompt";
 import { requestUtilityMessage } from "@/lib/dm/model";
 import { trackUtilityCall } from "@/lib/dm/call-tracker";
@@ -101,6 +104,7 @@ async function writeChapterSummary(
   seqEnd: number,
   previous: string,
   onFile: { text: string; shown: unknown[] },
+  record: StretchRecord,
 ): Promise<{ reply: string; parsed: ReturnType<typeof parseChapterJson> }> {
   const campaignId = campaign.id;
   const language = campaign.gameSettings.tableLanguage;
@@ -124,6 +128,7 @@ async function writeChapterSummary(
     previous ? `Previous chapters for continuity:\n${previous}` : "",
     onFile.text ? `Facts already on file:\n${onFile.text}` : "",
     running ? `What came before in this chapter (the running summary):\n${running}` : "",
+    recordBlock(record),
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -164,7 +169,21 @@ async function writeChapterSummary(
     { timeoutMs: arcTextTimeoutMs(), meta: { task: "chapter_summary" } },
   );
   const reply = error ? "" : String(message?.content ?? "");
-  return { reply, parsed: reply ? parseChapterJson(reply, chapter.index) : { title: `Chapter ${chapter.index}`, summary: "", highlights: [], facts: [] } };
+  if (!reply) {
+    return { reply, parsed: { title: `Chapter ${chapter.index}`, summary: "", highlights: [], facts: [] } };
+  }
+  const parsed = parseChapterJson(reply, chapter.index);
+  if (parsed.summary.trim()) {
+    const told = playSince(campaignId, chapter.seqStart, seqEnd);
+    const foes = [...new Set(record.fights.flatMap((fight) => fight.foes.map(kindOf)))];
+    const passages = passageLines(foes, told.filter((line) => line.who === "GM"), campaign, { passageChars: 500, totalChars: 5_000, perStep: 4 });
+    parsed.summary = await trueToRecord(campaign, parsed.summary, {
+      owed: record.fights,
+      sources: [context, ...told.map((line) => line.content), ...play.lines, ...listSheets(campaignId).map((sheet) => sheet.name)].join("\n"),
+      passages: passages.length ? `Passages of the play:\n${passages.join("\n")}` : "",
+    });
+  }
+  return { reply, parsed };
 }
 
 // The divider the table read when the chapter was sealed, and the same line
@@ -208,11 +227,16 @@ async function writeSummary(campaignId: string, chapterId: string) {
       console.error(`[chapter] campaign ${campaignId}: could not read the facts on file; the summary is written without them`, error);
       return { text: "", shown: [] };
     });
+    const record = stretchRecord(
+      campaignId,
+      { seq: chapter.seqStart, at: play[0]?.createdAt ?? chapter.createdAt },
+      { seq: seqEnd, at: play.at(-1)?.createdAt ?? "" },
+    );
     let reply = "";
     let parsed = { title: `Chapter ${chapter.index}`, summary: "", highlights: [] as string[], facts: [] as FactCandidate[] };
     try {
       ({ reply, parsed } = await trackUtilityCall(campaign.id, "chapter", () =>
-        writeChapterSummary(campaign, chapter, seqEnd, previousChapterLines(campaignId, chapter.index), onFile),
+        writeChapterSummary(campaign, chapter, seqEnd, previousChapterLines(campaignId, chapter.index), onFile, record),
       ));
     } catch {
       // Model unavailable; the chapter keeps its stand-in title so the
@@ -232,7 +256,7 @@ async function writeSummary(campaignId: string, chapterId: string) {
         ...parsed,
         summary: extractiveChapterSummary({
           running: stripMilestoneBlock(running),
-          milestones: protectedMoments(campaignId, chapter.seqStart, seqEnd, 8).map((line) => line.replace(/^- /, "")),
+          milestones: [...record.fights.map((fight) => fightTold(campaign, fight)), ...record.deeds],
           lastNarration,
         }),
       };

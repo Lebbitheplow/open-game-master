@@ -179,6 +179,10 @@ export async function stageScenario(scenario) {
     } else {
       kit.giveTurn(actor.id);
     }
+    if (scenario.offBoard) {
+      const { getDatabase } = await import("../../src/lib/db/core.ts");
+      getDatabase().prepare("DELETE FROM battle_maps WHERE encounter_id = ?").run(world.encounter().id);
+    }
   }
   if (scenario.equipped) {
     world.patch(actor.id, {

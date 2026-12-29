@@ -116,6 +116,42 @@ function saidUnlit(place: PlaceRead | null | undefined, language?: TableLanguage
   return language === "english" && Boolean(place) && (ENGLISH_LEFT_DARK.test(place?.name ?? "") || ENGLISH_UNLIT.test(place?.description ?? ""));
 }
 
+// What the end of a place's name says it is, where its sound says otherwise:
+// a keep's yard has the keep's sound and no roof, and the top of a ridge
+// climbed out of a cave is the open sky (full arc run 2026-12-28, #30).
+const ENGLISH_OPEN_AIR_HEAD =
+  /\b(?:(?:[a-z]+)?yard|bailey|ridge|(?:ridge|hill|mountain|cliff)[ -]?top|summit|battlements?|ramparts?|parapet|roof(?:[ -]?top)?|terrace|overlook|clearing)$/i;
+// Where a name stops naming the place and begins to say where it lies.
+const ENGLISH_NAME_TAIL = /(?:\s*[,(]|\s+(?:of|above|over|at|on|by|near|outside|in|behind|before|beyond|between|east|west|north|south)\b).*$/i;
+// Under a cave's or a dungeon's sound only the plainest of them: a terrace or
+// a clearing of the deep is still the deep.
+const ENGLISH_UNDER_THE_SKY = /\b(?:(?:ridge|hill|mountain|cliff)[ -]?top|summit|battlements?|ramparts?|roof[ -]?top|courtyard|graveyard|churchyard)$/i;
+// And rooms with ground over them, under a sound of the open (ruins) or none
+// (arcane): "The Passage Under the Lamp", "A buried amphitheater of glass",
+// "Beneath the waystation's floor, ...". A camp under a cliff is no room, and
+// a layout that only mentions what lies beneath it opens on something else.
+const ENGLISH_ROOM_BELOW = /\b(?:chambers?|halls?|rooms?|passages?|corridors?|galler(?:y|ies)|sanctums?|stairs?)\s+(?:beneath|under|underneath|below)\b/i;
+const ENGLISH_BURIED =
+  /^\s*(?:(?:an?|the)\s+(?:\w+\s+){0,2}?(?:buried|underground|subterranean)\s+(?:\w+\s+){0,2}?(?:chamber|hall|room|passage|gallery|sanctum|amphitheat(?:er|re)|temple|library|city)\b|(?:deep\s+|far\s+)?(?:beneath|under|underneath|below)\s+[^.,:;]*\b(?:floors?|floorboards|ground|surface|streets?|foundations?)\s*,)/i;
+
+function openAirByName(name: string, underground: boolean): boolean {
+  const head = name.replace(ENGLISH_NAME_TAIL, "").trim();
+  return !/\b(?:beneath|under|underneath|below|buried)\b/i.test(name) && (underground ? ENGLISH_UNDER_THE_SKY : ENGLISH_OPEN_AIR_HEAD).test(head);
+}
+
+// Lights that burn in a place by its own layout, sentence by sentence, a
+// sentence that takes them back passed over ("its lantern long out").
+const LAMPS = "lamps?|lanterns?|torch(?:es)?|candles?|braziers?|sconces?|fires?|flames?|coals|jars|crystals?|runes?";
+const ENGLISH_LIT = new RegExp(
+  `\\blit (?:\\w+ ){0,2}(?:by|with)\\b|\\b(?:${LAMPS})\\b[^.;]{0,30}\\b(?:burns?|burning|glows?|glowing|flickers?|flickering|gutters?|guttering)\\b|\\b(?:burning|glowing|flickering|lit)\\s+(?:\\w+\\s+)?(?:${LAMPS})\\b|\\b(?:lines?|pillars?|pools?) of (?:\\w+ )?(?:lamp|fire|candle|torch)-?light\\b`,
+  "i",
+);
+const ENGLISH_LIT_DENIED = /\b(?:no|not|never|nothing|none|out|cold|dead|unlit|extinguished|once|if|would)\b/i;
+
+function saidLit(place: PlaceRead | null | undefined, language?: TableLanguage): boolean {
+  return language === "english" && (place?.description ?? "").split(/(?<=[.!?;])\s+/).some((sentence) => ENGLISH_LIT.test(sentence) && !ENGLISH_LIT_DENIED.test(sentence));
+}
+
 // The place off the board, as its scene, its prepared map and (at an English
 // table) its words settle it. No location recorded: the party is taken to be
 // under the sky. Null where nothing settles it.
@@ -125,6 +161,15 @@ export function placeKindOf(place: PlaceRead | null | undefined, language?: Tabl
   if (!place || place.outdoors === true) {
     return "outdoors";
   }
+  const byScene = place.scene ? PLACE_KIND_OF_SCENE[place.scene] ?? null : null;
+  if (language === "english" && place.outdoors !== false) {
+    if (openAirByName(place.name ?? "", byScene === "underground")) {
+      return "outdoors";
+    }
+    if (byScene !== "indoors" && (ENGLISH_ROOM_BELOW.test(place.name ?? "") || ENGLISH_BURIED.test(place.description ?? ""))) {
+      return "underground";
+    }
+  }
   // A bed that is no scene (a sound picked for the place, "wind", "night")
   // has no row, and settles nothing.
   const words = language === "english" ? (englishPlaceKind(place.name ?? "") ?? englishPlaceKind(place.description ?? "")) : null;
@@ -132,7 +177,7 @@ export function placeKindOf(place: PlaceRead | null | undefined, language?: Tabl
   // building or a cellar; the layout is not asked, since a street's names its
   // houses.
   const named = language === "english" && place.scene && SETTLED_SCENES.has(place.scene) ? englishPlaceKind(place.name ?? "") : null;
-  return (named === "outdoors" ? null : named) ?? (place.scene ? PLACE_KIND_OF_SCENE[place.scene] : null) ?? words ?? (place.outdoors === false ? "indoors" : null);
+  return (named === "outdoors" ? null : named) ?? byScene ?? words ?? (place.outdoors === false ? "indoors" : null);
 }
 
 // The light off the board. A light the DM names wins; then the place: an
@@ -152,7 +197,8 @@ export function offBoardLight(input: {
   }
   const kind = placeKindOf(input.place, input.language);
   if (kind === "underground") {
-    return "dark";
+    // Jars that burn blue on every wall are light enough to see by, dimly.
+    return saidLit(input.place, input.language) ? "dim" : "dark";
   }
   if (kind === "indoors") {
     // Where people live or work it is lit, unless the place says otherwise.
@@ -218,6 +264,22 @@ export function lightHangsOnSense(light: Light | null | undefined, skill: string
     return skill === "perception" || skill === "investigation";
   }
   return light === "dim" && skill === "perception" && !spared;
+}
+
+// The sense a check is made by when the call names none and the light decides
+// it (lightHangsOnSense). It was sent back to be named, six times in one
+// campaign, for a question the light answers by itself (arc run 2026-12-28,
+// #76): in dim light the roller looks, with the disadvantage that costs; in
+// darkness they see nothing, and hear and feel their way.
+export function senseInLight(light: Light | null | undefined): "sight" | "hearing" {
+  return light === "dark" ? "hearing" : "sight";
+}
+
+// What the answer says of the sense taken for the call.
+export function senseTaken(name: string, light: Light | null | undefined): string {
+  return light === "dark"
+    ? `${name} stands in darkness and sees nothing there, so this was rolled by hearing and touch: tell only what can be heard, felt or smelled. If what they look at is lit, send the check with by 'sight' and seenIn.`
+    : `${name} stands in dim light, so this was rolled by sight, at disadvantage. By ear, send by 'hearing'.`;
 }
 
 // The march's own penalty to every passive Perception, by sight or by ear

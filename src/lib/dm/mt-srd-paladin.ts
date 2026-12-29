@@ -40,7 +40,8 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { holdsFeature } from "@/lib/srd/trait-rules";
 
-type SpendArgs = { variant?: string; amount?: number; targetCharacterId?: string };
+// `onNpc`: someone with no sheet the touch lands on (feature-on-npc.ts).
+type SpendArgs = { variant?: string; amount?: number; targetCharacterId?: string; onNpc?: string };
 
 const holds = (conditions: readonly string[], name: string) => conditions.some((entry) => isConditionNamed(entry, name));
 
@@ -107,9 +108,14 @@ export function layOnHandsCure(campaign: Campaign, stale: CharacterSheet, args: 
   if (!sheet.resources?.lay_on_hands) {
     return { error: `${sheet.name} has no Lay on Hands (a paladin's feature).`, refused: "rules" };
   }
+  // Nothing of theirs is on record to read: each five points ends one poison
+  // or disease the story gave them.
+  if (args.onNpc) {
+    return payForCures(campaign, sheet, args.amount ?? 5, null, () => `${sheet.name}'s touch reaches ${args.onNpc}: one disease or poison ended for each 5 points spent.`);
+  }
   const target = args.targetCharacterId ? getSheetById(args.targetCharacterId) : sheet;
   if (!target || target.deathSaves?.dead) {
-    return { error: "Lay on Hands needs a living creature to touch: pass targetCharacterId. Nothing was spent.", retry: true };
+    return { error: "Lay on Hands needs a living creature to touch: pass targetCharacterId, or the name of someone with no sheet in it. Nothing was spent.", retry: true };
   }
   const beyond = targetReachProblem(campaign.id, { id: "lay_on_hands", displayName: "Lay on Hands" }, sheet, target);
   if (beyond) {
@@ -135,11 +141,21 @@ export function layOnHandsCure(campaign: Campaign, stale: CharacterSheet, args: 
   if (!cures.length) {
     return { error: `${target.name} carries no ${both ? "disease or poison" : wantsPoison ? "poison" : "disease"} for Lay on Hands to end. Nothing was spent.`, refused: "rules" };
   }
-  const amount = args.amount ?? 5;
+  return payForCures(campaign, sheet, args.amount ?? 5, cures.length, (count) => {
+    const done = cures.slice(0, count);
+    dropConditions(campaign.id, target.id, done.flatMap((entry) => entry.conditions));
+    publishSheet(campaign, target.id);
+    return `${sheet.name}'s touch ends ${done.map((entry) => entry.what).join(" and ")} on ${target.name}: no longer ${done.flatMap((entry) => entry.conditions).join(", ")}. 5 points of the pool for each.`;
+  });
+}
+
+// The points and the action the cures cost, charged once both can be paid;
+// `most` is how many there are to end, null where nobody's record says.
+function payForCures(campaign: Campaign, sheet: CharacterSheet, amount: number, most: number | null, apply: (count: number) => string): ToolResult {
   if (amount < 5 || amount % 5 !== 0) {
     return { error: `Each disease cured or poison neutralized takes 5 points of the pool; ${amount} is not a number of fives. Nothing was spent.`, retry: true };
   }
-  const count = Math.min(cures.length, amount / 5);
+  const count = Math.min(most ?? amount / 5, amount / 5);
   const cost = count * 5;
   if (poolLeft(sheet, "lay_on_hands") < cost) {
     return { error: `${sheet.name} has ${poolLeft(sheet, "lay_on_hands")} points of Lay on Hands left and this takes ${cost}. Nothing was spent.`, refused: "rules" };
@@ -148,11 +164,9 @@ export function layOnHandsCure(campaign: Campaign, stale: CharacterSheet, args: 
   if ("error" in price) {
     return toolError(price);
   }
-  const done = cures.slice(0, count);
   spendPool(campaign, sheet, "lay_on_hands", cost, "Lay on Hands");
-  dropConditions(campaign.id, target.id, done.flatMap((entry) => entry.conditions));
+  const applied = apply(count);
   price.commit();
-  publishSheet(campaign, target.id);
   publishSheet(campaign, sheet.id);
   return {
     ok: true,
@@ -160,7 +174,7 @@ export function layOnHandsCure(campaign: Campaign, stale: CharacterSheet, args: 
     spent: cost,
     left: `${poolLeft(getSheetById(sheet.id) ?? sheet, "lay_on_hands")}/${sheet.resources.lay_on_hands.max}`,
     cost: "their action",
-    applied: `${sheet.name}'s touch ends ${done.map((entry) => entry.what).join(" and ")} on ${target.name}: no longer ${done.flatMap((entry) => entry.conditions).join(", ")}. 5 points of the pool for each.`,
+    applied,
   };
 }
 

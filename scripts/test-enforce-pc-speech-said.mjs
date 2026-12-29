@@ -188,6 +188,17 @@ await test("English tags: a line that closes on a comma runs on into its tag", a
   // A tag that names someone else, or carries the story, cuts nothing.
   const other = 'Sera waits. "We\'ll take the job," the merchant says to Sera. He beams.';
   assert.equal(cut(other, "We'll take the job"), other);
+  // One line its tag splits goes whole: cut by its halves, the first stayed
+  // behind alone (issue 1686). A half its player did say keeps all of it.
+  const halves = 'The courier swallows. "Talk," Sera says quietly, "and you walk away. Scream, and you don\'t." His hands come up.';
+  const both = new Set(["Talk,", "and you walk away. Scream, and you don't."]);
+  for (const half of both) {
+    const found = pcLineCuts(halves, half, ["Sera"], both);
+    assert.deepEqual(found?.pieces, [], half);
+    assert.equal(`${halves.slice(0, found.from)}${halves.slice(found.to)}`, "The courier swallows.  His hands come up.");
+  }
+  assert.equal(pcLineCuts(halves, "Talk,", ["Sera"], new Set(["Talk,"])), null);
+  assert.equal(pcLineCuts(halves.replace("Sera says", "the guard says"), "Talk,", ["Sera"], both), null);
   const blow = '"For the Dawn!" cries Sera, and her mace takes the goblin in the shoulder. It reels.';
   assert.equal(cut(blow, "For the Dawn!"), blow);
 });

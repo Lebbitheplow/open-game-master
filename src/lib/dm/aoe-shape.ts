@@ -9,6 +9,7 @@
 // On the battle map only: a fight with no board is theatre of the mind, and
 // the DM's word places the area there.
 
+import { isPetToken } from "@/lib/battlemap/pet-ref";
 import { cubesReach } from "@/lib/battlemap/area-cubes";
 import { getEnemy } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, listStandings } from "@/lib/db/battle-maps";
@@ -91,14 +92,21 @@ export function placementCells(map: { terrain: string; width: number; height: nu
 // Feet from the nearest square a caster fills to a point (SRD 5.1, Range), as
 // every other range on the board is measured. From a Large caster's top-left
 // square a point 60 feet from its side read 65 and was refused.
-function feetFromCaster(caster: Pick<BattleToken, "x" | "y" | "kind" | "refId">, at: XY): number {
+export function feetFromCaster(caster: Pick<BattleToken, "x" | "y" | "kind" | "refId">, at: XY): number {
   return footprintDistance(caster, tokenFootprint(caster), at, 1) * FEET_PER_TILE;
 }
 
-const beyondRange = (label: string, at: XY, rangeFeet: number, casterName: string): ToolError => ({
+export const beyondRange = (label: string, at: XY, rangeFeet: number, casterName: string): ToolError => ({
   error: `${label}'s point of origin (${at.x}, ${at.y}) is beyond its ${rangeFeet}-foot range from ${casterName}. Nothing was spent.`,
   retry: true,
 });
+
+// The squares a burst centred near this one still reaches it from: the square
+// itself, and the edges and corners of the box its radius draws.
+function centresNear(at: XY, reach: number): XY[] {
+  const steps = [0, -reach, reach, -Math.floor(reach / 2), Math.floor(reach / 2)];
+  return steps.flatMap((dy) => steps.map((dx) => ({ x: at.x + dx, y: at.y + dy })));
+}
 
 // Null when one placement of the area holds everyone named (or there is no
 // board to judge on); the refusal otherwise.
@@ -157,6 +165,26 @@ export function areaProblem(input: {
     return held
       ? null
       : { error: `${input.label}'s ${input.area.cubes} cubes of ${input.area.feet} feet, each touching the next, cannot reach ${placed.map((creature) => creature.name).join(", ")}${run ? " from the first square to the second" : ""}. Name fewer creatures, or ones closer together. Nothing was spent.`, retry: true };
+  }
+  // Meteor Swarm: every creature named inside one of its bursts, each burst
+  // laid where it takes in the most of those still left.
+  if (input.area.bursts && !input.area.self) {
+    let left = placed;
+    for (let burst = 0; burst < input.area.bursts && left.length; burst += 1) {
+      let most: typeof placed = [];
+      const centres = burst === 0 && input.at ? [input.at] : left.map((creature) => creature.at);
+      for (const centre of centres.flatMap((at) => (burst === 0 && input.at ? [at] : centresNear(at, reach)))) {
+        if (centre.x < 0 || centre.y < 0 || centre.x >= map.width || centre.y >= map.height || (caster && input.rangeFeet !== null && feetFromCaster(caster, centre) > input.rangeFeet)) continue;
+        const cells = new Set(placementCells(map, input.area, casterSpace, centre, centre));
+        const held = left.filter((creature) => creature.cells.some((cell) => cells.has(cell)));
+        if (held.length > most.length) most = held;
+        if (most.length === left.length) break;
+      }
+      left = left.filter((creature) => !most.includes(creature));
+    }
+    return left.length
+      ? { error: `${input.label}'s ${input.area.bursts} bursts of ${input.area.feet} feet cannot reach ${left.map((creature) => creature.name).join(", ")} as well. Name fewer creatures, or ones closer together. Nothing was spent.`, retry: true }
+      : null;
   }
   const directions = (origin: XY): XY[] => {
     if (input.toward) return [input.toward];
@@ -225,7 +253,7 @@ export function creaturesInBlast(input: {
   rangeFeet: number | null;
   at?: XY;
   toward?: XY;
-}): { enemyIds: string[]; characterIds: string[]; echoes: string[] } | ToolError | null {
+}): Standing | ToolError | null {
   const map = getBattleMapForEncounter(input.encounterId);
   if (!map) {
     return null;
@@ -252,6 +280,10 @@ export function creaturesInBlast(input: {
   });
 }
 
+// `petRefs`: the pets standing there, by their board refs (pet-ref.ts); one
+// its owner rides is on the owner's token, and has no entry of its own.
+export type Standing = { enemyIds: string[]; characterIds: string[]; petRefs: string[]; echoes: string[] };
+
 // The creatures with a square among `cells`: an enemy by every square of
 // its size, a character by its own.
 export function standingIn(
@@ -259,9 +291,10 @@ export function standingIn(
   tokens: ReturnType<typeof listStandings>,
   cells: ReadonlySet<number>,
   options: { skip: string | null; spareParty: boolean },
-): { enemyIds: string[]; characterIds: string[]; echoes: string[] } {
+): Standing {
   const enemyIds: string[] = [];
   const characterIds: string[] = [];
+  const petRefs: string[] = [];
   // An Echo Knight's echo in the area: no creature, but it makes the save
   // with its knight's bonus (mt-fb-echo.ts echoAreaSave).
   const echoes: string[] = [];
@@ -284,9 +317,11 @@ export function standingIn(
       if (covered) enemyIds.push(enemy.id);
     } else if (token.kind === "pc" && !options.spareParty && footprintTiles({ x: token.x, y: token.y }, tokenFootprint(token)).some((cell) => cells.has(tileIndex(width, cell.x, cell.y)))) {
       characterIds.push(token.refId);
+    } else if (isPetToken(token) && !options.spareParty && footprintTiles({ x: token.x, y: token.y }, tokenFootprint(token)).some((cell) => cells.has(tileIndex(width, cell.x, cell.y)))) {
+      petRefs.push(token.refId);
     }
   }
-  return { enemyIds, characterIds, echoes };
+  return { enemyIds, characterIds, petRefs, echoes };
 }
 
 // Who a lasting area catches as it appears when its text prints no burst to
@@ -306,7 +341,7 @@ export function creaturesInLaidZone(input: {
   slotLevel?: number | null;
   at?: XY;
   toward?: XY;
-}): { enemyIds: string[]; characterIds: string[] } | ToolError | null {
+}): Standing | ToolError | null {
   const row = zoneRowFor(input.spell);
   const map = row?.catchesWhenLaid ? getBattleMapForEncounter(input.encounterId) : null;
   if (!row || !map) {

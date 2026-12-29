@@ -663,4 +663,42 @@ await test("A companion the storyteller plays is left as it was: no marks, no gu
   assert.ok(world.sheet(made.id).equipment.every((item) => item.equipped === undefined && !item.heldGuess));
 });
 
+await test("Picking up what the story laid there is sent to grant_item; a thing on the server's own list never is (issue 1690)", async () => {
+  await kit.endFight();
+  world.patch(fighter.id, { equipment: GEAR() });
+  const looted = await handle({ action: "pick_up", item: "Morningstar" });
+  assert.equal(looted.retry, true);
+  assert.match(looted.error, /If the story has already put it here for the taking.*grant_item gives it to them/);
+  // Dropped at another place: known, out of reach, and not to be made twice.
+  await freshFight();
+  assert.equal((await handle({ action: "drop", item: "Handaxe" })).ok, true);
+  await kit.endFight();
+  await world.invoke("move_party", { name: "The Far Shore", layoutDescription: "Shingle and gulls." });
+  const left = await handle({ action: "pick_up", item: "Handaxe" });
+  assert.equal(left.ok, false);
+  assert.doesNotMatch(left.error, /grant_item/);
+});
+
+await test("The AI's pick-up of what the GM's own words laid there puts it in the pack, once; what only the player named is refused (issue 1690)", async () => {
+  await kit.endFight();
+  world.patch(fighter.id, { equipment: GEAR() });
+  const { aiEngine } = await import("./lib/enforce-narrator.mjs");
+  const ai = await aiEngine(world);
+  const pick = async (item) => {
+    world.say("player", `I pick up the ${item} and keep it.`, world.sheet(fighter.id));
+    ai.fresh();
+    const outcome = await ai.invoke("handle_item", { characterId: fighter.id, action: "pick_up", item });
+    return outcome.result ?? outcome;
+  };
+  assert.match((await pick("Greatsword")).error, /Nothing called "Greatsword"/);
+  assert.equal(row(fighter, "Greatsword"), undefined, "the player's word alone lays nothing there");
+  world.say("dm", "The raiders are gone. The one who fell lies in the mud, a plain longsword beside his open hand.");
+  const taken = await pick("longsword");
+  assert.equal(taken.ok, true, JSON.stringify(taken));
+  const held = () => world.sheet(fighter.id).equipment.filter((item) => /longsword/i.test(item.name)).reduce((sum, item) => sum + item.qty, 0);
+  assert.equal(held(), 2, "a second beside their own");
+  assert.equal((await pick("longsword")).ok, false, "the one the story laid there is taken");
+  assert.equal(held(), 2);
+});
+
 finish();

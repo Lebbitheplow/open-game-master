@@ -500,6 +500,9 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
   border-color: rgba(212, 171, 58, 0.85);
   box-shadow: 0 0 14px rgba(212, 171, 58, 0.28);
 }
+/* A chosen key is dark metal by day too, so the name and the state on it take
+   the key's own ink: the day greys they wear unchosen cannot be read there. */
+.hand-target[aria-pressed="true"] > span { color: inherit; }
 
 /* ---- a short window: a laptop at 768 px, or the apps, whose own top bar
    takes 92 px of the height ---- */

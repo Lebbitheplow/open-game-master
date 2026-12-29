@@ -96,8 +96,8 @@ export function populateSettlement(campaign: Campaign, location: CampaignLocatio
     seed: options.seed ?? seedFromText(`${campaign.id}|${seat.name}`),
     // Nobody new takes a name the table already has: a hero's, anyone's on
     // the cast, or one the story plans.
+    heroes: listSheets(campaign.id).map((sheet) => sheet.name),
     taken: [
-      ...listSheets(campaign.id).map((sheet) => sheet.name),
       ...listNpcs(campaign.id).flatMap((npc) => [npc.name, ...npc.aliases]),
       ...(campaign.storyArc?.cast ?? []).map((entry) => entry.name),
     ],
@@ -122,7 +122,7 @@ export function populateSettlement(campaign: Campaign, location: CampaignLocatio
       locationId: seat.id,
       locationName: seat.name,
       keeperNpcId: keeper?.id ?? "",
-      stock: stockFromPool(stockPool(shop.kind, campaign.gameSettings.levelUp), shop.size),
+      stock: stockFromPool(stockPool(shop.kind, campaign.gameSettings.levelUp, shop.name), shop.size),
       markup: SIZE_MARKUP[shop.size],
       restockedAt: instant,
     });

@@ -467,7 +467,7 @@
     "coldSeconds": 180.6,
     "peakGb": 34.6,
     "verdict": "fails",
-    "notes": "Ideogram's built-in safety filter returned its 'Image blocked by safety filter' card for every ODM prompt, plain text or wrapped in its JSON caption format (Ideogram documents a high false-positive rate). Over four minutes per blocked card."
+    "notes": "Ideogram's built-in safety filter returned its 'Image blocked by safety filter' card for every Open Game Master prompt, plain text or wrapped in its JSON caption format (Ideogram documents a high false-positive rate). Over four minutes per blocked card."
   },
   {
     "model": "kandinsky5_lite",
@@ -673,7 +673,7 @@
     "coldSeconds": 124.8,
     "peakGb": 18.2,
     "verdict": "works",
-    "notes": "Despite its anime training, a clean cartoon-game look on ODM's prompts with a decent forge, but two minutes a picture; the owlbear is an owl and portraits are plain."
+    "notes": "Despite its anime training, a clean cartoon-game look on Open Game Master's prompts with a decent forge, but two minutes a picture; the owlbear is an owl and portraits are plain."
   },
   {
     "model": "newbie",
@@ -942,7 +942,7 @@
     "coldSeconds": 41.3,
     "peakGb": 12.3,
     "verdict": "works",
-    "notes": "ODM's default CyberRealistic XL: dwarves come out human and the owlbear as an owl."
+    "notes": "Open Game Master's default CyberRealistic XL: dwarves come out human and the owlbear as an owl."
   },
   {
     "model": "sdxl_lightning",

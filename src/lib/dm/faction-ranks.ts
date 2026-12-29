@@ -1,11 +1,9 @@
 import { getCampaignById, setStoryArc, type Campaign } from "@/lib/db/campaigns";
 import { deleteEffect, insertEffect, listEffects } from "@/lib/db/active-effects";
 import { getFaction, listFactions } from "@/lib/db/factions";
-import { insertItemProposal } from "@/lib/db/item-proposals";
 import { getParty, setParty } from "@/lib/db/party";
 import { upsertPrepCards } from "@/lib/db/prep-cards";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
-import { allocateSeq } from "@/lib/db/campaigns";
 import { nowIso } from "@/lib/db/core";
 import { addPlannedEvents } from "@/lib/dm/arc-logic";
 import { tableNote } from "@/lib/dm/between-io";
@@ -23,11 +21,9 @@ import {
   type FactionRank,
   type RankItem,
 } from "@/lib/dm/faction-ranks-logic";
-import { applyDmMutation } from "@/lib/dm/mutations";
 import { currentTurnId } from "@/lib/dm/job-control";
-import { shouldProposeItemChange } from "@/lib/dm/proposal-logic";
-import { publicItemProposal } from "@/lib/dm/proposal-view";
-import { publishEphemeral, publishPersisted } from "@/lib/events";
+import { giveFromServer } from "@/lib/dm/server-gift";
+import { publishEphemeral } from "@/lib/events";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { standingWith } from "@/lib/dm/faction-standing";
 
@@ -136,32 +132,21 @@ function giveGift(campaign: Campaign, faction: Faction, rank: FactionRank, sheet
   // not.
   const deity = faction.kind === "deity";
   const reason = deity ? "A gift" : `${faction.name}: ${rank.name}`;
-  const args = { characterId: sheet.id, item: gift.name, qty: 1, ...(gift.srdName ? { srdName: gift.srdName } : {}), reason };
-  const turnId = currentTurnId();
-  if (shouldProposeItemChange(campaign.gameSettings.inventoryApprovals, "grant_item", sheet)) {
-    const proposal = insertItemProposal({
-      campaignId: campaign.id,
-      turnId,
-      characterId: sheet.id,
-      userId: sheet.userId,
-      toolName: "grant_item",
-      argsJson: JSON.stringify(args),
-      summary: `Give ${gift.name} to ${sheet.name}`,
-      reason,
-      seq: allocateSeq(campaign.id),
-      ownerOnly: deity,
-    });
-    publishPersisted(campaign.id, "item_proposal_added", { proposal: publicItemProposal(proposal) });
+  const outcome = giveFromServer(
+    campaign,
+    sheet,
+    { toolName: "grant_item", args: { item: gift.name, qty: 1, ...(gift.srdName ? { srdName: gift.srdName } : {}) }, summary: `Give ${gift.name} to ${sheet.name}`, reason },
+    { turnId: currentTurnId(), ownerOnly: deity },
+  );
+  if (outcome === "offered") {
     return `${gift.name} is offered to ${sheet.name} as ${rank.name}'s gift; their player accepts it on their screen.`;
   }
-  const sheets = listSheets(campaign.id);
-  const { result } = applyDmMutation(campaign, turnId ?? "", "grant_item", JSON.stringify(args), sheets, new Map(sheets.map((entry) => [entry.id, entry])));
-  if ("error" in result) {
+  if (outcome !== "given") {
     // Given back to the book so the GM may grant it by hand once the pack has
     // room: an item a full pack refused was never given.
     const fresh = getParty(campaign.id);
     setParty(campaign.id, { ...fresh, rankGifts: fresh.rankGifts.filter((entry) => entry !== key) });
-    return `${gift.name}, ${rank.name}'s gift, could not go to ${sheet.name}: ${String(result.error)}`;
+    return `${gift.name}, ${rank.name}'s gift, could not go to ${sheet.name}: ${outcome.error}`;
   }
   return `${sheet.name} receives ${gift.name} as ${rank.name}'s gift.`;
 }

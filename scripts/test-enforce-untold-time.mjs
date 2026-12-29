@@ -9,6 +9,8 @@
 //     claims reader;
 //   - sent once only, never asked of a reply that passes time, nor of the
 //     waking from a rest the clock has not moved on from;
+//   - far more time told than the clock passed this turn is sent back once,
+//     naming both (time-short-logic.ts);
 //   - a reroll's take and a continuation, told with no tools, lose the rest
 //     or the hours they tell over a turn that moved no clock.
 import assert from "node:assert/strict";
@@ -19,6 +21,7 @@ import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 const { test, finish } = suite("test-enforce-untold-time");
 const { getClock } = await import("../src/lib/db/clock.ts");
 const { untoldTimePrompt } = await import("../src/lib/dm/engine-boundary.ts");
+const { timeShortPrompt, toldPastClock } = await import("../src/lib/dm/time-short-logic.ts");
 const { runRenarrate } = await import("../src/lib/dm/renarrate.ts");
 const { runContinueScene } = await import("../src/lib/dm/continue-scene.ts");
 
@@ -97,8 +100,9 @@ await test("Not rested after all: told again without the rest, the clock stays w
   assert.ok(dm?.content.includes(retold), `the retelling did not stand: ${dm?.content}`);
 });
 
-await test("Sent back once only: a retelling that still lets the hours pass is not read for them again, and stands.", async () => {
+await test("Sent back once only: a retelling that still lets the hours pass stands, and the server passes them on the clock.", async () => {
   await later();
+  const before = now();
   const retold = "By nightfall the shelves are bare.";
   model.script([reply({ text: "The afternoon wears on as you search." }), reply({ text: retold })]);
   model.claims([
@@ -107,7 +111,8 @@ await test("Sent back once only: a retelling that still lets the hours pass is n
   ]);
   const dm = await model.turn(world, SEARCH, mira.id, mira.userId);
   assert.equal(model.served(), 2, "the model was sent back twice");
-  assert.equal(askedClock().length, 1, "the retelling was read for the time again");
+  assert.equal(askedClock().length, 2, "the retelling was not read for the time it still tells");
+  assert.ok(now() - before >= 6 * 60, `the story told six hours and the clock moved ${now() - before} minutes`);
   assert.ok(dm?.content.includes(retold), `the second telling did not stand: ${dm?.content}`);
 });
 
@@ -117,6 +122,61 @@ await test("A reply that passes the time is never read for it: its hours are the
   model.claims([]);
   await model.turn(world, SEARCH, mira.id, mira.userId);
   assert.equal(askedClock().length, 0, `a reply that passed time was read for it: ${askedClock().join("\n---\n")}`);
+});
+
+// Three days on the salt road were told over a turn whose tools had passed
+// nine hours, and nothing compared the two (full arc run 2026-12-28, #29).
+const askedHours = () => asked().filter((content) => /^Ask: [^\n]*\belapsed\b/.test(content) && !/^Ask: [^\n]*\brested\b/.test(content));
+
+await test("Far more time told than the clock passed is sent back once, with both amounts, and the days are walked.", async () => {
+  await later();
+  await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
+  const before = now();
+  const quote = "Three days the road runs east";
+  model.script([
+    reply({ calls: [call("pass_time", { amount: 9, unit: "hours" })] }),
+    reply({ text: `${quote}, and on the third evening the cistern stands black against the salt.` }),
+    reply({ calls: [call("travel", { days: 3 })] }),
+    reply({ text: "On the third evening the cistern stands black against the salt." }),
+  ]);
+  model.claims([{ for: quote, claims: [elapsed(quote, 72)] }]);
+  const dm = await model.turn(world, "We walk east to the cistern, three days.", mira.id, mira.userId);
+  assert.ok(askedHours().length >= 1, `the telling was not read for its hours: ${asked().join("\n---\n")}`);
+  const sent = model.requests[2].messages.map((message) => String(message.content ?? "")).findLast((content) => content.startsWith("[System]")) ?? "";
+  assert.equal(sent, timeShortPrompt({ quote, hours: 72, passed: 540 }));
+  assert.match(sent, /about 3 days pass \("Three days the road runs east"\), but the clock moved 9 hours this turn/);
+  assert.match(sent, /make up the rest of it, about 2 days 15 hours: travel with days/);
+  assert.ok(now() - before > 48 * 60, `the days were not walked: ${now() - before} minutes`);
+  assert.ok(dm?.content.includes("On the third evening"), dm?.content);
+  assert.equal((dm?.content.match(/third evening/g) ?? []).length, 1, `told twice: ${dm?.content}`);
+});
+
+await test("A telling near enough the clock's own hours stands, and so does the second telling of a wide one.", async () => {
+  await later();
+  for (const [hours, words] of [[12, "By the next morning the ink is dry"], [4, "The afternoon goes in dust"]]) {
+    model.script([reply({ calls: [call("pass_time", { amount: 5, unit: "hours" })] }), reply({ text: `${words}.` })]);
+    model.claims([{ for: words, claims: [elapsed(words, hours)] }]);
+    const dm = await model.turn(world, SEARCH, mira.id, mira.userId);
+    assert.equal(model.served(), 2, `${hours} hours told over 5 was sent back`);
+    assert.ok(dm?.content.includes(words), dm?.content);
+  }
+  const wide = "A week goes by in the stacks";
+  model.script([reply({ calls: [call("pass_time", { amount: 5, unit: "hours" })] }), reply({ text: `${wide}.` }), reply({ text: `${wide}, and the ledger is found.` })]);
+  model.claims([{ for: wide, claims: [elapsed(wide, 168)] }]);
+  await model.turn(world, SEARCH, mira.id, mira.userId);
+  assert.equal(model.served(), 3, "sent back more than once");
+});
+
+test("What counts as far more: days over less than two thirds of them, hours over less than a quarter and three hours short", () => {
+  const short = (hours, passed) => toldPastClock([elapsed("then", hours)], passed) !== null;
+  for (const [hours, passed] of [[72, 540], [48, 480], [168, 1440], [36, 480], [12, 60], [8, 60]]) {
+    assert.equal(short(hours, passed), true, `${hours} h told over ${passed} min`);
+  }
+  for (const [hours, passed] of [[72, 2880], [48, 1920], [12, 300], [8, 480], [3, 60], [1, 60], [24, 540]]) {
+    assert.equal(short(hours, passed), false, `${hours} h told over ${passed} min`);
+  }
+  assert.equal(toldPastClock([], 60), null);
+  assert.equal(toldPastClock([rested("sleep")], 60), null, "a rest is take_rest's");
 });
 
 await test("A reroll's take has no tools: a rest it tells over a turn that moved no clock is cut.", async () => {

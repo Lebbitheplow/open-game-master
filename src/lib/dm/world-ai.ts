@@ -18,6 +18,8 @@ import { findQuote } from "@/lib/worldforge/session-proposals-logic";
 import type { FoundRow } from "@/lib/worldforge/forge-reading";
 import { canonAdmits } from "@/lib/worldforge/canon";
 import { askMessages, askPassages, citedPassages, type AskOmitted, type AskPassage } from "@/lib/worldforge/ask";
+import { buildMessages } from "@/lib/worldforge/ask-build";
+import { splitSuggestions } from "@/lib/worldforge/ask-words";
 import { mentionSegments } from "@/lib/worldforge/text";
 import { parseRef, typeFor } from "@/lib/worldforge/model";
 import { recordsChanged } from "@/lib/workshop/record-events";
@@ -133,17 +135,26 @@ export async function forgeFromInterview(campaign: Campaign, topic: string, turn
 // matches left out for space. `refs` are the entries the answer names or
 // cites. Only the DM asks (the route needs story authority), and what is
 // read is the world the DM already sees.
-export type AskAnswer = { answer: string; refs: string[]; sources: AskPassage[]; read: AskPassage[]; omitted: AskOmitted };
+//
+// `build`: help with building (src/lib/worldforge/ask-build.ts). The same
+// passages are read; the answer then ends in suggestions, which are sent
+// apart as `suggested` and are no part of `answer`. A source is a passage
+// the answer cites for what the world holds, never one a suggestion names.
+// Nothing is written either way.
+export type AskAnswer = { answer: string; refs: string[]; sources: AskPassage[]; read: AskPassage[]; omitted: AskOmitted; suggested?: string };
 
-export async function askTheWorld(campaign: Campaign, question: string): Promise<AskAnswer | Failure> {
+export async function askTheWorld(campaign: Campaign, question: string, { build = false }: { build?: boolean } = {}): Promise<AskAnswer | Failure> {
   const { doc, entities } = worldView(campaign.id);
   const retrieval = askPassages(doc, entities, question, campaign.gameSettings.tableLanguage, undefined, undefined, sheetNamesById(campaign.id));
-  const reply = await ask(campaign, askMessages(retrieval, question, campaign.title));
-  if (typeof reply !== "string") return reply;
+  const whole = await ask(campaign, (build ? buildMessages : askMessages)(retrieval, question, campaign.title));
+  if (typeof whole !== "string") return whole;
+  const { said, suggested } = build ? splitSuggestions(whole) : { said: whole, suggested: "" };
+  // A model that wrote only suggestions said nothing of the world.
+  const reply = said;
   const sources = citedPassages(reply, retrieval.passages);
   const named = entities.map((entity) => ({ ref: entity.ref, name: entity.name, aliases: entity.aliases }));
-  const refs = [...new Set([...sources.map((source) => source.ref).filter(Boolean), ...mentionSegments(reply, named).filter((segment) => segment.ref).map((segment) => segment.ref!)])];
-  return { answer: reply, refs, sources, read: retrieval.passages, omitted: retrieval.omitted };
+  const refs = [...new Set([...sources.map((source) => source.ref).filter(Boolean), ...mentionSegments(whole, named).filter((segment) => segment.ref).map((segment) => segment.ref!)])];
+  return { answer: reply, refs, sources, read: retrieval.passages, omitted: retrieval.omitted, ...(build ? { suggested } : {}) };
 }
 
 // Draft, through the adapter for the entry's kind (src/lib/worldforge/adapters.ts):

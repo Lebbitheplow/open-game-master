@@ -21,6 +21,7 @@ import { nearestNpcHint } from "@/lib/dm/npc-logic";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { resolveSubject } from "@/lib/dm/relationship-subject";
 import type { Opponent } from "@/lib/dm/roll-gates";
+import { plannedOpponent } from "@/lib/dm/planned-foes";
 import { deceptionFromNature } from "@/lib/dm/scheme-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import type { ToolError } from "@/lib/dm/tool-errors";
@@ -46,15 +47,25 @@ export function trackedOpponent(campaign: Campaign, rawName: string, sheets: Cha
   const authors = { userIds: spellAuthorsFor(campaign) };
   const own = subject.npc?.statBlock ? resolveMonster(subject.npc.statBlock, campaign.gameSettings, authors) : null;
   if (own) {
-    return { name: subject.name, stats: own.stats, conditions: [] };
+    return { name: subject.name, stats: own.stats, conditions: [], own: true };
   }
-  const ordinary = (subject.npc?.role ? resolveMonster(subject.npc.role, campaign.gameSettings, authors) : null) ?? resolveMonster(ORDINARY_PERSON_BLOCK, campaign.gameSettings, authors);
+  // Somebody the plan names as a foe is the creature a fight would field.
+  const planned = plannedOpponent(campaign, subject.name);
+  const ordinary = planned ?? (subject.npc?.role ? resolveMonster(subject.npc.role, campaign.gameSettings, authors) : null) ?? resolveMonster(ORDINARY_PERSON_BLOCK, campaign.gameSettings, authors);
   const stats = (ordinary?.stats ?? {}) as EnemyStats;
   return {
     name: subject.name,
     stats: { ...stats, skills: { ...(stats.skills ?? {}), deception: Math.max(stats.skills?.deception ?? 0, deceptionFromNature(subject.personality)) } },
     conditions: [],
+    ...(planned ? { own: true } : {}),
   };
+}
+
+// The one person a name nearly has ("Captain Ibeth" for Captain Ibbeth): the
+// person meant, for a call by the storyteller.
+export function nearestOpponent(campaign: Campaign, name: string): Opponent | null {
+  const near = nearestNpcName(campaign.id, name);
+  return near ? trackedOpponent(campaign, near) : null;
 }
 
 // The refusal of a contest's name that is neither a creature nor a person,

@@ -16,6 +16,7 @@ import { enemyAttackProfile } from "@/lib/dm/enemy-profile";
 import { fleeHold } from "@/lib/dm/flee-logic";
 import { projectIntents, witsOf, type IntentProjectionInput } from "@/lib/dm/intent";
 import { isDefeated } from "@/lib/dm/knockout";
+import { keepsAside } from "@/lib/dm/legendary-logic";
 import { aimHold, leaderOfFoes, unseenAim, walkTiles } from "@/lib/dm/wits";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { spellTurnHold } from "@/lib/srd/condition-effect-queries";
@@ -78,9 +79,10 @@ export function viewIntents(input: {
         sentAt: ordered ? (tokens.find((entry) => entry.refId === ordered)?.id ?? null) : null,
         holds: (tokenId) => {
           const foe = holderOf(tokenById.get(tokenId));
-          return foe ? aimHold(enemy, foe) : {};
+          return foe ? { ...aimHold(enemy, foe), aside: keepsAside(encounter, foe.id) } : {};
         },
         lands: landsThisTurn(input, enemy, token, moveTiles),
+        job: enemy.job,
       }];
     }),
     marks: tokens.flatMap((token): IntentProjectionInput["marks"] => {

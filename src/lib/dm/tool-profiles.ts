@@ -394,7 +394,10 @@ function compactSchema(value: unknown): unknown {
 export const COMPACT_OMITS: Record<string, string[]> = {
   // The creatures of the user's choice an area feature takes (Order's Demand,
   // Champion Challenge, Conquering Presence, Dreadful Aspect); without it, every foe in reach.
-  use_resource: ["targetEnemyIds"],
+  // And someone with no sheet a healing feature is used on (issue 1681): with
+  // it a shop turn's group no longer fitted the 16K core. Their name in
+  // targetCharacterId does the same (feature-on-npc.ts strangerNamed).
+  use_resource: ["targetEnemyIds", "onNpc"],
   // The monster an enemy rides (issue 1055), a field of each entry of the
   // list: the 16K core had under ten tokens to spare when it came (a shop
   // turn's group no longer fitted beside it), and a pair fielded at the
@@ -414,6 +417,12 @@ export const COMPACT_OMITS: Record<string, string[]> = {
   // goods is refused by the gate naming both (ai-gate.ts itemFacts), and the
   // retry that sends them is read.
   purchase: ["items[].tags", "items[].spell"],
+  // The players' yes to a forced march, and when a rest ends: with them a
+  // shop turn's group no longer fitted the 16K core. The refusal that puts the
+  // march's price to the table names the first, and the server reads the
+  // second off the players' own posts (rest-plan.ts).
+  travel: ["forcedMarch"],
+  take_rest: ["until"],
 };
 
 // Arguments only a table with a pet can use (ProfileSignals.pets): a call to

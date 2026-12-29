@@ -14,6 +14,7 @@ import {
   renderFactsForPrompt,
   serializeKnownBy,
 } from "../src/lib/dm/fact-logic.ts";
+import { countsFromTheTelling } from "../src/lib/dm/fact-age-logic.ts";
 import { parseChapterJson } from "../src/lib/dm/chapter-logic.ts";
 
 let passed = 0;
@@ -138,6 +139,28 @@ test("render caps unpinned facts per category", () => {
   );
   const { party } = renderFactsForPrompt(many);
   assert.equal(party.split("\n").length, 6);
+});
+
+// Arc run 2026-12-28, #68: seven pieces of news the party had just heard took
+// the six places of who the people it met are.
+test("what the table played keeps its place before what the world did off screen", () => {
+  const news = Array.from({ length: 7 }, (_, index) => fakeFact({ category: "npc", subject: `rumour ${index}`, fact: `Word ${index} came down the road.`, offScreen: true }));
+  const { party } = renderFactsForPrompt([...news, fakeFact({ category: "npc", subject: "thessaly", fact: "Thessaly holds the Fourth Lamp." })]);
+  const lines = party.split("\n");
+  assert.equal(lines.length, 6);
+  assert.match(lines[0], /Thessaly holds the Fourth Lamp/);
+  assert.match(lines[1], /Word 0/, "the rest of the places are the news', newest first");
+});
+
+test("a fact that counts from its telling says when that was", () => {
+  const { party } = renderFactsForPrompt([fakeFact({ fact: "The Third Lamp went silent six days ago.", notedOn: "Bloom 4, year 1" })]);
+  assert.match(party, /six days ago\. \(noted Bloom 4, year 1\)$/);
+  for (const counted of ["The garrison went silent six days ago.", "De garnizoen zwijgt sinds zes dagen geleden.", "Die Garnison schweigt seit vor sechs Tagen.", "La garnison s'est tue il y a six jours.", "La guarnigione tace da sei giorni fa.", "A guarnição calou-se há seis dias.", "La guarnición calló hace seis días.", "Гарнизон замолчал шесть дней назад."]) {
+    assert.ok(countsFromTheTelling(counted), counted);
+  }
+  for (const standing of ["Thessaly has held the Fourth Lamp for sixty years.", "Agora is a market town.", "The Hierarch was crowned on Bloom 4."]) {
+    assert.ok(!countsFromTheTelling(standing), standing);
+  }
 });
 
 test("pinned facts always render, beyond caps and budget", () => {

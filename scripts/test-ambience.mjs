@@ -715,16 +715,18 @@ await (async () => {
   passed += 1;
 })();
 
-// #929: a fight's music leads. The room drops under it, and a room whose
-// recording has a tune of its own (the tavern's lute) goes quiet, eased,
-// never cut; when the fight ends the room comes back.
-test("a fight's music lowers the bed, silences a bed with a tune, and leaves other music alone", () => {
-  assert.equal(bedUnderMusic("cave", null), 1);
-  assert.equal(bedUnderMusic("cave", "battle"), cueById("battle").bedUnder);
+// #929 and #1685: the music leads. A room whose recording is a tune of its
+// own goes quiet under any of it, eased, never cut, and comes back after; an
+// ordinary room drops under a fight and plays on under everything else.
+test("a room with a tune is silent under any music, and a room tone only drops under a fight", () => {
+  for (const tune of [true, false]) assert.equal(bedUnderMusic(tune, null), 1, "no music, nothing to sit under");
   assert.ok(cueById("battle").bedUnder < 1 && cueById("boss").bedUnder < 1);
-  assert.equal(bedUnderMusic("tavern", "battle"), 0, "two tunes at once is what #929 heard");
-  assert.equal(bedUnderMusic("tavern", "boss"), 0);
-  assert.equal(bedUnderMusic("tavern", "calm"), 1, "a GM who put calm music over the tavern chose both");
+  for (const music of MUSIC_CUES) {
+    assert.equal(bedUnderMusic(true, music.id), 0, `two tunes at once under ${music.id}`);
+    assert.equal(bedUnderMusic(false, music.id), music.bedUnder ?? 1);
+  }
+  assert.equal(bedUnderMusic(false, "calm"), 1, "rain under calm music is one song");
+  assert.deepEqual(BED_CUES.filter((cue) => cue.tune).map((cue) => cue.id), ["cave", "arcane"], "the shipped rooms that are music");
 });
 
 test("a fight takes its own ground as the bed, and its end takes off only the fight's music", () => {
@@ -776,7 +778,11 @@ test("arriving takes the place's bed under the sky, and lets a stale sky go", ()
 
 await (async () => {
   const { player, fake, advance } = makePlayer();
-  player.setTracks({ tavern: ["/ambience/tavern.mp3"], cave: ["/ambience/cave.mp3"], battle: ["/ambience/battle.mp3"] });
+  player.setTracks(
+    { tavern: ["/ambience/tavern.mp3"], forest: ["/ambience/forest.mp3"], battle: ["/ambience/battle.mp3"] },
+    {},
+    new Set(["/ambience/tavern.mp3"]),
+  );
   player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
   player.setUnlocked(true);
   player.setScene("tavern", null);
@@ -802,11 +808,104 @@ await (async () => {
   assert.ok(near(tavern.volume, cueById("tavern").gain));
   assert.ok(fake.released.includes(battle));
   // An ordinary bed stays under the fight at the music's level.
-  player.setScene("cave", "battle");
+  player.setScene("forest", "battle");
   await flush();
   advance(CROSSFADE_MS * 2);
-  const cave = fake.made.find((audio) => audio.src.endsWith("cave.mp3"));
-  assert.ok(near(cave.volume, cueById("cave").gain * cueById("battle").bedUnder));
+  const forest = fake.made.find((audio) => audio.src.endsWith("forest.mp3"));
+  assert.ok(near(forest.volume, cueById("forest").gain * cueById("battle").bedUnder));
+  player.dispose();
+  passed += 1;
+})();
+
+// #1685: a table whose own Night is a song heard it under the shipped
+// Tension. The room waits under any music, from the first moment, and which
+// rooms do is known by the file, not the cue.
+await (async () => {
+  const { player, fake, advance } = makePlayer();
+  const near = (a, b) => Math.abs(a - b) < 1e-9;
+  const of = (name) => fake.made.findLast((audio) => audio.src.endsWith(`/${name}.mp3`));
+  player.setTracks(
+    {
+      night: ["/ambience/night.mp3"],
+      rain: ["/ambience/rain.mp3"],
+      cave: ["/ambience/cave.mp3"],
+      tension: ["/ambience/tension.mp3"],
+    },
+    {},
+    new Set(["/ambience/night.mp3"]),
+  );
+  player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
+  player.setUnlocked(true);
+  player.setScene("night", "tension");
+  await flush();
+  let loudest = 0;
+  for (let step = 0; step < 40; step += 1) {
+    advance(50);
+    loudest = Math.max(loudest, of("night").volume);
+  }
+  assert.equal(loudest, 0, "the song never swells up before it gives way");
+  assert.ok(near(of("tension").volume, cueById("tension").gain));
+  assert.equal(of("night").paused, false, "it keeps its place, unheard");
+  assert.equal(player.snapshot().bed.hushed, true, "and the panel can say why nothing is heard");
+  assert.equal(player.snapshot().music.hushed, false);
+
+  // The listener turns the music all the way down: the room is all there is.
+  player.setLevels({ music: 0 });
+  assert.equal(player.snapshot().bed.hushed, false);
+  advance(CROSSFADE_MS);
+  assert.ok(near(of("night").volume, cueById("night").gain), "no music heard, so the room is");
+  player.setLevels({ music: 1 });
+  advance(CROSSFADE_MS);
+  assert.equal(of("night").volume, 0);
+
+  // The music stops as the party leaves: the song left behind does not swell
+  // on its way out.
+  player.setScene("rain", null);
+  await flush();
+  const left = fake.made.find((audio) => audio.src.endsWith("night.mp3"));
+  loudest = 0;
+  for (let step = 0; step < 40; step += 1) {
+    advance(50);
+    loudest = Math.max(loudest, left.volume);
+  }
+  assert.equal(loudest, 0);
+  assert.ok(near(of("rain").volume, cueById("rain").gain));
+
+  // A room tone plays on under the same music, and the shipped cave, which is
+  // a piece of music, does not, from a server too old to say so as well.
+  player.setScene("rain", "tension");
+  await flush();
+  advance(CROSSFADE_MS);
+  assert.ok(near(of("rain").volume, cueById("rain").gain), "rain under tension is one song");
+  assert.equal(player.snapshot().bed.hushed, false);
+  player.setScene("cave", "tension");
+  await flush();
+  advance(CROSSFADE_MS);
+  assert.equal(of("cave").volume, 0);
+  player.setScene("cave", null);
+  advance(CROSSFADE_MS);
+  assert.ok(near(of("cave").volume, cueById("cave").gain), "it comes back when the music ends");
+  player.dispose();
+  passed += 1;
+})();
+
+// A cue whose takes are the shipped room tone and a song the table added:
+// each is treated as what it is as they take turns.
+await (async () => {
+  const { player, fake, advance } = makePlayer({ duration: 60 });
+  player.setTracks({ night: ["/ambience/night.mp3", "/ambience/night-2.mp3"], calm: ["/ambience/calm.mp3"] }, {}, new Set(["/ambience/night-2.mp3"]));
+  player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
+  player.setUnlocked(true);
+  player.setScene("night", "calm");
+  await flush();
+  const heard = { "/ambience/night.mp3": cueById("night").gain, "/ambience/night-2.mp3": 0 };
+  for (let turn = 0; turn < 3; turn += 1) {
+    advance(CROSSFADE_MS);
+    const now = fake.made.filter((audio) => audio.src.includes("night") && !audio.paused).at(-1);
+    assert.ok(Math.abs(now.volume - heard[now.src]) < 1e-9, `${now.src} at ${now.volume}`);
+    player.skip("bed");
+    await flush();
+  }
   player.dispose();
   passed += 1;
 })();

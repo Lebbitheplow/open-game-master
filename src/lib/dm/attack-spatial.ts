@@ -9,6 +9,8 @@
 import { oneWithTheRuins } from "@/lib/dm/genre-gb-ruins";
 import { fortifiedCover } from "@/lib/dm/cannon-board-dra";
 import { getBattleMapForEncounter, getTokenByRef, listStandings, listTokens } from "@/lib/db/battle-maps";
+import { isPetToken } from "@/lib/battlemap/pet-ref";
+import { petOfRef, petThreatens } from "@/lib/dm/pet-on-board";
 import { getEncounter, getEnemy, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { otherSide, type CombatSide } from "@/lib/dm/combat-sides-logic";
 import { sideOf } from "@/lib/dm/combatant";
@@ -112,13 +114,18 @@ export function reachWalled(encounterId: string, reactorRef: string, walkerRef: 
 // combatant (an object, a DM's hand-added slot). Sides are the encounter's
 // (src/lib/dm/combatant.ts): a companion turned on the party threatens the
 // party, a creature the party dominates threatens its old allies.
-function threateningSide(encounter: Pick<Encounter, "id" | "sides">, token: { kind: string; refId: string }): CombatSide | null {
+function threateningSide(encounter: Pick<Encounter, "id" | "sides">, token: Pick<BattleToken, "kind" | "refId">): CombatSide | null {
   if (token.kind === "pc") {
     return characterThreatens(token.refId) ? sideOf(encounter, "sheet", token.refId) : null;
   }
   if (token.kind === "enemy") {
     const enemy = getEnemy(token.refId);
     return enemy && enemyThreatens(enemy) ? sideOf(encounter, "enemy", enemy.id, enemy) : null;
+  }
+  // A familiar or a companion on its own square, with its owner's side.
+  const pet = isPetToken(token) ? petOfRef(token.refId)?.pet : null;
+  if (pet && petThreatens(pet)) {
+    return sideOf(encounter, "sheet", token.refId);
   }
   return null;
 }

@@ -14,7 +14,8 @@ export type LeaderStand = "front" | "behind";
 
 // From the creature's kind (the issue's defaults: "beasts in a pack: plain,
 // in front"; soldiers, goblins and kobolds: behind). Everything that is not
-// a beast leads from behind until an author can say otherwise (issue 1500).
+// a beast leads from behind unless its author says otherwise (issue 1500,
+// lead-ways-logic.ts: the callers read that first).
 export function leaderStands(creature: { kind: string | null }): LeaderStand {
   return creature.kind === "beast" ? "front" : "behind";
 }

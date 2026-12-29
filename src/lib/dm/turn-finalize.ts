@@ -55,10 +55,15 @@ import { listPendingPlayerWhispers, markPlayerWhispersAnswered } from "@/lib/db/
 import { getCurrentLocation } from "@/lib/db/locations";
 import { advanceAfterTurn } from "@/lib/dm/encounter-tools";
 import { turnCallHolder } from "@/lib/dm/turn-call";
-import { withoutEchoedLines, withoutRetoldParagraphs } from "@/lib/dm/retold-logic";
-import { withoutWrongTurnCalls } from "@/lib/dm/turn-call-logic";
+import { withoutEchoedLines, withoutRetoldParagraphs, withoutScenesToldTwice } from "@/lib/dm/retold-logic";
+import { withoutRetellings, withQuestionsOnce } from "@/lib/dm/turn-parts-logic";
+import { withoutSpentOffers } from "@/lib/dm/spent-offers-logic";
+import { tagsInPresent, withoutLoneStars } from "@/lib/dm/text-repair-logic";
+import { spentTurn, turnLeft } from "@/lib/dm/turn-left";
+import { withoutWrongTurnCalls, withoutTurnsAfterFight } from "@/lib/dm/turn-call-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { fightNames, getActiveEncounter } from "@/lib/db/encounters";
+import { markToldLines } from "@/lib/dm/split-told";
 import { settleTableWait } from "@/lib/dm/table-wait";
 import { wakeDm } from "@/lib/dm/wake";
 import { dmTurnTools, dmTurnTuning } from "@/lib/dm/turn-tools";
@@ -158,23 +163,31 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   // Nor is a player's own line of this beat, copied out as a paragraph.
   // And whose move it is comes from the server: the narration's own turn
   // calls are held to the fight's pointer (turn-call-logic.ts).
-  const fighters = getActiveEncounter(campaignId) ? fightNames(campaignId, turn.createdAt) : [];
+  const fighting = Boolean(getActiveEncounter(campaignId));
+  const fighters = fighting ? fightNames(campaignId, turn.createdAt) : [];
+  // Who fought in a fight this turn ended: nobody has a turn left (issue 1689).
+  const endedFight = { names: fighting ? [] : fightNames(campaignId, turn.createdAt), language: campaignLanguage(campaignId) };
   const heldTurn = { names: fighters, holder: turnCallHolder(context.campaign, turn), language: campaignLanguage(campaignId) };
   // Nor a paragraph told again in another tense, nor a player's own line
-  // quoted back inside the reply (retold-logic.ts).
-  const narrationParts = withoutRetoldParagraphs(withoutEchoedLines(withoutRepeatedParagraphs(withoutEarlierPassages(
+  // quoted back inside the reply, nor a scene two calls of the turn both told
+  // (retold-logic.ts).
+  // Nor a beat two passages of this turn both told, nor the same question to
+  // the table twice (turn-parts-logic.ts).
+  // Nor a swing or a bonus action offered to a hero who has none left on this
+  // turn (spent-offers-logic.ts). Slips of the pen last (text-repair-logic.ts).
+  const narrationParts = withoutSpentOffers(withQuestionsOnce(withoutRetellings(withoutRetoldParagraphs(withoutEchoedLines(withoutRepeatedParagraphs(withoutEarlierPassages(
     withoutPlayerEchoes(
-      tableNarrationParts(
+      withoutScenesToldTwice(tableNarrationParts(
         turn.narrationParts,
         fightNames(campaignId, turn.createdAt),
         campaignLanguage(campaignId),
         listSheets(campaignId).map((sheet) => sheet.name),
         tableSpelling(context.campaign),
-      ).map((part) => withoutWrongTurnCalls(part, heldTurn)).filter(Boolean),
+      )).map((part) => withoutTurnsAfterFight(withoutWrongTurnCalls(part, heldTurn), endedFight)).filter(Boolean),
       playerLinesSinceDm(campaignId).map((line) => line.content),
     ),
     recentGmNarrations(campaignId),
-  ), recentGmMessages(campaignId)), playerLinesSinceDm(campaignId).map((line) => line.content)), recentGmNarrations(campaignId));
+  ), recentGmMessages(campaignId)), playerLinesSinceDm(campaignId).map((line) => line.content)), recentGmNarrations(campaignId)))), spentTurn(turnLeft(campaignId))).map((part) => tagsInPresent(withoutLoneStars(part), campaignLanguage(campaignId)));
   let content = narrationParts.join("\n\n").trim();
   if (!content) {
     // A refused player action says why instead of the bare fallback line.
@@ -198,6 +211,8 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
     handleLocationCall(context.campaign, "move_party", JSON.stringify(owedMove), false, true);
   }
   clearParting(campaignId);
+  // What this reply already played out of theirs is not played again.
+  markToldLines(context.campaign, turn, content);
 
   const lastPlayerInput = playerLinesSinceDm(campaignId).findLast((line) => claimed === null || line.seq < claimed);
   const questRead = lastPlayerInput && !lastPlayerInput.intent && !saidAloud(lastPlayerInput.content) && !lastPlayerInput.content.startsWith("(ooc)")
@@ -330,11 +345,12 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   // and if they are the whole table the next turn wakes at once.
   // Not while the backstop waits: the turn that would wake would find this
   // one still open (resumeBackstop wakes it).
+  const owesOthers = sceneOwesReply(context.campaign);
   if (backstopHeld) {
     // Woken by resumeBackstop once the pass is done.
   } else if (settleTableWait(campaignId)) {
     wakeDm(campaignId);
-  } else if (sceneOwesReply(context.campaign)) {
+  } else if (owesOthers) {
     // A move by someone elsewhere in a split party waited while this reply
     // was written (issue 951): the next turn cuts to them.
     wakeDm(campaignId);
@@ -368,7 +384,12 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   forgetToolsSent(turn.id);
   // A fight begun or ended, or a companion who joined, changes the next
   // turn's first message: the narrator reads it now, while the table reads.
-  warmNextTurnFor(campaignId);
+  // Not when the turn that follows cuts to others of a split party: it opens
+  // at another place, and this one's scene read ahead is a read thrown away
+  // in front of it (arc run 2026-12-28, #77).
+  if (!owesOthers) {
+    warmNextTurnFor(campaignId);
+  }
 }
 
 // The next turn's first call as the table stands now, sent ahead when the

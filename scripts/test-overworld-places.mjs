@@ -178,6 +178,9 @@ test("Distances are the listed values whatever their case or spacing, and anythi
   assert.equal(normalizeDistance(" a  day "), "a day");
   assert.equal(normalizeDistance("several-days"), "several days");
   assert.equal(normalizeDistance("a few hours"), "a few hours");
+  // A count of days is what the longest value says ("three days", cap 2617).
+  assert.equal(normalizeDistance("three days"), "several days");
+  assert.equal(normalizeDistance("1 days"), null);
   assert.equal(normalizeDistance("4 hours"), null);
   assert.equal(normalizeDistance("far"), null);
   assert.equal(normalizeDistance(3), null);

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireMember, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireMember, steersStory, seesGmSide } from "@/lib/campaign-api";
 import { getFaction } from "@/lib/db/factions";
 import { getParty, setParty } from "@/lib/db/party";
 import { getSheetById } from "@/lib/db/sheets";
@@ -38,7 +38,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
     const deity = getFaction(deityId);
     // One the party has not heard of is refused in the same words to a
     // player, who is not to learn that it is there.
-    if (!deity || deity.campaignId !== campaignId || deity.kind !== "deity" || (deity.hidden && !steersStory(context))) {
+    if (!deity || deity.campaignId !== campaignId || deity.kind !== "deity" || (deity.hidden && !seesGmSide(context))) {
       return Response.json({ error: "That is not one of this world's gods." }, { status: 400 });
     }
     if (deity.hidden) {

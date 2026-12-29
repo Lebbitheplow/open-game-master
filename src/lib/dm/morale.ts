@@ -19,6 +19,7 @@ import { getEncounter, getEnemy, listEnemies, setEnemyBroken, type Encounter, ty
 import { normalizeCreatureType } from "@/lib/bestiary/creature-type";
 import { foeRows, nerveBroken, standingOn } from "@/lib/dm/combatant";
 import { immuneToCondition } from "@/lib/dm/damage-logic";
+import { sideLeadWays } from "@/lib/dm/lead-ways";
 import { rollEnemySave } from "@/lib/dm/forced-save";
 import { isDefeated } from "@/lib/dm/knockout";
 import { moraleReport, moraleTest, sideBroken, type MoraleCreature } from "@/lib/dm/morale-logic";
@@ -71,7 +72,9 @@ export function moraleAfterBlow(campaign: Campaign, turn: DmTurn, encounter: Enc
     return null;
   }
   const rows = moraleSide(encounter);
-  const test = moraleTest(rows.map(asCreature), struck.map((before) => ({ id: before.id, hpBefore: before.currentHp, stoodBefore: !isDefeated(before) })));
+  // What the side's author said its leader's fall does (issue 1500).
+  const { falls } = sideLeadWays(encounter, rows);
+  const test = moraleTest(rows.map(asCreature), struck.map((before) => ({ id: before.id, hpBefore: before.currentHp, stoodBefore: !isDefeated(before) })), falls);
   if (!test) {
     return null;
   }
@@ -92,7 +95,7 @@ export function moraleAfterBlow(campaign: Campaign, turn: DmTurn, encounter: Enc
   // Read again: the leader may be one of those who just rolled. One asleep
   // calls nobody back, so it is not named.
   const side = moraleSide(encounter).map(asCreature);
-  const leaderId = rallyLeader(side);
+  const leaderId = rallyLeader(side, falls);
   const rallier = side.find((creature) => creature.id === leaderId && !creature.asleep);
   return moraleReport(test, rolled, everyFoeBroken(encounter), rallier?.name ?? null);
 }

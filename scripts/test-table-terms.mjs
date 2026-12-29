@@ -291,7 +291,7 @@ try {
     setStoryArc(judged.id, sagaWithOpeningAct(parseSagaPlanJson(text(peacefulPlan), standard), parseOpeningActJson(text(opening)), standard));
     play(judged.id, judged.sheetId, 4, ["I tell Garrick the shop is open to all, and he grumbles and steps aside.", "Garrick shrugs and lets you pass."]);
     requests.length = 0;
-    script.judge = "[2]";
+    script.judge = [{ step: 2, quote: "Garrick shrugs and lets you pass." }];
     const ticked = await judgeWaypoints(judged.id);
     const [judgeAsk] = sent("judge");
     assert.ok(judgeAsk, "the judge was asked");

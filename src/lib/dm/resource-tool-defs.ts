@@ -124,6 +124,7 @@ export const resourceTools: ToolDef[] = [
             description:
               "Who a feature that touches someone else is aimed at: exact characterId from GAME STATE. E.g. Lay on Hands, Bardic Inspiration. Default: the user.",
           },
+          onNpc: { type: "string", description: "Someone with no sheet a healing feature is used on, by name." },
           targetEnemyId: {
             type: "string",
             description:

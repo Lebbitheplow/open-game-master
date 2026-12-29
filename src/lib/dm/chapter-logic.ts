@@ -26,12 +26,14 @@ export function shouldCloseChapter(
   messageCount: number,
   beatsCompleted: number,
   arcExhausted: boolean,
-  options: { min: number; max: number; beatsRequired: number },
+  // `length` is the chapter measured in rounds of the table rather than posts
+  // (chapter-close.ts playLength); the floor reads it where it is known.
+  options: { min: number; max: number; beatsRequired: number; length?: number },
 ): boolean {
   if (messageCount >= options.max) {
     return true;
   }
-  if (messageCount < options.min) {
+  if ((options.length ?? messageCount) < options.min) {
     return false;
   }
   if (arcExhausted && beatsCompleted >= 1) {
@@ -52,15 +54,18 @@ export function shouldCloseChapter(
 // ends the moment.
 
 // What the table is in the middle of, most binding first.
-export type CloseHold = "fight" | "roll" | "question" | "scene" | "rest";
+export type CloseHold = "fight" | "roll" | "question" | "aftermath" | "scene" | "rest";
 
 export type TableMoment = {
   // A fight is running.
   fight: boolean;
   // A player still owes dice the story waits on.
   rollOwed: boolean;
-  // The GM handed the floor to named players and waits for their answer.
+  // The GM handed the floor to named players and waits for their answer, or
+  // its last line put a choice to the party.
   questionOpen: boolean;
+  // A fight ended and the players have not posted since.
+  aftermath?: boolean;
   // A split party: the other group is owed the next reply.
   sceneCutDue: boolean;
   // A short rest whose hit dice are still being chosen.
@@ -71,6 +76,7 @@ export function closeHold(moment: TableMoment): CloseHold | null {
   if (moment.fight) return "fight";
   if (moment.rollOwed) return "roll";
   if (moment.questionOpen) return "question";
+  if (moment.aftermath) return "aftermath";
   if (moment.sceneCutDue) return "scene";
   if (moment.restOpen) return "rest";
   return null;

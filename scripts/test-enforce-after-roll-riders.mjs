@@ -220,5 +220,22 @@ await test("None of the three is a card in the Hand, and a bare use_resource of 
   }
 });
 
+// Psi-Bolstered Knack and Homing Strikes are the Soulknife's two Psionic
+// Energy uses chosen after the d20. Dealt as a card of the pool, the knack
+// spent a die with no failed check to add it to.
+await test("The Hand deals no card for a Psionic Energy use chosen after the roll, and keeps the pool's other uses.", () => {
+  const knife = world.addHero({ class: "rogue", subclass: "Soulknife", level: 9, abilities: { dex: 16 }, proficiencies: TRAINED });
+  const sheet = world.sheet(knife.id);
+  assert.ok(sheet.features.some((entry) => entry.name === "Psi-Bolstered Knack"), "the Soulknife holds the feature");
+  const energy = deriveHand(sheet, FRESH_TURN, {}).filter((card) => card.intent?.resourceId === "sub_psionic_energy");
+  const names = energy.map((card) => card.name);
+  assert.ok(!names.includes("Psi-Bolstered Knack"), names.join(", "));
+  assert.ok(names.includes("Psychic Whispers"), names.join(", "));
+  // A sheet that holds Homing Strikes as a feature of its own (a workshop
+  // subclass) is dealt no card for it either.
+  const homing = deriveHand({ ...sheet, features: [...sheet.features, feature("Homing Strikes")] }, FRESH_TURN, {}).map((card) => card.name);
+  assert.ok(!homing.includes("Homing Strikes"), homing.join(", "));
+});
+
 world.close();
 finish();

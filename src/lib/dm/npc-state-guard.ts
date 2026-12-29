@@ -7,6 +7,7 @@
 
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
+import { getActiveEncounter, listEnemies } from "@/lib/db/encounters";
 import { listNpcs } from "@/lib/db/npcs";
 import { askReader } from "@/lib/dm/reader-call";
 import { partyFollowers, npcStateWords } from "@/lib/dm/npc-state-logic";
@@ -75,7 +76,9 @@ export async function readStateGuard(
     console.warn(`[npc-state-guard] turn ${turn.id}: the reader call failed; nothing was checked`);
     return null;
   }
-  const reading = parseStateReading(reply, narration, unique);
+  const fight = getActiveEncounter(campaign.id);
+  const fighting = fight ? listEnemies(fight.id).map((enemy) => enemy.displayName) : [];
+  const reading = parseStateReading(reply, narration, unique, fighting);
   if (reading === null) {
     console.warn(`[npc-state-guard] turn ${turn.id}: the reader's reply was unreadable; nothing was checked`);
     return null;

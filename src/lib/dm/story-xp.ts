@@ -10,7 +10,9 @@ import type { GateContext, GateOutcome } from "@/lib/dm/ai-gate";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import { hasHumanDm } from "@/lib/dm/viewer";
-import { actMilestoneLine, actMilestoneXp, FIGHT_SHARE, foeNamedIn, isStoryAward, sizedAwardNote, sizeStoryAward } from "@/lib/dm/story-xp-logic";
+import { actMilestoneLine, actMilestoneXp, earnsExperience, FIGHT_SHARE, foeNamedIn, isStoryAward, sizedAwardNote, sizeStoryAward } from "@/lib/dm/story-xp-logic";
+import type { ToolError } from "@/lib/dm/tool-errors";
+import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { levelForXp, XP_THRESHOLDS } from "@/lib/srd";
 
 // A fight's share is looked for this far back at least, the window the
@@ -20,6 +22,48 @@ const FIGHT_WINDOW_MS = 10 * 60 * 1000;
 // paid in parts.
 const AWARD_STEP = 20000;
 
+// Whom an award names, the dead left out.
+function namedHeroes(ctx: GateContext, args: Record<string, unknown>): CharacterSheet[] {
+  const sheets = [...ctx.sheetsById.values()];
+  return (Array.isArray(args.characterIds) ? args.characterIds : [])
+    .flatMap((id) => resolveSheetRef(String(id), sheets, ctx.sheetsById) ?? [])
+    .filter((sheet) => earnsExperience(sheet) && !sheet.deathSaves?.dead);
+}
+
+// The experience these heroes were paid in this chapter and the one before.
+function awardsOnRecord(ctx: GateContext, heroes: readonly CharacterSheet[]) {
+  const ids = new Set(heroes.map((sheet) => sheet.id));
+  const chapters = listChapters(ctx.campaign.id);
+  const open = chapters[chapters.length - 1];
+  const floor = new Date(Date.now() - FIGHT_WINDOW_MS).toISOString();
+  const earlier = chapters[chapters.length - 2]?.createdAt ?? open?.createdAt ?? floor;
+  const since = earlier < floor ? earlier : floor;
+  const record = listAuditSince(ctx.campaign.id, since).filter((entry) => entry.kind === "award_xp" && !entry.revertedAt && ids.has(entry.characterId));
+  return { record, open, since };
+}
+
+// The refusal of an award whose reason names a foe of a fight the server paid
+// these heroes for, or null. With gold or an item beside it the call has
+// something left to send; without, it is over (ai-gate.ts fightXpTwice).
+export function foePaidAlready(ctx: GateContext, name: string, args: Record<string, unknown>): ToolError | null {
+  const heroes = namedHeroes(ctx, args);
+  if (!(Number(args[name === "award_xp" ? "amount" : "xp"] ?? 0) > 0) || !heroes.length) {
+    return null;
+  }
+  const { record, since } = awardsOnRecord(ctx, heroes);
+  const share = record.filter((entry) => FIGHT_SHARE.test(entry.reason)).at(-1);
+  const foe = share ? foeNamedIn(String(args.reason ?? ""), listPaidFoeNames(ctx.campaign.id, since)) : null;
+  if (!share || !foe) {
+    return null;
+  }
+  const spoils =
+    name === "party_award" && (Number(args.gold) || (typeof args.item === "string" && args.item.trim()))
+      ? " Nothing in this call was handed out: send party_award again without xp to give its gold and its item."
+      : "";
+  const error = `The fight with ${foe} was already paid by the server as it ended (${Number(share.delta.amount ?? 0)} XP each, "${share.reason}"). Do not award it again: narrate it. Award XP only for something other than the fight (a quest, a deed), with a reason that names that and not the foe.${spoils}`;
+  return spoils ? { error, retry: true } : { error, refused: "rules" };
+}
+
 // The AI's party_award or award_xp, after the fight-words check has passed
 // it: refused when its reason names a foe of a fight the server paid in this
 // chapter or the one before, paid at the level's ceiling when it asks for
@@ -28,36 +72,16 @@ const AWARD_STEP = 20000;
 export function storyAwardGate(ctx: GateContext, name: string, args: Record<string, unknown>, rawArguments: string): GateOutcome {
   const field = name === "award_xp" ? "amount" : "xp";
   const asked = Number(args[field] ?? 0);
-  const sheets = [...ctx.sheetsById.values()];
-  const heroes = (Array.isArray(args.characterIds) ? args.characterIds : [])
-    .flatMap((id) => resolveSheetRef(String(id), sheets, ctx.sheetsById) ?? [])
-    .filter((sheet) => !sheet.deathSaves?.dead);
+  const heroes = namedHeroes(ctx, args);
   if (!(asked > 0) || !heroes.length) {
     return { args: rawArguments };
   }
-  const ids = new Set(heroes.map((sheet) => sheet.id));
-  const chapters = listChapters(ctx.campaign.id);
-  const open = chapters[chapters.length - 1];
-  const floor = new Date(Date.now() - FIGHT_WINDOW_MS).toISOString();
-  const earlier = chapters[chapters.length - 2]?.createdAt ?? open?.createdAt ?? floor;
-  const since = earlier < floor ? earlier : floor;
-  const record = listAuditSince(ctx.campaign.id, since).filter((entry) => entry.kind === "award_xp" && !entry.revertedAt && ids.has(entry.characterId));
-
   // A fight is paid once, however the award for it is worded or timed.
-  const share = record.filter((entry) => FIGHT_SHARE.test(entry.reason)).at(-1);
-  const foe = share ? foeNamedIn(String(args.reason ?? ""), listPaidFoeNames(ctx.campaign.id, since)) : null;
-  if (share && foe) {
-    const spoils =
-      name === "party_award" && (Number(args.gold) || (typeof args.item === "string" && args.item.trim()))
-        ? " Nothing in this call was handed out: send party_award again without xp to give its gold and its item."
-        : "";
-    return {
-      result: {
-        error: `The fight with ${foe} was already paid by the server as it ended (${Number(share.delta.amount ?? 0)} XP each, "${share.reason}"). Do not award it again: narrate it. Award XP only for something other than the fight (a quest, a deed), with a reason that names that and not the foe.${spoils}`,
-        retry: true,
-      },
-    };
+  const paidFight = foePaidAlready(ctx, name, args);
+  if (paidFight) {
+    return { result: paidFight };
   }
+  const { record, open, since } = awardsOnRecord(ctx, heroes);
 
   // A deed is sized by the heroes' level.
   const chapterStart = open?.createdAt ?? since;
@@ -109,7 +133,7 @@ export function awardActMilestone(campaignId: string, act: number, sagaIndex: nu
     return null;
   }
   const pace = { startingLevel: campaign.startingLevel, actsEnded: actsEnded(campaignId, act, sagaIndex) };
-  const sheets = listSheets(campaignId).filter((sheet) => !sheet.deathSaves?.dead);
+  const sheets = listSheets(campaignId).filter((sheet) => earnsExperience(sheet) && !sheet.deathSaves?.dead);
   const sheetsById = new Map(sheets.map((sheet) => [sheet.id, sheet]));
   // One call for each amount, as the chapter milestone is paid.
   const byAmount = new Map<number, string[]>();

@@ -67,6 +67,9 @@ export function useWorld(campaignId: string) {
   // Slice saves sent or waiting, in order, and the chain they wait on.
   const pending = useRef<Array<{ ops: DocOps }>>([]);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
+  // How many changes the server has answered. A read of the world that was
+  // on its way while one was answered may hold the world from before it.
+  const answered = useRef(0);
   // The server's state with every save still waiting laid over it.
   const withPending = useCallback(
     (state: WorldState): WorldState => pending.current.reduce((current, entry) => ({ ...current, doc: applyRowOps(current.doc, entry.ops).doc }), state),
@@ -75,10 +78,17 @@ export function useWorld(campaignId: string) {
 
   useEffect(() => {
     let cancelled = false;
+    const before = answered.current;
     // A big world comes packed and is unpacked here (src/lib/packed-json.ts).
     readLoad<Answer>(t, fetch(lean, { headers: { [PACKED_JSON_HEADER]: "gzip" } }).then(unpackJson), t("The world")).then((outcome) => {
       if (cancelled) return;
       settle(outcome);
+      // Older than a save answered since it was asked for: shown, it put a
+      // moved pin back and had the next edit of it refused. Read again.
+      if (outcome.payload && answered.current !== before) {
+        setReload((value) => value + 1);
+        return;
+      }
       // A reload while saves are still waiting keeps them laid over it.
       if (outcome.payload) setWorld(withPending(fromAnswer(outcome.payload)));
     });
@@ -120,6 +130,8 @@ export function useWorld(campaignId: string) {
         if (response.status === 409 && Array.isArray(payload.conflicts)) return { ...payload, conflicted: true } as Record<string, unknown>;
         return null;
       }
+      // A request that names no method only reads.
+      if (init.method) answered.current += 1;
       return payload as Record<string, unknown>;
     } catch {
       setError("The server could not be reached.");

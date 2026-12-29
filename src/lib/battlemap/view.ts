@@ -8,6 +8,8 @@ import { ambushRound } from "@/lib/dm/turn-extra-attacks-logic";
 import { tokenSides } from "@/lib/dm/combatant";
 import { getCampaignById, getFloor } from "@/lib/db/campaigns";
 import { actingSheetFor } from "@/lib/character-seat";
+import { isPetToken, petRefParts } from "@/lib/battlemap/pet-ref";
+import { petFootprint, stepsAside } from "@/lib/dm/pet-on-board";
 import { getClock } from "@/lib/db/clock";
 import { lightRemaining } from "@/lib/dm/light-timers";
 import { skyMomentOf } from "@/lib/dm/sun-logic";
@@ -17,9 +19,9 @@ import { listEffects } from "@/lib/db/active-effects";
 import { applyField, resolveField } from "@/lib/dm/effects-logic";
 import { getActiveBoard, getActiveEncounter, getEnemy, listEnemies, type Encounter, orderEntryId } from "@/lib/db/encounters";
 import { listDroppedItems } from "@/lib/db/dropped-items";
-import { characterFootprint, spaceOf, tilesApart, tokenFootprint } from "@/lib/dm/board-reach";
-import { ownZoneFeet } from "@/lib/dm/zone-reach";
-import { unseenByConditions } from "@/lib/dm/authored-saves";
+import { characterFootprint, spaceOf, tokenFootprint } from "@/lib/dm/board-reach";
+import { reactorSight } from "@/lib/dm/reaction-sight";
+import { playsReactionsOf } from "@/lib/player-characters";
 import { speedFor } from "@/lib/srd";
 import { wearsBodyArmor, wearsMediumOrHeavyArmor } from "@/lib/srd/authored-effects";
 import { authoredDarkvisionFeet, attackTurnSpeed, standUpTiles } from "@/lib/srd/authored-effects-more";
@@ -45,7 +47,6 @@ import {
 } from "@/lib/db/battle-maps";
 import {
   darkvisionTilesFromText,
-  hasLineOfSightBetween,
   perceivesToken,
   visibleTiles,
   type Viewer,
@@ -73,6 +74,7 @@ import { partyFinds } from "@/lib/battlemap/view-unseen";
 import { partyLeaderFacts } from "@/lib/dm/leader-side";
 import { viewIntents } from "@/lib/battlemap/view-intents";
 import { viewParts } from "@/lib/battlemap/view-parts";
+import { familiarViewers, petDown, petHp, petLook, petMoves, petStage } from "@/lib/battlemap/view-pets";
 import type { AuraTone, PlayerMapView } from "@/lib/battlemap/view-types";
 import { ENEMY_TURN_NAME, turnOwner } from "@/lib/dm/turn-owner";
 import { holdsFeature } from "@/lib/srd/feature-names";
@@ -93,9 +95,13 @@ function tableT(campaignId: string): (key: string, vars?: Record<string, string 
 }
 
 // A token's side when it is not its kind's: the rim the board draws.
-function offSide(token: { kind: string }, side: string): { side?: "party" | "foe" } {
+function offSide(token: { kind: string; refId: string }, side: string): { side?: "party" | "foe" } {
   if (token.kind === "pc" && side === "foe") {
     return { side: "foe" };
+  }
+  // A familiar is its owner's, whichever side they fight on.
+  if (petRefParts(token.refId)) {
+    return { side: side === "foe" ? "foe" : "party" };
   }
   return token.kind === "enemy" && side === "party" ? { side: "party" } : {};
 }
@@ -360,6 +366,8 @@ export function buildPlayerMapView(
   let visible = new Set<number>();
   let explored = new Set<number>();
   let viewer: Viewer | null = null;
+  // Everyone whose eyes this view is: the character's, and their familiar's.
+  const seers: Array<{ viewer: Viewer; visible: Set<number> }> = [];
   if (fullVision) {
     for (let i = 0; i < tileCount; i += 1) {
       visible.add(i);
@@ -378,6 +386,12 @@ export function buildPlayerMapView(
     };
     // A darkness this character sees through is not there for them (zones.ts zoneLights).
     visible = visibleTiles({ ...vision, zones: lightsWithZones(map, sheet.id) }, viewer, tokens, sources, lit);
+    seers.push({ viewer, visible });
+    for (const eyes of familiarViewers(campaignId, sheet.id, myToken, tokens)) {
+      const seen = visibleTiles(vision, eyes, tokens, sources, lit);
+      seers.push({ viewer: eyes, visible: seen });
+      visible = new Set([...visible, ...seen]);
+    }
     // Rechecking an offer is not a visit to the board. It must not add to
     // anyone's fog memory or discover unseen terrain for the party.
     explored = options.readOnly
@@ -424,11 +438,15 @@ export function buildPlayerMapView(
   // their face, else a stranger with a pick from its own ref (its flat face
   // stays the one by name, which has no gender to disagree with).
   const cast = castLookup(campaignId);
-  const lookOf = (token: (typeof tokens)[number]): { face?: string; sex?: Sex } => {
+  const lookOf = (token: (typeof tokens)[number]): { face?: string; sex?: Sex; petOf?: string } => {
     if (token.kind === "enemy") {
       const enemy = enemiesById.get(token.refId);
       const sex = enemy ? storedSex(foeLook(enemy, cast.byId(enemy.npcId)).gender) : undefined;
       return sex ? { sex } : {};
+    }
+    const pet = isPetToken(token) ? petLook(campaignId, token.refId) : null;
+    if (pet) {
+      return pet;
     }
     if (token.kind === "npc") {
       const npc = cast.byId(token.refId) ?? cast.byName(token.name);
@@ -437,6 +455,7 @@ export function buildPlayerMapView(
     }
     return {};
   };
+  const perceived = (token: BattleToken) => seers.some((seer) => perceivesToken(vision, seer.viewer, token, seer.visible, spaceOf(token)));
   const shownTokens = tokens
     .filter((token) => {
       // The DM hid it, so for everyone but the DM it is not on the board at
@@ -452,18 +471,18 @@ export function buildPlayerMapView(
         }
         // Seen, or felt through the ground by tremorsense. The DM sees all.
         // A creature fighting at the viewer's side is drawn as an ally is.
-        return fullVision || sides(token) === viewerSide || (viewer ? perceivesToken(vision, viewer, token, visible, spaceOf(token)) : false);
+        return fullVision || sides(token) === viewerSide || perceived(token);
       }
       // A character fighting against the viewer's side is fog-gated as an
       // enemy is: the party does not see through a turncoat's eyes.
-      if (token.kind === "pc" && sides(token) !== viewerSide) {
-        return fullVision || (viewer ? perceivesToken(vision, viewer, token, visible, spaceOf(token)) : false);
+      if ((token.kind === "pc" || isPetToken(token)) && sides(token) !== viewerSide) {
+        return fullVision || perceived(token);
       }
       // Allies are always drawn: the party coordinates aloud at the table.
       // The DM's own NPCs and props are things standing in the room, so they
       // follow the same rule the enemies do and appear when they are seen.
-      if (token.kind === "npc" || token.kind === "prop") {
-        return fullVision || (viewer ? perceivesToken(vision, viewer, token, visible, spaceOf(token)) : false);
+      if ((token.kind === "npc" && !isPetToken(token)) || token.kind === "prop") {
+        return fullVision || perceived(token);
       }
       return true;
     })
@@ -477,7 +496,7 @@ export function buildPlayerMapView(
       mine: myToken !== null && token.id === myToken.id,
       walkPath: visibleWalk(token, map.width, map.height, visible, fullVision),
       down:
-        token.kind === "pc" && (sheetsById.get(token.refId)?.currentHp ?? 1) <= 0,
+        (token.kind === "pc" && (sheetsById.get(token.refId)?.currentHp ?? 1) <= 0) || (isPetToken(token) && petDown(token.refId)),
       hidden: token.hidden,
       light: lightRemaining(token, clockInstant),
       stamp: token.stamp ?? "",
@@ -534,6 +553,9 @@ export function buildPlayerMapView(
       }));
     }
   }
+
+  // Their familiar's or companion's own walk, on their turn (pet-walk.ts).
+  const pets = sheet && myToken && canMoveNow(campaignId, sheet.id) ? petMoves({ encounter, map, ownerId: sheet.id, tokens, terrain: knownGround, explored }) : [];
 
   // Whose turn it is, which is not always who the pointer rests on: while
   // the enemies before the player up next still have their turns, the turn
@@ -635,6 +657,17 @@ export function buildPlayerMapView(
       if (paladin) {
         auras.push({ id: `aura-${pcSheet.id}`, ...paladin });
       }
+    } else if (shown.petOf) {
+      const pet = petStage(shown.refId, nameOf, tableT(campaignId));
+      if (pet) {
+        tokenHealth[shown.id] = pet.health;
+        if (pet.rows.length) {
+          tokenConditions[shown.id] = pet.rows;
+        }
+        if (pet.footprint > 1) {
+          tokenFootprint[shown.id] = pet.footprint;
+        }
+      }
     }
     if (auras.length) {
       tokenAuras[shown.id] = auras;
@@ -721,6 +754,7 @@ export function buildPlayerMapView(
     reachableCost,
     ...(moves ? { moves } : {}),
     budgetLeft,
+    ...(pets.length ? { pets } : {}),
     ...(undoMove ? { undoMove } : {}),
     ...(moving ? { moving } : {}),
     myTokenId: myToken?.id ?? null,
@@ -761,29 +795,18 @@ export function buildPlayerMapView(
     ...(sheet && myToken && encounter.kind === "fight"
       ? { sight: targetSight({ campaignId, encounterId: encounter.id, characterId: sheet.id, enemyIds: tokens.filter((token) => token.kind === "enemy" && (!token.hidden || fullVision)).map((token) => token.refId) }) }
       : {}),
-    ...(sheet && myToken && encounter.kind === "fight"
+    ...(encounter.kind === "fight"
       ? (() => {
-          // Measured on the stored tokens, footprints and all, as withinFeet
-          // measures them; only those this viewer is shown.
+          // Only those this viewer is shown (reaction-sight.ts).
           const shown = new Set(shownTokens.map((token) => token.id));
-          const others = tokens.filter((token) => token.id !== myToken.id && shown.has(token.id));
-          // Sight as the engine reads it for a reaction (authored-saves.ts
-          // reactionUnseen): the line of sight, and the conditions (a blinded
-          // character, an invisible creature), which hiding does not join.
-          const sight = sightTerrainFor(map);
-          const blocked = (token: (typeof others)[number]) => {
-            const other = enemiesById.get(token.refId) ?? sheetsById.get(token.refId);
-            return Boolean(other && unseenByConditions(encounter.id, sheet, other, { hidden: false }));
-          };
-          return {
-            // With them, the feet from an area the character keeps on the
-            // board to each creature and to themselves (zone-reach.ts).
-            feet: { ...Object.fromEntries(others.map((token) => [token.refId, tilesApart(myToken, token) * 5])), ...ownZoneFeet(encounter, sheet, [sheet.id, ...others.map((token) => token.refId)]) },
-            unseen: others
-              .filter((token) => token.x >= 0 && token.y >= 0 && token.x < map.width && token.y < map.height)
-              .filter((token) => blocked(token) || !hasLineOfSightBetween(sight, map.width, spaceOf(myToken), spaceOf(token)))
-              .map((token) => token.refId),
-          };
+          const sightOf = (reactor: CharacterSheet) => reactorSight(encounter, reactor, { map, tokens }, (token) => shown.has(token.id));
+          // The other characters this person answers hits for, each measured
+          // from where they stand: `feet` is this view's own character's.
+          const beside = [...sheetsById.values()].flatMap((other) => {
+            const measured = other.id !== sheet?.id && playsReactionsOf(other, userId, gmSees) ? sightOf(other) : null;
+            return measured ? [[other.id, measured] as const] : [];
+          });
+          return { ...(sheet && myToken ? sightOf(sheet) : {}), ...(beside.length ? { reactors: Object.fromEntries(beside) } : {}) };
         })()
       : {}),
     ...(gmSees
@@ -799,7 +822,8 @@ export function buildPlayerMapView(
                   ? enemiesById.get(token.refId)
                   : sheetsById.get(token.refId);
               if (!source) {
-                return [];
+                const pet = petHp(token.refId);
+                return pet ? [[token.id, pet]] : [];
               }
               const max = token.kind === "enemy" ? source.maxHp : effectiveMaxHp(source as CharacterSheet);
               return [[token.id, { current: source.currentHp, max }]];
@@ -824,7 +848,8 @@ export function occupiedTiles(
 ): Set<number> {
   const occupied = new Set<number>();
   for (const token of tokens) {
-    if (mover && token.id === mover.id) {
+    // A pet at its owner's heel makes way for them (pet-on-board.ts).
+    if (mover && (token.id === mover.id || stepsAside(token, mover.refId))) {
       continue;
     }
     const footprint = footprintOf?.(token) ?? 1;
@@ -842,16 +867,16 @@ export function occupiedTiles(
 // The footprint of each token on a board, from the enemies' stat blocks.
 // Player characters are Small or Medium and take one square, unless they
 // ride: a rider's token fills the mount's space (board-reach.ts
-// characterFootprint), read once for each character a lookup is asked about.
+// characterFootprint), and a pet its form's; read once for each character a lookup is asked about.
 export function footprintLookup(
   enemiesById: Map<string, { stats: { size?: string }; pairSize?: string }>,
 ): (token: BattleToken) => Footprint {
   const riders = new Map<string, Footprint>();
   const riding = (refId: string) => {
-    const known = riders.get(refId) ?? characterFootprint(refId);
+    const known = riders.get(refId) ?? (petRefParts(refId) ? petFootprint(refId) : characterFootprint(refId));
     riders.set(refId, known);
     return known;
   };
   return (token) =>
-    token.kind === "enemy" ? enemyFootprint(enemiesById.get(token.refId)) : token.kind === "pc" ? riding(token.refId) : 1;
+    token.kind === "enemy" ? enemyFootprint(enemiesById.get(token.refId)) : token.kind === "pc" || isPetToken(token) ? riding(token.refId) : 1;
 }

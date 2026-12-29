@@ -7,6 +7,7 @@
 // character's check through character-roll.ts rollCharacterD20, a creature's
 // side of a contest tagged in action-common.ts and roll-gates.ts.
 
+import { calledNames } from "@/lib/dm/encounter-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import { listEffects } from "@/lib/db/active-effects";
 import { listEnemies, type Encounter } from "@/lib/db/encounters";
@@ -116,7 +117,7 @@ function moveAbout(encounter: Encounter, args: Record<string, unknown>, sheets: 
     return null;
   }
   const hero = sheets.find((sheet) => sheet.id === args.token) ?? findNamed(sheets, args.token, (sheet) => [sheet.name]);
-  const foe = hero ? null : (getFoe(args.token) ?? findNamed(listEnemies(encounter.id), args.token, (enemy) => [enemy.displayName]) ?? null);
+  const foe = hero ? null : (getFoe(args.token) ?? findNamed(listEnemies(encounter.id), args.token, (enemy) => calledNames(enemy.displayName)) ?? null);
   if (!hero && !foe) {
     return null;
   }

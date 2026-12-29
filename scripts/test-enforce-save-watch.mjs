@@ -25,7 +25,7 @@ const world = await openWorld({ campaign: { maxPlayers: 12 }, gameSettings: { tt
 const model = await fakeModel();
 model.pointAt(world);
 const kit = await combatKit(world);
-const { listOpenPendingRolls, publicPendingRoll } = await import("../src/lib/db/dm-turns.ts");
+const { listOpenPendingRolls, publicPendingRoll, withdrawPendingRoll } = await import("../src/lib/db/dm-turns.ts");
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const { saveEncounter } = await import("../src/lib/db/encounters.ts");
 const { startDmTurn } = await import("../src/lib/dm/turn.ts");
@@ -47,6 +47,11 @@ const sorcerer = world.addHero({ user: solUser, name: "Sol", class: "sorcerer", 
 const FLASH = "art_flash_of_genius";
 const FAVORED = "sub_favored_by_the_gods";
 const reset = () => {
+  // A die no step named (a second needle's save, the goblin's own bite after
+  // the narration) can fail by so little that Flash of Genius is offered after
+  // the roll. Nobody here answers, and 20 seconds on the engine lands it as it
+  // lies: on a slow machine in a later step, after the save that one reads.
+  for (const left of listOpenPendingRolls(world.campaignId)) withdrawPendingRoll(left.id);
   world.patch(artificer.id, { currentHp: 40, conditions: [], conditionMeta: {}, watchingEncounterId: null, features: [{ name: "Flash of Genius", description: "" }], resources: { [FLASH]: { max: 3, used: 0 } } });
   world.patch(sorcerer.id, { currentHp: 30, conditions: [], conditionMeta: {}, watchingEncounterId: null, features: [{ name: "Favored by the Gods", description: "" }], resources: { [FAVORED]: { max: 1, used: 0 } } });
   world.patch(ally.id, { currentHp: 44, conditions: [], conditionMeta: {} });

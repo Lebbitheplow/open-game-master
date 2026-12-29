@@ -25,6 +25,8 @@ import {
   fullPatchSheetSchema,
   type CharacterSheet,
   type FullPatchSheetInput,
+  fitItemName,
+  namedThing,
 } from "@/lib/schemas/sheet";
 import {
   COPPER_PURSE_MAX,
@@ -59,6 +61,7 @@ import { combatFeatureSpend } from "@/lib/dm/combat-features";
 import { srdFeatureSpend } from "@/lib/dm/srd-feature-spends";
 import { speciesTraitSpend } from "@/lib/dm/mt-species-spends";
 import { handleStabilize } from "@/lib/dm/stabilize";
+import { clearPetCondition, setPetCondition } from "@/lib/dm/pet-condition-lay";
 import { canonicalCondition, handleSetCondition } from "@/lib/dm/set-condition";
 import { exhaustionPatch, namesExhaustion, NEGATIVE_ENERGY, PRONE, regainBlockedBy, STABILIZE_METHODS, SUFFOCATING } from "@/lib/dm/vitals-logic";
 import { castMarkCharge, prepareResourceCharge } from "@/lib/dm/resource-turn";
@@ -72,6 +75,7 @@ import { BONUS_ATTACK_COUNTERS } from "@/lib/dm/feature-bonus-attacks";
 import { sheetCounter } from "@/lib/srd/class-resources";
 import { prepareUseItem } from "@/lib/dm/object-actions";
 import { chargedItemUse, paidItemCast } from "@/lib/dm/item-use";
+import { rollStoryCast, storyCastOf } from "@/lib/dm/story-saves";
 import { releaseStoredSpell, storeSpell } from "@/lib/dm/spell-storing";
 import { applyConsumable, consumableRefusal, scrollSpellFor } from "@/lib/dm/consumables";
 import { castSpell } from "@/lib/dm/cast-guard";
@@ -79,6 +83,7 @@ import { characterCallUnasked } from "@/lib/dm/player-word";
 import { ZONE_ARGS, zoneArgsSchema, zonePlacement } from "@/lib/dm/zone-args";
 import { castHealingSpell } from "@/lib/dm/heal-spell";
 import { NPC_CAST } from "@/lib/dm/cast-redirect";
+import { NPC_FEATURE, featureHelpsAnother, spendFeatureOnNpc, strangerNamed } from "@/lib/dm/feature-on-npc";
 import { healPet } from "@/lib/dm/pet-heal";
 import { spendWardDice } from "@/lib/dm/ar-ws-bastion";
 import { listedCalls, listRefusal, oneCasting, PART_LISTS, partsResult, type OneCasting } from "@/lib/dm/action-parts-logic";
@@ -137,6 +142,7 @@ import { badArguments, invalidArguments, toolError, type ToolError, type ToolRes
 import { worthProblem } from "@/lib/dm/trade-value";
 import { PLAIN_ITEM_NOTE, coinGrantProblem, findCarriedItem, fittingTags, leftOffNote, notCarried, sentItemTags, srdNameFor } from "@/lib/dm/item-logic";
 import { lightCarriedLight } from "@/lib/dm/light-timers";
+import { stillToBuy } from "@/lib/dm/purchase-count";
 import { isTableGearName } from "@/lib/db/homebrew";
 import { freeSlotsLine, spentSlotRefusal } from "@/lib/dm/cast-rules";
 import { textKey } from "@/lib/language/text-logic";
@@ -152,6 +158,9 @@ import { openEffect } from "@/lib/dm/last-hit";
 import { harmSource, UNNAMED_HARM } from "@/lib/roll-sources";
 import { easeTrack, tracksPlayed } from "@/lib/dm/level-up-tracks";
 import { namedTrack } from "@/lib/srd/level-up-logic";
+import { makeRoom } from "@/lib/dm/mount-space";
+import { renameCreature, renameInFight } from "@/lib/dm/pet-name";
+import { earnsExperience } from "@/lib/dm/story-xp-logic";
 
 
 // DM stat authority: the model changes sheets ONLY through these tools.
@@ -367,7 +376,7 @@ export const mutationTools: ToolDef[] = [
   ...resourceTools,
   setConditionTool,
   clearConditionTool,
-  tool("use_spell_slot", "Cast a spell that no other tool resolves (a utility spell, a summoning, a ritual, healing or a buff on someone with no sheet: onNpc): the server spends the slot and tracks concentration. It checks the caster can cast it now and spends the slot, the casting time and any costly material; a new concentration spell ends the previous one. A spell that leaves an area on the battle map with nobody caught in it yet (Fog Cloud, Darkness, Silence, Spike Growth, Web, a Wall of Stone or Fire) is laid there (atX), and the server applies the area from then on until it ends.", {
+  tool("use_spell_slot", "Cast a spell that no other tool resolves (a utility spell, a summoning, a ritual, any spell on someone with no sheet: onNpc): the server spends the slot and tracks concentration. It checks the caster can cast it now and spends the slot, the casting time and any costly material; a new concentration spell ends the previous one. A spell that leaves an area on the battle map with nobody caught in it yet (Fog Cloud, Darkness, Silence, Spike Growth, Web, a Wall of Stone or Fire) is laid there (atX), and the server applies the area from then on until it ends.", {
     level: { type: "integer", minimum: 1, maximum: 9, description: "The slot level it is cast from, for a higher one; omit for the spell's own (a warlock's pact slot)." },
     spell: { type: "string", description: "Exact name of the spell being cast, from the character's spell list." },
     ritual: {
@@ -391,7 +400,7 @@ export const mutationTools: ToolDef[] = [
     storeInCharacterId: { type: "string", description: "Who carries that ring, if not the caster." },
     onNpc: {
       type: "string",
-      description: "Someone with no sheet a healing spell or a buff is cast on (a villager, a stray dog), by name.",
+      description: "Who it is cast on when they have no sheet and no fight is on, by name: the server rolls their save.",
     },
     storedBy: {
       type: "string",
@@ -414,6 +423,7 @@ export const mutationTools: ToolDef[] = [
     "Set who a character is in the story (a feat, a curse's ability score); never a level, HP, XP, AC, gold or conditions: heal, apply_damage, party_award, modify_gold and set_condition move those. A modifier to one of them for a while goes through set_effect. Include ONLY the fields that change.",
     {
       name: { type: "string", description: "Their new name, when the story gives them one." },
+      petName: { type: "string", description: "With name: which of their pets." },
       race: { type: "string", description: "Their race by its SRD or pack name in English ('Hill Dwarf'), as after a reincarnation." },
       background: { type: "string", description: "Their background by its SRD or pack name in English ('Acolyte')." },
       alignment: { type: "string", description: `One of ${ALIGNMENT_CODES.join(", ")}.` },
@@ -501,7 +511,8 @@ const argsSchema = z.object({
   storeInCharacterId: z.string().max(80).optional(),
   storedBy: z.string().max(80).optional(),
   // use_spell_slot: who a healing spell or a buff lands on when they have no
-  // sheet for heal or cast_buff to write to (issue 1568).
+  // sheet for heal or cast_buff to write to (issue 1568). use_resource: who a
+  // healing or bolstering feature is used on, the same way (issue 1681).
   onNpc: z.string().max(80).optional(),
   // use_spell_slot, internal: which cast tool is calling, and a check that
   // writes nothing (src/lib/dm/cast-guard.ts). Not in the tool schema.
@@ -643,6 +654,15 @@ export function audit(
   publishPersisted(campaign.id, "sheet_audit", { entry, characterName: sheet.name });
 }
 
+// An award sent to steeds and summoned creatures alone (earnsExperience).
+function noShareFor(creatures: readonly CharacterSheet[]): ToolError {
+  const makers = [...new Set(creatures.map((creature) => creature.summon?.casterName).filter(Boolean))];
+  return {
+    error: `${creatures.map((creature) => creature.name).join(", ")}: a creature a spell or a feature made takes no experience and no share. Award it to the heroes${makers.length ? ` (${makers.join(", ")} brought ${creatures.length === 1 ? "it" : "them"})` : ""}, or narrate on. Nothing changed.`,
+    refused: "rules",
+  };
+}
+
 function publishSheet(campaign: Campaign, sheetId: string) {
   const updated = patchSheet(sheetId, {});
   if (updated) {
@@ -705,7 +725,7 @@ export function offerArgsRefusal(campaign: Campaign, toolName: string, input: un
   if (toolName === "modify_gold") {
     return goldInAnotherCoin(args, "No offer was made.");
   }
-  const name = (args.item ?? "").trim().slice(0, 80);
+  const name = fitItemName(args.item ?? "");
   if (!name || !(toolName === "grant_item" || (toolName === "purchase" && args.action === "buy"))) {
     return null;
   }
@@ -827,12 +847,19 @@ function dmMutation(
   // the level-up hooks and the character events are the same ones a run of
   // separate calls would have written.
   if (toolName === "party_award") {
-    const targets = (args.characterIds ?? [])
+    const listed = (args.characterIds ?? [])
       .map(resolve)
       .filter((entry): entry is CharacterSheet => entry !== null);
-    if (!targets.length) {
+    if (!listed.length) {
       return { result: { error: "No valid characterIds from GAME STATE.", retry: true } };
     }
+    // A steed or a summoned creature takes no share of the experience, nor of
+    // the coin, so the party's is divided among the party.
+    const targets = listed.filter(earnsExperience);
+    if (!targets.length) {
+      return { result: noShareFor(listed) };
+    }
+    const noShare = listed.filter((entry) => !earnsExperience(entry)).map((entry) => entry.name);
     // Every part is judged before any part is handed out, so a refused
     // purse does not leave the experience behind it awarded.
     const bounds =
@@ -930,7 +957,7 @@ function dmMutation(
     }
     // An award whose experience the chapter had no room for says so beside
     // the spoils it did hand out.
-    return { result: { ok: true, awarded: awarded.join("; "), ...(refused.length ? { refused } : {}), ...(args.sized && !(xp > 0) ? { note: args.sized } : {}), ...experience } };
+    return { result: { ok: true, awarded: awarded.join("; "), ...(refused.length ? { refused } : {}), ...(args.sized && !(xp > 0) ? { note: args.sized } : {}), ...(noShare.length ? { noShare } : {}), ...experience } };
   }
 
   if (toolName === "award_xp") {
@@ -957,8 +984,13 @@ function dmMutation(
       return { result: { error: "No valid characterIds from GAME STATE.", retry: true } };
     }
     // The dead take no part in the game, its experience included.
-    const targets = named.filter((sheet) => !sheet.deathSaves?.dead);
-    const dead = named.filter((sheet) => sheet.deathSaves?.dead).map((sheet) => sheet.name);
+    const heroes = named.filter(earnsExperience);
+    if (!heroes.length) {
+      return { result: noShareFor(named) };
+    }
+    const noShare = named.filter((sheet) => !earnsExperience(sheet)).map((sheet) => sheet.name);
+    const targets = heroes.filter((sheet) => !sheet.deathSaves?.dead);
+    const dead = heroes.filter((sheet) => sheet.deathSaves?.dead).map((sheet) => sheet.name);
     if (!targets.length) {
       return {
         result: {
@@ -1013,6 +1045,7 @@ function dmMutation(
         ...(args.sized ? { note: args.sized } : {}),
         to: targets.map((sheet) => sheet.name),
         ...(dead.length ? { skippedDead: dead } : {}),
+        ...(noShare.length ? { noShare } : {}),
         ...(levelUps.length ? { levelUpAvailable: levelUps } : {}),
         ...(companionLevelUps.length ? { companionLevelUps } : {}),
       },
@@ -1022,7 +1055,7 @@ function dmMutation(
   const sheet = resolve(args.characterId);
   if (!sheet) {
     const spellOnStranger = toolName === "heal" && Boolean(args.spell?.trim());
-    return { result: unknownSheetRef("characterId", args.characterId, sheets, spellOnStranger ? NPC_CAST : "") };
+    return { result: unknownSheetRef("characterId", args.characterId, sheets, spellOnStranger ? NPC_CAST : toolName === "heal" ? "A healing feature used on someone with no sheet (Lay on Hands) is use_resource with targetCharacterId set to their name." : "") };
   }
 
   switch (toolName) {
@@ -1321,7 +1354,9 @@ function dmMutation(
       };
     }
     case "grant_item": {
-      const name = (args.item ?? "").trim().slice(0, 80);
+      // A thing described at length keeps a name a line can hold, and the rest
+      // of the words beside it (schemas/sheet.ts namedThing).
+      const { name, detail } = namedThing(args.item ?? "");
       if (!name) {
         return { result: { error: "grant_item needs an item name.", retry: true } };
       }
@@ -1357,7 +1392,7 @@ function dmMutation(
       const component = args.worth === undefined && !listed.srdName ? componentWorthFor(name) : null;
       const worth = args.worth ?? component?.gp;
       const componentNote = component ? `worth ${component.gp} gp: the SRD price of the component of ${component.spells.join(", ")}` : "";
-      const math = grantItemMath(sheet.equipment, name, args.qty ?? 1, { identified: known, ...listed, tags, worth, ...scroll });
+      const math = grantItemMath(sheet.equipment, name, args.qty ?? 1, { identified: known, ...listed, tags, worth, detail, ...scroll });
       const noRoom = grantProblem(sheet.name, sheet.equipment, math.equipment, name) ?? capacityProblem(sheet, math.equipment, name);
       if (noRoom) {
         return { result: noRoom };
@@ -1623,7 +1658,7 @@ function dmMutation(
           summary: outcome.event,
         });
       }
-      return { result: fitted.leftOff.length ? { ...outcome.result, tags: leftOffNote(itemName, fitted.leftOff) } : outcome.result };
+      return { result: { ...outcome.result, ...(fitted.leftOff.length ? { tags: leftOffNote(itemName, fitted.leftOff) } : {}), ...(action === "buy" ? stillToBuy(campaign, sheet, itemName) : {}) } };
     }
     case "use_resource": {
       const unasked = characterCallUnasked(campaign.id, getDmTurn(turnId), rawArguments, "characterId");
@@ -1640,9 +1675,13 @@ function dmMutation(
       if (actionDoor) {
         return { result: actionDoor };
       }
-      const target = args.targetCharacterId ? resolve(args.targetCharacterId) : sheet;
+      const helps = featureHelpsAnother(sheet, resourceName);
+      // Someone the story knows and no sheet answers to, named where a
+      // character goes, is who the feature is used on (feature-on-npc.ts).
+      const stranger = helps && args.targetCharacterId && !resolve(args.targetCharacterId) ? strangerNamed(campaign.id, args.targetCharacterId) : null;
+      const target = args.targetCharacterId && !stranger ? resolve(args.targetCharacterId) : sheet;
       if (!target) {
-        return { result: unknownSheetRef("targetCharacterId", args.targetCharacterId, sheets) };
+        return { result: unknownSheetRef("targetCharacterId", args.targetCharacterId, sheets, helps ? NPC_FEATURE : "") };
       }
       // An amount is a whole number of at least one; none at all means one.
       if (args.amount !== undefined && args.amount < 1) {
@@ -1651,6 +1690,16 @@ function dmMutation(
             error: `use_resource spends a whole number of uses or points, 1 or more; ${args.amount} is not a spend. Nothing was spent.`,
             retry: true,
           },
+        };
+      }
+      // One used on someone with no sheet (feature-on-npc.ts, issue 1681).
+      const onNpc = stranger ?? (args.onNpc ?? "").trim();
+      if (onNpc && (stranger || !args.targetCharacterId)) {
+        return {
+          result: spendFeatureOnNpc(campaign, turnId, sheet, resourceName, { onNpc, amount: args.amount, variant: args.variant, level: args.level }, { sheets, sheetsById }, {
+            record: (delta, patch) => audit(campaign, turnId, sheet, "use_resource", delta, reason || `${resourceName} on ${onNpc}`, patch),
+            publish: () => publishSheet(campaign, sheet.id),
+          }),
         };
       }
       // A feature aimed across a swallower's wall (Lay on Hands, Bardic
@@ -1665,7 +1714,7 @@ function dmMutation(
       // Hands healed the paladin instead, from the pool (audit 1116, A08).
       const healer = !args.targetCharacterId && args.targetEnemyId?.trim() ? characterHealNamed(sheet, resourceName) : null;
       if (healer) {
-        return { result: { error: `${healer} heals a character: pass their targetCharacterId from GAME STATE, or none for ${sheet.name}. It does not reach ${args.targetEnemyId}, and nobody else is healed in its place. Nothing was spent.`, retry: true } };
+        return { result: { error: `${healer} heals a character: pass their targetCharacterId from GAME STATE, or none for ${sheet.name}. It does not reach ${args.targetEnemyId}, and nobody else is healed in its place. ${NPC_FEATURE} Nothing was spent.`, retry: true } };
       }
       // Intimidating Presence, Holy Nimbus and Divine Intervention resolve in
       // the fight (src/lib/dm/combat-features.ts).
@@ -1809,9 +1858,15 @@ function dmMutation(
         { ...(args.x !== undefined && args.y !== undefined ? { square: { x: args.x, y: args.y } } : {}), ...(args.level !== undefined ? { slotLevel: args.level } : {}) },
       );
       if ("error" in outcome) {
-        return { result: outcome };
+        // Aimed at nobody, a healing feature is its user's own, and a paladin
+        // tending a traveller was told only that they were unhurt themselves:
+        // the story healed the traveller and the pool stayed full.
+        return { result: helps && !args.targetCharacterId ? { ...outcome, error: `${outcome.error} ${NPC_FEATURE}` } : outcome };
       }
       patchSheet(sheet.id, outcome.patch);
+      if (outcome.patch.wildShape) {
+        makeRoom(campaign.id, sheet.id);
+      }
       // A Metamagic option paid rides the next spell cast (mt-srd-metamagic.ts).
       markPaidOption(campaign, sheet.id, args.variant, { points: typeof outcome.result.spent === "number" ? outcome.result.spent : undefined, pool: counter?.id });
       Object.assign(outcome.result, holdConcentration(campaign, turnId, sheet.id, outcome));
@@ -1885,6 +1940,9 @@ function dmMutation(
       return { result: outcome.result };
     }
     case "set_condition": {
+      if (args.petName) {
+        return { result: setPetCondition(campaign, turnId, sheet, args.petName, args) };
+      }
       // A condition a creature lays from the other side of a swallower's
       // wall does not land (swallow.ts): a legendary action's prone on a
       // hero inside a worm, a goblin's fear from outside it. Inspiration,
@@ -1898,6 +1956,9 @@ function dmMutation(
       return { result: handleSetCondition(campaign, turnId, sheet, args, reason) };
     }
     case "clear_condition": {
+      if (args.petName) {
+        return { result: clearPetCondition(campaign, sheet, args.petName, args.condition ?? "") };
+      }
       // "concentration" is not a real condition: clearing it ends the
       // tracked spell (a caster dropping concentration voluntarily).
       const rawCondition = (args.condition ?? "").trim().toLowerCase();
@@ -2094,6 +2155,14 @@ function dmMutation(
       // (src/lib/dm/cast-guard.ts): who may cast, what they hold, what it
       // costs of the slots, the purse and the turn.
       const onNpc = (args.onNpc ?? "").trim();
+      // Whoever it is cast on saves against it, sheet or none (story-saves.ts).
+      const story = !spell || (args.via ?? "slot") !== "slot" || args.dryRun ? null : storyCastOf(campaign, sheet, spell, onNpc, turnId, args.level);
+      if (story && "error" in story) {
+        return { result: story };
+      }
+      if (story?.standing) {
+        return { result: { ok: true, spell: story.spell, slot: "none spent: the spell still stands", ...rollStoryCast(campaign, turnId, sheet, story) } };
+      }
       const cast = castSpell(
           campaign,
           turnId,
@@ -2118,6 +2187,12 @@ function dmMutation(
             publish: () => publishSheet(campaign, sheet.id),
           },
         );
+      if (story && typeof cast.error !== "string" && !cast.casting) {
+        // What the tables leave to the GM is said again only while nothing is rolled.
+        const { manual, ...paid } = cast;
+        const rolled = rollStoryCast(campaign, turnId, sheet, story);
+        return { result: { ...paid, ...(manual && !rolled.saves ? { manual } : {}), ...(onNpc ? { target: onNpc } : {}), ...rolled } };
+      }
       return {
         result:
           onNpc && typeof cast.error !== "string"
@@ -2503,6 +2578,18 @@ function dmMutation(
         return { result: toolError(folded) };
       }
       rawArgs = folded.args;
+      // A pet is on its owner's sheet, and so is its name (pet-name.ts).
+      if (typeof rawArgs.petName === "string" && rawArgs.petName.trim()) {
+        if (typeof rawArgs.name !== "string") {
+          return { result: { error: "Say the pet's new name in name.", retry: true } };
+        }
+        const renamed = renameCreature(campaign, sheet, rawArgs.petName, rawArgs.name);
+        const pets = getSheetById(sheet.id)?.pets ?? sheet.pets;
+        if (!("error" in renamed) && pets.some((pet, index) => pet.name !== sheet.pets[index]?.name)) {
+          audit(campaign, turnId, sheet, "update_sheet", { petName: renamed.was, name: renamed.name }, reason, { pets });
+        }
+        return { result: "error" in renamed ? toolError(renamed) : { ok: true, renamed: `${renamed.was} is ${renamed.name} now, on the sheet and to every tool.` } };
+      }
       const parsedPatch = updateSheetPatchSchema.safeParse(rawArgs);
       if (!parsedPatch.success) {
         const issue = parsedPatch.error.issues[0];
@@ -2586,6 +2673,7 @@ function dmMutation(
       if (gifted.ok) delete patch.feats;
       Object.assign(patch, gifted.ok ? gifted.patch : {}, named === null ? {} : { maxHp: named });
       patchSheet(sheet.id, patch);
+      if (patch.name) renameInFight(campaign.id, sheet.id, patch.name);
       audit(
         campaign,
         turnId,

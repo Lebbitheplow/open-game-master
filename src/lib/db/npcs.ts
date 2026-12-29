@@ -2,7 +2,9 @@ import { moveRelationshipsToSubject } from "@/lib/db/relationships";
 import { publishEphemeral } from "@/lib/events";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { byName } from "@/lib/language/text-logic";
+import { introducedInStory, titledInStory } from "@/lib/db/npc-story-names";
 import { matchEntity, mergeAliases, normalizeName, sameUnderTitle, withoutDeadNote, type EntityMatch } from "@/lib/dm/entity-logic";
+import { normalizeSubject } from "@/lib/dm/fact-logic";
 import { namesHeard } from "@/lib/dm/cast-logic";
 import { normalizeNpcVoice, type NpcDraft, type NpcVoice } from "@/lib/npcs/forge";
 import { isUploadedImagePath } from "@/lib/uploads";
@@ -247,8 +249,12 @@ function liveSheetIds(campaignId: string): Set<string> {
 // "Ferryman Corl" for the tracked Corl, "a weathered old ferryman".
 // `described` is what the caller knows of the person it names (a trait it is
 // about to record, a planned role), read when theirs is the shorter name.
+//
+// Last, by the story's own words (npc-story-names.ts): a title the story uses
+// as a common word, or a name the person gave as theirs.
 export function getNpcByName(campaignId: string, name: string, described = ""): Npc | null {
-  return npcNamedIn(listNpcs(campaignId), name, described);
+  const roster = listNpcs(campaignId);
+  return npcNamedIn(roster, name, described) ?? titledInStory(campaignId, roster, name, described) ?? introducedInStory(campaignId, roster, name);
 }
 
 function sameNpc(match: EntityMatch): boolean {
@@ -397,6 +403,12 @@ export function upsertNpc(input: {
     );
     if (told.dead && existing.state.condition !== "dead") {
       setNpcState(existing.id, { ...existing.state, condition: "dead" });
+    }
+    // Somebody who has given their name at the table goes by it from here:
+    // the run kept "The Rod-Bearer" beside the "Cael Ordry" he had just said
+    // he was (arc run 2026-12-28, #79).
+    if (introducedInStory(input.campaignId, [existing], input.name)) {
+      renameNpc(existing.id, input.name.trim(), mergeAliases(existing.aliases.filter((alias) => normalizeName(alias) !== normalizeName(input.name)), existing.name));
     }
     touchCast(input.campaignId);
     return mapNpc(db.prepare(`SELECT * FROM npcs WHERE id = ?`).get(existing.id) as NpcRow);
@@ -709,11 +721,13 @@ export function renameNpc(npcId: string, name: string, aliases: string[]): Npc |
   ).run(name, name, JSON.stringify(aliases), nowIso(), npcId);
   // Facts are indexed BY subject, so a rename that left them behind would
   // split one NPC's record in two for retrieval. This is a structured
-  // pointer, not narration, which is why it is safe to update.
+  // pointer, not narration, which is why it is safe to update. The subject is
+  // stored as its key (fact-logic.ts normalizeSubject); compared by the name as
+  // written, no rename ever carried a fact along.
   db.prepare(
     `UPDATE world_facts SET subject = ?, updated_at = ?
      WHERE campaign_id = ? AND category = 'npc' AND subject = ?`,
-  ).run(name, nowIso(), npc.campaignId, npc.name);
+  ).run(normalizeSubject(name), nowIso(), npc.campaignId, normalizeSubject(npc.name));
   // Bonds are kept by name too, for the same reason (issue 580).
   followBonds(npc, name);
   return touchedRow(npcId);
@@ -771,7 +785,7 @@ export function mergeNpcs(
     db.prepare(
       `UPDATE world_facts SET subject = ?, updated_at = ?
        WHERE campaign_id = ? AND category = 'npc' AND subject = ?`,
-    ).run(keep.name, now, campaignId, merge.name);
+    ).run(normalizeSubject(keep.name), now, campaignId, normalizeSubject(merge.name));
     // What each character felt for the absorbed row is what they felt for
     // this person (issue 580); a bond the keeper already has stands.
     followBonds(merge, keep.name, keep.id);

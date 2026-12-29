@@ -109,7 +109,7 @@ export function noPictureMessage(label: string, said: string): string {
   const reply = said.replace(/\s+/g, " ").trim().slice(0, 240);
   return reply && !/^done\.?$/i.test(reply)
     ? `${label} answered without a picture: "${reply}"`
-    : `${label} finished without a picture ODM could use.`;
+    : `${label} finished without a picture Open Game Master could use.`;
 }
 
 

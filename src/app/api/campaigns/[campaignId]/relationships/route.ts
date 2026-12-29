@@ -1,4 +1,4 @@
-import { isErrorResponse, seesStorytellerSecrets, steersStory, requireMember } from "@/lib/campaign-api";
+import { isErrorResponse, seesGmSide, seesStorytellerSecrets, requireMember } from "@/lib/campaign-api";
 import { listRelationships } from "@/lib/db/relationships";
 import { listSheets } from "@/lib/db/sheets";
 import { endedByDeath, friendshipTier, TIER_LABEL } from "@/lib/dm/relationship-logic";
@@ -38,7 +38,7 @@ export async function GET(
   if (isErrorResponse(context)) {
     return context;
   }
-  const lead = steersStory(context);
+  const lead = seesGmSide(context);
   if (context.campaign.gameSettings.relationships === "off") {
     return Response.json({ enabled: false, relationships: [] });
   }

@@ -42,6 +42,7 @@ import { handleEndScene, handleSceneCheck, handleStartScene } from "@/lib/dm/sce
 import { handlePlaySting, handleSetAmbience } from "@/lib/dm/ambience-tools";
 import { takeStartleSting } from "@/lib/dm/scare";
 import { handleDismount, handleMountUp } from "@/lib/dm/mount-tools";
+import { grantForPickUp } from "@/lib/dm/gear-ground";
 import { handleItemCall } from "@/lib/dm/gear-tool";
 import { handleHideOrReveal } from "@/lib/dm/board-secrets";
 import { handleShiftGround } from "@/lib/dm/shift-ground";
@@ -52,7 +53,10 @@ import {
   handleSetWeather,
   handleShowTitle,
   handleTravel,
+  marchAskedIn,
 } from "@/lib/dm/world-tools";
+import { roadCastHeld, takeBackRoadCasts } from "@/lib/dm/journey-casts";
+import { onTheWay } from "@/lib/dm/way-there";
 import { handleSendWhisper } from "@/lib/dm/whispers";
 import {
   handleDismissHandout,
@@ -91,6 +95,8 @@ import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import { listMembers } from "@/lib/db/campaigns";
 import { listSheets } from "@/lib/db/sheets";
 import { landWaits } from "@/lib/dm/retort-wait";
+import { settleBoard } from "@/lib/dm/board-settle";
+import { adoptPetName } from "@/lib/dm/pet-name";
 
 const MUTATIONS = new Set<string>(MUTATION_TOOL_NAMES);
 const ENCOUNTERS = new Set<string>(ENCOUNTER_TOOL_NAMES);
@@ -135,7 +141,10 @@ export async function dispatchAdjudication(
   // A romance rung the call moves, up or down, is told to the table here,
   // at the one door the AI's turn and a person's console share (issue 640).
   const result = await watchRungs(context.campaign, name, () => dispatchCall(name, sentArguments, ready));
-  return landed.length ? { ...result, answersLanded: landed } : result;
+  // Their owners' creatures come along (pet-walk.ts), and what that drew is
+  // told with the call that drew it.
+  const { notes } = settleBoard(context.campaign.id);
+  return landed.length || notes.length ? { ...result, ...(landed.length ? { answersLanded: landed } : {}), ...(notes.length ? { petsOnTheWay: notes } : {}) } : result;
 }
 
 async function dispatchCall(
@@ -181,6 +190,7 @@ async function dispatchCall(
   }
   // "false" sent as a string is false (src/lib/dm/arg-coerce.ts).
   const coerced = strictBooleanArgs(sentArguments);
+  adoptPetName(campaign, coerced, sheets, sheetsById);
   // A connected agent program is held to its player's words as the AI is
   // (src/lib/dm/player-word.ts); at a table in another language they are
   // read once first.
@@ -201,6 +211,13 @@ async function dispatchCall(
   }
   // Held so a roll inside it may wait on its player (src/lib/dm/held-call.ts).
   return runHeld(campaign, turn, { name, rawArguments, toolCallId: context.toolCallId ?? null }, () => engineCall(name, rawArguments, context, casting));
+}
+
+// A pick-up of a thing the story laid down and no list holds is the grant it
+// stands for (gear-ground.ts grantForPickUp), past every gate a grant passes.
+function pickedUp(result: ToolResult, context: DispatchContext): ToolResult | Promise<ToolResult> {
+  const grant = grantForPickUp(result);
+  return grant ? dispatchCall("grant_item", JSON.stringify(grant), context) : result;
 }
 
 // The handler a call names, past the gates: the part of the call a held roll
@@ -255,7 +272,10 @@ function engineCall(
       );
     case "cast_buff": {
       const unasked = characterCallUnasked(campaign.id, turn, rawArguments, "characterId");
-      return unasked ?? conductGate(campaign, name, rawArguments) ?? handleCastBuff(campaign, turn, rawArguments, sheets, sheetsById);
+      // A march the players have not chosen yet is no road to cast for
+      // (journey-casts.ts).
+      const held = marchAskedIn(campaign.id, turn.id) ? roadCastHeld(campaign, turn, rawArguments) : null;
+      return unasked ?? conductGate(campaign, name, rawArguments) ?? held ?? handleCastBuff(campaign, turn, rawArguments, sheets, sheetsById);
     }
     // "Everyone" is everyone in the scene while the party is split up (issue
     // 951): a rest, a group check, what there is to notice, a hoard and a
@@ -304,7 +324,11 @@ function engineCall(
     case "roll_treasure":
       return handleRollTreasure(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById);
     case "travel": {
-      const travelled = handleTravel(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById);
+      const set = handleTravel(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById);
+      if (typeof set.error === "string" && (set.refused || marchAskedIn(campaign.id, turn.id))) {
+        return { ...set, error: `${set.error}${takeBackRoadCasts(campaign, turn, sceneSheets(campaign.id, sheets))}` };
+      }
+      const travelled = onTheWay(campaign.id, rawArguments, set);
       // A crossing that reached the far shore lands the party there itself
       // (issue 1352): the arrival is the server's, through the same gated
       // move a move_party call makes, so a small model that forgets the
@@ -376,7 +400,7 @@ function engineCall(
     case "dismount":
       return handleDismount(campaign, rawArguments, sheets, sheetsById, turn);
     case "handle_item":
-      return handleItemCall(campaign, rawArguments, sheets, sheetsById, turn);
+      return pickedUp(handleItemCall(campaign, rawArguments, sheets, sheetsById, turn), context);
     case "hide_or_reveal":
       return handleHideOrReveal(campaign, rawArguments);
     case "shift_ground":

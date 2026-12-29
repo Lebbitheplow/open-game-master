@@ -75,6 +75,13 @@ export function addPlayColumns(db: SqliteDatabase) {
     // setEncounterLeaderRead, never by saveEncounter, so a handler holding a
     // stale Encounter cannot take back what a hero found.
     ["leader_read", `TEXT NOT NULL DEFAULT ''`],
+    // How the enemy side is led, as its prepared fight said (issue 1500,
+    // step 4, src/lib/dm/lead-ways-logic.ts): JSON, or '' for a fight that
+    // says nothing. Copied when the fight was deployed, as its notes are, so
+    // a plan edited in the workshop since does not change a fight already
+    // running. Read and written only by getEncounterLeadWays and
+    // setEncounterLeadWays; no client's view and no prompt carries it.
+    ["lead_ways", `TEXT NOT NULL DEFAULT ''`],
     // Once-a-turn and once-a-round marks of features off the turn budget
     // (Grim Harvest, Keeper of Souls, Form of the Beast's bite), as
     // {key: stamp} (src/lib/dm/turn-marks.ts). In the database, so a restart
@@ -238,6 +245,10 @@ export function addPlayColumns(db: SqliteDatabase) {
     // ruling 3: "the creature with the highest challenge rating in the group,
     // unless a prepared fight names one"; src/lib/dm/template-apply.ts).
     ["leads", `INTEGER NOT NULL DEFAULT 0`],
+    // Its job in its side, from the usual company its prepared fight was
+    // filled from (issue 1500, part 2; src/lib/dm/template-apply.ts): one of
+    // src/lib/worldforge/company.ts COMPANY_JOBS, or '' for none.
+    ["company_job", `TEXT NOT NULL DEFAULT ''`],
   ]);
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_encounter_enemies_npc ON encounter_enemies(campaign_id, npc_id);
@@ -329,6 +340,11 @@ export function addPlayColumns(db: SqliteDatabase) {
     ["embedding", `BLOB`],
     // The in-world date the chapter closed on, for the timeline.
     ["clock_label", `TEXT NOT NULL DEFAULT ''`],
+    // The clock's moment it closed on, in minutes (src/lib/dm/calendar.ts
+    // Instant): what places the chapter among the world's years
+    // (src/lib/worldforge/chapter-dates.ts). NULL on a chapter closed
+    // before it was kept, which no label can be read back into a moment.
+    ["clock_instant", `INTEGER`],
   ]);
 
   addColumns("world_facts", [
@@ -414,6 +430,9 @@ export function addPlayColumns(db: SqliteDatabase) {
   addColumns("lore_entries", [["priority", `INTEGER NOT NULL DEFAULT 0`]]);
   addColumns("world_facts", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("quests", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
+  // What a quest pays and what of it is paid (src/lib/dm/quest-reward-logic.ts
+  // QuestReward), '' for one that promised nothing.
+  addColumns("quests", [["reward_json", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("calendar_events", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("factions", [["realm_ids_json", `TEXT NOT NULL DEFAULT '[]'`]]);
   // Ranks and gods (src/lib/dm/faction-ranks-logic.ts): a faction's kind

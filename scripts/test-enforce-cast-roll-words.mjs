@@ -90,6 +90,8 @@ const { getDatabase } = await import("../src/lib/db/core.ts");
 const { setTokenHidden } = await import("../src/lib/db/battle-maps.ts");
 const { saveEncounter, setEnemyConcentration } = await import("../src/lib/db/encounters.ts");
 const { listRecentRolls, listRollsVisibleTo } = await import("../src/lib/db/rolls.ts");
+const { petRef } = await import("../src/lib/battlemap/pet-ref.ts");
+const { settleBoard } = await import("../src/lib/dm/board-settle.ts");
 const { moveToSide } = await import("../src/lib/dm/combat-sides.ts");
 const { skipCurrentTurn } = await import("../src/lib/dm/encounter-tools.ts");
 const { layOnEnemy } = await import("../src/lib/dm/spell-riders.ts");
@@ -378,7 +380,9 @@ await test("aoe_damage by a character's spell: one damage roll \"on\" every crea
 
   // The priest's turn: Flame Strike, whose dice are of two types. 4d6 fire,
   // 4d6 radiant, then the creature's d20 and the character's. Each roll says
-  // its type, which tells the two apart: "Flame Strike (fire) on ...".
+  // its type, which tells the two apart: "Flame Strike (fire) on ...". The orc
+  // has walked off: beside the goblin the cylinder would hold it too.
+  kit.place(orc.id, 14, 2);
   kit.giveTurn(priest.id);
   const strike = await rolled(world, [...new Array(4).fill(2), ...new Array(4).fill(5), 1, 1], () => world.invoke("aoe_damage", { casterCharacterId: priest.id, spell: "Flame Strike", level: 5, enemyIds: [goblin.id], characterIds: [aria.id] }));
   assert.deepEqual(kinds(strike.made), ["damage", "damage", "saving_throw", "saving_throw"]);
@@ -538,11 +542,13 @@ await test("cast_at_player with no creature behind it: a source in the GM's own 
 
 await test("a standing zone at a turn's start: a character's save against the spell has no name in front and a creature's has the creature, and the damage on each is the zone's caster's roll of the spell against them; on a character's pet it names the pet, whose own save names the pet in front", async () => {
   const { world, kit, heroes: [druid, aria], foes: { Goblin: goblin } } = await table([caster("Wren", "druid", "wis", 5, ["Moonbeam"]), fighter("Aria")], [{ name: "Goblin" }]);
-  // The character's pet stands where they stand.
   world.patch(aria.id, { pets: [pet("Rex")] });
   kit.place(druid.id, 2, 2);
   kit.place(goblin.id, 8, 2);
   kit.place(aria.id, 8, 3);
+  // The character's pet stands in the beam too, on a square of its own.
+  settleBoard(world.campaignId);
+  kit.place(petRef(aria.id, "Rex"), 9, 2);
   const cast = await rolled(world, [], () => world.invoke("use_spell_slot", { characterId: druid.id, spell: "Moonbeam", level: 2, atX: 8, atY: 2 }));
   assert.deepEqual(kinds(cast.made), []);
   const zone = kit.map().spellZones.find((entry) => entry.spell === "Moonbeam");

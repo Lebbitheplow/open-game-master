@@ -4,7 +4,7 @@ import { listChapters } from "@/lib/db/chapters";
 import { arcTextTimeoutMs } from "@/lib/model-client";
 import { requestUtilityMessage } from "@/lib/dm/model";
 import { trackUtilityCall } from "@/lib/dm/call-tracker";
-import { renderArcForPrompt, type StoryArc } from "@/lib/dm/arc-logic";
+import { renderArcForPrompt, storyRests, type StoryArc } from "@/lib/dm/arc-logic";
 import { parseWorldArcsJson, withoutHeroRungs, type WorldArc } from "@/lib/dm/world-arc-logic";
 import { listSheets } from "@/lib/db/sheets";
 import { tableTermsLines, TABLE_LIMITS_RULE } from "@/lib/dm/table-terms-logic";
@@ -108,7 +108,9 @@ export async function ensureWorldArcs(campaignId: string, arc: StoryArc): Promis
   if (!campaign?.gameSettings.worldSimulation) {
     return arc;
   }
-  if (arc.worldArcs.some((worldArc) => worldArc.status !== "resolved")) {
+  // A story at rest has no off-screen side: the next one gets its own as it
+  // begins (arc.ts continueStory).
+  if (storyRests(arc) || arc.worldArcs.some((worldArc) => worldArc.status !== "resolved")) {
     return arc;
   }
   try {
@@ -127,7 +129,9 @@ export async function ensureWorldArcs(campaignId: string, arc: StoryArc): Promis
       }
       merged.push({ ...worldArc, id: `wa${index}` });
     }
-    return { ...arc, worldArcs: merged.slice(0, 3) };
+    // The newest three: cut from the front, three settled clocks left no
+    // room for a new one.
+    return { ...arc, worldArcs: merged.slice(-3) };
   } catch (error) {
     if (process.env.DM_DEBUG) {
       console.log("[dm-debug] world arc generation threw:", error);

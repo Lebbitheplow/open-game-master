@@ -13,7 +13,9 @@
 // Database reads only; nothing here publishes or writes, so the engine's
 // lowest layers (summon-store, companion-command, the damage paths) may ask.
 
-import { idWithBlockDropped } from "@/lib/dm/id-copy-logic";
+import { isPetToken, petRefParts } from "@/lib/battlemap/pet-ref";
+import { idMeant } from "@/lib/dm/id-copy-logic";
+import { copyNamed } from "@/lib/dm/encounter-logic";
 import { getEnemy, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import {
@@ -52,7 +54,9 @@ export function kindOfId(encounterId: string, id: string): CombatantKind | null 
 // holds it, else the encounter's exception, else its kind's default. The
 // dominator's own side is its stored one (a chain of dominations is read
 // one link deep, so two creatures dominating each other cannot loop).
-export function sideOf(encounter: SidedEncounter, kind: CombatantKind, id: string, holder?: Holder | null): CombatSide {
+// A pet is on its owner's side, asked by its board ref (battlemap/pet-ref.ts).
+export function sideOf(encounter: SidedEncounter, kind: CombatantKind, ref: string, holder?: Holder | null): CombatSide {
+  const id = kind === "sheet" ? (petRefParts(ref)?.ownerId ?? ref) : ref;
   const fresh: Holder | null = holder ?? (kind === "sheet" ? getSheetById(id) : getEnemy(id));
   const dominator = fresh ? dominatorOf(fresh.conditions, fresh.conditionMeta as Record<string, { spell?: unknown; source?: unknown }>) : null;
   if (dominator && dominator !== id) {
@@ -133,7 +137,7 @@ export function resolveCombatant(campaignId: string, encounter: Encounter | null
   }
   const wanted = textKey(trimmed);
   const enemies = encounter ? listEnemies(encounter.id) : [];
-  const living = enemies.find((entry) => entry.status === "alive" && textKey(entry.displayName) === wanted);
+  const living = enemies.find((entry) => entry.status === "alive" && copyNamed(entry.displayName, wanted));
   if (living && encounter) {
     return enemyCombatant(encounter, living);
   }
@@ -141,18 +145,20 @@ export function resolveCombatant(campaignId: string, encounter: Encounter | null
   if (named) {
     return sheetCombatant(encounter, getSheetById(named.id) ?? named);
   }
-  const fallen = enemies.find((entry) => textKey(entry.displayName) === wanted);
+  const fallen = enemies.find((entry) => copyNamed(entry.displayName, wanted));
   if (fallen && encounter) {
     return enemyCombatant(encounter, fallen);
   }
-  // An id copied with one block left out (id-copy-logic.ts), when it can be
-  // only one enemy or character.
-  const copiedEnemies = encounter ? enemies.filter((entry) => idWithBlockDropped(trimmed, entry.id)) : [];
-  const copiedSheets = listSheets(campaignId).filter((entry) => idWithBlockDropped(trimmed, entry.id));
-  if (copiedEnemies.length + copiedSheets.length !== 1) {
-    return null;
+  // An id copied wrong (id-copy-logic.ts), when it can be only one enemy or
+  // character.
+  const sheets = listSheets(campaignId);
+  const meant = idMeant(trimmed, [...enemies, ...sheets].map((entry) => entry.id));
+  const copiedEnemy = enemies.find((entry) => entry.id === meant);
+  if (copiedEnemy && encounter) {
+    return enemyCombatant(encounter, copiedEnemy);
   }
-  return copiedEnemies.length && encounter ? enemyCombatant(encounter, copiedEnemies[0]) : sheetCombatant(encounter, copiedSheets[0]);
+  const copiedSheet = sheets.find((entry) => entry.id === meant);
+  return copiedSheet ? sheetCombatant(encounter, copiedSheet) : null;
 }
 
 // Everyone in the fight's order, each once (a Thief's Reflexes second turn
@@ -217,7 +223,7 @@ export function unknownCombatantRef(campaignId: string, encounter: Encounter | n
   return outsiderRefusal(campaignId, encounter, ref, tail) ?? unknownRef(field, ref, encounter ? foesStanding(campaignId, encounter) : [], words);
 }
 
-function foesStanding(campaignId: string, encounter: Encounter): { id: string; name: string }[] {
+export function foesStanding(campaignId: string, encounter: Encounter): { id: string; name: string }[] {
   return combatantsOf(campaignId, encounter)
     .filter((combatant) => !combatantDefeated(combatant) && (combatant.kind === "enemy" || combatant.side === "foe"))
     .map((combatant) => ({ id: combatant.id, name: combatant.name }));
@@ -248,6 +254,6 @@ export function tokenSides(encounter: SidedEncounter | null): (token: { kind: st
     if (token.kind === "enemy") {
       return sideOf(encounter, "enemy", token.refId);
     }
-    return token.kind === "pc" ? sideOf(encounter, "sheet", token.refId) : "party";
+    return token.kind === "pc" || isPetToken(token) ? sideOf(encounter, "sheet", token.refId) : "party";
   };
 }

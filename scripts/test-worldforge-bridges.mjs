@@ -334,4 +334,34 @@ await test("each asks the other to open on one entry, once", async () => {
   assert.equal(place.takeCodexAsk("c1"), null, "a browser with no storage opens the Codex on its list");
 });
 
+// ---- The Timeline asks the Story tab for a chapter ----
+
+await test("the Timeline asks for one chapter, and the Story tab takes it once", async () => {
+  const store = new Map();
+  globalThis.sessionStorage = { getItem: (key) => (store.has(key) ? store.get(key) : null), setItem: (key, value) => void store.set(key, String(value)), removeItem: (key) => void store.delete(key) };
+  const heard = [];
+  globalThis.window = { dispatchEvent: (event) => void heard.push(event.type) };
+  const place = await import("../src/app/workshop/world/table-place.ts");
+  assert.equal(place.storyChapterAsked("c1"), false);
+  assert.equal(place.takeStoryChapterAsk("c1"), null, "nothing asked, nothing opened");
+  place.askStoryChapter("c1", "ch3");
+  assert.deepEqual(heard, ["ogm:story-chapter-asked"], "a Story tab on screen is told at once");
+  assert.equal(place.storyChapterAsked("c1"), true);
+  assert.equal(place.storyChapterAsked("c2"), false, "the ask is one campaign's");
+  assert.equal(place.codexAsked("c1"), false, "and is not an ask of the Codex");
+  place.askStoryChapter("c1", "ch1");
+  assert.equal(place.takeStoryChapterAsk("c1"), "ch1", "the last chapter asked for is the one opened");
+  assert.equal(place.takeStoryChapterAsk("c1"), null, "a later visit to the Story tab opens nothing");
+  assert.equal(place.storyChapterAsked("c1"), false);
+  store.set("odm:story-chapter-open:c1", "");
+  assert.equal(place.takeStoryChapterAsk("c1"), null, "an empty ask names no chapter");
+  assert.equal(place.storyChapterAsked("c1"), false, "and is cleared");
+  delete globalThis.sessionStorage;
+  place.askStoryChapter("c1", "ch2");
+  assert.equal(heard.length, 3, "a browser with no storage still turns to the Story tab");
+  assert.equal(place.takeStoryChapterAsk("c1"), null, "which opens as it always did");
+  delete globalThis.window;
+  place.askStoryChapter("c1", "ch2");
+});
+
 await finish();

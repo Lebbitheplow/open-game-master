@@ -123,11 +123,12 @@ await test("Heightened Spell on an area: one creature it catches saves at disadv
   assert.equal(two.success, true, "the second creature saves as it would");
   assert.equal(two.heightened, undefined);
   assert.ok(!sheetOf(sorcerer).conditions.some((entry) => entry.startsWith("metamagic")), "the points bought one spell");
-  // Two characters caught, one of them on the other side: it is the foe's.
+  // Two characters named, one of them on the other side: it is the foe's, and
+  // not the goblin's who stands in the fire too, unnamed and hardier.
   moveToSide(world.campaign(), hero.id, "foe");
   await pay("Heightened Spell");
-  const caught = ok(await sameTurn("aoe_damage", { casterCharacterId: sorcerer.id, spell: "Fireball", level: 3, characterIds: [friend.id, hero.id] }, 3, 3, 3, 3, 3, 3, 3, 3, 19, 19, 2));
-  assert.deepEqual(caught.results.map((entry) => [entry.success, Boolean(entry.heightened)]), [[true, false], [false, true]], JSON.stringify(caught.results));
+  const caught = ok(await sameTurn("aoe_damage", { casterCharacterId: sorcerer.id, spell: "Fireball", level: 3, characterIds: [friend.id, hero.id] }, 3, 3, 3, 3, 3, 3, 3, 3, 19, 19, 2, 19));
+  assert.deepEqual(caught.results.map((entry) => [entry.target, entry.success, Boolean(entry.heightened)]), [[first.displayName, true, false], [hero.name, false, true], [friend.name, true, false]], JSON.stringify(caught.results));
 });
 
 await test("Heightened Spell on an area that catches nobody yet waits for the first creature that saves against it", async () => {
@@ -216,12 +217,11 @@ await test("Elemental Affinity and Empowered Evocation ride one damage roll of a
     return [before - hpOf(), JSON.stringify(out.result)];
   };
   const ray = { characterId: sorcerer.id, attacks: [{ targetEnemyId: foe.id, spell: "Scorching Ray", level: 2 }] };
-  // The first ray misses, so the second is the damage roll that takes it.
-  assert.equal((await taken(() => call(sorcerer, "pc_attack", ray, 2)))[0], 0);
-  assert.equal((await taken(() => sameTurn("pc_attack", ray, 15, 3, 3)))[0], 6 + charisma);
-  const third = await taken(() => sameTurn("pc_attack", ray, 15, 3, 3));
-  assert.equal(third[0], 6, third[1]);
-  assert.doesNotMatch(third[1], /Elemental Affinity: \+/);
+  // The first ray misses, so the second is the damage roll that takes it. One
+  // entry is the whole casting: its three rays are rolled one after another.
+  const casting = await taken(() => call(sorcerer, "pc_attack", ray, 2, 15, 3, 3, 15, 3, 3));
+  assert.equal(casting[0], 12 + charisma, casting[1]);
+  assert.doesNotMatch(casting[1].slice(casting[1].lastIndexOf("rolled")), /Elemental Affinity: \+/, "the third ray goes without it");
   // Three rays of a new casting in one call.
   const volley = await taken(() => call(sorcerer, "pc_attack", { characterId: sorcerer.id, attacks: [0, 1, 2].map(() => ray.attacks[0]) }, 15, 3, 3, 15, 3, 3, 15, 3, 3));
   assert.equal(volley[0], 18 + charisma, volley[1]);
@@ -242,8 +242,8 @@ await test("On real dice a casting's second ray to hit goes without the bonus th
   await onRealDice(sorcerer, async ({ waiting, enter }) => {
     const ray = { targetEnemyId: foe.id, spell: "Scorching Ray", level: 2 };
     await call(sorcerer, "pc_attack", { characterId: sorcerer.id, attacks: [ray] });
+    // Each ray's d20 waits for the one before it to be told.
     for (const d20 of [2, 15, 15]) {
-      if (d20 !== 2) await sameTurn("pc_attack", { characterId: sorcerer.id, attacks: [ray] });
       await enter(waiting("attack")[0], d20);
       for (const damage of waiting("damage")) await enter(damage, 3, 3);
     }
@@ -280,8 +280,8 @@ await test("Overchannel takes a spell with an attack roll: every ray at its maxi
     ok(await run());
     return before - kit.enemy(foe.id).currentHp;
   };
-  assert.equal(await dealt(() => call(wizard, "pc_attack", { characterId: wizard.id, attacks: [{ ...ray, overchannel: true }] }, 15)), 12);
-  assert.equal(await dealt(() => sameTurn("pc_attack", { characterId: wizard.id, attacks: [ray, ray] }, 20, 2)), 24, "a critical doubles the dice, and the last ray misses");
+  // One entry is the casting: 12, a critical's 24 (it doubles the dice), and a miss.
+  assert.equal(await dealt(() => call(wizard, "pc_attack", { characterId: wizard.id, attacks: [{ ...ray, overchannel: true }] }, 15, 20, 2)), 36);
   assert.deepEqual([channeled(), sheetOf(wizard).currentHp], [1, 60]);
   // On the player's own dice: the d20 is theirs, and there is nothing to roll after it.
   await onRealDice(wizard, async ({ waiting, enter }) => {
@@ -292,9 +292,14 @@ await test("Overchannel takes a spell with an attack roll: every ray at its maxi
     world.clearDice();
     assert.equal(sheetOf(wizard).currentHp, 56, "4d12 for a 2nd level spell's second use");
     const before = kit.enemy(foe.id).currentHp;
-    await enter(waiting("attack")[0], 15);
-    assert.equal(waiting("damage").length, 0);
-    assert.equal(before - kit.enemy(foe.id).currentHp, 12);
+    // The casting's three rays, a d20 each: the later two at their maximum too, with no second price.
+    for (const ray of [1, 2, 3]) {
+      await enter(waiting("attack")[0], 15);
+      assert.equal(waiting("damage").length, 0);
+      assert.equal(before - kit.enemy(foe.id).currentHp, 12 * ray);
+    }
+    assert.equal(waiting("attack").length, 0);
+    assert.equal(sheetOf(wizard).currentHp, 56);
   });
   // Not a cantrip, and not without the feature.
   const cantrip = await call(wizard, "pc_attack", { characterId: wizard.id, attacks: [{ targetEnemyId: foe.id, spell: "Fire Bolt", overchannel: true }] }, 15, 5, 5, 5, 5);
@@ -360,8 +365,8 @@ await test("Transmuted Spell changes what a spell deals: an area, and every ray 
   assert.equal(kit.enemy(foe.id).currentHp, 176);
   await pay("Transmuted Spell");
   const ray = { targetEnemyId: foe.id, spell: "Scorching Ray", level: 2, damageType: "acid" };
-  const rays = [await sameTurn("pc_attack", { characterId: sorcerer.id, attacks: [ray] }, 15, 3, 3), await sameTurn("pc_attack", { characterId: sorcerer.id, attacks: [{ ...ray, damageType: undefined }] }, 15, 3, 3)];
-  assert.deepEqual(rays.map((entry) => ok(entry).attacks?.[0]?.damageType ?? entry.result.damageType), ["acid", "acid"], JSON.stringify(rays));
+  const { attacks: rays } = ok(await sameTurn("pc_attack", { characterId: sorcerer.id, attacks: [ray, { ...ray, damageType: undefined }] }, 15, 3, 3, 15, 3, 3, 15, 3, 3));
+  assert.deepEqual(rays.map((entry) => entry.damageType), ["acid", "acid", "acid"], JSON.stringify(rays));
 });
 
 // ---- The Hand ----

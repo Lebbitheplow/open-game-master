@@ -5,6 +5,7 @@
 // parked rolls in between. Nothing here decides a rule: a rule lives in the
 // stages, so it reaches both dice paths or neither.
 
+import { TURNS_OVER } from "@/lib/dm/turn-call-logic";
 import { swingFacts } from "@/lib/dm/mt-mr-offers";
 import { getCampaignById } from "@/lib/db/campaigns";
 import { createPendingRoll, dicePreferencesOf, getDmTurn, publicPendingRoll, type PendingAttack, type PendingRoll } from "@/lib/db/dm-turns";
@@ -279,7 +280,7 @@ function blowSentences(scene: SwingScene, ask: DamageAsk, out: Record<string, un
       : `The server already applied this ${dealt} damage${byType} to ${scene.enemy.displayName} (now ${now}).`,
   ];
   if (out.encounterOver) {
-    parts.push(`The encounter ended: ${String(out.outcome)}. XP was awarded automatically.`);
+    parts.push(`The encounter ended: ${String(out.outcome)}. XP was awarded automatically. ${TURNS_OVER}`);
   }
   parts.push(...notes.map((note) => `${note}.`), ...outcomeLines(out), ...sideLines(out));
   parts.push(`Do NOT call apply_damage for this ${ask.half ? "miss" : "hit"}; narrate from this state, in words: no hit points and no damage figure.`);

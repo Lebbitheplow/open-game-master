@@ -1,4 +1,4 @@
-import { applyRecipe, ROLE_IDS, type RoleId } from "@/lib/bestiary/adjust-logic";
+import { applyRecipe, atItsRating, payInToughness, ROLE_IDS, type RoleId } from "@/lib/bestiary/adjust-logic";
 import { CR_TABLE, crRowIndex, deriveCr, expectedFor } from "@/lib/bestiary/derive-cr";
 import { CREATURE_TYPES, type CreatureType } from "@/lib/bestiary/creature-type";
 import {
@@ -54,7 +54,9 @@ export const IDEA_MAX = 300;
 // `type`: the kind of creature, when whoever asks already knows it (a foe a
 // story's plan named, src/lib/dm/planned-foes-logic.ts); a rolled draft
 // otherwise reads it from the idea or draws it from the place.
-export type DraftInput = { idea: string; cr: number; role: DraftRole; environment: Environment; type?: CreatureType };
+// `trained: false`: no ancestry and no class. Those are a character's; the
+// story's own villain rolled as a random halfling monk was no villain.
+export type DraftInput = { idea: string; cr: number; role: DraftRole; environment: Environment; type?: CreatureType; trained?: false };
 
 export type DraftPicks = {
   name: string;
@@ -329,6 +331,49 @@ export function namedKind(name: string): CreatureType | null {
   return null;
 }
 
+// What a description says its subject IS: the kind the noun of its opening
+// names, before the words that say where it stands, what it is made of or
+// who it commands. "A construct grown from glass and old oaths" is a
+// construct; "a priest who raises the undead" and "a captain with cold eyes"
+// name no kind here. The table's own words outrank a planner's pick, so only
+// the plain names of a kind count, never a word that merely suggests one.
+const STATED_KINDS: ReadonlyArray<[ReadonlySet<string>, CreatureType]> = [
+  [new Set(["undead", "ghost", "ghoul", "skeleton", "zombie", "wraith", "wight", "lich", "revenant", "vampire", "spectre", "specter", "mummy"]), "undead"],
+  [new Set(["construct", "golem", "automaton", "clockwork", "statue"]), "construct"],
+  [new Set(["dragon", "drake", "wyrm", "wyvern"]), "dragon"],
+  [new Set(["demon", "devil", "fiend"]), "fiend"],
+  [new Set(["angel", "celestial", "seraph"]), "celestial"],
+  [new Set(["elemental"]), "elemental"],
+  [new Set(["fey", "sprite", "pixie", "hag", "dryad", "satyr"]), "fey"],
+  [new Set(["ogre", "troll", "ettin"]), "giant"],
+  [new Set(["ooze", "slime"]), "ooze"],
+  [new Set(["aberration"]), "aberration"],
+  [new Set(["monstrosity"]), "monstrosity"],
+];
+// Where the noun ends and what is said of it begins.
+const NOUN_ENDS = /[,;:.()]|\s[-\u2013\u2014]\s|\b(?:of|from|by|in|on|at|with|without|who|whose|which|that|made|built|grown|bound|sworn|to|for|and)\b/i;
+// What a kind did to the subject, which is no kind of its own: a demon-haunted
+// duchess, a vampire-bitten squire.
+const DONE_TO = /\p{L}+-\p{L}*(?:ed|bitten|born|bound|ridden|stricken|sworn)(?!\p{L})/giu;
+// What follows the kind and is a person all the same: a demon hunter, a
+// dragon cultist. A knight or a captain who is undead stays undead.
+const PERSON_OF = new Set(["hunter", "slayer", "cultist", "priest", "priestess", "worshipper", "summoner", "master", "mistress", "keeper", "tamer", "rider", "binder", "maker", "scholar"]);
+
+export function statedKind(description: string): CreatureType | null {
+  const noun = description.replace(DONE_TO, " ").trim().split(NOUN_ENDS)[0].toLowerCase().split(/[^\p{L}]+/u).filter(Boolean);
+  if (noun.some((word) => PERSON_OF.has(word))) {
+    return null;
+  }
+  for (const word of [...noun].reverse()) {
+    const one = word.replace(/s$/, "");
+    const found = STATED_KINDS.find(([names]) => names.has(word) || names.has(one));
+    if (found) {
+      return found[1];
+    }
+  }
+  return null;
+}
+
 // What a kind of creature commonly shrugs off (TYPE_DEFENCE), for a block
 // built outside a rolled draft.
 export function kindDefence(type: CreatureType): Pick<DraftPicks, "resist" | "immune" | "conditionImmune"> {
@@ -339,7 +384,8 @@ export function rollPicks(input: DraftInput, rng: Rng): DraftPicks {
   const type = input.type ?? ideaType(input.idea) ?? from(rng, ENV_TYPES[input.environment]);
   const sizeRank = Math.max(0, Math.min(SIZES.length - 1, Math.round(1 + Math.min(4, input.cr / 5) + (rng() - 0.5))));
   const humanoid = type === "humanoid";
-  const classId = humanoid ? from(rng, CLASS_KIT_OPTIONS.filter((klass) => DRAFT_CLASSES.includes(klass.id) && klass.hitDie >= 8)).id : null;
+  const trained = humanoid && input.trained !== false;
+  const classId = trained ? from(rng, CLASS_KIT_OPTIONS.filter((klass) => DRAFT_CLASSES.includes(klass.id) && klass.hitDie >= 8)).id : null;
   const features = classId ? featureOptions(classId, input.cr).slice(0, 1) : [];
   const defence = TYPE_DEFENCE[type] ?? { resist: [], immune: [], conditionImmune: [] };
   const senses: Sense[] = input.environment === "underdark" || type === "undead" || type === "fiend" ? ["darkvision"] : type === "ooze" ? ["blindsight"] : [];
@@ -349,11 +395,11 @@ export function rollPicks(input: DraftInput, rng: Rng): DraftPicks {
     name: `${from(rng, ENV_WORD[input.environment])} ${from(rng, TYPE_NOUN[type])}`.slice(0, MONSTER_NAME_MAX),
     type,
     size: humanoid ? "Medium" : SIZES[sizeRank],
-    ancestry: humanoid ? from(rng, ANCESTRY_OPTIONS).id : null,
+    ancestry: trained ? from(rng, ANCESTRY_OPTIONS).id : null,
     classId,
     features,
     damage: from(rng, TYPE_DAMAGE[type]),
-    attack: classId ? from(rng, TYPE_ATTACK.humanoid) : from(rng, TYPE_ATTACK[type]),
+    attack: from(rng, TYPE_ATTACK[type]),
     onHit: rng() < 0.4 ? from(rng, ["prone", "grappled", "poisoned", "frightened", "restrained"] as const) : null,
     resist: defence.resist,
     immune: defence.immune,
@@ -423,12 +469,13 @@ export function assembleCreature(picks: DraftPicks, input: DraftInput): { draft:
   draft = { ...draft, stats: { ...draft.stats, cr: derived, xp: xpForCr(derived) } };
   const role: RoleId | undefined = input.role === "standard" ? undefined : input.role;
   draft = applyRecipe(draft, { cr, ...(role ? { role } : {}) });
-  // The recipe allows its rating a row of rounding either way; a draft
-  // starts on the rating asked for, so a row off is settled once more.
-  for (let pass = 0; pass < 2; pass += 1) {
-    const now = deriveCr(draft.stats, { extraDamagePerRound: draft.extraDamagePerRound }).cr;
-    if (now === cr) break;
-    draft = applyRecipe({ ...draft, stats: { ...draft.stats, cr: now, xp: xpForCr(now) } }, { cr });
-  }
+  // The recipe allows its rating a row of rounding either way, and leaves the
+  // Armor Class and attack bonus wherever that landed. A creature made from
+  // nothing has the ones its rating's published creatures have, and what is
+  // still over or under the rating is settled in hit points and damage.
+  // One that leads a fight stands at least as long as the same creature
+  // made plain.
+  const leastHp = role && role !== "minion" ? assembleCreature(picks, { ...input, role: "standard" }).draft.stats.maxHp : 1;
+  draft = payInToughness(atItsRating(draft, cr, role), crRowIndex(cr), leastHp);
   return { draft, desc: picks.look };
 }

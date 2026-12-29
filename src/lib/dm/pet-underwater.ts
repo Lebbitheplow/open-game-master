@@ -1,8 +1,7 @@
 // Underwater combat (SRD 5.1, Combat: Underwater Combat) for the creatures
-// that stand in a character's square: a pet (ruling D2, pet-place.ts) and a
-// mount. The rule itself is underwater.ts's; this answers the two questions
-// a pet's doors could not ask, having no token: whether the pet is in the
-// water (its owner's square is), and whether it has a swimming speed (its
+// of a character's that are no combatant: a pet and a mount. The rule itself is underwater.ts's; this answers the two questions
+// a pet's doors could not ask: whether the pet is in the water (its own
+// square is, pet-place.ts), and whether it has a swimming speed (its
 // block's). Before this a mastiff bit at full odds from the bottom of a
 // pool, a creature's club at a pet or a mount swung at full odds from the
 // water, and a familiar in the water took a fire bolt whole, while the
@@ -36,14 +35,14 @@ export function petSwims(campaign: Campaign, pet: SheetPet): boolean {
   return Boolean(findShapeForm(pet.form)?.speeds.swim);
 }
 
-// The pet's own attack from its owner's square: null on dry ground.
+// The pet's own attack from its square: null on dry ground.
 export function petUnderwaterSwing(
   campaign: Campaign,
   ownerId: string,
   pet: SheetPet,
   swing: { attack: string; ranged: boolean; beyondNormal: boolean },
 ): UnderwaterSwing | null {
-  if (!isImmersed(campaign.id, petPlaceOf({ id: ownerId }))) {
+  if (!isImmersed(campaign.id, petPlaceOf({ id: ownerId }, pet))) {
     return null;
   }
   return underwaterSwing({ weapon: swing.attack, base: weaponNamed(swing.attack)?.name, melee: !swing.ranged, swims: petSwims(campaign, pet) || investedFamiliar(getSheetById(ownerId), pet), beyondNormal: swing.beyondNormal });
@@ -65,6 +64,6 @@ export function creatureUnderwaterSwing(
 
 // The pet's resistance line with immersion's fire added, as a character's
 // and a creature's damage doors add it (pc-damage.ts, enemy-defenses.ts).
-export function petResistLine(campaignId: string, ownerId: string, pet: Pick<SheetPet, "resist">): string {
-  return [pet.resist ?? "", immersedResistance(campaignId, petPlaceOf({ id: ownerId }))].filter(Boolean).join("; ");
+export function petResistLine(campaignId: string, ownerId: string, pet: Pick<SheetPet, "resist" | "name">): string {
+  return [pet.resist ?? "", immersedResistance(campaignId, petPlaceOf({ id: ownerId }, pet))].filter(Boolean).join("; ");
 }

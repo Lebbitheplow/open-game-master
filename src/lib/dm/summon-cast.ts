@@ -21,6 +21,7 @@ import { attackSummary } from "@/lib/srd/creature-attacks";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { removeSummon, spawnSummons, summonsOf } from "@/lib/dm/summon-store";
 import { SUMMONED, summonRecord } from "@/lib/dm/summon-rules";
+import { placeAsked, whereTheyStand } from "@/lib/dm/summon-place";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { thrallForm, thrallSpell } from "@/lib/dm/ar-ws-thralls";
@@ -39,7 +40,13 @@ export type SummonCastArgs = {
   mix?: SummonMixEntry[];
   // Cast as a ritual: no slot, ten minutes longer (the cast guard asks).
   ritual?: boolean;
+  // What the caster calls it: Vigil for a warhorse.
+  name?: string;
   reason?: string;
+  // Where they are called to: a square, or a creature by its id
+  // (summon-place.ts). The reason and the player's words may say it too.
+  at?: { x: number; y: number };
+  besideRefs?: string[];
 };
 
 // The Arcane Hand's numbers are its caster's: hit points equal to their hit
@@ -145,6 +152,7 @@ export function castSummon(
   const durableHp = authoredSummonTempHp(fresh, spell.school);
   const durable = durableHp > 0;
   const castId = randomUUID().slice(0, 8);
+  const place = placeAsked(campaign, fresh, { spell: castAs, creatures: plans.map(({ form }) => form.name), at: args.at, refs: args.besideRefs ?? [], reason: args.reason });
   const created: CharacterSheet[] = [];
   for (const { form, count } of plans) {
     // Mighty Summoner (Circle of the Shepherd 6): a beast or fey arrives
@@ -169,6 +177,8 @@ export function castSummon(
         rounds: extendedRounds(caster, spell.rounds),
         slotLevel: spentLevel,
         initiative: spell.beforeCaster ? "before" : spell.initiative,
+        place,
+        ...(args.name?.trim() ? { name: args.name.trim() } : {}),
         ...(spell.conditions?.length ? { conditions: spell.conditions } : {}),
         ...(durable ? { tempHp: durableHp } : {}),
         overrides: {
@@ -183,12 +193,13 @@ export function castSummon(
     const attacks = form.attacks.length ? form.attacks.map(attackSummary).join(", ") : "none: it cannot attack";
     return `${form.name} (${form.type}, CR ${form.cr}): ${form.hp} HP, AC ${form.ac}, speed ${spell.speed ?? form.speed} ft. Attacks: ${attacks}${(form.attacksPerTurn ?? 1) > 1 ? ` (${form.attacksPerTurn} per Attack action)` : ""}.`;
   };
+  const stands = whereTheyStand(campaign.id, created);
   const traits = plans.map(({ form }) => form.traits).filter(Boolean).join(" ");
   return {
     ok: true,
     spell: castAs,
     ...(castAs !== spell.name ? { runsAs: spell.name } : {}),
-    summoned: created.map((sheet) => ({ characterId: sheet.id, name: sheet.name, hp: `${sheet.currentHp}/${sheet.maxHp}`, ac: sheet.ac })),
+    summoned: created.map((sheet) => ({ characterId: sheet.id, name: sheet.name, hp: `${sheet.currentHp}/${sheet.maxHp}`, ac: sheet.ac, ...(stands.get(sheet.id) ?? {}) })),
     creature: plans.map(({ form, count }) => `${plans.length > 1 ? `${count} x ` : ""}${describe(form)}`).join(" "),
     ...(traits ? { traits } : {}),
     ...(durable ? { durableSummons: `Durable Summons: each arrives with ${durableHp} temporary hit points.` } : {}),
@@ -202,7 +213,7 @@ export function castSummon(
     ...(spent.stowed ? { stowed: spent.stowed } : {}),
     ...(spell.concentration ? { concentration: `${caster.name} is concentrating on ${castAs}; the creatures vanish when it ends${spell.hostileOnBreak ? " (if it breaks, the creature turns hostile instead)" : ""}.` } : {}),
     spellNote: spell.note,
-    note: `They are allies on the board and in the initiative order${spell.beforeCaster ? ", acting right before " + caster.name : spell.initiative === "caster" ? ", acting right after " + caster.name : ""}. Each attacks with pc_attack (its own characterId) on its turn; the server rolls its stat block's numbers. At 0 hit points one disappears. Narrate exactly this.`,
+    note: `They are allies on the board and in the initiative order${spell.beforeCaster ? ", acting right before " + caster.name : spell.initiative === "caster" ? ", acting right after " + caster.name : ""}. Each attacks with pc_attack (its own characterId) on its turn; the server rolls its stat block's numbers. At 0 hit points one disappears. ${stands.size ? "They appear on the squares above (at, beside): narrate them there, or set one elsewhere with move_token first. " : ""}Narrate exactly this.`,
   };
 }
 

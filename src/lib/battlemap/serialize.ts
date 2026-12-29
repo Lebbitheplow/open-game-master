@@ -1,3 +1,4 @@
+import { isPetToken, petRefParts } from "@/lib/battlemap/pet-ref";
 import { PIT_FEET, TERRAIN, tileIndex, type AmbientLight, type BattleToken, type MapLight, type TokenKind } from "@/lib/battlemap/types";
 import { dropFeetOf } from "@/lib/battlemap/drop-logic";
 import { fallingDamageDice } from "@/lib/srd/hazards";
@@ -94,6 +95,7 @@ const DISTANCE_GROUPS: Array<[string, TokenKind[], "ally"?]> = [
   ["Enemies", ["enemy"]],
   ["Allies", ["enemy"], "ally"],
   ["PCs", ["pc"]],
+  ["Pets", ["npc"]],
   ["Others", ["npc", "prop"]],
 ];
 
@@ -113,13 +115,24 @@ export function describeDistances(
 ): string {
   return DISTANCE_GROUPS.flatMap(([label, kinds, only]) => {
     const entries = others
-      .filter((other) => kinds.includes(other.kind) && (other.kind !== "enemy" || allies.has(other.refId) === (only === "ally")))
+      .filter((other) => kinds.includes(other.kind) && (other.kind !== "enemy" || allies.has(other.refId) === (only === "ally")) && isPetToken(other) === (label === "Pets"))
       .map((other) => {
         const tilesApart = footprintDistance(from, from.footprint ?? 1, other, footprintOf(other));
         return `${other.name} ${tilesApart <= 1 ? "ADJACENT (melee range, 5 ft)" : `${tilesApart * 5} ft`}`;
       });
     return entries.length ? [`${label}: ${entries.join("; ")}.`] : [];
   }).join(" ");
+}
+
+// What a figure is to the party. A person or a thing the GM set down fights
+// nobody: called an enemy here, the innkeeper was one to a model that reads
+// this list to pick its targets.
+function roleWord(token: BattleToken, tokens: BattleToken[], allies: ReadonlySet<string>): string {
+  const ownerId = petRefParts(token.refId)?.ownerId;
+  if (ownerId) {
+    return `${tokens.find((other) => other.refId === ownerId)?.name ?? "the party"}'s pet`;
+  }
+  return token.kind === "pc" ? "PC" : token.kind === "enemy" ? (allies.has(token.refId) ? "ally" : "enemy") : token.kind === "npc" ? "bystander" : "object";
 }
 
 // `statuses` maps a token's refId to a short status note appended to its
@@ -168,7 +181,7 @@ export function serializeMapForPrompt(
     const glyph = glyphs.get(token.id) ?? "?";
     const ref = token.kind === "enemy" ? ` [enemyId=${token.refId}]` : "";
     const status = statuses?.get(token.refId);
-    return `${glyph}=${token.name} (${token.kind === "pc" ? "PC" : allies.has(token.refId) ? "ally" : "enemy"})${ref} at (${token.x},${token.y})${status ? ` [${status}]` : ""}`;
+    return `${glyph}=${token.name} (${roleWord(token, tokens, allies)})${ref} at (${token.x},${token.y})${status ? ` [${status}]` : ""}`;
   });
   lines.push(`Combatants: ${tokenLines.join("; ")}`);
 
@@ -177,10 +190,17 @@ export function serializeMapForPrompt(
   // wrong, so these lines are the authoritative distances the prompt points at.
   const pcTokens = tokens.filter((token) => token.kind === "pc");
   const enemyTokens = tokens.filter((token) => token.kind === "enemy");
+  // A pet sent away from its owner has ranges of its own; at their heel it
+  // shares theirs, and a second row would say the same again.
+  const sentOut = tokens.filter((token) => {
+    const owner = isPetToken(token) ? pcTokens.find((pc) => pc.refId === petRefParts(token.refId)?.ownerId) : undefined;
+    return owner && footprintDistance(token, footprintOf(token), owner, footprintOf(owner)) > 1;
+  });
   if (pcTokens.length && (enemyTokens.length || pcTokens.length > 1)) {
     const rows = pcTokens.map(
       (pc) => `- ${pc.name}: ${describeDistances(pc, [...enemyTokens, ...pcTokens.filter((other) => other.id !== pc.id)], footprintOf, allies)}`,
     );
+    rows.push(...sentOut.map((pet) => `- ${pet.name}: ${describeDistances(pet, [...enemyTokens, ...pcTokens], footprintOf, allies)}`));
     lines.push(`Distances (authoritative; do not re-count tiles):\n${rows.join("\n")}`);
   }
 

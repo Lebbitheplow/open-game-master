@@ -21,7 +21,7 @@ const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 // doesn't have line of sight to you, the creature can make a Wisdom saving
 // throw." Creatures and heroes keep it (Y02 on the board, Y13 off it); a pet
 // saved at the end of every one of its owner's turns, in plain sight or not.
-// A pet has no token and stands in its owner's square (pet-place.ts).
+// The wolf stands beside its owner, on a square of its own (pet-token.ts).
 async function petFearStage() {
   const { openWorld } = await import("./lib/enforce-world.mjs");
   const world = await openWorld({ gameSettings: { ttsEnabled: false } });
@@ -47,13 +47,13 @@ async function petFearStage() {
   return { world, kit, goblin, turnEnds, frightened };
 }
 
-await test("Y18: a pet frightened by Fear whose owner's square is in the caster's sight makes no save", async () => {
+await test("Y18: a pet frightened by Fear in the caster's sight makes no save", async () => {
   const { turnEnds, frightened } = await petFearStage();
   turnEnds();
   assert.ok(frightened(), "in plain sight the fear holds");
 });
 
-await test("Y18: a pet frightened by Fear whose owner stands behind a wall from the caster saves and shakes it off", async () => {
+await test("Y18: a pet frightened by Fear behind a wall from the caster saves and shakes it off", async () => {
   const { kit, turnEnds, frightened } = await petFearStage();
   kit.openField(Array.from({ length: kit.map().height }, (_, y) => [4, y, "#"]));
   turnEnds();
@@ -223,7 +223,7 @@ await test("Y22: Help at a creature beyond a diagonal run of wall is refused, an
   assert.ok(!world.sheet(wizard.id).conditions.includes("helped"));
 });
 
-await test("Y22: a wolf's Help at a creature beyond a wall from its owner is refused, and the refusal names the wall", async () => {
+await test("Y22: a wolf's Help at a creature beyond a wall is refused, and the refusal names the wall", async () => {
   const { world, kit, fighter, wizard } = await wakeStage();
   const [goblin] = world.enemies();
   world.patch(wizard.id, { conditions: [], conditionMeta: {} });

@@ -70,6 +70,26 @@ await test("A paladin under Holy Nimbus has advantage on saving throws against s
   assert.equal(d20Faces(humanoid).length, 1, "a humanoid's spell is saved against with one d20");
 });
 
+// ---- a stat block and the GM may use different names of one spell ----
+
+await test("An enemy whose stat block prints a spell under a wizard's name casts it when the GM says the SRD's name, and the reverse, from the same slot or daily use.", async () => {
+  const names = ["Melf's Acid Arrow", "Acid Arrow"];
+  const cast = (enemyId, spell) => world.invoke("cast_at_player", { characterId: devoted.id, spell, saveAbility: "dex", dc: 15, damage: "4d4", damageType: "acid", casterEnemyId: enemyId });
+  for (const [printed, said] of [names, [...names].reverse()]) {
+    const [innate] = await stage(devoted, { stats: { spells: [printed] } });
+    fresh(devoted.id);
+    const plain = await cast(innate.id, said);
+    assert.equal(plain.ok, true, `${printed} on the block, ${said} said: ${plain.error}`);
+    const [caster] = await stage(devoted, { stats: { spellcasting: { dc: 15, slots: {}, spells: [{ name: printed, level: null, perDay: 1 }] } } });
+    fresh(devoted.id);
+    const once = await cast(caster.id, said);
+    assert.equal(once.ok, true, `${printed} once a day, ${said} said: ${once.error}`);
+    kit.giveTurn(devoted.id);
+    const again = await cast(caster.id, printed);
+    assert.equal(again.ok, false, "the one use is spent under either name");
+  }
+});
+
 // ---- an enemy's repeat saves are on the record ----
 
 await test("An enemy's repeat save against a save-ends condition at the end of its turn is kept as a roll row only the DM sees, naming the creature and the condition.", async () => {
@@ -500,14 +520,14 @@ await test("Supernatural Defense: the Monster Slayer adds 1d6 to saves against t
 
 const fathomless = hero({
   class: "warlock", subclass: "The Fathomless", level: 10, abilities: { cha: 16 },
-  spellcasting: { ability: "cha", slots: slotsOf(FULL_CASTER_SLOTS[9]), prepared: ["Evard's Black Tentacles"], known: ["Evard's Black Tentacles"], cantrips: [] },
+  spellcasting: { ability: "cha", slots: slotsOf(FULL_CASTER_SLOTS[9]), prepared: ["Black Tentacles"], known: ["Black Tentacles"], cantrips: [] },
 });
 
-await test("Grasping Tentacles: casting Evard's Black Tentacles gives the warlock temporary hit points equal to their level, and damage cannot break their concentration on it.", async () => {
+await test("Grasping Tentacles: casting Black Tentacles gives the warlock temporary hit points equal to their level, and damage cannot break their concentration on it.", async () => {
   const [enemy] = await stage(fathomless);
   fresh(fathomless.id);
   world.dice(1, 1, 1);
-  const cast = await world.invoke("aoe_damage", { spell: "Evard's Black Tentacles", casterCharacterId: fathomless.id, enemyIds: [enemy.id], saveAbility: "dex", dc: 15 });
+  const cast = await world.invoke("aoe_damage", { spell: "Black Tentacles", casterCharacterId: fathomless.id, enemyIds: [enemy.id], saveAbility: "dex", dc: 15 });
   world.clearDice();
   assert.equal(cast.ok, true, cast.error);
   assert.equal(world.sheet(fathomless.id).tempHp, 10, "the warlock level in temporary hit points");

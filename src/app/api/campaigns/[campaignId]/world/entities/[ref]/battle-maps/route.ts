@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { resolveMonster } from "@/lib/bestiary/index";
 import { deleteEncounterTemplate, insertEncounterTemplate } from "@/lib/db/encounter-templates";
 import { tableAuthors } from "@/lib/db/homebrew";
@@ -38,7 +38,7 @@ const bodySchema = z.discriminatedUnion("make", [
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string; ref: string }> }) {
   const { campaignId, ref: rawRef } = await params;
   const t = requestT(request);
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

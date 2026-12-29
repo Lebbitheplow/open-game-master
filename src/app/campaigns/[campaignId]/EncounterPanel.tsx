@@ -11,6 +11,7 @@ import { DmInitiativePanel } from "@/app/campaigns/[campaignId]/DmInitiativePane
 import { offSide, SideBadge } from "@/app/campaigns/[campaignId]/SideBadge";
 import { ConditionChip, type FaceLookup } from "@/app/campaigns/[campaignId]/BoardChrome";
 import { enemyFace } from "@/lib/enemy-face-logic";
+import { unnumbered } from "@/lib/dm/encounter-logic";
 import { enemyStanding } from "@/lib/dm/gm-tracker-logic";
 import { TakenOutStrip, TakeOutButton, useTakeOut } from "@/app/campaigns/[campaignId]/TakeOutOfFight";
 import { useLeaving } from "@/app/campaigns/[campaignId]/useLeaving";
@@ -175,7 +176,7 @@ export function EncounterPanel({
                         className="flex w-full items-center gap-1 text-xs text-stone-500 hover:text-stone-300"
                       >
                         <ChevronDown className="size-3.5" />
-                        {group.members[0].name.replace(/\s+\d+$/, "")} ·{" "}
+                        {unnumbered(group.members[0].name).base} ·{" "}
                         {t("{standing} of {total} standing", { standing: standing.length, total: group.members.length })}
                       </button>
                     </li>,
@@ -206,7 +207,7 @@ export function EncounterPanel({
                     className={cn("rounded-full", !standing.length && "grayscale")}
                   />
                   <span className="truncate">
-                    {group.members[0].name.replace(/\s+\d+$/, "")} x{group.members.length}
+                    {unnumbered(group.members[0].name).base} x{group.members.length}
                   </span>
                   <span className="shrink-0 rounded border border-stone-700 px-1 text-[10px] text-stone-500">
                     {t("CR {cr}", { cr: crLabel(group.members[0].cr) })}
@@ -301,13 +302,11 @@ export function EncounterPanel({
                       a troll lies at 0 until its turn (src/lib/dm/regeneration.ts). */}
                   {enemy.status === "fled"
                     ? t("fled")
-                    : enemy.knockedOut
-                      ? t("knocked out", { context: "table.hand.target.knockedOut" })
-                      : enemy.regenerating
-                        ? enemy.regenerating.stopped
-                          ? t("down, burning")
-                          : t("down, regenerating")
-                        : healthStateLabel(t, enemy.health)}
+                    : enemy.regenerating && !enemy.knockedOut
+                      ? enemy.regenerating.stopped
+                        ? t("down, burning")
+                        : t("down, regenerating")
+                      : healthStateLabel(t, enemy.health, enemy.knockedOut)}
                 </span>
                 {enemy.regenerating ? (
                   <span

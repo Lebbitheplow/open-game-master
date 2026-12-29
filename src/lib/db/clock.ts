@@ -82,7 +82,7 @@ export function advanceClock(
   // with nobody saying so (src/lib/dm/scene-time.ts). They leave the choosing
   // of hit dice after a short rest open, and do not count down what the turn
   // they belong to has only just laid (ClockSpare).
-  options: { meal?: boolean; lifestyle?: Record<string, number>; resting?: boolean; automatic?: ClockSpare } = {},
+  options: { meal?: boolean; lifestyle?: Record<string, number>; resting?: boolean; onTheRoad?: boolean; automatic?: ClockSpare } = {},
 ): { clock: CampaignClock; minutes: number; deathSaves: string[]; hourSaves: string[] } | ToolError {
   const current = getClock(campaignId);
   const moved = advance(current.instant, amount, unit);
@@ -169,7 +169,7 @@ export function advanceClock(
   // The same clock burns torches down and brings the calendar's days round
   // (docs/vtt-parity-implementation-plan.md 7.2 and 7.3): the lights the
   // party carries, on the board and off it, then the board's own.
-  burnCarriedLights(campaignId, current.instant, moved.instant, options.resting === true);
+  burnCarriedLights(campaignId, current.instant, moved.instant, options);
   gutterBurntLights(campaignId, moved.instant);
   // And ends the hour of an Arcane Abeyance bead (ar-ws-bead-store.ts).
   fadeBeads(campaignId, moved.instant);
@@ -347,6 +347,22 @@ export function setArrival(campaignId: string, arrival: CampaignClock["arrival"]
   const { arrival: _was, ...rest } = getClock(campaignId);
   void _was;
   setClock(campaignId, arrival ? { ...rest, arrival } : rest);
+}
+
+// The long rest something broke into and what it had left, or (null) none
+// (src/lib/dm/rest-plan.ts).
+export function setBrokenRest(campaignId: string, broken: CampaignClock["brokenRest"] | null) {
+  const { brokenRest: _was, ...rest } = getClock(campaignId);
+  void _was;
+  setClock(campaignId, broken ? { ...rest, brokenRest: broken } : rest);
+}
+
+// Where the march set out and how far it has come, or (null) nowhere
+// (src/lib/dm/march-place.ts).
+export function setMarchSetOut(campaignId: string, setOut: CampaignClock["setOut"] | null) {
+  const { setOut: _was, ...rest } = getClock(campaignId);
+  void _was;
+  setClock(campaignId, setOut ? { ...rest, setOut } : rest);
 }
 
 // A stretch of travel that just ended and who travelled it, kept for the

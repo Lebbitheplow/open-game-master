@@ -1,6 +1,7 @@
 import type { OrderEntry } from "@/lib/db/encounters";
 import type { RollResult } from "@/lib/dice";
 import { compareNames, textKey } from "@/lib/language/text-logic";
+import { weaponNamed } from "@/lib/srd/weapons";
 
 // Pure combat bookkeeping, kept database-free like mutation-math.ts so
 // scripts/test-encounter-logic.mjs can exercise every branch.
@@ -326,10 +327,37 @@ export function numberDuplicates(names: string[]): string[] {
 }
 
 // "Hunter 2" is a Hunter: the name without the number the engine (or the
-// model, or a DM) put on the end of it.
-export function unnumbered(name: string): { base: string; number: number | null } {
-  const match = /^(.*\S)\s+#?(\d{1,3})$/.exec(name.trim());
-  return match ? { base: match[1], number: Number(match[2]) } : { base: name.trim(), number: null };
+// model, or a DM) put on the end of it. A copy handed a weapon of its own
+// shows it after the number ("Goblin 3, spear": issue 1500,
+// src/lib/dm/kit-logic.ts), and is a Goblin all the same: `kit` is that
+// weapon, as written. Only a weapon of the table is read so: "Aldric, Duke
+// of Ashford" is one name.
+export function unnumbered(name: string): { base: string; number: number | null; kit?: string } {
+  const armed = /^(.*\S)\s*,\s+([^,]+)$/.exec(name.trim());
+  const kit = armed && weaponNamed(armed[2]) ? armed[2].trim() : null;
+  const rest = kit && armed ? armed[1] : name.trim();
+  const match = /^(.*\S)\s+#?(\d{1,3})$/.exec(rest);
+  return { ...(match ? { base: match[1], number: Number(match[2]) } : { base: rest, number: null }), ...(kit ? { kit } : {}) };
+}
+
+// Whether a written name (`wanted`, already through textKey) is this
+// creature's: its whole name, or its name without the weapon a copy shows
+// ("Goblin 3" is "Goblin 3, spear": a number is one creature's alone, so
+// the weapon tells nobody apart, and whoever names the goblin they see need
+// not recite what it holds).
+export function copyNamed(displayName: string, wanted: string): boolean {
+  if (textKey(displayName) === wanted) {
+    return true;
+  }
+  const { base, number, kit } = unnumbered(displayName);
+  return Boolean(kit) && textKey(number === null ? base : `${base} ${number}`) === wanted;
+}
+
+// Every name a creature is called by, its whole name first: a copy that shows
+// its weapon is "Goblin 3" too, in a player's line, the narration and a call.
+export function calledNames(displayName: string): [string, ...string[]] {
+  const { base, number, kit } = unnumbered(displayName);
+  return kit ? [displayName, number === null ? base : `${base} ${number}`] : [displayName];
 }
 
 // Names for combatants joining ones already there (issue 98). Creatures of
@@ -384,8 +412,10 @@ export function nameArrivals(
     };
     // Whoever was here first without a number is counted first.
     for (const index of group.existing) {
-      if (unnumbered(existing[index]).number === null) {
-        renames.push({ index, name: `${group.base} ${take()}` });
+      const { number, kit } = unnumbered(existing[index]);
+      if (number === null) {
+        // The weapon a copy shows stays on its name.
+        renames.push({ index, name: `${group.base} ${take()}${kit ? `, ${kit}` : ""}` });
       }
     }
     for (const index of group.wanted) {

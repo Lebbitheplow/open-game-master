@@ -113,7 +113,7 @@ export function CatalogStart({
       ) : null}
       {packMissing && !failed ? (
         <p className="basis-full text-[11px] text-stone-500">
-          {t("No content pack on this server: your own homebrew, ODM's feats and backgrounds, and the bundled SRD's spells, magic items, species and subclasses are what you can start from.")}
+          {t("No content pack on this server: your own homebrew, Open Game Master's feats and backgrounds, and the bundled SRD's spells, magic items, species and subclasses are what you can start from.")}
         </p>
       ) : null}
       {/* In the flow, not absolutely positioned: the editor sits in a sheet

@@ -247,9 +247,13 @@ await test("the Hand reads the light on its square only from a host that offers 
     [[6, 5], [4, 5], [5, 4], [5, 6], [6, 6]].forEach(([x, y], at) => kit.place(foes[at].id, x, y));
     await swing(drunk, foes[0], [15, 3], UNARMED);
     await swing(drunk, foes[0], [15, 3], UNARMED);
-    const strikes = [];
-    for (const foe of [...foes, foes[1]]) strikes.push((await swing(drunk, foe, [15, 3], { ...UNARMED, feature: "flurry of blows" })).ok);
-    assert.deepEqual(strikes, [true, true, true, true, true, false], "five strikes at five creatures, and no sixth");
+    // One declaration names all five; a sixth entry is one too many.
+    world.dice(...[...foes, foes[1]].flatMap(() => [15, 3]));
+    const flurry = await world.invoke("pc_attack", { characterId: drunk.id, attacks: [...foes, foes[1]].map((foe) => ({ ...UNARMED, targetEnemyId: foe.id, feature: "flurry of blows" })) });
+    world.clearDice();
+    assert.equal(flurry.ok, true, flurry.error);
+    const strikes = flurry.result.attacks.map((strike) => strike.hit === true && !strike.error);
+    assert.deepEqual(strikes, [true, true, true, true, true, false], `five strikes at five creatures, and no sixth: ${show(flurry)}`);
   });
 
   await probe("intoxicated-frenzy-different-creatures", async () => {
@@ -460,12 +464,13 @@ await test("the Hand reads the light on its square only from a host that offers 
     for (let count = 0; count < 2; count += 1) assert.equal((await swing(sun, enemy, [15, 3], BOLT)).ok, true, "the Attack action's bolts");
     const made = [];
     const said = [];
-    for (let count = 0; count < 3; count += 1) {
-      const bolt = await swing(sun, enemy, [15, 3], { ...BOLT, feature: "flurry of blows" });
-      made.push(bolt.ok);
+    // One call is both bolts the ki bought; a second call has none left.
+    for (let count = 0; count < 2; count += 1) {
+      const bolt = await swing(sun, enemy, [15, 3, 15, 3], { ...BOLT, feature: "flurry of blows" });
+      made.push(bolt.ok ? bolt.result.attacks.length : 0);
       said.push(String(bolt.error ?? "ok").slice(0, 160));
     }
-    assert.deepEqual(made, [true, true, false], `two more bolts, 25 feet off, and no third: ${said.join(" | ")}`);
+    assert.deepEqual(made, [2, 0], `two more bolts, 25 feet off, and no third: ${said.join(" | ")}`);
     assert.equal(used(sun, "ki"), 1, "1 ki");
     assert.equal(budget().bonusUsed, true, "the bonus action");
     assert.equal(300 - foe(enemy).currentHp, 4 * (3 + MOD), "four bolts of 1d8 (3s) + Dexterity, radiant");

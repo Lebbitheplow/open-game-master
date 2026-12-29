@@ -1,7 +1,7 @@
 import { containsPhrase, namesPattern, textKey } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { stems } from "../language/language.ts";
-import type { ArcBeat, StoryArc, Waypoint } from "./arc-logic.ts";
+import { seatBossFight, type ArcBeat, type StoryArc, type Waypoint } from "./arc-logic.ts";
 import { lexicalMatch } from "./waypoint-logic.ts";
 
 // What a planner's beats are held to before they are kept (the full campaign
@@ -35,6 +35,11 @@ export type PlanFacts = {
   gone: readonly string[];
   // What the heroes already carry.
   held: readonly string[];
+  // The people who travel with the party: they are not met again.
+  company?: readonly string[];
+  // Whether the table's acts hold a fight at all: false where it asked for
+  // few of them (combatPace "rare").
+  fights?: boolean;
   language: TableLanguage;
 };
 
@@ -87,7 +92,11 @@ function namesHero(text: string, calls: readonly string[]): boolean {
   return false;
 }
 
-export type StepFault = "scripted" | "hero" | "gone" | "held";
+export type StepFault = "scripted" | "hero" | "gone" | "held" | "company";
+
+// The faults that keep a step from ever being ticked. Someone already at the
+// party's side can still be spoken with, so that one is only asked about.
+const neverLands = (fault: StepFault | null) => fault !== null && fault !== "company";
 
 // A name with a number behind it is one of a group ("Drowned Sailor 2"):
 // more of the kind may well come.
@@ -115,6 +124,9 @@ export function stepFault(waypoint: Pick<Waypoint, "kind" | "text">, facts: Plan
   if (waypoint.kind === "item" && facts.held.some((name) => stems(name, facts.language).length >= 2 && lexicalMatch(waypoint.text, name, facts.language))) {
     return "held";
   }
+  if (waypoint.kind === "npc" && facts.company?.some((name) => lexicalMatch(head(waypoint.text), name, facts.language))) {
+    return "company";
+  }
   return null;
 }
 
@@ -125,6 +137,7 @@ const FAULT_WORDS: Record<StepFault, string> = {
   hero: "names a player's hero as the person to speak with. A person step names someone of the world, never a hero",
   gone: "needs someone who is dead or gone",
   held: "asks for a thing the party already carries",
+  company: "waits on someone who already travels with the party. They are not found, met or freed again: make what they tell or decide a narrative step, or name someone else",
 };
 
 // What is wrong with an act's beats as a planner wrote them, in words it can
@@ -158,7 +171,31 @@ export function actPlanProblems(
   if (boss && !beats.some((beat) => containsPhrase(beat.text, boss) || (beat.waypoints ?? []).some((waypoint) => waypoint.kind === "fight" && (containsPhrase(waypoint.text, boss) || containsPhrase(boss, waypoint.text))))) {
     problems.push(`This is the saga's last act and none of its beats faces ${boss}. Its last beat is the confrontation with ${boss}, with a fight step naming ${boss}.`);
   }
+  if (facts.fights && beats.length && !hasFight(beats)) {
+    problems.push(FIGHTLESS_ACT);
+  }
   return problems;
+}
+
+// An act of a full campaign was planned with no danger in it at all, and was
+// over in two short talks. A foe who may yet be talked down is a fight step
+// too: it is ticked however the party settles them (waypoint-tick.ts).
+const FIGHTLESS_ACT =
+  "The act has no fight step. Give one of its beats a danger that can come to a fight, as a fight step naming the foe; it may be one the party can talk down or slip past. Only a premise that rules fights out goes without.";
+
+const hasFight = (beats: readonly PlannedBeat[]) => beats.some((beat) => beat.waypoints?.some((waypoint) => waypoint.kind === "fight"));
+
+// The act just written, with its sketch's own boss seated when its planner
+// left it without a fight (arc-logic.ts seatBossFight). An act whose sketch
+// names no boss stays as it was written.
+export function withActDanger(arc: StoryArc, facts: PlanFacts, act: number): StoryArc {
+  const boss = arc.saga?.sketches.find((sketch) => sketch.act === act)?.boss?.name ?? "";
+  if (!facts.fights || !boss || hasFight(arc.beats.filter((beat) => beat.act === act)) || stepFault({ kind: "fight", text: boss }, facts)) {
+    return arc;
+  }
+  const beats = arc.beats.map((beat) => ({ ...beat }));
+  seatBossFight(beats, act, boss, { ensure: true });
+  return { ...arc, beats };
 }
 
 // The same checks for steps written onto beats that already stand (the
@@ -174,7 +211,7 @@ export function stepProblems(fills: ReadonlyArray<{ beat: number; waypoints: Rea
 
 // A list of steps with the faulty ones taken out.
 export function soundSteps<Step extends Pick<Waypoint, "kind" | "text">>(waypoints: readonly Step[], facts: PlanFacts): Step[] {
-  return waypoints.filter((waypoint) => !stepFault(waypoint, facts));
+  return waypoints.filter((waypoint) => !neverLands(stepFault(waypoint, facts)));
 }
 
 // The arc with every faulty step dropped from the beats a planner just
@@ -188,7 +225,7 @@ export function repairPlannedBeats(arc: StoryArc, facts: PlanFacts, act?: number
     if ((act !== undefined && beat.act !== act) || beat.status === "done" || beat.status === "skipped" || !beat.waypoints?.length) {
       return beat;
     }
-    const kept = beat.waypoints.filter((waypoint) => waypoint.done || !stepFault(waypoint, facts));
+    const kept = beat.waypoints.filter((waypoint) => waypoint.done || !neverLands(stepFault(waypoint, facts)));
     if (kept.length === beat.waypoints.length) {
       return beat;
     }

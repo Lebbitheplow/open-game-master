@@ -305,6 +305,22 @@ await test("Anima is found under the names its releases carry, a release before 
   assert.equal(curate.pickFile(anima.files.unet, ["Anima-2.9B-preview-v1.safetensors"]), "Anima-2.9B-preview-v1.safetensors");
 });
 
+await test("MOSS-Image is found by its full models, not by a distillation or an adapter kept beside them", () => {
+  const { unet, clip, vae } = comfyModel("moss_image").files;
+  for (const name of ["moss_image_sft_int8_convrot.safetensors", "moss_image_base_bf16.safetensors", "MOSS-Image-SFT-FP8.safetensors"]) {
+    assert.equal(curate.pickFile(unet, [name]), name, name);
+  }
+  // Four and eight step distillations would burn at its 25 steps.
+  for (const other of ["MOSS-Image-SFT-8-steps-dmd.safetensors", "MOSS-Image-SFT-4-steps.safetensors", "MOSS-Image-Turbo.safetensors", "moss_image_edit_lora_rank_64_bf16.safetensors", "moss_image_color_depth_control.safetensors"]) {
+    assert.equal(curate.pickFile(unet, [other]), "", other);
+  }
+  // The FLUX.2 VAE another model already brought serves it, as does the small
+  // one its own repository carries.
+  for (const name of ["flux2-vae.safetensors", "flux2-vae_small.safetensors"]) assert.equal(curate.pickFile(vae, [name]), name);
+  assert.equal(curate.pickFile(clip, ["qwen_3_8b.safetensors", "qwen3.5_9b_bf16.safetensors"]), "qwen3.5_9b_bf16.safetensors");
+  assert.deepEqual(modelDimensions(comfyModel("moss_image"), "slow", "landscape"), { width: 1344, height: 1008 });
+});
+
 await test("sizes follow ODM's modes and each model's own long side and multiple", () => {
   assert.deepEqual(modelDimensions(null, "fast", "square"), { width: 1024, height: 1024 });
   assert.deepEqual(modelDimensions(null, "fast", "landscape"), { width: 1024, height: 768 });

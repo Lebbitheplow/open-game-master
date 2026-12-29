@@ -1,13 +1,14 @@
 // Summons, companions and helpers, from the 2026-11-16 rules audit (the
 // allies lens, findings U01..): familiars, the Beast Master's companion, story
 // pets, mounts and the creatures a spell calls. Each test names its finding
-// and the SRD 5.1 rule it holds the engine to. A pet has no token and stands
-// in its owner's square (ruling D2, pet-place.ts), and acts on its owner's
-// turn.
+// and the SRD 5.1 rule it holds the engine to. A pet stands on a
+// square of its own, at its owner's heel until it is sent (pet-token.ts), and
+// acts on its owner's turn.
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { combatKit, d20Faces, TRAINED } from "./lib/enforce-combat.mjs";
+import { petRef } from "../src/lib/battlemap/pet-ref.ts";
 
 const { test, finish } = suite("test-audit1116-allies");
 const world = await openWorld({ campaign: { maxPlayers: 30 } });
@@ -47,12 +48,12 @@ const keeper = world.addHero({ class: "fighter", level: 5, maxHp: 60, proficienc
 // creature that doesn't have a swimming speed (either natural or granted by
 // magic) has disadvantage on the attack roll unless the weapon is a dagger,
 // javelin, shortsword, spear, or trident"; "Creatures and objects that are
-// fully immersed in water have resistance to fire damage." A pet stands in
-// its owner's square (ruling D2), so it shares its owner's water. The hero's
+// fully immersed in water have resistance to fire damage." A pet swims
+// beside its owner here, in the same pool. The hero's
 // and the creature's own doors read the rule; a pet's bite, a creature's
 // swing at a pet or a mount, and its opportunity attack at a pet did not, and
 // a pet in the water took a fire bolt whole.
-await test("U01: a pet in its owner's water swings, is struck and burns by the underwater rules", async () => {
+await test("U01: a pet in the water swings, is struck and burns by the underwater rules", async () => {
   const dog = await world.invoke("summon_pet", { characterId: keeper.id, kind: "other", form: "Mastiff", name: "Brute" });
   assert.equal(dog.ok, true, dog.error);
   const snake = await world.invoke("summon_pet", { characterId: keeper.id, kind: "other", form: "Giant Poisonous Snake", name: "Hiss" });
@@ -60,7 +61,7 @@ await test("U01: a pet in its owner's water swings, is struck and burns by the u
   await kit.fight(1);
   const [enemy] = world.enemies();
   kit.setEnemy(enemy.id, { maxHp: 200 });
-  kit.openField([[5, 5, "~"], [5, 6, "~"], [6, 5, "~"]]);
+  kit.openField([3, 4, 5, 6, 7].flatMap((x) => [3, 4, 5, 6, 7].map((y) => [x, y, "~"])));
   kit.place(keeper.id, 5, 5);
   kit.place(enemy.id, 5, 6);
 
@@ -92,8 +93,10 @@ await test("U01: a pet in its owner's water swings, is struck and burns by the u
   assert.equal(petOf(keeper.id, "brute").hp, before - 2, `a mastiff in the water took 4 fire whole: ${JSON.stringify(burned.result)}`);
 
   // The keeper Disengages and wades off; the creature's reaction goes to the
-  // pet that walked out of its reach, from the water, at disadvantage.
+  // pet that comes after them out of its reach, from the water, at disadvantage.
   kit.freshRound();
+  world.patch(keeper.id, { pets: world.sheet(keeper.id).pets.map((pet) => ({ ...pet, hp: pet.maxHp })) });
+  kit.place(petRef(keeper.id, "Brute"), 4, 6);
   kit.giveTurn(keeper.id);
   const off = await world.invoke("take_action", { characterId: keeper.id, action: "disengage" });
   assert.equal(off.ok, true, off.error);
@@ -159,8 +162,8 @@ await test("U02: a ranger's companion keeps up with the ranger's level-ups", asy
 // at long range imposes disadvantage", and "you have disadvantage on a
 // ranged attack roll if you are within 5 feet of a hostile creature who can
 // see you and who isn't incapacitated". The hero's attack from a square read
-// all four; the pet's attack from the same square (ruling D2) read none.
-await test("U03: a pet's attack reads the light, its target's cover and its bow's range from its owner's square", async () => {
+// all four; the pet's attack read none.
+await test("U03: a pet's attack reads the light, its target's cover and its bow's range from its own square", async () => {
   const maps = await import("../src/lib/db/battle-maps.ts");
   const { getDatabase } = await import("../src/lib/db/core.ts");
   const { clearLitTilesCache } = await import("../src/lib/battlemap/lit-cache.ts");
@@ -343,11 +346,12 @@ await test("U06: a companion commanded to Help gives the ranger's next attack at
   kit.setEnemy(enemy.id, { maxHp: 200 });
   kit.place(ranger.id, 5, 5);
   kit.place(enemy.id, 5, 6);
-  kit.place(far.id, 12, 12);
+  // Farther than the wolf's 40 feet carry it.
+  kit.place(far.id, kit.map().width - 1, kit.map().height - 1);
   kit.giveTurn(ranger.id);
   // Out of the wolf's reach: refused, nothing spent.
   const tooFar = await world.invoke("use_resource", { characterId: ranger.id, resource: "Exceptional Training", variant: "help", targetEnemyId: far.id });
-  assert.equal(tooFar.ok, false, "a Help at a creature 35 feet from the wolf was taken");
+  assert.equal(tooFar.ok, false, "a Help at a creature across the board from the wolf was taken");
   const helped = await world.invoke("use_resource", { characterId: ranger.id, resource: "Exceptional Training", variant: "help", targetEnemyId: enemy.id });
   assert.equal(helped.ok, true, helped.error);
   const swing = await kit.swing(ranger.id, enemy.id, [15, 3, 4], { weapon: "Longsword" });
@@ -639,13 +643,13 @@ await test("U13: a familiar takes the Help action with its own action: the fight
   kit.place(mage.id, 5, 5);
   kit.place(near.id, 5, 6);
   kit.place(blade.id, 6, 6);
-  kit.place(far.id, 12, 12);
+  kit.place(far.id, kit.map().width - 1, kit.map().height - 1);
   kit.giveTurn(mage.id);
   const help = (target) => world.invoke("take_action", { characterId: mage.id, petName: "Whiskers", action: "help", targetCharacterId: blade.id, targetEnemyId: target });
 
-  // The goblin 35 feet off is not within 5 feet of the cat at the wizard's feet.
+  // The goblin across the board is farther than the cat can run this turn.
   const tooFar = await help(far.id);
-  assert.equal(tooFar.ok, false, "a familiar helped against a creature 35 feet off");
+  assert.equal(tooFar.ok, false, "a familiar helped against a creature across the board");
   const helped = await help(near.id);
   assert.equal(helped.ok, true, helped.error);
   assert.equal(world.encounter().turnBudget?.actionUsed ?? false, false, "the familiar's Help took the wizard's action");

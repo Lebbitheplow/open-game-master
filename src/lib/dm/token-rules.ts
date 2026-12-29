@@ -1,3 +1,4 @@
+import { copyNamed } from "@/lib/dm/encounter-logic";
 import { opportunityThreats } from "@/lib/dm/opportunity-warning";
 import { firstAsk, provokingMoveRefusal } from "@/lib/dm/provoking-move-logic";
 import { readiedReleaseFor } from "@/lib/dm/readied-release";
@@ -150,7 +151,7 @@ export function payForTeleport(
   if (args.casterEnemyId && encounter) {
     const ref = textKey(args.casterEnemyId);
     const enemy = listEnemies(encounter.id).find(
-      (entry) => entry.id === args.casterEnemyId || textKey(entry.displayName) === ref,
+      (entry) => entry.id === args.casterEnemyId || copyNamed(entry.displayName, ref),
     );
     if (!enemy) {
       return unknownEnemyRef(encounter.id, "casterEnemyId", args.casterEnemyId);

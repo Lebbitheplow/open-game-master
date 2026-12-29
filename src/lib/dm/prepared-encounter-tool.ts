@@ -10,7 +10,7 @@ import { preparedFit } from "@/lib/dm/prepared-fit";
 import { fightingParty } from "@/lib/dm/party-budget";
 import { atTheFight, resolveAwayNames, withFollowers } from "@/lib/dm/fight-away-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { applyTemplateExtras, applyTemplateMap } from "@/lib/dm/template-apply";
+import { applyTemplateExtras, applyTemplateMap, asFielded } from "@/lib/dm/template-apply";
 import { firedEventsBlock, firedEventsNote } from "@/lib/dm/fight-events";
 import type { ToolDef } from "@/lib/dm/encounter-tool-defs";
 import { BUILDING_SIDES, MAX_OPENINGS } from "@/lib/battlemap/building";
@@ -264,7 +264,7 @@ export function runPreparedEncounter(
   const note = fight ? getEncounterNote(fight.id) : "";
   // The fight's own notes are the nearer prep: with them, what its creatures
   // say of themselves (the start's own `tactics`) is not read as well.
-  const { tactics, ...begun } = started;
+  const { tactics, ...begun } = asFielded(started, fight?.id);
   return {
     ...begun,
     prepared: template.name,

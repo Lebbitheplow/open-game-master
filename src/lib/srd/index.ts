@@ -38,6 +38,8 @@ import { heldActionNamed, type ActionHolder } from "@/lib/srd/workshop-actions";
 import { actionNumbers, type ActionNumbers } from "@/lib/srd/feature-actions";
 
 import type { SrdBackground, SrdClass, SrdRace } from "@/lib/srd/srd-types";
+import type { CreatureSize } from "@/lib/srd/srd-creatures";
+import { blockSize, type BlockWearer } from "@/lib/srd/block-traits";
 import { textKey } from "@/lib/language/text-logic";
 import { infusionWorn } from "@/lib/srd/infusions";
 
@@ -87,7 +89,7 @@ export function sizeForRace(raceId: string, rules?: SpeciesRules | null): "Small
 // A character's size: the one their lineage lets them pick (an owlin or a
 // harengon is Small or Medium, the pick's record a race feature "Size
 // (Small)", src/lib/content/species-variants.ts), else their race's.
-export function sheetSize(sheet: { race?: string; features?: ReadonlyArray<{ name: string }> }, rules?: SpeciesRules | null): "Small" | "Medium" {
+export function lineageSize(sheet: { race?: string; features?: ReadonlyArray<{ name: string }> }, rules?: SpeciesRules | null): "Small" | "Medium" {
   const race = sheet.race ?? "";
   if (findRace(race.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_"))?.variants?.label === "Size") {
     const picked = (sheet.features ?? []).map((feature) => /^size \((small|medium)\)$/i.exec(feature.name.trim())).find(Boolean);
@@ -96,6 +98,15 @@ export function sheetSize(sheet: { race?: string; features?: ReadonlyArray<{ nam
     }
   }
   return sizeForRace(race, rules);
+}
+
+// The size they stand at now: the form they wear or the creature a spell made
+// of the sheet (block-traits.ts), else their own. A druid as a brown bear is
+// Large to whoever would grapple it, carry it or walk through its space.
+const BLOCK_SIZES: readonly CreatureSize[] = ["Tiny", "Small", "Medium", "Large", "Huge", "Gargantuan"];
+export function sheetSize(sheet: BlockWearer & { race?: string; features?: ReadonlyArray<{ name: string }> }, rules?: SpeciesRules | null): CreatureSize {
+  const block = blockSize(sheet)?.toLowerCase();
+  return BLOCK_SIZES.find((size) => size.toLowerCase() === block) ?? lineageSize(sheet, rules);
 }
 
 // A character's creature type by their lineage: humanoid unless the row

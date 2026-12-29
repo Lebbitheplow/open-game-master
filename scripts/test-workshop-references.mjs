@@ -256,7 +256,7 @@ await test("F02 family: renaming a spell, a feat, a monster or an item carries s
   insertShop(world.campaignId, { name: "Lamps", kind: "general", size: "village", stock: [{ itemName: "Gloam Lantern", qty: 1, priceCp: 500, note: "" }], preparedStock: null, markup: 1, buys: true, restockDays: 7 });
   // A prepared fight whose second wave is the moth: a wave left on the old
   // name was refused by add_enemies mid-fight.
-  const waves = { events: [{ trigger: { kind: "round", round: 2 }, actions: [{ kind: "reinforce", enemies: [{ monster: "Gloam Moth", count: 2 }], at: "any" }] }] };
+  const waves = { events: [{ trigger: { kind: "round", round: 2 }, actions: [{ kind: "reinforce", enemies: [{ monster: "Gloam Moth", count: 2 }], at: "any" }] }], jobs: [{ monster: "Gloam Moth", job: "ranged" }] };
   db.prepare(`INSERT INTO encounter_templates (id, campaign_id, name, enemies_json, battlefield, map_json, notes, extras_json, created_by_user_id, created_at, updated_at) VALUES (?, ?, 'Moth swarm', ?, '', '{}', '', ?, ?, ?, ?)`).run(
     crypto.randomUUID(), world.campaignId, JSON.stringify([{ monster: "goblin", count: 1 }]), JSON.stringify(waves), owner.id, now, now,
   );
@@ -285,6 +285,7 @@ await test("F02 family: renaming a spell, a feat, a monster or an item carries s
   assert.equal(JSON.parse(shop.stock_json)[0].itemName, "Dusk Lantern");
   const swarm = JSON.parse(db.prepare(`SELECT extras_json FROM encounter_templates WHERE campaign_id = ? AND name = 'Moth swarm'`).get(world.campaignId).extras_json);
   assert.deepEqual(swarm.events[0].actions[0].enemies, [{ monster: "Dusk Moth", count: 2 }], "the reinforcement wave still names the old monster");
+  assert.deepEqual(swarm.jobs, [{ monster: "Dusk Moth", job: "ranged" }], "the job still names the old monster, so nobody at the table has it");
   const court = JSON.parse(db.prepare(`SELECT enemies_json FROM encounter_templates WHERE campaign_id = ? AND name = 'Moth court'`).get(world.campaignId).enemies_json);
   assert.deepEqual(
     court.map((row) => row.monster),

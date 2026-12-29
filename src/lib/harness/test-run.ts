@@ -93,7 +93,7 @@ export async function testHarness(idOverride?: HarnessId, t: T = passT): Promise
   const probeCall = calls.find((call) => call.function?.name === "table_check");
   if (!probeCall) {
     set("handshake", true);
-    set("toolCall", false, t("The program answered without calling ODM's tool, so it cannot run a table."));
+    set("toolCall", false, t("The program answered without calling Open Game Master's tool, so it cannot run a table."));
     releaseHarnessConversation(messages);
     return done();
   }

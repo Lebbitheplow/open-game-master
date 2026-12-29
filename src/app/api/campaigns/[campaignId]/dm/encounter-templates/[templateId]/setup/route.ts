@@ -1,4 +1,4 @@
-import { isErrorResponse, requirePrepAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requirePrepSight } from "@/lib/campaign-api";
 import { getEncounterTemplate, getTemplateSetup, setTemplateSetup } from "@/lib/db/encounter-templates";
 import { describeFightSetup } from "@/lib/workshop/fight-setup-logic";
 import { requestT } from "@/lib/request-locale";
@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 // (src/app/api/campaigns/[campaignId]/fight-setup/route.ts).
 
 async function resolve(campaignId: string, templateId: string, request: Request) {
-  const context = await requirePrepAuthority(campaignId);
+  const context = await requirePrepSight(campaignId);
   if (isErrorResponse(context)) {
     return { error: context };
   }

@@ -40,17 +40,16 @@ const CHA = 16;
 // each beam dealt, read off the dummy's hit points.
 async function twoBeams(features, face) {
   const { world, sheets: [lock], enemies: [dummy] } = await table([warlock(5, { abilities: { cha: CHA, con: 14 }, features })]);
-  const dealt = [];
-  for (const beam of [1, 2]) {
-    const before = enemyOf(world, dummy.id).currentHp;
-    world.dice(15, face);
-    // The warlock is first in the order: both beams come from one action.
-    const out = await world.invokeAsIs("pc_attack", { characterId: lock.id, targetEnemyId: dummy.id, spell: "Eldritch Blast", damage: "1d10" });
-    const left = world.clearDice();
-    assert.equal(out.ok, true, `beam ${beam}: ${out.error}`);
-    assert.equal(left, 0, `beam ${beam} left ${left} forced dice unrolled`);
-    dealt.push(before - enemyOf(world, dummy.id).currentHp);
-  }
+  const before = enemyOf(world, dummy.id).currentHp;
+  world.dice(15, face, 15, face);
+  // The warlock is first in the order: both beams come from one action, and
+  // from the one call that names it.
+  const out = await world.invokeAsIs("pc_attack", { characterId: lock.id, targetEnemyId: dummy.id, spell: "Eldritch Blast", damage: "1d10" });
+  const left = world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  assert.equal(left, 0, `${left} forced dice unrolled`);
+  const dealt = out.result.attacks.map((beam) => beam.damage?.total ?? beam.damage);
+  assert.equal(before - enemyOf(world, dummy.id).currentHp, dealt[0] + dealt[1]);
   return dealt;
 }
 

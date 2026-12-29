@@ -282,9 +282,13 @@ const CLASSIFIED = {
   // answers are listed values, and its note is read at the table when an
   // act's recap falls back on it; one of the seven is askPlanner's, which
   // the opening act, the waypoint fill, the extension, the upgrade, the act
-  // detail and the re-plot all go through) and the act recap; the beat
-  // judge answers YES or NO.
-  "src/lib/dm/arc.ts": { prose: 11, machine: 1 },
+  // detail and the re-plot all go through) and the act recap.
+  "src/lib/dm/arc.ts": { prose: 11, machine: 0 },
+  // The beat judge: a yes or no and the line of play that shows it.
+  "src/lib/dm/beat-judge.ts": { prose: 0, machine: 1 },
+  // A recap read against the record and put right: the table reads the text
+  // that comes back.
+  "src/lib/dm/recap-record.ts": { prose: 1, machine: 0 },
   "src/lib/dm/ask.ts": { prose: 2, machine: 0 },
   "src/lib/dm/assist.ts": { prose: 2, machine: 0 },
   "src/lib/dm/beats.ts": { prose: 1, machine: 0 },

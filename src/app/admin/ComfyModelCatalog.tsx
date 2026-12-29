@@ -158,7 +158,7 @@ export function ComfyModelCatalog({
         </span>
       </summary>
       <p className="mt-2 text-[11px] leading-4 text-stone-500">
-        {t("Every model ODM can paint with on ComfyUI. Times are per picture once the model is loaded, timed with ODM's own portrait, creature and scene prompts at 1024 px; the first picture after switching models also loads it from disk. Add a model's files to ComfyUI, then Refresh.", { context: "admin.comfy.intro" })}
+        {t("Every model Open Game Master can paint with on ComfyUI. Times are per picture once the model is loaded, timed with its own portrait, creature and scene prompts at 1024 px; the first picture after switching models also loads it from disk. Add a model's files to ComfyUI, then Refresh.", { context: "admin.comfy.intro" })}
       </p>
       {unfit.length ? (
         <p className="mt-2 text-[11px] leading-4 text-stone-500">

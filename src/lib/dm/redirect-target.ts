@@ -26,6 +26,7 @@ import { tilesApart } from "@/lib/dm/board-reach";
 import { combatantDefeated, combatantsOf, resolveCombatant, type Combatant } from "@/lib/dm/combatant";
 import type { SwingRecord } from "@/lib/dm/last-hit";
 import type { ToolError } from "@/lib/dm/tool-errors";
+import { heldAuthored } from "@/lib/srd/authored-effects";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 // A redirect lands on a creature this near the holder (Misdirection).
@@ -71,6 +72,27 @@ export function redirectTaker(ask: RedirectAsk): Combatant | ToolError {
     return { error: `${named.name} does not stand between ${attackerName} and ${holder.name}, so gives no cover: ${reaction} turns the attack only onto a creature that does. Nothing was spent.`, refused: "rules" };
   }
   return named;
+}
+
+// The redirect a character holds that answers a hit (the Cloud Rune turns one
+// before its damage is rolled, never as a card after it).
+const redirectOf = (holder: CharacterSheet) =>
+  heldAuthored(holder).flatMap(({ entry }) => entry.reactions ?? []).find((reaction) => reaction.does.kind === "redirect" && !reaction.does.within);
+
+export const holdsRedirect = (holder: CharacterSheet) => Boolean(redirectOf(holder));
+
+// Every creature the holder's redirect could turn this attack onto now, by
+// id: the ones a card or a choice may name (hand-react.ts, reaction-stop.ts).
+// Empty when none can, or when they hold no redirect that answers a hit.
+export function redirectTakers(campaignId: string, encounter: Encounter, holder: CharacterSheet, attacker: { id: string | null; name: string }): string[] {
+  const held = redirectOf(holder);
+  if (!held || held.does.kind !== "redirect") {
+    return [];
+  }
+  const ask = { campaignId, encounter, holder, attackerId: attacker.id, attackerName: attacker.name, reaction: held.name, closest: Boolean(held.does.save) };
+  return combatantsOf(campaignId, encounter)
+    .filter((entry) => entry.id !== holder.id && !("error" in redirectTaker({ ...ask, named: entry.id })))
+    .map((entry) => entry.id);
 }
 
 // The creature closest to the attacker, other than the holder and itself.

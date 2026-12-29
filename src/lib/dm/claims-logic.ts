@@ -16,6 +16,7 @@ import { namesPattern, textKey, WORD_CHAR, words } from "../language/text-logic.
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { DEED_KINDS, type DeedKind } from "./companion-values-logic.ts";
 import { BOND_MOVES, bondClaim, bondKindLine, type BondClaim } from "./story-moves-logic.ts";
+import { kneelsOnly, measureFigure, tellsWhatIsLeft, withinTheHour } from "./claim-facts-logic.ts";
 import { ARC_MARKER } from "./tool-text.ts";
 import { cutPieces, enoughLeft, speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 
@@ -26,6 +27,10 @@ export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "
 // someone, a search or a recollection is no deed a sneak's watchers could
 // catch, and is left to the rules the narrator already has.
 export const ATTEMPT_SKILLS = ["stealth", "athletics", "acrobatics", "sleight_of_hand"] as const;
+// And a blow struck out of a fight, which a fight's dice decide: "I kill the
+// courier" was told as done with no encounter, no attack and no roll (issue
+// 1687). Beside the skills, not one of them: no check stands for an attack.
+const SETTLED_BY = [...ATTEMPT_SKILLS, "attack"] as const;
 export type ClaimKind = (typeof CLAIM_KINDS)[number];
 
 export const ROLL_ASK_CHECKS = ["skill", "ability", "save", "initiative"] as const;
@@ -65,7 +70,7 @@ export type NarrationClaim =
   | BondClaim
   // A party character's risky deed the narration settles now, by id, name
   // and the skill that decides it (issue 1226).
-  | { kind: "settled"; character: string; name: string; skill: (typeof ATTEMPT_SKILLS)[number]; quote: string }
+  | { kind: "settled"; character: string; name: string; skill: (typeof SETTLED_BY)[number]; quote: string }
   // The party now somewhere other than the map's location, as the narration
   // names the place (issue 1315).
   | { kind: "arrived"; place: string; quote: string }
@@ -139,6 +144,10 @@ export type ReaderGate = {
   // correction for time told with no clock is unspent: a night slept or an
   // afternoon waited in prose alone, which no sheet and no sky learns of.
   clock?: boolean;
+  // Or something did pass an hour and more this turn, and the one correction
+  // for days told over it is unspent (time-short-logic.ts): the hours the
+  // passage tells, held to the clock's own.
+  hours?: boolean;
 };
 
 // One read of a passage: the kinds it was asked and the claims that
@@ -196,6 +205,8 @@ export function claimKindsFor(gate: ReaderGate): ClaimKind[] {
   }
   if (gate.clock) {
     kinds.push("rested", "elapsed");
+  } else if (gate.hours) {
+    kinds.push("elapsed");
   }
   return kinds;
 }
@@ -203,7 +214,7 @@ export function claimKindsFor(gate: ReaderGate): ClaimKind[] {
 const KIND_LINES: Record<Exclude<ClaimKind, "bond">, string> = {
   // Narrow on purpose: a claim here sends the narrator back to the dice, so
   // the ordinary and the unsettled are listed as no claim.
-  settled: `{"kind":"settled","actor":PARTY_REF,"skill":"stealth"|"athletics"|"acrobatics"|"sleight_of_hand","quote":Q}: unlike a bare attempt, the narration says how it ends: something a party character tries that could go either way is done or has failed, now. Getting past, around or away from someone who could see or hear them, or hiding from them (stealth); climbing, jumping, swimming, breaking or forcing something (athletics); balancing or tumbling (acrobatics); picking a lock or a pocket, palming something, disarming a trap (sleight_of_hand). "you", in any language, counts as that character. The ending is often told through the watchers or the place, not the try: "none of them turn to see you move", "ohne dass sie dich bemerken", "you reach the tents unseen", "you pull yourself over the top". Also when the narration tells the try as made and says its ending is still undecided ("your attempt to stay unseen has not yet resolved"): that ending is owed to a roll too. quote is those words. Never for: walking, talking, looking, waiting or anything else nothing could stop; a scene that stops before the try is made ("you creep toward the tent. What do you do?"); what anyone outside the party does.`,
+  settled: `{"kind":"settled","actor":PARTY_REF,"skill":"stealth"|"athletics"|"acrobatics"|"sleight_of_hand"|"attack","quote":Q}: unlike a bare attempt, the narration says how it ends: something a party character tries that could go either way is done or has failed, now. Getting past, around or away from someone who could see or hear them, or hiding from them (stealth); climbing, jumping, swimming, breaking or forcing something (athletics); balancing or tumbling (acrobatics); picking a lock or a pocket, palming something, disarming a trap (sleight_of_hand). Striking, stabbing, shooting, seizing by force or killing a person or creature that could fight back or get away, told as landed or missed (attack): "your blade opens the courier's throat", "you drag the sentry down"; never one already helpless, bound, asleep or down, a sparring or training blow, or an attack only threatened. "you", in any language, counts as that character. The ending is often told through the watchers or the place, not the try: "none of them turn to see you move", "ohne dass sie dich bemerken", "you reach the tents unseen", "you pull yourself over the top". Also when the narration tells the try as made and says its ending is still undecided ("your attempt to stay unseen has not yet resolved"): that ending is owed to a roll too. quote is those words. Never for: walking, talking, looking, waiting or anything else nothing could stop; a scene that stops before the try is made ("you creep toward the tent. What do you do?"); what anyone outside the party does.`,
   // Narrow on purpose too: a claim here sends the narrator back to move_party.
   // The place is often not named at all ("the other side", "the pasture beyond
   // the bridge"): the narrator of issue 1315 told the party crossing the brook
@@ -551,7 +562,7 @@ const claimSchema = z.discriminatedUnion("kind", [
     .refine((claim) => Boolean(claim.ref || claim.name)),
   z.object({ kind: z.literal("deed"), actor: z.string().min(1).max(120), deed: z.enum(DEED_KINDS), quote: quoteField }),
   z.object({ kind: z.literal("bond"), move: z.enum(BOND_MOVES), by: z.string().min(1).max(120), to: z.string().min(1).max(120), quote: quoteField }),
-  z.object({ kind: z.literal("settled"), actor: z.string().min(1).max(120), skill: z.enum(ATTEMPT_SKILLS), quote: quoteField }),
+  z.object({ kind: z.literal("settled"), actor: z.string().min(1).max(120), skill: z.enum(SETTLED_BY), quote: quoteField }),
   // A model writes null for a place the narration does not name: the arrival
   // still counts, and the correction quotes the narration instead.
   z.object({ kind: z.literal("arrived"), place: z.string().trim().max(120).nullable().optional(), quote: quoteField }),
@@ -815,6 +826,10 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         // "Mira crumples, unconscious" stood with Mira at 30 of 30 hit
         // points (audit of 2026-12-06, A12; engine-boundary.ts ruleClaims
         // rules it against the sheet).
+        // Someone brought to a knee is still up (claim-facts-logic.ts).
+        if (claim.kind === "downed" && kneelsOnly(claim.quote)) {
+          break;
+        }
         if (context.creatureRefs.has(claim.target)) {
           kept.push(claim);
         } else if (context.partyKeys?.has(claim.target)) {
@@ -822,7 +837,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         }
         break;
       case "amount":
-        if (!experienceFigure(claim.quote, claim.value) && !coinFigure(claim.quote, claim.value)) {
+        if (!experienceFigure(claim.quote, claim.value) && !coinFigure(claim.quote, claim.value) && !measureFigure(claim.quote, claim.value)) {
           kept.push(claim);
         }
         break;
@@ -834,7 +849,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
       // stopping the fight does.
       case "turn_over":
       case "fight_end":
-        if (!quoteAsks(context.text, claim.quote)) {
+        if (!quoteAsks(context.text, claim.quote) && !(claim.kind === "turn_over" && tellsWhatIsLeft(claim.quote))) {
           kept.push(claim);
         }
         break;
@@ -900,7 +915,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         }
         break;
       case "elapsed":
-        if (claim.hours >= 1 && !quoteAsks(context.text, claim.quote)) {
+        if (claim.hours >= 1 && !quoteAsks(context.text, claim.quote) && !(claim.hours <= 1 && withinTheHour(claim.quote))) {
           kept.push({ kind: "elapsed", hours: Math.round(claim.hours), quote: claim.quote });
         }
         break;

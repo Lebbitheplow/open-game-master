@@ -13,6 +13,7 @@ import { spellFactsFor } from "@/lib/characters/catalog";
 import { matchGear } from "@/lib/srd/adventuring-gear";
 import { normalizeStock } from "@/lib/db/shops";
 import { textKey } from "@/lib/language/text-logic";
+import { companyOf, movedCompany } from "@/lib/worldforge/company";
 
 // Hand-built monsters across a campaign import between different authors
 // (audit finding WF-07). A Cast member's stat block and a fight's roster
@@ -80,11 +81,14 @@ export function foreignMonsters(sourceId: string, campaignId: string, refs: stri
 // (src/lib/worldforge/model.ts Binding).
 export function boundRefsOf(campaignId: string, kind: "monster" | "item"): string[] {
   if (!hasWorldDoc(campaignId)) return [];
-  const refs = Object.values(getWorldDoc(campaignId).entries)
+  const entries = Object.values(getWorldDoc(campaignId).entries);
+  const refs = entries
     .flatMap((entry) => entry.bindings)
     .filter((binding) => binding.kind === kind && homebrewRef(binding.ref))
     .map((binding) => binding.ref.trim());
-  return [...new Set(refs)];
+  // A usual company's creatures come along as a linked stat block does.
+  const company = kind === "monster" ? entries.flatMap((entry) => companyOf(entry).map((row) => row.ref)).filter(homebrewRef) : [];
+  return [...new Set([...refs, ...company])];
 }
 
 // A World entry's links, of one kind, moved to the records that arrived.
@@ -99,6 +103,10 @@ function relink(campaignId: string, kind: "monster" | "item", moved: Map<string,
       changed = true;
       return { ...binding, ref: to };
     });
+    if (kind === "monster" && companyOf(entry).some((row) => moved.has(row.ref))) {
+      entry.company = movedCompany(entry, (ref) => moved.get(ref) ?? ref);
+      changed = true;
+    }
   }
   if (changed) saveWorldDoc(campaignId, doc);
 }

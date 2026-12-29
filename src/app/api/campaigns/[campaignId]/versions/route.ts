@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { listRecordVersions, RECORD_VERSION_KINDS, type RecordVersion, type RecordVersionKind } from "@/lib/db/record-versions";
 import { getLoreEntry } from "@/lib/db/lore";
 import { getEncounterTemplate } from "@/lib/db/encounter-templates";
@@ -36,7 +36,7 @@ function recordHere(kind: RecordVersionKind, campaignId: string, id: string): bo
 
 export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

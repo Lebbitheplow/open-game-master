@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { applyForge } from "@/lib/db/world-forge-io";
 import { askTheWorld, draftEntry, forgeFromInterview, forgeFromNotes, interviewQuestion, paintEntry } from "@/lib/dm/world-ai";
 import { INTERVIEW_CHARS, INTERVIEW_STYLE_MAX, INTERVIEW_STYLES, INTERVIEW_TOPIC_MAX, INTERVIEW_TURN_MAX, INTERVIEW_TURNS, interviewLength } from "@/lib/worldforge/interview";
@@ -41,7 +41,9 @@ const bodySchema = z.discriminatedUnion("tool", [
   z.object({ tool: z.literal("interview"), ...talk, style: z.enum(INTERVIEW_STYLES).default("plain"), custom: z.string().trim().max(INTERVIEW_STYLE_MAX).default("") }),
   z.object({ tool: z.literal("forge_interview"), ...talk, hint: z.string().trim().max(300).default(""), reading }),
   z.object({ tool: z.literal("forge"), text: z.string().trim().min(1).max(20_000), hint: z.string().trim().max(300).default(""), reading }),
-  z.object({ tool: z.literal("ask"), question: z.string().trim().min(1).max(1_000) }),
+  // build: help with building (src/lib/worldforge/ask-build.ts). The answer
+  // comes with suggestions, sent apart; nothing is written.
+  z.object({ tool: z.literal("ask"), question: z.string().trim().min(1).max(1_000), build: z.boolean().default(false) }),
   z.object({ tool: z.literal("draft"), ref, hint: z.string().trim().max(300).default("") }),
   // from "codex": "Paint from this entry" on a Codex person or place,
   // painted from what the party may read of them alone.
@@ -52,7 +54,7 @@ const bodySchema = z.discriminatedUnion("tool", [
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
   const t = requestT(request);
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -74,7 +76,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
     case "forge":
       return answer(await forgeFromNotes(context.campaign, body.text, body.hint, { reading: body.reading }));
     case "ask":
-      return answer(await askTheWorld(context.campaign, body.question));
+      return answer(await askTheWorld(context.campaign, body.question, { build: body.build }));
     case "draft":
       return answer(await draftEntry(context.campaign, body.ref, body.hint));
     case "paint": {

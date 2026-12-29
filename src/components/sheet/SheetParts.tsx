@@ -378,7 +378,7 @@ export function EquipmentChips({
   extra,
   grab,
 }: {
-  equipment: Array<{ name: string; qty: number; equipped?: boolean; attuned?: boolean; attuning?: boolean; layered?: boolean } & CategoryItem>;
+  equipment: Array<{ name: string; qty: number; equipped?: boolean; attuned?: boolean; attuning?: boolean; layered?: boolean; detail?: string } & CategoryItem>;
   // More for a row's note, by its index: its charges ("4/7 charges").
   extra?: (index: number) => string | null | undefined;
   // Whether a row's chip can be dragged onto the sheet's paperdoll, by its index.
@@ -417,7 +417,9 @@ export function EquipmentChips({
               .join(", ") || undefined,
           // The card is the row's (src/lib/srd/item-row.ts), with the bonus the
           // item's own name declares.
-          reference: { kind: "items", slug: contentSlug(rowName(item)), name: srdNameWithBonus(item) },
+          // A story thing described at more length than a name reads as it was
+          // described (schemas/sheet.ts namedThing); no list knows it.
+          ...(item.detail && !item.srdName ? { text: item.detail } : { reference: { kind: "items" as const, slug: contentSlug(rowName(item)), name: srdNameWithBonus(item) } }),
         };
       })}
     />

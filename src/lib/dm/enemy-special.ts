@@ -139,6 +139,8 @@ function bestFrom(field: Field, map: { id: string; terrain: string; width: numbe
   let best: Plan | null = null;
   for (const placement of placements(map, area, space, at, foeSpots)) {
     const caught = standingIn(map.width, tokens, new Set(placement.cells), { skip: area.self ? field.enemy.id : null, spareParty: false });
+    // A pet in the breath is caught, and counts for nothing in its choice: the
+    // creature aims at the party, not at their owl.
     const ids = [...caught.enemyIds, ...caught.characterIds];
     if (ids.some((id) => field.barred.has(id))) {
       continue;
@@ -148,7 +150,7 @@ function bestFrom(field: Field, map: { id: string; terrain: string; width: numbe
       continue;
     }
     if (!best || betterCatch(count, best.caught)) {
-      best = { ability, caught: count, average: dice, characterIds: caught.characterIds, enemyIds: caught.enemyIds, ...(placement.toward ? { toward: placement.toward } : {}), ...(placement.at ? { at: placement.at } : {}), ...(cost ? { from: at } : {}) };
+      best = { ability, caught: count, average: dice, characterIds: [...caught.characterIds, ...caught.petRefs], enemyIds: caught.enemyIds, ...(placement.toward ? { toward: placement.toward } : {}), ...(placement.at ? { at: placement.at } : {}), ...(cost ? { from: at } : {}) };
     }
   }
   return best;

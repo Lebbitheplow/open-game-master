@@ -12,6 +12,7 @@ import { extractStoryText } from "@/lib/story-prompt";
 import { stripToolText } from "@/lib/dm/tool-text";
 import {
   brokenGrapples,
+  foesHeldInWords,
   buildCorrectionPrompt,
   fightStartOwed,
   guardOutcomes,
@@ -22,7 +23,7 @@ import {
   type ResolvedOutcomes,
 } from "@/lib/dm/engine-boundary";
 import { claimKindsFor, cutKeepingEnough, englishOwnTurn, withoutSentences, type ClaimKind, type NarrationClaim, type PartRead, type RitualReadingHint } from "@/lib/dm/claims-logic";
-import { enoughLeft } from "@/lib/dm/quote-logic";
+import { enoughLeft, withoutOrphans } from "@/lib/dm/quote-logic";
 import { hasQuotedLine, spokenClaim, type SpokenLine } from "@/lib/dm/speech";
 import { castInWords } from "@/lib/dm/cast-words-logic";
 import { contentName } from "@/lib/content/names";
@@ -74,7 +75,7 @@ export function guardKinds(
 // Whether a fight closed while this turn ran: the one that ended last, by
 // when its row was closed (encounter-tools.ts handleEndEncounter reads it the
 // same way).
-function foughtThisTurn(campaignId: string, turn: Pick<DmTurn, "createdAt">): boolean {
+export function foughtThisTurn(campaignId: string, turn: Pick<DmTurn, "createdAt">): boolean {
   const ended = getLatestEndedEncounter(campaignId);
   return Boolean(ended && ended.updatedAt >= turn.createdAt);
 }
@@ -172,7 +173,7 @@ async function readNarration(
       ),
       // A grapple the prose breaks while the board holds it: read from the
       // words, since the reader has no claim for it.
-      ...(campaign.gameSettings.narrationGuard ? brokenGrapples(parts.join("\n\n"), liveStateFor(campaign.id), campaign.gameSettings.tableLanguage) : []),
+      ...(campaign.gameSettings.narrationGuard ? [brokenGrapples, foesHeldInWords].flatMap((read) => read(parts.join("\n\n"), liveStateFor(campaign.id), campaign.gameSettings.tableLanguage)) : []),
     ],
     lines: claims.flatMap((claim) => (claim.kind === "speaker" ? [spokenClaim(claim)] : [])),
     keptQuotes: waiting ? claims.flatMap((claim) => (claim.kind === "turn_over" ? [claim.quote] : [])) : [],
@@ -258,7 +259,7 @@ function cutContradictions(turn: DmTurn, contradictions: readonly Contradiction[
     return;
   }
   const before = turn.narrationParts.join("\n\n").trim();
-  const parts = turn.narrationParts.map((part) => withoutSentences(part, quotes).trim()).filter(Boolean);
+  const parts = turn.narrationParts.map((part) => withoutOrphans(part, withoutSentences(part, quotes)).trim()).filter(Boolean);
   const after = parts.join("\n\n");
   if (after === before || !enoughLeft(before, after)) {
     return;
@@ -289,7 +290,7 @@ function cutWhole(turn: DmTurn, contradictions: readonly Contradiction[]): strin
     return null;
   }
   const quotes = contradictions.map((entry) => entry.clause);
-  const parts = turn.narrationParts.map((part) => withoutSentences(part, quotes).trim()).filter(Boolean);
+  const parts = turn.narrationParts.map((part) => withoutOrphans(part, withoutSentences(part, quotes)).trim()).filter(Boolean);
   return parts.join("\n\n").length * 2 >= before.length ? parts : null;
 }
 

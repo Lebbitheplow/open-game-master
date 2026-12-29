@@ -11,7 +11,8 @@
 // directly.
 import type { CreatureType } from "@/lib/bestiary/creature-type";
 import { sizeRank } from "@/lib/bestiary/enemy-numbers";
-import { leaderOf } from "@/lib/dm/morale-logic";
+import type { LeadWays } from "@/lib/dm/lead-ways-logic";
+import { leaderNow } from "@/lib/dm/morale-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
 
 // The check that picks a leader out: a hero's Insight when they study the
@@ -92,11 +93,14 @@ export type LeaderFacts = {
 };
 
 // The side, fallen ones included and in the order it was fielded, and what
-// the party has read of it so far.
-export function leaderFacts(side: readonly LedCreature[], read: string): LeaderFacts {
-  const fielded = leaderOf(side);
-  const leader = side.find((creature) => creature.id === fielded && creature.standing) ?? null;
-  const shows = leader ? leaderShows(leader, side.filter((creature) => creature.id !== leader.id)) : false;
+// the party has read of it so far. `ways`: what the side's author said of
+// its leader (issue 1500, lead-ways-logic.ts): whether it is plain to see,
+// in place of what its kind says, and whether the next one takes over when
+// it falls, who is then the leader the party has to find again.
+export function leaderFacts(side: readonly LedCreature[], read: string, ways: LeadWays = {}): LeaderFacts {
+  const now = leaderNow(side, ways.falls);
+  const leader = side.find((creature) => creature.id === now && creature.standing) ?? null;
+  const shows = leader ? (ways.shows ? ways.shows === "plain" : leaderShows(leader, side.filter((creature) => creature.id !== leader.id))) : false;
   const known = leader !== null && leader.seen && (shows || read === leader.id);
   const group = side.filter((creature) => creature.standing && creature.seen).length >= 2;
   // Read as it stands now: a leader that fell, or anyone who arrived since,
@@ -109,8 +113,8 @@ export function leaderFacts(side: readonly LedCreature[], read: string): LeaderF
 // party has nothing left to learn from it.
 export type StudyBar = "no_group" | "known" | "read_none";
 
-export function studyBar(side: readonly LedCreature[], read: string): StudyBar | null {
-  const facts = leaderFacts(side, read);
+export function studyBar(side: readonly LedCreature[], read: string, ways: LeadWays = {}): StudyBar | null {
+  const facts = leaderFacts(side, read, ways);
   if (facts.open) {
     return null;
   }
@@ -138,11 +142,11 @@ export function studyRefusal(name: string, bar: StudyBar, leaderName: string | n
 // "success", which told the table that someone unseen was there.
 export type StudyFound = { found: "leader"; id: string; name: string } | { found: "nobody" } | { found: "unclear" };
 
-export function studyOutcome(side: readonly LedCreature[], read: string, total: number): StudyFound {
+export function studyOutcome(side: readonly LedCreature[], read: string, total: number, ways: LeadWays = {}): StudyFound {
   if (total < LEADER_DC) {
     return { found: "unclear" };
   }
-  const { leaderId } = leaderFacts(side, read);
+  const { leaderId } = leaderFacts(side, read, ways);
   const leader = side.find((creature) => creature.id === leaderId && creature.seen);
   return leader ? { found: "leader", id: leader.id, name: leader.name } : { found: "nobody" };
 }

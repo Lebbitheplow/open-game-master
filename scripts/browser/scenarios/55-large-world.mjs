@@ -113,7 +113,7 @@ export default {
       // The whole world's web: its most linked entries, and a line saying so.
       const graphStarted = Date.now();
       await t.open(`/workshop/${id}?system=world&view=web`);
-      const svg = page.getByRole("img", { name: /of the world$/ }).locator("visible=true");
+      const svg = page.getByRole("group", { name: /of the world$/ }).locator("visible=true");
       await svg.waitFor({ timeout: BUDGET.graphMs });
       const graphMs = Date.now() - graphStarted;
       check(graphMs <= BUDGET.graphMs, `the web took ${graphMs} ms`);

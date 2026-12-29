@@ -15,19 +15,20 @@
 // Invisibility does not. A character's "invisible" ends that way unless its
 // meta names Greater Invisibility.
 
+import { copyNamed } from "@/lib/dm/encounter-logic";
 import { endCamouflage } from "@/lib/dm/mt-srd-camouflage";
-import { getActiveEncounter, getEnemy, listEnemies, type EncounterEnemy } from "@/lib/db/encounters";
+import { getActiveEncounter, getEnemy, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { ownTurnOf } from "@/lib/dm/held-turn";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
 import type { TurnBudget } from "@/lib/dm/action-budget";
 import { storeBudget } from "@/lib/dm/turn-budget";
-import { removeConditionInstances, type ConditionMetaMap } from "@/lib/dm/condition-logic";
+import { removeConditionInstances, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { isKnockedOut } from "@/lib/dm/knockout";
 import { conditionEffectsFor } from "@/lib/srd/condition-effects";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { textKey } from "@/lib/language/text-logic";
-import { isNamed } from "@/lib/srd/feature-names";
+import { isConditionNamed, isNamed } from "@/lib/srd/feature-names";
 
 export type MarkPlan = {
   // Mark conditions whose die rides this attack.
@@ -58,7 +59,7 @@ function quarryOf(condition: string, meta: ConditionMetaMap, enemies: EncounterE
     return kept;
   }
   const named = textKey(/\(([^)]+)\)/.exec(condition)?.[1] ?? "");
-  const found = named ? enemies.find((entry) => textKey(entry.displayName) === named) : undefined;
+  const found = named ? enemies.find((entry) => copyNamed(entry.displayName, named)) : undefined;
   return found?.id ?? null;
 }
 
@@ -165,6 +166,40 @@ export function withoutActionInvisibility(
     return { conditions, meta, removed: 0 };
   }
   return removeConditionInstances(conditions, meta, held, (entry) => ![entry.spell, entry.source].some((name) => isNamed(name ?? "", "greater invisibility")));
+}
+
+const CAST_HIDDEN = "cast-from-hiding";
+
+// Whether the character whose turn it is cast a spell from hiding this turn: the
+// saves it forces are still made against somebody unseen (Magical Ambush,
+// authored-saves.ts), though the casting gave them away.
+export function castFromHiding(encounter: Encounter | null, sheetId: string): boolean {
+  const budget = encounter?.turnBudget;
+  return budget?.ownerId === sheetId && budget.oncePerTurn.includes(CAST_HIDDEN);
+}
+
+// A spell spoken aloud gives its caster's place away: "if you make noise ...
+// you give away your position" (SRD 5.1, Hiding). An attack ended the hiding
+// (pc-attack.ts) and a cast did not, so a wizard who threw a Fireball from the
+// middle of the road stayed unseen (arc run 2026-12-28, #94). A spell attack is
+// still made from hiding and spends it there. Returns a line for the result.
+export function endHidingOnCast(campaignId: string, sheetId: string): string | null {
+  const sheet = getSheetById(sheetId);
+  const held = (sheet?.conditions ?? []).filter((entry) => isConditionNamed(entry, "hidden"));
+  if (!sheet || !held.length) {
+    return null;
+  }
+  const encounter = getActiveEncounter(campaignId);
+  const budget = encounter?.turnBudget;
+  if (encounter && budget?.ownerId === sheetId && !budget.oncePerTurn.includes(CAST_HIDDEN)) {
+    storeBudget(encounter, { ...budget, oncePerTurn: [...budget.oncePerTurn, CAST_HIDDEN] });
+  }
+  const cleared = removeConditions(sheet.conditions, sheet.conditionMeta as ConditionMetaMap, held);
+  const updated = patchSheet(sheetId, { conditions: cleared.conditions, conditionMeta: cleared.meta });
+  if (updated) {
+    publishPersisted(campaignId, "sheet_updated", { sheet: updated });
+  }
+  return `${sheet.name} speaks the spell aloud and is no longer hidden.`;
 }
 
 // Ends a character's invisibility because they cast a spell or attacked (the

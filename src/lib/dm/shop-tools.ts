@@ -9,11 +9,15 @@ import { insertCharacterEvent } from "@/lib/db/character-events";
 import { getClock } from "@/lib/db/clock";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getCurrentLocation, listLocations, type CampaignLocation } from "@/lib/db/locations";
+import { getHeroPlace } from "@/lib/db/hero-place";
 import { getNpcById, getNpcByName } from "@/lib/db/npcs";
 import { perkPrice, shelfWithRanks, shopPerks } from "@/lib/dm/faction-standing";
 import { insertSheetAudit, listAuditSince } from "@/lib/db/sheet-audit";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
 import { findShopNear, getShop, insertShop, listShops, listShopsAt, shopAtHand, updateShop } from "@/lib/db/shops";
+import { stillToBuy } from "@/lib/dm/purchase-count";
+import { madeHere, tradeOf } from "@/lib/dm/shop-trade-logic";
+import { sameTownShop } from "@/lib/dm/shop-place";
 import { searchItems } from "@/lib/content";
 import { SRD_GEAR, SRD_GOODS } from "@/lib/srd/adventuring-gear";
 import { SRD_ARMOR } from "@/lib/srd/armor";
@@ -152,9 +156,9 @@ function noShop(campaign: Campaign, ref: string): ToolError {
 // settles a sale at a shop the party has left, or at one opened before the
 // table had a place. The Market's counter asks where the shop stands itself
 // (shopElsewhere), before anything moves.
-function resolveShop(campaign: Campaign, ref: string): Shop | null {
+function resolveShop(campaign: Campaign, ref: string, sheetId?: string): Shop | null {
   const byId = getShop(ref);
-  return byId && byId.campaignId === campaign.id ? byId : findShopNear(campaign.id, getCurrentLocation(campaign.id), ref);
+  return byId && byId.campaignId === campaign.id ? byId : findShopNear(campaign.id, getHeroPlace(campaign.id, sheetId), ref);
 }
 
 function publishShops(campaignId: string) {
@@ -190,8 +194,20 @@ function publishSheet(campaign: Campaign, sheetId: string) {
 // prices no magic item, so each is priced by its rarity under the 2014 rules
 // (src/lib/srd/magic-item-value.ts) and carries that rarity for the shelf to
 // choose by: commons only (SHELF_RARITIES).
-export function stockPool(kind: string, levelUp = false): Array<{ name: string; cost: string; staple?: boolean; rarity?: string }> {
-  const spec = KIND_POOL[normalizeShopKind(kind)];
+// A name that says a trade ("The Glasswright's Stall") stocks that trade, each
+// of its goods a line the shop always has (shop-trade-logic.ts). A general
+// store keeps its own shelf beside them; the wonders of a curiosities shop
+// give way to them, since that is the kind a craft with none of its own is
+// opened as.
+export function stockPool(kind: string, levelUp = false, name = ""): Array<{ name: string; cost: string; staple?: boolean; rarity?: string }> {
+  const trade = tradeOf(name, normalizeShopKind(kind));
+  const goods = trade ? poolOf({ kinds: [...trade.kinds], match: trade.sells, skip: ["trade good", "waterborne vehicle", "land vehicle"] }, levelUp) : [];
+  const own = goods.length && normalizeShopKind(kind) === "curiosities" ? [] : poolOf(KIND_POOL[normalizeShopKind(kind)], levelUp);
+  const always = new Set(goods.map((item) => textKey(item.name)));
+  return [...goods.map((item) => ({ ...item, staple: true })), ...own.filter((item) => !always.has(textKey(item.name)))];
+}
+
+function poolOf(spec: (typeof KIND_POOL)[keyof typeof KIND_POOL], levelUp: boolean): Array<{ name: string; cost: string; staple?: boolean; rarity?: string }> {
   const pool: Array<{ name: string; cost: string; staple?: boolean; rarity?: string }> = [];
   const seen = new Set<string>();
   const stapled = new Set<string>();
@@ -262,7 +278,7 @@ function packItemsOfKind(kind: "weapon" | "armor" | "gear" | "magic_item", level
 // has nothing to give (no pack installed, or no item of its kind). Either
 // way it is a new visit, so everybody may haggle again.
 export function restockShop(shop: Shop, instant: number, levelUp: boolean, random: () => number = Math.random): Shop {
-  const pooled = shop.preparedStock ? [] : stockFromPool(stockPool(shop.kind, levelUp), shop.size, random);
+  const pooled = shop.preparedStock ? [] : stockFromPool(stockPool(shop.kind, levelUp, shop.name), shop.size, random);
   const stock = shop.preparedStock ? refillStock(shop.stock, shop.preparedStock) : pooled.length ? pooled : shop.stock;
   return updateShop(shop.id, { stock, restockedAt: instant, haggles: [] }) ?? shop;
 }
@@ -286,7 +302,11 @@ export function handleOpenShop(campaign: Campaign, rawArguments: string, random:
   const keeper = args.keeper ? getNpcByName(campaign.id, args.keeper) : null;
   // A keeper no NPC answers to is left off the shop, and the model is told.
   const unknownKeeper = args.keeper && !keeper ? { keeperUnknown: `${args.keeper} is not a tracked NPC, so the shop has no keeper: register them with set_npc, then open_shop again by this shop's name.` } : {};
-  const found = findShopNear(campaign.id, location, args.name);
+  // The town's own shop of that name, wherever in it the party now stands
+  // (shop-place.ts): it is where the story says it is, with its shelf.
+  const known = findShopNear(campaign.id, location, args.name);
+  const inTown = known && location && known.locationId === location.id ? null : sameTownShop(campaign.id, location, args.name);
+  const found = inTown && location ? updateShop(inTown.id, { locationId: location.id, locationName: location.name }) : known;
   // A shop already standing here, or one with no place yet that is not
   // remembered as standing somewhere else.
   const existing =
@@ -336,7 +356,7 @@ export function handleOpenShop(campaign: Campaign, rawArguments: string, random:
     locationId: location?.id ?? "",
     locationName: location?.name ?? "",
     keeperNpcId: keeper?.id ?? "",
-    stock: stockFromPool(stockPool(kind, campaign.gameSettings.levelUp), size, random),
+    stock: stockFromPool(stockPool(kind, campaign.gameSettings.levelUp, args.name), size, random),
     markup: SIZE_MARKUP[size],
     restockedAt: instant,
   });
@@ -447,15 +467,15 @@ export type TradeAt = { atCounter?: boolean };
 // The shop is not where the party stands now, by the rule the Market lists
 // by, so a stale panel or a kept shop id cannot skip the travel there.
 // away marks it for the trade route, which tells the panel.
-function shopElsewhere(campaign: Campaign, shop: Shop, nothing: string): (ToolError & { away: true }) | null {
-  const here = getCurrentLocation(campaign.id);
+function shopElsewhere(campaign: Campaign, shop: Shop, nothing: string, sheet: CharacterSheet): (ToolError & { away: true }) | null {
+  const here = getHeroPlace(campaign.id, sheet.id);
   if (shopAtHand(campaign.id, shop, here)) {
     return null;
   }
   const stands = shop.locationName.trim() ? ` It stands at ${shop.locationName.trim()}.` : "";
   return {
     error: here
-      ? `${shop.name} is not at ${here.name}, where the party is now, so its counter is out of reach.${stands} ${nothing}`
+      ? `${shop.name} is not at ${here.name}, where ${here.id === getCurrentLocation(campaign.id)?.id ? "the party" : sheet.name} is now, so its counter is out of reach.${stands} ${nothing}`
       : `${shop.name} is not where the party is now, so its counter is out of reach.${stands} ${nothing}`,
     refused: "rules",
     away: true,
@@ -466,7 +486,7 @@ function shopElsewhere(campaign: Campaign, shop: Shop, nothing: string): (ToolEr
 // before the shelf, the purse or the pack is read.
 function counterRefusal(campaign: Campaign, sheet: CharacterSheet, shop: Shop, verb: "buy" | "sell"): ToolError | null {
   const nothing = "Nothing changed hands.";
-  const elsewhere = shopElsewhere(campaign, shop, nothing);
+  const elsewhere = shopElsewhere(campaign, shop, nothing, sheet);
   if (elsewhere) {
     return elsewhere;
   }
@@ -483,7 +503,7 @@ export function handleBuyItem(campaign: Campaign, rawArguments: string, at: Trad
   if (!sheet) {
     return unknownSheetRef("characterId", args.characterId, listSheets(campaign.id));
   }
-  const shop = resolveShop(campaign, args.shop);
+  const shop = resolveShop(campaign, args.shop, sheet.id);
   if (!shop) {
     return noShop(campaign, args.shop);
   }
@@ -542,7 +562,7 @@ export function handleBuyItem(campaign: Campaign, rawArguments: string, at: Trad
   if (at.atCounter) {
     announceTrade(campaign, `${sheet.name} buys ${line.itemName}${args.qty > 1 ? ` x${args.qty}` : ""} at ${shop.name} for ${formatPrice(total)}.`);
   }
-  return { ok: true, bought: line.itemName, qty: args.qty, paid: formatPrice(total), purse: formatCopper(paid.purse.gold * 100 + paid.purse.copper), note: alreadyInPack(sheet.name, true) };
+  return { ok: true, bought: line.itemName, qty: args.qty, paid: formatPrice(total), purse: formatCopper(paid.purse.gold * 100 + paid.purse.copper), ...stillToBuy(campaign, sheet, line.itemName), note: alreadyInPack(sheet.name, true) };
 }
 
 // The purchase of this item at this shop that somebody of the party made in
@@ -601,7 +621,7 @@ export function handleSellItem(campaign: Campaign, rawArguments: string, at: Tra
   if (!sheet) {
     return unknownSheetRef("characterId", args.characterId, listSheets(campaign.id));
   }
-  const shop = resolveShop(campaign, args.shop);
+  const shop = resolveShop(campaign, args.shop, sheet.id);
   if (!shop) {
     return noShop(campaign, args.shop);
   }
@@ -699,13 +719,13 @@ export function handleHaggle(campaign: Campaign, rawArguments: string, at: Trade
       company.push(other);
     }
   }
-  const shop = resolveShop(campaign, args.shop);
+  const shop = resolveShop(campaign, args.shop, sheet.id);
   if (!shop) {
     return noShop(campaign, args.shop);
   }
   // At the Market's counter the shop has to be where the party stands,
   // before anything is rolled or a try is used.
-  const elsewhere = at.atCounter ? shopElsewhere(campaign, shop, "Nothing was rolled.") : null;
+  const elsewhere = at.atCounter ? shopElsewhere(campaign, shop, "Nothing was rolled.", sheet) : null;
   if (elsewhere) {
     return elsewhere;
   }
@@ -843,13 +863,21 @@ export function tradeCall(campaign: Campaign, args: ToolArgs): EngineCall {
   const sheetRef = typeof args.characterId === "string" ? args.characterId : null;
   const shelfOf = (shop: Shop) => shelfWithRanks(shop, shopPerks(campaign.id, shop, sheetRef ? resolveSheet(campaign, sheetRef)?.id : null));
   const shelved = (shop: Shop) => findStockLine(shelfOf(shop), item) ?? (srdName ? findStockLine(shelfOf(shop), srdName) : null);
+  // Where the one who trades stands, which in a split party is not always
+  // where the scene is.
+  const trader = sheetRef ? resolveSheet(campaign, sheetRef)?.id : undefined;
   if (named) {
     // The shelf's own name, by the item or its English name, as below: an
     // item in the table's language was refused at a shop the call named.
-    const shop = action === "buy" ? resolveShop(campaign, named) : null;
+    const shop = action === "buy" ? resolveShop(campaign, named, trader) : null;
+    // A jar at a glasswright's is no line of any list: it is sold there all
+    // the same, at the price the story agrees (shop-trade-logic.ts).
+    if (shop && !shelved(shop) && madeHere(shop.name, shop.kind, item) && listPriceCp({ name: item, ...(srdName ? { srdName } : {}) }) === null) {
+      return listPrice;
+    }
     return atShop(named, (shop && shelved(shop)?.itemName) || item);
   }
-  const location = getCurrentLocation(campaign.id);
+  const location = getHeroPlace(campaign.id, trader);
   const here = location ? listShopsAt(campaign.id, location.id, location.name) : [];
   if (!here.length) {
     return listPrice;

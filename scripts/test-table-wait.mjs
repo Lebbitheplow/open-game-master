@@ -22,7 +22,7 @@ const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { subscribe } = await import("../src/lib/events.ts");
 const { normalizeGameSettings } = await import("../src/lib/schemas/game-settings.ts");
 const { decideTableWait, clampWaitSeconds, formatLeft, holdsPostForTable, TABLE_WAIT_DEFAULT_SECONDS } = await import("../src/lib/dm/table-wait-logic.ts");
-const { settleTableWait, passTable, currentTableWait, tableGathering, tableWaitTurnStarted, waitsForTable, tableWaitHasAnswers } = await import("../src/lib/dm/table-wait.ts");
+const { settleTableWait, passTable, currentTableWait, tableGathering, tableWaitTurnStarted, waitsForTable, tableWaitHasAnswers, rearmTableWaits } = await import("../src/lib/dm/table-wait.ts");
 const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
 const { setDmStatus } = await import("../src/lib/dm/status.ts");
 const { pauseTable, resumeTable } = await import("../src/lib/dm/table-break.ts");
@@ -136,6 +136,21 @@ await test("only present players are waited on: a player alone at the table is a
   const posted = decideTableWait({ ...base, present: [B], posts: [{ ...A, at: T0 }] });
   assert.equal(posted.gathering, true);
   assert.deepEqual(posted.view.waitingOn, [B]);
+});
+
+// arc run 2026-12-28, #26: a spotlight's answer started a turn, three heroes
+// posted while it was written, and the beat then waited on the one just heard.
+await test("posts the story went past are answered at once when only those just heard are waited on", () => {
+  const C = { userId: "c", name: "Mira" };
+  const D = { userId: "d", name: "Osk" };
+  const four = { ...base, present: [A, B, C, D], narratedAt: T0, heard: new Set(["a"]) };
+  const late = [B, C, D].map((seat, at) => ({ ...seat, at: T0 - 3_000 + at }));
+  assert.equal(decideTableWait({ ...four, posts: late }).fire, true, "three posts lay unread behind the one who had spoken");
+  assert.equal(decideTableWait({ ...four, posts: late.slice(0, 2) }).fire, false, "Osk has said nothing in either beat");
+  assert.equal(decideTableWait({ ...four, posts: late.map((post) => ({ ...post, at: T0 + 1_000 })) }).fire, false, "posted after the story landed, they answer it, and it waits for the table");
+  assert.equal(decideTableWait({ ...four, heard: new Set(["a", "b", "c", "d"]), posts: late.slice(0, 2) }).fire, false, "a table heard whole waits for itself whole, however fast somebody posts again");
+  assert.equal(decideTableWait({ ...four, heard: new Set(["a", "b", "c"]), posts: late.slice(2) }).fire, false, "one late post does not run past three who have still to act");
+  assert.equal(decideTableWait({ ...four, heard: undefined, posts: late }).fire, false, "after a restart nobody is known to have been heard");
 });
 
 await test("only an open-floor post gathers: a spotlight answer, table talk and a first action never wait", () => {
@@ -259,6 +274,23 @@ try {
     const view = currentTableWait(campaign.id);
     assert.deepEqual(view.answered.map((seat) => seat.name), ["Arden"]);
     assert.deepEqual(view.waitingOn.map((seat) => seat.name), ["Kalanis"]);
+  });
+
+  await test("the other player's post, made while a spotlight's answer was being told, is answered as the story lands", () => {
+    const lastSeq = () => db.prepare(`SELECT next_seq - 1 AS seq FROM campaigns WHERE id = ?`).get(campaign.id).seq;
+    tableWaitTurnStarted(campaign.id, lastSeq());
+    narrate();
+    post(alice.id, "wait-sheet-a", "\"Arden of the Vale.\"");
+    tableWaitTurnStarted(campaign.id, lastSeq());
+    post(bob.id, "wait-sheet-b", "I step up beside him.");
+    // The narration lands after the post it did not read.
+    narrate();
+    db.prepare(`UPDATE campaign_messages SET created_at = ? WHERE campaign_id = ? AND seq = (SELECT MAX(seq) FROM campaign_messages WHERE campaign_id = ?)`).run(new Date(Date.now() + 1_000).toISOString(), campaign.id, campaign.id);
+    assert.equal(settleTableWait(campaign.id), true, "the post waits on the player who was just answered");
+    // Back to the beat the next test opens on: one post in, one still owed.
+    tableWaitTurnStarted(campaign.id, lastSeq());
+    post(alice.id, "wait-sheet-a", "I keep watch.");
+    narrate();
   });
 
   await test("a player who leaves is no longer waited on", () => {
@@ -428,6 +460,71 @@ await test("a fallen hero is not waited on, and the new hero who replaces them s
   } finally {
     leaves.forEach((leave) => leave());
   }
+});
+
+// What a turn read was memory, so each start of the server took the move of a
+// failed or stopped turn for a fresh one, long past its clock, and played it
+// again (the rehearsal of an upgrade on a real table, 2026-12-29).
+await test("a restart plays no move again that a turn already read, and still answers one no turn has", async () => {
+  const { createDmTurn, saveDmTurn } = await import("../src/lib/db/dm-turns.ts");
+  const { registerDmWaker } = await import("../src/lib/dm/wake.ts");
+  const { UNBUILT_TURN_MARK } = await import("../src/lib/dm/agent-mark.ts");
+  const MINUTE = 60_000;
+  const ago = (ms) => new Date(Date.now() - ms).toISOString();
+  let made = 0;
+  // A table whose newest move is `moved` old, then whatever `after` files.
+  const tableWith = (moved, after = () => {}) => {
+    made += 1;
+    const lead = createUser(`rearm-${made}`, "not-a-password");
+    const table = createCampaign(lead.id, { title: `Rearm ${made}`, description: "", theme: "", difficulty: "normal", startingLevel: 1, maxPlayers: 4 });
+    db.prepare(`INSERT INTO character_sheets (id, campaign_id, user_id, name, race, class, abilities_json, max_hp, current_hp, ac, hit_dice_json, proficiencies_json, created_at, updated_at)
+      VALUES (?, ?, ?, 'Arden', 'human', 'fighter', '{}', 10, 10, 12, '{}', '{}', ?, ?)`).run(`rearm-sheet-${made}`, table.id, lead.id, ago(9 * 24 * 60 * MINUTE), nowIso());
+    setCampaignStatus(table.id, "active");
+    updateGameSettings(table.id, { waitForTable: true, waitForTableSeconds: 120 });
+    const say = (authorType, at, content) => {
+      const message = insertCampaignMessage({ campaignId: table.id, seq: allocateSeq(table.id), authorType, ...(authorType === "player" ? { userId: lead.id } : {}), content });
+      db.prepare(`UPDATE campaign_messages SET created_at = ? WHERE id = ?`).run(ago(at), message.id);
+    };
+    const turn = (at, conversation, trace) => {
+      const row = createDmTurn(table.id, conversation);
+      saveDmTurn({ ...row, status: "failed", contextTrace: trace });
+      db.prepare(`UPDATE dm_turns SET created_at = ? WHERE id = ?`).run(ago(at), row.id);
+    };
+    say("dm", moved + MINUTE, "The gate stands open.");
+    say("player", moved, "I step through.");
+    after({ say, turn });
+    return table.id;
+  };
+  const story = [{ role: "system", content: "You run the table." }];
+  const trace = { arc: { events: [] } };
+  const stopped = tableWith(20 * MINUTE, ({ turn, say }) => {
+    turn(19 * MINUTE, story, trace);
+    say("system", 18 * MINUTE, "The GM ran into a problem: the lead stopped this turn.");
+  });
+  const unbuilt = tableWith(20 * MINUTE, ({ turn }) => turn(19 * MINUTE, [{ role: "user", content: UNBUILT_TURN_MARK }], null));
+  const unread = tableWith(20 * MINUTE);
+  const during = tableWith(20 * MINUTE, ({ turn, say }) => {
+    turn(19 * MINUTE, story, trace);
+    say("player", 18 * MINUTE, "And I draw my sword.");
+  });
+  // An answer to table talk reads no move: the one held is still owed.
+  const talked = tableWith(20 * MINUTE, ({ turn }) => turn(19 * MINUTE, story, null));
+  const dormant = tableWith(36 * 60 * MINUTE);
+  const woken = [];
+  registerDmWaker((id) => {
+    woken.push(id);
+    return true;
+  });
+  globalThis.__odmTableWait.clear();
+  rearmTableWaits();
+  const fired = (id) => woken.includes(id);
+  assert.equal(fired(stopped), false, "a stopped turn waits for Retry or a new move");
+  assert.equal(tableWaitHasAnswers(stopped), false, "its move is not taken for an unanswered one afterwards either");
+  assert.equal(fired(unbuilt), false, "nor does a turn that broke before it had a prompt start over");
+  assert.equal(fired(unread), true, "a move no turn has read is answered");
+  assert.equal(fired(during), true, "so is one posted while the failed turn ran");
+  assert.equal(fired(talked), true, "and one held under an answer to table talk");
+  assert.equal(fired(dormant), false, "a line older than a day is left for its player");
 });
 
 await test("the routes hold open-floor posts, offer Pass, and re-arm after a restart", () => {

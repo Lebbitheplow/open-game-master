@@ -583,7 +583,7 @@ test("the storyteller is told who is not going, and the call that says so", () =
   const block = partingBlock({ ids: ["b"], to: "", at: 0 }, [party[0], party[2]]);
   assert.equal(
     block,
-    `By the players' own words the party parts ways this turn: Bram does not go with Kael. When that one goes anywhere, your first call is move_party with the place and characterIds ["k"]: the server keeps Bram where they are. Narrate only those who go; the scene comes back to the others when they act.`,
+    `By the players' own words the party parts ways this turn: Bram does not go with Kael. When that one goes anywhere, your first call is move_party with the place and characterIds ["k"]: the server keeps Bram where they are. Unless its answer says nobody has parted, narrate only those who go; the scene comes back to the others when they act.`,
   );
   assert.equal(partingBlock({ ids: ["b"], to: "", at: 0 }, [party[0]]), "", "the one it names is not here");
   assert.deepEqual(normalizeParty({ parting: { ids: ["b"], to: "The Warehouse", at: 12 } }).parting, { ids: ["b"], to: "The Warehouse", at: 12 });

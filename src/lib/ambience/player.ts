@@ -62,6 +62,8 @@ export type LayerSnapshot = {
   take: number;
   takes: number;
   playing: boolean;
+  // Playing, and held silent because the music has a tune and so has this.
+  hushed: boolean;
 };
 
 export type PlayerSnapshot = {
@@ -90,6 +92,12 @@ type Voice = {
   fadeFrom: number;
   fadeTo: number;
   fadeStart: number;
+  // A bed whose recording is a tune of its own.
+  tune: boolean;
+  // How loud this voice sits under the music (bedUnderMusic), eased over a
+  // crossfade so music starting or ending moves the room, never cuts it.
+  // Kept with the voice: a cue's takes may be a song and a room tone.
+  under: { from: number; to: number; start: number };
   onEnded: () => void;
 };
 
@@ -132,6 +140,8 @@ export class AmbiencePlayer {
   private tracks: Record<string, string[]> = {};
   // Loop points by take URL, for the takes whose files declare them.
   private loops: Record<string, LoopPoints> = {};
+  // Take URLs the server says are music of their own.
+  private tunes: ReadonlySet<string> = new Set();
   // Layers the listener asked to stay on their take.
   private repeat: Record<AmbienceLayerName, boolean> = { bed: false, music: false };
   // What the table asked for, kept apart from what is resolved: the scene
@@ -143,9 +153,6 @@ export class AmbiencePlayer {
   private stings: { audio: AudioLike; gain: number; ready: string }[] = [];
   private listeners = new Set<() => void>();
   private disposed = false;
-  // How loud the bed sits under the music (bedUnderMusic), eased over a
-  // crossfade so a fight starting or ending moves the room, never cuts it.
-  private under = { from: 1, to: 1, start: 0 };
 
   constructor(deps: PlayerDeps) {
     this.deps = deps;
@@ -159,9 +166,10 @@ export class AmbiencePlayer {
 
   // Which cues this install can play and the takes each has. A cue that
   // loses its files mid-session goes quiet on the next scene call.
-  setTracks(tracks: Record<string, string[]>, loops: Record<string, LoopPoints> = {}) {
+  setTracks(tracks: Record<string, string[]>, loops: Record<string, LoopPoints> = {}, tunes: ReadonlySet<string> = new Set()) {
     this.tracks = tracks;
     this.loops = loops;
+    this.tunes = tunes;
     this.setLayer("bed", this.wanted.bed);
     this.setLayer("music", this.wanted.music);
   }
@@ -176,6 +184,7 @@ export class AmbiencePlayer {
 
   setLevels(levels: Partial<Levels>) {
     this.levels = { ...this.levels, ...levels };
+    this.aimUnder();
     this.applyVolumes();
   }
 
@@ -339,6 +348,7 @@ export class AmbiencePlayer {
       take: layer.urls.length ? layer.index + 1 : 0,
       takes: layer.urls.length,
       playing: Boolean(layer.current && !layer.current.audio.paused),
+      hushed: layer.current?.under.to === 0,
     });
     return {
       bed: info(this.layers.bed),
@@ -438,6 +448,8 @@ export class AmbiencePlayer {
     audio.loop = false;
     audio.preload = "auto";
     this.setLevel(audio, 0);
+    const tune = layer.name === "bed" && (this.tunes.has(url) || Boolean(cueById(layer.cueId)?.tune));
+    const under = layer.name === "bed" ? this.underMusic(tune) : 1;
     const voice: Voice = {
       audio,
       url,
@@ -447,6 +459,8 @@ export class AmbiencePlayer {
       fadeFrom: 0,
       fadeTo: 1,
       fadeStart: this.deps.now(),
+      tune,
+      under: { from: under, to: under, start: this.deps.now() },
       onEnded: () => {
         if (layer.current !== voice) {
           return;
@@ -519,6 +533,12 @@ export class AmbiencePlayer {
     voice.fadeFrom = voice.fade;
     voice.fadeTo = 0;
     voice.fadeStart = this.deps.now();
+    // On its way out it never comes back up: the song of the place just left
+    // would swell for a moment as the music over it ended.
+    const under = this.underAt(voice, voice.fadeStart);
+    if (voice.under.to > under) {
+      voice.under = { from: under, to: under, start: voice.fadeStart };
+    }
     layer.retiring.push(voice);
     layer.current = null;
   }
@@ -560,24 +580,32 @@ export class AmbiencePlayer {
     if (this.levels.muted) {
       return 0;
     }
-    const under = layer.name === "bed" ? this.underAt(now) : 1;
-    return clamp(this.levels.master * this.levels[layer.name] * voice.gain * under * (this.levels.ducked ? DUCK : 1));
+    return clamp(this.levels.master * this.levels[layer.name] * voice.gain * this.underAt(voice, now) * (this.levels.ducked ? DUCK : 1));
   }
 
-  private underAt(now: number): number {
-    const progress = clamp((now - this.under.start) / CROSSFADE_MS);
-    return this.under.from + (this.under.to - this.under.from) * progress;
+  private underAt(voice: Voice, now: number): number {
+    const progress = clamp((now - voice.under.start) / CROSSFADE_MS);
+    return voice.under.from + (voice.under.to - voice.under.from) * progress;
   }
 
-  // The bed's level under the music changes with either layer's cue; it
-  // eases from wherever it is now.
+  // A listener who turned the music all the way down hears none, so the room
+  // gives way to nothing.
+  private underMusic(tune: boolean): number {
+    return bedUnderMusic(tune, this.levels.music > 0 ? this.layers.music.cueId : null);
+  }
+
+  // The bed's level under the music changes with the music and with the
+  // listener's own music level; it eases from wherever it is now, and a
+  // voice nobody has heard yet simply starts there.
   private aimUnder() {
-    const to = bedUnderMusic(this.layers.bed.cueId, this.layers.music.cueId);
-    if (to === this.under.to) {
+    const voice = this.layers.bed.current;
+    const to = voice ? this.underMusic(voice.tune) : 1;
+    if (!voice || to === voice.under.to) {
       return;
     }
     const now = this.deps.now();
-    this.under = { from: this.underAt(now), to, start: now };
+    voice.under = { from: voice.fade > 0 ? this.underAt(voice, now) : to, to, start: now };
+    this.changed();
   }
 
   private applyVolumes() {

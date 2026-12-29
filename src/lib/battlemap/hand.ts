@@ -764,7 +764,7 @@ export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, o
     ...intimidatingPresenceCards(sheet, turn, t),
     ...subclassSpendCards(sheet, turn, taken, options.board, t),
     ...featureDoorCards(sheet, turn, spells, t),
-    ...kiCards(sheet, turn, t),
+    ...kiCards(sheet, turn, t, options.flurryAims === false ? null : attacks.find((card) => card.id === "attack:unarmed strike") ?? null),
     ...basicCards(sheet, turn, riders, options.board, t).map((card) => (card.id === "basic:ready" ? withReadySpells(card, spells, t) : card)),
     ...gearCards(sheet, turn, options.gear, options.board?.walled, t, options.board?.silence?.by ?? null, options.kindles),
     ...fastHandsCards(sheet, turn, t),

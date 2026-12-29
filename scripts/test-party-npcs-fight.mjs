@@ -14,7 +14,7 @@ const { handleNpcState } = await import("../src/lib/dm/npc-state-tools.ts");
 const { upsertNpc, getNpcByName } = await import("../src/lib/db/npcs.ts");
 const { standingOn } = await import("../src/lib/dm/combatant.ts");
 const encounters = await import("../src/lib/db/encounters.ts");
-const { getBattleMapForEncounter, listTokens } = await import("../src/lib/db/battle-maps.ts");
+const { getBattleMapForEncounter, listTokens, moveToken } = await import("../src/lib/db/battle-maps.ts");
 
 const world = await openWorld({ gameSettings: { ttsEnabled: false } });
 const brakk = world.addHero({ name: "Brakk", race: "half-orc", class: "barbarian" });
@@ -22,13 +22,40 @@ const state = (args) => handleNpcState(world.campaign(), JSON.stringify(args));
 
 // ---- Pure rules ----------------------------------------------------------
 
-await test("a free hand fights as a guard, a prisoner or the disarmed as a commoner, the dead not at all", () => {
-  assert.deepEqual(logic.allyField({ ...DEFAULT_NPC_STATE, withParty: true }), { block: "guard", conditions: [], down: false });
+await test("a free hand fights at the party's level, a prisoner or the disarmed as a commoner, the dead not at all", () => {
+  assert.deepEqual(logic.allyField({ ...DEFAULT_NPC_STATE, withParty: true }), { block: null, conditions: [], down: false });
   assert.equal(logic.allyField({ ...DEFAULT_NPC_STATE, disarmed: true }).block, "commoner");
   const chained = logic.allyField({ ...DEFAULT_NPC_STATE, custody: "captive", heldBy: "Mara", restraint: "chained" });
   assert.deepEqual(chained, { block: "commoner", conditions: ["restrained", "incapacitated"], down: false }, "in bonds: struck, does nothing");
   assert.deepEqual(logic.allyField({ ...DEFAULT_NPC_STATE, condition: "unconscious" }).conditions, ["unconscious"]);
   assert.equal(logic.allyField({ ...DEFAULT_NPC_STATE, condition: "dead" }), null);
+});
+
+await test("an ally with no block of their own is a sturdier soldier as the party grows, never a guard with 11 hit points at every level", async () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 8, 9, 20].map(logic.allyBlockAt), ["guard", "scout", "scout", "bandit-captain", "bandit-captain", "veteran", "veteran", "gladiator", "gladiator"]);
+  const { resolveMonster } = await import("../src/lib/bestiary/index.ts");
+  let hp = 0;
+  for (const level of [1, 2, 4, 9]) {
+    const block = resolveMonster(logic.allyBlockAt(level), world.campaign().gameSettings);
+    assert.ok(block && block.stats.maxHp > hp, `level ${level}: ${block?.stats.maxHp} hit points after ${hp}`);
+    assert.ok(block.stats.attacks.length, "and has something to strike with");
+    assert.ok(block.stats.cr <= level, "and does not outshine the heroes");
+    hp = block.stats.maxHp;
+  }
+  // What they do serves when it is as strong, and not past the party.
+  assert.equal(logic.roleBlockServes({ cr: 2 }, { cr: 0.5 }, 3), true, "a priest at third level");
+  assert.equal(logic.roleBlockServes({ cr: 6 }, { cr: 0.5 }, 3), false, "a mage of the sixth challenge beside third-level heroes");
+  assert.equal(logic.roleBlockServes({ cr: 0.125 }, { cr: 3 }, 7), false, "a town guard at seventh level");
+});
+
+await test("the scene names a friend by a name, an alias or the one word that is theirs, never by a title or a shared name", () => {
+  const cast = [{ names: ["Mother Quill"] }, { names: ["Captain Ibbeth"] }, { names: ["Hessa Thorn"] }, { names: ["Orlai Thorn", "the ferryman"] }];
+  const named = (...scene) => logic.spokenOf(cast, scene).map(({ person }) => person.names[0]);
+  assert.deepEqual(named("Isk holds Quill's hand as the glass begins to sing."), ["Mother Quill"]);
+  assert.deepEqual(named("The captain shouts. Captain Vorr runs; a mother weeps. Mother Superior prays."), [], "titles are nobody");
+  assert.deepEqual(named("A thorn in the hand. Thorn grins."), [], "a name two of them share is neither");
+  assert.deepEqual(named("The ferryman spits."), ["Orlai Thorn"]);
+  assert.deepEqual(named("They are quilled things."), [], "whole words only");
 });
 
 await test("what the fight did to an ally is what their record says after it", () => {
@@ -94,23 +121,18 @@ await test("the captain and the prisoner on the cart are on the board on the par
   assert.ok(fight.order.some((entry) => entry.enemyId === mara.id) || encounters.getActiveEncounter(world.campaignId).order.some((entry) => entry.enemyId === mara.id), "she has a place in the order");
 });
 
-await test("whether an ally strikes is the narrator's to play: a turn nobody played, they hold", async () => {
+await test("a turn of the captain's nobody played is a plain attack on the wolf; the prisoner in bonds does nothing", async () => {
   const tools = await import("../src/lib/dm/encounter-tools.ts");
   const { onPersonsTurn } = await import("../src/lib/dm/invoke.ts");
   const fight = world.encounter();
   const rows = encounters.listEnemies(fight.id);
   const mara = rows.find((row) => row.displayName === "Capitana Mara");
-  const wolf = rows.find((row) => row.slug === "wolf");
-  // Live play: the lieutenant shouted «Nobody strike!», the garrison's men
-  // held, and the captain swung at once because the server swung for her.
+  // Arc run 2026-12-28: three allies held back in every round of every fight.
   const sheets = world.sheets();
   onPersonsTurn(world.campaign(), (turn) => tools.autoActSkippedEnemies(world.campaign(), turn, world.encounter(), [mara.id], sheets, new Map(sheets.map((sheet) => [sheet.id, sheet]))));
   const { listRecentMessages } = await import("../src/lib/db/messages.ts");
   const note = listRecentMessages(world.campaignId, 5).map((message) => message.content).find((content) => /resolve automatically/.test(content)) ?? "";
-  // In words that say she chose it (ally-turn-logic.ts): nobody has had her
-  // strike in this fight, so a turn nobody plays holds.
-  assert.match(note, /Capitana Mara holds back this turn\./, note);
-  assert.equal(encounters.listEnemies(fight.id).find((row) => row.id === wolf.id).currentHp, wolf.currentHp, "the server did not swing for her");
+  assert.match(note, /Capitana Mara attacks Wolf with /, note);
 });
 
 await test("an ally killed in the fight is dead in their record; the wolves still end it as a victory", async () => {
@@ -313,6 +335,57 @@ await test("issue 1544: captives handed to a watch nobody tracks are at neither 
   assert.equal(said("Dace"), 2, `Dace's lost turn is said once a fight: ${lostLines.join(" | ")}`);
   assert.equal(said("Pell"), 2, `Pell's lost turn is said once a fight: ${lostLines.join(" | ")}`);
   assert.equal(npc("Bram Kessel").state.condition, "unconscious", "the watch's prisoner is as the record had him");
+});
+
+// Arc run 2026-12-28, G177: a hero held Mother Quill's hand as the fight
+// around her began, and she had no token: the hero stood beside the boss.
+await test("a friend the scene has beside the party has a token on its side; one across town, one nobody spoke of and one who is no friend have none", async () => {
+  const { insertCampaignMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const setNpcRole = (id, role) => getDatabase().prepare(`UPDATE npcs SET role = ? WHERE id = ?`).run(role, id);
+  const narrate = (content) => insertCampaignMessage({ campaignId: world.campaignId, seq: (listRecentMessages(world.campaignId, 1)[0]?.seq ?? 0) + 1000, authorType: "dm", content, speech: [] });
+  assert.ok((await world.invoke("move_party", { name: "The Convergence" })).ok);
+  const place = "The Convergence";
+  upsertNpc({ campaignId: world.campaignId, name: "Mother Quill", attitude: "friendly", location: place });
+  upsertNpc({ campaignId: world.campaignId, name: "Silent Wen", attitude: "friendly", location: place });
+  upsertNpc({ campaignId: world.campaignId, name: "Doran Pike", attitude: "friendly", location: "The Harbour" });
+  upsertNpc({ campaignId: world.campaignId, name: "Sour Ketta", attitude: "indifferent", location: place });
+  setNpcRole(upsertNpc({ campaignId: world.campaignId, name: "Sergeant Bly", attitude: "friendly", location: place }).id, "guard");
+  narrate("Brakk takes Quill's hand. Ketta watches from the niche, Sergeant Bly draws steel, and Doran Pike is far away at the harbour.");
+  const started = await world.invoke("start_encounter", { enemies: [{ monster: "wolf" }], summary: "A wolf in the glass" });
+  assert.ok(started.ok, JSON.stringify(started));
+  const fight = world.encounter();
+  const rows = encounters.listEnemies(fight.id);
+  const names = rows.map((row) => row.displayName);
+  assert.ok(names.includes("Mother Quill") && names.includes("Sergeant Bly"), names.join(", "));
+  for (const absent of ["Silent Wen", "Doran Pike", "Sour Ketta"]) {
+    assert.ok(!names.includes(absent), `${absent} is not in the scene: ${names.join(", ")}`);
+  }
+  const row = (name) => rows.find((each) => each.displayName === name);
+  assert.equal(fight.sides[row("Mother Quill").id], "party");
+  assert.ok(listTokens(getBattleMapForEncounter(fight.id).id).some((token) => token.refId === row("Mother Quill").id), "she has a token");
+  assert.match(started.result.alliesNote, /Mother Quill keeps out of the fighting until you play them/, started.result.alliesNote);
+  assert.match(started.result.alliesNote, /Sergeant Bly takes part|and Sergeant Bly take part|Sergeant Bly and .* take part/, started.result.alliesNote);
+  // She is no fighter: owed no turn, and nobody is woken for one.
+  assert.deepEqual(fight.legendary.aside, [row("Mother Quill").id]);
+  const { holdForEnemies } = await import("../src/lib/dm/enemies-due.ts");
+  assert.deepEqual(holdForEnemies(world.campaign(), world.encounter(), [row("Mother Quill").id]), []);
+  // Nor does the wolf the server plays go for her, close as she is, while a
+  // fighter stands: the blow nobody chose killed her in the first round.
+  const { rankFoes } = await import("../src/lib/dm/wits-turn.ts");
+  const { standingOn } = await import("../src/lib/dm/combatant.ts");
+  const ranked = rankFoes(world.campaign(), world.encounter(), row("Wolf"), standingOn(world.campaignId, world.encounter(), "party")).map((aim) => aim.id);
+  assert.equal(ranked.at(-1), row("Mother Quill").id, "she is the last it would go for");
+  assert.ok(ranked.length > 1);
+  // Until the GM has her strike: from then on she takes her turns.
+  const tokenOf = (name) => listTokens(getBattleMapForEncounter(fight.id).id).find((token) => token.refId === row(name).id);
+  moveToken(tokenOf("Mother Quill").id, 8, 8, 0);
+  moveToken(tokenOf("Wolf").id, 9, 8, 0);
+  const struck = await world.invoke("enemy_attack", { enemyId: row("Mother Quill").id, targetCharacterId: row("Wolf").id });
+  assert.ok(struck.ok, JSON.stringify(struck));
+  assert.equal(world.encounter().legendary.aside, undefined);
+  encounters.patchEnemyHp(row("Wolf").id, 0, "dead");
+  assert.ok((await world.invoke("end_encounter", { outcome: "victory" })).ok);
 });
 
 finish();

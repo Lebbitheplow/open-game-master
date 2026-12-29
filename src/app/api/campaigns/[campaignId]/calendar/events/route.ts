@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireDm, requireMember, steersStory } from "@/lib/campaign-api";
+import { isErrorResponse, requireDm, requireMember, seesGmSide } from "@/lib/campaign-api";
 import { insertCalendarEvent, listCalendarEvents } from "@/lib/db/calendar-events";
 import { formatDate, toInstant } from "@/lib/dm/calendar";
 import { publishEphemeral } from "@/lib/events";
@@ -29,7 +29,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
     return context;
   }
   const calendar = context.campaign.clock.calendar;
-  const events = listCalendarEvents(campaignId, steersStory(context)).map((event) => ({
+  const events = listCalendarEvents(campaignId, seesGmSide(context)).map((event) => ({
     ...event,
     when: formatDate(calendar, event.atInstant),
     fired: event.firedAt >= 0,

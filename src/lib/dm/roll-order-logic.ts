@@ -11,7 +11,7 @@
 // (item-claims-logic.ts handOffsBesideRolls). The story's own record waits the
 // same way: a call that says where the party is, what happened, how an NPC
 // stands, what was earned or how far a quest has come, sent after the roll in
-// the same reply, waits for the roll. Once every deciding roll of the reply
+// the same reply, waits for the roll. Once every roll that decides it
 // has come back a success the server runs it itself, in the order sent
 // (rollPassed, turn.ts): refused whatever the dice said, a milestone for one
 // hero beside another's Insight check took three sendings, and a found
@@ -22,7 +22,7 @@
 // Only what comes after the roll waits. Sent before it, a call is what the
 // roll happens in: the party arrives, then looks around.
 
-import { decidesHandOff, type ItemCall } from "./item-claims-logic.ts";
+import { decidesHandOff, type WaitingCall, type ItemCall, rollDecides, type WhoIs } from "./item-claims-logic.ts";
 import type { ToolError } from "./tool-errors.ts";
 
 type SentCall = Pick<ItemCall, "name" | "args">;
@@ -65,22 +65,29 @@ export function heldForRoll(name: string, roll: string): ToolError {
   };
 }
 
-// The answer each held call of one reply gets, by its place in the reply:
-// every call the first deciding roll's result can turn down that comes after it.
+// What a reaction roll leaves alone: how a stranger takes to the party says
+// nothing about what the party has already earned.
+function reactionLeaves(roll: SentCall, call: SentCall): boolean {
+  return roll.name === "npc_reaction" && call.name === "party_award";
+}
+
+// The calls of one reply that wait for a roll sent before them, by their place
+// in the reply: every call such a roll's result can turn down, when the roll
+// is about the same heroes (item-claims-logic.ts rollDecides).
 // A set_npc for someone the roster does not hold yet (`onRoster` says who it
 // holds) registers them and turns on no result: social_check refuses a name
 // the roster lacks, so the set_npc beside it is what lets the roll be made
 // when it is sent again.
-export function callsAfterRoll(calls: readonly SentCall[], onRoster: (name: string) => boolean): Map<number, ToolError> {
-  const held = new Map<number, ToolError>();
-  const rollAt = calls.findIndex(decidesWhatFollows);
-  if (rollAt < 0) {
-    return held;
-  }
+export function callsAfterRoll(calls: readonly SentCall[], onRoster: (name: string) => boolean, who?: WhoIs): Map<number, WaitingCall> {
+  const held = new Map<number, WaitingCall>();
   calls.forEach((call, at) => {
     const registers = call.name === "set_npc" && !(typeof call.args.name === "string" && onRoster(call.args.name));
-    if (at > rollAt && waitsForRoll(call.name) && !registers) {
-      held.set(at, heldForRoll(call.name, calls[rollAt].name));
+    if (!waitsForRoll(call.name) || registers) {
+      return;
+    }
+    const rolls = calls.slice(0, at).flatMap((roll, place) => (decidesWhatFollows(roll) && !reactionLeaves(roll, call) && rollDecides(roll, call, who) ? [place] : []));
+    if (rolls.length) {
+      held.set(at, { rolls, answer: heldForRoll(call.name, calls[rolls[0]].name) });
     }
   });
   return held;
@@ -96,10 +103,3 @@ export function rollPassed(result: Record<string, unknown> | null | undefined): 
   }
   return result.success === true || result.passed === true;
 }
-
-// The places in a reply of the rolls a held call waits on: every call whose
-// result can turn a hand-off or the story's record down.
-export function decidingRolls(calls: readonly SentCall[]): number[] {
-  return calls.flatMap((call, at) => (decidesHandOff(call) ? [at] : []));
-}
-

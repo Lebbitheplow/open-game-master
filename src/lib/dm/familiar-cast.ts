@@ -19,7 +19,9 @@ import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolResult } from "@/lib/dm/tool-errors";
-import { familiarKindOf } from "@/lib/srd/familiar-forms";
+import { familiarKindOf, findFamiliarForm } from "@/lib/srd/familiar-forms";
+import { renameCreature } from "@/lib/dm/pet-name";
+import { textKey } from "@/lib/language/text-logic";
 
 export { isFindFamiliar } from "@/lib/srd/familiar-forms";
 
@@ -27,7 +29,7 @@ export function castFindFamiliar(
   campaign: Campaign,
   // `castAs`: the name it is cast under, a table's workshop copy's own.
   // `named`: summon_pet's own form, kind and name, instead of a variant.
-  input: { caster: CharacterSheet; castAs?: string; variant?: string; named?: { form: string; kind?: string; name?: string }; level?: number; ritual?: boolean; reason?: string; sheets: CharacterSheet[]; sheetsById: Map<string, CharacterSheet> },
+  input: { caster: CharacterSheet; castAs?: string; variant?: string; name?: string; named?: { form: string; kind?: string; name?: string }; level?: number; ritual?: boolean; reason?: string; sheets: CharacterSheet[]; sheetsById: Map<string, CharacterSheet> },
   cast: (args: Record<string, unknown>) => Record<string, unknown>,
 ): ToolResult {
   const { caster } = input;
@@ -49,7 +51,7 @@ export function castFindFamiliar(
   if ("error" in spent) {
     return spent;
   }
-  const bound = handleSummonPet(campaign, JSON.stringify({ characterId: caster.id, kind: "familiar", form, ...(kind ? { creatureType: kind } : {}), ...(input.named?.name ? { name: input.named.name } : {}) }), input.sheets, input.sheetsById);
+  const bound = handleSummonPet(campaign, JSON.stringify({ characterId: caster.id, kind: "familiar", form, ...(kind ? { creatureType: kind } : {}), ...(input.named?.name || input.name ? { name: input.named?.name ?? input.name } : {}) }), input.sheets, input.sheetsById);
   if ("error" in bound) {
     return bound;
   }
@@ -60,7 +62,7 @@ export function castFindFamiliar(
     ...(spent.cost ? { cost: spent.cost } : {}),
     ...(spent.material ? { material: spent.material } : {}),
     ...(spent.ritualOutcome ? { ritualOutcome: spent.ritualOutcome } : {}),
-    note: "The familiar is bound to the caster as a pet (summon_pet's rules): it acts on its own, cannot attack, and vanishes at 0 hit points. Narrate exactly this.",
+    note: "The familiar is bound to the caster as a pet (summon_pet's rules): it acts on its own, attacks only as its notes say, and vanishes at 0 hit points. Narrate exactly this.",
   };
 }
 
@@ -109,6 +111,13 @@ export function summonFamiliar(
   const back = recallFamiliar(campaign, caster, args.form);
   if (back) {
     return back;
+  }
+  // The familiar already out, in the form it has, under a name it has not:
+  // that is naming it, and burns no incense (pet-name.ts).
+  const out = caster.pets.find((pet) => pet.kind === "familiar" && pet.hp > 0 && textKey(pet.form) === textKey(findFamiliarForm(args.form)?.form ?? args.form));
+  if (out && args.name && textKey(args.name) !== textKey(out.name)) {
+    const named = renameCreature(campaign, caster, out.name, args.name);
+    return "error" in named ? named : { ok: true, named: `${caster.name}'s ${out.form} is ${named.name} now, on the sheet and to every tool. It is the same familiar: nothing was cast or spent.` };
   }
   const castAs = "Find Familiar";
   const ritual = !ritualProblem(caster, castAs, spellFactsFor(castAs, spellAuthorsFor(campaign)));

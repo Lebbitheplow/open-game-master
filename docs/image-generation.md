@@ -118,7 +118,8 @@ diffusion model paints the nouns it is given, negated or not.
 
 ### Measured hardware
 
-Each catalog model was timed with `scripts/bench-image-models.mjs`, which
+Each catalog model but MOSS-Image, which was added later and which the picker
+shows as not measured yet, was timed with `scripts/bench-image-models.mjs`, which
 sends the graph the server sends: the app's own portrait, creature and scene
 prompts at 1024 px (fast mode), seconds per picture once the model is loaded,
 the first picture after a model switch (which loads it from disk), and peak GPU

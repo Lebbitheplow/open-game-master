@@ -3,12 +3,12 @@
 import type { TableTimer } from "@/lib/dm/table-timer-logic";
 import { playingSheet, turnCharacterId, turnFromEncounter, turnHudBudget } from "@/lib/battlemap/hand-table";
 import { initiativeCharacter } from "@/lib/player-characters";
-import { BookMarked, BookOpen, CalendarClock, CalendarDays, Contact, Flag, Heart, History, KeyRound, ListChecks, Megaphone, Mic, ScrollText, ShoppingBag, Timer, Users } from "lucide-react";
+import { BookMarked, BookOpen, CalendarClock, CalendarDays, Contact, Flag, Heart, History, KeyRound, ListChecks, Megaphone, Mic, Network, ScrollText, ShoppingBag, Timer, Users } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { askCodexEntry, codexAsked, keepWorldEntry } from "@/app/workshop/world/table-place";
+import { askCodexEntry, askStoryChapter, codexAsked, keepWorldEntry, storyChapterAsked, useStoryChapterAsked } from "@/app/workshop/world/table-place";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
-import { Suspense, useMemo, useState, type ReactNode } from "react";
+import { Suspense, useCallback, useMemo, useState, type ReactNode } from "react";
 import type { CampaignMessage } from "@/lib/db/messages";
 import type { DmBeat } from "@/lib/db/dm-beats";
 import { ConsoleOutcomeBanner } from "@/app/campaigns/[campaignId]/ConsoleOutcomeBanner";
@@ -65,7 +65,7 @@ import { scaresOn } from "@/lib/dm/scare-logic";
 // behind its own Suspense, so a section's tabs stay put while it arrives.
 const {
   BattleMapPanel, BondsPanel, CodexPanel, ContextPanel, DmConsolePanel, DmInboxPanel, DmWhisperPanel, EventLog, FactionsPanel,
-  FactsPanel, LeadPanel, LorePanel, MapPanel, MarketPanel, NotesPanel, OverworldPanel, PartyAtlasPanel, PinsPanel, QuestsPanel,
+  FactsPanel, LeadPanel, LorePanel, MapPanel, MarketPanel, NotesPanel, OverworldPanel, PartyAtlasPanel, PartyWebPanel, PinsPanel, QuestsPanel,
   SessionSettings, SessionsPanel, SideChatPanel, StoryPanel, TimelinePanel, TranscriptPanel, WorldForgePanel, StoryCluesPanel, StoryClocksPanel, WorldNewsPanel,
 } = panels;
 
@@ -84,6 +84,12 @@ export type SidePanelRouterProps = {
   // Runs the story: the party lead in an AI campaign, the DM in a human-run
   // one. Gates every panel that curates the world or fixes its numbers.
   steersStory: boolean;
+  // Reads the GM's side (src/lib/dm/viewer.ts secretStory): everyone who
+  // steers, less the lead of an AI-run table who plays unspoiled (issue
+  // 1688). Gates every panel and tab whose routes answer the GM's side
+  // alone, so that lead is offered no door that only ever answers 403.
+  // Left out by a caller with no such seat, it follows steersStory.
+  seesGmSide?: boolean;
   // Owns the table: invites and campaign info. Stays with the lead even when
   // a DM has taken the story, which is why these are two props and not one.
   isLead: boolean;
@@ -243,6 +249,7 @@ export function SidePanelRouter({
   cast,
   meUserId,
   steersStory,
+  seesGmSide = steersStory,
   isLead,
   leadUserId,
   ownerUserId = "",
@@ -334,8 +341,12 @@ export function SidePanelRouter({
   const [partySection, setPartySection] = useState<PartySection>(() => (linkedSection === "factions" ? "factions" : "party"));
   const [storySection, setStorySection] = useState<StorySection>(() =>
     // The World tab asked for a Codex entry (table-place.ts): open on it.
-    codexAsked(campaignId) ? "codex" : linkedSection === "quests" || linkedSection === "secrets" || linkedSection === "clocks" || linkedSection === "news" ? linkedSection : "story",
+    // Or the Timeline asked for a chapter: open on the chapters.
+    codexAsked(campaignId) ? "codex" : storyChapterAsked(campaignId) ? "story" : linkedSection === "quests" || linkedSection === "secrets" || linkedSection === "clocks" || linkedSection === "news" ? linkedSection : "story",
   );
+  // A chapter asked for while the Story tab is on screen in a pane of its
+  // own: it turns to the chapters, where StoryPanel takes the ask.
+  useStoryChapterAsked(useCallback(() => setStorySection("story"), []));
   // The same link followed while this panel is mounted; see useSessionTabs.
   const linkKey = query?.toString() ?? "";
   const [seenLink, setSeenLink] = useState(linkKey);
@@ -369,17 +380,23 @@ export function SidePanelRouter({
   ];
   // Secrets, clues and clocks are the story's own prep: only the seat that
   // steers it sees them, and only on a host that keeps them.
-  const storyPrep = steersStory && hostOffers(capabilities, "storyPrep");
+  const storyPrep = seesGmSide && hostOffers(capabilities, "storyPrep");
   const transcriptView = hostOffers(capabilities, "transcriptView");
   // The Codex sits beside the chapters (notes wave C1): who and where the
   // party has met is what a player who missed a session looks up first. An
   // older host has no codex route, so the section is left out there.
   const offersCodex = hostOffers(capabilities, "codex");
+  const offersPartyWeb = hostOffers(capabilities, "partyWebView");
+  // The lore entry the party's web asked the lore shelf to open.
+  const [loreAsk, setLoreAsk] = useState<string | null>(null);
   const storySubTabs: SubTabDef<StorySection>[] = [
     ["story", t("Chapters"), BookOpen],
     // Every ended session and its recap (src/lib/dm/session-recap.ts).
     ...(hostOffers(capabilities, "sessionRecaps") ? ([["sessions", t("Sessions", { context: "table.side.sessions" }), CalendarDays]] as SubTabDef<StorySection>[]) : []),
     ...(offersCodex ? ([["codex", t("Codex"), Contact]] as SubTabDef<StorySection>[]) : []),
+    // The web of what the party knows, for every seat (PartyWebPanel.tsx):
+    // an older host has no such route.
+    ...(offersPartyWeb ? ([["web", t("Web"), Network]] as SubTabDef<StorySection>[]) : []),
     ["quests", t("Quests"), ListChecks],
     // Word around town (the living world): every seat, on a host that keeps it.
     ...(hostOffers(capabilities, "livingWorld") ? ([["news", t("News", { context: "table.side.news" }), Megaphone]] as SubTabDef<StorySection>[]) : []),
@@ -502,6 +519,7 @@ export function SidePanelRouter({
         canTransferLead={canTransferLead}
         leadUserId={leadUserId}
         steersStory={steersStory}
+        seesGmSide={seesGmSide}
         isLead={isLead}
         encounter={encounter}
         directorArm={directorArm}
@@ -526,13 +544,13 @@ export function SidePanelRouter({
             </Suspense>
           ) : partySection === "factions" ? (
             <Suspense fallback={<PanelLoading />}>
-              <FactionsPanel campaignId={campaignId} steersStory={steersStory} refreshKey={factionsVersion} storyVersion={storyVersion} />
+              <FactionsPanel campaignId={campaignId} steersStory={seesGmSide} refreshKey={factionsVersion} storyVersion={storyVersion} />
             </Suspense>
           ) : partySection === "market" ? (
             <Suspense fallback={<PanelLoading />}>
             <MarketPanel
               campaignId={campaignId}
-              steersStory={steersStory}
+              steersStory={seesGmSide}
               isDm={adjudicates}
               mySheet={playingSheet(sheets, meUserId, activeSheetId)}
 
@@ -715,7 +733,7 @@ export function SidePanelRouter({
         <OverworldPanel
           campaignId={campaignId}
           genre={campaign?.gameSettings?.genre ?? "high_fantasy"}
-          steersStory={steersStory}
+          steersStory={seesGmSide}
           visible={visible}
           placesKey={locations
             .map((location) => `${location.id}:${location.name}:${location.parentName ?? "-"}:${location.realmId ?? ""}:${Number(location.isCurrent)}${Number(location.visited)}:${location.connections.length}`)
@@ -727,7 +745,7 @@ export function SidePanelRouter({
         <MapPanel
           campaignId={campaignId}
           locations={locations}
-          steersStory={steersStory}
+          steersStory={seesGmSide}
           mediaStatus={mediaStatus}
           genre={campaign?.gameSettings?.genre}
           scene={scene ?? null}
@@ -771,20 +789,44 @@ export function SidePanelRouter({
                 campaignId={campaignId}
                 facts={facts}
                 steersStory={steersStory}
+                seesGmSide={seesGmSide}
                 refreshFacts={refreshFacts}
               />
-              <LorePanel campaignId={campaignId} steersStory={steersStory} isDm={adjudicates} members={members} refreshKey={`${loreVersion}:${reading}`} picturesOn={Boolean(campaign?.settings?.imageGenerationEnabled)} />
+              <LorePanel campaignId={campaignId} steersStory={seesGmSide} isDm={adjudicates} members={members} openId={loreAsk} refreshKey={`${loreVersion}:${reading}`} picturesOn={Boolean(campaign?.settings?.imageGenerationEnabled)} />
             </div>
+          ) : storySection === "web" && offersPartyWeb ? (
+            <PartyWebPanel
+              campaignId={campaignId}
+              // Whatever moves what the party knows: a tie marked, lore
+              // shown, someone met, a faction heard of, a place reached.
+              refreshKey={`${worldVersion}:${codexVersion}:${loreVersion}:${factionsVersion}:${locations.map((location) => `${location.id}${Number(location.visited)}`).join("")}`}
+              codex={offersCodex}
+              tabs={Boolean(onOpenTab)}
+              onOpen={(target) => {
+                if (target.to === "codex") {
+                  askCodexEntry(campaignId, { kind: target.kind, id: target.id });
+                  setStorySection("codex");
+                } else if (target.to === "lore") {
+                  setLoreAsk(target.id);
+                  setStorySection("facts");
+                } else if (target.to === "factions") {
+                  setPartySection("factions");
+                  onOpenTab?.("party");
+                } else {
+                  onOpenTab?.("map");
+                }
+              }}
+            />
           ) : storySection === "codex" && offersCodex ? (
             <CodexPanel
               campaignId={campaignId}
-              steersStory={steersStory}
+              steersStory={seesGmSide}
               refreshKey={`${codexVersion}:${loreVersion}:${reading}:${relationshipsVersion}:${facts.length}:${chapters.length}:${locations.length}`}
               picturesOn={Boolean(campaign?.settings?.imageGenerationEnabled)}
               // The World tab is the story's seat alone, on a table whose
               // layout can turn to it.
               onOpenWorld={
-                steersStory && onOpenTab
+                seesGmSide && onOpenTab
                   ? (ref) => {
                       keepWorldEntry(campaignId, ref);
                       onOpenTab("world");
@@ -795,7 +837,7 @@ export function SidePanelRouter({
           ) : storySection === "sessions" ? (
             <SessionsPanel campaignId={campaignId} steersStory={steersStory} />
           ) : storySection === "quests" ? (
-            <QuestsPanel campaignId={campaignId} steersStory={steersStory} refreshKey={questsVersion} storyVersion={storyVersion} />
+            <QuestsPanel campaignId={campaignId} steersStory={seesGmSide} refreshKey={questsVersion} storyVersion={storyVersion} />
           ) : storySection === "timeline" ? (
             <TimelinePanel campaignId={campaignId} refreshKey={`${chapters.length}:${facts.length}:${questsVersion}`} />
           ) : storySection === "transcript" ? (
@@ -811,7 +853,7 @@ export function SidePanelRouter({
               steersStory={steersStory}
             />
           ) : (
-            <StoryPanel campaignId={campaignId} chapters={chapters} steersStory={steersStory} />
+            <StoryPanel campaignId={campaignId} chapters={chapters} steersStory={steersStory} seesGmSide={seesGmSide} />
           )}
           </Suspense>
         </div>
@@ -863,7 +905,7 @@ export function SidePanelRouter({
       </Suspense>
     );
   }
-  if (tab === "world" && steersStory) {
+  if (tab === "world" && seesGmSide) {
     // The campaign's own copy of its world (the records the import copied
     // from a workshop, or written here), through the routes that answer
     // only story authority. A faction entry's change arrives as
@@ -887,11 +929,19 @@ export function SidePanelRouter({
                 }
               : undefined
           }
+          onOpenChapter={
+            onOpenTab
+              ? (chapterId) => {
+                  askStoryChapter(campaignId, chapterId);
+                  onOpenTab("story");
+                }
+              : undefined
+          }
         />
       </Suspense>
     );
   }
-  if (tab === "context" && steersStory) {
+  if (tab === "context" && seesGmSide) {
     return (
       <Suspense fallback={<PanelLoading />}>
         <ContextPanel campaignId={campaignId} />

@@ -1,6 +1,7 @@
 import { z } from "zod";
-import { isDm, isErrorResponse, requireMember, steersStory, type MemberContext } from "@/lib/campaign-api";
-import { publishCast } from "@/lib/dm/cast";
+import { isDm, isErrorResponse, requireMember, seesGmSide, steersStory, type MemberContext } from "@/lib/campaign-api";
+import { publishCast, wholeCast } from "@/lib/dm/cast";
+import { knownCast } from "@/lib/dm/cast-logic";
 import { normalizeNpcVoice } from "@/lib/npcs/forge";
 import { castUnvoiced, setRosterVoice, voiceRoster, type RosterEntry } from "@/lib/tts-roster";
 import { baseCreatureName } from "@/lib/tts-segments";
@@ -11,15 +12,26 @@ export const dynamic = "force-dynamic";
 
 // Who reads whose lines aloud (issue 97): one voice per character, cast
 // member and kind of monster. Whoever runs the story sets any of them; a
-// player sets their own character's, and is shown no one else's.
+// player sets their own character's, and is shown no one else's. A lead who
+// plays unspoiled (issue 1688) sets the voices of the people the party knows:
+// the rest of the cast is not named here either.
 
 function runsTheTable(context: MemberContext): boolean {
   return steersStory(context) || isDm(context);
 }
 
+function rosterFor(context: MemberContext): RosterEntry[] {
+  const roster = voiceRoster(context.campaign.id);
+  if (seesGmSide(context) || !runsTheTable(context)) {
+    return roster;
+  }
+  const known = new Set(knownCast(wholeCast(context.campaign.id)).map((member) => `npc:${member.id}`));
+  return roster.filter((entry) => entry.kind !== "npc" || known.has(entry.key));
+}
+
 function visibleRoster(context: MemberContext): Array<Omit<RosterEntry, "gender" | "aliases" | "ownerUserId"> & { mine: boolean }> {
   const all = runsTheTable(context);
-  return voiceRoster(context.campaign.id)
+  return rosterFor(context)
     .filter((entry) => all || entry.ownerUserId === context.user.id)
     .map(({ key, kind, name, portraitUrl, voice, ownerUserId }) => ({
       key,
@@ -59,7 +71,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ camp
   const { key } = parsed.data;
   const voice = parsed.data.voice ? normalizeNpcVoice(parsed.data.voice) : null;
   const all = runsTheTable(context);
-  let entry: Pick<RosterEntry, "key" | "name" | "kind" | "ownerUserId"> | undefined = voiceRoster(campaignId).find(
+  let entry: Pick<RosterEntry, "key" | "name" | "kind" | "ownerUserId"> | undefined = rosterFor(context).find(
     (candidate) => candidate.key === key,
   );
   // A monster may be given a voice before it ever stands on the board.
@@ -92,6 +104,6 @@ export async function POST(_request: Request, { params }: { params: Promise<{ ca
   if (!runsTheTable(context)) {
     return Response.json({ error: "Only the Game Master can cast the table." }, { status: 403 });
   }
-  const cast = await castUnvoiced(campaignId, voiceRoster(campaignId), context.campaign.gameSettings.ttsVoice);
+  const cast = await castUnvoiced(campaignId, rosterFor(context), context.campaign.gameSettings.ttsVoice);
   return Response.json({ roster: visibleRoster(context), cast });
 }

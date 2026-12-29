@@ -292,6 +292,15 @@ await test("A legendary action comes at the end of another creature's turn, neve
   world.say("player", "That's my turn.", tank);
   const ended = await mk.ai(turn, "end_turn", { characterId: tank.id });
   assert.equal(ended.ok, true, ended.error);
+  // Tank's turn has ended and the dragon's own has not begun: one, no more.
+  const between = await mk.ai(turn, "legendary_action", { enemyId: again.id, action: "Detect" });
+  assert.equal(between.ok, true, between.error);
+  const twice = await mk.ai(turn, "legendary_action", { enemyId: again.id, action: "Detect" });
+  assert.equal(twice.ok, false, "two legendary actions at the end of one turn");
+  // Once it acts, the turn is its own.
+  kit.place(again.id, 5, 7);
+  const bite = await mk.ai(turn, "enemy_attack", { enemyId: again.id, targetCharacterId: tank.id, attack: "Bite" });
+  assert.equal(bite.ok, true, bite.error);
   const during = await mk.ai(turn, "legendary_action", { enemyId: again.id, action: "Detect" });
   assert.equal(during.ok, false, "a legendary action during the dragon's own turn");
   assert.ok(dragon);

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { acceptPaintJob, cancelPaintJob, paintStatus, rejectPaintJob, reusePaintedPicture, type PaintStatus } from "@/lib/db/world-paint-jobs";
 import { publishEphemeral } from "@/lib/events";
 import { mediaQueueStats } from "@/lib/media-queue";
@@ -37,7 +37,7 @@ function withQueue(status: PaintStatus, t: ReturnType<typeof requestT>) {
 export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string; ref: string }> }) {
   const { campaignId, ref: rawRef } = await params;
   const t = requestT(request);
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -58,7 +58,7 @@ const bodySchema = z.discriminatedUnion("action", [
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string; ref: string }> }) {
   const { campaignId, ref: rawRef } = await params;
   const t = requestT(request);
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

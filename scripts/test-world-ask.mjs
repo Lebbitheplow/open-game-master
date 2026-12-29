@@ -14,7 +14,8 @@ import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 
 const { test, finish } = suite("test-world-ask");
-const { askPassages, askMessages, citedPassages, passageLabel, ASK_PASSAGES, ASK_CARD_TIES } = await import("../src/lib/worldforge/ask.ts");
+const { askPassages, askMessages, citedPassages, passageLabel, ASK_PASSAGES, ASK_CARD_TIES, ASK_ROSTER_NAMES } = await import("../src/lib/worldforge/ask.ts");
+const { askReach, REACH_HOPS } = await import("../src/lib/worldforge/ask-reach.ts");
 const { askTheWorld } = await import("../src/lib/dm/world-ai.ts");
 const { importWorldForge } = await import("../src/lib/db/world-forge-io.ts");
 const { worldView, createWorldEntity, updateWorldEntity } = await import("../src/lib/db/world-forge.ts");
@@ -52,6 +53,7 @@ const server = http.createServer((req, res) => {
     const bell = passageWith(sent, "melted anchors");
     const oil = passageWith(sent, "bladder kelp");
     const members = passageWith(sent, "member of The Saltcoats");
+    const roster = passageWith(sent, "of this type: The Saltcoats");
     const content = sent.includes("# The question\nWhat was the harbour bell")
       ? bell
         ? `It was cast from the melted anchors of the first Saltcoat fleet [${bell}], and rings only for drowned wardens [${bell}][99].`
@@ -64,7 +66,11 @@ const server = http.createServer((req, res) => {
           ? members
             ? `Ivo Brannock is a member [${members}].`
             : "The world does not say who belongs to the Saltcoats."
-          : "The world does not say what the moon is made of.";
+          : sent.includes("# The question\nHow many factions")
+            ? roster
+              ? `One: The Saltcoats [${roster}].`
+              : "The world does not say how many factions there are."
+            : "The world does not say what the moon is made of.";
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ choices: [{ index: 0, message: { role: "assistant", content }, finish_reason: "stop" }] }));
   });
@@ -273,6 +279,131 @@ await test("A card says a link's rank and whether it is true, turns a mirrored l
   const full = card(many, "The Saltcoats");
   assert.equal(full.split(", ").length, ASK_CARD_TIES, full);
   assert.match(full, new RegExp(`\\(${crowd.length + 1 - ASK_CARD_TIES} more links? (is|are) not listed\\.\\)`), full);
+});
+
+// A question about many entries (src/lib/worldforge/ask-reach.ts). A search
+// by words reads the thirty passages that score best, so "every faction" in
+// a world of forty read thirty of them, and the entry that stands between
+// two named ones was read only by luck.
+const guilds = (count, more = () => ({})) => {
+  const { entities } = view();
+  const saltcoats = entities.find((entry) => entry.name === "The Saltcoats");
+  return Array.from({ length: count }, (_, at) => ({
+    ...saltcoats,
+    ref: `faction:guild-${at + 1}`,
+    name: `Guild ${at + 1}`,
+    aliases: [],
+    tagline: `The ${at + 1}th guild of the harbour keeps its own ledger.`,
+    text: "",
+    entry: { ...saltcoats.entry, aliases: [], article: "", hiddenTruth: "", ...more(at) },
+  }));
+};
+
+await test("A question that names a type reads every entry of the type: all are named in one passage, and their cards are read beside what the search found.", async () => {
+  const { doc, entities } = view();
+  const world = [...entities, ...guilds(40)];
+  const question = "List every faction and what it keeps.";
+  const retrieval = askPassages(doc, world, question, "english");
+  const roster = retrieval.passages.find((passage) => passage.part === "roster");
+  assert.ok(roster, "no passage names every faction");
+  assert.equal(roster.n, 1, "the roster does not stand first");
+  assert.equal(roster.name, "Faction");
+  assert.equal(roster.ref, "");
+  assert.match(roster.text, /^41 entries of this type: /);
+  for (const entity of world.filter((entry) => entry.shelf === "faction")) assert.ok(roster.text.includes(entity.name), `${entity.name} is not in the roster`);
+  assert.equal(passageLabel(roster), "Faction, every entry of this type");
+  // More cards than one search reads, in the span's own room.
+  const cards = retrieval.passages.filter((passage) => passage.part === "facts" && passage.typeName === "Faction");
+  assert.ok(cards.length > ASK_PASSAGES, `only ${cards.length} faction cards were read`);
+  assert.ok(retrieval.passages.length <= ASK_PASSAGES * 2);
+  // The model is told what such a passage is.
+  assert.match(askMessages(retrieval, question, "The Saltmarch")[0].content, /A passage that lists every entry of a type names them all/);
+  // The word in an entry's own name asks for no roster, and neither does a
+  // question that names no type.
+  const named = [...world, { ...guilds(1)[0], ref: "faction:ash", name: "The Faction of Ash" }];
+  assert.deepEqual(askReach(doc, named, "Who leads The Faction of Ash?", "english").kinds, []);
+  assert.deepEqual(askReach(doc, named, "Who leads The Faction of Ash, and which other factions fear it?", "english").kinds.map((kind) => kind.type.name), ["Faction"]);
+  const plain = askPassages(doc, world, "Where does the oil for the lamps on the sea wall come from?", "english");
+  assert.ok(plain.passages.every((passage) => passage.part !== "roster"));
+  assert.ok(plain.passages.length <= ASK_PASSAGES, "a question that spans nothing read more than the search's own room");
+  // The whole way: the roster is a source like any other passage.
+  const result = await askTheWorld(campaign(), "How many factions are there?");
+  assert.ok(result.answer, result.error);
+  assert.equal(result.sources.length, 1);
+  assert.equal(result.sources[0].part, "roster");
+  assert.equal(result.sources[0].text, "1 entry of this type: The Saltcoats.");
+});
+
+await test("The span has room of its own: a type's cards take none from the search, the roster counts past its cap, and a retired entry is named but not read for where it stands.", () => {
+  const { doc, entities } = view();
+  // The search still reads its best match with forty factions beside it.
+  const crowd = [...entities, ...guilds(40)];
+  const both = askPassages(doc, crowd, "Which factions burn the oil for the lamps on the sea wall, and where does the oil come from?", "english");
+  assert.ok(both.passages.some((passage) => passage.text.includes("bladder kelp")), "the type's cards pushed out the search's best match");
+  const articles = (retrieval) => retrieval.passages.filter((passage) => passage.part === "article").length;
+  const alone = askPassages(doc, entities, "Which burn the oil for the lamps on the sea wall, and where does the oil come from?", "english");
+  assert.ok(articles(both) >= articles(alone) - 1, `the search read ${articles(both)} article passages beside a type, ${articles(alone)} without`);
+  // Past the cap the roster counts what it does not name.
+  const many = [...entities, ...guilds(ASK_ROSTER_NAMES + 9)];
+  const roster = askPassages(doc, many, "How many factions are there?", "english").passages.find((passage) => passage.part === "roster");
+  assert.match(roster.text, new RegExp(`^${ASK_ROSTER_NAMES + 10} entries of this type: `));
+  assert.match(roster.text, /, and 10 more not named here\.$/);
+  // Cards that did not fit are counted as left out, never dropped unsaid.
+  const tight = askPassages(doc, crowd, "List every faction.", "english", 1_500, 30);
+  assert.ok(tight.omitted.count > 0);
+  assert.ok(tight.passages.some((passage) => passage.part === "roster"), "the roster is not read first in a tight budget");
+  // Retired: named, tagged, settled ones first, and its card left to the search.
+  const mixed = [...entities, ...guilds(3, (at) => (at === 0 ? { canon: "retired" } : {}))];
+  const reach = askReach(doc, mixed, "List the factions.", "english");
+  assert.equal(reach.kinds[0].refs.at(-1), "faction:guild-1", "a retired entry is not last in its type");
+  const read = askPassages(doc, mixed, "Zzz factions?", "english", 100_000, 2);
+  assert.match(read.passages.find((passage) => passage.part === "roster").text, /Guild 1 \[retired\]\.$/);
+});
+
+await test("Two named entries bring the entries that join them, and a named entry brings the ones linked to it, read as its page reads its links.", () => {
+  const { doc, entities } = view();
+  const ref = (name) => entities.find((entry) => entry.name === name).ref;
+  const link = (id, from, to, label, more = {}) => ({ id, from: ref(from), to: ref(to), label, veracity: "known", oneway: false, rank: "", ...more });
+  // Mira - Wall Lore 7 - Wall Lore 12 - The Brine Horn, and a longer way round.
+  const chain = [
+    link("c1", "Mira Fenn", "Wall Lore 7", "friend of"),
+    link("c2", "Wall Lore 12", "Wall Lore 7", "allied with"),
+    link("c3", "Wall Lore 12", "The Brine Horn", "owns"),
+    link("c4", "Mira Fenn", "Wall Lore 1", "friend of"),
+    link("c5", "Wall Lore 1", "Wall Lore 2", "friend of"),
+    link("c6", "Wall Lore 2", "Wall Lore 3", "friend of"),
+    link("c7", "Wall Lore 3", "The Brine Horn", "owns"),
+  ];
+  const world = { ...doc, links: chain };
+  const question = "How is Mira Fenn tied to The Brine Horn?";
+  const reach = askReach(world, entities, question, "english");
+  assert.deepEqual(reach.named, [ref("Mira Fenn"), ref("The Brine Horn")]);
+  assert.deepEqual(reach.between, [ref("Wall Lore 7"), ref("Wall Lore 12")], "not the shortest chain, or not in the order it runs");
+  // The same world and question, the same answer.
+  assert.deepEqual(askReach(world, entities, question, "english"), reach);
+  // The cards between are read even where the search has no room for them.
+  const narrow = askPassages(world, entities, question, "english", 100_000, 3);
+  const cards = narrow.passages.filter((passage) => passage.part === "facts").map((passage) => passage.name);
+  for (const name of ["Mira Fenn", "The Brine Horn", "Wall Lore 7", "Wall Lore 12"]) assert.ok(cards.includes(name), `${name}'s card was not read`);
+  // A chain longer than the reach is not followed, and a retired entry joins nothing.
+  const far = Array.from({ length: REACH_HOPS + 1 }, (_, at) => link(`f${at}`, at === 0 ? "Mira Fenn" : `Wall Lore ${at}`, at === REACH_HOPS ? "The Brine Horn" : `Wall Lore ${at + 1}`, "friend of"));
+  assert.deepEqual(askReach({ ...doc, links: far }, entities, question, "english").between, []);
+  assert.equal(askReach({ ...doc, links: far.slice(1) }, entities, "How is Wall Lore 1 tied to The Brine Horn?", "english").between.length, REACH_HOPS - 1);
+  const retired = entities.map((entry) => (entry.name === "Wall Lore 7" ? { ...entry, entry: { ...entry.entry, canon: "retired" } } : entry));
+  assert.deepEqual(askReach(world, retired, question, "english").between, [ref("Wall Lore 1"), ref("Wall Lore 2"), ref("Wall Lore 3")]);
+  // Neighbours: the entry's own links, the ones written from the other end,
+  // and not a one-way link that points at it.
+  const around = [
+    link("n1", "Ivo Brannock", "Gullhaven", "lives in"),
+    link("n2", "Gullhaven", "The Drowned Fen", "allied with"),
+    link("n3", "Mira Fenn", "Gullhaven", "fears", { oneway: true }),
+  ];
+  const near = askReach({ ...doc, links: around }, entities, "What is going on around Gullhaven?", "english");
+  assert.deepEqual(near.near, [ref("The Drowned Fen"), ref("Ivo Brannock")]);
+  assert.deepEqual(near.between, []);
+  const read = askPassages({ ...doc, links: around }, entities, "What is going on around Gullhaven?", "english", 100_000, 2);
+  const names = read.passages.filter((passage) => passage.part === "facts").map((passage) => passage.name);
+  assert.ok(names.includes("The Drowned Fen") && names.includes("Ivo Brannock"), `the neighbours' cards were not read: ${names.join(", ")}`);
 });
 
 server.close();

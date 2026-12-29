@@ -467,6 +467,23 @@ export function getLatestAiTurnState(campaignId: string): { inFlight: boolean; c
   return row ? { inFlight: row.status === "running" || row.status === "awaiting_rolls", createdAt: row.created_at } : null;
 }
 
+// When the newest turn that read the table's moves began: a story turn, which
+// keeps the trace of its prompt, or one that broke before it had a prompt
+// (its first message is `unbuiltMark`, src/lib/dm/turn-halt.ts). A turn that
+// only answered table talk has neither, and read no move
+// (src/lib/dm/table-wait.ts rememberWhatWasRead).
+export function latestReadingTurnAt(campaignId: string, unbuiltMark: string): string | null {
+  const row = getDatabase()
+    .prepare(
+      `SELECT created_at FROM dm_turns
+        WHERE campaign_id = ? AND actor = 'ai'
+          AND (context_trace_json IS NOT NULL OR json_extract(conversation_json, '$[0].content') = ?)
+        ORDER BY created_at DESC, rowid DESC LIMIT 1`,
+    )
+    .get(campaignId, unbuiltMark) as { created_at: string } | undefined;
+  return row?.created_at ?? null;
+}
+
 function newestAiTurn(campaignId: string) {
   return getDatabase()
     .prepare(

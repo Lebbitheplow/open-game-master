@@ -26,3 +26,25 @@ export function maintenanceState(): MaintenanceState | null {
 export function leaveMaintenance(): void {
   globalThis.__odmMaintenance = undefined;
 }
+
+// Play on hold while the world is moved to another device
+// (src/lib/ops/world-move.ts). Unlike maintenance the world stays open and
+// readable; only what would change it is refused, because a turn taken after
+// the world was packed would be on the old device alone. It ends when the
+// move is called off, and otherwise with the process.
+declare global {
+  var __odmMovePause: true | undefined;
+}
+
+export function setMovePause(on: boolean): void {
+  globalThis.__odmMovePause = on ? true : undefined;
+}
+
+// What still gets through: reading, signing in, and the move itself.
+const MOVE_PATHS = ["/api/admin/world", "/api/world-move", "/api/auth"];
+
+export function heldForMove(method: string, pathname: string): boolean {
+  if (!globalThis.__odmMovePause) return false;
+  if (method === "GET" || method === "HEAD" || method === "OPTIONS") return false;
+  return !MOVE_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+}

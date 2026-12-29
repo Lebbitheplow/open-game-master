@@ -185,7 +185,7 @@ await test("A Dodge card takes the engine path too.", async () => {
 
 // The engine resolves every complete card itself (intent-logic.ts
 // directCardCall), so the model's own path is measured on a card it leaves
-// on purpose: a Fireball aimed at one goblin with no square picked, whose
+// on purpose: a Fireball aimed at one goblin in a fight with no board, whose
 // burst the model lays over everyone in it (cast_at_enemy would roll that
 // goblin alone). Web laid on a square was that card until the engine laid
 // lasting areas itself (issue 685).

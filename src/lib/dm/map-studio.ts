@@ -1,4 +1,4 @@
-import { seatMountedParty } from "@/lib/dm/mount-space";
+import { seatBigFoes, seatMountedParty } from "@/lib/dm/mount-space";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getParty } from "@/lib/db/party";
 import { placeByFormation } from "@/lib/dm/formation-logic";
@@ -181,8 +181,9 @@ export function applyStudioMap(campaign: Campaign, settings: StudioSettings): St
   });
   restandTokens({ ...map, width: generated.width, height: generated.height }, generated);
   // Everyone was restood on one square; a rider needs the mount's space on
-  // the new ground (issue 1055).
-  seatMountedParty(campaign.id, map.id);
+  // the new ground (issue 1055), and a big creature its own.
+  seatMountedParty(map.id);
+  seatBigFoes(map.id);
   clearExplored(map.id);
   publishBattleMapUpdate(campaign.id);
   return { ok: true, seed };
@@ -302,7 +303,7 @@ export function openScene(
       ...carriedLightFields(campaign.id, sheet, map),
     })),
   );
-  seatMountedParty(campaign.id, map.id);
+  seatMountedParty(map.id);
   publishBattleMapUpdate(campaign.id);
   return { ok: true, seed, encounterId: encounter.id };
 }

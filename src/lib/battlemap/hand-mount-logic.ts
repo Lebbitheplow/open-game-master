@@ -13,6 +13,7 @@
 //
 // Pure: sheets and numbers in, names out.
 
+import { petRef } from "@/lib/battlemap/pet-ref";
 import { textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { holdsFeature } from "@/lib/srd/feature-names";
@@ -37,8 +38,8 @@ export function mountableSteeds(rider: Rider, sheets: readonly Creature[], feet?
     const near = feet?.[sheet.id];
     return Boolean(carries) && canCarry(carries!, size) && alone && (near === undefined || near <= 5);
   });
-  // The drake is a pet on the rider's own sheet with no token of its own:
-  // it is offered whenever it is out and may carry them.
-  const drakes = holdsFeature(rider, "Bond of Fang and Scale") ? rider.pets.filter((pet) => pet.kind === "drake" && pet.hp > 0) : [];
+  // The drake is a pet on the rider's own sheet, on a square of its own.
+  const near = (pet: { name: string }) => (feet?.[petRef(rider.id, pet.name)] ?? 0) <= 5;
+  const drakes = holdsFeature(rider, "Bond of Fang and Scale") ? rider.pets.filter((pet) => pet.kind === "drake" && pet.hp > 0 && near(pet)) : [];
   return [...steeds, ...drakes].map((creature) => ({ name: creature.name }));
 }

@@ -1,11 +1,10 @@
 // A lasting area striking the pets beside a character: Moonbeam, Cloud of
 // Daggers, Spike Growth, Web, Stinking Cloud, Wall of Fire, a cleric
-// enemy's Spirit Guardians, caltrops. A pet has no token and stands in its
-// owner's square (ruling D2, pet-place.ts), so every moment an area strikes
-// the owner at (entering it, every 5 feet moved in it, starting or ending a
-// turn there) it strikes the pet too, on the owner's walk and the owner's
-// turn, which are the pet's. Before this zone-triggers.ts read only tokens: a
-// wolf walked through Spike Growth and stood in Moonbeam untouched.
+// enemy's Spirit Guardians, caltrops. The pet enters it on its own walk and
+// from its own square (pet-token.ts), and starts and ends its turn there as
+// its owner's turn starts and ends, which is when it moves; a drake under its
+// rider goes where the pair goes. Before this zone-triggers.ts read only
+// tokens: a wolf walked through Spike Growth and stood in Moonbeam untouched.
 //
 // SRD 5.1: each such spell names "a creature" that enters or starts its turn
 // in the area. The pet makes its own save (pet-save-roll.ts), takes the
@@ -58,9 +57,9 @@ function heldByZone(pet: SheetPet, zone: SpellZone): boolean {
   return holds(pet.conditions, "restrained") && instancesOf(meta.restrained).some((entry) => entry.source === zone.casterId && spells.includes(textKey(entry.spell ?? "")));
 }
 
-// The owner's pets struck by one moment of the area. `once` keys are the
-// pet's own (a burning web strikes each creature once).
-export function strikePetsInZone(campaign: Campaign, ownerId: string, strike: PetZoneStrike): string[] {
+// The pets of one owner this moment of the area strikes, by name. `once` keys
+// are the pet's own (a burning web strikes each creature once).
+export function strikePetsInZone(campaign: Campaign, ownerId: string, names: readonly string[], strike: PetZoneStrike): string[] {
   const owner = getSheetById(ownerId);
   if (!owner) {
     return [];
@@ -68,7 +67,7 @@ export function strikePetsInZone(campaign: Campaign, ownerId: string, strike: Pe
   const lines: string[] = [];
   for (const pet of owner.pets) {
     // A familiar in its pocket dimension stands in no zone (pet-pocket.ts).
-    if (pet.hp <= 0 || pet.pocketed) {
+    if (pet.hp <= 0 || pet.pocketed || !names.includes(pet.name)) {
       continue;
     }
     // "Only creatures of these rules types": the pet's own type.

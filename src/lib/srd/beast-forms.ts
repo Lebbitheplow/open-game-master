@@ -11,7 +11,7 @@
 
 import { compareNames, findNamed, namesHolding } from "@/lib/language/text-logic";
 import type { CreatureAttack } from "@/lib/srd/creature-attacks";
-import { SRD_CREATURES, traitLine, type CreatureSize, type CreatureSpeeds, type SrdCreature } from "@/lib/srd/srd-creatures";
+import { SRD_CREATURES, traitLine, traitName, type CreatureSize, type CreatureSpeeds, type SrdCreature } from "@/lib/srd/srd-creatures";
 import type { WildShape } from "@/lib/schemas/sheet";
 
 export type BeastAttack = CreatureAttack;
@@ -135,6 +135,8 @@ export function wildShapeRecord(
     attacks: form.attacks.slice(0, 4).map((attack) => ({ ...attack })),
     ...((form.attacksPerTurn ?? 1) > 1 ? { attacksPerTurn: form.attacksPerTurn } : {}),
     type: form.type,
+    size: form.size,
+    ...(form.traitLines.length ? { traitNames: form.traitLines.slice(0, 12).map((line) => traitName(line).slice(0, 60)) } : {}),
     cr: form.cr,
     ...(form.saves?.length ? { saves: form.saves } : {}),
     ...(form.skills ? { skills: form.skills } : {}),

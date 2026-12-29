@@ -21,7 +21,7 @@ export const ZONE_ARGS: Record<string, unknown> = {
 // or Arcane Sword's square (issue 659). Short, as every word of the
 // trimmed tool set is paid on each turn of a 48K table.
 export const BUFF_ZONE_ARGS: Record<string, unknown> = {
-  atX: square("Spiritual Weapon, Arcane Sword: the weapon's column; omitted, beside the nearest foe."),
+  atX: square("The column where the summoned thing appears."),
   atY: square("The row that goes with atX."),
 };
 

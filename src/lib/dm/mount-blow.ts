@@ -39,7 +39,7 @@ export function mountForm(mount: Pick<MountState, "name" | "ref">): SummonForm |
 }
 
 function adjusted(campaignId: string, riderId: string, form: SummonForm | null, parts: Array<{ amount: number; type?: string }>, magical: boolean): { dealt: number; notes: string[] } {
-  const resist = petResistLine(campaignId, riderId, { resist: form?.resist ?? "" });
+  const resist = petResistLine(campaignId, riderId, { resist: form?.resist ?? "", name: "" });
   const each = parts.map((part) => damageAdjust(part.amount, part.type, resist, form?.immune ?? "", form?.vulnerable ?? "", { magical }));
   return { dealt: each.reduce((sum, entry) => sum + entry.amount, 0), notes: each.map((entry) => entry.note).filter((note): note is string => Boolean(note)) };
 }

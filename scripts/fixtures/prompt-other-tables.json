@@ -1,7 +1,7 @@
 {
  "cases": {
   "chat provider (cloud, Ollama), out of a fight, loose window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 13790 623fa61a0e8b42d7",
    "user 268 e41dc7d0a9b684e2",
    "assistant 519 fed1b7d385b67b69",
@@ -53,11 +53,11 @@
    "assistant 527 f49b4adfc4769c52",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
-   "user 57 b7e937de88bda0e0",
+   "user 259 512ae07a5aa23b14",
    "user 66 529a8d0558639b36"
   ],
   "chat provider (cloud, Ollama), out of a fight, middle window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 13790 623fa61a0e8b42d7",
    "user 105 fe752ba064e26ff8",
    "user 271 faa9ad3e22910743",
@@ -86,20 +86,20 @@
    "assistant 527 f49b4adfc4769c52",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
-   "user 57 b7e937de88bda0e0",
+   "user 259 512ae07a5aa23b14",
    "user 66 529a8d0558639b36"
   ],
   "chat provider (cloud, Ollama), out of a fight, tight window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 13790 623fa61a0e8b42d7",
    "user 105 38f1935c8ddd4a5e",
    "assistant 527 f49b4adfc4769c52",
    "user 36 c7b1080b992ed791",
-   "user 57 b7e937de88bda0e0",
+   "user 259 512ae07a5aa23b14",
    "user 66 529a8d0558639b36"
   ],
   "chat provider (cloud, Ollama), in a fight, loose window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 27315 a176be837f5e10ce",
    "user 14378 e1bb51b73f21cf0f",
    "user 268 e41dc7d0a9b684e2",
@@ -152,28 +152,31 @@
    "assistant 527 f49b4adfc4769c52",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
+   "user 200 b0036d0a105cc801",
    "user 66 529a8d0558639b36"
   ],
   "chat provider (cloud, Ollama), in a fight, middle window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 27315 a176be837f5e10ce",
    "user 14378 e1bb51b73f21cf0f",
    "user 105 38f1935c8ddd4a5e",
    "assistant 527 f49b4adfc4769c52",
    "user 36 c7b1080b992ed791",
+   "user 200 b0036d0a105cc801",
    "user 66 529a8d0558639b36"
   ],
   "chat provider (cloud, Ollama), in a fight, tight window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 27315 a176be837f5e10ce",
    "user 14378 e1bb51b73f21cf0f",
    "user 105 38f1935c8ddd4a5e",
    "assistant 527 f49b4adfc4769c52",
    "user 36 c7b1080b992ed791",
+   "user 200 b0036d0a105cc801",
    "user 66 529a8d0558639b36"
   ],
   "agent program, out of a fight, loose window": [
-   "system 69731 13e4708c1d555d2b",
+   "system 69933 f500d4673e4457f2",
    "user 268 e41dc7d0a9b684e2",
    "assistant 519 fed1b7d385b67b69",
    "user 268 a81bb0813deaff14",
@@ -224,11 +227,11 @@
    "assistant 527 f49b4adfc4769c52",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
-   "user 57 b7e937de88bda0e0",
+   "user 259 512ae07a5aa23b14",
    "user 66 529a8d0558639b36"
   ],
   "agent program, out of a fight, middle window": [
-   "system 69731 13e4708c1d555d2b",
+   "system 69933 f500d4673e4457f2",
    "user 105 fe752ba064e26ff8",
    "user 271 faa9ad3e22910743",
    "assistant 523 4dcf9d268ca386a9",
@@ -256,19 +259,19 @@
    "assistant 527 f49b4adfc4769c52",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
-   "user 57 b7e937de88bda0e0",
+   "user 259 512ae07a5aa23b14",
    "user 66 529a8d0558639b36"
   ],
   "agent program, out of a fight, tight window": [
-   "system 69731 13e4708c1d555d2b",
+   "system 69933 f500d4673e4457f2",
    "user 105 38f1935c8ddd4a5e",
    "assistant 527 f49b4adfc4769c52",
    "user 36 c7b1080b992ed791",
-   "user 57 b7e937de88bda0e0",
+   "user 259 512ae07a5aa23b14",
    "user 66 529a8d0558639b36"
   ],
   "agent program, in a fight, loose window": [
-   "system 97636 9b1faaa1db091ba2",
+   "system 97838 90905240699c74d1",
    "user 268 e41dc7d0a9b684e2",
    "assistant 519 fed1b7d385b67b69",
    "user 268 a81bb0813deaff14",
@@ -319,24 +322,27 @@
    "assistant 527 f49b4adfc4769c52",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
+   "user 200 b0036d0a105cc801",
    "user 66 529a8d0558639b36"
   ],
   "agent program, in a fight, middle window": [
-   "system 97636 9b1faaa1db091ba2",
+   "system 97838 90905240699c74d1",
    "user 105 38f1935c8ddd4a5e",
    "assistant 527 f49b4adfc4769c52",
    "user 36 c7b1080b992ed791",
+   "user 200 b0036d0a105cc801",
    "user 66 529a8d0558639b36"
   ],
   "agent program, in a fight, tight window": [
-   "system 97636 9b1faaa1db091ba2",
+   "system 97838 90905240699c74d1",
    "user 105 38f1935c8ddd4a5e",
    "assistant 527 f49b4adfc4769c52",
    "user 36 c7b1080b992ed791",
+   "user 200 b0036d0a105cc801",
    "user 66 529a8d0558639b36"
   ],
   "state asked after the transcript, out of a fight, loose window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 10403 245d1912d52920bd",
    "user 268 e41dc7d0a9b684e2",
    "assistant 519 fed1b7d385b67b69",
@@ -388,11 +394,11 @@
    "assistant 527 f49b4adfc4769c52",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
-   "user 3558 64bd7a6b7d4f99c1",
+   "user 3760 e1f3e6b4930fe2fc",
    "user 66 529a8d0558639b36"
   ],
   "state asked after the transcript, out of a fight, middle window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 10403 245d1912d52920bd",
    "user 105 fe752ba064e26ff8",
    "user 271 faa9ad3e22910743",
@@ -421,20 +427,20 @@
    "assistant 527 f49b4adfc4769c52",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
-   "user 3558 64bd7a6b7d4f99c1",
+   "user 3760 e1f3e6b4930fe2fc",
    "user 66 529a8d0558639b36"
   ],
   "state asked after the transcript, out of a fight, tight window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 10403 245d1912d52920bd",
    "user 105 38f1935c8ddd4a5e",
    "assistant 527 f49b4adfc4769c52",
    "user 36 c7b1080b992ed791",
-   "user 3558 64bd7a6b7d4f99c1",
+   "user 3760 e1f3e6b4930fe2fc",
    "user 66 529a8d0558639b36"
   ],
   "state asked after the transcript, in a fight, loose window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 27315 a176be837f5e10ce",
    "user 10174 a5bb19ccc5634cbe",
    "user 268 e41dc7d0a9b684e2",
@@ -487,31 +493,31 @@
    "assistant 527 f49b4adfc4769c52",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
-   "user 4316 6c7b6aaf9e65e73c",
+   "user 4518 a7778beaa7b6e068",
    "user 66 529a8d0558639b36"
   ],
   "state asked after the transcript, in a fight, middle window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 27315 a176be837f5e10ce",
    "user 10174 a5bb19ccc5634cbe",
    "user 105 38f1935c8ddd4a5e",
    "assistant 527 f49b4adfc4769c52",
    "user 36 c7b1080b992ed791",
-   "user 4316 6c7b6aaf9e65e73c",
+   "user 4518 a7778beaa7b6e068",
    "user 66 529a8d0558639b36"
   ],
   "state asked after the transcript, in a fight, tight window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 27315 a176be837f5e10ce",
    "user 10174 a5bb19ccc5634cbe",
    "user 105 38f1935c8ddd4a5e",
    "assistant 527 f49b4adfc4769c52",
    "user 36 c7b1080b992ed791",
-   "user 4316 6c7b6aaf9e65e73c",
+   "user 4518 a7778beaa7b6e068",
    "user 66 529a8d0558639b36"
   ],
   "custom address, out of a fight, loose window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 4603 07cc3a5b640d9326",
    "user 9507 212d1306c4c275e8",
    "user 268 e41dc7d0a9b684e2",
@@ -564,15 +570,14 @@
    "assistant 527 f49b4adfc4769c52",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
-   "user 57 b7e937de88bda0e0",
+   "user 259 512ae07a5aa23b14",
    "user 66 529a8d0558639b36"
   ],
   "custom address, out of a fight, middle window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 4603 07cc3a5b640d9326",
    "user 9507 212d1306c4c275e8",
-   "user 105 543e4aeb9b27c831",
-   "assistant 523 4dcf9d268ca386a9",
+   "user 105 14e0d870002cdd1e",
    "user 271 cc2e1f2f6e3245f9",
    "assistant 523 af023b030e563577",
    "user 274 608a375cfa848c55",
@@ -597,21 +602,21 @@
    "assistant 527 f49b4adfc4769c52",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
-   "user 57 b7e937de88bda0e0",
+   "user 259 512ae07a5aa23b14",
    "user 66 529a8d0558639b36"
   ],
   "custom address, out of a fight, tight window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 4603 07cc3a5b640d9326",
    "user 9507 212d1306c4c275e8",
    "user 105 38f1935c8ddd4a5e",
    "assistant 527 f49b4adfc4769c52",
    "user 36 c7b1080b992ed791",
-   "user 57 b7e937de88bda0e0",
+   "user 259 512ae07a5aa23b14",
    "user 66 529a8d0558639b36"
   ],
   "custom address, in a fight, loose window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 27315 a176be837f5e10ce",
    "user 4403 fbb277e20654534c",
    "user 3355 07a45383b5c923c4",
@@ -663,30 +668,30 @@
    "assistant 527 1ecd938df1b3b6b6",
    "user 274 b612e074a35fd1d7",
    "assistant 527 f49b4adfc4769c52",
-   "user 7112 ce40e883b180a8e2",
+   "user 7314 84f541ffca311d77",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
    "user 66 529a8d0558639b36"
   ],
   "custom address, in a fight, middle window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 27315 a176be837f5e10ce",
    "user 4403 fbb277e20654534c",
    "user 3355 07a45383b5c923c4",
    "user 105 38f1935c8ddd4a5e",
    "assistant 527 f49b4adfc4769c52",
-   "user 7112 ce40e883b180a8e2",
+   "user 7314 84f541ffca311d77",
    "user 36 c7b1080b992ed791",
    "user 66 529a8d0558639b36"
   ],
   "custom address, in a fight, tight window": [
-   "system 55939 9b874135e5c83f57",
+   "system 56141 470ea55344484682",
    "user 27315 a176be837f5e10ce",
    "user 4403 fbb277e20654534c",
    "user 3355 07a45383b5c923c4",
    "user 105 38f1935c8ddd4a5e",
    "assistant 527 f49b4adfc4769c52",
-   "user 7112 ce40e883b180a8e2",
+   "user 7314 84f541ffca311d77",
    "user 36 c7b1080b992ed791",
    "user 66 529a8d0558639b36"
   ],
@@ -744,7 +749,7 @@
    "assistant 527 f49b4adfc4769c52",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
-   "user 57 b7e937de88bda0e0",
+   "user 259 512ae07a5aa23b14",
    "user 66 529a8d0558639b36"
   ],
   "compact profile, out of a fight, middle window": [
@@ -790,7 +795,7 @@
    "assistant 527 f49b4adfc4769c52",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
-   "user 57 b7e937de88bda0e0",
+   "user 259 512ae07a5aa23b14",
    "user 66 529a8d0558639b36"
   ],
   "compact profile, out of a fight, tight window": [
@@ -800,7 +805,7 @@
    "user 105 38f1935c8ddd4a5e",
    "assistant 527 f49b4adfc4769c52",
    "user 36 c7b1080b992ed791",
-   "user 57 b7e937de88bda0e0",
+   "user 259 512ae07a5aa23b14",
    "user 66 529a8d0558639b36"
   ],
   "compact profile, out of a fight, 16K window": [
@@ -810,7 +815,7 @@
    "user 105 38f1935c8ddd4a5e",
    "assistant 527 f49b4adfc4769c52",
    "user 36 c7b1080b992ed791",
-   "user 57 b7e937de88bda0e0",
+   "user 259 512ae07a5aa23b14",
    "user 66 529a8d0558639b36"
   ],
   "compact profile, in a fight, loose window": [
@@ -866,7 +871,7 @@
    "assistant 527 1ecd938df1b3b6b6",
    "user 274 b612e074a35fd1d7",
    "assistant 527 f49b4adfc4769c52",
-   "user 7008 1ad31c9317fe9a92",
+   "user 7210 95535d23cbac79bc",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
    "user 66 529a8d0558639b36"
@@ -881,7 +886,7 @@
    "assistant 527 1ecd938df1b3b6b6",
    "user 274 b612e074a35fd1d7",
    "assistant 527 f49b4adfc4769c52",
-   "user 7008 1ad31c9317fe9a92",
+   "user 7210 95535d23cbac79bc",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
    "user 66 529a8d0558639b36"
@@ -893,7 +898,7 @@
    "user 3355 07a45383b5c923c4",
    "user 105 38f1935c8ddd4a5e",
    "assistant 527 f49b4adfc4769c52",
-   "user 7008 1ad31c9317fe9a92",
+   "user 7210 95535d23cbac79bc",
    "user 36 c7b1080b992ed791",
    "user 66 529a8d0558639b36"
   ],
@@ -904,12 +909,12 @@
    "user 3355 07a45383b5c923c4",
    "user 105 38f1935c8ddd4a5e",
    "assistant 527 f49b4adfc4769c52",
-   "user 7008 1ad31c9317fe9a92",
+   "user 7210 95535d23cbac79bc",
    "user 36 c7b1080b992ed791",
    "user 66 529a8d0558639b36"
   ],
   "short rules, out of a fight, loose window": [
-   "system 14803 d18445cc7c68366f",
+   "system 14729 c1e92092d092ec89",
    "user 5172 3b04e2dae3ff2da0",
    "user 8620 c8354cd785ef4454",
    "user 268 e41dc7d0a9b684e2",
@@ -962,11 +967,11 @@
    "assistant 527 f49b4adfc4769c52",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
-   "user 57 b7e937de88bda0e0",
+   "user 259 512ae07a5aa23b14",
    "user 66 529a8d0558639b36"
   ],
   "short rules, out of a fight, middle window": [
-   "system 14803 d18445cc7c68366f",
+   "system 14729 c1e92092d092ec89",
    "user 5172 3b04e2dae3ff2da0",
    "user 8620 c8354cd785ef4454",
    "user 268 e41dc7d0a9b684e2",
@@ -1019,11 +1024,11 @@
    "assistant 527 f49b4adfc4769c52",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
-   "user 57 b7e937de88bda0e0",
+   "user 259 512ae07a5aa23b14",
    "user 66 529a8d0558639b36"
   ],
   "short rules, out of a fight, tight window": [
-   "system 14803 d18445cc7c68366f",
+   "system 14729 c1e92092d092ec89",
    "user 5172 3b04e2dae3ff2da0",
    "user 8620 c8354cd785ef4454",
    "user 105 0ddcbd47520a8ff7",
@@ -1059,11 +1064,11 @@
    "assistant 527 f49b4adfc4769c52",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
-   "user 57 b7e937de88bda0e0",
+   "user 259 512ae07a5aa23b14",
    "user 66 529a8d0558639b36"
   ],
   "short rules, in a fight, loose window": [
-   "system 14333 00edabfa35fe511e",
+   "system 14260 732311573fffb93e",
    "user 2743 dca32c7a8934a39e",
    "user 4403 fbb277e20654534c",
    "user 3355 07a45383b5c923c4",
@@ -1115,13 +1120,13 @@
    "assistant 527 1ecd938df1b3b6b6",
    "user 274 b612e074a35fd1d7",
    "assistant 527 f49b4adfc4769c52",
-   "user 6991 98fbd903acc17cdf",
+   "user 7193 4e57dd7284a579f2",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
    "user 66 529a8d0558639b36"
   ],
   "short rules, in a fight, middle window": [
-   "system 14333 00edabfa35fe511e",
+   "system 14260 732311573fffb93e",
    "user 2743 dca32c7a8934a39e",
    "user 4403 fbb277e20654534c",
    "user 3355 07a45383b5c923c4",
@@ -1173,13 +1178,13 @@
    "assistant 527 1ecd938df1b3b6b6",
    "user 274 b612e074a35fd1d7",
    "assistant 527 f49b4adfc4769c52",
-   "user 6991 98fbd903acc17cdf",
+   "user 7193 4e57dd7284a579f2",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
    "user 66 529a8d0558639b36"
   ],
   "short rules, in a fight, tight window": [
-   "system 14333 00edabfa35fe511e",
+   "system 14260 732311573fffb93e",
    "user 2743 dca32c7a8934a39e",
    "user 4403 fbb277e20654534c",
    "user 3355 07a45383b5c923c4",
@@ -1200,7 +1205,7 @@
    "assistant 527 1ecd938df1b3b6b6",
    "user 274 b612e074a35fd1d7",
    "assistant 527 f49b4adfc4769c52",
-   "user 6991 98fbd903acc17cdf",
+   "user 7193 4e57dd7284a579f2",
    "user 54 b3a436793c55ed76",
    "user 36 c7b1080b992ed791",
    "user 66 529a8d0558639b36"

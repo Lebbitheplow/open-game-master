@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { fightOverRefusal } from "@/lib/dm/cast-foes-scene";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, getEnemy, setEnemyRevealed, type EncounterEnemy } from "@/lib/db/encounters";
 import { publishEncounter, resolveEnemyRef, unknownEnemyRef } from "@/lib/dm/enemy-damage";
@@ -51,7 +52,7 @@ export function disguiseNote(campaign: Pick<Campaign, "genre">, enemy: Encounter
 export function handleRevealEnemy(campaign: Campaign, rawArguments: string): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: reveal_enemy works only in a fight.", retry: true };
+    return fightOverRefusal(campaign.id) ?? { error: "No active encounter: reveal_enemy works only in a fight.", retry: true };
   }
   let args: z.infer<typeof revealEnemyArgsSchema>;
   try {

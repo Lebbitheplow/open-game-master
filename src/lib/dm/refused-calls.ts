@@ -10,7 +10,7 @@ import { refusedLastTurnNote } from "@/lib/dm/refused-calls-logic";
 import type { TurnCall } from "@/lib/dm/intent-logic";
 import { publishEphemeral } from "@/lib/events";
 
-const REFUSED_LAST_TURN = "Refused last turn";
+export const REFUSED_LAST_TURN = "Refused last turn";
 
 function isRefusedNote(subject: string): boolean {
   return subject === normalizeSubject(REFUSED_LAST_TURN);

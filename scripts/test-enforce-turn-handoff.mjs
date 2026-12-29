@@ -491,6 +491,9 @@ await test("A fight the DM turn itself opens: the line that tells its first char
     // The goblin's initiative, then Avery's and Kara's.
     world.dice(3, 20, 5);
     const text = `A goblin breaks from the tree line, blade out${language === "english" ? "" : " again"}. Avery is quickest. It is your turn. What do you do?`;
+    // In another language the words that set the fight off are read first, for
+    // the deed its opening keeps (kept-deeds.ts).
+    if (language !== "english") model.words([{ acts: false, holds: false }]);
     const message = await playerTurn(
       `I watch the tree line, seeing if they are approaching or running away (${language}).`,
       [reply({ calls: [call("start_encounter", { enemies: [{ monster: "goblin", count: 1 }], summary: "A goblin at the tree line" })] }), reply({ text })],

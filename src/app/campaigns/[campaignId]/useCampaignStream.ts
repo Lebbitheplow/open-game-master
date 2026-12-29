@@ -1020,6 +1020,7 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
         case "world_updated":
         case "records_changed":
         case "party_atlas_updated":
+        case "party_web_updated":
           next.worldVersion = state.worldVersion + 1;
           return next;
         case "lore_updated":
@@ -1578,6 +1579,7 @@ const EPHEMERAL_EVENTS = [
   // The maps shown to the party changed. Contentless, to every seat: the
   // party's Atlas in the Map tab asks for its own view.
   "party_atlas_updated",
+  "party_web_updated",
   // Lore the table reads changed (a secret revealed to the party).
   // Contentless, to every seat: each lore list asks for its own view.
   "lore_updated",
@@ -1667,11 +1669,23 @@ export function refreshesEncounter(eventType: string, enemyNumbers: boolean): bo
 // the caps come from the seats (src/lib/dm/viewer.ts viewerCaps) and only
 // the snapshot route works them out per seat, so the seat that gains the
 // DM's tools and the seat that loses them both read it again (audit WA-11).
-export function reloadsSnapshot(eventType: string, payload: unknown): boolean {
+// So does the lead of an AI-run table whose "play unspoiled" switch moved
+// (issue 1688): the settings ride campaign_updated to every seat, and the
+// lead's caps, cast, places and rolls are a different answer on each side
+// of it. Told by the seat's own caps, so no other seat reloads.
+export function reloadsSnapshot(eventType: string, payload: unknown, caps?: Pick<ViewerCaps, "role" | "steersStory" | "secretStory">): boolean {
   if (eventType === "campaign_rewound" || eventType === "prep_imported" || eventType === "dm_seat_changed" || eventType === "names_rewritten") {
     return true;
   }
-  return eventType === "campaign_updated" && typeof (payload as { leadUserId?: unknown } | null)?.leadUserId === "string";
+  if (eventType !== "campaign_updated") {
+    return false;
+  }
+  const sent = payload as { leadUserId?: unknown; gameSettings?: { playUnspoiled?: unknown } } | null;
+  if (typeof sent?.leadUserId === "string") {
+    return true;
+  }
+  const unspoiled = sent?.gameSettings?.playUnspoiled;
+  return typeof unspoiled === "boolean" && caps?.role === "lead" && caps.steersStory && caps.secretStory === unspoiled;
 }
 
 // `tableView`: the TV's board (table/page.tsx), the table's view whoever's
@@ -2088,7 +2102,7 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
           }
           // A rewind, imported prep (a dozen tables at once), or a change in
           // who holds authority: everything again from the snapshot endpoint.
-          if (reloadsSnapshot(eventType, payload)) {
+          if (reloadsSnapshot(eventType, payload, capsRef.current)) {
             resync();
           }
           if (eventType === "side_activity") {

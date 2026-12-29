@@ -137,7 +137,7 @@ export const actionTools: ToolDef[] = [
           skill: { type: "string", description: "Search: perception (the default) or investigation. Improvise: the character's skill." },
           ability: { type: "string", enum: [...ABILITIES], description: "Improvise: an ability instead of a skill. Escape from manacles: dex slips, str breaks." },
           contestSkill: { type: "string", description: "Improvise: the creature's opposing skill or ability, if unusual." },
-          difficulty: { type: "string", enum: [...DIFFICULTY_TIERS], description: "Improvise: the DC; needed with no creature." },
+          difficulty: { type: "string", enum: [...DIFFICULTY_TIERS], description: "Improvise, search: the DC; needed with no creature." },
           condition: { type: "string", enum: [...IMPROVISED_CONDITIONS], description: "Improvise: what a win does to the creature." },
           damage: { type: "string", enum: [...IMPROVISED_DAMAGE], description: "Improvise: a win's damage, with damageType: 1d10 a falling shelf, 4d10 a cave-in." },
           damageType: { type: "string" },
@@ -614,7 +614,7 @@ export function handleTakeAction(
       if (skill !== "perception" && skill !== "investigation") {
         return { error: `Search is a Perception or an Investigation check, not ${skill}. Nothing was spent.`, retry: true };
       }
-      return searchAction(campaign, turn, sheet, skill, { spend: () => spend() });
+      return searchAction(campaign, turn, sheet, skill, { spend: () => spend() }, { difficulty: args.difficulty, reason: args.reason });
     }
     case "use_object":
       // Manacles put on, opened or picked (manacles.ts), a lever or a wheel of

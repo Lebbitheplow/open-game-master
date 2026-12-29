@@ -241,6 +241,13 @@ await test("the reader's reply is held to the people asked about and to words re
   );
   assert.deepEqual(reading.clashes, [{ name: "Rugo", quote: "afferra l'ascia", problem: "he is bound" }]);
   assert.deepEqual(reading.unrecorded, [{ name: "Rugo", change: "wounded" }]);
+  // Full arc run 2026-12-28, #36: nothing contradicts a record that says only
+  // "free, on their feet", and a foe of the running fight is the fight's.
+  const curator = [{ name: "The Curator", aliases: [], record: "" }];
+  const sat = "The Curator sits down on the step, wounded.";
+  const found = JSON.stringify({ clashes: [{ name: "The Curator", quote: "sits down on the step", problem: "she is on her feet" }], unrecorded: [{ name: "The Curator", change: "wounded" }] });
+  assert.deepEqual(guard.parseStateReading(found, sat, curator), { clashes: [], unrecorded: [{ name: "The Curator", change: "wounded" }] });
+  assert.deepEqual(guard.parseStateReading(found, sat, curator, ["The Curator Ascendant"]), { clashes: [], unrecorded: [] });
   assert.equal(guard.parseStateReading("no json", narration, people), null);
   assert.equal(guard.parseStateReading('{"clashes":[]}', narration, people), null);
   assert.match(guard.stateGuardPrompt({ clashes: [], unrecorded: [{ name: "Rugo", change: "taken prisoner" }] }), /Call npc_state[\s\S]*Your narration stands/);

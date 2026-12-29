@@ -82,6 +82,8 @@ export async function startServer({ tree, dbPath, key, port, log }) {
     // And of steady nerve (src/lib/dm/morale.ts): a scenario scripts what each
     // enemy does next, which a creature that broke and ran would not do.
     ENEMY_MORALE: "steady",
+    // And nights nothing breaks into (src/lib/dm/world-tick.ts).
+    TIMESKIP_ENCOUNTERS: process.env.TIMESKIP_ENCOUNTERS ?? "none",
     // Nor this machine's .env.server (its models, utility models and keys):
     // an empty value above falls back to that file, so OPENAI_API_KEY ""
     // could not keep a key out. The server reads no file at all.
@@ -121,14 +123,29 @@ export async function startServer({ tree, dbPath, key, port, log }) {
 // through its story settings (customBaseUrl). While `hold()` is on, a call
 // waits unanswered until `release()`, which is how a scenario looks at a
 // table in the middle of the GM's reply; `asked` counts the calls, so a
-// scenario can also say that no turn began.
-export async function standInNarrator({ passage = "The goblin shifts its grip on the knife and watches for an opening." } = {}) {
+// scenario can also say that no turn began. `opens`: one tool call it makes
+// first, { name, arguments }, the first time a turn offers it that tool.
+export async function standInNarrator({ passage = "The goblin shifts its grip on the knife and watches for an opening.", opens = null } = {}) {
   const port = await freePort();
   const state = { asked: 0 };
   const waiting = new Set();
   let holding = false;
-  const answer = (res, stream) => {
+  let toOpen = opens;
+  const answer = (res, stream, call = null) => {
     if (res.destroyed) return;
+    if (call) {
+      const toolCall = { id: "call_stand_in", type: "function", function: { name: call.name, arguments: JSON.stringify(call.arguments) } };
+      if (stream) {
+        res.writeHead(200, { "Content-Type": "text/event-stream" });
+        res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: { tool_calls: [{ index: 0, ...toolCall }] }, finish_reason: null }] })}\n\n`);
+        res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: "tool_calls" }] })}\n\n`);
+        res.end("data: [DONE]\n\n");
+        return;
+      }
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ choices: [{ index: 0, message: { role: "assistant", content: "", tool_calls: [toolCall] }, finish_reason: "tool_calls" }] }));
+      return;
+    }
     if (stream) {
       res.writeHead(200, { "Content-Type": "text/event-stream" });
       res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: passage }, finish_reason: null }] })}\n\n`);
@@ -148,19 +165,25 @@ export async function standInNarrator({ passage = "The goblin shifts its grip on
         return;
       }
       let stream = false;
+      let call = null;
       try {
-        stream = Boolean(JSON.parse(Buffer.concat(chunks).toString("utf8")).stream);
+        const body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+        stream = Boolean(body.stream);
+        if (toOpen && body.tools?.some((tool) => tool.function?.name === toOpen.name)) {
+          call = toOpen;
+          toOpen = null;
+        }
       } catch {
         // A body that is no JSON gets the plain answer.
       }
       state.asked += 1;
-      if (!holding) {
-        answer(res, stream);
+      if (!holding || call) {
+        answer(res, stream, call);
         return;
       }
-      const call = { res, stream };
-      waiting.add(call);
-      res.on("close", () => waiting.delete(call));
+      const held = { res, stream };
+      waiting.add(held);
+      res.on("close", () => waiting.delete(held));
     });
   });
   await new Promise((resolve) => server.listen(port, "127.0.0.1", resolve));

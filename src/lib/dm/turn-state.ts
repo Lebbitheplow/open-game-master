@@ -23,6 +23,7 @@ import { peakImportanceByChapter } from "@/lib/db/scene-chunks";
 import { listMessagesPage, listRecentMessages, toldMessages, type CampaignMessage } from "@/lib/db/messages";
 import { storyRouteKey } from "@/lib/dm/model";
 import { planningCalibration } from "@/lib/dm/token-calibration";
+import { notedOn } from "@/lib/dm/fact-age";
 import { fightNoteAnswered } from "@/lib/dm/fight-told";
 import { arrivalNoteAnswered } from "@/lib/dm/arrival-told";
 import { textKey } from "@/lib/language/text-logic";
@@ -32,7 +33,9 @@ import { intentLinesForPrompt } from "@/lib/dm/departure";
 import { elsewhereBySheet, sceneHistory, splitBlocksFor } from "@/lib/dm/party-split";
 import { agendaLinesForPrompt } from "@/lib/dm/companion-agenda";
 import { pactLinesForPrompt } from "@/lib/dm/pacts";
-import { buildDmMessages, type DmEncounterState, type DmGameState } from "@/lib/dm/prompt";
+import { buildDmMessages, buildGameStateBlock, type DmEncounterState, type DmGameState } from "@/lib/dm/prompt";
+import { keptStateOf, noteStateBuiltAhead } from "@/lib/dm/kept-state";
+import { CHANGES_AHEAD_TOKENS, type KeptState, type StateSections } from "@/lib/dm/kept-state-logic";
 import { listRecentWhispersForPrompt } from "@/lib/db/dm-whispers";
 import { listChapters } from "@/lib/db/chapters";
 import { listDmPrepNotes, listPublicCampaignNotes } from "@/lib/db/notes";
@@ -82,6 +85,9 @@ export type TurnSaid = {
   // its prompt carries none of the storyteller's own secrets.
   oocOnly: boolean;
   toolTokens: number;
+  // How much may have changed before the state is written afresh rather than
+  // told as changes (kept-state-logic.ts).
+  changesTokens: number;
   // The house rules and lore picked against the table's last lines, and the
   // ones that ride whatever is said (context-retrieval.ts `standing`).
   retrieval: TurnRetrieval;
@@ -165,8 +171,13 @@ export function turnPromptState(campaign: Campaign, history: CampaignMessage[], 
   const standingWorld = readAhead ? worldOf([]) : null;
   const standingLanguages = readAhead ? languagesFor("") : null;
   const split = splitBlocksFor(campaign, context.sheets, currentLocation?.name ?? "", history);
+  // What the narrator last read of this state (kept-state.ts). An answer the
+  // whole table reads stands on it only when it holds nothing such an answer
+  // is built without.
+  const kept = readAhead && !said.ruleContext ? keptStateOf(campaignId) : null;
   return {
     campaign,
+    keptState: kept && (!oocOnly || kept.forTable) ? { state: kept, changesTokens: said.changesTokens } : null,
     factCue: said.factCue,
     ruleContext: said.ruleContext,
     steadyRules: said.steadyRules,
@@ -307,6 +318,11 @@ export function turnPromptState(campaign: Campaign, history: CampaignMessage[], 
         fact: fact.fact,
         pinned: fact.pinned,
         knownBy: fact.knownBy,
+        ...(fact.source === "simulation" ? { offScreen: true } : {}),
+        ...notedOn(campaign, fact),
+        // The notes a turn leaves for the next (refused-calls.ts, left-out.ts,
+        // item-claims.ts and their kind) are filed this one way.
+        passing: fact.category === "party" && fact.knownBy === "dm" && fact.source === "manual" && !fact.pinned,
       })),
     directorNotes: said.directorNotes,
     conversation: said.conversation,
@@ -355,6 +371,25 @@ export function turnPromptState(campaign: Campaign, history: CampaignMessage[], 
   };
 }
 
+// The state a prompt was built on, for the table's next prompts to stand on:
+// the one it stood on itself, or the one it wrote afresh. Null for a prompt
+// nothing is sent ahead of.
+export function stateToKeep(campaign: Campaign, history: CampaignMessage[], context: TurnContext, said: TurnSaid, built: DmGameState): KeptState | null {
+  const read = built.stateRead;
+  if (!read) {
+    return null;
+  }
+  if (built.keptState && read === built.keptState.state) {
+    return built.keptState.state;
+  }
+  // The same table as an out-of-character answer is told it: where the two
+  // read alike, nothing in this one is the storyteller's or one player's own.
+  const told = turnPromptState(campaign, history, context, { ...said, oocOnly: true });
+  buildGameStateBlock(told);
+  const alike = (ours: StateSections, theirs: StateSections | undefined) => ours.length === theirs?.length && ours.every((section, index) => section === theirs[index]);
+  return { ...read, forTable: alike(read.standing, told.stateParts?.standing) && alike(read.moment, told.stateParts?.moment) };
+}
+
 // The next turn's messages up to the lines told after the transcript, as the
 // table stands now that a turn has ended (src/lib/dm/turn-ahead.ts). Null
 // when they cannot be known: no turn has run since the app started, the
@@ -393,8 +428,9 @@ export async function nextTurnPrefix(campaignId: string, rules: string): Promise
   const history = sceneHistory(campaign, listRecentMessages(campaignId, 400));
   const regionalAway = regionalFactsAway(campaign);
   const context = loadContext(campaign);
-  const state = turnPromptState(campaign, history, context, {
+  const said: TurnSaid = {
     oocOnly: false,
+    changesTokens: CHANGES_AHEAD_TOKENS,
     toolTokens,
     retrieval,
     standingRetrieval: retrieval,
@@ -408,7 +444,8 @@ export async function nextTurnPrefix(campaignId: string, rules: string): Promise
     directorNotes: [],
     pendingPlayerWhispers: [],
     leavingNotes: [],
-  });
+  };
+  const state = turnPromptState(campaign, history, context, said);
   const messages = buildDmMessages(state, toldMessages(history));
   const end = state.contextTrace?.shape?.historyEnd ?? -1;
   const after = messages[end]?.content;
@@ -416,5 +453,6 @@ export async function nextTurnPrefix(campaignId: string, rules: string): Promise
   if (messages[0]?.content !== rules || !follows) {
     return null;
   }
+  noteStateBuiltAhead(campaignId, stateToKeep(campaign, history, context, said, state));
   return messages.slice(0, end);
 }

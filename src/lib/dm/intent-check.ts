@@ -22,14 +22,14 @@ import { rerollsFailedSave, standingForReroll } from "@/lib/dm/save-reroll-logic
 import { listOpenPendingRolls } from "@/lib/db/dm-turns";
 import { attackCardWaitsLine, attackRollWithPlayer } from "@/lib/dm/open-roll-logic";
 import { landingGivesWay } from "@/lib/dm/pet-spared";
-import { reactionRefusal } from "@/lib/dm/reaction-gate";
+import { lostToFormRefusal, reactionRefusal } from "@/lib/dm/reaction-gate";
 import { spendsNoReaction } from "@/lib/dm/reaction-kinds";
 import { reactsForAnother, timingOfUseReaction } from "@/lib/dm/reaction-tools";
 import { listSheets } from "@/lib/db/sheets";
 import { withHitAim } from "@/lib/dm/last-hit";
 import { freshBudget, spendAction } from "@/lib/dm/action-budget";
 import { castSpell } from "@/lib/dm/cast-guard";
-import { directCardCalls, isStoredCast, type MessageIntent } from "@/lib/dm/intent-logic";
+import { directCardCalls, isFlurryAt, isStoredCast, type MessageIntent } from "@/lib/dm/intent-logic";
 import { directContextFor } from "@/lib/dm/direct-context";
 import { spellReachProblem } from "@/lib/dm/cast-reach";
 import { factsAsCast } from "@/lib/dm/mt-srd-metamagic";
@@ -54,7 +54,8 @@ import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { holdsFeature } from "@/lib/srd/feature-names";
 import { tilesBetween } from "@/lib/dm/attack-spatial";
 import { checkPcAttackRange } from "@/lib/dm/map-tools";
-import { buildAttackProfile } from "@/lib/dm/pc-attack-profile";
+import { resolveAttackWeapon } from "@/lib/dm/attack-logic";
+import { buildAttackProfile, notCarriedLine } from "@/lib/dm/pc-attack-profile";
 
 const NO_HOOKS = { record: () => {}, publish: () => {} };
 
@@ -70,7 +71,9 @@ const NO_HOOKS = { record: () => {}, publish: () => {} };
 // and a ranger whose Distant Strike carries them to the foe, are the tool's
 // to work out.
 function outOfReach(campaign: Campaign, encounter: ReturnType<typeof getActiveEncounter>, sheet: CharacterSheet, intent: MessageIntent): string | null {
-  if (intent.card !== "attack" || intent.targetKind !== "enemy" || !intent.targetId || !encounter?.orderReady || !ownTurnOf(encounter, sheet.id)) {
+  // A Flurry of Blows card strikes unarmed, as the Unarmed strike card does.
+  const flurry = isFlurryAt(intent);
+  if ((intent.card !== "attack" && !flurry) || intent.targetKind !== "enemy" || !intent.targetId || !encounter?.orderReady || !ownTurnOf(encounter, sheet.id)) {
     return null;
   }
   if (holdsFeature(sheet, "Distant Strike")) {
@@ -83,7 +86,7 @@ function outOfReach(campaign: Campaign, encounter: ReturnType<typeof getActiveEn
   const built = buildAttackProfile(
     campaign.id,
     sheet,
-    { ...(intent.attack ?? {}), ...(intent.weapon ? { weapon: intent.weapon } : {}), ...(intent.offHand ? { offHand: true } : {}), ...(intent.item ? { ammo: intent.item } : {}) },
+    { ...(intent.attack ?? {}), ...(intent.weapon ? { weapon: intent.weapon } : flurry ? { weapon: "unarmed strike" } : {}), ...(intent.offHand ? { offHand: true } : {}), ...(intent.item ? { ammo: intent.item } : {}) },
     { apart: tilesBetween(encounter.id, sheet.id, found.id), ownTurn: true },
   );
   if ("error" in built || built.conjured) {
@@ -99,6 +102,25 @@ function outOfReach(campaign: Campaign, encounter: ReturnType<typeof getActiveEn
       longRangeTiles: profile.longRangeTiles,
     })?.error ?? null
   );
+}
+
+// An attack card for a weapon its hero does not carry, in or out of a fight:
+// the tool refuses it, but only once the GM's turn has read the card, and
+// twice in one fight a quarterstaff nobody owned cost a whole turn of the
+// model to be told so (arc run 2026-12-28, #92). Asked before it is posted,
+// the player reads what they do carry and still holds the card.
+function weaponMissing(campaign: Campaign, sheet: CharacterSheet, intent: MessageIntent): string | null {
+  if (intent.card !== "attack" || !intent.weapon) {
+    return null;
+  }
+  const { weapon } = intent;
+  if (resolveAttackWeapon(sheet.equipment, sheet.proficiencies.weapons, weapon).carried !== false) {
+    return null;
+  }
+  // Not among their things, it may still be theirs to swing: a form's claws,
+  // a conjured blade, a weapon a condition grants.
+  const built = buildAttackProfile(campaign.id, sheet, { ...(intent.attack ?? {}), weapon, ...(intent.offHand ? { offHand: true } : {}) });
+  return "error" in built ? notCarriedLine(sheet, weapon) : null;
 }
 
 // A spell card aimed at one foe the spell cannot reach from where its caster
@@ -276,6 +298,10 @@ export function intentRefusal(
   // its card answers: one that answers the blow that dropped them, or is
   // taken as they drop (Necrotic Husk, Stone's Endurance), is open to a hero
   // at 0, where a bare canAct refused every card a fallen hero's Hand offers.
+  const formLost = intent.card === "reaction" ? lostToFormRefusal(sheet, intent.feature ?? "The reaction") : null;
+  if (formLost) {
+    return formLost.error;
+  }
   // Lucky is no reaction (reaction-kinds.ts spendsNoReaction): use_reaction
   // judges it alone, and its card stays open after the reaction is spent.
   const noReaction = intent.card === "reaction" && spendsNoReaction(intent.feature ?? "");
@@ -306,6 +332,10 @@ export function intentRefusal(
     const waiting = swings && encounter && ownTurnOf(encounter, sheet.id) ? attackRollWithPlayer(listOpenPendingRolls(campaign.id), sheet.id, fightNow(encounter)) : null;
     if (waiting) {
       return attackCardWaitsLine(waiting);
+    }
+    const missing = weaponMissing(campaign, sheet, intent);
+    if (missing) {
+      return missing;
     }
     const far = outOfReach(campaign, encounter, sheet, intent);
     if (far) {

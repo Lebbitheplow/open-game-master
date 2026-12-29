@@ -107,7 +107,6 @@ const MAPS: EngineLine[] = [
   "That file has walls millions of tiles away from its map, so it is not a drawing this import can read.",
   "That file has far more wall geometry than a map this size can hold.",
   "That map has no wall geometry, so there would be nothing to stop anyone.",
-  "The walls in that file do not enclose anything, so every tile reads as open air. Import the picture as a backdrop and paint the walls onto it.",
   "Nothing in that map is standable once its walls are laid down.",
   "That file has no rooms in it, so it is not a One Page Dungeon export.",
   "That dungeon is {width} by {height} tiles, too small to stand in.",

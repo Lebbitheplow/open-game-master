@@ -300,10 +300,18 @@ await test("pc_attack: a maneuver is one the sheet picked, by its whole name; a 
     kit.place(enemy.id, 5, 5);
     kit.place(master.id, 6, 5);
     kit.place(druid.id, 5, 6);
-    for (const maneuver of ["Trip", "Sgambetto", "Croc-en-jambe", "Derribo", "Attack", "Riposte"]) {
+    for (const maneuver of ["Trip", "Sgambetto", "Croc-en-jambe", "Derribo", "Attack"]) {
       kit.giveTurn(master.id);
       refused(await world.invoke("pc_attack", { characterId: master.id, enemyId: enemy.id, weapon: "Longsword", maneuver }), "Trip Attack");
     }
+    // One the rules have and they never learned is no question of which was
+    // meant: the attack is made without it, and the answer names theirs.
+    kit.giveTurn(master.id);
+    world.dice(15, 4);
+    const without = await world.invoke("pc_attack", { characterId: master.id, enemyId: enemy.id, weapon: "Longsword", maneuver: "Riposte" });
+    world.clearDice();
+    accepted(without);
+    assert.match(without.result.leftOut, /has no maneuver "Riposte" \(theirs: .*Trip Attack/);
     kit.giveTurn(master.id);
     world.dice(15, 4, 5, 20);
     accepted(await world.invoke("pc_attack", { characterId: master.id, enemyId: enemy.id, weapon: "Longsword", maneuver: "trip-attack" }));
@@ -426,7 +434,7 @@ await test("teleport_token and pc_attack: a token or a natural weapon is the who
   await kit.endFight();
 });
 
-await test("open_shop: a name that holds a shop standing here, or that its name holds, is refused naming it, at every table; its whole name reopens it, and a name of its own opens a new shop.", async () => {
+await test("open_shop: a part of the name of a shop standing here is refused naming it, at every table; its whole name reopens it, with or without the article, and a name of its own opens a new shop.", async () => {
   for (const [language, place, shop, part, longer, other] of [
     ["italian", "Pietrafonda", "Bottega di Marla", "Marla", "La Bottega di Marla", "Fucina del Nano"],
     ["french", "Roche-Grise", "Échoppe de Marla", "Marla", "L'Échoppe de Marla", "Forge du Nain"],
@@ -437,12 +445,12 @@ await test("open_shop: a name that holds a shop standing here, or that its name 
     updateGameSettings(world.campaignId, { tableLanguage: language });
     upsertCurrentLocation({ campaignId: world.campaignId, name: place });
     accepted(await world.invoke("open_shop", { name: shop, kind: "general", size: "village" }));
-    for (const name of [part, longer]) {
-      refused(await world.invoke("open_shop", { name, kind: "general", size: "village" }), shop, "Nothing was opened");
+    refused(await world.invoke("open_shop", { name: part, kind: "general", size: "village" }), shop, "Nothing was opened");
+    for (const name of [shop.toUpperCase(), longer]) {
+      const again = await world.invoke("open_shop", { name, kind: "general", size: "village" });
+      accepted(again);
+      assert.deepEqual([again.result?.reopened, again.result?.shop], [true, shop], `${language}: "${name}" did not reopen ${shop}`);
     }
-    const again = await world.invoke("open_shop", { name: shop.toUpperCase(), kind: "general", size: "village" });
-    accepted(again);
-    assert.equal(again.result?.reopened, true, `${language}: the whole name did not reopen ${shop}`);
     accepted(await world.invoke("open_shop", { name: other, kind: "smith", size: "village" }));
   }
   updateGameSettings(world.campaignId, { tableLanguage: "english" });

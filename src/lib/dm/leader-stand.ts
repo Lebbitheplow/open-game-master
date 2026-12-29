@@ -6,6 +6,7 @@ import { enemyFootprint, footprintIndexes, spaceRefusal } from "@/lib/battlemap/
 import { listTokens, placeToken, type BattleMap } from "@/lib/db/battle-maps";
 import { listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { foeRows } from "@/lib/dm/combatant";
+import { sideLeadWays } from "@/lib/dm/lead-ways";
 import { leaderOf } from "@/lib/dm/morale-logic";
 import { leaderStands, standLeader } from "@/lib/dm/leader-stand-logic";
 
@@ -39,7 +40,7 @@ export function leaderStoodSpots<Spot extends XY>(
   return standLeader(
     spots,
     leaderIndex,
-    leaderStands({ kind: normalizeCreatureType(leader.stats.type) }),
+    sideLeadWays(encounter, side).stands ?? leaderStands({ kind: normalizeCreatureType(leader.stats.type) }),
     party,
     tokened.map((enemy) => led.has(enemy.id) && (!sized || enemyFootprint(enemy) === space)),
   );
@@ -94,7 +95,7 @@ export function restandLeader(encounter: Pick<Encounter, "id" | "sides">, map: B
   const placed = standLeader(
     spots,
     at,
-    leaderStands({ kind: normalizeCreatureType(leader.stats.type) }),
+    sideLeadWays(encounter, [...side.values()]).stands ?? leaderStands({ kind: normalizeCreatureType(leader.stats.type) }),
     tokens.filter((token) => token.kind === "pc"),
     held.map((entry) => !fixed.has(entry.enemy.id) && fits(entry)),
   );

@@ -101,6 +101,35 @@ await test("the library endpoint lists every take and counts the layers", async 
   assert.ok(json.credits.some((credit) => credit.file === "battle-2.mp3" && credit.author === "Made here"));
 });
 
+// #1685: a table that swapped its Night for a song heard it under the scene's
+// music. The server says which room files are music, by their bytes: the
+// manifest and the lock go on naming the recording that was there.
+await test("a room file of the table's own is told apart from the shipped recording", async () => {
+  as(player);
+  const shipped = (file) => fs.readFileSync(new URL(`../public/ambience/${file}`, import.meta.url));
+  const put = (file, bytes) => fs.writeFileSync(path.join(dir, "public", "ambience", file), bytes);
+  const tunes = async () => {
+    const { json } = await call(libraryRoute, "GET");
+    return Object.values(json.tracks).flat().filter((take) => take.tune).map((take) => path.basename(take.url)).sort();
+  };
+  assert.deepEqual(await tunes(), ["tavern.mp3"], "a song under a room's name; music and stings are never marked");
+  put("night.opus", shipped("night.opus"));
+  put("cave.opus", shipped("cave.opus"));
+  put("rain-2.ogg", "x");
+  put("rain-3.ogg", "x");
+  writeLock({ ...readLock(), "rain-2.ogg": { title: "More rain", origin: "fetched" }, "rain-3.ogg": { title: "A pinned song", origin: "local" } });
+  rebuildManifest();
+  assert.deepEqual(await tunes(), ["cave.opus", "rain-3.ogg", "tavern.mp3"], "the shipped cave is music, the shipped night an owl, a fetched take room tone");
+  put("night.opus", "a song dropped over the owl");
+  assert.deepEqual(await tunes(), ["cave.opus", "night.opus", "rain-3.ogg", "tavern.mp3"], "seen without a rescan");
+  for (const file of ["night.opus", "cave.opus", "rain-2.ogg", "rain-3.ogg"]) fs.rmSync(path.join(dir, "public", "ambience", file));
+  const lock = readLock();
+  delete lock["rain-2.ogg"];
+  delete lock["rain-3.ogg"];
+  writeLock(lock);
+  rebuildManifest();
+});
+
 await test("the lead of an AI table sets the room and the music from the panel", async () => {
   as(lead);
   const set = await call(ambienceRoute, "POST", { bed: "tavern", music: "battle" }, { campaignId });

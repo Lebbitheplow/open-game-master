@@ -10,6 +10,7 @@ import {
   type QuestObjective,
   type QuestStatus,
 } from "@/lib/dm/quest-logic";
+import { normalizeReward, PAID_BEFORE, type QuestReward } from "@/lib/dm/quest-reward-logic";
 
 // Quest storage (docs/vtt-parity-implementation-plan.md section 5.7). The
 // arc's sub-arcs are mirrored in here as source "arc" rows so the DM can
@@ -24,6 +25,7 @@ type QuestRow = {
   source: string;
   source_ref: string;
   visibility: string;
+  reward_json: string;
   created_at: string;
   updated_at: string;
 };
@@ -51,6 +53,7 @@ function mapQuest(row: QuestRow): Quest {
     source: row.source === "arc" ? "arc" : "dm",
     sourceRef: row.source_ref ?? "",
     visibility: row.visibility === "dm" ? "dm" : "party",
+    reward: row.reward_json ? normalizeReward(parseJson<unknown>(row.reward_json, null)) : null,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -76,13 +79,14 @@ export function insertQuest(input: {
   source?: "arc" | "dm";
   sourceRef?: string;
   visibility?: "party" | "dm";
+  reward?: QuestReward | null;
 }): Quest {
   const id = crypto.randomUUID();
   const now = nowIso();
   getDatabase()
     .prepare(
-      `INSERT INTO quests (id, campaign_id, title, status, objectives_json, source, source_ref, visibility, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO quests (id, campaign_id, title, status, objectives_json, source, source_ref, visibility, reward_json, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .run(
       id,
@@ -93,6 +97,7 @@ export function insertQuest(input: {
       input.source === "arc" ? "arc" : "dm",
       input.sourceRef ?? "",
       input.visibility === "dm" ? "dm" : "party",
+      input.reward ? JSON.stringify(input.reward) : "",
       now,
       now,
     );
@@ -101,7 +106,7 @@ export function insertQuest(input: {
 
 export function updateQuest(
   questId: string,
-  patch: { title?: string; status?: QuestStatus; objectives?: QuestObjective[]; visibility?: "party" | "dm" },
+  patch: { title?: string; status?: QuestStatus; objectives?: QuestObjective[]; visibility?: "party" | "dm"; reward?: QuestReward },
 ): Quest | null {
   const row = getDatabase().prepare(`SELECT * FROM quests WHERE id = ?`).get(questId) as QuestRow | undefined;
   if (!row) {
@@ -109,7 +114,7 @@ export function updateQuest(
   }
   const quest = mapQuest(row);
   getDatabase()
-    .prepare(`UPDATE quests SET title = ?, status = ?, objectives_json = ?, visibility = ?, updated_at = ? WHERE id = ?`)
+    .prepare(`UPDATE quests SET title = ?, status = ?, objectives_json = ?, visibility = ?, reward_json = ?, updated_at = ? WHERE id = ?`)
     .run(
       (patch.title ?? quest.title).trim().slice(0, QUEST_TITLE_MAX) || quest.title,
       normalizeQuestStatus(patch.status ?? quest.status),
@@ -117,6 +122,7 @@ export function updateQuest(
       // a done quest reads with (mapQuest).
       JSON.stringify(patch.objectives ?? storedObjectives(row)),
       patch.visibility ?? quest.visibility,
+      patch.reward ? JSON.stringify(patch.reward) : row.reward_json,
       nowIso(),
       questId,
     );
@@ -230,8 +236,8 @@ export function copyQuests(fromCampaignId: string, toCampaignId: string): void {
   const db = getDatabase();
   const now = nowIso();
   const insert = db.prepare(
-    `INSERT INTO quests (id, campaign_id, title, status, objectives_json, source, source_ref, visibility, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO quests (id, campaign_id, title, status, objectives_json, source, source_ref, visibility, reward_json, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   db.transaction(() => {
     for (const quest of listQuests(fromCampaignId)) {
@@ -244,6 +250,9 @@ export function copyQuests(fromCampaignId: string, toCampaignId: string): void {
         quest.source,
         quest.sourceRef,
         quest.visibility,
+        // The copy's heroes have ids of their own: what each was paid here
+        // stands for all of them there, so nothing is paid a second time.
+        quest.reward ? JSON.stringify({ ...quest.reward, last: undefined, paid: Object.keys(quest.reward.paid).length ? { [PAID_BEFORE]: Math.max(...Object.values(quest.reward.paid)) } : {} }) : "",
         quest.createdAt,
         now,
       );

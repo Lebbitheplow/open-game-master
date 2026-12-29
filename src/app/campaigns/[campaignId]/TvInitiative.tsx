@@ -117,7 +117,7 @@ export function TvInitiative({
                     <span className={cn("transition-[width,background-color] duration-[420ms] ease-settle", BAR[hpTone(hp)])} style={{ width: `${Math.max(0, Math.min(100, (hp.current / Math.max(1, hp.max)) * 100))}%` }} />
                   </span>
                 ) : health ? (
-                  <span className="tv-plate-health">{healthStateLabel(t, health)}</span>
+                  <span className="tv-plate-health">{healthStateLabel(t, health, enemy?.knockedOut)}</span>
                 ) : null}
               </li>
             );

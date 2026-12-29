@@ -18,11 +18,10 @@ await runRounds({
   },
   // Without the content pack Ravenous Void (an authored spell) keeps no
   // duration: the engine reads it from the pack's record of the spell, so
-  // neither its concentration nor what it laid ends on time. With the pack
-  // both do (scripts/test-enforce-sweep-lifecycle-conc.mjs records the same).
+  // what it laid does not end on time. With the pack it does (scripts/test-enforce-sweep-lifecycle-conc.mjs records the same).
   KNOWN: hasPack
     ? {}
-    : Object.fromEntries(["Ravenous Void/ends", "Ravenous Void/fight end"].map((id) => [id, {
+    : Object.fromEntries(["Ravenous Void/ends"].map((id) => [id, {
         where: "the authored spell's duration is read from the pack's spell record, which a server with no pack does not have",
         severity: "low",
         note: "Only a server with no content pack: the apps and the Docker image carry it.",

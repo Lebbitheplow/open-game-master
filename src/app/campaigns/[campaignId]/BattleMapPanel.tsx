@@ -58,6 +58,7 @@ import { TERRAIN, TILE_FEET } from "@/lib/battlemap/types";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { footprintDistance } from "@/lib/battlemap/footprint";
 
+import { PetMoverPicker, usePetMoves } from "@/app/campaigns/[campaignId]/PetMoves";
 import { useAreaAim } from "@/app/campaigns/[campaignId]/BoardAreaAim";
 import { BoardMoveNotes, useMoveNotes } from "@/app/campaigns/[campaignId]/BoardMoveNotes";
 import type { FxEvent } from "@/lib/battlemap/fx-plan";
@@ -383,16 +384,18 @@ export function BattleMapPanel({
   const moveNotes = useMoveNotes();
   // A walk, a long jump, or a walk dragging the creature held, the squares
   // the move still reaches, and the arc of a jump just made (BoardMoveModes.tsx).
-  const { moveMode, setMoveMode, gridView, leap, moveBody, landed } = useBoardMoveModes(view);
+  // Whoever the board walks: the player's character, or the pet they picked.
+  const { pets, pet: movingPet, moveView, pickPet, moveBody: petBody } = usePetMoves(view);
+  const { moveMode, setMoveMode, gridView, leap, moveBody, landed } = useBoardMoveModes(moveView);
   // A tap on a square only aims the walk: the ruler holds the path and its
   // cost, and a second tap on the same square makes it. A stray click while
   // the camera is being moved is then not a step taken. The aim belongs to
   // the board, the square the figure stands on and the move mode, so a
   // change to any of them simply makes it stale.
   const [pendingMove, setPendingMove] = useState<{ key: string; x: number; y: number } | null>(null);
-  const mover = view.tokens.find((token) => token.id === view.myTokenId);
-  const pendingKey = `${view.mapId}:${mover?.x},${mover?.y}:${moveMode}`;
-  const livePending = view.reachable.length > 0 && pendingMove?.key === pendingKey ? pendingMove : null;
+  const mover = view.tokens.find((token) => token.id === moveView.myTokenId);
+  const pendingKey = `${view.mapId}:${mover?.id}:${mover?.x},${mover?.y}:${moveMode}`;
+  const livePending = moveView.reachable.length > 0 && pendingMove?.key === pendingKey ? pendingMove : null;
   // The aim as an addon's board view is told it, so it can mark the square.
   const moveAim = useMemo(() => (livePending ? { x: livePending.x, y: livePending.y } : null), [livePending]);
 
@@ -523,7 +526,7 @@ export function BattleMapPanel({
   }, [view, genre, share, shareWhere, t]);
 
   const scene = view.board === "scene";
-  const canMove = view.reachable.length > 0;
+  const canMove = moveView.reachable.length > 0;
 
   const tokensById = useMemo(
     () => new Map(view.tokens.map((token) => [token.id, token])),
@@ -616,13 +619,13 @@ export function BattleMapPanel({
   }
 
   async function moveTo(x: number, y: number) {
-    const start = view.tokens.find((token) => token.id === view.myTokenId);
+    const start = view.tokens.find((token) => token.id === moveView.myTokenId);
     // A walker's step onto what looks like the drop is one off the edge: an
     // unseen platform the party has not found may hold them, or they fall
     // the map's depth (src/lib/dm/drops.ts). The board lights the square in
     // red (battleMapCanyon.tsx BrinkStep); this asks before it is taken. A
     // flyer hovers over the drop, so nothing is asked of one.
-    const flying = view.myTokenId ? view.tokenElevation[view.myTokenId] === "flying" : false;
+    const flying = moveView.myTokenId ? view.tokenElevation[moveView.myTokenId] === "flying" : false;
     if (
       !flying &&
       view.terrain[y * view.width + x] === TERRAIN.chasm &&
@@ -633,7 +636,7 @@ export function BattleMapPanel({
     ) {
       return;
     }
-    const moved = await post("/battle-map/move", { x, y, ...moveBody });
+    const moved = await post("/battle-map/move", { x, y, ...moveBody, ...petBody });
     if (moved) {
       setHover(null);
       landed(start ? { x: start.x, y: start.y } : null, { x, y });
@@ -728,7 +731,7 @@ export function BattleMapPanel({
   const ruler = useMemo(() => {
     // Whoever is being measured: the piece the DM picked up, or the player's
     // own character. Not while a spell's area is being aimed.
-    const fromId = held ?? view.myTokenId;
+    const fromId = held ?? moveView.myTokenId;
     // An aimed walk holds the ruler where it was aimed, whatever the pointer
     // does next; on a phone, with no hover, it is the only ruler there is.
     const to = livePending ?? hover;
@@ -740,8 +743,8 @@ export function BattleMapPanel({
       // A jump die may carry the jump as far as its best face (Mirthful Leaps).
       return jumpRulerFor(view, fromId, to, view.moves.jumpFeet + (view.moves.jumpDie ?? 0), t);
     }
-    return rulerFor(view, fromId, to, held === null, held === null && moveMode === "drag" ? view.moves?.drag?.factor ?? 1 : 1, t);
-  }, [hover, livePending, held, view, aimingArea, moveMode, t]);
+    return rulerFor(held === null ? moveView : view, fromId, to, held === null, held === null && moveMode === "drag" ? view.moves?.drag?.factor ?? 1 : 1, t);
+  }, [hover, livePending, held, view, moveView, aimingArea, moveMode, t]);
 
   // Who may be aimed at while a target is being chosen, nearest first, with
   // the distance the table would count (a diagonal is one square).
@@ -904,7 +907,7 @@ export function BattleMapPanel({
     if (!token) {
       return;
     }
-    const mayDrag = canDirect || (token.id === view.myTokenId && canMove);
+    const mayDrag = canDirect || (token.id === moveView.myTokenId && canMove);
     if (!mayDrag) {
       return;
     }
@@ -953,7 +956,7 @@ export function BattleMapPanel({
     }
     // The DM's own character on its turn walks, as a player's does (a test
     // fight a person runs, issue 553); every other figure the DM places.
-    if (canDirect && !(canMove && drag.tokenId === view.myTokenId)) {
+    if (canDirect && !(canMove && drag.tokenId === moveView.myTokenId)) {
       void board({ do: "place", tokenId: drag.tokenId, x, y });
     } else {
       // Carrying the figure there is deliberate: the drop is the move.
@@ -971,13 +974,14 @@ export function BattleMapPanel({
     setTargeting(null);
     setAimHoverId(null);
     setPendingMove(null);
+    pickPet(null);
     setPlateTokenId(null);
     setPlatePinned(false);
     setHudTokenId(null);
     setTeleporting(null);
     setHeld(null);
     setNativeSelection(null);
-  }, []);
+  }, [pickPet]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") cancelInteraction();
@@ -1198,9 +1202,16 @@ export function BattleMapPanel({
       setHudTokenId((current) => (current === tokenId ? null : tokenId));
       return;
     }
+    if (tokenId === view.myTokenId && movingPet) {
+      pickPet(null);
+    }
     if (tokenId === view.myTokenId && onCompose) {
       setHudTokenId((current) => (current === tokenId ? null : tokenId));
       return;
+    }
+    // Their own familiar or companion: it walks next, until it is tapped again.
+    if (pets.some((pet) => pet.tokenId === tokenId)) {
+      pickPet(movingPet?.tokenId === tokenId ? null : tokenId);
     }
     // Anybody else's figure: a click or tap holds its plate open, and a
     // second one on the same figure lets it go. (On a desktop the hover has
@@ -1350,7 +1361,7 @@ export function BattleMapPanel({
   const option = (value: string, label = value) => ({ value, label, disabled: null });
   const toolsPanel: BoardPanel = { title: t("Battlefield tools"), lines: [t("Choose a tool, then close this panel to use it on the battlefield."), t("Left drag orbits; middle drag pans; wheel zooms. WASD/arrows pan, 0 fits, Esc cancels. While drawing, left drag makes a mark."), ...(liveMeasure?.caught.length ? [t("Caught: {names}", { names: liveMeasure.caught.map(entry => entry.name).join(", ") })] : []), ...(error ? [error] : [])], controls: [
     ...(!canDirect && !scene ? [{ id: "follow-turn" as const, label: t("Keep current turn in view: {state}", { state: followTurn ? t("on", { context: "board.state.on" }) : t("off", { context: "board.state.off" }) }), disabled: null }] : []),
-    choose("view", t("Board view"), addonView ? boardViewKey(addonView) : "", [option("", t("ODM Board")), ...offeredViews.map(entry => option(boardViewKey(entry), entry.title))]),
+    choose("view", t("Board view"), addonView ? boardViewKey(addonView) : "", [option("", t("The built-in board")), ...offeredViews.map(entry => option(boardViewKey(entry), entry.title))]),
     ...(meUserId && multiCharacter !== "off" && sheets.filter(sheet => sheet.userId === meUserId && !sheet.isCompanion).length > 1 ? [choose("play-as", t("Playing as"), playingSheet(sheets, meUserId, activeSheetId)?.id ?? "", sheets.filter(sheet => sheet.userId === meUserId && !sheet.isCompanion).map(sheet => option(sheet.id, sheet.name)))] : []),
     ...(canDirect ? [choose("tool", t("Tool"), tool, [option("handle", t("Move pieces")), option("place", t("Put something down")), option("measure", t("Measure an area")), option("point", t("Point at a tile")), ...(canDraw ? [option("draw", t("Draw on the board"))] : [])])] : [{ id: "point" as const, label: t("Point at a tile: {state}", { state: pointing ? t("on", { context: "board.state.on" }) : t("off", { context: "board.state.off" }) }), disabled: null }, ...(canDraw ? [{ id: "draw" as const, label: t("Drawing: {state}", { state: drawing ? t("on", { context: "board.state.on" }) : t("off", { context: "board.state.off" }) }), disabled: null }] : [])]),
     ...(canDirect && tool === "place" ? [choose("place-kind", t("Place", { context: "board.tools.placeTitle" }), placeKind, (Object.keys(ADHOC_LABEL_KEYS) as AdhocTokenKind[]).map(value => option(value, value === "npc" ? t("Person") : t("Object")))), { id: "place-name" as const, label: t("Name"), disabled: null, input: { value: placeName } }, { id: "place-hidden" as const, label: t("Hidden from players: {state}", { state: placeHidden ? t("yes") : t("no", { context: "board.state.no" }) }), disabled: null }] : []),
@@ -1390,7 +1401,7 @@ export function BattleMapPanel({
     stats: [myTurn ? t("{feet} ft left", { feet: view.budgetLeft * TILE_FEET }) : "", mySheet ? t("HP {hp}/{max} · AC {ac}", { hp: mySheet.currentHp, max: effectiveMaxHp(mySheet), ac: mySheet.ac }) : "",
       myTurn && turnBudget ? t("Action {action} · Bonus {bonus} · Reaction {reaction}", { action: turnBudget.action ? t("ready", { context: "board.hud.budget.actionReady" }) : t("spent", { context: "board.hud.budget.actionSpent" }), bonus: turnBudget.bonus ? t("ready", { context: "board.hud.budget.bonusReady" }) : t("spent", { context: "board.hud.budget.bonusSpent" }), reaction: turnBudget.reaction ? t("ready", { context: "board.hud.budget.reactionReady" }) : t("spent", { context: "board.hud.budget.reactionSpent" }) }) : "",
       encounter?.orderReady ? t("Order: {names}", { names: encounter.order.map(entry => entry.name).join(" → ") }) : ""].filter(Boolean),
-    hint: [hudHint ?? (handAim?.active ? t("Choose the card's target on the board or in your hand, then play the card.") : cameraLocked ? t("The DM is steering the view") : boardHintText(t, { canDirect, tool, teleporting: Boolean(teleporting), held: Boolean(held), liveOrigin: Boolean(liveOrigin), pointing, drawing, targeting: Boolean(targeting), canMove, moveAimed: Boolean(livePending), scene, budgetLeft: view.budgetLeft, hasToken: Boolean(view.myTokenId) })), moveModeHint(t, moveMode, view.moves), areaAim.hint].filter(Boolean).join("\n"),
+    hint: [hudHint ?? (handAim?.active ? t("Choose the card's target on the board or in your hand, then play the card.") : cameraLocked ? t("The GM is steering the view") : boardHintText(t, { canDirect, tool, teleporting: Boolean(teleporting), held: Boolean(held), liveOrigin: Boolean(liveOrigin), pointing, drawing, targeting: Boolean(targeting), canMove, moveAimed: Boolean(livePending), scene, budgetLeft: moveView.budgetLeft, hasToken: Boolean(view.myTokenId) })), moveModeHint(t, moveMode, view.moves), areaAim.hint].filter(Boolean).join("\n"),
     notices: [...moveNotes.notes.map(note => note.text), ...(fieldRoll ? [fieldRoll.label] : []), ...(handStatus?.notice ? [handStatus.notice] : []), ...(areaAim.caught.length ? [t("Area catches: {names}", { names: areaAim.caught.join(", ") })] : []), ...(liveMeasure?.caught.length ? [t("Measured: {names}", { names: liveMeasure.caught.map(entry => entry.name).join(", ") })] : [])], error, pending: busy || endingTurn || Boolean(handStatus?.sending),
     controls: prompt && tokensById.has(prompt.tokenId) ? [{ id: "prompt-submit", label: t("Apply"), disabled: null }, { id: "prompt-cancel", label: t("Cancel input"), disabled: null }] : [
       ...(myTurn && !scene && !targeting ? [{ id: "end-turn" as const, label: t("End turn"), disabled: endingTurn ? t("Ending turn…") : turnHeld ? turnHeldLine(turnHeld, true, t) : turnAnswering ? turnAnsweringLine(t) : null }] : []),
@@ -1930,9 +1941,10 @@ export function BattleMapPanel({
           onOption={setViewOption}
           pointer
         />
+        {!canDirect && !areaAim.active && myToken ? <PetMoverPicker me={myToken.name} pets={pets} picked={movingPet?.tokenId ?? null} onPick={pickPet} /> : null}
         <BoardMoveHints
           moveMode={moveMode}
-          moves={!canDirect && canMove && !areaAim.active ? view.moves : undefined}
+          moves={!canDirect && canMove && !areaAim.active ? moveView.moves : undefined}
           onMode={setMoveMode}
           areaHint={areaAim.hint}
           caught={areaAim.caught}
@@ -1950,7 +1962,7 @@ export function BattleMapPanel({
             canMove,
             moveAimed: Boolean(livePending),
             scene,
-            budgetLeft: view.budgetLeft,
+            budgetLeft: moveView.budgetLeft,
             hasToken: Boolean(view.myTokenId),
           })}
         </p>

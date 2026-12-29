@@ -85,12 +85,41 @@ const state = (hero, enemy) => {
 // The same attack on the server's dice and on dice entered at the table.
 // `toHit`: the d20 faces; `damage`: the faces the player enters; `after`: what
 // the server throws once the blow lands (a creature's save); `serverDamage`:
-// the damage faces in the order the server throws them, when a reroll differs.
-async function both(hero, { args, toHit, damage = [], after = [], serverDamage = damage, setUp = {} }) {
+// the damage faces in the order the server throws them, when a reroll differs;
+// `then`: the later strikes of a flurry or beams of a casting, which one call
+// makes at the same creature (attack-rest.ts), each with faces of its own.
+const partsOf = ({ then = [], ...first }) => [first, ...then].map(({ toHit, damage = [], after = [], serverDamage = damage }) => ({ toHit: [toHit].flat(), damage, after, serverDamage }));
+const serverFaces = (run) => partsOf(run).flatMap(({ toHit, serverDamage, after }) => [...toHit, ...serverDamage, ...after]);
+// Every roll the call has the player make, one part after another.
+async function enterParts(hero, run) {
+  let note = "";
+  let asked = null;
+  for (const { toHit, damage, after } of partsOf(run)) {
+    const [roll] = table.openRolls(hero, "attack");
+    assert.ok(roll, "no to-hit roll is parked");
+    world.clearDice();
+    world.dice(...after);
+    const hit = await table.enter(hero, roll, toHit);
+    assert.equal(hit.status, 200, JSON.stringify(hit.json));
+    const [blow] = table.openRolls(hero, "damage");
+    note += ` ${hit.note}`;
+    if (blow) {
+      const landed = await table.enter(hero, blow, damage);
+      assert.equal(landed.status, 200, `${JSON.stringify(landed.json)} for ${blow.expression}`);
+      note += ` ${landed.note}`;
+      asked ??= blow.expression;
+    }
+    world.clearDice();
+  }
+  assert.equal(table.openRolls(hero).length, 0, "a roll of the call is left waiting");
+  return { said: note.trim(), asked };
+}
+async function both(hero, run) {
+  const { args, setUp = {} } = run;
   const out = {};
   {
     const [enemy] = await stage(hero, setUp);
-    const swing = await kit.swing(hero.id, enemy.id, [toHit, ...serverDamage, ...after].flat(), args);
+    const swing = await kit.swing(hero.id, enemy.id, serverFaces(run), args);
     assert.equal(swing.ok, true, `the server's dice refused the attack: ${swing.error}`);
     out.server = { ...state(hero, enemy), said: JSON.stringify(swing.result) };
   }
@@ -99,21 +128,8 @@ async function both(hero, { args, toHit, damage = [], after = [], serverDamage =
     await table.withRealDice(hero, async () => {
       const parked = await world.invoke("pc_attack", { characterId: hero.id, targetEnemyId: enemy.id, ...args });
       assert.equal(parked.ok, true, `real dice refused the attack: ${parked.error}`);
-      const [roll] = table.openRolls(hero, "attack");
-      assert.ok(roll, "no to-hit roll is parked");
-      world.clearDice();
-      world.dice(...after);
-      const hit = await table.enter(hero, roll, [toHit].flat());
-      assert.equal(hit.status, 200, JSON.stringify(hit.json));
-      const [blow] = table.openRolls(hero, "damage");
-      let note = hit.note;
-      if (blow) {
-        const landed = await table.enter(hero, blow, damage);
-        assert.equal(landed.status, 200, `${JSON.stringify(landed.json)} for ${blow.expression}`);
-        note += ` ${landed.note}`;
-      }
-      world.clearDice();
-      out.table = { ...state(hero, enemy), said: note, asked: blow?.expression ?? null };
+      const entered = await enterParts(hero, run);
+      out.table = { ...state(hero, enemy), ...entered };
     });
   }
   return out;
@@ -145,10 +161,10 @@ const weak = world.addHero({ class: "fighter", level: 5, maxHp: 44, abilities: {
 const DIFFS = [
   { id: "820-maneuver-rider-save:Menacing Attack", who: master, run: { args: { weapon: "Longsword", maneuver: "Menacing Attack" }, toHit: 15, damage: [4, 5], after: [1] }, limit: "Maneuvers: rider saves such as Trip and Menacing. The die is spent and no save happens.", rule: "SRD 5.1 Battle Master, Menacing Attack: the target \"must make a Wisdom saving throw. On a failed save, it is frightened of you until the end of your next turn.\"", expect: (side) => side.foe.conditions.includes("frightened") },
   { id: "820-maneuver-rider-save:Trip Attack", who: master, run: { args: { weapon: "Longsword", maneuver: "Trip Attack" }, toHit: 15, damage: [4, 5], after: [1] }, limit: "Maneuvers: rider saves such as Trip and Menacing. The die is spent and no save happens.", rule: "SRD 5.1 Battle Master, Trip Attack: \"On a failed save, you knock the target prone.\"", expect: (side) => side.foe.conditions.includes("prone") },
-  { id: "820-open-hand-technique", who: monk, prelude: true, run: { args: { feature: "Flurry of Blows", openHand: "prone" }, toHit: 15, damage: [4], after: [1] }, limit: "Open Hand, Hurl Through Hell and creature riders land before the kill is known.", rule: "SRD 5.1 Open Hand Technique: the target \"must succeed on a Dexterity saving throw or be knocked prone.\"" },
+  { id: "820-open-hand-technique", who: monk, prelude: true, run: { args: { feature: "Flurry of Blows", openHand: "prone" }, toHit: 15, damage: [4], after: [1], then: [{ toHit: [15, 15], damage: [4], after: [1] }] }, limit: "Open Hand, Hurl Through Hell and creature riders land before the kill is known.", rule: "SRD 5.1 Open Hand Technique: the target \"must succeed on a Dexterity saving throw or be knocked prone.\"" },
   { id: "820-stunning-strike", who: monk, run: { args: { weapon: "Unarmed Strike", stunningStrike: true }, toHit: 15, damage: [4], after: [1] }, limit: "Other things the digital path does and real dice skip (read only, not run).", rule: "SRD 5.1 Stunning Strike: \"The target must succeed on a Constitution saving throw or be stunned until the end of your next turn.\"", expect: (side) => side.foe.conditions.includes("stunned") },
   { id: "820-hurl-through-hell", who: fiend, run: { args: { weapon: "Dagger", hurlThroughHell: true }, toHit: 15, damage: [3], after: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5] }, limit: "Open Hand, Hurl Through Hell and creature riders land before the kill is known.", rule: "SRD 5.1 Hurl Through Hell: \"If the creature is not a fiend, it takes 10d10 psychic damage as it reels from its horrific experience.\"" },
-  { id: "820-repelling-blast", who: fiend, run: { args: { spell: "Eldritch Blast" }, toHit: 15, damage: [6], setUp: { apart: 3 } }, limit: "Features: Repelling Blast, Dark One's Blessing, Curving Shot.", rule: "SRD 5.1 Repelling Blast: \"When you hit a creature with eldritch blast, you can push the creature up to 10 feet away from you in a straight line.\"" },
+  { id: "820-repelling-blast", who: fiend, run: { args: { spell: "Eldritch Blast" }, toHit: 15, damage: [6], then: [{ toHit: 15, damage: [6] }, { toHit: 15, damage: [6] }], setUp: { apart: 3 } }, limit: "Features: Repelling Blast, Dark One's Blessing, Curving Shot.", rule: "SRD 5.1 Repelling Blast: \"When you hit a creature with eldritch blast, you can push the creature up to 10 feet away from you in a straight line.\"" },
   { id: "820-heal-half:Vampiric Touch", who: mage, run: { args: { spell: "Vampiric Touch", level: 3 }, toHit: 15, damage: [4, 4, 4] }, before: (hero) => world.patch(hero.id, { currentHp: 10 }), limit: "Spells and gear: Acid Arrow's half damage on a miss, healHalf spells, the net and flasks that deal no immediate damage.", rule: "SRD 5.1 Vampiric Touch: \"On a hit, the target takes 3d6 necrotic damage, and you regain hit points equal to half the amount of necrotic damage dealt.\"", expect: (side) => side.hero.hp > 10 },
   { id: "820-flask:Alchemist's Fire", who: thrower, run: { args: { weapon: "Alchemist's Fire (flask)" }, toHit: 15, damage: [], setUp: { apart: 3 } }, limit: "Spells and gear: ... the net and flasks that deal no immediate damage.", rule: "SRD 5.1 Alchemist's Fire: \"On a hit, the target takes 1d4 fire damage at the start of each of its turns.\"" },
   { id: "820-flask:Acid", who: thrower, run: { args: { weapon: "Acid (vial)" }, toHit: 15, damage: [3, 3], setUp: { apart: 3 } }, limit: "Spells and gear: ... flasks.", rule: "SRD 5.1 Acid: \"On a hit, the target takes 2d6 acid damage.\"" },
@@ -176,20 +192,15 @@ for (const diff of DIFFS) {
           assert.equal(opened.ok, true, opened.error);
         }
         if (!real) {
-          const swing = await kit.swing(diff.who.id, enemy.id, [run.toHit, ...(run.serverDamage ?? run.damage), ...(run.after ?? [])].flat(), run.args);
+          const swing = await kit.swing(diff.who.id, enemy.id, serverFaces(run), run.args);
           assert.equal(swing.ok, true, `the server's dice refused the attack: ${swing.error}`);
           sides.server = { ...state(diff.who, enemy), said: JSON.stringify(swing.result) };
         } else {
           await table.withRealDice(diff.who, async () => {
             const parked = await world.invoke("pc_attack", { characterId: diff.who.id, targetEnemyId: enemy.id, ...run.args });
             assert.equal(parked.ok, true, parked.error);
-            world.clearDice();
-            world.dice(...(run.after ?? []));
-            const hit = await table.enter(diff.who, table.openRolls(diff.who, "attack")[0], [run.toHit].flat());
-            const [blow] = table.openRolls(diff.who, "damage");
-            const landed = blow ? await table.enter(diff.who, blow, run.damage) : { note: "" };
-            world.clearDice();
-            sides.table = { ...state(diff.who, enemy), said: `${hit.note} ${landed.note}`, asked: blow?.expression ?? null };
+            const entered = await enterParts(diff.who, run);
+            sides.table = { ...state(diff.who, enemy), ...entered };
           });
         }
       }

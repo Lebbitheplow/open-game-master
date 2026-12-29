@@ -1,6 +1,7 @@
 import { campaignLanguage, getCampaignById } from "@/lib/db/campaigns";
 import { listSheets } from "@/lib/db/sheets";
-import { listLocations } from "@/lib/db/locations";
+import { listChapters } from "@/lib/db/chapters";
+import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import { getNpcById, listNpcs, patchNpcAgency, setNpcArchived, setNpcPlace, type Npc } from "@/lib/db/npcs";
 import { listFactions } from "@/lib/db/factions";
 import { sideChangeFact, sideChanges, type SideChange } from "@/lib/dm/npc-allegiance-logic";
@@ -14,12 +15,15 @@ import {
   shiftRelation,
   tickPressure,
 } from "@/lib/dm/npc-logic";
-import { detectGoalCollisions, goalIsStorys, rivalryNote, rivalrySettled } from "@/lib/dm/npc-goal-logic";
+import { stageRecords } from "@/lib/dm/stage";
+import { storyWords } from "@/lib/dm/story-settled";
+import { outOfTheWorld } from "@/lib/world/people-now";
+import { detectGoalCollisions, goalIsStorys, goalOnStage, rivalryNote, rivalrySettled } from "@/lib/dm/npc-goal-logic";
 import { avengingRound } from "@/lib/dm/companion-revenge";
 import { agendaRounds } from "@/lib/dm/companion-agenda";
 import { isAvengeGoal } from "@/lib/dm/departure-logic";
 import type { FactCandidate } from "@/lib/dm/fact-logic";
-import { textKey } from "@/lib/language/text-logic";
+import { asSentence, textKey } from "@/lib/language/text-logic";
 
 // The background goal engine: once per chapter close, every tracked NPC's
 // life moves on without a single model call. Pressure counters notice who
@@ -64,9 +68,20 @@ export function advanceNpcAgency(
   const campaign = getCampaignById(campaignId);
   const story = campaign?.storyArc ?? null;
   const threads = (story?.worldArcs ?? []).filter((thread) => thread.status !== "resolved");
-  const storyCore = [campaign?.title ?? "", story?.antagonist ?? "", ...threads.map((thread) => thread.name)].filter(Boolean);
-  const storyWider = [campaign?.description ?? "", story?.premise ?? "", story?.stakes ?? "", ...threads.flatMap((thread) => [thread.driver, ...thread.rungs])].filter(Boolean);
+  const { core: storyCore, wider: storyWider } = storyWords(campaign, threads);
   const storyOpen = Boolean(story?.beats.some((beat) => beat.status !== "done" && beat.status !== "skipped"));
+  // Whose life goes on out of the party's sight (people-now.ts): not the
+  // dead, the captive or those travelling with the party, nor whoever is where
+  // the party stands. The run's news had all of them winning what they wanted
+  // elsewhere (arc run 2026-12-28, #11).
+  const stage = stageRecords(campaignId);
+  const sheetIds = new Set(listSheets(campaignId).map((sheet) => sheet.id));
+  const here = textKey(getCurrentLocation(campaignId)?.name ?? "");
+  const offStage = (npc: Npc) => !outOfTheWorld(npc, sheetIds) && !(here && textKey(npc.location) === here);
+  // On stage in the chapter this pass closes, or in the one a rest or a road
+  // falls in: what they are after was the scene's to settle.
+  const chapters = listChapters(campaignId);
+  const since = chapters.at(options.tickPressureCounters === false ? -1 : -2)?.createdAt ?? chapters.at(-1)?.createdAt ?? "";
 
   for (const npc of npcs) {
     let goals = npc.agency.goals;
@@ -78,8 +93,15 @@ export function advanceNpcAgency(
     // The story's own question is settled at the table: such a goal climbs
     // to one step short and waits there. Not a departed companion's revenge,
     // whose last round is their return.
-    const waitsOnStory = Boolean(goals.session) && storyOpen && !isAvengeGoal(npc.name, goals.session!.text) && goalIsStorys(goals.session!.text, language, storyCore, storyWider);
-    for (let round = 0; round < rounds && goals.session; round += 1) {
+    // Nor one they have just talked over with the party (npc-goal-logic.ts
+    // goalOnStage): the scene said what came of it.
+    const played = stage.get(npc.id);
+    const session = goals.session && !isAvengeGoal(npc.name, goals.session.text) ? goals.session.text : "";
+    const waitsOnStory =
+      Boolean(session) &&
+      ((storyOpen && goalIsStorys(session, language, storyCore, storyWider)) ||
+        Boolean(played && (played.at >= since || goalOnStage(session, language, played.passages, [npc.name, ...npc.aliases]))));
+    for (let round = 0; round < rounds && goals.session && offStage(npc); round += 1) {
       const rolled = advanceSessionGoal(
         goals.session,
         npc.agency.personality,
@@ -93,7 +115,7 @@ export function advanceNpcAgency(
         facts.push({
           category: "npc",
           subject: npc.name,
-          fact: `Off-screen, ${npc.name} achieved what they were working toward: ${goals.session.text}.`,
+          fact: `Off-screen, ${npc.name} achieved what they were working toward: ${asSentence(goals.session.text)}`,
         });
         goals = { ...goals, session: undefined };
       } else {
@@ -126,7 +148,7 @@ export function advanceNpcAgency(
     }
     // Companions who left to bring down the party share an enemy, not a
     // prize: two of them on that goal are no rivals, whatever words it has.
-    if (goals.session && !isAvengeGoal(npc.name, goals.session.text)) {
+    if (goals.session && offStage(npc) && !isAvengeGoal(npc.name, goals.session.text)) {
       holders.push({ npc, goalText: goals.session.text });
     }
   }
@@ -193,7 +215,7 @@ export function advanceNpcAgency(
   // People change sides (the living world): their faction fell, they bear a
   // grudge against one of its own, or what they want fits another faction
   // better. On dice, at most one a pass (src/lib/dm/npc-allegiance-logic.ts).
-  for (const change of changeSides(campaignId, language)) {
+  for (const change of changeSides(campaignId, language, offStage)) {
     facts.push({ category: "npc", subject: change.npcName, fact: sideChangeFact(change) });
   }
 
@@ -215,14 +237,15 @@ export function advanceNpcAgency(
 // feelings about the comrades they left (soured) and the ones they joined
 // (warmed). A lasting companion's row is the party's, not the world's, and
 // never changes sides here.
-function changeSides(campaignId: string, language: ReturnType<typeof campaignLanguage>): SideChange[] {
+function changeSides(campaignId: string, language: ReturnType<typeof campaignLanguage>, offStage: (npc: Npc) => boolean): SideChange[] {
   const factions = listFactions(campaignId);
   if (!factions.length) {
     return [];
   }
   const cast = listNpcs(campaignId).filter((npc) => !npc.archived && !npc.companionSheetId);
+  const free = cast.filter(offStage);
   const changes = sideChanges(
-    cast.map((npc) => ({
+    free.map((npc) => ({
       id: npc.id,
       name: npc.name,
       factionId: npc.factionId,

@@ -18,6 +18,8 @@ type Finding = {
   learns: string;
   // Whether the server lists the magic it knows of (Detect Magic).
   auras?: true;
+  // Whether it lists the beings it knows of (Detect Evil and Good).
+  beings?: true;
 };
 
 const FINDINGS: Record<string, Finding> = {
@@ -32,6 +34,7 @@ const FINDINGS: Record<string, Finding> = {
   "detect evil and good": {
     learns:
       "For as long as it lasts the caster knows whether an aberration, celestial, elemental, fey, fiend or undead is within 30 feet, and where, and whether a place or object there is consecrated or desecrated. Say which kind each one is, or that there is none.",
+    beings: true,
   },
   "detect poison and disease": {
     learns:

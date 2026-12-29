@@ -66,15 +66,16 @@ jobs:
   # heaviest: by 0.40 it ran 27 to 29.5 minutes on usual runners (the other
   # two 16 to 21), and on the 0.40.0 release commit one ran out its 30 with
   # 425 files passed and none failed, so the limit is 45. That still stops a
-  # hung test well short of GitHub's own six hours.
+  # hung test well short of GitHub's own six hours. By 0.51.1 the first of
+  # three shares ran it out too, one file short of the end: there are four.
   tests:
-    name: tests (${{ matrix.shard }}/3)
+    name: tests (${{ matrix.shard }}/4)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4]
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -89,7 +90,7 @@ jobs:
         run: npm ci
 
       - name: Tests
-        run: npm test -- --shard=${{ matrix.shard }}/3
+        run: npm test -- --shard=${{ matrix.shard }}/4
 
   # The built server in a real Chromium: dialogs, scrolls, polls and
   # preferences that no static render can exercise (scripts/browser). Each

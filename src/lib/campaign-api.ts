@@ -93,6 +93,54 @@ export function steersStory(context: MemberContext): boolean {
   return capsFor(context).steersStory;
 }
 
+// Whether this member reads the GM's side (src/lib/dm/viewer.ts,
+// secretStory): the untold news, the cast not met, hidden places and quests,
+// the world's truths, a roll made for the GM. Every route that shows a
+// member more than a player is shown asks this, never steersStory: the lead
+// of an AI-run table who plays unspoiled (issue 1688) steers and does not
+// read.
+export function seesGmSide(context: MemberContext): boolean {
+  return capsFor(context).secretStory;
+}
+
+// The words a lead who plays unspoiled is refused with, by every door to the
+// GM's side: where the switch is, so the refusal is also the way in.
+function unspoiledRefusal(request: Request | undefined): Response {
+  return Response.json(
+    { error: refusalT(request)("You are playing unspoiled, so the Game Master's side is hidden. Turn it off in the Lead tab to look."), unspoiled: true },
+    { status: 403 },
+  );
+}
+
+// Story authority AND the GM's side: the arc, the context trace, the world
+// and its secrets, clues and clocks, the lore's hidden half, the next
+// session's sheet. Reading and writing alike: nobody edits a secret they are
+// not shown, and an edit answers with what it changed. The controls that
+// only keep a table running stay behind requireStoryAuthority.
+export async function requireGmSide(campaignId: string, request?: Request): Promise<MemberContext | Response> {
+  const context = await requireStoryAuthority(campaignId, request);
+  if (isErrorResponse(context)) {
+    return context;
+  }
+  return seesGmSide(context) ? context : unspoiledRefusal(request);
+}
+
+// The prep as its holder reads it: the prepared fights, the map library, a
+// shop's hidden shelf and the cast who may keep one. Prep authority, less a
+// lead who plays unspoiled.
+export function seesPrep(context: MemberContext): boolean {
+  const caps = capsFor(context);
+  return caps.role === "dm" || caps.secretStory;
+}
+
+export async function requirePrepSight(campaignId: string, request?: Request): Promise<MemberContext | Response> {
+  const context = await requirePrepAuthority(campaignId, request);
+  if (isErrorResponse(context)) {
+    return context;
+  }
+  return seesPrep(context) ? context : unspoiledRefusal(request);
+}
+
 // The tier above steersStory (src/lib/dm/viewer.ts, storyteller secrets):
 // what is kept even from the lead who steers an AI table.
 export function seesStorytellerSecrets(context: MemberContext): boolean {

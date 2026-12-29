@@ -1,4 +1,4 @@
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireGmSide } from "@/lib/campaign-api";
 import { entriesBoundTo } from "@/lib/db/world-bindings";
 import { createEntryForRecord, getWorldDoc } from "@/lib/db/world-forge";
 import { publishEphemeral } from "@/lib/events";
@@ -20,7 +20,7 @@ const bindingSchema = z.object({ kind: z.string().optional(), ref: z.string().op
 export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
   const t = requestT(request);
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
@@ -39,7 +39,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
   const t = requestT(request);
-  const context = await requireStoryAuthority(campaignId);
+  const context = await requireGmSide(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }

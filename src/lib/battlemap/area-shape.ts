@@ -25,6 +25,12 @@ export type AreaShape = {
   // So many of these cubes, laid face to face as the caster wishes (Fire
   // Storm's ten): area-cubes.ts.
   cubes?: number;
+  // So many bursts of this size, each on a point of its own; a creature in
+  // more than one is caught once (Meteor Swarm's four).
+  bursts?: number;
+  // A burst that grows this many feet for each slot level above the spell's
+  // own (Confusion: 5 above 4th).
+  perSlot?: { feet: number; above: number };
 };
 
 const COUNTS = ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
@@ -36,14 +42,65 @@ function cubesFromText(text: string): number | null {
   return count > 1 && /\b(?:adjacent|contiguous)\b/i.test(text) ? count : null;
 }
 
+// "At four different points you can see", a burst on each: how many, or null.
+function burstsFromText(text: string): number | null {
+  const several = /\b(\w+) different points\b/i.exec(text);
+  const count = several ? COUNTS.indexOf(several[1].toLowerCase()) + 2 : 1;
+  return count > 1 ? count : null;
+}
+
+// The size of a thing, not of an area: Disintegrate's "10-foot cube portion"
+// of a wall, Teleport's object that must "fit entirely inside a 10-foot
+// cube", an object "no larger than a 200-foot cube".
+const OBJECT_SIZES = [
+  /\b(?:no larger than|fits?(?: entirely)? (?:inside|within|in)|contained within|up to)\s+an?\s+\d+-foot[- ]cube\b/gi,
+  /\b\d+-foot[- ]cube\s+(?:portion|section|hole|opening)\b/gi,
+];
+
+type Printed = { shape: AreaShape["shape"]; feet: number; index: number };
+
+// The first area a text prints, and where. The two last wordings are a
+// burst's as well: Call Lightning's "each creature within 5 feet of that
+// point", and "a 20-foot radius centered on a point you choose".
+function printedArea(all: string): Printed | null {
+  const read = (match: RegExpExecArray | null, shape: string | undefined, feet: string | undefined): Printed | null =>
+    match && shape && feet ? { shape: shape.toLowerCase() as AreaShape["shape"], feet: Number(feet), index: match.index } : null;
+  const radius = /(\d+)-foot[- ]radius(?:,?\s*\d+-foot[- ](?:high|tall))?\s+(sphere|cylinder)/i.exec(all);
+  if (radius) return read(radius, radius[2], radius[1]);
+  // "a 20-foot-tall cylinder with a 40-foot radius" (Sleet Storm).
+  const tall = /\b(cylinder|sphere)\s+with\s+an?\s+(\d+)-foot[- ]radius/i.exec(all);
+  if (tall) return read(tall, tall[1], tall[2]);
+  const sized = /(\d+)-foot[- ](cube|cone|line|sphere|cylinder)/i.exec(all);
+  if (sized) return read(sized, sized[2], sized[1]);
+  const line = /\bline\s+(\d+)\s+feet\s+long/i.exec(all) ?? /\b(\d+)-foot-long(?:,?\s*\d+-foot-wide)?\s+line/i.exec(all);
+  if (line) return read(line, "line", line[1]);
+  const around =
+    /\b(?:each|every)\s+(?:other\s+)?creature\s+(?:that is\s+)?within\s+(\d+)\s+feet\s+of\s+(?:that|the|a)\s+(?:point|spot)\b/i.exec(all) ??
+    /(\d+)-foot[- ]radius\s+(?:area\s+)?centered\s+on\b/i.exec(all);
+  return around ? read(around, "sphere", around[1]) : null;
+}
+
+// Whether the caster picks among the creatures in the area: the sentence that
+// prints it says so (Slow's "up to six creatures of your choice in a 40-foot
+// cube"), or one does that says who is affected ("Each creature you choose
+// within 30 feet"). Read from any words of the text, Calm Emotions' "creatures
+// of your choice that it is hostile toward" spared the caster's friends from
+// the save the spell gives everyone in it.
+function choosesIn(all: string, index: number): boolean {
+  const from = all.lastIndexOf(". ", index) + 1;
+  const to = all.indexOf(". ", index);
+  return (
+    /\bcreatures? (?:of your choice|you choose)\b/i.test(all.slice(from, to < 0 ? undefined : to)) ||
+    /\b(?:each|every|any|up to \w+) creatures? (?:of your choice|you choose)\b/i.test(all)
+  );
+}
+
 // The area a spell or an ability's text prints: "a 20-foot-radius sphere",
 // "a 15-foot cone", "a line 100 feet long and 5 feet wide", "a 10-foot-radius,
 // 40-foot-high cylinder", "Self (15-foot cube)".
 export function areaShapeFromText(text: string, rangeText = ""): AreaShape | null {
-  const all = `${rangeText} ${text}`;
-  // Creatures chosen, not a point: Fireball's "a point you choose" spares
-  // nobody.
-  const choose = /\bcreatures? (?:of your choice|you choose)\b/i.test(text) ? { choose: true } : {};
+  const words = OBJECT_SIZES.reduce((kept, size) => kept.replace(size, "that size"), text);
+  const all = `${rangeText} ${words}`;
   // A spell's range says whether its area starts at the caster ("Self (15-
   // foot cone)"). Read from its text as well, Cloudkill's "hold their
   // breath" and its fog that "moves 10 feet away from you" made it a self
@@ -51,21 +108,30 @@ export function areaShapeFromText(text: string, rangeText = ""): AreaShape | nul
   // words are for a line with no range: a monster's breath, a feature.
   const self = rangeText.trim()
     ? /\bself\b/i.test(rangeText)
-    : /\b(?:exhales?|breath|from you|originat\w* from you|you (?:emit|unleash|send))\b/i.test(text);
-  const radius = /(\d+)-foot[- ]radius(?:,?\s*\d+-foot[- ]high)?\s+(sphere|cylinder)/i.exec(all);
-  if (radius) {
-    return { shape: radius[2].toLowerCase() as AreaShape["shape"], feet: Number(radius[1]), self, ...choose };
+    : /\b(?:exhales?|breath|from you|originat\w* from you|you (?:emit|unleash|send))\b/i.test(words);
+  const printed = printedArea(all);
+  if (!printed) {
+    return null;
   }
-  const sized = /(\d+)-foot[- ](cube|cone|line|sphere|cylinder)/i.exec(all);
-  if (sized) {
-    const cubes = sized[2].toLowerCase() === "cube" ? cubesFromText(text) : null;
-    return { shape: sized[2].toLowerCase() as AreaShape["shape"], feet: Number(sized[1]), self: self || sized[2].toLowerCase() === "cone", ...choose, ...(cubes ? { cubes } : {}) };
-  }
-  const line = /\bline\s+(\d+)\s+feet\s+long/i.exec(all);
-  if (line) {
-    return { shape: "line", feet: Number(line[1]), self: true, ...choose };
-  }
-  return null;
+  // Creatures chosen, not a point: Fireball's "a point you choose" spares
+  // nobody.
+  const choose = choosesIn(all, printed.index) ? { choose: true } : {};
+  const cubes = printed.shape === "cube" ? cubesFromText(words) : null;
+  const bursts = printed.shape === "sphere" ? burstsFromText(words) : null;
+  return {
+    shape: printed.shape,
+    feet: printed.feet,
+    self: self || printed.shape === "cone" || printed.shape === "line",
+    ...choose,
+    ...(cubes ? { cubes } : {}),
+    ...(bursts ? { bursts } : {}),
+  };
+}
+
+// The area at the slot it is cast from.
+export function areaAtSlot(area: AreaShape, slotLevel: number | null | undefined): AreaShape {
+  const more = area.perSlot && slotLevel ? Math.max(0, slotLevel - area.perSlot.above) * area.perSlot.feet : 0;
+  return more ? { ...area, feet: area.feet + more } : area;
 }
 
 // The SRD's instant blasts, for a server with no content pack to read the
@@ -91,6 +157,16 @@ export const SRD_AREAS: Record<string, AreaShape> = {
   "prismatic spray": { shape: "cone", feet: 60, self: true },
   sunburst: { shape: "sphere", feet: 60, self: false },
   "destructive wave": { shape: "sphere", feet: 30, self: true, choose: true },
+  "call lightning": { shape: "sphere", feet: 5, self: false },
+  "calm emotions": { shape: "sphere", feet: 20, self: false },
+  "zone of truth": { shape: "sphere", feet: 15, self: false },
+  confusion: { shape: "sphere", feet: 10, self: false, perSlot: { feet: 5, above: 4 } },
+  "freezing sphere": { shape: "sphere", feet: 60, self: false },
+  sunbeam: { shape: "line", feet: 60, self: true },
+  "reverse gravity": { shape: "cylinder", feet: 50, self: false },
+  "meteor swarm": { shape: "sphere", feet: 40, self: false, bursts: 4 },
+  "storm of vengeance": { shape: "sphere", feet: 360, self: false },
+  weird: { shape: "sphere", feet: 30, self: false },
 };
 
 // A spell's blast from its own words, else the SRD row of its name.
@@ -222,6 +298,7 @@ export function blastCells(map: TemplateMap, area: AreaShape, place: { caster: X
 export function blastSummary(area: AreaShape): string {
   switch (area.shape) {
     case "sphere":
+      if (area.bursts) return `${area.bursts} bursts of ${area.feet} feet; the one picked, and the rest where the GM puts them`;
       return `${area.feet}-foot-radius sphere${area.self ? " around you" : ""}`;
     case "cylinder":
       return `${area.feet}-foot-radius cylinder`;

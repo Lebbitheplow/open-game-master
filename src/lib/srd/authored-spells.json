@@ -2017,7 +2017,7 @@
       "components": "V, S, M (a pickled tentacle and an eyeball in a gem-set vial worth at least 400 gp)",
       "duration": "Concentration, up to 1 hour",
       "concentration": true,
-      "desc": "You call an aberrant spirit to an unoccupied space you can see within range. You choose a beholderkin, slaad or star spawn form, and it acts on your turn, obeying your verbal commands. Its attack bonus and save DC match your own spellcasting numbers, and it disappears when it drops to 0 hit points or the spell ends.",
+      "desc": "You call an aberrant spirit to an unoccupied space you can see within range. You choose its form, and it acts on your turn, obeying your verbal commands. Its attack bonus and save DC match your own spellcasting numbers, and it disappears when it drops to 0 hit points or the spell ends.",
       "higher_level": "The spirit gains extra hit points and an extra damage die per slot level above 4th.",
       "mech": {
         "resolution": "summon"

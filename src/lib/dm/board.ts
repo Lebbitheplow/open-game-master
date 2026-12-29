@@ -1,3 +1,5 @@
+import { isPetToken } from "@/lib/battlemap/pet-ref";
+import { placedByHand } from "@/lib/dm/pet-token";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveBoard, getEnemy, listEnemies, patchEnemyConditions } from "@/lib/db/encounters";
 import { listSheets } from "@/lib/db/sheets";
@@ -109,6 +111,7 @@ export function moveTokenFreely(
     }
   }
   placeToken(token.id, x, y);
+  placedByHand(map, { ...token, x, y });
   // Set down by hand it springs nothing, but a plate it covers is covered.
   padsAfterPlacing(campaign);
   publishBattleMapUpdate(campaign.id);
@@ -197,8 +200,8 @@ export function setTokenVisibility(
   if (!map || !token) {
     return { error: "That token is not on this board." };
   }
-  if (token.kind === "pc") {
-    return { error: "A player's own character cannot be hidden from them." };
+  if (token.kind === "pc" || isPetToken(token)) {
+    return { error: token.kind === "pc" ? "A player's own character cannot be hidden from them." : `${token.name} is a player's own creature: it cannot be hidden from them.` };
   }
   setTokenHidden(token.id, hidden);
   // Shown, a creature is no longer hidden from the party: the condition

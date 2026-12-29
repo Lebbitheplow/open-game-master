@@ -13,6 +13,7 @@
 // import map-tools or encounter-tools (they import this).
 
 import type { Campaign } from "@/lib/db/campaigns";
+import { fightOverRefusal } from "@/lib/dm/cast-foes-scene";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, patchEnemyConditions, saveEncounter, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, getTokenByRef, resetTurnBudgets } from "@/lib/db/battle-maps";
@@ -396,7 +397,7 @@ export function handleEnemyTakeAction(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: an enemy takes an action only in a fight. Call start_encounter first.", retry: true };
+    return fightOverRefusal(campaign.id) ?? { error: "No active encounter: an enemy takes an action only in a fight. Call start_encounter first.", retry: true };
   }
   const enemy = resolveEnemyRef(encounter.id, args.enemyId);
   if (!enemy) {

@@ -122,7 +122,10 @@ export type UndoneCall = { name: string; who: string; whoName: string; reason: s
 //   same tool then ran (turn 51d515);
 // - an earlier call of the turn already did the very thing, by its own
 //   answer (a short rest that used Arcane Recovery, then use_resource for it:
-//   turn e016a9).
+//   turn e016a9);
+// - the call named the wrong character, and the same tool then did the same
+//   thing for another (Lay on Hands asked of the monk it healed, then of the
+//   paladin who has it: full arc run 2026-12-28, #36).
 export function undoneCalls(calls: readonly AnsweredCall[], known: readonly Named[]): UndoneCall[] {
   const latest = new Map<string, { name: string; who: string; error: string | null; at: number; args: Record<string, unknown>; fault: boolean }>();
   const ran = new Set<string>();
@@ -160,7 +163,8 @@ export function undoneCalls(calls: readonly AnsweredCall[], known: readonly Name
         const answer = textKey(JSON.stringify(call.result));
         return answer.includes(thing) && (answer.includes(textKey(whoName)) || answer.includes(textKey(entry.who)));
       });
-    if (!sentElsewhere && !namedNobody && !alreadyDone) {
+    const doneByAnother = Boolean(thing) && later.some((call) => call.name === entry.name && subjectOf(call.args) !== entry.who && thingOf(call.args) === thing);
+    if (!sentElsewhere && !namedNobody && !alreadyDone && !doneByAnother) {
       undone.push({ name: entry.name, who: entry.who, whoName, reason: reasonOf(error), fault: entry.fault });
     }
   }

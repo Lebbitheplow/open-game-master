@@ -224,7 +224,7 @@ await test("A question while a spotlight waits on another player is answered, an
   model.script([reply({ text: "The post looks solid enough to hold one of you at a time." })]);
   assert.equal(await act(world, bramUser, "@DM would the post hold both of us?", "ooc"), 202);
   assert.equal(model.served(), 1);
-  assert.equal(model.requests[0].messages.at(-1).content, OOC_ANSWER_INSTRUCTION, "the question ran a real turn while the spotlight waited");
+  assert.equal(model.requests[0].messages.at(-1).content.split("\n")[0], OOC_ANSWER_INSTRUCTION, "the question ran a real turn while the spotlight waited");
   assert.match(said().at(-1)[1], /^\(ooc\) The post looks solid/);
   assert.equal(declaredThisTurn(world.campaignId, kara.id), true, "the answer took Kara's move from the turn");
   model.script([reply({ text: "Kara's rope snaps taut around the post, and Bram goes first." })]);
@@ -245,7 +245,7 @@ await test("A question the backend could not answer says so, and asking again is
   model.script([reply({ text: "It is, tied off on this side." })]);
   assert.equal(await act(world, userId, "@GM is the rope still there?", "ooc"), 202);
   assert.equal(model.served(), 1);
-  assert.equal(model.requests[0].messages.at(-1).content, OOC_ANSWER_INSTRUCTION, "asking again ran a real turn");
+  assert.equal(model.requests[0].messages.at(-1).content.split("\n")[0], OOC_ANSWER_INSTRUCTION, "asking again ran a real turn");
   assert.deepEqual(said().at(-1), ["dm", "(ooc) It is, tied off on this side."]);
 });
 
@@ -322,7 +322,7 @@ await test("@DM, the older mention, in a fight answers and moves nothing: the tu
     model.script([reply({ text: "Both are marked done in the quest log." })]);
     assert.equal(await act(table, pipUser, "@GM two housekeeping things: are the quests marked done?", "ooc"), 202);
     assert.equal(model.served(), 1, "the question ran more than its answer");
-    assert.equal(model.requests[0].messages.at(-1).content, OOC_ANSWER_INSTRUCTION);
+    assert.equal(model.requests[0].messages.at(-1).content.split("\n")[0], OOC_ANSWER_INSTRUCTION);
     assert.deepEqual(lines().at(-1), ["dm", "(ooc) Both are marked done in the quest log."]);
     assert.equal(getLatestDmMessage(table.campaignId)?.content, "The boat comes in easy, and Tobin helps Vesh down onto the shingle.", "the answer told a scene");
   });
@@ -332,7 +332,7 @@ await test("@DM, the older mention, in a fight answers and moves nothing: the tu
     model.script([reply({ text: "Guidance needs a free hand, and Tobin's were full." }), reply({ text: "Grusha plants her boots on the planks, and the lake stirs once behind her." })]);
     assert.equal(await act(table, pipUser, "@GM why was Guidance refused for Tobin?", "ooc"), 202);
     assert.equal(model.served(), 2);
-    assert.equal(model.requests[0].messages.at(-1).content, OOC_ANSWER_INSTRUCTION, "the question was folded into a story turn");
+    assert.equal(model.requests[0].messages.at(-1).content.split("\n")[0], OOC_ANSWER_INSTRUCTION, "the question was folded into a story turn");
     assert.match(JSON.stringify(model.requests[1].messages), /Guidance needs a free hand/, "the turn does not have the answer in front of it");
     assert.deepEqual(lines().slice(-2), [["dm", "(ooc) Guidance needs a free hand, and Tobin's were full."], ["dm", "Grusha plants her boots on the planks, and the lake stirs once behind her."]]);
   });

@@ -4,7 +4,8 @@
 // every branch; waypoint-tick.ts wraps this with the campaign and the
 // model.
 
-import { completeBeat, currentAct, type ArcBeat, type StoryArc, type Waypoint, type WaypointKind } from "./arc-logic.ts";
+import { completeBeat, currentAct, nextSketchAct, type ArcBeat, type StoryArc, type Waypoint, type WaypointKind } from "./arc-logic.ts";
+import { unnumbered } from "./encounter-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { stems } from "../language/language.ts";
 
@@ -51,14 +52,39 @@ export function tickedOut(beat: ArcBeat | null | undefined): boolean {
   return Boolean(beat?.waypoints?.length) && beat!.waypoints!.every((waypoint) => waypoint.done);
 }
 
+// The beat that ends the saga: the only one still open, with no act left to
+// write after it. Null while anything else is still to play. It asks for the
+// party's own word: a finale's last choice was put to the table, the fight
+// around it ended in the same reply, and the saga was closed on that line
+// with the four players' decision still to come (full campaign of
+// 2026-12-28).
+export function lastBeat(arc: StoryArc): number | null {
+  if (!arc.saga || nextSketchAct(arc)) {
+    return null;
+  }
+  const open = arc.beats.flatMap((beat, index) => (beat.status === "active" || beat.status === "pending" ? [index + 1] : []));
+  return open.length === 1 ? open[0] : null;
+}
+
+// Marks the line by which everything in a beat had been told.
+export function markReady(arc: StoryArc, beatNumber: number, seq: number): StoryArc {
+  const beat = arc.beats[beatNumber - 1];
+  if (!beat || beat.readyAt !== undefined) {
+    return arc;
+  }
+  return { ...arc, beats: arc.beats.map((entry, index) => (index === beatNumber - 1 ? { ...entry, readyAt: seq } : entry)), updatedAt: new Date().toISOString() };
+}
+
 // Closes every beat of the act in play whose steps are all ticked, in order,
 // several at once when play ran ahead of the plan. Returns the arc and the
-// numbers closed (none, and the same arc, when nothing was ready).
-export function closeTickedBeats(arc: StoryArc): { arc: StoryArc; closed: number[] } {
+// numbers closed (none, and the same arc, when nothing was ready). The
+// saga's last beat closes only when `lastToo`; without it the arc comes back
+// with that beat open.
+export function closeTickedBeats(arc: StoryArc, options: { lastToo?: boolean } = {}): { arc: StoryArc; closed: number[] } {
   let next = arc;
   const closed: number[] = [];
   for (const { beat, number } of openActBeats(arc)) {
-    if (!tickedOut(beat)) {
+    if (!tickedOut(beat) || (!options.lastToo && lastBeat(next) === number)) {
       continue;
     }
     const advanced = completeBeat(next, number);
@@ -213,7 +239,10 @@ export function signalFromToolCall(
 // "Casa della Gilda".
 export function lexicalMatch(waypointText: string, name: string, language: TableLanguage): boolean {
   const target = new Set(stems(waypointText, language));
-  const given = stems(name, language);
+  // A foe's own number is no part of its name: "Converted Garrison Soldier
+  // 3" never ticked the step about the converted garrison soldiers. Nor is
+  // the weapon it shows ("Ash Raider 3, spear").
+  const given = stems(unnumbered(name).base, language);
   if (!target.size || !given.length) {
     return false;
   }
@@ -314,31 +343,9 @@ export function setWaypointDone(arc: StoryArc, beatNumber: number, index: number
   const waypoints = beat.waypoints.map((waypoint, at) => (at === index ? { ...waypoint, done } : waypoint));
   return {
     ...arc,
-    beats: arc.beats.map((entry, at) => (at === beatNumber - 1 ? { ...entry, waypoints } : entry)),
+    beats: arc.beats.map((entry, at) => (at === beatNumber - 1 ? { ...entry, waypoints, ...(done ? {} : { readyAt: undefined }) } : entry)),
     updatedAt: new Date().toISOString(),
   };
-}
-
-// The judge answers with the 1-based numbers of the listed waypoints that
-// happened, as JSON or as bare numbers. Anything else is "none".
-export function parseWaypointJudge(raw: string, count: number): number[] {
-  const cleaned = raw.replace(/```[a-z]*/gi, "").trim();
-  const start = cleaned.indexOf("[");
-  const end = cleaned.lastIndexOf("]");
-  let numbers: number[] = [];
-  if (start >= 0 && end > start) {
-    try {
-      const parsed = JSON.parse(cleaned.slice(start, end + 1)) as unknown;
-      numbers = Array.isArray(parsed) ? parsed.map((entry) => Number(entry)) : [];
-    } catch {
-      numbers = [];
-    }
-  } else if (/^\W*(none|no)\b/i.test(cleaned)) {
-    return [];
-  } else {
-    numbers = (cleaned.match(/\d+/g) ?? []).map(Number);
-  }
-  return [...new Set(numbers.filter((n) => Number.isInteger(n) && n >= 1 && n <= count))].map((n) => n - 1);
 }
 
 // The checklist as the lead and the log read it.

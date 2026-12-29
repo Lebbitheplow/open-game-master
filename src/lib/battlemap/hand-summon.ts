@@ -82,7 +82,7 @@ export function summonPick(catalogue: SummonCatalogue | undefined, slotLevel: nu
       fallback: "",
     },
     summon: {
-      forms: Object.fromEntries(forms.map((form) => [form.name, { counts: form.counts[slot], ...(byRating ? { group: t("CR {cr}", { cr: crText(form.cr) }) } : {}) }])),
+      forms: Object.fromEntries(forms.map((form) => [form.name, { counts: form.counts[slot], ...(byRating ? { group: t("CR {cr}", { cr: crText(form.cr) }) } : {}), ...(kinds?.includes(form.type) ? { kind: form.type } : {}) }])),
       ...(kinds ? { kinds: kinds.map((kind) => ({ value: kind, label: summonKindLabel(kind, t) })) } : {}),
       ...(catalogue.perTarget && budget ? { mix: { budget, cost: catalogue.perTarget.cost } } : {}),
     },
@@ -97,11 +97,12 @@ export function summonCount(card: Pick<HandCard, "summon">, form: string | null 
   return picked !== undefined && counts.includes(picked) ? picked : counts[counts.length - 1];
 }
 
-// The kind picked, else the engine's own first (Find Steed's celestial).
-export function summonKind(card: Pick<HandCard, "summon">, picked?: string): string | null {
+// The kind picked, else the one the form already is (an imp, a fiend), else
+// the engine's own first (Find Steed's celestial).
+export function summonKind(card: Pick<HandCard, "summon">, picked?: string, form?: string | null): string | null {
   const kinds = card.summon?.kinds;
   if (!kinds?.length) return null;
-  return kinds.some((kind) => kind.value === picked) ? picked! : kinds[0].value;
+  return kinds.some((kind) => kind.value === picked) ? picked! : ((form && card.summon?.forms[form]?.kind) || kinds[0].value);
 }
 
 // A per-target casting's forms with a number each, as cast_buff's mix: only
@@ -169,7 +170,7 @@ export function summonIntent(card: Pick<HandCard, "summon">, choices: SummonChoi
   }
   const form = pickedForm(card, choices.form);
   if (!form) return {};
-  const kind = summonKind(card, choices.kind);
+  const kind = summonKind(card, choices.kind, form);
   const count = summonCount(card, form, choices.count);
   return { variant: kind ? `${kind} ${form}` : form, ...(count ? { count } : {}) };
 }
