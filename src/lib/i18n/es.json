@@ -10641,6 +10641,13 @@
     "These calendars date the world's history. The table's own clock (the day and hour in play) runs on its own and is set from the session; nothing here moves it. The GM reads an event when the people or places it names are in play.": "Estos calendarios fechan la historia del mundo. El reloj propio de la mesa (el día y la hora en juego) funciona por su cuenta y se fija desde la sesión; nada de aquí lo mueve. El GM lee un evento cuando las personas o los lugares que nombra están en juego.",
     "New event": "Nuevo evento",
     "Nothing has happened yet.": "Aún no ha pasado nada.",
+    "This campaign's chapters": "Los capítulos de esta campaña",
+    "The story as this table played it, in order, each chapter under the day it closed on. That day is the table clock's, so a chapter is not placed among the world's years. Keep one as an event to write it into the world's history.": "La historia tal como la jugó esta mesa, en orden, cada capítulo bajo el día en que se cerró. Ese día es el del reloj de la mesa, así que un capítulo no se sitúa entre los años del mundo. Conserva uno como evento para escribirlo en la historia del mundo.",
+    "Keep as an event": "Conservar como evento",
+    "Kept as an event": "Conservado como evento",
+    "Open the event this chapter was kept as": "Abrir el evento en el que se conservó este capítulo",
+    "Write a draft event from this chapter's title and summary, then edit it": "Escribir un borrador de evento a partir del título y el resumen de este capítulo, y luego editarlo",
+    "This chapter's summary is still being written. It can be kept once it is there.": "El resumen de este capítulo aún se está escribiendo. Se podrá conservar cuando esté listo.",
     "The atlas holds pictures of the world, with a pin on each place that matters and maps inside maps. Start with the widest one.": "El atlas guarda imágenes del mundo, con una chincheta en cada lugar que importa y mapas dentro de mapas. Empieza por el más amplio.",
     "First map": "Primer mapa",
     "Write {name} as": "Escribir {name} como",
@@ -19696,6 +19703,10 @@
     "{count} chapter\u0000{count} chapters": [
       "{count} capítulo",
       "{count} capítulos"
+    ],
+    "{count} chapter of this campaign\u0000{count} chapters of this campaign": [
+      "{count} capítulo de esta campaña",
+      "{count} capítulos de esta campaña"
     ],
     "{count} entry, as a zip of {files} files.\u0000{count} entries, as a zip of {files} files.": [
       "{count} entrada, en un zip de {files} archivos.",

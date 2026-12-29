@@ -11000,6 +11000,13 @@
     "These calendars date the world's history. The table's own clock (the day and hour in play) runs on its own and is set from the session; nothing here moves it. The GM reads an event when the people or places it names are in play.": "Bu takvimler dünyanın tarihini tarihlendirir. Masanın kendi saati (oyundaki gün ve saat) ayrı işler ve oturumdan ayarlanır; buradaki hiçbir şey onu değiştirmez. Oyun yöneticisi, bir olayda adı geçen kişiler veya yerler oyundayken o olayı okur.",
     "New event": "Yeni olay",
     "Nothing has happened yet.": "Henüz hiçbir şey olmadı.",
+    "This campaign's chapters": "Bu kampanyanın bölümleri",
+    "The story as this table played it, in order, each chapter under the day it closed on. That day is the table clock's, so a chapter is not placed among the world's years. Keep one as an event to write it into the world's history.": "Bu masanın oynadığı hâliyle hikâye, sırasıyla; her bölüm kapandığı günün altında. O gün masanın saatine aittir, bu yüzden bir bölüm dünyanın yılları arasına yerleştirilmez. Dünyanın tarihine yazmak için birini olay olarak sakla.",
+    "Keep as an event": "Olay olarak sakla",
+    "Kept as an event": "Olay olarak saklandı",
+    "Open the event this chapter was kept as": "Bu bölümün saklandığı olayı aç",
+    "Write a draft event from this chapter's title and summary, then edit it": "Bu bölümün başlığından ve özetinden bir olay taslağı yaz, sonra düzenle",
+    "This chapter's summary is still being written. It can be kept once it is there.": "Bu bölümün özeti hâlâ yazılıyor. Özet hazır olunca saklanabilir.",
     "The atlas holds pictures of the world, with a pin on each place that matters and maps inside maps. Start with the widest one.": "Atlas, dünyanın görsellerini tutar; önemli her yerde bir iğne ve haritaların içinde haritalar bulunur. En geniş olanla başlayın.",
     "First map": "İlk harita",
     "Write {name} as": "{name} şöyle yaz:",
@@ -19696,6 +19703,10 @@
     "{count} chapter\u0000{count} chapters": [
       "{count} bölüm",
       "{count} bölüm"
+    ],
+    "{count} chapter of this campaign\u0000{count} chapters of this campaign": [
+      "Bu kampanyanın {count} bölümü",
+      "Bu kampanyanın {count} bölümü"
     ],
     "{count} entry, as a zip of {files} files.\u0000{count} entries, as a zip of {files} files.": [
       "{count} kayıt, {files} dosyalık bir zip olarak.",

@@ -6040,6 +6040,13 @@
     "Nothing forced has been rolled yet.": "Принудительные броски ещё не применялись.",
     "Nothing happens unless the party or the story arc makes it happen.": "Ничего не происходит, если этого не вызвали действия отряда или сюжетная арка.",
     "Nothing has happened yet.": "Пока ничего не произошло.",
+    "This campaign's chapters": "Главы этой кампании",
+    "The story as this table played it, in order, each chapter under the day it closed on. That day is the table clock's, so a chapter is not placed among the world's years. Keep one as an event to write it into the world's history.": "История в том виде, как её сыграл этот стол, по порядку: каждая глава стоит под днём, в который она закончилась. Этот день взят с часов стола, поэтому глава не помещается среди годов мира. Сохраните главу как событие, чтобы вписать её в историю мира.",
+    "Keep as an event": "Сохранить как событие",
+    "Kept as an event": "Сохранена как событие",
+    "Open the event this chapter was kept as": "Открыть событие, которым сохранена эта глава",
+    "Write a draft event from this chapter's title and summary, then edit it": "Создать черновик события из названия и краткого содержания этой главы, затем изменить его",
+    "This chapter's summary is still being written. It can be kept once it is there.": "Краткое содержание этой главы ещё пишется. Её можно будет сохранить, когда оно появится.",
     "Nothing has happened yet. The first closed chapter starts the line.": "Пока ничего не произошло. Первая завершённая глава положит начало временной шкале.",
     "Nothing here is a subscription or a hosted product. There is no service level, no guaranteed availability, no support desk, and no promise that future versions will keep any particular feature, remain compatible with your data, or be released at all. The project may change or stop at any time.": "Программа не является подпиской или облачным продуктом. Не предусмотрены уровни обслуживания, гарантированная доступность, служба поддержки или обещание, что будущие версии сохранят определённые функции, совместимость с вашими данными или вообще будут выпущены. Проект может измениться или прекратить существование в любой момент.",
     "Nothing here touches the table until you put it there.": "Ничто отсюда не изменит игровое поле, пока вы сами не разместите это на нём.",
@@ -36141,6 +36148,12 @@
       "few": "{count} главы",
       "many": "{count} глав",
       "other": "{count} главы"
+    },
+    "{count} chapter of this campaign\u0000{count} chapters of this campaign": {
+      "one": "{count} глава этой кампании",
+      "few": "{count} главы этой кампании",
+      "many": "{count} глав этой кампании",
+      "other": "{count} главы этой кампании"
     },
     "{count} entry, as a zip of {files} files.\u0000{count} entries, as a zip of {files} files.": {
       "one": "{count} запись, zip-архив, файлов: {files}.",

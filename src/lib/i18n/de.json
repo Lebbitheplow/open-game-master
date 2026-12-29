@@ -10671,6 +10671,13 @@
     "These calendars date the world's history. The table's own clock (the day and hour in play) runs on its own and is set from the session; nothing here moves it. The GM reads an event when the people or places it names are in play.": "Diese Kalender datieren die Geschichte der Welt. Die eigene Uhr des Tisches (Tag und Stunde im Spiel) läuft für sich und wird aus der Sitzung gesetzt; nichts hier verändert sie. Der Spielleiter liest ein Ereignis, wenn die Personen oder Orte, die es nennt, im Spiel sind.",
     "New event": "Neues Ereignis",
     "Nothing has happened yet.": "Noch ist nichts geschehen.",
+    "This campaign's chapters": "Die Kapitel dieser Kampagne",
+    "The story as this table played it, in order, each chapter under the day it closed on. That day is the table clock's, so a chapter is not placed among the world's years. Keep one as an event to write it into the world's history.": "Die Geschichte, wie dieser Tisch sie gespielt hat, der Reihe nach, jedes Kapitel unter dem Tag, an dem es endete. Dieser Tag stammt von der Uhr des Tisches, daher steht ein Kapitel nicht zwischen den Jahren der Welt. Übernimm eines als Ereignis, um es in die Geschichte der Welt zu schreiben.",
+    "Keep as an event": "Als Ereignis übernehmen",
+    "Kept as an event": "Als Ereignis übernommen",
+    "Open the event this chapter was kept as": "Das Ereignis öffnen, als das dieses Kapitel übernommen wurde",
+    "Write a draft event from this chapter's title and summary, then edit it": "Einen Ereignisentwurf aus Titel und Zusammenfassung dieses Kapitels schreiben und ihn dann bearbeiten",
+    "This chapter's summary is still being written. It can be kept once it is there.": "Die Zusammenfassung dieses Kapitels wird noch geschrieben. Es kann übernommen werden, sobald sie da ist.",
     "The atlas holds pictures of the world, with a pin on each place that matters and maps inside maps. Start with the widest one.": "Der Atlas enthält Bilder der Welt, mit einer Markierung an jedem wichtigen Ort und Karten in Karten. Beginne mit der größten.",
     "First map": "Erste Karte",
     "Write {name} as": "{name} schreiben als",
@@ -19699,6 +19706,10 @@
     "{count} chapter\u0000{count} chapters": [
       "{count} Kapitel",
       "{count} Kapitel"
+    ],
+    "{count} chapter of this campaign\u0000{count} chapters of this campaign": [
+      "{count} Kapitel dieser Kampagne",
+      "{count} Kapitel dieser Kampagne"
     ],
     "{count} entry, as a zip of {files} files.\u0000{count} entries, as a zip of {files} files.": [
       "{count} Eintrag, als ZIP mit {files} Dateien.",

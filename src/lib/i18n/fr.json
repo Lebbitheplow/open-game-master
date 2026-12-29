@@ -10641,6 +10641,13 @@
     "These calendars date the world's history. The table's own clock (the day and hour in play) runs on its own and is set from the session; nothing here moves it. The GM reads an event when the people or places it names are in play.": "Ces calendriers datent l’histoire du monde. L’horloge de la table (jour et heure en jeu) fonctionne indépendamment depuis la session ; rien ici ne la modifie. Le MJ lit un événement lorsque les personnages ou lieux cités entrent en jeu.",
     "New event": "Nouvel événement",
     "Nothing has happened yet.": "Rien ne s’est encore produit.",
+    "This campaign's chapters": "Les chapitres de cette campagne",
+    "The story as this table played it, in order, each chapter under the day it closed on. That day is the table clock's, so a chapter is not placed among the world's years. Keep one as an event to write it into the world's history.": "L’histoire telle que cette table l’a jouée, dans l’ordre, chaque chapitre sous le jour de sa clôture. Ce jour suit l’horloge de la table, donc un chapitre n’est pas placé dans les années du monde. Garde-en un comme événement pour l’inscrire dans l’histoire du monde.",
+    "Keep as an event": "Garder comme événement",
+    "Kept as an event": "Gardé comme événement",
+    "Open the event this chapter was kept as": "Ouvrir l’événement créé à partir de ce chapitre",
+    "Write a draft event from this chapter's title and summary, then edit it": "Créer un brouillon d’événement à partir du titre et du résumé de ce chapitre, puis le modifier",
+    "This chapter's summary is still being written. It can be kept once it is there.": "Le résumé de ce chapitre est encore en cours de rédaction. Tu pourras le garder une fois prêt.",
     "The atlas holds pictures of the world, with a pin on each place that matters and maps inside maps. Start with the widest one.": "L’atlas rassemble les cartes du monde, avec des épingles sur chaque lieu important et des cartes imbriquées. Commence par la plus large.",
     "First map": "Première carte",
     "Write {name} as": "Créer {name} en tant que",
@@ -19697,6 +19704,10 @@
     "{count} chapter\u0000{count} chapters": [
       "{count} chapitre",
       "{count} chapitres"
+    ],
+    "{count} chapter of this campaign\u0000{count} chapters of this campaign": [
+      "{count} chapitre de cette campagne",
+      "{count} chapitres de cette campagne"
     ],
     "{count} entry, as a zip of {files} files.\u0000{count} entries, as a zip of {files} files.": [
       "{count} entrée, en archive zip de {files} fichiers.",
