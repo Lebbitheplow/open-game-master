@@ -208,4 +208,16 @@ await test("Off the board it finds the fiend in a merchant's shape, and says pla
   assert.match(beside.result.senses, /Sarnivax senses a fiend \[Oda\]\./);
 });
 
+await test("Primeval Awareness says which kinds are about, however far across the board, and nothing of where or how many.", async () => {
+  const ranger = { name: "Ibbeth", class: "ranger", level: 5, currentHp: 40, maxHp: 40, abilities: { str: 12, dex: 16, con: 14, int: 10, wis: 14, cha: 10 }, features: [{ name: "Primeval Awareness", source: "class" }], spellcasting: { ability: "wis", slots: { 1: { max: 4, used: 0 } }, known: [], prepared: [], cantrips: [] } };
+  const far = await board([ranger], { 0: { x: 2, y: 4 }, e0: { x: 8, y: 4 }, e1: { x: 22, y: 4 } }, { count: 2, stats: { type: "undead" } });
+  const out = await far.world.invoke("use_resource", { characterId: far.sheets[0].id, resource: "Primeval Awareness" });
+  assert.equal(out.ok, true, out.error);
+  assert.match(out.result.senses, /On record near Ibbeth: undead\./);
+  assert.doesNotMatch(out.result.senses, /\d/);
+  const plain = await board([ranger], { 0: { x: 2, y: 4 }, e0: { x: 8, y: 4 } }, { count: 1, stats: { type: "humanoid" } });
+  const none = await plain.world.invoke("use_resource", { characterId: plain.sheets[0].id, resource: "Primeval Awareness" });
+  assert.match(none.result.senses, /say plainly that there is none/);
+});
+
 finish();

@@ -51,6 +51,7 @@ import { strokeOfLuckCheck } from "@/lib/dm/mt-srd-rogue";
 import { bookOfShadows, pactOfTheBlade } from "@/lib/dm/mt-srd-warlock";
 import { radiantLight } from "@/lib/dm/infusion-charges";
 import { windingPath } from "@/lib/dm/infusion-servant";
+import { sensedKinds } from "@/lib/dm/sense-beings";
 
 export type SrdSpendArgs = { variant?: string; targetEnemyId?: string; amount?: number; targetCharacterId?: string; item?: string; x?: number; y?: number };
 
@@ -278,5 +279,6 @@ function primevalAwareness(campaign: Campaign, sheet: CharacterSheet, amount: nu
     resource: "Primeval Awareness",
     spent: `a level ${level} spell slot`,
     applied: `For ${level} minute${level === 1 ? "" : "s"}, ${sheet.name} senses whether aberrations, celestials, dragons, elementals, fey, fiends or undead are within 1 mile (6 in their favored terrain): their kind, not their number or place.`,
+    senses: sensedKinds(campaign, sheet),
   };
 }

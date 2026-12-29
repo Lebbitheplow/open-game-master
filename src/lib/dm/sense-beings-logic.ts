@@ -26,6 +26,9 @@ export type SensedBeing = {
 
 export const DIVINE_SENSE = { feet: 60, types: ["celestial", "fiend", "undead"] as const satisfies readonly CreatureType[] };
 export const DETECT_EVIL_AND_GOOD = { feet: 30, types: ["aberration", "celestial", "elemental", "fey", "fiend", "undead"] as const satisfies readonly CreatureType[] };
+// SRD 5.1, ranger: "within 1 mile of you ... This feature doesn't reveal the
+// creatures' location or number."
+export const PRIMEVAL_AWARENESS = { feet: 5280, types: ["aberration", "celestial", "dragon", "elemental", "fey", "fiend", "undead"] as const satisfies readonly CreatureType[] };
 
 const listed = (types: readonly string[]) => `${types.slice(0, -1).join(", ")} or ${types.at(-1)}`;
 
@@ -43,4 +46,11 @@ export function beingsLine(who: string, sense: { feet: number; types: readonly C
   return onBoard
     ? `${who} senses no ${listed(sense.types)} within ${sense.feet} feet: say plainly that there is none.`
     : `Nobody on record here is a ${listed(sense.types)}. Unless the story has put one within ${sense.feet} feet, say plainly that there is none.`;
+}
+
+export function kindsLine(who: string, found: readonly SensedBeing[]): string {
+  const kinds = [...new Set(found.map((being) => being.type))].sort();
+  return kinds.length
+    ? `On record near ${who}: ${kinds.join(", ")}. Tell each kind plainly, and nothing of where or how many; add a kind the story has put within the distance.`
+    : `Nobody on record near ${who} is of those kinds. Unless the story has put one within the distance, say plainly that there is none.`;
 }
