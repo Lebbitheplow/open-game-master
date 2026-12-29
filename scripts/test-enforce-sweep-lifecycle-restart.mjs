@@ -61,6 +61,7 @@ const REGISTRY = {
   "hands-full-ask.ts:asked": { kind: "ruling", what: "\"A restart forgets which characters' full hands wait on their player; the storyteller turn it was noted in ends with the restart, so nothing waits on it.\"" },
   "manual-ticks.ts:ticks": { kind: "ruling", what: "\"A restart forgets them, which costs only the old behaviour (the cast spends).\"" },
   "world-tools.ts:marchesAsked": { kind: "ruling", what: "\"A restart forgets the question, and it is asked once more.\"" },
+  "journey-casts.ts:heldIn": { kind: "ruling", what: "\"A restart forgets it, and a casting is held once more, which costs the turn one call.\"" },
   "provoking-move-logic.ts:asked": { kind: "ruling", what: "\"A restart forgets them, and the move is asked about once more.\"" },
   "encounter-tools.ts:turnEndReasons": { kind: "ruling", what: "\"In memory only: a restart between the narration and the pass costs the reason and nothing else.\"" },
   "invoke-roll.ts:heldAutoFails": { kind: "ruling", what: "\"In memory only: a turn that never ends posts nothing, and its narration says what happened either way.\"" },

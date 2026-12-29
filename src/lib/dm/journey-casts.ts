@@ -77,7 +77,8 @@ export function takeBackRoadCasts(campaign: Campaign, turn: DmTurn, travellers: 
   return ` ${nameList(taken.reverse())}, cast this turn for the road, ${taken.length === 1 ? "was" : "were"} taken back with it: no slot was spent and nothing is in effect. Do not narrate the casting; cast again when they set out.`;
 }
 
-// Asked once a turn, by the casting it held.
+// Asked once a turn, by the casting it held. A restart forgets it, and a
+// casting is held once more, which costs the turn one call.
 const heldIn = new Map<string, string>();
 
 export function roadCastHeld(campaign: Campaign, turn: DmTurn, rawArguments: string): ToolError | null {
