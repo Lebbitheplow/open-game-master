@@ -96,8 +96,8 @@ export async function POST(
   if (action === "preview") {
     // Writes nothing. This is the private part: the DM spins seeds until the
     // map looks right and the table sees none of it.
-    const { seed, map } = previewStudioMap(context.campaign, settings);
-    return Response.json({ seed, map });
+    const { seed, map, skin } = previewStudioMap(context.campaign, settings);
+    return Response.json({ seed, map, skin });
   }
   if (action === "backdrop") {
     const outcome = setStudioBackdrop(

@@ -45,8 +45,7 @@ import {
 import { planTeleportFx } from "@/lib/battlemap/fx-plan";
 import { placeTeleported } from "@/lib/dm/teleport-place";
 import { publishFx } from "@/lib/dm/fx";
-import { buildingSkin, drawBuilding, holdsBuilding, type BuildingPlan } from "@/lib/battlemap/building";
-import { sceneSkin } from "@/lib/battlemap/skins";
+import { buildingSkin, drawBuilding, groundSkin, holdsBuilding, type BuildingPlan } from "@/lib/battlemap/building";
 import { generateBattleMap, fnv1a, spotsBesideParty, spotsForTokens, tilesBetweenSides } from "@/lib/battlemap/generate";
 import { findPath, squeezedAt, walkPathWithBudget } from "@/lib/battlemap/movement";
 import { coverBetweenSpaces, hasLineOfSightBetween } from "@/lib/battlemap/los";
@@ -176,12 +175,13 @@ export function createBattleMapForEncounter(
 ): { map: BattleMap; formation: string; distance?: string; building?: string; features?: string; positions?: string } | null {
   const location = getCurrentLocation(campaign.id);
   const askedTiles = distanceFeet ? Math.max(1, Math.round(distanceFeet / TILE_FEET)) : undefined;
-  const ground = scene ?? location?.ambience?.bed ?? null;
+  const place = scene ?? location?.ambience?.bed ?? null;
+  // The place itself may be the building: an inn's own ambience would draw
+  // the yard as more inn, so the ground outside it is open ground.
+  const ground = building && !holdsBuilding(place) ? null : place;
   const drawn = generateBattleMap({
     seed: fnv1a(encounter.id),
-    // The place itself may be the building: an inn's own ambience would draw
-    // the yard as more inn, so the ground outside it is open ground.
-    scene: building && !holdsBuilding(ground) ? null : ground,
+    scene: ground,
     pcCount: sheets.length + allies.length,
     enemyCount: enemies.length,
     enemyDistanceTiles: askedTiles,
@@ -251,7 +251,7 @@ export function createBattleMapForEncounter(
       theme: generated.theme,
       lights: generated.lights,
       seed: fnv1a(encounter.id),
-      skin: house ? buildingSkin(campaign.gameSettings.genre, generated.theme) : sceneSkin(campaign.gameSettings.genre, ground),
+      skin: house ? buildingSkin(campaign.gameSettings.genre, generated.theme, ground) : groundSkin(campaign.gameSettings.genre, { scene: ground }),
       ...(dressed?.labels.length ? { scene: { labels: dressed.labels.map((label) => ({ ...label, dmOnly: false })) } } : {}),
     });
     placeTokens(created.id, campaign.id, [

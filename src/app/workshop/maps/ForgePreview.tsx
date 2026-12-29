@@ -26,6 +26,8 @@ export type ForgeMap = {
   lights: MapLight[];
   pcSpawns?: XY[];
   enemySpawns?: XY[];
+  // The studio's: what the board would be painted as, said by the server.
+  skin?: MapSkin | null;
 };
 
 const CELL = 28;

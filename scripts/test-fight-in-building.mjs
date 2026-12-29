@@ -533,20 +533,30 @@ await test("the other settings' field skins keep their own built walls", () => {
   assert.equal(buildingSkin("cyberpunk", "field"), null);
 });
 
-await test("a fight in a taproom is painted as a tavern, not as the stone dungeon with its cannons", async () => {
-  for (const scene of ["tavern", "tavern_quiet"]) {
+await test("a fight is painted as the place it is in: a taproom is no stone dungeon with cannons, and the desert no meadow", async () => {
+  const painted = { tavern: "tavern", tavern_quiet: "tavern", desert: "desert", tundra: "frozen", sewer: "sewer", ship: "ship-deck", temple: "temple", prison: "", forest: "" };
+  for (const [scene, id] of Object.entries(painted)) {
     const result = await world.invoke("start_encounter", { enemies: [{ monster: "goblin" }], scene });
     assert.equal(result.ok, true, result.error);
-    assert.deepEqual(boardNow().map.skin, { id: "tavern", bind: {} });
+    assert.deepEqual(boardNow().map.skin, { id, bind: {} }, scene);
     close();
   }
-  const dungeon = await world.invoke("start_encounter", { enemies: [{ monster: "goblin" }], scene: "prison" });
-  assert.equal(dungeon.ok, true, dungeon.error);
-  assert.deepEqual(boardNow().map.skin, { id: "", bind: {} });
-  close();
-  assert.equal(sceneSkin("fantasy", "tavern").id, "tavern");
-  assert.equal(sceneSkin("cyberpunk", "tavern"), null, "a setting with skins of its own keeps them");
+  assert.equal(sceneSkin("high_fantasy", "tavern").id, "tavern");
+  for (const genre of ["cyberpunk", "steampunk", "post-apocalyptic", "horror", "mystery"]) {
+    assert.equal(sceneSkin(genre, "tavern"), null, `${genre}: a setting with skins of its own keeps them`);
+  }
   assert.equal(sceneSkin(null, null), null);
+});
+
+await test("a house in the snow has timber walls and stands in the snow, and one at an inn stands on open ground", async () => {
+  const timber = { "#": "wall-wood-log", "+": "door-wood-plain" };
+  for (const [scene, id] of [["tundra", "frozen"], ["desert", "desert"], ["forest", ""]]) {
+    const result = await world.invoke("start_encounter", { enemies: [{ monster: "goblin" }], building: { enemySide: "east" }, scene });
+    assert.equal(result.ok, true, result.error);
+    assert.deepEqual(boardNow().map.skin, { id, bind: timber }, scene);
+    close();
+  }
+  assert.deepEqual(buildingSkin("high_fantasy", "field", null), { id: "", bind: timber });
 });
 
 await test("the GM is told when to use it, and the compact cut keeps what the engine reads", () => {

@@ -7,6 +7,8 @@ import {
   type GeneratedMap,
   type MapTheme,
 } from "@/lib/battlemap/generate";
+import { groundSkin } from "@/lib/battlemap/building";
+import { defaultSkinFor, isEmptyMapSkin, type MapSkin } from "@/lib/battlemap/skins";
 import type { AmbientLight } from "@/lib/battlemap/types";
 import { translate } from "@/lib/messages-logic";
 
@@ -63,6 +65,17 @@ export function forgeGenerate(roll: ForgeRoll): GeneratedMap {
     pcCount: 4,
     enemyCount: 4,
   });
+}
+
+// What a kept roll is painted as: the skin picked for it, else the one its
+// kind of place gives it (createLibraryMap does the same).
+export function forgeSkin(genre: string | null | undefined, settings: Pick<ForgeSettings, "scene" | "theme">, picked?: MapSkin | null): MapSkin | null {
+  return picked && !isEmptyMapSkin(picked) ? picked : groundSkin(genre, settings);
+}
+
+// The id of the skin those settings come out in with none picked.
+export function forgeDefaultSkin(genre: string | null | undefined, settings: Pick<ForgeSettings, "scene" | "theme">): string {
+  return forgeSkin(genre, settings)?.id || defaultSkinFor(genre, settings.theme || sceneTheme(settings.scene || null));
 }
 
 // The body the library's create route takes for this roll, so keeping a map
