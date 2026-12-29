@@ -136,7 +136,8 @@ export function parseFixedText(raw: string): string {
 // The text without the sentences that still say what was shown to be wrong,
 // or the text as it is when nothing else would be left.
 export function withoutFaults(text: string, faults: readonly RecapFault[]): string {
-  const said = (sentence: string) => faults.some((fault) => findQuote(fault.wrong, [{ seq: 0, who: "GM", content: sentence }]));
+  // Word for word: a sentence put right may keep most of the words.
+  const said = (sentence: string) => faults.some((fault) => containsPhrase(sentence, fault.wrong));
   if (!sentences(text).some(said)) {
     return text;
   }

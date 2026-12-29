@@ -19,7 +19,7 @@
     "lib/dm/story-evidence.ts#partial": [["identity",1,"a place's bigger places by the whole name each is stored under, each taken once"]],
     "lib/dm/waypoint-tick.ts#whole": [["identity",1,"the place a call went to against the places the party has stood in, by whole name or alias through textKey on both sides"]],
     "lib/dm/recap-record-logic.ts#partial": [["search",2,"a chapter's summary or an act's recap read for the fights and names the record holds: a miss asks its writer once more or adds the server's own line, and no record is chosen by it"]],
-    "lib/dm/recap-record-logic.ts#helper": [["search",1,"a chapter's summary or an act's recap read for the fights and names the record holds: a miss asks its writer once more or adds the server's own line, and no record is chosen by it"]],
+    "lib/dm/recap-record-logic.ts#helper": [["search",2,"a chapter's summary or an act's recap read for the fights and names the record holds: a miss asks its writer once more or adds the server's own line, and no record is chosen by it"]],
     "lib/dm/recap-record-logic.ts#whole": [["key",1,"a checker's two quotes, which must not be the same words"]],
     "lib/dm/arc-story-logic.ts#first": [["key",3,"a name's own first term, the name whole (nameTerms)"]],
     "lib/dm/arc-story-logic.ts#whole": [["key",1,"the first line of a finished act among the acts told"]],

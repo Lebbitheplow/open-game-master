@@ -62,6 +62,9 @@ const PLAY = "The converted garrison soldiers break from the fires and come at t
   assert.match(correctionLines([YARD], found, ["Brother Aldwin"]), /^- Missing: A fight of 6 rounds[^\n]*\n- Wrong: "You pulled Captain Ibbeth from the jars"\. What happened: "found Captain Ibbeth alive[^\n]*\n- Wrong: Brother Aldwin\./);
   assert.equal(withoutFaults(RECAP2, found), "Underneath the Halfway Cistern you bound every voice in the chamber with a truth-oath, and Sennar Vok spoke plainly.");
   assert.equal(withoutFaults("You pulled Captain Ibbeth from the jars.", found), "You pulled Captain Ibbeth from the jars.", "a recap is never emptied");
+  const long = [{ wrong: "you bound every voice in the chamber with a truth-oath, and Sennar Vok spoke plainly", shown: "x" }];
+  const righted = "Underneath the Halfway Cistern you bound every voice in the chamber with a truth-oath, and Sennar Vok would not speak.";
+  assert.equal(withoutFaults(righted, long), righted, "a sentence put right keeps most of its words and stays");
   assert.equal(parseFixedText('{"text": " As it was. "}'), "As it was.");
   assert.equal(parseFixedText("no"), "");
   ok("a contradiction counts when both sides of it are quoted from the text and its sources");
