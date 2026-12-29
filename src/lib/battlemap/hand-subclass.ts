@@ -429,6 +429,16 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       (aim.afterWeaponHit ?? spend.afterWeaponHit) && turn.myTurn && !(turn.marks ?? []).some((mark) => mark.startsWith(WEAPON_HIT))
         ? { reason: t("{name} rides a weapon hit: land one this turn first.", { name: spend.name }), spent: false }
         : null,
+      // What brings a pool back waits for the pool to be short, as the engine
+      // does (authored-spend-effects.ts restore): Psionic Recovery with every
+      // die in hand has nothing to regain.
+      (() => {
+        const aimed = aimDoes(does, aim.variant);
+        const back = aimed.kind === "restore" ? sheet.resources[aimed.pool] : undefined;
+        return aimed.kind === "restore" && back && back.used <= 0
+          ? { reason: `${sheet.name}'s ${poolLabel(aimed.pool)} is full: ${spend.name} has nothing to bring back.`, spent: false }
+          : null;
+      })(),
       // Cauterizing Flames answers a creature in one of the druid's flames.
       does.kind === "chaos_pick" && !chaosFaces(sheet).length
         ? { reason: `${spend.name} picks between two wild magic rolls a surge has just made, and none is waiting.`, spent: false }
