@@ -261,6 +261,36 @@ await test("a Peace Domain cleric saved under the old names reads as holding her
   assert.deepEqual(hand.filter((card) => WIZARD.test(card.name)).map((card) => card.name), []);
 });
 
+await test("the workshop's own entries made from the old list name the spells as the sheets do: a subclass's grants stay free, its wider list and a class's own list still hold them", async () => {
+  const { createHomebrew, getHomebrew } = await import("../src/lib/db/homebrew.ts");
+  const { subclassExtrasFor } = await import("../src/lib/db/subclass-extras.ts");
+  const { spellOnCasterList } = await import("../src/lib/srd/spell-prep.ts");
+  const { spellFactsFor } = await import("../src/lib/characters/catalog.ts");
+  const olds = FORMER_SPELL_NAMES.map(([former]) => former);
+  const news = FORMER_SPELL_NAMES.map(([, current]) => current);
+  const made = (kind, name, data) => getHomebrew(player.id, createHomebrew(player.id, { kind, name, data }).id);
+  made("archetype", "Lanternfall Domain", { classSlug: "cleric", levels: { 1: [{ n: "Lit Path", d: "You carry a light." }] }, spells: { 1: olds.slice(0, 8) }, expanded: { 1: olds.slice(8) } });
+  const extras = subclassExtrasFor([player.id]);
+  const view = casterViewsOf({ class: "cleric", subclass: "Lanternfall Domain", level: 9, abilities: {}, classes: [], spellcasting: { ability: "wis", known: [], prepared: news.slice(0, 8), cantrips: [] } }, extras)[0];
+  assert.deepEqual(grantedSpellsOf(view), news.slice(0, 8), "granted under the names the sheet reads");
+  assert.equal(spellsAgainstLimit(view.prepared, grantedSpellsOf(view)), 0, "and free of the count");
+  for (const name of news.slice(8)) {
+    assert.ok(spellOnCasterList(view, { ...spellFactsFor(name, player.id), name, classes: [] }), `${name} is on the wider list`);
+  }
+  const { syncWorkshopClasses } = await import("../src/lib/db/homebrew.ts");
+  const { workshopClassId } = await import("../src/lib/homebrew/class-data.ts");
+  const { customSpellsOf } = await import("../src/lib/classes/class-spell-list.ts");
+  const lampwright = made("class", "Lampwright", {
+    desc: "A caster of the table's own.", hitDie: 6, saves: ["int", "wis"], skillChoices: { count: 2, from: ["investigation", "insight", "religion"] },
+    armor: [], weapons: ["daggers"], tools: [], spellAbility: "int", casterType: "full", spellListFrom: "custom", spellStyle: "prepared", spellList: olds,
+  });
+  assert.deepEqual(lampwright.data.spellList, news);
+  syncWorkshopClasses();
+  assert.deepEqual(customSpellsOf(workshopClassId(lampwright.id)), news, "the class the engines hold");
+  assert.deepEqual(made("item", "Lamp of Ends", { spells: olds.map((spell) => ({ spell, charges: 1 })) }).data.spells.map((row) => row.spell), news);
+  assert.deepEqual(made("race", "Wickfolk", { spells: { spells: olds.map((spell) => ({ spell, level: 1 })) } }).data.spells.spells.map((row) => row.spell), news);
+});
+
 await test("a library character and a character file from an older release read under the new names", () => {
   const { sheet } = builder.build(CLERIC);
   const toFormer = new Map(FORMER_SPELL_NAMES.map(([former, current]) => [current, former]));

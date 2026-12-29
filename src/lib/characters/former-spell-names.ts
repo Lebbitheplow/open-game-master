@@ -1,5 +1,7 @@
-import { renameSheetRefs } from "@/lib/homebrew/sheet-refs";
+import { renameHomebrewDataRefs } from "@/lib/homebrew/data-refs";
+import { renameSheetRefs, type SheetRenamer } from "@/lib/homebrew/sheet-refs";
 import { textKey } from "@/lib/language/text-logic";
+import type { HomebrewKind } from "@/lib/schemas/homebrew";
 
 // The names the checklist and the subclass tables gave these spells until
 // they took the SRD's, which drops the wizard. A character built then still
@@ -40,6 +42,8 @@ const FORMER = [...CURRENT.keys()].map((key) => key.replace(/ /g, "[^a-z0-9]")).
 const HELD = new RegExp(FORMER, "i");
 const EVERY = new RegExp(FORMER, "gi");
 
+const currentRef: SheetRenamer = (kind, name) => (kind === "spell" ? CURRENT.get(textKey(name)) ?? name : name);
+
 const inWords = (text: string) => text.replace(EVERY, (former) => CURRENT.get(textKey(former)) ?? former);
 // The same in an id, whose words are lower case and joined by one character.
 const inId = (id: string) =>
@@ -72,7 +76,7 @@ type Named = {
 // enemies under that name, and end with it by that name.
 export function withCurrentSpellNames<T extends object>(sheet: T): T {
   const named = sheet as T & Named;
-  const { sheet: renamed } = renameSheetRefs(named, (kind, name) => (kind === "spell" ? CURRENT.get(textKey(name)) ?? name : name));
+  const { sheet: renamed } = renameSheetRefs(named, currentRef);
   const out: T & Named = { ...renamed };
   if ("concentratingOn" in named) {
     out.concentratingOn = named.concentratingOn;
@@ -94,4 +98,12 @@ export function withCurrentSpellNames<T extends object>(sheet: T): T {
     out.handLayout = { ...named.handLayout, fan: cards(named.handLayout.fan), known: cards(named.handLayout.known) };
   }
   return out;
+}
+
+// A workshop entry's data as stored, with the spells it names read the same
+// way: a subclass's grants and wider list, a class's own list, a species' and
+// an item's spells. Picked from the checklist before the change, they hold
+// the old names, and a sheet's spells are matched to them by name.
+export function withCurrentEntrySpells(kind: HomebrewKind, stored: string, data: Record<string, unknown>): Record<string, unknown> {
+  return holdsFormerSpellName(stored) ? renameHomebrewDataRefs(kind, data, currentRef).data : data;
 }

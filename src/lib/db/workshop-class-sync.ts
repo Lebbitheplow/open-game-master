@@ -1,5 +1,7 @@
 import type { SqliteDatabase } from "./driver.ts";
+import { withCurrentEntrySpells } from "@/lib/characters/former-spell-names";
 import { workshopClassFrom } from "@/lib/homebrew/class-data";
+import type { HomebrewKind } from "@/lib/schemas/homebrew";
 import { registerWorkshopClasses } from "@/lib/classes/workshop-registry";
 import { clearWorkshopPools, readPoolDef, registerPoolGrants, registerWorkshopPool, resolvePoolGrants, type PoolDef } from "@/lib/srd/workshop-pools";
 
@@ -18,13 +20,13 @@ export function registerWorkshopClassesFrom(db: SqliteDatabase): void {
   const rows = db.prepare(`SELECT id, name, kind, data_json FROM homebrew_entries WHERE kind IN ('class', 'archetype', 'option_pool')`).all() as Array<{
     id: string;
     name: string;
-    kind: string;
+    kind: HomebrewKind;
     data_json: string;
   }>;
   const parsed = rows.map((row) => {
     let data: Record<string, unknown> = {};
     try {
-      data = JSON.parse(row.data_json) as Record<string, unknown>;
+      data = withCurrentEntrySpells(row.kind, row.data_json, JSON.parse(row.data_json) as Record<string, unknown>);
     } catch {
       // A row that does not parse is no class and no pool; the readers say so.
     }
