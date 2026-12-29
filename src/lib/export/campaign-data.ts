@@ -23,6 +23,8 @@ import { withoutDeadNote } from "@/lib/dm/entity-logic";
 import { isKnockedOut } from "@/lib/dm/knockout";
 import { readTableLine } from "@/lib/dm/party-split-logic";
 import { utterancesOf } from "@/lib/dm/speech";
+import { stageRecords } from "@/lib/dm/stage";
+import { alreadyThere } from "@/lib/dm/whereabouts";
 import { questsVisibleTo } from "@/lib/dm/quest-logic";
 import type { ExportReader } from "@/lib/export/export-collect";
 import {
@@ -184,6 +186,15 @@ function realmsOf(campaignId: string, shown: ReadonlySet<string>, gm: boolean): 
     });
 }
 
+function whereaboutsOf(recorded: string, rows: readonly Npc[], stage: ReturnType<typeof stageRecords>, places: readonly CampaignLocation[]): string {
+  const last = rows.flatMap((npc) => {
+    const seen = stage.get(npc.id);
+    return seen && npc.updatedAt <= seen.at && npc.state.custody !== "captive" && npc.state.condition !== "dead" ? [seen] : [];
+  }).sort((a, b) => b.seq - a.seq)[0];
+  const place = last?.locationId ? places.find((one) => one.id === last.locationId) : undefined;
+  return place && !alreadyThere(recorded, place, places) ? place.name : recorded;
+}
+
 // The people of the file, and for a table that holds one person under two
 // records (a name, and that name with a title beside it: db/npcs.ts
 // sameTitledNpc) which record each of them is told under: the older one.
@@ -216,6 +227,10 @@ function peopleOf(
       toldAs.set(later.npc.id, toldAs.get(earlier.npc.id) ?? earlier.npc.id);
     }
   });
+  // For a table played before the record followed the scenes (whereabouts.ts):
+  // the place they last spoke in, when nothing was written of them since.
+  const stage = stageRecords(campaign.id);
+  const places = listLocations(campaign.id);
   const said = new Map<string, string[]>();
   for (const message of messages) {
     if (!message.speech?.length) {
@@ -267,7 +282,7 @@ function peopleOf(
               role: first((one) => one.role),
               attitude: npc.attitude,
               trait: first((one) => one.trait),
-              whereabouts: first((one) => one.location),
+              whereabouts: whereaboutsOf(first((one) => one.location), records.map((one) => one.npc), stage, places),
               ...(records.every((one) => one.entry.unknown) ? { unknown: true as const } : {}),
             }
           : {}),
