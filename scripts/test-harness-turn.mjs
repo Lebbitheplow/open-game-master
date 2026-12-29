@@ -382,6 +382,42 @@ await test("a whole passage after the question is left as it is", async () => {
   setFloor(campaign.id, { mode: "open" });
 });
 
+await test("a closing line with a detail of its own is not told in front of the passage that ends on it", async () => {
+  const line = "Behind the smith's anvil a brass key glints on its hook, and \"Mind the third stair, travellers,\" is all he mutters while the bellows wheeze. What do you do about it?";
+  const forge = `Heat rolls out of the forge door as you step in. ${"Sparks skitter over the packed floor, and a long blade hisses in the trough until the steam hides the far wall. ".repeat(4)}The smith looks up at last. What do you ask of him?`;
+  script([[question, { text: line }], [{ text: forge }]]);
+  say("I step into the forge.");
+  await startDmTurn(campaign.id);
+  const content = getLatestDmMessage(campaign.id).content;
+  assert.ok(content.includes("Heat rolls out of the forge"), content);
+  assert.ok(!content.includes("brass key"), content);
+  setFloor(campaign.id, { mode: "open" });
+});
+
+// Grok Build, Pi and Antigravity report each tool call as it starts, and the
+// words told before it are only a draft: a whole passage written ahead of its
+// question was dropped with the draft, and the closing line stood alone.
+await test("a passage told ahead of its question is asked for again when the program's own round swallowed it", async () => {
+  const ferry = `The ferry noses into the reeds with a groan of wet rope. ${"An old woman poles it alone, and the lamp at the bow swings low enough to touch the black water at every stroke. ".repeat(4)}She holds the plank steady with one foot. Who steps aboard?`;
+  script([[{ text: ferry }, { round: true }, question, { text: "She waits, pole in hand, for the first of you." }], [{ text: ferry }]]);
+  say("I wave to the ferry.");
+  await startDmTurn(campaign.id);
+  const content = getLatestDmMessage(campaign.id).content;
+  assert.ok(content.includes("The ferry noses into the reeds"), content);
+  assert.ok(!content.includes("She waits, pole in hand"), content);
+  assert.ok(fakeLog().some((entry) => entry.kind === "prompt" && String(entry.detail).includes("gave the players only the end of the passage")), "the program is told what went wrong");
+  setFloor(campaign.id, { mode: "open" });
+});
+
+await test("a turn with a whisper in it is not asked for the whole passage, which would tell the secret", async () => {
+  const whisper = { call: "send_whisper", args: { characterIds: [avery.id], message: "The ferrywoman presses a coin into your palm and shakes her head." } };
+  script([[whisper, question, { text: "The ferry drifts on, and nobody says a word." }], [{ text: "A second telling that was never asked for." }]]);
+  say("I sit beside her.");
+  await startDmTurn(campaign.id);
+  assert.equal(getLatestDmMessage(campaign.id).content, "The ferry drifts on, and nobody says a word.");
+  setFloor(campaign.id, { mode: "open" });
+});
+
 // A reply that was only a mutation written as text says and does nothing: the
 // loop asks again, the finished program has nothing new to answer, and the
 // tools-closed call gets the narration. The damage never lands.

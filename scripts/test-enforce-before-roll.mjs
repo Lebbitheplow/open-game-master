@@ -261,5 +261,20 @@ await test("Out of a fight the toggle holds an ally's check for the druid's Weal
   assert.equal(stops().length, 0, "the toggle off, nothing stops");
 });
 
+await test("A question asked beside a check that waits for a watcher is told that nothing has been read yet, as one asked alone is.", async () => {
+  holder(OMEN("weal"));
+  assert.equal((await toggle(true)).status, 200);
+  model.script([
+    reply({ calls: [modelCall("request_roll", { characterId: ally.id, kind: "ability_check", ability: "str", dc: 30, reason: "the gate" }), modelCall("request_player_input", { characterIds: [ally.id], prompt: "What now?" })] }),
+    reply({ text: "The gate holds. What now?" }),
+  ]);
+  world.say("system", "Kara heaves at the gate once more.");
+  await startDmTurn(world.campaignId);
+  const [stop] = stops();
+  assert.ok(stop, "the check stops for the druid");
+  const answers = getDmTurn(stop.turnId).conversation.filter((message) => message.role === "tool").map((message) => String(message.content));
+  assert.ok(answers.some((answer) => answer.includes("have read nothing from you this turn")), JSON.stringify(answers));
+});
+
 model.close();
 finish();
